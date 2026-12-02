@@ -55,7 +55,12 @@ A function the file does not define under fn_<addr> is looked for under its data
 template's member), first in the file and then in the include/ headers it includes. A body in a header is
 permuted in a copy of the header that the unchanged source finds first (-iquote); --write leaves the header
 alone (every user of the template shares it) and points at build/permute/<addr>.h to copy in by hand, after
-which check.py runs over the whole tree.
+which check.py runs over the whole tree. A constructor or destructor is found by what names its address: an
+alias declaration of fn_<addr> naming its mangled symbol, or a declaration with the address
+(tools/dread/asm_labels.py), in the file or a header it includes; it is then the definition with those parameter
+types. A body on its definition's line (`{ return Equal(a, b); }`) is permuted through the helpers it calls. A
+function skipped says why: no body found, an alias of something the text does not define (an instantiation of a
+library template), or an empty `{}` (a constructor whose work is its initializer list, which is not permuted).
 
 Usage:
   python tools/permute.py --version 2.1.0 FILE.cpp [...]      # every registers-only function of these files
@@ -90,7 +95,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from dread import rewrites  # noqa: E402
+from dread import asm_labels, rewrites  # noqa: E402
 
 OUT = ROOT / "build" / "permute"
 STMT = re.compile(r"^\s+[^\s/{}#][^{}]*;\s*(//.*)?$")
@@ -118,14 +123,41 @@ def member_name(name: str) -> str:
         name = bare
 
 
+def signature(name: str | None) -> tuple[str | None, str | None]:
+    """(name, parameter list or None) of a name that may carry its parameters, `Cls::Cls(u32, T*)` (what
+    special_definition() gives for a constructor or destructor); `Cls::operator()` carries none."""
+    if name and name.endswith(")"):
+        k = name.find("(")
+        while k >= 0 and name[:k].rstrip().endswith("operator"):
+            k = name.find("(", k + 2)
+        if k > 0:
+            return name[:k], name[k + 1:-1]
+    return name, None
+
+
+def _params_after(text: str, start: int) -> str | None:
+    """The text between the parenthesis that opens at or after `start` and the one that closes it."""
+    k = text.find("(", start)
+    if k < 0:
+        return None
+    depth = 0
+    for j in range(k, len(text)):
+        depth += {"(": 1, ")": -1}.get(text[j], 0)
+        if depth == 0:
+            return text[k + 1:j]
+    return None
+
+
 def definition_lines(lines: list[str], addr: str, name: str | None = None):
     """The indices of the lines that start a definition of fn_<addr> (not a declaration or a call). With
     `name` (its data/functions/ name, for a class template's member defined in a header), a definition under
-    its unqualified name counts too, indented in a class body or not; overloads all count."""
+    its unqualified name counts too, indented in a class body or not; overloads all count, unless the name
+    carries its parameters (signature()): then only the definition with those parameter types."""
+    name, params = signature(name)
     pats = [re.compile(rf"^[^\s/#][^;]*\bfn_{addr}\s*\(")]
     if name and not name.startswith("fn_"):
         bare = re.escape(member_name(name))
-        lead = r"(?:\b|(?<=[\s:&*]))" if not member_name(name)[:1].isalnum() else r"\b"
+        lead = r"(?:\b|(?<=[\s:&*]))" if not member_name(name)[:1].isalnum() else r"(?<!~)\b"
         pats.append(re.compile(rf"^\s*(?!(?:return|if|else|while|for|switch|do|case|delete)\b)[^;()=/#{{}}]*?"
                                rf"{lead}(?:\w+(?:<[^;(){{}}]*>)?::)*{bare}\s*\("))
     for i, line in enumerate(lines):
@@ -133,6 +165,12 @@ def definition_lines(lines: list[str], addr: str, name: str | None = None):
             continue
         for j in range(i, len(lines)):
             if "{" in lines[j]:
+                if params is not None and not pats[0].match(line):
+                    head = "\n".join(lines[i:j + 1])
+                    at = re.search(rf"{re.escape(member_name(name))}\s*\(", head)
+                    found = _params_after(head, at.start()) if at else None
+                    if found is None or asm_labels.param_key(found) != asm_labels.param_key(params):
+                        break
                 yield i
                 break
             if lines[j].rstrip().endswith(";"):
@@ -145,22 +183,122 @@ def definition_line(lines: list[str], addr: str, name: str | None = None) -> int
 
 
 def body_span(lines: list[str], addr: str, name: str | None = None) -> tuple[int, int] | None:
-    """(first, last) line indices inside the braces of fn_<addr>'s definition, or None. Of overloads (found
-    by name), the first with a body of a line or more: a one-line `{}` has nothing to permute."""
+    """(first, last) line indices inside the braces of fn_<addr>'s definition, or None. The body starts on the
+    line after the one with its `{` (a head over several lines, a constructor's initializer list, is not body);
+    a body on that line alone, `bool f(T* a) { return Equal(a); }`, is that line (the inline helpers it calls are
+    what there is to permute). Of overloads (found by name), the first with a body: an empty `{}` has nothing
+    to permute."""
     for i in definition_lines(lines, addr, name):
-        depth, opened = 0, False
+        depth, opened, first = 0, False, i
         for j in range(i, len(lines)):
-            for ch in lines[j]:
+            for k, ch in enumerate(lines[j]):
                 if ch == "{":
+                    if not opened:
+                        first, at = j, k
                     depth += 1
                     opened = True
                 elif ch == "}":
                     depth -= 1
+                    if opened and depth == 0:
+                        break
             if opened and depth == 0:
-                if j - 1 >= i + 1:
-                    return i + 1, j - 1
+                if j - 1 >= first + 1:
+                    return first + 1, j - 1
+                if j == first and lines[j][at + 1:].split("}")[0].strip():
+                    return j, j
                 break
     return None
+
+
+_ALIAS = re.compile(r'__attribute__\s*\(\(\s*alias\s*\(\s*"([^"]+)"\s*\)\s*\)\)')
+
+
+def alias_of(lines: list[str], addr: str) -> str | None:
+    """The symbol a declaration `fn_<addr>(...) __attribute__((alias("SYM")));` of the text names, or None."""
+    head = re.compile(rf"^[^\s/#][^;]*\bfn_{addr}\s*\(")
+    for i, line in enumerate(lines):
+        if head.match(line):
+            stmt = ""
+            for j in range(i, len(lines)):
+                stmt += lines[j] + "\n"
+                if ";" in lines[j] or "{" in lines[j]:
+                    break
+            m = _ALIAS.search(stmt)
+            if m:
+                return m.group(1)
+    return None
+
+
+def demangled_special(symbol: str) -> tuple[str, str | None]:
+    """(qualified name as far as it reads, "ctor"/"dtor"/None) of an Itanium nested name: `_ZN4base6global17
+    StringPoolStorageC1E...` is (`base::global::StringPoolStorage`, "ctor"). Only plain components (`St`, a length
+    and a name) are read; what follows them (template arguments, a function's parameters) is not."""
+    if not symbol.startswith("_ZN"):
+        return symbol, None
+    i, names = 3, []
+    while i < len(symbol) and symbol[i] in "rVK":
+        i += 1
+    while i < len(symbol):
+        if symbol.startswith("St", i):
+            names.append("std")
+            i += 2
+            continue
+        m = re.match(r"\d+", symbol[i:])
+        if m:
+            n = int(m.group(0))
+            names.append(symbol[i + len(m.group(0)):i + len(m.group(0)) + n])
+            i += len(m.group(0)) + n
+            continue
+        if names and re.match(r"C[123]|D[012]", symbol[i:i + 2]):
+            return "::".join(names), "ctor" if symbol[i] == "C" else "dtor"
+        break
+    return "::".join(names) or symbol, None
+
+
+def special_definition(lines: list[str], addr: str, headers: list[str] = ()) -> str | None:
+    """The name, with its parameter types (signature()), under which the text defines fn_<addr> when that is a
+    constructor or destructor the text does not name fn_<addr>: an alias declaration of fn_<addr> naming its
+    mangled symbol (`fn_<addr>(T*, u32) __attribute__((alias("_ZN..C1Ej")))`, the first parameter is `this`), or
+    a declaration that names its address (tools/dread/asm_labels.py: `Cls();  // fn_<addr>`) in the text or in
+    `headers` (the texts of the headers it includes). None when neither says."""
+    target = alias_of(lines, addr)
+    if target:
+        qualified, kind = demangled_special(target)
+        if kind is None:
+            return None
+        cls = qualified.split("::")[-1]
+        head = "\n".join(lines[definition_decl(lines, addr):])
+        params = _params_after(head, re.search(rf"\bfn_{addr}\s*\(", head).start()) or ""
+        rest = ",".join(asm_labels._split(params, ",")[1:]).strip()
+        return f"{cls}::{'~' if kind == 'dtor' else ''}{cls}({rest})"
+    for text in ["\n".join(lines), *headers]:
+        for label in asm_labels.scan_text(text, ""):
+            if label.address != int(addr, 16) or label.kind not in ("ctor", "dtor"):
+                continue
+            decl = text.split("\n")[label.line - 1]
+            tilde = "~" if label.kind == "dtor" else ""
+            at = re.search(rf"{tilde}{re.escape(label.cls)}\s*\(", decl)
+            params = _params_after(decl, at.start()) if at else None
+            if params is not None:
+                return f"{label.cls}::{tilde}{label.cls}({params.strip()})"
+    return None
+
+
+def definition_decl(lines: list[str], addr: str) -> int:
+    """The index of the first line that declares or defines fn_<addr> at the start of a line (0 when none)."""
+    head = re.compile(rf"^[^\s/#][^;]*\bfn_{addr}\s*\(")
+    return next((i for i, line in enumerate(lines) if head.match(line)), 0)
+
+
+def no_body_reason(lines: list[str], addr: str, name: str | None) -> str:
+    """Why body_span() finds nothing to permute in the text: the note of a function the search skips."""
+    target = alias_of(lines, addr)
+    if target:
+        qualified, kind = demangled_special(target)
+        return f"no body: an alias of {qualified}" + ("" if kind else ", not a definition of this text")
+    if definition_line(lines, addr, name) is not None:
+        return "no body: empty {} (an initializer list is not permuted)"
+    return "no body found"
 
 
 def indent(line: str) -> int:
@@ -418,14 +556,15 @@ def changed_outside(orig: list[str], match: list[str], addr: str, name: str | No
     return orig[:a[0]] != match[:b[0]] or orig[a[1] + 1:] != match[b[1] + 1:]
 
 
-def put_back(real: list[str], match: list[str], addr: str) -> tuple[list[str], int]:
+def put_back(real: list[str], match: list[str], addr: str, name: str | None = None) -> tuple[list[str], int]:
     """`real` (the file's lines) with fn_<addr>'s body replaced by the one in `match`, and the function's
-    NON_MATCHING note removed: (lines, note lines removed)."""
-    a, b = body_span(real, addr), body_span(match, addr)
+    NON_MATCHING note removed: (lines, note lines removed). `name`: the definition's name when it is not
+    fn_<addr> (a row's `definition`; the note above an alias declaration is not found and stays)."""
+    a, b = body_span(real, addr, name), body_span(match, addr, name)
     if a is None or b is None:
         raise ValueError(f"fn_{addr}: no body found")
     new = real[:a[0]] + match[b[0]:b[1] + 1] + real[a[1] + 1:]
-    d = definition_line(new, addr)
+    d = definition_line(new, addr, name)
     k = d - 1
     while k >= 0 and new[k].lstrip().startswith("//"):
         k -= 1
@@ -455,6 +594,12 @@ def _init(version: str) -> None:
 def defining_header(src: Path, addr: str, name: str | None) -> str | None:
     """The include/ header (its path under include/) that the source includes, directly or not, and that
     holds the definition of fn_<addr> under `name`; None when there is none."""
+    return next((rel for rel, text in included_headers(src) if body_span(text.split("\n"), addr, name) is not None),
+                None)
+
+
+def included_headers(src: Path):
+    """(path under include/, text) of each include/ header the source includes, directly or not, nearest first."""
     todo = re.findall(r'^#include "([^"]+)"', src.read_text(encoding="utf-8"), re.M)
     seen: set[str] = set()
     while todo:
@@ -464,10 +609,8 @@ def defining_header(src: Path, addr: str, name: str | None) -> str | None:
             continue
         seen.add(rel)
         text = h.read_text(encoding="utf-8").replace("\r\n", "\n")
-        if body_span(text.split("\n"), addr, name) is not None:
-            return rel
+        yield rel, text
         todo += re.findall(r'^#include "([^"]+)"', text, re.M)
-    return None
 
 
 def prepared(src: Path) -> list[str]:
@@ -562,6 +705,11 @@ def _run(job: tuple) -> dict:
     t0 = time.time()
     name = _state["names"].get(int(addr, 16))
     orig = prepared(src)
+    # a constructor or destructor the text names by an alias or a declaration's address, not by fn_<addr>
+    special = None
+    if body_span(orig, addr, name) is None:
+        special = special_definition(orig, addr, [text for _, text in included_headers(src)])
+        name = special or name
     # a class template's member is defined in its header: permute a copy of the header
     header = None
     if body_span(orig, addr, name) is None and (rel := defining_header(src, addr, name)):
@@ -581,6 +729,10 @@ def _run(job: tuple) -> dict:
         span = body_span(lines, addr, name)
         return [span, *rewrites.helper_spans(lines, span)] if span else []
     row = search(orig, addr, cost, iterations, random.Random(seed), name, kinds, regions)
+    if row.get("note") == "no body found":
+        row["note"] = no_body_reason(orig, addr, name)
+    if special:
+        row["definition"] = special
     lines = row.pop("lines")
     if row["matched"] and not row.get("note"):
         lines = merge_declarations(minimise(orig, lines, matches), addr, matches, name)
@@ -614,7 +766,7 @@ def write_back(rows: list[dict]) -> None:
                       f"may use; build/permute/{r['address']}.cpp has it, put it in by hand and run check.py")
                 continue
             real = match
-        new, removed = put_back(real, match, r["address"])
+        new, removed = put_back(real, match, r["address"], r.get("definition"))
         p.write_bytes(("\r\n" if crlf else "\n").join(new).encode("utf-8"))
         done.append(r["address"])
         print(f"written  {r['address']}  {r['file']}  ({removed} note lines removed)")

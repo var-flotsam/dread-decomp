@@ -64,6 +64,48 @@ class Text(unittest.TestCase):
         self.assertEqual(permute.body_span(SRC, "7100000200"), (15, 15))
         self.assertIsNone(permute.body_span(SRC, "7100000300"))
 
+    # the functions the --minor pass of #864 skipped with "no body found", one test per cause
+    def test_a_constructor_named_by_an_alias_of_its_mangled_symbol(self):
+        src = ["// NON_MATCHING(minor): scheduling.", "#if defined(__clang__)",
+               "void fn_7100000100(Pool*, u32, Slot**)",
+               '    __attribute__((alias("_ZN4base6global4PoolC1EjPP4Slot")));', "#endif", "",
+               "Pool::Pool(u32 n) {", "    count = n;", "}",
+               "Pool::Pool(u32 capacity, Slot** slot) {", "    count = capacity;", "    out = slot;", "}"]
+        self.assertIsNone(permute.body_span(src, "7100000100"))
+        name = permute.special_definition(src, "7100000100")
+        self.assertEqual(name, "Pool::Pool(u32,Slot**)")
+        self.assertEqual(permute.body_span(src, "7100000100", name), (10, 11))   # not the other constructor
+        self.assertEqual(permute.demangled_special("_ZN4base6global4PoolD2Ev"), ("base::global::Pool", "dtor"))
+
+    def test_a_constructor_named_by_its_declaration_s_address(self):
+        header = "struct Atk {\n    Atk();  // fn_7100000200\n    ~Atk();\n};\n"
+        src = ["Atk::~Atk() {", "    Stop();", "}", "Atk::Atk() {", "    list = &list;", "    Start();", "}"]
+        name = permute.special_definition(src, "7100000200", [header])
+        self.assertEqual(name, "Atk::Atk()")
+        self.assertEqual(permute.body_span(src, "7100000200", name), (4, 5))   # not the destructor
+
+    def test_a_body_on_its_definition_s_line_is_that_line(self):
+        src = ["static inline bool Equal(const T* a, const T* b) {", "    return a->x == b->x;", "}",
+               "bool fn_7100000300(const T* a, const T* b) { return Equal(a, b); }"]
+        self.assertEqual(permute.body_span(src, "7100000300"), (3, 3))
+        self.assertEqual(permute.rewrites.helper_spans(src, (3, 3)), [(1, 1)])
+
+    def test_an_initializer_list_is_not_body_and_an_empty_one_says_so(self):
+        src = ["Box::Box(Box&& o)", "    : a(o.a),", "      b(o.b) {}", "Box::Box(u32 n)", "    : a(n) {",
+               "    Grow();", "}"]
+        self.assertIsNone(permute.body_span(src, "7100000400", "Box::Box(Box&&)"))
+        self.assertEqual(permute.no_body_reason(src, "7100000400", "Box::Box(Box&&)"),
+                         "no body: empty {} (an initializer list is not permuted)")
+        self.assertEqual(permute.body_span(src, "7100000400", "Box::Box(u32)"), (5, 5))
+
+    def test_an_alias_of_a_library_template_says_there_is_no_body(self):
+        src = ['extern "C" {', "void fn_7100000500()",
+               '    __attribute__((alias("_ZNSt3__16__sortIRN12_GLOBAL__N_11CE1HEEvT0_S7_T_")));', "}"]
+        self.assertIsNone(permute.special_definition(src, "7100000500"))
+        self.assertEqual(permute.no_body_reason(src, "7100000500", "fn_7100000500"),
+                         "no body: an alias of std::__1::__sort, not a definition of this text")
+        self.assertEqual(permute.no_body_reason(SRC, "7100000300", None), "no body found")
+
     def test_what_may_be_moved(self):
         self.assertTrue(permute.simple("    u32 a = self->a;"))
         self.assertTrue(permute.simple("    self->d = 0;  // reset"))

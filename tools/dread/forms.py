@@ -2,14 +2,16 @@
 and the form metric (tools/fakematch.py, whose kinds tools/progress.py's headline counts).
 
 An offset form is a struct member written as an address worked out from a constant: through a byte array, through
-arithmetic on a cast, through a byte-pointer local or parameter, or through a helper that adds a variable offset to a
-byte pointer (`At<T>(self, 0x40)`). Code no developer would write: the member's declaration is what is missing.
+arithmetic on a cast, from another member's address cast and indexed (`((Item*)&self->head)[1]`), through a
+byte-pointer local or parameter, or through a helper that adds a variable offset to a byte pointer
+(`At<T>(self, 0x40)`). Code no developer would write: the member's declaration is what is missing.
 
 The screen counts the forms in a candidate and in the text it replaces and refuses a candidate with more
 (offset_forms): a look-alike counts on both sides, so it costs nothing there. The metric reports a form wherever it
 is, so it needs the look-alikes out (offset_spans, byte_local_spans, offset_helper_spans):
   - a constant offset counts when it is written in hex or is 2 or more: `p + 1` is the element after `p` (the data
-    after a header, the character after a colon), `name[0]` a string's first character
+    after a header, the character after a colon), `name[0]` a string's first character. From a member's address any
+    constant but 0 counts: `(Item*)&self->head + 1` is not the next element of anything the text declares
   - an index applied to the operand of a cast written without its own parentheses, `(u8*)p[4]`, indexes `p`, not
     the cast; nor does an operand that is itself an element (`reinterpret_cast<T*>(self->items[1])`)
   - a byte-pointer name counts only in the function that declares it (a parameter or a local), and not where it is
@@ -71,11 +73,55 @@ BYTE_ARITH = re.compile(rf"{BYTE_CAST}"
 # with another signature
 RETYPED_CALL = re.compile(r"_cast\s*<[^;{}]*\(\s*\*\s*\)[^;{}]*>\s*\(\s*&?\s*fn_[0-9a-f]+\s*\)")
 
+# ((Item*)&self->head)[1], reinterpret_cast<u32*>(&obj.base) + 2, *(static_cast<T*>(static_cast<void*>(&p->m)) - 1):
+# a member's address cast to a pointer to another type and then indexed or offset: memory reached by its distance
+# from a member, an offset cast in disguise. Any constant but 0 counts (the distance is the cast type's size times
+# it, `+ 1` included). Not counted: the cast address passed on as it is (to memcpy, say), `(T*)&p->items[1]` (the
+# address of an element: the index is the member's own), a variable index. MEMBER is `&` and a name reached through
+# `.` or `->` (no index, no call); the cast is C-style, a reinterpret_cast or a static_cast through `void*`.
+_MEMBER = r"&\s*[A-Za-z_]\w*(?:\s*(?:\.|->)\s*[A-Za-z_]\w*)+"
+_NOT_VOID = r"(?!void\s*\*)"
+_PTR_TYPE = r"(?:const\s+)?" + _NOT_VOID + r"[A-Za-z_][\w:]*(?:\s*<[^<>;()]*>)?(?:\s*const)?\s*\*+\s*(?:const\s*)?"
+_VOID_STEP = r"(?:\(\s*(?:const\s+)?void\s*\*\s*\)\s*|(?:static|reinterpret)_cast\s*<\s*(?:const\s+)?void\s*\*\s*>\s*)"
+def _step(n: str) -> str:
+    return rf"(?:\s*\[\s*(?P<index{n}>{NUMBER})\s*\]|\s*[+-]\s*(?P<add{n}>{NUMBER})(?![.\w]))"
+
+
+MEMBER_OFFSET = re.compile(
+    # C-style: (T*)&p->m + 1, (T*)(&p->m) - 1, (T*)(void*)&p->m + 1; ((T*)&p->m)[1] and ((T*)&p->m) + 1 grouped
+    rf"(?P<open>\(\s*)?\(\s*{_PTR_TYPE}\)\s*(?:\(\s*void\s*\*\s*\)\s*)?(?P<member>{_MEMBER}|\(\s*{_MEMBER}\s*\))"
+    rf"(?P<close>\s*\))?{_step('')}"
+    # reinterpret_cast<T*>(&p->m)[1], static_cast<T*>(static_cast<void*>(&p->m)) + 1, also grouped
+    rf"|(?P<open2>\(\s*)?(?:reinterpret_cast\s*<\s*{_PTR_TYPE}>\s*\(\s*(?:{_VOID_STEP}\(\s*)?"
+    rf"|static_cast\s*<\s*{_PTR_TYPE}>\s*\(\s*{_VOID_STEP}\(?\s*)"
+    rf"(?P<member2>{_MEMBER}|\(\s*{_MEMBER}\s*\))\s*\)?\s*\)(?P<close2>\s*\))?{_step('2')}")
+
+
+def member_offset_spans(code: str) -> list[int]:
+    """The offsets in `code` (masked) of each member's address cast to another pointer type and then indexed or
+    offset by a constant other than 0 (MEMBER_OFFSET)."""
+    found = []
+    for m in MEMBER_OFFSET.finditer(code):
+        c_style = m.group("member") is not None
+        index = m.group("index") if c_style else m.group("index2")
+        digits = (index or m.group("add") or m.group("add2")).rstrip("uUlL")
+        if int(digits, 16 if digits[:2].lower() == "0x" else 10) == 0:
+            continue
+        open_, close = (m.group("open"), m.group("close")) if c_style else (m.group("open2"), m.group("close2"))
+        start = m.start() + len(open_ or "")   # the cast's own start
+        if close and not (open_ and _grouped(code, start)):
+            continue   # `f((T*)&p->m) + 1`, `f(a, (T*)&p->m)[1]`: the step applies to a call's result
+        if c_style and index and not close:
+            continue   # `(T*)&p->m[1]`, `(T*)(&p->m)[1]`: the index binds to the member before the cast
+        found.append(start)
+    return found
+
 
 def offset_forms(code: str) -> dict[str, int]:
     """How many of each hidden offset form a (masked) text has (the screen's count)."""
     return {"an offset through a byte array": len(BYTE_INDEX.findall(code)),
             "an offset through pointer arithmetic": len(TYPED_OFFSET.findall(code)),
+            "an offset from a member's address": len(member_offset_spans(code)),
             "an offset through a byte-pointer local": byte_local_offsets(code),
             "an offset through byte-pointer arithmetic": len(BYTE_ARITH.findall(code)),
             "a virtual call through an indexed table": len(TABLE_CALL.findall(code)) + len(TYPED_TABLE.findall(code)),
@@ -87,6 +133,7 @@ def offset_forms(code: str) -> dict[str, int]:
 METRIC_KINDS = {
     "an offset through a byte array": "offset-form",
     "an offset through pointer arithmetic": "offset-form",
+    "an offset from a member's address": "offset-form",
     "an offset through a byte-pointer local": "offset-form",
     "an offset through byte-pointer arithmetic": "offset-form",
     "a virtual call through an indexed table": None,   # a placeholder for an undeclared virtual, not an offset
@@ -144,8 +191,8 @@ def _cast_form_counts(code: str, start: int, end: int) -> bool:
 
 def offset_spans(code: str) -> list[int]:
     """The offsets in `code` (masked) of each offset form through a cast (a byte array, arithmetic on a cast to a
-    typed or a byte pointer) that the metric counts."""
-    found = set()
+    typed or a byte pointer, a member's address cast and then indexed or offset) that the metric counts."""
+    found = set(member_offset_spans(code))
     for rx in (BYTE_INDEX, TYPED_OFFSET, BYTE_ARITH):
         for m in rx.finditer(code):
             if _cast_form_counts(code, m.start(), m.end()):
