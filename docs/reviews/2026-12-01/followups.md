@@ -83,7 +83,7 @@ when the list is empty.
    "graded as matching" are all held on a declaration. **B3 is also done in #836** (`drafts.py build-check`;
    84 drafts did not build that day, 42 of them with stale rows). B2 is in progress on
    `claude/b2-held-drafts`.
-8. The rest of the remediation plan in its own order (T2, T4, P1, S4, S6; steps 3 and 4), and the speed plan's
+8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the speed plan's
    measurement table (A).
 
 ## Open items from the 2026-11-28 to 12-01 session
