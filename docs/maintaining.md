@@ -113,6 +113,12 @@ in the journal's index, then refreshes `docs/HANDOFF.md`
 under it the translation units by state with the units the change moves.
 To refresh the private dashboard as well: `tools/dashboard_export.py --now`, then upload `build/dashboard/` (three CSVs).
 
+**After merging anything under `.claude/`, fast-forward the main checkout** (`git -C <main checkout> pull
+--ff-only` on `main`). Claude Desktop worktree sessions load `.claude/` (settings, agents, skills, hooks)
+from the main checkout, not from their own worktree, so a merged change there takes effect only once the
+main checkout has it. On 2026-12-01 the main checkout was 1,864 commits behind, so nothing merged under
+`.claude/` had been in effect.
+
 **Size of a pull request.** One coherent piece of work per PR (a class, a hub cluster, a tool change), with
 no minimum size: the checks and the merge take minutes (2026-11-14 audit; the old "about 30 functions" floor
 did not match practice).

@@ -17,7 +17,7 @@ when the list is empty.
 | G1, read 8,017 reflection functions by text | Not adopted. Text alone failed a strict read 11 of 20 (#738): the placeholders sit in member types and inline helpers. The strict rule of `tools/refl_families.py` (#745, #775, #784) stays; under it `reflection-declared` holds about 4,172 functions and has no passing read yet |
 | The merge queue, the admin bypass | Neither changes (owner, 2026-12-01): the repository stays on the user account, where GitHub offers no merge queue, and the ruleset keeps its admin bypass. Merging is by the procedure in item 5 below |
 | Session start cost (token-cost plan) | Owner, 2026-12-01: `CLAUDE.md` drops its command list (`docs/commands.md` is the index) and the expired rule-freeze line; `.claude/settings.json` turns off the claude.ai connectors and the plugins this project does not use (`claude-code-setup`, `claude-security`, `desktop-commander`). Skills and plugins synced from claude.ai can only be turned off per checkout, in the untracked `.claude/settings.local.json` (`syncClaudeAiSkills`, `syncClaudeAiPlugins`). The token-cost plan's own work (a corrected `usage.py`, a lean worker definition) is another session's pull request |
-| New tier-2 verdicts | Held until V2 lands: `equiv_test.py` sorts instructions before comparing, assumes callees write nothing and pointers never overlap, so a load moved across a call can pass. No draft is promoted to tier 2 on a new verdict until then. Rehashing digests (#798) is unaffected: it judges nothing |
+| Tier policy | Owner, 2026-12-01: only a proof (the renaming walk or the symbolic proof) grants "verified equivalent". A pass of the emulator test alone no longer does; those rows become a tested figure reported as tier 3. Not applied yet: after round 5's fixes land, one job raises the rules version, re-judges every row and promotes the proved drafts. Until then no draft is promoted to tier 2 on a new verdict. Rehashing digests (#798) is unaffected: it judges nothing |
 
 ## Order of work
 
@@ -45,9 +45,23 @@ when the list is empty.
    forms treated as write-only; a pointer to a differing save slot; argument and result registers taken from
    our declaration instead of the original) and the test (stores moved across loads that overlap at offsets
    other than 0 and 8; partial sub-word overlap; two equal pointers read from memory; a local escaped in an
-   earlier call), while all 10 real verdicts it spot-checked were right. A follow-up is in progress on branch
-   `claude/v2b-equiv-holes`; the hold on new tier-2 verdicts stays until it lands and a second read passes.
-   V3 is not started.
+   earlier call), while all 10 real verdicts it spot-checked were right. **#838 and #844** closed those holes
+   and the next round's (alias offsets from traced accesses, directly addressed globals, void results
+   compared; rules 4, then 5, every `pass` and `behaves` row re-judged: tested passes 137 to 97 to 126,
+   proved 21 throughout), but the emulator test broke in every round. **#846** added a static proof for
+   `order` pairs (`tools/dread/symbolic.py`) behind `equiv_test.py --symbolic`, off by default, with
+   `--prove-only` as a dry run; it proved 78 of the 126 tested passes and no `fail` row. Round 4, by a fresh
+   reviewer, broke it four ways (a lane-indexed commutation, register post-index write-back, references into
+   the function's own body, both edges of a branch into one block) and found that unknown instructions were
+   trusted; **#847** refuses all of them, with no real pair changing verdict. Round 5, by a fresh reviewer, is
+   finished: the four breaks are closed, and two new ones are found: (a) the symbolic proof treats structure
+   loads and stores with an immediate post-index as leaving the base unchanged, so overlapping stores can be
+   swapped and proved; (b) in both proofs the self-reference check sees only the address an `adr`/`adrp`
+   names, not one computed from it. It checked all 145,813 relocated pointers (none points into a function's
+   interior) and 40 instruction-table entries. Its verdict: the walk can grant tier 2 now, with its
+   assumption restated; the symbolic proof after fix (a). The fix is in progress on
+   `claude/v2f-proof-round5`. The tier policy is decided ("Decided" above); nothing has been promoted or
+   re-judged with the symbolic proof yet. V3 is not started.
 3. **S3.** Add `tools/equiv_test.py`, `tools/ref_check.py`, `data/equivalence.csv` and `data/global_names.csv`
    to `DECOMP_PATHS`, and `--no-renames` in both workflows, with a test that derives `check.py`'s import
    closure. The same rename blind spot is in `fakematch.py --base`: a file moved out of `drafts/` is skipped
@@ -57,10 +71,14 @@ when the list is empty.
    9 string); run `name_check.py --strict` on the runner; then shrink the set. **Done in part (2026-12-01):**
    the ratchet is in (#829: one ceiling per hand-written function and one total for generated code;
    `name_check --strict` runs on the runner and passes), and `__cxa_atexit` and `__dso_handle` now resolve
-   (#837: 71,246 unchecked became 58,565; all 12,681 newly compared relocations matched). Left: vtables by
-   class name (about 18,550; the game has no RTTI for these classes; in progress: addresses derived from
-   unanimous references), function-local statics and guards (about 34,200; no non-circular source yet), and
-   destructors through the GOT (about 4,950).
+   (#837: 71,246 unchecked became 58,565; all 12,681 newly compared relocations matched). **#841** compares
+   vtable references by class name where every reference agrees on one address, from at least 3 files, with
+   a vtable's shape (`data/vtable_addresses.csv`, 7 classes, 17,707 references): 58,565 unchecked became
+   40,872. Left: function-local statics and guards (about 34,200; no non-circular source yet), destructors
+   through the GOT (about 4,950), the vtables of 105 classes (860 references: 76 referenced from too few
+   files, and 29 placeholder class names that share 8 tables, which is a naming finding: two names for one
+   class, or a class named where its base's table is used), and `switch` jump tables (an `adrp`/`add` to
+   the function's own `.rodata` with no symbol; first met in #848, a ceiling raise for 0x710120ffc8).
 5. **No merge queue; merge by procedure** (closed 2026-12-01), and the second runner when that machine is on
    (F3). GitHub offers merge queues only on repositories owned by an organization, and this one belongs to a
    user account; the owner keeps it there, and keeps the ruleset's admin bypass. That bypass applies silently
@@ -81,40 +99,62 @@ when the list is empty.
    why), one repaired draft byte-matches (`0x710094b548`, to promote) and 19 differ in registers or order only.
    Then B4 with the V2 proof. **B1 is done in #835** (2026-12-01): 1 promoted, 16 pruned; the review's 5
    "graded as matching" are all held on a declaration. **B3 is also done in #836** (`drafts.py build-check`;
-   84 drafts did not build that day, 42 of them with stale rows). B2 is in progress on
-   `claude/b2-held-drafts`.
-8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the speed plan's
+   84 drafts did not build that day, 42 of them with stale rows). **B2 is done in #843**: four of the five
+   byte-matching drafts held on a declaration reached `src/` as `O` (0x7100125a64, 0x7100662110,
+   0x7100741aa8, 0x7100d36688) through one declaration or one layout each; 0x7100494c9c stays held (as the
+   `bool` its caller shows it returns, it does not match). 47 drafts were repaired by spelling only, so the
+   drafts that do not build went from 83 to 36. B4 waits on the tier policy being applied (item 2).
+8. The rest of the remediation plan in its own order (T2, T4, P1, S4 done in #849, S6; steps 3 and 4), and the
+   speed plan's
    measurement table (A).
+   **Done in #845:** V4 (`verify.py` fails on `check.py`'s exit status, not only on the lines it knows), T4
+   (`setup.py` resolves links and refuses a source inside a destination, so it can no longer delete the dump
+   it copies from) and S6 (no `${{ }}` inside a workflow's `run:` script; every action pinned by commit SHA).
 
 ## Open items from the 2026-11-28 to 12-01 session
 
 - **Every matching pull request must commit its status rows.** Run `check.py --version 2.1.0 --update` and
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise. Several near-miss
   pull requests stalled on this on 2026-12-01 because their brief said to skip `check.py`.
-- **Parked, unpushed work** in two worktrees (verify before use; notes in `build/reflread/RESUME.md`):
-  - `%USERPROFILE%/repos/dread-wt-reflread-e`, branch `claude/refl-component-members`: `CComponent`'s
-    owner, last update time and debug flag. Frees nothing alone; the next blocker is `CActorComponent`'s pad.
-  - `%USERPROFILE%/repos/dread-wt-reflread-f`, branch `claude/refl-filter-members`: `CFilter`'s name,
-    and a `gen_classes.py` rule that stops padding a base's trailing gap when every derived class's first
-    member lands there by alignment (17 pads removed, one blocking 95 functions). Needs `gen_reflection`,
-    `verify.py` and the census.
-  - Both are being verified (in progress, 2026-12-01).
-- **Reflection blockers** (`refl_families.py --census`): `name: UnkStrId` (593; it is the engine's `CStrId`
-  with a different destructor, kept as a placeholder by decision, investigation notes in RESUME.md),
-  `CBehavior: field_0x10`, the `CCharClassComponent` entry type, `CParams: pad_0x8`, `CFilter: pad_0x8`.
+- **The parked reflection work landed:** `CFilter`'s and `CEvaluator`'s names with the base trailing-pad rule
+  (#840, `reflection-declared` 4,172 to 4,368) and `CComponent`'s members (#842).
+- **Reflection blockers** (`refl_families.py --census`, 2026-12-01, first placeholder in reach):
+  `name: UnkStrId` (612 functions; it is the engine's `CStrId` with a different destructor, kept as a
+  placeholder by decision, investigation notes in `build/reflread/RESUME.md`), the `CCharClassComponent`
+  entry type (about 610), `CBehavior: field_0x10` (about 500 to 590; two runs differed), `CVariable: unk_0x0`
+  (214), `CParams: pad_0x8` (128), `CActorComponent: pad_0x10` (116; next on `CComponent`'s chain).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
   `fn_710112d438`, `fn_71005bdf1c`); fix the declarations, then remove them. 52 stay inside types written out
   in several files. `fakematch`'s helper propagation does not pass on a helper's callees' kinds when the
   helper has a direct hit of its own (a small #810 defect).
-- **Equivalence test:** 23 local-static drafts pass since #809, but are not promoted (tier-2 hold above).
+- **Equivalence test:** 23 local-static drafts pass since #809, but are not promoted (tier policy above).
   Five inconclusive drafts contain code the original can never run; they need an unreachability proof.
+  #844 judged 15 drafts (sent there by #838) as behaving, without writing them; their promotion as functional
+  is a separate `drafts.py promote`. 2 rows in `src/` stay `inconclusive` on a differing result register
+  (0x7100ed6448, 0x7101110e18), and `ret_used` over-counts for a caller of unknown result use (#838).
+- **`drafts.py promote` took over an hour in #843;** make it faster before the re-judge job promotes the
+  proved drafts.
+- **Held on a declaration:** 0x7100dccd90 (is `g_unk_71727bd298` a property name or an id? #843) and
+  `fn_7100e711dc` (byte-matches, but its callee's `UnkIdWords4` is move-only and local to a `.cpp`; needs one
+  shared copyable record type, #848). `name_check.py` reports one `INLINE-STATIC` case, `StaticZero_b152()`,
+  defined in two files with different statics (#841; not failing `--strict` yet).
+- **Lean kit (#848):** `declfile.py` runs past the shell's 120-second limit, so workers do not read its
+  output; `prepare.py` does not read `drafts/INDEX.csv` (it queued 94 functions that already had drafts,
+  without them); workers sometimes keep their last attempt rather than their best; some globals that should
+  go through the GOT come out PC-relative (hidden visibility on a shared declaration is the likely cause);
+  `test_batch_lean.py` reads the live `build/lean/config.json`; `worktree_setup.py`'s proof step runs under
+  the system Python and the Ghidra project is not linked into a new worktree.
 - **Near-miss tools** (#811 idiom search, #812 unit assembly, #813 permuter rewrites): both permuter hits came
   from moving a load, so a "move one load" rewrite is the likeliest next gain. Most remaining near-misses
   differ in block order, scheduling or commutative operand order, which source spelling does not decide.
 - **Second machine:** setup and an overnight brief are in the main checkout's `build/coord/second-machine/`
   (local notes). The brief judges equivalence only and promotes nothing until V2.
-- **API credit:** about $164 of the December $200 is spent (ledger `build/name_batch/ledger.csv`).
-- **Token-cost plan:** its work is pull request #834 from another session (a corrected `usage.py`, which
-  over-counted by about 1.8 times; a lean worker agent definition; a per-wave stop).
+- **API credit:** about $164 of the December $200 is spent (ledger `build/name_batch/ledger.csv`). The
+  effort sweep is approved (owner, 2026-12-01): about $10 to 15 on the clean pool, 30 functions at each of
+  four effort levels; in progress.
+- **Token-cost plan:** landed in #834 and measured in #848, the first lean run on it: a worker starts at
+  about 8,400 tokens (about 70,000 before), the starts are 11% of the dollars, about 2.3 requests per graded
+  attempt, $2.06 per matched KB and $0.61 a match (16 matches, $10.39 in all); the $5.00 stop line did not
+  fire. Next: hand each worker its function's existing draft and make `declfile.py` fit the shell's limit.
