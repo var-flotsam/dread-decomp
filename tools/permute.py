@@ -72,8 +72,10 @@ Usage:
   ... --jobs N         # functions in parallel (default 8)
   ... --write          # put each match into its file: the body, without its NON_MATCHING note; a row of
                        # data/equivalence.csv for it goes too (a match needs no verdict)
-Without --write the matching text of each function is left in build/permute/<addr>.cpp and nothing tracked
-changes. Needs the dump. After --write, run tools/check.py as after any change of src/.
+  ... --out DIR        # the work and output directory (default build/permute), so a run keeps an earlier
+                       # run's results.json and matches
+Without --write the matching text of each function is left in build/permute/<addr>.cpp (or --out's
+directory) and nothing tracked changes. Needs the dump. After --write, run tools/check.py as after any change of src/.
 """
 
 from __future__ import annotations
@@ -97,7 +99,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from dread import asm_labels, rewrites  # noqa: E402
 
-OUT = ROOT / "build" / "permute"
+OUT = ROOT / "build" / "permute"  # --out changes it: set_out()
 STMT = re.compile(r"^\s+[^\s/{}#][^{}]*;\s*(//.*)?$")
 DECL_INIT = re.compile(r"^(\s+)((?:const\s+)?[A-Za-z_][\w:<>]*(?:\s*[\*&])*\s+\**&?)([A-Za-z_]\w*)\s*=\s*(.+);\s*$")
 DECL_BARE = re.compile(r"^(\s+)([A-Za-z_][\w:<>]*(?:\s*\*)*\s+\**)([A-Za-z_]\w*);\s*$")
@@ -746,13 +748,28 @@ def _run(job: tuple) -> dict:
             **({"header": f"include/{header[0]}"} if header else {}), **row}
 
 
+def set_out(path: str | Path) -> None:
+    """--out: the work and output directory, relative to the repository unless absolute. Also each worker's
+    initializer, since a spawned worker imports this module afresh."""
+    global OUT
+    OUT = Path(path) if Path(path).is_absolute() else ROOT / path
+
+
+def shown(path: Path) -> str:
+    """A path as the messages print it: relative to the repository where it is inside it."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return path.as_posix()
+
+
 def write_back(rows: list[dict]) -> None:
     done = []
     for r in rows:
         if not r["matched"] or r.get("note"):
             continue
         if r.get("header"):  # shared by every user of the template: put it in by hand, then check.py in full
-            print(f"not written  {r['address']}  {r['header']}: build/permute/{r['address']}.h has the header "
+            print(f"not written  {r['address']}  {r['header']}: {shown(OUT)}/{r['address']}.h has the header "
                   "with the match; copy the body in by hand and run check.py over the whole tree")
             continue
         p = ROOT / r["file"]
@@ -763,7 +780,7 @@ def write_back(rows: list[dict]) -> None:
         if r.get("outside"):  # a helper changed too: a draft is one function's file, so it is written whole
             if not r["file"].startswith("drafts/"):
                 print(f"not written  {r['address']}  {r['file']}: the match changes a helper other functions "
-                      f"may use; build/permute/{r['address']}.cpp has it, put it in by hand and run check.py")
+                      f"may use; {shown(OUT)}/{r['address']}.cpp has it, put it in by hand and run check.py")
                 continue
             real = match
         new, removed = put_back(real, match, r["address"], r.get("definition"))
@@ -819,7 +836,10 @@ def main() -> int:
     ap.add_argument("--write", action="store_true", help="put each match into its file")
     ap.add_argument("--scopes", action="store_true",
                     help="also wrap statements in a block of their own, or unwrap one (stack-slot sharing)")
+    ap.add_argument("--out", default="build/permute",
+                    help="the work and output directory (default build/permute)")
     args = ap.parse_args()
+    set_out(args.out)
     picked = targets(args)
     if not picked:
         ap.error("no files: name some, or --minor, or --drafts")
@@ -833,7 +853,7 @@ def main() -> int:
     print(f"{len(picked)} files, {len(jobs)} functions to try, {args.iterations} tries each", flush=True)
     t0 = time.time()
     rows = []
-    with multiprocessing.Pool(args.jobs) as pool:
+    with multiprocessing.Pool(args.jobs, initializer=set_out, initargs=(OUT,)) as pool:
         for row in pool.imap_unordered(run, jobs):
             rows.append(row)
             state = "MATCH" if row["matched"] and not row.get("note") else row.get("note", "")
@@ -848,7 +868,7 @@ def main() -> int:
     won = [r for r in tried if r["matched"]]
     closer = [r for r in tried if not r["matched"] and r["best"] is not None and r["best"] < r["start"]]
     print(f"permute: {len(tried)} functions tried, {len(won)} matched, {len(closer)} closer but not matched, "
-          f"{len(rows) - len(tried)} skipped; {time.time() - t0:.0f} s; matching text in build/permute/<addr>.cpp")
+          f"{len(rows) - len(tried)} skipped; {time.time() - t0:.0f} s; matching text in {shown(OUT)}/<addr>.cpp")
     if args.write:
         write_back(rows)
     return 0
