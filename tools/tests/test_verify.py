@@ -240,11 +240,93 @@ class Main(unittest.TestCase):
 
     def test_progress_failure_and_bad_decl_json(self):
         self.outputs["tools/progress.py"] = (1, ["oops"])
-        self.outputs["tools/decl_check.py"] = (1, ["not json"])
+        self.outputs["tools/decl_check.py"] = (0, ["not json"])
         rc, out = self.run_main()
         self.assertEqual(rc, 1)
         self.assertIn("FAIL progress.py (exit 1)", out)
-        self.assertIn("NOTE decl_check: no counts (exit 1): not json", out)
+        self.assertIn("NOTE decl_check: no counts (exit 0): not json", out)
+
+    def test_decl_check_failing_exit_fails(self):
+        self.outputs["tools/decl_check.py"] = (1, ["Traceback (most recent call last):", "KeyError: 'x'"])
+        rc, out = self.run_main()
+        self.assertEqual(rc, 1)
+        self.assertIn("FAIL decl_check.py (exit 1): KeyError: 'x'", out)
+
+    def test_name_check_failing_exit_fails(self):
+        self.outputs["tools/name_check.py"] = (1, ["name_check: 2 names point to more than one address"])
+        rc, out = self.run_main()
+        self.assertEqual(rc, 1)
+        self.assertIn("FAIL name_check: 2 names", out)
+
+    def test_check_kinds(self):
+        lines = ["EQUIV  0x7100000100  verdict is for other bytes", "REFS  0x7100000200  fn: calls 0x1",
+                 "UNCHECKED  generated  got 9 > ceiling 3", "O  0x7100000300  100.0%  x", "EQUIVALENT words"]
+        self.assertEqual(verify.check_kinds(lines), {"EQUIV": ["0x7100000100"], "REFS": ["0x7100000200"],
+                                                     "UNCHECKED": ["generated"]})
+
+
+class StandInCheck(unittest.TestCase):
+    """verify.py against stand-in tools that are real scripts, so check.py's exit status reaches it as in a run.
+
+    ROOT is a temporary folder holding a tools/ of stand-ins and a saved baseline; nothing of the checkout runs.
+    """
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        tools = self.root / "tools"
+        tools.mkdir()
+        for name, body in (("gen_classes", "print('headers current')"), ("gen_lift", "print('pruned 0')"),
+                           ("progress", "print('matching (O): 1 functions, 0.01% of code')"),
+                           ("decl_check", f"print({json.dumps(json.dumps(DECL))})"),
+                           ("name_check", "print('name_check: 0 problems')")):
+            (tools / f"{name}.py").write_text(body + "\n", encoding="utf-8")
+        baseline = self.root / "build" / "verify" / "9.9.9" / "baseline.txt"
+        baseline.parent.mkdir(parents=True)
+        baseline.write_text("0x7100000100\n", encoding="utf-8")
+        for p in (mock.patch.object(verify, "ROOT", self.root),
+                  mock.patch.object(verify, "policy_files", lambda: [])):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def run_with_check(self, exit_code: int, *extra: str) -> tuple[int, str]:
+        lines = ["O  0x7100000100  100.0%  fn_7100000100", "1 functions in src/: O 1, m 0, M 0, W 0", *extra]
+        (self.root / "tools" / "check.py").write_text(
+            "import sys\n" + "".join(f"print({ln!r})\n" for ln in lines) + f"sys.exit({exit_code})\n",
+            encoding="utf-8")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = verify.run_steps(types.SimpleNamespace(version="9.9.9", regen=""))
+        return rc, out.getvalue()
+
+    def test_exit_0_passes(self):
+        rc, out = self.run_with_check(0)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("RESULT: PASS", out)
+
+    def test_exit_1_with_only_equiv_lines_fails_and_names_them(self):
+        rc, out = self.run_with_check(1, "EQUIV  0x7100000100  the verdict is for other bytes",
+                                      "EQUIV  0x7100000200  no source defines it",
+                                      "2 rows of data/equivalence.csv do not describe the tree")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("FAIL EQUIV: 2 rows of data/equivalence.csv that do not describe the tree: "
+                      "0x7100000100 0x7100000200", out)
+        self.assertIn("NEXT: judge those functions again", out)
+        self.assertIn("RESULT: FAIL", out)
+
+    def test_exit_1_with_refs_and_unchecked_names_both(self):
+        rc, out = self.run_with_check(1, "REFS  0x7100000200  fn_7100000200: calls fn_1 where the original calls fn_2",
+                                      "UNCHECKED  generated  got 9 > ceiling 3")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("FAIL REFS: 1 wrong callees", out)
+        self.assertIn("FAIL UNCHECKED: 1 references", out)
+
+    def test_exit_1_with_nothing_recognisable_fails(self):
+        rc, out = self.run_with_check(1, "something new went wrong")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("FAIL check.py --update (exit 1) with no line saying why: something new went wrong", out)
+        self.assertIn("RESULT: FAIL", out)
 
 
 if __name__ == "__main__":

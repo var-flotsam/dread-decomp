@@ -16,14 +16,17 @@ Runs, in order:
   3. tools/progress.py;
   4. the tools/policy_check.py rules, on tracked and untracked (not ignored) files;
   5. tools/decl_check.py in report mode: how many fn_/g_unk_ symbols the hand-written sources
-     declare in more than one file or with conflicting signatures (informational; it never fails
-     this gate, CI enforces no growth per pull request with `decl_check.py --base`);
+     declare in more than one file or with conflicting signatures (informational: the counts never
+     fail this gate, CI enforces no growth per pull request with `decl_check.py --base`; the tool
+     exiting non-zero does);
   6. tools/name_check.py --strict: every name that is not an address points to one address of the
      original in all the matching functions that use it.
 
 Prints PASS/FAIL per step, the O count before -> after, regressions (count and up to 5
 addresses), game-code progress and, on failure, the next action. Exit status 0 only if every
-step passes, no function that was O is lost and no function is defined in two files.
+step passes, no function that was O is lost and no function is defined in two files. A step
+passes only when its tool exits 0: check.py's lines (BUILD FAILED, REGRESSION, DUPLICATE, EQUIV,
+REFS, UNCHECKED) name why it failed, and a failing exit that none of them explains fails too.
 
 "Before" is the set of O functions from the last passing run, kept in
 build/verify/<version>/baseline.txt; the first run builds it with tools/check.py (no --update)
@@ -57,6 +60,18 @@ GENERATORS = ["gen_class_getters", "gen_classes", "gen_reflection", "gen_types",
 STATUS_LINE = re.compile(r"^([OmMW])  (0x[0-9a-f]+)  ")
 SUMMARY_LINE = re.compile(r"^\d+ functions in src/: (.*)$")
 PROGRESS_LINE = re.compile(r"^matching \(O\): (\d+) functions, ([\d.]+)% of code")
+# The other kinds of line check.py fails on, beside BUILD FAILED, REGRESSION and DUPLICATE: (what one is, what to do).
+# check.py's exit status decides whether it failed; these only name why. A failing exit with none of the lines
+# known here fails too, so a kind check.py learns later needs no change in this file to stop the gate.
+CHECK_KINDS = {
+    "EQUIV": ("rows of data/equivalence.csv that do not describe the tree",
+              "judge those functions again (`python tools/equiv_test.py --version <ver> <file.cpp> --write`) or take "
+              "their rows out of data/equivalence.csv"),
+    "REFS": ("wrong callees or globals in functions that do not match",
+             "`python tools/ref_check.py --version <ver> <file.cpp>` shows each function's whole comparison"),
+    "UNCHECKED": ("references check.py cannot check, above their ceiling",
+                  "see the UNCHECKED lines of `python tools/check.py --version <ver>`"),
+}
 
 
 def run(*args: str) -> tuple[int, list[str], float]:
@@ -77,6 +92,23 @@ def check(version: str, update: bool) -> tuple[int, set[str], list[str], str, li
 
 def short(text: str, width: int = 100) -> str:
     return text if len(text) <= width else text[:width - 3] + "..."
+
+
+def check_kinds(lines: list[str]) -> dict[str, list[str]]:
+    """check.py's EQUIV, REFS and UNCHECKED lines, by kind: the field after the kind (an address or a scope)."""
+    found: dict[str, list[str]] = {}
+    for ln in lines:
+        kind, _, rest = ln.partition(" ")
+        if kind in CHECK_KINDS:
+            found.setdefault(kind, []).append(rest.split()[0] if rest.split() else "?")
+    return found
+
+
+def policy_files() -> list[str]:
+    """Tracked and untracked (not ignored) files: what the policy rules read."""
+    return sorted(set(policy_check.tracked(None)) | set(subprocess.run(
+        ["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True,
+        check=True).stdout.splitlines()))
 
 
 def main() -> int:
@@ -128,6 +160,11 @@ def run_steps(args: argparse.Namespace) -> int:
             print("NEXT: fix the build first: python tools/check.py --version " + v + " | grep -A5 'BUILD FAILED'")
             return 1
         print(f"NOTE baseline: none saved; built one from the current tree (O {len(baseline)})")
+        if rc != 0:
+            # The O set is whole (check.py ran to its summary); whatever made it exit non-zero is still there when
+            # step 2 runs it again, and fails the gate there.
+            kinds = ", ".join(f"{k} {len(a)}" for k, a in check_kinds(lines).items()) or "no EQUIV, REFS or UNCHECKED"
+            print(f"NOTE baseline: check.py exited {rc} ({kinds}); the check.py --update step below decides")
 
     if "gen_types" in wanted:
         wanted.add("gen_clones")
@@ -183,6 +220,19 @@ def run_steps(args: argparse.Namespace) -> int:
             print(f"FAIL duplicates: {len(dups)} functions defined in two files: {' '.join(dups[:5])}")
             nexts.append(f"see the DUPLICATE lines of `python tools/check.py --version {v}`; rerun the generator "
                          "that should drop its copy, or remove the hand-written one")
+        # The exit status is the contract: any failure the lines above did not already report fails here.
+        if rc != 0 and not why:
+            other = check_kinds(lines)
+            for kind, keys in other.items():
+                ok = False
+                what, todo = CHECK_KINDS[kind]
+                print(f"FAIL {kind}: {len(keys)} {what}: {' '.join(keys[:5])}")
+                nexts.append(todo.replace("<ver>", v))
+            if not (failed or lost or dups or other):
+                ok = False
+                print(f"FAIL check.py --update (exit {rc}) with no line saying why: "
+                      f"{short(lines[-1] if lines else '(no output)')}")
+                nexts.append(f"run `python tools/check.py --version {v} --update` alone and read the end of its output")
 
     rc, lines, _ = run("tools/progress.py")
     m = next((m for m in map(PROGRESS_LINE.match, lines) if m), None)
@@ -193,9 +243,7 @@ def run_steps(args: argparse.Namespace) -> int:
         print(f"FAIL progress.py (exit {rc})")
         nexts.append("run `python tools/progress.py` and read its error")
 
-    files = sorted(set(policy_check.tracked(None)) | set(subprocess.run(
-        ["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True,
-        check=True).stdout.splitlines()))
+    files = policy_files()
     bad = [(f, p) for f in files for p in policy_check.problems(f)]
     if bad:
         ok = False
@@ -204,17 +252,24 @@ def run_steps(args: argparse.Namespace) -> int:
     else:
         print(f"PASS policy: {len(files)} files, 0 problems")
 
-    # Informational: declaration consistency of the hand-written sources. Never fails this gate;
-    # CI enforces no growth per pull request with `tools/decl_check.py --base <ref>`.
+    # Informational: declaration consistency of the hand-written sources. Its counts never fail this gate;
+    # CI enforces no growth per pull request with `tools/decl_check.py --base <ref>`. Without --base,
+    # `decl_check.py --json` exits 0 whatever it counts, so a failing exit is the tool itself failing, and fails.
     rc, lines, _ = run("tools/decl_check.py", "--json")
-    try:
-        d = json.loads("\n".join(lines))
-        print(f"PASS decl_check (info): {d['declared']} fn_/g_unk_ symbols declared in {d['files']} hand-written "
-              f"files, {d['multi_file']} in more than one file ({d['extra_files']} extra copies), {d['conflicting']} "
-              f"with conflicting signatures ({d['extra_signatures']} extra), {d['header_redeclared']} declared in "
-              "include/ and again in src/ (no growth enforced by `decl_check.py --base <ref>`)")
-    except (ValueError, KeyError):
-        print(f"NOTE decl_check: no counts (exit {rc}): {short(lines[-1] if lines else '')}")
+    if rc != 0:
+        ok = False
+        print(f"FAIL decl_check.py (exit {rc}): {short(lines[-1] if lines else '(no output)')}")
+        nexts.append("run `python tools/decl_check.py` and read its error")
+    else:
+        try:
+            d = json.loads("\n".join(lines))
+            print(f"PASS decl_check (info): {d['declared']} fn_/g_unk_ symbols declared in {d['files']} hand-written "
+                  f"files, {d['multi_file']} in more than one file ({d['extra_files']} extra copies), "
+                  f"{d['conflicting']} with conflicting signatures ({d['extra_signatures']} extra), "
+                  f"{d['header_redeclared']} declared in include/ and again in src/ (no growth enforced by "
+                  "`decl_check.py --base <ref>`)")
+        except (ValueError, KeyError):
+            print(f"NOTE decl_check: no counts (exit {rc}): {short(lines[-1] if lines else '')}")
 
     rc, lines, _ = run("tools/name_check.py", "--version", v, "--strict")
     summary = next((ln for ln in lines if ln.startswith("name_check:")), lines[-1] if lines else "")
