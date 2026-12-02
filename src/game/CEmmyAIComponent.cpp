@@ -31,9 +31,7 @@ static inline const UnkEmmyTunableView& Tunable() {
 // The check the tunable's mode selects: 1 always, 2 while the value at +0x2a250 is within the
 // tunable's threshold, 3 when the flag at +0x27720 is set and fn_710054ad2c says no, 4 what
 // fn_7100543b30 says, 5 when fn_710054ad2c says no; any other mode never.
-// NON_MATCHING(minor): register allocation (the tunable's address in x9 and the mode in w8, the
-// original's x8 and w9) and mode 1's `true` set before the indirect branch, where the original gives
-// mode 1 its own block, so the case blocks are laid out in another order; the same tests and calls.
+// NON_MATCHING(functional): Control flow differ from the original (register allocation, the tunable's address in x9 and the mode in w8 where the original has x8 and w9, and mode 1's `true` set before the indirect branch, where the original gives mode 1 its own block, so the case blocks are laid out in another order); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710055b444(UnkEmmyAIView* self) {
     bool result;
     switch (Tunable().field_0x100) {

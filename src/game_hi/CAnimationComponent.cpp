@@ -68,8 +68,7 @@ struct UnkAnimationActionSets {
     u32 count;
 };
 
-// NON_MATCHING(minor): the original counts the remaining bytes down before each call and returns the
-// last call's result at the end (with its own null return for no sets); same behaviour.
+// NON_MATCHING(functional): Operations differ from the original (the original counts the remaining bytes down before each call and returns the last call's result at the end, with its own null return for no sets); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_7101176e0c(UnkAnimationComponent* self, u64 key1, u64 key2) {
     UnkAnimationActionSets* a = reinterpret_cast<UnkAnimationActionSets*>(self);
     for (UnkActionSetMap **it = a->sets, **end = it + a->count; it != end; ++it)

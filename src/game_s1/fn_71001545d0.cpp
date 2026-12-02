@@ -35,8 +35,7 @@ extern UnkMatrix44f g_unk_716e29ab98;
 extern UnkMatrix44f g_unk_716e29abd8;
 void ReleaseCountedResourceHandle(void* handle);
 
-// NON_MATCHING(minor): the first matrix's stores are merged differently (the original pairs every
-// element from the second on, then stores the first).
+// NON_MATCHING(functional): Operations differ from the original (the first matrix's stores are merged differently: the original pairs every element from the second on, then stores the first); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001545d0() {
     InitHeaderIds(&g_unk_716e29ac18.ids);
     g_unk_716e29ab80 = GetDefaultAllocator();

@@ -32,8 +32,7 @@ static inline void* Find(UnkScenarioGroups_011a3d74* groups, const u64* key) {
     return nullptr;
 }
 
-// NON_MATCHING(minor): same code, but an empty third array returns through its own copy of the
-// epilogue (the original shares one).
+// NON_MATCHING(functional): Control flow differ from the original (an empty third array returns through its own copy of the epilogue, where the original shares one); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void* fn_71011a3d74(UnkGameManagerSub_0x608* points, const u64* key) {
     auto* self = reinterpret_cast<UnkScenarioPoints*>(points);
     if (void* found = Find(&self->first, key))

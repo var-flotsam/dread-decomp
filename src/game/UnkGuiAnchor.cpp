@@ -96,8 +96,7 @@ UnkGuiPos fn_71011f6344(const UnkGuiAnchor* self) {
 // The state's position re-anchored by the modes `h` and `v` (as its own when they are its own):
 // anchored inside a unit area, then moved by the scaled size for modes 1 (half of it) and 3 (all of
 // it); modes 0 and 2 keep the anchored coordinate.
-// NON_MATCHING(minor): the original tests the vertical mode against 1 before 3; the behaviour is the
-// same.
+// NON_MATCHING(functional): Control flow differ from the original (the original tests the vertical mode against 1 before 3); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkGuiPos fn_71011f6240(const UnkGuiItemState* state, u32 h, u32 v) {
     UnkGuiPos r(0.0f, 0.0f);
     if (state->anchor.horizontal == h && state->anchor.vertical == v) {
