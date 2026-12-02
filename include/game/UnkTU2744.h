@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkTU2744: functions of this translation unit that other files call (tools/tu_map.py unit 2744,
+// UnkTU2744: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2744,
 // 0x71011b020c-0x71011be0d0). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "game/UnkGuiDisplayObject.h"
@@ -28,3 +28,4 @@ const base::reflection::CType* fn_71011b1924();
 const base::reflection::CType* fn_71011b1b28();
 const base::reflection::CType* fn_71011b1d2c();
 UnkGuiDisplayObject* CGUIManager_FindDisplayObjectByPath(UnkGuiRoot* root, const char* const* path);
+extern void* g_unk_7101cb58e8[];  // the base vtable

@@ -6,6 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CRodotukSuckAttack.h"
 #include "game/CTeamManager/CTunableTeamManager.h"
+#include "game/UnkTU2744.h"
 #include "game/UnkTU852.h"
 #include "types.h"
 
@@ -56,8 +57,6 @@ struct UnkRefList {
         tail = nullptr;
     }
 };
-
-extern void* g_unk_7101cb58e8[];
 
 template <void** Vtable, class Node, u32 Pad>
 struct UnkRefListOwner {

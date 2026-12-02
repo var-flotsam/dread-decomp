@@ -13,8 +13,6 @@ using base::reflection::ReflectedObject;
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
 
-UnkColliderResult fn_7100d58ee4(ReflectedObject* obj, void* a, void* b, u32 layers, void* c, u32 d);
-
 static inline void InitSkip() {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726a4780), __ATOMIC_ACQUIRE) & 1), 0)) {
         if (__cxa_guard_acquire(&g_unk_71726a4780)) {

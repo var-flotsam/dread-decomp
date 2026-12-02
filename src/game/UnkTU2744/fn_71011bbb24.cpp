@@ -5,12 +5,12 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2754.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkGuiRenderLayer;
-void fn_71011f5eb4(UnkGuiRenderLayer* self);
 
 // A render layer as the array holds it (game/GUI/UnkGuiRenderLayer.cpp releases it).
 struct UnkGuiLayerSlot {

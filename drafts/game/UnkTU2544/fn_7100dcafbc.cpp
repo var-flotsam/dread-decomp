@@ -11,6 +11,7 @@
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkItemProperties.h"
+#include "game/UnkTU695.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkActor.h"
@@ -431,7 +432,6 @@ struct UnkRushNodeSlot_b0195 {
     UnkRushActor_b0195* field_0x30;
 };
 struct UnkNodeSet695_b43a1;
-base::reflection::ReflectedObject* fn_7100475564(UnkNodeSet695_b43a1* self);
 void fn_71011a664c(char* instance);
 extern char* g_unk_71726b2398;
 struct UnkDoorRegistry_b61;

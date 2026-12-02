@@ -6,13 +6,13 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2754.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkGuiRenderLayer;
 void fn_71011f5abc(char* p0);
-void fn_71011f5eb4(UnkGuiRenderLayer* self);
 
 struct UnkGuiLayerSlot {
     CStrId id;

@@ -9,10 +9,10 @@
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU2547.h"
+#include "game/UnkTU695.h"
 #include "types.h"
 
 struct UnkNodeSet695_b43a1;
-base::reflection::ReflectedObject* fn_7100475564(UnkNodeSet695_b43a1* self);
 
 struct UnkSurvivalState_ca218 {
     u8 pad_0x0[0x70];

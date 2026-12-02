@@ -12,10 +12,10 @@
 #include "game/UnkModeFlags.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU341.h"
+#include "game/UnkTU695.h"
 #include "types.h"
 
 struct UnkNodeSet695_b43a1;
-base::reflection::ReflectedObject* fn_7100475564(UnkNodeSet695_b43a1* self);
 
 struct UnkDeleteEntityActor {
     u8 pad_0x0[0x240];

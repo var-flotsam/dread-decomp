@@ -3,11 +3,11 @@
 // Names and layouts are placeholders.
 #include "base/UnkBlockFreeList.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkTU2744.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 extern void* g_unk_7101cb58c8[];  // the derived vtable
-extern void* g_unk_7101cb58e8[];  // the base vtable
 
 struct UnkRefNode_l1b2cf0 {
     WeakHandle* handle;
