@@ -112,8 +112,7 @@ UnkGuiDisplayObject* fn_71011d9508(UnkGuiDisplayObject* self, const char* const*
 // ---- Lookups among a container's children (the list at +0x1d0) ----
 
 // The direct child named `name`, or null.
-// NON_MATCHING(minor): the loop's exit test compares the link before the result (the original tests
-// the result first in its conditional compare); the behaviour is the same.
+// NON_MATCHING(functional): Conditions differ from the original (the loop's exit test compares the link before the result, where the original tests the result first in its conditional compare); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkGuiDisplayObject* fn_71011d94d4(UnkGuiDisplayObject* container, const CStrId& name) {
     UnkChildLink_71011d9508* l = AsContainer(container)->children;
     if (!l)
@@ -129,7 +128,7 @@ UnkGuiDisplayObject* fn_71011d94d4(UnkGuiDisplayObject* container, const CStrId&
 }
 
 // The direct child whose name's hash is `id`, or null.
-// NON_MATCHING(minor): as fn_71011d94d4, the exit test compares the link first; same behaviour.
+// NON_MATCHING(functional): Conditions differ from the original (as fn_71011d94d4, the exit test compares the link first); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkGuiDisplayObject* fn_71011d99ac(UnkGuiDisplayObject* container, u64 id) {
     UnkChildLink_71011d9508* l = AsContainer(container)->children;
     if (!l)
@@ -146,9 +145,7 @@ UnkGuiDisplayObject* fn_71011d99ac(UnkGuiDisplayObject* container, u64 id) {
 
 // The child whose name's hash is `id`: first among the direct children, then, depth first, inside
 // the children that are containers themselves.
-// NON_MATCHING(minor): the original walks the first pass through the address of each link and
-// reloads the list's head for the second; Clang keeps the head in a register and walks the links
-// themselves, which lays the passes out differently. The behaviour is the same.
+// NON_MATCHING(functional): Control flow differ from the original (the original walks the first pass through the address of each link and reloads the list's head for the second; Clang keeps the head in a register and walks the links themselves, which lays the passes out differently); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkGuiDisplayObject* fn_71011d98ec(UnkGuiDisplayObject* container, u64 id) {
     UnkDisplayObject_71011d9508* self = AsContainer(container);
     for (UnkChildLink_71011d9508* l = self->children; l; l = l->next) {

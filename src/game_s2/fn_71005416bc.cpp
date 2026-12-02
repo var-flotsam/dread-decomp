@@ -45,8 +45,7 @@ struct UnkPos {
     u32 z;
 };
 
-// NON_MATCHING(minor): the two stack slots (the position, and the shared slot of the returned vector
-// and the narrowed point) are laid out in the other order
+// NON_MATCHING(functional): Operations differ from the original (the two stack slots, the position and the shared slot of the returned vector and the narrowed point, are laid out in the other order); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_71005416bc(UnkStepper* self, bool flag) {
     bool found = false;
     if (fn_7100d7c990(self->field_0x30)) {

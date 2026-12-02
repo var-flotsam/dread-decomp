@@ -43,8 +43,7 @@ static inline void Move(UnkPairedArrayValue* self, UnkPairedArrayValue* other) {
     }
 }
 
-// NON_MATCHING(minor): the two paths share the allocator's load (through a merged address)
-// instead of each loading it.
+// NON_MATCHING(functional): Operations differ from the original (the two paths share the allocator's load, through a merged address, instead of each loading it); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100aed4ec(UnkPairedArrayValue* self, UnkPairedArrayValue* other) { Move(self, other); }
-// NON_MATCHING(minor): as fn_7100aed4ec.
+// NON_MATCHING(functional): Operations differ from the original (as fn_7100aed4ec); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100e574c8(UnkPairedArrayValue* self, UnkPairedArrayValue* other) { Move(self, other); }

@@ -10,8 +10,7 @@ struct UnkLifeComponent {
     f32 life;  // 0x68
 };
 
-// NON_MATCHING(minor): the original branches to two returns where Clang selects (cset); same
-// behaviour.
+// NON_MATCHING(functional): Control flow differ from the original (the original branches to two returns where Clang selects, cset); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7101161088(void* component) {
     UnkLifeComponent* self = static_cast<UnkLifeComponent*>(component);
     if (self->field_0x64)

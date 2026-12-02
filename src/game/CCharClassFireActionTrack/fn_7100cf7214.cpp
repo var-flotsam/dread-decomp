@@ -270,8 +270,7 @@ void fn_7100ced754(UnkRootWordIds<g_unk_7101aa68c8, 3>* self) {
     fn_7100cecf98();
     new (self) UnkRootWordIds<g_unk_7101aa68c8, 3>(&g_unk_71727a0f98);
 }
-// NON_MATCHING(minor): the vtable store post-increments to the second id instead of the third,
-// so the ids' addresses are formed the other way round.
+// NON_MATCHING(functional): Operations differ from the original (the vtable store post-increments to the second id instead of the third, so the ids' addresses are formed the other way round); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100c45f60(UnkRootThreeIdsWord<g_unk_7101aa41f8>* self) {
     fn_7100c455b8();
     new (self) UnkRootThreeIdsWord<g_unk_7101aa41f8>(&g_unk_717278a9e8);
@@ -330,7 +329,7 @@ void fn_7100c44cb4(UnkRootIdFlag<g_unk_7101aa41a8>* self) {
 
 extern UnkClass g_unk_71727abcd8 __attribute__((visibility("hidden")));
 
-// NON_MATCHING(minor): as fn_7100c45f60 (the post-increment goes to the second id, not the fourth).
+// NON_MATCHING(functional): Operations differ from the original (as fn_7100c45f60: the post-increment goes to the second id, not the fourth); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100d1b8c4(UnkRootFourIds* self) {
     fn_7100d1b068();
     new (self) UnkRootFourIds(&g_unk_71727abcd8);
@@ -472,6 +471,5 @@ struct UnkRootSixGroups : UnkRoot {
 };
 static_assert(sizeof(UnkRootSixGroups) == 0x198, "UnkRootSixGroups layout");
 
-// NON_MATCHING(minor): the last two groups' arrays address their flag byte from the array's base
-// (an extra add each) in the original, scheduled around the 0xf flags load.
+// NON_MATCHING(functional): Operations differ from the original (the last two groups' arrays address their flag byte from the array's base, an extra add each, in the original, scheduled around the 0xf flags load); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100d1ee94(UnkRootSixGroups* self, UnkClass* cls) { new (self) UnkRootSixGroups(cls); }

@@ -127,7 +127,7 @@ void fn_710109c9e0() {
 s32 fn_710109d4f0(const char* format, ...);
 
 // Prints a formatted line to the console, unless the format is a bare newline.
-// NON_MATCHING(minor): the variadic saves and the va_list set-up are scheduled differently (one more move).
+// NON_MATCHING(functional): Operations differ from the original (the variadic saves and the va_list set-up are scheduled differently, one more move); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710109ce10(const char* format, ...) {
     if (*format == '\n')
         return;
@@ -144,8 +144,7 @@ void fn_710109ce10(const char* format, ...) {
 // which on the port must be the host's.
 extern char g_unk_7172a01d68[0x400];
 extern char g_unk_7172a02168[];
-// NON_MATCHING(minor): the variadic register saves and the va_list set-up are laid out differently;
-// same behaviour.
+// NON_MATCHING(functional): Operations differ from the original (the variadic register saves and the va_list set-up are laid out differently); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 s32 fn_710109d4f0(const char* format, ...) {
     va_list args;
     va_start(args, format);

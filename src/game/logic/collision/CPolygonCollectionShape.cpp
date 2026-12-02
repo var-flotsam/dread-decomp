@@ -543,8 +543,7 @@ struct UnkPolygonCollectionShapeView {
 };
 static_assert(__builtin_offsetof(UnkPolygonCollectionShapeView, field_0xf0) == 0xf0, "UnkPolygonCollectionShapeView layout");
 
-// NON_MATCHING(minor): the same stores, paired and ordered differently (the original stores the
-// array pointer alone and the flag at +0xe8 among the array's fields). The behaviour is the same.
+// NON_MATCHING(functional): Operations differ from the original (the same stores, paired and ordered differently: the original stores the array pointer alone and the flag at +0xe8 among the array's fields); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100d62b04(void* block) {
     UnkPolygonCollectionShapeView* self = static_cast<UnkPolygonCollectionShapeView*>(block);
     fn_7100d6bfd8(self);

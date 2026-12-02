@@ -68,13 +68,13 @@ extern "C" {
 // NON_MATCHING(minor): register allocation and reloads, see the note at the top of the file.
 void fn_710010e470()
     __attribute__((alias("_ZN14libcxx_adapted6__sortIR20UnkByAxis_710010e470P17UnkBox_710010e470EEvT0_S5_T_")));
-// NON_MATCHING(minor): register allocation and reloads, see the note at the top of the file.
+// NON_MATCHING(functional): Operations differ from the original (register allocation and reloads, see the note at the top of the file); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710010ed20()
     __attribute__((alias("_ZNSt3__17__sort3IR20UnkByAxis_710010e470P17UnkBox_710010e470EEjT0_S5_S5_T_")));
-// NON_MATCHING(minor): register allocation and reloads, see the note at the top of the file.
+// NON_MATCHING(functional): Operations differ from the original (register allocation and reloads, see the note at the top of the file); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710010efe0()
     __attribute__((alias("_ZNSt3__17__sort4IR20UnkByAxis_710010e470P17UnkBox_710010e470EEjT0_S5_S5_S5_T_")));
-// NON_MATCHING(minor): register allocation and reloads, see the note at the top of the file.
+// NON_MATCHING(functional): Operations differ from the original (register allocation and reloads, see the note at the top of the file); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710010f200()
     __attribute__((alias("_ZNSt3__17__sort5IR20UnkByAxis_710010e470P17UnkBox_710010e470EEjT0_S5_S5_S5_S5_T_")));
 // NON_MATCHING(minor): register allocation and reloads, see the note at the top of the file.

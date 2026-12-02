@@ -90,8 +90,7 @@ struct UnkWordStringArray {
     u32 count;
 };
 
-// NON_MATCHING(minor): the original turns the index into a byte offset and divides it back
-// (multiplying by the inverse of 0x38), and the loop's compares and registers differ.
+// NON_MATCHING(functional): Operations differ from the original (the original turns the index into a byte offset and divides it back, multiplying by the inverse of 0x38, and the loop's compares and registers differ); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100b1b030(UnkWordStringArray* self, const u32* index) {
     u32 i = *index;
     if (i < self->count) {

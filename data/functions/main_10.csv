@@ -3433,7 +3433,7 @@ address,size,name,name_source,subsystem,status
 0x710109cba0,172,fn_710109cba0,unknown,game/characters?,O
 0x710109cc50,280,fn_710109cc50,unknown,script/bindings?,O
 0x710109cd70,148,fn_710109cd70,unknown,unknown,U
-0x710109ce10,148,fn_710109ce10,unknown,unknown,m
+0x710109ce10,148,fn_710109ce10,unknown,unknown,M
 0x710109ceb0,56,fn_710109ceb0,unknown,unknown,O
 0x710109cef0,188,fn_710109cef0,unknown,unknown,O
 0x710109cfb0,232,fn_710109cfb0,unknown,unknown,O
@@ -3442,7 +3442,7 @@ address,size,name,name_source,subsystem,status
 0x710109d0e0,684,fn_710109d0e0,unknown,unknown,O
 0x710109d390,184,fn_710109d390,unknown,unknown,O
 0x710109d450,160,fn_710109d450,unknown,unknown,O
-0x710109d4f0,160,fn_710109d4f0,unknown,unknown,m
+0x710109d4f0,160,fn_710109d4f0,unknown,unknown,M
 0x710109d590,224,fn_710109d590,unknown,unknown,O
 0x710109d670,88,fn_710109d670,unknown,game?,O
 0x710109d6c8,328,CLuaLibraryManager::refl_InitClass,reflection,game,O
@@ -4279,7 +4279,7 @@ address,size,name,name_source,subsystem,status
 0x71010d1c9c,4,fn_71010d1c9c,unknown,game/components?,O
 0x71010d1ca0,4,fn_71010d1ca0,unknown,game/components?,O
 0x71010d1ca4,188,fn_71010d1ca4,unknown,game/components?,O
-0x71010d1d60,296,fn_71010d1d60,unknown,game/components?,m
+0x71010d1d60,296,fn_71010d1d60,unknown,game/components?,M
 0x71010d1e88,148,fn_71010d1e88,unknown,game/components?,O
 0x71010d1f1c,508,fn_71010d1f1c,unknown,game/components?,O
 0x71010d2118,684,fn_71010d2118,unknown,game/components?,U
