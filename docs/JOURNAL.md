@@ -213,10 +213,97 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A lifted variadic function hands on an AArch64 va_list: a hand-written callee taking a va_list must not be called from one (write the variadic caller by hand): same entry.
 - Several templates can carry one address's tag (`refl_GetPrimitiveType<G>` and its inline helper `refl_MakePrimitiveType<G>`, which Clang 18 keeps out of line); an alias to one that returns a class by value puts its hidden result pointer in the caller's rdi and writes the object over the caller's frame. A crash whose return address is a function's start, with a type's hook table on the stack, is the sign: [port M1 round 5](#session-log-newest-first).
 - An import name the runtime overloads (`movie::Buffer::Buffer` four times) must resolve by the dump's mangled name (the PLT stub's GOT slot), not by the reference's argument classes: a lifted call passes `this` as an argument, and a copy constructor looks like `Buffer(u64)`: [movie VP9](#session-log-newest-first).
+- A long `--minor` judging run (hundreds of functions, about 2 hours) is run in parts: `equiv_test.py --minor --shard K/N` splits by a hash of the address, so the parts stay disjoint whatever each skips; give each part its own `--work` and `--json`, which also writes a `.jsonl` as each verdict is reached, and restart a stopped part with `--resume` on that file (session log, #865).
+- The detection of an offset cast lives in `tools/dread/forms.py` (`offset_forms`), so a new form there changes three things at once: fakematch's report, the batch screen's refusal, and `progress.py`'s steering count and so the headline (a cast of a member's address, then indexed or offset, moved it from 18.23% to 18.21%) (session log, #867).
 
 ## Session log (newest first)
 
-<!-- journal_sync: through a7bae1a36274e4390f6263097f5148df570ff78e -->
+<!-- journal_sync: through d05e1d76be2e9f0613f9813ed64ae5ffdf45dc01 -->
+
+**fakematch: a member's address cast and indexed is an offset form; permute.py finds constructors and one-line bodies (#867, 2026-12-02).**
+
+Two tool fixes: review follow-up (d), and the 10 functions that `permute.py --minor` skipped in #864.
+
+### 1. An offset cast disguised as a member's address (follow-up (d))
+
+Before this change, a text could reach a field by taking a member's address, casting it to a pointer to another type, and indexing or offsetting from it, and neither `tools/fakematch.py` nor the batch screen reported it. #853's left-out `nn::atk` candidate did this. It reads memory by its distance from a member, so it is an offset cast in disguise.
+
+- `tools/dread/forms.py` gains `MEMBER_OFFSET` / `member_offset_spans` and a new `offset_forms` entry, "an offset from a member's address". The pattern is a cast applied to `&obj.m` or `&p->m` (also `&p->a.b`), written C-style, as `reinterpret_cast`, or as `static_cast` through `void*`. It counts when the cast result is then indexed with a constant, has a constant added or subtracted, or is grouped and then indexed or offset, and the constant is anything but 0 (`+ 1` counts). The cast type can be any pointer type except `void*`.
+- Not counted: the cast address passed on unchanged (to `memcpy`, say); `(T*)&p->items[1]` and `(T*)(&p->m)[1]`, where the index applies before the cast; a variable index; `f((T*)&p->m) + 1`, where the step applies to a call's result; `&local` with no member.
+- **Kind: a case of the existing `offset-form`, not a new kind.** `offset-form` is defined as "the offset forms the batch screen refuses, one definition for both" (`forms.py`), and `test_forms.py` checks that every screen form maps to a metric kind that is in `progress.STEERING`. A separate kind would have split that single definition, or needed a second `STEERING` entry for the same idea. As a form of `offset_forms`, fakematch's report, `progress.py --quality` and the batch screen all see it at once. The batch screen counts each form on both sides of a candidate, so a look-alike costs nothing there.
+- Tests: `test_fakematch.py` has a positive test for each spelling and a negative test for the exclusions (passed on unchanged, memcpy/memset of a byte cast, element address). `test_forms.py` covers the screen count and the look-alikes.
+
+Flagged over the tree (`fakematch.py`):
+
+- `offset-form` before: 2,609 hits, 1,517 functions, 778 files.
+- `offset-form` after: 2,630 hits, 1,526 functions, 784 files.
+- The detector alone finds 25 sites in 13 functions in 11 files. 6 of those sites are on lines that already carried an `offset-form` hit.
+- Two more hits reach callers through an inline helper (`via`).
+
+Functions flagged by the new detection:
+
+- `CCollisionComponent_b42.cpp`: fn_7100861710
+- `CDropterAIComponent/fn_71004ec294.cpp`: CDropterAIComponent_InitDiveAttackAndCreateEffects
+- `CCharClassLockOnMissileMovement.cpp`: fn_7100ab9218
+- `CMinimapDef_ShrinkToFit_b49.cpp`: fn_7100e6dfbc
+- `CPoisonFlyDiveAttack_Ctor.cpp`: Construct, and through it fn_71006311e8 and fn_71006335bc
+- `UnkTU2577_BeginFollow_ovb0190.cpp`: fn_7100ee6ae4
+- `UnkTU2577_Follow_ovb0190.cpp`: fn_7100ee5bc4
+- `UnkTU260_Render_ovb0237.cpp`: fn_71001dba58, fn_71001db2b8, fn_71001dbe3c
+- `UnkTU2666_lua_ovb0163.cpp`: fn_7101096d68
+- `UnkTU2702_Ai_ovb0264.cpp`: fn_710110f4f4
+- `UnkTU811_Emmy_ovb0275.cpp`: fn_71005608ec
+
+**False-positive read:** I read 14 flagged sites, and all 14 are real. Each reaches a word by its distance from a member's address. Most read the words of a member as an array of `u32` (a vector member's components, or two words of a placeholder field). The others step a byte pointer past the member.
+
+`tools/progress.py --version 2.1.0 --quality`, before and after:
+
+| Figure | Before | After |
+|---|---|---|
+| Matching and clean in form (headline) | 18.23% (10,119 functions) | 18.21% (10,113 functions) |
+| Hand-written with a steering form | 3,052 | 3,058 |
+| Names loose | 71 functions | 71 functions |
+| Names strict | 53 functions | 53 functions |
+
+No CI gate reads `offset-form`: `build.yml` runs fakematch only as `--unset --strict`, and `policy_check.py` does not use it.
+
+### 2. `permute.py --minor` skipped 10 functions with "no body found"
+
+The causes, read from `build/permute/run.log` and checked with the tool's own functions on the real files (no permuter pass was run):
+
+| Address | Cause | Now |
+|---|---|---|
+| 710007fe68 | An alias declaration of fn_710007fe68 names the mangled constructor (`StringPoolStorage::StringPoolStorage`), defined in the same file | Found: the alias's mangled nested name is read, and the definition with the alias's parameter types (less `this`) is taken |
+| 7101213858 | A constructor named only by its declaration's address comment in `include/game/UnkAtkSystem.h` | Found through `asm_labels.scan_text` over the file and the headers it includes, matched by parameter types |
+| 7100d42e94, 7100d43390 | The body is on the definition's line (`{ return Equal(a, b); }`) | That line is the body, and the inline helper it calls is permuted (`helper_spans`) |
+| 7100e51078 | A move constructor, named by its declaration's address, whose body is an empty `{}` after an initializer list | Not a parsing gap. It is now found, and the note says `no body: empty {} (an initializer list is not permuted)` |
+| 7100336ca0, 71003376b0, 7100337a80, 7100337d80, 7100338170 | Aliases of explicit instantiations of the vendored libc++ sort (`std::__1::__sort`, `__sort3`, `__sort4`, `__sort5`, `__insertion_sort_incomplete`) | Not a parsing gap: the text has no body for them. The note says `no body: an alias of std::__1::__sort, not a definition of this text` |
+
+Also changed:
+
+- A body now starts on the line after its opening brace, so a multi-line head or an initializer list is no longer treated as body.
+- A name-found constructor no longer matches its class's destructor.
+- When a name carries its parameter list, overloads are told apart by `asm_labels.param_key`.
+- `put_back` takes the definition's name, and a row records it as `definition`, so `--write` works on these too.
+
+Tests in `test_permute.py`: one per cause.
+
+### Not done
+
+- No permuter pass was run, so whether the 4 newly reachable functions match is unknown.
+- For the alias case, `--write` would leave the NON_MATCHING note above the alias declaration (`put_back` looks above the definition).
+- The disguised form written as arithmetic inside the cast's operand, `(T*)(&p->m + 1)`, and variable indices are not flagged.
+- No file under `src/` was changed to remove a flagged form.
+
+**equiv_test: --shard with --minor, verdicts saved as reached, --resume (#865, 2026-12-02).**
+
+`tools/equiv_test.py` can now run a long `--minor` pass (for example `--minor --unjudged --any-kind`, 338 functions) in parallel parts, and a stopped run loses nothing.
+
+- **`--json OUT` also writes `OUT.jsonl`**: every verdict is appended there, one JSON object per line, as soon as it is reached (the rows decided before judging first, then each judged function). Each line carries the `rules` version it was reached under. `OUT` itself is still written at the end, as before. A `.jsonl` path for `--json` is refused, since it would collide with the companion file.
+- **`--resume FILE [...]`** reads `.jsonl` or `--json` files (a half-written last line is skipped; a later file wins for the same address) and takes a verdict for a function only when its digest is the code's digest now and its rules are today's; every other function is judged. Taken verdicts count as this run's in the summary, `--json` and `--write`. A run may resume from its own `.jsonl`: it is read before the new one is started.
+- **`--shard K/N` works with `--minor`**: a function belongs to part K when a CRC-32 of its address modulo N is K-1. A hash, not a place in a list, so the parts stay disjoint and cover every function whichever functions a run skips (`--unjudged`, `--resume`). A file that does not compile has no address and is reported by part 1 only. `K/N` outside 1 <= K <= N is refused. Give each part its own `--work` and `--json`, as in the other sharded modes. The modes that already took `--shard` are unchanged.
+
+No judging logic, verdict rule, `RULES`, budget default, or what `--write` records changes.
 
 **Match 17 registers-or-order minors with the permuter (#864, 2026-12-02).**
 
