@@ -52,6 +52,7 @@ before vendoring anything.
 | [KhronosGroup/glslang](https://github.com/KhronosGroup/glslang) | 16.6.0 (release archive, `bin/` only, SHA-256 checked against GitHub's published digests; `tools/fetch_toolchains.py glslang-16.6.0`) | Compiling the GLSL sources `tools/bshdat.py` extracts from the `.bshdat` packages to OpenGL and Vulkan SPIR-V (`--compile`) | BSD-3-Clause and other permissive licences (its `LICENSE.txt`) |
 | [encounter/objdiff](https://github.com/encounter/objdiff) | 3.8.2 (GUI + CLI, SHA-256 checked against GitHub's published digests) | Per-unit diff GUI and progress reports (`tools/objdiff_gen.py` writes target objects and `objdiff.json`) | Apache-2.0 |
 | [Lua 5.1.x sources](https://www.lua.org/ftp/) | 5.1, 5.1.1–5.1.5 (pinned in `data/sources.json`, kept outside the repo) | Identifying the embedded Lua: **5.1.4**, float `lua_Number`, built as C++ (`tools/libcheck_lua.py`) | MIT |
+| [Lua 5.1.4](https://www.lua.org/ftp/lua-5.1.4.tar.gz) | vendored in `lib/lua/` with the game's changes (`lib/lua/README.md`) | The game's Lua: 81 of 82 standard-library functions are byte-identical to the game's built with the game flags; its functions are marked `L` | MIT |
 | [libc++ 9.0.1 headers](https://github.com/llvm/llvm-project/releases/tag/llvmorg-9.0.1) (`libcxx-9.0.1.src`) | pinned in `data/sources.json`, kept outside the repo | C++ standard library headers for the build (Nintendo's SDK also ships libc++) | Apache-2.0 with LLVM exception |
 | [libc++ `std::__sort`](https://github.com/llvm/llvm-project/blob/llvmorg-9.0.1/libcxx/include/algorithm) (`libcxx/include/algorithm`, `llvmorg-9.0.1`) | adapted copy vendored in `lib/libcxx/` (owner-approved, 2026-10-22; changes in its README) | Body of the game's `std::__sort` instantiation (`fn_710117c430`) | Apache-2.0 with LLVM exception |
 | [dlmalloc 2.8.4](https://gee.cs.oswego.edu/pub/misc/malloc-2.8.4.c) (Doug Lea), fetched from the [DenizThatMenace/dlmalloc](https://github.com/DenizThatMenace/dlmalloc) mirror of every release at commit `c48293b6` (the author's site is blocked here) | vendored unmodified in `lib/dlmalloc/` (owner-approved, 2026-10-22), sha256 pinned in `data/sources.json` | The game's sub-allocator heaps: mspaces built without locks or system memory (`lib/dlmalloc/README.md`); named by `tools/sigmatch.py --library dlmalloc` | Public domain (CC0) |
@@ -87,7 +88,6 @@ attempt budget (`try.py`).
 
 | Project | Why | License |
 |---|---|---|
-| [Lua 5.1.4](https://www.lua.org/ftp/lua-5.1.4.tar.gz) | Identified: 81 of 82 standard-library functions match upstream 5.1.4 built with the game flags. Vendor it (with the `float` `luaconf.h` change) and mark its functions `L` | MIT |
 | [ocornut/imgui](https://github.com/ocornut/imgui) | Only about 1.2 KB of Dear ImGui survives linking (`0x7100001fb8`). Version not identified; low priority | MIT |
 
 ## Tried and unavailable

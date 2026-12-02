@@ -106,6 +106,11 @@ class Card(unittest.TestCase):
         self.assertIn("| Linux build | Boots past `fn_7100000010` |", md)
         self.assertIn("12.5%", sc.svg(c))
 
+    def test_linux_row_carries_the_date_of_its_last_run(self):
+        areas = [{"area": "Port, Linux executable", "state": "Boots into gameplay",
+                  "detail": "(journal, 2026-11-09; not rerun since)"}]
+        self.assertEqual(sc.port_rows(areas), [{"label": "Linux build", "state": "Boots into gameplay (2026-11-09)"}])
+
     def test_readme_block_replaced(self):
         out = sc.write_readme(f"a\n{sc.BEGIN}\nold\n{sc.END}\nb\n", f"{sc.BEGIN}\nnew\n{sc.END}")
         self.assertEqual(out, f"a\n{sc.BEGIN}\nnew\n{sc.END}\nb\n")

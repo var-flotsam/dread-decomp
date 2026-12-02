@@ -82,6 +82,18 @@ class Pieces(Fixture):
         self.assertEqual(summary["manifest_sha256"],
                          hashlib.sha256(("\n".join(lines) + "\n").encode()).hexdigest())
 
+    def test_manifest_order_is_the_windows_path_order_on_every_platform(self):
+        rels = ["a-b", "a/d", "B", "A/c", "a/D", "system/b.bin"]
+        self.assertEqual(sorted(rels, key=setup.manifest_order),
+                         ["A/c", "a/D", "a/d", "a-b", "B", "system/b.bin"])
+
+    def test_hash_romfs_sorts_by_the_same_order(self):
+        for rel in ("A/c", "a-b"):
+            (self.romfs / rel).parent.mkdir(parents=True, exist_ok=True)
+            (self.romfs / rel).write_bytes(b"x")
+        _, lines = setup.hash_romfs(self.romfs)
+        self.assertEqual([l.split("  ", 1)[1] for l in lines], ["A/c", "a-b", "a.txt", "system/b.bin"])
+
     def test_hash_romfs_empty_or_missing(self):
         empty = self.root / "empty"
         empty.mkdir()

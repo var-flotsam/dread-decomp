@@ -91,6 +91,15 @@ class Insert(unittest.TestCase):
         self.assertEqual(out, f"# Journal\n\n## Session log (newest first)\n\n<!-- journal_sync: through {SHA_B} -->\n\n"
                               "**New (#2).** B.\n\n**Newer? no, older (#1).** A.\n\n**Older entry.** Text.\n")
 
+    def test_entries_go_in_when_no_blank_line_follows_the_marker(self):
+        for tail in ("\n**Older entry.** Text.\n", "", "\n"):
+            j = f"# Journal\n\n<!-- journal_sync: through {SHA_A} -->{tail}"
+            out = journal_sync.insert(j, ["**New (#2).** B."], SHA_B)
+            self.assertIn("**New (#2).** B.", out)
+            self.assertIn(f"through {SHA_B}", out)
+            if "Older" in tail:
+                self.assertTrue(out.endswith("**New (#2).** B.\n\n**Older entry.** Text.\n"))
+
     def test_a_journal_without_the_marker_is_refused(self):
         with self.assertRaises(SystemExit):
             journal_sync.insert("# Journal\n", ["x"], SHA_B)

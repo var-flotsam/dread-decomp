@@ -96,12 +96,31 @@ class Nsos(unittest.TestCase):
         self.exefs = Path(self.tmp.name)
         self.segs = [(0, b"\x01" * 0x40), (0x40, b"\x02" * 0x20), (0x60, b"\x03" * 0x20)]
 
-    def test_no_files_is_no_errors(self):
-        self.assertEqual(quiet(verify_dump.check_nsos, self.exefs), [])
+    def write_all(self, **kw):
+        for name in verify_dump.NSO_FILES:
+            (self.exefs / name).write_bytes(build_nso(self.segs, **kw))
+
+    def test_missing_modules_fail(self):
+        errs = quiet(verify_dump.check_nsos, self.exefs)
+        self.assertEqual(len(errs), len(verify_dump.NSO_FILES))
+        self.assertIn("missing", errs[0])
+
+    def test_one_missing_module_fails(self):
+        self.write_all()
+        (self.exefs / "rtld").unlink()
+        errs = quiet(verify_dump.check_nsos, self.exefs)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("rtld", errs[0])
+
+    def test_malformed_module_is_an_error_not_a_traceback(self):
+        self.write_all()
+        (self.exefs / "sdk").write_bytes(b"NSO0" + bytes(8))
+        errs = quiet(verify_dump.check_nsos, self.exefs)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("malformed", errs[0])
 
     def test_good_hashes_pass(self):
-        for name in ("main", "sdk"):
-            (self.exefs / name).write_bytes(build_nso(self.segs))
+        self.write_all()
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(verify_dump.check_nsos(self.exefs), [])
@@ -109,16 +128,22 @@ class Nsos(unittest.TestCase):
         self.assertIn("ABABAB", out.getvalue())  # build ID prefix
 
     def test_bad_hash_reported(self):
+        self.write_all()
         (self.exefs / "main").write_bytes(build_nso(self.segs, bad_hash=1))
         errs = quiet(verify_dump.check_nsos, self.exefs)
         self.assertEqual(len(errs), 1)
         self.assertIn("rodata sha256", errs[0])
 
-    def test_unchecked_segment_not_verified(self):
-        (self.exefs / "main").write_bytes(build_nso(self.segs, bad_hash=2, check_hash=(True, True, False)))
-        self.assertEqual(quiet(verify_dump.check_nsos, self.exefs), [])
+    def test_segment_without_hash_flag_fails(self):
+        self.write_all()
+        (self.exefs / "main").write_bytes(build_nso(self.segs, check_hash=(True, True, False)))
+        errs = quiet(verify_dump.check_nsos, self.exefs)
+        self.assertEqual(len(errs), 1)
+        self.assertIn("unchecked", errs[0])
+        self.assertIn("data", errs[0])
 
     def test_only_known_names_checked(self):
+        self.write_all()
         (self.exefs / "other").write_bytes(b"not an nso")
         self.assertEqual(quiet(verify_dump.check_nsos, self.exefs), [])
 

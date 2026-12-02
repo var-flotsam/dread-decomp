@@ -27,6 +27,7 @@ import nso  # noqa: E402
 
 PAGE = 0x1000
 FILE_BASE = 0x1000  # file offset of address 0; keeps p_offset == p_vaddr (mod PAGE)
+MAX_SEGMENT_GAP = 0x100000  # largest gap tolerated between one segment's end and the next's start
 
 # ELF constants
 ET_DYN, EM_AARCH64 = 3, 183
@@ -71,6 +72,14 @@ class Module:
 def read_module(path: Path) -> Module:
     m = nso.load(path)
     text, rodata, data = m.segments
+    end = 0
+    for s in m.segments:
+        # The image is allocated up to the last segment's end: the segments must follow each other
+        # without overlap and with no more than a small gap, so a corrupt offset cannot ask for gigabytes.
+        if s.mem_offset < end or s.mem_offset - end > MAX_SEGMENT_GAP:
+            raise ValueError(f"{path}: {s.name} memory offset {s.mem_offset:#x} does not follow the previous "
+                             f"segment (ends at {end:#x})")
+        end = s.mem_offset + s.size
     image = bytearray(data.mem_offset + data.size)
     for s in m.segments:
         image[s.mem_offset:s.mem_offset + s.size] = s.data
@@ -260,8 +269,12 @@ def main() -> int:
     ap.add_argument("elf", type=Path)
     args = ap.parse_args()
 
-    mod = read_module(args.nso)
-    elf = build_elf(mod)
+    try:
+        mod = read_module(args.nso)
+        elf = build_elf(mod)
+    except (ValueError, struct.error, IndexError, OSError) as e:
+        print(f"nso2elf: {args.nso}: malformed or unreadable input: {e}", file=sys.stderr)
+        return 1
     args.elf.parent.mkdir(parents=True, exist_ok=True)
     args.elf.write_bytes(elf)
     print(f"wrote {args.elf} ({len(elf):,} bytes); text {mod.text.size:#x}, rodata {mod.rodata.size:#x}, "

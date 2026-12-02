@@ -19,7 +19,7 @@
 <text class="n" x="584" y="125" dy="0.35em">50.1% matched</text>
 <text class="h" x="0" y="162">PC port</text>
 <text class="l" x="0" y="183" dy="0.35em">Linux build</text>
-<text class="s" x="150" y="183" dy="0.35em">Boots into gameplay</text>
+<text class="s" x="150" y="183" dy="0.35em">Boots into gameplay (2026-11-09)</text>
 <text class="l" x="0" y="209" dy="0.35em">Lifted code</text>
 <text class="s" x="150" y="209" dy="0.35em">13,643 functions (7.39 MB) still to replace with matching code</text>
 <text class="l" x="0" y="235" dy="0.35em">Windows build</text>

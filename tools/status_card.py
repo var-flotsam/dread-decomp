@@ -46,6 +46,7 @@ BEGIN, END = "<!-- status:begin -->", "<!-- status:end -->"
 QUALITY = re.compile(r"(?:matching and clean in form|byte-matching and readable) \*\*([0-9.]+)%\*\* "
                      r"\(([0-9,]+) functions[;)]")
 LIFTED = re.compile(r"^([\d,]+) semantic lifts, ([\d.]+ [KMG]B)$")
+DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 PORT_ROWS = [("Linux build", re.compile(r"linux executable", re.I)),
              ("Lifted code", re.compile(r"^lifted code still in the port", re.I)),
              ("Windows build", re.compile(r"^windows\b", re.I))]
@@ -88,6 +89,11 @@ def port_rows(areas: list[dict]) -> list[dict]:
         m = LIFTED.match(state)
         if m:
             state = f"{m.group(1)} functions ({m.group(2)}) still to replace with matching code"
+        # A run last seen working says when: the first date in the row's detail (HANDOFF writes
+        # "(journal, 2026-11-09; not rerun since)").
+        when = DATE.search(a["detail"]) if label == "Linux build" else None
+        if when:
+            state = f"{state} ({when.group(0)})"
         out.append({"label": label, "state": state if len(state) <= 72 else state[:71] + "…"})
     return out
 

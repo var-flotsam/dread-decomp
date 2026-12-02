@@ -16,6 +16,8 @@ import lz4.block
 
 MAGIC = b"NSO0"
 SEGMENT_NAMES = ("text", "rodata", "data")
+HEADER_SIZE = 0x100
+LZ4_MAX_RATIO = 255
 
 
 @dataclass
@@ -62,6 +64,8 @@ def load(path: Path) -> Nso:
     raw = path.read_bytes()
     if raw[:4] != MAGIC:
         raise ValueError(f"{path} is not an NSO (magic {raw[:4]!r})")
+    if len(raw) < HEADER_SIZE:
+        raise ValueError(f"{path}: {len(raw)} bytes is shorter than the {HEADER_SIZE:#x}-byte NSO header")
 
     (flags,) = struct.unpack_from("<I", raw, 0x0C)
     seg_headers = [struct.unpack_from("<III", raw, off) for off in (0x10, 0x20, 0x30)]
@@ -77,8 +81,21 @@ def load(path: Path) -> Nso:
     for i, name in enumerate(SEGMENT_NAMES):
         file_offset, mem_offset, size = seg_headers[i]
         compressed = bool(flags & (1 << i))
+        if file_offset < HEADER_SIZE or file_offset + file_sizes[i] > len(raw):
+            raise ValueError(f"{path}: {name} segment (file offset {file_offset:#x}, {file_sizes[i]:#x} bytes) "
+                             f"lies outside the {len(raw):#x}-byte file")
+        # LZ4 cannot expand a block more than about 255 times; anything larger is a corrupt header and
+        # would make the decompressor allocate it.
+        if size > (LZ4_MAX_RATIO * file_sizes[i] + 16 if compressed else file_sizes[i]):
+            raise ValueError(f"{path}: {name} claims {size:#x} bytes from {file_sizes[i]:#x} stored bytes")
         stored = raw[file_offset:file_offset + file_sizes[i]]
-        data = lz4.block.decompress(stored, uncompressed_size=size) if compressed else stored
+        if compressed:
+            try:
+                data = lz4.block.decompress(stored, uncompressed_size=size)
+            except lz4.block.LZ4BlockError as e:
+                raise ValueError(f"{path}: {name} does not decompress: {e}") from e
+        else:
+            data = stored
         if len(data) != size:
             raise ValueError(f"{path}: {name} is {len(data)} bytes after decompression, expected {size}")
         segments.append(Segment(
@@ -87,6 +104,8 @@ def load(path: Path) -> Nso:
             check_hash=bool(flags & (1 << (i + 3))), sha256=hashes[i], data=data,
         ))
 
+    if module_name_offset + module_name_size > len(raw):
+        raise ValueError(f"{path}: module name lies outside the file")
     name_raw = raw[module_name_offset:module_name_offset + module_name_size]
     module_name = name_raw.split(b"\0", 1)[0].decode("utf-8", "replace")
 
