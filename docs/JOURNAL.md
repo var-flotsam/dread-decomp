@@ -74,6 +74,7 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A 7 KB function compared block by block (per-block counts of loads, stores and arithmetic, then stored addresses and constants as sets) finds behaviour differences that a percentage hides: same entry.
 - Write switch cases in the order of their bodies in the binary to get Clang's compare tree: [Above 2 KB](JOURNAL_through_2026-11-22.md#above-2-kb-outside-the-six-hand-slices-srcgame_s7-2026-10-21) (music volume overrides).
 - `__builtin_expect`, `always_inline` and early returns do not change register allocation in long inlined destructor runs: [Exact copies of matched functions](JOURNAL_through_2026-11-22.md#exact-copies-of-matched-functions).
+- A `bool` set-up whose early-out returns the register it just tested (no `mov w0, #1` on that path) is `if (!x) return false; ... return true;`, not one `return true` after `if (x) { ... }` (session log, #857).
 - A `switch` jump table is an `adrp`/`add` to the function's own `.rodata` with no symbol to name: an unchecked section relocation, so its function needs its relocation ceiling raised (session log, #848).
 
 **Near copies**
@@ -137,6 +138,7 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - View structs' placeholder members from reflection (`tools/member_batch.py`, `data/member_names.csv`): a member takes the reflected name only when the struct is a view of that class, the offset is exact and the type compatible, and `objsame` in exact mode proves every object unchanged. 759 members in 221 structs at about 2 cents a member; a 40-member sample all passed. About 170 members wait on their types, mostly string ids held as `UnkStrId`, `UnkStringData*` or `u64` (session log, #677, #680, #681, #682, #694).
 - Candidate rewrites through the API (`tools/match_batch.py`), kept only when a local compile gives the original's bytes and relocation targets with every other function of the file unchanged: 67 matching functions lost a steering form (about 85 cents each) and 6 drafts matched into `src/` (about 4.40 dollars each), with 8 more matching drafts held on declarations. Thinking counts toward the output limit and a cut-off answer is lost whole (75 of 204 requests). The fixes that recur: a local view struct or an existing member for an offset cast, the unhook-and-release helper taking `(self, link)` for the barrier after it, a getter called twice for a "reload" barrier or `volatile` read on a lazily resolved handle; for registers-only drafts the loop index's type, where a value is first computed, a helper boundary, declaration order (session log, #689, #691, #700, #702).
 - Lean batch costs after the `lean-worker` agent and project settings with connectors off: a worker starts at about 8,400 tokens (70,000 before), about 2.3 requests per graded attempt, $2.06 per matched KB. What costs most now: `declfile.py` runs past the shell's 120-second limit, and `prepare.py` does not hand a worker the function's existing draft (session log, #848).
+- Effort levels for `match_batch.py` (12 functions, K=4, 32,000-token cap): low kept 2 for $0.54, medium 3 for $0.81, high 1 for $6.12, with 7 of 12 high requests cut off at `max_tokens` ($4.55 of the $6.12); the default is now medium and every step reports truncation. A candidate that casts a member's address to an item pointer and indexes it is an offset cast in disguise, which the screen does not report (session log, #853).
 - What the compile keeps is not what a reader keeps: about one matching candidate in five only moved the steering form. The screen must refuse, or the reader reject, a byte-array member with a made-up size, an empty struct invented as a member's type (not refused yet), the offset moved into integer or pointer arithmetic or an index on a cast pointer, a second view of a struct the file already defines, a `reinterpret_cast` hidden in a member function, signedness casts in place of a barrier, and invented descriptive names for new view members (session log, #691, #700, #702).
 
 **Tools and checks**
@@ -146,6 +148,13 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - Vtable references by class name are checked only where every reference agrees on one table address from at least 3 files and the table has a vtable's shape (`data/vtable_addresses.csv`); a table reached by several placeholder names (29 names on 8 tables) is a naming finding (session log, #841).
 - A tool that copies into `orig/` must resolve links first: through a worktree's `orig` junction, `setup.py` deleted the main checkout's dump; `verify.py` keys on `check.py`'s exit status, not its lines (session log, #845).
 - Two placeholder types for one object, or a declaration typed from one caller's cast, hold a byte-matching draft: one layout header and the declaration the callers' registers show (a caller that leaves x1 untouched forwards it) land it (session log, #843).
+- A regular expression that alternates thousands of names is tried branch by branch at every position: `decl_check.SYMBOL` (about 1,800 names) made one `Report` of the tree take 160 to 190 s and `drafts.py promote` over an hour; a word lookup in a set (`decl_check.SymbolPattern`, single-word names only) finds the same matches in about 1.8 s, and a per-file scan memo makes a second `Report` rescan only changed files (session log, #860).
+- A batch promotion of proved drafts: `equiv_test.py --drafts --prove-only --json`, then `drafts.py promote <files> --verdicts <json> --write`, then `decl_plan.py --grown origin/main --write` with `hub_migrate.py --plan` for the declaration copies the moved files bring, then `equiv_test.py --write` on the moved files; `decl_plan.py --write` writes to the shared `build/decl_plans/`, so copy its plan out before another worktree overwrites it (session log, #860).
+- Proofs, rounds 5 to 7: a structure load or store's post-index by an immediate is a write-back (capstone gives no operand for it); a self-reference check must follow addresses computed from `adr`/`adrp`, and refuse a near constant stored to memory or passed to the function's own entry; `ret_used` over a call cycle is a least fixed point (a provisional False made answers depend on query order), and the indirect-target floor applies to every function whose result flows to an indirect target's return, not only to the one asked (`abi_facts.py --check-result-used`) (session log, #851, #852, #854).
+- A proof and the emulator test that disagree are worth reading at the event level: at 0x7100d55920 the original's run copied bytes from callee-saved save slots (which no C code defines) into a stack object passed to a call, and the window of a call argument did not skip undefined bytes as memory did. Any path that marks a value undefined must be skipped everywhere a comparison reads it: memory, results, call arguments (session log, #858).
+- A `fail` verdict on a `NON_MATCHING(minor)` function means the mark's reason is wrong, not that the test is: the five main-menu set-ups "differing in epilogue scheduling" returned true where the original returns the null it tested, and matched once fixed (session log, #856, #857). `equiv_test.py --prune` takes out rows of functions that now match; `check.py` warns `EQUIV-PRUNE` (session log, #859).
+- Iterating a `frozenset` of strings follows Python's per-process hash seed: `refl_families.py --census` attributed functions to a different first placeholder from run to run; walk names sorted and sort placeholders as a total order (session log, #855).
+- Agent deny rules are glob patterns over the whole command, so they depend on argument order; `tools/hooks/bash_guard.py` tokenizes compound commands and reads git's and gh's own arguments, and is a convenience against mistakes, not a security boundary (session log, #849).
 - Drafts rot as headers move: a regrade of `drafts/INDEX.csv` found 235 rows that no longer build (43 before), mostly a callee or type the draft declared itself that has since moved to a shared header or been renamed; 11 drafts that pass `equiv_test.py` are held on a declaration with other types than the tree's. `permute.py --drafts --iterations 3000` over the registers-only drafts matched 0 of 308 tried (49 closer): a draft an earlier permuter run left does not yield to a longer one (session log and pull request, #710).
 
 **Port: shaders**
@@ -203,7 +212,435 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through df1ec506be978d7e757d89ff4a6396267baffa9a -->
+<!-- journal_sync: through e2e8cbed73ed6c9837380ac72d710821a0bb6cdf -->
+
+**Make drafts.py promote fast; promote 78 proved drafts (#860, 2026-12-02).**
+
+Review item B4: the drafts that a proof shows equivalent move to `src/` as `// NON_MATCHING(minor)`, each with a `proved` row of `data/equivalence.csv` written by `tools/equiv_test.py` itself (rules 7, after #858). First `drafts.py promote` is made fast enough to run on all of them at once.
+
+### Why promote was slow, and the fix
+
+A profile of one dry-run promotion (`python -m cProfile`) took 7 min 39 s. 385 s of that was `decl_check.Report`, and nearly all of it was one regular expression. `decl_check.SYMBOL` was a single alternation of every name it tracks: the `fn_`/`g_unk_` placeholders plus about 1,800 names from `data/names.csv` and `data/global_names.csv`. Python's engine tries each branch at every position of every file, so one Report of the tree (10,700 files) took 160 to 190 s. promote builds one in `header_copies` for each declaration it tries to take from a header, and another in `file_problems`, so every draft cost several minutes. That is how a handful took over an hour in #843. The remaining 67 s was the emulator run that `verdicts()` starts.
+
+- `decl_check.SymbolPattern` replaces the alternation. It finds the same matches (`search`, `fullmatch`, `findall`, the three uses) by looking each word up in a set; a placeholder wins at a position where both start, as the first branch did. It refuses a tracked name that is not a single word, because a word lookup can only stand in for `\bname\b` when the name is a single word. A full Report now takes about 1.8 s instead of 163 s. This also speeds up `decl_check.py` itself, `decl_plan.py`, `hub_migrate.py` and `baseline.py`, which all build Reports.
+- `decl_check` remembers each file's scan and definitions by path and text. A second Report rescans only the files that changed.
+- promote reads the tree once (`tree()`) and keeps it in step with every file it writes or removes (`put()`). It passes that tree to `header_copies` and `file_problems`, reuses the compile it already has as the "before" of the header edits, and compiles the first grading in parallel (`--jobs`). A dry run also keeps each copy in the tree after deleting it from disk, so the drafts after it have their declarations checked as `--write` would check them.
+
+Measured: one draft went from 7 min 39 s to 1 min 12 s, of which 65 s is the emulator. With `--verdicts`, 149 drafts in one run took 14 min 39 s with the regex fix alone and 1 min 23 s with the scan memo too, about 0.6 s per draft. Safety is unchanged. A draft moves only if it builds, its difference is registers or order, its verdict is `proved`, it compiles to the same code in `src/` and its declarations pass `file_problems`. Tests: `tools/tests/test_decl_check.py` (`Symbols`: the new matcher agrees with the old alternation at every position of sample texts, including a placeholder inside a word and names that are prefixes of other words), `tools/tests/test_drafts.py` (`Tree`). Before switching, the new matcher was also checked against the old alternation on 400 files of the real tree: `findall` on every file, `search` from 20 random positions in each, and `fullmatch` on every word. Not one result differed.
+
+### The promotion
+
+- **Candidates:** 334 `registers or order` rows. `equiv_test.py --drafts --prove-only` (four shards, about 50 s) judged 324 of them; the other 10 have another kind of difference or do not build. Results: **149 proved** (walk 16, symbolic 133) and 175 not proved.
+- **promote --write** with those verdicts (`--verdicts`): 87 moved, 59 held on their declarations, 3 not ready. The 3 not ready are files with a second function whose difference is control flow or operations (2), or a file where no definition line was found for the note (1).
+- **After the move:**
+  - `decl_check --strict` and `struct_check` failed on what the moved files brought with them: 68 symbols that gained a local copy and 8 struct names that gained a different body.
+    - `decl_plan.py --grown origin/main` and `hub_migrate.py --plan` moved 59 of the symbols to unit headers.
+    - A second plan of my own moved 6 more: `CList_SelectItemById` to `game/GUI/CList.h`, `CSoundSystemATK_PushCommandToSecondQueue` to `base/snd/UnkSoundSystemATK.h`, `CType_AppendParentType` to `base/reflection/CType.h`, `RotateVec3AboutZ` to `game/UnkVec3fOps.h`, `fn_71010e6038` to `game/UnkWeakRefAt.h`, and `g_unk_710164b5b8` to the new `game/CSaveStationUsableComponent.h`.
+    - Both runs check that each file they edit, and each includer of the headers they edit, still compiles to the same code.
+  - Local structs:
+    - fn_710028e71c takes `game/UnkVec3.h`.
+    - fn_7100e3c6a0 takes the exact text of fn_7100e3cee0's `UnkVec3`.
+    - fn_7100194760 and fn_710012ed30 name their own structs `UnkBlendVec3` and `UnkUprightCapsule2D`.
+    - fn_7100763fc0 includes `game/UnkWeakRefAt.h` instead of a copy of its template.
+  - All 78 kept files rebuild to the code saved right after the move (`baseline.py`).
+- **Sent back to `drafts/`** (9, each with the reason in its row's note):
+  - 0x7100241440: its own `UnkRcRef`; the header's copy constructor gives other code.
+  - 0x71001fca5c: the file also defines fn_71001fe390 and fn_71001fdacc, which live in `UnkTU280_Scene_ovb0254.cpp`.
+  - 0x7100087ddc and 0x7100088360: their registry structs differ from `UnkRegistry_b0248.h` and its siblings; needs a layout batch.
+  - 0x710109dd6c: its declarations of fn_710109e290 and fn_710109d390 conflict with the unit headers'.
+  - 0x71004697e8: a second copy of g_unk_71726cb3f8 that no header can take yet.
+  - 0x71008194e8: its own `UnkGrappleAnswer_b50` with constructors.
+  - 0x710028e71c: a fourth struct-member copy of fn_710011f1ec, which has an asm label.
+  - 0x710119a610: struct-member copies of fn_71003328ac and fn_7100332978.
+- **Held on declarations** (59, reason in each note): 22 definitions whose types are not a declaration's, 14 declarations of a symbol a header declares that the one-line header swap could not take, 9 signatures that match no existing one, 12 functions another file defines with other types, and 2 with no definition line found.
+- **Recorded:** after merging main (rules 7, #858), `equiv_test.py` judged the 78 files in `src/` (four parts, 7 to 26 min each) and `--write-from` wrote them: **78 proved** (walk 5, symbolic 73), no `tested`, no `fail`, no `CONTRADICTION`. The rules-6 run before the merge had already given 65 of the original 87 as proved and no failure before it was stopped.
+
+**Done figure:** 72.6972% before (this branch before merging main), 72.9769% after (merged tree). The 78 functions are 50,432 bytes, which is 0.27 points; the rest of the rise came in with main. m functions verified: 155 before, 234 after.
+
+### Reusable
+
+- A batch promotion is `equiv_test.py --drafts --prove-only --json` (a minute), then `drafts.py promote <files> --verdicts <json> --write`, then `decl_plan.py --grown origin/main --write` with `hub_migrate.py --plan` for the copies the moved files bring, then `equiv_test.py --write` (or `--json` in parts and `--write-from`) on the moved files. The `drafts.py` docstring says so.
+- `decl_plan.py --write` writes its plan to the shared `build/decl_plans/`. Copy it out before another worktree overwrites it.
+
+### Gates
+
+`check.py --version 2.1.0 --update` passed with no REGRESSION, DUPLICATE, RELOC, EQUIV or REFS line; 78 functions U→m. `lost_matches.py --base origin/main` found no lost match. `decl_check.py --strict --base origin/main` and `struct_check.py --base origin/main` passed. `fakematch.py --unset --strict` and `policy_check.py` (whole tree, and `--base`) passed. `rename.py --check` and `gen_commands.py --check` passed. Tool tests: 1,997 OK.
+
+**Prune equivalence rows of functions that match now (#859, 2026-12-02).**
+
+`data/equivalence.csv` kept a row for a function after it became a byte match: `equiv_test.py --write` records nothing for a function that no longer differs, and only a full `--rejudge --write` (about an hour) removed rows.
+
+- **`tools/equiv_test.py --prune`** (dry by default, `--write` applies it): judges nothing. It reads each row's function status from `data/functions/` and takes out the rows of functions with status `O` (a byte match) or `U` (no source defines it), printing each address, its former verdict and rules, and why. Every other status keeps the row, `L` included: `data/functions/` holds `L` for a library function whether or not a source defines it (`check.py --update` never changes an `L`), so it says nothing of `src/`; one such `tested` row (0x7101215464, in `src/atk_id`) is therefore kept. Run `check.py --update` first so the statuses are current. No judging logic, proof, emulator test or `RULES` changed.
+- **`tools/check.py`** prints `EQUIV-PRUNE  <addr>  <why>` for a `fail` or `inconclusive` row of such a function, and a summary line naming the prune command. It **warns and does not fail**: a row for a function that matches claims nothing, which is the convention of the neighbouring `EQUIV-TESTED` warning. The `proved`, `behaves` and `tested` rows of such a function were already reported (`EQUIV` fails, `EQUIV-TESTED` warns; the failure's summary now also names `--prune --write`), so they are not listed twice. Skipped when a source failed to compile.
+- Unit tests in `tools/tests/test_equiv_test.py` (class `Prune`), no game data.
+- `docs/commands.md` regenerated.
+
+Rows removed from `data/equivalence.csv` (332 to 327), all `fail` under rules 7, functions that became `O` in #857:
+0x7100b4d0ec, 0x7100b51320, 0x7100b51c1c, 0x7100b52550, 0x7100b5462c.
+
+**Settle the 0x7100d55920 contradiction: the emulator test, not the proof (#858, 2026-12-02).**
+
+Settles the one contradiction the re-judging in #856 found, at 0x7100d55920 (`src/game/UnkCollisionContacts.cpp`): the symbolic proof held while the emulator test said a stack object passed to a call differed. **The proof was right; the emulator test was wrong.** The function is now `proved`.
+
+### The mechanism
+
+- The only difference between the two builds is two adjacent stores swapped, to disjoint bytes of a local (a 4-byte and an 8-byte store), as the proof says.
+- On input 0 the guard of the inline local static `NoContact()::s_none` is paired correctly: both runs make the same acquire and release calls at the same addresses, so the earlier guess that the static caused this was wrong.
+- The collision call before the loop fills a two-element contact buffer. Its count is an out-parameter the emulator makes up, and here the loop ran five times. Iterations four and five copy "elements" that lie past the buffer, in the frame's callee-saved register slots and frame record. Each copy goes into the local passed to the next call (calls 6 and 7).
+- The emulator treats a load from a save slot still holding a callee-saved register's entry value as undefined, and only in the original's run (pcode_emu's LOAD; the build under test is run as a lift, whose own save slots are not marked). A byte stored from such a value goes to `undef_mem` and is dropped from the bytes counted as written.
+- `compare()` already skips `undef_mem` bytes in memory. The window of a stack object passed to a call did not: it showed those bytes as never written in the original and as written in ours. `strict_same_arg` then reported `argument x1`. The original's bytes there are other frames' register values, which no C code defines, so this is not a behaviour difference.
+
+### The fix
+
+- `pcode_emu.Machine.stackref` adds a sixth element to a stack window: the offsets whose byte the run last stored from an undefined value and has not rewritten since.
+- `equiv_test.strict_same_arg` skips those offsets, and only the original's (the first argument). A byte that only our build stores from an undefined value, where the original's is defined, still differs.
+- The "every write" rule in the module docstring says so.
+- `RULES` goes from 6 to 7, as the module's comment requires when a rule changes.
+
+### Tests
+
+- New `tools/tests/test_equiv_undefined_args.py` uses hand-assembled code on the emulator, with no game data.
+  - A function stores a word it read from its own save slot into a local and passes the local to a call. Against one that stores the same register directly, it must agree.
+  - The reverse direction must still differ.
+  - Each function must agree with itself.
+- Run against the tools before this change, the agreement test fails with the contradiction's own form (`argument x0 (stack[-- -- ...] vs stack[...])`). It passes after.
+
+### Re-judged
+
+- Every row of `data/equivalence.csv` was re-judged under RULES 7 (`--rejudge`, four shards, `--write-from`). All 331 rows keep their verdict and digest; only `rules` changes, 6 to 7.
+- This matters most for `behaves` rows, whose mutants must be rejected: no mutant had been rejected only through such a byte.
+- 0x7100d55920 gains a row, `proved` (symbolic, with the emulator test passing).
+- Totals: 156 proved, 72 tested, 76 behaves, 5 fail, 23 inconclusive.
+
+### Reusable
+
+- A contradiction between a proof and the test is worth reading at the event level. A probe that wraps `pcode_emu.compare` and prints both runs' calls with their stack windows found this one in a single run.
+- Any emulator path that marks a value undefined must be skipped everywhere a comparison reads it: memory, results, and call arguments.
+
+**Match the five main-menu composition setups (#857, 2026-12-02).**
+
+Five main-menu composition setups in `src/game_aca57c/fn_7100b4d0ec.cpp` (0x7100b4d0ec, 0x7100b51320, 0x7100b51c1c, 0x7100b52550, 0x7100b5462c) were marked `NON_MATCHING(minor)` with a note about epilogue scheduling. Rules version 6 of `equiv_test.py` (#856) judged all five `fail`, and they really did behave differently. When the registry lookup returns no composition, the original returns the null it has just tested (false). The shared `SetUp` helper returned true on every path. In the bytes, the two null branches landed one instruction after the original's, past the set of the return value.
+
+The fix: `SetUp` returns false when the composition is null and true after configuring it. **All five now byte-match (status `O`).** The `NON_MATCHING` marks are removed. No other function in the file is non-matching.
+
+Reusable: when a `bool` setup function's early-out branch skips the `mov w0, #1` and returns the register it tested, the source is `if (!x) return false; ... return true;`, not one `return true` after an `if (x) { ... }`.
+
+Not changed: the five `fail` rows for these addresses stay in `data/equivalence.csv`. `equiv_test.py --write` on the file records nothing for matched functions, and only a full `--rejudge` takes rows out. `check.py` ignores `fail` rows, so they are stale but harmless.
+
+**Grant verified equivalent only on a proof: proved and tested verdicts, rules 6 (#856, 2026-12-02).**
+
+Applies the owner's decision of 2026-12-01: **only a proof grants the tier "verified equivalent"; a pass of the emulator test alone no longer does.** The emulator test was broken in each of review rounds 1 to 3. The two static proofs held in round 7, after fixes (#830, #838, #844, #846, #847, #851, #852, #854).
+
+### Vocabulary (`data/equivalence.csv`, rules 6)
+
+| Verdict | Meaning | Tier |
+|---|---|---|
+| `proved` | The detail starts `walk:` (register-renaming walk, `tools/dread/renaming.py`) or `symbolic:` (`tools/dread/symbolic.py`). The emulator test ran as a cross-check and found no difference. | 2, done |
+| `tested` | A registers-or-order pair that no proof proves, but that passed the emulator test | 3, its own figure |
+| `behaves` | Unchanged: any difference, passed under `--any-kind` and the mutation check | 3, functional |
+| `fail`, `inconclusive` | Unchanged | — |
+
+`pass` is retired. `check.py` fails any row that still says it, so an old emulator pass cannot be read as tier 2. `pass` remains only as the emulator's own internal word.
+
+### Tools
+
+- **`equiv_test.py`.** Both proofs run by default, the walk first, then the symbolic proof. `--symbolic` is still accepted but does nothing; `--prove-only` is still a dry run.
+- **Cross-check.** A proved pair still runs through the emulator test. When the test says `fail` for a proved pair, that is a contradiction: nothing is recorded, the function's row is taken out, the run prints `CONTRADICTION` and exits 1.
+- **`RULES` is 6.** Its comment now says that any change to either proof's logic raises it.
+- **`--rejudge`.** It now takes every row of the table, whatever its verdict. Rows whose verdict was `behaves` are judged under `--any-kind`, the others only when their difference is registers or order. With `--write`, rows it could not judge again are taken out, so no row is left under older rules.
+- **`--minor --unjudged`.** New: judges the minor functions that have no row yet.
+- **`progress.py`.**
+  - "Done" counts only `proved` rows.
+  - `tested` is reported on its own: a status line, a `--quality` row and the handoff's "Done" line. HANDOFF itself is not regenerated here.
+  - `--fuzzy` gives a tested function its diff score, not 1.
+  - `tu_status.py` and `daily.py` follow the same rule.
+- **`check.py`.**
+  - Fails a stale `proved` row, a `pass` row, and a functional mark without a current `behaves` row.
+  - A stale `tested` row prints `EQUIV-TESTED <addr> <why>` as a warning and does not fail the check. It claims nothing done, and `verify.py` ignores the line.
+- **`drafts.py promote`.** Requires `proved`.
+
+### Docs
+
+- `CLAUDE.md`: "Proof tiers" and "Matching standard".
+- `docs/reference.md`: the new decision row, which states the proofs' assumptions in brief.
+- `docs/reviews/2026-12-01/followups.md`: the tier policy is applied, V2 is done, B4 can start.
+- `CONTRIBUTING.md`, the dread-match skill, `drafts/README.md`, and the batch `README` and `COORDINATOR`.
+
+### Verdict counts
+
+| Before (rules 2 to 5) | | After (rules 6) |
+|---|---|---|
+| `pass` 147 | → | `proved` 99 (walk 21, symbolic 78), `tested` 48 |
+| `behaves` 76 | → | `behaves` 76 |
+| `inconclusive` 105 | → | `proved` 25 (walk 3, symbolic 22), `tested` 4, `inconclusive` 22, `fail` 5, removed 49 |
+| `fail` 4 | → | removed 4 |
+| no row (`NON_MATCHING(minor)`, registers or order) | → | `proved` 31 (walk 1, symbolic 30), `tested` 20, `inconclusive` 1 |
+| **332 rows** | | **331 rows**: `proved` 155 (walk 25, symbolic 130), `tested` 72, `behaves` 76, `inconclusive` 23, `fail` 5 |
+
+**The 53 rows removed:**
+- 30 rows whose function is no longer a non-matching function of `src/`: 2 are `O` now, and 28 were `U`, mostly drafts.
+- 22 rows (old `inconclusive`, rules 2 to 4) whose difference is no longer registers or order.
+- 1 row taken out by the contradiction below.
+
+**Done, whole binary** (`progress.py`): **72.6510% → 72.6972%**. That is 146 → 155 verified `m` functions, 40,080 → 48,760 bytes. Tested only (tier 3): 71 `m` functions, 21,328 bytes. Matching is unchanged at 72.4375%, and the headline (matching and clean in form) is unchanged at 18.20%.
+
+- **Lost "done" (48, now `tested`):** 0x7100015b6c 0x7100078e54 0x7100079ed0 0x710007ba20 0x71000f9e84 0x7100110db8 0x71001541a0 0x710015a0e0 0x710015a260 0x71001604e0 0x71001606f0 0x710019da10 0x71001b7eb4 0x710021688c 0x7100216ca4 0x710023b424 0x7100289ec0 0x71002b27d4 0x71002c1630 0x7100314fb4 0x7100315190 0x71003c269c 0x71004ea104 0x7100558838 0x7100558e14 0x71005c4494 0x71006fc4fc 0x7100700594 0x7100702e38 0x71008372ac 0x7100949b7c 0x71009f194c 0x7100b94bec 0x7100d42e94 0x7100d43390 0x7100d45790 0x7100d4a418 0x7100d5abfc 0x7100e211cc 0x7100e3cee0 0x7100e90e6c 0x7100e9d6f8 0x7100f0588c 0x7100f06034 0x7100f0644c 0x71010cdc48 0x7101137bf8 0x7101215464. They stay in `src/` as `NON_MATCHING(minor)` and simply no longer count.
+- **Gained "done" (56):** 25 were `inconclusive` before, and 31 had no row. 0x7100078fc8 0x710007cee4 0x7100099678 0x710012436c 0x710014d9e8 0x71001d8000 0x710021f168 0x710025fdf4 0x710027c134 0x71002b0880 0x71002b2f68 0x71002e55e8 0x7100331c08 0x710035e5f8 0x710045b078 0x7100474f80 0x71004dcb40 0x71004dce50 0x71004e2000 0x71004e22d8 0x710050f26c 0x7100569e58 0x7100588f10 0x7100596bd0 0x71006049a4 0x7100652df0 0x71006587bc 0x7100714808 0x71007a6b58 0x71007cf4d0 0x710081cc58 0x710086b2bc 0x71008deae8 0x7100979cd4 0x7100988d78 0x71009b699c 0x71009ce17c 0x7100aadd14 0x7100ac41e0 0x7100ac4c60 0x7100b1a568 0x7100b34b44 0x7100d55b80 0x7100d5afa4 0x7100d5b720 0x7100da9018 0x7100df026c 0x7100e51c54 0x7100e5c63c 0x7100e5cd28 0x7100e91018 0x7100ebf55c 0x71010cf2e4 0x71010d1a90 0x710116dc9c 0x7101181cd8.
+
+### Rows that got worse
+
+- **Five `inconclusive` rows are now `fail`:** 0x7100b4d0ec, 0x7100b51320, 0x7100b51c1c, 0x7100b52550 and 0x7100b5462c, all in `src/game_aca57c/fn_7100b4d0ec.cpp`.
+  - They were inconclusive under rules 2 on an unresolved `CRntString` constructor, which now resolves.
+  - Each is an `order` pair with a branch target off by one instruction. On a path where the original returns the value it tested (zero), ours sets the result to 1.
+  - This is a real behaviour difference. Neither proof proved these pairs, and the test is right.
+  - They stay in `src/` as `NON_MATCHING(minor)`, as this job moves nothing. They should go back to `drafts/` or be fixed.
+- **No `pass` row became `fail` or `inconclusive`.**
+
+### Contradictions
+
+**One: 0x7100d55920** (`src/game/UnkCollisionContacts.cpp`, an `order` pair).
+- The symbolic proof holds, but the emulator test reports a stack object passed to a call that our run never wrote.
+- The only difference between the two versions is two adjacent stores swapped. They write disjoint stack bytes, 8 below and 4 at the same offset from the frame pointer. So the proof's claim is right on inspection.
+- The function has a function-local static (`NoContact()::s_none`) whose guard the old row could not place. The divergence is most likely in how the harness pairs that static, not in the code.
+- As the rule requires, no row is recorded. Before this change the function was `inconclusive` and not done, so it loses nothing.
+
+### Run time
+
+- `equiv_test.py --rejudge --write`: 57.5 minutes for 280 functions to test and 22 left out (one process). The proved ones ran through the emulator as the cross-check.
+- `--minor --unjudged --write`: 9.3 minutes.
+
+### Gates
+
+- `abi_facts.py --version 2.1.0 --check-result-used`: 0 differences (335 s).
+- `test_renaming.InteriorPointers`: ran on the dump and passed.
+- `tools/tests`: 1,988 tests, OK.
+- `check.py --version 2.1.0 --update`: exit 0. No `REGRESSION`, `DUPLICATE`, `RELOC`, `UNCHECKED` or `EQUIV` line, and no change to `data/functions/`.
+- `policy_check.py` (whole tree and `--base`), `lost_matches.py --base origin/main`, `gen_commands.py --check` and `rename.py --check`: all clean.
+
+Nothing is promoted out of `drafts/`; that is the next job (B4). `docs/HANDOFF.md`, `docs/JOURNAL.md` and `data/tu_status.csv` are left to the merging session.
+
+**Make the reflection census's first placeholder independent of the hash seed (#855, 2026-12-02).**
+
+**Cause.** In `tools/refl_families.py`, `reach()` walked the identifiers of a declaration by iterating a `frozenset` of strings, whose order follows Python's per-process hash seed, and then sorted the placeholders it found by step only. Which placeholder came first, among several at the same step, therefore changed from one run to the next; the census (and `--why`) report that first one and the name that led to it. Nothing else read shared or rewritten files: the census reads `build/check`'s cache only through `progress.cache_objects`, and the two runs differed in the same way under a fixed tree, so this was the whole cause.
+
+**Fix.** Names are walked in sorted order and the placeholders are sorted as a total order (step, token, the name that led to it). The census heading now says each function is counted once, under its first.
+
+**What was affected.** Only which placeholder a function is attributed to in the census tallies (`CBehavior: field_0x10` 590 or 564 in two old runs, `UnkRefCounted` now). The sub-family table, the totals (4,368 declared, 5,885 open, 79 functions, 11,888 undeclared, 3,870 other) and each depth's totals were identical across hash seeds before and after, because membership of reflection-open only asks whether any placeholder is in reach. `progress.py --quality` and the sampled reads are unchanged. `--sample` draws from the sub-family list, unaffected.
+
+**Stable counts** (the rule's tally, functions counted once under their first placeholder): CActorComponent pad_0x10 1,520; CBehavior UnkRefCounted 1,282; CCharClassComponent UnkCharClassEntry_ovb0127 1,076; name UnkStrId 612; at the declaration level, attrs_0x70 (CVariable) 252.
+
+**Test.** `Deterministic` in `tools/tests/test_refl_families.py` runs a synthetic tree with ten placeholder-bearing declarations under eight hash seeds in subprocesses and requires one output; it gives eight different outputs on the old code. Full `tools/tests` pass; three census runs under different seeds are byte-identical.
+
+**Apply the indirect-target floor to every function in ret_used's group (#854, 2026-12-02).**
+
+Review of #852, round 7: `equiv_test.result_used` could answer False (result unread, so both proofs leave x0/s0 out
+of the comparison) for a function whose result a virtual caller does read. `abi_facts.ret_used` answers the whole
+group of functions a question reaches as one least fixed point; when a caller g returns f's result (a tail branch
+to f, or `bl f` with x0 live only to g's return) and g is an indirect target whose direct callers all ignore its
+result, g's False was carried down to f. `result_used` applied the indirect-target floor only to the function
+asked about. On 2.1.0, 35 of the 10,043 False answers were wrong this way.
+
+- `AbiFacts` takes an optional `indirect` set (default None). With it, every member of `ret_used`'s group that is
+  in the set starts at None (not known) rather than False, so the floor flows to whatever such a function
+  returns. `equiv_test.Context` now passes `indirect_targets(version)` (data-held pointers and code-formed
+  callbacks). Without the set, behaviour is unchanged: `port_lift`, `gen_lift`, `forwarded_args` and the
+  `abi_facts` CLI construct it as before and get the same answers.
+- The shared cache (`build/port/abi_facts_v16.pickle`) holds answers computed without the floor. An instance
+  with the set does not load them (it answers afresh) and writes back the ones it loaded, never its own, so the
+  port's cache does not change. No `CACHE_VERSION` bump is needed: nothing cached is stale for its own users.
+- Consumers: `abi_registers` (`is not False`), the void-result check (`is not False`) and both proofs (through
+  `abi_registers`) treat None as "may be read"; `tools/dread/renaming.py` and `symbolic.py` do not call
+  `result_used` themselves.
+- Docstrings: `result_used` says the floor applies to every function whose result flows to an indirect
+  target's return; the object assumption's "returned" case (renaming and symbolic) now says it covers an
+  address that comes back from a callee returning its own argument; the assumptions list in equiv_test names
+  code-formed addresses, which #852 added.
+- `tools/abi_facts.py --version 2.1.0 --check-result-used`: the reviewer's scan as a re-runnable check. It asks
+  `ret_used` one function at a time (with the indirect set) and compares every answer with one fixed point over
+  the whole call graph; exit 1 on any difference. About six minutes, so a tool mode, not a test.
+
+**Refuse a near adr/adrp constant that leaves the registers (round 6 of the #851 review) (#852, 2026-12-02).**
+
+Closes the gap the round 6 review of #851 found in `renaming.pc_relative_references`, the self-reference check both proofs share, and restates what that check assumes.
+
+**The gap.** A constant formed by `adr` just outside the body (8 bytes before its start, say) was stored to memory (a stack slot by `str` or `stp`, with or without write-back, or the caller's memory through a pointer argument), loaded back, and offset into the function's own bytes, which may differ between the two versions. Both proofs accepted the pair. Storing a constant counted as "passed on" and was refused only when the constant lay inside the body, and a value loaded back from memory is not followed. The same load made straight through the register was refused.
+
+**The rule now.** A constant within `NEAR` (1 MiB, adr's reach) of the body, inside it or not, is refused wherever it goes somewhere this flow cannot follow but the function's own code may meet it again:
+- written to memory by any store, exclusive store or atomic. That covers every register such an instruction reads apart from its address: `str`/`stur`/`stp`/`stnp` in every indexing form, the structure and lane stores, `stlr`, `stxr`/`stlxr`, `swp`, `cas`, `ldadd`-style and `stadd`-style atomics. A value moved into a vector register first (`fmov`, `ins`) was already marked near and refused when stored. `msr` and other system instructions are refused by both proofs on their own.
+- in an argument register at a call of the function's own entry (non-tail recursion). Round 6's cases did not include this one; probing it found that it broke both proofs on main.
+- in a result or preserved register at a return or tail call of a function that calls its own entry: what it returns comes back to it. This one also broke both proofs on main.
+
+A tail branch to the entry was already followed as a loop. Taken together, a near address can now leave the registers only by being passed to another function or returned to a caller that is not itself, which the stated object assumption covers.
+
+**Assumptions now stated as assumptions** (docstrings of both modules and of `pc_relative_references`):
+1. The check follows an address only while it stays in registers. After this change, a near address cannot leave them in a way that comes back untracked.
+2. An address formed farther than `NEAR` from the body, or passed out of the body to another function, is taken to stay within the object it names. That holds for compiler output, and it is listed with the other assumptions.
+3. The walk runs `self_references` on the original only. That is enough only while the walk requires identical immediates outside relocated words and a relocated adr/adrp names the original's target. The comment at the walk's call says so.
+4. Absolute addresses built with movz/movk are not followed. That is safe because the module is position-independent and loaded at a base that varies.
+
+**`[#830] result register dropped (our IR says void)`.** The earlier reruns accepted this pair from round 5 on. It turns out to be a harness artefact: the reproducer passes `results=[]` directly, while production (`equiv_test.abi_registers`) adds x0/v0 whenever `result_used` is not False. The answer does rest on `result_used`, though, and that had a real, small hole. A function whose address the code forms at run time (an `adr`, or an `adrp` plus an `add` of its low bits: a callback) is neither in the call graph nor in `indirect_targets`, so its direct callers alone decided, and they could say "unused". `indirect_targets` now adds those functions (`code_formed_targets`, tested on synthetic words). On 2.1.0, 596 functions have their address formed in code and are not in a data table. 2 of them had `ret_used` False, and neither has a verdict in `data/equivalence.csv`.
+
+**`abi_facts.ret_used` and cycles** (second commit). The old code broke a cycle by caching a provisional False. With mutual tail recursion (f tail-calls g, g tail-calls f), asking about f first could leave g cached as "unused" even when f's callers read the result, and a wrong "unused" makes both proofs ignore a result register. Answers also depended on the order of the questions, and the old code stopped following callers below depth 8. `ret_used` now does three things:
+- It collects every function the question reaches: the callers whose own answer matters, found by `result_sites` (a `bl` whose x0/s0 is live only to the caller's return, or a tail branch).
+- It solves them together as the least fixed point, ordered False, then not known, then used.
+- It caches only final answers.
+
+`CACHE_VERSION` goes to 16, so a cached table of old answers is not loaded. Tests in `test_abi_facts.py` build that cycle with one outside caller that reads the result: both query orders now say "used" for f and g. The old code said "unused" for g when f was asked first. A cycle that nobody reads stays "unused".
+
+Measured on 2.1.0 (every function's answer, the old code asked in address order and in reverse, against the new):
+- **Order dependence in the old code:** the two orders disagree on 6 functions. One of them, 0x71006b641c, was "unused" in reverse order and is "used" now: a wrong "unused" that really happened.
+- **Against the old address order, 12 answers change:**
+  - 7 go from not known to used, because callers are now followed past depth 8.
+  - 3 go from used to unused: 0x7100132af0, 0x7100501398 and 0x7100f014e8. Each is an ordering artefact; asked first, the old code also says unused.
+  - 2 go from not known to unused, again ordering artefacts.
+- **Overlap with the proof inputs:** none of the changed functions has a row in `data/equivalence.csv`. One, 0x71001d0638, is in the measured drafts set, where it changes from not known to used; both answers make the proofs check x0 and v0.
+- **Dry proof measurement re-run with this commit:** no pair changes.
+- **Cost:** the whole binary takes 310 s instead of about 100 s. It is asked per function and cached.
+
+**Tests.** `test_symbolic.py` and `test_renaming.py` (`Round6`) cover A, A2, A3, the two recursive cases and, in the walk, the result of each store, exclusive and atomic form. All of them fail on main and pass here. Controls: a far `adrp` (2 MiB on) spilled to the stack, or stored to the caller's memory and reloaded, is still proved. The round 5 control "the address of the function before this one, stored" is now refused, by design, so it moved to the refused cases. Whole `tools/tests` suite: 1956 tests, OK.
+
+**Measured** (dry, `--prove-only` through the #851 measurement script, origin/main against this branch). Proved counts are the same for every set:
+
+| set | rows | walk | symbolic | either |
+|---|---|---|---|---|
+| pass | 147 | 21 | 99 | 99 |
+| drafts | 334 | 16 | 148 | 149 |
+| minor | 447 | 4 | 57 | 57 |
+
+No pair stopped being proved. Across all 102,993 functions of 2.1.0, the check now refuses 196 more (191 at an `stp`, 5 at an `str`; 3 were refused before), the reviewer's figure for the store rule alone. The recursive and atomic extensions add none, and none of the 196 is in the measured sets. The round 4, 5 and 6 reproducers leave no break, apart from round 6's E', which is the stated beyond-`NEAR` assumption. `RULES` is not raised, as in #847 and #851 for a proof-logic fix. No verdict is written or changed.
+
+**Apply the effort sweep: four barrier-free rewrites; match_batch defaults to medium effort and reports truncation (#853, 2026-12-01).**
+
+Lands the result of an effort sweep of `tools/match_batch.py` on the clean pool: the same 12 functions (already matching, each with a steering form) asked at three effort levels, K=4 candidates per request, output cap 32,000 tokens.
+
+| Effort | Requests | With candidates | Kept | Dollars | Cut off by `max_tokens` |
+|---|---|---|---|---|---|
+| low | 12 | 12 | 2 | $0.54 | 0 |
+| medium | 12 | 12 | 3 | $0.81 | 0 |
+| high | 12 | 5 | 1 | $6.12 | 7 ($4.55 of the $6.12) |
+
+Each kept function was kept at exactly one level. At high, 7 of 12 requests spent the whole cap and returned nothing usable, so most of its money bought nothing. N=12 is small: the table shows a direction (more effort did not buy more matches, and high mostly runs out of output), not a rate. xhigh was not run because it would not fit the pool's cap.
+
+### Kept candidates applied
+
+`match_batch.py apply` re-checked each against the file as it is on main (bytes, relocations, every other function of the file, no steering form). Four of the six are in this pull request:
+
+- `fn_710041b180` (CCharClassRobotAIComponent_State.cpp): empty barrier gone, one small inline helper.
+- `fn_7100677398` (CCharClassSabotoruAIComponent_b45.cpp): empty barrier gone, one small inline helper.
+- `fn_71005a206c` (CGroundShockerFollowPathAction_State.cpp): empty barrier gone, the lookup split into a helper.
+- `fn_7100d8bb70` (UnkEntryReset_b47a3.cpp): empty barrier gone; the end pointer is computed through an integer cast.
+
+The helpers' names describe what the code does; I renamed the two the model had named from a guess ("HasActiveComponent", "isMeleeReady") because the tree keeps placeholders for unsure names. No object code changes from the rename.
+
+Left out, though the harvest kept them:
+
+- `fn_71006d445c` (Takumaku): the candidate adds a second struct layout (an empty base class, a padding array and `field_0x` names) for a class that already has a typed one, and changes the parameter's type. That trades one steering form for another and reads worse.
+- `fn_71012105e4` (atk): the candidate replaces a commented barrier with a cast of a member's address to an item pointer indexed by `+ 1`: an offset cast in disguise, which the screen does not report.
+
+`tools/check.py --version 2.1.0 --update`: no REGRESSION, DUPLICATE or RELOC line, relocation ceiling unchanged; all four functions were already `O`, so no row of `data/functions/` changes. `tools/fakematch.py` on the four files: 4 functions with a barrier before (3 counted, 172 bytes; the fourth's barrier carried a comment), none after, and `--base origin/main` reports no hit.
+
+### Tool changes (`tools/match_batch.py`)
+
+1. The default `EFFORT` for match batches is now "medium" (was "high"), with the measurement in a comment. It also applies to first-draft batches built without `--effort`; `tools/name_batch.py` is untouched.
+2. Truncation is visible: `fetch`, `harvest` (clean, near and first-draft) and `cost` print how many requests stopped at `max_tokens` and their share of the run's output tokens. `fetch.json` records the count, the tokens and the share; a first-draft `harvest.json` does too. The ledger's columns are unchanged. Tests in `tools/tests/test_match_batch.py` use a small synthetic results file.
+
+`submit`'s worst-case estimate still assumes every request spends its whole output allowance at every effort; not changed here.
+
+**Agent deny rules match flags in any order; PreToolUse hook reads the whole command (S4) (#849, 2026-12-01).**
+
+Review finding S4 (2026-12-01 independent review, approved by the owner 2026-12-01): the agent permission deny
+rules depended on argument order, so `gh pr merge --admin 815`, `git commit -m x --no-verify`, `git commit -n`,
+`git push origin claude/x --force` and `git push origin claude/x:main` matched no deny rule (and the first,
+fourth and fifth matched an allow rule). `--admin` has no other backstop, since the ruleset keeps its admin
+bypass.
+
+- **Deny rules** (`.claude/settings.json`), contains-style, for both the Bash and the PowerShell tool:
+  `gh *--admin*`, `git *--no-verify*`, `git commit -n*`, `git commit * -n`, `git push*--force`,
+  `git push*--force *`, `git push* -f*`, `git push* +*`, `git push*:main*`, `git push*--mirror*`, plus the
+  unchanged `git push archive *`, `git push * archive *`, `gh repo delete *`, `git reset --hard *`,
+  `git clean *`. The allow list, `disableClaudeAiConnectors` and `enabledPlugins` are unchanged.
+  `git commit` with `-n` after other arguments is left to the hook, because a pattern would also refuse a
+  message such as `-m "fix -n handling"`.
+- **PreToolUse hook** `tools/hooks/bash_guard.py` (standard library), on `Bash|PowerShell`. It splits the
+  whole command with `shlex` (after `&&`, `||`, `;`, `|`, `&`, newlines, parentheses, `$(...)`, backticks,
+  `bash -c`, `eval`, wrappers such as `timeout` and leading assignments; here-document bodies are data) and
+  reads git's and gh's own arguments. Deny: `gh ... --admin`; `git commit --no-verify`/`-n` (also in `-an`,
+  `-nm`, and unambiguous prefixes such as `--no-veri`); `--no-verify` on any git subcommand;
+  `git -c core.hooksPath=...`; `git push` with `--force`, `-f` (also `-uf`), `--mirror` or a `+refspec`; a push
+  to or deletion of `main` (including `HEAD` when the current branch is `main`); a push to the `archive` remote
+  or to the archive or MPT-Decomp repository. Ask: a push of anything but a `claude/*` branch to `origin`
+  (another branch, a tag, `--all`/`--tags`, another remote): CLAUDE.md says those need the owner's OK, which a
+  person can give at the prompt, so a deny would only force them to run it by hand. A command that cannot be
+  tokenized passes unless its raw text has a dangerous flag next to git or gh. The settings command finds the
+  script through `$CLAUDE_PROJECT_DIR` and exits 0 when it is missing, so a stale main checkout cannot stop
+  every command; a decision is printed as `hookSpecificOutput.permissionDecision` and the script always exits 0.
+- **Test** `tools/tests/test_bash_guard.py` (unittest, run by the `compile` job's tool tests): refuse, ask and
+  allow lists against the hook (compound and nested forms included), the same lists against the settings rules
+  through a matcher of the documented wildcard semantics (checked against the documentation's own example
+  rows), the allow-listed everyday commands (the merge procedure, `--force-with-lease`, `push -u`,
+  `push --delete claude/*`) still allowed, and the script run on stdin JSON, including a PowerShell pipe's byte
+  order mark.
+- **Docs**: a paragraph in `docs/maintaining.md` beside the ruleset's bypass: what is refused, that it is a
+  convenience against mistakes and not a security boundary, and that the main checkout must be fast-forwarded
+  for it to take effect.
+
+Known false positives of the patterns (the hook is exact): a command whose text contains `--no-verify` after
+`git` (for example `git log --grep=--no-verify`, or a commit message naming the flag), or `--admin` after `gh`
+(for example a `gh pr create --body` naming it). Commit messages from a file or here-document are not affected.
+
+Not verified live: the session that made this reads `.claude/` from the main checkout, which this branch does
+not change until it is merged and the main checkout is fast-forwarded. The hook was checked by piping
+synthetic hook JSON through the exact settings command under Git Bash and to the script from PowerShell.
+
+**Refuse round 5's structure post-index and computed self-reference breaks in both proofs (#851, 2026-12-01).**
+
+Closes the two breaks the round-5 review found in the equivalence proofs merged in #846/#847. No verdict is written or changed, `RULES` is unchanged (as in #847, a proof-logic fix does not raise it; `--symbolic` stays off by default), no draft is promoted.
+
+### Break 1 (symbolic proof): a structure load or store's post-index by an immediate
+
+For the two- and four-register structure stores and a single-lane structure load written back by an immediate (32, 64, 8 bytes), capstone reports no immediate operand after the memory operand. The code then took the write-back as a pre-index by the displacement (0), so the base looked unchanged: two overlapping stores could be swapped, or a load moved across an overlapping store, and the pair was proved.
+
+Rule: `renaming._Insn` now reads the amount of a post-index from the instruction's printed text when capstone gives no operand for it; if the text does not name one either, a structure form's write-back counts as a post-index by a register (the base after it is a new root in the symbolic proof, and sp or x29 become unknown in the walk). The symbolic proof and the walk's frame tracking both take it from there, so the walk's sp offset after a structure post-index on sp is right too. The walk already refused the round's pairs (they are no renaming); a test confirms it.
+
+### Break 2 (both proofs): addresses computed from `adr`/`adrp`
+
+`self_references` looked only at the address an `adr`/`adrp` names. Proved wrongly: `adr` to the body's end, then a `sub` back into it and a load; `adr` to just before the start with a load offset reaching into the body; `adrp` of an earlier page, then an `add` of a shifted immediate into the body.
+
+Rule (`renaming.pc_relative_references`, called by `self_references`, so both proofs use it; the symbolic proof on both versions, the walk on the original): a forward data flow over each function's instructions, across blocks and loops to a fixed point. A register holds nothing formed from `adr`/`adrp`, a constant (`adr`/`adrp`, then 64-bit copies, `add`/`sub` of an immediate, write-backs by an immediate), or a value formed from one with something not known (any other operation, a register write-back, two constants meeting at a join), marked near when a constant it came from is within `NEAR` (1 MiB, the reach of `adr`) of the body. Refused:
+- a load or store at a constant address whose bytes meet the body: exact, however far away the address was formed;
+- a load or store through a constant base with an index, or through a near value: the added amount is not known;
+- a constant in the body, or a near value, passed on: stored as a value, in an argument register or call target, in a result, preserved register or x30 at a return or tail call.
+
+A constant outside the body passed on (a pointer to a neighbouring function given as a callback, for example) is taken as the address of what it names, used within that object, as the docstrings already assume for `add`-formed addresses. Refusing by distance alone would refuse ordinary code, so distance only matters where a value not known is added.
+
+Cost on the whole binary (102,993 functions, counts only): the new rule refuses 3 functions at NEAR 1 MiB (2 at 4 KiB). All 3 pass on a value formed near the body from a join or a non-constant operation. None of them is in any measured set.
+
+### The assumption, stated honestly
+
+Both modules' docstrings now say that "the function's code is entered and read only at its entry" is partly checked per function (its own references, above) and partly assumed. The assumed part is no exception landing pad and no pointer into a body held in data. That part rests on a scan of the whole module. The scan is now a test, `tools/tests/test_renaming.py` `InteriorPointers`. It runs on the user's dump when `orig/` and `build/recon/` are present and is skipped otherwise. It prints counts only: 145,813 relocated pointers, none into a function's body. It takes under a second.
+
+### Measurement (dry run, each proof on its own on every pair, before = origin/main's two modules, after = this branch)
+
+| Set | Rows (same instructions) | Walk before → after | Symbolic before → after | Either before → after |
+|---|---|---|---|---|
+| pass | 147 (147) | 21 → 21 | 99 → 99 | 99 → 99 |
+| fail | 4 (3) | 0 → 0 | 0 → 0 | 0 → 0 |
+| drafts | 334 (324) | 16 → 16 | 148 → 148 | 149 → 149 |
+| minor | 447 (109) | 4 → 4 | 57 → 57 | 57 → 57 |
+
+No pair changed its result, so no real proof was lost. The draft counts differ from #847's (331 rows) because `drafts/INDEX.csv` has changed since.
+
+### 78 against 99
+
+Both numbers are right; they count different things. `equiv_test.py --rejudge --prove-only` (the reviewer's run) tries the symbolic proof only where the walk did not prove the pair: 21 pass rows by the walk, plus 78 by the symbolic proof. #847's table ran the symbolic proof alone on every pair: it proves 99, which are the walk's 21 plus the same 78. So 99 = 21 + 78, the "either" figure. It is the same reconciliation as #847's drafts, 145 against 129. The current main gives exactly these figures (table above).
+
+### Reviewer's reproducers
+
+Re-run against this branch: every round-5 break (4 structure forms, 2 self-reference shapes × 2 proofs; the `adrp` one was already refused at the reviewer's address) is refused by both production entry points, and round 4's attacks and earlier rounds report no break. The legitimate reorderings are still proved: the `ldp q` post-index with a disjoint store, and in the tests the `st2` post-index with a disjoint store. `rerun_earlier` still lists the one accepted pair it listed before (a result register dropped where our IR says void); nothing new.
+
+### Tests
+
+`tools/tests/test_symbolic.py` `Round5` and `tools/tests/test_renaming.py` `Round5` hold each reproducer as synthetic words, refused, plus controls that stay proved. The controls are a neighbouring function's address passed to a tail call or stored, and an `adrp` of a far page with an indexed load. The new tests fail on origin/main and pass here. The full `tools/tests` suite passes (1949 tests).
 
 **lean-measure: first lean run after #832/#834: 16 matches, start 70k to 8.4k tokens, $2.06 per matched KB (#848, 2026-12-01).**
 
