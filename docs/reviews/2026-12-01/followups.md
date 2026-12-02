@@ -174,7 +174,7 @@ when the list is empty.
     matched 32; 17 are kept as byte matches, and 15 were declined because they matched only as steering text
     and stay minor. The 10 functions the tool skipped ("no body found") are **resolved in #867**: it now finds
     constructors by alias or declared address and one-line bodies, and says why it skips one. Caveat: no real
-    permuter run has tried them yet (four are now readable and untried), and for the alias case the write-back
+    permuter run has tried the newly readable ones yet, and for the alias case the write-back
     would leave the note above the alias declaration.
   - (g) The batch tools' default model is an open owner question (table above).
   - (h) The 338 minor functions with no verdict row have no registers-or-order difference (by kind:
