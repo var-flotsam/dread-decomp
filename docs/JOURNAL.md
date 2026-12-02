@@ -160,6 +160,9 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A permuter pass over every registers-or-order minor (`permute.py --minor`, 1500 tries each, 4 jobs, about 1.7 hours): 319 tried, 32 matched, 17 kept; the 15 declined matched only as steering text (single-use temporaries, a yoda comparison, `1 - 6 * -i`, negated constants, `^ 1` for a negation, an empty `if` arm, a switch as an if chain, a local assigned twice, a ternary folded into an argument) and stay minor. The winners were the order of two statements or declarations, operand order in a test, a `bool` local as `u8`. Two kept texts matched again in the plain spelling (`!actor`, `field_0x30 == nullptr`); one did not (`data + count != it`), so respell by hand and recompile before trusting the tool's odd spelling ([#864](#session-log-newest-first)).
 - A `NON_MATCHING(minor)` mark with no row in `data/equivalence.csv` is invisible to the tiers; `check.py` now prints `EQUIV-UNJUDGED` (330 on 2026-12-02; a warning). In `match_batch.py` the worst case stays the whole output cap (the only hard bound) and the `likely` figure uses measured shares of the cap by effort (low 5%, medium 25%, high 65%) ([#863](#session-log-newest-first)).
 - Drafts rot as headers move: a regrade of `drafts/INDEX.csv` found 235 rows that no longer build (43 before), mostly a callee or type the draft declared itself that has since moved to a shared header or been renamed; 11 drafts that pass `equiv_test.py` are held on a declaration with other types than the tree's. `permute.py --drafts --iterations 3000` over the registers-only drafts matched 0 of 308 tried (49 closer): a draft an earlier permuter run left does not yield to a longer one (session log and pull request, #710).
+- A "same behaviour" mark is a claim, not a check: of the 54 any-kind fails among the unjudged minors, 13 were real differences from the original (fixed in #871, session log).
+- `equiv_test.py --minor --unjudged` judges every non-matching function in a file that has any minor mark, so major functions in such files appear in its output (session log, #871).
+- `permute.py --out DIR` keeps a second run from overwriting the first's `results.json` and matches (session log, #870).
 
 **Port: shaders**
 - `.bshdat` layout, the GLSL in each stage's debug section, and the two rewrites glslang needs (block `location` to the compiler's binding, `GL_NV_explicit_typecast`): [shader packages parsed](#session-log-newest-first).
@@ -218,7 +221,56 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through d05e1d76be2e9f0613f9813ed64ae5ffdf45dc01 -->
+<!-- journal_sync: through e0d008cddb9c9c6d8d5049f0bff49f41548d8bdd -->
+
+**Make thirteen minor-marked functions do what the original does (#871, 2026-12-02).**
+
+Thirteen functions marked `NON_MATCHING(minor)` ("same behaviour only") did not do what the original does. A triage found them; each claim was checked again against the original's instructions before the source changed. All six claims held.
+
+- **`UpdateState` template** (0x7100acb14c, 0x7100b2bb00, 0x7100b486dc, 0x7100dd1250, 0x7100dd8f54; `src/game/CWeightActivablePropComponent/fn_7100acb14c.cpp`).
+  - What was wrong: the original's null test on the current state skips both `current->vf_0x18()` and the owner's `vf_0x28`. Ours called `vf_0x28` even with no current state.
+  - The fix: the `vf_0x28` call moves inside the `if (current)` block. The functions went from 4.5% to 13.6% similar.
+  - The rest of the difference: the original keeps an "entered" flag in a register of its own and lays its blocks out in another order (`KIND`: control flow). Two other shapes of the find loop and the flag compiled to the same code as before.
+  - Status after: minor, reason updated, unjudged. With `--any-kind` all five are `inconclusive`. The only difference reported is x0 at the return of a void function, on the path where nothing is entered. There the original leaves the old current state in x0 and ours leaves `vf_0x28`'s result. The direct caller (0x7100ac9b40) does not read it.
+- **`SetUpForMenu`** (0x7100b4ce74, 0x7100b4f2cc, 0x7100b4fa9c; `src/game_aca57c/fn_7100b4ce74.cpp`).
+  - What was wrong: when the composition is not found, the original returns false. Ours returned true.
+  - The fix: an early `return false`. The functions went from 81% to 88.6% similar. The return value is now set where the original sets it, so that part of the reason is gone.
+  - The rest of the difference: the original addresses the slot through a written-back pointer (`KIND`: operations).
+  - Status after: minor, unjudged. `--any-kind`: `inconclusive` (92% coverage).
+- **CUsableComponent constructor** (0x7100a9e244).
+  - What was wrong: the original stores +FLT_MAX at 0x80. Ours stored -FLT_MAX.
+  - The fix: `field_0x80 = kMax`.
+  - The rest of the difference: the stores are scheduled differently (`KIND`: operations), which is what the existing reason already says.
+  - Status after: minor, unjudged. `--any-kind`: `inconclusive` (too many ways for its pointers to alias).
+- **Lua scratch pop** (0x710109c9e0; `src/base/UnkLuaDoString.cpp`).
+  - What was wrong: the original's grow path zeroes data, count and capacity together. Our `UnkLuaScratch::Init()` never zeroed the capacity.
+  - The fix: `capacity = 0` in `Init()`. The original now writes the same three zeros in one paired store, and so does ours.
+  - Reason text: the reason said "register allocation and addressing only", but the `KIND` is control flow (the freeing loop is laid out in another order). The reason now says so.
+  - Status after: minor, unjudged. `--any-kind`: `inconclusive` (69% coverage).
+- **`UnkWordList::PushBack`** (`include/game/UnkWordList.h`; users 0x7100d833f8 and 0x7100d834c8, the only callers of the helper through its `operator=`).
+  - What was wrong: when the allocation fails, the original moves on to the next element. Ours linked the null node and counted it.
+  - The fix: an early return on a null node. The tail store also moves into the non-empty branch, because the empty case already sets head and tail together.
+  - Status after: both now match. They were minor and are now **O**.
+  - A stale copy of the old mark above a declaration in `src/game_s7/fn_7100121f78.cpp` is removed.
+- **Voice start** (0x71000f4ebc; `src/base/snd/CSoundSystemATK.cpp`).
+  - What was wrong: the original zeroes byte 0xf7 of the start info it passes to 0x710120a274. It does this with one 8-byte zero store over 0xf4..0xfb, which covers the last output's spare byte. Ours leaves that byte unset.
+  - Why no fix: the other outputs' spare bytes stay unset in the original as well, and no member of the layout read off the stores covers 0xf7. So no initialised member gives this one byte a zero in a way that reads as source.
+  - Status after: the mark is now **major**, with the reason. `--any-kind`: `fail` (the stack argument to 0x710120a274 differs).
+
+Anything reusable: a null test after an allocation in the original usually guards everything that follows, not only the node's own initialisation. Check where its branch lands before you wrap only the stores.
+
+**permute.py takes --out DIR for its work and output directory (#870, 2026-12-02).** `tools/permute.py` takes `--out DIR` (default `build/permute`) for its work and output directory, so a run of its own keeps an earlier run's `results.json` and matches. Spawned workers get the directory through the pool's initializer, since a worker imports the module afresh; the messages print the directory in use. Tests: `OutDir` in `tools/tests/test_permute.py`.
+
+**Run abi_facts.py --check-result-used in the self-hosted check when its modules change (#869, 2026-12-02).**
+
+Review follow-up (e): `tools/abi_facts.py --check-result-used` now runs in CI. It compares `ret_used` (whether callers read a function's result), asked one function at a time with `equiv_test.py`'s indirect targets as a floor, with a fixed point computed over the whole call graph. It fails on any difference. A function wrongly answered "result unused" would let `equiv_test.py` prove a pair of functions that differ in that result.
+
+- **Where:** a new step in the self-hosted `check` job (`check-local.yml`), after "Committed statuses match". It reads the dump and the Ghidra export (`build\ghidra_export`, already a junction in the runner's checkout for `boot-nightly.yml`). It does not use the objects `check.py` builds. The hosted jobs have no game data, so it cannot go in `policy`.
+- **When:** the check takes about six minutes, so it does not run on every pull request that `DECOMP_PATHS` sends to the runner. A narrower `ABI_PATHS` filter covers the modules the check loads (`abi_facts`, `asmdiff`, `callgraph`, `equiv_test`, `vtables`, `hostenv`, `nso`, `nso2elf`, `recon/image`, five `tools/dread/` modules) and the workflow itself. The `changes` job matches it into a new `abi` output. The step also runs whenever `changes` did not succeed, which covers every nightly and manual run.
+- **What it leaves out:** `data/functions/` is not in `ABI_PATHS`. Every match changes a status there, and only an address or size change could change the answer. The nightly run catches that case. `src/` cannot change the answer.
+- **No baseline:** main has no findings today, so no `--base` comparison or tracked baseline is needed. Any difference fails.
+- **Test:** `tools/tests/test_decomp_paths.py` builds the load-time import closure of `abi_facts.py`, `equiv_test.py` and `vtables.py`. It fails when a module of that closure is missing from `ABI_PATHS` or from `DECOMP_PATHS` (a missing `DECOMP_PATHS` entry would skip the whole job). `decomp_paths()` now takes the key to read, and `closure()` takes several starts and a load-time-only option.
+- **Docs:** `docs/maintaining.md` ("When it runs") and `docs/reference.md` (known issues, `check-local.yml`).
 
 **fakematch: a member's address cast and indexed is an offset form; permute.py finds constructors and one-line bodies (#867, 2026-12-02).**
 
