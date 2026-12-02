@@ -41,11 +41,16 @@ What a pass assumes, beyond the two versions placed at the same address with rel
     the argument registers each callee reads from its facts (every one for an indirect call): those are right;
   - the original does not pass a value no one set as an argument, nor read a result register its callee leaves
     unset (both would be reading garbage);
-  - a breakpoint or undefined instruction (brk, udf, hlt) does not return.
+  - a breakpoint or undefined instruction (brk, udf, hlt) does not return;
+  - the code is entered only at its entry: no reference into its own body other than a call to the entry
+    (self_references, checked on the original; a recursive call rests on induction over the depth of recursion),
+    no exception landing pad, no pointer into the body held in data and called through.
 
-Anything the walk cannot follow (an indirect jump, a pc-relative literal load, a system call, an implicit register
-capstone reports outside the operands, a frame access whose address is not known while a save differs, a frame
-address escaping while one differs) is no proof, and the caller falls back to testing.
+Anything the walk cannot follow (an indirect jump, a pc-relative literal load, a system call, an instruction
+outside the tables below, a reference into the function's own body, an implicit register capstone reports outside
+the operands, a frame access whose address is not known while a save differs, a frame address escaping while one
+differs) is no proof, and the caller falls back to testing. A write-back by a register makes sp or x29 unknown, and
+a frame slot that holds a differing save on one path into a join and not on another is one no access may reach.
 """
 
 from __future__ import annotations
@@ -78,6 +83,41 @@ TRAPS = {"brk", "udf", "hlt"}
 # A supervisor or hypervisor call returns, with registers the walk knows nothing of: no proof (review of
 # 2026-12-01: `svc` was a trap, so nothing after it was checked).
 SYSTEM_CALLS = {"svc", "hvc", "smc"}
+
+
+# The instructions the two proofs understand, by capstone's mnemonic; any other is no proof (review of
+# 2026-12-01: tools/dread/symbolic.py took an unknown one as a pure register operation, and this walk any one at
+# all). PURE: a function of the registers it reads (by the operand-role table below, tested form by form in
+# tools/tests/test_renaming.py, ROLES and PURE_FORMS) and of the flags where its condition or carry says, with
+# no effect but its register results and the flags. A mnemonic is added here only with a test of its roles.
+PURE = frozenset({
+    # integer
+    "add", "adds", "sub", "subs", "neg", "and", "ands", "orr", "eor", "bic", "mvn", "mov", "movk",
+    "lsl", "lsr", "asr", "sxtw", "sxth", "sxtb", "uxth", "uxtb", "ubfx", "sbfx", "ubfiz", "sbfiz", "bfi",
+    "mul", "madd", "msub", "smaddl", "umaddl", "smull", "umull", "smulh", "umulh", "sdiv", "udiv",
+    "csel", "cset", "csinc", "cinc", "cneg", "cmp", "cmn", "tst", "ccmp", "ccmn", "adr", "adrp",
+    # floating point and vector
+    "fadd", "fsub", "fmul", "fdiv", "fnmul", "fabd", "fabs", "fneg", "fsqrt", "fmax", "fmin", "fmaxnm",
+    "fminnm", "fmadd", "fmsub", "fnmadd", "fnmsub", "fcmp", "fcmpe", "fccmp", "fccmpe", "fcsel", "fmov", "fcvt",
+    "fcvtzs", "fcvtzu", "fcvtas", "fcvtms", "fcvtmu", "scvtf", "ucvtf", "frinta", "frintm", "frintp", "sshll",
+})
+LOADS = frozenset({"ldr", "ldrb", "ldrh", "ldrsb", "ldrsh", "ldrsw", "ldur", "ldurb", "ldurh", "ldursb", "ldursh",
+                   "ldursw", "ldp", "ldpsw", "ldnp", "ld1", "ld2", "ld3", "ld4", "ld1r", "ld2r", "ld3r", "ld4r"})
+STORES = frozenset({"str", "strb", "strh", "stur", "sturb", "sturh", "stp", "stnp", "st1", "st2", "st3", "st4"})
+ACQUIRES = frozenset({"ldar", "ldarb", "ldarh", "ldapr", "ldaprb", "ldaprh"})
+RELEASES = frozenset({"stlr", "stlrb", "stlrh"})
+BRANCHES = frozenset({"b", "bl", "blr", "br", "ret", "cbz", "cbnz", "tbz", "tbnz"})
+EXCLUSIVE = ("ldxr", "ldxp", "ldaxr", "ldaxp", "stxr", "stxp", "stlxr", "stlxp")
+BARRIER_HINTS = frozenset({"dmb", "dsb", "isb", "nop", "prfm", "prfum"})
+
+
+def understood(mnemonic: str, op_str: str = "") -> bool:
+    """Whether an instruction is one the proofs model (the tables above, a conditional branch, a trap, the thread
+    pointer's read; and for this walk an exclusive or atomic access, whose roles ROLES tests)."""
+    m = mnemonic
+    return (m in PURE or m in LOADS or m in STORES or m in ACQUIRES or m in RELEASES or m in BRANCHES
+            or m in BARRIER_HINTS or m in TRAPS or m.startswith("b.") or (m == "mrs" and op_str.endswith("tpidr_el0"))
+            or bool(ATOMIC.match(m)) or m.startswith(EXCLUSIVE))
 
 
 class NoProof(Exception):
@@ -122,6 +162,37 @@ def _decode(code: bytes):
     return cs, out
 
 
+def self_references(code: bytes, base: int) -> list[str]:
+    """Every reference the code at `base` makes into its own body other than a branch within it (which the walks
+    follow) and a call to its entry: a call (`bl`) to another place in it, an address of a place in it (`adr`;
+    `adrp` of a page it lies on, whatever the low bits added after), a pc-relative literal load from it. The code
+    there is never walked, as a block of either version, so it may differ between the two (review of 2026-12-01):
+    a function with one is no proof. A recursive call to the entry is a call like any other: it reaches the
+    function being proved, in each version its own, so a pass rests on induction over the depth of recursion (a
+    call that makes no deeper call behaves the same in both, and then so does each caller), for executions that
+    end. A jump table (`br`) is refused on its own."""
+    import capstone
+    from capstone import arm64_const as c
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    end = base + len(code) - len(code) % 4
+    out = []
+    for off in range(0, end - base, 4):
+        for i in cs.disasm(code[off:off + 4], base + off):
+            m = i.mnemonic
+            imm = [o.imm for o in i.operands if o.type == c.ARM64_OP_IMM]
+            mem = any(o.type == c.ARM64_OP_MEM for o in i.operands)
+            if m == "bl" and imm and base < imm[-1] < end:
+                out.append(f"+{off:#x}: a call into the function's own body (+{imm[-1] - base:#x})")
+            elif m == "adr" and imm and base <= imm[-1] < end:
+                out.append(f"+{off:#x}: the address of a place in the function's own body")
+            elif m == "adrp" and imm and imm[-1] < end and imm[-1] + 0x1000 > base:
+                out.append(f"+{off:#x}: adrp of a page the function's own code lies on")
+            elif m.startswith(("ldr", "ldrsw")) and not mem and imm and base <= imm[-1] < end:
+                out.append(f"+{off:#x}: a literal load from the function's own body")
+    return out
+
+
 def _size_of(mnemonic: str, reg: str) -> int:
     if reg in ("fp", "lr", "sp", "xzr"):
         return 8
@@ -159,6 +230,7 @@ class _Insn:
         self.mem: list = []   # (base pair, index pair or None, disp) per memory operand
         self.values: list = []  # (operand position, register name in the original, pair) of a store's sources
         self.post = None        # a post-index write-back's amount
+        self.post_reg = False   # a post-index write-back by a register (`ld1 {v0.16b}, [x0], x2`): no constant
         self.regs_a: list[str] = []
         compare = a.mnemonic in COMPARES
         rmw_all = bool(ATOMIC.match(a.mnemonic))
@@ -179,6 +251,8 @@ class _Insn:
                     raise NoProof(f"+{a.address:#x}: {na} vs {nb}")
                 explicit_a.add(x.reg)
                 explicit_b.add(y.reg)
+                if seen_mem and a.writeback:
+                    self.post_reg = True
                 ra, rb = _reg(na), _reg(nb)
                 self.regs_a.append(na)
                 if ra is None or rb is None:
@@ -262,11 +336,12 @@ class _State:
         return (self.pairs, self.junk, self.ent_a, self.ent_b, self.saved, self.sp, self.fp, self.escaped)
 
     def meet(self, other: "_State") -> "_State":
-        saved = dict(self.saved)
-        for slot, v in other.saved:
-            if saved.get(slot, v) != v:
-                v = None  # (a slot saved differently on two paths: any use of it fails)
-            saved[slot] = v
+        # A slot saved differently on two paths, or holding a differing save on one path only (on the other it
+        # holds whatever it held, and a restore from it gives back no entry value: review of 2026-12-01), is
+        # None: any use of it fails.
+        mine, theirs = dict(self.saved), dict(other.saved)
+        saved = {slot: (mine.get(slot) if mine.get(slot) == theirs.get(slot) else None)
+                 for slot in mine.keys() | theirs.keys()}
         return _State(self.pairs & other.pairs, self.junk & other.junk, self.ent_a & other.ent_a,
                       self.ent_b & other.ent_b, frozenset(saved.items()),
                       self.sp if self.sp == other.sp else None, self.fp if self.fp == other.fp else None,
@@ -284,20 +359,22 @@ def _define(pairs: set, defs) -> set:
     return pairs | set(defs)
 
 
-def prove(orig: bytes, ours: bytes, relocated=frozenset(), results=None, args=None, call_args=None) -> tuple[bool, str]:
+def prove(orig: bytes, ours: bytes, relocated=frozenset(), results=None, args=None, call_args=None,
+          base: int = 0) -> tuple[bool, str]:
     """(True, "") when `ours` is `orig` under a consistent renaming of registers (see the module's docstring), else
     (False, where and why). `relocated`: the offsets of ours's instructions whose fields a relocation fills (their
     targets checked by the caller). `results`: the registers the caller reads as the function's result (x0, x1,
     v0-v3 when None), as ("x", n) / ("v", n). `args`: the argument registers the function is given (every one when
     None); the others hold nothing the function may read. `call_args(offset)`: the argument registers the callee
-    of the call (or tail call) at that offset reads, or None for every one (x0-x8, v0-v7)."""
+    of the call (or tail call) at that offset reads, or None for every one (x0-x8, v0-v7). `base`: the original's
+    address (an `adrp` names a page relative to it)."""
     try:
-        return _prove(orig, ours, frozenset(relocated), results, args, call_args), ""
+        return _prove(orig, ours, frozenset(relocated), results, args, call_args, base), ""
     except NoProof as e:
         return False, str(e)
 
 
-def _prove(orig, ours, relocated, results, args, call_args=None) -> bool:
+def _prove(orig, ours, relocated, results, args, call_args=None, base=0) -> bool:
     if len(orig) != len(ours):
         raise NoProof("the two differ in length")
     cs, ia = _decode(orig)
@@ -306,6 +383,14 @@ def _prove(orig, ours, relocated, results, args, call_args=None) -> bool:
     for ins in insns:
         if ins.mnemonic in SYSTEM_CALLS:
             raise NoProof(f"+{ins.off:#x}: {ins.mnemonic}, a system call: what it reads and writes is not known")
+        if not understood(ins.mnemonic, ins.raw.op_str):
+            raise NoProof(f"+{ins.off:#x}: {ins.mnemonic}, an instruction the walk does not model")
+    # (the original's references into itself; ours makes the same ones: its words that no relocation fills are
+    # the original's, operand for operand, and a relocated one names the original's target, which the caller
+    # checks)
+    refs = self_references(orig, base)
+    if refs:
+        raise NoProof(f"self-reference: {refs[0]}")
     n = len(insns)
     results = list(RESULTS_ALL if results is None else results)
     junk0 = set(ENTRY_JUNK)
@@ -337,6 +422,8 @@ def _frame_access(ins: _Insn, st: _State):
     delta = st.sp if base_name == "sp" else st.fp
     if delta is None or index_pair is not None:
         return "unknown", None
+    if ins.post_reg:
+        return delta + disp, None   # (the base after it is not known: sp or x29 becomes unknown)
     if ins.post is not None:
         return delta, delta + ins.post
     if ins.raw.writeback:

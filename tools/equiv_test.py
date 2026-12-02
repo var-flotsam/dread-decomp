@@ -2454,7 +2454,7 @@ def prove_renaming(ctx: Context, res, code: bytes, targets, sig) -> tuple[bool, 
         if f is None:
             return None
         return frozenset(("x", k) if k < 100 else ("v", k - 100) for k in f.args if k < 9 or 100 <= k < 108)
-    return renaming.prove(orig, code, set(res.relocs), results, args, call_args)
+    return renaming.prove(orig, code, set(res.relocs), results, args, call_args, base=res.address)
 
 
 def linked_code(ctx: Context, res, code: bytes, targets, statics=None) -> tuple[bytes | None, str]:
@@ -2500,6 +2500,13 @@ def linked_code(ctx: Context, res, code: bytes, targets, statics=None) -> tuple[
                 if r.data is None or r.type not in asmdiff.ADRP_TYPES | set(asmdiff.LO12_SCALE):
                     return None, f"a section-relative relocation ({r.symbol}) the proof does not place"
                 value = one({x for x in refs if ctx.orig.data_at(x, len(r.data)) == r.data}, "a string or constant")
+                if r.type in asmdiff.LO12_SCALE and r.type != 277:
+                    # (a load or store through the low bits: it may reach no byte beyond those compared, one
+                    # string or one entry of a constant section, review of 2026-12-01; an address formed with add
+                    # is used within its object, the string or the entry, as a compiler uses one)
+                    size = access_bytes(w, pc)
+                    if size is None or size > len(r.data):
+                        return None, f"an access of {size} bytes to a constant of {len(r.data)} ({r.symbol})"
             elif r.type in (asmdiff.GOT_PAGE, asmdiff.GOT_LO12):
                 target = targets(r.symbol)
                 value = one({s for s, (t, name) in slots.items()
@@ -2520,6 +2527,21 @@ def linked_code(ctx: Context, res, code: bytes, targets, statics=None) -> tuple[
             return None, f"a relocation of type {r.type} the proof does not place, or not aligned ({r.symbol})"
         words[off:off + 4] = w.to_bytes(4, "little")
     return bytes(words), ""
+
+
+def access_bytes(w: int, pc: int = 0) -> int | None:
+    """How many bytes the load or store `w` reaches from its address (a pair both registers; 64 for a structure
+    load or store), or None for a word that is no load or store."""
+    import capstone
+    from capstone import arm64_const as c
+    from dread import symbolic
+    cs = capstone.Cs(capstone.CS_ARCH_ARM64, capstone.CS_MODE_ARM)
+    cs.detail = True
+    i = next(cs.disasm(w.to_bytes(4, "little"), pc), None)
+    if i is None or not any(o.type == c.ARM64_OP_MEM for o in i.operands):
+        return None
+    names = [cs.reg_name(o.reg) for o in i.operands if o.type == c.ARM64_OP_REG]
+    return symbolic._access_size(i.mnemonic, names)
 
 
 def fill_field(w: int, rtype: int, value: int, pc: int) -> int | None:
