@@ -1162,3 +1162,72 @@ class KillFocus(unittest.TestCase):
         got = list(equiv_test.kill_candidates(oracle, self.A, oracle.runs, [7], {id(base): [late[-1]]}))
         self.assertEqual(got[0][1], {("m", late[-1]): 7})
         self.assertIn({("m", late[35]): 7}, [o for _, o in got])   # past the first SYS_READ words
+
+
+class MinorShards(unittest.TestCase):
+    """--minor --shard K/N: every function in exactly one part, the parts of similar size."""
+
+    def test_disjoint_and_covering(self):
+        addresses = [0x7100000000 + 16 * i for i in range(2000)]   # (16-aligned: no part may be left empty)
+        for n in (1, 2, 4, 7):
+            parts = [{a for a in addresses if equiv_test.in_shard(a, (k, n))} for k in range(1, n + 1)]
+            self.assertEqual(sum(len(p) for p in parts), len(addresses))
+            self.assertEqual(set().union(*parts), set(addresses))
+            for p in parts:
+                self.assertGreater(len(p), len(addresses) / n / 2)
+
+    def test_deterministic(self):
+        self.assertEqual([equiv_test.in_shard(0x7100123450, (k, 4)) for k in range(1, 5)].count(True), 1)
+        self.assertEqual(equiv_test.in_shard(0x7100123450, (2, 4)), equiv_test.in_shard(0x7100123450, (2, 4)))
+
+
+class Resume(unittest.TestCase):
+    """--json's .jsonl companion, one verdict per line as it is reached, and --resume reading it back."""
+
+    def setUp(self):
+        self.saved = dict(equiv_test.DONE)
+
+    def tearDown(self):
+        equiv_test.DONE.clear()
+        equiv_test.DONE.update(self.saved)
+
+    def test_progress_path(self):
+        self.assertEqual(equiv_test.progress_path(Path("b/anykind_1.json")), Path("b/anykind_1.jsonl"))
+        self.assertIsNone(equiv_test.progress_path(None))
+
+    def test_round_trip_and_half_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "run.jsonl"
+            p.write_text("", encoding="utf-8")
+            equiv_test.append_verdict(p, {"file": "src/a.cpp", "address": "0x7100000100", "digest": "a1:x",
+                                          "verdict": "behaves", "detail": "d", "_src": object()})
+            equiv_test.append_verdict(p, {"file": "src/a.cpp", "address": "", "verdict": "inconclusive",
+                                          "detail": "does not compile"})
+            equiv_test.append_verdict(None, {"address": "0x1"})   # no --json: nothing written, no error
+            with p.open("a", encoding="utf-8") as fh:
+                fh.write('{"file": "src/b.cpp", "address": "0x71000')   # a run stopped mid-line
+            done = equiv_test.read_resume([p])
+            self.assertEqual(list(done), [0x7100000100])
+            self.assertEqual(done[0x7100000100]["verdict"], "behaves")
+            self.assertNotIn("_src", done[0x7100000100])
+            self.assertEqual(done[0x7100000100]["rules"], equiv_test.RULES)
+
+    def test_json_list_and_later_file_wins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a.json", Path(tmp) / "b.jsonl"
+            a.write_text('[{"address": "0x10", "digest": "a1:x", "verdict": "fail", "detail": ""}]',
+                         encoding="utf-8")
+            b.write_text('{"address": "0x10", "digest": "a1:y", "verdict": "behaves", "detail": ""}\n',
+                         encoding="utf-8")
+            self.assertEqual(equiv_test.read_resume([a, b])[0x10]["verdict"], "behaves")
+            self.assertEqual(equiv_test.read_resume([b, a])[0x10]["verdict"], "fail")
+
+    def test_resumed_needs_same_code_and_rules(self):
+        equiv_test.DONE.clear()
+        equiv_test.DONE[0x10] = {"address": "0x10", "digest": "a1:x", "verdict": "behaves"}
+        equiv_test.DONE[0x20] = {"address": "0x20", "digest": "a1:x", "verdict": "fail",
+                                 "rules": equiv_test.RULES - 1}
+        self.assertEqual(equiv_test.resumed(0x10, "a1:x")["verdict"], "behaves")
+        self.assertIsNone(equiv_test.resumed(0x10, "a1:changed"))
+        self.assertIsNone(equiv_test.resumed(0x20, "a1:x"))   # reached under older rules: judged again
+        self.assertIsNone(equiv_test.resumed(0x30, "a1:x"))
