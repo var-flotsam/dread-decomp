@@ -23,6 +23,7 @@ each file stays under the 1 MB pre-commit limit. Columns: address,size,name,name
                functions, past the end of the module) or "linker" (PLT stubs and padding).
 
 Usage: python tools/gen_functions_csv.py --version 2.1.0
+       python tools/gen_functions_csv.py --version 2.1.0 --out build/fnlist/2.1.0   # elsewhere, data/ untouched
 """
 
 from __future__ import annotations
@@ -78,17 +79,9 @@ SUBSYSTEM_RULES = [
     (r"^S[A-Z]\w*", "game"),
 ]
 
-# Code we don't decompile as game code: vendored upstream (Lua, dlmalloc), Nintendo
-# middleware/SDK (nn::atk, nn::), and the C/C++ runtime. Marked L, like BotW's
-# "library function" status, and excluded from progress.
-LIBRARY_SUBSYSTEMS = {"middleware/nn-atk", "sdk", "runtime", "lua", "dlmalloc", "import", "linker"}
-# Entries that are not code anyone wrote, so there is nothing to decompile (status L):
-#   import  Ghidra's placeholders for imported functions (`<EXTERNAL>::...`), at addresses past the
-#           end of the module; the import itself is declared in a header and, in the port, provided
-#           by port/runtime or trapped by tools/port_link.py.
-#   linker  PLT stubs (adrp x16; ldr x17; add x16; br x17), which the linker generates for every
-#           imported function, and padding between functions (nop, or the 0xe7ffdefe filler).
-PADDING_WORDS = {0xD503201F, 0xE7FFDEFE, 0x00000000}
+# Which subsystems are library code (status L) and the words that are padding: tools/dread/library.py, which
+# tools/fnlist_check.py shares.
+from dread.library import INFERRED_NOT_LIBRARY, LIBRARY_SUBSYSTEMS, PADDING_WORDS, is_library, is_plt_stub  # noqa: E402,F401
 
 
 def non_code(img: Image, addr: int, size: int) -> str | None:
@@ -97,33 +90,11 @@ def non_code(img: Image, addr: int, size: int) -> str | None:
     if off >= len(img.data):  # by address: Ghidra also gives PLT stubs and some thunks <EXTERNAL>:: names
         return "import"
     if size == 16 and off + 16 <= len(img.data):
-        w = [img.u32(off + 4 * i) for i in range(4)]
-        if (w[0] & 0x9F00001F == 0x90000010 and w[1] & 0xFFC003FF == 0xF9400211
-                and w[2] & 0xFFC003FF == 0x91000210 and w[3] == 0xD61F0220):
+        if is_plt_stub([img.u32(off + 4 * i) for i in range(4)]):
             return "linker"
     if size % 4 == 0 and 0 < size <= 16 and off + size <= len(img.data)             and all(img.u32(off + i) in PADDING_WORDS for i in range(0, size, 4)):
         return "linker"
     return None
-# Subsystems where a neighbour's inferred subsystem ("lua?") does not make a function library code:
-# the game added its own functions to Lua's auxiliary library (luaL_testudata, ...), between ones
-# tools/sigmatch.py matches to lib/lua, and nothing in lib/lua provides them. Only a matched name is
-# library there. Likewise "runtime": the C++ library's templates are instantiated in the game's own
-# units (GUI::CSlotInfoComposition's unit holds four std::basic_stringstream thunks), and an inferred
-# "runtime?" made the class's constructor, virtual getter and helpers library code that nothing
-# generated or lifted (the port trapped on them after a press on the title, 2026-11-08).
-INFERRED_NOT_LIBRARY = {"lua", "runtime"}
-
-
-def is_library(subsystem: str, name_source: str) -> bool:
-    """Whether a function of `subsystem` ("x?" when inferred from its neighbours) is library code (L).
-    In an INFERRED_NOT_LIBRARY subsystem an inferred one is library only when its name says so (a
-    symbol or a match against vendored code: the std::basic_stringstream thunks in a GUI unit)."""
-    base_sub = subsystem.rstrip("?")
-    if base_sub not in LIBRARY_SUBSYSTEMS:
-        return False
-    if subsystem.endswith("?") and base_sub in INFERRED_NOT_LIBRARY:
-        return name_source in ("symbol", "library")
-    return True
 
 
 # Second-pass labelling for functions the name and neighbour rules leave without a subsystem.
@@ -217,18 +188,29 @@ def subsystem_for(name: str) -> str | None:
     return None
 
 
+def extents(recon: Path, export: Path) -> tuple[dict[int, int], dict[int, dict]]:
+    """The functions of the module, address -> size, and Ghidra's record of each function it found: every
+    .eh_frame entry at its own size, then every other Ghidra function at its body's extent."""
+    eh = {int(a, 16): n for a, n in json.loads((recon / "main_eh_functions.json").read_text())}
+    with open(export / "main_functions.jsonl", encoding="utf-8") as f:
+        ghidra = {int(r["entry"], 16): r for r in map(json.loads, f)}
+    funcs: dict[int, int] = dict(eh)
+    for a, r in ghidra.items():
+        funcs.setdefault(a, int(r["max"], 16) - a + 1)
+    return funcs, ghidra
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--version", required=True)
+    ap.add_argument("--out", type=Path, default=ROOT / "data", metavar="DIR",
+                    help="write functions/main_XX.csv and reflection_types.csv under DIR instead of data/ (statuses "
+                         "are still carried over from data/functions/); tools/fnlist_check.py --derived uses it")
     args = ap.parse_args()
     recon = ROOT / "build" / "recon" / args.version
     export = ROOT / "build" / "ghidra_export" / args.version
 
-    eh = {int(a, 16): n for a, n in json.loads((recon / "main_eh_functions.json").read_text())}
-    ghidra = {int(f["entry"], 16): f for f in map(json.loads, open(export / "main_functions.jsonl"))}
-    funcs: dict[int, int] = dict(eh)
-    for a, f in ghidra.items():
-        funcs.setdefault(a, int(f["max"], 16) - a + 1)
+    funcs, ghidra = extents(recon, export)
 
     names: dict[int, tuple[str, str]] = {}  # addr -> (name, source)
 
@@ -396,12 +378,13 @@ def main() -> int:
             sub[a] = kind
 
     # One file per MiB of address space keeps each under the 1 MB pre-commit limit.
-    out_dir = ROOT / "data" / "functions"
+    out_dir = args.out / "functions"
     out_dir.mkdir(parents=True, exist_ok=True)
     old_status = {}
-    for old in out_dir.glob("main_*.csv"):
+    for old in (ROOT / "data" / "functions").glob("main_*.csv"):
         with old.open(newline="") as f:
             old_status.update({r["address"]: r["status"] for r in csv.DictReader(f)})
+    for old in out_dir.glob("main_*.csv"):
         old.unlink()
     chunks: dict[int, list[int]] = {}
     for a in ordered:
@@ -420,7 +403,7 @@ def main() -> int:
                 name, source = chosen_names.get(a, (name, source))
                 w.writerow([addr, funcs[a], name, source, subsystem, status])
 
-    rt = ROOT / "data" / "reflection_types.csv"
+    rt = args.out / "reflection_types.csv"
     with rt.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["type", "kind", "parent", "size", "getter"])
@@ -434,7 +417,7 @@ def main() -> int:
         by_src[s] = by_src.get(s, 0) + 1
     print(f"{total} functions; named {total - by_src.get('unknown', 0)} "
           f"({(total - by_src.get('unknown', 0)) / total:.1%}); by source: {by_src}")
-    print(f"{len(types)} reflected types written to {rt.relative_to(ROOT)}")
+    print(f"{len(types)} reflected types written to {rt}")
     return 0
 
 

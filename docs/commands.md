@@ -111,6 +111,7 @@ Generate data/functions/main_XX.csv and data/reflection_types.csv.
 
 ```sh
 python tools/gen_functions_csv.py --version 2.1.0
+python tools/gen_functions_csv.py --version 2.1.0 --out build/fnlist/2.1.0   # elsewhere, data/ untouched
 ```
 
 ### `tools/sigmatch.py`
@@ -444,6 +445,16 @@ Fail a change that turns a matched function (status O) back into anything else.
 ```sh
 python tools/lost_matches.py --base origin/main               # working tree vs the base (CI)
 python tools/lost_matches.py --base REF --head REF            # two commits, e.g. a past merge
+```
+
+### `tools/fnlist_check.py`
+
+Check the function list (data/functions/main_XX.csv), the denominator of every progress figure.
+
+```sh
+python tools/fnlist_check.py --base origin/main               # working tree vs the base (CI, policy job)
+python tools/fnlist_check.py --base REF --head REF            # two commits
+python tools/fnlist_check.py --version 2.1.0 [--derived]      # against the dump (CI, self-hosted check job)
 ```
 
 ### `tools/name_check.py`
