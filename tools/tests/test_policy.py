@@ -11,7 +11,13 @@ class Rules(unittest.TestCase):
     def test_listing(self):
         lines = "".join(f"71{i:08x}: " + "ld" + "r x0, [x1]\n" for i in range(4))
         self.assertTrue(policy_check.LISTING.search(lines))
-        self.assertFalse(policy_check.LISTING.search(lines.split("\n", 1)[0] + "\n"))
+        self.assertTrue(policy_check.LISTING.search(lines.split("\n", 1)[0] + "\n"))
+
+    def test_single_line_caught(self):
+        mn = "ld" + "r x0, [x1]"
+        for prefix in ("", "// ", "/* ", " * ", "# ", "; "):
+            self.assertTrue(policy_check.LISTING.search(f"{prefix}71000100a0: {mn}\n"), prefix)
+        self.assertTrue(policy_check.LISTING.search(f"// 71000100a0: {mn}"))  # no trailing newline
 
     @staticmethod
     def _run(prefix, n=3, addr="71" + "0000a0", body=None):
@@ -30,7 +36,7 @@ class Rules(unittest.TestCase):
         mn = "ld" + "r"
         prose = f"// the loader runs `{mn} x0, [x1]` first, then the table at 0x71000100a0 is read\n" * 3
         self.assertFalse(policy_check.LISTING.search(prose))
-        self.assertFalse(policy_check.LISTING.search("// one line: 71000100a0: " + mn + " x0, [x1]\n"))
+        self.assertFalse(policy_check.LISTING.search("// the " + mn + " x0, [x1] form is used\n"))
         consts = "".join(f"// 0x71000100{i:02x} and the next one\n" for i in range(4))
         self.assertFalse(policy_check.LISTING.search(consts))
         self.assertFalse(policy_check.LISTING.search("constexpr u64 kBase = 0x71000100a0;\n" * 4))

@@ -5,8 +5,9 @@ Rejects (as tools/hooks/pre-commit does for staged files, plus content checks):
   - anything under orig/ or build/ (local-only);
   - console binaries, containers and key files by extension;
   - files over 1 MB;
-  - text that looks like an assembly listing (two or more consecutive lines of address, optional
-    encoding bytes, AArch64 mnemonic and operands, bare or behind comment markers) or a key file (`name = <32+ hex digits>` lines);
+  - text that looks like an assembly listing (even one line of address, optional encoding
+    bytes, AArch64 mnemonic and operands, bare or behind comment markers) or a key file
+    (`name = <32+ hex digits>` lines);
   - personal data: a home directory path with a user name in it, or an email address other
     than a GitHub noreply address.
 
@@ -46,7 +47,7 @@ TARGET = r"(?:(?:0x)?[0-9a-f]{6,}\b|\.|fn_|loc_|lab_)"
 _LISTING_LINE = (r"^[ \t]*(?:[/*#;][ \t]*)*(?:(?:0x)?71[0-9a-f]{8}:?|0x[0-9a-f]{1,8}:)[ \t]+"
                  r"(?:(?:[0-9a-f]{8}|(?:[0-9a-f]{2}[ \t]){3}[0-9a-f]{2})[ \t]+)?"
                  rf"(?:{NO_OPERANDS}\b|{INSN}[ \t]+{FIRST_OPERAND}|{BRANCH}[ \t]+{TARGET})[^\n]*\n")
-LISTING = re.compile(rf"(?:{_LISTING_LINE}){{2,}}", re.M | re.I)
+LISTING = re.compile(_LISTING_LINE.replace(r"[^\n]*\n", r"[^\n]*(?:\n|\Z)"), re.M | re.I)
 KEYS = re.compile(r"(?:^[ \t]*[a-z_0-9]+[ \t]*=[ \t]*[0-9a-f]{32,}[ \t]*\n){2,}", re.M | re.I)
 # A personal home directory: C:\Users\<name>\..., /c/Users/<name>/..., /home/<name>/..., /Users/<name>/...
 # (environment-variable forms like %USERPROFILE% and $HOME, and <placeholders>, are fine).
