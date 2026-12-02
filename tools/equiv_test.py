@@ -152,7 +152,8 @@ Usage:
   python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
   python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
   python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlier run left to a passing mutant
-  ... --shard K/N      # with --drafts, --all-drafts, --survivors or --rejudge, the K-th of N parts (in parallel)
+  ... --shard K/N      # with --drafts, --all-drafts, --survivors or --rejudge, the K-th of N parts (in parallel);
+                       # with --minor, the functions whose address hashes to part K (in_shard())
   ... --work DIR       # objects and mutants under DIR instead of build/equiv/ (one per parallel run)
   ... --no-kill        # no targeted search for a passing mutant (the mutation check as before 2026-11-19)
   ... --no-tce         # no compiler equivalence for a mutant no input tells apart
@@ -160,7 +161,8 @@ Usage:
   ... --write          # record the verdicts of functions under src/ in data/equivalence.csv
   ... --symbolic       # accepted, does nothing: both proofs run by default since 2026-12-01
   ... --prove-only     # the renaming walk and the symbolic proof only: a dry run, nothing written
-  ... --json OUT       # every verdict with its detail
+  ... --json OUT       # every verdict with its detail; each one also goes to OUT.jsonl as it is reached
+  ... --resume FILE    # take the verdicts FILE (a .jsonl or --json file) holds for code unchanged since; judge the rest
   ... --budget SECONDS # per function (default 60)
 data/equivalence.csv has one row per judged function of src/: address, the digest of the code that was judged
 (sha256 of our function's bytes in the object and of what its relocations name, a function data/names.csv
@@ -181,6 +183,7 @@ import re
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -2307,6 +2310,52 @@ def sources(args) -> list[Path]:
 
 
 ONLY: dict[Path, int] = {}
+SHARD: tuple[int, int] | None = None   # --minor --shard K/N: judge only the functions in_shard()
+DONE: dict[int, dict] = {}             # --resume: address -> the verdict an earlier run reached
+
+
+def in_shard(address: int, shard: tuple[int, int]) -> bool:
+    """--minor --shard K/N: whether a function is in part K. A hash of the address, not a row's place in a list, so
+    that the parts stay disjoint and cover every function whichever functions a run skips (--unjudged, --resume)."""
+    k, n = shard
+    return zlib.crc32(address.to_bytes(8, "little")) % n == k - 1
+
+
+def read_resume(paths: list[Path]) -> dict[int, dict]:
+    """--resume: address -> verdict, from --json files or their .jsonl companions (one verdict per line; a line a
+    stopped run left half written is skipped). A later file's verdict for an address wins."""
+    done = {}
+    for path in paths:
+        text = path.read_text(encoding="utf-8")
+        if text.lstrip().startswith("["):
+            objs = json.loads(text)
+        else:
+            objs = []
+            for line in text.splitlines():
+                with contextlib.suppress(json.JSONDecodeError):
+                    objs.append(json.loads(line))
+        for o in objs:
+            if isinstance(o, dict) and o.get("address") and o.get("digest") and o.get("verdict"):
+                done[int(o["address"], 16)] = o
+    return done
+
+
+def resumed(address: int, digest_now: str) -> dict | None:
+    """The verdict --resume holds for this function, if it was reached on the code it has now."""
+    o = DONE.get(address)
+    return o if o is not None and o["digest"] == digest_now and o.get("rules", RULES) == RULES else None
+
+
+def progress_path(json_path: Path | None) -> Path | None:
+    """--json OUT: the file each verdict is appended to as it is reached (OUT with the suffix .jsonl)."""
+    return json_path.with_suffix(".jsonl") if json_path else None
+
+
+def append_verdict(path: Path | None, o: dict) -> None:
+    """One verdict, one line, on disk before the next function is judged (a stopped run loses none)."""
+    if path is not None:
+        with path.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"rules": RULES, **{k: x for k, x in o.items() if not k.startswith("_")}}) + "\n")
 
 
 def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
@@ -2380,10 +2429,17 @@ def main() -> int:
     ap.add_argument("--no-tce", action="store_true",
                     help="no compiler equivalence for a mutant no input tells apart (as before the second 2026-11-19 change)")
     ap.add_argument("--shard", type=lambda t: tuple(int(x) for x in t.split("/")), metavar="K/N",
-                    help="with --drafts, --all-drafts, --survivors or --rejudge: only every N-th row from the K-th "
-                         "(parallel runs; give each its own --work and --json, then --write-from)")
+                    help="with --drafts, --all-drafts, --survivors or --rejudge: only every N-th row from the K-th; "
+                         "with --minor: the functions whose address hashes to part K (parallel runs; give each its "
+                         "own --work and --json, then --write-from)")
     ap.add_argument("--write", action="store_true", help="record verdicts of functions under src/ in data/equivalence.csv")
-    ap.add_argument("--json", type=Path, help="write every verdict with its detail")
+    ap.add_argument("--json", type=Path,
+                    help="write every verdict with its detail; each is also appended to the same path with the "
+                         "suffix .jsonl as it is reached, so a stopped run loses none (see --resume)")
+    ap.add_argument("--resume", type=Path, nargs="+", metavar="FILE",
+                    help="take the verdicts these .jsonl or --json files hold for functions whose code has not "
+                         "changed since (same digest) and judge only the others; the taken ones count as this "
+                         "run's (summary, --json, --write)")
     ap.add_argument("--rehash", action="store_true",
                     help="judge nothing: rewrite the rows of data/equivalence.csv still in the legacy digest format "
                          "with the current one (see rehash())")
@@ -2414,6 +2470,15 @@ def main() -> int:
         ap.error("--prove-only writes nothing and decides nothing: not with --write")
     if args.unjudged and not args.minor:
         ap.error("--unjudged goes with --minor")
+    if args.shard and not (len(args.shard) == 2 and 1 <= args.shard[0] <= args.shard[1]):
+        ap.error("--shard K/N: 1 <= K <= N")
+    if args.json and progress_path(args.json) == args.json:
+        ap.error("--json OUT: not a .jsonl path (OUT.jsonl is where each verdict goes as it is reached)")
+    global SHARD
+    if args.shard and args.minor and not args.rejudge:
+        SHARD = args.shard
+    if args.resume:
+        DONE.update(read_resume(args.resume))   # (before --json's .jsonl is started afresh: it may be one of them)
     if args.prune:
         if args.rejudge or args.rehash or args.write_from or args.json:
             ap.error("--prune judges and rewrites nothing else: not with --rejudge, --rehash, --write-from or --json")
@@ -2455,7 +2520,9 @@ def main() -> int:
     for src, obj, err in compile_all(files):
         rel = src.relative_to(ROOT).as_posix() if src.is_relative_to(ROOT) else str(src)
         if err:
-            out.append({"file": rel, "address": "", "verdict": "inconclusive", "detail": f"does not compile: {err}"})
+            if SHARD is None or SHARD[0] == 1:   # (no address to shard by: the first part reports it)
+                out.append({"file": rel, "address": "", "verdict": "inconclusive",
+                            "detail": f"does not compile: {err}"})
             continue
         funcs = asmdiff.read_object(obj)
         codes = {f.symbol: f.code for f in funcs}
@@ -2463,7 +2530,7 @@ def main() -> int:
         SOURCES[obj] = rel
         results, _, _, targets = check.diff_with_targets(funcs, ctx.orig, by_name, source=rel)
         mine = [res for res in results if not res.bytes_match and ONLY.get(src.resolve(), res.address) == res.address
-                and (TARGETS is None or res.address in TARGETS)]
+                and (TARGETS is None or res.address in TARGETS) and (SHARD is None or in_shard(res.address, SHARD))]
         if not mine:
             continue
         text = with_headers(src.read_text(encoding="utf-8", errors="replace"))
@@ -2478,6 +2545,9 @@ def main() -> int:
             if sig is not None:
                 SIGNATURES[res.address] = sig
             if res.address in UNJUDGED:
+                continue
+            if (done := resumed(res.address, row["digest"])) is not None:
+                out.append(done)
                 continue
             proof = None
             if kind == "registers":   # the walk first, then the symbolic proof (the module's docstring)
@@ -2511,6 +2581,12 @@ def main() -> int:
           f"{' (the proved ones as a cross-check)' if not args.prove_only else ''}, "
           f"{len(out) - (proved_n if args.prove_only else 0)} left out (another kind of difference, or no build)",
           flush=True)
+    progress = progress_path(args.json)
+    if progress is not None:
+        progress.parent.mkdir(parents=True, exist_ok=True)
+        progress.write_text("", encoding="utf-8")
+        for o in out:
+            append_verdict(progress, o)
     if jobs:
         t = time.time()
         db = port_lift.pcode_db(words_of(ctx, [(a, obj) for a, obj, _, _ in jobs]),
@@ -2543,6 +2619,7 @@ def main() -> int:
                         + (f"{same} mutants the compiler shows equivalent ({EQUIVALENT[a][0]}); " if same else "") + d
             row = {k: x for k, x in row.items() if not k.startswith("_")}
             out.append({**row, "verdict": v, "detail": d})
+            append_verdict(progress, out[-1])
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
     counts = collections.Counter(o["verdict"] for o in out)
