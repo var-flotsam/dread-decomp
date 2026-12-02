@@ -283,7 +283,15 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
 - **`check-local.yml`** runs `check.py` on the runner `dread-pc` for every PR from this
   repository (`SELF_HOSTED_CHECK` is set; `docs/maintaining.md`), and `abi_facts.py --check-result-used` when
   a PR changes the modules that check loads (`ABI_PATHS`). A fork's PR skips it (counts as
-  passing), so fork PRs still need a local `check.py`.
+  passing), so fork PRs still need a local `check.py`. It also runs `fnlist_check.py --version`, the function
+  list against the dump, and with `--derived` the list regenerated and compared when a PR changes the generator
+  or its inputs (`FNLIST_PATHS`); the hosted `policy` job runs `fnlist_check.py --base` (`docs/maintaining.md`).
+- **The function list's addresses, sizes and `L` flags are generated, never edited.** Every progress figure
+  divides by them. In the 654 commits that changed `data/functions/` up to 2026-12-02 no address or size changed
+  after the first generation and no row came or went; every move into or out of `L` came with a change to
+  `tools/gen_functions_csv.py` or `data/library_symbols.csv`. `tools/fnlist_check.py --base` holds pull requests
+  to that; `data/function_list_changes.csv` (`address,change,reason`, added by the same pull request) is the
+  escape for a change no tracked file records.
 - objdiff targets: call targets are verified against the original, but data references are
   mirrored from our object without verification. String-literal relocations point at an undefined
   `.rodata.str1.1` symbol in the target.

@@ -94,7 +94,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|reloc_ceiling|vtable_addresses|class_members|class_methods|class_scope|reflection_fields|reflection_types)\.csv$|^tools/dread/|^tools/recon/image\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|reloc_ceiling|vtable_addresses|class_members|class_methods|class_scope|reflection_fields|reflection_types|library_symbols|function_list_changes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_functions_csv|fnlist_check)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -103,6 +103,14 @@ env:
   # is missing here or from DECOMP_PATHS. One line, as above.
   ABI_PATHS: >-
     ^tools/(abi_facts|asmdiff|callgraph|equiv_test|vtables|hostenv|nso|nso2elf)\.py$|^tools/recon/image\.py$|^tools/dread/(__init__|functions|global_names|names|paths)\.py$|^\.github/workflows/check-local\.yml$
+  # Changed paths that also regenerate the function list and compare it (tools/fnlist_check.py --derived, about two
+  # minutes): the generator, the modules it loads, and the tracked files that decide a row's address, size or L flag.
+  # data/functions/ is left out on purpose, as for ABI_PATHS: every check run checks it against the dump in seconds
+  # (tools/fnlist_check.py --version), and the nightly run, which always regenerates, catches the rest.
+  # tools/tests/test_decomp_paths.py fails when a module either mode loads at load time is missing here or from
+  # DECOMP_PATHS. One line, as above.
+  FNLIST_PATHS: >-
+    ^tools/(gen_functions_csv|fnlist_check|hostenv|nso|nso2elf)\.py$|^tools/recon/(image|reflection)\.py$|^tools/dread/|^data/(library_symbols|function_list_changes)\.csv$|^\.github/workflows/check-local\.yml$
 
 jobs:
   changes:
@@ -112,6 +120,7 @@ jobs:
     outputs:
       decomp: ${{ steps.decide.outputs.decomp }}
       abi: ${{ steps.diff.outputs.abi }}
+      fnlist: ${{ steps.diff.outputs.fnlist }}
       inputs: ${{ steps.inputs.outputs.hash }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
@@ -134,6 +143,7 @@ jobs:
             echo "the push's old commit ($BEFORE) is not in the history: the check runs"
             echo "paths=true" >> "$GITHUB_OUTPUT"
             echo "abi=true" >> "$GITHUB_OUTPUT"
+            echo "fnlist=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           # --no-renames: a file moved out of a watched path (src/ to drafts/) lists its old path too.
@@ -151,6 +161,13 @@ jobs:
           else
             echo "(none: that step is skipped)"
             echo "abi=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "the ones the function list's regeneration depends on:"
+          if grep -E "$FNLIST_PATHS" "$RUNNER_TEMP/changed.txt"; then
+            echo "fnlist=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "(none: the list is checked against the dump only, not regenerated)"
+            echo "fnlist=false" >> "$GITHUB_OUTPUT"
           fi
       # Every input of the check at the commit under test (for a pull request, its merge with the base),
       # as one hash: the blob or submodule commit of each tracked path in DECOMP_PATHS. A run that passed
@@ -283,6 +300,25 @@ jobs:
           (Get-Process -Id $PID).PriorityClass = 'Normal'
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           & $py tools/abi_facts.py --version 2.1.0 --check-result-used
+          exit $LASTEXITCODE
+      # The function list, the denominator of every progress figure, against the dump (tools/fnlist_check.py; review of
+      # 2026-12-01, V5): the rows' addresses and sizes are the ones .eh_frame and the Ghidra export (build\ghidra_export,
+      # a junction as above) give, they lie in the text section, and the bytes no row covers are padding; seconds, on
+      # every run. With --derived it also regenerates the list into build\fnlist and compares addresses, sizes and L
+      # flags (about two minutes): when a pull request or push changes FNLIST_PATHS, and on every nightly and manual
+      # run. Prints addresses, names and counts only.
+      - name: Function list (tools/fnlist_check.py)
+        shell: powershell
+        env:
+          DERIVE: ${{ needs.changes.result != 'success' || needs.changes.outputs.fnlist == 'true' }}
+        run: |
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          if ($env:DERIVE -eq 'true') {
+            & $py tools/fnlist_check.py --version 2.1.0 --derived
+          } else {
+            & $py tools/fnlist_check.py --version 2.1.0
+          }
           exit $LASTEXITCODE
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
       # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.

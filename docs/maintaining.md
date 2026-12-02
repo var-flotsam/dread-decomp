@@ -155,12 +155,25 @@ depends on (every `tools/` module it imports, transitively, and the `data/` file
 fails when one is missing from `DECOMP_PATHS`; a file `check.py` reads some other way still has to be
 added by hand. Both path filters diff with `--no-renames`, so a move out of a watched path counts
 (since 2026-12-01). To force a full check on a pull request, run the workflow by hand on its branch.
-The job's last check, `tools/abi_facts.py --check-result-used` (since 2026-12-02, review follow-up (e): the
+The job's `tools/abi_facts.py --check-result-used` step (since 2026-12-02, review follow-up (e): the
 result-used facts `equiv_test.py` relies on agree with a whole-graph fixed point; about six minutes; it reads the
 dump and `build\ghidra_export`, a junction in the runner's checkout), runs only when the changed paths match the
 narrower `ABI_PATHS` (the modules that check loads; `data/functions/` is left out, since matches change statuses
 there), and on every nightly and manual run. `test_decomp_paths.py` fails when a module it loads is missing from
 `ABI_PATHS` or `DECOMP_PATHS`.
+The job's last check, `tools/fnlist_check.py --version 2.1.0` (since 2026-12-02, review of 2026-12-01, V5), holds
+the function list, the denominator of every progress figure, to the dump: every row's address and size is the one
+`.eh_frame` or the Ghidra export gives (`gen_functions_csv.extents`), rows lie in the text section (import
+placeholders past the module's end), the rows the generator classes as PLT stubs or padding are exactly the
+`linker` rows, and the bytes no row covers are padding, the module header or the PLT's header. It takes about a
+second and runs on every check. With `--derived` it also regenerates the list into `build\fnlist` and fails a row
+whose presence, size or `L` flag differs (about two minutes; names and subsystems are counted, not failed); that
+runs when the changed paths match `FNLIST_PATHS` (the generator, the modules it loads, `data/library_symbols.csv`,
+`data/function_list_changes.csv`) and on every nightly and manual run. Its hosted half is the `policy` job's
+`fnlist_check.py --base`: a pull request may add, remove or resize a row, or move one into or out of `L`, only
+together with a change to the generator or its tracked inputs, or with a row per address that it adds to
+`data/function_list_changes.csv` (`address,change,reason`; for a change no tracked file records, such as a new
+Ghidra export).
 The hosted `compile` job (`build.yml`) is skipped the same way, but only on pull requests that change
 nothing outside `docs/` and Markdown files (its `docs-only` job decides).
 
