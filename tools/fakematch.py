@@ -94,7 +94,8 @@ Usage:
   python tools/fakematch.py --unset --strict --base origin/main
                                                 # exit 1 on such a read in a changed file (CI, compile job),
                                                 # unless its declaration says the original leaves it unset
-                                                # (UNSET_MARK in a comment on or directly above it)
+                                                # (UNSET_MARK in a comment on or directly above it), or on
+                                                # a file that does not compile (UNSET-NOT-COMPILED line)
   python tools/fakematch.py --unneeded-barriers [--write] [--list] [PATH...]
                                                 # compile each file without each barrier: one that changes no
                                                 # function's code is not needed (--write removes it; --list also
@@ -1196,8 +1197,11 @@ def unneeded_inlining(files: list[Path], write: bool, jobs: int = 8,
     return sorted(rows, key=lambda r: (r["file"], r["line"]))
 
 
-UNSET_FLAGS =["-fsyntax-only", "-Wuninitialized", "-Wsometimes-uninitialized"]
-UNSET_LINE = re.compile(r":(\d+):\d+: warning: (variable '.*' is (?:used )?uninitialized.*?) \[-W")
+# -Wconditional-uninitialized ("may be uninitialized when used here") is the one that sees a read on a path
+# the other two do not decide, such as a loop's second pass reading what its first pass set (review Q5).
+UNSET_FLAGS = ["-fsyntax-only", "-Wuninitialized", "-Wsometimes-uninitialized", "-Wconditional-uninitialized"]
+UNSET_LINE = re.compile(r":(\d+):\d+: warning: (variable '.*' (?:is (?:used )?|may be )uninitialized.*?) \[-W")
+UNSET_ERROR = re.compile(r": (?:fatal )?error: (.*)")
 UNSET_DECL = re.compile(r":(\d+):\d+: note: initialize the variable '(.*)' to silence this warning")
 # The words that mark a read the original program itself makes (CLAUDE.md, "No unset values": a variable the
 # original leaves unset on a path stays, with a comment at its declaration saying so). --strict accepts a
@@ -1247,13 +1251,25 @@ def unset_in_original(lines: list[str], decl: int | None) -> bool:
     return False
 
 
-def unset_reads(files: list[Path], jobs: int = 8) -> list[tuple[str, int, str, bool]]:
+def compile_failure(returncode: int, stderr: str) -> str | None:
+    """Why a syntax-only compile failed, or None when it did not: the first error the compiler printed, else
+    its exit status. A file that does not compile has no warnings to read, so it must not pass as clean."""
+    if returncode == 0:
+        return None
+    for line in stderr.splitlines():
+        if m := UNSET_ERROR.search(line):
+            return m.group(1).strip()
+    return f"the compiler exited with status {returncode}"
+
+
+def unset_scan(files: list[Path], jobs: int = 8) -> tuple[list[tuple[str, int, str, bool]], list[tuple[str, str]]]:
     """Every read of a variable before it is set that the project compiler sees in these sources (syntax only,
-    its -Wuninitialized and -Wsometimes-uninitialized): [(file, line, message, unset in the original)]. Such a
-    text has no behaviour of its own, so a byte match of it proves nothing about what the source says: a local
-    left unset and passed to a callee to reproduce an argument register the original does not load, a result
-    left unset on one path, or a use moved above its assignment. The last field says the declaration is marked
-    as one the original program itself leaves unset (unset_in_original). Needs the project compiler; no dump."""
+    UNSET_FLAGS): [(file, line, message, unset in the original)], and the files it could not compile:
+    [(file, first error)]. Such a read has no behaviour of its own, so a byte match of it proves nothing about
+    what the source says: a local left unset and passed to a callee to reproduce an argument register the
+    original does not load, a result left unset on one path, or a use moved above its assignment. The last
+    field says the declaration is marked as one the original program itself leaves unset (unset_in_original).
+    Needs the project compiler; no dump."""
     from concurrent.futures import ThreadPoolExecutor
     import buildcfg
 
@@ -1264,15 +1280,50 @@ def unset_reads(files: list[Path], jobs: int = 8) -> list[tuple[str, int, str, b
             del cmd[i:i + 2]
         cmd = [c for c in cmd if c != "-c"] + UNSET_FLAGS
         r = subprocess.run(cmd, capture_output=True, text=True)
+        rel = f.relative_to(ROOT).as_posix()
         found = unset_diagnostics(r.stderr)
         lines = f.read_text(encoding="utf-8", errors="replace").splitlines() if found else []
-        return [(f.relative_to(ROOT).as_posix(), n, text, unset_in_original(lines, decl))
-                for n, text, decl in found]
-    out: list[tuple[str, int, str, bool]] = []
+        failed = compile_failure(r.returncode, r.stderr)
+        return ([(rel, n, text, unset_in_original(lines, decl)) for n, text, decl in found],
+                [(rel, failed)] if failed else [])
+    reads: list[tuple[str, int, str, bool]] = []
+    failures: list[tuple[str, str]] = []
     with ThreadPoolExecutor(jobs) as pool:
-        for found in pool.map(one, [f for f in files if f.suffix == ".cpp"]):
-            out += found
-    return sorted(out)
+        for found, failed in pool.map(one, [f for f in files if f.suffix == ".cpp"]):
+            reads += found
+            failures += failed
+    return sorted(reads), sorted(failures)
+
+
+def unset_reads(files: list[Path], jobs: int = 8) -> list[tuple[str, int, str, bool]]:
+    """unset_scan's reads alone."""
+    return unset_scan(files, jobs)[0]
+
+
+def report_unset(found: list[tuple[str, int, str, bool]], failures: list[tuple[str, str]], nfiles: int,
+                 strict: bool) -> int:
+    """Print --unset's report; the exit status: 1 under `strict` on an unmarked read or a file that did not
+    compile (every hand-written source compiles today, so one that does not is new, and its reads unknown)."""
+    for path, line, text, original in found:
+        print(f"{path}:{line}  {text}" + ("  (unset in the original)" if original else ""))
+    for path, why in failures:
+        print(f"UNSET-NOT-COMPILED {path}: {why}")
+    bad = [r for r in found if not r[3]]
+    print(f"{nfiles} files: {len(found)} reads of a variable that is not set, in "
+          f"{len({r[0] for r in found})} files; {len(found) - len(bad)} marked as the original's own; "
+          f"{len(failures)} files not compiled")
+    status = 0
+    if strict and bad:
+        print(f"error: {len(bad)} unmarked: give the callee's parameter the type UnkNoArg, take it out of the "
+              f"declaration, or set the variable; only a read the original program itself makes stays, with "
+              f"'{UNSET_MARK}' in a comment at its declaration (CLAUDE.md, \"No unset values\")",
+              file=sys.stderr)
+        status = 1
+    if strict and failures:
+        print(f"error: {len(failures)} files did not compile, so their reads were not seen (UNSET-NOT-COMPILED "
+              f"lines): fix the source, or the compiler setup when every file fails", file=sys.stderr)
+        status = 1
+    return status
 
 
 def main() -> int:
@@ -1297,19 +1348,8 @@ def main() -> int:
     files = changed_files(args.base) if args.base else [p.resolve() for p in args.paths] or [ROOT / "src"]
     files = hand_written(files)
     if args.unset:
-        found = unset_reads(files)
-        for path, line, text, original in found:
-            print(f"{path}:{line}  {text}" + ("  (unset in the original)" if original else ""))
-        bad = [r for r in found if not r[3]]
-        print(f"{len(files)} files: {len(found)} reads of a variable that is not set, in "
-              f"{len({r[0] for r in found})} files; {len(found) - len(bad)} marked as the original's own")
-        if args.strict and bad:
-            print(f"error: {len(bad)} unmarked: give the callee's parameter the type UnkNoArg, take it out of the "
-                  f"declaration, or set the variable; only a read the original program itself makes stays, with "
-                  f"'{UNSET_MARK}' in a comment at its declaration (CLAUDE.md, \"No unset values\")",
-                  file=sys.stderr)
-            return 1
-        return 0
+        found, failures = unset_scan(files)
+        return report_unset(found, failures, len(files), args.strict)
     if args.unneeded_inlining:
         rows = unneeded_inlining(files, args.write)
         for r in rows:

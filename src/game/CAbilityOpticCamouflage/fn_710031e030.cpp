@@ -99,20 +99,12 @@ template unsigned std::__sort5<C&, E*>(E*, E*, E*, E*, E*, C&);
 template bool std::__insertion_sort_incomplete<C&, E*>(E*, E*, C&);
 template void std::__insertion_sort_3<C&, E*>(E*, E*, C&);
 
-// NON_MATCHING(minor): libc++ 9.0.1's std::__sort; the game's copy lays the blocks out in another
-// order (as fn_710117c430 does) and halves lengths as unsigned. Same behaviour.
 void fn_710031e030(E*, E*, C&)
     __attribute__((alias("_ZNSt3__16__sortIR17UnkCmp_710031e030P19UnkEntry_710031e030EEvT0_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
 unsigned fn_710031eaa0(E*, E*, E*, C&)
     __attribute__((alias("_ZNSt3__17__sort3IR17UnkCmp_710031e030P19UnkEntry_710031e030EEjT0_S5_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
 unsigned fn_710031f110(E*, E*, E*, E*, C&)
     __attribute__((alias("_ZNSt3__17__sort4IR17UnkCmp_710031e030P19UnkEntry_710031e030EEjT0_S5_S5_S5_T_")));
-// NON_MATCHING(minor): the same operations, but a swap's temporary and handles get other
-// registers, so fewer tails are merged. Same behaviour.
 unsigned fn_710031f550(E*, E*, E*, E*, E*, C&)
     __attribute__((alias("_ZNSt3__17__sort5IR17UnkCmp_710031e030P19UnkEntry_710031e030EEjT0_S5_S5_S5_S5_T_")));
 void fn_710031fad0(E*, E*, C&)

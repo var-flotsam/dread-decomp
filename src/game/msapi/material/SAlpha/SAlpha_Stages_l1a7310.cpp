@@ -47,8 +47,6 @@ static inline UnkStage_l1a7310& AddStage(UnkStages_l1a7310* stages) {
     return n ? end[-1] : *end;
 }
 
-// NON_MATCHING(minor): the block reader's first argument, which it does not read, is null here; the
-// original leaves x0 as the previous call returned it.
 void fn_71001a7310(UnkMaterial* self, CRntFile* file, base::global::CRntVector<u64>* list) {
     auto* stages = reinterpret_cast<UnkStages_l1a7310*>(list);
     s32 count = 0;

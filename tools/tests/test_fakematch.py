@@ -1,5 +1,7 @@
 """tools/fakematch.py on small inline sources (no game data)."""
 
+import contextlib
+import io
 import subprocess
 import tempfile
 import unittest
@@ -431,6 +433,52 @@ class Unset(unittest.TestCase):
             "/r/a.cpp:33:10: note: initialize the variable 'x' to silence this warning\n")
         self.assertEqual([d for _, _, d in fakematch.unset_diagnostics(stderr)], [33, 33])
         self.assertEqual([d for _, _, d in fakematch.unset_diagnostics(self.STDERR)], [13, None])
+
+    def test_a_conditional_read_is_taken_with_its_declaration(self):
+        """Review Q5: a loop's later pass reading what an earlier one set is only -Wconditional-uninitialized's."""
+        self.assertIn("-Wconditional-uninitialized", fakematch.UNSET_FLAGS)
+        stderr = (
+            "/r/src/game/b.cpp:61:22: warning: variable 'first' may be uninitialized when used here "
+            "[-Wconditional-uninitialized]\n"
+            "/r/src/game/b.cpp:58:15: note: initialize the variable 'first' to silence this warning\n")
+        self.assertEqual(fakematch.unset_diagnostics(stderr),
+                         [(61, "variable 'first' may be uninitialized when used here", 58)])
+
+
+class UnsetCompileFailure(unittest.TestCase):
+    """A file that does not compile prints no warnings; it must not pass as having no unset reads."""
+
+    def test_a_clean_compile_is_no_failure(self):
+        self.assertIsNone(fakematch.compile_failure(0, "/r/a.cpp:3:1: warning: variable 'x' is uninitialized "
+                                                       "when used here [-Wuninitialized]\n"))
+
+    def test_the_first_error_is_the_reason(self):
+        stderr = ("/r/a.cpp:1:10: fatal error: 'game/Missing.h' file not found\n"
+                  "/r/a.cpp:9:3: error: use of undeclared identifier 'q'\n")
+        self.assertEqual(fakematch.compile_failure(1, stderr), "'game/Missing.h' file not found")
+
+    def test_a_failure_with_no_error_line_still_counts(self):
+        self.assertEqual(fakematch.compile_failure(3, ""), "the compiler exited with status 3")
+
+    def report(self, found, failures, strict):
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            status = fakematch.report_unset(found, failures, 2, strict)
+        return status, out.getvalue()
+
+    def test_strict_fails_on_a_file_not_compiled(self):
+        status, out = self.report([], [("src/game/a.cpp", "boom")], strict=True)
+        self.assertEqual(status, 1)
+        self.assertIn("UNSET-NOT-COMPILED src/game/a.cpp: boom", out)
+        self.assertIn("1 files not compiled", out)
+
+    def test_without_strict_it_is_reported_only(self):
+        self.assertEqual(self.report([], [("src/game/a.cpp", "boom")], strict=False)[0], 0)
+
+    def test_marked_reads_and_no_failures_pass(self):
+        found = [("src/game/a.cpp", 9, "variable 'x' may be uninitialized when used here", True)]
+        self.assertEqual(self.report(found, [], strict=True)[0], 0)
+        self.assertEqual(self.report([(*found[0][:3], False)], [], strict=True)[0], 1)
 
 
 class UnsetInOriginal(unittest.TestCase):

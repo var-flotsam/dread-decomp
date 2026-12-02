@@ -91,7 +91,7 @@ bool WriteFlagsetValueAsBitNamesText(UnkTextWriter_b0166* self, UnkTypedValue_b0
     bool any = false;
     const UnkEnumEntry_b0166* entries = reinterpret_cast<const UnkEnumEntry_b0166*>(flags->m_values.data);
     for (const UnkEnumEntry_b0166 *it = entries, *end = entries + flags->m_values.count; it != end; ++it) {
-        if (!((1ul << it->bit) & bits))
+        if (!((u64(1) << it->bit) & bits))
             continue;
         if (any)
             CRntString_AppendCString(&text, ", ");

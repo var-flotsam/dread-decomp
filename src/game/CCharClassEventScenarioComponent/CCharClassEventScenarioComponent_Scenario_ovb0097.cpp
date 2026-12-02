@@ -58,7 +58,7 @@ struct UnkScenarioTimer_ovb0097 {
     UnkScenarioTimer_ovb0097() {
         field_0x10 = 0;
         field_0x8 = 0;
-        field_0x0 = ~0ul;
+        field_0x0 = ~u64(0);
     }
     // Copied bitwise (the original reloads the count after each element).
     UnkScenarioTimer_ovb0097(const UnkScenarioTimer_ovb0097& o) { __builtin_memcpy(this, &o, sizeof(o)); }

@@ -70,10 +70,7 @@ struct UnkOwned {
     }
 };
 
-// NON_MATCHING(minor): the value array and the count swap registers in the second loop, whose
-// compare takes the count already widened.
 void fn_7100ae31f8(UnkIdRecordTable<UnkOwned<UnkKeyedStrIds, fn_7100ae2df8>>* self);
-// NON_MATCHING(minor): as fn_7100ae31f8.
 
 void fn_71000a57f8(UnkIdRecordTable<UnkIdRecord18>* self) { Clear(self); }
 

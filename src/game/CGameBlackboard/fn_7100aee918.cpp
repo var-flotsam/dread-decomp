@@ -221,9 +221,6 @@ using UnkIdPairArrayMap = UnkIdMap<UnkPairArrayValue>;
 void fn_7100e5854c(UnkIdPairArrayMap* self, u32 capacity);
 void fn_7100e588d0(UnkIdPairArrayMap* self);
 
-// NON_MATCHING(minor): in the key loop the original steps the old key with its own pointer;
-// ours addresses it from the shared index.
-
 // Ids to keyed tables of ids (the values are destroyed by fn_71000df388).
 using UnkKeyedStrIdsMap = UnkIdMap<UnkKeyedStrIds>;
 

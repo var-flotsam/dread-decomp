@@ -64,7 +64,40 @@ from image import BASE, R_AARCH64_RELATIVE, Image  # noqa: E402
 from dread import global_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME_RE = re.compile(r"fn_([0-9a-fA-F]{10})")
+NAME_RE = re.compile(r"fn_([0-9a-fA-F]{10})")   # any mention; symbol_address() decides what a definition is
+_IDENT = re.compile(r"[A-Za-z_]\w*")
+
+
+def symbol_address(symbol: str) -> int | None:
+    """The original address a compiled function's (mangled) symbol names by itself, or None: `fn_<addr>` as a
+    whole identifier of it (the function's own name, in any scope), or as the end of a whole tag identifier
+    `<Tag>_fn_<addr>` in a template argument (UnkRefl_fn_<addr>, UnkClone_fn_<addr>: how the reflection and
+    clone templates name the instantiation that is that function) or in a scope (`Unk_fn_<addr>::Unk_fn_<addr>()`,
+    a class named for its constructor: the Phase 3 samples). Not taken: fn_<addr> inside a longer identifier
+    (`fn_<addr>_helper`, `fn_<addr>0`, `Myfn_<addr>`), and a free function whose own name is a tag
+    (`Unk_fn_<addr>()`). An unmangled (extern "C") symbol counts only when it is exactly fn_<addr>. The
+    identifier's length prefix decides where it starts and ends, so a name next to it (`UnkStruct_0x18` then
+    `fn_<addr>`, mangled `14UnkStruct_0x1813fn_<addr>`) is apart."""
+    if not symbol.startswith("_Z"):
+        m = NAME_RE.fullmatch(symbol)
+        return int(m.group(1), 16) if m else None
+    for m in NAME_RE.finditer(symbol):
+        end, s = m.end(), m.start()
+        while s > 2:
+            ident = symbol[s:end]
+            exact = s == m.start()
+            if exact or (ident.endswith("_" + m.group(0)) and _IDENT.fullmatch(ident)):
+                j = s
+                while j > 2 and symbol[j - 1].isdigit():
+                    j -= 1
+                    if int(symbol[j:s]) == end - s:
+                        if exact or j > 2:
+                            return int(m.group(1), 16)
+                        break
+            if not (symbol[s - 1].isalnum() or symbol[s - 1] == "_"):
+                break
+            s -= 1
+    return None
 # A symbol that *is* an original function or global (optionally namespaced: callee::, folded::,
 # noret::, base::), as opposed to one that merely mentions an address (Unk_fn_<addr>::...).
 # unk_<addr> is the older spelling of g_unk_<addr>.
@@ -401,8 +434,9 @@ def diff_functions(functions: list[ObjFunction], original: Original, resolve=Non
     """
     results = []
     for fn in functions:
-        m = NAME_RE.search(fn.symbol)
-        addr = int(m.group(1), 16) if m else (resolve(fn.symbol) if resolve else None)
+        addr = symbol_address(fn.symbol)
+        if addr is None and resolve:
+            addr = resolve(fn.symbol)
         if addr is None:
             continue
         if addr not in original.sizes:
@@ -431,7 +465,7 @@ def diff_functions(functions: list[ObjFunction], original: Original, resolve=Non
 def diff_object(obj: Path, original: Original, resolve=None, strict: bool = False) -> list[FunctionResult]:
     """Diff every function in obj that maps to an original address.
 
-    A symbol maps through fn_<addr> in its name, or through resolve(symbol) -> address|None.
+    A symbol maps through the fn_<addr> it names (symbol_address), or through resolve(symbol) -> address|None.
     strict=True also rejects a byte match whose relocations name the wrong target (diff_functions).
     """
     return diff_functions(read_object(obj), original, resolve, strict)
