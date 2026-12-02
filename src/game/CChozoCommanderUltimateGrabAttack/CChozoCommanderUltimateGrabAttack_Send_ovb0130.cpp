@@ -37,7 +37,7 @@ bool fn_7100440140(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
     if (kind == 12 && self->field_0x6d0 > 0.0f) {
         hash = 0x71981e37466484f0;
     } else {
-        if ((0x427ul >> kind) & 1)
+        if ((u64(0x427) >> kind) & 1)
             return false;
         hash = g_unk_7101649600[kind];
     }
