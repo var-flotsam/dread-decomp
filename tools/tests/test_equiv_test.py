@@ -511,6 +511,54 @@ class Stale(unittest.TestCase):
         self.assertEqual(self.stale(table, {}), [])
 
 
+class Prune(unittest.TestCase):
+    """--prune and check.py's EQUIV-PRUNE line: rows of functions that match now or that no source defines."""
+
+    def row(self, address, verdict="fail"):
+        return {"address": f"{address:#x}", "digest": "d", "verdict": verdict, "rules": str(equiv_test.RULES),
+                "detail": ""}
+
+    def table(self):
+        return {a: self.row(a, v) for a, v in ((0x100, "fail"), (0x200, "proved"), (0x300, "inconclusive"),
+                                               (0x400, "fail"), (0x500, "behaves"), (0x600, "tested"))}
+
+    STATUSES = {"0x100": "O", "0x200": "O", "0x300": "m", "0x400": "U", "0x500": "M"}   # 0x600: not listed at all
+
+    def test_a_row_goes_when_its_function_matches_or_no_source_defines_it(self):
+        gone = dict(equiv_test.prunable(self.table(), self.STATUSES))
+        self.assertEqual(sorted(gone), [0x100, 0x200, 0x400, 0x600])
+        self.assertIn("byte match", gone[0x100])
+        self.assertIn("no function of src/", gone[0x400])
+
+    def test_a_row_of_a_function_still_non_matching_or_a_library_one_stays(self):
+        table = {a: self.row(a) for a in (1, 2, 3, 4)}
+        self.assertEqual(equiv_test.prunable(table, {"0x1": "m", "0x2": "M", "0x3": "W", "0x4": "L"}), [])
+
+    def test_the_prune_writes_only_with_write_and_only_the_rows_it_names(self):
+        import check
+        rows = {f"{a:#x}": {"status": s} for a, s in ((0x100, "O"), (0x300, "m"), (0x400, "L"))}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "equivalence.csv"
+            equiv_test.write_table({a: self.row(a) for a in (0x100, 0x300, 0x400)}, path)
+            before = path.read_bytes()
+            real = check.load_csv
+            check.load_csv = lambda: (rows, {})
+            try:
+                equiv_test.prune("2.1.0", False, path)
+                self.assertEqual(path.read_bytes(), before)
+                equiv_test.prune("2.1.0", True, path)
+            finally:
+                check.load_csv = real
+            self.assertEqual(sorted(equiv_test.read_table(path)), [0x300, 0x400])
+
+    def test_check_warns_of_a_fail_or_inconclusive_row_only(self):
+        import check
+        out = check.leftover_rows(self.table(), self.STATUSES)
+        # the proved, behaves and tested rows are stale_verdicts()'s: an EQUIV failure or an EQUIV-TESTED warning
+        self.assertEqual([a for a, _ in out], ["0x100", "0x400"])
+        self.assertEqual(check.leftover_rows(self.table(), {"0x100": "m", "0x300": "m", "0x400": "m"}), [])
+
+
 class Settle(unittest.TestCase):
     """Only a proof grants tier 2 (owner, 2026-12-01); the emulator test alone gives `tested`, and a proof never
     overrides a test that finds a difference."""

@@ -147,6 +147,7 @@ Usage:
   python tools/equiv_test.py --version 2.1.0 --minor          # every file under src/ with NON_MATCHING(minor)
   python tools/equiv_test.py --version 2.1.0 --minor --unjudged  # only those with no row in data/equivalence.csv
   python tools/equiv_test.py --version 2.1.0 --rejudge --write  # every row of data/equivalence.csv again, under today's rules
+  python tools/equiv_test.py --version 2.1.0 --prune --write  # drop the rows of functions that match now (no judging)
   python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
   python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
   python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
@@ -957,6 +958,44 @@ def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str =
     (its legacy digest has no prefix, so it can only equal the legacy one)."""
     known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
     return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
+
+
+def prunable(table: dict[int, dict], statuses: dict[str, str | None]) -> list[tuple[int, str]]:
+    """[(address, why)]: the rows of `table` whose function is no longer a non-matching function of src/, judged
+    from `statuses` (address spelled `0x...` -> its status; a missing address or None is a function no source
+    defines). Status O (a byte match: the row claims nothing) or none or U (no source defines it) takes a row out;
+    every other status keeps it, whatever its verdict: whether such a row is still right is for --rejudge to say.
+    L in particular keeps it: data/functions/ holds L for a library function whether or not a source defines it
+    (check.py --update never changes an L), so it says nothing of src/."""
+    out = []
+    for a in sorted(table):
+        status = statuses.get(f"{a:#x}")
+        if status == "O":
+            out.append((a, "the function is a byte match now (status O)"))
+        elif status in (None, "U"):
+            out.append((a, "no function of src/ is defined at it"))
+    return out
+
+
+def prune(version: str, write: bool, path: Path = TABLE) -> int:
+    """--prune: take out the rows of functions that are no longer non-matching functions of src/ (see
+    prunable()), reading their status from data/functions/ (tools/check.py --update keeps it); nothing is judged.
+    Dry unless `write`."""
+    import check
+    rows, _ = check.load_csv()
+    table = read_table(path)
+    total = len(table)
+    gone = prunable(table, {a: r["status"] for a, r in rows.items()})
+    for a, why in gone:
+        print(f"row {'taken out' if write else 'would go'}: {a:#x} (was {table[a]['verdict']} under rules "
+              f"{table[a]['rules']}): {why}")
+    if write and gone:
+        for a, _ in gone:
+            del table[a]
+        write_table(table, path)
+    print(f"equiv_test --prune: {len(gone)} of {total} rows "
+          f"{'taken out' if write else 'would be taken out (--write applies it)'}")
+    return 0
 
 
 def addresses_with(verdict: str, table: dict[int, dict] | None = None) -> frozenset[int]:
@@ -2355,6 +2394,10 @@ def main() -> int:
                          "only when their difference is registers or order). With --write, a row whose function is "
                          "no longer a non-matching function of src/, or whose difference is no longer registers or "
                          "order, is taken out")
+    ap.add_argument("--prune", action="store_true",
+                    help="judge nothing: list the rows of data/equivalence.csv whose function is a byte match now "
+                         "(status O in data/functions/) or defined by no source; with --write, take them out. "
+                         "Run tools/check.py --update first so the statuses are current")
     ap.add_argument("--unjudged", action="store_true",
                     help="with --minor: only the functions that have no row in data/equivalence.csv")
     ap.add_argument("--work", type=Path, help="objects, IR and mutants under this directory (default build/equiv/)")
@@ -2371,6 +2414,10 @@ def main() -> int:
         ap.error("--prove-only writes nothing and decides nothing: not with --write")
     if args.unjudged and not args.minor:
         ap.error("--unjudged goes with --minor")
+    if args.prune:
+        if args.rejudge or args.rehash or args.write_from or args.json:
+            ap.error("--prune judges and rewrites nothing else: not with --rejudge, --rehash, --write-from or --json")
+        return prune(args.version, args.write)
     behaved: set[int] = set()   # --rejudge: the functions judged under --any-kind (their row said `behaves`)
     if args.rejudge:
         behaved = {a for a, r in read_table().items() if r["verdict"] == BEHAVES}

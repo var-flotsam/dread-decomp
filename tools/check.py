@@ -75,7 +75,10 @@ row must be current and the function M, and a function so marked must have such 
 A row that still says `pass` (the verdict before RULES 6, tier 2 whether proved or only tested) fails too. A
 `tested` row (the emulator test alone: tier 3, counted as no more than written) that no longer describes the tree
 prints `EQUIV-TESTED  <addr>  <why>` and does not fail the check: it claims nothing done, so a stale one
-misleads only the tested figure, which tools/progress.py counts from current rows' rules alone.
+misleads only the tested figure, which tools/progress.py counts from current rows' rules alone. A `fail` or
+`inconclusive` row of a function that is a byte match now, or that no source defines, prints
+`EQUIV-PRUNE  <addr>  <why>` and does not fail the check (it claims nothing): tools/equiv_test.py --prune --write
+takes such rows out without judging anything.
 
 Wrong addresses in functions that do not match (tools/ref_check.py): the relocation check above needs
 matching bytes, so a non-matching function is compared as a set: what it calls and refers to against what
@@ -622,6 +625,15 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
     return out
 
 
+def leftover_rows(table: dict[int, dict], statuses: dict[str, str]) -> list[tuple[str, str]]:
+    """[(address, why)] for the rows of data/equivalence.csv that stale_verdicts() says nothing of (any verdict but
+    proved, behaves, tested and pass: `fail`, `inconclusive`) and whose function is a byte match now or is defined
+    by no source (equiv_test.prunable). A row of such a function claims nothing, so this is a warning."""
+    kept = {a: r for a, r in table.items() if r["verdict"] not in ("pass", equiv_test.PROVED, equiv_test.BEHAVES,
+                                                                   equiv_test.TESTED)}
+    return [(f"{a:#x}", why) for a, why in equiv_test.prunable(kept, statuses)]
+
+
 def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], results: dict[str, tuple],
                       args: argparse.Namespace, failed: bool) -> list[tuple[str, str, int, int]]:
     """Compare the unchecked relocations with data/reloc_ceiling.csv (tools/dread/reloc_ceiling.py): print the
@@ -848,7 +860,16 @@ def run(args: argparse.Namespace) -> int:
         print(f"EQUIV  {addr}  {why}")
     if stale:
         print(f"{len(stale)} rows of data/equivalence.csv do not describe the tree: judge those functions again "
-              "(tools/equiv_test.py --write <file>) or take the rows out")
+              "(tools/equiv_test.py --write <file>) or take the rows out (--prune --write does, for the functions "
+              "that match now)")
+    if not failed:   # a failed compile leaves functions out of `results`: they would all look undefined
+        left = leftover_rows(equiv_test.read_table(), {a: v[0] for a, v in results.items()})
+        for addr, why in left:   # a warning: a `fail` or `inconclusive` row of such a function claims nothing
+            print(f"EQUIV-PRUNE  {addr}  {why}")
+        if left:
+            print(f"{len(left)} rows of data/equivalence.csv belong to functions that are not non-matching "
+                  "functions of src/ any more (a warning: they claim nothing; `python tools/equiv_test.py "
+                  f"--version {args.version} --prune --write` takes them out)")
 
     if args.update:
         for name, frows in files.items():
