@@ -183,6 +183,55 @@ class Twice(unittest.TestCase):
         self.assertIn("0 can move to src/, 1 held", out.getvalue())
 
 
+class FileVerdicts(unittest.TestCase):
+    """promote --verdicts takes a verdict of a file by its address and its digest, never by the address alone."""
+
+    FOUND = [{"address": 0x7100000100, "name": "fn_7100000100", "difference": "registers or order",
+              "verdict_digests": ("a1:now", "legacy-now")}]
+
+    def verdicts_file(self, tmp, *objs):
+        import json
+        path = Path(tmp) / "v.json"
+        path.write_text(json.dumps(list(objs)), encoding="utf-8")
+        return path
+
+    def test_a_verdict_of_other_code_is_not_taken(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state = {"drafts/game/fn_7100000100.cpp": self.FOUND}
+            got = drafts.file_verdicts([self.verdicts_file(tmp, {"address": "0x7100000100", "digest": "a1:old",
+                                                                 "verdict": "proved"})], state)
+            self.assertEqual(got[0x7100000100][0], drafts.STALE)
+            got = drafts.file_verdicts([self.verdicts_file(tmp, {"address": "0x7100000100", "verdict": "proved"})],
+                                       state)
+            self.assertEqual(got[0x7100000100][0], drafts.STALE)     # no digest: not taken either
+            for digest in ("a1:now", "legacy-now"):
+                got = drafts.file_verdicts([self.verdicts_file(tmp, {"address": "0x7100000100", "digest": digest,
+                                                                     "verdict": "proved", "detail": "walk"})], state)
+                self.assertEqual(got[0x7100000100], ("proved", "walk"))
+
+    def test_promote_holds_a_draft_whose_verdict_is_of_other_code(self):
+        import argparse
+        import contextlib
+        import io
+        row = {"address": "0x7100000100", "file": "drafts/game/fn_7100000100.cpp", "difference": "registers or order"}
+        real = drafts.read_index, drafts.functions, drafts.verdicts
+        drafts.read_index = lambda: [row]
+        drafts.functions = lambda src: self.FOUND
+        drafts.verdicts = lambda *a, **k: self.fail("the verdicts come from the file")
+        out = io.StringIO()
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                args = argparse.Namespace(files=[drafts.ROOT / row["file"]], jobs=1, functional=False, write=False,
+                                          version="2.1.0", verdicts=[self.verdicts_file(
+                                              tmp, {"address": "0x7100000100", "digest": "a1:old", "verdict": "proved"})])
+                with contextlib.redirect_stdout(out):
+                    self.assertEqual(drafts.cmd_promote(args), 0)
+        finally:
+            drafts.read_index, drafts.functions, drafts.verdicts = real
+        self.assertIn("not yet  0x7100000100", out.getvalue())
+        self.assertIn(f"tools/equiv_test.py says {drafts.STALE}", out.getvalue())
+
+
 class Index(unittest.TestCase):
     def test_rows_are_written_by_address_with_the_table_s_columns(self):
         rows = [{"address": "0x7100000200", "size": "8", "file": "drafts/b.cpp", "difference": "operations",

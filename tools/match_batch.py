@@ -53,8 +53,12 @@ requests.jsonl, meta.json, batch.json, results.jsonl, harvest.csv (one row per c
 kept/<custom_id>.cpp (first-draft: first_draft.csv, one row per function, and harvest.json). The ledger, the
 submit lock and the budget check are name_batch's own (build/name_batch/ledger.csv, kinds `match-clean`,
 `match-near` and `match-first`); `submit` also refuses when the runs of the run's own pool together would
-pass that pool's cap (--cap; clean 80, near 80, first-draft 150). The key
-comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
+pass that pool's cap (--cap; clean 80, near 80, first-draft 150; name_batch.KIND_CAPS, checked under the lock
+whichever tool submits). The key comes only from DREAD_NAMES_API_KEY (tools/name_batch.py, make_client).
+`build` leaves out what earlier runs of the pool asked, but for a request that got no answer (errored, expired,
+cancelled, or cut off at max_tokens): that one is asked again. Every compile of a candidate has a time limit
+(--compile-timeout, tools/dread/limited.py) past which its process tree is killed and the text does not build. A
+second harvest of a first-draft run files nothing twice: a match it wrote, and a draft with its row, are found.
 
 Usage:
   python tools/match_batch.py --version 2.1.0 build --run match-c1 --pool clean [--limit 30] [--spread] [--k 4] [--dry-run]
@@ -65,7 +69,8 @@ Usage:
   python tools/match_batch.py submit --run R [--budget 180] [--cap N] [--min-band-rate 0.03] [--force-band]
   python tools/match_batch.py status --run R
   python tools/match_batch.py fetch --run R                              # results.jsonl and a ledger row
-  python tools/match_batch.py --version 2.1.0 harvest --run R [--jobs 8] [--dry-run]  # compile every candidate
+  python tools/match_batch.py --version 2.1.0 [--compile-timeout 60] harvest --run R [--jobs 8] [--dry-run]
+                                                                         # compile every candidate
   python tools/match_batch.py --version 2.1.0 apply --run R [--only ID,...]   # write the kept texts (re-checked first)
   python tools/match_batch.py cost                                       # the match runs in the ledger, and the total
 Needs the dump for build, harvest and apply; the official anthropic SDK for the commands that call the API.
@@ -87,6 +92,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import name_batch as nb  # noqa: E402
 from dread import first_draft as fd  # noqa: E402
+from dread import forms  # noqa: E402
+from dread import limited  # noqa: E402
 from dread.paths import ROOT  # noqa: E402
 
 # Measured 2026-12-02 on the same 12 clean-pool functions, K=4, cap 32,000, medium effort, identical requests
@@ -111,9 +118,9 @@ EFFORT = "medium"
 # make the share depend on the model, so the `likely` figure overstates them for now.
 OUTPUT_SHARE = {"low": 0.05, "medium": 0.25, "high": 0.65}
 K = 4
-DEFAULT_CAP = 80.0           # dollars for the runs of one pool together, inside the shared ledger's budget
-POOL_CAP = {"clean": DEFAULT_CAP, "near": DEFAULT_CAP, "first-draft": 150.0}
 KIND = {"clean": "match-clean", "near": "match-near", "first-draft": "match-first"}
+# dollars for the runs of one pool together, inside the shared ledger's budget (checked by name_batch's submit)
+POOL_CAP = {pool: nb.KIND_CAPS[kind] for pool, kind in KIND.items()}
 PREFIX = {"clean": "cl", "near": "nm", "first-draft": "fd"}
 
 FILE_MAX = 40_000            # a longer source file is not asked about (the request would be mostly other code)
@@ -269,13 +276,20 @@ PLACEHOLDER = re.compile(r"\b(?:fn_[0-9a-f]{6,}|g_unk_\w+)\b")
 BYTE_MEMBER = re.compile(r"^[ \t]+(?:u8|s8|char|unsigned char)[ \t]+((?!pad_|unk_)\w+)[ \t]*\[[^\]]*\][ \t]*;", re.M)
 NEW_TYPE = re.compile(r"\b(?:struct|class|union|enum(?:\s+class)?)\s+([A-Za-z_]\w*)\s*(?::[^;{()]*)?\{")
 # Forms a candidate may not have more of than the text it replaces (fakematch's kinds are counted apart).
+# Each keyword in every spelling Clang takes (tools/dread/forms.py, "spellings", shared with tools/fakematch.py).
 FORBIDDEN = {
     "goto": re.compile(r"\bgoto\b"),
-    "inline asm": re.compile(r"\b(?:asm|__asm__)\b"),
-    "an attribute": re.compile(r"__attribute__|\[\[|\bnoinline\b|\balways_inline\b|__declspec"),
+    "inline asm": re.compile(forms.ASM),
+    "an attribute": re.compile(forms.ATTRIBUTE + r"|\bnoinline\b|\balways_inline\b"),
     "a union": re.compile(r"\bunion\b"),
-    "volatile": re.compile(r"\bvolatile\b"),
-    "a pragma": re.compile(r"#\s*pragma\b"),
+    "volatile": re.compile(forms.VOLATILE),
+    "a pragma": re.compile(forms.PRAGMA),
+    # a #define, #if, #line or any directive but a project include, in any spelling of `#`
+    "a preprocessor directive": re.compile(forms.DIRECTIVE, re.M),
+    "a digraph or trigraph": re.compile(forms.DIGRAPH),
+    # what the masking misreads, hiding the rest of its line from every pattern here
+    "a raw string literal": re.compile(forms.RAW_STRING),
+    "a digit separator": re.compile(forms.DIGIT_SEPARATOR),
     "an untyped store": re.compile(r"\b(?:__builtin_)?mem(?:cpy|set|move)\s*\("),
     # what round-4 candidates put in place of a barrier or `volatile`: the same steering under another name (the
     # acquire load of a static local's guard byte is how the tree spells that guard, and stays allowed)
@@ -372,8 +386,14 @@ HIDDEN_EXTERN = re.compile(r"\bextern\b[^;{}()]*__attribute__\s*\(\(\s*visibilit
 
 def counts(text: str) -> dict[str, int]:
     import fakematch
-    code = HIDDEN_EXTERN.sub(";", fakematch.strip_comments(text))
-    return {what: len(rx.findall(code)) for what, rx in FORBIDDEN.items()}
+    code = HIDDEN_EXTERN.sub(";", forms.joined(fakematch.strip_comments(text)))
+    out = {what: len(rx.findall(code)) for what, rx in FORBIDDEN.items()}
+    # a comment the build reads: tools/buildcfg.py takes compiler flags from a `// build-flags:` line
+    out["a build-flags line"] = len(BUILD_FLAGS.findall(text))
+    return out
+
+
+BUILD_FLAGS = re.compile(r"//[ \t]*build-flags:")
 
 
 def screen(path: str, old_text: str, name: str, code: str, pool: str, known: str,
@@ -422,7 +442,7 @@ def form_checks(old_fn: str, code: str, known: str, taken: frozenset[str] | set[
     # a union is refused when the candidate invents it, not when it names one a header shown defines
     usable = nb.mask(shown_headers(known))
     before["a union"], after["a union"] = fd.invented_unions(old_m, usable), fd.invented_unions(new_m, usable)
-    for what in FORBIDDEN:
+    for what in after:
         if after[what] > before[what]:
             return f"adds {what}"
     was, now = fd.offset_forms(old_m), fd.offset_forms(new_m)
@@ -582,7 +602,13 @@ def compile_source(src: Path, source: str, obj: Path, keep: bool = False) -> lis
     import drafts
     asmdiff, check = _state["asmdiff"], _state["check"]
     obj.parent.mkdir(parents=True, exist_ok=True)
-    r = subprocess.run(_state["buildcfg"].cxx_command(src, obj), capture_output=True, text=True)
+    timeout = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
+    try:
+        r = limited.run(_state["buildcfg"].cxx_command(src, obj), timeout, text=True)
+    except subprocess.TimeoutExpired:   # a template or constexpr fan-out: the tree is killed, the text fails
+        return limited.timed_out_text(timeout)
+    except ValueError as e:             # a `// build-flags:` line naming no flag tools/buildcfg.py knows
+        return drafts.short(str(e), 200)
     if r.returncode != 0:
         errors = [ln for ln in r.stderr.splitlines() if "error" in ln]
         return drafts.short((errors or r.stderr.splitlines() or ["no output"])[0], 200)
@@ -730,16 +756,28 @@ def compile_text(text: str, path: str, where: Path, keep: bool = False) -> list[
 # ---------------------------------------------------------------------------------------------------- pools
 
 
+def answered(result: dict) -> bool:
+    """Whether a batch result is an answer: the request finished its turn. An errored, expired or cancelled request
+    and one the output cap cut off (stop reason `max_tokens`) are not; they are asked again."""
+    return (result.get("result") or {}).get("type") == "succeeded" and stop_reason(result) != "max_tokens"
+
+
 def asked_before(pool: str, exclude: str = "") -> set[int]:
-    """Addresses earlier runs of this pool already asked about."""
+    """Addresses earlier runs of this pool already asked about: every item of a submitted run not fetched yet, and
+    of a fetched run (results.jsonl) the items that got an answer (answered())."""
     out: set[int] = set()
     if nb.STATE.is_dir():
         for m in nb.STATE.glob("*/meta.json"):
             if m.parent.name == exclude or not (m.parent / "batch.json").exists():
                 continue
             info = json.loads(m.read_text(encoding="utf-8"))
-            if info.get("kind") == KIND[pool]:
-                out |= {int(i["address"], 16) for i in info["items"]}
+            if info.get("kind") != KIND[pool]:
+                continue
+            items = info["items"]
+            if (m.parent / "results.jsonl").is_file():
+                done = {r.get("custom_id") for r in nb.read_jsonl(m.parent / "results.jsonl") if answered(r)}
+                items = [i for i in items if i["custom_id"] in done]
+            out |= {int(i["address"], 16) for i in items}
     return out
 
 
@@ -1621,6 +1659,7 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     for a function none of whose candidates built."""
     import drafts
     drafts.init(args.version)
+    drafts._state["compile_timeout"] = _state.get("compile_timeout", limited.COMPILE_TIMEOUT)
     requests = {r["custom_id"]: r for r in nb.read_jsonl(d / "requests.jsonl")}
     rows, jobs, bases, knowns = [], [], {}, {}
     for m in info["items"]:
@@ -1645,8 +1684,10 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
         rows += list(ex.map(lambda j: judge_first(args.run, j[0], j[1], j[2], knowns[j[0]["custom_id"]], bases,
                                                   names), jobs))
     rows.sort(key=lambda r: (r["custom_id"], str(r["candidate"])))
-    table, index_rows = [], drafts.read_index()
-    drafted = {int(r["address"], 16) for r in index_rows}
+    table = []
+    # each draft writes its own row (drafts.add, the index replaced whole each time), so an interrupted harvest
+    # leaves the index consistent with the files it wrote, and a second harvest finds what the first filed
+    drafted = {int(r["address"], 16): r for r in drafts.read_index()}
     counted = {"match": 0, "draft": 0, "nothing": 0}
     built = refused = failed = 0
     for m in info["items"]:
@@ -1662,32 +1703,25 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
         if best is not None and best["kept"] == "match":
             kept, where = "match", best["path"]
             if not args.dry_run:
-                where = write_first_match(args.run, m, best)
+                # a match an earlier harvest of the run wrote is recognised, not written twice
+                where = filed_match(m, best["code"]) or write_first_match(args.run, m, best)
                 kept = "match" if where else "draft"
         if best is not None and kept != "match":
             kept = "draft"
-            if address in drafted:
-                kept, where = "nothing", "has a draft already"
-            elif not args.dry_run:
-                src = scratch(args.run, "draft", m["custom_id"], Path(m["own"]).name)
-                src.parent.mkdir(parents=True, exist_ok=True)
-                src.write_text(first_texts({**m, "existing": False}, best["code"])[-1][1], encoding="utf-8",
-                               newline="\n")
-                try:
-                    where = drafts.add(src, address, args.run, f"first draft: {best['change'][:120]}",
-                                       rows=index_rows)["file"]
-                    drafted.add(address)
-                except SystemExit as e:           # its draft file exists without a row
-                    kept, where = "nothing", str(e)
+            if args.dry_run:
+                if address in drafted:
+                    kept, where = "nothing", "has a draft already"
+                else:
+                    where = f"drafts/{drafts.unit_folder(address)}/{fd.placeholder(address)}.cpp"
             else:
-                where = f"drafts/{drafts.unit_folder(address)}/{fd.placeholder(address)}.cpp"
+                kept, where = file_first_draft(args.run, m, best, drafted.get(address))
+                if kept == "draft":
+                    drafted[address] = {"address": m["address"], "file": where}
         counted[kept] += 1
         table.append({"address": m["address"], "function": m["name"], "size": m["size"],
                       "candidates": len(mine) if any(r["candidate"] != "" for r in mine) else 0,
                       "best_grade": fd.grade_text(best["grade"]) if best else "",
                       "kept": kept, "file": where, "proposed_name": best["proposed"] if best else ""})
-    if not args.dry_run:
-        drafts.write_index(index_rows)
     for r in rows:
         for extra in ("code", "grade", "proposed"):
             r.pop(extra, None)
@@ -1722,6 +1756,45 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
     if counted["match"] and not args.dry_run:
         print("  run tools/check.py --update before committing the new src/ code")
     return 0
+
+
+def filed_match(m: dict, code: str) -> str:
+    """Where an earlier harvest of the run wrote this matched first draft, or '': the end of the unit's file holds
+    the text and defines the function, or its own file is the very text this harvest would write."""
+    for path, text in first_texts(m, code):
+        if not (ROOT / path).is_file():
+            continue
+        now = read(path)
+        if definition_span(now, m["name"]) is None:
+            continue
+        if now == text or (path == m["path"] and m["existing"] and code.strip() in now):
+            return path
+    return ""
+
+
+def file_first_draft(run: str, m: dict, best: dict, row: dict | None) -> tuple[str, str]:
+    """(kept, where) for a first draft that did not match: filed through tools/drafts.py add, which writes its
+    index row at once. What an earlier harvest filed is recognised by address and text: a row whose file holds
+    this text is kept as it is; a draft file without a row (a harvest stopped between the two) gets its row. Any
+    other draft of the function stays, and this one is not filed."""
+    import drafts
+    address = int(m["address"], 16)
+    src = scratch(run, "draft", m["custom_id"], Path(m["own"]).name)
+    src.parent.mkdir(parents=True, exist_ok=True)
+    text = first_texts({**m, "existing": False}, best["code"])[-1][1]
+    src.write_text(text, encoding="utf-8", newline="\n")
+    dst = ROOT / "drafts" / drafts.unit_folder(address) / f"{fd.placeholder(address)}.cpp"
+    filed = drafts.rehome(text, src.parent, dst.parent)
+
+    def holds(path: Path) -> bool:
+        return path.is_file() and path.read_text(encoding="utf-8").replace("\r\n", "\n") == filed
+    if row is not None:
+        return ("draft", row["file"]) if holds(ROOT / row["file"]) else ("nothing", "has a draft already")
+    try:
+        return "draft", drafts.add(src, address, run, f"first draft: {best['change'][:120]}",
+                                   replace=holds(dst))["file"]
+    except SystemExit as e:           # another draft file of the function, without a row
+        return "nothing", str(e)
 
 
 def write_first_match(run: str, m: dict, best: dict) -> str:
@@ -1880,17 +1953,10 @@ def cmd_submit(args, client=None, lock=None) -> int:
     est = nb.estimate(requests, info.get("counted_tokens") or None, info.get("ttl", "5m"), OUTPUT_SHARE)
     print(f"match_batch: {est['requests']} requests: worst case ${est['worst_dollars']:.2f}, likely "
           f"${est['likely_dollars']:.2f}; {effort_note(requests)}")
-    # the cap is the pool's own: what another pool's runs spent does not count against this one
-    cap = args.cap if getattr(args, "cap", None) is not None else POOL_CAP[pool]
-    spent, pending = my_spend(exclude=args.run, kind=KIND[pool])
-    total = spent + pending + est["worst_dollars"]
-    if total > cap:
-        print(f"match_batch: REFUSED: {pool} runs ${spent:.2f} + their pending batches ${pending:.2f} + this "
-              f"batch's worst case ${est['worst_dollars']:.2f} = ${total:.2f}, over the {pool} cap of "
-              f"${cap:.2f}. Nothing was sent.")
-        return 2
-    # name_batch re-reads the ledger under its submit lock and checks the overall budget
-    return nb.cmd_submit(argparse.Namespace(run=args.run, budget=args.budget), client=client, lock=lock)
+    # name_batch checks, under its submit lock, the overall budget and the pool's own cap (nb.KIND_CAPS: what
+    # another pool's runs spent does not count against this one), the same whichever tool submits the run
+    return nb.cmd_submit(argparse.Namespace(run=args.run, budget=args.budget, cap=getattr(args, "cap", None)),
+                         client=client, lock=lock)
 
 
 def cmd_fetch(args, client=None) -> int:
@@ -2131,6 +2197,9 @@ def cmd_cost(args) -> int:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--version", default="2.1.0", help="the dump's version (build, harvest, apply)")
+    ap.add_argument("--compile-timeout", type=float, default=limited.COMPILE_TIMEOUT,
+                    help="seconds one compile may take before its process tree is killed and the text counts as "
+                         f"not building (default {limited.COMPILE_TIMEOUT:g}; tools/dread/limited.py)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="choose functions of a pool and write their requests")
     b.add_argument("--run", required=True)
@@ -2186,6 +2255,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--only", help="comma-separated custom ids")
     sub.add_parser("cost", help="the match runs in the ledger")
     args = ap.parse_args(argv)
+    _state["compile_timeout"] = args.compile_timeout
     return {"build": cmd_build, "submit": cmd_submit, "status": nb.cmd_status, "fetch": cmd_fetch,
             "harvest": cmd_harvest, "apply": cmd_apply, "cost": cmd_cost}[args.cmd](args)
 

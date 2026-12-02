@@ -233,6 +233,38 @@ def offset_helper_spans(head: str, body: str) -> list[int]:
             if m.group(1) in params and m.group(2) in params and m.group(1) != m.group(2)]
 
 
+# ---------------------------------------------------------------------------------------------------- spellings
+# Every spelling of a steering keyword or directive, one definition for the batch screen (tools/match_batch.py
+# FORBIDDEN, which a model's candidate may not add) and tools/fakematch.py (its barrier and volatile kinds). Each
+# reads code with comments and strings masked; DIRECTIVE needs line continuations joined first (joined()).
+#   asm, __asm, __asm__: Clang takes all three as the inline-asm keyword
+ASM = r"\b(?:__)?asm(?:__)?\b"
+#   volatile, __volatile, __volatile__
+VOLATILE = r"\b(?:__)?volatile(?:__)?\b"
+#   __attribute__((...)) and __attribute((...)), [[...]], __declspec(...)
+ATTRIBUTE = r"\b__attribute(?:__)?\b|\[\[|\b__declspec\b"
+#   #pragma, the _Pragma("...") operator, Microsoft's __pragma(...)
+PRAGMA = r"#\s*pragma\b|\b_Pragma\b|\b__pragma\b"
+#   a directive, by `#` or its digraph `%:` or trigraph `??=` at the start of a line, other than a project include
+#   (`#include "..."`): a #define can rename a keyword (`#define U union`) or paste one together (`a##sm`), a #if
+#   hide text from the screen, a #line move what fakematch attributes
+DIRECTIVE = r'^[ \t]*(?:#|%:|\?\?=)(?![ \t]*include[ \t]*")'
+#   the alternative tokens a text needs only to spell `#`, `{`, `}`, `[`, `]` past a screen: <% %> %: <: :> and the
+#   trigraphs (`<::` is `<` and `::`, not a digraph)
+DIGRAPH = r"<%|%>|%:|<:(?!:[^:>])|:>|\?\?[=/'()!<>\-]"
+#   the two lexical forms the masking (tools/fakematch.py strip_comments) reads as other than the compiler does, so
+#   that code after them on the line is masked: a raw string literal R"x(...)x" (it may hold a quote) and a digit
+#   separator, 1'000 (read as the start of a character literal)
+RAW_STRING = r'\b(?:u8|u|U|L)?R"'
+DIGIT_SEPARATOR = r"\b\d\w*'"
+
+
+def joined(code: str) -> str:
+    """`code` with its line continuations (a backslash ending a line) joined, as the compiler joins them before it
+    reads a directive."""
+    return re.sub(r"\\[ \t]*\r?\n", "", code)
+
+
 # ---------------------------------------------------------------------------------------------------- stores
 _SIZEOF = re.compile(r"\bsizeof\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)")
 _SIZE_WORDS = re.compile(r"\b(?:u8|u16|u32|u64|s8|s16|s32|s64|size_t|int|unsigned|long|uptr|uintptr_t)\b")

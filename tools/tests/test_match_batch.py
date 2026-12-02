@@ -4,6 +4,7 @@ and a fake client: no network, no key, no game data, no compiler."""
 import csv
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -109,6 +110,45 @@ class Screen(unittest.TestCase):
             text, why = self.screen(code)
             self.assertIsNone(text, code)
             self.assertIn(what, why)
+
+    def test_no_new_forbidden_form_in_any_spelling(self):
+        # against CFoo::GetLimit, whose text has none of the forms (fn_7100000100's has a barrier already)
+        body = "int CFoo::GetLimit(UnkFoo* self) {\n    %s\n    return self->limit;\n}"
+        CLEAN = body % ""
+        for code, what in (
+                (body % '__asm("" : "+r"(self));', "inline asm"),
+                (body % '__asm __volatile__("" ::: "memory");', "inline asm"),
+                (body % "__volatile__ int x = self->count;", "volatile"),
+                (body % '_Pragma("clang optimize off")', "a pragma"),
+                (body % "__pragma(optimize)", "a pragma"),
+                ("__attribute((cold)) " + CLEAN, "an attribute"),
+                # a #define that hides a keyword, by token pasting, in each spelling of `#`
+                ("#define Q vol##atile\n" + body % "Q int x = self->count;", "a preprocessor directive"),
+                ("%:define Q vol%:%:atile\n" + body % "Q int x = self->count;", "a preprocessor directive"),
+                ("??=define Q vol??=??=atile\n" + body % "Q int x = self->count;", "a preprocessor directive"),
+                ("# \\\n define Q un##ion\n" + body % "Q { int a; } u;", "a preprocessor directive"),
+                ("#if 1\n" + CLEAN + "\n#endif", "a preprocessor directive"),
+                (body % "int a<:1:> = <%0%>;", "a digraph or trigraph"),
+                # what the masking would misread, hiding the barrier after it on the line
+                (body % 'const char* s = R"(")"; asm("" : "+r"(self)); const char* t = "";', "a raw string literal"),
+                (body % "int a = 1'0; asm(\"\" : \"+r\"(self)); int b = 2'0;", "a digit separator"),
+                # a comment tools/buildcfg.py reads: compiler flags
+                ("// build-flags: strict-aliasing\n" + CLEAN, "a build-flags line")):
+            with self.subTest(code=code):
+                text, why = self.screen(code, name="CFoo::GetLimit")
+                self.assertIsNone(text, code)
+                self.assertEqual(why, f"adds {what}")
+        self.assertEqual(self.screen(CLEAN, name="CFoo::GetLimit")[1], "")
+        # the barrier fn_7100000100 has, spelled __asm, is still the steering form the clean pool removes
+        text, why = self.screen(CLEAN.replace("CFoo::GetLimit", "fn_7100000100").replace(
+            "    \n", '    __asm("" : "+r"(self));\n'))
+        self.assertEqual(why, "still has a steering form: barrier")
+
+    def test_what_the_spellings_leave_alone(self):
+        c = mb.counts('#include "types.h"\n#  include "game/CFoo.h"\nstd::vector<::CFoo> v; int x = a ? b : c;\n'
+                      "char q = '%'; const char* s = \"<% %> # define\";  // asm volatile #pragma\n")
+        self.assertEqual({k: n for k, n in c.items() if n}, {})
+        self.assertEqual(mb.counts("#include <cstring>\n")["a preprocessor directive"], 1)
 
     def test_no_new_placeholder(self):
         text, why = self.screen("int fn_7100000100(UnkFoo* self) {\n    return fn_7100000abc(self);\n}")
@@ -453,6 +493,24 @@ class Budget(unittest.TestCase):
         self.assertEqual((row["run"], row["kind"], row["verdicts"]), ("match-a", "match-clean", "1"))
         self.assertAlmostEqual(float(row["dollars"]), (1000 * 8 + 1000 * 40) / 1e6 * 0.5, places=4)
         self.assertEqual(mb.asked_before("clean"), {0x7100000100})
+
+    def test_a_request_without_an_answer_is_asked_again(self):
+        cid = "cl-7100000100"
+        for result, asked in ((None, True),                                   # submitted, not fetched yet
+                              (succeeded(cid, {"candidates": []}), True),      # answered, even with nothing
+                              ({"custom_id": cid, "result": {"type": "errored", "error": {}}}, False),
+                              ({"custom_id": cid, "result": {"type": "expired"}}, False),
+                              ({"custom_id": cid, "result": {"type": "canceled"}}, False),
+                              (succeeded(cid, {"candidates": []}, stop="max_tokens"), False)):
+            with self.subTest(result=result and result["result"]):
+                d = nb.STATE / "match-a"
+                if d.exists():
+                    shutil.rmtree(d)
+                self.make_run("match-a")
+                (d / "batch.json").write_text(json.dumps({"id": "msgbatch_test"}), encoding="utf-8")
+                if result is not None:
+                    (d / "results.jsonl").write_text(json.dumps(result) + "\n", encoding="utf-8")
+                self.assertEqual(mb.asked_before("clean"), {0x7100000100} if asked else set())
 
     def test_fetch_and_cost_report_the_truncated_requests(self):
         self.make_run("match-a")

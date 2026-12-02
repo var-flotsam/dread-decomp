@@ -548,7 +548,7 @@ python tools/match_batch.py --version 2.1.0 build --run match-fd1 --pool first-d
 python tools/match_batch.py submit --run R [--budget 180] [--cap N] [--min-band-rate 0.03] [--force-band]
 python tools/match_batch.py status --run R
 python tools/match_batch.py fetch --run R                              # results.jsonl and a ledger row
-python tools/match_batch.py --version 2.1.0 harvest --run R [--jobs 8] [--dry-run]  # compile every candidate
+python tools/match_batch.py --version 2.1.0 [--compile-timeout 60] harvest --run R [--jobs 8] [--dry-run]
 python tools/match_batch.py --version 2.1.0 apply --run R [--only ID,...]   # write the kept texts (re-checked first)
 python tools/match_batch.py cost                                       # the match runs in the ledger, and the total
 ```
@@ -598,7 +598,7 @@ drafts/: file a function that does not match yet, regrade what is there, move a 
 ```sh
 python tools/drafts.py --version 2.1.0 add FILE.cpp ADDR --from TAG [--note TEXT] [--replace] [--remove]
 python tools/drafts.py --version 2.1.0 grade [FILE.cpp ...] [--from TAG] [--write] [--jobs N]
-python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write]
+python tools/drafts.py --version 2.1.0 promote FILE.cpp [...] [--write] [--verdicts JSON ...]
 python tools/drafts.py absorb DRAFT.cpp [...] --into src/FILE.cpp [--write]
 python tools/drafts.py build-check [--base REF] [--jobs N] [--json OUT] [--summary FILE.md]
 ```

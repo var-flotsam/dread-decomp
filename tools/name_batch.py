@@ -33,7 +33,9 @@ new batch would pass --budget.
 
 The API key comes only from the environment variable DREAD_NAMES_API_KEY, passed to anthropic.Anthropic(api_key=...);
 ANTHROPIC_API_KEY is never read (a key there would also bill Claude Code's own use on the machine), and the tool
-exits naming the variable when it is unset. The key is never printed, logged or written. The anthropic package is
+exits naming the variable when it is unset. The SDK's own variables (ANTHROPIC_*: another key, an auth token, a
+profile, federation, extra headers, a base URL) are out of the environment while the client is built, so that key is
+its only credential. The key is never printed, logged or written. The anthropic package is
 imported only by the commands that call the API.
 
 Usage:
@@ -114,6 +116,7 @@ CHARS_PER_TOKEN = 3.0      # a conservative estimate for C++ and English (real t
 # The only place the API key is read from (never ANTHROPIC_API_KEY, which Claude Code itself would bill to).
 KEY_VARIABLE = "DREAD_NAMES_API_KEY"
 OFFICIAL_BASE_URL = "https://api.anthropic.com"   # any other ANTHROPIC_BASE_URL is refused
+SDK_VARIABLE_PREFIX = "ANTHROPIC_"   # the SDK's own variables, none in effect while make_client builds the client
 
 STATE = BUILD / "name_batch"
 LEDGER = STATE / "ledger.csv"
@@ -1206,7 +1209,15 @@ def make_client(environ=None, factory=None):
     if factory is None:
         import anthropic
         factory = anthropic.Anthropic
-    return factory(api_key=key)
+    # The SDK reads more of its own variables while it builds the client (another key or an auth token, a
+    # credentials profile or config folder, workload-identity federation, extra headers, a base URL): none of them
+    # is in effect for it, so the key above is the only credential it has and the official host the only one.
+    # os.environ is changed only for the call, then put back as it was.
+    saved = {k: os.environ.pop(k) for k in [k for k in os.environ if k.upper().startswith(SDK_VARIABLE_PREFIX)]}
+    try:
+        return factory(api_key=key, base_url=OFFICIAL_BASE_URL)
+    finally:
+        os.environ.update(saved)
 
 
 def read_jsonl(path: Path) -> list[dict]:
@@ -1221,7 +1232,11 @@ def ledger_rows() -> list[dict]:
 
 
 MEMBER_CAP = 40.0          # tools/member_batch.py's own cap, enforced here too whichever tool submits
-LOCK_WAIT = 600            # seconds to wait for another process's submit to finish
+# Each kind's own cap (dollars for the runs whose ledger kind starts with the key, together), inside the overall
+# budget: checked here, under the submit lock, whichever tool submits a run (`name_batch.py submit` of a match-*
+# run too). tools/match_batch.py takes its pools' caps from here.
+KIND_CAPS = {"member": MEMBER_CAP, "match-clean": 80.0, "match-near": 80.0, "match-first": 150.0}
+LOCK_WAIT = 600           # seconds to wait for another process's submit to finish
 LOCK_STALE = 1800          # a lock older than this is a crashed submit's and is taken over
 
 
@@ -1295,12 +1310,18 @@ def committed_spend(exclude: str = "", kinds: str = "") -> tuple[float, float]:
     return spent, pending
 
 
+def kind_cap(kind: str) -> tuple[str, float] | None:
+    """(the KIND_CAPS key a run's ledger kind falls under, its cap), the longest key that matches; None when no
+    cap but the overall budget applies to the kind."""
+    keys = [k for k in KIND_CAPS if kind.startswith(k)]
+    if not keys:
+        return None
+    key = max(keys, key=len)
+    return key, KIND_CAPS[key]
+
+
 def cmd_submit(args, client=None, lock=None) -> int:
     d = run_dir(args.run)
-    if (d / "batch.json").exists() or (d / "intent.json").exists():
-        print(f"name_batch: {args.run} was already submitted, or its submit did not finish "
-              f"({d / 'batch.json'} or intent.json); run reconcile, then build a new run")
-        return 1
     if not (d / "requests.jsonl").exists():
         print(f"name_batch: no requests for {args.run}; run build-review or build-propose first")
         return 1
@@ -1308,6 +1329,11 @@ def cmd_submit(args, client=None, lock=None) -> int:
     requests = read_jsonl(d / "requests.jsonl")
     est = estimate(requests, info.get("counted_tokens") or None, info.get("ttl", "5m"))
     with (lock or SubmitLock()):
+        # under the lock: two submits of one run cannot both find it unsubmitted
+        if (d / "batch.json").exists() or (d / "intent.json").exists():
+            print(f"name_batch: {args.run} was already submitted, or its submit did not finish "
+                  f"({d / 'batch.json'} or intent.json); run reconcile, then build a new run")
+            return 1
         spent, pending = committed_spend(exclude=args.run)
         total = spent + pending + est["worst_dollars"]
         if total > args.budget:
@@ -1315,13 +1341,16 @@ def cmd_submit(args, client=None, lock=None) -> int:
                   f"case ${est['worst_dollars']:.2f} = ${total:.2f}, over the budget of ${args.budget:.2f}. "
                   "Nothing was sent.")
             return 2
-        if info.get("kind", "").startswith("member"):
-            cap = getattr(args, "cap", None) or MEMBER_CAP
-            m_spent, m_pending = committed_spend(exclude=args.run, kinds="member")
-            m_total = m_spent + m_pending + est["worst_dollars"]
-            if m_total > cap:
-                print(f"name_batch: REFUSED: member runs ${m_spent:.2f} + their pending batches ${m_pending:.2f} + "
-                      f"this batch's worst case ${est['worst_dollars']:.2f} = ${m_total:.2f}, over the member cap of "
+        capped = kind_cap(info.get("kind", ""))
+        if capped:
+            key, cap = capped
+            if getattr(args, "cap", None) is not None:
+                cap = args.cap
+            k_spent, k_pending = committed_spend(exclude=args.run, kinds=key)
+            k_total = k_spent + k_pending + est["worst_dollars"]
+            if k_total > cap:
+                print(f"name_batch: REFUSED: {key} runs ${k_spent:.2f} + their pending batches ${k_pending:.2f} + "
+                      f"this batch's worst case ${est['worst_dollars']:.2f} = ${k_total:.2f}, over the {key} cap of "
                       f"${cap:.2f}. Nothing was sent.")
                 return 2
         client = client or make_client()
@@ -1614,6 +1643,13 @@ def apply_gate(rows: list[dict], ctx, named: dict[str, str]) -> tuple[list[dict]
     return kept, refused
 
 
+def rename_command(addr: str, name: str, reason: str) -> list[str]:
+    """tools/rename.py's command line for one name the model proposed: the reason joined to its option (a reason
+    starting with `-` stays the option's value) and `--` before the address and the name, so that neither reads as
+    an option. A name starting with `-` is refused before this (cmd_apply)."""
+    return [sys.executable, str(ROOT / "tools" / "rename.py"), f"--reason={reason}", "--", addr, name]
+
+
 def cmd_apply(args, runner=None, named=None, gate=None) -> int:
     d = run_dir(args.run)
     vpath = d / "verdicts.csv"
@@ -1629,8 +1665,8 @@ def cmd_apply(args, runner=None, named=None, gate=None) -> int:
             return 1
 
         def runner(addr, name, reason):
-            return subprocess.run([sys.executable, str(ROOT / "tools" / "rename.py"), addr, name, "--reason", reason],
-                                  cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            return subprocess.run(rename_command(addr, name, reason), cwd=ROOT, capture_output=True, text=True,
+                                  encoding="utf-8", errors="replace")
     with vpath.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     info = json.loads((d / "meta.json").read_text(encoding="utf-8"))
@@ -1645,6 +1681,9 @@ def cmd_apply(args, runner=None, named=None, gate=None) -> int:
         print(f"name_batch: {vpath} does not match what {rpath} says; refusing (fetch again to rewrite it)")
         return 1
     applied, rejected, none = choose(rows)
+    # a name tools/rename.py would read as an option: refused, whatever the verdict
+    dashed = [r for r in applied if r["name"].lstrip().startswith("-")]
+    applied = [r for r in applied if r not in dashed]
     held = [r for r in applied if NOT_FIXED_VERB.search(r["name"])]
     applied = [r for r in applied if r not in held]
     # An address another run already approved, or that data/names.csv already names, is held and listed.
@@ -1682,6 +1721,9 @@ def cmd_apply(args, runner=None, named=None, gate=None) -> int:
               f"{'true' if r['evidence_true'] == 'yes' else 'not true'}; {r['reason']}" for r in rejected]
     lines += ["", "No verdict (placeholder kept):", ""]
     lines += [f"- `{r['address']}` `{r['name']}`: {r['status']}" for r in none]
+    if dashed:
+        lines += ["", "Judged right, but refused: the name starts with `-`:", ""]
+        lines += [f"- `{r['address']}` `{r['name']}`" for r in dashed]
     if held:
         lines += ["", "Judged right, but held back: not in the project's fixed verbs (Construct, Destroy, "
                   "DestroyAndDelete, InitStatics):", ""]
@@ -1709,6 +1751,7 @@ def cmd_apply(args, runner=None, named=None, gate=None) -> int:
     (d / "applied.json").write_text(json.dumps({"landed": len(landed), "second_landed": second_landed,
                                                 "refused_by_gate": len(gated)}, indent=1), encoding="utf-8")
     print(f"{args.run}: applied {len(landed)}, rejected {len(rejected)}, no verdict {len(none)}"
+          + (f", refused as starting with '-' {len(dashed)}" if dashed else "")
           + (f", held for their verbs {len(held)}" if held else "")
           + (f", held as named elsewhere {len(taken)}" if taken else "")
           + (f", held as unanchored {len(loose)}" if loose else "")

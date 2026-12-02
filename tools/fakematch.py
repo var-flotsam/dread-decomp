@@ -130,10 +130,12 @@ PATTERNS = {
     "offset-cast": re.compile(
         r"\(\s*" + _BYTE_T + r"\s*\*?\s*\)\s*\(?\s*[A-Za-z_][\w.>\-\[\]]*\s*\)?\s*\+\s*(?:0x[0-9a-fA-F]+|\d+)\b"
         r"|reinterpret_cast\s*<\s*" + _BYTE_T + r"\s*\*?\s*>\s*\([^()]*\)\s*\+\s*(?:0x[0-9a-fA-F]+|\d+)\b"),
-    "volatile": re.compile(r"(?<!asm )(?<!__asm__ )(?<!asm)\bvolatile\b(?!\s*\()"),
+    # every spelling (tools/dread/forms.py): volatile, __volatile, __volatile__; not the asm qualifier
+    "volatile": re.compile(r"(?<!asm )(?<!asm__ )(?<!asm)" + forms.VOLATILE + r"(?!\s*\()"),
     "empty-block": re.compile(r"\b(?:if|switch)\s*\((?:[^(){}]|\([^(){}]*\))*\)\s*\{\s*\}"
                               r"|\belse\s*\{\s*\}|\bdo\s*\{\s*\}\s*while"),
-    "barrier": re.compile(r"\b(?:asm|__asm__)\s*(?:volatile\s*|__volatile__\s*)?\(\s*\"\""),
+    # asm, __asm or __asm__, with or without any spelling of volatile
+    "barrier": re.compile(forms.ASM + r"\s*(?:" + forms.VOLATILE + r"\s*)?\(\s*\"\""),
     "untyped-store": re.compile(r"\b__builtin_mem(?:cpy|set)\s*\("),
     "inlining": re.compile(r"\b__attribute__\s*\(\(\s*(?:__)?(?:always_inline|noinline|flatten)(?:__)?\s*\)\)"
                            r"|\[\[\s*gnu\s*::\s*(?:always_inline|noinline|flatten)\s*\]\]"),
@@ -929,7 +931,7 @@ def sizes() -> dict[int, tuple[int, str]]:
     return out
 
 
-ALONE = re.compile(r'^\s*(?:asm|__asm__)\s*(?:volatile\s*|__volatile__\s*)?\(\s*""[^;]*\)\s*;\s*(//.*)?$')
+ALONE = re.compile(r'^\s*' + forms.ASM + r'\s*(?:' + forms.VOLATILE + r'\s*)?\(\s*""[^;]*\)\s*;\s*(//.*)?$')
 
 
 def without_barrier(lines: list[str], line: int, commented: bool) -> list[str] | None:

@@ -798,6 +798,14 @@ def fake_compile_text(text, path, where, keep=False):
 
 
 TREE_NAMES = ({"_ZTV4CBar": {0x7100300000: 5}}, None)
+REAL_ADD = drafts.add
+
+
+class AnySize(dict):
+    """data/functions' sizes for tools/drafts.py add: every address is a function of 64 bytes."""
+
+    def get(self, key, default=None):
+        return "64"
 
 
 class Harvest(unittest.TestCase):
@@ -813,29 +821,34 @@ class Harvest(unittest.TestCase):
             mock.patch.object(mb, "tree_types", lambda: set()),
             mock.patch.object(mb, "tree_names", lambda version: TREE_NAMES),
             mock.patch.object(nb, "run_cost", lambda run: 2.0),
+            # tools/drafts.py's own add and index, on the made-up tree, with a made-up grade (no compiler)
             mock.patch.object(drafts, "init", lambda version: None),
-            mock.patch.object(drafts, "read_index", lambda: []),
-            mock.patch.object(drafts, "write_index", self.write_index),
+            mock.patch.object(drafts, "ROOT", self.tree.root),
+            mock.patch.object(drafts, "INDEX", self.tree.root / "drafts" / "INDEX.csv"),
+            mock.patch.dict(drafts._state, {"sizes": AnySize()}),
+            mock.patch.object(drafts, "grade", lambda dst, address: {
+                "difference": "registers or order", "similarity": "97.5", "differing_instructions": "2"}),
             mock.patch.object(drafts, "add", self.add),
             mock.patch.object(drafts, "unit_folder", lambda a: "game/CFoo"),
             mock.patch("sys.stdout", new_callable=io.StringIO)]
         for p in self.active:
             p.start()
-        self.added, self.index = [], None
+        drafts.INDEX.parent.mkdir(parents=True, exist_ok=True)
+        drafts.write_index([])
+        self.added = []
 
     def tearDown(self):
         for p in reversed(self.active):
             p.stop()
         self.tree.tmp.cleanup()
 
-    def write_index(self, rows):
-        self.index = rows
+    @property
+    def index(self):
+        return drafts.read_index()
 
     def add(self, src, address, tag, note="", replace=False, remove=False, rows=None):
-        r = {"address": f"0x{address:x}", "file": f"drafts/game/CFoo/fn_{address:x}.cpp", "from": tag,
-             "text": src.read_text(encoding="utf-8")}
-        self.added.append(r)
-        rows.append(r)
+        r = REAL_ADD(src, address, tag, note, replace, remove, rows)
+        self.added.append({**r, "text": src.read_text(encoding="utf-8"), "replace": replace})
         return r
 
     def run_harvest(self, results, dry_run=False, *addresses):
@@ -875,7 +888,8 @@ class Harvest(unittest.TestCase):
         self.assertEqual((summary["matched"], summary["drafts"], summary["nothing"]), (1, 1, 1))
         self.assertEqual((summary["refused"], summary["did_not_build"]), (1, 1))
         self.assertEqual(summary["band"], "256-511")
-        self.assertIsNotNone(self.index)
+        self.assertEqual([(r["address"], r["file"]) for r in self.index],
+                         [("0x7100000300", "drafts/game/CFoo/fn_7100000300.cpp")])
         out = __import__("sys").stdout.getvalue()
         self.assertIn("band 256-511: 0.50 matches per dollar", out)
 
@@ -930,8 +944,59 @@ class Harvest(unittest.TestCase):
         self.assertEqual((table["0x7100000100"]["kept"], table["0x7100000300"]["kept"]), ("match", "draft"))
         self.assertEqual((self.tree.root / "src/game/CFoo/CFoo.cpp").read_text(encoding="utf-8"), before)
         self.assertEqual(self.added, [])
-        self.assertIsNone(self.index)
+        self.assertEqual(self.index, [])
         self.assertTrue(summary["dry_run"])
+
+    def harvest_again(self):
+        self.assertEqual(mb.cmd_harvest(SimpleNamespace(run="match-fd", version="2.1.0", jobs=1, dry_run=False)), 0)
+        d = nb.run_dir("match-fd")
+        with (d / "first_draft.csv").open(newline="", encoding="utf-8") as fh:
+            return {r["address"]: r for r in csv.DictReader(fh)}
+
+    RESULTS = [answer("fd-7100000100", "int fn_7100000100(CFoo* self) {\n    return self->value;  // MATCH\n}"),
+               answer("fd-7100000300", "int fn_7100000300(int x) {\n    return x + 0;  // CLOSE\n}"),
+               answer("fd-7100009000", "int fn_7100009000(int x) {\n    return x;  // MATCH ALONE\n}")]
+
+    def test_a_second_harvest_files_nothing_twice(self):
+        first, _ = self.run_harvest(self.RESULTS)
+        self.assertEqual({a: r["kept"] for a, r in first.items()},
+                         {"0x7100000100": "match", "0x7100000300": "draft", "0x7100009000": "match"})
+        unit = self.tree.root / "src/game/CFoo/CFoo.cpp"
+        own = self.tree.root / first["0x7100009000"]["file"]
+        texts = (unit.read_text(encoding="utf-8"), own.read_text(encoding="utf-8"))
+        index = self.index
+        again = self.harvest_again()
+        self.assertEqual({a: (r["kept"], r["file"]) for a, r in again.items()},
+                         {a: (r["kept"], r["file"]) for a, r in first.items()})
+        self.assertEqual((unit.read_text(encoding="utf-8"), own.read_text(encoding="utf-8")), texts)
+        self.assertEqual(texts[0].count("// MATCH"), 1)          # appended once, not twice
+        self.assertEqual(self.index, index)
+        self.assertEqual(len(self.added), 1)                       # the draft is filed once
+
+    def test_a_draft_written_without_its_row_gets_the_row(self):
+        self.run_harvest(self.RESULTS)
+        drafts.write_index([])            # a harvest stopped after the draft's file, before its row
+        again = self.harvest_again()
+        self.assertEqual((again["0x7100000300"]["kept"], again["0x7100000300"]["file"]),
+                         ("draft", "drafts/game/CFoo/fn_7100000300.cpp"))
+        self.assertEqual([r["address"] for r in self.index], ["0x7100000300"])
+        self.assertTrue(self.added[-1]["replace"])
+        # another text for a function with a draft already: kept apart, the draft stays as it was
+        old = (self.tree.root / "drafts/game/CFoo/fn_7100000300.cpp").read_text(encoding="utf-8")
+        results = [self.RESULTS[0], answer("fd-7100000300", "int fn_7100000300(int x) {\n    return x - 0;  // CLOSE\n}"),
+                   self.RESULTS[2]]
+        with (nb.run_dir("match-fd") / "results.jsonl").open("w", encoding="utf-8") as fh:
+            for r in results:
+                fh.write(json.dumps(r) + "\n")
+        again = self.harvest_again()
+        self.assertEqual((again["0x7100000300"]["kept"], again["0x7100000300"]["file"]),
+                         ("nothing", "has a draft already"))
+        self.assertEqual((self.tree.root / "drafts/game/CFoo/fn_7100000300.cpp").read_text(encoding="utf-8"), old)
+
+    def test_the_index_is_replaced_whole(self):
+        drafts.write_index([{"address": "0x7100000100", "size": "8", "file": "drafts/a.cpp", "difference": "match",
+                             "similarity": "100.0", "differing_instructions": "0", "from": "t", "note": ""}])
+        self.assertEqual([p.name for p in drafts.INDEX.parent.iterdir()], ["INDEX.csv"])   # no file left beside it
 
 
 # ------------------------------------------------------------------------------------- fetch and the stop rule
@@ -1018,11 +1083,21 @@ class StopRule(unittest.TestCase):
         nb.append_ledger({**{c: "0" for c in nb.LEDGER_COLUMNS}, "run": "match-c1", "kind": "match-clean",
                           "batch_id": "b1", "dollars": "83.11"})
         args = SimpleNamespace(run="fd-a", budget=500.0, cap=None, min_band_rate=0.03, force_band=False)
-        with mock.patch.object(nb, "cmd_submit", lambda a, client=None, lock=None: 0):
-            self.assertEqual(mb.cmd_submit(args), 0)             # the clean runs' total is not this pool's
-            nb.append_ledger({**{c: "0" for c in nb.LEDGER_COLUMNS}, "run": "fd-old", "kind": "match-first",
-                              "batch_id": "b2", "dollars": str(mb.POOL_CAP["first-draft"])})
-            self.assertEqual(mb.cmd_submit(args), 2)
+        created = []
+        client = SimpleNamespace(messages=SimpleNamespace(batches=SimpleNamespace(
+            create=lambda requests: created.append(requests) or SimpleNamespace(id="msgbatch_t",
+                                                                                processing_status="in_progress"))))
+        # the cap is checked by name_batch's submit, under its lock (nb.KIND_CAPS), not mocked away here
+        nb.append_ledger({**{c: "0" for c in nb.LEDGER_COLUMNS}, "run": "fd-old", "kind": "match-first",
+                          "batch_id": "b2", "dollars": str(mb.POOL_CAP["first-draft"])})
+        self.assertEqual(mb.cmd_submit(args, client=client), 2)
+        self.assertEqual(created, [])
+        rows = nb.ledger_rows()[:-1]                              # without the first-draft row
+        nb.LEDGER.unlink()
+        for r in rows:
+            nb.append_ledger(r)
+        self.assertEqual(mb.cmd_submit(args, client=client), 0)  # the clean runs' total is not this pool's
+        self.assertEqual(len(created), 1)
 
     def test_fetch_prices_a_one_hour_write_at_its_rate(self):
         self.make_run("fd-b", "256-511")
