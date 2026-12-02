@@ -1245,9 +1245,12 @@ static_assert(__builtin_offsetof(UnkAtkStartInfo, flags2) == 0x130, "UnkAtkStart
 // grows the entries to it, fills the engine's start info, starts the sound and sets its volumes;
 // then a fade of 0.2 for start id 1 off the sound thread, else of -2. Whether the start succeeded;
 // false when there is no sound afterwards.
-// NON_MATCHING(minor): the same stores of the same values, but the original merges fewer of the start
-// info's constant stores (each output's bytes and halves separately), reloads its two flag words
-// before OR-ing them (ours folds the constructor's zero), and also zeroes the last output's spare byte.
+// NON_MATCHING(major): the original also zeroes byte 0xf7 of the start info passed to fn_710120a274
+// (the last output's spare byte, inside one 8-byte zero store with its neighbours), which ours
+// leaves unset; no member of the layout read off the stores covers it, and the other outputs' spare
+// bytes stay unset in the original too. Besides, the original merges fewer of the start info's
+// constant stores (each output's bytes and halves separately) and reloads its two flag words before
+// OR-ing them (ours folds the constructor's zero).
 bool fn_71000f4ebc(UnkSoundStart* self, u32 id, u32 c, f32 a, f32 b) {
     if (!self->enabled)
         return false;
