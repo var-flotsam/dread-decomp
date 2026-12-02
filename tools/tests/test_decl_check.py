@@ -217,5 +217,34 @@ class FileProblems(unittest.TestCase):
         self.assertEqual(decl_check.file_problems({"src/game/b.cpp"}, tree), [])
 
 
+class Symbols(unittest.TestCase):
+    """SymbolPattern finds what the alternation `placeholder|\\bname\\b|...` it replaced finds."""
+    NAMES = ["Init", "InitAll", "x", "Run2"]
+    TEXTS = ["void Init(); void InitAll(); int Initx; x = fn_7100000010(Run2);",
+             "xfn_7100abcdef12 fn_7100abcdef12x g_unk_7100000020 fn_710000002",
+             "Init fn_7100000010Init _Init Init_ x", "", "nothing here", "Run2(Init)"]
+
+    def setUp(self):
+        import re
+        self.new = decl_check.SymbolPattern(self.NAMES)
+        self.old = re.compile("|".join([r"(?:fn|g_unk)_[0-9a-f]{10}"] + [rf"\b{re.escape(n)}\b" for n in self.NAMES]))
+
+    def test_search_from_every_position(self):
+        for text in self.TEXTS:
+            for pos in range(len(text) + 1):
+                a, b = self.old.search(text, pos), self.new.search(text, pos)
+                self.assertEqual(a and (a.span(), a.group(0)), b and (b.span(), b.group(0)), (text, pos))
+
+    def test_findall_and_fullmatch(self):
+        for text in self.TEXTS:
+            self.assertEqual(self.old.findall(text), self.new.findall(text), text)
+            for word in text.replace("(", " ").replace(")", " ").replace(";", " ").split():
+                self.assertEqual(bool(self.old.fullmatch(word)), bool(self.new.fullmatch(word)), word)
+
+    def test_a_name_that_is_not_one_word_is_refused(self):
+        with self.assertRaises(ValueError):
+            decl_check.SymbolPattern(["operator=="])
+
+
 if __name__ == "__main__":
     unittest.main()

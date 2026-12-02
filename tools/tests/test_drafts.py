@@ -117,6 +117,29 @@ class Header(unittest.TestCase):
         self.assertIsNone(drafts.take_header(self.LINES, 40, "fn_7100000300", "game/UnkA.h"))
 
 
+class Tree(unittest.TestCase):
+    """promote reads the tree once and keeps it in step with what it writes (put), not from the disk again."""
+
+    def test_a_write_and_a_removal_reach_the_tree(self):
+        saved, root = dict(drafts._state), drafts.ROOT
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                drafts.ROOT = Path(d).resolve()
+                drafts._state["tree"] = {"include/a.h": "void fn_7100000100();\n"}
+                path = drafts.ROOT / "src" / "x.cpp"
+                path.parent.mkdir()
+                drafts.put(path, "void fn_7100000100() {}\n")
+                self.assertEqual(path.read_text(encoding="utf-8"), "void fn_7100000100() {}\n")
+                self.assertEqual(drafts.tree()["src/x.cpp"], "void fn_7100000100() {}\n")
+                drafts.put(path, None)
+                self.assertFalse(path.exists())
+                self.assertEqual(drafts.tree(), {"include/a.h": "void fn_7100000100();\n"})
+        finally:
+            drafts.ROOT = root
+            drafts._state.clear()
+            drafts._state.update(saved)
+
+
 class Index(unittest.TestCase):
     def test_rows_are_written_by_address_with_the_table_s_columns(self):
         rows = [{"address": "0x7100000200", "size": "8", "file": "drafts/b.cpp", "difference": "operations",
