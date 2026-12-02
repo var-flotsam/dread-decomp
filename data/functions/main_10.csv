@@ -60,7 +60,7 @@ address,size,name,name_source,subsystem,status
 0x71010017f4,340,fn_71010017f4,unknown,unknown,O
 0x7101001948,832,fn_7101001948,unknown,unknown,U
 0x7101001c88,764,fn_7101001c88,unknown,unknown,U
-0x7101001f84,264,fn_7101001f84,unknown,unknown,U
+0x7101001f84,264,fn_7101001f84,unknown,unknown,m
 0x710100208c,716,fn_710100208c,unknown,unknown,O
 0x7101002358,212,fn_7101002358,unknown,unknown,O
 0x710100242c,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<sound::TBossMusicTrack>>::Begin,reflection,engine/reflection,O

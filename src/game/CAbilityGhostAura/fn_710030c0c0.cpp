@@ -4,21 +4,13 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbility.h"
 #include "game/UnkTU0.h"
+#include "game/UnkSelf_710030c0c0.h"
 #include "game/UnkTU2577.h"
 #include "types.h"
 
 struct UnkManager {
     u8 unk_0x0[0x110];
     u32 ready;
-};
-struct UnkSelf_710030c0c0 {
-    u8 unk_0x0[0x448];
-    u32 state;
-    u32 field_0x44c;
-    u8 unk_0x450[0x34];
-    u32 field_0x484;
-    u8 unk_0x488[0x13];
-    u8 field_0x49b;
 };
 
 void fn_710030c0c0(UnkSelf_710030c0c0* self) {

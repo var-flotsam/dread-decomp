@@ -10,8 +10,6 @@
 #include "game/UnkTU228.h"
 #include "types.h"
 
-void fn_7100192df4(void* member);
-
 // An object owned through a pointer and deleted through its virtual destructor.
 struct UnkOwned_l192b50 {
     virtual ~UnkOwned_l192b50();

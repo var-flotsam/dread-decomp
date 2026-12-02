@@ -3444,7 +3444,7 @@ address,size,name,name_source,subsystem,status
 0x71004979dc,104,CCharClassChozoWarriorAIComponent::refl_Construct,reflection,game/characters,O
 0x7100497a44,12,CCharClassChozoWarriorAIComponent::refl_Destroy,reflection,game/characters,O
 0x7100497a50,232,fn_7100497a50,unknown,game/characters?,O
-0x7100497b38,760,fn_7100497b38,unknown,unknown,U
+0x7100497b38,760,fn_7100497b38,unknown,unknown,m
 0x7100497e30,248,fn_7100497e30,unknown,unknown,O
 0x7100497f28,4,CChozoWarriorAIComponent::refl_AddAttributes,reflection,game/ai,O
 0x7100497f2c,244,CChozoWarriorAIComponent::refl_GetClass,reflection,game/ai,O
@@ -5490,7 +5490,7 @@ address,size,name,name_source,subsystem,status
 0x71004e30bc,112,fn_71004e30bc,unknown,game/components?,O
 0x71004e312c,4,fn_71004e312c,unknown,game/components?,O
 0x71004e3130,1876,fn_71004e3130,unknown,game/components?,U
-0x71004e3884,532,fn_71004e3884,unknown,game/components?,U
+0x71004e3884,532,fn_71004e3884,unknown,game/components?,m
 0x71004e3a98,28,fn_71004e3a98,unknown,game/components?,O
 0x71004e3ab4,36,fn_71004e3ab4,unknown,game/components?,O
 0x71004e3ad8,132,fn_71004e3ad8,unknown,game/components?,O

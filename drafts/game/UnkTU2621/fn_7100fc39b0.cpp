@@ -7,16 +7,21 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "base/animation/CAnimationResource.h"
+#include "base/file/IDevice.h"
+#include "game/UnkUserId_b0235.h"
 #include "types.h"
+#include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkTU0.h"
+#include "game/UnkTU2768.h"
+#include "game/UnkTU56.h"
+#include "base/file/nx/CDeviceNX.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 
 // ---- save registry
 
-
-extern UnkRegistry_0x70* g_unk_7101d4b5a0;
-extern CStrId g_unk_7101d592c8;
 
 struct UnkRegistryCurrent_b0235 {
     virtual void vf_0x0();
@@ -68,14 +73,9 @@ s32 MountSaveData(const char* name, const account::Uid& user);
 }  // namespace fs
 }  // namespace nn
 
-extern const char g_empty_text[] __attribute__((visibility("hidden")));
 extern const char* g_unk_7101cab938;
 extern u64 g_unk_71729efff0[2];
 
-struct UnkUserId_b0235 {
-    u64 words[2];
-};
-UnkUserId_b0235 fn_71001329f0();
 
 u64 fn_7100fc3510() {
     if (g_unk_71729efff0[0] | g_unk_71729efff0[1]) {
@@ -102,7 +102,6 @@ u64 fn_7100fc3510() {
 // ---- entry
 
 
-extern char g_unk_7101aa9ac0[];
 
 struct UnkEntryListNode_b0235 {
     void* value;
@@ -249,8 +248,6 @@ void fn_7100fc6e20(base::global::CRntVector<UnkEntry_b0235>* self, const UnkEntr
 
 // ---- 36d4
 struct UnkUserDataOwner;
-extern UnkUserDataOwner* g_unk_7101d47308;
-void fn_710120320c(UnkUserDataOwner* self);
 struct UnkUserDataOwnerFlag_b48a3;
 void fn_71012037fc(UnkUserDataOwnerFlag_b48a3* self, bool flag);
 bool fn_7100132f60();
@@ -344,15 +341,11 @@ static_assert(sizeof(UnkInlineString_b0235) == 0x148, "UnkInlineString_b0235 lay
 
 UnkDirIter_b0235 fn_7100fc7b3c(UnkSaveCommand_b0235* command);
 bool fn_7100fc7c5c(UnkDirIter_b0235* it);
-void fn_7100fc7b78(UnkDirIter_b0235* it);
+bool fn_7100fc7b78(UnkDirIter_b0235* it);
 UnkInlineString_b0235 fn_7100fc7c7c(UnkDirIter_b0235* it);
 void fn_7100fc7d88(UnkDirIter_b0235* it, base::global::CRntFile* file);
-void fn_710007c080(base::global::CRntFile* file, void* data, u32 flags, u64 size);
-void fn_710007c144(UnkHashStream_0x38* s);
-s32 fn_710002ed98(void* table, CRntString* path, void* out, u32 b, void* allocator, u32 align, u32 flags);
 bool fn_7100fc7d58(UnkDirIter_b0235* it);
 void fn_7100fc7cfc(UnkDirIter_b0235* it, base::global::CRntFile* file);
-s32 fn_710002eec8(void* table, void* path, void* data, u64 size, bool commit, bool create);
 extern const char g_unk_710164784b;  // the path separator
 extern u8 g_unk_71729f0020[] __attribute__((visibility("hidden")));
 u32 fn_710002ec40(void* table, CRntString* path);
@@ -402,6 +395,7 @@ static inline __attribute__((always_inline)) s32 WriteFile(CRntString&& path, Un
     return fn_710002eec8(g_unk_71729f0020, &path, data, size, false, true);
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 s32 fn_7100fc39b0(UnkSaveWriter_b0235* self, UnkSaveCommand_b0235* command) {
     UnkDirIter_b0235 it = fn_7100fc7b3c(command);
     while (fn_7100fc7c5c(&it)) {
@@ -467,7 +461,6 @@ struct UnkSaveSystem_b0235 {
 s32 fn_7100fc3cc0(UnkNoArg, UnkSaveCommand_b0235* command);
 void fn_7100fc41e4(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command);
 
-UnkUserId_b0235 fn_71001329f0();
 
 s32 fn_7100fc38e0(UnkSaveSystem_b0235* self, UnkSaveCommand_b0235* command) {
     if (self->mounted) {

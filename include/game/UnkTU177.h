@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkFlags_b0237;
 struct UnkBlendState;
 struct UnkEntry_71001cdba4;
 void fn_710015a260(bool value);  // Sets the alpha write-mask flag for slots 0-7.
@@ -51,3 +52,4 @@ void fn_7100159920();
 void fn_7100159ac0();
 void fn_7100159bf0(s32 a, s32 b);
 void fn_710015bd90(s32 x, s32 y, s32 width, s32 height);
+bool PushStencilStateAndApply(UnkFlags_b0237* request);

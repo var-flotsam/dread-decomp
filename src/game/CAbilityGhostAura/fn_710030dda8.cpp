@@ -4,6 +4,7 @@
 #include "base/UnkDestructors.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkSelf_710030c0c0.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -78,12 +79,8 @@ struct UnkHitSegment_l30dda8 {
     }
 };
 
-struct UnkSelf {
-    u8 pad_0x0[0x488];
-    f32 reach;
-};
-
-bool fn_710030dda8(UnkSelf* self, void* a2) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+bool fn_710030dda8(UnkSelf_710030c0c0* self, void* a2) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     if (sub == nullptr || sub->field_0x820 == nullptr)
         return false;

@@ -6,19 +6,17 @@
 #include "base/UnkCountedResource.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU211.h"
+#include "game/UnkTU218.h"
 #include "game/UnkTU221.h"
 #include "game/UnkTU226.h"
 #include "game/UnkTU228.h"
 #include "types.h"
+#include "game/UnkTU216.h"
 
 struct UnkKeyedRecordArray_b45a1;
 void fn_710019b91c(UnkKeyedRecordArray_b45a1* self);
-void fn_7100196e7c(void* member);
 void fn_7100196f78(void* value);
 void fn_7100199168(char* map);
-void fn_7100192df4(char* map);
-
-extern void* g_unk_7101a1e0a8[];
 
 struct UnkOwned_l198e00 {
     ~UnkOwned_l198e00() { fn_710019adec(this); }
@@ -113,6 +111,7 @@ struct UnkObject218_l198e00 {
 };
 static_assert(__builtin_offsetof(UnkObject218_l198e00, h2) == 0x168, "UnkObject218_l198e00 layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100198e00(UnkObject218_l198e00* self) {
     self->vtable = reinterpret_cast<char*>(g_unk_7101a1e0a8) + 0x10;
     self->h1.DeleteValues();

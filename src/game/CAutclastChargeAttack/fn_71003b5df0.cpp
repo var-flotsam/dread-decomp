@@ -6,16 +6,17 @@
 
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/CCharClassAutclastAIComponent.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkChargeEntry_ovb0016.h"
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 struct UnkTunable;
-extern UnkTunable g_unk_71726bd2c8;  // CTunableCharClassAutclastAIComponent
 
 struct UnkAutclastTunable_l3b5df0 {
     u8 pad_0x0[0x24];
@@ -43,7 +44,6 @@ struct UnkChargeEntry_l3b5df0 {
 };
 
 struct UnkChargeEntry_ovb0016;
-void fn_71003b78f8(base::global::CRntVector<UnkChargeEntry_ovb0016>* entries, u32 n);
 
 // The block handed to the owner's +0x218 (fn_71010c7e6c); the vtable tells the kinds apart.
 struct UnkEffectParams_b0117 {
@@ -80,6 +80,7 @@ struct UnkAutclastChargeAttack_l3b5df0 {
 };
 static_assert(__builtin_offsetof(UnkAutclastChargeAttack_l3b5df0, entries) == 0x90, "layout");
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71003b5df0(UnkAutclastChargeAttack_l3b5df0* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
 

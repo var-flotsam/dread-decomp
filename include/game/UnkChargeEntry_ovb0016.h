@@ -1,5 +1,6 @@
 #pragma once
 
+#include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -25,3 +26,8 @@ struct UnkChargeEntry_ovb0016 {
         }
     }
 };
+
+// CAutclastChargeAttack's list of charge entries (+0x90 of the attack).
+using UnkChargeEntries_ovb0016 = base::global::CRntVector<UnkChargeEntry_ovb0016>;
+void fn_71003b78f8(UnkChargeEntries_ovb0016* entries, u32 n);
+void fn_71003b7a64(UnkChargeEntries_ovb0016* entries, const UnkChargeEntry_ovb0016& entry);

@@ -1,17 +1,15 @@
 #include "base/global/CStrId.h"
+#include "game/CAISmartObjectComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
 using base::global::CStrId;
 
 struct UnkWeakTarget;
-struct UnkSpawnRegistered_ovb0065;
-extern u32 g_unk_71727bebb8;
-UnkWeakTarget* fn_7100debbc8(UnkGameManager* g_unk_7101d47310, const u64* key, const u32* kind);
-UnkSpawnRegistered_ovb0065* fn_7100360044(void* object);
-void fn_7100df31b8(UnkGameManager* self, u32 a, bool b, bool c, CStrId id, u32 d);
-void fn_7100df3418(UnkGameManager* self, u32 a, bool b, void* c);
+// As src/game/CGameManager.cpp defines it.
+void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 
 struct UnkRegisteredLink_b0181 {
     u8 pad_0x0[0x10];
@@ -45,9 +43,9 @@ UnkWeakTarget* fn_7101066438(UnkSlotOwner_b0181* self) {
     fn_71010661a0(self, &first, &second);
     u8 changed = first;
     if (changed) {
-        fn_7100df31b8(g_unk_7101d47310, 1, true, true, g_empty_str_id, 0);
+        fn_7100df31b8(g_unk_7101d47310, true, true, 1, g_empty_str_id, false);
     } else if (second) {
-        fn_7100df3418(g_unk_7101d47310, 1, true, nullptr);
+        fn_7100df3418(g_unk_7101d47310, true, true, nullptr);
     }
     u32 kind_value = g_unk_71727bebb8;
     key = self->node->name->hash;

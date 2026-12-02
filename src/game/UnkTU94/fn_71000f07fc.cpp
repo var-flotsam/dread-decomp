@@ -26,7 +26,8 @@ using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
-struct UnkTypedRefWriter;
+// The writer as src/game/UnkTU94/UnkTU94_Stack_ovb0243.cpp passes it.
+struct UnkTypedRefWriter_ovb0243;
 
 // What a reader is handed: a copy of the value, owned by the caller.
 struct UnkReaderKey_f07fc {
@@ -145,7 +146,8 @@ static inline UnkReader_f07fc* FindClassReader(const CType* type) {
     return reader;
 }
 
-bool fn_71000f07fc(UnkTypedRefWriter* self) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self) {
     auto* writer = reinterpret_cast<UnkTypedRefWriterFull_f07fc*>(self);
     UnkWriterContext_f07fc* context = writer->stack.Top();
     UnkReader_f07fc* reader = context->reader;

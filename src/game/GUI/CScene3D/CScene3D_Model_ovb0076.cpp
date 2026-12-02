@@ -301,8 +301,6 @@ void fn_7100b73454(UnkScene3DMaps_ovb0076* self) {
     Clear_ovb0076(&self->second);
 }
 
-const CRntString* fn_7100def670(UnkGameManager* self);  // the data root
-
 static inline CRntString Concat_ovb0076(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
 static inline CRntString Concat_ovb0076(const CRntString& a, const char* b) { return CRntString_ConcatCString(&a, b); }
 

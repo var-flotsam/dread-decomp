@@ -65,7 +65,7 @@ struct UnkStrIdTmp : StrIdBase {
     }
 };
 
-void fn_710058a070(void* self, const StrIdBase* ids, u32 count);
+void fn_710058a070(void* self, const StrIdBase* ids, size_t count);
 
 // A string id built directly from a string.
 inline void InitId(StrIdBase* id, const char* str) {

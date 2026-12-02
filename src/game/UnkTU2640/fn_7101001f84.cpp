@@ -1,16 +1,9 @@
 #include <new>
 
-#include "base/global/CRntVector.h"
+#include "game/GUI/UnkMissionLogRecords.h"
+#include "game/UnkElem78.h"
+#include "game/UnkTU2640.h"
 #include "types.h"
-
-struct UnkElem78 {
-    u8 unk_0x0[0x78];
-};
-
-template <class Elem>
-using UnkElemArray = base::global::CRntVector<Elem>;
-
-void fn_710100147c(UnkElemArray<UnkElem78>* self, u32 capacity);
 
 struct UnkRecord78_b0212 {
     u32 field_0x0;
@@ -57,6 +50,7 @@ struct UnkRecord78_b0212 {
     }
 };
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7101001f84(UnkElemArray<UnkRecord78_b0212>* self, UnkRecord78_b0212* value) {
     u32 n = self->count;
     u32 old_capacity = self->capacity;
