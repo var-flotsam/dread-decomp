@@ -4,6 +4,7 @@ and a fake client: no network, no key, no game data, no compiler."""
 import csv
 import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -185,7 +186,8 @@ class Requests(unittest.TestCase):
         self.assertEqual(reqs[0]["custom_id"], "cl-7100000100")
         self.assertEqual(p["model"], mb.MODEL)
         self.assertEqual(p["output_config"]["format"], {"type": "json_schema", "schema": mb.SCHEMA})
-        self.assertEqual(p["output_config"]["effort"], "high")
+        self.assertEqual(p["output_config"]["effort"], "medium")
+        self.assertEqual(mb.EFFORT, "medium")
         self.assertEqual(p["thinking"], {"type": "adaptive"})
         shared, task = p["messages"][0]["content"]
         self.assertIn("--- include/types.h ---", shared["text"])
@@ -295,6 +297,24 @@ class Prices(unittest.TestCase):
         self.assertEqual(nb.price_of("claude-none-9"), nb.PRICES["claude-fable-5-2"])
 
 
+class Truncation(unittest.TestCase):
+    RESULTS = [succeeded("a", {"candidates": []}, stop="max_tokens", out=3000),
+               succeeded("b", {"candidates": []}, out=500),
+               succeeded("c", {"candidates": []}, stop="max_tokens", out=1000),
+               {"custom_id": "d", "result": {"type": "errored", "error": {"type": "invalid_request"}}}]
+
+    def test_counts_requests_and_their_share_of_the_output(self):
+        t = mb.truncation(self.RESULTS)
+        self.assertEqual((t["requests"], t["cut_off"]), (4, 2))
+        self.assertEqual((t["cut_off_output_tokens"], t["output_tokens"]), (4000, 4500))
+        self.assertAlmostEqual(t["cut_off_output_share"], 0.8889, places=4)
+        self.assertEqual(mb.truncation_line(t),
+                         "2 of 4 requests stopped at max_tokens, 4,000 of the run's 4,500 output tokens (89%)")
+
+    def test_an_empty_run_has_no_share(self):
+        self.assertEqual(mb.truncation([])["cut_off_output_share"], 0.0)
+
+
 class FakeBatches:
     def __init__(self, results=()):
         self._results, self.created = list(results), []
@@ -396,6 +416,20 @@ class Budget(unittest.TestCase):
         self.assertEqual((row["run"], row["kind"], row["verdicts"]), ("match-a", "match-clean", "1"))
         self.assertAlmostEqual(float(row["dollars"]), (1000 * 8 + 1000 * 40) / 1e6 * 0.5, places=4)
         self.assertEqual(mb.asked_before("clean"), {0x7100000100})
+
+    def test_fetch_and_cost_report_the_truncated_requests(self):
+        self.make_run("match-a")
+        batches = FakeBatches([succeeded("cl-7100000100", {"candidates": []}, stop="max_tokens", out=3000)])
+        self.submit("match-a", batches)
+        mb.cmd_fetch(SimpleNamespace(run="match-a"), client=fake_client(batches))
+        self.assertIn("1 of 1 requests stopped at max_tokens, 3,000 of the run's 3,000 output tokens (100%)",
+                      sys.stdout.getvalue())
+        saved = json.loads((nb.STATE / "match-a" / "fetch.json").read_text())
+        self.assertEqual((saved["cut_off"], saved["cut_off_output_tokens"], saved["cut_off_output_share"]),
+                         (1, 3000, 1.0))
+        sys.stdout.truncate(0)
+        mb.cmd_cost(SimpleNamespace())
+        self.assertIn("1 cut off (100% of output)", sys.stdout.getvalue())
 
 
 if __name__ == "__main__":

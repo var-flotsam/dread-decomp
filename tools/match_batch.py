@@ -93,7 +93,9 @@ from dread.paths import ROOT  # noqa: E402
 # --model takes any id tools/name_batch.py has prices for. Thinking is always on for it; a batch request cannot
 # set refusal fallbacks, so a refused request comes back with no candidates.
 MODEL = "claude-fable-5-2"
-EFFORT = "high"
+# Measured 2026-12-01 on 12 clean-pool functions at K=4: low kept 2 for $0.54, medium 3 for ~$0.81, high 1 for
+# ~$6.12 (7 of its 12 requests hit max_tokens, $4.55 of it); xhigh was not run (it would not fit the cap).
+EFFORT = "medium"
 K = 4
 DEFAULT_CAP = 80.0           # dollars for the runs of one pool together, inside the shared ledger's budget
 POOL_CAP = {"clean": DEFAULT_CAP, "near": DEFAULT_CAP, "first-draft": 150.0}
@@ -1687,10 +1689,13 @@ def harvest_first(args, d: Path, info: dict, by_id: dict) -> int:
                "drafts": counted["draft"], "nothing": counted["nothing"], "candidates": len(jobs),
                "built": built, "refused": refused, "did_not_build": failed, "dollars": round(cost, 4),
                "dry_run": bool(args.dry_run), "harvested": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    trunc = truncation(list(by_id.values()))
+    summary.update({k: trunc[k] for k in ("cut_off", "cut_off_output_tokens", "cut_off_output_share")})
     (d / "harvest.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
     print(f"{args.run}: {n} functions, {len(jobs)} candidates ({built} built, {failed} did not build, {refused} "
           f"refused by the reading screen); {counted['match']} matched, {counted['draft']} drafts, "
           f"{counted['nothing']} nothing; ${cost:.2f}" + (" (dry run: nothing written)" if args.dry_run else ""))
+    print(f"  cut off by max_tokens: {truncation_line(trunc)}")
     if band:
         print(f"  band {band}: {fd.per_dollar(counted['match'], cost)}")
     print(f"  {'function':40} {'size':>5} {'cands':>5}  {'best grade':28} kept")
@@ -1901,8 +1906,9 @@ def cmd_fetch(args, client=None) -> int:
     print(f"  tokens: input {total['input']:,}, cache write {total['write']:,} ({total['write_1h']:,} of them at "
           f"the 1-hour rate), cache read {total['read']:,} ({share:.0%} of the input from the cache), output "
           f"{total['output']:,}; ${cost:.2f}")
-    print(f"  cut off by max_tokens: {cut} of {len(raw)} requests; ${cut_cost:.2f} lost to them")
-    (d / "fetch.json").write_text(json.dumps({"requests": len(raw), "cut_off": cut, "cached_share": round(share, 4),
+    trunc = truncation(raw)
+    print(f"  cut off by max_tokens: {truncation_line(trunc)}; ${cut_cost:.2f} lost to them")
+    (d / "fetch.json").write_text(json.dumps({**trunc, "cached_share": round(share, 4),
                                               "cut_off_dollars": round(cut_cost, 4), "dollars": round(cost, 4),
                                               "cache_write_1h_tokens": total["write_1h"],
                                               "with_candidates": good, "candidates": ncand}, indent=1) + "\n",
@@ -1913,6 +1919,26 @@ def cmd_fetch(args, client=None) -> int:
 def stop_reason(result: dict) -> str:
     r = result.get("result") or {}
     return (r.get("message") or {}).get("stop_reason", "") if r.get("type") == "succeeded" else ""
+
+
+def truncation(results: list[dict]) -> dict:
+    """The requests of a run whose answer the output cap cut off (stop reason `max_tokens`): their number, the
+    output tokens they spent, the run's output tokens and the share of them the cut-off requests spent."""
+    cut, cut_out, out = 0, 0, 0
+    for r in results:
+        tokens = nb.usage_of(r)["output"]
+        out += tokens
+        if stop_reason(r) == "max_tokens":
+            cut += 1
+            cut_out += tokens
+    return {"requests": len(results), "cut_off": cut, "cut_off_output_tokens": cut_out, "output_tokens": out,
+            "cut_off_output_share": round(cut_out / out, 4) if out else 0.0}
+
+
+def truncation_line(t: dict) -> str:
+    return (f"{t['cut_off']} of {t['requests']} requests stopped at max_tokens, "
+            f"{t['cut_off_output_tokens']:,} of the run's {t['output_tokens']:,} output tokens "
+            f"({t['cut_off_output_share']:.0%})")
 
 
 def tree_types() -> set[str]:
@@ -2009,6 +2035,7 @@ def cmd_harvest(args) -> int:
             why[key] = why.get(key, 0) + 1
     print(f"{args.run}: {n} functions, {len(jobs)} candidates, {len(kept)} functions kept "
           f"({len(kept) / n:.0%}); ${cost:.2f}" + (f", ${cost / len(kept):.2f} per kept function" if kept else ""))
+    print(f"  cut off by max_tokens: {truncation_line(truncation(list(by_id.values())))}")
     for key, count in sorted(why.items(), key=lambda kv: -kv[1]):
         print(f"  {count:4}  {key}")
     for cid, r in kept.items():
@@ -2059,8 +2086,12 @@ def cmd_cost(args) -> int:
     for r in rows:
         share = fd.usage_share(int(r["input_tokens"] or 0), int(r["cache_write_tokens"] or 0),
                                int(r["cache_read_tokens"] or 0))
+        fetched = nb.run_dir(r["run"]) / "fetch.json"
+        t = json.loads(fetched.read_text(encoding="utf-8")) if fetched.is_file() else {}
+        cut = (f"  {t['cut_off']:>3} cut off ({t['cut_off_output_share']:.0%} of output)"
+               if "cut_off_output_share" in t else "")
         print(f"  {r['run']:16} {r['kind']:12} {r['requests']:>4} requests  {r['verdicts']:>4} with candidates  "
-              f"{share:4.0%} cached  ${float(r['dollars']):.2f}")
+              f"{share:4.0%} cached  ${float(r['dollars']):.2f}{cut}")
     mine = sum(float(r["dollars"]) for r in rows)
     spent, pending = nb.committed_spend()
     print(f"match runs: ${mine:.2f} (pending worst case ${my_spend()[1]:.2f}); whole ledger ${spent:.2f}, all "
