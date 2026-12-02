@@ -2,6 +2,9 @@
 a directory read as sub-families (made-up sources and headers, no game data)."""
 import contextlib
 import io
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -462,6 +465,43 @@ class Declarations(unittest.TestCase):
 
 CURRENT = lambda row: ("current", "")  # noqa: E731
 CHANGED = lambda row: ("changed", f"1 commit to tools/refl_families.py since {row['generator_commit']}")  # noqa: E731
+
+
+SEED_SCRIPT = r'''
+import json, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import refl_families as rf
+names = ["Alpha", "Bravo", "Charlie", "Delta", "Echo", "Foxtrot", "Golf", "Hotel", "India", "Juliet"]
+with tempfile.TemporaryDirectory() as d:
+    root = Path(d)
+    (root / "include").mkdir()
+    (root / "src" / "reflection").mkdir(parents=True)
+    head = "".join(f"struct T{n} {{ u8 unk_0x0[8]; }};\nextern T{n} g{n};\n" for n in names)
+    (root / "include" / "all.h").write_text(head)
+    body = " ".join(f"Use(g{n});" for n in names)
+    raw = ('#include "all.h"\nclass CMany { static void refl_Hash(); };\n'
+           'void CMany::refl_Hash() { ' + body + ' }\n'
+           'DREAD_REFLECTED_DECLARED_CLASS(CMany, CBase);\n')
+    src = root / "src" / "reflection" / "CMany.cpp"
+    src.write_text(raw)
+    print(json.dumps(rf.classify(raw, "CMany::refl_Hash", src, rf.Headers(root), None, True)))
+'''
+
+
+class Deterministic(unittest.TestCase):
+    """The placeholder a function is first for (the census counts a function under that one) is a function of the
+    tree, not of the interpreter's hash seed: a text that names several declarations with placeholders."""
+
+    def run_with(self, seed: str) -> str:
+        env = dict(os.environ, PYTHONHASHSEED=seed)
+        return subprocess.run([sys.executable, "-c", SEED_SCRIPT, str(Path(rf.__file__).parent)], env=env,
+                              capture_output=True, text=True, check=True).stdout
+
+    def test_the_first_placeholder_does_not_depend_on_the_hash_seed(self):
+        outs = {seed: self.run_with(seed) for seed in "01234567"}
+        self.assertIn("reflection-open", outs["0"])
+        self.assertEqual(len(set(outs.values())), 1, outs)
 
 
 class Counted(unittest.TestCase):
