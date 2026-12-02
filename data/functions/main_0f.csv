@@ -6450,7 +6450,7 @@ address,size,name,name_source,subsystem,status
 0x7100ffaf10,12,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_TypeOf,reflection,engine/reflection,O
 0x7100ffaf1c,8,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_Construct,reflection,engine/reflection,O
 0x7100ffaf24,8,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_CopyConstruct,reflection,engine/reflection,O
-0x7100ffaf2c,152,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_MoveConstruct,reflection,engine/reflection,U
+0x7100ffaf2c,152,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_MoveConstruct,reflection,engine/reflection,O
 0x7100ffafc4,128,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_Destroy,reflection,engine/reflection,O
 0x7100ffb044,304,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100ffb174,48,base::reflection::KeyElementValue<base::global::CRntVector<sound::TMusicFile>>::refl_MoveAssign,reflection,engine/reflection,O
@@ -6534,7 +6534,7 @@ address,size,name,name_source,subsystem,status
 0x7100ffd054,24,fn_7100ffd054,unknown,unknown,O
 0x7100ffd06c,20,fn_7100ffd06c,unknown,unknown,O
 0x7100ffd080,40,fn_7100ffd080,unknown,unknown,O
-0x7100ffd0a8,360,fn_7100ffd0a8,unknown,unknown,U
+0x7100ffd0a8,360,fn_7100ffd0a8,unknown,unknown,O
 0x7100ffd210,580,fn_7100ffd210,unknown,unknown,O
 0x7100ffd454,12,fn_7100ffd454,unknown,unknown,O
 0x7100ffd460,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<sound::TMusicTrack>>::Hash,reflection,engine/reflection,O
