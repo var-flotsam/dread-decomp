@@ -136,6 +136,14 @@ separates `<` from `<=`. An input that tells the mutant apart joins the function
 function is judged on it again. A mutant no input tells apart is then set aside only when the compiler shows it
 to be the function itself (same_program(): the same code at another optimisation level, or the same optimised
 IR; trivial compiler equivalence); otherwise it leaves the verdict `inconclusive`.
+Since 2026-12-02 (RULES 10, the review's V6) the gate fails closed (survivor(), Gate): only a mutant the test
+rejected (a run differed, or a targeted input told it apart) is evidence. One that does not build, builds to the
+function's own digest, could not be judged (`inconclusive`) or is shown equivalent counts for nothing, and a
+`behaves` needs at least MIN_REJECTED rejected and none surviving; no body found (in the source or, for a
+template's member, the include/ header that defines it), no mutant made, or too few rejected leaves it
+`inconclusive` and says which. The mutants are taken in mutants()' fixed order, each judged with the function's
+own budget, until MUTANTS are rejected or MUTANT_TRIES built to other code have been judged; the detail gives
+the counts.
 
 Calibration, 2026-11-11 (docs/JOURNAL.md): of 300 byte-matching functions none failed (59 passed, 241 could
 not be judged), and of 95 registers-only one-point mutants in 59 functions none that changes behaviour was
@@ -218,7 +226,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 9  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 10  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -240,7 +248,10 @@ RULES = 9  # raise when a rule above, the digest, or the logic of either proof (
 #            x8, a recursive call is the original's address, read-only data and fn_<addr> aliases anchor at the
 #            original's, imports resolve by mangled symbol; 9, 2026-12-02, rules D and H of the strict rules: a
 #            byte of the function's own frame the original never set is not compared at a call, and stores to the
-#            returned object may sit on either side of a call that cannot see it)
+#            returned object may sit on either side of a call that cannot see it; 10, 2026-12-02, the review's
+#            V6: the mutation gate of `behaves` fails closed: no body or no mutant is inconclusive, an unjudged
+#            or equivalent mutant (same digest, or same_program()) is no evidence, at least MIN_REJECTED mutants
+#            must be rejected, mutants run with the function's own budget and reach a body in a header)
 #            (Not raised, 2026-12-02: member comments, clone names, helpers run in place, writeback and statics
 #            paired through their guards resolve only names that were unresolved before; for every function of
 #            data/equivalence.csv and of the --any-kind dry run whose names all resolved, load() and the paired
@@ -613,8 +624,9 @@ def abi_registers(sig: tuple, orig_args, ret_used, main=frozenset(), shape=None)
     return results, args
 
 
-MUTANTS = 8             # mutants judged before a `behaves` is recorded
-MUTANT_BUDGET = 30.0    # seconds per mutant
+MUTANTS = 8             # mutants rejected (or one passed) when the gate stops (survivor())
+MUTANT_TRIES = 16       # mutants built to other code and judged, at most: the gate's cost, each at the function's budget
+MIN_REJECTED = 4        # mutants rejected, at least, for a `behaves` (2026-12-02, V6: chosen from the data, below)
 _COMPARE_SWAP = {"<": "<=", "<=": "<", ">": ">=", ">=": ">", "==": "!=", "!=": "=="}
 _SKIP = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
 
@@ -672,52 +684,143 @@ def mutants(text: str, span: tuple[int, int], limit: int = 64) -> list[str]:
     return [text[:lo] + body[:a] + new + body[b:] + text[hi:] for a, b, new in edits]
 
 
-def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, text: str) -> str | None:
-    """For a function that behaves: compile mutants of its body (mutants()) until MUTANTS of them compile to
-    other code, judge each, and return a description of the first that passes too and that a targeted search
-    (kill()) cannot tell apart from the original either; None when every one failed or could not be judged.
-    An input that tells a mutant apart joins EXTRA[a]: the function and every later mutant are judged on it
-    too, so the caller judges the function again when EXTRA[a] grew (a draft may differ there as well)."""
-    import asmdiff
-    import buildcfg
-    span = body_span(text, a, ctx.name_of(a))
-    if span is None:
+@dataclasses.dataclass
+class Gate:
+    """What the mutation gate (survivor()) did with one function's mutants. Only `rejected` is evidence that the
+    test sees such changes: a mutant that did not build, built to the function's own code, could not be judged
+    or that the compiler shows to be the function itself says nothing either way (2026-12-02, the review's V6)."""
+    where: str = ""        # the file whose text holds the body that was mutated ("" when none was found)
+    made: int = 0          # mutant texts mutants() made of the body
+    tried: int = 0         # of them, those that built to other code and were judged
+    no_build: int = 0      # did not compile, or the function is not in the object
+    same_code: int = 0     # built to the function's own code and relocations: equivalent, not evidence
+    rejected: int = 0      # a run differed (`fail`), or a targeted input told the passing mutant apart
+    told_apart: int = 0    # of `rejected`, those a targeted input (kill()) told apart
+    unjudged: int = 0      # the test could not judge the mutant (`inconclusive`): no evidence either way
+    equivalent: int = 0    # passed, and same_program() shows it to be the function itself
+    survivor: str | None = None   # the first mutant that passed and nothing told apart
+
+    def summary(self) -> str:
+        return (f"mutants {self.made} made, {self.tried} tried, {self.rejected} rejected, {self.unjudged} unjudged, "
+                f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
+                + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else ""))
+
+    def refusal(self) -> str | None:
+        """Why the gate does not let a `behaves` stand (the verdict is `inconclusive` then), or None. It fails
+        closed: no body, no mutant, a survivor, or fewer than MIN_REJECTED mutants rejected."""
+        if not self.where:
+            return "no body of the function found to mutate (its source or the headers it includes)"
+        if not self.made:
+            return f"no mutant can be made of its body ({self.where})"
+        if self.survivor:
+            return f"{self.survivor}: the inputs cannot tell such a change apart"
+        if self.rejected < MIN_REJECTED:
+            return f"only {self.rejected} mutants rejected (at least {MIN_REJECTED}): too few to show the test " \
+                   "sees such changes"
         return None
+
+
+def mutated_body(text: str, src: Path, a: int, name: str | None) -> tuple[Path | None, str, tuple[int, int] | None]:
+    """(file, its text, the body's span) of the definition survivor() mutates: in the source `text` itself, else
+    in the first include/ header it includes (directly or not; with_headers' order) that defines it, as a class
+    template's member is. (None, "", None) when neither does."""
+    span = body_span(text, a, name)
+    if span is not None:
+        return src, text, span
+    seen: set[Path] = set()
+    todo = re.findall(r'^#include "([^"]+)"', text, re.M)
+    while todo:
+        h = ROOT / "include" / todo.pop(0)
+        if h in seen or not h.is_file():
+            continue
+        seen.add(h)
+        body = h.read_text(encoding="utf-8", errors="replace")
+        span = body_span(body, a, name)
+        if span is not None:
+            return h, body, span
+        todo += re.findall(r'^#include "([^"]+)"', body, re.M)
+    return None, "", None
+
+
+def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) -> tuple[Path, list[str]] | None:
+    """Write mutant `n` of the file `at` (the source `src` itself, or a header it includes) and compile it into
+    `mobj`: (the source compiled, the extra flags) on success, None when it does not compile. A header's mutant
+    is written under include-relative path in a directory of its own put first on the quote-include path."""
+    import buildcfg
     work = WORK / "mutants"
-    work.mkdir(parents=True, exist_ok=True)
-    judged = 0
-    for n, mtext in enumerate(mutants(text, span)):
-        if judged >= MUTANTS:
-            break
-        msrc, mobj = work / f"{a:x}_{n}{src.suffix}", work / f"{a:x}_{n}.o"
+    if at == src:
+        msrc, extra = work / f"{a:x}_{n}{src.suffix}", ["-iquote", str(src.parent)]
         msrc.write_text(mtext, encoding="utf-8")
-        r = subprocess.run(buildcfg.cxx_command(msrc, mobj, ["-iquote", str(src.parent)]), capture_output=True,
-                           text=True)
-        if r.returncode != 0:
+    else:
+        inc = work / f"{a:x}_{n}_inc"
+        mh = inc / at.relative_to(ROOT / "include")
+        mh.parent.mkdir(parents=True, exist_ok=True)
+        mh.write_text(mtext, encoding="utf-8")
+        msrc, extra = src, ["-iquote", str(inc), "-iquote", str(src.parent)]
+    r = subprocess.run(buildcfg.cxx_command(msrc, mobj, extra), capture_output=True, text=True)
+    return (msrc, extra) if r.returncode == 0 else None
+
+
+def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, text: str,
+             budget: float = 60.0, own: str | None = None) -> Gate:
+    """The mutation gate for a function that behaves (the module's docstring; 2026-12-02, fail closed). Mutants
+    of its body (mutants(), in their fixed order) are built one by one; one that does not build, or builds to the
+    function's own digest `own` (code and relocations; its bytes alone when `own` is None), is no evidence and
+    is skipped. Each other is judged with the function's own `budget`, until MUTANTS have been judged (rejected,
+    or passed) or MUTANT_TRIES tried: a `fail` rejects it; a pass that a targeted search (kill()) tells apart
+    rejects it too; a pass the compiler shows to be the function itself (same_program()) is set aside; any other
+    pass is the survivor and ends the gate; an `inconclusive` is unjudged and counts for nothing. Gate.refusal()
+    says whether a `behaves` stands. An input that tells a mutant apart joins EXTRA[a]: the function and every
+    later mutant are judged on it too, so the caller judges the function again when EXTRA[a] grew."""
+    import asmdiff
+    gate = Gate()
+    at, base, span = mutated_body(text, src, a, ctx.name_of(a))
+    if at is None:
+        return gate
+    gate.where = at.relative_to(ROOT).as_posix() if at.is_relative_to(ROOT) else str(at)
+    texts = mutants(base, span)
+    gate.made = len(texts)
+    (WORK / "mutants").mkdir(parents=True, exist_ok=True)
+    for n, mtext in enumerate(texts):
+        if gate.survivor or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
+            break
+        mobj = WORK / "mutants" / f"{a:x}_{n}.o"
+        built = compile_mutant(src, at, mtext, mobj, n, a)
+        mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
+        if not mine:
+            gate.no_build += 1
             continue
-        mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol]
-        if not mine or mine[0].code == code:
+        if (digest(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code:
+            gate.same_code += 1
             continue
-        judged += 1
+        gate.tried += 1
+        msrc, extra = built
         SOURCES[mobj] = SOURCES.get(src, str(src))
-        v, _ = judge(ctx, oracle, mobj, a, with_headers(mtext), MUTANT_BUDGET)
-        if v != "pass":
+        whole = with_headers(text)
+        v, _ = judge(ctx, oracle, mobj, a, whole.replace(base, mtext, 1) if at != src else with_headers(mtext), budget)
+        if v == "fail":
+            gate.rejected += 1
             continue
-        diff = next((f"{y.strip()}" for x, y in zip(text.splitlines(), mtext.splitlines()) if x != y), "")
+        if v != "pass":
+            gate.unjudged += 1
+            continue
+        diff = next((f"{y.strip()}" for x, y in zip(base.splitlines(), mtext.splitlines()) if x != y), "")
         runs, ret = LAST.get(a, ([], None))
         values = kill_values(ctx.orig.function(a), code, mine[0].code)
         found = kill(ctx, oracle, a, mobj, ret, runs, values, KILL_BUDGET) if KILL else None
         if found is not None:
             EXTRA.setdefault(a, []).append(found)
+            gate.rejected += 1
+            gate.told_apart += 1
             continue
-        how = same_program(src, msrc, symbol) if TCE else None
+        how = same_program(src, msrc, symbol, extra) if TCE else None
         if how:
             # the compiler makes one program of both texts: the mutant is the function, not a breakage of it
             EQUIVALENT.setdefault(a, []).append(f"mutant {n} ({short(diff, 40)}): {how}")
-            judged -= 1
+            gate.equivalent += 1
             continue
-        return f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
-    return None
+        gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
+    return gate
 
 
 # --- mutants the compiler shows to be the function itself (2026-11-19) --------------------------------
@@ -791,36 +894,38 @@ def object_program(path: Path) -> bytes:
     return h.digest()
 
 
-def same_program(src: Path, msrc: Path, symbol: str) -> str | None:
+def same_program(src: Path, msrc: Path, symbol: str, minc: list[str] | None = None) -> str | None:
     """How the compiler shows the mutant in `msrc` to be the function of `src` itself (the same object, every
     function and constant in it, under another optimisation level, or the same optimised IR module), or None.
     The whole program and not `symbol` alone: below -O2 a callee such as an std::pop_heap comparator stays out
-    of line, and a mutant in it leaves `symbol`'s own code as it was."""
+    of line, and a mutant in it leaves `symbol`'s own code as it was. `minc`: the mutant's include flags (a
+    header's mutant is `src` itself compiled with its directory first, compile_mutant())."""
     import asmdiff
     import buildcfg
     work = WORK / "mutants"
     inc = ["-iquote", str(src.parent)]
+    minc = inc if minc is None else minc
 
-    def code(path: Path, extra: list[str]) -> bytes | None:
-        out = work / f"{path.stem}_tce{'_'.join(x.strip('-') for x in extra)}.o"
-        if subprocess.run(buildcfg.cxx_command(path, out, inc + extra), capture_output=True).returncode != 0:
+    def code(path: Path, flags: list[str], extra: list[str], tag: str) -> bytes | None:
+        out = work / f"{path.stem}_{tag}_tce{'_'.join(x.strip('-') for x in extra)}.o"
+        if subprocess.run(buildcfg.cxx_command(path, out, flags + extra), capture_output=True).returncode != 0:
             return None
         if not any(f.symbol == symbol for f in asmdiff.read_object(out)):
             return None
         return object_program(out)
     for level in TCE_LEVELS:
-        a, b = code(src, [level]), code(msrc, [level])
+        a, b = code(src, inc, [level], "f"), code(msrc, minc, [level], "m")
         if a is not None and a == b:
             return f"the same code at {level}"
 
-    def ir(path: Path) -> str | None:
-        out = work / f"{path.stem}_tce.ll"
-        cmd = [x for x in buildcfg.cxx_command(path, out, inc + ["-S", "-emit-llvm"]) if x != "-c"]
+    def ir(path: Path, flags: list[str], tag: str) -> str | None:
+        out = work / f"{path.stem}_{tag}_tce.ll"
+        cmd = [x for x in buildcfg.cxx_command(path, out, flags + ["-S", "-emit-llvm"]) if x != "-c"]
         if subprocess.run(cmd, capture_output=True).returncode != 0 or not out.is_file():
             return None
         ll = out.read_text(encoding="utf-8", errors="replace")
         return ir_program(ll) if ir_function(ll, symbol) is not None else None
-    a, b = ir(src), ir(msrc)
+    a, b = ir(src, inc, "f"), ir(msrc, minc, "m")
     if a is not None and a == b:
         return "the same optimised IR"
     return None
@@ -3089,8 +3194,11 @@ def main() -> int:
                        else "") + (f"; {d}" if d else "")
             if v == BEHAVES:   # tier 3: correct on every input tried, not proven (see the docstring)
                 before = len(EXTRA.get(a, ()))
-                weak = survivor(ctx, oracle, row["_src"], a, row["_symbol"], row["_code"],
-                                row["_src"].read_text(encoding="utf-8", errors="replace"))
+                gate = survivor(ctx, oracle, row["_src"], a, row["_symbol"], row["_code"],
+                                row["_src"].read_text(encoding="utf-8", errors="replace"), args.budget,
+                                row["digest"])
+                row["mutants"] = dataclasses.asdict(gate)
+                weak = gate.refusal()
                 if not weak and len(EXTRA.get(a, ())) > before:
                     # judged again on the inputs that told mutants apart: the function may differ there too
                     pcode_emu.RELAXED.clear()   # (not the mutants')
@@ -3099,10 +3207,11 @@ def main() -> int:
                     if v2 != "pass":
                         v, d = v2, f"on the inputs that told its mutants apart: {d2}"
                 if v == "behaves" and weak:
-                    v, d = "inconclusive", f"behaves, but {weak}: the inputs cannot tell such a change apart"
+                    v, d = "inconclusive", f"behaves, but {weak}; {gate.summary()}"
                 elif v == "behaves":  # how close it is says which functional functions a later pass should take first
                     told, same = len(EXTRA.get(a, ())), len(EQUIVALENT.get(a, ()))
-                    d = f"similarity {row['similarity']}%; {row['kind']}; " \
+                    d = f"{gate.rejected} of {gate.tried} mutants rejected; similarity {row['similarity']}%; " \
+                        f"{row['kind']}; {gate.summary()}; " \
                         + (f"{told} inputs found for its mutants; " if told else "") \
                         + (f"{same} mutants the compiler shows equivalent ({EQUIVALENT[a][0]}); " if same else "") + d
             row = {k: x for k, x in row.items() if not k.startswith("_")}
