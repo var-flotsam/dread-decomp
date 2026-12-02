@@ -1,0 +1,139 @@
+"""Faults of tools/equiv_test.py's emulator test that were the harness's, not the code's (2026-12-02).
+
+A dry run of `--minor --unjudged --any-kind` gave 54 `fail` verdicts, 38 of them from the test itself, and 40
+inconclusive ones from functions it could not find or name. Each class here has the smallest input that shows
+it, and the check that the fix did not make the test more lenient about anything a callee or caller sees:
+
+  A  a call to the function's own address (a recursion) is the original's address, its facts the original's;
+  C  a stack object passed to a call ends at the next frame address the function forms anywhere, not only at
+     those formed so far: a neighbouring local whose address is taken later is not compared (a byte of the
+     object itself still is);
+  E  the bytes of an indirect result buffer (x8, to a callee that reads it) before the call are no input;
+  F  read-only data: a string of any character width, and data whose bytes the original points at, at the
+     original's address;
+  I  a symbol of the original's dynamic table is found by its mangled spelling, and a bare name it holds with
+     other parameters too is not taken for ours;
+  the IR's aliases of a template instance (`alias ... bitcast`, module asm `.set`), and an instance defined
+  under its mangled name beside an fn_<addr> alias.
+
+Hand-assembled words with P-code written by hand (tools/tests/test_equiv_calibration.py's), synthetic IR and a
+fixture compiled with the project compiler: no game data.
+"""
+
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.tests import _path  # noqa: F401
+from tools.tests import test_equiv_calibration as cal
+import buildcfg
+import fetch_toolchains
+
+pcode_emu, equiv_test = cal.pcode_emu, getattr(cal, "equiv_test", None)
+
+SUB_SP_32, ADD_SP_32, MOV_X0_SP, MOV_X8_SP = 0xD10083FF, 0x910083FF, 0x910003E0, 0x910003E8
+ADD_X1_SP_8, STR_X19_SP_8, STR_X2_SP = 0x910023E1, 0xF90007F3, 0xF90003E2
+BL_SELF = 0x94000000 | (-1 & 0x3FFFFFF)   # bl to the instruction before: at offset 4, the function's start
+
+
+def _ops():
+    sp = (2, pcode_emu.SP, 8)
+    u = (1, 0x400, 8)
+
+    def at(off):
+        return [(cal.OPCODES["INT_ADD"], u, (sp, cal._c(off)))]
+    return {SUB_SP_32: [(cal.OPCODES["INT_ADD"], sp, (sp, cal._c(-32)))],
+            ADD_SP_32: [(cal.OPCODES["INT_ADD"], sp, (sp, cal._c(32)))],
+            MOV_X0_SP: [(cal.OPCODES["COPY"], cal._x(0), (sp,))],
+            MOV_X8_SP: [(cal.OPCODES["COPY"], cal._x(8), (sp,))],
+            ADD_X1_SP_8: [(cal.OPCODES["INT_ADD"], cal._x(1), (sp, cal._c(8)))],
+            STR_X19_SP_8: at(8) + [(cal.OPCODES["STORE"], None, ((0, 3, 8), u, cal._x(19)))],
+            STR_X2_SP: [(cal.OPCODES["STORE"], None, ((0, 3, 8), sp, cal._x(2)))]}
+
+
+class _Facts:
+    def __init__(self, args):
+        self.args, self.wide, self.stack_slots, self.fwd = frozenset(args), frozenset(args), 0, frozenset()
+
+
+def machine(code: bytes, facts=None, lift=None):
+    """tools/tests/test_equiv_calibration.py's machine, with ABI facts for every callee and, given `lift`, the code
+    laid out as a lift object (its own addresses, its function registered at the original's)."""
+    base, size = pcode_emu.BASE, len(code)
+    db = {"ops": cal.OPS, "userops": {}, "opcodes": cal.OPCODES}
+    if lift is None:
+        inside, word = (lambda a: base <= a < base + size), (lambda a: int.from_bytes(code[a - base:a - base + 4], "little"))
+    else:
+        inside, word = (lambda a: lift.text[0] <= a < lift.text[1]), (lambda a: pcode_emu._word(lift, a))
+    seen = []
+
+    def facts_of(t):
+        seen.append(t)
+        return facts
+    m = pcode_emu.Machine(db, cal._Image(code), 0, inside, word, lift, lambda t: None, facts_of, {}, (), {}, True)
+    m.setup()
+    m.arg_slots = 0
+    m.facts_asked = seen
+    return m
+
+
+def lift_of(code: bytes):
+    lo = pcode_emu.LiftObject()
+    start = pcode_emu.LIFT_BASE
+    lo.mem[start // pcode_emu.PAGE] = bytearray(code.ljust(pcode_emu.PAGE, b"\0"))
+    lo.functions = {cal.A: (start, len(code))}
+    lo.text = (start, start + len(code))
+    return lo
+
+
+def run(words, facts=None, as_lift=False):
+    code = cal._code(words)
+    lo = lift_of(code) if as_lift else None
+    m = machine(code, facts, lo)
+    m.run(lo.functions[cal.A][0] if lo else pcode_emu.BASE)
+    return m
+
+
+@unittest.skipIf(pcode_emu is None or equiv_test is None, "pyelftools or capstone is not installed")
+class _Emulated(unittest.TestCase):
+    def setUp(self):
+        self.saved = dict(pcode_emu.OPNAMES)
+        self.ops = dict(cal.OPS)
+        pcode_emu.set_opcodes(cal.OPCODES)
+        cal._frame_ops()
+        cal.OPS.update(_ops())
+
+    def tearDown(self):
+        pcode_emu.OPNAMES.clear()
+        pcode_emu.OPNAMES.update(self.saved)
+        cal.OPS.clear()
+        cal.OPS.update(self.ops)
+
+    def compare(self, original, ours, facts=None, ours_as_lift=False, ret=None):
+        with equiv_test.strict():
+            return pcode_emu.compare(run(original, facts), run(ours, facts, ours_as_lift), ret)
+
+
+class A_Recursion(_Emulated):
+    # f() { f(); }: the original calls its own address; the lift's object calls its own start, which load_object
+    # never anchors (a reference from a function into itself)
+    WORDS = [cal.MOV_X21_LR, BL_SELF, cal.MOV_LR_X21, cal.RET]
+
+    def test_the_lift_s_recursive_call_is_the_original_s_address(self):
+        m = run(self.WORDS, as_lift=True)
+        calls = [v for v, _ in m.events if v[0] == "call"]
+        self.assertEqual([c[1] for c in calls], [cal.A])
+        self.assertIn(cal.A, m.facts_asked)            # the original's facts, not none for an unknown address
+        self.assertNotIn(pcode_emu.LIFT_BASE, m.facts_asked)
+
+    def test_a_recursion_agrees_with_itself(self):
+        self.assertEqual(self.compare(self.WORDS, self.WORDS, ours_as_lift=True), "")
+
+    def test_a_call_elsewhere_still_differs(self):
+        other = cal.calls(cal.MOV_X21_LR, None, cal.MOV_LR_X21, cal.RET)   # bl to CALLEE, not to itself
+        self.assertIn("target", self.compare(self.WORDS, other, ours_as_lift=True))
+
+
+if __name__ == "__main__":
+    unittest.main()

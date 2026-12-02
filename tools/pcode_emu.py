@@ -766,6 +766,9 @@ class Machine:
             self.store(a, 1, v, track=False)
         self.own = lift.data if lift else (0, 0)
         self.lift_starts = {s for s, _ in lift.functions.values()} if lift else set()
+        # (a lift's start -> the original address it stands for: a call to a function of the object's own, its
+        # own recursive call above all, which load_object leaves at the object's address, Machine.call)
+        self.lift_orig = {s: a for a, (s, _) in lift.functions.items()} if lift else {}
         self.target_reg = None
 
     # memory
@@ -1165,7 +1168,11 @@ class Machine:
         return ("import", name) if name else target
 
     def call(self, target: int) -> None:
-        """A call leaving the function: modeled C library functions run; others are recorded."""
+        """A call leaving the function: modeled C library functions run; others are recorded. A call to the start
+        of a function the lift's object defines is a call to the original address that function stands for (its
+        recursive call: load_object never anchors a function's reference to itself), so the target, its ABI facts
+        and the event are the original's."""
+        target = getattr(self, "lift_orig", {}).get(target, target)
         t = self.canonical(target)
         modeled = isinstance(t, tuple) and (t[1] in MODELED or t[1] in PURE_MATH)
         rec = self.recorded(target, t, modeled)
