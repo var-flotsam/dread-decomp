@@ -268,6 +268,24 @@ class ScanTest(unittest.TestCase):
                "    return fn_7100000200(reinterpret_cast<Ability*>(x)) - 3;\n}\n")
         self.assertEqual(kinds(src), [])
 
+    def test_a_member_s_address_cast_and_indexed_is_an_offset_form(self):
+        # follow-up (d) of the 2026-12-01 review: memory reached by its distance from a member, each spelling
+        lines = ["((Item*)&self->head)[1]", "(Item*)&self->head + 1", "*((u32*)&obj.base + 2)",
+                 "reinterpret_cast<Item*>(&self->head)[1]", "(reinterpret_cast<Item*>(&self->a.b))[3]",
+                 "reinterpret_cast<u32*>(&obj.base) + 0x2", "(T*)(void*)&self->head - 1",
+                 "static_cast<T*>(static_cast<void*>(&self->head)) + 1", "static_cast<T*>((void*)&obj.base)[2]"]
+        for line in lines:
+            src = "u32 fn_7100000100(Foo* self, Foo obj) {\n    return Use(" + line + ");\n}\n"
+            self.assertEqual(kinds(src), [(2, "offset-form", "fn_7100000100")], line)
+
+    def test_a_member_s_address_passed_on_or_an_element_s_address_is_not(self):
+        src = ("void fn_7100000100(Foo* self, Foo obj, s32 i) {\n"
+               "    Use(&self->head, (Item*)&obj.base, reinterpret_cast<Item*>(&self->head));\n"   # passed on as it is
+               "    memcpy((u8*)&self->head, src, 8);\n    __builtin_memset((char*)&obj.base, 0, 4);\n"
+               "    Use((Item*)&self->items[1], &self->items[2], (T*)(&self->head)[1]);\n"   # an element's address
+               "    Use(((Item*)&self->head)[0], (Item*)&self->head + i, fn_7100000200((T*)&self->head) + 1);\n}\n")
+        self.assertEqual([k for k in kinds(src) if k[1] == "offset-form"], [])
+
     def test_an_offset_cast_is_not_an_offset_form_too(self):
         src = "u32 fn_7100000100(void* p) {\n    return *(u32*)((char*)p + 0x10);\n}\n"
         self.assertEqual(kinds(src), [(2, "offset-cast", "fn_7100000100")])

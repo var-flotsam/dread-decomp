@@ -44,6 +44,13 @@ class RulesTest(unittest.TestCase):
         for s in not_counted:
             self.assertFalse(forms.offset_spans(s), s)
 
+    def test_member_offsets(self):
+        self.assertEqual(len(forms.member_offset_spans("a = ((T*)&p->m)[1]; b = reinterpret_cast<T*>(&o.m) + 4;")), 2)
+        self.assertEqual(forms.offset_forms("a = ((T*)&p->m)[1];")["an offset from a member's address"], 1)
+        for s in ("a = ((T*)&p->m)[0];", "a = (T*)&p->m[1];", "a = f((T*)&p->m) + 1;", "a = (T*)&local + 1;",
+                  "a = (T*)&p->m + 1.5f;", "a = (void*)&p->m + 1;", "a = (T*)&p->m + i;"):
+            self.assertEqual(forms.member_offset_spans(s), [], s)
+
     def test_byte_locals_are_scoped_to_their_function(self):
         self.assertEqual(len(forms.byte_local_spans("void f(u8* self) {\n    Use(self + 0x10, self[0x20]);\n}")), 2)
         self.assertEqual(forms.byte_local_spans("void f(const char* s) {\n    Use(s[0], s + 1, s - 1.5f);\n}"), [])

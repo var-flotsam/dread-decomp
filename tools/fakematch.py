@@ -13,7 +13,10 @@ Kinds:
                     unmodelled vtable's address point
   offset-form       the offset forms the batch screen refuses (tools/dread/forms.py, one definition for both):
                     a byte array, `reinterpret_cast<u8*>(p)[0x10]`; arithmetic on a cast, `(u32*)p + 4`,
-                    `reinterpret_cast<u32*>(self + 0x58)`, `reinterpret_cast<char*>(p) + 0x1b00`; a byte-pointer
+                    `reinterpret_cast<u32*>(self + 0x58)`, `reinterpret_cast<char*>(p) + 0x1b00`; a member's address
+                    cast to another pointer type and indexed or offset, `((Item*)&self->head)[1]`,
+                    `reinterpret_cast<u32*>(&o.base) + 1` (any constant but 0; not `(T*)&p->items[1]`, nor the cast
+                    address passed on as it is); a byte-pointer
                     parameter or local with a constant offset, `u8* self` and `self[0x50c]`. A constant counts in
                     hex or from 2 (`p + 1` is the element after p, `name[0]` a string's first character); one hit
                     a line, none inside an offset-cast
