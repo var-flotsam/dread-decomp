@@ -293,6 +293,20 @@ class Prices(unittest.TestCase):
         with self.assertRaises(SystemExit):
             nb.estimate(unknown)
 
+    def test_the_likely_estimate_follows_the_effort_and_the_worst_does_not(self):
+        est = {e: nb.estimate(mb.build_requests([(item(), ctx())], effort=e)[0], output_share=mb.OUTPUT_SHARE)
+               for e in ("low", "medium", "high", "max")}
+        self.assertEqual(len({x["worst_dollars"] for x in est.values()}), 1)   # max_tokens bounds every effort
+        likely = [est[e]["likely_dollars"] for e in ("low", "medium", "high", "max")]
+        self.assertEqual(likely, sorted(likely))
+        self.assertLess(likely[0], likely[2])
+        # an effort not measured counts its whole cap (one request: its cache write is the worst case's too)
+        self.assertEqual(est["max"]["likely_dollars"], est["max"]["worst_dollars"])
+        reqs = mb.build_requests([(item(), ctx())], effort="medium")[0]
+        self.assertEqual(nb.estimate(reqs), nb.estimate(reqs, output_share={"medium": 0.4}))   # name_batch's 0.4 kept
+        self.assertIn("medium 25%", mb.effort_note(reqs))
+        self.assertIn("xhigh unmeasured", mb.effort_note(mb.build_requests([(item(), ctx())], effort="xhigh")[0]))
+
     def test_unknown_model_is_billed_at_the_dearest_rates(self):
         self.assertEqual(nb.price_of("claude-none-9"), nb.PRICES["claude-fable-5-2"])
 
@@ -369,6 +383,7 @@ class Budget(unittest.TestCase):
         self.ledger(run="match-old", kind="match-clean", batch_id="b1", dollars="69.99")
         batches = FakeBatches()
         self.assertEqual(self.submit("match-a", batches), 2)
+        self.assertIn(f"effort {mb.EFFORT}: worst case at every request's whole output cap", sys.stdout.getvalue())
         self.assertEqual(batches.created, [])
         self.assertFalse((nb.STATE / "match-a" / "batch.json").exists())
 

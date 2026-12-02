@@ -96,5 +96,18 @@ class Insert(unittest.TestCase):
             journal_sync.insert("# Journal\n", ["x"], SHA_B)
 
 
+class Console(unittest.TestCase):
+    def test_a_cp1252_console_prints_any_character(self):
+        import io
+        raw = io.BytesIO()
+        stream = io.TextIOWrapper(raw, encoding="cp1252", newline="\n")
+        with self.assertRaises(UnicodeEncodeError):
+            print("O 10 → 13 \U0001f916", file=stream)
+        journal_sync.utf8_output(stream, object())   # a stream that cannot be reconfigured is left alone
+        print("O 10 → 13 \U0001f916", file=stream)
+        stream.flush()
+        self.assertTrue(raw.getvalue().endswith("O 10 → 13 \U0001f916\n".encode("utf-8")))
+
+
 if __name__ == "__main__":
     unittest.main()

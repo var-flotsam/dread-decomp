@@ -96,6 +96,12 @@ MODEL = "claude-fable-5-2"
 # Measured 2026-12-01 on 12 clean-pool functions at K=4: low kept 2 for $0.54, medium 3 for ~$0.81, high 1 for
 # ~$6.12 (7 of its 12 requests hit max_tokens, $4.55 of it); xhigh was not run (it would not fit the cap).
 EFFORT = "medium"
+# The share of its output cap (max_tokens) a request used, by effort, over the match runs fetched by 2026-12-02
+# (claude-fable-5-2, clean, near and first-draft): low 0.05 (12 requests, none at the cap), medium 0.16 to 0.24
+# (380, none at the cap), high 0.52 to 0.66 (468, a third at the cap). The `likely` estimate uses it; an effort
+# not measured (xhigh, max) counts its whole cap there. The worst case stays the whole cap at every effort: effort
+# does not bound the output, max_tokens does, and high effort reaches it.
+OUTPUT_SHARE = {"low": 0.05, "medium": 0.25, "high": 0.65}
 K = 4
 DEFAULT_CAP = 80.0           # dollars for the runs of one pool together, inside the shared ledger's budget
 POOL_CAP = {"clean": DEFAULT_CAP, "near": DEFAULT_CAP, "first-draft": 150.0}
@@ -1779,7 +1785,7 @@ def cmd_build(args, client=None, listing_source=None) -> int:
                                     max_tokens=getattr(args, "max_tokens", None))
     info = nb.write_run(args.run, KIND[args.pool], requests, meta,
                         {"ttl": "5m", "effort": args.effort, "model": args.model, "k": args.k,
-                         "version": args.version, "pool_size": len(pool)}, client, args.dry_run)
+                         "version": args.version, "pool_size": len(pool)}, client, args.dry_run, OUTPUT_SHARE)
     report_build(args, info, requests, len(pool), len(chosen) - len(entries))
     return 0
 
@@ -1791,6 +1797,7 @@ def report_build(args, info: dict, requests: list[dict], pool: int, unaskable: i
           f"{unaskable} chosen but not askable), model {args.model}, K={args.k}; "
           f"~{est['input_tokens']:,} input tokens ({'counted' if info['counted_tokens'] else 'estimated'}); "
           f"batch cost worst ${est['worst_dollars']:.2f}, likely ${est['likely_dollars']:.2f}")
+    print(f"  {effort_note(requests)}")
     print(f"  a cache could serve {share['share']:.0%} of the input (shared prefixes, by characters; the "
           f"earlier match runs got about 20%)")
     shared_units = fd.shared_units(info["items"]) if args.pool == "first-draft" else None
@@ -1823,9 +1830,18 @@ def build_first(args, skip: set[int], client=None, listing_source=None) -> int:
                          "version": args.version, "pool_size": never, "band": band,
                          "filters": {"band": band, "ready": args.ready, "no_local_static": args.no_local_static,
                                      "subsystem": args.subsystem, "unit": args.unit, "per_unit": args.per_unit,
-                                     "limit": args.limit}}, client, args.dry_run)
+                                     "limit": args.limit}}, client, args.dry_run, OUTPUT_SHARE)
     report_build(args, info, requests, never, len(chosen) - len(entries))
     return 0
+
+
+def effort_note(requests: list[dict]) -> str:
+    """What the estimate assumed of the requests' effort (OUTPUT_SHARE), in one clause."""
+    efforts = sorted({r["params"].get("output_config", {}).get("effort", "") for r in requests})
+    shares = ", ".join(f"{e} {OUTPUT_SHARE[e]:.0%}" if e in OUTPUT_SHARE else f"{e or 'none'} unmeasured, 100%"
+                       for e in efforts)
+    return (f"effort {', '.join(e or 'none' for e in efforts)}: worst case at every request's whole output cap (the "
+            f"only bound at any effort), likely at the cap's share earlier runs used ({shares})")
 
 
 def my_spend(exclude: str = "", kind: str = "match") -> tuple[float, float]:
@@ -1849,8 +1865,10 @@ def cmd_submit(args, client=None, lock=None) -> int:
                   "Nothing was sent.")
             return 2
         print(f"match_batch: {why}" + ("; sent anyway (--force-band)" if not ok else ""))
-    est = nb.estimate(nb.read_jsonl(d / "requests.jsonl"), info.get("counted_tokens") or None,
-                      info.get("ttl", "5m"))
+    requests = nb.read_jsonl(d / "requests.jsonl")
+    est = nb.estimate(requests, info.get("counted_tokens") or None, info.get("ttl", "5m"), OUTPUT_SHARE)
+    print(f"match_batch: {est['requests']} requests: worst case ${est['worst_dollars']:.2f}, likely "
+          f"${est['likely_dollars']:.2f}; {effort_note(requests)}")
     # the cap is the pool's own: what another pool's runs spent does not count against this one
     cap = args.cap if getattr(args, "cap", None) is not None else POOL_CAP[pool]
     spent, pending = my_spend(exclude=args.run, kind=KIND[pool])
