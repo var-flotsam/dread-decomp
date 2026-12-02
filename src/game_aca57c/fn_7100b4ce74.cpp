@@ -1,7 +1,7 @@
 // More menu GUI setup functions (compare fn_7100b4d0ec): each looks up a named composition
 // through the GUI registry, keeps the object (dropping the temporary handle), configures it
-// (including its vf_0x78) and either hands it to the current main menu (or to nothing when no
-// main menu is active) or, for screens set up once, reports whether it was found.
+// (including its vf_0x78) and, for the first three, hands it to the current main menu (or to
+// nothing when no main menu is active). Each reports whether the composition was found.
 #include "base/global/CRntString.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -29,28 +29,28 @@ template <s32 Value>
 __attribute__((always_inline)) static inline bool SetUpForMenu(UnkMenuScreen* self, const char* name) {
     UnkGuiDisplayObject*& composition = self->composition;
     composition = fn_71011b69d8(g_unk_717271e8f8, CRntString(name)).Get();
-    if (composition) {
-        fn_71011cdce8(composition, 0);
-        fn_71011cf2a4(composition, 0);
-        fn_71011cf364(composition, Value);
-        CallVf78(composition, -1500, true);
-        fn_71011cde44(composition, 2);
-        ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
-        if (menu)
-            menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
-        fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(menu), composition);
-    }
+    if (!composition)
+        return false;
+    fn_71011cdce8(composition, 0);
+    fn_71011cf2a4(composition, 0);
+    fn_71011cf364(composition, Value);
+    CallVf78(composition, -1500, true);
+    fn_71011cde44(composition, 2);
+    ReflectedObject* menu = fn_7100e033a8(g_unk_7101d47310);
+    if (menu)
+        menu = fn_710009d50c(menu->refl_GetDynamicClass(), fn_7100b34230()) ? menu : nullptr;
+    fn_71011d968c(reinterpret_cast<UnkGuiDisplayObject*>(menu), composition);
     return true;
 }
 
 // NON_MATCHING(minor): the original addresses the slot through a pointer to it (x19 + 8, written
-// back) and sets the return value before restoring the registers.
+// back).
 bool fn_7100b4ce74(UnkMenuScreen* self) { return SetUpForMenu<0>(self, "ChozoArchivesGalleryComposition"); }
 // NON_MATCHING(minor): the original addresses the slot through a pointer to it (x19 + 8, written
-// back) and sets the return value before restoring the registers.
+// back).
 bool fn_7100b4f2cc(UnkMenuScreen* self) { return SetUpForMenu<-1>(self, "ExtrasMenuComposition"); }
 // NON_MATCHING(minor): the original addresses the slot through a pointer to it (x19 + 8, written
-// back) and sets the return value before restoring the registers.
+// back).
 bool fn_7100b4fa9c(UnkMenuScreen* self) { return SetUpForMenu<0>(self, "GammaAdjustComposition"); }
 
 template <s32 Value, s32 Vf78>

@@ -32,6 +32,7 @@ struct __attribute__((packed, aligned(4))) UnkLuaScratch {
     void Init() {
         data = nullptr;
         count = 0;
+        capacity = 0;
         step = 10;
         field_0x14 = true;
         flags = 6;
@@ -102,9 +103,9 @@ void fn_710109c880(const char* str, UnkLuaReportFn report) {
 // Releases the values in the array the last run pushed, then shrinks the stack by one, freeing the
 // array. The shrink is the stack's general resize, so a pop of an empty stack would build
 // 0xffffffff new slots, as in the original.
-// NON_MATCHING(minor): register allocation and addressing only: the original addresses the slots
-// through a second base (0x7172a01d20) and keeps the slot pointer at the slot's data rather than
-// its count, so the offsets and registers differ.
+// NON_MATCHING(minor): register allocation, addressing and loop layout: the original addresses the
+// slots through a second base (0x7172a01d20), keeps the slot pointer at the slot's data rather than
+// its count, so the offsets and registers differ, and lays the freeing loop out in another order.
 void fn_710109c9e0() {
     UnkLuaScratchStack& stack = g_unk_7172a025a0;
     UnkLuaScratch& top = (stack.entries + stack.count)[-1];

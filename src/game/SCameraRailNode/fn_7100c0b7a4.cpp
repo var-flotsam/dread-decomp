@@ -103,8 +103,5 @@ UnkPolyVector* fn_7100e4e898(UnkPolyVector* self, const UnkPolyVector* other) {
     return self;
 }
 
-// NON_MATCHING(minor): the shared end of the append (setting the tail and the count) is duplicated
-// into the empty-list case; the original branches to it.
 UnkWordList* fn_7100d833f8(UnkWordList* self, const UnkWordList* other) { return &(*self = *other); }
-// NON_MATCHING(minor): as fn_7100d833f8.
 UnkWordList* fn_7100d834c8(UnkWordList* self, const UnkWordList* other) { return &(*self = *other); }
