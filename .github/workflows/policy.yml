@@ -30,6 +30,13 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/policy_check.py --base "origin/$BASE_REF"
+      # Every blob any commit of the pull request adds, not only the final tree: content added in one commit and
+      # taken out in a later one is still in the history a merge brings into main (review follow-up S5).
+      - name: Content policy (every commit)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/policy_check.py --commits "origin/$BASE_REF..HEAD"
       # Hand-written sources must not add fn_/g_unk_ declarations that conflict with existing ones:
       # the conflicting-signature counts may not grow vs the base branch, and no symbol that include/
       # declares may gain a local prototype (tools/decl_check.py; CONTRIBUTING.md rule 7). With --strict

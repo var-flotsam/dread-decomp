@@ -108,7 +108,10 @@ journal (`tools/journal_sync.py`; `--dry-run` shows them first) and puts any reu
 in the journal's index, then refreshes `docs/HANDOFF.md`
 (`tools/progress.py --slice boot --handoff`), then the README's status card and `docs/status.svg`
 (`tools/status_card.py --write`, which reads the handoff, so it runs second), then the per-unit table
-`data/tu_status.csv` (`tools/tu_status.py --write`; `--check` says whether it is behind). Each pull request's
+`data/tu_status.csv` (`tools/tu_status.py --write`; `--check` says whether it is behind).
+`tools/refresh.py` runs those four in that order, stops at the first that fails and prints the files each one
+changed; `tools/refresh.py --check` changes nothing and says which of them are behind. The journal's index is
+still added to by hand after it. Each pull request's
 `policy` job writes the same card to its job summary, with what the change does to the whole binary, and
 under it the translation units by state with the units the change moves.
 To refresh the private dashboard as well: `tools/dashboard_export.py --now`, then upload `build/dashboard/` (three CSVs).

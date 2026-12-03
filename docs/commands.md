@@ -410,6 +410,8 @@ Check tracked files against the content rules in CONTRIBUTING.md.
 ```sh
 python tools/policy_check.py                 # every tracked file
 python tools/policy_check.py --base <ref>    # files changed since <ref> (CI on pull requests)
+python tools/policy_check.py --commits <base>..<head>  # every blob those commits add
+python tools/policy_check.py --push <remote> < refs    # git's pre-push input: every blob the push adds
 ```
 
 ### `tools/decl_check.py`
@@ -691,6 +693,15 @@ python tools/journal_sync.py                    # add the entries, move the mark
 python tools/journal_sync.py --dry-run          # print the entries, change nothing
 python tools/journal_sync.py --ref origin/main  # read merges up to REF (default origin/main)
 python tools/journal_sync.py --limit 20000      # bytes of a description kept in the journal
+```
+
+### `tools/refresh.py`
+
+The merging session's refresh, in one command: journal, handoff, status card, per-unit table.
+
+```sh
+python tools/refresh.py            # run the four steps, print what each changed
+python tools/refresh.py --check    # change nothing; list what is behind (exit 1 if anything is)
 ```
 
 ### `tools/gen_commands.py`
