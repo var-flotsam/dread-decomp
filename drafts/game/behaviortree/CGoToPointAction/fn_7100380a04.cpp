@@ -1,0 +1,12 @@
+// behaviortree::CGoToPointAction unit: forwards to the virtual at slot 0x570 of the object.
+// Names and layouts are placeholders.
+#include "types.h"
+
+struct UnkGoToPoint_l380a04 {
+    void** vtable;
+};
+
+void fn_7100380a04(UnkGoToPoint_l380a04* self, u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6) {
+    typedef void (*Fn)(UnkGoToPoint_l380a04*, u64, u64, u64, u64, u64, u64);
+    reinterpret_cast<Fn>(self->vtable[0x570 / 8])(self, a1, a2, a3, a4, a5, a6);
+}
