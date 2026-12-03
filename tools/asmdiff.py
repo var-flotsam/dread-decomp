@@ -54,6 +54,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from elftools.elf.constants import SH_FLAGS
 from elftools.elf.elffile import ELFFile
 from elftools.elf.relocation import RelocationSection
 
@@ -150,11 +151,23 @@ class ObjReloc:
     data: bytes | None = None
 
 
+@dataclass(frozen=True)
+class ObjData:
+    """A read-only byte range of our object that a function refers to (read_object): a jump table, a lookup
+    table, a constant object, a table of pointers. Strings and constant-pool entries are not listed: ObjReloc.data
+    holds them. `via` is how the function reaches it: (offset of the function's relocation,) or, for a range a
+    listed range's relocation points into, (that range's index in ObjFunction.rodata, offset in it)."""
+    via: tuple[int, ...]
+    data: bytes
+    relocs: dict[int, ObjReloc]  # offset within data -> relocation
+
+
 @dataclass
 class ObjFunction:
     symbol: str
     code: bytes
     relocs: dict[int, ObjReloc]  # offset within the function -> relocation
+    rodata: tuple[ObjData, ...] = ()  # the read-only data it refers to, in a fixed order (read_object)
 
 
 @dataclass
@@ -332,12 +345,78 @@ def read_object(path: Path) -> list[ObjFunction]:
             return ObjReloc(r["r_info_type"], elf.get_section(shndx).name, addend, section=True,
                             data=pointed_at(shndx, addend))
 
+        def placed(r) -> tuple[int, int] | None:
+            """(section index, offset) a relocation points at in this object, None for an undefined symbol."""
+            s = syms[r["r_info_sym"]]
+            shndx = s["st_shndx"]
+            if not isinstance(shndx, int) or not 0 < shndx < elf.num_sections():
+                return None
+            base = 0 if s["st_info"]["type"] == "STT_SECTION" else s["st_value"]
+            return shndx, base + r["r_addend"]
+
         relocs_by_section: dict[int, dict[int, ObjReloc]] = {}
+        targets_by_section: dict[int, dict[int, tuple[int, int]]] = {}   # where each relocation points
+        anchors: dict[int, set[int]] = {}   # section -> every offset in it a relocation of the object points at
         for sec in elf.iter_sections():
             if isinstance(sec, RelocationSection):
                 target = sec["sh_info"]
                 for r in sec.iter_relocations():
                     relocs_by_section.setdefault(target, {})[r["r_offset"]] = describe(r)
+                    at = placed(r)
+                    if at is not None:
+                        targets_by_section.setdefault(target, {})[r["r_offset"]] = at
+                        anchors.setdefault(at[0], set()).add(at[1])
+        starts = {k: sorted(anchor) for k, anchor in anchors.items()}
+
+        def read_only(shndx: int) -> bool:
+            """Allocated data no instruction executes and no store changes: .rodata*, .data.rel.ro* (written only
+            by the loader's relocations). Strings and constant-pool entries are left to ObjReloc.data."""
+            sec = elf.get_section(shndx)
+            flags = sec["sh_flags"]
+            if not flags & SH_FLAGS.SHF_ALLOC or flags & SH_FLAGS.SHF_EXECINSTR or sec["sh_type"] == "SHT_NOBITS":
+                return False
+            if sec.name.startswith((".rodata.str", ".rodata.cst")) and sec["sh_entsize"]:
+                return False
+            return not flags & SH_FLAGS.SHF_WRITE or sec.name.startswith(".data.rel.ro")
+
+        def extent(shndx: int, off: int) -> tuple[int, int]:
+            """The bytes of the object at `off` in section `shndx`: the named symbol that covers it, whole (its
+            st_size); else from `off` to the next place that starts something else: a named symbol, another
+            offset a relocation of the object points at (a jump table's own label is one), or the section's end."""
+            size = elf.get_section(shndx)["sh_size"]
+            ends = [size]
+            for value, n, _ in in_section.get(shndx, []):
+                if n and value <= off < value + n:
+                    return value, value + n
+                if value > off:
+                    ends.append(value)
+                    break
+            nxt = next((x for x in starts.get(shndx, []) if x > off), None)
+            if nxt is not None:
+                ends.append(nxt)
+            return off, max(off, min(ends))
+
+        def rodata_of(sec_index: int, start: int, size: int) -> tuple[ObjData, ...]:
+            """ObjFunction.rodata: the read-only ranges the function's relocations point into (by offset), then
+            those their own relocations point into, breadth first, each range once."""
+            todo = [((o - start,), at) for o, at in sorted(targets_by_section.get(sec_index, {}).items())
+                    if start <= o < start + size and read_only(at[0])]
+            found: list[ObjData] = []
+            seen: set[tuple[int, int]] = set()
+            while todo:
+                via, (shndx, off) = todo.pop(0)
+                lo, hi = extent(shndx, off)
+                if (shndx, lo) in seen:
+                    continue
+                seen.add((shndx, lo))
+                if shndx not in blobs:
+                    blobs[shndx] = elf.get_section(shndx).data()
+                inner = {o - lo: r for o, r in sorted(relocs_by_section.get(shndx, {}).items()) if lo <= o < hi}
+                found.append(ObjData(via, blobs[shndx][lo:hi], inner))
+                todo += [((len(found) - 1, o - lo), at) for o, at in sorted(targets_by_section.get(shndx, {}).items())
+                         if lo <= o < hi and read_only(at[0])]
+            return tuple(found)
+
         for sym in syms:
             if sym["st_info"]["type"] != "STT_FUNC" or sym["st_shndx"] in ("SHN_UNDEF", "SHN_ABS"):
                 continue
@@ -346,7 +425,7 @@ def read_object(path: Path) -> list[ObjFunction]:
             code = sec.data()[start:start + size]
             rel = {o - start: r for o, r in relocs_by_section.get(sym["st_shndx"], {}).items()
                    if start <= o < start + size}
-            out.append(ObjFunction(sym.name, code, rel))
+            out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size)))
     return out
 
 

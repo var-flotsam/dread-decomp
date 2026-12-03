@@ -63,6 +63,31 @@
 #   - nightly (schedule): always, with --no-cache, so every object is rebuilt and rediffed and a
 #     cache fault cannot hide for more than a day. It also refreshes build/check for boot-nightly.yml.
 #
+# The committed verdicts of data/equivalence.csv are judged again, not taken on trust (review of 2026-12-01, V3;
+# tools/equiv_audit.py, whose docstring has the rule). Both places below are inert until the repository variable
+# SELF_HOSTED_EQUIV is 'true', since they need the P-code oracle's caches in the runner's checkout, which
+# check.py does not: build\port\abi_facts_v<N>.pickle (N = tools/abi_facts.py's CACHE_VERSION) and
+# build\port\pcode_cache.pickle, copied from the owner's clone (docs/maintaining.md, "The nightly re-judge";
+# copies, not junctions: a run adds words to the P-code cache), and Ghidra for words the cache lacks
+# (tools/ghidra/pcode.py). equiv_audit.py says which is missing and fails before it judges anything.
+#   - the `rejudge` job, nightly after the check (and by hand: workflow_dispatch with `rejudge` ticked): every
+#     `proved`, `tested` and `behaves` row, in four sequential parts (one equiv_test.py process at a time: a
+#     single function can take 12 GB), about 2.5 hours. A fresh verdict worse than the committed one fails the
+#     job (proved > tested = behaves > inconclusive > fail). A `tested` or `behaves` row that comes back
+#     inconclusive, or a row with no fresh verdict, is "not reproduced" and is judged once more in the same job
+#     with twice the budget; it fails only if it is still not reproduced. A `proved` row has no such allowance:
+#     both proofs are deterministic and come before the bounded emulator, and a stopped cross-check stays
+#     `proved`, so a `proved` row that comes back as anything else lost its proof.
+#   - a pull request: the `changes` job lists the claim rows the pull request adds or changes (against the merge
+#     base; tools/equiv_audit.py changed), and the check job judges them again the same way. More than 40 (a
+#     change of RULES or of the digest's format changes every row): a fixed sample of 40, said in the log; the
+#     nightly judges the rest. A pull request that changes the proofs or the emulator without changing a row is
+#     left to the nightly too.
+# equiv_test.py works in its own directories (build\equiv-ci, build\equiv-nightly) and the shared P-code cache
+# (written by an atomic replace); it takes no check.py lock and reads nothing of build\check, so the two never
+# wait for each other. Its own output, whose details may quote values the emulator saw, stays in those
+# directories (never uploaded); the log gets addresses, source paths, verdict words and counts only.
+#
 # Priority. The runner is started by a Task Scheduler task, and Task Scheduler starts tasks at priority 7 by default,
 # Windows' BELOW_NORMAL class, which every child process inherits. While the PC is busy with anything at
 # normal priority the check then got only leftover CPU: a check that takes 3 minutes at night took 62 in
@@ -77,6 +102,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rejudge:
+        description: "Also judge every committed verdict again (the rejudge job, about 2.5 hours)"
+        type: boolean
+        default: false
   schedule:
     - cron: "17 2 * * *"   # an hour before boot-nightly.yml, which reads build/check
 
@@ -94,7 +124,7 @@ env:
   # they name. tools/tests/test_decomp_paths.py derives that closure and fails when a member is missing
   # here. One line: the folded scalar would join several lines with spaces.
   DECOMP_PATHS: >-
-    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|reloc_ceiling|vtable_addresses|class_members|class_methods|class_scope|reflection_fields|reflection_types|library_symbols|function_list_changes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_functions_csv|fnlist_check)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
+    ^(src|include|lib)/|^data/functions/|^data/(toolchains|sources)\.json$|^data/(equivalence|global_names|names|reloc_ceiling|vtable_addresses|class_members|class_methods|class_scope|reflection_fields|reflection_types|library_symbols|function_list_changes)\.csv$|^tools/dread/|^tools/recon/(image|reflection)\.py$|^tools/(check|asmdiff|name_check|nso2elf|nso|buildcfg|hostenv|fetch_toolchains|fetch_sources|equiv_test|equiv_audit|ref_check|abi_facts|callgraph|decl_check|struct_check|gen_classes|gen_fields|gen_types|gen_lift|refl_attrs|pcode_emu|port_lift|port_sweep|vtables|gen_functions_csv|fnlist_check)\.py$|^\.gitmodules$|^\.github/workflows/check-local\.yml$
   # Changed paths that also run the result-used check (tools/abi_facts.py --check-result-used, about six minutes):
   # the modules its analysis runs. Its answer depends only on the original, the Ghidra export and these tools, never on
   # src/, so a pull request that matches functions does not pay for it. data/functions/ is left out on purpose (every
@@ -122,6 +152,7 @@ jobs:
       abi: ${{ steps.diff.outputs.abi }}
       fnlist: ${{ steps.diff.outputs.fnlist }}
       inputs: ${{ steps.inputs.outputs.hash }}
+      equiv_rows: ${{ steps.equiv.outputs.rows }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -169,6 +200,20 @@ jobs:
             echo "(none: the list is checked against the dump only, not regenerated)"
             echo "fnlist=false" >> "$GITHUB_OUTPUT"
           fi
+      # The claim rows (proved, tested, behaves) of data/equivalence.csv the pull request adds or changes, against
+      # the merge base as the diff above: the check job judges them again (see the header). At most 40, a fixed
+      # sample past that; the line before the list says how many there were. Python's standard library only.
+      - id: equiv
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          base=$(git merge-base "$PR_BASE" "$PR_HEAD")
+          git show "$base:data/equivalence.csv" > "$RUNNER_TEMP/eq_base.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_base.csv"
+          git show "$PR_HEAD:data/equivalence.csv" > "$RUNNER_TEMP/eq_head.csv" 2>/dev/null || : > "$RUNNER_TEMP/eq_head.csv"
+          python3 tools/equiv_audit.py changed --base "$RUNNER_TEMP/eq_base.csv" --head "$RUNNER_TEMP/eq_head.csv" --out "$RUNNER_TEMP/eq_rows.txt"
+          echo "rows=$(tr '\n' ' ' < "$RUNNER_TEMP/eq_rows.txt" | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
       # Every input of the check at the commit under test (for a pull request, its merge with the base),
       # as one hash: the blob or submodule commit of each tracked path in DECOMP_PATHS. A run that passed
       # records it (the `record` job below), so a branch that merges main again without a change to any
@@ -210,7 +255,8 @@ jobs:
       (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) &&
       (needs.changes.result != 'success' || needs.changes.outputs.decomp == 'true')
     runs-on: self-hosted
-    timeout-minutes: 120
+    # (the check itself takes minutes; the verdicts step below up to an hour or so for its 40 rows)
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
         with:
@@ -320,6 +366,21 @@ jobs:
             & $py tools/fnlist_check.py --version 2.1.0
           }
           exit $LASTEXITCODE
+      # The claim rows of data/equivalence.csv this pull request adds or changes, judged again (tools/equiv_audit.py
+      # run; see the header): a fresh verdict worse than the committed one fails the check. At most 40 rows (the
+      # `changes` job's sample), so tens of minutes at most; equiv_test.py's own output stays in build\equiv-ci.
+      - name: Verdicts this pull request adds or changes (tools/equiv_audit.py)
+        if: github.event_name == 'pull_request' && needs.changes.outputs.equiv_rows != '' && vars.SELF_HOSTED_EQUIV == 'true'
+        shell: powershell
+        env:
+          ROWS: ${{ needs.changes.outputs.equiv_rows }}
+        run: |
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          New-Item -ItemType Directory -Force 'build\equiv-ci' | Out-Null
+          $env:ROWS -split ' ' | Where-Object { $_ } | Set-Content -Encoding ascii 'build\equiv-ci\rows.txt'
+          & $py tools/equiv_audit.py run --version 2.1.0 --only '@build\equiv-ci\rows.txt' --work 'build\equiv-ci'
+          exit $LASTEXITCODE
       # Counts only (no code): the day's matched and finished shares, computed from the cache the check just
       # wrote, so the daily record (tools/daily.py) has a fresh "finished" figure without a commit to main.
       - name: Daily progress (counts only)
@@ -330,6 +391,39 @@ jobs:
           $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
           & $py tools/daily.py --ref HEAD --days 1 --now | Tee-Object -Variable out
           $out | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+
+  # Every committed `proved`, `tested` and `behaves` verdict judged again (tools/equiv_audit.py run; the rule is in
+  # the header): nightly, after the check (whatever its result: the two test different things), and by hand with
+  # the `rejudge` input. Four sequential parts of about 40 minutes, one equiv_test.py process at a time, then a
+  # second pass with twice the budget for the rows not reproduced. Inert until SELF_HOSTED_EQUIV is 'true'.
+  # Never add upload-artifact here either: build\equiv-nightly holds equiv_test.py's details (header).
+  rejudge:
+    name: re-judge verdicts
+    needs: check
+    if: >-
+      !cancelled() && vars.SELF_HOSTED_CHECK == 'true' && vars.SELF_HOSTED_EQUIV == 'true' &&
+      (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.rejudge))
+    runs-on: self-hosted
+    # (about 2.5 hours for pass 1 on 2026-12-03, and a second pass for the few rows not reproduced)
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4 (v4.4.0)
+        with:
+          submodules: true
+          clean: false
+      - name: Judge every claim again (tools/equiv_audit.py run --shards 4)
+        shell: powershell
+        run: |
+          (Get-Process -Id $PID).PriorityClass = 'Normal'
+          $py = if ($env:DREAD_PYTHON) { $env:DREAD_PYTHON } else { '.venv\Scripts\python.exe' }
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          & $py tools/equiv_audit.py run --version 2.1.0 --shards 4 --work 'build\equiv-nightly'
+          $rc = $LASTEXITCODE
+          Write-Output "equiv_audit.py: $([int]$sw.Elapsed.TotalMinutes) minutes"
+          if ($rc -ne 0) {
+            Write-Output "::error::a committed verdict was not reproduced (the DISAGREES lines above); docs/maintaining.md, 'The nightly re-judge'"
+          }
+          exit $rc
 
   # A hosted job, so nothing from the self-hosted runner is uploaded: an empty marker whose cache key is the
   # hash of the inputs the check just passed with (see `changes`). Caches are visible to the same pull

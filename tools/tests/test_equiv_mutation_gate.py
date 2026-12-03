@@ -97,7 +97,7 @@ class Gate(unittest.TestCase):
                 mock.patch.object(equiv_test, "kill_values", lambda *a: []), \
                 mock.patch.object(equiv_test, "same_program", same_program):
             return equiv_test.survivor(_Ctx(), None, src, A, "fn_7100000100", OWN_CODE,
-                                       src.read_text(encoding="utf-8"), budget, equiv_test.digest(OWN_CODE, {}))
+                                       src.read_text(encoding="utf-8"), budget, equiv_test.code_identity(OWN_CODE, {}))
 
     def test_the_body_makes_fourteen_mutants(self):
         # (constants 6, comparison 1, operands 1, operator 1, return 4, condition 1)

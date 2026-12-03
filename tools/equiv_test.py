@@ -209,7 +209,9 @@ Usage:
   python tools/equiv_test.py --version 2.1.0 --prune --write  # drop the rows of functions that match now (no judging)
   python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
   python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
-  python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
+  python tools/equiv_test.py --version 2.1.0 --restamp        # dry: which rows of an older digest format match their code now
+  python tools/equiv_test.py --version 2.1.0 --restamp --write  # rewrite those rows' digests in today's format (nothing judged)
+  python tools/equiv_test.py --version 2.1.0 --rejudge --only 0x7100001760 0x7100004ef0  # these rows only
   python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlier run left to a passing mutant
   ... --shard K/N      # with --drafts, --all-drafts, --survivors or --rejudge, the K-th of N parts (in parallel);
                        # with --minor, the functions whose address hashes to part K (in_shard())
@@ -225,10 +227,14 @@ Usage:
   ... --budget SECONDS # per function (default 60)
   ... --cross-check-memory GB # bound of a proved function's cross-check (default 12): stopped, it stays proved
 data/equivalence.csv has one row per judged function of src/: address, the digest of the code that was judged
-(sha256 of our function's bytes in the object and of what its relocations name, a function data/names.csv
-names spelled as its fn_<addr> placeholder so that a rename leaves the row current), the verdict and the
-rules' version. A row whose digest is not
-the function's code any more says nothing: `current()` is how a reader of the table tells.
+(sha256 of our function's bytes in the object, of what its relocations name, a function data/names.csv
+names spelled as its fn_<addr> placeholder so that a rename leaves the row current, and since 2026-12-03 of the
+read-only data of our object it refers to: digest()), the verdict and the rules' version. A row whose digest is
+not the function's code any more says nothing: `current()` is how a reader of the table tells.
+
+The committed verdicts are judged again, not taken on trust (since 2026-12-03, the review's V3): every night the
+self-hosted check re-judges every `proved`, `tested` and `behaves` row, and a pull request's run the rows it adds
+or changes (tools/equiv_audit.py, which also says when a fresh verdict counts as a disagreement).
 """
 
 from __future__ import annotations
@@ -252,7 +258,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 11  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 11  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
+#            raise when a rule above, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -302,9 +309,11 @@ MIN_COMPARED = 4         # inputs whose comparison reached a verdict, at least, 
 
 # --- the parts that need no game data (tools/tests/test_equiv_test.py) -------------------------------
 
-DIGEST = "a1"  # the digest's format, its prefix: "a1" records the address a relocation's symbol stands for.
-#                A row whose digest has no prefix was written by legacy_digest (symbol spellings); it stays
-#                current while that legacy digest still matches, until `--rehash` rewrites it as "a1".
+DIGEST = "a2"  # the digest's format, its prefix: "a1" records the address a relocation's symbol stands for;
+#                "a2" (2026-12-03) adds the read-only data the function refers to (digest()). A row of an older
+#                format (an "a1" one, or a legacy one with no prefix) is not current; `--restamp` rewrites it as
+#                "a2" when its old digest still matches the code, and leaves it (stale) otherwise. A change of
+#                format alone raises DIGEST, not RULES: no verdict changes with it.
 OWN_ADDRESS = re.compile(r"(?:fn|g_unk|unk)_([0-9a-f]{10})")
 
 
@@ -341,9 +350,8 @@ def symbol_address(symbol: str) -> int | None:
     return int(m.group(1), 16) if m else None
 
 
-def _hash(code: bytes, relocs, by_address: bool) -> str:
+def _update(h, prefix: str, relocs, by_address: bool) -> None:
     from dread.names import normalise_symbol
-    h = hashlib.sha256(code)
     for off, r in sorted((relocs or {}).items()):
         if r.section:
             what = (r.data or b"").hex()
@@ -351,31 +359,61 @@ def _hash(code: bytes, relocs, by_address: bool) -> str:
             symbol = normalise_symbol(r.symbol)
             a = symbol_address(symbol) if by_address else None
             what = f"{f'@{a:x}' if a is not None else symbol}+{r.addend}"
-        h.update(f"|{off}:{r.type}:{what}".encode())
+        h.update(f"|{prefix}{off}:{r.type}:{what}".encode())
+
+
+def _hash(code: bytes, relocs, by_address: bool, rodata=None) -> str:
+    h = hashlib.sha256(code)
+    _update(h, "", relocs, by_address)
+    for i, d in enumerate(rodata or ()):
+        h.update(f"|ro{i}<{','.join(map(str, d.via))}>:{d.data.hex()}".encode())
+        _update(h, f"ro{i}.", d.relocs, by_address)
     return h.hexdigest()[:32]
 
 
-def digest(code: bytes, relocs=None) -> str:
-    """The identity of a judged function: its bytes in the object and what its relocations name. The bytes
-    alone are not enough: the relocated fields are still zero there, so the same bytes can call another
-    function or read another global. `relocs` maps an offset to an object with type, symbol, addend,
-    section and data (asmdiff.ObjReloc); a string or constant counts by its content, not its place. A symbol
-    is first normalised (dread.names.normalise_symbol: a function of data/names.csv, or a global of
-    data/global_names.csv, is spelled as its placeholder); one that then stands for an original address
-    (symbol_address) counts as that address, so neither a rename of the callee nor of a type in its
-    parameters or class changes the digest; another callee or global does. Any other symbol (a library's,
-    a vtable's) counts as spelled."""
-    return f"{DIGEST}:{_hash(code, relocs, True)}"
+def digest(code: bytes, relocs=None, rodata=None) -> str:
+    """The identity of a judged function: its bytes in the object, what its relocations name and the read-only
+    data it refers to. The bytes alone are not enough: the relocated fields are still zero there, so the same
+    bytes can call another function or read another global. `relocs` maps an offset to an object with type,
+    symbol, addend, section and data (asmdiff.ObjReloc); a string or constant counts by its content, not its
+    place. A symbol is first normalised (dread.names.normalise_symbol: a function of data/names.csv, or a global
+    of data/global_names.csv, is spelled as its placeholder); one that then stands for an original address
+    (symbol_address) counts as that address, so neither a rename of the callee nor of a type in its parameters or
+    class changes the digest; another callee or global does. Any other symbol (a library's, a vtable's) counts as
+    spelled. `rodata` (asmdiff.ObjData, since "a2", 2026-12-03, the review's V3) is every other read-only range
+    of our object the function's relocations point into, and those their relocations point into: a jump table,
+    a lookup table, a constant object or a table of pointers, by its bytes and its relocations (named as above)
+    and by how the function reaches it; how far a range reaches is asmdiff.read_object's extent(). Writable data
+    and data outside our object (the original's, at its address) are not in it."""
+    return f"{DIGEST}:{_hash(code, relocs, True, rodata)}"
+
+
+def digest_of(f) -> str:
+    """digest() of a function of an object (asmdiff.ObjFunction)."""
+    return digest(f.code, f.relocs, getattr(f, "rodata", ()))
+
+
+def code_identity(code: bytes, relocs=None) -> str:
+    """The function's bytes and what its relocations name, without its read-only data: the "a1" digest, which
+    the rows carried before "a2". --restamp reads it, and the mutation gate tells a mutant that builds to the same
+    code by it (survivor(): as before "a2", so that the gate's verdicts did not change with the digest)."""
+    return f"a1:{_hash(code, relocs, True)}"
 
 
 def legacy_digest(code: bytes, relocs=None) -> str:
-    """The digest before "a1": normalised spellings, no prefix. Read only for rows written before."""
+    """The digest before "a1": normalised spellings, no prefix. Read only by --restamp."""
     return _hash(code, relocs, False)
 
 
-def digests(code: bytes, relocs=None) -> tuple[str, str]:
-    """(digest, legacy_digest): what current() compares a row with, whichever format it was written in."""
-    return digest(code, relocs), legacy_digest(code, relocs)
+def digests(code: bytes, relocs=None, rodata=None) -> tuple[str, ...]:
+    """The digests current() accepts for this code: today's format only. A row of an older format ("a1", or the
+    legacy one) is not current: --restamp rewrites it when its old digest still matches the code."""
+    return (digest(code, relocs, rodata),)
+
+
+def digests_of(f) -> tuple[str, ...]:
+    """digests() of a function of an object (asmdiff.ObjFunction)."""
+    return digests(f.code, f.relocs, getattr(f, "rodata", ()))
 
 
 def with_headers(text: str) -> str:
@@ -1062,7 +1100,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
              budget: float = 60.0, own: str | None = None) -> Gate:
     """The mutation gate for a function that behaves (the module's docstring; 2026-12-02, fail closed). Mutants
     of its body (mutants(), in their fixed order) are built one by one; one that does not build, or builds to the
-    function's own digest `own` (code and relocations; its bytes alone when `own` is None), is no evidence and
+    function's own code `own` (code_identity(): code and relocations; its bytes alone when `own` is None), is no evidence and
     is skipped. Each other is judged with the function's own `budget`, until MUTANTS have been judged (rejected,
     or passed) or MUTANT_TRIES tried: a `fail` rejects it; a pass that a targeted search (kill()) tells apart
     rejects it too; a pass the compiler shows to be the function itself (same_program()) is set aside; any other
@@ -1089,7 +1127,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
             mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
             if not mine:
                 gate.no_build += 1
-            elif (digest(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code:
+            elif (code_identity(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code:
                 gate.same_code += 1
             else:
                 out.append((n, texts[n], mobj, built, mine))
@@ -1489,8 +1527,8 @@ def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
 
 def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str = PROVED) -> bool:
     """A table row counts when it is a proof (or, with verdict=TESTED or BEHAVES, a tested or functional pass),
-    under today's rules, of exactly this code. `code_digest` is digest(), or digests() to accept a row written before "a1"
-    (its legacy digest has no prefix, so it can only equal the legacy one)."""
+    under today's rules, of exactly this code. `code_digest` is digest(), or digests() (a tuple of the digests
+    accepted: today's format only, so a row of an older format is not current until --restamp rewrites it)."""
     known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
     return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
 
@@ -3412,46 +3450,78 @@ def compile_all(files: list[Path]) -> list[tuple[Path, Path, str]]:
         return list(ex.map(one, files))
 
 
-def rehash(version: str, path: Path = TABLE) -> int:
-    """--rehash: each row of data/equivalence.csv still in the legacy digest format (no "a1:" prefix) whose
-    legacy digest matches the code src/ compiles to now gets that same code's current digest; nothing is
-    judged again. It compiles the files of src/ marked NON_MATCHING(minor) or NON_MATCHING(functional), and
-    needs the game files to tell which function of an object is at which address. A legacy row that matches
-    no code (it was already stale) is left as it is, for check.py to report."""
+def restamp_plan(table: dict[int, dict], found: dict[int, list]) -> tuple[dict[int, str], list[int], list[tuple[int, str]]]:
+    """--restamp's decision, from `found` (address -> the functions of objects that define it, asmdiff.ObjFunction):
+    ({address: new digest} for the rows whose digest is an older format's digest of that code (code_identity(), "a1",
+    or legacy_digest()), [the rows already in today's format of that code], [(address, why)] for the rows refused:
+    a digest that is no digest of the code src/ compiles to now (the row was stale before), no function of src/ at
+    the address, or two definitions that disagree). Nothing is judged; a refused row is left as it is."""
+    new, same, refused = {}, [], []
+    for a in sorted(table):
+        d = table[a]["digest"]
+        fs = found.get(a, [])
+        if not fs:
+            refused.append((a, "no function of src/ is defined at it"))
+            continue
+        if any(digest_of(f) == d for f in fs):
+            same.append(a)
+            continue
+        hits = {digest_of(f) for f in fs if d in (code_identity(f.code, f.relocs), legacy_digest(f.code, f.relocs))}
+        if len(hits) == 1:
+            new[a] = hits.pop()
+        elif hits:
+            refused.append((a, f"{len(hits)} definitions of the same old code with other read-only data"))
+        else:
+            refused.append((a, "its digest is not one of the code src/ compiles to now, in any format (stale)"))
+    return new, same, refused
+
+
+def restamp(version: str, write: bool, path: Path = TABLE) -> int:
+    """--restamp: a digest-format change without judging again. Each row of data/equivalence.csv whose digest is
+    an older format's digest (restamp_plan) of the code src/ compiles to now gets today's digest of that same
+    code; its verdict, rules and detail stay. A row that matches no format of the current code is refused, listed
+    and left alone: nothing unverified is stamped. It compiles every file of src/ with a NON_MATCHING mark (under
+    --work) and needs the game files to tell which function is at which address.
+    Dry unless `write`; exit 1 when a row was refused."""
     import asmdiff
     import check
     table = read_table(path)
-    legacy = {a for a, r in table.items() if ":" not in r["digest"]}
-    if not legacy:
-        print("rehash: no row is in the legacy format")
-        return 0
-    r = subprocess.run(["git", "grep", "-l", "-e", "NON_MATCHING(minor)", "-e", "NON_MATCHING(functional)",
-                        "--", "src"], cwd=ROOT, capture_output=True, text=True)
+    # (every non-matching file: a row of a function marked major, an `inconclusive` row left after a mark moved
+    # back, is restamped too when its old digest holds)
+    r = subprocess.run(["git", "grep", "-l", "-F", "NON_MATCHING(", "--", "src"], cwd=ROOT, capture_output=True,
+                       text=True)
     files = [ROOT / f for f in r.stdout.split() if f.endswith(".cpp")]
     orig = asmdiff.Original(version)
     rows, _ = check.load_csv()
     by_name = check.csv_by_name(rows)
-    n = 0
+    found: dict[int, list] = collections.defaultdict(list)
     for src, obj, err in compile_all(files):
         if err:
+            print(f"restamp: {src.relative_to(ROOT).as_posix()} does not compile: {err}")
             continue
         funcs = asmdiff.read_object(obj)
         by_symbol = {f.symbol: f for f in funcs}
         results = check.diff_with_targets(funcs, orig, by_name, source=src.relative_to(ROOT).as_posix())[0]
         for res in results:
-            row, f = table.get(res.address), by_symbol.get(res.symbol)
-            if res.address in legacy and f and row["digest"] == legacy_digest(f.code, f.relocs):
-                row["digest"] = digest(f.code, f.relocs)
-                legacy.discard(res.address)
-                n += 1
-    write_table(table, path)
-    print(f"rehash: {n} rows rewritten as {DIGEST}; {len(legacy)} legacy rows match no code src/ compiles to now "
-          "(left as they are)")
-    return 0
+            if res.address in table and res.symbol in by_symbol:
+                found[res.address].append(by_symbol[res.symbol])
+    new, same, refused = restamp_plan(table, found)
+    for a, why in refused:
+        print(f"REFUSED  {a:#x}  ({table[a]['verdict']}): {why}")
+    with_data = sum(1 for a in new if any(getattr(f, "rodata", ()) for f in found[a]))
+    print(f"restamp: {len(new)} rows {'rewritten' if write else 'would be rewritten'} as {DIGEST} "
+          f"({with_data} of them refer to read-only data the old digest left out), {len(same)} already {DIGEST}, "
+          f"{len(refused)} refused (left as they are){'' if write else '; dry run (--write applies it)'}")
+    if write and new:
+        for a, d in new.items():
+            table[a]["digest"] = d
+        write_table(table, path)
+    return 1 if refused else 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                                 fromfile_prefix_chars="@")
     ap.add_argument("--version", required=True)
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--minor", action="store_true", help="every file under src/ with NON_MATCHING(minor)")
@@ -3479,9 +3549,10 @@ def main() -> int:
                     help="take the verdicts these .jsonl or --json files hold for functions whose code has not "
                          "changed since (same digest) and judge only the others; the taken ones count as this "
                          "run's (summary, --json, --write)")
-    ap.add_argument("--rehash", action="store_true",
-                    help="judge nothing: rewrite the rows of data/equivalence.csv still in the legacy digest format "
-                         "with the current one (see rehash())")
+    ap.add_argument("--restamp", action="store_true",
+                    help="judge nothing: list the rows of data/equivalence.csv whose digest is an older format's "
+                         "digest of the code src/ compiles to now, and the rows that match no format (refused); "
+                         "with --write, rewrite the former in today's format (see restamp()). Exit 1 if any is refused")
     ap.add_argument("--budget", type=float, default=60.0, help="seconds per function (default 60)")
     ap.add_argument("--cross-check-memory", type=float, default=CROSS_CHECK_MEMORY, metavar="GB",
                     help="stop the emulator cross-check of a proved function once the process holds this much "
@@ -3493,6 +3564,10 @@ def main() -> int:
                          "only when their difference is registers or order). With --write, a row whose function is "
                          "no longer a non-matching function of src/, or whose difference is no longer registers or "
                          "order, is taken out")
+    ap.add_argument("--only", nargs="+", metavar="ADDR",
+                    help="with --rejudge: only the rows at these addresses (0x...), before --shard; not with --write "
+                         "(a partial --rejudge --write would take the other rows out). @FILE reads arguments from FILE, "
+                         "one per line (tools/equiv_audit.py)")
     ap.add_argument("--prune", action="store_true",
                     help="judge nothing: list the rows of data/equivalence.csv whose function is a byte match now "
                          "(status O in data/functions/) or defined by no source; with --write, take them out. "
@@ -3523,9 +3598,16 @@ def main() -> int:
     if args.resume:
         DONE.update(read_resume(args.resume))   # (before --json's .jsonl is started afresh: it may be one of them)
     if args.prune:
-        if args.rejudge or args.rehash or args.write_from or args.json:
-            ap.error("--prune judges and rewrites nothing else: not with --rejudge, --rehash, --write-from or --json")
+        if args.rejudge or args.restamp or args.write_from or args.json:
+            ap.error("--prune judges and rewrites nothing else: not with --rejudge, --restamp, --write-from or --json")
         return prune(args.version, args.write)
+    if args.only is not None:
+        if not args.rejudge or args.write:
+            ap.error("--only goes with --rejudge, and not with --write")
+        try:
+            only = {int(x, 16) for x in args.only if x.strip()}
+        except ValueError:
+            ap.error("--only: addresses as 0x...")
     behaved: set[int] = set()   # --rejudge: the functions judged under --any-kind (their row said `behaves`)
     if args.rejudge:
         behaved = {a for a, r in read_table().items() if r["verdict"] == BEHAVES}
@@ -3535,12 +3617,14 @@ def main() -> int:
     TCE = not args.no_tce
     if args.work:
         WORK = args.work.resolve()
-    if args.rehash:
-        return rehash(args.version)
+    if args.restamp:
+        if args.rejudge or args.write_from or args.json:
+            ap.error("--restamp judges nothing: not with --rejudge, --write-from or --json")
+        return restamp(args.version, args.write)
     if args.write_from:
         return record([o for f in args.write_from for o in json.loads(f.read_text(encoding="utf-8"))])
     if args.rejudge:
-        TARGETS = sorted(read_table())
+        TARGETS = sorted(a for a in read_table() if args.only is None or a in only)
         if args.shard:
             k, n = args.shard
             TARGETS = TARGETS[k - 1::n]
@@ -3569,7 +3653,7 @@ def main() -> int:
             continue
         funcs = asmdiff.read_object(obj)
         codes = {f.symbol: f.code for f in funcs}
-        relocs = {f.symbol: f.relocs for f in funcs}
+        by_symbol = {f.symbol: f for f in funcs}
         SOURCES[obj] = rel
         results, _, _, targets = check.diff_with_targets(funcs, ctx.orig, by_name, source=rel)
         mine = [res for res in results if not res.bytes_match and ONLY.get(src.resolve(), res.address) == res.address
@@ -3581,7 +3665,7 @@ def main() -> int:
         for res in mine:
             kind = asmdiff.classify(ctx.orig.function(res.address), codes[res.symbol]).split(" ")[0]
             row = {"file": rel, "address": f"{res.address:#x}", "size": res.orig_size,
-                   "digest": digest(codes[res.symbol], relocs[res.symbol])}
+                   "digest": digest_of(by_symbol[res.symbol])}
             row["kind"] = kind
             row["similarity"] = round(100 * res.score, 1)
             sig = ir_signature(ll, res.symbol) if ll else None
@@ -3624,6 +3708,7 @@ def main() -> int:
             else:
                 jobs.append((res.address, obj, text, row))
                 row["_src"], row["_symbol"], row["_code"], row["_proof"] = src, res.symbol, codes[res.symbol], proof
+                row["_identity"] = code_identity(codes[res.symbol], by_symbol[res.symbol].relocs)
     proved_n = sum(1 for _, _, _, r in jobs if r["_proof"]) + sum(1 for o in out if o["verdict"] == PROVED)
     print(f"{len(files)} files, {proved_n} proved, {len(jobs)} "
           f"{'' if args.any_kind else 'registers or order '}functions to test"
@@ -3665,7 +3750,7 @@ def main() -> int:
                 before = len(EXTRA.get(a, ()))
                 gate = survivor(ctx, oracle, row["_src"], a, row["_symbol"], row["_code"],
                                 row["_src"].read_text(encoding="utf-8", errors="replace"), args.budget,
-                                row["digest"])
+                                row["_identity"])
                 row["mutants"] = dataclasses.asdict(gate)
                 weak = gate.refusal()
                 if not weak and len(EXTRA.get(a, ())) > before:

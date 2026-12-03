@@ -565,8 +565,21 @@ python tools/equiv_test.py --version 2.1.0 --rejudge --write  # every row of dat
 python tools/equiv_test.py --version 2.1.0 --prune --write  # drop the rows of functions that match now (no judging)
 python tools/equiv_test.py --version 2.1.0 --drafts         # the `registers or order` rows of drafts/INDEX.csv
 python tools/equiv_test.py --version 2.1.0 --all-drafts     # every row of drafts/INDEX.csv, any difference (--any-kind)
-python tools/equiv_test.py --version 2.1.0 --rehash         # rewrite legacy-digest rows of data/equivalence.csv in the "a1" format
+python tools/equiv_test.py --version 2.1.0 --restamp        # dry: which rows of an older digest format match their code now
+python tools/equiv_test.py --version 2.1.0 --restamp --write  # rewrite those rows' digests in today's format (nothing judged)
+python tools/equiv_test.py --version 2.1.0 --rejudge --only 0x7100001760 0x7100004ef0  # these rows only
 python tools/equiv_test.py --version 2.1.0 --survivors OLD.json # what an earlier run left to a passing mutant
+```
+
+### `tools/equiv_audit.py`
+
+Judge the committed verdicts of data/equivalence.csv again and compare (the review of 2026-12-01, V3).
+
+```sh
+python tools/equiv_audit.py changed --base BASE.csv --head data/equivalence.csv --out build/equiv-ci/rows.txt
+python tools/equiv_audit.py compare --json build/v3/rj_1.json --shard 1/4    # a dry --rejudge --shard 1/4 run
+python tools/equiv_audit.py run --version 2.1.0 --shards 4 --work build/equiv-nightly    # every claim (nightly)
+python tools/equiv_audit.py run --version 2.1.0 --only @build/equiv-ci/rows.txt --work build/equiv-ci   # a PR's
 ```
 
 ### `tools/ref_check.py`
