@@ -43,7 +43,11 @@ across a load through another pointer, passed the rules before):
                      addresses, so an address that escapes into memory or a call is the same number: a string
                      of any character width, read-only data whose bytes the original function points at, a
                      function through the fn_<addr> alias beside it, a call to the function itself (since
-                     2026-12-02; Machine.call), and an import by its mangled symbol (by_symbol). Since
+                     2026-12-02; Machine.call; since RULES 11 compared only in the argument registers our IR gives
+                     the function, pcode_emu.SELF_ARGS), and an import by its mangled symbol (by_symbol). Since
+                     RULES 11, of several places the original function points at that hold the same bytes (empty
+                     strings), one our object does not reach by name, first one ending a literal our object also
+                     holds (the linker's tail merge; original_place). Since
                      2026-12-02 also: an ordinary member its class declares with a trailing `// fn_<addr>`
                      comment (member_address), and a clone instance by the name src/clones/ instantiates
                      (clone_address). A function of the object's own that has no address in the original and
@@ -55,7 +59,9 @@ across a load through another pointer, passed the rules before):
                      whose address is passed to a call, up to where the object ends in the original's frame:
                      the next frame address the original's code forms anywhere (pcode_emu.frame_forms; since
                      2026-12-02, before only those formed so far), a save slot or the frame record (either
-                     frame's). Not the bytes of an
+                     frame's). An unknown callee's out-parameter pattern fills that object (in our run, to the
+                     original's end) and since RULES 11 no further: no 8-byte floor, and never past another
+                     stack object passed to the same call. Not the bytes of an
                      indirect result buffer (x8, to a callee that reads it) before the call: no input of it.
                      Not a byte the original stored from an undefined value (a save slot or an unwritten stack
                      byte its code read, an index run past a local): in memory, as before, and since 2026-12-02
@@ -78,12 +84,17 @@ across a load through another pointer, passed the rules before):
                      s0/d0 when the original writes them, compared at the return (void_registers): a
                      difference there is `inconclusive`, not `fail` (it may be scratch). Since RULES 5.
   every call         library calls such as memcpy are calls like any other: target and arguments compared.
+                     Since RULES 11 (owner, 2026-12-02: these six and no other) strcmp, strlen and memcmp then
+                     write nothing and memcpy, memmove and memset only the bytes their length covers from their
+                     destination, as the C library does (LIBC_EFFECTS; pcode_emu.KNOWN_EFFECTS): no
+                     out-parameter pattern, and they change no other memory in the rounds below.
   callees write      every input of a function that calls is run twice: as it is, and with every call changing
                      all the memory a callee could reach (pcode_emu.CLOBBER: all but the stack, code, read-only
                      data and relocated words take new values after the call, the same in both runs; and every
                      stack object whose address escaped earlier, passed to a call or stored outside the stack,
                      since RULES 4). A version that reads a word before a call where the other reads it after
-                     sees two values.
+                     sees two values. Since RULES 11 our run rewrites an escaped stack object as far as the
+                     original's run did (its own frame may place an unrelated local inside the object).
   pointers alias     rounds in which two pointers alias (alias_variants, hardened_inputs): pointer argument with
                      pointer argument, with a pointer word the function reads, and pointer word with pointer
                      word, and either with a global the function addresses directly, q placed so that an
@@ -241,7 +252,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 10  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
+RULES = 11  # raise when a rule above, the digest, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
 #            RULES 6 a `proved` row rests on them, so every change to them raises it.)
@@ -270,7 +281,14 @@ RULES = 10  # raise when a rule above, the digest, or the logic of either proof 
 #            function's own budget, get P-code for their own words, reach a body in a header or, for an alias of
 #            a libc++ template's instance, in libc++, and are made by more operators (mutant_edits()); and the
 #            cross-check of a proved function is bounded in memory and time (cross_check()): stopped, the proof's
-#            verdict stands and its detail says the cross-check did not complete)
+#            verdict stands and its detail says the cross-check did not complete; 11, 2026-12-03, faults of the
+#            harness the triage of #885 found: strcmp, strlen and memcmp write nothing and memcpy, memmove and
+#            memset only their destination (LIBC_EFFECTS, owner 2026-12-02: these six only; each still an event);
+#            an out-parameter pattern fills its object's own bytes, never past another stack argument of the same
+#            call; the lift's run rewrites an escaped stack object as far as the original's run did; a literal of
+#            several equal places the original points at goes to one our object does not reach by name, first one
+#            that ends another literal of ours; a recursion compares only the argument registers our IR gives the
+#            function (PARAMS), not every vector register its ABI facts over-approximate)
 #            (Not raised, 2026-12-02: member comments, clone names, helpers run in place, writeback and statics
 #            paired through their guards resolve only names that were unresolved before; for every function of
 #            data/equivalence.csv and of the --any-kind dry run whose names all resolved, load() and the paired
@@ -398,6 +416,10 @@ _IR_SKIP = re.compile(r"\b(?:dso_local|dso_preemptable|internal|private|linkonce
                       r"returned|nocapture|readonly|readnone|writeonly|immarg|nest|swiftself|swifterror|"
                       r"dereferenceable(?:_or_null)?\(\d+\)|align \d+|byval(?:\([^)]*\))?|"
                       r"local_unnamed_addr|unnamed_addr|fastcc|ccc|coldcc)\b")
+# The same with the attributes that end in `)` or a number skipped too (`\b` after `dereferenceable(4)` needs a word
+# character next, so _IR_SKIP leaves it, and a parameter that has it, a reference, makes the arguments unknown).
+# Only for SELF_ARGS (strict(), RULES 11): _IR_SKIP stays what the proofs' abi_registers were judged with.
+_IR_SKIP_PARAMS = re.compile(_IR_SKIP.pattern[:-2] + r"(?!\w)")
 
 
 def _ir_split(text: str) -> list[str]:
@@ -481,7 +503,7 @@ def _ir_flatten(t: str, types: dict | None, depth: int = 0) -> list[str] | None:
     return [t] if (t in _IR_INT or t in ("float", "double") or t.endswith("*")) else None
 
 
-def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | None:
+def ir_signature(ll: str, symbol: str, skip=_IR_SKIP) -> tuple[str | None, frozenset | None] | None:
     """(result kind, argument registers) of the definition of `symbol` in an LLVM IR listing, or None when it has
     no such definition. The result kind is what pcode_emu.compare compares: None (void, or a result returned in
     memory through x8, whose bytes are compared as writes), "x8"/"x16"/"x32"/"x64", "f32"/"f64", or "x64*2",
@@ -496,13 +518,13 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
         # mangled`. The signature is the target's: the alias's own type is whatever the source declared it as.
         alias = re.search(rf'^@"?{re.escape(symbol)}"? = [^\n]*?\balias [^\n]*?@"?([\w.$]+)"?', ll, re.M) \
             or re.search(rf'^module asm "\s*\.set\s+"?{re.escape(symbol)}"?\s*,\s*"?([\w.$]+)"?\s*"', ll, re.M)
-        return ir_signature(ll, alias.group(1)) if alias and alias.group(1) != symbol else None
+        return ir_signature(ll, alias.group(1), skip) if alias and alias.group(1) != symbol else None
     depth, i = 1, m.end()
     while depth and i < len(ll):
         depth += {"(": 1, ")": -1}.get(ll[i], 0)
         i += 1
     params = _ir_split(ll[m.end():i - 1])
-    rtype = _IR_SKIP.sub(" ", m.group(1)).strip()
+    rtype = skip.sub(" ", m.group(1)).strip()
     rtype = " ".join(rtype.split())
     types = {k: v for k, v in re.findall(r'^(%[\w.$]+|%"[^"\n]+") = type (.+?)\s*$', ll, re.M)}
     if rtype == "void":
@@ -525,7 +547,7 @@ def ir_signature(ll: str, symbol: str) -> tuple[str | None, frozenset | None] | 
         if " sret" in f" {p}":
             args.add(("x", 8))
             continue
-        ptype = _IR_SKIP.sub(" ", re.sub(r"\s%[\w.$]+$", "", p)).strip()
+        ptype = skip.sub(" ", re.sub(r"\s%[\w.$]+$", "", p)).strip()
         shape = _ir_type(ptype, types)
         if shape is None:
             args = None
@@ -1399,7 +1421,7 @@ def kill(ctx: Context, oracle, a: int, mobj: Path, ret, runs: list, values: list
     None when none did within `budget` seconds. Each candidate runs the original and the mutant once."""
     import pcode_emu
     import port_lift
-    with strict(RESULT_SIZES.get(a)):
+    with strict(RESULT_SIZES.get(a), a):
         lo, _ = load(ctx, mobj, a)
         if a not in lo.functions:
             return None
@@ -2204,16 +2226,30 @@ def string_at(blob: bytes, offset: int, unit: int = 1) -> bytes:
 
 
 def original_place(data: bytes, refs, image: bytes, base: int, search: tuple[int, int] | None = None,
-                   align: int = 1) -> int | None:
+                   align: int = 1, claimed=None, literals=frozenset()) -> int | None:
     """The original's address for read-only bytes of our object: the first of the places the original function
     points at (`refs`, absolute) that holds exactly `data`, else, with `search` (an absolute range of the
     original's read-only data), the first place there aligned to `align` that does; None when there is none.
-    `image` is the original's bytes from `base` on."""
+    `image` is the original's bytes from `base` on. Since RULES 11, when several of the places hold `data` (an
+    empty string: 0x710013b0e0's original points at four), the first that is not `claimed()` (the addresses our
+    object reaches by name, its g_empty_text) and, of those, first one where a longer C string of `literals` (our
+    object's own string literals) ends too (the linker merged both into one tail: "" into "bifsv"), else the first
+    not claimed, else the first."""
     if not data:
         return None
-    for r in sorted(refs):
-        if image[r - base:r - base + len(data)] == data:
-            return r
+    hits = [r for r in sorted(refs) if image[r - base:r - base + len(data)] == data]
+    if len(hits) > 1 and claimed is not None:
+        taken = claimed()
+        free = [r for r in hits if r not in taken] or hits
+
+        def merged(r: int) -> bool:
+            k = r - base
+            while k > 0 and r - base - k < 256 and image[k - 1] != 0:
+                k -= 1
+            return any(image[r - base - m:r - base] + data in literals for m in range(1, r - base - k + 1))
+        return next((r for r in free if merged(r)), free[0])
+    if hits:
+        return hits[0]
     if search is None:
         return None
     lo, hi = search[0] - base, search[1] - base
@@ -2230,6 +2266,7 @@ class Layout:
     starts: dict           # section name -> sorted offsets where something in it starts (a symbol, a reference)
     relocated: set         # names of the sections a relocation writes into
     fn_alias: dict         # a defined function's symbol -> the address of the fn_<addr> symbol at the same place
+    undefined: frozenset = frozenset()  # the names of the symbols the object refers to and does not define
 
     def next_start(self, section: str, offset: int, end: int) -> int:
         """Where the data at `offset` of `section` ends: the next place something starts, or `end`."""
@@ -2246,6 +2283,7 @@ def object_layout(obj: Path, demangled: dict[str, str]) -> Layout:
     starts: dict = collections.defaultdict(set)
     relocated: set = set()
     at: dict = collections.defaultdict(list)
+    undefined: set = set()
     with obj.open("rb") as fh:
         elf = ELFFile(fh)
         names = {i: s.name for i, s in enumerate(elf.iter_sections())}
@@ -2253,6 +2291,8 @@ def object_layout(obj: Path, demangled: dict[str, str]) -> Layout:
         syms = list(symtab.iter_symbols()) if symtab is not None else []
         for s in syms:
             sh = s["st_shndx"]
+            if sh == "SHN_UNDEF" and s.name:
+                undefined.add(s.name)
             if not isinstance(sh, int) or sh not in names:
                 continue
             if s["st_info"]["type"] != "STT_SECTION" and s.name and not s.name.startswith("$"):
@@ -2274,7 +2314,7 @@ def object_layout(obj: Path, demangled: dict[str, str]) -> Layout:
                                              for n in group) if m]
         if len(set(own)) == 1:
             fn_alias.update((n, own[0]) for n in group)
-    return Layout(symbols, {k: sorted(v) for k, v in starts.items()}, relocated, fn_alias)
+    return Layout(symbols, {k: sorted(v) for k, v in starts.items()}, relocated, fn_alias, frozenset(undefined))
 
 
 def load(ctx: Context, obj: Path, addr: int):
@@ -2293,6 +2333,13 @@ def load(ctx: Context, obj: Path, addr: int):
 
     layout = object_layout(obj, demangled)
     rodata = (base + img.rodata[0], base + img.rodata[1])
+    by_name: list = []
+
+    def claimed() -> set:
+        # (the addresses the object's undefined symbols resolve to, once: an empty string it names, g_empty_text)
+        if not by_name:
+            by_name.append({resolve(n) for n in layout.undefined} - {None})
+        return by_name[0]
 
     def readonly(section) -> bool:
         # (read-only data whose bytes are all in the object: no relocation fills any of them)
@@ -2306,7 +2353,9 @@ def load(ctx: Context, obj: Path, addr: int):
                 # the place the original function itself points at, when it has one, else the same text
                 # anywhere in the original's read-only data.
                 text = string_at(blob, offset, max(section["sh_entsize"], 1))
-                at = original_place(text, refs, img.data, base, rodata, max(section["sh_entsize"], 1))
+                unit = max(section["sh_entsize"], 1)
+                lits = frozenset(s + b"\0" for s in blob.split(b"\0")[:-1]) if unit == 1 else frozenset()
+                at = original_place(text, refs, img.data, base, rodata, unit, claimed, lits)
                 if at is None:
                     missing.append(text.decode("latin-1", errors="replace").rstrip("\0"))
                     return False
@@ -2835,24 +2884,36 @@ def more_inputs(oracle, a: int) -> int:
 
 
 @contextlib.contextmanager
-def strict(result: int | None = None):
+def strict(result: int | None = None, own: int | None = None):
     """The emulator under this tool's rules while the block runs: arguments compared strictly, a stack object
     passed to a call compared whole (to the next frame address the function forms, a save slot or the frame
-    record: pcode_emu.WHOLE_OBJECTS, Machine.frame_forms), no modeled library calls; a stack byte the original
+    record: pcode_emu.WHOLE_OBJECTS, Machine.frame_forms), no modeled library calls (each is a call, compared, and
+    since RULES 11 the six of KNOWN_EFFECTS write only what the C library writes); a stack byte the original
     left unset not compared at a call (rule D), and given `result` (the size of the object returned through x8,
     result_size), that object's bytes compared at a call only when the callee can see it (rule H; pcode_emu's
-    RESULT_OBJECT)."""
+    RESULT_OBJECT). Given `own`, the address of the function under test, a call to it (its recursion) compares
+    only the argument registers our IR gives it (PARAMS; pcode_emu.SELF_ARGS), of those its ABI facts name."""
     import pcode_emu
     global _LOOSE
     _LOOSE = _LOOSE or pcode_emu.same_arg
     window, modeled, whole = pcode_emu.WINDOW, pcode_emu.MODELED, pcode_emu.WHOLE_OBJECTS
     pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = strict_same_arg, 256, frozenset()
     pcode_emu.WHOLE_OBJECTS, pcode_emu.RESULT_OBJECT = True, result
+    pcode_emu.KNOWN_EFFECTS = LIBC_EFFECTS
+    params = PARAMS.get(own) if own is not None else None
+    pcode_emu.SELF_ARGS = {own: frozenset(n if c == "x" else 100 + n for c, n in params)} if params is not None else {}
     try:
         yield
     finally:
         pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = _LOOSE, window, modeled
         pcode_emu.WHOLE_OBJECTS, pcode_emu.RESULT_OBJECT = whole, None
+        pcode_emu.KNOWN_EFFECTS, pcode_emu.SELF_ARGS = frozenset(), {}
+
+
+# The C library functions whose effect on memory the strict rules take as the C library's (owner, 2026-12-02,
+# exactly these): strcmp, strlen and memcmp write nothing, memcpy, memmove and memset only their destination, the
+# bytes their length covers (pcode_emu.KNOWN_EFFECTS). Every other callee may write any memory it can reach.
+LIBC_EFFECTS = frozenset({"strcmp", "strlen", "memcmp", "memcpy", "memmove", "memset"})
 
 
 def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60.0) -> tuple[str, str]:
@@ -2861,7 +2922,7 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
     systematic ones (more_inputs) and every input that told one of the function's mutants apart (EXTRA)."""
     import pcode_emu
     import port_lift
-    with strict(RESULT_SIZES.get(a)):
+    with strict(RESULT_SIZES.get(a), a):
         lo, missing = load(ctx, obj, a)
         oracle.retry_runs.clear()
         oracle.deadline, oracle.over = port_lift._clock() + budget, None
@@ -3526,6 +3587,9 @@ def main() -> int:
             sig = ir_signature(ll, res.symbol) if ll else None
             if sig is not None:
                 SIGNATURES[res.address] = sig
+            params = ir_signature(ll, res.symbol, _IR_SKIP_PARAMS) if ll else None
+            if params is not None and params[1] is not None:
+                PARAMS[res.address] = params[1]   # (strict(): a recursion's argument registers, SELF_ARGS)
             size = result_size(ll, res.symbol) if ll else None
             if size:
                 RESULT_SIZES[res.address] = size
@@ -3690,6 +3754,7 @@ def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = N
 TARGETS: set[int] | None = None   # --rejudge: the only addresses judged
 UNJUDGED: set[int] = set()        # --minor --unjudged: the addresses with a row already, not judged
 SIGNATURES: dict[int, tuple] = {}  # address -> ir_signature() of our function (judge(): the result's shape)
+PARAMS: dict[int, frozenset] = {}  # address -> our function's argument registers, every attribute skipped (strict())
 RESULT_SIZES: dict[int, int] = {}  # address -> result_size() of our function: its x8 result object (rule H)
 
 

@@ -148,7 +148,8 @@ void fn_7100ebda30(void* path_, void* mesh_, u32 flags, f32 width, f32 dash, f32
 
 // Adds the segment as a quad `width` wide across it, at depth `z`: four vertices (the start and
 // end, each moved half the width either way along the normal) and two triangles.
-// NON_MATCHING(functional): Calls differ from the original (written from the original's behaviour, not compared instruction by instruction); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): calls differ from the original (written from the original's behaviour, not
+// compared instruction by instruction).
 void fn_7100ebc7f0(const UnkSegment2D* seg, void* mesh_, f32 width, f32 z) {
     auto* mesh = static_cast<UnkDashMesh*>(mesh_);
     UnkVec2Result n = fn_7100125e78(seg);

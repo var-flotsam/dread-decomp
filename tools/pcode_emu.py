@@ -95,6 +95,19 @@ PURE_MATH = frozenset(f + sfx for f in ("sqrt", "sin", "cos", "tan", "asin", "ac
                                         "log", "log2", "log10", "pow", "fmod", "floor", "ceil", "round", "trunc",
                                         "fabs", "hypot", "sinh", "cosh", "tanh", "nextafter") for sfx in ("", "f"))
 MODELED = frozenset({"memcpy", "memmove", "memset", "memcmp", "strlen", "strcmp"})
+# C library functions whose effect on memory is known (owner, 2026-12-02, the triage's class G, narrow): strcmp,
+# strlen and memcmp write nothing; memcpy, memmove and memset write only their destination, the x2 bytes from x0.
+# tools/equiv_test.py's strict rules leave MODELED empty and set this instead: a call to one is recorded and
+# compared as any other call (target and arguments), then runs as the C library does (Machine.clib) in place of the
+# out-parameter pattern and, in the rounds where callees write memory, of the clobber. Every other callee stays
+# one that may write anything.
+KNOWN_EFFECTS: frozenset = frozenset()
+# The function under test's own address -> the argument registers our IR gives it (keys 0-8 and 100-107;
+# tools/equiv_test.py's strict rules set it): a call to that address (its recursion) compares only those, of the
+# registers it would compare otherwise: not a vector register a caller left written that the function takes no
+# argument in, which its ABI facts (a liveness over-approximation) or their absence let in (2026-12-03, the
+# triage's 0x710010e470).
+SELF_ARGS: dict = {}
 # The input key that makes callees change memory (Machine.clobber): tools/equiv_test.py's rounds
 CLOBBER = ("k", "callees write")
 # A stack pointer argument's object reaches to the next save slot or the frame record (or the entry sp), not
@@ -954,18 +967,29 @@ class Machine:
         (`passed`: start -> argument key; those the out-parameters above filled) takes new values, as far as its
         object reaches (stackref's extent, never over the frame record), keyed by where it first escaped and the
         call, not by its place in the frame (the two runs lay their frames out alike or not); then this call's
-        own stack arguments join the escaped."""
+        own stack arguments join the escaped.
+        Under WHOLE_OBJECTS (2026-12-03, RULES 11) the lift's run rewrites each object as far as the original's run
+        did (the guide's fourth element, keyed by where the object first escaped), as its out-parameters take the
+        original's extent: an unrelated local whose address its own frame forms inside the object (a pad state
+        coloured into the same bytes, 0x710006deac) cut it short, so that a byte the original's run rewrote kept
+        the out-parameter pattern in the lift's."""
+        guide = self.guide[n - 1][3] if WHOLE_OBJECTS and self.guide is not None and n <= len(self.guide) \
+            and len(self.guide[n - 1]) > 3 else {}
+        reach: dict = {}
         for p, (n0, k0) in sorted(self.escaped_stack.items()):
             if p in passed:
                 continue
             ref = self.stackref(p)
             if not isinstance(ref, tuple):
                 continue
-            for j in range(0, max(ref[2], 8), 8):
+            reach[(n0, k0)] = ref[2]
+            for j in range(0, max(guide.get((n0, k0), ref[2]), 8), 8):
                 if p + j >= ENTRY_SP or any(p + j - 7 <= r <= p + j + 7 for r in self.frame_record):
                     break
                 self.store(p + j, 8, self.word(mix(self.seed, n, n0, k0, j, 0xE5C)))
                 self.out_at.update((p + j + i, p) for i in range(8))
+        if WHOLE_OBJECTS and self.call_log and len(self.call_log) == n:
+            self.call_log[-1] = (*self.call_log[-1][:3], reach)
         for p, k in passed.items():
             self.escaped_stack.setdefault(p, (n, k))
 
@@ -1272,7 +1296,8 @@ class Machine:
         target = getattr(self, "lift_orig", {}).get(target, target)
         t = self.canonical(target)
         modeled = isinstance(t, tuple) and (t[1] in MODELED or t[1] in PURE_MATH)
-        rec = self.recorded(target, t, modeled)
+        known = not modeled and isinstance(t, tuple) and t[1] in KNOWN_EFFECTS
+        rec = self.recorded(target, t, modeled or known)
         if modeled:
             if t[1] in PURE_MATH:
                 self.math(t[1])
@@ -1284,6 +1309,7 @@ class Machine:
         # compare() takes the original's selection, so registers the lift's compiled code used as
         # scratch do not count, and one the original set must hold the same value in the lift.
         f = self.facts(target)
+        params = SELF_ARGS.get(target)  # (its own recursion: its parameters, SELF_ARGS)
         args, sel, raw = [], [], {}  # (raw: the integer arguments' values, for the out-parameters)
         compare_only = set()  # (selected to be compared, never written through: see x8 below)
         for k in list(range(9)) + list(range(100, 108)):
@@ -1294,6 +1320,8 @@ class Machine:
             else:
                 args.append((k, self.reg(Q0 + QSTRIDE * (k - 100), 8)))
             if st == "junk" or k == self.target_reg:
+                continue
+            if params is not None and k not in params:
                 continue
             if f is not None:  # a known callee: exactly the registers it reads
                 if k not in f.args:
@@ -1354,6 +1382,15 @@ class Machine:
             self.res_quiet = self.res_quiet and hidden
         self.checkpoint(("call", t, tuple(sel), tuple(shown)))
         self.target_reg = None
+        if known:
+            # (KNOWN_EFFECTS: an event, compared, then what the C library function does in place of the pattern and
+            # the clobber. Not numbered among the calls, as a modelled one is not: the keys of the other calls'
+            # results, out-parameters and clobbers, and the inputs that set them, stay as without the event.)
+            self.clib(t[1])
+            for k in range(NG, OV + 1):
+                self.regs[k] = 0
+            self.res_read, self.res_written, self.res_sret = set(), set(), False
+            return
         self.calls += 1
         n = self.calls
         chosen = {k for k, _ in sel} - compare_only
@@ -1396,18 +1433,27 @@ class Machine:
                 # local placed there would go uncompared. Nor past a byte this run's own code stored
                 # with nothing filled through x8 over it since: a local whose address is taken only
                 # later, 710082a500's float passed by pointer after the call, sits there in the lift.)
+                # (The object's own bytes only (2026-12-03, RULES 11): no 8-byte floor, and never past the start of
+                # another stack object passed to this same call: in the lift's run the extent is the original's
+                # (the guide), and a 4-byte local passed by reference sits 4 bytes below another argument in one
+                # frame and 8 in the other, 0x71001587f0. Before, the pattern's last word ran on over the start
+                # of that argument, filled already, so that the two runs passed different pointers. Under
+                # tools/equiv_test.py's rules, WHOLE_OBJECTS; the port's oracle fills as before.)
+                size = min([extent[k]] + [raw[q] - p for q, w in args if q != k and q in chosen
+                                          and isinstance(w, tuple) and w[0] == "stack" and raw[q] > p]) \
+                    if WHOLE_OBJECTS else max(extent[k], 8)
                 if k == 8:
                     stop = min([t for t in self.taken | self.frame_starts() | self.frame_record | self.saves if t > p]
                                + [p + WINDOW, ENTRY_SP])
                     own = getattr(self, "own_stack", ())
                     ss = self.__dict__.get("stack_set")
-                    for q in range(p + max(extent[k], 8), stop):
+                    for q in range(p + size, stop):
                         if self.out_at.get(q, p) != p or (q in own and q not in self.out_at):
                             break
                         self.stack_written.discard(q)
                         if ss is not None:
                             ss.add(q)  # (rule D: the callee wrote it, unknown: set all the same, still compared)
-                for j in range(0, max(extent[k], 8), 8):
+                for j in range(0, size, 8):
                     if p + j >= ENTRY_SP or any(p + j - 7 <= r <= p + j + 7 for r in self.frame_record):
                         break
                     # (every other seed 64 random bits a slot, as before: a run that ends on those;
@@ -1416,11 +1462,12 @@ class Machine:
                                            self.word(mix(self.seed, n, k, j)) if self.seed % 2 else mix(n, k, j))
                     if self.small_outs and ("o", (n, k, j)) not in self.overrides:
                         v = self.small_outs.get((n, k, j), v)  # (--small-out-counts: a count, small)
-                    self.store(p + j, 8, v)
-                    self.out_at.update((p + j + i, p) for i in range(8))
+                    w = min(8, size - j)  # (the low bytes of the word, at the object's end)
+                    self.store(p + j, w, v)
+                    self.out_at.update((p + j + i, p) for i in range(w))
                     if self.count_track:
                         t = {(n, k, j): 0}
-                        for i in range(8):
+                        for i in range(w):
                             self.ct_mem[p + j + i] = t
                     if len(self.out_words) < 64:
                         self.out_words.append(((n, k, j), v))
