@@ -178,9 +178,9 @@ bool fn_7101109e8c(UnkAIComponent_CAIComponent* self, UnkNavMeshHit* side);
 
 // The component's handlers the query calls back.
 void fn_7100708034(void* self, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, u32 a8);
-void fn_71003809ec();
+bool fn_71003809ec(void* ctx, u16 cell, u8 side, void* a3, void* a4, u64 a5, u32 a6, u32 a7);
 void fn_7100380a04();
-void fn_7100380a10();
+bool fn_7100380a10(void* ctx, UnkNavPathCandidate* candidate, u16 cell);
 void fn_71003809f8();
 
 // A callback on `obj`: none without one.
@@ -230,9 +230,9 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
         fn_7100286920(&query, &side.point, side.cell, side.side);
         void* component = self->owner->field_0x240;
         UnkBind(&query.field_0x0, component, reinterpret_cast<void (*)()>(&fn_7100708034));
-        UnkBind(&query.filter, component, &fn_71003809ec);
+        UnkBind(&query.filter, component, reinterpret_cast<void (*)()>(&fn_71003809ec));
         UnkBind(&query.field_0x20, component, &fn_7100380a04);
-        UnkBind(&query.field_0x30, component, &fn_7100380a10);
+        UnkBind(&query.field_0x30, component, reinterpret_cast<void (*)()>(&fn_7100380a10));
         UnkBind(&query.verdict, component, &fn_71003809f8);
         u16 cell;
         UnkAIPathFlags* flags = self->field_0x1610;

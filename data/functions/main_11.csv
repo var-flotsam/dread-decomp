@@ -1810,7 +1810,7 @@ address,size,name,name_source,subsystem,status
 0x71011785a8,68,fn_71011785a8,unknown,game/components?,m
 0x71011785ec,496,fn_71011785ec,unknown,game/components?,O
 0x71011787dc,784,fn_71011787dc,unknown,game/components?,U
-0x7101178aec,20,fn_7101178aec,unknown,game/components?,U
+0x7101178aec,20,fn_7101178aec,unknown,game/components?,O
 0x7101178b00,392,fn_7101178b00,unknown,game/components?,O
 0x7101178c88,384,CAnimationComponent_ResendActionsToAllTracks,inferred,game/components?,O
 0x7101178e08,100,fn_7101178e08,unknown,game/components?,O
@@ -1843,7 +1843,7 @@ address,size,name,name_source,subsystem,status
 0x710117ab64,152,fn_710117ab64,unknown,game/components?,O
 0x710117abfc,140,fn_710117abfc,unknown,game/components?,O
 0x710117ac88,144,fn_710117ac88,unknown,game/components?,O
-0x710117ad18,64,fn_710117ad18,unknown,game/components?,U
+0x710117ad18,64,fn_710117ad18,unknown,game/components?,m
 0x710117ad58,104,fn_710117ad58,unknown,game/components?,O
 0x710117adc0,120,fn_710117adc0,unknown,game/components?,O
 0x710117ae38,216,fn_710117ae38,unknown,game/components?,O

@@ -3,8 +3,8 @@
 // the ref-counted pointer at +0x38), then CAttack's. CScorpiusAttack's destructor stores no
 // vtable.
 #include "../../game_5821e4/CAttackDtor.h"
+#include "game/CScorpiusMovingPoisonousGasAttack.h"
 
-extern void* g_unk_7101a60790[];  // CScorpiusMovingPoisonousGasAttack's vtable
 extern void* g_unk_7101a60890[];  // CScorpiusPoisonousGasAttack's vtable
 
 struct UnkAttack_7100688d98 {

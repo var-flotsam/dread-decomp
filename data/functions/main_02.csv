@@ -1052,7 +1052,7 @@ address,size,name,name_source,subsystem,status
 0x7100226308,60,fn_7100226308,unknown,media?,O
 0x7100226344,48,fn_7100226344,unknown,media?,O
 0x7100226374,60,fn_7100226374,unknown,media?,O
-0x71002263b0,60,fn_71002263b0,unknown,media?,U
+0x71002263b0,60,fn_71002263b0,unknown,media?,O
 0x71002263ec,56,fn_71002263ec,unknown,media?,O
 0x7100226430,160,fn_7100226430,unknown,media?,O
 0x71002264d0,4,media::CMovieVideoStreamNx::refl_AddAttributes,reflection,media,O
