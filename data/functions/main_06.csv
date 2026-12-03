@@ -3562,7 +3562,7 @@ address,size,name,name_source,subsystem,status
 0x71006880fc,244,CScorpiusMovingPoisonousGasAttack::refl_GetClass,reflection,game/ai,O
 0x71006881f0,4,CScorpiusMovingPoisonousGasAttack::refl_AddFields,reflection,game/ai,O
 0x71006881f4,388,CScorpiusMovingPoisonousGasAttack::refl_InitClass,reflection,game/ai,O
-0x7100688378,72,fn_7100688378,unknown,game/ai?,U
+0x7100688378,72,fn_7100688378,unknown,game/ai?,O
 0x71006883c0,96,fn_71006883c0,unknown,game/ai?,O
 0x7100688420,228,fn_7100688420,unknown,game/ai?,O
 0x7100688504,228,fn_7100688504,unknown,game/ai?,O
@@ -3577,7 +3577,7 @@ address,size,name,name_source,subsystem,status
 0x7100688f18,12,CScorpiusMovingPoisonousGasAttack::refl_Equals,reflection,game/ai,O
 0x7100688f24,8,CScorpiusMovingPoisonousGasAttack::refl_Hash,reflection,game/ai,O
 0x7100688f2c,28,CScorpiusMovingPoisonousGasAttack::refl_TypeOf,reflection,game/ai,O
-0x7100688f48,72,CScorpiusMovingPoisonousGasAttack::refl_Construct,reflection,game/ai,U
+0x7100688f48,72,CScorpiusMovingPoisonousGasAttack::refl_Construct,reflection,game/ai,O
 0x7100688f90,352,CScorpiusMovingPoisonousGasAttack::refl_CopyConstruct,reflection,game/ai,O
 0x71006890f0,352,CScorpiusMovingPoisonousGasAttack::refl_MoveConstruct,reflection,game/ai,O
 0x7100689250,12,CScorpiusMovingPoisonousGasAttack::refl_Destroy,reflection,game/ai,O

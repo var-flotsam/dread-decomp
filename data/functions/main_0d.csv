@@ -2654,7 +2654,7 @@ address,size,name,name_source,subsystem,status
 0x7100d4d924,476,fn_7100d4d924,unknown,unknown,U
 0x7100d4db00,484,fn_7100d4db00,unknown,ai/navmesh?,U
 0x7100d4dce4,204,fn_7100d4dce4,unknown,game/player?,m
-0x7100d4ddb0,76,fn_7100d4ddb0,unknown,game?,U
+0x7100d4ddb0,76,fn_7100d4ddb0,unknown,game?,m
 0x7100d4de00,4900,fn_7100d4de00,unknown,ai/navmesh?,m
 0x7100d4f130,2892,fn_7100d4f130,unknown,ai/navmesh?,m
 0x7100d4fc80,1820,fn_7100d4fc80,unknown,ai/navmesh?,m

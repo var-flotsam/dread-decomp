@@ -3326,7 +3326,7 @@ address,size,name,name_source,subsystem,status
 0x710019fb6c,176,fn_710019fb6c,unknown,unknown,O
 0x710019fc1c,36,fn_710019fc1c,unknown,unknown,O
 0x710019fc40,176,fn_710019fc40,unknown,unknown,O
-0x710019fcf0,76,fn_710019fcf0,unknown,unknown,U
+0x710019fcf0,76,fn_710019fcf0,unknown,unknown,m
 0x710019fd3c,76,fn_710019fd3c,unknown,unknown,O
 0x710019fd88,96,fn_710019fd88,unknown,unknown,O
 0x710019fdf0,140,fn_710019fdf0,unknown,unknown,O
