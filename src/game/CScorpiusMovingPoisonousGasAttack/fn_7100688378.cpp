@@ -1,10 +1,9 @@
 // CScorpiusMovingPoisonousGasAttack's constructor: base part (fn_7100689a80), own vtable, a cleared
 // flag at +0x30 and the listener (+0x78) set up. Names and layouts are placeholders.
-#include "types.h"
 #include "game/CAbilityGhostAura.h"
-
-void fn_7100689a80(char* p0);
-extern void* g_unk_7101a60790[];  // CScorpiusMovingPoisonousGasAttack's vtable
+#include "game/CScorpiusMovingPoisonousGasAttack.h"
+#include "game/CScorpiusPoisonousGasAttack.h"
+#include "types.h"
 
 struct UnkMovingGasAttack_7100688378 {
     void** vtable;
