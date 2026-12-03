@@ -21,7 +21,12 @@ compiles the source with the project compiler and then tries the two proofs, in 
 Either proof makes the verdict `proved` (tier 2), its detail naming the proof (`walk: ...` or `symbolic: ...`).
 A proved pair is still run through the emulator test below, as a cross-check: a proof never overrides a test that
 finds a difference. Should the test say `fail` for a proved pair, that is a contradiction (a bug in one of them):
-nothing is recorded for the function, its row (if any) is removed, the run prints it and exits 1. A
+nothing is recorded for the function, its row (if any) is removed, the run prints it and exits 1. The
+cross-check is bounded (cross_check(), since RULES 10): past --cross-check-memory GB (default 12) or
+CROSS_CHECK_SLACK times the function's budget, it is stopped and the verdict stays `proved`, its detail saying
+"cross-check not completed (memory limit ...)" or "(time limit ...)". Only a proof grants the tier, so a check
+that could not finish neither grants nor takes it away; one that finishes and finds a difference is still a
+contradiction. A
 `registers` or `order` pair no proof proves is only TESTED: a pass of the emulator test is `tested`, tier 3 with a
 figure of its own (tools/progress.py), not done. --prove-only runs the two proofs alone and writes nothing (a dry
 run); --symbolic is accepted and does nothing (the proofs run by default since 2026-12-01).
@@ -139,11 +144,20 @@ IR; trivial compiler equivalence); otherwise it leaves the verdict `inconclusive
 Since 2026-12-02 (RULES 10, the review's V6) the gate fails closed (survivor(), Gate): only a mutant the test
 rejected (a run differed, or a targeted input told it apart) is evidence. One that does not build, builds to the
 function's own digest, could not be judged (`inconclusive`) or is shown equivalent counts for nothing, and a
-`behaves` needs at least MIN_REJECTED rejected and none surviving; no body found (in the source or, for a
-template's member, the include/ header that defines it), no mutant made, or too few rejected leaves it
-`inconclusive` and says which. The mutants are taken in mutants()' fixed order, each judged with the function's
-own budget, until MUTANTS are rejected or MUTANT_TRIES built to other code have been judged; the detail gives
-the counts.
+`behaves` needs at least MIN_REJECTED rejected and none surviving (or, for a body too small to make that many
+that build to other code, every one of them rejected and at least MIN_REJECTED_SMALL: Gate.small_body(), said in
+the detail); no body found (in the source; for a template's member, the include/ header that defines it; for an
+alias of a library template's instance, the libc++ header that defines the template), no mutant made, or too
+few rejected leaves it `inconclusive` and says which. The mutants are taken in mutants()' fixed order, each
+judged with the function's own budget, until MUTANTS are rejected or MUTANT_TRIES built to other code have been
+judged; the detail gives the counts, and the test's reasons for the mutants it could not judge.
+The mutants (2026-12-03, V6 round 2; mutant_edits()): besides the three above, a store or call statement
+dropped, a returned value made 0 or negated, an if's, while's or for's condition negated (an if's two arms
+swapped), an else arm dropped, a call argument made 0 or swapped with the next, and && / ||, + / -, & / |,
+<< / >> (and their compound assignments) swapped; the kinds take turns. A subtraction's operands are whole
+member accesses (`a->x - b->x`); a case label keeps its value (two equal labels do not build). The new
+instruction words of a mutant get P-code before it runs (ensure_pcode()): without them every run of a mutant
+with another constant stopped at that word, and the mutant was unjudged.
 
 Calibration, 2026-11-11 (docs/JOURNAL.md): of 300 byte-matching functions none failed (59 passed, 241 could
 not be judged), and of 95 registers-only one-point mutants in 59 functions none that changes behaviour was
@@ -198,6 +212,7 @@ Usage:
   ... --json OUT       # every verdict with its detail; each one also goes to OUT.jsonl as it is reached
   ... --resume FILE    # take the verdicts FILE (a .jsonl or --json file) holds for code unchanged since; judge the rest
   ... --budget SECONDS # per function (default 60)
+  ... --cross-check-memory GB # bound of a proved function's cross-check (default 12): stopped, it stays proved
 data/equivalence.csv has one row per judged function of src/: address, the digest of the code that was judged
 (sha256 of our function's bytes in the object and of what its relocations name, a function data/names.csv
 names spelled as its fn_<addr> placeholder so that a rename leaves the row current), the verdict and the
@@ -251,7 +266,11 @@ RULES = 10  # raise when a rule above, the digest, or the logic of either proof 
 #            returned object may sit on either side of a call that cannot see it; 10, 2026-12-02, the review's
 #            V6: the mutation gate of `behaves` fails closed: no body or no mutant is inconclusive, an unjudged
 #            or equivalent mutant (same digest, or same_program()) is no evidence, at least MIN_REJECTED mutants
-#            must be rejected, mutants run with the function's own budget and reach a body in a header)
+#            must be rejected (a small body: all, and at least MIN_REJECTED_SMALL), mutants run with the
+#            function's own budget, get P-code for their own words, reach a body in a header or, for an alias of
+#            a libc++ template's instance, in libc++, and are made by more operators (mutant_edits()); and the
+#            cross-check of a proved function is bounded in memory and time (cross_check()): stopped, the proof's
+#            verdict stands and its detail says the cross-check did not complete)
 #            (Not raised, 2026-12-02: member comments, clone names, helpers run in place, writeback and statics
 #            paired through their guards resolve only names that were unresolved before; for every function of
 #            data/equivalence.csv and of the --any-kind dry run whose names all resolved, load() and the paired
@@ -626,7 +645,17 @@ def abi_registers(sig: tuple, orig_args, ret_used, main=frozenset(), shape=None)
 
 MUTANTS = 8             # mutants rejected (or one passed) when the gate stops (survivor())
 MUTANT_TRIES = 16       # mutants built to other code and judged, at most: the gate's cost, each at the function's budget
-MIN_REJECTED = 4        # mutants rejected, at least, for a `behaves` (2026-12-02, V6: chosen from the data, below)
+# Mutants rejected, at least, for a `behaves` (Gate.refusal()). The data (2026-12-03, V6 round 2; the 146 rows
+# that said `behaves` under RULES 9, judged with mutant_edits() and P-code for the mutants' words): the bodies
+# make 1 to 64 mutants (median 17). Of the 106 with no survivor and 4 or more mutants that build to other code,
+# every one reached 4 rejected and 96 the gate's 8; survivors (13 rows) came after 0 to 7 rejections, 7 of them
+# within the first 2 mutants tried, so no count proves the inputs sharp: 4 is a floor every body with that many
+# mutants met, and the gate goes on to MUTANTS whenever the body has them. 27 bodies make fewer than 4 mutants
+# that build to other code (a constructor's few stores, a one-call wrapper): 6 of them had every one rejected,
+# with 2 or 3 of them; 21 had 0 or 1. Gate.small_body() lets the 6 stand (every mutant the body has, judged and
+# rejected, at least MIN_REJECTED_SMALL), and the detail says so; with 0 or 1 a `behaves` stays `inconclusive`.
+MIN_REJECTED = 4
+MIN_REJECTED_SMALL = 2
 _COMPARE_SWAP = {"<": "<=", "<=": "<", ">": ">=", ">=": ">", "==": "!=", "!=": "=="}
 _SKIP = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', re.S)
 
@@ -653,35 +682,193 @@ def body_span(text: str, address: int, name: str | None = None) -> tuple[int, in
     return None
 
 
-def mutants(text: str, span: tuple[int, int], limit: int = 64) -> list[str]:
-    """Texts that differ from `text` by one small change inside `span` (a function's body): an integer
-    constant one up or down, a comparison flipped (== and !=) or loosened (< and <=), the operands of a
-    subtraction swapped. Comments and literals are left alone, and so are template brackets and casts.
-    Spread over the body, at most `limit`."""
-    lo, hi = span
-    body = text[lo:hi]
+# Binary operators swapped by mutants() (2026-12-03, V6 round 2); spaced, so `T&`, `->`, `<T>` and unary
+# operators are not taken for them.
+_OPERATOR_SWAP = {"&&": "||", "||": "&&", "+": "-", "-": "+", "&": "|", "|": "&", "<<": ">>", ">>": "<<",
+                  "+=": "-=", "-=": "+=", "&=": "|=", "|=": "&="}
+# A postfix expression with no call in it (a name, its members and subscripts): an operand mutants() may move.
+_OPERAND = r"(?:[A-Za-z_]\w*(?:(?:->|\.)[A-Za-z_]\w*|\[[^\[\]\n]*\])*|\d+)"
+_NOT_CALLS = {"if", "for", "while", "switch", "return", "sizeof", "alignof", "decltype", "alignas", "offsetof",
+              "__attribute__", "asm", "defined", "static_assert", "catch", "noexcept"}
+_NOT_STATEMENTS = re.compile(r"(?:return|break|continue|goto|case|default|if|for|while|do|else|switch|typedef|"
+                             r"using|static_assert|delete|throw|template)\b")
+MUTATIONS = ("constant", "comparison", "operands", "operator", "statement", "return", "condition", "else",
+             "argument")   # mutants()' kinds, in the order they take turns
+
+
+def _close(text: str, i: int) -> int:
+    """The offset just past the bracket that closes the one at text[i] ((, [ or {); -1 when none does."""
+    pair = {"(": ")", "[": "]", "{": "}"}[text[i]]
+    depth = 0
+    for k in range(i, len(text)):
+        if text[k] == text[i]:
+            depth += 1
+        elif text[k] == pair:
+            depth -= 1
+            if not depth:
+                return k + 1
+    return -1
+
+
+def _top_level(text: str, sep: str) -> list[int]:
+    """The offsets of `sep` (one character) in `text` outside any bracket."""
+    depth, out = 0, []
+    for k, c in enumerate(text):
+        depth += (c in "([{") - (c in ")]}")
+        if c == sep and not depth:
+            out.append(k)
+    return out
+
+
+def _assignment(stmt: str) -> int | None:
+    """The offset of the top-level assignment operator in `stmt` (=, or the = of a compound one), or None."""
+    depth = 0
+    for k, c in enumerate(stmt):
+        depth += (c in "([{") - (c in ")]}")
+        if c == "=" and not depth and stmt[k + 1:k + 2] != "=" and stmt[k - 1:k] not in ("=", "!", "<", ">") \
+                or c == "=" and not depth and stmt[k - 2:k] in ("<<", ">>"):
+            return k
+    return None
+
+
+def _spread(n: int) -> list[int]:
+    """0 .. n-1 in an order that spreads over the range (bit-reversed): 0, n/2, n/4, 3n/4, ..."""
+    bits = max(1, (n - 1).bit_length())
+    return sorted(range(n), key=lambda i: int(format(i, f"0{bits}b")[::-1], 2))
+
+
+def mutant_edits(body: str) -> list[tuple[str, int, int, str]]:
+    """The one-point changes mutants() makes of a function's body: (kind, start, end, replacement), by kind
+    (MUTATIONS). Textual and cheap, with no types known: a change that does not build counts for nothing in the
+    gate. Comments and string or character literals are left alone.
+    - constant: an integer one up or down (not a case label: two equal labels do not build);
+    - comparison: flipped (== and !=) or loosened (< and <=);
+    - operands: the two operands of a subtraction swapped (each a name with its members and subscripts);
+    - operator: && and ||, + and -, & and |, << and >>, += and -=, &= and |= swapped;
+    - statement: an expression statement on a line of its own that stores (an assignment, ++ or --) or calls,
+      replaced by an empty one;
+    - return: the returned expression replaced by 0, or negated (!);
+    - condition: the condition of an if, a while or a for negated as a whole (the same as swapping an if's arms);
+    - else: an else arm (a braced block, or an `else if` with its block) dropped;
+    - argument: one argument of a call replaced by 0, or swapped with the next one."""
     skip = [(m.start(), m.end()) for m in _SKIP.finditer(body)]
 
     def free(a: int, b: int) -> bool:
         return not any(x < b and a < y for x, y in skip)
-    edits: list[tuple[int, int, str]] = []
+    edits: list[tuple[str, int, int, str]] = []
+
+    def add(kind: str, a: int, b: int, new: str) -> None:
+        if free(a, b) and body[a:b] != new:
+            edits.append((kind, a, b, new))
     for m in re.finditer(r"(?<![\w.])(\d+)(?![\w.])", body):
-        if free(m.start(), m.end()):
-            v = int(m.group(1))
-            edits.append((m.start(), m.end(), str(v + 1)))
-            if v:
-                edits.append((m.start(), m.end(), str(v - 1)))
+        if re.search(r"\bcase\s+$", body[max(0, m.start() - 12):m.start()]):
+            continue
+        v = int(m.group(1))
+        add("constant", m.start(), m.end(), str(v + 1))
+        if v:
+            add("constant", m.start(), m.end(), str(v - 1))
     for m in re.finditer(r" (<=|>=|==|!=|<|>) ", body):  # spaced: a binary comparison, not <T> or ->
-        if free(m.start(), m.end()):
-            edits.append((m.start() + 1, m.end() - 1, _COMPARE_SWAP[m.group(1)]))
-    for m in re.finditer(r"\b([A-Za-z_]\w*|\d+) - ([A-Za-z_]\w*|\d+)\b", body):
-        if free(m.start(), m.end()) and m.group(1) != m.group(2):
-            edits.append((m.start(), m.end(), f"{m.group(2)} - {m.group(1)}"))
-    edits.sort()
-    if len(edits) > limit:
-        step = len(edits) / limit
-        edits = [edits[int(i * step)] for i in range(limit)]
-    return [text[:lo] + body[:a] + new + body[b:] + text[hi:] for a, b, new in edits]
+        add("comparison", m.start() + 1, m.end() - 1, _COMPARE_SWAP[m.group(1)])
+    for m in re.finditer(rf"(?<![\w.>:\])])({_OPERAND}) - ({_OPERAND})(?![\w(\[.]|->|::)", body):
+        if m.group(1) != m.group(2):
+            add("operands", m.start(), m.end(), f"{m.group(2)} - {m.group(1)}")
+    for m in re.finditer(r"(?<=[\w)\]]) (&&|\|\||<<|>>|\+=|-=|&=|\|=|\+|-|&|\|) (?=[\w(!*&-])", body):
+        add("operator", m.start(1), m.end(1), _OPERATOR_SWAP[m.group(1)])
+    for m in re.finditer(r"^[ \t]*(\S[^\n]*?);[ \t]*(?://[^\n]*)?$", body, re.M):
+        stmt = m.group(1)
+        if _NOT_STATEMENTS.match(stmt) or ";" in stmt:
+            continue
+        bare = re.sub(r"\[[^\[\]]*\]", "[]", stmt)
+        if bare.count("(") != bare.count(")") or bare.count("{") != bare.count("}"):
+            continue
+        k = _assignment(bare)
+        if k is not None:
+            lhs = bare[:k].rstrip("+-*/%&|^<> ")
+            store = bool(lhs) and not re.search(r"\s", lhs.strip()) and not lhs.strip().endswith(">")
+        else:
+            store = bool(re.fullmatch(r"(?:\+\+|--)\S+|\S+(?:\+\+|--)", bare))
+        call = k is None and bare.endswith(")") and "(" in bare and \
+            not re.search(r"\s", bare[:bare.index("(")]) and bare[:bare.index("(")] not in _NOT_CALLS and \
+            bare.index("(") > 0
+        if store or call:
+            add("statement", m.start(1), m.end(1) + 1, ";")
+    for m in re.finditer(r"\breturn\s+([^;]+);", body):
+        expr = m.group(1).strip()
+        if expr not in ("0", "nullptr", "false", "NULL"):
+            add("return", m.start(1), m.end(1), "0")
+        add("return", m.start(1), m.end(1), expr[1:].lstrip() if expr.startswith("!") else f"!({expr})")
+    for m in re.finditer(r"\b(if|while|for)\s*(\()", body):
+        if body[m.end(1):m.start(2)].strip():   # (if constexpr)
+            continue
+        end = _close(body, m.start(2))
+        if end < 0:
+            continue
+        inner = body[m.start(2) + 1:end - 1]
+        if m.group(1) == "for":
+            semis = _top_level(inner, ";")
+            if len(semis) != 2 or not inner[semis[0] + 1:semis[1]].strip():
+                continue
+            a, b = m.start(2) + 1 + semis[0] + 1, m.start(2) + 1 + semis[1]
+            add("condition", a, b, f" !({body[a:b].strip()})")
+        elif inner.strip():
+            add("condition", m.start(2) + 1, end - 1, f"!({inner})")
+    for m in re.finditer(r"\belse\s*(?:if\s*(\()|(\{))", body):
+        if m.group(2):
+            end = _close(body, m.start(2))
+        else:
+            close = _close(body, m.start(1))
+            brace = re.match(r"\s*\{", body[close:]) if close > 0 else None
+            end = _close(body, close + brace.end() - 1) if brace else -1
+        if end > 0:
+            add("else", m.start(), end, "")
+    for m in re.finditer(r"\b([A-Za-z_]\w*)(\()", body):
+        if m.group(1) in _NOT_CALLS or body[max(0, m.start() - 1)] in "#" or \
+                re.search(r"(?:\b(?:void|struct|class|enum)|[\w*&>])[ \t]+$", body[max(0, m.start() - 24):m.start()]) \
+                and not re.search(r"\b(?:return|else|case)\s+$", body[max(0, m.start() - 24):m.start()]):
+            continue   # (a declaration or a definition, not a call)
+        end = _close(body, m.start(2))
+        if end < 0:
+            continue
+        inner = body[m.start(2) + 1:end - 1]
+        if not inner.strip():
+            continue
+        cuts = [-1, *_top_level(inner, ","), len(inner)]
+        args = [(m.start(2) + 1 + cuts[i] + 1, m.start(2) + 1 + cuts[i + 1]) for i in range(len(cuts) - 1)]
+        for i, (a, b) in enumerate(args):
+            arg = body[a:b].strip()
+            lead = len(body[a:b]) - len(body[a:b].lstrip())
+            if arg not in ("0", "nullptr", "false"):
+                add("argument", a + lead, b, "0")
+            if i + 1 < len(args):
+                nxt = body[args[i + 1][0]:args[i + 1][1]].strip()
+                if nxt != arg:
+                    add("argument", a, args[i + 1][1], f"{' ' * lead}{nxt}, {arg}")
+    return edits
+
+
+def mutants(text: str, span: tuple[int, int], limit: int = 64) -> list[str]:
+    """Texts that differ from `text` by one small change inside `span` (a function's body): mutant_edits(), the
+    kinds taking turns (MUTATIONS' order) and each kind's changes spread over the body, so that the gate's first
+    mutants are of every kind and from all of the body; no two alike; at most `limit`."""
+    lo, hi = span
+    body = text[lo:hi]
+    by_kind: dict[str, list[tuple[int, int, str]]] = {k: [] for k in MUTATIONS}
+    for kind, a, b, new in sorted(mutant_edits(body), key=lambda e: (e[1], e[2], e[3])):
+        by_kind[kind].append((a, b, new))
+    queues = [[edits[i] for i in _spread(len(edits))] for edits in by_kind.values() if edits]
+    out: list[str] = []
+    seen = {text}
+    while queues and len(out) < limit:
+        for q in list(queues):
+            if not q:
+                queues.remove(q)
+                continue
+            a, b, new = q.pop(0)
+            t = text[:lo] + body[:a] + new + body[b:] + text[hi:]
+            if t not in seen and len(out) < limit:
+                seen.add(t)
+                out.append(t)
+    return out
 
 
 @dataclasses.dataclass
@@ -699,11 +886,14 @@ class Gate:
     unjudged: int = 0      # the test could not judge the mutant (`inconclusive`): no evidence either way
     equivalent: int = 0    # passed, and same_program() shows it to be the function itself
     survivor: str | None = None   # the first mutant that passed and nothing told apart
+    why_unjudged: list[str] = dataclasses.field(default_factory=list)   # the test's reasons, the first 3 distinct
+    exhausted: bool = False   # every mutant made was built (and each one of other code judged) before it stopped
 
     def summary(self) -> str:
         return (f"mutants {self.made} made, {self.tried} tried, {self.rejected} rejected, {self.unjudged} unjudged, "
                 f"{self.same_code} same code, {self.no_build} no build, {self.equivalent} equivalent"
-                + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else ""))
+                + (f" ({self.told_apart} told apart by a targeted input)" if self.told_apart else "")
+                + (f" (unjudged: {' | '.join(short(w, 70) for w in self.why_unjudged)})" if self.why_unjudged else ""))
 
     def refusal(self) -> str | None:
         """Why the gate does not let a `behaves` stand (the verdict is `inconclusive` then), or None. It fails
@@ -714,20 +904,63 @@ class Gate:
             return f"no mutant can be made of its body ({self.where})"
         if self.survivor:
             return f"{self.survivor}: the inputs cannot tell such a change apart"
-        if self.rejected < MIN_REJECTED:
+        if self.rejected < MIN_REJECTED and not self.small_body():
             return f"only {self.rejected} mutants rejected (at least {MIN_REJECTED}): too few to show the test " \
                    "sees such changes"
         return None
+
+    def small_body(self) -> bool:
+        """The one exception to MIN_REJECTED: a body so small that fewer than MIN_REJECTED of its mutants build to
+        other code, every one was built and judged, every one judged was rejected, and at least
+        MIN_REJECTED_SMALL were (2026-12-03, V6 round 2: the data at MIN_REJECTED)."""
+        return self.exhausted and self.tried < MIN_REJECTED and self.rejected == self.tried \
+            and self.rejected >= MIN_REJECTED_SMALL and not self.survivor
+
+
+def alias_target(text: str, a: int) -> str | None:
+    """The unqualified name of the function fn_<a> is an alias of (`void fn_<a>() __attribute__((alias("<mangled
+    name>")))`, as a source names a library template's instance it instantiates), or None. Only the mangled
+    names such sources use: a plain or a nested name (`_Z3foo`, `_ZNSt3__17__sort3I...`)."""
+    m = re.search(rf"\bfn_{a:x}\s*\([^)]*\)\s*__attribute__\s*\(\(\s*alias\s*\(\s*\"(_Z[^\"]+)\"", text)
+    if not m:
+        return None
+    s, i, names = m.group(1), 2, []
+    nested = s[i:i + 1] == "N"
+    i += nested
+    while i < len(s):
+        if s.startswith("St", i):
+            i += 2
+            continue
+        d = re.match(r"\d+", s[i:])
+        if not d:
+            break
+        n = int(d.group())
+        names.append(s[i + len(d.group()):i + len(d.group()) + n])
+        i += len(d.group()) + n
+        if not nested:
+            break
+    return names[-1] if names else None
+
+
+def libcxx_dir() -> Path:
+    """The libc++ headers the project compiles with (a template's body that a source instantiates may be there)."""
+    import buildcfg
+    return Path(buildcfg.libcxx_include())
 
 
 def mutated_body(text: str, src: Path, a: int, name: str | None) -> tuple[Path | None, str, tuple[int, int] | None]:
     """(file, its text, the body's span) of the definition survivor() mutates: in the source `text` itself, else
     in the first include/ header it includes (directly or not; with_headers' order) that defines it, as a class
-    template's member is. (None, "", None) when neither does."""
-    span = body_span(text, a, name)
-    if span is not None:
-        return src, text, span
+    template's member is, else in a libc++ header that it or those headers include by name (<algorithm>). A
+    function the source defines as an alias of a template's instance (alias_target()) is looked for by the
+    template's name. (None, "", None) when none does."""
+    names = [name, alias_target(text, a)]
+    for n in names:
+        span = body_span(text, a, n)
+        if span is not None:
+            return src, text, span
     seen: set[Path] = set()
+    system: list[str] = re.findall(r"^#include <([^>]+)>", text, re.M)
     todo = re.findall(r'^#include "([^"]+)"', text, re.M)
     while todo:
         h = ROOT / "include" / todo.pop(0)
@@ -735,17 +968,39 @@ def mutated_body(text: str, src: Path, a: int, name: str | None) -> tuple[Path |
             continue
         seen.add(h)
         body = h.read_text(encoding="utf-8", errors="replace")
-        span = body_span(body, a, name)
+        for n in names:
+            span = body_span(body, a, n)
+            if span is not None:
+                return h, body, span
+        todo += re.findall(r'^#include "([^"]+)"', body, re.M)
+        system += re.findall(r"^#include <([^>]+)>", body, re.M)
+    if names[1] is None:   # (a library header defines no fn_<addr>: only an alias's target is looked for there)
+        return None, "", None
+    for inc in dict.fromkeys(system):
+        h = libcxx_dir() / inc
+        if not h.is_file():
+            continue
+        body = h.read_text(encoding="utf-8", errors="replace")
+        span = body_span(body, a, names[1])
         if span is not None:
             return h, body, span
-        todo += re.findall(r'^#include "([^"]+)"', body, re.M)
     return None, "", None
+
+
+def where_label(at: Path) -> str:
+    """How a gate's detail names the file mutated: repository-relative, or <libc++>/<header>."""
+    if at.is_relative_to(ROOT):
+        return at.relative_to(ROOT).as_posix()
+    if at.is_relative_to(libcxx_dir()):
+        return "<libc++>/" + at.relative_to(libcxx_dir()).as_posix()
+    return at.name
 
 
 def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) -> tuple[Path, list[str]] | None:
     """Write mutant `n` of the file `at` (the source `src` itself, or a header it includes) and compile it into
     `mobj`: (the source compiled, the extra flags) on success, None when it does not compile. A header's mutant
-    is written under include-relative path in a directory of its own put first on the quote-include path."""
+    is written under include-relative path in a directory of its own put first on the quote-include path; a
+    libc++ header's, on the -I path (searched before the -isystem one that holds libc++)."""
     import buildcfg
     work = WORK / "mutants"
     if at == src:
@@ -753,12 +1008,32 @@ def compile_mutant(src: Path, at: Path, mtext: str, mobj: Path, n: int, a: int) 
         msrc.write_text(mtext, encoding="utf-8")
     else:
         inc = work / f"{a:x}_{n}_inc"
-        mh = inc / at.relative_to(ROOT / "include")
+        system = not at.is_relative_to(ROOT / "include")
+        mh = inc / at.relative_to(libcxx_dir() if system else ROOT / "include")
         mh.parent.mkdir(parents=True, exist_ok=True)
         mh.write_text(mtext, encoding="utf-8")
-        msrc, extra = src, ["-iquote", str(inc), "-iquote", str(src.parent)]
+        msrc, extra = src, ["-I" if system else "-iquote", str(inc), "-iquote", str(src.parent)]
     r = subprocess.run(buildcfg.cxx_command(msrc, mobj, extra), capture_output=True, text=True)
     return (msrc, extra) if r.returncode == 0 else None
+
+
+MUTANT_BATCH = 8   # mutants built (to other code) before their new instruction words get P-code in one go
+
+
+def ensure_pcode(ctx: Context, oracle, a: int, objects: list[Path]) -> None:
+    """Give the oracle P-code for every instruction word of these mutant objects that it lacks (Ghidra, through
+    port_lift.pcode_db() and its cache). The P-code is made at the start for the original and the function only
+    (words_of()); a mutant has words of its own (another constant, another condition), and without this each run
+    of one stops at the first ("no P-code for <word>") and the mutant is unjudged (2026-12-03, V6 round 2)."""
+    if oracle is None or not objects:
+        return
+    import pcode_emu
+    import port_lift
+    words = {w for w in words_of(ctx, [(a, obj) for obj in objects]) - oracle.db["ops"].keys()
+             if not pcode_emu.native(w)}
+    if words:
+        new = port_lift.pcode_db(words, ROOT / "build" / "port" / "pcode_cache.pickle")
+        oracle.db["ops"].update(new["ops"])
 
 
 def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, text: str,
@@ -777,32 +1052,53 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
     at, base, span = mutated_body(text, src, a, ctx.name_of(a))
     if at is None:
         return gate
-    gate.where = at.relative_to(ROOT).as_posix() if at.is_relative_to(ROOT) else str(at)
+    gate.where = where_label(at)
     texts = mutants(base, span)
     gate.made = len(texts)
     (WORK / "mutants").mkdir(parents=True, exist_ok=True)
-    for n, mtext in enumerate(texts):
+
+    def built_ones(start: int):
+        """Mutants start.. built until MUTANT_BATCH of them are other code; their instruction words are then
+        given P-code (ensure_pcode()) before any is judged."""
+        out, n = [], start
+        while n < len(texts) and len(out) < MUTANT_BATCH:
+            mobj = WORK / "mutants" / f"{a:x}_{n}.o"
+            built = compile_mutant(src, at, texts[n], mobj, n, a)
+            mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
+            if not mine:
+                gate.no_build += 1
+            elif (digest(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code:
+                gate.same_code += 1
+            else:
+                out.append((n, texts[n], mobj, built, mine))
+            n += 1
+        ensure_pcode(ctx, oracle, a, [mobj for _, _, mobj, _, _ in out])
+        return out, n
+    queue, nxt = [], 0
+    while True:
         if gate.survivor or gate.rejected >= MUTANTS or gate.tried >= MUTANT_TRIES:
             break
-        mobj = WORK / "mutants" / f"{a:x}_{n}.o"
-        built = compile_mutant(src, at, mtext, mobj, n, a)
-        mine = [f for f in asmdiff.read_object(mobj) if f.symbol == symbol] if built else []
-        if not mine:
-            gate.no_build += 1
-            continue
-        if (digest(mine[0].code, mine[0].relocs) == own) if own else mine[0].code == code:
-            gate.same_code += 1
-            continue
+        if not queue:
+            if nxt >= len(texts):
+                break
+            queue, nxt = built_ones(nxt)
+            if not queue:
+                continue
+        n, mtext, mobj, built, mine = queue.pop(0)
         gate.tried += 1
         msrc, extra = built
         SOURCES[mobj] = SOURCES.get(src, str(src))
         whole = with_headers(text)
-        v, _ = judge(ctx, oracle, mobj, a, whole.replace(base, mtext, 1) if at != src else with_headers(mtext), budget)
+        v, why = judge(ctx, oracle, mobj, a, whole.replace(base, mtext, 1) if at != src else with_headers(mtext),
+                       budget)
         if v == "fail":
             gate.rejected += 1
             continue
         if v != "pass":
             gate.unjudged += 1
+            why = re.sub(r"\d+", "N", re.sub(r"(?:[A-Za-z]:)?[\\/][^\s;|]*[\\/][^\s;|]*", "<path>", why or v))
+            if why not in gate.why_unjudged and len(gate.why_unjudged) < 3:
+                gate.why_unjudged.append(why)
             continue
         diff = next((f"{y.strip()}" for x, y in zip(base.splitlines(), mtext.splitlines()) if x != y), "")
         runs, ret = LAST.get(a, ([], None))
@@ -820,6 +1116,7 @@ def survivor(ctx: Context, oracle, src: Path, a: int, symbol: str, code: bytes, 
             gate.equivalent += 1
             continue
         gate.survivor = f"mutant {n} passes too ({short(diff, 60)}), also after a targeted search"
+    gate.exhausted = nxt >= len(texts) and not queue
     return gate
 
 
@@ -1237,6 +1534,102 @@ def settle(kind: str, proof: str | None, v: str, d: str) -> tuple[str, str]:
     if asmdiff.same_instructions(kind):
         return TESTED, d
     return BEHAVES, d
+
+
+# The cross-check of a proved function, bounded. Measured 2026-12-03: 0x710014d9e8's cross-check under RULES 10
+# grew past 18 GB in 8 minutes (killed by a watchdog of the session's, at 2.5 GB free), where under RULES 9 it
+# had finished (inconclusive: a run made more than 4096 accesses). The time budget is checked between runs only
+# (Oracle.out_of_time), so a run that grows does not stop by itself: a watchdog thread measures the process and,
+# past the bound, raises CrossCheckStopped in the judging thread, which leaves at its next bytecode.
+CROSS_CHECK_MEMORY = 12.0   # GB of the process's private memory; --cross-check-memory
+CROSS_CHECK_SLACK = 5.0     # times the function's budget, wall clock, the whole cross-check
+CROSS_CHECK_POLL = 0.5      # seconds between measurements
+
+
+class CrossCheckStopped(BaseException):
+    """Raised in the judging thread when the cross-check passes its bound (a BaseException, so that no
+    `except Exception` of the emulator swallows it)."""
+
+
+def process_memory() -> int:
+    """Bytes of private memory the process holds (Windows: its commit charge; elsewhere its resident set)."""
+    import os
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [
+                (n, ctypes.c_size_t) for n in ("PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage",
+                                               "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage",
+                                               "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+        c = Counters()
+        c.cb = ctypes.sizeof(c)
+        get = ctypes.WinDLL("psapi").GetProcessMemoryInfo
+        get.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        if not get(ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(c), c.cb):
+            return 0
+        return max(c.PagefileUsage, c.WorkingSetSize)
+    try:
+        with open("/proc/self/statm") as f:
+            return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
+    except OSError:
+        import resource
+        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+
+
+def bounded(call, memory: float, seconds: float, measure=process_memory, poll: float = CROSS_CHECK_POLL):
+    """(call()'s result, None), or (None, why) when the process passed `memory` GB or the call ran past `seconds`
+    and was stopped (why: "memory limit, N GB" or "time limit, N s")."""
+    import ctypes
+    import threading
+    me, done, why = threading.get_ident(), threading.Event(), []
+    end = time.monotonic() + seconds
+
+    def watch():
+        while not done.wait(poll):
+            if not why:
+                if measure() > memory * 2 ** 30:
+                    why.append(f"memory limit, {memory:g} GB")
+                elif time.monotonic() > end:
+                    why.append(f"time limit, {seconds:g} s")
+            if why:   # (again each poll, until the call has left: an `except BaseException` may have taken it)
+                ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(me), ctypes.py_object(CrossCheckStopped))
+
+    result, finished = None, False
+    w = threading.Thread(target=watch, daemon=True)
+    try:
+        w.start()
+        result = call()
+        finished = True
+    except CrossCheckStopped:
+        pass
+    finally:
+        while True:   # stop the watchdog, then take back an exception it raised that has not arrived yet
+            try:
+                done.set()
+                w.join()
+                ctypes.pythonapi.PyThreadState_SetAsyncExc(ctypes.c_ulong(me), None)
+                break
+            except CrossCheckStopped:
+                continue
+    if finished:
+        return result, None
+    import gc
+    gc.collect()
+    return None, why[0] if why else "stopped"
+
+
+def cross_check(kind: str, proof: str, call, memory: float = CROSS_CHECK_MEMORY,
+                seconds: float = 60.0 * CROSS_CHECK_SLACK, **kw) -> tuple[str, str]:
+    """settle() for a proved pair whose emulator test is `call` (returning judge()'s (verdict, detail)), run
+    bounded(): a test that finishes is settled as always (a difference is a contradiction); one stopped at the
+    bound leaves the proof's verdict, saying so."""
+    got, why = bounded(call, memory, seconds, **kw)
+    if got is None:
+        # (the note first: data/equivalence.csv keeps a detail's first 110 characters, short())
+        return PROVED, f"{proof}: cross-check not completed ({why}); {PROOFS[proof]}"
+    return settle(kind, proof, *got)
 
 
 def short(detail: str, limit: int = 110) -> str:
@@ -3029,6 +3422,10 @@ def main() -> int:
                     help="judge nothing: rewrite the rows of data/equivalence.csv still in the legacy digest format "
                          "with the current one (see rehash())")
     ap.add_argument("--budget", type=float, default=60.0, help="seconds per function (default 60)")
+    ap.add_argument("--cross-check-memory", type=float, default=CROSS_CHECK_MEMORY, metavar="GB",
+                    help="stop the emulator cross-check of a proved function once the process holds this much "
+                         f"memory (default {CROSS_CHECK_MEMORY:g}); the verdict stays proved and says so. It also "
+                         f"stops after {CROSS_CHECK_SLACK:g} times --budget")
     ap.add_argument("--rejudge", action="store_true",
                     help="every function with a row in data/equivalence.csv, whatever its verdict and rules, judged "
                          "again (nothing else is judged; a `behaves` row's function under --any-kind, the others "
@@ -3184,7 +3581,15 @@ def main() -> int:
         import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
             pcode_emu.RELAXED.clear()
-            v, d = settle(row["kind"], row["_proof"], *judge(ctx, oracle, obj, a, text, args.budget))
+            if row["_proof"]:   # (the cross-check, bounded: cross_check())
+                v, d = cross_check(row["kind"], row["_proof"],
+                                   lambda: judge(ctx, oracle, obj, a, text, args.budget),
+                                   args.cross_check_memory, args.budget * CROSS_CHECK_SLACK)
+                if "cross-check not completed" in d.split(";", 1)[0]:
+                    oracle.orig_runs.pop(a, None)   # (what the stopped runs held)
+                    print(f"  {a:#x}: {d.split(';', 1)[0]}", flush=True)
+            else:
+                v, d = settle(row["kind"], row["_proof"], *judge(ctx, oracle, obj, a, text, args.budget))
             relaxed = set(pcode_emu.RELAXED)   # (rules D and H: what the function's own comparisons needed)
             if v == "contradiction":
                 print(f"CONTRADICTION  {a:#x}  {row['file']}: {d}", flush=True)
@@ -3210,7 +3615,9 @@ def main() -> int:
                     v, d = "inconclusive", f"behaves, but {weak}; {gate.summary()}"
                 elif v == "behaves":  # how close it is says which functional functions a later pass should take first
                     told, same = len(EXTRA.get(a, ())), len(EQUIVALENT.get(a, ()))
-                    d = f"{gate.rejected} of {gate.tried} mutants rejected; similarity {row['similarity']}%; " \
+                    d = f"{gate.rejected} of {gate.tried} mutants rejected" \
+                        + (" (a small body: every mutant that builds to other code rejected)"
+                           if gate.rejected < MIN_REJECTED else "") + f"; similarity {row['similarity']}%; " \
                         f"{row['kind']}; {gate.summary()}; " \
                         + (f"{told} inputs found for its mutants; " if told else "") \
                         + (f"{same} mutants the compiler shows equivalent ({EQUIVALENT[a][0]}); " if same else "") + d
