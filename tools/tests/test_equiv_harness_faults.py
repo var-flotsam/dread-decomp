@@ -20,6 +20,19 @@ it, and the check that the fix did not make the test more lenient about anything
   H  the object returned through x8 is compared at a call only when the callee can see it (an address inside
      it in an argument register or x8, or stored to memory), and at the return always.
 
+RULES 11 (2026-12-03, the triage of the remaining fails in PR #885), each the harness's fault:
+
+  G  strcmp, strlen and memcmp write nothing, memcpy, memmove and memset only their destination (owner, narrow:
+     these six and no other callee); the call is still an event, its target and arguments compared;
+  O  an out-parameter pattern fills the object's own bytes: no 8-byte floor, never past another stack object
+     passed to the same call (the lift fills to the original's extent, its own frame may be tighter);
+  X  an escaped stack object rewritten by a later callee (the rounds where callees write) is rewritten in the
+     lift's run as far as in the original's, not cut short by an unrelated local of the lift's own frame;
+  E2 an empty literal is anchored at a place the original points at that our object does not reach by name,
+     first one that ends another literal of ours (the linker's tail merge);
+  S  a recursive call compares the argument registers our IR gives the function, not every vector register its
+     caller left written that its ABI facts (or their absence) let in.
+
 Hand-assembled words with P-code written by hand (tools/tests/test_equiv_calibration.py's), synthetic IR and a
 fixture compiled with the project compiler: no game data.
 """
@@ -275,6 +288,254 @@ class H_ResultStores(_Emulated):
                                                         result=self.SIZE))
 
 
+ADD_X0_SP_8, MOV_X1_SP, ADD_X1_SP_4, ADD_X1_SP_16 = 0x910023E0, 0x910003E1, 0x910013E1, 0x910043E1
+LDR_X0_SP_8, LDR_X0_SP, FMOV_S0_W2, FMOV_S0_W3 = 0xF94007E0, 0xF94003E0, 0x1E270040, 0x1E270060
+
+
+def _ops11():
+    sp = (2, pcode_emu.SP, 8)
+    u = (1, 0x400, 8)
+
+    def add(d, off):
+        return [(cal.OPCODES["INT_ADD"], cal._x(d), (sp, cal._c(off)))]
+    return {ADD_X0_SP_8: add(0, 8), MOV_X1_SP: [(cal.OPCODES["COPY"], cal._x(1), (sp,))], ADD_X1_SP_4: add(1, 4),
+            ADD_X1_SP_16: add(1, 16),
+            LDR_X0_SP_8: [(cal.OPCODES["INT_ADD"], u, (sp, cal._c(8))), (cal.OPCODES["LOAD"], cal._x(0), ((0, 3, 8), u))],
+            LDR_X0_SP: [(cal.OPCODES["LOAD"], cal._x(0), ((0, 3, 8), sp))],
+            FMOV_S0_W2: [(cal.OPCODES["COPY"], (2, pcode_emu.Q0, 4), (cal._x(2, 4),))],
+            FMOV_S0_W3: [(cal.OPCODES["COPY"], (2, pcode_emu.Q0, 4), (cal._x(3, 4),))]}
+
+
+def bl_to(at: int, to: int) -> int:
+    return 0x94000000 | (((to - at) // 4) & 0x3FFFFFF)
+
+
+class _Rules11(_Emulated):
+    CLOBBER = {pcode_emu.CLOBBER: 1} if pcode_emu is not None else {}
+
+    def setUp(self):
+        super().setUp()
+        cal.OPS.update(_ops11())
+
+    def run11(self, words, imports=None, ovr=None, guide=None, as_lift=False):
+        code = cal._code(words)
+        lo = lift_of(code) if as_lift else None
+        m = machine(code, None, lo, ovr)
+        names = {pcode_emu.BASE + off: name for off, name in (imports or {}).items()}
+        m.imports = names.get
+        m.guide = guide
+        m.run(lo.functions[cal.A][0] if lo else pcode_emu.BASE)
+        return m
+
+    def compare11(self, original, ours, imports=None, ovr=None, ret=None, guided=False, own=None, as_lift=False):
+        """compare() with imports by offset ({CALLEE: "strcmp"}), the lift's run given the original's call log as
+        production gives it (port_lift's guide), and `own` the function's address for strict()."""
+        pcode_emu.RELAXED.clear()
+        with equiv_test.strict(None, own):
+            a = self.run11(original, imports, ovr)
+            b = self.run11(ours, imports, ovr, a.call_log if guided else None, as_lift)
+            return pcode_emu.compare(a, b, ret)
+
+
+class G_KnownLibc(_Rules11):
+    # v = *p; f(p, q); return v   against   f(p, q); return *p, in a round where callees write memory
+    BEFORE = cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, cal.LDR_X20_X19, None, cal.MOV_X0_X20, cal.MOV_LR_X21, cal.RET)
+    AFTER = cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, None, cal.LDR_X20_X19, cal.MOV_X0_X20, cal.MOV_LR_X21, cal.RET)
+    N = {("r", 2): 16}   # (a length for memcmp, memcpy, memmove and memset)
+
+    def test_a_load_moved_across_a_function_that_writes_nothing_agrees(self):
+        # (before: "event 1 before ..." / the result: the call rewrote all memory but the stack, *p included)
+        for name in ("strcmp", "strlen", "memcmp"):
+            with self.subTest(name):
+                self.assertEqual(self.compare11(self.BEFORE, self.AFTER, {cal.CALLEE: name}, {**self.CLOBBER, **self.N},
+                                                "x64"), "")
+
+    def test_any_other_callee_still_writes_anything(self):
+        for name in ("strncmp", "memchr", "strcpy", "nn::os::LockMutex"):
+            with self.subTest(name):
+                d = self.compare11(self.BEFORE, self.AFTER, {cal.CALLEE: name}, {**self.CLOBBER, **self.N}, "x64")
+                self.assertTrue(d and not d.startswith("skip"), d)
+
+    def test_a_write_to_the_destination_still_differs(self):
+        for name in ("memset", "memcpy", "memmove"):
+            with self.subTest(name):
+                # (memset's byte, memcpy's and memmove's source: the code's own words, not zero)
+                src = 0x5A if name == "memset" else pcode_emu.BASE
+                d = self.compare11(self.BEFORE, self.AFTER, {cal.CALLEE: name}, {**self.N, ("r", 1): src}, "x64")
+                self.assertTrue(d and not d.startswith("skip"), d)
+
+    def test_memory_past_the_destination_is_not_written(self):
+        # (x19 = p, the destination p + 32: [p + 32, p + 48) is written, *p is not)
+        before = cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, cal.ADD_X8_X0_32, cal.MOV_X0_X8, cal.LDR_X20_X19, None,
+                           cal.MOV_X0_X20, cal.MOV_LR_X21, cal.RET)
+        after = cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, cal.ADD_X8_X0_32, cal.MOV_X0_X8, None, cal.LDR_X20_X19,
+                          cal.MOV_X0_X20, cal.MOV_LR_X21, cal.RET)
+        for name in ("memset", "memcpy", "memmove"):
+            with self.subTest(name):
+                self.assertEqual(self.compare11(before, after, {cal.CALLEE: name}, {**self.CLOBBER, **self.N}, "x64"), "")
+
+    def test_the_call_is_still_an_event_with_its_target_compared(self):
+        other = cal.calls(cal.MOV_X21_LR, cal.MOV_X19_X0, cal.LDR_X20_X19, 2, cal.MOV_X0_X20, cal.MOV_LR_X21, cal.RET)
+        self.assertIn("target", self.compare11(self.BEFORE, other, {cal.CALLEE: "strcmp", cal.CALLEE2: "strlen"},
+                                               self.N, "x64"))
+
+    def test_no_out_parameter_pattern_through_a_stack_pointer(self):
+        # (a local, set to x2, passed to strlen: it holds x2 after the call, not the pattern)
+        words = cal.calls(cal.MOV_X21_LR, SUB_SP_32, STR_X2_SP, MOV_X0_SP, None, LDR_X0_SP, ADD_SP_32, cal.MOV_LR_X21,
+                          cal.RET)
+        with equiv_test.strict():
+            m = self.run11(words, {cal.CALLEE: "strlen"}, {("r", 2): 0x41})
+        self.assertEqual(m.x(0), 0x41)
+        self.assertEqual(len([v for v, _ in m.events if v[0] == "call"]), 1)
+        self.assertEqual(m.calls, 0)   # (not numbered: the other calls' keys stay as they were)
+
+    def test_without_the_strict_rules_nothing_changes(self):
+        # (the port's oracle models all six itself, MODELED, with no event)
+        m = self.run11(self.BEFORE, {cal.CALLEE: "strcmp"})
+        self.assertEqual([v for v, _ in m.events if v[0] == "call"], [])
+        self.assertEqual(pcode_emu.KNOWN_EFFECTS, frozenset())
+
+
+class O_OutParameterExtent(_Rules11):
+    # g(&p, &fmt); return p   with fmt (4 bytes) directly below p in ours, 8 bytes below it in the original: the
+    # lift fills fmt to the original's extent (8), so its pattern ran on over p, filled first (0x71001587f0)
+    def function(self, fmt):
+        return cal.calls(cal.MOV_X21_LR, SUB_SP_32, ADD_X0_SP_8, fmt, None, LDR_X0_SP_8, ADD_SP_32, cal.MOV_LR_X21,
+                         cal.RET)
+
+    def test_a_small_object_below_another_argument_is_filled_to_that_argument(self):
+        # (before: "result")
+        self.assertEqual(self.compare11(self.function(MOV_X1_SP), self.function(ADD_X1_SP_4), ret="x64",
+                                        guided=True), "")
+
+    def test_the_same_layout_agrees_as_before(self):
+        self.assertEqual(self.compare11(self.function(MOV_X1_SP), self.function(MOV_X1_SP), ret="x64", guided=True), "")
+
+    def test_no_eight_byte_floor(self):
+        # (the 4-byte object's pattern stops at its end: the 4 bytes above it, p's own, hold p's pattern)
+        with equiv_test.strict():
+            m = self.run11(self.function(ADD_X1_SP_4))
+            one = self.run11(cal.calls(cal.MOV_X21_LR, SUB_SP_32, ADD_X0_SP_8, None, LDR_X0_SP_8, ADD_SP_32,
+                                       cal.MOV_LR_X21, cal.RET))
+        self.assertEqual(m.x(0), one.x(0))
+
+
+class X_EscapedExtent(_Rules11):
+    # g(&a); h(); g(&a): a escapes at the first call, a callee rewrites it at the second (callees write memory),
+    # the third is given it again. The original forms a frame address at a + 16, ours at a + 8 (an unrelated local
+    # of disjoint lifetime coloured into a's bytes, 0x710006deac): a's extent is 16 in the original's frame
+    def function(self, formed, between=()):
+        return cal.calls(cal.MOV_X21_LR, SUB_SP_32, MOV_X0_SP, None, 2, *between, MOV_X0_SP, None, formed, ADD_SP_32,
+                         cal.MOV_LR_X21, cal.RET)
+
+    def test_the_lift_rewrites_the_object_as_far_as_the_original(self):
+        # (before: "call 2 ...: argument x0", bytes 8 to 15: the second call's values against the first's pattern)
+        self.assertEqual(self.compare11(self.function(ADD_X1_SP_16), self.function(ADD_X1_SP_8), ovr=self.CLOBBER,
+                                        guided=True), "")
+
+    def test_a_store_of_ours_into_the_object_still_differs(self):
+        d = self.compare11(self.function(ADD_X1_SP_16), self.function(ADD_X1_SP_8, [STR_X2_SP]), ovr=self.CLOBBER,
+                           guided=True)
+        self.assertIn("argument x0", d)
+
+    def test_the_original_s_run_records_how_far_it_rewrote(self):
+        with equiv_test.strict():
+            m = self.run11(self.function(ADD_X1_SP_16), ovr=self.CLOBBER)
+        self.assertEqual(m.call_log[1][3], {(1, 0): 16})
+
+
+class S_SelfCall(_Rules11):
+    # f(x) { v0 = <scratch>; f(x); }: the original leaves x2 in s0 before its recursion, ours x3; f takes x0 only
+    def function(self, fmov):
+        return [cal.MOV_X21_LR, fmov, bl_to(8, 0), cal.MOV_LR_X21, cal.RET]
+
+    def setUp(self):
+        super().setUp()
+        self.saved_params = dict(equiv_test.PARAMS)
+        equiv_test.PARAMS[cal.A] = frozenset({("x", 0)})
+
+    def tearDown(self):
+        equiv_test.PARAMS.clear()
+        equiv_test.PARAMS.update(self.saved_params)
+        super().tearDown()
+
+    def test_a_register_the_function_takes_no_argument_in_is_not_compared(self):
+        self.assertEqual(self.compare11(self.function(FMOV_S0_W2), self.function(FMOV_S0_W3), own=cal.A, as_lift=True),
+                         "")
+
+    def test_also_when_its_abi_facts_say_it_reads_the_register(self):
+        # (the facts are a liveness over-approximation: 0x710010e470's say v0-v4 for a function of three pointers)
+        facts = _Facts({0, 100})
+        pcode_emu.RELAXED.clear()
+        with equiv_test.strict(None, cal.A):
+            a = run(self.function(FMOV_S0_W2), facts)
+            b = run(self.function(FMOV_S0_W3), facts, as_lift=True)
+            self.assertEqual(pcode_emu.compare(a, b, None), "")
+        with equiv_test.strict():
+            a = run(self.function(FMOV_S0_W2), facts)
+            b = run(self.function(FMOV_S0_W3), facts, as_lift=True)
+            self.assertIn("argument v0", pcode_emu.compare(a, b, None))
+
+    def test_the_parameters_of_a_function_that_takes_a_reference(self):
+        ll = ("define weak_odr void @_Z1fP1EKR1C(%struct.E*, %struct.E*, %struct.C* dereferenceable(4)) #0 {\n}\n"
+              "@fn_7100000100 = alias void (), bitcast (void (%struct.E*, %struct.E*, %struct.C*)* @_Z1fP1EKR1C to "
+              "void ()*)\n")
+        want = frozenset({("x", 0), ("x", 1), ("x", 2)})
+        self.assertEqual(equiv_test.ir_signature(ll, "fn_7100000100", equiv_test._IR_SKIP_PARAMS), (None, want))
+        # (the proofs' parse is left as it was: the attribute is not skipped, the arguments unknown)
+        self.assertEqual(equiv_test.ir_signature(ll, "fn_7100000100"), (None, None))
+
+    def test_before_and_without_the_signature_it_was(self):
+        self.assertIn("argument v0", self.compare11(self.function(FMOV_S0_W2), self.function(FMOV_S0_W3),
+                                                    as_lift=True))
+        equiv_test.PARAMS.pop(cal.A)
+        self.assertIn("argument v0", self.compare11(self.function(FMOV_S0_W2), self.function(FMOV_S0_W3), own=cal.A,
+                                                    as_lift=True))
+
+    def test_an_argument_it_takes_still_differs(self):
+        ours = [cal.MOV_X21_LR, cal.MOV_X0_X20, bl_to(8, 0), cal.MOV_LR_X21, cal.RET]
+        self.assertIn("argument x0", self.compare11(self.function(FMOV_S0_W2), ours, own=cal.A, as_lift=True))
+
+    def test_another_callee_is_left_as_it_was(self):
+        # (the same scratch before a call elsewhere: every written vector register, as before)
+        other = [cal.MOV_X21_LR, FMOV_S0_W3, cal.bl(8), cal.MOV_LR_X21, cal.RET]
+        mine = [cal.MOV_X21_LR, FMOV_S0_W2, cal.bl(8), cal.MOV_LR_X21, cal.RET]
+        self.assertIn("argument v0", self.compare11(mine, other, own=cal.A))
+
+
+@unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
+class E2_EmptyLiterals(unittest.TestCase):
+    # the original points at two empty strings: the named one at +2 (the NUL after "ab"), a literal at +3
+    BASE = 0x7100000000
+    IMAGE = bytes(0x100) + b"ab\0\0"
+
+    def test_a_literal_goes_to_the_place_no_name_of_ours_reaches(self):
+        b = self.BASE
+        refs = {b + 0x102, b + 0x103}
+        self.assertEqual(equiv_test.original_place(b"\0", refs, self.IMAGE, b, claimed=lambda: {b + 0x102}), b + 0x103)
+        # (before, and still with nothing claimed: the first)
+        self.assertEqual(equiv_test.original_place(b"\0", refs, self.IMAGE, b), b + 0x102)
+        self.assertEqual(equiv_test.original_place(b"\0", refs, self.IMAGE, b, claimed=lambda: set()), b + 0x102)
+
+    def test_the_tail_of_a_literal_of_ours_first(self):
+        # (the original's empty literal merged into "cd"'s terminator; the other place ends a table of bytes whose
+        # end the original points at)
+        b, image = self.BASE, bytes(0x100) + b"\x01\x02\0\x03cd\0"
+        refs = {b + 0x102, b + 0x106}
+        self.assertEqual(equiv_test.original_place(b"\0", refs, image, b, claimed=set, literals={b"cd\0", b"\0"}),
+                         b + 0x106)   # ("cd" itself the tail of a longer string of the original's)
+        self.assertEqual(equiv_test.original_place(b"\0", refs, image, b, claimed=set, literals={b"\0"}), b + 0x102)
+
+    def test_all_claimed_the_first_and_one_place_is_not_asked_about(self):
+        b = self.BASE
+        refs = {b + 0x102, b + 0x103}
+        self.assertEqual(equiv_test.original_place(b"\0", refs, self.IMAGE, b, claimed=lambda: set(refs)), b + 0x102)
+
+        def never():
+            raise AssertionError("asked")
+        self.assertEqual(equiv_test.original_place(b"\0", {b + 0x103}, self.IMAGE, b, claimed=never), b + 0x103)
+
+
 @unittest.skipIf(equiv_test is None, "pyelftools or capstone is not installed")
 class ResultSize(unittest.TestCase):
     LL = ('%struct.P = type { i8, i32, [3 x i16] }\n'
@@ -384,6 +645,8 @@ extern "C" const char* fn_7100000300(int i) {
     static const unsigned long s_table[2] = {0x1122334455667788ul, 0x99aabbccddeeff00ul};
     return (const char*)&s_table[i];
 }
+extern "C" const char g_unk_name[];
+extern "C" const char* fn_7100000400() { return g_unk_name; }
 """
 
 
@@ -409,6 +672,10 @@ class ObjectLayout(unittest.TestCase):
         self.assertEqual(size, 16)
         self.assertNotIn(section, self.layout.relocated)
         self.assertEqual(self.layout.next_start(section, value, value + size), value + size)   # nothing inside it
+
+    def test_the_names_it_refers_to_and_does_not_define(self):
+        self.assertIn("g_unk_name", self.layout.undefined)
+        self.assertNotIn("fn_7100000400", self.layout.undefined)
 
 
 if __name__ == "__main__":
