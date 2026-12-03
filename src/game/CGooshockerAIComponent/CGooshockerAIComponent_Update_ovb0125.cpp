@@ -13,8 +13,6 @@
 #include "types.h"
 
 struct UnkGooshockerState;
-struct UnkGooplotAI_b55;
-struct UnkGooplotOwner_b55;
 struct UnkMovement_71010d08d4;
 struct UnkMovementVec_71010d08d4;
 
@@ -70,7 +68,7 @@ void fn_710059e384(UnkGooshockerAI2_ovb0125* self, f32 dt) {
             if (sound && sound->field_0x118)
                 fn_7100105a80(sound, 0.2f, 0.0f);
             if (self->field_0x147f8 <= 0 && !self->field_0x148e8) {
-                fn_710059aa2c(reinterpret_cast<UnkGooplotAI_b55*>(self));
+                fn_710059aa2c(reinterpret_cast<UnkGooplotAI*>(self));
             }
         }
     }
