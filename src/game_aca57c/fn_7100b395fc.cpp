@@ -81,39 +81,40 @@ struct UnkNamedWithRefIdT : UnkNamedWithRef {
 using UnkNamedWithRefId = UnkNamedWithRefIdT<g_unk_7101a9c938>;
 using UnkNamedWithRefId2 = UnkNamedWithRefIdT<g_unk_7101a9c888>;
 
-// NON_MATCHING(functional): Operations differ from the original (the base's vtable store post-increments to the string at 0x28 instead of the holder at 0x70, so the two addresses are formed the other way round); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the base's vtable store post-increments to the string at 0x28 instead of
+// the holder at 0x70, so the two addresses are formed the other way round.
 void fn_7100b395fc(UnkNamedBase_b395fc* self) { self->~UnkNamedBase_b395fc(); }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b395fc); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b395fc.
 void fn_7100b3955c(UnkNamedWithId* self) { self->~UnkNamedWithId(); }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b395fc); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b395fc.
 void fn_7100b47eb8(UnkNamedWithRef* self) { self->~UnkNamedWithRef(); }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b395fc); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b395fc.
 void fn_7100b39640(UnkNamedWithRefId* self) { self->~UnkNamedWithRefId(); }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b395fc); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b395fc.
 void fn_7100b39714(UnkNamedWithRefId2* self) { self->~UnkNamedWithRefId2(); }
 
 // Deleting destructors of the base (four copies).
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b395fc, and the deleted pointer takes a third register); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b395fc, and the deleted pointer takes a third register.
 void fn_7100b4797c(UnkNamedBase_b395fc* self) {
     self->~UnkNamedBase_b395fc();
     operator delete(self);
 }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b4797c); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b4797c.
 void fn_7100b479ec(UnkNamedBase_b395fc* self) {
     self->~UnkNamedBase_b395fc();
     operator delete(self);
 }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b4797c); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b4797c.
 void fn_7100b47a38(UnkNamedBase_b395fc* self) {
     self->~UnkNamedBase_b395fc();
     operator delete(self);
 }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b4797c); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b4797c.
 void fn_7100b47b2c(UnkNamedBase_b395fc* self) {
     self->~UnkNamedBase_b395fc();
     operator delete(self);
 }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100b3955c, deleting); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100b3955c, deleting.
 void fn_7100b47a84(UnkNamedWithId* self) {
     self->~UnkNamedWithId();
     operator delete(self);

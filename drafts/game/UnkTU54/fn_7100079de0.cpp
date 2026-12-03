@@ -5,7 +5,9 @@ struct UnkQuatMulVal {
     f32 x, y, z, w;
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// Not equivalent: this text's result differs from the original's. tools/equiv_test.py (RULES 10, 2026-12-03)
+// verdict `fail`: on the inputs found for its mutants, the fourth float of the result (w, in s3) is not the
+// original's. Do not promote it as it stands; first make w come out as the original computes it.
 UnkQuatMulVal fn_7100079de0(const UnkQuatMulVal* a, const UnkQuatMulVal* b) {
     UnkQuatMulVal r;
     r.x = a->x * b->w + a->y * b->z - a->z * b->y + a->w * b->x;

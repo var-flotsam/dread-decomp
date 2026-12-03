@@ -56,7 +56,8 @@ static inline void Clear(UnkRecordIdArray<Record>* self) {
 // its last array's allocator (record + 0x90); ours from the record itself, which takes one more
 // register.
 void fn_7100e4ed10(UnkRecordIdArray<UnkRecordA8_e4ed10>* self) { Clear(self); }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100e4ed10: the original's base is record + 0x60, ours record + 0x38); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100e4ed10 (the original's base is record + 0x60, ours
+// record + 0x38).
 void fn_7100e4eb8c(UnkRecordIdArray<UnkRecord80_7100e4ed10>* self) { Clear(self); }
 
 // Destructor of a record of two string ids (0x0, 0x18) and two arrays (0x20, 0x48).
