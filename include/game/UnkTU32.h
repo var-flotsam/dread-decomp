@@ -10,6 +10,8 @@ struct UnkIdPair;
 struct UnkLinkTarget127_b66a1;
 struct UnkStrIdPathRecord_b48;
 struct UnkStrIdPathResource;
+struct UnkUnit32Object_b65a1;
+void fn_7100025d10(UnkUnit32Object_b65a1* self);  // Updates a transform node whose flag at +0xcd is set.
 void fn_71000255c4(void* member);  // A member's constructor.
 void fn_7100025884(void* member, void* owner);  // Registers the owner with the member.
 

@@ -391,7 +391,31 @@ s32 fn_7100fc44b4(UnkNoArg, UnkSaveCommand_b0235* command) {
     return 0;
 }
 
-s32 fn_7100fc39b0(UnkSaveWriter_b0235* self, UnkSaveCommand_b0235* command);
+// Writes the file's contents under a path.
+static inline s32 WriteFile(CRntString&& path, UnkSaveWriter_b0235* self) {
+    base::global::CRntFile* file = self->file;
+    u8* data = file->data;
+    u64 size = file->position;
+    return fn_710002eec8(g_unk_71729f0020, &path, data, size, false, true);
+}
+
+// Writes every file of the command's directory walk (or only those the walk selects, unless the command's flag
+// is set) under the target's save path; 5 when a write fails or the final step does.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+s32 fn_7100fc39b0(UnkSaveWriter_b0235* self, UnkSaveCommand_b0235* command) {
+    UnkDirIter_b0235 it = fn_7100fc7b3c(command);
+    while (fn_7100fc7c5c(&it)) {
+        if (command->flag || fn_7100fc7d58(&it)) {
+            fn_7100fc7cfc(&it, self->file);
+            if (WriteFile(JoinPath(command->target->save_path, fn_7100fc7c7c(&it)), self)) {
+                fn_7100fc7b78(&it);
+                return 5;
+            }
+        }
+        fn_7100fc7b78(&it);
+    }
+    return fn_710002f2b8() ? 5 : 0;
+}
 
 // A file read whole into a buffer that is deleted through its vtable.
 struct UnkSaveBuffer_b0235 {

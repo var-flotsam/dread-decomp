@@ -149,6 +149,8 @@ static inline UnkEntryNode_ovb0224** FindSlot_ovb0224(UnkEntryMap_ovb0224* self,
         u32 index = hash % self->bucket_count;
         slot = &self->buckets[index];
     }
+    // keeps the null slot of an empty table from being assumed away (the callers read it unchecked)
+    asm("" : "+r"(slot));
     return slot;
 }
 
@@ -174,6 +176,23 @@ UnkEntryNode_ovb0224* fn_7100f87140(UnkEntryMap_ovb0224* self, const CStrId* key
     *slot = node;
     Link_ovb0224(self, node);
     return node;
+}
+
+// Inserts a copy of `value` under `key` (the copy-insert beside fn_7100f87140's move-insert).
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7100f86fec(UnkEntryMap_ovb0224* self, const CStrId* key, const UnkEntry_ovb0224* value) {
+    UnkEntryNode_ovb0224** slot = FindSlot_ovb0224(self, key);
+    base::IAllocator* allocator = self->allocator;
+    u32 flags = self->flags;
+    UnkEntryNode_ovb0224* old = *slot;
+    UnkEntryNode_ovb0224* node = (UnkEntryNode_ovb0224*)allocator->Allocate(sizeof(UnkEntryNode_ovb0224), 8, flags);
+    new (&node->key) CStrId(*key);
+    new (&node->value) UnkEntry_ovb0224(*value);
+    node->next = nullptr;
+    node->prev = nullptr;
+    node->chain = old;
+    *slot = node;
+    Link_ovb0224(self, node);
 }
 
 static inline void MoveRecords_ovb0224(UnkRecord50Vec_b56& dst, UnkRecord50Vec_b56& src) {

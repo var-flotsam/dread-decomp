@@ -4,6 +4,7 @@
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2662.h"
+#include "game/UnkTU2737.h"
 #include "types.h"
 
 struct UnkTimed_b0253 {
@@ -132,6 +133,54 @@ void fn_71011a5650(UnkScheduler_b0253* self) {
         DestroyValue(n);
     }
     FreeNodes(self->finished);
+}
+
+// IndexOf for the value of a node.
+static inline s32 IndexOfNode(UnkList_b0253& list, UnkList_b0253::Node* node) {
+    u32 index = 0;
+    UnkList_b0253::Node* first = list.head;
+    u64 value = node->value;
+    for (UnkList_b0253::Node* n = first; n; n = n->next, ++index)
+        if (n->value == value)
+            return (s32)index;
+    return -1;
+}
+
+static inline UnkTimed_b0253* Object(UnkList_b0253::Node* n) {
+    return reinterpret_cast<UnkTimed_b0253*>(n->value);
+}
+
+// Counts an object down and finishes it when it has run out (nothing when it already has).
+static inline void Tick(UnkScheduler_b0253* self, UnkList_b0253::Node* n, f32 dt) {
+    if (IndexOfNode(self->finished, n) >= 0)
+        return;
+    Object(n)->remaining -= dt;
+    if (!(Object(n)->remaining <= 0.0f))
+        return;
+    fn_7101073c30(Object(n));
+    fn_71011a5958(self, Object(n));
+}
+
+// Ticks the objects (only those whose flag at +0x5 is set, when `only_flagged`): those that run out of
+// time finish. Then the finished ones are destroyed and the waiting ones join the full list. Callers
+// know the scheduler by its constructor's type (include/game/UnkObj_71011a50cc.h).
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_71011a5798(UnkObj_71011a50cc* object, bool only_flagged, f32 dt) {
+    UnkScheduler_b0253* self = reinterpret_cast<UnkScheduler_b0253*>(object);
+    if (self->all.head) {
+        if (only_flagged) {
+            for (UnkList_b0253::Node* n = self->all.head; n; n = n->next)
+                if (Object(n)->field_0x5)
+                    Tick(self, n, dt);
+        } else {
+            for (UnkList_b0253::Node* n = self->all.head; n; n = n->next)
+                Tick(self, n, dt);
+        }
+    }
+    fn_71011a5650(self);
+    for (UnkList_b0253::Node* n = self->pending.head; n; n = n->next)
+        self->all.PushBack(n->value);
+    FreeNodes(self->pending);
 }
 
 // What a list's own destructor does: restore the base vtable and free the nodes.

@@ -3,7 +3,9 @@
 // parent at +0x0, the first child at +0x8, the previous and next siblings at +0x10 and +0x18, the
 // slot at +0xc4 (-1 when detached; the parent counts the negative ones at +0xc8) and a flag at
 // +0xcc. It leaves its parent and detaches every child; fn_71000257e0 only leaves the parent (with
-// `reset`, after resetting its transform at +0x28 and updating it). Names and layouts are placeholders.
+// `reset`, after resetting its transform at +0x28 and updating it). fn_710002589c moves a node under another
+// parent, with an optional local matrix at +0x84. Names and layouts are placeholders.
+#include "base/UnkMatrix44.h"
 #include "game/UnkTU32.h"
 #include "types.h"
 
@@ -12,10 +14,12 @@ struct UnkTransformNode {
     UnkTransformNode* first;       // +0x8
     UnkTransformNode* prev;        // +0x10
     UnkTransformNode* next;        // +0x18
-    u8 unk_0x20[0xa4];
+    u8 unk_0x20[0x64];
+    u32 local[16];                 // +0x84: the matrix the node sits at under its parent, when `attached`
     s32 slot;                      // +0xc4
     s32 count;                     // +0xc8
     bool attached;                 // +0xcc
+    bool field_0xcd;               // when set, a child's arrival updates the node (fn_7100025d10)
 };
 
 // Links are written as raw words: the original reloads the node's own links after each one.
@@ -81,4 +85,61 @@ void fn_71000257e0(UnkTransformNode* self, bool reset) {
     if (self->slot < 0)
         --self->parent->count;
     Clear(self);
+}
+
+bool fn_7100076a5c(const UnkMatrix44* m);  // whether the matrix is the identity
+
+// Moves the node (the member at `link`) under `target` in `mode`'s slot: it leaves its parent first (its transform
+// reset and updated), then goes first among the new parent's children, keeping `extra` as its local matrix when
+// that is not the identity. Whether the parent changed.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+bool fn_710002589c(void* link, UnkLinkTarget127_b66a1* target, u32 mode, void* extra) {
+    UnkTransformNode* self = static_cast<UnkTransformNode*>(link);
+    UnkTransformNode* parent = reinterpret_cast<UnkTransformNode*>(target);
+    s32 slot = mode;
+    if (self->parent == parent)
+        return false;
+    if (self->parent) {
+        Unlink(self);
+        ResetXformToIdentity(self->unk_0x20 + 0x8);
+        fn_7100025bd0(self);
+        if (self->slot < 0)
+            --self->parent->count;
+        Clear(self);
+    }
+    if (!parent) {
+        s32 none = -1;
+        self->parent = nullptr;
+        self->attached = false;
+        self->slot = none;
+        self->prev = nullptr;
+        self->next = nullptr;
+        return true;
+    }
+    self->parent = parent;
+    UnkTransformNode* first = parent->first;
+    self->prev = nullptr;
+    self->next = first;
+    StoreLink(&parent->first, self);
+    if (UnkTransformNode* after = self->next)
+        after->prev = self;
+    const UnkMatrix44* matrix = static_cast<const UnkMatrix44*>(extra);
+    if (matrix) {
+        bool identity = fn_7100076a5c(matrix);
+        self->attached = !identity;
+        if (__builtin_expect(!identity, 0)) {
+            UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(self->local), *matrix);
+            self->slot = slot;
+        } else {
+            self->slot = slot;
+        }
+    } else {
+        self->attached = false;
+        self->slot = slot;
+    }
+    if (slot < 0)
+        ++parent->count;
+    if (parent->field_0xcd)
+        fn_7100025d10(reinterpret_cast<UnkUnit32Object_b65a1*>(parent));
+    return true;
 }

@@ -191,6 +191,48 @@ static_assert(sizeof(UnkEntry_ovb0254) == 0x28, "entry layout");
 
 using EntryVec_ovb0254 = base::global::CRntVector<UnkEntry_ovb0254>;
 
+// Moves the entries into a new buffer of `new_capacity`.
+static inline void Reallocate_ovb0254(EntryVec_ovb0254* self, u32 new_capacity) {
+    UnkEntry_ovb0254* p = static_cast<UnkEntry_ovb0254*>(
+        self->allocator->Allocate((u64)new_capacity * sizeof(UnkEntry_ovb0254), 8, self->flags));
+    if (self->data) {
+        UnkEntry_ovb0254* src = self->data;
+        UnkEntry_ovb0254* dst = p;
+        for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
+            // keeps the destination a pointer stepped per entry, as in the copy loops below
+            asm("" : "+r"(dst));
+            new (dst) UnkEntry_ovb0254(static_cast<UnkEntry_ovb0254&&>(*src));
+        }
+        self->allocator->Free(self->data);
+    }
+    self->data = p;
+    self->capacity = new_capacity;
+}
+
+// The entry at `index`; an index past the end first grows the array (to the next multiple of the step,
+// then to exactly index + 1) and fills the new entries with defaults.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+UnkSceneEntry* fn_71001fca5c(base::global::CRntVector<UnkSceneEntry>* self_, u32 index) {
+    EntryVec_ovb0254* self = reinterpret_cast<EntryVec_ovb0254*>(self_);
+    if (self->grow_on_access && self->count <= index) {
+        u32 cap = self->capacity;
+        if (cap <= index && self->step != 0) {
+            u32 grown = self->GrownCapacity(index);
+            if (cap < grown) {
+                Reallocate_ovb0254(self, grown);
+                cap = grown;
+            }
+        }
+        u32 n = index + 1;
+        if (cap < n)
+            Reallocate_ovb0254(self, n);
+        for (u32 i = self->count; i < n; ++i)
+            new (self->data + i) UnkEntry_ovb0254();
+        self->count = n;
+    }
+    return reinterpret_cast<UnkSceneEntry*>(&self->data[index]);
+}
+
 void fn_71001fe390(base::global::CRntVector<UnkSceneEntry>* self_, const UnkSceneEntry* entry_) {
     EntryVec_ovb0254* self = reinterpret_cast<EntryVec_ovb0254*>(self_);
     const UnkEntry_ovb0254* entry = reinterpret_cast<const UnkEntry_ovb0254*>(entry_);

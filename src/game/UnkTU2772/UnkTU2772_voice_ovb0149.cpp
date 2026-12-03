@@ -147,6 +147,53 @@ UnkAtkObj_b0149* fn_710122ca14(UnkAtkChain_b0149* self) {
     return obj;
 }
 
+// A ring of entry queues: each queue (0x58-byte entries) is a fixed buffer written round, its count
+// shared with the reader.
+struct UnkAtkRingLink_b0149 {
+    u8 pad_0x0[0x8];
+    UnkAtkRingLink_b0149* next;  // 0x8
+};
+struct UnkAtkEntry_b0149 {
+    u64 w[11];
+};
+struct UnkAtkRingNode_b0149 : UnkAtkRingLink_b0149 {
+    u8 pad_0x10[0x8];
+    UnkAtkEntry_b0149* entries;  // 0x18
+    s32 capacity;                // 0x20
+    s32 write;                   // 0x24
+    u8 pad_0x28[0x4];
+    s32 count;  // 0x2c
+};
+struct UnkAtkRingHead_b0149 : UnkAtkRingLink_b0149 {
+    u8 lock[0x8];  // 0x10, the lock fn_71012392d0 takes
+};
+static_assert(sizeof(UnkAtkEntry_b0149) == 0x58, "UnkAtkEntry_b0149 layout");
+static_assert(__builtin_offsetof(UnkAtkRingNode_b0149, count) == 0x2c, "UnkAtkRingNode_b0149 layout");
+
+static inline UnkAtkLock* Lock(UnkAtkRingHead_b0149* self) {
+    return reinterpret_cast<UnkAtkLock*>(self->lock);
+}
+
+// Under the lock, appends a copy of `entry` to every queue of the ring that has room.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7101238c14(UnkAtkRingHead_b0149* self, const UnkAtkEntry_b0149* entry) {
+    fn_71012392d0(Lock(self));
+    for (UnkAtkRingLink_b0149* link = self->next; self != link; link = link->next) {
+        UnkAtkRingNode_b0149* n = static_cast<UnkAtkRingNode_b0149*>(link);
+        if (__atomic_load_n(&n->count, __ATOMIC_ACQUIRE) >= n->capacity)
+            continue;
+        s32 i = n->write;
+        s32 next = i + 1;
+        UnkAtkEntry_b0149* slot = &n->entries[i];
+        n->write = next;
+        *slot = *entry;
+        if (n->write == n->capacity)
+            n->write = 0;
+        __atomic_fetch_add(&n->count, 1, __ATOMIC_SEQ_CST);
+    }
+    fn_71012392e0(Lock(self));
+}
+
 struct UnkAtkWaveNode_b0149 {
     u64 field_0x0;
     u64 field_0x8;
