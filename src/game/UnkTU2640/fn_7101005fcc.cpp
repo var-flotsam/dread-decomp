@@ -60,7 +60,6 @@ void fn_7101005fcc(UnkMap_b0213* self, const CStrId* key, UnkMapValue_b0213* val
     if (self->bucket_count) {
         u64 h = reinterpret_cast<const UnkHashView_b0213*>(key->data)->hash;
         u32 i = ((u32)(h >> 32) ^ (u32)h) % self->bucket_capacity;
-        asm("" : "+r"(i));  // the bucket index is computed before the bucket array is loaded
         slot = &self->buckets[i];
     }
     UnkMapNode_b0213* chain = *slot;

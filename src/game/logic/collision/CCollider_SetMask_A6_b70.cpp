@@ -56,10 +56,12 @@ void fn_7100d370e4(UnkColliderNode_A6_b70* self, u32 mask) {
     self->vf_0x40(2);
     if (self->count != 0) {
         u64 bytes = (u64)self->count * sizeof(void*);
+        // the original tests the byte size (count * 8) for zero again, after the count
         asm("" : "+r"(bytes));
         if (bytes == 0)
             return;
         UnkCollider_A6_b70** begin = self->children;
+        // the loop's end is computed from `begin`, not from self
         asm("" : "+r"(begin));
         UnkCollider_A6_b70** it = begin;
         do {

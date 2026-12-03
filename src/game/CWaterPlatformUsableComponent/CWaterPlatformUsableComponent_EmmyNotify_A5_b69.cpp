@@ -32,6 +32,7 @@ template <void (*Notify)(void*, void*)>
 static inline void NotifyAll(UnkWaterPlatformUsable_A5_b69* self) {
     UnkEmmyRegistry_A5_b69* registry = reinterpret_cast<UnkEmmyRegistry_A5_b69*>(g_unk_71726af0a8);
     u64 bytes = (u64)registry->count * sizeof(void*);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     for (UnkEmmyEntry_A5_b69 **it = registry->items, **end = (UnkEmmyEntry_A5_b69**)((char*)it + bytes); it != end; ++it)
         Notify(*it ? (*it)->emmy : nullptr, self->block);

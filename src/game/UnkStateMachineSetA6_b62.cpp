@@ -57,9 +57,11 @@ template <bool Pin>
 static inline bool FindState_A6_b62(UnkSmMachine_A6_b62* self, u32 id,
                                                                UnkSmState_A6_b62*& out) {
     u64 n = (u64)self->count * sizeof(UnkSmStatePtr_A6_b62);
+    // the loop counts the byte size (count * 8) down to zero, not a negated index up
     asm("" : "+r"(n));
     UnkSmStatePtr_A6_b62* p = self->states;
     if (Pin)
+        // the states' address is taken here, not hoisted into a register before the caller's earlier stores
         asm("" : "+r"(p));
     for (; n != 0; ++p, n -= sizeof(UnkSmStatePtr_A6_b62)) {
         if ((*p)->id == id) {

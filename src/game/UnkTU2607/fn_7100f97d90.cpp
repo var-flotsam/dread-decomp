@@ -42,7 +42,6 @@ void fn_7100f97d90(void* state) {
     s->field_0x30[1] = 1.0f;
     s->field_0x30[2] = 1.0f;
     u8* block = s->block_0x1d4;
-    asm("" : "+r"(block));
     __builtin_memset(s->block_0x3c, 0, sizeof(s->block_0x3c));
     __builtin_memset(block, 0, sizeof(s->block_0x1d4));
     new (&s->path) CFilePathStrId(g_empty_file_path_id);

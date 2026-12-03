@@ -61,6 +61,7 @@ bool fn_7100552314(UnkEmmySancAI_ovb0133* self);
 
 static inline UnkSancMoveState_ovb0133* FindState(UnkSancMove_ovb0133* self, s32 kind) {
     u64 size = (u64)self->state_count * sizeof(UnkSancMoveState_ovb0133*);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size == 0)
         return nullptr;

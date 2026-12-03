@@ -32,6 +32,7 @@ bool fn_71008dcf50(UnkDoorShieldLinks* self) {
     if (UnkNavMesh* navmesh = UnkNavManager()->navmesh) {
         // The walk runs over the byte size of the array.
         u64 n = (u64)self->count * sizeof(UnkNodePtr);
+        // the byte size, not the count, is tested for zero and counted down to zero
         asm("" : "+r"(n));
         if (n != 0) {
             UnkNodePtr* it = self->links;

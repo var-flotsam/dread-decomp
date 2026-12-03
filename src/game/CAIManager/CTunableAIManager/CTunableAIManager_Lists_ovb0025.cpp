@@ -345,6 +345,7 @@ static_assert(__builtin_offsetof(UnkSlotOwner_b0025, groups[1][0]) == 0x1804, "U
 static inline UnkSlot_b0025* FindSlot(UnkSlotArray_b0025* array, UnkSwitchObject* object) {
     UnkSlot_b0025* slot = array->slots;
     u64 size = (u64)array->count * sizeof(UnkSlot_b0025);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     for (; size != 0; ++slot, size -= sizeof(UnkSlot_b0025)) {
         if (slot->object == object)

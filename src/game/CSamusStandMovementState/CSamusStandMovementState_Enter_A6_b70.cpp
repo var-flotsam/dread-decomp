@@ -35,6 +35,7 @@ struct UnkStandState_A6_b70 {
 
 static inline UnkStandMoveState_A6_b70* FindState(UnkStandMove_A6_b70* self, s32 kind) {
     u64 size = (u64)self->state_count * sizeof(UnkStandMoveState_A6_b70*);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size == 0)
         return nullptr;

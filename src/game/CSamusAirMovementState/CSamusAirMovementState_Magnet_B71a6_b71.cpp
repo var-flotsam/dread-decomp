@@ -80,6 +80,7 @@ bool fn_71009a64cc(UnkAirMoveState_B71a6* state, const UnkAirWords_B71a6* words,
 
 static inline UnkAirMoveState_B71a6* FindState(UnkAirMove_B71a6* self, s32 kind) {
     u64 size = (u64)self->state_count * sizeof(UnkAirMoveState_B71a6*);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size == 0)
         return nullptr;

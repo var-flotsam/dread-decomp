@@ -38,8 +38,10 @@ u32 fn_7100773b74(UnkCentralUnitTrack_A3_b73* self, void* other) {
     }
     if (auto* target = static_cast<UnkCentralUnitTarget_A3_b73*>(self->target.ptr)) {
         if (target->field_0x10) {
+            // field_0x10 is loaded again for the comparison, not reused from the null test
             asm("" : "+r"(target));
             if (target->field_0x10 == other) {
+                // and loaded again after it, not replaced by `other`
                 asm("" : "+r"(target));
                 char* obj = static_cast<char*>(target->field_0x10);
                 if (UnkWeakTarget* track = *reinterpret_cast<UnkWeakTarget**>(obj + 0x220)) {
@@ -53,6 +55,7 @@ u32 fn_7100773b74(UnkCentralUnitTrack_A3_b73* self, void* other) {
                             self->handle.handle = nullptr;
                         }
                     }
+                    // &self->handle is computed at the call, not kept in a register from before the release
                     asm("" : "+r"(self));
                     fn_7100316018(track, &self->handle);
                     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);

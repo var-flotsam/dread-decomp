@@ -48,6 +48,7 @@ UnkAddResult_A5_b72 fn_7100a4ccf4(UnkTriggerEntryList_A5_b72* self, const UnkTri
     u32 count = self->count;
     UnkTriggerEntry_A5_b72* begin = self->items;
     u64 bytes = (u64)count * sizeof(UnkTriggerEntry_A5_b72);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     UnkTriggerEntry_A5_b72* end = reinterpret_cast<UnkTriggerEntry_A5_b72*>(reinterpret_cast<char*>(begin) + bytes);
     for (UnkTriggerEntry_A5_b72* it = begin; it != end; ++it) {

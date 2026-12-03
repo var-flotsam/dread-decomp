@@ -94,6 +94,7 @@ void fn_71009dffa8(UnkInitMove_B71a6* self) {
     fn_71010d7a64(self);
     UnkInitMoveState_B71a6** it = self->states;
     u64 bytes = (u64)self->state_count * sizeof(*it);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(bytes));
     for (; bytes != 0; ++it, bytes -= sizeof(*it))
         (*it)->vf_0x48();
