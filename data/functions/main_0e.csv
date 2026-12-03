@@ -777,7 +777,7 @@ address,size,name,name_source,subsystem,status
 0x7100e46a64,116,fn_7100e46a64,unknown,unknown,O
 0x7100e46ad8,64,fn_7100e46ad8,unknown,unknown,O
 0x7100e46b18,64,fn_7100e46b18,unknown,unknown,O
-0x7100e46b58,236,fn_7100e46b58,unknown,engine/reflection?,M
+0x7100e46b58,236,fn_7100e46b58,unknown,engine/reflection?,m
 0x7100e46c44,364,fn_7100e46c44,unknown,engine/reflection?,O
 0x7100e46db0,60,fn_7100e46db0,unknown,engine/reflection?,O
 0x7100e46dec,4,fn_7100e46dec,unknown,unknown,O
@@ -791,7 +791,7 @@ address,size,name,name_source,subsystem,status
 0x7100e46e7c,116,fn_7100e46e7c,unknown,unknown,O
 0x7100e46ef0,64,fn_7100e46ef0,unknown,unknown,O
 0x7100e46f30,64,fn_7100e46f30,unknown,unknown,O
-0x7100e46f70,236,fn_7100e46f70,unknown,unknown,M
+0x7100e46f70,236,fn_7100e46f70,unknown,unknown,m
 0x7100e4705c,364,"base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<uint64, SGeoData>>::TElementIterator>",reflection,engine/reflection,O
 0x7100e471c8,96,fn_7100e471c8,unknown,engine/reflection?,O
 0x7100e47228,12,fn_7100e47228,unknown,unknown,O
@@ -1273,7 +1273,7 @@ address,size,name,name_source,subsystem,status
 0x7100e4e894,4,operator.delete,symbol,unknown,O
 0x7100e4e898,368,fn_7100e4e898,unknown,unknown,O
 0x7100e4ea08,388,fn_7100e4ea08,unknown,unknown,O
-0x7100e4eb8c,388,fn_7100e4eb8c,unknown,engine/reflection?,M
+0x7100e4eb8c,388,fn_7100e4eb8c,unknown,engine/reflection?,m
 0x7100e4ed10,336,fn_7100e4ed10,unknown,engine/reflection?,m
 0x7100e4ee60,320,fn_7100e4ee60,unknown,engine/reflection?,O
 0x7100e4efa0,312,fn_7100e4efa0,unknown,engine/reflection?,O
@@ -2965,8 +2965,8 @@ address,size,name,name_source,subsystem,status
 0x7100ead728,60,base::reflection::ConstKeyElementValue<CMinimapManager::TCustomMarkerDataMap>::refl_Destroy,reflection,engine/reflection,O
 0x7100ead764,8,base::reflection::ConstKeyElementValue<CMinimapManager::TCustomMarkerDataMap>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100ead76c,8,base::reflection::ConstKeyElementValue<CMinimapManager::TCustomMarkerDataMap>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100ead774,352,fn_7100ead774,unknown,engine/reflection?,M
-0x7100ead8d4,352,fn_7100ead8d4,unknown,engine/reflection?,M
+0x7100ead774,352,fn_7100ead774,unknown,engine/reflection?,m
+0x7100ead8d4,352,fn_7100ead8d4,unknown,engine/reflection?,m
 0x7100eada34,80,fn_7100eada34,unknown,engine/reflection?,O
 0x7100eada84,56,fn_7100eada84,unknown,engine/reflection?,O
 0x7100eadabc,8,fn_7100eadabc,unknown,engine/reflection?,O

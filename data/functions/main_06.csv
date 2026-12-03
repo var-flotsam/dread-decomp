@@ -244,11 +244,11 @@ address,size,name,name_source,subsystem,status
 0x7100608674,520,CKraidSpikeMovablePlatformComponent_OnStickedWallTimeElapsed,inferred,game/components?,O
 0x710060887c,280,CKraidSpikeMovablePlatformComponent_ResetStateAndRecordOwnerPosition,inferred,game/components?,O
 0x7100608994,88,CKraidSpikeMovablePlatformComponent_ComputeMotionDisplacement,inferred,game/components?,O
-0x71006089ec,456,fn_71006089ec,unknown,game/components?,M
+0x71006089ec,456,fn_71006089ec,unknown,game/components?,U
 0x7100608bb4,288,CKraidSpikeMovablePlatformComponent_StickToWall,inferred,game/components?,O
 0x7100608cd4,404,CKraidSpikeMovablePlatformComponent_TryDamagePlayer,inferred,game/components?,O
 0x7100608e68,128,fn_7100608e68,unknown,game/components?,O
-0x7100608ee8,92,fn_7100608ee8,unknown,game/components?,M
+0x7100608ee8,92,fn_7100608ee8,unknown,game/components?,U
 0x7100608f44,28,fn_7100608f44,unknown,game/components?,O
 0x7100608f60,132,fn_7100608f60,unknown,game/components?,O
 0x7100608fe4,8,CKraidSpikeMovablePlatformComponent::refl_Equals,reflection,game/components,O
