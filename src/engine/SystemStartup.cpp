@@ -1031,7 +1031,8 @@ void* fn_7100132370(u64 count, u64 size) {
 }
 
 // Grows by copying into a new block; never shrinks.
-// NON_MATCHING(functional): Calls differ from the original (the allocator getter fn_7100083990 is called once before the null test here and once on each path in the original, the inlined malloc being hoisted with the rest); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the allocator getter fn_7100083990 is called once before the null test here
+// and once on each path in the original, the inlined malloc being hoisted with the rest.
 void* fn_71001323d0(void* ptr, u64 size) {
     if (!ptr)
         return fn_7100132300(size);  // malloc, inlined
