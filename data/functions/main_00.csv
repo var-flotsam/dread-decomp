@@ -996,7 +996,7 @@ address,size,name,name_source,subsystem,status
 0x710002572c,180,DetachTreeNodeFromParentAndChildren,inferred,engine/base?,O
 0x71000257e0,164,fn_71000257e0,unknown,engine/base?,O
 0x7100025884,24,fn_7100025884,unknown,engine/base?,O
-0x710002589c,492,fn_710002589c,unknown,engine/base?,U
+0x710002589c,492,fn_710002589c,unknown,engine/base?,m
 0x7100025a88,16,fn_7100025a88,unknown,engine/base?,O
 0x7100025a98,312,ResetXformToIdentity,inferred,engine/base?,O
 0x7100025bd0,288,fn_7100025bd0,unknown,engine/base?,U

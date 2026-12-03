@@ -2350,7 +2350,7 @@ address,size,name,name_source,subsystem,status
 0x71011a5310,824,fn_71011a5310,unknown,unknown,O
 0x71011a5648,8,fn_71011a5648,unknown,unknown,O
 0x71011a5650,328,fn_71011a5650,unknown,unknown,O
-0x71011a5798,448,fn_71011a5798,unknown,unknown,U
+0x71011a5798,448,fn_71011a5798,unknown,unknown,m
 0x71011a5958,360,fn_71011a5958,unknown,unknown,O
 0x71011a5ac0,264,fn_71011a5ac0,unknown,unknown,O
 0x71011a5bc8,276,fn_71011a5bc8,unknown,script/bindings?,U

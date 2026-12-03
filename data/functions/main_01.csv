@@ -4144,7 +4144,7 @@ address,size,name,name_source,subsystem,status
 0x71001de3a8,428,fn_71001de3a8,unknown,unknown,O
 0x71001de554,272,fn_71001de554,unknown,unknown,O
 0x71001de664,1064,fn_71001de664,unknown,unknown,O
-0x71001dea8c,348,fn_71001dea8c,unknown,unknown,U
+0x71001dea8c,348,fn_71001dea8c,unknown,unknown,m
 0x71001debe8,380,fn_71001debe8,unknown,unknown,O
 0x71001ded64,504,fn_71001ded64,unknown,unknown,U
 0x71001def5c,3280,fn_71001def5c,unknown,unknown,m
@@ -4757,7 +4757,7 @@ address,size,name,name_source,subsystem,status
 0x71001fc8c8,60,fn_71001fc8c8,unknown,engine/reflection?,O
 0x71001fc904,60,fn_71001fc904,unknown,engine/reflection?,O
 0x71001fc940,284,fn_71001fc940,unknown,engine/reflection?,O
-0x71001fca5c,580,fn_71001fca5c,unknown,unknown,U
+0x71001fca5c,580,fn_71001fca5c,unknown,unknown,m
 0x71001fcca0,172,fn_71001fcca0,unknown,engine/reflection?,O
 0x71001fcd4c,64,fn_71001fcd4c,unknown,engine/reflection?,O
 0x71001fcd8c,56,fn_71001fcd8c,unknown,engine/reflection?,O

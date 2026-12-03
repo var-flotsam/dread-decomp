@@ -204,6 +204,30 @@ void fn_71001de554(UnkRenderOwner_b0237* self) {
     fn_71001cdd70(self->target);
 }
 
+// Pass for g_unk_716e5961c0, when the target's data has its word at +0x100158 set: under a cleared stencil state,
+// binds 0x468 and draws with slot 9 set to the bound target of 0x498.
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_71001dea8c(UnkRenderOwner_b0237* self) {
+    if (reinterpret_cast<UnkTargetData_b0237*>(self->target)->field_0x100158 == 0)
+        return;
+    fn_71001cb604(self->target, 0, nullptr, nullptr, nullptr, nullptr);
+    UnkFlags_b0237 flags(0, 0);
+    PushStencilStateAndApply(&flags);
+    fn_71001cdd74(self->target, &self->field_0x118);
+    fn_71001cdd6c(self->target, g_unk_716e5961c0);
+    UnkBindList_b0237 list;
+    list.items[0].v = reinterpret_cast<u64>(self->slot_0x468);
+    list.count = 1;
+    list.tail = fn_710015abd0();
+    fn_71001cdba4(self->target, &list);
+    fn_71001ced08(self->target, self->flag_0xae51);
+    SetGraphicsSlotPointer(9, fn_710015c450(self->slot_0x498), true);
+    fn_71001d6b94(self->target);
+    fn_71001cdd18(self->target);
+    fn_71001cdd70(self->target);
+    fn_71001cde48(self->target);
+    PopStateStackAndApplyNewTop(true);
+}
 
 void fn_71001da4e4(UnkRenderOwner_b0237* self) {
     if (self->field_0xb0 == 0)
