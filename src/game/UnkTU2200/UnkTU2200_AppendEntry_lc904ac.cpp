@@ -4,11 +4,10 @@
 
 #include "base/global/CStrId.h"
 #include "game/UnkCutSceneRecord_lc8bec8.h"
+#include "game/UnkTU2200.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-void fn_7100c8bec8(UnkCutSceneRecordArrays_lc8bec8* self, u32 new_capacity);
 
 void fn_7100c904ac(UnkCutSceneRecordArrays_lc8bec8* self, const CStrId* key,
                    const UnkCutSceneRecord_lc8bec8* record) {

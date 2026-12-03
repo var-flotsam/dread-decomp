@@ -6,6 +6,7 @@
 #include "base/reflection/CClass.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkCutSceneRecord_lc8bec8.h"
 #include "types.h"
 
 struct UnkCutSceneTable_lc886c0;
@@ -18,6 +19,10 @@ struct UnkElemA0Array_b42a3;
 void fn_7100c886c0(void*);  // The element's destructor.
 void fn_7100c8a490(void*);  // The element's destructor.
 void fn_7100c8b9c8(UnkElemA0Array_b42a3* self, u32 capacity);
+// Grows the cut-scene record dictionary to `new_capacity` entries.
+void fn_7100c8bec8(UnkCutSceneRecordArrays_lc8bec8* self, u32 new_capacity);
+// Copy-constructs a cut-scene record dictionary.
+void fn_7100c8bd98(UnkCutSceneRecordArrays_lc8bec8* self, const UnkCutSceneRecordArrays_lc8bec8* other);
 void fn_7100c8398c();
 void fn_7100c83f7c();
 void fn_7100c84f5c();

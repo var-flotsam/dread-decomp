@@ -3,16 +3,11 @@
 // step when it is full (hanging when there is no room, as base::global::CRntVector::PushBack does), has
 // fn_7100da2900 make room, then stores the reference in a cleared slot and counts it. Names are
 // placeholders.
-#include "base/global/CRntVectorReloading.h"
-#include "game_s2/WeakHandle.h"
+#include "game/UnkRefPtrArray.h"
+#include "game/UnkTU2530.h"
 #include "types.h"
 
-// The original reloads the count after the slot stores (base/global/CRntVectorReloading.h).
-using UnkRefPtrArray_b46a3 = base::global::CRntVectorReloading<UnkRefObject*>;
-
-void fn_7100da2900(UnkRefPtrArray_b46a3* self, u32 capacity);
-
-void fn_7100da27f4(UnkRefPtrArray_b46a3* self, UnkRefObject* const* value) {
+void fn_7100da27f4(UnkRefPtrArray* self, UnkRefObject* const* value) {
     u32 n = self->count;
     u32 capacity = self->capacity;
     if (capacity <= n && self->step != 0)
@@ -21,15 +16,15 @@ void fn_7100da27f4(UnkRefPtrArray_b46a3* self, UnkRefObject* const* value) {
         for (;;) {
         }
     fn_7100da2900(self, capacity);
-    UnkRefObject** slot = &self->data[self->count];
-    *slot = nullptr;
+    UnkRefObject*& slot = self->data[self->count].ptr;
+    slot = nullptr;
     if (UnkRefObject* p = *value) {
         ++p->ref_count;
-        if (UnkRefObject* old = *slot) {
+        if (UnkRefObject* old = slot) {
             if (--old->ref_count == 0)
                 old->vf_0x10();
         }
-        *slot = p;
+        slot = p;
     }
     ++self->count;
 }

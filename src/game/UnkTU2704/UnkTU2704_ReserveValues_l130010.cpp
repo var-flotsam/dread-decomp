@@ -7,6 +7,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -14,19 +15,7 @@ using base::reflection::UnkReflValue;
 
 struct UnkBoundObj;
 
-struct UnkReflValueArray {
-    UnkReflValue* data;
-    u32 count;
-    u32 capacity;
-    u32 field_0x10;
-    u32 field_0x14;
-    u32 flags;
-    u32 pad_0x1c;
-    base::IAllocator* allocator;
-};
-static_assert(sizeof(UnkReflValueArray) == 0x28, "placeholder layout");
-
-void fn_7101130010(UnkReflValueArray* self, u32 capacity) {
+void fn_7101130010(base::global::CRntVector<UnkReflValue>* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     UnkReflValue* values =

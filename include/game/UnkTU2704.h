@@ -7,7 +7,11 @@
 #include "base/reflection/CClass.h"
 #include "game/UnkTUProperty.h"
 #include "base/global/CRntVector.h"
+#include "base/reflection/UnkReflValue.h"
 #include "types.h"
+
+// Reallocates an array of reflected values to `capacity` elements.
+void fn_7101130010(base::global::CRntVector<base::reflection::UnkReflValue>* self, u32 capacity);
 
 struct UnkSpawnHolder;
 struct UnkAIGroup_g;
