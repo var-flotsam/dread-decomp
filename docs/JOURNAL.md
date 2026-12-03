@@ -168,6 +168,13 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - `equiv_test.py --rejudge` without `--survivors` skips a row that is neither registers-or-order nor currently `behaves`, so `--rejudge --write` drops it (0x71001d48cc): judge it alone and record it with `--write-from`. One function can take 12 to 19 GB while judging; four judging processes at once exhausted memory, and two at a time needed a shard resumed from its `.jsonl`; 471 rows took about 95 minutes in 4 shards, two at a time (session log, #876).
 - Rules D and H (unset stack bytes, stores to the returned object) cleared none of the 32 rules-8 fails and no row needed either; what still fails is mostly virtual-call callee sets and vector-register arguments (class B) and the callee-write model (class G) (session log, #876).
 - `match_batch.py` on the same 12 clean-pool functions: Fable 5.2 kept 3 for $0.81, Opus 5.5 kept 3 for $0.29, Sonnet 5.5 kept 1 for $0.09, hence the default `claude-opus-5-5`; `--budget` counts the whole ledger and the clean pool is over its `--cap`, so a submit passes both explicitly; `build` compiled each function's context to an object named for its file, a race under `--jobs 8` (session log, #875).
+- A `behaves` verdict is only as strong as its mutants: only a rejected mutant counts as evidence, and of 146 rows 35 fell once the gate failed closed (survivors, or a body with too few buildable mutants). A mutant whose new instruction words are not in `build/port/pcode_cache.pickle` comes back "no P-code", so `ensure_pcode()` lifts them first; a function defined as an alias of a libc++ template's instance has its body in the libc++ headers (session log, #886).
+- A proved function's emulator cross-check can run away (0x710014d9e8 grew past 18 GB in 8 minutes under rules 10): bound it by process memory and by time with a watchdog thread, because a time budget checked only between runs never fires; the row stays `proved` on its proof (session log, #886).
+- A harness fault can look like a source difference: the strict mode empties `pcode_emu.MODELED`, so a C library call such as `strcmp` rewrites all memory and a pointer the original's compiler reuses across it looks reloaded (class G); an object's extent cut by an unrelated local, a stack slot reused for a second object, an out-parameter fill wider than its object, and an equal-content literal placed by content are the other new ones (session log, #885).
+- `equiv_test` resolves a member's address from the `// fn_<addr>` comment beside its declaration (`asm_labels.scan_members`, own source then headers) and a clone instance's from the explicit instantiations in `src/clones/` by template arguments compared by value, and runs an out-of-line copy of an inline helper in place where the original inlined it; eight names still need a one-line annotation each (session log, #884).
+- A candidate's text is screened by one shared definition of the forbidden spellings (`tools/dread/forms.py`: `__asm`, `_Pragma`, directives other than a project include, digraphs, trigraphs, raw strings, digit separators, `// build-flags:`); a raw string or a digit separator hides everything after it from the comment masking. `tools/dread/limited.run(cmd, timeout)` runs any untrusted compile with a time limit and kills its process tree (session log, #881).
+- `tools/fnlist_check.py` guards the denominators: no address, size, row or `L` flag of `data/functions/` changes unless the generator or its inputs do (hosted), and each equals what the generator derives from the dump (self-hosted; `--derived` regenerates in about 75 s); the 654 commits of its history showed no change after the first generation (session log, #880).
+- `asmdiff.symbol_address` maps a name to an address only by a whole `fn_<addr>` identifier or a whole tag ending in `_fn_<addr>`: the strict last-component rule would unmap 9,717 matching template instances; `check.py` warns `NOTE-STALE` for a note on a function its own file matches (session log, #883).
 
 **Port: shaders**
 - `.bshdat` layout, the GLSL in each stage's debug section, and the two rewrites glslang needs (block `location` to the compiler's binding, `GL_NV_explicit_typecast`): [shader packages parsed](#session-log-newest-first).
@@ -226,7 +233,389 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 552485cea172945456314b8c28da0ea2d6f7dff7 -->
+<!-- journal_sync: through 4ec30c4b597a590d6efaa700069c7d56e3eab86e -->
+
+**equiv_test: the behaves mutation gate fails closed (RULES 10) (#886, 2026-12-03).**
+
+The review's V6 found that the mutation gate behind a `behaves` verdict failed open: a function whose mutants could not be built, judged or even found still came out `behaves`. With this change the gate fails closed. It also makes mutants strong enough that closing it does not demote sound marks, and it stops a proved function's cross-check from blocking its verdict. `RULES` stays 10, since 10 has not landed yet.
+
+### The gate's rule, and the data behind it
+
+Only a **rejected** mutant counts as evidence. A mutant that does not build, builds to the same code, or that the compiler shows equivalent counts for nothing, and neither does one left unjudged (its reasons are now kept and printed). Any **survivor** (a mutant that passes, also after the targeted search) makes the verdict `inconclusive`, as before.
+
+The verdict is `behaves` only with no survivor and either:
+- at least **4** mutants rejected, or
+- a *small body*: fewer than 4 distinct mutants build to other code, every one of them was rejected, and there are at least 2. The detail then says "a small body: every mutant that builds to other code rejected".
+
+Data, from all 146 `behaves` rows of main:
+- A body makes 1 to 64 mutants (median 17).
+- 106 rows have no survivor and at least 4 buildable mutants. All 106 reached 4 rejections and 96 reached 8.
+- The 13 survivors came after 0 to 7 rejections, 7 of them within the first 2 mutants tried.
+- 27 bodies have fewer than 4 buildable mutants. In 6 of them every mutant was rejected (2 or 3 each); the other 21 had 0 or 1 rejected.
+
+### Tool faults fixed
+
+- **No body found.** The search for a mutant's body now goes through the function's own source, then headers under `include/`. For a function defined as an alias of a libc++ template's instance, it then goes through the libc++ headers, where the body is. A mutated system header is put on `-I` so it is found before the original.
+- **Every mutant failing to build.** Mutants are built in batches of 8, the counts of no-builds and same-code builds are kept, and a gate that runs out of mutants says so (`exhausted`).
+- **Every mutant unjudged.** This was the P-code cache. A mutant's new instruction words were not in `build/port/pcode_cache.pickle`, so every run of every mutant came back as "no P-code" and the gate had no evidence. `ensure_pcode()` now lifts the missing words before mutants are judged. For example, 0x710007966c went from all mutants unjudged to `behaves` with 8 of 8 rejected.
+
+### Operators
+
+`mutant_edits()` now makes these kinds of mutant, interleaved round-robin so each kind gets a turn early, spread over the body, deduplicated, at most 64:
+- constant, skipping `case` labels so no duplicate label is made
+- comparison
+- whole-operand swaps
+- arithmetic and logical operator
+- statement: a store or call line becomes empty
+- return: the value becomes 0, or its truth is inverted
+- condition of `if`, `while` and `for` inverted
+- `else`: a braced `else` or an `else if` dropped
+- call argument: becomes 0, or trades places with the next
+
+### The bounded cross-check
+
+A proved function is still run through the emulator test as a cross-check. That check is now bounded:
+- **Memory:** `--cross-check-memory`, default 12 GB of process memory.
+- **Time:** 5 times `--budget`.
+
+The time budget was checked only between runs, so a run that keeps growing never stopped by itself. A watchdog thread now measures the process and stops the check at the bound. When it is stopped, the verdict stays `proved`, because only a proof grants the tier, and the detail begins "cross-check not completed (memory limit ...)" or "(time limit ...)".
+
+A cross-check that finishes and finds a difference is still a contradiction, exactly as before. Tests pin the memory stop, the time stop, a stop that reaches past a broad `except`, a contradiction, and an unchanged finished check.
+
+It applies to one row: **0x710014d9e8**. Under RULES 9 its cross-check finished as inconclusive (a run made more than 4096 accesses). Under RULES 10 it grew past 18 GB in 8 minutes and was killed. Bounded, it stops at the 300 s time limit and the row is `proved`, rules 10, with the same digest and the note in its detail.
+
+### Verdicts, before and after
+
+Every `behaves` row was judged again; the other rows reuse their RULES 10 dry runs.
+
+| | before (main) | after |
+|---|---|---|
+| proved | 234 | 234 |
+| tested | 67 | 67 |
+| behaves | 146 | 111 |
+| inconclusive | 24 | 49 (58 before the 10 drafted rows were pruned) |
+| fail | 0 | 0 (1 before pruning) |
+
+No proved row changed, and no digest changed.
+
+**35 rows fell.** 34 became inconclusive and 1 became fail.
+
+**25 rows go back to `NON_MATCHING(minor)`.** Their marks came from #874, and the old text is restored from before it.
+- Too few rejections (a body that makes only 1 to 4 mutants, with 0 or 1 rejected): 0x71000763c0, 0x7100ad1d40, 0x7100b3955c, 0x7100b395fc, 0x7100b39640, 0x7100b39714, 0x7100b4797c, 0x7100b479ec, 0x7100b47a38, 0x7100b47a84, 0x7100b47b2c, 0x7100b47eb8, 0x7100b47f30, 0x7100c45f60, 0x7100d1ee94, 0x7100e46b58, 0x7100e46f70, 0x7100e4eb8c, 0x7100ead774, 0x7100ead8d4.
+- A survivor (a mutant that passes, also after the targeted search): 0x710015e1f0 and 0x7100b8deec (a call argument changed), 0x710027a33c, 0x710111f5e0 and 0x71011cde64 (a condition changed).
+
+**10 rows go back to `drafts/`.** Their marks came from draft promotions, so `tools/drafts.py add --remove` moves them, and `--prune` takes their rows out.
+- A survivor: 0x71006089ec, 0x7100608ee8 and 0x710115021c (a call argument zeroed), 0x7101068d04 and 0x7101165b50 (a condition changed), 0x71000764d0 and 0x7101105a94 (an arithmetic or logical operation changed), 0x7101230724 (a declaration's initial value changed).
+- Too few rejections: 0x710098dd2c (1 of 3).
+- **A real difference: 0x7100079de0.** On the inputs found for its mutants, its result's fourth float (in s3) is not the original's. Its draft comment and `drafts/INDEX.csv` note now say so, so it is not promoted unchanged.
+
+Rows that now stand as `behaves` under the small-body exception: 0x7100437038, 0x71004370bc, 0x7100d1b8c4, 0x71011cc65c, 0x71011cca3c, and also 0x71003fa71c. 0x71001d48cc, judged alone, stays `behaves`.
+
+`data/functions/`: 35 statuses go from M to 25 m and 10 U. No function that is `O` on main loses it.
+
+### Cost
+
+- The 146 rows ran as 4 shards, one after another, in about 86 minutes, with about 11 to 27 minutes per shard for 34 to 40 functions under test.
+- 0x710014d9e8 alone took 5 minutes 10 seconds with the bound in place; unbounded it ran 8 minutes 11 seconds before it was killed.
+- Peak memory: no shard was killed. The only judge that passed the session's 14 GB watch was 0x710014d9e8's unbounded cross-check, at 18 GB.
+
+### Checks
+
+- `check.py --version 2.1.0 --update` exits 0, with no REGRESSION, DUPLICATE or RELOC line. It warns that 257 functions marked minor have no row yet.
+- With `--base origin/main`: `policy_check`, `fnlist_check`, `decl_check --strict` and `struct_check` pass.
+- `fakematch --unset --strict` passes.
+- The tool tests pass: 2,200 tests.
+- `gen_commands` makes no change.
+
+**Triage nine minor-marked functions the emulator test fails (#885, 2026-12-02).**
+
+Nine functions marked `NON_MATCHING(minor)` fail the emulator test (`tools/equiv_test.py --any-kind`). This triage checked each against the original's instructions to see whether our source does something different. One had a real difference, and it was harmless. In all nine, the fail itself comes from the test. No status changes.
+
+### Real difference, fixed
+
+- **Reading the tunables file** (0x710013b0e0; `src/base/UnkTunableRegistry.cpp`).
+  - What was wrong: when the file is written back, the original writes the final NUL from a `""` literal of this function's own. That literal sits at 0x7101647ccc, where the linker merged it into the tail of the `"bifsv"` prefixes. Ours wrote it from `g_empty_text` (0x710162e2ed). Both point at a NUL byte, so the file gets the same bytes, but the pointer passed to the write routine (0x710007c450) differs.
+  - The fix: the call now passes `""`. The clause about another empty string is gone from the mark's reason. `ref_check.py` finds nothing.
+  - What the test still does (two test faults, below): it still places our `""` at 0x710162e2ed (class E). With that placement forced to the original's, the next difference is the pre-construction contents of a stack string object (a class D variant).
+  - Status: minor before and after; no verdict recorded.
+
+### Faults of the test (source and marks unchanged)
+
+- **0x7100134a60, 0x7100134eb0, 0x71001351b0** (`std::__sort3/4/5` for the 0x160-byte tunable entries; `src/base/tunable/CTunable/fn_7100134020.cpp`). **Class G**, for a C library function.
+  - `equiv_test.strict()` empties `pcode_emu.MODELED`, so `strcmp` counts as an unknown callee. In a CLOBBER round, `Machine.call` rewrites all memory outside the stack at the comparator's `strcmp`.
+  - The original's compiler knows `strcmp` writes nothing, so it reuses the entry's id pointer it loaded before the call. Ours reloads it after the call, which is exactly what the mark says. In the emulator, the reload then sees the clobbered word (one input: the original's register held the real pointer and ours reloaded 2), and the move-assign at 0x7100133054 gets a different temporary.
+  - With `strcmp` kept modelled: 0x7100134a60 and 0x71001351b0 `behaves`; 0x7100134eb0 is `inconclusive` (80% coverage), with no fail.
+- **0x710027563c** (the nav mesh loader; `src/game/navmesh/CNavMesh.cpp`). **Class D variant: a stack slot reused for a second object.**
+  - At the call to CStrId_Construct (0x71000003d4), the bytes of the id object it is about to build differ.
+  - The original's compiler puts that object in the slot of the 4-byte count just read through CRntFile_Read, which is dead once the count is in a register. Ours gives the object a slot of its own. Rule D exempts only bytes the original never stored since the entry, and here the read's out-parameter fill had stored into that slot.
+- **0x710013b0e0**, the remaining fails after the fix above:
+  - **Class E (new): an equal-content literal placed by content.** `original_place` puts a literal at the first of the original function's references that holds the same bytes. For `""`, that is `g_empty_text` (0x710162e2ed), not 0x7101647ccc, the address the original passes at that call.
+  - **Class D variant:** the 0x148-byte string object passed to its constructor (0x710007e6e4) holds different dead leftovers. The two frames lay out their temporaries differently (frame 0x970 against 0x9f0).
+- **0x71000934b8** (`SetAttribute`; `src/base/reflection/UnkReflAttrs.cpp`). **Class J.**
+  - The "refused" bool at +0x14 of the record the lookup returns is a callee result that the input sets to 0x68.
+  - The original tests bit 0 of the byte xor 1; ours tests the byte for nonzero. The two agree for 0 and 1, the only values a bool may hold, and the mark says so.
+- **0x71001587f0** (`src/game_s7/fn_71001587f0.cpp`). **New class: an out-parameter fill wider than its object.**
+  - fn_710015c1e0 gets `&depth` in x0 and the 4-byte format by reference in x4. The format sits right below `depth` in ours and 8 bytes below it in the original. This is the different slot the mark describes.
+  - The emulator fills each stack argument with 8-byte words, `range(0, max(extent, 8), 8)`, so ours' format fill overwrites the low half of `depth`. The load from `depth` that feeds the call to 0x71001611e0 then reads other memory.
+- **0x710006deac** (the pads' update; `src/base/input/UnkPadVibration.cpp`). **New class: an object's extent cut by a local whose lifetime does not overlap it.**
+  - Only bytes 80..87 of the 0x438-byte ControllerSupportArg passed to `nn::hid::ShowControllerSupport` differ.
+  - The object's extent stops at the next frame address the function forms anywhere. In the original that is offset 88; in ours it is offset 80, the address of a pad-loop local the compiler placed in the same frame bytes.
+  - So the out-parameter fill of the SetDefault call (0x7101239400) covers bytes 80..87 in the original only, and ours compares what its loop left there.
+- **0x710010e470** (`std::__sort` for the boxes; `src/game_s7/fn_710010e470.cpp`). **Class B.** At the function's recursive call to itself, the test compares v0 (5 against 0). The callee takes three pointers and no floating-point argument.
+
+### Anything reusable
+
+- Unit tests for the harness, one per class above:
+  - **Library functions under `strict()`:** a pointer loaded before a `strcmp` call must equal the same pointer reloaded after it. `strcmp`, `strlen` and `memcmp` write no memory, and `memcpy`/`memset` write only their destination.
+  - **Constructor storage:** the bytes of an object passed to its constructor are not compared when the only earlier stores into them were for a dead object in a reused slot.
+  - **Empty literals:** a `""` our code passes must be placed where the original's call site points, not at the lowest equal place.
+  - **Out-parameter fills:** a fill stays within the object's extent, even below 8 bytes.
+  - **Extents:** an object's extent is not cut by the formed address of a local whose lifetime does not overlap it.
+  - **Bool loads:** a bool loaded from memory holds only 0 or 1.
+- An empty string the original passes is not necessarily `g_empty_text`. Where the original points at a `""` merged into the tail of another literal, the source wrote a literal of its own.
+
+**equiv_test: resolve member comments, clone instances, in-object helpers and crosswise statics (#884, 2026-12-02).**
+
+`tools/equiv_test.py` could not judge 43 of the 336 `NON_MATCHING(minor)` functions of the `--minor --unjudged --any-kind` dry run: each stopped at `unresolved <name>`. This finds why, resolves the names that have a sound address, runs an out-of-line copy of an inline function in place where the original inlined it, and leaves the rest `inconclusive`. No verdict is recorded and no source changes: none of the 43 now `behaves`.
+
+### The causes (43 functions)
+
+| Group | Functions | Cause | Now |
+|---|---|---|---|
+| M | 31 | An out-of-line `operator=` the source declares beside its class with a trailing `// fn_<addr>` comment (`UnkHandleA/B_<x>`, 26 functions, `fn_71002a5d1c`; `UnkEntry_7100134020`, 5, `fn_7100133054`). `asm_labels` only read such comments on constructors, destructors and vtables. | resolved |
+| K | 3 | A clone instance called by its instantiation's name (`CRntVector<UnkCloneElem<UnkClone_fn_<addr>, 8>>::GrowAt`, `refl_KeyedFind<UnkClone_fn_71000a53c0, ...>`): nothing mapped the name to the address src/clones/ instantiates it at. | resolved |
+| P | 2 | A weak out-of-line instance of an inline template member defined in our object (`CRntVector<UnkTunableLine>::GrowAt`, `CRntVector<UnkIdKindKey>::EmplaceBack`) where the original inlines it: no address exists. | run in place |
+| S | 2 | Function-local statics left unpaired: a post-indexed load (`ldr x8, [x23], #8`) moved its base onto the guard, so the object was taken for acquire-loaded (0x71001587f0); and fifteen objects whose first-formed order differs from the original's, so the in-order pairing was crosswise and was rejected (0x710092f204). | paired |
+| X | 8 | No sound address without a new name or annotation (below). | still `inconclusive` |
+
+(0x710027563c is in K and P.)
+
+### How each resolves, and what is compared
+
+- **M**: `asm_labels.scan_members` reads `Ret name(params) [const];  // fn_<addr>` inside a non-template class body; `Labels.lookup_member` matches class, member and parameter types, own source first, then headers, two addresses for one member resolve to nothing. Used by `equiv_test` only (`member_address`, for symbols the object refers to and does not define); check.py's resolver is unchanged. A wrong comment cannot pass: the call's target is compared with the original's. For every function of the 31 the original does call the named address.
+- **K**: `clone_names` reads the explicit instantiations of src/clones/ (`template <ret> <name><..., UnkClone_fn_<addr>, ...>(params);`, byte-identical to the original, which check.py checks), and `clone_address` takes the one address whose instantiation has exactly our name, template arguments compared by value (`0xc0` = `192u`), parameters left out. The tag alone is not enough: another member of the same instance is another function and stays unresolved.
+- **P**: `pcode_emu.load_object(helpers=True)`: a direct `b`/`bl` to the start of a function the object defines that has no address in the original keeps the object's own copy and is listed in `helper_calls`; the run executes it in place (the existing path for a lift's call into a helper of its own object), so its loads, stores and calls are part of our function's events and are compared with the original's inlined code; there is no call event for it. Any other reference to it (its address taken) is still unresolved. `helper_verdict` leaves the function `inconclusive` when anything inside a helper is unresolved (the caller checks only the function's own range) or when the original calls or branches to a function our function and its helpers never name (a helper standing where the original calls an out-of-line copy of its own would make a `fail` that is the harness's). The helpers' instruction words join the P-code prefetch.
+- **S**: `original_targets` drops a register written back by a pre- or post-indexed access from what it tracks. `pair_statics`, when the in-order pairing of objects is crosswise by the guard regions, pairs each object with the one unnamed, unacquired writable place the original forms under the guard its own guard is paired with (`by_region`): every object must sit under a paired guard, at the same addends, distinct objects at distinct addresses, or nothing is paired. Guards keep their in-order pairing. Before, such a function paired nothing. The pairing still makes both versions read and write the same guard and object, and the initialisation each guard runs is compared.
+
+### What still cannot be resolved (8)
+
+- 0x7100b921e0, 0x7100b94320: the vtable of a `std::function` `__func<__bind<...>>` the compiler emits in our object; the original's copy has no name.
+- 0x7100082c38: `vtable for base::UnkDefaultAllocator`; include/base/UnkDefaultAllocator.h gives its address in prose only, not as `// vtable g_unk_<addr>` on the struct, so no tool reads it (a one-line annotation would).
+- 0x7100c07f58, 0x7100c08060: `vtable for UnkRecord58`, no address declared.
+- 0x7100d51368: `vtable for UnkLocalQuery` has no address, so its static `NoContact()::s_none` cannot be paired (the original forms two unnamed places, ours one).
+- 0x71008da6c0: the inline `CStrId::~CStrId` passed to `__cxa_atexit`; the original passes `CStrId_Destroy` (0x710000051c), which the header names in prose; an inline definition has no annotation form a tool reads.
+- 0x7100227448: `UnkName::UnkName(const char*, bool)` and a `UnkClass` constructor template are declared in this file without an address.
+
+Each needs a new name or annotation, out of scope here. Guessing them from the function under test would make the compared value equal by construction.
+
+### Old -> new verdicts (the 43, `--any-kind`, one process)
+
+inconclusive 43 -> fail 7, inconclusive 36 (28 now stop on coverage or the alias limits instead of a name; 8 as above). No `behaves`, so nothing is recorded and no mark changes.
+
+The 7 `fail`s (marks and code unchanged):
+- 0x710013b0e0: a call to `CRntFile_WriteElements` passes another empty string's address (the mark itself says the final NUL is written from another empty string).
+- 0x7100134a60, 0x71001351b0, 0x7100134eb0: an event before the original's fault (the original faults on a load ours makes after a call).
+- 0x710027563c: an event before the original's fault.
+- 0x71001587f0: call 144's `x0` differs.
+- 0x71000934b8: an event before the original's fault.
+
+For each M and K function, the original's own code calls the address now resolved.
+
+The table's `inconclusive` rows with an unresolved-name detail: the 5 of `CAbilitySonar` (`UnkHandle_7100336ca0::operator=`) now resolve and stop on coverage (still `inconclusive`, rows unchanged); 0x7100d54d78, 0x7100d56604 (statics of functions with an unnamed vtable or no guard pairing) and 0x71003aad48 (`vtable for UnkNode_71003aad48`) still do not. The other functions in the same files kept their verdicts (5 `proved` rows proved again, 0x7100d53d24 `behaves` again, the dry run's 4 `fail`s fail again).
+
+### Nothing else moved
+
+- `RULES` is not raised. The changes only resolve names that were unresolved before: for every function of data/equivalence.csv and of the dry run that could be loaded with all its names resolved (608, all but 6 table rows defined under a data/functions/ name, which use no statics or none this touches), `load()` gave the same function bytes, branch targets, data, registered functions and guards, and the same paired statics, under the old and the new code. A function with an unresolved name can only be `inconclusive`, so no verdict a function could already reach changes; rows stay current (as #847 and #851 did not raise it for changes that alter no verdict).
+- A sample of 20 dry-run functions (every 7th `behaves` and every 3rd `fail` by address) was judged again: 10 `behaves` and 10 `fail`, each the same verdict as before.
+
+### Tests
+
+`tools/tests/test_equiv_resolve_names.py`: member comments (resolved, scope, overloads, ambiguity, and a class template's member, a constructor or an undeclared member staying unresolved); clone names (by value, and another member or other arguments of the same tag not resolving); helpers (loaded with a compiled fixture: a direct call runs our copy, its address taken stays unresolved, without `helpers` nothing changes; `helper_verdict`'s three cases; an emulated run where a helper's store agrees with the original's inlined store and a different one differs); writeback; pairing through guards (crosswise order paired, two candidates or one object under two guards pair nothing). `GuardRegions` in test_equiv_test.py now expects crosswise objects to pair through their guards.
+
+### Reusable
+
+- `Labels.lookup_member` reads the `// fn_<addr>` comments the hand-written handle classes already carry; check.py could take the same labels to check those relocations (not done here).
+- Five vtables and two special members above would resolve with a one-line annotation each.
+
+**Unset reads: -Wconditional-uninitialized; NOTE-STALE; exact fn_<addr> symbol mapping; low source items (#883, 2026-12-02).**
+
+Closes review Q5 (2026-12-01) and four low items.
+
+**Q5, unset reads.** `tools/fakematch.py --unset` now also passes `-Wconditional-uninitialized` (the warning that sees a read a loop's earlier pass or a flag decides). Its message form ("may be uninitialized when used here") is parsed with its declaration note, so the "unset in the original" mark works for it as for the other two. A file that does not compile is no longer a silent pass: it prints `UNSET-NOT-COMPILED <file>: <first error>`, and `--strict` fails on it. Every hand-written source compiles today (0 of 7602 failed in a whole-tree run), so any such line is new; that is why the failure applies to all of them. The flag stays on in CI (`--unset --strict`), since its findings were few and are settled here.
+
+The new flag found three reads in hand-written sources:
+- `fn_710021e874` (`src/game/UnkTU324/fn_710021e874.cpp`, `first`): the source was wrong. The original works out the ring's end from its entries; the source read a pointer before setting it. The loop now compares with `entries + 64` and wraps to `entries`. Still a byte match.
+- `fn_71000312c4` (`src/game/UnkTU39/UnkTU39_FloatKeys_ovb0250.cpp`, `prev`): the compiler could not tell that `prev` was set whenever it was read. Starting it at null changes no code and is what the loop's first pass sets anyway. Still a byte match.
+- The inline `SlotOrNode` behind 20 functions in `src/game/UnkTU2772/UnkTU2772_audio_ovb0148.cpp` (`result`): never read unset (`useSlot` stays true until `result` is set). The original leaves the variable with no initial store, and giving it one adds an instruction to the two functions that differ (0x71012151e4, 0x7101215288). The variable's declaration is now marked as declared unset in the original, with the reason. This is a judgement call on the mark's wording: the original reads no unset value here.
+
+`fn_7100219588`'s `y` was the fourth hit and was already covered by its existing mark. Generated sources are not scanned, by design (`hand_written()` leaves out `progress.GENERATED_DIRS`). A one-off run over them finds 28 reads in `src/lifted/` (lifted register variables) and 1 in `src/reflection_statics/own_00.cpp` (a lifted body whose jump passes a static's initialisation). Those are generator work and are not changed here.
+
+**`check.py` NOTE-STALE** (item 2): `NOTE-STALE  <addr>  matches, but <file> still marks it NON_MATCHING(<kind>)` is a warning, following the shape of EQUIV-UNJUDGED. It fires only when the file carrying the note itself compiles the function to a match. Another file's match does not count: the Phase 3 sample `src/flag_id/fn_7100227448.cpp` keeps its true note although the generated definition matches. This run found 9 stale notes, and they are removed (comments only, every function still O): 0x71000a57f8, 0x71000d2e54, 0x71001a7310, 0x710031e030, 0x710031eaa0, 0x710031f110, 0x710031f550, 0x7100aee918, 0x710105d328. Most were leftovers whose function had moved to another file. Test: `tools/tests/test_check_notes.py`.
+
+**`asmdiff.symbol_address`** (item 3): the review asked that a compiled function map to an address only when `fn_<addr>` is the whole last component of its name. Done that strictly, the rule would unmap 9,717 matching functions. Those are template instantiations named through a tag in a template argument (`refl_RegistryMapInit<UnkRefl_fn_<addr>>`, `refl_Begin<UnkClone_fn_<addr>*>`, the documented convention in `port_link.py`), plus 8 constructors of sample classes named for their address. So the rule is narrower. An address counts when `fn_<addr>` is a whole length-prefixed identifier of the mangled symbol, in any scope. It also counts when the identifier is a whole tag ending in `_fn_<addr>`, as long as that tag is not the free function's own name. It is no longer taken from inside a longer identifier (`fn_<addr>_helper`, `fn_<addr>0`, `Myfn_<addr>`). Over all 103,335 compiled functions in the check cache, the new rule maps every symbol exactly as the old one did, and this branch's `check.py --update` changed no status. `port_link.py` (port tooling, on hold) still uses the old search.
+
+**Literals** (item 4): `~0ul`, `1ul << bit`, `& ~3UL` and `0x427ul >> kind` become `u64`. The five files match as before.
+
+**Header**: `include/game/UnkLanguageText.h` now includes `base/global/timeline/CEvent.h`, where its three callees are declared. `include/base/reflection/ValueOps.h` and `include/game/CEmmyGrabSamusAttackStatics.h` already compile alone with the project flags and are unchanged.
+
+**Draft**: `drafts/base/global/CRntVector/AssetName_pilot.cpp` is left unindexed. It is not the draft of one function: it is a pilot that instantiates six CRntVector<AssetName> members. Five of them match in src/ now. The sixth, InsertMove (0x710001ead8), has its own draft, whose index note already points at the pilot. The index holds one draft per address, so filing the pilot would replace that draft.
+
+`check.py --version 2.1.0 --update`: 97024 functions in src/: O 96282, m 581, M 160, W 1; no REGRESSION, no RELOC mismatch, no data/functions/ change.
+
+**Review low items: tools and documents (#882, 2026-12-02).**
+
+Low items of the 2026-12-01 independent review (`docs/reviews/2026-12-01/followups.md`, "Still open"), tools and documents only; no `src/` or `include/`.
+
+- `tools/journal_sync.py`: `insert()` puts the entries after the marker whatever follows it (a blank line, a line break, the end of the file), and exits with a message when nothing was inserted although there were entries. Test: `Insert.test_entries_go_in_when_no_blank_line_follows_the_marker`.
+- `tools/verify_dump.py`: a missing module (`main`, `rtld`, `sdk`, `subsdk0`), a module `nso.load` rejects and a segment with no hash flag are each a failure with a message. Tests in `test_verify_dump.py` (the old "unchecked segment is fine" and "no files is fine" tests now say the opposite).
+- `tools/nso.py`, `tools/nso2elf.py`: `load` refuses a file shorter than the header, a segment outside the file, a decompressed size no LZ4 block could give (255 times the stored size) before allocating, a bad LZ4 block and a module name outside the file; `read_module` refuses overlapping segments or a gap over 1 MiB before allocating the image; `nso2elf.main` prints the message and exits 1 for malformed input. Tests: `MalformedHeaders` in `test_nso2elf.py`.
+- `tools/setup.py`: the RomFS manifest is sorted by `manifest_order` (the POSIX relative path's parts, case-insensitively, then the path). That is the order a Windows `sorted(Path)` gave, which the committed `manifest_sha256` in `data/hashes.json` was computed in (checked on the 2.1.0 dump, read-only: it reproduces that hash; plain POSIX string order does not), so the committed hash stays valid and every platform now agrees with it. Tests: `test_manifest_order_...`, `test_hash_romfs_sorts_by_the_same_order`.
+- `tools/ref_check.py`: `named()` matches a name as a whole word (`memmove` is not in `memmove_s`); an address may follow `0x` or `_` but not further hex digits. Test: `test_an_import_is_named_as_a_whole_word`.
+- `CONTRIBUTING.md`: rule 4's generated list now matches `.gitattributes` (adds `src/tables/`, `include/reflected/`, `UnkClassGetters.h`, `docs/commands.md`); the branch prefix is `claude/`.
+- `docs/reference.md`: the compiler summary lists `-ffunction-sections`, `-fno-strict-aliasing` and `-std=c++1z`, as `tools/buildcfg.py` has them.
+- `docs/references.md`: Lua 5.1.4 is in the vendored list (`lib/lua/`); the "planned, not yet vendored" row is gone.
+- README card: `tools/status_card.py` now appends the date found in HANDOFF's Linux-executable row to the "Linux build" state; regenerated with `--write` ("Boots into gameplay (2026-11-09)"; the date is from HANDOFF's row, which cites the journal). Test: `test_linux_row_carries_the_date_of_its_last_run`.
+
+Skipped: `tools/port_addresses.py` (port work is on hold). Not in this pull request: the low items in files other workers are in (`equiv_test.py`, `trymatch.py`, `drafts/` index and others).
+
+Tests: `python -m unittest discover -s tools/tests -t .` passes (2123 tests); `policy_check.py --base origin/main` 0 problems; `gen_commands.py` changes nothing but line endings, so `docs/commands.md` is not in the diff.
+
+**Batch tools: screen spellings, idempotent harvest, caps under the lock, compile time limit (#881, 2026-12-02).**
+
+**T2, the model-output screen missed spellings of forbidden forms.** `FORBIDDEN` matched `asm`, `__asm__`, `volatile`, `__attribute__` and `#pragma` only. It now refuses, when a candidate has more than the text it replaces:
+- `__asm` (and `__asm__`, `asm`), `__volatile`/`__volatile__`, `__attribute((...))` as well as `__attribute__`;
+- `_Pragma(...)` and `__pragma(...)`;
+- any preprocessor directive but a project include (`#include "..."`), introduced by `#`, the digraph `%:` or the trigraph `??=`, with line continuations joined first: this covers a `#define` that renames or token-pastes a keyword, `#if`, `#line`;
+- digraphs and trigraphs (`<% %> %: <: :>`, `??x`; `<::` stays `<` `::`);
+- a raw string literal and a digit separator (`1'000`): the comment and string masking (`fakematch.strip_comments`) misreads both, so everything after them on the line was hidden from every pattern; a probe hides an `asm` barrier that way;
+- a `// build-flags:` line: `tools/buildcfg.py` reads compiler flags from a source's first 40 lines, and a candidate lands within them (a known flag changed codegen; an unknown one raised `ValueError` and stopped the harvest; both compile paths now also catch that).
+
+The keyword spellings are one definition in `tools/dread/forms.py` ("spellings"), used by the screen and by `fakematch.py`'s `barrier` and `volatile` kinds (and its `ALONE` barrier line). Over the tree, read-only: `fakematch.py --list` gives the same hits before and after on `src/` (10,327 lines) and `drafts/` (1,877): no new hit. The screen's counts over whole files are unchanged for asm, volatile, attributes and pragmas; the new kinds find no digraph, trigraph, raw string or digit separator anywhere in `src/` or `drafts/`; directives are found where expected (headers' `#pragma once` and angle includes, and, inside braces, 13 `#define`/`#undef` pairs, 10 `#pragma` and 9 `#if` blocks in `src/` and one of each in 3 drafts). The screen compares a candidate with the text it replaces, so a function that already has a directive may keep it; a candidate that adds one is refused, as the review proposed.
+
+Left: **the IR check.** At screen and grade time the tools hold the candidate's object, not its IR, and inline asm or a new attribute is not recognisable in an object. It would take a second compile of each candidate with `-S -emit-llvm` (about doubling harvest compile time) and a scan for `asm sideeffect`, `module asm`, `volatile` loads and stores and `alwaysinline`/`noinline`/`optnone` attributes the replaced text's IR does not have. Also left: `progress.py` does not read the shared spellings (it counts fakematch's kinds, which do), and `__builtin_expect`/`__builtin_unreachable` are not screened (not in the review's list).
+
+**T3, a second harvest of a first-draft run was not idempotent.** A match already appended was appended again (or, in its own file, failed to write and was filed as a draft); a draft already filed was reported "nothing"; `drafts/INDEX.csv` was written once at the end, so an interrupted harvest left draft files without rows, and the next harvest could not file them. Now: a match an earlier harvest wrote is recognised (`filed_match`: the unit's file defines the function and holds the text, or its own file is the very text); each draft goes through `drafts.add`, which writes its own index row at once (`file_first_draft`); a row whose file holds the same text is kept as it is, and a draft file without a row (the harvest stopped between the two) gets its row (`add --replace` of the same text). A different draft of the function is left alone, as before. `drafts.write_index` writes beside the index and renames, so an interruption never leaves a truncated index (a stray `drafts/INDEX.csv.tmp` at worst).
+
+**T5, batch budget guards.** `name_batch.py submit` of a `match-*` run skipped `match_batch.py`'s pool caps, and the "already submitted" check ran before the lock. Every kind's cap is now one table, `name_batch.KIND_CAPS` (member 40, match-clean 80, match-near 80, match-first 150), checked in `name_batch.cmd_submit` under the submit lock whichever tool submits; `match_batch.POOL_CAP` is derived from it and `match_batch submit` passes its `--cap` through instead of checking outside the lock. The already-submitted check is inside the lock. Left, a design point: the ledger stays at `build/name_batch/ledger.csv`, per clone (worktrees share it through the `build` junction). Moving it to a per-user folder keyed by repository would take: the path in `name_batch.STATE`/`LEDGER` (and the run folders, or the ledger alone with run folders kept per clone), a one-time move of the existing ledger and run folders, `SubmitLock` beside it, the docs that name `build/name_batch/`, and a decision on whether run folders (requests, results, work) belong per user or per clone. A second clone on the same machine is the case it covers; reconciling with the API's batch list before a submit (the review's other proposal) would cover a second machine as well.
+
+**T6, model output was compiled with no limit.** `tools/dread/limited.py` runs a compile with a time limit and, past it, kills the whole process tree (`taskkill /T` on Windows, the process group on POSIX: clang 9's driver runs the compiler as a child process), then reports the text as `did not compile in N s (killed)`. Used by `match_batch.py`'s candidate compiles and `drafts.py`'s grading and `build-check`; both tools take `--compile-timeout` (default 60 s). Measured: 2,444 candidate compiles of the existing match runs (scratch source written to object written, 8 at a time) took a median of 0.12 s, a 99th percentile of 0.76 s and at most 1.52 s; the six largest sources of `src/` (340 to 450 KB, generated) compile alone in 1.1 to 2.6 s. Left: a memory limit. On POSIX it is one `setrlimit` in the child; on Windows it needs a job object through the Win32 API, which is not simple, and a limit on one system only would make a grade depend on where the harvest ran. Template-depth and constexpr-step flags were not added (Clang's defaults already bound them; the time limit covers the rest).
+
+**Low items.**
+- `match_batch.py`'s `asked_before` counted every item of a submitted run as asked. Now a fetched run counts only the answered ones (`answered`: succeeded, not cut off at `max_tokens`); errored, expired, cancelled and cut-off requests are asked again by the next build. A submitted run not yet fetched still counts whole.
+- `name_batch.py apply` passed the model's name to `rename.py` positionally. It now passes `--reason=<reason> -- <address> <name>` (`rename_command`) and refuses a name starting with `-` before it gets there (listed in `apply.md`).
+- `name_batch.py`'s `make_client` checked only `ANTHROPIC_BASE_URL`. It now removes every `ANTHROPIC_*` variable from the environment for the duration of the client's construction (the SDK reads its key, auth token, profile, config folder, federation variables, custom headers and base URL there) and passes `base_url` explicitly; the environment is restored afterwards. The key still comes from `DREAD_NAMES_API_KEY` alone.
+- `drafts.py promote --verdicts` took verdicts by address. It now takes one only when its `digest` is one of the code the draft compiles to now (`equiv_test.digests`, either format); otherwise the draft is "not yet", with "a verdict of other code".
+
+**Tests.** Each change has a test that fails on `main` and passes here (checked by running the new tests against `main`'s tools): the review's probes in `test_match_batch.Screen.test_no_new_forbidden_form_in_any_spelling` (and what the spellings leave alone), `test_fakematch` for the spellings, `test_first_draft.Harvest` (harvest twice; a draft file without its row; another text for a drafted function; the index replaced whole; the harness now runs `drafts.add` and the index for real on the made-up tree), `test_name_batch.Safety` (a match run's pool cap via `name_batch`, the submitted check under the lock, a dashed name, `rename_command`), `test_name_batch.Credentials` (no `ANTHROPIC_*` variable visible while the client is built), `test_match_batch.Budget.test_a_request_without_an_answer_is_asked_again`, `test_drafts.FileVerdicts`, and `test_limited` (a parent and its heartbeat-writing child both killed at the limit; a timed-out compile recorded as not building in both tools). The whole tool suite: 2,082 tests, OK.
+
+**Reusable.** `tools/dread/limited.run(cmd, timeout, **kw)` for any subprocess whose input is not trusted; `forms.ASM`/`VOLATILE`/`ATTRIBUTE`/`PRAGMA`/`DIRECTIVE`/`DIGRAPH` for any other text screen.
+
+**Check the function list against its base, the dump and its generator (#880, 2026-12-02).**
+
+Closes review finding V5 (2026-12-01): `data/functions/main_XX.csv` is the denominator of every progress figure, and nothing checked it. A row's address or size, a removed or added row, or a `U` turned `L` moved every percentage and still passed every check. `lost_matches.py` only makes sure an `O` row stays `O`.
+
+**The rule.** The list's addresses, sizes and `L` flags are generated, never edited. One new tool, `tools/fnlist_check.py`, has two halves:
+
+- **Hosted, data only (`--base`, `policy` job, standard library only):**
+  - The table on its own: each row is in the file for its MiB with the six columns, addresses rise, no rows overlap, sizes are positive, and a row is `L` exactly when the generator's library rule says so. That rule now lives in `tools/dread/library.py`, which both the generator and the check import.
+  - Against the base, no row is added, removed or resized, and none moves into or out of `L`. Such a change is allowed only in two cases. The first is when the pull request also changes the generator or its tracked inputs (`tools/gen_functions_csv.py`, `tools/dread/library.py`, `data/library_symbols.csv`, `tools/recon/`, `tools/ghidra/`); the self-hosted check then regenerates the list. The second is a row per address that the pull request adds to `data/function_list_changes.csv` (`address,change,reason`), as with `data/demotions.csv`. That file does not exist yet; it is the way out for a change no tracked file records, such as a new Ghidra export.
+  - The check prints the counted (not `L`) functions and bytes on both sides.
+  - Names, subsystems and `O/m/M/W/U` moves are not this check's business.
+- **Self-hosted, with the game files (`--version 2.1.0`, `check` job, every run, about a second):**
+  - Every address and size is the one the generator derives: the new `gen_functions_csv.extents()` reads `.eh_frame`, then Ghidra's export.
+  - Rows lie inside the text section, except import placeholders, which lie past the module's end.
+  - The rows the generator classes as PLT stubs or padding (`non_code`) are exactly the `linker`/`import` rows.
+  - Every byte no row covers is padding, the module header (MOD0) or the PLT header (PLT0).
+  - Failure lines print addresses only, never the word found.
+- **`--derived`** also runs `gen_functions_csv.py --out build/fnlist/2.1.0` (new option; `data/` is left untouched) and compares the result with the committed list. A row present on one side only, a different size or a different `L` flag fails. Name, name-source and subsystem differences are counted, not failed. It runs when the changed paths match the new `FNLIST_PATHS`, and on every nightly and manual run, beside the `abi_facts.py --check-result-used` step and wired the same way.
+- `DECOMP_PATHS` gains the generator, `fnlist_check.py`, `tools/recon/reflection.py`, `data/library_symbols.csv` and `data/function_list_changes.csv`. `test_decomp_paths.py` fails when a module either tool loads at load time is missing from `FNLIST_PATHS` or `DECOMP_PATHS`.
+
+**What the history showed.** I scanned all 654 non-merge commits that changed `data/functions/`, from 2026-10-15 to today:
+
+- No address or size changed after the list was first generated (2e8c6b8d2), and no row came or went.
+- Every move into or out of `L` came with a change to `tools/gen_functions_csv.py` or `data/library_symbols.csv`:
+  - status codes adopted (1,429 rows; c6a92aa73);
+  - vendored Lua (210 rows into `L`, 25 out; 895b2dd95);
+  - dlmalloc (5 rows into `L`; 773a734ee);
+  - the game's own Lua functions are not library code (31 rows out of `L`; 5c13574d3);
+  - an inferred `runtime?` is not library (33 rows out of `L`; 3af7799c6);
+  - non-code entries are `L` (1,088 rows into `L`; 2c2a50fa0).
+
+So the generator-coupled rule fits every legitimate change so far. A check of older commits against today's library rule fails some of them, because the rule itself changed later (773a734ee predates the Lua rule); that is expected.
+
+**What ran on main (3e76b8f2c), on the owner's PC:**
+
+- `--base origin/main`: passes in about 1 s. 101,374 counted functions, 18,771,988 bytes.
+- `--version 2.1.0`: passes in about 1 s. 104,017 rows. Text section 19,115,024 bytes, and the last row ends exactly there.
+- Between rows there are 3,899 gaps, 31,264 bytes in all. 3,898 are padding. The one that is not, 44 bytes at 0x7101238d54, is filler plus the PLT header (PLT0) just before the first PLT stub. The check accounts for it by rule, not by an exception. So does the 0x30-byte module header before the first function.
+- `--derived`: passes. Regenerating took 75 s (116 s on the first, cold run). The regenerated tables are byte-identical to the committed ones, every column included.
+- No disagreement on main and no exception list needed.
+- Run against real data with temporary edits, since reverted (one row's size, one row removed, one `U` set to `L`): both halves reported each edit.
+
+**Only CI will exercise:** the two workflow edits. That covers the `policy` step, the `changes` job's new `fnlist` output, the `check` job's step and its `DERIVE` condition, and whether the runner's Python (`DREAD_PYTHON`) has `mercury_engine_data_structures` and `llvm-cxxfilt`, which `--derived` needs because it runs the generator. Locally I ran the tool with the repository's venv, and the `--base` mode with the dump's dependencies blocked from import, as the hosted job has them.
+
+**Not covered:**
+
+- A subsystem change that turns a row into library code passes `--base` only if the status also moves to `L`, and that move is refused without a generator change. The derived names that decide a subsystem (reflection, RTTI) come from modules `gen_functions_csv.py` imports inside `main()`, which are not in `FNLIST_PATHS`. A change to them is caught by the nightly regeneration, not on its pull request.
+- A re-export of Ghidra's analysis changes nothing tracked. Its pull request needs `data/function_list_changes.csv` rows, and the runner's `build\ghidra_export` has to be the new export.
+- A push to `main` runs no `--base` comparison; its pull request already did.
+
+Tests: `tools/tests/test_fnlist_check.py` (18 tests on synthetic tables) and one new test in `test_decomp_paths.py`. The full suite ran 2,084 tests, OK. `policy_check.py --base origin/main` and `gen_commands.py --check` are clean.
+
+**Policy check catches a listing in comments; lean coordinator files only a job's own draft (#879, 2026-12-02).**
+
+Two small tool defects found by an independent review (T7, T8). Tools and their tests only.
+
+**T7: a listing pasted as comments passed the policy check.** `tools/policy_check.py` only matched runs of four
+lines that started with an address. The rule now enforced: even one line that is (optional leading whitespace and
+comment markers `//`, `/*`, `*`, `#`, `;`), then an address in the game's range (ten hex digits starting 71, with
+or without `0x` and the colon) or a `0x` offset followed by a colon, then optional encoding bytes (one 8-digit word
+or four byte pairs), then a known AArch64 mnemonic whose first operand looks like one (a register, `#imm` or `[`;
+a branch may name an address or label; `ret`, `nop` and the barriers need none). The mnemonic list is wider than
+before. A comment-wrapped listing is caught, and so is a single line: the project allows no instruction excerpt in
+a tracked file, and the tree has none.
+
+What it deliberately does not catch: a bare hex number in a comment, a single quoted instruction in prose with no
+address in front (the known low item in docs and sources), and prose that wraps after an address
+(`0x71... and the ...`: the word after the mnemonic must be an operand).
+
+Whole tree, before and after: no run of listing lines in either, and zero listing-shaped lines of any length under
+the final pattern. A first, looser version of the operand test flagged six prose lines (wrapped sentences beginning
+with an address and the word "and"); the operand test was tightened for that, so no file needed changing.
+
+**T8: the lean coordinator trusted a path a worker names.** `coord.py file` copied the file named in a worker's
+result into `drafts/` and unlinked it. It now resolves the path (symlinks and `..` included) and accepts it only
+when it is a `.cpp` inside the folder of the job's own target file (`src/<unit>/`, as `prepare.py` lays it out)
+and is named for the address the job was given (`_l<last six digits>`, `<addr>` or `fn_<addr>`). Anything else that
+exists is skipped with a printed `REFUSED` line, nothing is copied and nothing is unlinked. A named file that does
+not exist falls back to `build/lean/drafts/<addr>.cpp` as before.
+
+**Review follow-ups: every finding accounted for, open list stands alone (#878, 2026-12-02).**
+
+`docs/reviews/2026-12-01/followups.md` only. The independent review of 2026-12-01 was never merged: it lives in #822, closed unmerged on 2026-12-02, and on the kept branch `claude/independent-review-2026-12-01`. This page now carries everything still to change, so it stands without #822.
+
+- **Header:** says where the review is and that this page is the open list.
+- **Still open:** one table, in the review's step order, of every finding or plan item not finished: what and where (file and behaviour, in our own words), state, what is left, rough size. Port findings (P1 to P7, the port's low items, G3 since the lifter is port work) are in a short table of their own, on hold.
+- **Closed:** every finding done, decided or not adopted, with its pull request or the owner's decision.
+- **Decided, Order of work, Open items:** kept, with finished history shortened to a line and its pull request numbers (the journal holds the detail). Every still-open item, address list and owner decision is kept; the item numbers `docs/HANDOFF.md` points at (items 2 and 4, (h), "Reflection blockers", "Decided") are unchanged.
+
+### How each state was decided
+
+Every code in both documents (S1 to S6, T1 to T9, V1 to V7, Q1 to Q9, P1 to P7, every low item; A, B1 to B6, C1 to C5, D, E1 to E5, F1 to F5, G1 to G3) was checked against main at 3e76b8f2c by reading the code the finding describes, not only the tracker's words. Counts:
+
+| State | Codes |
+|---|---|
+| done | 15 (S1, S3, S4, S6, T1, T4, V2, V4, Q2, B1, B2, B3, E4 and two low items), plus E3 and E5, which need no change |
+| decided / not adopted | S2, Q1, F1, F3, G1 (S5's history rewrite too) |
+| partly done | V1, V7, Q8, S5, B4, B5, D, E1, E2, F4, and the `drafts/` index low item |
+| open | T2, T3, T5, T6, T7, T8, T9, V3, V5, V6, Q3, Q4, Q5, Q6, Q7, Q9, A, B6, C1 to C5, F2, F5, G2, and 19 low items |
+| on hold with the port | P1 to P7, the port's low items, G3 |
+
+Findings in passing: the tracker had not claimed any of the step 3 and 4 items, V3 and V5 to V7 done, and none was fixed by a later pull request except part of V7 (#841 added `global_names.csv` to `check.py`'s cache key) and V1's last-component fallback (in `check.target_resolver`). One low item, "36 frozen samples" in the docs, is gone. No claim of the tracker was found contradicted by the code.
+
+### Checks run
+
+Locally, on this branch: `policy_check.py` (whole tree and `--base origin/main`), `decl_check.py --strict --base origin/main`, `struct_check.py --base origin/main`, `lost_matches.py --base origin/main`, `rename.py --check`, `rename_global.py --check`, `gen_commands.py --check`, `gen_classes.py --check`: all exit 0. No `check.py`, build or test suite run (documents only).
 
 **equiv_test: rules D and H, RULES 9, every row judged again (#876, 2026-12-02).**
 
