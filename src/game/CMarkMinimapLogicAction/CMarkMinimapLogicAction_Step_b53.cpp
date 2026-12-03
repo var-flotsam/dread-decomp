@@ -38,6 +38,7 @@ struct UnkMarkMinimapRef_b53 {
         if (base::UnkRefCounted* target = handle.ptr) {
             void* actor = *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10);
             if (actor) {
+                // the actor pointer is loaded again after its null test, not reused from it
                 asm("" : "+r"(target));
                 char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_710028aca8>(
                     *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)));

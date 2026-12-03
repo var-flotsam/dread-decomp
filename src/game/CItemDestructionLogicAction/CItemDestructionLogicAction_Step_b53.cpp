@@ -76,6 +76,7 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
     }
     if (base::UnkRefCounted* target = self->handle1.ptr) {
         if (Actor(target)) {
+            // the actor pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
             char* comp = reinterpret_cast<char*>(base::reflection::refl_FindTyped<UnkRefl_fn_7100a683a4>(Actor(target)));
             if (comp) {
@@ -94,6 +95,7 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
     }
     if (base::UnkRefCounted* target = self->handle2.ptr) {
         if (Actor(target)) {
+            // the actor pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
             if (void* comp = base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(Actor(target)))
                 fn_7100cab228(comp, self);
