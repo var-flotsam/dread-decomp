@@ -12,6 +12,11 @@ struct UnkGameManagerSub_0x1af8;
 struct UnkObserverGroupOwner_ovb0055;
 struct UnkObserverGroupItems_ovb0055;
 struct UnkOwner_7100ca7634;
+struct UnkObserverSlotMap;
+
+// The observer's first callback: hands the slot `*id` names in the map at +0x128 (game/UnkObserverSlotMap.h), if
+// any, to fn_7100ca0118; answers false.
+bool fn_7100caacd0(UnkObserverSlotMap* manager, const u32* id);
 
 extern void* g_unk_7101aa52d0[];
 extern char g_unk_7101aa52b0[];  // The observer's vtable.

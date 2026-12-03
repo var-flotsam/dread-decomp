@@ -157,7 +157,7 @@ address,size,name,name_source,subsystem,status
 0x7100b068d4,120,fn_7100b068d4,unknown,engine/reflection?,O
 0x7100b0694c,600,CDisplayObjectDef_FindDescendantByIdIgnoreCase,inferred,engine/reflection?,O
 0x7100b06ba4,92,fn_7100b06ba4,unknown,engine/reflection?,O
-0x7100b06c00,636,fn_7100b06c00,unknown,engine/reflection?,U
+0x7100b06c00,636,fn_7100b06c00,unknown,engine/reflection?,m
 0x7100b06e7c,232,fn_7100b06e7c,unknown,engine/reflection?,O
 0x7100b06f64,232,fn_7100b06f64,unknown,engine/reflection?,O
 0x7100b0704c,308,CDisplayObjectDef_AddChildIfNameUnique,inferred,engine/reflection?,O

@@ -841,7 +841,6 @@ using base::global::CRntString;
 struct UnkUserDataOwner;
 struct UnkLoadCheckPointSingleton_ovb0118;
 struct UnkMgr_0xf18;
-void fn_7101198978(void* gui);
 void fn_7101198c0c(void* gui);
 void fn_7100dfe560(UnkGameManager* self, bool flag);
 void fn_7100ec7364(u8* self);
@@ -893,7 +892,7 @@ void fn_7100dfe36c(UnkGameManager* manager) {
     fn_7100def888(reinterpret_cast<char*>(manager));
     fn_7101203768(Singleton_dfe36c<UnkUserDataOwner, 0x2b8, fn_710120320c>(g_unk_7101d47308));
     fn_7100dee46c(manager);
-    fn_7101198978(g_unk_7101d47330);
+    fn_7101198978(static_cast<UnkCutsceneManager*>(g_unk_7101d47330));
     fn_7101047068(&self->field_0x968, &self->field_0xab0);
     {
         if (Singleton_dfe36c<u8, 0x10, fn_7100ec65fc>(g_unk_71726bc558)[8])

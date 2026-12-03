@@ -35,8 +35,6 @@ static_assert(sizeof(UnkBTObserver) == 0x150, "UnkBTObserver placeholder layout"
 
 // Sizes the map: its buckets and its pool of nodes.
 void fn_7100caab7c(UnkChainedMap* map, u32 buckets, u32 nodes);
-// Reserves room for `capacity` pairs.
-void fn_7100caacd0();
 bool fn_7100caad50(void*);
 bool fn_7100caadb0(void*, void*);
 
@@ -62,7 +60,7 @@ void fn_7100ca6844(UnkBTObserver* self) {
     self->field_0xdc = false;
     self->callbacks[0].field_0x0 = 0;
     self->callbacks[0].object = self;
-    self->callbacks[0].function = fn_7100caacd0;
+    self->callbacks[0].function = reinterpret_cast<void (*)()>(&fn_7100caacd0);
     self->callbacks[1].field_0x0 = 0;
     self->callbacks[1].object = self;
     self->callbacks[1].function = reinterpret_cast<void (*)()>(&fn_7100caad50);

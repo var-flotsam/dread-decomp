@@ -7,6 +7,11 @@
 
 struct UnkGooplotAI_b55;
 struct UnkGooplotOwner_b55;
+struct UnkGooplotAI;
+struct UnkVec3f;
 void fn_710059aa2c(UnkGooplotAI_b55* ai);
+// Takes the last jump point off the list (game/CGooplotAIComponentLayout.h) and returns it; with none left, the
+// owner's up axis.
+UnkVec3f fn_710059b7ec(UnkGooplotAI* self);
 extern void* g_unk_7101a4d0c8[];  // The component's vtable.
 extern void* g_unk_7101a4d8b8[];

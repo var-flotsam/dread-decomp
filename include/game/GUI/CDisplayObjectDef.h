@@ -3,14 +3,19 @@
 // CDisplayObjectDef: functions and globals of this translation unit that other files use (tools/tu_map.py unit 1669,
 // 0x7100b04a58-0x7100b0a450). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkDisplayObjectDef;
 struct UnkDisplayReader_ovb0108;
 struct UnkReflType;
 struct UnkTUHeaderFnsClass;
 
+// The definition named `name` (ignoring case) in the tree under `self` (game/GUI/CDisplayObjectDefLayout.h), this
+// one included; the search resumes from the cursor at +0x88.
+UnkDisplayObjectDef* fn_7100b06c00(UnkDisplayObjectDef* self, const base::global::CRntString& name);
 void fn_7100b05704();
 void fn_7100b05ce8();
 extern char g_unk_717275e1f8;

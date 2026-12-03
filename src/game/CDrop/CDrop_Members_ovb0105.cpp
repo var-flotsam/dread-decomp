@@ -96,7 +96,6 @@ f32 CDrop_GetEasyModeScaledAmount(CDrop* self) {
     return self->amount;
 }
 
-struct UnkHolder;
 struct UnkSpawnedActor_ovb0065;
 struct UnkSpawnRegistered_ovb0065;
 struct UnkBreakablePart;
@@ -135,7 +134,7 @@ static char* FindObject(UnkDropEntity_b0105* entity) {
     if (UnkDropHolder_b0105* holder = entity->holder) {
         if (char* object = Linked(holder))
             return object;
-        fn_710115fe20(reinterpret_cast<UnkHolder*>(holder));
+        fn_710115fe20(reinterpret_cast<UnkLifeHolder*>(holder));
         if (char* object = Linked(holder))
             return object;
     }

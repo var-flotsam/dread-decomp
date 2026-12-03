@@ -5,7 +5,9 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CWeaponMovement.h"
 #include "game/UnkCollisionRecord.h"
+#include "game/UnkHitInfo.h"
 #include "game/UnkTU2523.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -17,15 +19,10 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(void*);
 
-s32 fn_7100ac6ed0(void* actor, void* info);
-
+// The actor hit (an UnkActor; here its collision container at +0x2a0 is read as the reflected object it is).
 struct UnkHitActor_lac79d8 {
     u8 pad_0x0[0x2a0];
     ReflectedObject* collision;  // 0x2a0
-};
-
-struct UnkHitInfo_lac79d8 {
-    WeakHandle* source;
 };
 
 struct UnkHitEntry_lac79d8 {
@@ -65,7 +62,7 @@ static const s32 kNoPart = -0x7fffffff - 1;
 bool fn_7100ac79d8(void* self_, void* actor_, void* info_) {
     auto* self = static_cast<UnkWeaponMovement_lac79d8*>(self_);
     auto* actor = static_cast<UnkHitActor_lac79d8*>(actor_);
-    auto* info = static_cast<UnkHitInfo_lac79d8*>(info_);
+    auto* info = static_cast<UnkHitInfo*>(info_);
 
     UnkWeakRef_lac79d8 ref(reinterpret_cast<UnkWeakTarget*>(actor));
     s32 part;
@@ -75,7 +72,7 @@ bool fn_7100ac79d8(void* self_, void* actor_, void* info_) {
         part = fn_710086427c(reinterpret_cast<UnkCollisionContainer*>(collision),
                              reinterpret_cast<const UnkCollisionObject*>(source));
     } else if (base::reflection::refl_FindTyped<UnkRefl_fn_710031cd8c>(actor)) {
-        part = fn_7100ac6ed0(actor, info);
+        part = fn_7100ac6ed0(reinterpret_cast<UnkActor*>(actor), info);
     } else {
         part = kNoPart;
     }

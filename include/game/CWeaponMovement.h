@@ -10,6 +10,10 @@ struct UnkGrappleHitData_ovb0047;
 struct UnkSphereList;
 struct UnkComponent_0x5b8;
 struct UnkSplash_b59a4;
+struct UnkActor;
+struct UnkHitInfo;
+// The part number a hit on `actor` names: from the collision object's name ("husk<n>" negated, "hit<n>").
+s32 fn_7100ac6ed0(UnkActor* actor, const UnkHitInfo* hit);
 void CWeaponMovement_Construct(UnkComponent_0x5b8* self);  // Derived classes call it as their base's constructor.
 s32 fn_7100ac82c0(UnkSplash_b59a4* self, void* other);  // Returns 1 when the hit was taken.
 UnkSphereList* fn_7100ac73b0();

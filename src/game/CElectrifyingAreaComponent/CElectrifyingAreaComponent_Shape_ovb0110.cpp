@@ -14,7 +14,6 @@ using base::math::CVector3D;
 struct UnkPolygon2D;
 struct UnkPolyline108_b67a1;
 struct UnkPolygon109;
-struct UnkHolder;
 struct UnkBreakablePart;
 struct UnkBreakableTarget;
 struct UnkElectrifyingAreaA5_b61;
@@ -120,7 +119,7 @@ void* CElectrifyingAreaComponent_LookUpOwnerObjectEntry(UnkElectrifyingAreaA5_b6
     if (!holder)
         return nullptr;
     if (!holder->child || !holder->child->part) {
-        fn_710115fe20(reinterpret_cast<UnkHolder*>(holder));
+        fn_710115fe20(reinterpret_cast<UnkLifeHolder*>(holder));
         if (!holder->child || !holder->child->part)
             return nullptr;
     }

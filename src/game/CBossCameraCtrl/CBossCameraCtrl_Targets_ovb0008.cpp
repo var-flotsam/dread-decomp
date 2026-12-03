@@ -160,7 +160,6 @@ struct UnkBossHolder_ovb0008 {
     u8 pad_0x0[0x48];
     UnkBossChild_ovb0008* field_0x48;
 };
-struct UnkHolder;
 
 struct UnkBossHolderActor_ovb0008 {
     u8 pad_0x0[0x1b8];
@@ -169,7 +168,7 @@ struct UnkBossHolderActor_ovb0008 {
 
 static inline void* ChildObject(UnkBossHolder_ovb0008* holder) {
     if (!holder->field_0x48 || !holder->field_0x48->field_0x10)
-        fn_710115fe20(reinterpret_cast<UnkHolder*>(holder));
+        fn_710115fe20(reinterpret_cast<UnkLifeHolder*>(holder));
     return holder->field_0x48 ? holder->field_0x48->field_0x10 : nullptr;
 }
 

@@ -4,32 +4,24 @@
 // placeholders.
 #include <stdlib.h>
 
-#include "../../../src/game_aca57c/UnkBufferString.h"
-#include "base/UnkRefHandle.h"
+#include "../../game_aca57c/UnkBufferString.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
 #include "game/CCollisionComponent.h"
+#include "game/CWeaponMovement.h"
+#include "game/UnkActor.h"
+#include "game/UnkHitInfo.h"
 #include "game/UnkTU57.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 
-// The object a hit refers to.
+// The collision object a hit refers to, as far as its name.
 struct UnkHitObject_lac6ed0 {
     u8 pad_0x0[0x20];
     CStrId name;  // 0x20
-};
-
-// What the hit handle points at: the hit object at +0x10.
-struct UnkHitSource_lac6ed0 : base::UnkRefCounted {
-    UnkHitObject_lac6ed0* object;  // 0x10
-};
-
-struct UnkWeaponMovement_lac6ed0 {
-    u8 pad_0x0[0x2a0];
-    UnkCollisionContainer* collision;  // 0x2a0
 };
 
 // A string on 0x100 bytes of inline storage, copied from a string or from part of one.
@@ -50,11 +42,12 @@ static inline s32 NumberOr1(const UnkText_lac6ed0& text) {
     return chars && chars[0] ? atoi(chars) : 1;
 }
 
-s32 fn_7100ac6ed0(UnkWeaponMovement_lac6ed0* self, const base::UnkRefHandle* hit) {
-    UnkCollisionContainer* collision = self->collision;
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+s32 fn_7100ac6ed0(UnkActor* actor, const UnkHitInfo* hit) {
+    UnkCollisionContainer* collision = actor->field_0x2a0;
     if (!collision)
         return -0x7fffffff - 1;
-    UnkHitObject_lac6ed0* object = hit->ptr ? static_cast<UnkHitSource_lac6ed0*>(hit->ptr)->object : nullptr;
+    UnkHitObject_lac6ed0* object = hit->source ? reinterpret_cast<UnkHitObject_lac6ed0*>(hit->source->target) : nullptr;
     CStrId kind = *fn_7100864018(collision, object);
     s32 value;
     if (kind == CStrId("HUSK", true)) {

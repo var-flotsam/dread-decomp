@@ -2,22 +2,15 @@
 // looking it up through the owner's id the first time. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
+#include "game/CLifeComponent.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLifeHolder.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 
-struct UnkSpawnedActor_ovb0065;
-
-struct UnkLifeOwner_l15fe20 {
-    u8 pad_0x0[0x30];
-    UnkSpawnedActor_ovb0065* owner;  // 0x30
-    u8 pad_0x38[0x10];
-    WeakHandle* handle;  // 0x48
-};
-
 // NON_MATCHING(minor): the GOT load of the camera kind and the load of the key swap places (two instructions)
-void* fn_710115fe20(UnkLifeOwner_l15fe20* self) {
+void* fn_710115fe20(UnkLifeHolder* self) {
     WeakHandle* handle = self->handle;
     if (!handle || !handle->target) {
         handle = nullptr;

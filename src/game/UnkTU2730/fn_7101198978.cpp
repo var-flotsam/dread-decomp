@@ -9,8 +9,10 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/UnkCutsceneManager.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU112.h"
+#include "game/UnkTU2730.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -35,14 +37,6 @@ struct UnkTextStrId_l198978 {
         }
     }
 };
-
-struct UnkCutsceneList_l198978 {
-    u8 pad_0x0[0xae8];
-    base::UnkStrIdVec unplayed;  // 0xae8
-    u8 pad_0xb10[0xb18 - 0xb10];
-    CStrId section;  // 0xb18
-};
-static_assert(__builtin_offsetof(UnkCutsceneList_l198978, section) == 0xb18, "layout");
 
 // Moves `id` in at the end, growing by the vector's step.
 static inline void MoveBack(base::UnkStrIdVec* vec, UnkTextStrId_l198978& id) {
@@ -69,7 +63,8 @@ static inline UnkReflValue* FindValue(UnkPropertyArrays* properties, const CStrI
     return &static_cast<UnkReflValue*>(properties->values)[i];
 }
 
-void fn_7101198978(UnkCutsceneList_l198978* self) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_7101198978(UnkCutsceneManager* self) {
     CBlackboard::CSection* section = fn_7101047484(&g_unk_7101d47310->field_0x968, self->section);
     if (!section)
         return;
