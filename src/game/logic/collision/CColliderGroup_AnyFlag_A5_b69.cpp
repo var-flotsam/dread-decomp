@@ -19,6 +19,7 @@ struct UnkColliderGroup_A5_b69 : UnkColliderBase_A5_b69 {
 
 void fn_7100d45a28(UnkColliderGroup_A5_b69* self) {
     u64 bytes = (u64)self->count * sizeof(void*);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     self->flag = false;
     for (UnkColliderBase_A5_b69 **it = self->children, **end = (UnkColliderBase_A5_b69**)((char*)it + bytes); it != end;

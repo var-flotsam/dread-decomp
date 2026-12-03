@@ -35,6 +35,7 @@ bool fn_710097a564(UnkHangMove_A6_b70* self);
 
 static inline UnkHangMoveState_A6_b70* FindState(UnkHangMove_A6_b70* self, s32 kind) {
     u64 size = (u64)self->state_count * sizeof(UnkHangMoveState_A6_b70*);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size == 0)
         return nullptr;

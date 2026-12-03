@@ -44,6 +44,7 @@ void fn_71007f9258(UnkFrozenStart_A4_b74* self) {
     }
     if (!track)
         return;
+    // &self->handle is computed at the call, not carried in a register from the release above
     asm("" : "+r"(self));
     fn_7100316018(track, &self->handle);
     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);

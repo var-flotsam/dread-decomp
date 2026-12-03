@@ -176,6 +176,7 @@ bool fn_71003fc0a8(UnkSmCannon_A1_b64* self, u32 value) {
         return true;
     if (id == 6 || id == 1) {
         char* owner = reinterpret_cast<char*>(self);
+        // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
         asm("" : "+r"(owner));
         RequestState_A1_b64<6, 0x7fffffff>(&self->machine, 2, UnkSmStatesAt_A1_b64{owner, 0x1499c});
         return true;
@@ -430,6 +431,7 @@ void fn_71003fd76c(UnkSmCannon2_A1_b64* self, f32 dt) {
         return;
     }
     char* owner = reinterpret_cast<char*>(self);
+    // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
     asm("" : "+r"(owner));
     RequestState_A1_b64<6, 0x7fffffff>(&self->machine, 3, UnkSmStatesAt_A1_b64{owner, 0x1499c});
 }
@@ -457,6 +459,7 @@ bool fn_71003fcdc0(UnkSmOwner_A1_b64<0x14978>* self, UnkSmMsg_A1_b64* msg) {
     if (msg->kind == 1) {
         if (UnkSmState_A1_b64* current = self->machine.current) {
             char* owner = reinterpret_cast<char*>(self);
+            // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
             asm("" : "+r"(owner));
             UnkSmMsgInfo_A1_b64* sender = msg->data->sender;
             switch (current->id) {
@@ -962,6 +965,7 @@ void fn_7100319e98(UnkSmLockon_A1_b64* self) {
             fn_7100859938(reinterpret_cast<UnkSamusGun_b58*>(gun));
     }
     u64 size = (u64)self->count * sizeof(UnkSmLockonEntry_A1_b64);
+    // the original tests the entries' byte size (count * 0x30) for zero, not the count
     asm("" : "+r"(size));
     if (size != 0) {
         UnkSmLockonEntry_A1_b64* end = self->entries + self->count;
@@ -974,6 +978,7 @@ void fn_7100319e98(UnkSmLockon_A1_b64* self) {
                     UnkSmLockonAI_A1_b64* found =
                         fn_710009d50c(ai->vf_0x0(), fn_7100723914()) ? ai : nullptr;
                     UnkSmLockonActor_A1_b64* actor = reinterpret_cast<UnkSmLockonActor_A1_b64*>(e->owner->target);
+                    // `found` is selected before the actor's flag is loaded, not after
                     asm volatile("" : "+r"(found));
                     if (actor->field_0x230)
                         CBillboardCollisionComponent_RemoveEntry(found, Get_A1_b64(e->target));

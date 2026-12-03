@@ -90,6 +90,7 @@ static inline ReflectedObject* PlayerAbility(u64 (*id)()) {
 static inline UnkStepMode_ovb0138* FindMode(UnkStepMovement_ovb0138* movement, u32 kind) {
     UnkStepMode_ovb0138** it = movement->modes;
     u64 size = (u64)movement->count << 3;
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size != 0) {
         do {

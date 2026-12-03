@@ -52,6 +52,7 @@ bool fn_71009ad430(UnkGrappleMoveState_B71a6* state);
 
 static inline UnkGrappleMoveState_B71a6* FindState(UnkGrappleMove_B71a6* self, s32 kind) {
     u64 size = (u64)self->state_count * sizeof(UnkGrappleMoveState_B71a6*);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size == 0)
         return nullptr;

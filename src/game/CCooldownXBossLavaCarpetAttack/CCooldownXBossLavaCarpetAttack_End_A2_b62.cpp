@@ -84,6 +84,7 @@ void fn_71004c4fac(UnkLavaCarpet_b62a2* self) {
     }
     fn_71004c1e08(reinterpret_cast<UnkLaserBite_b59*>(self));
     u64 n = (u64)self->count * sizeof(UnkCarpetEntry_b62a2);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(n));
     for (UnkCarpetEntry_b62a2* it = self->entries; n != 0; ++it, n -= sizeof(UnkCarpetEntry_b62a2)) {
         if (UnkCarpetItem_b62a2* item = it->item) {

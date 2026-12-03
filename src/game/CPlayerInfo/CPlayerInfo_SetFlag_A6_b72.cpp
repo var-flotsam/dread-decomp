@@ -28,6 +28,7 @@ struct UnkFlagList_A6_b72 {
 static inline UnkFlagEntry_A6_b72* Find_A6_b72(UnkFlagList_A6_b72* self, void* key) {
     UnkFlagEntry_A6_b72* it = self->entries;
     u64 bytes = (u64)self->count * sizeof(UnkFlagEntry_A6_b72);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(bytes));
     if (bytes == 0)
         return it;
@@ -47,6 +48,7 @@ void CPlayerInfo_SetEntryFlagAndRecomputeAny(UnkFlagList_A6_b72* self, void* key
         return;
     }
     u64 bytes = (u64)self->count * sizeof(UnkFlagEntry_A6_b72);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     for (UnkFlagEntry_A6_b72 *it = self->entries, *end = (UnkFlagEntry_A6_b72*)((char*)it + bytes); it != end; ++it)
         if ((self->any = *reinterpret_cast<char*>(&it->flag)))

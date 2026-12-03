@@ -34,6 +34,7 @@ void fn_710099a478(UnkGrappleState* self, ReflectedObject* event) {
         return;
     // The search runs over the byte size of the array.
     u64 n = (u64)self->count * sizeof(UnkGrappleSubStatePtr);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(n));
     if (n == 0)
         return;

@@ -74,6 +74,7 @@ bool SetPoint2DFromSourceAndOffsetToOwner(UnkFollow_b67a4* self, UnkFollowSource
         self->prev.Set(v);
     }
     const UnkVec3* target = source->Position();
+    // the two coordinates below are stored together as a pair, not one by one
     asm("" : "+r"(self));
     fn_710007b444(&self->cur, target);
     UnkFollowVec2_b67a4 v;

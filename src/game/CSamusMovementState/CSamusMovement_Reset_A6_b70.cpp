@@ -76,6 +76,7 @@ void fn_71009e0658(UnkSamusMove_A6_b70* self) {
     self->tracker_b->Clear();
     UnkSamusMoveState_A6_b70** it = self->states;
     u64 bytes = (u64)self->state_count * sizeof(*it);
+    // the loop counts the byte size (count * 8) down to zero, not a negated index up
     asm("" : "+r"(bytes));
     for (; bytes != 0; ++it, bytes -= sizeof(*it))
         (*it)->vf_0x50();
@@ -172,10 +173,12 @@ void fn_71009e9a04(UnkSamusMoveB_A6_b70* self) {
     *flags = 0;
     UnkSamusMoveStateB_A6_b70** begin = self->states;
     u64 bytes = (u64)self->state_count * sizeof(*begin);
+    // the original tests the byte size (count * 8) for zero, not the count
     asm("" : "+r"(bytes));
     self->field_0x2330 = {};
     if (bytes == 0)
         return;
+    // the states' address is computed from self here, not from another field's address kept in a register
     asm("" : "+r"(begin));
     UnkSamusMoveStateB_A6_b70** it = begin;
     do {

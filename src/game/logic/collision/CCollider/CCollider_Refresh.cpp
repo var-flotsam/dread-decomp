@@ -23,6 +23,7 @@ void fn_7100d37334(UnkColliderRefresh* self) {
     self->vf_0x38();
     self->vf_0x40(true);
     u64 bytes = (u64)self->count * sizeof(void*);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     for (UnkColliderShape_CCollider_Refresh **it = self->shapes, **end = (UnkColliderShape_CCollider_Refresh**)((char*)it + bytes); it != end; ++it)
         (*it)->vf_0x90();

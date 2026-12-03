@@ -67,6 +67,7 @@ void fn_71008e504c(UnkPowerUpLifeStep_ovb0126* self, CBlackboard* blackboard) {
     }
     if (base::UnkRefCounted* target = self->slot.ptr) {
         if (*reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
+            // the pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
             auto* named = *reinterpret_cast<UnkPowerUpLifeNamed_ovb0126**>(reinterpret_cast<char*>(target) + 0x10);
             CStrId name = named->name;

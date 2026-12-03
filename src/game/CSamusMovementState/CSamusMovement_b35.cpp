@@ -28,6 +28,7 @@ struct UnkSamusMovement_b35 {
 static inline UnkSamusMovementState* FindState(UnkSamusMovement_b35* self, s32 kind) {
     UnkSamusMovementState** it = self->states;
     u64 size = (u64)self->state_count * sizeof(*it);
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     for (; size != 0; ++it, size -= sizeof(*it)) {
         if ((*it)->kind == kind)

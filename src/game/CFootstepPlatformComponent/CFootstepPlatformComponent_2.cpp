@@ -25,6 +25,7 @@ struct UnkFootstepMovement {
 static inline UnkFootstepMode* FindMode(UnkFootstepMovement* movement, u32 kind) {
     UnkFootstepMode** it = movement->modes;
     u64 size = (u64)movement->count << 3;
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(size));
     if (size != 0) {
         do {

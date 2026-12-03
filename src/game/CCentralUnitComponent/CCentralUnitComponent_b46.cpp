@@ -60,6 +60,7 @@ u32 fn_7100776248(UnkCentralUnit_b46a2* self) {
     }
     if (auto* target = static_cast<UnkCentralUnitTarget_b46a2*>(self->target.ptr)) {
         if (target->field_0x10) {
+            // the pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
             UnkWeakTarget* entity = target->field_0x10;
             if (UnkDoorLock* door = fn_71002af860(entity)) {

@@ -106,6 +106,14 @@ Usage:
                                                 # including it) is not needed; an always_inline that `inline` can
                                                 # replace is replaced (--write). Needs the compiler, not the dump
   python tools/fakematch.py PATH...             # only these files or directories
+  python tools/fakematch.py --ratchet           # barriers and gotos written in each file, with and without comment
+                                                # (hand-written src/ and include/, not the generated sources; a
+                                                # call of a helper that carries one is not counted)
+  python tools/fakematch.py --ratchet --base origin/main   # exit 1 when uncommented ones grew (CI)
+                                                # the total of uncommented barriers, or of uncommented gotos, higher
+                                                # than at <ref> (policy job); when a file's count rose, every file
+                                                # whose count changed is listed, so a form moved between files
+                                                # shows as one down and one up, and passes
 """
 
 from __future__ import annotations
@@ -507,10 +515,8 @@ def scan_text(path: str, text: str, tags: set[str] | dict[str, str] | None = Non
                 if after is not None:
                     hits.append(Hit(path, ln, kind, after))
                     continue
-            if kind == "barrier":
-                above = next((raw[k].strip() for k in range(ln - 2, -1, -1) if raw[k].strip()), "")
-                if not above.startswith("//") and "//" not in raw[ln - 1]:
-                    hits.append(Hit(path, ln, "barrier-no-comment", owner(ln)))
+            if kind == "barrier" and not barrier_commented(raw, ln):
+                hits.append(Hit(path, ln, "barrier-no-comment", owner(ln)))
             hits.append(Hit(path, ln, kind, owner(ln)))
     for m in GOTO.finditer(code):
         ln = lineno(m.start())
@@ -549,6 +555,13 @@ GOTO = re.compile(r"\bgoto\s+[A-Za-z_]\w*\s*;")
 _HEADING = re.compile(r"^\s*(?:\}\s*)?(?:if|else|for|while|do|case|default|switch)\b")
 
 
+def barrier_commented(raw: list[str], line: int) -> bool:
+    """Whether the barrier on 1-based `line` of the file's lines `raw` has its comment: `//` on its line, or a `//`
+    line as the nearest non-blank line above it."""
+    above = next((raw[k].strip() for k in range(line - 2, -1, -1) if raw[k].strip()), "")
+    return above.startswith("//") or "//" in raw[line - 1]
+
+
 def goto_commented(raw: list[str], line: int) -> bool:
     """Whether the `goto` on 1-based `line` of the file's lines `raw` has its comment, as a barrier has (module
     docstring): `//` on its own line, or a comment line as the nearest non-blank line above it; when that line is
@@ -571,6 +584,97 @@ def goto_commented(raw: list[str], line: int) -> bool:
         j = above(k)
         return j >= 0 and raw[j].strip().startswith(("//", "/*", "*"))
     return False
+
+
+RATCHET_KINDS = ("barrier-no-comment", "goto-no-comment")
+# Generated headers (.gitattributes); the generated directories under src/ are progress.GENERATED_DIRS.
+GENERATED_HEADERS = ("include/reflected/", "include/base/reflection/UnkClassGetters.h")
+SOURCE_SUFFIXES = (".cpp", ".cc", ".cxx", ".h", ".hpp", ".c", ".inc")
+
+
+def in_ratchet(path: str) -> bool:
+    """Whether the repository path `path` is a hand-written source the ratchet counts: under src/ or include/,
+    not generated (a generated source's forms are its generator's, fixed there)."""
+    parts = path.split("/")
+    return (parts[0] in ("src", "include") and path.endswith(SOURCE_SUFFIXES) and not path.startswith(GENERATED_HEADERS)
+            and not (parts[0] == "src" and len(parts) > 2 and parts[1] in GENERATED_DIRS))
+
+
+def written_forms(text: str) -> Counter:
+    """The barriers and gotos written in `text` (a file), with and without their comment: Counter over `barrier`,
+    `barrier-no-comment`, `goto`, `goto-no-comment`, decided as scan_text decides them. Only the forms the file
+    itself has: a call of a helper that carries one is not counted (scan_text's `via` hits), so a form moved
+    between files moves its count with it."""
+    text = text.replace("\r\n", "\n")
+    code = strip_comments(text)
+    raw = text.split("\n")
+    out: Counter = Counter()
+    for rx, kind, commented in ((PATTERNS["barrier"], "barrier", barrier_commented), (GOTO, "goto", goto_commented)):
+        for m in rx.finditer(code):
+            ln = code.count("\n", 0, m.start()) + 1
+            out[kind] += 1
+            if not commented(raw, ln):
+                out[kind + "-no-comment"] += 1
+    return out
+
+
+def ratchet(before: dict[str, str], after: dict[str, str]) -> tuple[Counter, list[tuple[str, Counter, Counter]]]:
+    """The change in uncommented barriers and gotos from `before` to `after` ({path: text}, the ratchet's files):
+    (the change in the total of each of RATCHET_KINDS, [(path, before, after)] of each file whose count of one of
+    them changed). Only files whose text differs are read."""
+    total: Counter = Counter()
+    files = []
+    for path in sorted(set(before) | set(after)):
+        if before.get(path) == after.get(path):
+            continue
+        b, a = written_forms(before.get(path, "")), written_forms(after.get(path, ""))
+        if any(a[k] != b[k] for k in RATCHET_KINDS):
+            files.append((path, b, a))
+        for k in RATCHET_KINDS:
+            total[k] += a[k] - b[k]
+    return total, files
+
+
+def ratchet_files(ref: str | None) -> dict[str, str]:
+    """{path: text} of the ratchet's files (in_ratchet) in the working tree (ref None) or at a git ref."""
+    def git(*args: str, data: bytes | None = None) -> bytes:
+        return subprocess.run(["git", *args], cwd=ROOT, input=data, capture_output=True, check=True).stdout
+    if ref is None:
+        names = git("ls-files", "--cached", "--others", "--exclude-standard").decode("utf-8", "replace")
+        return {p: (ROOT / p).read_bytes().decode("utf-8", "replace").replace("\r\n", "\n")
+                for p in sorted(set(filter(in_ratchet, names.splitlines()))) if (ROOT / p).is_file()}
+    names = git("ls-tree", "-r", "--name-only", ref).decode("utf-8", "replace")
+    paths = sorted(filter(in_ratchet, names.splitlines()))
+    blob = git("cat-file", "--batch", data="".join(f"{ref}:{p}\n" for p in paths).encode("utf-8"))
+    out, pos = {}, 0
+    for p in paths:
+        nl = blob.index(b"\n", pos)
+        header = blob[pos:nl].decode().split()
+        if header[-1] in ("missing", "ambiguous"):
+            pos = nl + 1
+            continue
+        size = int(header[2])
+        out[p] = blob[nl + 1:nl + 1 + size].decode("utf-8", "replace").replace("\r\n", "\n")
+        pos = nl + 1 + size + 1
+    return out
+
+
+def report_ratchet(base: str, total: Counter, files: list[tuple[str, Counter, Counter]]) -> int:
+    """Print the ratchet's result; 1 when the total of uncommented barriers or of uncommented gotos grew. Each file
+    whose count changed is listed when any count grew (a move shows as one file down and another up); otherwise
+    only the totals."""
+    if any(a[k] > b[k] for _, b, a in files for k in RATCHET_KINDS):
+        for path, b, a in files:
+            print(f"{path}: " + ", ".join(f"{k} {b[k]} -> {a[k]}" for k in RATCHET_KINDS if a[k] != b[k]))
+    grew = [k for k in RATCHET_KINDS if total[k] > 0]
+    change = ", ".join(f"{k} {total[k]:+d}" for k in RATCHET_KINDS)
+    if grew:
+        print(f"FAIL fakematch ratchet: more {' and '.join(grew)} than at {base} ({change}). Give each new barrier or "
+              "goto the one-line comment CLAUDE.md asks for (\"Readable source\"), directly above it, or take it out; "
+              "the files above are where the counts changed")
+        return 1
+    print(f"PASS fakematch ratchet: no more uncommented barriers or gotos than at {base} ({change})")
+    return 0
 
 
 def offset_hits(path: str, code: str, lineno, owner, cast_spans: list[tuple[int, int]], header: bool) -> list[Hit]:
@@ -961,7 +1065,8 @@ def unneeded_barriers(files: list[Path], version: str, write: bool, jobs: int = 
     todo = []
     for f in files:
         rel = f.relative_to(ROOT).as_posix()
-        hits = scan_text(rel, f.read_text(encoding="utf-8", errors="replace"))
+        # the barriers written in the file, not the calls of a helper that carries one (a `via` hit's line is the call)
+        hits = [h for h in scan_text(rel, f.read_text(encoding="utf-8", errors="replace")) if h.via is None]
         bare = {h.line for h in hits if h.kind == "barrier-no-comment"}
         mine = sorted({h.line for h in hits if h.kind == "barrier"}, reverse=True)
         if mine and f.suffix != ".cpp":
@@ -1343,7 +1448,23 @@ def main() -> int:
     ap.add_argument("--kind", choices=KINDS, help="with --list: only this kind")
     ap.add_argument("--strict", action="store_true",
                     help="exit 1 on a barrier without its comment; with --unset, on an unmarked read")
+    ap.add_argument("--ratchet", action="store_true",
+                    help="the barriers and gotos written in the hand-written sources, with and without their comment; "
+                         "with --base, exit 1 when the total without their comment grew since that ref")
     args = ap.parse_args()
+
+    if args.ratchet:
+        after = ratchet_files(None)
+        if args.base:
+            total, changed = ratchet(ratchet_files(args.base), after)
+            return report_ratchet(args.base, total, changed)
+        counts = {p: written_forms(t) for p, t in after.items()}
+        print(f"{len(after)} hand-written files under src/ and include/ (generated sources not counted)")
+        print("| Kind | Hits | Files |")
+        print("|---|---|---|")
+        for k in ("barrier", "barrier-no-comment", "goto", "goto-no-comment"):
+            print(f"| {k} | {sum(c[k] for c in counts.values()):,} | {sum(1 for c in counts.values() if c[k]):,} |")
+        return 0
 
     files = changed_files(args.base) if args.base else [p.resolve() for p in args.paths] or [ROOT / "src"]
     files = hand_written(files)

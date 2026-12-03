@@ -45,6 +45,7 @@ void CCooldownXBossStrongWhipAttack_ResetTimerAndBindEventHandler(UnkWhipStart_A
     }
     if (!track)
         return;
+    // &self->handle is computed at the call, not carried in a register from the release above
     asm("" : "+r"(self));
     fn_7100316018(track, &self->handle);
     fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);

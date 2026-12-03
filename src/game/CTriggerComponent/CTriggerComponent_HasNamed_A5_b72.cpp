@@ -58,6 +58,7 @@ bool CTriggerComponent_IsEntityInside(UnkTriggerList_A5_b72* self, const base::g
     UnkTriggerRecord_A5_b72* begin = self->records;
     asm("" : "+r"(begin));
     u64 bytes = (u64)self->count * sizeof(UnkTriggerRecord_A5_b72);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     base::global::CRntString key(name);
     UnkTriggerRecord_A5_b72* end = reinterpret_cast<UnkTriggerRecord_A5_b72*>(reinterpret_cast<char*>(begin) + bytes);

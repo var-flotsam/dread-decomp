@@ -183,6 +183,7 @@ void fn_71003fc438(UnkSmOwner_A2_b63<0x14978>* self, f32 dt) {
     if (fn_7100deabe4(g_unk_7101d47310))
         return;
     UnkSmMachine_A2_b63* machine = &self->machine;
+    // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
     asm("" : "+r"(machine));
     fn_71011000e0(reinterpret_cast<UnkSelf_7100369c44*>(self), dt);
     Update_A2_b63<6, 0x7fffffff>(machine, dt,
@@ -485,6 +486,7 @@ bool fn_71003fc314(UnkSmOwner_A2_b63<0x14978>* self) {
     UnkSmState_A2_b63* current = self->machine.current;
     if (current && (u32)(current->id - 3) <= 2) {
         char* owner = reinterpret_cast<char*>(self);
+        // the states' address comes from the owner's base, not from the machine's address (self + 0x14978)
         asm("" : "+r"(owner));
         RequestState_A2_b63<6, 0x7fffffff>(&self->machine, 4, UnkSmStatesAt_A2_b63{owner, 0x1499c});
         return true;

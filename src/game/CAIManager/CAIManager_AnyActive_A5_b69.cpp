@@ -29,6 +29,7 @@ struct UnkAIManagerList_A5_b69 {
 
 bool fn_7100dae840(UnkAIManagerList_A5_b69* self) {
     u64 bytes = (u64)self->count * sizeof(void*);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     for (UnkAIManagerEntry_A5_b69 **it = self->items, **end = (UnkAIManagerEntry_A5_b69**)((char*)it + bytes); it != end;
          ++it) {

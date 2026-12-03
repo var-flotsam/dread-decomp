@@ -14,10 +14,12 @@ static inline void CopyConstruct(CDeviceQueue* dst, const CDeviceQueue* src) {
     if (&g_string_pool->empty != dst->name.data)
         ++dst->name.data->ref_count;
     void** list_vtable = g_unk_7101a1ae58;
+    // the vtable's address is loaded before the list's fields are cleared
     asm("" : "+r"(list_vtable));
     dst->devices.count = 0;
     dst->devices.head = nullptr;
     dst->devices.tail = nullptr;
+    // and stored after them
     asm volatile("" ::: "memory");
     *reinterpret_cast<void**>(&dst->devices) = reinterpret_cast<char*>(list_vtable) + 0x10;
     dst->devices.allocator = src->devices.allocator;

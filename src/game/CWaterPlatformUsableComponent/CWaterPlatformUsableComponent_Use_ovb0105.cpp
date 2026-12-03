@@ -155,6 +155,7 @@ void fn_7100aa675c(UnkWaterPlatform2_b0105* self) {
     fn_710021a0b4(render, &hash, &colour);
     UnkEmmyRegistry_b0105* registry = reinterpret_cast<UnkEmmyRegistry_b0105*>(g_unk_71726af0a8);
     u64 bytes = (u64)registry->count * sizeof(void*);
+    // the byte size, not the count, is tested for zero
     asm("" : "+r"(bytes));
     for (UnkEmmyEntry_b0105 **it = registry->items, **end = (UnkEmmyEntry_b0105**)((char*)it + bytes); it != end; ++it)
         fn_710110fae4(*it ? (*it)->emmy : nullptr, self->block);

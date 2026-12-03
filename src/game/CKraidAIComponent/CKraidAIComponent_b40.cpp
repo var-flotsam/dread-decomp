@@ -66,6 +66,7 @@ static inline bool Names_kr(UnkLazyHandle_kr* h, void* owner, u32 skip) {
     UnkCounted_b40* c = static_cast<UnkCounted_b40*>(h->handle.ptr);
     if (!c || !c->raw_0x10)
         return false;
+    // field_0x10 is loaded again after its null test, not reused from it
     asm("" ::: "memory");
     UnkFound_kr* found = static_cast<UnkFound_kr*>(fn_71004067a4(c->field_0x10));
     return !skip && found->field_0x200 == owner;

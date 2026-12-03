@@ -181,6 +181,7 @@ void CFreeAimTutoLogicAction_RegisterPlayerAndItemCallbacks(UnkFreeAimTutoAction
     }
     if (base::UnkRefCounted* target = action->target.ptr) {
         if (At(target, 0x10)) {
+            // the pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
             char* comp = reinterpret_cast<char*>(
                 base::reflection::refl_FindTyped<UnkRefl_fn_71007bb940>(At(target, 0x10)));

@@ -36,6 +36,7 @@ void fn_7100897298(UnkHidrogigaShootActivator* self) {
         }
         if (base::UnkRefCounted* target = self->field_0x5b8.ptr) {
             if (*reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
+                // the pointer is loaded again after its null test, not reused from it
                 asm("" : "+r"(target));
                 if (char* other = fn_71005c1008(*reinterpret_cast<u64*>(reinterpret_cast<char*>(target) + 0x10)))
                     *reinterpret_cast<char**>(other + 0xa0) = found;

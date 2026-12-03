@@ -153,6 +153,7 @@ void CChozoCommanderLandingSlamAttack_UpdateStage(UnkSlamUpdate_A2_b75* self, f3
             }
         }
         if (track) {
+            // &self->handle is computed at the call, not carried in a register from the release above
             asm("" : "+r"(self));
             fn_7100316018(track, &self->handle);
             fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
