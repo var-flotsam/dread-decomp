@@ -547,5 +547,105 @@ class ChangedFiles(unittest.TestCase):
         self.assertEqual(fakematch.changed_files("base"), [])
 
 
+class Ratchet(unittest.TestCase):
+    """--ratchet --base: the uncommented barriers and gotos written in the hand-written sources may not grow."""
+    BARE = "void f(u64 n) {\n    asm(\"\" : \"+r\"(n));\n}\n"
+    COMMENTED = "void f(u64 n) {\n    // keeps n in a register\n    asm(\"\" : \"+r\"(n));\n}\n"
+    GOTO = "void g(int x) {\n    if (x)\n        goto out;\nout:\n    return;\n}\n"
+    GOTO_COMMENTED = "void g(int x) {\n    // the original's shared exit\n    if (x)\n        goto out;\nout:\n    return;\n}\n"
+
+    def test_written_forms(self):
+        self.assertEqual(fakematch.written_forms(self.BARE + self.GOTO),
+                         {"barrier": 1, "barrier-no-comment": 1, "goto": 1, "goto-no-comment": 1})
+        self.assertEqual(fakematch.written_forms(self.COMMENTED + self.GOTO_COMMENTED), {"barrier": 1, "goto": 1})
+        # in a comment or a string: not code
+        self.assertEqual(fakematch.written_forms('// asm("" : "+r"(n));\nconst char* s = "goto out;";\n'), {})
+
+    def test_written_forms_agree_with_scan_text(self):
+        text = self.BARE + self.COMMENTED + self.GOTO + self.GOTO_COMMENTED
+        scanned = [h.kind for h in fakematch.scan_text("x.cpp", text) if h.via is None]
+        written = fakematch.written_forms(text)
+        for kind in ("barrier", "barrier-no-comment", "goto", "goto-no-comment"):
+            self.assertEqual(scanned.count(kind), written[kind], kind)
+
+    def test_a_call_of_a_helper_carrying_a_barrier_is_not_counted(self):
+        text = ("static inline u64 Pin(u64 n) {\n    asm(\"\" : \"+r\"(n));\n    return n;\n}\n"
+                "u64 f(u64 n) { return Pin(n); }\n")
+        self.assertTrue(any(h.via for h in fakematch.scan_text("x.cpp", text)))   # scan_text has a `via` hit
+        self.assertEqual(fakematch.written_forms(text)["barrier-no-comment"], 1)  # the ratchet only the one written
+
+    def test_scope(self):
+        self.assertTrue(fakematch.in_ratchet("src/game/Foo.cpp"))
+        self.assertTrue(fakematch.in_ratchet("include/game/Foo.h"))
+        self.assertTrue(fakematch.in_ratchet("src/lua/lvm.c"))
+        self.assertFalse(fakematch.in_ratchet("src/lifted/l_7100000000.cpp"))      # generated
+        self.assertFalse(fakematch.in_ratchet("src/reflection/Foo.cpp"))
+        self.assertFalse(fakematch.in_ratchet("include/reflected/Foo.h"))
+        self.assertFalse(fakematch.in_ratchet("include/base/reflection/UnkClassGetters.h"))
+        self.assertFalse(fakematch.in_ratchet("drafts/game/Foo.cpp"))
+        self.assertFalse(fakematch.in_ratchet("tools/fakematch.py"))
+
+    def report(self, total, files):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            status = fakematch.report_ratchet("base", total, files)
+        return status, out.getvalue()
+
+    def test_a_new_uncommented_barrier_fails(self):
+        total, files = fakematch.ratchet({"src/a.cpp": ""}, {"src/a.cpp": self.BARE})
+        self.assertEqual(total["barrier-no-comment"], 1)
+        status, out = self.report(total, files)
+        self.assertEqual(status, 1)
+        self.assertIn("FAIL", out)
+        self.assertIn("src/a.cpp: barrier-no-comment 0 -> 1", out)
+
+    def test_a_new_uncommented_goto_in_a_new_file_fails(self):
+        total, files = fakematch.ratchet({}, {"src/b.cpp": self.GOTO})
+        self.assertEqual(total["goto-no-comment"], 1)
+        self.assertEqual(self.report(total, files)[0], 1)
+
+    def test_commented_forms_pass(self):
+        total, files = fakematch.ratchet({}, {"src/a.cpp": self.COMMENTED + self.GOTO_COMMENTED})
+        self.assertEqual((total["barrier-no-comment"], total["goto-no-comment"], files), (0, 0, []))
+
+    def test_commenting_or_removing_passes(self):
+        total, files = fakematch.ratchet({"src/a.cpp": self.BARE, "src/b.cpp": self.GOTO},
+                                         {"src/a.cpp": self.COMMENTED})
+        self.assertEqual((total["barrier-no-comment"], total["goto-no-comment"]), (-1, -1))
+        status, out = self.report(total, files)
+        self.assertEqual(status, 0)
+        self.assertIn("PASS", out)
+
+    def test_a_move_between_files_passes_and_is_listed(self):
+        total, files = fakematch.ratchet({"src/a.cpp": self.BARE, "src/b.cpp": ""},
+                                         {"src/a.cpp": "", "src/b.cpp": self.BARE})
+        self.assertEqual(total["barrier-no-comment"], 0)
+        self.assertEqual([p for p, _, _ in files], ["src/a.cpp", "src/b.cpp"])
+        status, out = self.report(total, files)
+        self.assertEqual(status, 0)
+        self.assertIn("src/a.cpp: barrier-no-comment 1 -> 0", out)   # the move is shown: one down, one up
+        self.assertIn("src/b.cpp: barrier-no-comment 0 -> 1", out)
+
+    def test_unchanged_files_are_not_read(self):
+        same = {"src/a.cpp": self.BARE}
+        total, files = fakematch.ratchet(same, dict(same))
+        self.assertEqual((sum(total.values()), files), (0, []))
+
+
+class RatchetFiles(ChangedFiles):
+    """ratchet_files: the hand-written sources at a ref and in the working tree."""
+
+    def test_a_ref_and_the_working_tree(self):
+        (self.root / "src" / "game" / "Kept.cpp").write_text("void g() {\n    asm(\"\" ::: \"memory\");\n}\n")
+        (self.root / "src" / "lifted").mkdir()
+        (self.root / "src" / "lifted" / "l.cpp").write_text("void h() {\n    goto x;\nx:;\n}\n")
+        self.git("add", "-A")
+        before, after = fakematch.ratchet_files("base"), fakematch.ratchet_files(None)
+        self.assertEqual(sorted(before), ["src/game/Kept.cpp"])       # drafts/ is not in it
+        self.assertEqual(sorted(after), ["src/game/Kept.cpp"])        # nor a generated directory
+        total, files = fakematch.ratchet(before, after)
+        self.assertEqual(total["barrier-no-comment"], 1)
+        self.assertEqual([p for p, _, _ in files], ["src/game/Kept.cpp"])
+
+
 if __name__ == "__main__":
     unittest.main()

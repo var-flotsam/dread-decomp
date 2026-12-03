@@ -46,6 +46,15 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: python tools/struct_check.py --base "origin/$BASE_REF"
+      # Barriers and gotos (review of 2026-12-01, Q7): CLAUDE.md wants a one-line comment directly above each one
+      # that stays. The total written without it in the hand-written sources (generated ones not counted) may not
+      # grow against the base; when a file's count rose, each file whose count changed is listed
+      # (tools/fakematch.py --ratchet).
+      - name: Uncommented barriers and gotos (vs base branch)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: python tools/fakematch.py --ratchet --base "origin/$BASE_REF"
       # No matched function lost (owner, 2026-11-16, approved during the rule freeze after #482 reached main):
       # every function that is O in data/functions/ on the base branch must still be O in the merge this
       # pull request makes. check.py compares a branch with itself, so a branch committed from a stale tree

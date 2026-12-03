@@ -106,6 +106,14 @@ Usage:
                                                 # including it) is not needed; an always_inline that `inline` can
                                                 # replace is replaced (--write). Needs the compiler, not the dump
   python tools/fakematch.py PATH...             # only these files or directories
+  python tools/fakematch.py --ratchet           # barriers and gotos written in each file, with and without comment
+                                                # (hand-written src/ and include/, not the generated sources; a
+                                                # call of a helper that carries one is not counted)
+  python tools/fakematch.py --ratchet --base origin/main   # exit 1 when uncommented ones grew (CI)
+                                                # the total of uncommented barriers, or of uncommented gotos, higher
+                                                # than at <ref> (policy job); when a file's count rose, every file
+                                                # whose count changed is listed, so a form moved between files
+                                                # shows as one down and one up, and passes
 """
 
 from __future__ import annotations
@@ -652,9 +660,12 @@ def ratchet_files(ref: str | None) -> dict[str, str]:
 
 
 def report_ratchet(base: str, total: Counter, files: list[tuple[str, Counter, Counter]]) -> int:
-    """Print the ratchet's result; 1 when the total of uncommented barriers or of uncommented gotos grew."""
-    for path, b, a in files:
-        print(f"{path}: " + ", ".join(f"{k} {b[k]} -> {a[k]}" for k in RATCHET_KINDS if a[k] != b[k]))
+    """Print the ratchet's result; 1 when the total of uncommented barriers or of uncommented gotos grew. Each file
+    whose count changed is listed when any count grew (a move shows as one file down and another up); otherwise
+    only the totals."""
+    if any(a[k] > b[k] for _, b, a in files for k in RATCHET_KINDS):
+        for path, b, a in files:
+            print(f"{path}: " + ", ".join(f"{k} {b[k]} -> {a[k]}" for k in RATCHET_KINDS if a[k] != b[k]))
     grew = [k for k in RATCHET_KINDS if total[k] > 0]
     change = ", ".join(f"{k} {total[k]:+d}" for k in RATCHET_KINDS)
     if grew:

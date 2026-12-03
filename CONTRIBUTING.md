@@ -40,6 +40,10 @@ to be purged from the history.
    every definition). Give your file's own type a name of its own, or use the shared one.
    Never read a local you did not set, to leave a register alone: an argument that carries nothing is
    `UnkNoArg()` (`include/base/UnkNoArg.h`); `tools/fakematch.py --unset` lists such reads.
+   An empty barrier or a `goto` you keep has its one-line comment directly above it (CLAUDE.md,
+   "Readable source"): the count of those without one may not grow
+   (`tools/fakematch.py --ratchet --base origin/main`, CI). `--unneeded-barriers --write` removes the
+   barriers that change no function's code.
    A function you mark `NON_MATCHING(minor)` that calls or refers to something the original does
    not names it in the note with why it is harmless (`tools/ref_check.py` lists what differs).
    It counts as done (tier 2, verified equivalent) only when `tools/equiv_test.py --write` records
