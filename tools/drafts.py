@@ -218,10 +218,10 @@ def functions(src: Path) -> list[dict] | str:
 
 
 def verdict_digests(f) -> tuple[str, ...]:
-    """The digests a verdict of tools/equiv_test.py for this code carries (its `digest`, either format): what
+    """The digests a verdict of tools/equiv_test.py for this code carries (its `digest`, today's format): what
     promote --verdicts matches a verdict of a file with, besides the address."""
     import equiv_test
-    return equiv_test.digests(f.code, f.relocs)
+    return equiv_test.digests_of(f)
 
 
 def file_verdicts(paths: list[Path], state: dict) -> dict[int, tuple[str, str]]:

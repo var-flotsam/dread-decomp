@@ -432,15 +432,18 @@ class DigestByAddress(unittest.TestCase):
         self.assertEqual(legacy(self.code, self.call("_ZN4CFoo3BarEv")), legacy(self.code, self.call("_ZN4CFoo13fn_7100000100Ev")))
         self.assertEqual(legacy(self.code, self.call("g_foo")), legacy(self.code, self.call("g_unk_7100000900")))
 
-    def test_a_legacy_row_stays_current_until_rehashed(self):
+    def test_a_row_of_an_older_format_is_not_current_until_restamped(self):
         relocs = self.call("_Z13fn_7100000100P13UnkReflObject")
         row = {"address": "0x7100000100", "digest": equiv_test.legacy_digest(self.code, relocs), "verdict": "proved",
                "rules": str(equiv_test.RULES), "detail": ""}
-        both = equiv_test.digests(self.code, relocs)
-        self.assertTrue(equiv_test.current(row, both))
+        now = equiv_test.digests(self.code, relocs)
+        self.assertFalse(equiv_test.current(row, now))                                                  # legacy
+        self.assertFalse(equiv_test.current({**row, "digest": equiv_test.code_identity(self.code, relocs)}, now))  # "a1"
         self.assertTrue(equiv_test.digest(self.code, relocs).startswith(equiv_test.DIGEST + ":"))
-        self.assertTrue(equiv_test.current({**row, "digest": both[0]}, both))
-        self.assertFalse(equiv_test.current(row, both[0]))   # the legacy digest is never an "a1" one
+        self.assertTrue(equiv_test.current({**row, "digest": now[0]}, now))
+        # the "a1" identity still records addresses, as "a1" rows did
+        self.assertEqual(equiv_test.code_identity(self.code, self.call("_Z13fn_7100000100P13UnkReflObject")),
+                         equiv_test.code_identity(self.code, self.call("_Z13fn_7100000100P15ReflectedObject")))
 
 class Stale(unittest.TestCase):
     """tools/check.py fails a `proved` row that no longer describes the tree."""

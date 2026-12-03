@@ -233,6 +233,57 @@ from the Actions tab.
 For a stacked PR (based on another PR's branch), change its base to `main` *before* merging and
 deleting the lower branch; otherwise GitHub closes it.
 
+## The nightly re-judge
+
+Since 2026-12-03 (review item V3) the verdicts of `data/equivalence.csv` are judged again, not taken on trust.
+`tools/equiv_audit.py` runs `tools/equiv_test.py --rejudge` as a dry run (nothing is written) and compares each
+fresh verdict with the committed one:
+
+- **Nightly** (`check-local.yml`, job `rejudge`, after the 02:17 UTC check; by hand: run the workflow with
+  `rejudge` ticked): every `proved`, `tested` and `behaves` row, in four sequential parts, one `equiv_test.py`
+  process at a time (a single function can take 12 GB). About 2.5 hours; the job's timeout is 330 minutes.
+- **On a pull request** (the check job's last step but one): the claim rows the pull request adds or changes
+  against its merge base. More than 40 (a change of `RULES` or of the digest's format changes every row): a fixed
+  sample of 40, chosen by the sha256 of the address and said in the log; the nightly covers the rest. A pull
+  request that changes the proofs or the emulator test without changing a row is left to the nightly.
+
+**The rule.** proved > tested = behaves > inconclusive > fail (a `contradiction` or `not registers` ranks with
+fail). A fresh verdict worse than the committed one is a `DISAGREES` line and fails the job; a better one is listed
+(`better`) and does not. Two cases are "not reproduced" instead and are judged once more in the same job with twice
+the budget (`--budget 120`), failing only if still not reproduced: a `tested` or `behaves` row that comes back
+`inconclusive` (the emulator test's inputs, coverage and mutants are bounded by its budget), and any row with no
+fresh verdict (the process died or the source no longer builds). A `proved` row has no such allowance: the renaming
+walk and the symbolic proof are deterministic, run before the emulator and have no time bound, and a cross-check
+stopped at its bound keeps the verdict `proved`, so a `proved` row that comes back as anything else lost its proof.
+A fresh digest other than the row's is printed as a note; failing a stale row is `check.py`'s job.
+
+**When it fails.** Each `DISAGREES` line names the address, the source, the committed and the fresh verdict. The
+details are in the runner's checkout, never in the log (they may quote values the emulator saw):
+`build\equiv-nightly\pass1_<k>.json` and `pass2.json` (`build\equiv-ci\` for a pull request), with
+`equiv_test.py`'s own output beside them in `.log` files. Reproduce it locally with
+`python tools/equiv_test.py --version 2.1.0 --rejudge --only <address> --json build/x.json`. Then either the row is
+wrong (record the fresh verdict: `python tools/equiv_test.py --version 2.1.0 <file> --write`, with `--any-kind` for a
+`behaves` row, and move the function's mark as `CONTRIBUTING.md` says) or the tool changed (a fix to the proofs or
+the emulator test that should have raised `RULES`: raise it and judge every row again, `--rejudge --write`). A
+`not reproduced` row that keeps failing on budget alone can be judged with a larger `--budget` by hand; if it needs
+one every night, say so in the pull request that records it.
+
+**The digest** (`equiv_test.digest`, format "a2" since 2026-12-03) covers the function's bytes, what its
+relocations name, strings and constant-pool entries by content, and every other read-only range of our object it
+refers to (jump tables, lookup tables, constant objects, tables of pointers; `asmdiff.read_object`). A change of
+the digest's format raises `DIGEST`, not `RULES`: `python tools/equiv_test.py --version 2.1.0 --restamp` lists the
+rows whose old digest is of the code there is now and those it refuses; `--restamp --write` rewrites the former and
+leaves the latter.
+
+**Setup** (once per runner checkout; both places are inert until the repository variable `SELF_HOSTED_EQUIV` is
+`true`): copy the P-code oracle's caches, `build\port\abi_facts_v<N>.pickle` (N is `tools/abi_facts.py`'s
+`CACHE_VERSION`) and `build\port\pcode_cache.pickle`, from this clone into the runner's checkout
+(`_work\dread-decomp\dread-decomp\build\port\`; copies, not junctions, since a run adds words to the P-code cache;
+copy the facts again when `CACHE_VERSION` is raised). Ghidra
+must be installed for words the cache lacks (`tools/ghidra/pcode.py`). `equiv_audit.py` names any missing input
+and fails before it judges anything. Then set the variable, run the workflow by hand with `rejudge` ticked once,
+and watch it finish.
+
 ## The weekly sampled read
 
 The checks cannot say whether a function reads as source. Once a week, read 20 of the functions that were

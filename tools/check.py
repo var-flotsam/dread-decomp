@@ -581,14 +581,14 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
     tree, for a row that still says `pass` (retired with RULES 6), and for the functions marked
     NON_MATCHING(functional) (`functional`, addresses) without a current `behaves` row. `statuses` maps an address
     to its status in src/, `where` to the (object, symbol) pairs defining it; `digest_of(object, symbol)` returns
-    equiv_test.digests of that function, its digest in each format a row may have been written in (the objects are
+    equiv_test.digests of that function, the digests a current row may carry (today's format only; the objects are
     read by default). The `tested` rows that no longer describe the tree go to `tested`, when given: a warning,
     not a failure (the module's docstring)."""
-    objects: dict[Path, dict[str, tuple[str, str]]] = {}
+    objects: dict[Path, dict[str, tuple[str, ...]]] = {}
 
-    def read(obj: Path, symbol: str) -> tuple[str, str] | None:
+    def read(obj: Path, symbol: str) -> tuple[str, ...] | None:
         if obj not in objects:
-            objects[obj] = {f.symbol: equiv_test.digests(f.code, f.relocs) for f in asmdiff.read_object(obj)}
+            objects[obj] = {f.symbol: equiv_test.digests_of(f) for f in asmdiff.read_object(obj)}
         return objects[obj].get(symbol)
 
     digest_of = digest_of or read
