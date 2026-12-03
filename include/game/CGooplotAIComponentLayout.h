@@ -43,16 +43,43 @@ struct UnkGooplotPointList : base::UnkLinkedList<UnkGooplotPoint> {
     }
 };
 
-// The owner, as far as its transform at +0x38.
+namespace base::reflection {
+struct ReflectedObject;
+}
+struct UnkFlagged;
+struct UnkGooplotAI;
+struct UnkSource_7100286798;
+
+// The owner (the actor): its transform at +0x38, its movement component, the AI component at +0x240 and
+// the flags set when it turns (+0x3c0) or moves (+0x3b0).
 struct UnkGooplotOwner {
     u8 pad_0x0[0x38];
     UnkXform xform;  // 0x38
+    u8 pad_0x94[0x1f0 - 0x94];
+    base::reflection::ReflectedObject* movement;  // 0x1f0
+    u8 pad_0x1f8[0x20];
+    UnkFlagged* field_0x218;
+    u8 pad_0x220[0x20];
+    UnkGooplotAI* ai;  // 0x240
+    u8 pad_0x248[0x3b0 - 0x248];
+    bool field_0x3b0;
+    u8 pad_0x3b1[0xf];
+    bool field_0x3c0;
 };
+static_assert(__builtin_offsetof(UnkGooplotOwner, ai) == 0x240, "placeholder layout");
+static_assert(__builtin_offsetof(UnkGooplotOwner, field_0x3c0) == 0x3c0, "placeholder layout");
 
 struct UnkGooplotAI {
-    u8 pad_0x0[0x30];
+    u8 pad_0x0[0x10];
+    UnkSource_7100286798* nav_source;  // 0x10, what fn_7100413fd0 reads the navigation flags from
+    u8 pad_0x18[0x18];
     UnkGooplotOwner* owner;  // 0x30
-    u8 pad_0x38[0x147d0];
+    u8 pad_0x38[0x147f8 - 0x38];
+    s32 jumps;  // 0x147f8, the jumps left (the tunable's count at reset)
+    u8 pad_0x147fc[0xc];
     UnkGooplotPointList points;  // 0x14808
+    u8 pad_0x14830[0x14871 - 0x14830];
+    bool field_0x14871;
 };
 static_assert(__builtin_offsetof(UnkGooplotAI, points) == 0x14808, "placeholder layout");
+static_assert(__builtin_offsetof(UnkGooplotAI, field_0x14871) == 0x14871, "placeholder layout");

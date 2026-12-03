@@ -110,7 +110,7 @@ u32 fn_710059c04c(UnkGooplotAI_l59c04c* self, UnkGooplotMsg_l59c04c* msg) {
     }
     if (self->field_0x147f8 < 1) {
         self->field_0x146d8 = false;
-        fn_710059aa2c(reinterpret_cast<UnkGooplotAI_b55*>(self));
+        fn_710059aa2c(reinterpret_cast<UnkGooplotAI*>(self));
     }
     return result;
 }

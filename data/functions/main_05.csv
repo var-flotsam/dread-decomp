@@ -2563,7 +2563,7 @@ address,size,name,name_source,subsystem,status
 0x71005951fc,288,CGooplotJumpAttack_Update,inferred,game/ai?,O
 0x710059531c,784,fn_710059531c,unknown,game/ai?,U
 0x710059562c,648,fn_710059562c,unknown,game/ai?,U
-0x71005958b4,848,fn_71005958b4,unknown,game/ai?,U
+0x71005958b4,848,fn_71005958b4,unknown,game/ai?,m
 0x7100595c04,160,fn_7100595c04,unknown,game/ai?,O
 0x7100595ca4,140,fn_7100595ca4,unknown,game/ai?,O
 0x7100595d30,156,fn_7100595d30,unknown,game/ai?,O

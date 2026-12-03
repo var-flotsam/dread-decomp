@@ -12,6 +12,8 @@
 #include "game/CCharClassAIComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
+#include "game/CGooplotAIComponent.h"
+#include "game/CGooplotAIComponentLayout.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
@@ -19,25 +21,6 @@
 #include "types.h"
 
 using base::reflection::ReflectedObject;
-
-struct UnkSource_7100286798;
-struct UnkFlagged;
-struct UnkGooplotAI_l5958b4;
-void fn_710059ae78(UnkGooplotAI_l5958b4* ai);
-
-// A direction queued on the AI's list.
-struct UnkGooplotDirNode_l5958b4 {
-    UnkVec3f dir;
-    UnkGooplotDirNode_l5958b4* next;  // 0x10
-};
-
-struct UnkGooplotAI_l5958b4 {
-    u8 pad_0x0[0x10];
-    UnkSource_7100286798* nav_source;  // 0x10
-    u8 pad_0x18[0x14808 - 0x18];
-    base::UnkLinkedList<UnkGooplotDirNode_l5958b4> directions;  // 0x14808
-};
-static_assert(__builtin_offsetof(UnkGooplotAI_l5958b4, directions) == 0x14808, "layout");
 
 struct UnkGooplotMovement_l5958b4 {
     void** vtable;
@@ -47,25 +30,9 @@ struct UnkGooplotMovement_l5958b4 {
     void vf_0x260() { reinterpret_cast<void (*)(UnkGooplotMovement_l5958b4*)>(vtable[0x260 / 8])(this); }
 };
 
-struct UnkGooplotOwner_l5958b4 {
-    u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
-    u8 pad_0x94[0x1f0 - 0x94];
-    ReflectedObject* movement;  // 0x1f0
-    u8 pad_0x1f8[0x20];
-    UnkFlagged* field_0x218;
-    u8 pad_0x220[0x20];
-    UnkGooplotAI_l5958b4* ai;  // 0x240
-    u8 pad_0x248[0x3b0 - 0x248];
-    bool field_0x3b0;
-    u8 pad_0x3b1[0xf];
-    bool field_0x3c0;
-};
-static_assert(__builtin_offsetof(UnkGooplotOwner_l5958b4, field_0x3c0) == 0x3c0, "layout");
-
 struct UnkGooplotJump_l5958b4 {
     void** vtable;
-    UnkGooplotOwner_l5958b4* owner;  // 0x8
+    UnkGooplotOwner* owner;  // 0x8
     u8 pad_0x10[0x54];
     UnkVec3f dir;  // 0x64
     u8 pad_0x70[0x10];
@@ -139,9 +106,10 @@ static inline UnkNavMeshManager* NavMeshManager() {
     return manager;
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     const f32 half_pi = 1.57079637f;
-    UnkGooplotAI_l5958b4* ai = self->owner->ai;
+    UnkGooplotAI* ai = self->owner->ai;
     fn_710059ae78(ai);
     ReflectedObject* object = self->owner->movement;
     UnkGooplotMovement_l5958b4* movement =
@@ -166,7 +134,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     angle.x = -(atan2f(-self->dir.y, -self->dir.x) + half_pi);
     // The result is dropped in the original.
     WrapAngles3ToPi(&angle);
-    UnkGooplotOwner_l5958b4* owner = self->owner;
+    UnkGooplotOwner* owner = self->owner;
     owner->xform.SetAngle(angle);
     owner->field_0x3c0 = true;
 
@@ -187,13 +155,14 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
         owner->field_0x3b0 = true;
     }
 
-    base::UnkLinkedList<UnkGooplotDirNode_l5958b4>& directions = ai->directions;
+    // The way back, as a jump point.
+    UnkGooplotPointList& points = ai->points;
     UnkVec3f back = -self->dir;
-    UnkGooplotDirNode_l5958b4* node = static_cast<UnkGooplotDirNode_l5958b4*>(
-        directions.allocator->Allocate(sizeof(UnkGooplotDirNode_l5958b4), 8, directions.flags));
+    UnkGooplotPoint* node =
+        static_cast<UnkGooplotPoint*>(points.allocator->Allocate(sizeof(UnkGooplotPoint), 8, points.flags));
     if (node) {
-        node->dir = back;
+        node->value = back;
         node->next = nullptr;
-        directions.PushBack(node);
+        points.PushBack(node);
     }
 }

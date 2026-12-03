@@ -4,32 +4,23 @@
 // otherwise hands the owner to the AI component's fn_710059aa2c. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CGooplotAIComponent.h"
+#include "game/CGooplotAIComponentLayout.h"
 #include "game/UnkManager_71726af468.h"
-
-struct UnkGooplotAI_b55 {
-    u8 pad_0x0[0x147f8];
-    s32 field_0x147f8;
-};
-
-struct UnkGooplotOwner_b55 {
-    u8 pad_0x0[0x240];
-    UnkGooplotAI_b55* ai;
-};
 
 struct UnkGooplotJumpAttack_b55 {
     u8 pad_0x0[8];
-    UnkGooplotOwner_b55* owner;
+    UnkGooplotOwner* owner;
     u8 pad_0x10[0x20];
     u32 state;
     u8 pad_0x34[0x24];
     u32 field_0x58;
 };
 
-void fn_710059d3ec(void* member, UnkGooplotOwner_b55* owner);
+void fn_710059d3ec(void* member, UnkGooplotOwner* owner);
 
 void fn_7100595ca4(UnkGooplotJumpAttack_b55* self) {
-    UnkGooplotAI_b55* ai = self->owner->ai;
-    if (ai->field_0x147f8 <= 0) {
+    UnkGooplotAI* ai = self->owner->ai;
+    if (ai->jumps <= 0) {
         fn_710059aa2c(ai);
     } else {
         self->state = 3;
