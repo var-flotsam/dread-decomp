@@ -130,6 +130,7 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - Inferred names (name_source `inferred`, through `rename.py` with the evidence in `data/names.csv`): pick classes whose functions are all `O`, none in `data/equivalence.csv`, and skip any placeholder a generated directory references; name only what the code shows (reflected char-class members by offset from `gen_fields.py`), keep a placeholder where a name would guess, and have a fresh reviewer that has not seen the reasoning judge each name right, vague or wrong, reverting all but the right ones. The pilot cost about $0.66 a landed name (16 of 22, two review rounds), later batches about 40k subagent tokens a name (session log, #649, #654, #655, #657, #658).
 - A proved draft held on a declaration is often held by the weaker declaration on the other side, not by the draft: fix the caller's or header's (a 32-bit count where the loop runs 64-bit, a `void` where the definition returns `bool`, `void*` where callers pass strings and a flag) and the draft needs no cast; 12 of 71 placed that way, the other 59 need a layout batch (40), another declaration fix (7), or a closer look (3 not ready, 9 sent back) ([#862](#session-log-newest-first)).
 - Steering forms that come out for free: of 310 empty barriers only 8 left every object unchanged; offset casts often do (843 hits down to 473), replaced by a typed member at the offset, existing or a `field_0x..` split from padding. They stay where the byte pointer drops alias information, where users read different types at one offset, or where the base is a generic type. Accept each edit only when `tools/objsame.py compare` prints UNCHANGED for the file and every includer of an edited header (session log, #647, #650, #651).
+- A proved draft whose own definition is typed while every caller declares the function another way is promoted by moving the self type into a header under `include/`, putting the one declaration in the unit's header and casting at each call (#890, six); a draft that views a keyed or pointer array under a type of its own takes the callee's container type when the layouts agree, and the callers and the callee then share one declaration (#892, three); a draft that is a copy of a unit's source plus one function goes into that unit's file and is retired with `drafts.py absorb --write` (#891, seven). `equiv_test.py --drafts --prove-only --json` then a dry `drafts.py promote --verdicts` gives the held list in about two minutes, and `decl_check.file_problems` on the draft placed at its `src/` path lists every problem, not the first one (session log, #890 to #893).
 
 **Names and batch runs**
 - Inferred function names through the Message Batches API (`tools/name_batch.py`): one request proposes a name with one line of evidence or declines, a separate request that sees only the code, the name and that line judges it right, vague or wrong, and `apply` renames through `rename.py` only what was judged right on true evidence. Fixed role verbs (`_Destroy`, `_DestroyAndDelete`, `_InitStatics`); units without a class name take no prefix; a behavioural name for a function nothing under `src/` calls, with no string or reflected member in its evidence, is held. About 1,700 names at 2 to 7 cents a landed name (session log, #665, #678, #679, #683 to #707).
@@ -175,6 +176,9 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A candidate's text is screened by one shared definition of the forbidden spellings (`tools/dread/forms.py`: `__asm`, `_Pragma`, directives other than a project include, digraphs, trigraphs, raw strings, digit separators, `// build-flags:`); a raw string or a digit separator hides everything after it from the comment masking. `tools/dread/limited.run(cmd, timeout)` runs any untrusted compile with a time limit and kills its process tree (session log, #881).
 - `tools/fnlist_check.py` guards the denominators: no address, size, row or `L` flag of `data/functions/` changes unless the generator or its inputs do (hosted), and each equals what the generator derives from the dump (self-hosted; `--derived` regenerates in about 75 s); the 654 commits of its history showed no change after the first generation (session log, #880).
 - `asmdiff.symbol_address` maps a name to an address only by a whole `fn_<addr>` identifier or a whole tag ending in `_fn_<addr>`: the strict last-component rule would unmap 9,717 matching template instances; `check.py` warns `NOTE-STALE` for a note on a function its own file matches (session log, #883).
+- The six libc calls whose effect is known (`strcmp`, `strlen`, `memcmp` write nothing; `memcpy`, `memmove`, `memset` write only their destination) run as the C library does under the strict test, on both sides, and are not numbered among the calls (`LIBC_EFFECTS`, RULES 11); that rule alone made two `behaves` rows inconclusive, because a copy whose length comes from an unknown call or from random memory now runs past the access bound. Four more harness faults failed functions that behave: an out-parameter fill wider than its object, an escaped object's extent cut short by an unrelated local, an empty literal anchored to another table's string tail, and a self-call comparing argument registers the function never takes (`_IR_SKIP` could not strip `dereferenceable(N)`) (session log, #888).
+- The memory growth of a proved function's cross-check (0x710014d9e8, about 0.5 GB per 15 s) is not live Python objects: tracemalloc counts 1.1 GB in a 4.5 GB process, the kept machines and stack sets stay small, and the cause (transient allocations, fragmentation or native memory) is not found; the bound keeps the row `proved` (session log, #888).
+- The digest of a verdict row ("a2") covers every read-only range its function's relocations reach, by bytes and by how the function reaches it, and the ranges those point into; an unnamed target (a jump table) reaches to the next named symbol, the next relocation target in its section or the section's end, so it can only change more often, never less. `equiv_test.py --restamp` moves "a1" rows to "a2" and refuses a row that matches no format of the current code. The verdicts are judged again nightly and on a changed row by `tools/equiv_audit.py`: a worse fresh verdict fails, a `tested` or `behaves` row that comes back inconclusive gets one more pass at twice the budget, and a `proved` row has no allowance (session log, #889).
 
 **Port: shaders**
 - `.bshdat` layout, the GLSL in each stage's debug section, and the two rewrites glslang needs (block `location` to the compiler's binding, `GL_NV_explicit_typecast`): [shader packages parsed](#session-log-newest-first).
@@ -233,7 +237,281 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 4ec30c4b597a590d6efaa700069c7d56e3eab86e -->
+<!-- journal_sync: through e70642ab276c6fe068fc0753a2a3eeaf82393beb -->
+
+**CGooplotAIComponent's layout takes the jump views: 1 promoted (#893, 2026-12-03).**
+
+This is a layout batch for one class, CGooplotAIComponent (`include/game/CGooplotAIComponentLayout.h`, from #890). The held draft of 0x71005958b4, CGooplotJumpAttack's leap, had its own views of the AI component and its owner. It now uses the class layout and is promoted as `NON_MATCHING(minor)`, proved by `tools/equiv_test.py` (symbolic) on its final text.
+
+The CWeaponMovement draft (0x7100ac82c0), planned for this pull request too, is not in it. Why is below.
+
+### The layout
+
+- **`UnkGooplotAI`** gains:
+  - the navigation source at +0x10;
+  - the jump count at +0x147f8 (named `jumps`, as the jump attack's check reads it);
+  - the flag at +0x14871.
+
+  The list of jump points at +0x14808 was already there. The draft's list of directions is that list: a 12-byte vector and the next pointer at +0x10. So the draft's push of the reverse direction is now a push of a `UnkGooplotPoint`.
+- **`UnkGooplotOwner`** (the actor) gains:
+  - the movement component at +0x1f0;
+  - the object at +0x218;
+  - the AI component at +0x240;
+  - the move and turn flags at +0x3b0 and +0x3c0.
+- **`include/game/CGooplotAIComponent.h`** declares fn_710059ae78 once, over `UnkGooplotAI`. Before, the draft and fn_7100596bd0 each had a copy over their own view. fn_710059aa2c is declared there over `UnkGooplotAI` too, instead of the jump attack's `UnkGooplotAI_b55`. Its three other callers cast to the new type.
+
+### Views moved onto it
+
+- `src/game/CGooplotUndoJumpAttack/fn_7100596bd0.cpp`: the undo jump's leap, the draft's twin. Its AI and owner views are gone. Its code is unchanged, so its `proved` row still holds.
+- `src/game/CGooplotJumpAttack/CGooplotJumpAttack_Start_b55.cpp` (fn_7100595ca4, still matching): its AI and owner views are gone.
+
+`tools/baseline.py compare` over the 11 sources that include the two headers (plus fn_7100596bd0.cpp): 0 changed.
+
+These views stay for now, each with fields the layout does not have yet:
+- the component's own sources (`CGooplotAIComponent_Message_l59c04c.cpp`, `_Reset_b49.cpp`, `_Stop_A3_b68.cpp`);
+- `CGooplotJumpAttack_Check_ovb0123.cpp`: the flag at +0x121e, the class at +0x1610, and the start position and angle.
+
+No barrier or other steering form was added.
+
+### Why CWeaponMovement is not here
+
+0x7100ac82c0 is held on its callees' types, not on CWeaponMovement's layout:
+- The setter it calls is declared over `UnkWeakRefAt<0>`.
+- fn_710092f0b4 takes `UnkWeakTargetSlot_A5_b63`, local to the CMeleeComponent source: a 0x40-byte slot with its handle at +0x8 and flags at +0x3c. The draft's 0x48-byte hit record has its 12-word parameter block over that space.
+
+Making the record one type with that slot needs a layout of its own. Separately, the class's three existing views disagree in member types:
+- the owner at +0x30 (a weak target in one, a damage-handler owner in the draft);
+- +0x230 (a counted object, or a weak handle);
+- the damage request at +0x348.
+
+So one CWeaponMovement layout is a batch of its own, longer than this one had time for.
+
+**Held drafts use their callees' container types: 3 promoted (#892, 2026-12-03).**
+
+Four held drafts each viewed a keyed or pointer array under a type of their own, so their call to the array's reserve did not match the callee's declaration. Where the draft's view and the callee's type have the same layout, the draft now spells the callee's type, and the callers and the callee share one declaration in a header. Three of the four are promoted as `NON_MATCHING(minor)`, proved on their final text by `tools/equiv_test.py` (rows written with `--write-from`). The fourth stays a draft.
+
+| Address | Promoted to | Container type now | Proof |
+|---|---|---|---|
+| 0x7100c8bd98 | `src/game/UnkTU2200/fn_7100c8bd98.cpp` | `UnkCutSceneRecordArrays_lc8bec8` (the reserve fn_7100c8bec8's) | symbolic |
+| 0x710112fb38 | `src/game/UnkTU2704/fn_710112fb38.cpp` | `base::global::CRntVector<UnkReflValue>` | symbolic |
+| 0x7100da2100 | `src/game/UnkTU2530/fn_7100da2100.cpp` | `UnkRefPtrArray` (the reserve fn_7100da2900's) | symbolic |
+| 0x7100e71858 | stays in `drafts/` | | |
+
+### How the layouts were checked
+
+The member offsets come from the struct definitions, confirmed by `static_assert`s and by compiling. Each changed source was then compared before and after with `tools/baseline.py` (86 files: the sources touched and every includer of the edited headers). The only change is in the functions added.
+
+- **0x7100c8bd98.** The draft's view had values at +0x0, keys at +0x8, count, capacity, step and flags at +0x10 to +0x1c, and the allocator at +0x20. That is `CRntSmallDictionary`'s layout. Its 0x18-byte record (two string ids and a word) has the size and offsets of `UnkCutSceneRecord_lc8bec8`, the reserve's element type. So the function takes `UnkCutSceneRecordArrays_lc8bec8`.
+  - `include/game/UnkTU2200.h` now declares fn_7100c8bec8 and fn_7100c8bd98. The local copies are gone from `UnkTU2200_AppendEntry_lc904ac.cpp` and `UnkTU2200_Records_ovb0239.cpp`.
+  - The 0xa0-byte record's map at +0x70 is now that type in `UnkTU2200_Records_ovb0239.cpp` and `UnkTU2200_Construct_lc8d58c.cpp`. Before, it was a dictionary of `UnkStrIdPair_b239`, the same layout. Changing both files keeps their two definitions of the record identical (struct_check).
+- **0x710112fb38.** The reserve fn_7101130010 had a local view, `UnkReflValueArray`: data, count, capacity, two words, flags and the allocator, 0x28 bytes. That is `CRntVector`'s layout, so it now takes `base::global::CRntVector<UnkReflValue>`. Its only declaration is in `include/game/UnkTU2704.h`, and it still matches.
+  - The draft uses the same type. Its fresh-element constructor became an `InitEmpty` helper over `UnkReflValue`.
+- **0x7100da2100.** The draft's list had the layout of the reserve's `UnkRefPtrArray`: data, count, capacity, step, the flag at +0x14, flags and the allocator.
+  - `UnkRefPtr` and `UnkRefPtrArray` move out of `src/game/GUI/CCustomMarkersDialog/fn_7100afe1d0.cpp` into `include/game/UnkRefPtrArray.h`.
+  - fn_7100da2900 is declared once, in a new `include/game/UnkTU2530.h`.
+  - The draft's entry type now derives from `UnkRefObject` (its pointer at +0x10 checked by a static_assert), so the entries are `UnkRefPtr`s cast down from the base.
+  - fn_7100da27f4 (`src/game/UnkUnit2530_RefPtrPushBack_b46.cpp`) took the same array as `CRntVectorReloading<UnkRefObject*>`. It now takes `UnkRefPtrArray` with the same body and still matches: `UnkRefObject`'s reference count is a union member, which already makes the count reload. The example in `CRntVectorReloading.h`'s comment that cited it is dropped.
+- **0x7100e71858 stays a draft.** The layouts agree: the reserve fn_7100e71984 takes `CRntSmallDictionary<CStrId, UnkIdWords4>`, and the 0x18-byte record has the id at +0 and words at +0x8 to +0x14. But `UnkIdWords4` is local to `src/game/CMinimapDef_ShrinkToFit_b49.cpp` and move-only: its id is an `UnkMovedStrId`, which has no copy, and its destructor releases the id by hand.
+  - The draft copy-constructs records. Using the callee's type would need a copy constructor that copies the id as a `CStrId` through a cast, or a change to the id's type in that file's matched code.
+  - Both belong to a layout batch for that record rather than to this respelling.
+
+No new barrier or other steering form was added.
+
+**Seven held drafts move into their units' files: 7 promoted (#891, 2026-12-03).**
+
+Seven held drafts were each a copy of a unit's existing source plus one new function, so they could not be promoted as files (`drafts.py promote` would have defined the unit's matched functions twice). Each new function now goes into its unit's file in `src/`, written against that file's types, and the draft is removed with `drafts.py absorb --write`. All seven prove equivalent on their final text in their new files (`tools/equiv_test.py`: six by the symbolic proof, one by the register-renaming walk; rows written with `--write-from`), so all seven become `NON_MATCHING(minor)` (U -> m).
+
+| Address | Into | Proof |
+|---|---|---|
+| 0x710002589c | `src/base/UnkUnit32/UnkTransformNode.cpp` | symbolic |
+| 0x71001dea8c | `src/game/UnkTU260/UnkTU260_Render_ovb0237.cpp` | symbolic |
+| 0x71001fca5c | `src/game/UnkTU280/UnkTU280_Scene_ovb0254.cpp` | symbolic |
+| 0x7100f86fec | `src/game/UnkTU2601/UnkTU2601_Entries_ovb0224.cpp` | symbolic |
+| 0x7100fc39b0 | `src/game/UnkTU2621/UnkTU2621_Save_ovb0235.cpp` | symbolic |
+| 0x71011a5798 | `src/game/UnkTU2737/UnkTU2737_Scheduler_ovb0253.cpp` | symbolic |
+| 0x7101238c14 | `src/game/UnkTU2772/UnkTU2772_voice_ovb0149.cpp` | walk |
+
+Every other function in the touched files keeps its status (`tools/baseline.py compare` over the nine sources and the includers of the edited headers: the only change in each file is the added function; `check.py --update` changes exactly the seven rows).
+
+### Changes to existing sources
+
+- `UnkTransformNode.cpp`: the node's layout gains the 16-word local matrix at +0x84 and the flag at +0xcd that 0x710002589c reads; the existing two functions still match.
+- `include/game/UnkTU32.h` now declares fn_7100025d10 (its local declaration in `UnkUnit32_SetFlag_b65a1.cpp` is gone); `include/game/UnkTU280.h` declares fn_71001fca5c (its local declaration in `CSceneManager.cpp` is gone).
+- `UnkTU2601_Entries_ovb0224.cpp`: the shared `FindSlot_ovb0224` helper gains an empty barrier (commented) that keeps an empty table's null slot from being assumed away; without it 0x7100f86fec's control flow differs. fn_7100f87140, its other user, still matches.
+- `UnkTU280_Scene_ovb0254.cpp`: a `Reallocate_ovb0254` helper with a commented barrier (the destination pointer stepped per entry).
+- `include/game/UnkTU2737.h`: fn_71011a5798 takes its definition's types, `(UnkObj_71011a50cc*, bool only_flagged, f32 dt)` in place of `(…, u32 index, f32 value)`; the three callers pass 0 or a bool and compile unchanged (baseline compare). The definition views the constructor's type as the scheduler (said in its comment).
+- The voice file gains the ring-of-queues types for 0x7101238c14 (a link base for the ring, typed entries in place of the draft's byte offsets).
+
+### How the drafts' copies differed from `src/`
+
+The drafts' copies of the already-defined functions were older texts, not other types, except where noted:
+- 0x710002589c: the draft copied the transform unit and carried its own, smaller transform-node struct; the function went into `UnkTransformNode.cpp` and uses that file's struct, extended.
+- 0x71001dea8c: local declarations instead of headers, a `noinline` attribute, a literal `true` where src passes `1`, and three extra unmatched functions not carried over.
+- 0x71001fca5c: `may_alias` typedefs and an `always_inline` copy helper; an explicit growth expression where src has `GrownCapacity`.
+- 0x7100f86fec: `always_inline` attributes, a memcpy link, a member-pointer allocation call and a different vector type for the records; none was needed in src's text.
+- 0x7100fc39b0: `always_inline` destructors and path join, a `noinline` callee and an explicit growth expression.
+- 0x71011a5798: another parameter order for fn_71011a5ac0 (the draft's would not compile against src's) and two extra functions not carried over.
+- 0x7101238c14: its copies matched src's in text; its own declarations of the lock functions took `void*` where `include/game/UnkTU2772.h` has `UnkAtkLock*`.
+
+**Callers take the typed declaration: 6 proved drafts promoted (#890, 2026-12-03).**
+
+Six of the drafts that `tools/equiv_test.py` proves equivalent were held because their own definition is typed while every caller declared the function another way (`void*`, `void()`, or a caller-local struct). This is the shape #862 called "the other side was the weaker declaration". For each one, the function's self type now lives in a header under `include/`, the function's one declaration goes in its unit header, and each caller's local declaration is replaced by that header. Every draft was proved again on its final text (`--prove-only`) before `drafts.py promote --write`. All six are now in `src/` as `// NON_MATCHING(minor)`, tier 2, with a `proved` row (symbolic) in `data/equivalence.csv` from a full `equiv_test.py` run on the moved files, with no fail and no contradiction.
+
+The survey behind this work: 59 drafts are proved (re-run today, the same 59 as #862). No single class holds more than 2 of the held ones, so no one-class layout batch frees 4 or more. These six were the cheapest group.
+
+### Promoted (6, all tier 2, proved by symbolic)
+
+| Function | Self type, header | Declaration | Callers changed |
+|---|---|---|---|
+| 0x7100ac6ed0 (CWeaponMovement, the part number a hit's collision object names) | `UnkActor` (its container at +0x2a0 is already `field_0x2a0`); new `game/UnkHitInfo.h` (`UnkHitInfo`: the weak handle of the object hit) | `game/CWeaponMovement.h` | `fn_7100ac79d8.cpp`: it now uses `UnkHitInfo` instead of its local copy and casts its local actor view at the call |
+| 0x710059b7ec (CGooplotAIComponent, takes the last jump point) | new `game/CGooplotAIComponentLayout.h` (`UnkGooplotAI`: owner +0x30, point list +0x14808, with the list's `RemoveAt`) | `game/CGooplotAIComponent.h` | `CGooplotUndoJumpAttack_Start_l596914.cpp`: `static_cast` from the actor's AI-component slot (`void*`) |
+| 0x7100b06c00 (GUI::CDisplayObjectDef, the case-insensitive tree search with a resume cursor) | new `game/GUI/CDisplayObjectDefLayout.h` (`UnkDisplayObjectDef`, 0x90 bytes) | `game/GUI/CDisplayObjectDef.h` (now includes `CRntString.h`) | `UnkUnit1717_FindFirst_A5_b69.cpp`: elements `static_cast` to the definition and the key read as a `CRntString` |
+| 0x7101198978 (cutscene manager, lists the cutscenes not played yet) | new `game/UnkCutsceneManager.h` (`UnkCutsceneManager`: the unplayed list +0xae8, section id +0xb18) | `game/UnkTU2730.h` | `UnkTU2553_Registry_ovb0206.cpp`: `static_cast` of the manager singleton `g_unk_7101d47330` |
+| 0x7100caacd0 (CBTObserverComponent, the observer's first callback) | new `game/UnkObserverSlotMap.h`: the map at +0x128 of deferred callback sets (`UnkObserverSlot` is `base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>`, which is 0x80 bytes, as the slot is) | `game/CBTObserverComponent.h` | `CBTObserverComponent.cpp`: stores it as a `void()` callback through `reinterpret_cast`, the same way as its two siblings |
+| 0x710115fe20 (CLifeComponent, the object a cached weak handle refers to) | new `game/UnkLifeHolder.h` (`UnkLifeHolder`: owner +0x30, weak handle +0x48) | `game/CLifeComponent.h` (it was `void(UnkHolder*)`; it returns the object) | four callers already cast to `UnkHolder*`: `CBossCameraCtrl_Targets_ovb0008.cpp`, `CDrop_Members_ovb0105.cpp`, `CElectrifyingAreaComponent_Shape_ovb0110.cpp` (their `struct UnkHolder;` lines dropped) and `CBossAIComponent/fn_71003ad8e4.cpp` (its local `UnkHolder` view stays) now cast to `UnkLifeHolder*` |
+
+Bringing 0x7100caacd0 in made a second copy of `fn_7100ca0118` (the call into the breakable tiles' deferred set). Its one declaration is now in `game/CBreakableTileGroup.h`, spelled with the set's template type. `CBreakableTileGroup.cpp` keeps its `UnkTileEventSet` alias for that type and drops its prototype. The draft's cast of the slot to an opaque `UnkTileEventSet` is gone. A `struct UnkTileEventSet` forward declaration in the header could not be used: the unit's alias and `CBTObserverComponent_Containers_ovb0055.cpp`'s forward declaration conflict with it.
+
+### Where the typed parameter is not the callers' own type
+
+None of the callers contradicts a parameter. Their views place the same members at the same offsets. But they reach the object through views of their own, so they cast at the call:
+- `fn_7100ac79d8` reads the actor's +0x2a0 as a reflected object.
+- The life component's callers have a holder whose +0x48 child has the object at +0x10. That is the weak handle and its target, as `UnkLifeHolder` has it.
+- The Gooplot, cutscene and display callers hold `void*`.
+
+`UnkDisplayObjectDef` and `UnkObserverSlotMap` are second views of objects that a source in `src/` also lays out: `UnkDisplayObjectDef_ovb0108` in `CDisplayObjectDef_Lifecycle_ovb0108.cpp`, and `UnkBTObserver` in `CBTObserverComponent.cpp`. Each header says so. Moving those files onto the shared layout is a layout batch of its own: the item vector's element type and the untyped pair of arrays at +0x128 would change.
+
+### Not promoted
+
+- 0x7101053850 and 0x7101053968 (UnkTU2656, the effect player's fades) were in scope as the last pair and are dropped. The colour argument is a placeholder `UnkVec_710048a194` that the dozen callers build as packed `{xy, z}` words. Typing it as three floats would change how they build it. 0x7101053968's header declaration also orders its float and pointer arguments differently from the definition, so every call would have to be rewritten. The effect player is a `u8[1]` member of `UnkGameManager` at +0x1040. That pair needs a layout batch for the effect player and its colour.
+
+### Reusable
+
+- `equiv_test.py --drafts --prove-only --json` and then a dry `drafts.py promote --verdicts` gives the current held list in about two minutes. Placing each draft at its `src/` path and calling `decl_check.file_problems` lists every problem, not just the first one the note keeps.
+- Since #862, promote refuses a draft whose file defines functions `src/` already defines. 0x710002589c and 0x7101238c14 are held on that check now, not on a layout.
+
+### Gates
+
+Run on the head commit's tree, with origin/main at c7e1f4359 (it has not moved since):
+- `check.py --version 2.1.0 --update`: exit 0, with no `REGRESSION`, `DUPLICATE`, `RELOC` or `REFS` line. The six rows go `U` to `m` and nothing else changes in `data/functions` (no `O` lost). The 257 `EQUIV-UNJUDGED` warnings were already on main.
+- `baseline.py compare` over every caller and every includer of `CWeaponMovement.h`, `CLifeComponent.h`, `UnkTU2656.h` and `UnkGameManager.h` (861 files, tag saved before any edit): 0 changed. `CBreakableTileGroup.cpp` and `CBTObserverComponent_Containers_ovb0055.cpp` compile as before (5/7 and 16/16, the same as main).
+- `decl_check.py --strict --base origin/main`: PASS (multi-file 166 -> 166, extra copies 251 -> 251, no new definition-type difference).
+- `struct_check.py --base origin/main`: PASS.
+- `policy_check.py --base origin/main`: 0 problems. The whole tree: 0 problems.
+- `fnlist_check.py --base origin/main`: exit 0.
+- `fakematch.py --unset --strict`: exit 0 (only the original's own unset reads).
+- `rename.py --check`: 0 problems.
+- `gen_commands.py --check`: current.
+- Tool tests: 2,252 OK.
+
+**Verdicts are re-judged nightly and on change; the digest covers all read-only data (#889, 2026-12-03).**
+
+Review item V3 (`docs/reviews/2026-12-01/followups.md`): the verdicts of `data/equivalence.csv` were committed claims (`check.py` checks only a row's verdict, rules and digest), and the digest left out read-only data other than strings and constant-pool entries. Now the committed verdicts are judged again by CI, and the digest covers all read-only data a function refers to.
+
+### The digest ("a2")
+
+- **Before ("a1"):** sha256 of the function's bytes in our object and, per relocation, what it names (a symbol as the original address it stands for, else as spelled, plus the addend). A section-relative reference counted by content only when it pointed into `.rodata.str*` (the string) or `.rodata.cst*` (that pool entry); any other section-relative reference (a jump table's `.LJTI` label, a switch lookup table, local constant data) counted as nothing at all, not even its offset, and a named constant object counted by its name only, not its bytes.
+- **Now ("a2"):** the same, plus every other read-only range of our object the function's relocations point into, by its bytes, its own relocations (named as above) and how the function reaches it; then the ranges those ranges' relocations point into (a table of pointers to further tables), breadth first, each once. Read-only = allocated, not executable, not `NOBITS`, and not writable or `.data.rel.ro*`. Strings and pool entries stay as before. `asmdiff.read_object` lists the ranges (`ObjFunction.rodata`, `ObjData`).
+- **How far a range reaches:** a named symbol that covers the target counts whole, by its `st_size`. An unnamed target (a jump table: a section symbol plus an addend, since `.L` labels are not in the symbol table) reaches from the target to the first of: the next named symbol in its section, the next offset any relocation of the whole object points at in that section (every other jump table and constant has one), or the section's end. This never cuts a referenced table short; at worst it takes in trailing bytes nothing else points at, which can only make the digest change more often, never less.
+- Not covered: writable data (`.data`, `.bss`) and data outside our object (the original's, named by address, which the digest already records as the address).
+- The mutation gate's "same code" test (`survivor()`) still compares code and relocations only (`code_identity()`, the old "a1"), so no verdict changes with the digest; `RULES` stays 11. The format change raises `DIGEST` to "a2" instead, and `current()` accepts only "a2" rows.
+
+### Restamp
+
+`equiv_test.py --restamp [--write]` replaces `--rehash`: for each row it compiles every `src/` file with a `NON_MATCHING` mark, and rewrites the row's digest as "a2" only when the row's digest is the "a1" (or legacy) digest of the code there is now; verdict, rules and detail stay. A row that matches no format of the current code is refused, listed and left alone (exit 1).
+
+Result: **461 of 461 rows restamped, 0 refused**, 11 of them refer to read-only data the old digest left out (4 `tested`, 3 `behaves`, 4 `inconclusive`; none `proved`: both proofs already refuse a function with an unplaced section-relative reference). The first dry run refused one `inconclusive` row whose source is marked `NON_MATCHING(major)`: restamp then compiled only minor and functional files; it now compiles every marked file, and the row's old digest held. Only the digest column of the table changed.
+
+### The nightly re-judge
+
+New tool `tools/equiv_audit.py` (`changed`, `compare`, `run`). `run` has `equiv_test.py --rejudge` judge the claims again as a dry run, in sequential `--shard` parts (one process at a time), and compares:
+
+- order: proved > tested = behaves > inconclusive > fail (`contradiction`, `not registers` rank with fail). `proved` with "cross-check not completed" is `proved`.
+- a worse fresh verdict is a disagreement and fails the job; a better one is listed and passes.
+- **not reproduced:** a `tested` or `behaves` row that comes back `inconclusive`, or any row with no fresh verdict (the process died). These are judged once more in the same job with twice the budget, and fail only if still not reproduced.
+- a `proved` row has no such allowance: the renaming walk and the symbolic proof are deterministic, have no time bound and run before the bounded emulator, and a cross-check stopped at its bound keeps `proved`. So a `proved` row can only come back as something else if it lost its proof.
+- a fresh digest other than the row's is a note, not a failure (that is `check.py`'s job).
+
+`equiv_test.py --rejudge --only ADDR...` (new; `@FILE` reads them from a file) restricts a re-judge to given rows. The job `rejudge` in `check-local.yml` runs nightly after the check (and by hand with the new `rejudge` input of `workflow_dispatch`): `equiv_audit.py run --shards 4`, timeout 330 minutes. equiv_test.py works in its own `build\equiv-nightly` and the shared P-code cache (atomic replace); it takes no `check.py` lock and reads nothing of `build\check`, so the two never wait for each other. Nothing is uploaded: equiv_test.py's output (whose details may quote values the emulator saw) goes to files under `build\`; the log gets addresses, source paths, verdict words and counts.
+
+### A pull request's run
+
+The hosted `changes` job lists the claim rows the pull request adds or changes against the merge base (`equiv_audit.py changed`, standard library only) as an output; the self-hosted check job judges them again with `equiv_audit.py run --only`. **Cap:** more than 40 rows (a change of `RULES` or of the digest's format) judges a fixed sample of 40, ordered by the sha256 of the address, and says so in the log; the nightly covers the rest. This pull request changes 410 claim rows, so it would judge the sample of 40. A pull request that changes the proofs or the emulator test without changing a row is left to the nightly. The check job's timeout goes from 120 to 180 minutes for it.
+
+### Inert until the runner has the oracle's caches
+
+Both places are gated on a new repository variable, `SELF_HOSTED_EQUIV == 'true'`. The runner's checkout has the dump and the recon junctions but not the P-code oracle's caches (`build\port\abi_facts_v16.pickle`, `build\port\pcode_cache.pickle`) that equiv_test.py needs; without the complete ABI-facts table the facts would be computed lazily, in another order, and could judge otherwise. `equiv_audit.py run` checks both (and the dump) before it judges and fails naming what is missing. Setup steps are in `docs/maintaining.md`, "The nightly re-judge".
+
+### Verified here
+
+- Tool tests: `python -m unittest discover -s tools/tests -t .`: 2252 tests, OK. New: `test_equiv_digest_rodata.py` (hand-written ELF objects, no compiler: a changed jump table or named lookup table changes the digest while "a1" could not tell; another function's table, another section, writable data and strings do not; a table of pointers counts by what its entries name; restamp moves an old row of this code, refuses a stale one or a missing function, leaves an "a2" row) and `test_equiv_audit.py` (the order, not reproduced and the second pass with twice the budget, a stopped cross-check, the cap's fixed sample, a stopped run's `.jsonl`, a missing input fails before judging).
+- `equiv_test.py --restamp` dry, then `--write`: 461 restamped, 0 refused (above).
+- One part of a dry re-judge against the restamped table, `--rejudge --shard 1/4`: 54 proved, 22 tested, 26 behaves, 0 fail, 6 inconclusive, 8 not registers-only; `equiv_audit.py compare --json ... --shard 1/4`: **102 claims; 102 agree, 0 better, 0 not reproduced, 0 disagree**.
+- `check.py --version 2.1.0 --update`: exit 0, no REGRESSION, DUPLICATE or RELOC line, no stale EQUIV line (the restamped digests are what `check.py` reads), `data/functions/` unchanged.
+- `policy_check --base origin/main`, `fnlist_check --base origin/main`, `decl_check --strict --base origin/main`, `struct_check --base origin/main`, `fakematch --unset --strict`, `gen_commands --check`: all pass.
+- `equiv_audit.py changed` against main's table: 410 claim rows changed, the sample of 40 listed. Running `equiv_audit.py run` on that sample locally was not done.
+
+### Not tested before merge
+
+- No workflow change can run before it is merged and the variable is set: the `changes` job's new step, the check job's new step and the `rejudge` job, its `if:`/`needs:` (traced by hand: schedule runs check then rejudge whatever check's result; dispatch runs rejudge only with the input ticked; a pull request never runs rejudge; push never runs either new step), the PowerShell quoting of `@build\equiv-ci\rows.txt`, and the 330-minute timeout against a real full night. YAML was checked by reading (PyYAML is not in the venv).
+- A full four-part night was not run here; one part was (below).
+
+### Docs
+
+`docs/maintaining.md` ("The nightly re-judge": what it does, the rule, what to do when it fails, the digest, setup), `docs/reference.md` (the tier-2 row says verdicts are re-checked and what the digest covers; a decisions row for this design, which is the coordinator's, not the owner's), `docs/commands.md` regenerated.
+
+**equiv_test: model six libc calls and fix four harness faults (RULES 11) (#888, 2026-12-03).**
+
+The emulator test of `tools/equiv_test.py` and `tools/pcode_emu.py` had five faults that failed functions which behave as the original does, found in the triage of the RULES 10 fails. This fixes them, raises RULES once from 10 to 11, and judges every row of `data/equivalence.csv` again. The #886 mutation gate is unchanged.
+
+### The changes (RULES 11)
+
+1. **Six libc calls are modelled (class G, narrow).** The rule as the owner approved it on 2026-12-02: strcmp, strlen and memcmp write nothing; memcpy, memmove and memset write only their destination. Every other callee stays strict. Under `strict()` these six names (`LIBC_EFFECTS`, passed to `pcode_emu.KNOWN_EFFECTS`) now run as the C library does, on both sides, through the emulator's own model. They are no longer compared as unknown calls whose pointer arguments may write anything. A known call is not numbered among the calls, so the call indices of the two sides still line up when one side inlines it. Examples: 0x7100134a60 and 0x71001351b0 go from fail to "behaves; but no body of the function found to mutate" (inconclusive). 0x7100134eb0 goes from fail to inconclusive at 80% coverage.
+2. **An out-parameter fill no wider than its object.** When a call takes a pointer into the stack, the test writes a pattern through it, as the callee might. The fill was at least 8 bytes and rounded up to whole words. It could run past a small object into the neighbouring one, which the lift and the original lay out differently. Under whole-object rules the fill now covers the object's extent and stops at the next stack object passed to the same call. A short last word writes only its own bytes. Example: 0x71001587f0 goes from fail to inconclusive (a run makes more than 4096 accesses).
+3. **The extent a callee may write is the original's.** For an escaped stack object, the lift used its own extent, which an unrelated local had cut 8 bytes short. The original rewrote those 8 bytes and the lift left them alone. The original's run now records the extent it used for each escaped object in its call log, and the lift's run, guided by that log, uses the same one. Example: 0x710006deac goes from fail to inconclusive (93% coverage).
+4. **An empty string literal placed where the original's is.** When our object's `""` matched several places in the original's string section, the anchor took the first. That was the tail of another table's string, so the two sides read different addresses. It now skips any place the object's undefined symbols resolve to (another unit's data). Among the rest, it prefers a place where one of our object's own literals ends. Example: 0x710013b0e0 passes the call that failed (call 12). It now fails later, at event 56, on the dead stack slot reuse that stays out of scope.
+5. **A self-call compares only the arguments the function takes.** A recursive call compared every argument register, including vector registers the function never takes, which hold leftovers that differ between the two sides. A call from a function to itself now compares only the parameters its own IR signature declares. `_IR_SKIP` could not strip `dereferenceable(N)` (its trailing word boundary never matched after the closing parenthesis), so reference parameters went unparsed. A separate pattern, `_IR_SKIP_PARAMS`, reads them. Example: 0x710010e470 goes from fail to inconclusive (a run makes more than 4096 accesses).
+
+Each change has unit tests in `tools/tests/test_equiv_harness_faults.py` (classes G, O, X, E2 and S), on hand-assembled code. Every new test was confirmed to fail on the code before the change. The full tool suite passes (2223 tests).
+
+### Item 6: memory growth on 0x710014d9e8 (investigated, not fixed)
+
+Time-boxed to 45 minutes. Its row reads "cross-check not completed (time limit; 300 s)". The last completed cross-check (an earlier rejudge log) was under RULES 8, not 9. #886 did not change the judging engine; it only added the bound. In a run of its file, the process grows about 0.5 GB every 15 s. Over the same span, the kept machines' events and stack sets stay small, the run makes no new stack references, and the event count stays flat. At 170 s, tracemalloc counts 1.1 GB of Python objects in a 4.5 GB process. So the growth is not live Python objects. It is transient allocations, fragmentation or native memory, and the cause was not found. Also noticed: `Machine.shrink` does not clear `stack_set`, which is small and not the cause. The bound added in #886 keeps the row `proved`.
+
+### Out of scope, still strict
+
+The rest of class G; classes B and J; the dead stack slot reuse (0x710013b0e0's second fault, 0x710027563c).
+
+### Verdicts, before and after
+
+The re-judge ran in four sequential shards, then `--any-kind` on the 25 rows a registers-only re-judge leaves unjudged (their kind is operations or control), and 0x71001d48cc alone with `--any-kind`.
+
+| verdict | RULES 10 (main) | RULES 11 |
+|---|---|---|
+| proved | 234 | 234 |
+| behaves | 111 | 109 |
+| tested | 67 | 67 |
+| inconclusive | 49 | 51 |
+| fail | 0 | 0 |
+
+All 461 rows are now RULES 11. Rows whose verdict changed:
+
+- **0x71001323d0 (`realloc`), behaves to inconclusive:** "a run made more than 4096 accesses". Its memcpy is now run (change 1), and the length it copies is the return of the unknown allocation-size call. On some inputs that is large, and the run passes the access bound. This follows from the approved rule; it is not a harness fault.
+- **0x7100ebc7f0, behaves to inconclusive:** "only 90% of the original's instructions ran on inputs that were compared". The inlined growth path of the index array copies its elements with memcpy, and the element count comes from memory the test fills at random. With memcpy now run, those inputs are cut off on both sides and are not compared. With the six names switched off, the same build says behaves again. This also follows from the approved rule.
+
+Rows whose verdict stayed but whose detail changed: 0x710021f168 and 0x7100eeb498 stay `proved`, and their cross-check now stops at the 300 s time limit ("cross-check not completed"). The proof still grants the tier.
+
+0x71001d48cc stays inconclusive, with the same surviving loop-bound mutant. No row rose: the functions in the triage that changed from fail went to inconclusive, and none of them had a row in the table.
+
+### Marks
+
+- `src/engine/SystemStartup.cpp`, 0x71001323d0, and `src/game/UnkDashedPathMesh.cpp`, 0x7100ebc7f0: `NON_MATCHING(functional)` back to `NON_MATCHING(minor)`, keeping their reasons. This follows #886's treatment of fallen rows in files that hold several functions. 0x7100ebc7f0's status goes from M to m. 0x71001323d0 is a library function (status L) and keeps it.
+- No row became behaves, so nothing was promoted.
+- No `O` function is lost (`git diff origin/main -- data/functions`).
+
+### Wall time
+
+Shards 1 to 4: 2 h 25 min (22, 55, 35 and 33 min). The `--any-kind` pass took 6 min and 0x71001d48cc about 3 min. The time limit stopped the cross-check of a few proved rows (above).
 
 **equiv_test: the behaves mutation gate fails closed (RULES 10) (#886, 2026-12-03).**
 
