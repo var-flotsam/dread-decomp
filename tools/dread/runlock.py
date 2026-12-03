@@ -13,6 +13,10 @@ or the process running under that pid started after the lock was taken (Windows 
 from another host is never judged stale. A process that holds the lock exports its token in DREAD_RUN_LOCK, so
 the check.py that verify.py starts runs under verify.py's lock instead of waiting for it.
 
+The same lock guards other shared files under another name (`name`, `export=False`): tools/equiv_test.py holds
+`data/equivalence.csv.lock` while it reads, changes and rewrites the table, so two writers do not lose each other's
+rows. Such a lock exports no token.
+
 Standard library only; Windows and Linux (macOS: the pid test without the start-time test).
 """
 
@@ -186,9 +190,14 @@ class RunLock:
 
     def __init__(self, directory: Path, command: str, wait: float | None = 1800.0, worktree: Path | str = "",
                  say=None, poll: float = 1.0, report_every: float = REPORT_EVERY, clock=time.monotonic,
-                 sleep=time.sleep):
+                 sleep=time.sleep, name: str = LOCK_NAME, export: bool = True):
         self.dir = Path(directory)
-        self.path = self.dir / LOCK_NAME
+        self.name = name
+        self.export = export  # put the token in DREAD_RUN_LOCK for child processes (check.lock only)
+        # (the command's option that sets the wait: check.py's and verify.py's --wait)
+        self.hint = " (--wait <minutes> sets how long to wait)" if name == LOCK_NAME else ""
+        self.hint_short = " (--wait)" if name == LOCK_NAME else ""
+        self.path = self.dir / name
         self.command = command
         self.wait = wait
         self.worktree = str(worktree or Path.cwd())
@@ -199,10 +208,12 @@ class RunLock:
         self._env_before: str | None = None
 
     def where(self) -> str:
+        """What the lock guards, for messages: its directory (check.lock), or the lock file for another name."""
+        p = self.dir if self.name == LOCK_NAME else self.path
         try:
-            return self.dir.relative_to(Path(self.worktree)).as_posix()
+            return p.relative_to(Path(self.worktree)).as_posix()
         except ValueError:
-            return str(self.dir)
+            return str(p)
 
     def _create(self) -> bool:
         token = uuid.uuid4().hex
@@ -219,7 +230,7 @@ class RunLock:
     def _take_over(self, h: Holder | None) -> None:
         """Delete a dead holder's lock (h; None: a lock file that stayed unreadable), unless another
         waiter is doing the same: a takeover marker lets one waiter at a time re-read and delete it."""
-        marker = self.dir / (LOCK_NAME + ".takeover")
+        marker = self.dir / (self.name + ".takeover")
         try:
             fd = os.open(marker, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o644)
         except FileExistsError:
@@ -239,7 +250,8 @@ class RunLock:
                 return  # released or taken over meanwhile
             _unlink(self.path)
             if h is None:
-                self.say(f"lock: {self.where()}/{LOCK_NAME} was left unreadable by a run that died; taking it over")
+                lockfile = f"{self.where()}/{LOCK_NAME}" if self.name == LOCK_NAME else self.where()
+                self.say(f"lock: {lockfile} was left unreadable by a run that died; taking it over")
             else:
                 self.say(f"lock: taking over {self.where()} from {h.describe()}, which is no longer running")
         finally:
@@ -253,7 +265,7 @@ class RunLock:
 
     def acquire(self) -> None:
         self.dir.mkdir(parents=True, exist_ok=True)
-        inherited = os.environ.get(ENV)
+        inherited = os.environ.get(ENV) if self.export else None
         if inherited:
             h = read_holder(self.path)
             if h is not None and h.token == inherited:
@@ -263,8 +275,9 @@ class RunLock:
         next_report = start
         while True:
             if self._create():
-                self._env_before = os.environ.get(ENV)
-                os.environ[ENV] = self.token
+                if self.export:
+                    self._env_before = os.environ.get(ENV)
+                    os.environ[ENV] = self.token
                 return
             h = read_holder(self.path)
             if h is None:
@@ -279,9 +292,9 @@ class RunLock:
             if self.wait is not None and now - start >= self.wait:
                 gave_up = f"gave up after {self.wait / 60:g} min: " if self.wait else ""
                 raise Busy(f"lock: {gave_up}{self.where()} is in use by {who}. Let that run finish, or stop it, "
-                           f"then run again (--wait <minutes> sets how long to wait)")
+                           f"then run again{self.hint}")
             if self.wait != 0 and now >= next_report:
-                left = "" if self.wait is None else f", up to {self.wait / 60:g} min in all (--wait)"
+                left = "" if self.wait is None else f", up to {self.wait / 60:g} min in all{self.hint_short}"
                 self.say(f"lock: {self.where()} is in use by {who}; waiting{left}")
                 next_report = now + self.report_every
             self.sleep(self.poll)
@@ -295,7 +308,9 @@ class RunLock:
         h = read_holder(self.path)
         if h is not None and h.token == self.token:
             _unlink(self.path)
-        if self._env_before is None:
+        if not self.export:
+            pass
+        elif self._env_before is None:
             os.environ.pop(ENV, None)
         else:
             os.environ[ENV] = self._env_before

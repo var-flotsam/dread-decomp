@@ -65,7 +65,9 @@ to be purged from the history.
    `tools/tu_status.py --write` for `data/tu_status.csv`); feature branches leave all four files alone.
 
 The pre-commit hook and CI enforce part of rules 1, 4 and 7 (paths, file types, sizes,
-declaration growth). The rest is on you and on review.
+declaration growth). The pre-push hook runs `tools/policy_check.py`'s content rules over every blob a push
+adds, and CI over every commit of a pull request, so content added and later taken out is caught too. The
+rest is on you and on review.
 
 ## Fork procedure
 
@@ -77,7 +79,7 @@ Fork `var-flotsam/dread-decomp` on GitHub, then:
 git clone --recurse-submodules https://github.com/<you>/dread-decomp.git
 cd dread-decomp
 git remote add upstream https://github.com/var-flotsam/dread-decomp.git
-git config core.hooksPath tools/hooks      # the pre-commit content check; never bypass it
+git config core.hooksPath tools/hooks      # the pre-commit and pre-push content checks; never bypass them
 ```
 
 ### 2. Toolchain

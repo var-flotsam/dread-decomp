@@ -297,3 +297,24 @@ class AbiGarbage(unittest.TestCase):
         self.assertTrue(pcode_emu.abi_garbage(sret, 0))
         self.assertFalse(pcode_emu.abi_garbage(sret, 100))
         self.assertFalse(pcode_emu.abi_garbage(SimpleNamespace(res_read=set(), res_written=set()), 0))
+
+
+@unittest.skipIf(pcode_emu is None, "pyelftools is not installed")
+class Constants(unittest.TestCase):
+    """A constant varnode reads masked to its size. Ghidra's pickle carries an 8-byte constant as a signed Java long
+    (all ones arrives as -1); 64-bit `bfxil #0` builds its mask as INT_RIGHT of that constant."""
+
+    def read(self, vn):
+        return pcode_emu.Machine.read(None, vn), pcode_emu.Machine.read_quiet(None, vn)
+
+    def test_masked_to_size(self):
+        self.assertEqual(self.read((0, -1, 8)), (2**64 - 1,) * 2)
+        self.assertEqual(self.read((0, -96, 8)), (2**64 - 96,) * 2)
+        self.assertEqual(self.read((0, -1, 4)), (2**32 - 1,) * 2)
+        self.assertEqual(self.read((0, 0x55, 1)), (0x55,) * 2)
+        self.assertEqual(self.read((0, 0x1ff, 1)), (0xff,) * 2)
+
+    def test_bfxil_mask(self):
+        # bfxil x, x, #0, #3: mask = all ones >> (64 - 3)
+        ones = pcode_emu.Machine.read(None, (0, -1, 8))
+        self.assertEqual(pcode_emu.INT_BINARY["INT_RIGHT"](ones, 64 - 3, 64), 0b111)
