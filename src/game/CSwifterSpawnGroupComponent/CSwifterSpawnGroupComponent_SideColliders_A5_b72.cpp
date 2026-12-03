@@ -41,6 +41,7 @@ void fn_7100a12b24(UnkSwifterSpawnGroup_A5_b72* self) {
         group = static_cast<UnkSwifterGroup_A5_b72*>(fn_710086406c(source, &name));
     }
     u64 bytes = (u64)group->count * 8;
+    // the byte size, not the count, is tested for zero and counted down to zero
     asm("" : "+r"(bytes));
     for (UnkEntry** it = group->entries; bytes; ++it, bytes -= 8)
         fn_7100d35a98(*it, false);

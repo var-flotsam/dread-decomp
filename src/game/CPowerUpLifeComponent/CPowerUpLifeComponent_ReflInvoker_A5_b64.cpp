@@ -23,6 +23,7 @@ static inline UnkReflValue InvokeInt2_A5p_b64(char* obj, UnkReflValue* const* ar
     asm("" ::: "memory");  // the object and its vtable are read before the arguments
     UnkReflValue* a = args[0];
     const char* first_type = a[0].type;
+    // the function pointer is loaded from the vtable after the first argument's type, not before
     asm("" ::: "memory");
     Fn fn = reinterpret_cast<Fn>(vtable[Slot / 8]);
     void* first = ArgPtr_A5p_b64(&a[0], first_type);
