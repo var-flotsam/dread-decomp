@@ -251,6 +251,7 @@ void fn_71001fe390(base::global::CRntVector<UnkSceneEntry>* self_, const UnkScen
             UnkEntry_ovb0254* src = self->data;
             UnkEntry_ovb0254* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
+                // each entry is stored through dst itself, not through a pointer into the middle of the entry
                 asm("" : "+r"(dst));
                 new (dst) UnkEntry_ovb0254(static_cast<UnkEntry_ovb0254&&>(*src));
             }
@@ -284,6 +285,7 @@ base::global::CRntVector<UnkSceneEntry>* fn_71001fdacc(base::global::CRntVector<
                 UnkEntry_ovb0254* src = self->data;
                 UnkEntry_ovb0254* dst = p;
                 for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
+                    // each entry is stored through dst itself, not through a pointer into the middle of the entry
                     asm("" : "+r"(dst));
                     new (dst) UnkEntry_ovb0254(static_cast<UnkEntry_ovb0254&&>(*src));
                 }

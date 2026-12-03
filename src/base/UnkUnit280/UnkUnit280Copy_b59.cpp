@@ -60,6 +60,7 @@ struct UnkUnit280Record_b59 {
                 UnkUnit280Entry_b59* src = data;
                 UnkUnit280Entry_b59* dst = p;
                 for (u32 i = 0; i < count; ++i, ++dst, ++src) {
+                    // each entry is stored through dst itself, not through a pointer into the middle of the entry
                     asm("" : "+r"(dst));
                     new (dst) UnkUnit280Entry_b59(static_cast<UnkUnit280Entry_b59&&>(*src));
                 }
