@@ -166,6 +166,7 @@ bool fn_7100a6a4bc(UnkAccessPointCommander_ovb0085* self, UnkAccessPointEvent_ov
     self->Resolve();
     auto* c = static_cast<UnkCountedA5_b76*>(self->source.handle.ptr);
     if (c && c->raw_0x10) {
+        // field_0x10 is loaded again after its null test, not reused from it
         asm("" ::: "memory");
         auto* component = static_cast<UnkAccessPointComponent_ovb0085*>(fn_71004067a4(c->field_0x10));
         if (component && component->target && fn_71010692a0(component->target, true)) {
@@ -195,6 +196,7 @@ bool fn_7100a6a64c(UnkAccessPointCommander_ovb0085* self) {
     self->Resolve();
     auto* c = static_cast<UnkCountedA5_b76*>(self->source.handle.ptr);
     if (c && c->raw_0x10) {
+        // field_0x10 is loaded again after its null test, not reused from it
         asm("" ::: "memory");
         if (fn_71004067a4(c->field_0x10)) {
             const f32 duration = 0.3f;

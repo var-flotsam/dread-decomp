@@ -72,6 +72,7 @@ void CRntFile_Reserve(CRntFile* file, s64 size, s64 count) {
             file->position = 0;
         }
     } else {
+        // count * size is computed in this branch, not hoisted above the test
         asm("" : "+r"(count));
         bytes = count * size;
     }

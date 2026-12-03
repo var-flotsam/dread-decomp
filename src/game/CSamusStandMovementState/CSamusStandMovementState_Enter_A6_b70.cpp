@@ -40,6 +40,7 @@ static inline UnkStandMoveState_A6_b70* FindState(UnkStandMove_A6_b70* self, s32
     if (size == 0)
         return nullptr;
     UnkStandMoveState_A6_b70** it = self->states;
+    // the states' address is formed before the loop, not folded into its first load
     asm("" : "+r"(it));
     for (; size != 0; ++it, size -= sizeof(*it)) {
         if ((*it)->kind == kind)

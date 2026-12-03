@@ -10,6 +10,7 @@ extern f32 g_unk_71729cdb4c __attribute__((visibility("hidden")));
 f32 fn_7100e943a0(char* self, bool flag) {
     *reinterpret_cast<bool*>(self + 0xd63d6b) = flag;
     unk_gui::fn_7100eb7358(self + 0xd64548, flag, 0);
+    // the next field is addressed from self, not from the call's argument kept in a register
     asm("" : "+r"(self));
     f32 v = *reinterpret_cast<f32*>(self + 0xd64550);
     g_unk_71729cdb4c = v;

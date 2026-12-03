@@ -76,6 +76,7 @@ void fn_7100a6ab44(UnkCommander_A5_b76* self) {
     }
     auto* c = static_cast<UnkCountedA5_b76*>(self->handle.ptr);
     if (c && c->raw_0x10) {
+        // field_0x10 is loaded again after its null test, not reused from it
         asm("" ::: "memory");
         if (void* object = fn_71004067a4(c->field_0x10))
             fn_71007a8280(object);
