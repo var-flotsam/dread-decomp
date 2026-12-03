@@ -64,7 +64,7 @@ void fn_71003ad8e4(UnkSelf_71003ad8e4* self) {
     if (!holder)
         return;
     if (!holder->field_0x48 || !holder->field_0x48->field_0x10) {
-        fn_710115fe20(holder);
+        fn_710115fe20(reinterpret_cast<UnkLifeHolder*>(holder));
         if (!holder->field_0x48 || !holder->field_0x48->field_0x10)
             return;
     }

@@ -12,6 +12,9 @@
 struct UnkObj_710119770c;
 struct UnkGameManagerNamedDef;
 struct UnkCallback_kr;
+struct UnkCutsceneManager;
+// Lists the cutscenes not played yet (game/UnkCutsceneManager.h), from the blackboard's played flags.
+void fn_7101198978(UnkCutsceneManager* self);
 bool fn_7101196fd8(void*);
 bool fn_7101198688(void* gui);
 void fn_71011995c0(void* owner, const UnkCallback_kr& callback);

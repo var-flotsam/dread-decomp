@@ -8,6 +8,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CGooplotAIComponent.h"
 #include "game/CGooplotJumpAttack.h"
 #include "game/CGooshockerAIComponent.h"
 #include "game/UnkActor.h"
@@ -17,7 +18,6 @@
 
 struct UnkGooplotJump_ovb0123;
 using base::reflection::ReflectedObject;
-UnkVec3f fn_710059b7ec(void* ai);
 
 // The string id of the angle value, reached PC-relative.
 extern char g_unk_71726e7170[] __attribute__((visibility("hidden")));
@@ -36,7 +36,7 @@ void fn_7100596914(UnkGooplotUndoJump_l596914* self) {
     UnkActor* owner = self->owner;
     self->field_0x60 = false;
     self->position = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    self->dir = fn_710059b7ec(owner->field_0x240);
+    self->dir = fn_710059b7ec(static_cast<UnkGooplotAI*>(owner->field_0x240));
     fn_7100594d5c(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), 1);
 
     const UnkMatrix44& up_m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));

@@ -84,7 +84,6 @@ struct UnkTileStateEvent {
 
 void fn_7100c9ea2c(UnkQueryObj* self);
 void fn_7100c9eb08(UnkQueryObj* self, s32 old_state, s32 new_state, bool a, bool b);
-void fn_7100ca0118(UnkTileEventSet* set, const void* event);
 void fn_7100ca34f0(UnkTileGroup* self);
 void fn_7100ca34f4(UnkTileGroup* self, u32 a, u32 b);
 f32 fn_7100ca6af8(u32 type);

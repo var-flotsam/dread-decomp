@@ -4677,7 +4677,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac6c48,244,CWeaponMovement::refl_GetClass,reflection,game,O
 0x7100ac6d3c,4,CWeaponMovement::refl_AddFields,reflection,game,O
 0x7100ac6d40,388,CWeaponMovement::refl_InitClass,reflection,game,O
-0x7100ac6ed0,852,fn_7100ac6ed0,unknown,game?,U
+0x7100ac6ed0,852,fn_7100ac6ed0,unknown,game?,m
 0x7100ac7224,128,CWeaponMovement_Construct,inferred,game?,O
 0x7100ac72a4,232,fn_7100ac72a4,unknown,game?,O
 0x7100ac738c,36,fn_7100ac738c,unknown,game?,O

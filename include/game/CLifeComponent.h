@@ -9,10 +9,12 @@ struct UnkLifeComponentFull_ovb0000;
 struct UnkLifeChange_ovb0000;
 struct UnkCharacterLife_b0050;
 struct UnkCommanderLife_A5_b63;
-struct UnkHolder;
+struct UnkLifeHolder;
 void fn_710115f7bc(void* self);
 void fn_710115fc5c(char*);
-void fn_710115fe20(UnkHolder* holder);
+// The object the holder's cached weak handle (game/UnkLifeHolder.h) refers to, looked up through the owner's spawn
+// id the first time.
+void* fn_710115fe20(UnkLifeHolder* self);
 void fn_7101160078(UnkCommanderLife_A5_b63* self, f32 dt);
 bool fn_7101160348(void* object, f32 duration);
 void fn_710115f91c(void* self);
