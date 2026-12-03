@@ -5,15 +5,13 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkStrIdPair_b239.h"
+#include "game/UnkCutSceneRecord_lc8bec8.h"
 #include "types.h"
 
 #include <new>
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-
-using UnkStrIdMap_b239 = base::global::CRntSmallDictionary<CStrId, UnkStrIdPair_b239>;
 
 using UnkIdArray_b239 = base::global::CRntSmallDictionary<CStrId, u32>;
 
@@ -29,7 +27,7 @@ struct UnkElemA0_b42a3 {
     CStrId field_0x58;
     CStrId field_0x60;
     u32 field_0x68;
-    UnkStrIdMap_b239 field_0x70;
+    UnkCutSceneRecordArrays_lc8bec8 field_0x70;
     CFilePathStrId field_0x98;
 };
 static_assert(sizeof(UnkElemA0_b42a3) == 0xa0, "UnkElemA0_b42a3 layout");

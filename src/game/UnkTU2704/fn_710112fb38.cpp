@@ -7,6 +7,7 @@
 #include "base/reflection.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2704.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -15,21 +16,17 @@ using base::reflection::UnkReflValue;
 struct UnkBoundObj;
 struct UnkAssignedRecord_a1ba4;
 
-// A value array element: a fresh one is empty (kind 2, stored through data).
-struct UnkValueSlot : UnkReflValue {
-    UnkValueSlot() {
-        data = nullptr;
-        type = nullptr;
-        kind = 2;
-        by_reference = 1;
-    }
-};
+// Makes a fresh element empty (kind 2, stored through data).
+static inline void InitEmpty(UnkReflValue* value) {
+    value->data = nullptr;
+    value->type = nullptr;
+    value->kind = 2;
+    value->by_reference = 1;
+}
 
-using UnkValueVec_l12fb38 = base::global::CRntVector<UnkValueSlot>;
-
-void fn_7101130010(UnkValueVec_l12fb38* self, u32 capacity);  // reallocates to `capacity` elements
-
-void fn_710112fb38(UnkValueVec_l12fb38* self, const u32* index, const UnkAssignedRecord_a1ba4* value) {
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
+void fn_710112fb38(base::global::CRntVector<UnkReflValue>* self, const u32* index,
+                   const UnkAssignedRecord_a1ba4* value) {
     u32 i = *index;
     if (self->grow_on_access && self->count <= i) {
         u32 grown = self->capacity;
@@ -39,10 +36,10 @@ void fn_710112fb38(UnkValueVec_l12fb38* self, const u32* index, const UnkAssigne
         u32 n = i + 1;
         fn_7101130010(self, n);
         for (u32 k = self->count; k < n; ++k)
-            new (&self->data[k]) UnkValueSlot();
+            InitEmpty(&self->data[k]);
         self->count = n;
     }
-    UnkValueSlot* slot = &self->data[i];
+    UnkReflValue* slot = &self->data[i];
     if (slot->type) {
         bool released = fn_7100deabe4(g_unk_7101d47310);
         void* payload;

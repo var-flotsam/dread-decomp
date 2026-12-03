@@ -4,8 +4,7 @@
 // only member of an anonymous union. A union member carries no type-based alias information, so the
 // compiler reloads the count after every store through the element pointer instead of keeping it in
 // a register. Some functions of the original do exactly that: fn_710111c0fc
-// (src/game/CSpawnGroupComponent.cpp) reloads the count after each key it copies, fn_7100da27f4
-// (src/game/UnkUnit2530_RefPtrPushBack_b46.cpp) after the slot stores, fn_7100fa0b50
+// (src/game/CSpawnGroupComponent.cpp) reloads the count after each key it copies, fn_7100fa0b50
 // (src/base/reflection/reflection_ownedids_ovb0066.cpp) after each element is destroyed. Code that
 // keeps the count in a register uses CRntVector; this is a separate type so that CRntVector itself
 // stays a plain struct.
