@@ -5,42 +5,10 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkRefPtrArray.h"
+#include "game/UnkTU2530.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
-
-struct UnkRefPtr {
-    UnkRefObject* ptr = nullptr;
-
-    UnkRefPtr() = default;
-    UnkRefPtr(const UnkRefPtr& other) { *this = other; }
-    UnkRefPtr& operator=(const UnkRefPtr& other) {
-        UnkRefObject* p = other.ptr;
-        if (p)
-            ++p->ref_count;
-        if (UnkRefObject* old = ptr) {
-            if (--old->ref_count == 0)
-                old->vf_0x10();
-        }
-        ptr = p;
-        return *this;
-    }
-    ~UnkRefPtr() {
-        if (UnkRefObject* p = ptr) {
-            if (--p->ref_count == 0)
-                p->vf_0x10();
-        }
-    }
-};
-
-struct UnkRefPtrArray {
-    UnkRefPtr* data;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    bool field_0x14;
-    u32 flags;
-    base::IAllocator* allocator;
-};
 
 static inline void Reserve(UnkRefPtrArray* self, u32 capacity) {
     if (self->capacity >= capacity)

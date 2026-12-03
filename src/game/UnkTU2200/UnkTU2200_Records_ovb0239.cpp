@@ -9,7 +9,6 @@
 #include "game/UnkElem40_b42a3.h"
 #include "game/UnkElemA0Array_b42a3.h"
 #include "game/UnkPathArray_b239.h"
-#include "game/UnkStrIdPair_b239.h"
 #include "game/UnkTU2200.h"
 #include "game/UnkTU83.h"
 #include "types.h"
@@ -155,8 +154,6 @@ UnkPathArray_b239* fn_7100c8cc78(UnkPathArray_b239* self, const UnkPathArray_b23
     return self;
 }
 
-using UnkStrIdMap_b239 = base::global::CRntSmallDictionary<CStrId, UnkStrIdPair_b239>;
-
 using UnkIdArray_b239 = base::global::CRntSmallDictionary<CStrId, u32>;
 
 struct UnkElemA0_b42a3 {
@@ -171,13 +168,12 @@ struct UnkElemA0_b42a3 {
     CStrId field_0x58;
     CStrId field_0x60;
     u32 field_0x68;
-    UnkStrIdMap_b239 field_0x70;
+    UnkCutSceneRecordArrays_lc8bec8 field_0x70;
     CFilePathStrId field_0x98;
 };
 static_assert(sizeof(UnkElemA0_b42a3) == 0xa0, "UnkElemA0_b42a3 layout");
 
 struct UnkKeyedStrIds;
-void fn_7100c8bd98(UnkStrIdMap_b239* self, const UnkStrIdMap_b239* other);
 
 // Copies an id with an untyped store of the pointer (the caller's loop bound is reloaded after it).
 static inline void CopyIdUntyped(CStrId* dst, const CStrId& src) {

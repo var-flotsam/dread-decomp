@@ -760,7 +760,7 @@ address,size,name,name_source,subsystem,status
 0x710112faf8,20,fn_710112faf8,unknown,unknown,O
 0x710112fb0c,40,fn_710112fb0c,unknown,unknown,O
 0x710112fb34,4,fn_710112fb34,unknown,unknown,O
-0x710112fb38,344,fn_710112fb38,unknown,engine/reflection?,U
+0x710112fb38,344,fn_710112fb38,unknown,engine/reflection?,m
 0x710112fc90,12,fn_710112fc90,unknown,unknown,O
 0x710112fc9c,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<CSpawnerActorBlueprint>>::Hash,reflection,engine/reflection,O
 0x710112fca4,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<CSpawnerActorBlueprint>>::TypeOf,reflection,engine/reflection,O
