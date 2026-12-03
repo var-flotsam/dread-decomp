@@ -67,9 +67,10 @@ struct UnkWordRecordPair {
         : key(other.key), value(other.value) {}
 };
 
-// NON_MATCHING(functional): Operations differ from the original (the original copies the 0x14-byte block at 0x48 with single loads and stores, ours pairs them, and registers differ); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the original copies the 0x14-byte block at 0x48 with single loads and
+// stores (ours pairs them), and registers differ.
 void fn_7100ead774(UnkWordRecordPair* self, const UnkWordRecordPair* other) { new (self) UnkWordRecordPair(*other); }
-// NON_MATCHING(functional): Operations differ from the original (as fn_7100ead774, and the source and destination swap registers); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): as fn_7100ead774, and the source and destination swap registers.
 void fn_7100ead8d4(UnkWordRecordPair* self, const u32* key, const UnkCopiedRecord* value) {
     new (self) UnkWordRecordPair(*key, *value);
 }

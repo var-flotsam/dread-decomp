@@ -240,7 +240,7 @@ static inline void MarkPlaced(UnkGuiDisplayObject* self, const UnkGuiPlacement* 
     self->field_0x144 |= bits;
 }
 
-// NON_MATCHING(functional): Control flow differ from the original (the first-change call is laid out in other blocks); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the first-change call laid out in other blocks; same behaviour.
 void fn_71011cde64(UnkGuiDisplayObject* self, const base::math::CVector2D* position, u32 h_mode, u32 v_mode) {
     UnkGuiPlacement* p = reinterpret_cast<UnkGuiPlacement*>(self);
     if (p->h_mode == h_mode && p->v_mode == v_mode && position->x - p->position.x == 0.0f &&

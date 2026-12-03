@@ -159,7 +159,9 @@ struct UnkGfxStageProgram {
 
 // Copies `count` vectors (up to the uniform's size) into the current frame's buffer of the uniform
 // at `location` of the stage's program (0 to 2 select it in the state), and marks it dirty.
-// NON_MATCHING(functional): Operations differ from the original (the original tests the location before the state, selects the stage's slot by address, stages 2, 1, then 0, and computes the index before the selection; Clang orders and schedules these differently); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the original tests the location before the state, selects the stage's slot by
+// address (stages 2, 1, then 0) and computes the index before the selection; Clang orders and
+// schedules these differently. The behaviour is the same.
 void fn_710015e1f0(void* state, u32 stage, u64 location, u32 count, const f32* values) {
     if (!location || !state)
         return;

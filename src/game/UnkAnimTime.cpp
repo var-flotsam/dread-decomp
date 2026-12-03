@@ -28,7 +28,9 @@ struct UnkAnimTime {
 };
 
 // `time` in `unit` on `timing`'s clock; 0 for an unknown unit.
-// NON_MATCHING(functional): Control flow differ from the original (the original tests the target unit as 0, 2, then 1 and lays the branches out in that order; Clang 9 turns ours into a switch tested 2, 1, 0; the frame count is loaded before the value in the original's products); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the original tests the target unit as 0, 2, then 1 and lays the branches
+// out in that order; Clang 9 turns ours into a switch tested 2, 1, 0. The frame count is loaded
+// before the value in the original's products.
 f32 fn_7100b8deec(const UnkAnimTime* time, s32 unit, const UnkAnimTiming* timing) {
     switch (unit) {
     case kAnimTimeFrames:

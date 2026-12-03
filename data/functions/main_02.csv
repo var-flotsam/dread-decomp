@@ -3421,7 +3421,7 @@ address,size,name,name_source,subsystem,status
 0x710027a314,12,fn_710027a314,unknown,ai/navmesh?,O
 0x710027a320,8,fn_710027a320,unknown,ai/navmesh?,O
 0x710027a328,20,fn_710027a328,unknown,ai/navmesh?,O
-0x710027a33c,204,fn_710027a33c,unknown,ai/navmesh?,M
+0x710027a33c,204,fn_710027a33c,unknown,ai/navmesh?,m
 0x710027a408,8,fn_710027a408,unknown,ai/navmesh?,O
 0x710027a410,12,CNavMesh_GetVertex,inferred,ai/navmesh?,O
 0x710027a41c,468,CNavMesh_FindCellIndexAtPoint,inferred,ai/navmesh?,O

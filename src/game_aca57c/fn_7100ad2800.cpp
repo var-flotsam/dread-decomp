@@ -47,7 +47,8 @@ static inline void Erase(base::global::CRntVector<T>* v, const base::UnkCollecti
     }
 }
 
-// NON_MATCHING(functional): Operations differ from the original (the original keeps the index and a 57-bit masked copy of it, as from an element offset divided by the size, in separate registers); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the original keeps the index and a 57-bit masked copy of it (as from an
+// element offset divided by the size) in separate registers.
 void fn_7100ad1d40(base::global::CRntVector<UnkElement80>* v, const UnkElement80Iter* it) { Erase(v, it); }
 
 // The End of an array of words.

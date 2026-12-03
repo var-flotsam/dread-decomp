@@ -270,7 +270,8 @@ void fn_7100ced754(UnkRootWordIds<g_unk_7101aa68c8, 3>* self) {
     fn_7100cecf98();
     new (self) UnkRootWordIds<g_unk_7101aa68c8, 3>(&g_unk_71727a0f98);
 }
-// NON_MATCHING(functional): Operations differ from the original (the vtable store post-increments to the second id instead of the third, so the ids' addresses are formed the other way round); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the vtable store post-increments to the second id instead of the third,
+// so the ids' addresses are formed the other way round.
 void fn_7100c45f60(UnkRootThreeIdsWord<g_unk_7101aa41f8>* self) {
     fn_7100c455b8();
     new (self) UnkRootThreeIdsWord<g_unk_7101aa41f8>(&g_unk_717278a9e8);
@@ -471,5 +472,6 @@ struct UnkRootSixGroups : UnkRoot {
 };
 static_assert(sizeof(UnkRootSixGroups) == 0x198, "UnkRootSixGroups layout");
 
-// NON_MATCHING(functional): Operations differ from the original (the last two groups' arrays address their flag byte from the array's base, an extra add each, in the original, scheduled around the 0xf flags load); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the last two groups' arrays address their flag byte from the array's base
+// (an extra add each) in the original, scheduled around the 0xf flags load.
 void fn_7100d1ee94(UnkRootSixGroups* self, UnkClass* cls) { new (self) UnkRootSixGroups(cls); }

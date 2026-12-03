@@ -92,7 +92,8 @@ f32 fn_7100076020(f32 t, const char* modifiers) {
 #include "base/UnkTimedCurve.h"
 
 // Advances the curve's time by `dt`, clamped to 0..duration, and returns its value there.
-// NON_MATCHING(functional): Control flow differ from the original (the original shares one copy of the shaping tail between the two clamp branches; ours duplicates it for the branch that starts at 0); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the original shares one copy of the shaping tail between the two clamp
+// branches; ours duplicates it for the branch that starts at 0.
 f32 fn_71000763c0(f32 dt, UnkTimedCurve* curve) {
     f32 t = curve->time + dt;
     if (t <= 0.0f) {

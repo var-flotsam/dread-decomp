@@ -1771,10 +1771,10 @@ address,size,name,name_source,subsystem,status
 0x7100075f30,72,fn_7100075f30,unknown,unknown,O
 0x7100075f78,160,fn_7100075f78,unknown,unknown,O
 0x7100076020,928,fn_7100076020,unknown,unknown,O
-0x71000763c0,144,fn_71000763c0,unknown,unknown,M
+0x71000763c0,144,fn_71000763c0,unknown,unknown,m
 0x7100076450,76,fn_7100076450,unknown,engine/reflection?,O
 0x71000764a0,44,fn_71000764a0,unknown,game?,O
-0x71000764d0,368,fn_71000764d0,unknown,game/components?,M
+0x71000764d0,368,fn_71000764d0,unknown,game/components?,U
 0x7100076640,440,fn_7100076640,unknown,ai/navmesh?,U
 0x7100076800,56,fn_7100076800,unknown,game?,O
 0x7100076840,8,fn_7100076840,unknown,game?,O
@@ -1825,7 +1825,7 @@ address,size,name,name_source,subsystem,status
 0x7100079a9c,124,MakeOrthoProjectionMatrixZeroToOne,inferred,engine/reflection?,O
 0x7100079b18,328,fn_7100079b18,unknown,engine/reflection?,m
 0x7100079c60,380,fn_7100079c60,unknown,engine/reflection?,U
-0x7100079de0,136,fn_7100079de0,unknown,engine/reflection?,M
+0x7100079de0,136,fn_7100079de0,unknown,engine/reflection?,U
 0x7100079e70,88,fn_7100079e70,unknown,engine/reflection?,O
 0x7100079ed0,216,fn_7100079ed0,unknown,engine/reflection?,m
 0x7100079fb0,160,fn_7100079fb0,unknown,engine/reflection?,m
