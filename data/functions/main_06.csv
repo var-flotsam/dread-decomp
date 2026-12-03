@@ -5351,7 +5351,7 @@ address,size,name,name_source,subsystem,status
 0x71006db650,416,fn_71006db650,unknown,game/ai?,O
 0x71006db7f0,36,fn_71006db7f0,unknown,game/ai?,O
 0x71006db814,120,fn_71006db814,unknown,game/ai?,O
-0x71006db88c,748,fn_71006db88c,unknown,game/ai?,U
+0x71006db88c,748,fn_71006db88c,unknown,game/ai?,O
 0x71006dbb78,472,CVulkranAIComponent_ClearEntityRefLists,inferred,game/ai?,O
 0x71006dbd50,1288,fn_71006dbd50,unknown,game/ai?,U
 0x71006dc258,720,fn_71006dc258,unknown,game/ai?,U

@@ -78,11 +78,11 @@ bool fn_71011c06a4(UnkButtonLabels_l1c06a4* self, u32 state) {
     case 1:
         label.Take(self->label_1);
         break;
-    case 2:
-        label.Take(self->label_2);
-        break;
     case 3:
         label.Take(self->label_3);
+        break;
+    case 2:
+        label.Take(self->label_2);
         break;
     }
     if (!self->container)

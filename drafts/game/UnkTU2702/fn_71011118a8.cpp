@@ -11,6 +11,7 @@
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkObject_0x100.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -40,7 +41,6 @@ bool fn_710035e8d8(UnkAIPathFollower* self, const CVector2D* from, const CVector
                    f32* out_a, f32* out_b, u32* out_c, UnkAIPathSearchOut* out, std::function<void()> filter);
 
 struct UnkEntityCollided;
-UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self);
 
 struct UnkNavRecord_l1118a8 {
     u8 pad_0x0[0x10];

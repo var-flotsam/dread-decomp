@@ -136,7 +136,7 @@ void fn_7101230314(void* track);
 void fn_710122cf1c(UnkAtkPlayer_b0149* self) {
     if (!self->active || !self->flags[1] || self->count < 1)
         return;
-    if (self->cur && self->cur->state - 1 > 1) {
+    if (self->cur->state - 1 > 1 && self->cur) {
         if (self->callback)
             self->callback(self, 0, self->user);
         goto clear;

@@ -15,6 +15,7 @@
 #include "game/UnkTU57.h"
 #include "types.h"
 #include "game/UnkBufferStringPool.h"
+#include "game/UnkTU2668.h"
 
 using base::UnkNamedEntry;
 using base::global::CRntString;
@@ -23,7 +24,6 @@ using base::global::CRntString;
 // The key: a string with 0x80 bytes of its own storage.
 using UnkScriptKey_l09dd6c = UnkBufferString<0x80, g_unk_7101a1b750>;
 
-bool fn_710109d390(void* name, void* arg, bool a, bool b);
 
 struct UnkPooledChainedMap {
     UnkChainedMap map;
