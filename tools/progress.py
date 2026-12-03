@@ -194,6 +194,15 @@ ORIGINS = {"hand": "Hand-typed (`src/` outside the generated directories)",
            "generated": "Generated (reflection, clones, tables, byte-identical lifts)"}
 
 
+def cached_diffs(cache: Path, src: Path | None = None) -> list[Path]:
+    """check.py's cached diffs under `cache` whose source exists in this checkout (`src`, default src/), sorted. The
+    cache is shared by every worktree whose build/ is the same folder and keeps a moved or deleted source's last
+    diff until a full check.py run prunes it, so a result is counted only when this tree has its source."""
+    src = ROOT / "src" if src is None else src
+    return sorted(p for p in cache.rglob("*.o.diff.json")
+                  if (src / (p.relative_to(cache).as_posix()[:-len(".o.diff.json")] + ".cpp")).is_file())
+
+
 def origin_report(version: str, rows: list[dict]) -> dict:
     """Matched (`O`, `m`) functions and bytes by the origin of their source, from check.py's diff
     cache (the object that defines each function). A function defined in both a generated and a
@@ -203,7 +212,7 @@ def origin_report(version: str, rows: list[dict]) -> dict:
         raise SystemExit(f"{cache}: no check cache; run tools/check.py --version {version} first")
     by_addr = {int(r["address"], 16): r for r in rows}
     origin: dict[int, str] = {}
-    for p in cache.rglob("*.o.diff.json"):
+    for p in cached_diffs(cache):
         kind = "generated" if p.relative_to(cache).parts[0] in GENERATED_DIRS else "hand"
         try:
             entries = json.loads(p.read_text(encoding="utf-8"))["entries"]
@@ -281,7 +290,7 @@ def cache_objects(version: str) -> list[tuple[Path, list[dict]]]:
         if not cache.is_dir():
             raise SystemExit(f"{cache}: no check cache; run tools/check.py --version {version} first")
         objs = []
-        for p in sorted(cache.rglob("*.o.diff.json")):
+        for p in cached_diffs(cache):
             try:
                 objs.append((p.relative_to(cache), json.loads(p.read_text(encoding="utf-8"))["entries"]))
             except (OSError, ValueError, KeyError, TypeError):
@@ -963,7 +972,7 @@ def fuzzy_report(version: str, rows: list[dict], verified: frozenset[int] | None
                 close[a] = max(close.get(a, 0.0), v)
     cache = ROOT / "build" / "check" / version
     if cache.is_dir():
-        for p in cache.rglob("*.o.diff.json"):
+        for p in cached_diffs(cache):
             try:
                 entries = json.loads(p.read_text(encoding="utf-8"))["entries"]
             except (OSError, ValueError, KeyError, TypeError):

@@ -11,9 +11,17 @@ Rejects (as tools/hooks/pre-commit does for staged files, plus content checks):
   - personal data: a home directory path with a user name in it, or an email address other
     than a GitHub noreply address.
 
+The same rules apply to blobs in history, not only to the tree: --commits checks every blob a range of commits
+adds (each commit of a pull request, so content added in one commit and taken out in a later one is still caught;
+the hosted `policy` job runs it), and --push does it for a push (tools/hooks/pre-push passes git's pre-push input
+on stdin): every blob reachable from the pushed commits and from no remote-tracking ref (nor the remote's old tip),
+so an ordinary push reads only its own new blobs and a push that only deletes reads none.
+
 Usage:
   python tools/policy_check.py                 # every tracked file
   python tools/policy_check.py --base <ref>    # files changed since <ref> (CI on pull requests)
+  python tools/policy_check.py --commits <base>..<head>  # every blob those commits add
+  python tools/policy_check.py --push <remote> < refs    # git's pre-push input: every blob the push adds
 Exit status 1 if anything is rejected. Standard library only, so CI needs no game data.
 """
 
@@ -71,12 +79,17 @@ def tracked(base: str | None) -> list[str]:
     return [line for line in out.splitlines() if line]
 
 
-def problems(path: str) -> list[str]:
+def path_problems(path: str) -> list[str]:
     out = []
     if path.startswith(LOCAL_DIRS):
         out.append("orig/ and build/ are local-only")
     if Path(path).suffix.lower() in FORBIDDEN_EXT:
         out.append("console binary, container or key file type")
+    return out
+
+
+def problems(path: str) -> list[str]:
+    out = path_problems(path)
     f = ROOT / path
     if not f.is_file():
         return out
@@ -84,7 +97,12 @@ def problems(path: str) -> list[str]:
     if size > MAX_BYTES:
         out.append(f"{size} bytes > 1 MB limit")
         return out
-    data = f.read_bytes()
+    return out + content_problems(path, f.read_bytes())
+
+
+def content_problems(path: str, data: bytes) -> list[str]:
+    """The content rules for a file of this path and content (of at most MAX_BYTES)."""
+    out: list[str] = []
     if b"\0" in data[:8192]:
         return out  # binary file of an allowed type (an image, say): no text checks
     text = data.decode("utf-8", "replace")
@@ -101,10 +119,96 @@ def problems(path: str) -> list[str]:
     return out
 
 
+ZERO = "0" * 40
+
+
+def _git(cwd: Path, *args: str, stdin: bytes | None = None) -> bytes:
+    return subprocess.run(["git", *args], cwd=cwd, input=stdin, capture_output=True, check=True).stdout
+
+
+def exists(cwd: Path, sha: str) -> bool:
+    return subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=cwd, capture_output=True).returncode == 0
+
+
+def added_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: bool = False) -> list[tuple[str, str]]:
+    """[(blob sha, path)]: every blob reachable from `include` and not from `exclude` (nor, with all_remotes, from
+    any remote-tracking ref), each once, under the first path git lists it at."""
+    if not include:
+        return []
+    args = ["rev-list", "--objects", *include, "--not", *exclude] + (["--remotes"] if all_remotes else [])
+    listed = []
+    for line in _git(cwd, *args).decode("utf-8", "replace").splitlines():
+        sha, _, path = line.partition(" ")
+        if path:   # commits have no path; trees and blobs do (the root tree's is empty)
+            listed.append((sha, path))
+    if not listed:
+        return []
+    kinds = _git(cwd, "cat-file", "--batch-check=%(objecttype)", stdin="".join(s + "\n" for s, _ in listed).encode())
+    return [sp for sp, kind in zip(listed, kinds.decode().split()) if kind == "blob"]
+
+
+def blob_problems(cwd: Path, blobs: list[tuple[str, str]]) -> list[tuple[str, str, str]]:
+    """[(path, blob sha, problem)] for blobs (added_blobs()), their contents read with one `git cat-file --batch`."""
+    if not blobs:
+        return []
+    out = []
+    data = _git(cwd, "cat-file", "--batch", stdin="".join(s + "\n" for s, _ in blobs).encode())
+    pos = 0
+    for sha, path in blobs:
+        nl = data.index(b"\n", pos)
+        _, kind, size = data[pos:nl].decode().split()
+        body = data[nl + 1:nl + 1 + int(size)]
+        pos = nl + 1 + int(size) + 1   # the content, then a newline
+        found = path_problems(path)
+        if int(size) > MAX_BYTES:
+            found.append(f"{size} bytes > 1 MB limit")
+        else:
+            found += content_problems(path, body)
+        out += [(path, sha, p) for p in found]
+    return out
+
+
+def push_ranges(lines: list[str]) -> tuple[list[str], list[str]]:
+    """(include, exclude) from git's pre-push input, `<local ref> <local sha> <remote ref> <remote sha>` per line: the
+    pushed commits, and the remote's old tips this repository has. A deletion (local sha all zeros) adds nothing."""
+    include, exclude = [], []
+    for ln in lines:
+        parts = ln.split()
+        if len(parts) != 4:
+            continue
+        _, local, _, remote = parts
+        if local != ZERO:
+            include.append(local)
+        if remote != ZERO:
+            exclude.append(remote)
+    return include, exclude
+
+
+def check_blobs(cwd: Path, include: list[str], exclude: list[str], all_remotes: bool, what: str) -> int:
+    blobs = added_blobs(cwd, include, exclude, all_remotes)
+    bad = blob_problems(cwd, blobs)
+    for path, sha, p in bad:
+        print(f"policy: {path} (blob {sha[:12]}): {p}")
+    print(f"policy: {len(blobs)} blobs {what} checked, {len(bad)} problems")
+    return 1 if bad else 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", help="check only files changed since this ref")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--base", help="check only files changed since this ref")
+    mode.add_argument("--commits", metavar="BASE..HEAD", help="check every blob these commits add")
+    mode.add_argument("--push", metavar="REMOTE", help="read git's pre-push input on stdin; check every blob it adds")
     args = ap.parse_args()
+    if args.commits:
+        base, sep, head = args.commits.partition("..")
+        if not sep or not base or not head:
+            ap.error("--commits takes BASE..HEAD")
+        return check_blobs(Path.cwd(), [head], [base], False, f"added by {args.commits}")
+    if args.push:
+        include, exclude = push_ranges(sys.stdin.read().splitlines())
+        exclude = [e for e in exclude if exists(Path.cwd(), e)]   # (a remote tip fetched by no one here is unknown)
+        return check_blobs(Path.cwd(), include, exclude, True, f"pushed to {args.push}")
     bad = 0
     files = tracked(args.base)
     for path in files:

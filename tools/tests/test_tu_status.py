@@ -99,6 +99,10 @@ class Quality(unittest.TestCase):
                                  ("lifted/l.o.diff.json", [{"address": A + 0x10, "name": "fn_7100000010"}])):
                 p = root / "build" / "check" / "9.9.9" / rel
                 p.parent.mkdir(parents=True)
+                # (progress.py counts a cached result only when the checkout has its source)
+                src = root / "src" / (rel[:-len(".o.diff.json")] + ".cpp")
+                src.parent.mkdir(parents=True)
+                src.write_text("", encoding="utf-8")
                 p.write_text(json.dumps({"entries": entries}), encoding="utf-8")
             with mock.patch.object(progress, "ROOT", root):
                 q = progress.quality_by_address("9.9.9", rows, frozenset())

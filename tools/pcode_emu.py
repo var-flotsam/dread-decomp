@@ -1195,7 +1195,10 @@ class Machine:
     def read(self, vn) -> int:
         sp, off, size = vn
         if sp == 0:
-            return off
+            # A constant, masked to its size like every other read: Ghidra hands an 8-byte constant over as a signed
+            # Java long, so all ones arrives as -1, and INT_RIGHT of it kept the sign (a 64-bit `bfxil #0` built its
+            # mask so and copied the whole source). Every other op's result is the same either way (write() masks).
+            return off & ((1 << (8 * size)) - 1)
         if sp == 2:
             if self.res_read is not None and X0 <= off < Q0 + QSTRIDE:
                 if off < X0 + 8 and 0 not in self.res_written:
@@ -2111,7 +2114,7 @@ class Machine:
         """vn's value as read() gives it, recording nothing (count_exec's look at an address)."""
         sp, off, size = vn
         if sp == 0:
-            return off
+            return off & ((1 << (8 * size)) - 1)
         if sp == 2:
             return int.from_bytes(self.regs[off:off + size], "little")
         if sp == 1:

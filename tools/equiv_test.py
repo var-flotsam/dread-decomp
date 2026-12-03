@@ -230,7 +230,9 @@ data/equivalence.csv has one row per judged function of src/: address, the diges
 (sha256 of our function's bytes in the object, of what its relocations name, a function data/names.csv
 names spelled as its fn_<addr> placeholder so that a rename leaves the row current, and since 2026-12-03 of the
 read-only data of our object it refers to: digest()), the verdict and the rules' version. A row whose digest is
-not the function's code any more says nothing: `current()` is how a reader of the table tells.
+not the function's code any more says nothing: `current()` is how a reader of the table tells. A run that rewrites
+the table (--write, --write-from, --prune --write, --restamp --write) holds data/equivalence.csv.lock while it reads,
+changes and writes it (table_lock()); a second writer waits up to 10 minutes, saying who holds it, then exits 3.
 
 The committed verdicts are judged again, not taken on trust (since 2026-12-03, the review's V3): every night the
 self-hosted check re-judges every `proved`, `tested` and `behaves` row, and a pull request's run the rows it adds
@@ -1517,6 +1519,20 @@ def read_table(path: Path = TABLE) -> dict[int, dict]:
         return {int(r["address"], 16): r for r in csv.DictReader(fh)}
 
 
+TABLE_WAIT = 600.0  # seconds a writer waits for another one to finish with the table
+
+
+def table_lock(path: Path = TABLE, wait: float | None = -1.0, **kw):
+    """`with table_lock(path):` around reading, changing and rewriting the table (--write, --write-from, --prune
+    --write, --restamp --write), so that two writers in one checkout do not lose each other's rows: the second waits,
+    saying who holds it, and fails with runlock.Busy after `wait` seconds. The lock is `<table>.lock` beside it
+    (tools/dread/runlock.py, the lock check.py holds over its cache, under another name)."""
+    from dread import runlock
+    wait = TABLE_WAIT if wait is not None and wait < 0 else wait   # (-1: the default, read when called)
+    return runlock.RunLock(path.parent, "equiv_test.py (writing " + path.name + ")", wait=wait, worktree=ROOT,
+                           name=path.name + ".lock", export=False, **kw)
+
+
 def write_table(rows: dict[int, dict], path: Path = TABLE) -> None:
     with path.open("w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
@@ -1556,16 +1572,17 @@ def prune(version: str, write: bool, path: Path = TABLE) -> int:
     Dry unless `write`."""
     import check
     rows, _ = check.load_csv()
-    table = read_table(path)
-    total = len(table)
-    gone = prunable(table, {a: r["status"] for a, r in rows.items()})
-    for a, why in gone:
-        print(f"row {'taken out' if write else 'would go'}: {a:#x} (was {table[a]['verdict']} under rules "
-              f"{table[a]['rules']}): {why}")
-    if write and gone:
-        for a, _ in gone:
-            del table[a]
-        write_table(table, path)
+    with table_lock(path) if write else contextlib.nullcontext():
+        table = read_table(path)
+        total = len(table)
+        gone = prunable(table, {a: r["status"] for a, r in rows.items()})
+        for a, why in gone:
+            print(f"row {'taken out' if write else 'would go'}: {a:#x} (was {table[a]['verdict']} under rules "
+                  f"{table[a]['rules']}): {why}")
+        if write and gone:
+            for a, _ in gone:
+                del table[a]
+            write_table(table, path)
     print(f"equiv_test --prune: {len(gone)} of {total} rows "
           f"{'taken out' if write else 'would be taken out (--write applies it)'}")
     return 0
@@ -3513,9 +3530,14 @@ def restamp(version: str, write: bool, path: Path = TABLE) -> int:
           f"({with_data} of them refer to read-only data the old digest left out), {len(same)} already {DIGEST}, "
           f"{len(refused)} refused (left as they are){'' if write else '; dry run (--write applies it)'}")
     if write and new:
-        for a, d in new.items():
-            table[a]["digest"] = d
-        write_table(table, path)
+        # (the code was compiled with the table unlocked: under the lock, read it again and stamp only the rows that
+        # still carry the digest this run judged)
+        with table_lock(path):
+            now = read_table(path)
+            for a, d in new.items():
+                if a in now and now[a]["digest"] == table[a]["digest"]:
+                    now[a]["digest"] = d
+            write_table(now, path)
     return 1 if refused else 0
 
 
@@ -3810,7 +3832,12 @@ def record(out: list[dict], path: Path = TABLE, drop: dict[int, dict] | None = N
     A contradiction is never recorded, and takes out the function's row: neither the proof nor the test may stand
     for it. `drop` (--rejudge: the table as it was): the rows of it that this run did not record again are taken
     out too (their function is no longer a non-matching function of src/, or its difference is no longer one the
-    run judges), so that no row is left under older rules."""
+    run judges), so that no row is left under older rules. The table is read and rewritten under table_lock()."""
+    with table_lock(path):
+        return _record(out, path, drop)
+
+
+def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     table = read_table(path)
     n = 0
     kept = set()
@@ -4038,4 +4065,9 @@ def call_reads(ctx: Context, orig: bytes, address: int, off: int):
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from dread import runlock
+    try:
+        sys.exit(main())
+    except runlock.Busy as e:   # another writer kept data/equivalence.csv locked (table_lock)
+        print(e, flush=True)
+        sys.exit(runlock.EXIT_BUSY)

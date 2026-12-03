@@ -57,7 +57,9 @@ build (`<obj>.inputs.json`). An object's diff is reused only when the object's b
 input of the diff (this file, asmdiff.py, the original module and its function sizes, the names
 in data/functions/, --no-reloc) are the same as when it was computed (`<obj>.diff.json`).
 Statuses are always derived afresh from the diff and the source's annotations. `--no-cache`
-rebuilds and rediffs everything (the nightly run does), refreshing both caches.
+rebuilds and rediffs everything (the nightly run does), refreshing both caches. A run in which every source compiled
+then deletes the cached results of sources that exist in no worktree sharing the cache and not in origin/main
+(tools/dread/check_orphans.py), and prints `orphans: <n> cached results pruned`.
 
 One run at a time: a run holds build/check/<version>/check.lock (tools/dread/runlock.py) from start to end, since
 two checkouts can share build/ (a junction or link) and two runs writing one cache corrupt it. Another run waits,
@@ -117,7 +119,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import asm_labels, functions, reloc_ceiling, runlock, runtime_symbols, vtable_addresses  # noqa: E402
+from dread import asm_labels, check_orphans, functions, reloc_ceiling, runlock, runtime_symbols, vtable_addresses  # noqa: E402
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -759,6 +761,18 @@ def main() -> int:
         return runlock.EXIT_BUSY
 
 
+def prune_orphans(version: str) -> int:
+    """Delete the cached results whose source exists in no checkout that shares the cache (dread/check_orphans.py);
+    prints how many. Returns the number pruned (0 when git cannot tell which sources exist)."""
+    alive = check_orphans.liveness(ROOT)
+    if alive is None:
+        print("orphans: not pruned (git could not list the worktrees or read origin/main)")
+        return 0
+    n = check_orphans.prune(cache_dir(version), check_orphans.orphans(cache_dir(version), alive))
+    print(f"orphans: {n} cached results pruned (their source is in no worktree and not in origin/main)")
+    return n
+
+
 def run(args: argparse.Namespace) -> int:
     """The run itself, under the lock."""
     cache = not args.no_cache
@@ -925,6 +939,8 @@ def run(args: argparse.Namespace) -> int:
             if changed:
                 functions.write(name, frows)
         print("statuses written to data/functions/")
+    if not failed:   # a full run: every source compiled, so the cache's other results are known orphans or not
+        prune_orphans(args.version)
     return 1 if failed or regressions or duplicates or stale or refs or rises else 0
 
 
