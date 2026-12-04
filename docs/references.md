@@ -40,6 +40,13 @@ before vendoring anything.
 | [Chris Lewis's Snowboard Kids posts](https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/), [the long tail](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/) and [macabeus/mizuchi](https://github.com/macabeus/mizuchi) with [its benchmark](https://gambiconf.substack.com/p/can-llms-really-do-matching-decompilation) | Worker practice: similar matched functions as references, an attempt cap, no permuter inside the worker's loop | N64 and GBA projects, other compilers |
 | [gminustwo/msr2ds](https://github.com/gminustwo/msr2ds/wiki) | Nothing | A recompiled PC port of Samus Returns; GPL, so never into this repository |
 
+## Surveyed on 2026-12-03 (reference only, nothing copied)
+
+| Project | What we take from it | Notes |
+|---|---|---|
+| duncathan/DreadGhidraPlugin | Nothing yet; a Ghidra plugin for Dread whose GameLua and reflection analyzers were looked at beside our own reflection and Lua-binding work | MIT; read, nothing copied |
+| tsuyoi-w/DreadComp | Nothing: noted, not used | Dormant; declares no licence, so reference only |
+
 ## Tools and libraries we use
 
 | Project | Version | Used for | License |
@@ -80,8 +87,11 @@ attempt budget (`try.py`).
 
 | Project | What we take from it | License |
 |---|---|---|
-| Snowboard Kids 2 decompilation, as written up by Chris Lewis: [Using Coding Agents to Decompile Nintendo 64 Games](https://blog.chrislewis.au/using-coding-agents-to-decompile-nintendo-64-games/), [The Unexpected Effectiveness of One-Shot Decompilation with Claude](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/), [The Long Tail of LLM-Assisted Decompilation](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/) | The practice of giving the model similar functions that already match, with their source, before it writes | blog posts; no code read |
-| Mizuchi, a pipeline and benchmark for matching decompilation with models: [Can LLMs Really Do Matching Decompilation? I Tested 60 Functions to Find Out](https://gambiconf.substack.com/p/can-llms-really-do-matching-decompilation) | Its figures on attempts: about half the matches on the first attempt, and odds of about a quarter after the third. The reason the attempt budget is a cap of 3 | article; no code read |
+| Snowboard Kids 2 decompilation, as written up by Chris Lewis: [Using Coding Agents to Decompile Nintendo 64 Games](https://blog.chrislewis.au/using-coding-agents-to-decompile-nintendo-64-games/), [The Unexpected Effectiveness of One-Shot Decompilation with Claude](https://blog.chrislewis.au/the-unexpected-effectiveness-of-one-shot-decompilation-with-claude/), [The Long Tail of LLM-Assisted Decompilation](https://blog.chrislewis.au/the-long-tail-of-llm-assisted-decompilation/), [Decompiling a Nintendo 64 Game in 84 Days](https://blog.chrislewis.au/decompiling-a-nintendo-64-game-in-84-days/) | The practice of giving the model similar functions that already match, with their source, before it writes. Read again on 2026-12-03 (the long tail, the 84 days, the one-shot post and the posts on reaching 100%) for how the last, hardest functions are worked | blog posts; no code read |
+| Mizuchi, a pipeline and benchmark for matching decompilation with models ([macabeus/mizuchi](https://github.com/macabeus/mizuchi)): [Can LLMs Really Do Matching Decompilation? I Tested 60 Functions to Find Out](https://gambiconf.substack.com/p/can-llms-really-do-matching-decompilation) | Its figures on attempts: about half the matches on the first attempt, and odds of about a quarter after the third. The reason the attempt budget is a cap of 3. Its README was read on 2026-12-03 for the pipeline's shape | article and README; nothing copied |
+| "500+ Billion Tokens Later", a write-up by momo5502 on model-assisted decompilation | Read on 2026-12-03 for method | article; no code read, nothing copied |
+| KevinBonnoron/xc2-decomp, a Switch decompilation worked with agents | Its README, contributing guide, agent instructions, quality gate script (`docs/quality_gate.py`) and commit history were read on 2026-12-03, chiefly for its duplicate-code tooling | licence not checked; nothing copied |
+| albw-decomp-ai | Its README, agent instructions, lessons, automation plan, `dna.py` and `twins.py` (its "twins" of near-identical functions) were read on 2026-12-03 for method | licence not checked; nothing copied |
 | Super Smash Bros. Melee decompilation's search for similar functions ("decomp-search") | The same practice as the first row, as a tool of that project; known from the survey only, its repository was not read | not checked |
 
 ## Planned (approved, not yet vendored into the repo)
