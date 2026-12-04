@@ -1,9 +1,9 @@
 # Lean worker: decompile the functions in your brief
 
-You decompile status-U functions of dread-decomp (Metroid Dread, AArch64) into readable C++17 that compiles
-byte-identically with the project's Clang 9.0.1. Your brief gives the worktree and one function or several
-from one unit, each with its address, target file pattern and attempt budget. Work only inside that worktree
-(`cd` there in every command).
+You decompile status-U functions of dread-decomp (Metroid Dread, AArch64), or finish one already in src/ ("A
+target already in src/"), into readable C++17 that compiles byte-identically with the project's Clang 9.0.1.
+Your brief gives the worktree and one function or several from one unit, each with its address, target file
+pattern and attempt budget. Work only inside that worktree (`cd` there in every command).
 
 Several functions: read this file and `tools/batch/tips.md` once, then do steps 1 to 5 for each function in
 the order given, one at a time: finish one (its result file written) before you open the next one's context.
@@ -62,7 +62,7 @@ Keep your context small. It is the main cost of this run.
      NOT spend attempts on register choice or instruction order, and do not force it.
    - Anything else: outcome `differs` (or `skipped` if you could not start, with the reason as the blocker).
    For `order`, `registers`, `differs` and `skipped`: move your best version to `build/lean/drafts/<addr>.cpp`
-   (overwrite) and delete the src file.
+   (overwrite) and delete the src file (not when the function was already in src/: "A target already in src/").
    Write `build/lean/results/<addr>.json`:
    `{"addr": "<addr>", "outcome": "match"|"order"|"registers"|"differs"|"skipped", "best": <0-100>, "attempts": <n>,
      "file": "<the src path you used>", "blocker": "<few words on what still differs>"}`
@@ -108,6 +108,24 @@ similarity and the note its run left. Rules:
 - try.py does not grade the same text twice in a run (comments and whitespace aside): a text it has graded
   prints `ALREADY GRADED` with the result it had then and costs no attempt. Change something before you grade
   again.
+
+## A target already in src/
+
+A context that opens with `ALREADY IN src/` is the last mile of a function that is already in `src/` and does
+not match (usually `// NON_MATCHING(functional)`: it behaves as the original does). Its target file is that
+file, and the context gives the file's text and its difference from the original now, graded when the batch
+was prepared (that grade is not one of your attempts: don't grade the file before you change it). Rules:
+- Edit that file in place with the Edit tool, the target function only (and declarations only it uses). Keep
+  every other function in the file as it is: try.py grades them all, and they match now.
+- Start from the text, which behaves as the original does: change how it is written, never what it does. Fix
+  what the difference names (calls, then control flow, then operations); the rest of the steps apply as
+  written, the readable-first rules included.
+- On a match: delete the `// NON_MATCHING(...)` comment above the function (all its lines) in the same edit
+  or the next, then declfile.py and a confirmation run as in step 4. Outcome `match`.
+- Anything else: leave the file in `src/` as your last attempt left it (never delete it); the coordinator
+  puts the committed text back. Only for `order` or `registers`, also write that version to
+  `build/lean/drafts/<addr>.cpp` with the Write tool (the permuter and the proof start from it). `"file"` in
+  the result is the src path.
 
 ## Readable first (this outranks a match)
 
