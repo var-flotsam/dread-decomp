@@ -37,7 +37,7 @@ struct UnkIdMap_b0213 {
     UnkIdMapNode_b0213* head;  // 0x48
 };
 
-// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): instruction order only: the original forms the source value's address before the key's reference count is touched; ours after.
 UnkIdMap_b0213* fn_7100fee85c(UnkIdMap_b0213* self, const UnkIdMap_b0213* other) {
     if (self == other)
         return self;
@@ -51,8 +51,8 @@ UnkIdMap_b0213* fn_7100fee85c(UnkIdMap_b0213* self, const UnkIdMap_b0213* other)
         }
         UnkIdMapNode_b0213* chain = *slot;
         auto* n = static_cast<UnkIdMapNode_b0213*>(self->allocator->Allocate(0x70, 8, self->flags));
+        const UnkIdMapValue_b0213* src = &it->value;
         if (n) {
-            const void* src = &it->value;
             new (&n->key) CStrId(it->key);
             fn_7100fed7b0(&n->value, src);
             n->chain = nullptr;
@@ -64,8 +64,7 @@ UnkIdMap_b0213* fn_7100fee85c(UnkIdMap_b0213* self, const UnkIdMap_b0213* other)
         if (!self->head) {
             self->head = n;
         } else if (self->tail) {
-            UnkIdMapNode_b0213* tail = self->tail;
-            __builtin_memcpy(&n->prev, &tail, sizeof(tail));
+            n->prev = self->tail;
             self->tail->next = n;
         }
         self->tail = n;

@@ -14,9 +14,12 @@ struct UnkMatrix44f {
     f32 m[4][4];
 
     void SetIdentity() {
-        for (int i = 0; i < 4; ++i)
-            for (int j = 0; j < 4; ++j)
-                m[i][j] = i == j ? 1.0f : 0.0f;
+        f32* e = &m[0][0];
+        for (int k = 1; k < 16; ++k)
+            e[k] = 0.0f;
+        for (int k = 5; k < 16; k += 5)
+            e[k] = 1.0f;
+        e[0] = 1.0f;
     }
     // Zeroes everything, then sets the diagonal from the last element.
     void ClearToIdentity() {
@@ -35,7 +38,6 @@ extern UnkMatrix44f g_unk_716e29ab98;
 extern UnkMatrix44f g_unk_716e29abd8;
 void ReleaseCountedResourceHandle(void* handle);
 
-// NON_MATCHING(functional): Operations differ from the original (the first matrix's stores are merged differently: the original pairs every element from the second on, then stores the first); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001545d0() {
     InitHeaderIds(&g_unk_716e29ac18.ids);
     g_unk_716e29ab80 = GetDefaultAllocator();
