@@ -1,22 +1,23 @@
-// CShotManager::CTunableShotManager's unit (tools/tu_map.py, unit 2576): the copy constructor of a block of
-// eight file-path ids: each id is first made empty, then a copy of the other's. Names and layouts are
-// placeholders.
-#include <new>
-
+// CShotManager::CTunableShotManager: copy of a block of eight file-path ids, each default-constructed
+// and then taking the other's id with an added reference. Names and layouts are placeholders.
 #include "base/global/CFilePathStrId.h"
+#include "game/UnkPathIds_0x40.h"
 #include "types.h"
 
-using base::global::CFilePathStrId;
+static inline void TakePathId(UnkEmptyPathId& dst, const UnkEmptyPathId& src) {
+    dst.data = src.data;
+    if (&g_file_path_pool->empty != dst.data)
+        ++dst.data->ref_count;
+}
 
-struct UnkPathIds_ledb95c {
-    CFilePathStrId ids[8];
-};
-
-// NON_MATCHING(major): the empty ids' pool checks fold more than the original's (it reloads the pool
-// before the sixth, seventh and eighth id); the copies match.
-void fn_7100edb95c(UnkPathIds_ledb95c* self, const UnkPathIds_ledb95c* other) {
-    for (u32 i = 0; i < 8; ++i)
-        new (&self->ids[i]) CFilePathStrId();
-    for (u32 i = 0; i < 8; ++i)
-        new (&self->ids[i]) CFilePathStrId(other->ids[i]);
+void fn_7100edb95c(UnkPathIds_0x40* self, const UnkPathIds_0x40* other) {
+    new (self) UnkPathIds_0x40;
+    TakePathId(self->field_0x0, other->field_0x0);
+    TakePathId(self->field_0x8, other->field_0x8);
+    TakePathId(self->field_0x10, other->field_0x10);
+    TakePathId(self->field_0x18, other->field_0x18);
+    TakePathId(self->field_0x20, other->field_0x20);
+    TakePathId(self->field_0x28, other->field_0x28);
+    TakePathId(self->field_0x30, other->field_0x30);
+    TakePathId(self->field_0x38, other->field_0x38);
 }

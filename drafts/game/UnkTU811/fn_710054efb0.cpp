@@ -1,0 +1,169 @@
+// CEmmyAIComponent's unit: starts the stagger animation track of the owner's class (+0x220) for a stagger kind
+// (0..4), or records the request while the owner is blocked. Names and layouts are placeholders.
+#include "../../../src/game_s2/UnkSpitSend.h"
+#include "base/global/CStrId.h"
+#include "game/CEnemyMovement.h"
+#include "game/CFXComponent.h"
+#include "game/CGrabComponent.h"
+#include "game/UnkGuiRoot.h"
+#include "game/UnkNavMeshCell.h"
+#include "game/UnkTU39.h"
+#include "types.h"
+
+using base::global::CStrId;
+
+extern CStrId g_unk_71726e1fc0 __attribute__((visibility("hidden")));
+
+struct UnkSides_l54efb0 {
+    u32 value;
+    UnkSides_l54efb0(const UnkSides_l54efb0& other) : value(other.value) {}
+};
+
+struct UnkStaggerOwner_l54efb0 {
+    u8 pad_0x0[0x1f8];
+    void* field_0x1f8;
+    u8 pad_0x200[0x218 - 0x200];
+    void* field_0x218;
+    void* field_0x220;
+    u8 pad_0x228[0x260 - 0x228];
+    void* field_0x260;
+    u8 pad_0x268[0x280 - 0x268];
+    void* field_0x280;
+};
+
+struct UnkStaggerAI_l54efb0 {
+    u8 pad_0x0[0x30];
+    UnkStaggerOwner_l54efb0* owner;
+    u8 pad_0x38[0x29350 - 0x38];
+    UnkGuiKeyList field_0x29350;
+    u8 pad_0x29350b[0x29418 - 0x29350 - sizeof(UnkGuiKeyList)];
+    UnkGuiKeyList field_0x29418;
+    u8 pad_0x29418b[0x294e0 - 0x29418 - sizeof(UnkGuiKeyList)];
+    u32 sides;  // 0x294e0
+    u8 pad_0x294e4[0x29ef4 - 0x294e4];
+    bool field_0x29ef4;
+    u8 pad_0x29ef5[0x29f26 - 0x29ef5];
+    bool blocked;  // 0x29f26
+    u8 pad_0x29f27;
+    f32 blocked_time;  // 0x29f28
+    s32 blocked_kind;  // 0x29f2c
+};
+
+void fn_710002fe64(UnkGuiKeyList* list, CStrId* key, f32 value);
+f32 fn_710003013c(char* p0);
+UnkSides_l54efb0 fn_7100550f34(UnkStaggerAI_l54efb0* self);
+
+void fn_710054efb0(UnkStaggerAI_l54efb0* self, f32 dt, s32 kind) {
+    UnkStaggerOwner_l54efb0* owner = self->owner;
+    void* movement = owner->field_0x218;
+    void* fx = owner->field_0x280;
+    bool blocked = fn_71010cc3a4(movement) != 1 || fn_71010cab0c(movement) || !self->owner->field_0x260 ||
+                   fn_710113d83c(self->owner->field_0x260);
+    if (!blocked && self->owner->field_0x1f8) {
+        void* tracked = (*reinterpret_cast<void* (***)(void*)>(self->owner->field_0x1f8))[0x2d0 / 8](self->owner->field_0x1f8);
+        if (tracked && fn_71002b005c(static_cast<UnkNavMeshCell*>(tracked)))
+            blocked = true;
+    }
+    if (blocked) {
+        self->blocked = true;
+        self->blocked_time = dt;
+        self->blocked_kind = kind;
+        if (kind != 2)
+            return;
+        self->field_0x29ef4 = true;
+        fn_710114fe8c(static_cast<UnkWorld*>(fx), 0xe83eac0c8c30776c, 1, 0);
+        return;
+    }
+    if (!(dt > 0.0f))
+        return;
+    if (fn_710002fb70(&self->field_0x29418))
+        return;
+    self->blocked = false;
+    fn_710002fe64(&self->field_0x29418, &g_unk_71726e1fc0, dt);
+    if (self->owner->field_0x218 && fn_71010cc3a4(self->owner->field_0x218) == 4) {
+        f32 value = fn_710003013c(reinterpret_cast<char*>(&self->field_0x29418));
+        fn_710002fe64(&self->field_0x29350, &g_unk_71726e1fc0, value);
+        return;
+    }
+    self->sides = fn_7100550f34(self).value;
+
+    void* cls;
+    u64 hash;
+    switch (kind) {
+        base::reflection::UnkReflTypeIdArg mode0, mask0, mode1, mask1, mode2, mask2, mode3, mask3;
+        base::reflection::UnkReflTypeIdArg mode4, mask4, mode5, mask5, mode6, mask6, mode7, mask7;
+        base::reflection::UnkReflTypeIdArg mode8, mask8;
+    case 0:
+        if (self->owner->field_0x218 && fn_71010cc38c(self->owner->field_0x218) == 2) {
+            cls = self->owner->field_0x220;
+            hash = StringCrc64("spr_groundprotectortriggerinit", 30);
+            mode0.id = 0;
+            mask0.id = UnkAll_SpitSend().value;
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode0, &g_unk_710164b958,
+                                                  &g_unk_7172769740, &mask0);
+            return;
+} else {
+            cls = self->owner->field_0x220;
+            hash = StringCrc64("spr_ceilingprotectortriggerinit", 31);
+            mode1.id = 0;
+            mask1.id = UnkAll_SpitSend().value;
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode1, &g_unk_710164b958,
+                                                  &g_unk_7172769740, &mask1);
+            return;
+}
+    case 1:
+        if (self->owner->field_0x218 && fn_71010cc38c(self->owner->field_0x218) == 2) {
+            cls = self->owner->field_0x220;
+            hash = StringCrc64("spr_groundstaggerinit", 21);
+            mode2.id = 0;
+            mask2.id = UnkAll_SpitSend().value;
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode2, &g_unk_710164b958,
+                                                  &g_unk_7172769740, &mask2);
+            return;
+} else {
+            cls = self->owner->field_0x220;
+            hash = StringCrc64("spr_ceilingstaggerinit", 22);
+            mode3.id = 0;
+            mask3.id = UnkAll_SpitSend().value;
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode3, &g_unk_710164b958,
+                                                  &g_unk_7172769740, &mask3);
+            return;
+}
+    case 2:
+        self->field_0x29ef4 = true;
+        fn_710114fe8c(static_cast<UnkWorld*>(fx), 0xe83eac0c8c30776c, 1, 0);
+        if (self->owner->field_0x218 && fn_71010cc38c(self->owner->field_0x218) == 2) {
+            cls = self->owner->field_0x220;
+            hash = StringCrc64("groundstaggerheadprocthotinit", 29);
+            mode4.id = 0;
+            mask4.id = UnkAll_SpitSend().value;
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode4, &g_unk_710164b958,
+                                                  &g_unk_7172769740, &mask4);
+            return;
+} else {
+            cls = self->owner->field_0x220;
+            hash = StringCrc64("ceilingstaggerhotinit", 21);
+            mode5.id = 0;
+            mask5.id = UnkAll_SpitSend().value;
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode5, &g_unk_710164b958,
+                                                  &g_unk_7172769740, &mask5);
+            return;
+}
+    case 3:
+        cls = self->owner->field_0x220;
+        hash = StringCrc64("grabemmysamus-stagger_loop", 26);
+        mode6.id = 1;
+        mask6.id = UnkAll_SpitSend().value;
+        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode6, &g_unk_710164b958,
+                                              &g_unk_7172769740, &mask6);
+        return;
+    case 4:
+        cls = self->owner->field_0x220;
+        hash = StringCrc64("grabemmysamustunnel-stagger_loop", 32);
+        mode7.id = 1;
+        mask7.id = UnkAll_SpitSend().value;
+        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode7, &g_unk_710164b958,
+                                              &g_unk_7172769740, &mask7);
+        return;
+    }
+}
