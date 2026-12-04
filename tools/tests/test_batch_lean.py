@@ -250,7 +250,8 @@ class Cap(unittest.TestCase):
                 return mock.Mock(returncode=1, stdout="\n".join(DIFFERS) + "\n", stderr="")
 
             printed = []
-            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake):
+            with mock.patch.object(grader, "OUT", out), mock.patch.object(grader.subprocess, "run", fake), \
+                    mock.patch.object(grader, "verifier_refusal", lambda: None):   # test_batch_lean_harness.py
                 for _ in range(3):
                     buf = io.StringIO()
                     with mock.patch.object(grader.sys, "argv", ["try.py", "src/game/CFoo/CFoo_Get_l000100.cpp"]), \
@@ -265,9 +266,14 @@ class Cap(unittest.TestCase):
             self.assertEqual([g["score"] for g in state["graded"]], [87.5, 87.5])
 
     def test_wave_writes_the_budget_try_py_enforces(self):
+        from unittest import mock
         q = [entry(), entry("large")]
         q[1]["addr"] = "7100000200"
-        jobs = coord.wave(q, 8)
+        # the run's config.json from a directory of its own, not the checkout's build/lean/
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "config.json").write_text(json.dumps({"per_worker": 1}), encoding="utf-8")
+            with mock.patch.object(coord, "CFG", coord.load_config(Path(tmp))):
+                jobs = coord.wave(q, 8)
         self.assertEqual([e["budget"] for e in q], [2, 3])
         self.assertIn("Attempt budget: 2. It is a cap", jobs[0]["prompt"])
 

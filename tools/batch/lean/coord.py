@@ -9,7 +9,9 @@
                           own budget. Hands out nothing, and exits 3, once the run is over its stop line (below)
   coord.py record         fold build/lean/results/*.json into the queue (wave does this first)
   coord.py land           grade every match again, check its declarations against the tree and `git add` it;
-                          a file that does not match any more becomes a draft. Commits nothing
+                          a file that does not match any more becomes a draft. Commits nothing. Refuses (exit 1,
+                          naming the file) when a verifier file differs from the hash prepare.py recorded in
+                          config.json or from the committed version (verifiers.py)
   coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
                           drafts/INDEX.csv (tools/drafts.py), `from` = T; the registers-only ones are listed in
                           build/lean/registers.txt for tools/permute.py and tools/equiv_test.py
@@ -50,6 +52,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parent
 sys.path.insert(0, str(KIT))
 import usage  # noqa: E402  (this folder)
+import verifiers  # noqa: E402  (this folder)
 
 ROOT = KIT.parents[2]
 OUT = ROOT / "build" / "lean"
@@ -59,7 +62,13 @@ RETRY_AT = 75
 VERSION = "2.1.0"
 STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
 STOP_AFTER = 20          # functions with a recorded attempt before the line applies
-CFG = json.loads((OUT / "config.json").read_text()) if (OUT / "config.json").exists() else {}
+def load_config(out=None):
+    """The run's build/lean/config.json (prepare.py), or {} before there is one."""
+    path = (out or OUT) / "config.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+CFG = load_config()
 STATUS = {"match": "matched", "registers": "registers", "order": "registers", "minor": "registers"}
 
 
@@ -125,6 +134,11 @@ def prompt(e, model, budget, cfg=None):
                      "grade it first. Fix what its KIND line names; don't rewrite parts that already match.")
     elif e["prior"]:
         lines.append(f"An earlier run reached {e['prior']['best']}% (blocker: {e['prior']['blocker'] or 'n/a'}).")
+    if e.get("draft") and not draft.exists():
+        d = e["draft"]
+        lines.append(f"The context includes a prior attempt that did NOT match ({d['file']}: {d['similarity']}%, "
+                     f"difference: {d['difference'] or 'n/a'}). It is an earlier non-matching try to improve on, not "
+                     "a reference: check every line against the disassembly (worker.md, \"A prior attempt\").")
     return "\n".join(lines)
 
 
@@ -227,7 +241,12 @@ def stop_line(q, cfg=None, jobs=None):
 
 def land(q):
     """Grade again every file a worker reported as a match; stage the ones that still are and whose
-    declarations fit the tree."""
+    declarations fit the tree. Refused, with nothing graded or staged, when a verifier file (verifiers.py) is not as
+    prepare.py recorded it or not as committed."""
+    refused = verifiers.refusal(CFG, ROOT)
+    if refused:
+        print(refused)
+        return 1
     ok = []
     for e in q:
         last = e["attempts"][-1] if e["attempts"] else {}

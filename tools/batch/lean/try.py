@@ -12,18 +12,89 @@ with an ATTEMPT line: how many are graded, the best score, how many are left. Wh
 does not build any more (BUDGET SPENT, exit status 3). What does not count: a build failure (as many as the
 budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
 Outside a running job (coord.py land, a hand run) nothing is counted.
+
+A text already graded. Within one run, a function's text that is the same as one try.py has graded for that
+function (comments and whitespace aside, with the same extra compiler flags) is not built again and costs no
+attempt: try.py prints `ALREADY GRADED: <that run's result>` and the output it printed then, with the exit
+status it had then. That covers a retry job that grades its starting draft first.
+
+The verifiers. While a lean run is set up (build/lean/config.json or queue.json exists), try.py first checks
+that no verifier file (verifiers.py: this file, trymatch.py and what they load) differs from the hash
+prepare.py recorded or from the committed version; if one does, it grades nothing, names the file and exits
+with status 4.
 """
+import hashlib
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
+KIT = Path(__file__).resolve().parent
+sys.path.insert(0, str(KIT))
+import verifiers  # noqa: E402  (this folder)
+
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "build" / "lean"
 CAP = 30
 CONFIRM = 2   # runs after a match that do not count
+REFUSED = 4   # exit status when a verifier file changed
 SUMMARY = re.compile(r"^\s*(MATCH|[\d.]+%)\s+0x([0-9a-f]+)\s")
+# C++ tokens, longest first, so that `x + +y` and `x++y` stay apart once the spaces are dropped.
+TOKEN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[A-Za-z_0-9.]+|->\*?|\+\+|--|<<=|>>=|<<|>>|<=|>=|'
+                   r'==|!=|&&|\|\||::|##|[-+*/%&|^]=|\S')
+COMMENT = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|//[^\n]*|/\*.*?\*/', re.S)
+
+
+def normalised(text):
+    """The text's tokens without comments and whitespace: two texts that differ only there give the same."""
+    text = COMMENT.sub(lambda m: m.group(0) if m.group(0)[0] in "\"'" else " ", text)
+    return " ".join(TOKEN.findall(text))
+
+
+def text_key(src, flags):
+    """The key a graded text is remembered by: its normalised source and the extra compiler flags."""
+    try:
+        text = Path(src).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    return hashlib.sha256((normalised(text) + "\0" + "\0".join(flags)).encode()).hexdigest()
+
+
+def load_seen(addr, run, out=None):
+    """The texts graded for `addr` in this run (`run`: config.json's `started`): {"run", "texts": {key: result}}.
+    A file left by an earlier run is not this run's."""
+    path = (out or OUT) / "attempts" / f"{addr}.seen.json"
+    try:
+        seen = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        seen = {}
+    if seen.get("run") != run or not isinstance(seen.get("texts"), dict):
+        seen = {"run": run, "texts": {}}
+    return seen, path
+
+
+def already_line(prev):
+    """The line that opens the output of a text graded before."""
+    what = ("a build failure" if prev["returncode"] == 2 else
+            f"{prev['score']:.1f}%" + (f", KIND {prev['kind']}" if prev.get("kind") else "") +
+            (" (MATCH)" if prev.get("match") else ""))
+    return (f"ALREADY GRADED: {what}, in job {prev['job'] + 1} after {prev['graded']} graded attempt(s). The same "
+            "text (comments and whitespace aside) is not built again and costs no attempt; its output then:")
+
+
+def config():
+    try:
+        return json.loads((OUT / "config.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def verifier_refusal():
+    """Why try.py must not grade (a verifier file changed), or None. Checked only while a lean run is set up."""
+    if not (OUT / "config.json").exists() and not (OUT / "queue.json").exists():
+        return None
+    return verifiers.refusal(config(), ROOT)
 
 
 def job_of(src, queue):
@@ -125,6 +196,10 @@ def main():
     args = [x for x in sys.argv[1:] if x != "--full"]
     full = "--full" in sys.argv
     src = args[0]
+    refused = verifier_refusal()
+    if refused:
+        print(refused)
+        return REFUSED
     entry = state = None
     if (OUT / "queue.json").exists():
         entry = job_of(src, json.loads((OUT / "queue.json").read_text(encoding="utf-8")))
@@ -134,6 +209,13 @@ def main():
         if why:
             print(spent_line(state, why))
             return 3
+        key = text_key(src, args[1:])
+        seen, seen_path = load_seen(entry["addr"], config().get("started"))
+        prev = seen["texts"].get(key) if key else None
+        if prev:
+            print(already_line(prev))
+            print(prev["output"])
+            return prev["returncode"]
     py = ROOT / ".venv" / "Scripts" / "python.exe"
     if not py.exists():
         py = Path(sys.executable)
@@ -141,19 +223,30 @@ def main():
                         "--obj-dir", str(ROOT / "build" / "lean" / "obj" / Path(src).stem), *args[1:]],
                        cwd=ROOT, capture_output=True, text=True)
     lines = (p.stdout + p.stderr).splitlines()
-    deadline = None
+    output = shown(lines, p.returncode, full)
     if entry:
         deadline = count(state, lines, p.returncode)
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(state), encoding="utf-8")
-    if p.returncode == 2:
+        if key:
+            score, kind, match = grade_of(lines, entry["addr"], p.returncode)
+            seen["texts"][key] = {"score": score, "kind": kind, "match": match, "returncode": p.returncode,
+                                  "job": state["job"], "graded": len(state["graded"]),
+                                  "output": "\n".join(output.splitlines()[:200])}
+            seen_path.write_text(json.dumps(seen), encoding="utf-8")
+        output += "\n" + deadline
+    print(output)
+    return p.returncode
+
+
+def shown(lines, returncode, full=False):
+    """What try.py prints of trymatch's output (without the ATTEMPT line)."""
+    if returncode == 2:
         errs = [l for l in lines if "error" in l.lower()] or lines
-        print("\n".join(errs[:20]))
+        text = errs[:20]
         if len(errs) > 20:
-            print(f"... {len(errs) - 20} more error lines")
-        if deadline:
-            print(deadline)
-        return 2
+            text.append(f"... {len(errs) - 20} more error lines")
+        return "\n".join(text)
     out, block = [], []
 
     def flush():
@@ -183,10 +276,7 @@ def main():
             flush()
             out.append(l)
     flush()
-    print("\n".join(out))
-    if deadline:
-        print(deadline)
-    return p.returncode
+    return "\n".join(out)
 
 
 if __name__ == "__main__":
