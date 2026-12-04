@@ -3089,7 +3089,7 @@ address,size,name,name_source,subsystem,status
 0x710019190c,144,fn_710019190c,unknown,unknown,O
 0x710019199c,932,fn_710019199c,unknown,unknown,O
 0x7100191d40,1392,fn_7100191d40,unknown,unknown,O
-0x71001922b0,1764,fn_71001922b0,unknown,unknown,U
+0x71001922b0,1764,fn_71001922b0,unknown,unknown,O
 0x7100192994,444,fn_7100192994,unknown,unknown,O
 0x7100192b50,676,fn_7100192b50,unknown,unknown,O
 0x7100192df4,240,fn_7100192df4,unknown,unknown,O
