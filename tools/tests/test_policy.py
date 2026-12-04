@@ -64,16 +64,57 @@ class VerifierSplit(unittest.TestCase):
     """--base fails a change set that touches a lean verifier file (tools/batch/lean/verifiers.py) and src/ or
     drafts/ together."""
 
-    def run_base(self, changed):
+    def run_base(self, changed, messages=("A change",), summary=None):
         import contextlib
         import io
+        import os
         import sys
         from unittest import mock
+        env = dict(os.environ)
+        env.pop("GITHUB_STEP_SUMMARY", None)
+        if summary:
+            env["GITHUB_STEP_SUMMARY"] = summary
         with mock.patch.object(policy_check, "tracked", lambda base: []), \
                 mock.patch.object(policy_check, "changed_since", lambda base: changed), \
+                mock.patch.object(policy_check, "commit_messages", lambda base: list(messages)), \
+                mock.patch.dict(os.environ, env, clear=True), \
                 mock.patch.object(sys, "argv", ["policy_check.py", "--base", "origin/main"]), \
                 contextlib.redirect_stdout(io.StringIO()) as out:
             return policy_check.main(), out.getvalue()
+
+    MIXED = ["tools/equiv_test.py", "src/game/a.cpp"]
+
+    def test_a_trailer_with_a_reason_lets_it_pass_and_is_shown(self):
+        import tempfile
+        from pathlib import Path
+        msg = ("Raise the equivalence rules\n\nThe marks move with them.\n\n"
+               "Verifier-Change: RULES 12 needs the functional marks moved\n"
+               "Co-Authored-By: someone <x@users.noreply.github.com>")
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / "summary.md"
+            status, out = self.run_base(self.MIXED, ["Other commit", msg], summary=str(summary))
+            written = summary.read_text(encoding="utf-8")
+        self.assertEqual(status, 0)
+        self.assertIn("allowed by a Verifier-Change trailer", out)
+        self.assertIn("  tools/equiv_test.py", out)
+        self.assertIn("reason: RULES 12 needs the functional marks moved", out)
+        self.assertIn("`tools/equiv_test.py`", written)
+        self.assertIn("RULES 12 needs the functional marks moved", written)
+
+    def test_an_empty_reason_does_not(self):
+        status, out = self.run_base(self.MIXED, ["Change\n\nVerifier-Change:   \n"])
+        self.assertEqual(status, 1)
+        self.assertIn("1 Verifier-Change trailer(s) found with no reason", out)
+
+    def test_without_a_trailer_it_fails_and_says_how_to_explain(self):
+        status, out = self.run_base(self.MIXED, ["Change\n\nverifier change: lower case is not the trailer"])
+        self.assertEqual(status, 1)
+        self.assertIn("policy: tools/equiv_test.py: a verifier file", out)
+        self.assertIn("`Verifier-Change: <reason>`", out)
+
+    def test_the_trailer_is_read_from_the_messages(self):
+        self.assertEqual(policy_check.verifier_reasons(["a\n\nVerifier-Change: why\n", "b\nVerifier-Change:\n"]),
+                         (["why"], 1))
 
     def test_the_real_list_is_used(self):
         self.assertIn("tools/trymatch.py", policy_check.verifiers.files(policy_check.ROOT))

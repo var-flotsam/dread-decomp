@@ -95,7 +95,7 @@ or `differs`. Everything but a match is in
     --base origin/main` (PASS; compare with `decl_before.txt`), `PY tools/struct_check.py --base origin/main` (PASS:
     no type name gained a second, different definition), `PY tools/name_check.py --version 2.1.0 --strict`,
     `PY tools/policy_check.py --base origin/main` (it also fails a branch that changes a verifier file together
-    with `src/` or `drafts/`), `PY tools/port_sweep.py --version 2.1.0 --jobs 8`, the tool tests. A
+    with `src/` or `drafts/`; a run's pull request never needs its `Verifier-Change:` trailer), `PY tools/port_sweep.py --version 2.1.0 --jobs 8`, the tool tests. A
     `REFS` line on a registers-only function is a wrong callee or global: fix it or send the file back.
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with the template's headings; its "What this changes" is the run's journal

@@ -14,7 +14,8 @@ a hash of each verifier file in build/lean/config.json, refusing to start from a
 from the commit; try.py (before it grades) and coord.py land (before it stages) refuse when one differs from
 the hash recorded or from the committed version, naming the file. tools/policy_check.py --base fails a pull
 request that changes a verifier file together with anything under src/ or drafts/: tool changes and content
-changes go in separate pull requests.
+changes go in separate pull requests, unless a commit carries a `Verifier-Change: <reason>` trailer, which
+policy_check then prints with the files for the reviewer.
 
 Standard library only (tools/policy_check.py imports it on the hosted runner).
 """
