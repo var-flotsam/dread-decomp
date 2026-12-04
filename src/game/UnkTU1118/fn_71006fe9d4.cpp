@@ -3,6 +3,7 @@
 // and path, and the hand-over of its ready object (fn_71006fc7c4). Names and layouts are placeholders.
 #include <math.h>
 
+#include "game/CMovementComponent.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 #include "game/UnkTU1118.h"
@@ -97,7 +98,6 @@ static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, path) == 0x208, "layout");
 static_assert(__builtin_offsetof(UnkAIState_l6fe9d4, velocity) == 0x12c90, "layout");
 
 struct UnkAIState_l6fe894;
-f32 fn_71010d0c64(UnkMovement_l6fe9d4* movement);
 
 static inline bool IsNearZero(const UnkVec3_l6fe9d4& v) {
     const f32 epsilon = 0.001f;

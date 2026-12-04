@@ -2107,7 +2107,7 @@ address,size,name,name_source,subsystem,status
 0x7100464a50,408,fn_7100464a50,unknown,game/ai?,U
 0x7100464be8,904,fn_7100464be8,unknown,game/ai?,U
 0x7100464f70,84,fn_7100464f70,unknown,game/ai?,O
-0x7100464fc4,392,fn_7100464fc4,unknown,game/ai?,U
+0x7100464fc4,392,fn_7100464fc4,unknown,game/ai?,M
 0x710046514c,512,fn_710046514c,unknown,game/ai?,O
 0x710046534c,504,fn_710046534c,unknown,game/ai?,U
 0x7100465544,52,fn_7100465544,unknown,game/ai?,O
@@ -2176,7 +2176,7 @@ address,size,name,name_source,subsystem,status
 0x71004697dc,4,fn_71004697dc,unknown,game/ai?,O
 0x71004697e0,4,fn_71004697e0,unknown,game/ai?,O
 0x71004697e4,4,fn_71004697e4,unknown,game/ai?,O
-0x71004697e8,892,fn_71004697e8,unknown,game/ai?,U
+0x71004697e8,892,fn_71004697e8,unknown,game/ai?,m
 0x7100469b64,28,fn_7100469b64,unknown,game/ai?,O
 0x7100469b80,36,fn_7100469b80,unknown,game/ai?,O
 0x7100469ba4,12,CChozoRobotSoldierDisruptionFieldAttack::refl_Equals,reflection,game/ai,O

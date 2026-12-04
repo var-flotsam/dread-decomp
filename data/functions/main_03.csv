@@ -192,7 +192,7 @@ address,size,name,name_source,subsystem,status
 0x7100311fe4,460,fn_7100311fe4,unknown,game?,m
 0x71003121b0,2648,fn_71003121b0,unknown,game?,U
 0x7100312c08,716,fn_7100312c08,unknown,game?,U
-0x7100312ed4,416,fn_7100312ed4,unknown,game?,U
+0x7100312ed4,416,fn_7100312ed4,unknown,game?,M
 0x7100313074,448,fn_7100313074,unknown,game?,m
 0x7100313234,1136,fn_7100313234,unknown,game?,U
 0x71003136a4,796,fn_71003136a4,unknown,game?,U
@@ -395,7 +395,7 @@ address,size,name,name_source,subsystem,status
 0x7100323610,48,fn_7100323610,unknown,game?,O
 0x7100323640,44,fn_7100323640,unknown,game?,O
 0x710032366c,884,fn_710032366c,unknown,game?,U
-0x71003239e0,228,fn_71003239e0,unknown,game?,U
+0x71003239e0,228,fn_71003239e0,unknown,game?,M
 0x7100323ac4,156,fn_7100323ac4,unknown,game?,O
 0x7100323b60,564,fn_7100323b60,unknown,game?,O
 0x7100323d94,8,fn_7100323d94,unknown,game?,O
@@ -404,7 +404,7 @@ address,size,name,name_source,subsystem,status
 0x7100323e04,4,fn_7100323e04,unknown,game?,O
 0x7100323e08,4,fn_7100323e08,unknown,game?,O
 0x7100323e0c,4,fn_7100323e0c,unknown,game?,O
-0x7100323e10,256,fn_7100323e10,unknown,game?,U
+0x7100323e10,256,fn_7100323e10,unknown,game?,M
 0x7100323f10,336,CAbilityOpticCamouflage_ConsumeEnergyAndDamageLife,inferred,game?,O
 0x7100324060,288,CAbilityOpticCamouflage_PulseModelColor,inferred,game?,O
 0x7100324180,248,fn_7100324180,unknown,game?,O
@@ -1068,7 +1068,7 @@ address,size,name,name_source,subsystem,status
 0x710035480c,264,fn_710035480c,unknown,game/components?,O
 0x7100354914,144,fn_7100354914,unknown,game/components?,O
 0x71003549a4,400,fn_71003549a4,unknown,game/components?,O
-0x7100354b34,272,fn_7100354b34,unknown,game/components?,U
+0x7100354b34,272,fn_7100354b34,unknown,game/components?,M
 0x7100354c44,192,fn_7100354c44,unknown,game/components?,O
 0x7100354d04,264,fn_7100354d04,unknown,game/components?,O
 0x7100354e10,5032,fn_7100354e10,unknown,game/components?,m
@@ -4729,7 +4729,7 @@ address,size,name,name_source,subsystem,status
 0x71003de8b8,1164,fn_71003de8b8,unknown,game/ai?,U
 0x71003ded44,8,fn_71003ded44,unknown,game/ai?,O
 0x71003ded4c,4,fn_71003ded4c,unknown,game/ai?,O
-0x71003ded50,1088,fn_71003ded50,unknown,game/ai?,U
+0x71003ded50,1088,fn_71003ded50,unknown,game/ai?,m
 0x71003df190,28,fn_71003df190,unknown,game/ai?,O
 0x71003df1ac,132,fn_71003df1ac,unknown,game/ai?,O
 0x71003df230,8,CBatalloonAIComponent::refl_Equals,reflection,game/ai,O
@@ -5413,7 +5413,7 @@ address,size,name,name_source,subsystem,status
 0x71003fba88,36,fn_71003fba88,unknown,game/ai?,O
 0x71003fbaac,740,fn_71003fbaac,unknown,game/ai?,U
 0x71003fbd90,124,fn_71003fbd90,unknown,game/ai?,O
-0x71003fbe0c,208,fn_71003fbe0c,unknown,game/ai?,U
+0x71003fbe0c,208,fn_71003fbe0c,unknown,game/ai?,M
 0x71003fbedc,132,fn_71003fbedc,unknown,game/ai?,O
 0x71003fbf60,328,fn_71003fbf60,unknown,game/ai?,U
 0x71003fc0a8,316,fn_71003fc0a8,unknown,game/ai?,O

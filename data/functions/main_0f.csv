@@ -5027,7 +5027,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc4640,1268,fn_7100fc4640,unknown,unknown,U
 0x7100fc4b34,8408,fn_7100fc4b34,unknown,unknown,O
 0x7100fc6c0c,8,fn_7100fc6c0c,unknown,unknown,O
-0x7100fc6c14,292,fn_7100fc6c14,unknown,unknown,U
+0x7100fc6c14,292,fn_7100fc6c14,unknown,unknown,M
 0x7100fc6d38,212,fn_7100fc6d38,unknown,unknown,U
 0x7100fc6e0c,4,fn_7100fc6e0c,unknown,unknown,O
 0x7100fc6e10,4,fn_7100fc6e10,unknown,unknown,O
@@ -5087,7 +5087,7 @@ address,size,name,name_source,subsystem,status
 0x7100fc9e58,664,fn_7100fc9e58,unknown,audio?,O
 0x7100fca0f0,848,fn_7100fca0f0,unknown,audio?,U
 0x7100fca440,60,fn_7100fca440,unknown,audio?,O
-0x7100fca47c,212,fn_7100fca47c,unknown,audio?,U
+0x7100fca47c,212,fn_7100fca47c,unknown,audio?,M
 0x7100fca550,892,fn_7100fca550,unknown,audio?,U
 0x7100fca8cc,784,fn_7100fca8cc,unknown,audio?,U
 0x7100fcabdc,252,fn_7100fcabdc,unknown,audio?,U
@@ -5584,7 +5584,7 @@ address,size,name,name_source,subsystem,status
 0x7100fee158,236,fn_7100fee158,unknown,unknown,O
 0x7100fee244,788,fn_7100fee244,unknown,engine/reflection?,U
 0x7100fee558,772,fn_7100fee558,unknown,unknown,U
-0x7100fee85c,404,fn_7100fee85c,unknown,unknown,U
+0x7100fee85c,404,fn_7100fee85c,unknown,unknown,M
 0x7100fee9f0,404,fn_7100fee9f0,unknown,unknown,M
 0x7100feeb84,648,fn_7100feeb84,unknown,unknown,U
 0x7100feee0c,404,fn_7100feee0c,unknown,unknown,O

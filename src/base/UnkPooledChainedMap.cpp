@@ -6,16 +6,8 @@
 
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkPooledChainedMap.h"
 #include "game/UnkTU2669.h"
-
-struct UnkPooledChainedMap {
-    UnkChainedMap map;
-    base::UnkBlockPool pool;  // 0x48
-};
-static_assert(__builtin_offsetof(UnkPooledChainedMap, pool) == 0x48, "UnkPooledChainedMap layout");
-
-// Sizes the buckets and the node pool (base::refl_HashMapInit, a generated clone in src/clones/).
-void fn_710109e290(UnkPooledChainedMap* self, u32 buckets, u32 nodes);
 
 void fn_710109d810(UnkPooledChainedMap* self) {
     new (&self->map) UnkChainedMap();

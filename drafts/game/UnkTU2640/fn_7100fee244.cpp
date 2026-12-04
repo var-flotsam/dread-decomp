@@ -5,11 +5,10 @@
 
 #include "base/UnkChainedMap.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2640.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-void fn_7100fed7b0(void* dst, const void* src);
 
 // A node of the outer map: the key, the 0x50-byte named map it maps to, the list links and the bucket chain.
 struct UnkNamedMapNode_lfee244 {

@@ -14,6 +14,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CMeleeComponent.h"
 #include "game/UnkCollider.h"
 #include "game/UnkShapeFilter_590ac.h"
 #include "game/UnkTU2509.h"
@@ -467,7 +468,6 @@ UnkColliderResult fn_7100d57ab4(UnkCollider* a, UnkCollider* b, void* c, u32 d) 
 template <u32 Offset>
 struct UnkWeakRefAt;
 struct UnkWeakTargetSlot_A5_b63;  // src/game/CMeleeComponent/CMeleeComponent_WeakSet_A5_b63.cpp
-void fn_710092f0b4(UnkWeakTargetSlot_A5_b63* self, UnkWeakTarget* target);
 
 struct UnkHitRef_597b4 {
     UnkRefObject* ptr;

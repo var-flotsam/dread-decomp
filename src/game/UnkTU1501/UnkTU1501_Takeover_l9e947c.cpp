@@ -8,6 +8,7 @@
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkTU1730.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -16,7 +17,6 @@ extern void* g_unk_7101a87820[];
 
 struct UnkMoveCopy_b0204;
 struct UnkMoveSource_b0204;
-void fn_71010da468(UnkMoveCopy_b0204* self, UnkMoveSource_b0204* other);
 
 struct UnkMorphBallMovement;
 void fn_7100947298(UnkMorphBallMovement* self, bool enable, f32 value);

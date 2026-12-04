@@ -6,6 +6,9 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkMoveCopy_b0204;
+struct UnkMoveSource_b0204;
+
 namespace base::reflection {
 struct UnkTunable;
 }
@@ -26,3 +29,4 @@ void fn_71010d7874(void* p);
 f32 fn_71010d6858();
 void fn_71010d7b28(UnkMorphBallMovement_01d8* self, f32 dt);
 void* fn_71010d7a6c(UnkPlayerMovementCache* self);
+void fn_71010da468(UnkMoveCopy_b0204* self, UnkMoveSource_b0204* source);

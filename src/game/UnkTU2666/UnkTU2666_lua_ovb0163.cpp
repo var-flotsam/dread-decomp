@@ -737,7 +737,6 @@ bool fn_7101096d68(s32 first, s32 second) {
 }
 
 bool AppendRegistryPathsListedBelowPath(UnkRegistry_0x70* self, const UnkStrPair_0x10* path, u32 flags, void* out);
-void fn_7100df9728(UnkGameManager* self);
 void fn_7100133020();
 
 struct UnkPairNode_b0163 {

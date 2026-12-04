@@ -965,7 +965,7 @@ address,size,name,name_source,subsystem,status
 0x7100555e14,480,fn_7100555e14,unknown,ai/behaviortree?,O
 0x7100555ff4,1416,fn_7100555ff4,unknown,engine/reflection?,U
 0x710055657c,1668,fn_710055657c,unknown,unknown,U
-0x7100556c00,320,fn_7100556c00,unknown,ai/behaviortree?,U
+0x7100556c00,320,fn_7100556c00,unknown,ai/behaviortree?,M
 0x7100556d40,220,fn_7100556d40,unknown,game/components?,O
 0x7100556e1c,4,fn_7100556e1c,unknown,unknown,O
 0x7100556e20,872,fn_7100556e20,unknown,unknown,U

@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CDroppableComponent.h"
+#include "game/CMeleeComponent.h"
 #include "game/CShotManager/CTunableShotManager.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/logic/collision/CCollider.h"
@@ -141,7 +142,6 @@ struct UnkCmp_7100abbd40;
 void fn_7100abbd40(UnkEntry_7100abbd40*, UnkEntry_7100abbd40*, UnkCmp_7100abbd40&);
 
 struct UnkWeakTargetSlot_A5_b63;
-void fn_710092f0b4(UnkWeakTargetSlot_A5_b63* self, UnkWeakTarget* target);
 
 bool fn_7100ac4fcc(UnkMissileMovement_labb448* self, const UnkVec3_labb448* from, const UnkVec3_labb448* to,
                    bool flag, bool check, UnkWeakRef_lab73c0 collider);

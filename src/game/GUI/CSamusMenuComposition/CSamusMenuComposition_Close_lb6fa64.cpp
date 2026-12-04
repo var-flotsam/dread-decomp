@@ -17,7 +17,6 @@
 using base::global::CStrId;
 
 struct UnkSoundSystemMasks_ovb0074;
-void fn_7100108b34(UnkSoundMgr* self, u32 group, bool on, f32 fade);
 bool fn_7100fd63b0(UnkMusicManager* self, u32 index, bool flag);
 
 struct UnkSamusMenuComposition_b6fa64 {

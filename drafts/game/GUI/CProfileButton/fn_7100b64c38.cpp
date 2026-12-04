@@ -14,8 +14,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-void fn_7100df9728(UnkGameManager* manager);
-
 struct UnkProfileButton_lb64c38;
 void fn_71011bf3a0(UnkProfileButton_lb64c38* self);
 

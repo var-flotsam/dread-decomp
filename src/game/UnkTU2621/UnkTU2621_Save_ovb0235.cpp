@@ -16,7 +16,9 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CGameManager/CTunableGameManager.h"
+#include "game/UnkEntryData_b0235.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU2621.h"
 #include "game/UnkTU2768.h"
 #include "game/UnkTU56.h"
 #include "game/UnkUserId_b0235.h"
@@ -140,12 +142,6 @@ struct UnkEntryList_b0235 {
         tail = nullptr;
     }
 };
-
-struct alignas(8) UnkEntryData_b0235 {
-    u8 bytes[0x80];
-    CRntString name;  // 0x80
-};
-void fn_7100afa4c0(UnkEntryData_b0235* self, const UnkEntryData_b0235* other);
 
 struct UnkEntryFields_b0235 {
     CRntString scenario;             // 0x0
@@ -351,8 +347,6 @@ void fn_7100fc7d88(UnkDirIter_b0235* it, base::global::CRntFile* file);
 bool fn_7100fc7d58(UnkDirIter_b0235* it);
 void fn_7100fc7cfc(UnkDirIter_b0235* it, base::global::CRntFile* file);
 extern const char g_unk_710164784b;  // the path separator
-extern u8 g_unk_71729f0020[] __attribute__((visibility("hidden")));
-u32 fn_710002ec40(void* table, CRntString* path);
 s32 fn_710002ecdc(void* table, CRntString* path, void* dest, bool commit);
 u32 fn_710002f2b8();
 

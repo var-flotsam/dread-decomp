@@ -2074,8 +2074,8 @@ address,size,name,name_source,subsystem,status
 0x7100b64828,352,GUI::CProfileButton::refl_InitClass,reflection,gui,O
 0x7100b64988,152,fn_7100b64988,unknown,gui?,O
 0x7100b64a20,4,fn_7100b64a20,unknown,gui?,O
-0x7100b64a24,320,fn_7100b64a24,unknown,gui?,U
-0x7100b64b64,212,fn_7100b64b64,unknown,gui?,U
+0x7100b64a24,320,fn_7100b64a24,unknown,gui?,M
+0x7100b64b64,212,fn_7100b64b64,unknown,gui?,M
 0x7100b64c38,732,fn_7100b64c38,unknown,gui?,U
 0x7100b64f14,296,fn_7100b64f14,unknown,gui?,M
 0x7100b6503c,148,CProfileButton_UpdateAndCreatePendingNewGame,inferred,gui?,O
@@ -2147,7 +2147,7 @@ address,size,name,name_source,subsystem,status
 0x7100b71f0c,380,fn_7100b71f0c,unknown,gui?,O
 0x7100b72088,380,fn_7100b72088,unknown,gui?,O
 0x7100b72204,380,fn_7100b72204,unknown,gui?,O
-0x7100b72380,292,fn_7100b72380,unknown,gui?,U
+0x7100b72380,292,fn_7100b72380,unknown,gui?,M
 0x7100b724a4,484,fn_7100b724a4,unknown,gui?,O
 0x7100b72688,180,fn_7100b72688,unknown,gui?,O
 0x7100b7273c,100,fn_7100b7273c,unknown,gui?,O
@@ -2834,7 +2834,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8aa94,640,fn_7100b8aa94,unknown,game/ai?,O
 0x7100b8ad14,504,GetTimeKeyAtGrowingWithDefaults,inferred,game/ai?,O
 0x7100b8af0c,228,fn_7100b8af0c,unknown,game/ai?,U
-0x7100b8aff0,236,fn_7100b8aff0,unknown,game/ai?,U
+0x7100b8aff0,236,fn_7100b8aff0,unknown,game/ai?,M
 0x7100b8b0dc,736,fn_7100b8b0dc,unknown,game/ai?,U
 0x7100b8b3bc,1068,fn_7100b8b3bc,unknown,game/ai?,m
 0x7100b8b7e8,340,fn_7100b8b7e8,unknown,game/ai?,O

@@ -7,3 +7,7 @@
 extern void* g_unk_7101a75548[];
 namespace base { namespace reflection { struct UnkTunable; } }
 extern base::reflection::UnkTunable g_unk_71727232d8;
+struct UnkGrappleAnswer_b50;  // game/UnkGrappleAnswer_b50.h
+struct UnkGrappleBeam_b50;
+// Defined in src/game/CGrappleBeamComponent/CGrappleBeamComponent_b50.cpp.
+UnkGrappleAnswer_b50 fn_710081b920(UnkGrappleBeam_b50* self);

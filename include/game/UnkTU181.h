@@ -7,3 +7,5 @@
 
 struct UnkMatrix44;
 void fn_710015e4b0(void* state, u32 stage, u64 location, u32 count, u32 a, const UnkMatrix44* values, u32 b);
+// The attribute location of element slot `index`, or a negative value when it has none.
+s32 fn_710015e950(u32 index);
