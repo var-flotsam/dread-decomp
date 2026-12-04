@@ -75,7 +75,7 @@ struct UnkLauncherVec_l887454 {
 };
 
 u64 fn_7100323590();
-UnkLauncherTrack_l887454* fn_71011771e0(void* animation, u64 hash);
+UnkLauncherTrack_l887454* CAnimationComponent_FindTrackByNameHash(void* animation, u64 hash);
 void* fn_7100887b50(UnkActor* object);
 struct UnkLauncherPart_l887454 {
     u8 pad_0x0[0x5d];
@@ -139,7 +139,7 @@ void fn_7100887454(UnkLauncher_l887454* self) {
         key = &g_unk_710164aea8;
     } else {
         Send(self->owner->field_0x220, 0x190088acaa81dde2ull, 0x71b15e29dc542a11ull, &mode2, &mask2);
-        UnkLauncherTrack_l887454* track = fn_71011771e0(self->owner->field_0x220, 0x71b15e29dc542a11ull);
+        UnkLauncherTrack_l887454* track = CAnimationComponent_FindTrackByNameHash(self->owner->field_0x220, 0x71b15e29dc542a11ull);
         track->field_0x164 = 0;
         track->field_0x168 = true;
         key = &g_unk_710164ae88;
