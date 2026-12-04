@@ -404,7 +404,7 @@ address,size,name,name_source,subsystem,status
 0x7100323e04,4,fn_7100323e04,unknown,game?,O
 0x7100323e08,4,fn_7100323e08,unknown,game?,O
 0x7100323e0c,4,fn_7100323e0c,unknown,game?,O
-0x7100323e10,256,fn_7100323e10,unknown,game?,M
+0x7100323e10,256,fn_7100323e10,unknown,game?,U
 0x7100323f10,336,CAbilityOpticCamouflage_ConsumeEnergyAndDamageLife,inferred,game?,O
 0x7100324060,288,CAbilityOpticCamouflage_PulseModelColor,inferred,game?,O
 0x7100324180,248,fn_7100324180,unknown,game?,O

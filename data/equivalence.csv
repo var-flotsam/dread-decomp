@@ -157,7 +157,6 @@ address,digest,verdict,rules,detail
 0x7100313074,a2:f9945823a925481a5e2ff8061389287f,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100314fb4,a2:7b991dcfbc6a092321535ae9ed0b91c0,tested,11,tested (symbolic proof refused: live-out: into the block at +0xd8: the original's x0 holds a value no register
 0x7100315190,a2:d52d346b3ea8c506ddc028145e9a8ebd,tested,11,tested (symbolic proof refused: live-out: into the block at +0xd8: the original's x0 holds a value no register
-0x7100323e10,a2:d77fc1d845cdf58f0da824cfe8fe615a,behaves,11,8 of 8 mutants rejected; similarity 35.4%; operations; mutants 33 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100331c08,a2:ec912054ee508bfe3a91164a6b6319e4,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100336ca0,a2:05b6bf841360038e3cbb40670f26d41c,inconclusive,11,only 45% of the original's instructions ran on inputs that were compared
 0x71003376b0,a2:7d886d9d4126be551549260859a960bd,inconclusive,11,only 92% of the original's instructions ran on inputs that were compared
@@ -331,7 +330,6 @@ address,digest,verdict,rules,detail
 0x7100ac4c60,a2:2679b3453f90df586a7d93fce8d4806d,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100ac6704,a2:ddd39568ed1eb0d1a5e1b5ca656c5151,behaves,11,rules D relaxed; 8 of 12 mutants rejected; similarity 28.9%; operations; mutants 19 made; 12 tried; 8 rejected
 0x7100ac6ed0,a2:78f24c48e37bbe56f08a63ff23a563af,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
-0x7100ac90a8,a2:9cc359c3746ecff22d4ae95496f4fdd5,behaves,11,8 of 8 mutants rejected; similarity 90.1%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100acae80,a2:c1b48b4a415910d88075a48e0fe10e1a,behaves,11,8 of 8 mutants rejected; similarity 39.3%; operations; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100ad1d40,a2:1b1a135c31dcbbcb6e7a215925198046,inconclusive,11,behaves; but only 1 mutants rejected (at least 4): too few to show the test sees such changes; mutants 4 made;
 0x7100aed4ec,a2:79dfde2f901a1fbc40762f3e19de351d,behaves,11,4 of 4 mutants rejected; similarity 75.4%; operations; mutants 4 made; 4 tried; 4 rejected; 0 unjudged; 0 same
