@@ -6,8 +6,10 @@
 #include "base/global/CStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/sound/UnkSoundHandle.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkEntityCollided;
 struct UnkEntry_b43a3;
 struct UnkSpawnedActor_ovb0065;
 struct UnkHyperBeamEffectDesc;
@@ -52,3 +54,4 @@ char* fn_7100d7820c(char* p0, u32 p1, u32 p2, u32 p3, u32 p4);
 // Defined in this unit and called from other units' files (placeholder name).
 UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 extern void* g_unk_7101aa8e80[];
+UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self);

@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <stdlib.h>
 
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
@@ -141,11 +141,11 @@ void fn_71006db88c(UnkVulkranAI_l6db88c* self) {
         playing = tracked->anim == current->anim;
     }
 
-    if (sink && cls && playing) {
+    if (playing && (cls && sink)) {
         UnkAimParams_l6db88c params;
         params.field_0x1c = 0;
-        __builtin_memset(params.field_0x20, 0, 16);
         __builtin_memset(&params.dir, 0, 13);
+        __builtin_memset(params.field_0x20, 0, 16);
         params.vtable = g_unk_7101a25b10 + 2;
         params.field_0x30 = 0;
         params.field_0x39 = 0;

@@ -119,7 +119,7 @@ bool fn_7100405854(UnkCentralUnitAI_l405854* self, u32 index) {
     if (rinka && registered->vf_0x168(0.0f)) {
         const UnkCentralUnitTunable_l405854* tunable =
             reinterpret_cast<const UnkCentralUnitTunable_l405854*>(&g_unk_71726c42a0);
-        if (!part || tunable->bAllowSimultaneousRinkas) {
+        if (tunable->bAllowSimultaneousRinkas || !part) {
             CRinkaUnitComponent_RequestState2WithOwnRinkaType(static_cast<UnkRinkaUnit_b61*>(rinka), self->field_0x14730);
             return true;
         }

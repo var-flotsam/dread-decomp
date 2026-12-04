@@ -1,7 +1,7 @@
 #include "game/UnkGameManager.h"
 #include "types.h"
+#include "game/CAudioComponent.h"
 
-void fn_710071a398(void* target, u32* mask, f32 a, f32 b);
 
 // A channel mask with no channels set (its constructor is not a constant expression).
 struct UnkChannelMask_t {
@@ -40,11 +40,11 @@ void fn_7101104d58(UnkSoundSelf_t* self) {
     UnkGameManager* gm = g_unk_7101d47310;
     alignas(8) u32 mask_else;
     alignas(8) u32 mask_if;
-    if (gm->field_0xc8 || gm->field_0x10c) {
-        mask_if = AllChannels_t();
-        fn_710071a398(target, &mask_if, 1.0f, 0.0f);
-    } else {
+    if (!(gm->field_0xc8 || gm->field_0x10c)) {
         mask_else = AllChannels_t();
         fn_710071a398(target, &mask_else, 0.1f, 0.0f);
+    } else {
+        mask_if = AllChannels_t();
+        fn_710071a398(target, &mask_if, 1.0f, 0.0f);
     }
 }

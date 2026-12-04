@@ -1609,7 +1609,7 @@ address,size,name,name_source,subsystem,status
 0x71004546b4,44,fn_71004546b4,unknown,game/ai?,O
 0x71004546e0,428,fn_71004546e0,unknown,game/ai?,U
 0x710045488c,384,CChozoCommanderAIComponent_SetDirectionAndAngleParam,inferred,game/ai?,O
-0x7100454a0c,388,fn_7100454a0c,unknown,game/ai?,U
+0x7100454a0c,388,fn_7100454a0c,unknown,game/ai?,O
 0x7100454b90,900,CChozoCommanderAIComponent_StartGrab,inferred,game/ai?,O
 0x7100454f14,180,fn_7100454f14,unknown,game/ai?,O
 0x7100454fc8,296,fn_7100454fc8,unknown,game/ai?,O

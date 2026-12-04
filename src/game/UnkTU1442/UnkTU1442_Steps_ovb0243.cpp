@@ -10,6 +10,7 @@
 #include "game/UnkTU1130.h"
 #include "game/UnkTU1440.h"
 #include "game/UnkTU1442.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU55.h"
 #include "game/malloc.h"
@@ -217,8 +218,6 @@ struct UnkCharacterMovement;
 struct UnkCollisionHit;
 struct UnkEntityCollided;
 struct UnkRecord_aadc;
-
-UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self);
 
 struct UnkRef_aadc {
     UnkRefObject* ptr;

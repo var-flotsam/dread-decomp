@@ -60,9 +60,9 @@ void fn_7100454a0c(UnkAI_7100454a0c* self, bool value) {
     if (!comp)
         return;
     Unk3_7100454a0c* node = comp->field_0x50;
+    UnkTimelineComponent* timeline = self->field_0x30->field_0x2e8;
     if (!node)
         return;
-    UnkTimelineComponent* timeline = self->field_0x30->field_0x2e8;
     if (!timeline)
         return;
     fn_7100199420(node->field_0x138->field_0x78, &g_unk_71016496f8, value);

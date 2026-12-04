@@ -5,13 +5,15 @@
 // its up axis (fn_71003b514c) with the AI's flag (+0x121e) set ends the charge (the flag at +0x179e
 // cleared, the owner's +0x220 sent its end request, state 0); otherwise the attack moves to state 3.
 // Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassAutclastAIComponent.h"
 #include "game/CFrozenComponent.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
+#include "game/CAutclastChargeAttack.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
@@ -24,10 +26,8 @@ struct UnkAutclastTunable_l3b6338 {
 };
 
 struct UnkEntityCollided;
-UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self);
 
 struct UnkAutclastBody_ovb0088;
-bool fn_71003b514c(UnkAutclastBody_ovb0088* actor, const CVector2D* from, const CVector2D* to);
 
 struct UnkAutclastAI_l3b6338 {
     u8 pad_0x0[0x121e];
@@ -87,7 +87,7 @@ void fn_71003b6338(UnkAutclastChargeAttack_l3b6338* self, f32 dt) {
         if (self->owner->frozen)
             frozen = fn_71007f9f20(self->owner->frozen);
         bool expired = self->wait <= 0.0f;
-        if (frozen || !expired)
+        if (!expired || frozen)
             return;
 
         UnkAutclastOwner_l3b6338* owner = self->owner;
