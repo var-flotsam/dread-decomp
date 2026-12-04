@@ -226,6 +226,9 @@ Usage:
   ... --resume FILE    # take the verdicts FILE (a .jsonl or --json file) holds for code unchanged since; judge the rest
   ... --budget SECONDS # per function (default 60)
   ... --cross-check-memory GB # bound of a proved function's cross-check (default 12): stopped, it stays proved
+  ... --max-seconds-per-function S --max-memory-mb MB  # judged in a worker process (supervise()): a function past
+                       # either is `inconclusive` ("limit: time" or "limit: memory"), never written to the table nor
+                       # taken by --resume, and the run goes on with the next one. Default: no limits
 data/equivalence.csv has one row per judged function of src/: address, the digest of the code that was judged
 (sha256 of our function's bytes in the object, of what its relocations name, a function data/names.csv
 names spelled as its fn_<addr> placeholder so that a rename leaves the row current, and since 2026-12-03 of the
@@ -1628,8 +1631,9 @@ class CrossCheckStopped(BaseException):
     `except Exception` of the emulator swallows it)."""
 
 
-def process_memory() -> int:
-    """Bytes of private memory the process holds (Windows: its commit charge; elsewhere its resident set)."""
+def process_memory(pid: int | None = None) -> int:
+    """Bytes of private memory this process holds, or the process `pid` (Windows: its commit charge or working set,
+    the larger; elsewhere its resident set); 0 when it cannot be read (the process has ended)."""
     import os
     if os.name == "nt":
         import ctypes
@@ -1644,15 +1648,106 @@ def process_memory() -> int:
         c.cb = ctypes.sizeof(c)
         get = ctypes.WinDLL("psapi").GetProcessMemoryInfo
         get.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
-        if not get(ctypes.windll.kernel32.GetCurrentProcess(), ctypes.byref(c), c.cb):
+        k32 = ctypes.WinDLL("kernel32")
+        k32.OpenProcess.restype = wintypes.HANDLE
+        k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+        k32.CloseHandle.argtypes = [wintypes.HANDLE]
+        # (PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_VM_READ, what GetProcessMemoryInfo asks of another process)
+        h = k32.GetCurrentProcess() if pid is None else k32.OpenProcess(0x1000 | 0x0010, False, pid)
+        if not h:
             return 0
+        try:
+            if not get(h, ctypes.byref(c), c.cb):
+                return 0
+        finally:
+            if pid is not None:
+                k32.CloseHandle(h)
         return max(c.PagefileUsage, c.WorkingSetSize)
     try:
-        with open("/proc/self/statm") as f:
+        with open(f"/proc/{'self' if pid is None else pid}/statm") as f:
             return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE")
     except OSError:
+        if pid is not None:
+            return 0
         import resource
         return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
+
+
+def process_tree(pid: int) -> list[int]:
+    """`pid` and every process it started, theirs too, parents first. (On Windows the interpreter of a venv is a
+    launcher that runs the real one as its child: a worker's memory is its child's, supervise().)"""
+    import os
+    parent: dict[int, int] = {}
+    if os.name == "nt":
+        import ctypes
+        from ctypes import wintypes
+
+        class Entry(ctypes.Structure):   # PROCESSENTRY32W
+            _fields_ = [("dwSize", wintypes.DWORD), ("cntUsage", wintypes.DWORD), ("th32ProcessID", wintypes.DWORD),
+                        ("th32DefaultHeapID", ctypes.c_size_t), ("th32ModuleID", wintypes.DWORD),
+                        ("cntThreads", wintypes.DWORD), ("th32ParentProcessID", wintypes.DWORD),
+                        ("pcPriClassBase", ctypes.c_long), ("dwFlags", wintypes.DWORD),
+                        ("szExeFile", ctypes.c_wchar * 260)]
+        k32 = ctypes.WinDLL("kernel32")
+        k32.CreateToolhelp32Snapshot.restype = wintypes.HANDLE
+        k32.CreateToolhelp32Snapshot.argtypes = [wintypes.DWORD, wintypes.DWORD]
+        k32.Process32FirstW.argtypes = k32.Process32NextW.argtypes = [wintypes.HANDLE, ctypes.POINTER(Entry)]
+        k32.CloseHandle.argtypes = [wintypes.HANDLE]
+        snap = k32.CreateToolhelp32Snapshot(0x2, 0)   # TH32CS_SNAPPROCESS
+        if snap and snap != wintypes.HANDLE(-1).value:
+            try:
+                e = Entry()
+                e.dwSize = ctypes.sizeof(e)
+                ok = k32.Process32FirstW(snap, ctypes.byref(e))
+                while ok:
+                    parent[e.th32ProcessID] = e.th32ParentProcessID
+                    ok = k32.Process32NextW(snap, ctypes.byref(e))
+            finally:
+                k32.CloseHandle(snap)
+    else:
+        for d in os.listdir("/proc"):
+            if d.isdigit():
+                with contextlib.suppress(OSError, ValueError, IndexError):
+                    with open(f"/proc/{d}/stat") as f:
+                        parent[int(d)] = int(f.read().rsplit(")", 1)[1].split()[1])
+    children: dict[int, list[int]] = collections.defaultdict(list)
+    for p, pp in parent.items():
+        if p != pp:
+            children[pp].append(p)
+    out, todo = [], [pid]
+    while todo:
+        p = todo.pop(0)
+        if p not in out:
+            out.append(p)
+            todo += children.get(p, [])
+    return out
+
+
+def tree_memory(pid: int) -> int:
+    """process_memory() of `pid` and of every process it started (process_tree())."""
+    return sum(process_memory(p) for p in process_tree(pid))
+
+
+def kill_tree(pid: int) -> None:
+    """Stop `pid` and every process it started, the last started first."""
+    import os
+    for p in reversed(process_tree(pid)):
+        with contextlib.suppress(OSError):
+            if os.name == "nt":
+                import ctypes
+                from ctypes import wintypes
+                k32 = ctypes.WinDLL("kernel32")
+                k32.OpenProcess.restype = wintypes.HANDLE
+                k32.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+                k32.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.UINT]
+                k32.CloseHandle.argtypes = [wintypes.HANDLE]
+                h = k32.OpenProcess(0x0001, False, p)   # PROCESS_TERMINATE
+                if h:
+                    k32.TerminateProcess(h, 1)
+                    k32.CloseHandle(h)
+            else:
+                import signal
+                os.kill(p, signal.SIGKILL)
 
 
 def bounded(call, memory: float, seconds: float, measure=process_memory, poll: float = CROSS_CHECK_POLL):
@@ -3415,9 +3510,11 @@ def in_shard(address: int, shard: tuple[int, int]) -> bool:
     return zlib.crc32(address.to_bytes(8, "little")) % n == k - 1
 
 
-def read_resume(paths: list[Path]) -> dict[int, dict]:
+def read_resume(paths: list[Path], limits: bool = False) -> dict[int, dict]:
     """--resume: address -> verdict, from --json files or their .jsonl companions (one verdict per line; a line a
-    stopped run left half written is skipped). A later file's verdict for an address wins."""
+    stopped run left half written is skipped). A later file's verdict for an address wins. A verdict a limit
+    reached (limit_verdict()) is left out, so that the function is judged again, unless `limits` (a supervised
+    worker, which takes its supervisor's)."""
     done = {}
     for path in paths:
         text = path.read_text(encoding="utf-8")
@@ -3429,7 +3526,8 @@ def read_resume(paths: list[Path]) -> dict[int, dict]:
                 with contextlib.suppress(json.JSONDecodeError):
                     objs.append(json.loads(line))
         for o in objs:
-            if isinstance(o, dict) and o.get("address") and o.get("digest") and o.get("verdict"):
+            if isinstance(o, dict) and o.get("address") and o.get("digest") and o.get("verdict") \
+                    and (limits or not o.get("limit")):
                 done[int(o["address"], 16)] = o
     return done
 
@@ -3541,6 +3639,134 @@ def restamp(version: str, write: bool, path: Path = TABLE) -> int:
     return 1 if refused else 0
 
 
+# --- the per-function limits (--max-seconds-per-function, --max-memory-mb) --------------------------------
+# One function can hold several GB and run for tens of minutes (2026-12-04: three drafts past 10 GB, one at
+# 5 GB for 15 minutes). With a limit, the run is supervised: this process judges nothing itself; it starts a
+# worker, the same command line in a child process (WORKER in its environment), which judges the functions in
+# order and says on a file which one it starts (WorkerFiles.starts) and on another each verdict it reaches
+# (WorkerFiles.progress). The supervisor measures the worker's memory and the current function's wall clock every
+# LIMIT_POLL seconds; past a limit it kills the worker, gives that function a limit verdict (limit_verdict:
+# `inconclusive`, never a pass) and starts another worker, which takes every verdict reached so far as resumed
+# and goes on with the next function. A kill leaves no shared state half updated, in memory or on disk: the
+# worker's memory goes with it, the table is written by the supervisor alone, at the end, and the files a worker
+# writes are either written whole before they are read (the P-code cache, by replacement) or rewritten by the
+# next one (objects, mutants). The last worker's verdicts, in order, are the run's (summary, --json, --write).
+LIMIT_POLL = 1.0          # seconds between measurements of the worker
+WORKER = "DREAD_EQUIV_WORKER"   # the environment variable that makes a process a worker: its files, as JSON
+LIMIT_RESPAWNS = 3        # workers in a row that may end with no new verdict before the run gives up
+
+
+@dataclasses.dataclass
+class WorkerFiles:
+    progress: str   # .jsonl: every verdict reached so far, the supervisor's limit verdicts too (read as --resume)
+    starts: str     # .jsonl: the function a worker starts, one line each (its row: file, address, digest, ...)
+    out: str        # .json: the worker's whole list of verdicts, written when it has judged every function
+
+
+def limit_verdict(row: dict, limit: str, why: str) -> dict:
+    """The verdict of a function stopped at a limit (`limit`: "memory", "time" or "exit"): `inconclusive`, marked
+    so (its "limit" field) that --write records nothing for it (_record) and --resume judges it again (read_resume):
+    a limit says what the machine could afford, not what the function does. A proved function (row["proof"]) stopped
+    in its cross-check is no exception, unlike cross_check()'s own bound, which leaves it proved: the limits grant
+    nothing (a --cross-check-memory under --max-memory-mb lets that bound act first); its detail names the proof."""
+    proof = row.get("proof")
+    return {**{k: x for k, x in row.items() if not k.startswith("_") and k != "proof"}, "verdict": "inconclusive",
+            "limit": limit, "detail": f"limit: {limit} ({why})"
+            + (f"; the {proof} proof holds, its cross-check was stopped" if proof else "")}
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    """The objects of a .jsonl file, a line left half written skipped; [] when there is no file."""
+    objs = []
+    with contextlib.suppress(FileNotFoundError):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            with contextlib.suppress(json.JSONDecodeError):
+                objs.append(json.loads(line))
+    return objs
+
+
+def worker_command() -> list[str]:
+    """This process's own command line (the script that started it, a wrapper of this module's included)."""
+    return [sys.executable, *sys.orig_argv[1:]]
+
+
+def supervise(max_seconds: float | None, max_memory_mb: float | None, files: WorkerFiles, command=None,
+              measure=tree_memory, poll: float = LIMIT_POLL, clock=time.monotonic) -> list[dict] | int:
+    """Run workers (`command`, default worker_command()) until one has judged every function: its verdicts, or an
+    exit code when a worker failed with no function to blame. A worker past `max_memory_mb` (measure(pid), bytes:
+    the worker and the processes it started, tree_memory) or whose current function has run past `max_seconds` is
+    killed, with what it started (kill_tree), and that function given limit_verdict(); a worker that ends by itself
+    while judging a function (a crash) gives it a limit verdict too ("exit"). Each function's time and peak memory
+    are printed as it ends."""
+    import os
+    progress, starts, out = Path(files.progress), Path(files.starts), Path(files.out)
+    idle = 0
+    while True:
+        starts.write_text("", encoding="utf-8")
+        out.unlink(missing_ok=True)
+        before = len(read_jsonl(progress))
+        proc = subprocess.Popen(command or worker_command(), env={**os.environ, WORKER: json.dumps(
+            dataclasses.asdict(files))})
+        cur, since, peak, seen, stop = None, 0.0, 0, 0, None
+        try:
+            while True:
+                try:
+                    rc = proc.wait(poll)
+                    break
+                except subprocess.TimeoutExpired:
+                    pass
+                lines = read_jsonl(starts)
+                if len(lines) > seen:
+                    if cur is not None:
+                        print(f"  {cur['address']}: {clock() - since:.0f} s, peak {peak / 2 ** 30:.1f} GB", flush=True)
+                    cur, since, peak, seen = lines[-1], clock(), 0, len(lines)
+                mem = measure(proc.pid)
+                peak = max(peak, mem)
+                if cur is None:
+                    continue
+                spent = clock() - since
+                if max_memory_mb and mem > max_memory_mb * 2 ** 20:
+                    stop = ("memory", f"past {max_memory_mb:g} MB after {spent:.0f} s")
+                elif max_seconds and spent > max_seconds:
+                    stop = ("time", f"past {max_seconds:g} s; {mem / 2 ** 30:.1f} GB at the end")
+                if stop:
+                    kill_tree(proc.pid)
+                    rc = proc.wait()
+                    break
+        except BaseException:   # (the supervisor stopped: no worker is left running on its own)
+            kill_tree(proc.pid)
+            proc.wait()
+            raise
+        if stop is None and rc == 0 and out.is_file():
+            if cur is not None:
+                print(f"  {cur['address']}: {clock() - since:.0f} s, peak {peak / 2 ** 30:.1f} GB", flush=True)
+            return json.loads(out.read_text(encoding="utf-8"))
+        lines = read_jsonl(starts)
+        cur = lines[-1] if lines else None
+        done = {o.get("address") for o in read_jsonl(progress)[before:]}
+        if stop is None:
+            if cur is None or cur["address"] in done:
+                print(f"equiv_test: the worker ended (exit {rc}) with no function to blame", flush=True)
+                return rc or 2
+            stop = ("exit", f"the worker process ended with exit code {rc}")
+        if cur is not None and cur["address"] not in done:
+            print(f"  {cur['address']}: limit: {stop[0]} ({stop[1]}); peak {peak / 2 ** 30:.1f} GB", flush=True)
+            append_verdict(progress, limit_verdict(cur, *stop))
+            idle = 0
+        else:
+            idle += 1   # (killed between two functions: the next worker resumes the one just done)
+            if idle >= LIMIT_RESPAWNS:
+                print(f"equiv_test: {idle} workers in a row reached no verdict", flush=True)
+                return 2
+
+
+def worker_files() -> WorkerFiles | None:
+    """This process's files when it is a supervised worker (WORKER), else None."""
+    import os
+    spec = os.environ.get(WORKER)
+    return WorkerFiles(**json.loads(spec)) if spec else None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                                  fromfile_prefix_chars="@")
@@ -3580,6 +3806,14 @@ def main() -> int:
                     help="stop the emulator cross-check of a proved function once the process holds this much "
                          f"memory (default {CROSS_CHECK_MEMORY:g}); the verdict stays proved and says so. It also "
                          f"stops after {CROSS_CHECK_SLACK:g} times --budget")
+    ap.add_argument("--max-seconds-per-function", type=float, metavar="SECONDS",
+                    help="judge in a worker process (supervise()) and stop a function that runs longer than this, wall "
+                         "clock: it is `inconclusive` (limit: time), not written by --write, judged again by --resume, "
+                         "and the run goes on with the next function. Default: no limit")
+    ap.add_argument("--max-memory-mb", type=float, metavar="MB",
+                    help="the same for the worker's memory (commit charge or working set): past this, the function "
+                         "being judged is `inconclusive` (limit: memory), a proved one's cross-check included (a "
+                         "--cross-check-memory below it stops that first and keeps it proved). Default: no limit")
     ap.add_argument("--rejudge", action="store_true",
                     help="every function with a row in data/equivalence.csv, whatever its verdict and rules, judged "
                          "again (nothing else is judged; a `behaves` row's function under --any-kind, the others "
@@ -3617,8 +3851,16 @@ def main() -> int:
     global SHARD
     if args.shard and args.minor and not args.rejudge:
         SHARD = args.shard
+    for limit in (args.max_seconds_per_function, args.max_memory_mb):
+        if limit is not None and limit <= 0:
+            ap.error("--max-seconds-per-function and --max-memory-mb take a positive number")
     if args.resume:
         DONE.update(read_resume(args.resume))   # (before --json's .jsonl is started afresh: it may be one of them)
+    worker = worker_files()
+    if worker is not None:   # (a supervised worker: the supervisor writes the table and the --json, and keeps time)
+        DONE.update(read_resume([Path(worker.progress)], limits=True))
+        args.write, args.json = False, None
+        args.max_seconds_per_function = args.max_memory_mb = None
     if args.prune:
         if args.rejudge or args.restamp or args.write_from or args.json:
             ap.error("--prune judges and rewrites nothing else: not with --rejudge, --restamp, --write-from or --json")
@@ -3657,6 +3899,24 @@ def main() -> int:
     files = sources(args)
     if not files:
         ap.error("no files: name some, or --minor, or --drafts")
+    if args.max_seconds_per_function or args.max_memory_mb:
+        import os
+        import shutil
+        home = WORK / "workers" / str(os.getpid())
+        shutil.rmtree(home, ignore_errors=True)
+        home.mkdir(parents=True)
+        wf = WorkerFiles(str(progress_path(args.json) or home / "progress.jsonl"), str(home / "starts.jsonl"),
+                         str(home / "out.json"))
+        Path(wf.progress).parent.mkdir(parents=True, exist_ok=True)
+        # (the verdicts --resume gave first: the workers read them from there, and --resume's file may be this one)
+        Path(wf.progress).write_text("", encoding="utf-8")
+        for o in DONE.values():
+            append_verdict(Path(wf.progress), o)
+        got = supervise(args.max_seconds_per_function, args.max_memory_mb, wf)
+        if isinstance(got, int):
+            return got
+        shutil.rmtree(home, ignore_errors=True)
+        return finish(got, args)
 
     import asmdiff
     import check
@@ -3738,7 +3998,14 @@ def main() -> int:
           f"{len(out) - (proved_n if args.prove_only else 0)} left out (another kind of difference, or no build)",
           flush=True)
     progress = progress_path(args.json)
-    if progress is not None:
+    starts = None
+    if worker is not None:   # (its progress holds the verdicts resumed already, and an earlier worker's: not again)
+        progress, starts = Path(worker.progress), Path(worker.starts)
+        there = {(o.get("file"), o.get("address"), o.get("verdict")) for o in read_jsonl(progress)}
+        for o in out:
+            if (o.get("file"), o.get("address"), o.get("verdict")) not in there:
+                append_verdict(progress, o)
+    elif progress is not None:
         progress.parent.mkdir(parents=True, exist_ok=True)
         progress.write_text("", encoding="utf-8")
         for o in out:
@@ -3751,6 +4018,7 @@ def main() -> int:
         prepare(oracle)
         import pcode_emu
         for n, (a, obj, text, row) in enumerate(jobs, 1):
+            append_verdict(starts, {**row, "proof": row["_proof"]})   # (a supervised worker: what a limit stops)
             pcode_emu.RELAXED.clear()
             if row["_proof"]:   # (the cross-check, bounded: cross_check())
                 v, d = cross_check(row["kind"], row["_proof"],
@@ -3805,7 +4073,16 @@ def main() -> int:
                 release(oracle, a)
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
+    if worker is not None:   # (the supervisor reports and records them: finish())
+        Path(worker.out).write_text(json.dumps(out), encoding="utf-8")
+        return 0
+    return finish(out, args)
+
+
+def finish(out: list[dict], args) -> int:
+    """The run's end, given its verdicts: the summary, --json and --write; exit 1 on a failure or a contradiction."""
     counts = collections.Counter(o["verdict"] for o in out)
+    limited = collections.Counter(o["limit"] for o in out if o.get("limit"))
     first = (PROVED, TESTED, BEHAVES)
     for o in sorted(out, key=lambda o: (o["verdict"] not in first, o["verdict"], o["file"])):
         print(f"{o['verdict']:13} {o['address']:>12}  {o['file']}  {short(o['detail'], 90)}")
@@ -3813,8 +4090,10 @@ def main() -> int:
     by_proof = collections.Counter(o["detail"].split(":", 1)[0] for o in out if o["verdict"] == PROVED)
     print(f"equiv_test: {counts[PROVED]} proved ({size[PROVED]:,} bytes; walk {by_proof['walk']}, symbolic "
           f"{by_proof['symbolic']}), {counts[TESTED]} tested ({size[TESTED]:,} bytes), {counts[BEHAVES]} behaves "
-          f"({size[BEHAVES]:,} bytes), {counts['fail']} fail, {counts['inconclusive']} cannot be judged, "
-          f"{counts['not registers']} not registers-only"
+          f"({size[BEHAVES]:,} bytes), {counts['fail']} fail, {counts['inconclusive']} cannot be judged"
+          + (f" ({sum(limited.values())} stopped at a limit: "
+             f"{', '.join(f'{n} {k}' for k, n in sorted(limited.items()))}; not recorded)" if limited else "")
+          + f", {counts['not registers']} not registers-only"
           + (f", {counts['contradiction']} CONTRADICTIONS (a proof holds and the emulator test finds a difference: "
              "nothing recorded for them)" if counts["contradiction"] else "")
           + (f"; dry run: {counts['not proved']} not proved" if args.prove_only else ""))
@@ -3859,11 +4138,14 @@ def _record(out: list[dict], path: Path, drop: dict[int, dict] | None) -> int:
     for o in out:
         if o["address"] and o["verdict"] == "contradiction":
             table.pop(int(o["address"], 16), None)
+    # (a function stopped at a limit, limit_verdict(): nothing is recorded for it, and the row it had stays as it
+    # was, --rejudge's included: the limit is the machine's, not a verdict on the function)
+    limited = {int(o["address"], 16) for o in out if o["address"] and o.get("limit")}
     for o in out:
-        if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED:
+        if o["file"].startswith("src/") and o["address"] and o["verdict"] in RECORDED and not o.get("limit"):
             kept.add(int(o["address"], 16))
     if drop is not None:
-        gone = sorted(a for a in drop if a not in kept and a in table)
+        gone = sorted(a for a in drop if a not in kept and a not in limited and a in table)
         for a in gone:
             print(f"row taken out: {a:#x} (was {table[a]['verdict']} under rules {table[a]['rules']})")
             del table[a]

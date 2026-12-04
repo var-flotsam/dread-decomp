@@ -1272,3 +1272,148 @@ class Resume(unittest.TestCase):
         self.assertIsNone(equiv_test.resumed(0x10, "a1:changed"))
         self.assertIsNone(equiv_test.resumed(0x20, "a1:x"))   # reached under older rules: judged again
         self.assertIsNone(equiv_test.resumed(0x30, "a1:x"))
+
+
+# A stand-in for a supervised worker (equiv_test.supervise): it judges 0x10, 0x20 and 0x30 in order, takes the
+# verdicts its progress file holds as resumed, says which function it starts and appends each verdict, as main()
+# does under WORKER. The function at 0x20 is the heavy one: argv[1] says how ("sleep", "exit" or "light").
+FAKE_WORKER = r"""
+import json, os, sys, time
+files = json.loads(os.environ["DREAD_EQUIV_WORKER"])
+done = {}
+for line in open(files["progress"], encoding="utf-8"):
+    o = json.loads(line)
+    done[o["address"]] = o
+out = []
+for a in ("0x10", "0x20", "0x30"):
+    if a in done:
+        out.append(done[a])
+        continue
+    row = {"file": "src/a.cpp", "address": a, "digest": "a2:" + a, "size": 8, "kind": "calls"}
+    with open(files["starts"], "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row) + "\n")
+    if a == "0x20" and sys.argv[1] == "sleep":
+        time.sleep(60)
+    if a == "0x20" and sys.argv[1] == "exit":
+        sys.exit(7)
+    if a == "0x20" and sys.argv[1] == "heavy":
+        time.sleep(0.5)   # (the supervisor's measure() says it is past the limit meanwhile)
+    v = {**row, "verdict": "behaves", "detail": ""}
+    with open(files["progress"], "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(v) + "\n")
+    out.append(v)
+with open(files["out"], "w", encoding="utf-8") as fh:
+    json.dump(out, fh)
+"""
+
+
+class Limits(unittest.TestCase):
+    """--max-seconds-per-function and --max-memory-mb: a function past a limit is `inconclusive`, never recorded,
+    and the run goes on with the next one in a new worker (no game files: a stand-in worker)."""
+
+    def run_workers(self, how, **kw):
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            script = tmp / "worker.py"
+            script.write_text(FAKE_WORKER, encoding="utf-8")
+            files = equiv_test.WorkerFiles(str(tmp / "progress.jsonl"), str(tmp / "starts.jsonl"),
+                                           str(tmp / "out.json"))
+            Path(files.progress).write_text("", encoding="utf-8")
+            kw.setdefault("measure", lambda pid: 0)
+            got = equiv_test.supervise(kw.pop("seconds", None), kw.pop("memory", None), files,
+                                       command=[sys.executable, str(script), how], poll=0.05, **kw)
+            progress = equiv_test.read_jsonl(Path(files.progress))
+        return got, progress
+
+    def verdicts(self, got):
+        return [(o["address"], o["verdict"], o.get("limit")) for o in got]
+
+    def test_a_function_past_the_time_limit_is_stopped_and_the_run_goes_on(self):
+        got, progress = self.run_workers("sleep", seconds=1.0)
+        self.assertEqual(self.verdicts(got), [("0x10", "behaves", None), ("0x20", "inconclusive", "time"),
+                                              ("0x30", "behaves", None)])
+        self.assertTrue(got[1]["detail"].startswith("limit: time ("))
+        self.assertEqual(got[1]["digest"], "a2:0x20")   # (the row the worker started it with)
+        self.assertEqual([o["address"] for o in progress], ["0x10", "0x20", "0x30"])   # each once
+
+    def test_a_function_past_the_memory_limit_is_stopped_and_the_run_goes_on(self):
+        holder = {}
+
+        def measure(pid):   # past the limit while the worker judges 0x20
+            lines = equiv_test.read_jsonl(Path(holder["starts"]))
+            return 2 ** 40 if lines and lines[-1]["address"] == "0x20" else 2 ** 20
+        orig = equiv_test.supervise
+
+        def spy(seconds, memory, files, **kw):
+            holder["starts"] = files.starts
+            return orig(seconds, memory, files, **kw)
+        from unittest import mock
+        with mock.patch.object(equiv_test, "supervise", spy):
+            got, _ = self.run_workers("heavy", memory=1000, measure=measure)
+        self.assertEqual(self.verdicts(got), [("0x10", "behaves", None), ("0x20", "inconclusive", "memory"),
+                                              ("0x30", "behaves", None)])
+        self.assertIn("past 1000 MB", got[1]["detail"])
+
+    def test_a_worker_that_dies_on_a_function_gives_it_a_limit_verdict(self):
+        got, _ = self.run_workers("exit", seconds=60.0)
+        self.assertEqual(self.verdicts(got), [("0x10", "behaves", None), ("0x20", "inconclusive", "exit"),
+                                              ("0x30", "behaves", None)])
+        self.assertIn("exit code 7", got[1]["detail"])
+
+    def test_under_the_limits_nothing_changes(self):
+        got, _ = self.run_workers("light", seconds=60.0, memory=10 ** 6)
+        self.assertEqual(self.verdicts(got), [(a, "behaves", None) for a in ("0x10", "0x20", "0x30")])
+
+    def test_a_limit_verdict_grants_nothing_and_is_not_resumed(self):
+        row = {"file": "src/a.cpp", "address": "0x7100000100", "digest": "a2:x", "_src": Path("x")}
+        o = equiv_test.limit_verdict(row, "memory", "past 6000 MB after 300 s")
+        self.assertEqual(o["verdict"], "inconclusive")
+        self.assertNotIn("_src", o)
+        self.assertNotIn(o["verdict"], (equiv_test.PROVED, equiv_test.TESTED, equiv_test.BEHAVES))
+        p = equiv_test.limit_verdict({**row, "proof": "walk"}, "time", "past 1200 s")   # (its cross-check stopped)
+        self.assertEqual((p["verdict"], p["limit"]), ("inconclusive", "time"))
+        self.assertNotIn("proof", p)
+        self.assertIn("walk proof holds", p["detail"])
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "run.jsonl"
+            equiv_test.append_verdict(p, o)
+            self.assertEqual(equiv_test.read_resume([p]), {})   # (judged again by a later run)
+            self.assertEqual(equiv_test.read_resume([p], limits=True)[0x7100000100]["limit"], "memory")
+
+    def test_a_limit_verdict_is_not_written_and_leaves_the_row_it_had(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "equivalence.csv"
+            old = {"address": "0x7100000100", "digest": "aa", "verdict": "behaves", "rules": "11", "detail": "x"}
+            equiv_test.write_table({0x7100000100: old}, path)
+            out = [equiv_test.limit_verdict({"file": "src/a.cpp", "address": "0x7100000100", "digest": "bb"},
+                                            "time", "past 1200 s"),
+                   equiv_test.limit_verdict({"file": "src/a.cpp", "address": "0x7100000200", "digest": "cc"},
+                                            "memory", "past 6000 MB")]
+            equiv_test.record(out, path, drop=equiv_test.read_table(path))   # (--rejudge --write: kept too)
+            self.assertEqual(equiv_test.read_table(path), {0x7100000100: old})
+
+    def test_another_process_s_memory_is_measured(self):
+        import os
+        import subprocess
+        import sys
+        import time
+        p = subprocess.Popen([sys.executable, "-c", "import time; b = bytearray(64 << 20); time.sleep(30)"])
+        try:
+            deadline = time.monotonic() + 20
+            # (the process and what it started: a venv's interpreter on Windows is a launcher of the real one)
+            while equiv_test.tree_memory(p.pid) < 64 << 20 and time.monotonic() < deadline:
+                time.sleep(0.1)
+            self.assertGreaterEqual(equiv_test.tree_memory(p.pid), 64 << 20)
+            tree = equiv_test.process_tree(p.pid)
+            self.assertEqual(tree[0], p.pid)
+            equiv_test.kill_tree(p.pid)
+            p.wait(10)
+            time.sleep(0.5)
+            running = equiv_test.process_tree(os.getpid())
+            self.assertEqual([q for q in tree if q in running], [])   # all of it stopped
+        finally:
+            p.kill()
+            p.wait()
+        self.assertGreater(equiv_test.process_memory(), 0)
+        self.assertGreater(equiv_test.process_memory(os.getpid()), 0)
