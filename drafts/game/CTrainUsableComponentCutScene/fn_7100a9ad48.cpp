@@ -138,24 +138,19 @@ struct UnkTrain_la9ad48 {
 static_assert(__builtin_offsetof(UnkTrain_la9ad48, machine) == 0x100, "layout");
 static_assert(__builtin_offsetof(UnkTrain_la9ad48, link) == 0x5a8, "layout");
 
-// Gives the state `id` of the machine the params, when there is one.
-static void ConfigureState_la9ad48(UnkSmMachine_A5_b73* machine, u32 id, UnkTrainParams_la9ad48* params) {
-    if (id > 14)
-        return;
-    UnkSmState_A5_b73* found;
-    if (FindState_A5_b73(machine, id, found))
-        reinterpret_cast<UnkMoveState_la9ad48*>(found)->Configure(params);
-}
-
 // Hands the movement machine the params' state, as fn_710031433c does for the usable components.
 static inline void RequestMovement_la9ad48(UnkTrainMovement_la9ad48* movement, UnkTrainParams_la9ad48* params) {
     if (!fn_710009d50c(CSamusInteractMovementState::CParams::refl_GetClass(), fn_71009b0304()))
         return;
     u32 id = reinterpret_cast<UnkTrainParamsVtable_la9ad48*>(params->vtable)->vf_0x18(params);
     UnkSmMachine_A5_b73* machine = &movement->machine;
-    ConfigureState_la9ad48(machine, id, params);
+    UnkSmState_A5_b73* found;
+    if (id <= 14 && FindState_A5_b73(machine, id, found))
+        reinterpret_cast<UnkMoveState_la9ad48*>(found)->Configure(params);
     machine->pending = id;
-    if (machine->busy || id > 14)
+    if (machine->busy)
+        return;
+    if (id > 14)
         return;
     SwitchState_A5_b73<15>(machine, id, machine->current);
 }

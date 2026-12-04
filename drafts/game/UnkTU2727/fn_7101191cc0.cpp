@@ -16,7 +16,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkModeFlags.h"
 #include "game_s2/WeakHandle.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/UnkPropBagS7.h"
 #include "types.h"
 
 using base::global::CName;
@@ -26,7 +26,7 @@ using unk_prop_bag::UnkPropBag;
 
 struct UnkMenuItem_ovb0186;
 void fn_7100b34488(UnkMenuItem_ovb0186* self);
-void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, UnkGuiDisplayObject* parent);
+void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, UnkPropBag* bag);
 void fn_7100e02988(UnkGameManager* manager);
 
 // Loads the composition `name` from the script `path` with the properties in `bag`.
@@ -81,10 +81,15 @@ static inline UnkGuiDisplayObject* Target(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
 }
 
-static inline bool IsKindOf(UnkGuiDisplayObject* obj, const base::reflection::CClass* (*cls)()) {
+template <typename Getter>
+static inline bool IsKindOf(UnkGuiDisplayObject* obj, Getter cls) {
     const base::reflection::CClass* actual = obj->GetClass();
     return fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(actual),
                          reinterpret_cast<const base::reflection::CType*>(cls()));
+}
+
+static inline bool HasName(UnkChildNamed* child, const CStrId& id) {
+    return child->name == id.data;
 }
 
 // Hides the "Background" children of the debug menu's "Main" container.
@@ -94,7 +99,7 @@ static inline void HideBackgrounds(UnkGuiDisplayObject* menu) {
         return;
     for (UnkChildNode* node = reinterpret_cast<UnkContainer*>(main)->children; node; node = node->next) {
         UnkGuiDisplayObject* child = node->child;
-        if (reinterpret_cast<UnkChildNamed*>(child)->name == CStrId("Background", true).data)
+        if (HasName(reinterpret_cast<UnkChildNamed*>(child), CStrId("Background", true)))
             fn_71011cdce8(child, false);
     }
 }
@@ -104,7 +109,7 @@ static inline UnkWeakTarget* CreateMainMenu(UnkGuiRoot* root, const CStrId& name
     fn_7100b34488(reinterpret_cast<UnkMenuItem_ovb0186*>(object));
     if (object)
         object->vf_0x18();
-    fn_7101192420(root, reinterpret_cast<UnkMenuItem_ovb0186*>(object), &name, reinterpret_cast<UnkGuiDisplayObject*>(bag));
+    fn_7101192420(root, reinterpret_cast<UnkMenuItem_ovb0186*>(object), &name, bag);
     return object;
 }
 
@@ -133,26 +138,26 @@ bool fn_7101191cc0(UnkMenuOwner* self, const char** args) {
         handle = GetWeakHandle(menu_object);
         AssignRef(&self->field_0x70, handle);
     }
-    fn_71011cde44(Target(handle), 2);
+    fn_71011cde44(Target(self->field_0x70), 2);
+    UnkGuiDisplayObject* container = g_unk_717271e8f8->menu;
     if (self->field_0x70)
-        fn_71011d968c(g_unk_717271e8f8->menu, Target(self->field_0x70));
+        fn_71011d968c(container, Target(self->field_0x70));
     else
-        fn_71011d968c(g_unk_717271e8f8->menu, nullptr);
+        fn_71011d968c(container, nullptr);
     self->field_0x50 = Target(self->field_0x70);
     fn_7100e02988(g_unk_7101d47310);
 
-    UnkGuiDisplayObject* menu = self->field_0x50;
-    u32 state;
     if (*args && **args) {
         bool debug_mode = g_unk_71726bc570->field_0xb8;
+        UnkGuiDisplayObject* menu = self->field_0x50;
         if (menu && !IsKindOf(menu, fn_7100b34230))
             menu = nullptr;
-        state = debug_mode ? 0xc : 3;
+        fn_7100b35704(reinterpret_cast<base::reflection::ReflectedObject*>(menu), debug_mode ? 0xc : 3, true);
     } else {
+        UnkGuiDisplayObject* menu = self->field_0x50;
         if (menu && !IsKindOf(menu, fn_7100b34230))
             menu = nullptr;
-        state = 1;
+        fn_7100b35704(reinterpret_cast<base::reflection::ReflectedObject*>(menu), 1, true);
     }
-    fn_7100b35704(reinterpret_cast<base::reflection::ReflectedObject*>(menu), state, true);
     return self->field_0x50 != nullptr;
 }
