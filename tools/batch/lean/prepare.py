@@ -25,6 +25,11 @@
   --refs N                          reference matches per function (default 3; 0: none): the hand-written functions
                                     that already match and look most like it, with their source, at the end of its
                                     context (similar.py)
+  --from-src                        with --addrs: the last mile. Takes functions already in src/ that do not match
+                                    (status M or m, defined in exactly one file) instead of status-U ones. The
+                                    target is that file, edited in place; the context opens with `ALREADY IN src/`,
+                                    then the file's text and its difference from the original now (trymatch, graded
+                                    at prepare time), and the worker follows worker.md, "A target already in src/"
   --no-prior-drafts                 leave out the prior attempts below
   --prior-draft-chars N             the most characters of a prior attempt's text in a context (default 6000)
   --stop-usd-per-kb X --stop-after N
@@ -51,6 +56,7 @@ land refuse when one no longer matches.
 import argparse
 import csv
 import glob
+import importlib
 import json
 import random
 import re
@@ -136,6 +142,48 @@ def prior_draft(row, root=ROOT, limit=PRIOR_DRAFT_CHARS):
     return lines, meta
 
 
+IN_SRC = "ALREADY IN src/"   # the first words of a --from-src context; worker.md, "A target already in src/"
+SRC_STATUSES = ("M", "m")
+
+
+def defining_files(defs):
+    """{address: the src/ files whose lines in `defs` (git grep -n output, `file:line:text`) define fn_<address>}."""
+    found = {}
+    for ln in defs.splitlines():
+        parts = ln.split(":", 2)
+        if len(parts) < 3:
+            continue
+        for m in re.finditer(r"\bfn_([0-9a-f]{10})\(", parts[2]):
+            found.setdefault(int(m.group(1), 16), set()).add(parts[0])
+    return found
+
+
+def in_src_lines(path, text, diff, limit=PRIOR_DRAFT_CHARS):
+    """The context's opening block for a --from-src target: what to do, the file's text (cut at a line to at most
+    `limit` characters, the whole being the file itself) and its difference from the original now."""
+    body = text if len(text) <= limit else text[:limit].rsplit("\n", 1)[0]
+    lines = [f"{IN_SRC}: this function is already in {path} and does not match. Edit that file in place, the target "
+             "function only, and follow worker.md, \"A target already in src/\".",
+             "----- the current text -----", *body.rstrip("\n").splitlines()]
+    if len(body) < len(text):
+        lines.append(f"[... {len(text) - len(body)} more characters not shown; read {path} for the rest]")
+    lines += ["----- end of the current text -----", "",
+              "Its difference from the original now (graded when the batch was prepared; not one of your attempts):",
+              *(diff.rstrip("\n").splitlines() or ["(no grade)"]), ""]
+    return lines
+
+
+def current_diff(path, address):
+    """trymatch's short output for the file as it is (try.py's `shown`), graded outside any job's count, and the
+    function's (score, KIND, match)."""
+    grader = importlib.import_module("try")
+    p = subprocess.run([sys.executable, str(ROOT / "tools" / "trymatch.py"), "--version", "2.1.0", path, "-v",
+                        "--obj-dir", str(OUT / "obj" / f"prep_{Path(path).stem}")],
+                       cwd=ROOT, capture_output=True, text=True)
+    lines = (p.stdout + p.stderr).splitlines()
+    return (grader.shown(lines, p.returncode), *grader.grade_of(lines, f"{address:x}", p.returncode))
+
+
 def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
@@ -159,6 +207,8 @@ def main():
     ap.add_argument("--order", choices=ORDERS, default="size",
                     help="queue order: size (small first, the default) or nearest (best match to a matched function "
                          "first)")
+    ap.add_argument("--from-src", action="store_true",
+                    help="with --addrs: functions already in src/ that do not match (M or m), edited in place")
     ap.add_argument("--no-prior-drafts", action="store_true",
                     help="leave a function's drafts/INDEX.csv draft out of its context")
     ap.add_argument("--prior-draft-chars", type=int, default=PRIOR_DRAFT_CHARS,
@@ -174,9 +224,12 @@ def main():
                  "ones; commit or restore them first:\n  " + "\n  ".join(changed))
     OUT.mkdir(parents=True, exist_ok=True)
     funcs = context.load_functions()
-    defs = subprocess.run(["git", "grep", "-hE", r"^[A-Za-z].*\bfn_[0-9a-f]{10}\(.*\)\s*(const\s*)?\{?$", "--",
+    if a.from_src and not a.addrs:
+        sys.exit("prepare: --from-src takes the functions an --addrs file lists")
+    defs = subprocess.run(["git", "grep", "-nE", r"^[A-Za-z].*\bfn_[0-9a-f]{10}\(.*\)\s*(const\s*)?\{?$", "--",
                            "src", ":!src/lifted"], cwd=ROOT, capture_output=True, text=True).stdout
-    defined = {int(m.group(1), 16) for m in re.finditer(r"\bfn_([0-9a-f]{10})\(", defs)}
+    where = defining_files(defs)
+    defined = set(where)
     prior = {}
     for p in glob.glob(a.prior) if a.prior else []:
         found = json.load(open(p, encoding="utf-8"))
@@ -194,7 +247,13 @@ def main():
                 pass
     if a.addrs or a.drafts:
         want = set(read_addresses(a.addrs.read_text(encoding="utf-8"))) if a.addrs else set(draft_src)
-        work = [x for x in want if funcs.get(x, (0, 0, ""))[2] == "U" and x not in defined]
+        if a.from_src:
+            work = [x for x in want if funcs.get(x, (0, 0, ""))[2] in SRC_STATUSES and len(where.get(x, ())) == 1]
+            for x in sorted(want - set(work)):
+                print(f"prepare: 0x{x:x} left out: --from-src takes a function of status M or m defined in one src/ "
+                      f"file (status {funcs.get(x, (0, 0, '?'))[2]}, {len(where.get(x, ()))} files)")
+        else:
+            work = [x for x in want if funcs.get(x, (0, 0, ""))[2] == "U" and x not in defined]
     else:
         work = [x for x, (sz, _, st) in funcs.items() if st == "U" and 24 <= sz <= a.max and x not in defined]
     cfg = ({"model": a.model, "budget": a.budget, "effort": a.effort, "ghidra": a.ghidra, "refs": a.refs} if a.model
@@ -204,6 +263,7 @@ def main():
     cfg["started"] = time.time()   # usage.py reads the worker transcripts written after this
     cfg["verifiers"] = verifiers.record(ROOT)   # try.py and coord.py land refuse when one of these changes
     cfg["prior_drafts"] = not a.no_prior_drafts
+    cfg["from_src"] = a.from_src
     (OUT / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
 
     units = tu_map.load_map()
@@ -219,6 +279,8 @@ def main():
         entries.append({"addr": ad, "size": funcs[x][0], "tier": tier(funcs[x][0]), "unit": int(u["index"]),
                         "hint": hints[0] if hints else "", "dir": f"src/{d}",
                         "file": f"src/{d}/{d.split('/')[-1]}_<What>_l{ad[-6:]}.cpp", "prior": prior.get(ad)})
+        if a.from_src:
+            entries[-1]["file"] = next(iter(where[x]))
 
     if a.sample:
         rng = random.Random(a.seed)
@@ -257,7 +319,12 @@ def main():
                "Disassembly (calls, globals, strings annotated; read only, never copy into src/):", asm]
         if decls:
             txt += ["", "Headers that already declare some of these symbols:", *decls]
-        if x in drafts_by_address and x not in draft_src:
+        if a.from_src:
+            text = (ROOT / e["file"]).read_text(encoding="utf-8", errors="replace")
+            diff, score, kind, match = current_diff(e["file"], x)
+            e["in_src"] = {"status": funcs[x][2], "score": score, "kind": kind, "match": match}
+            txt = in_src_lines(e["file"], text, diff, a.prior_draft_chars) + txt
+        elif x in drafts_by_address and x not in draft_src:
             lines, e["draft"] = prior_draft(drafts_by_address[x], ROOT, a.prior_draft_chars)
             if lines:
                 txt += ["", *lines]
@@ -289,7 +356,9 @@ def main():
     print(f"queue: {len(entries)} functions; tiers {dict(Counter(e['tier'] for e in entries))}; "
           f"with a prior failed attempt {sum(1 for e in entries if e['prior'])}; skipped as defined {len(defined)}"
           + (f"; with a reference match {sum(1 for e in entries if e.get('refs'))}" if a.refs else "")
-          + ("" if a.no_prior_drafts else f"; with a prior draft {sum(1 for e in entries if e.get('draft'))}"))
+          + ("" if a.no_prior_drafts else f"; with a prior draft {sum(1 for e in entries if e.get('draft'))}")
+          + (f"; already in src/, edited in place {len(entries)} (matching as they are: "
+             f"{sum(1 for e in entries if e['in_src']['match'])})" if a.from_src else ""))
 
 
 if __name__ == "__main__":
