@@ -19,3 +19,4 @@ extern char g_unk_7101a8de98[];
 void fn_7100a2e30c(base::UnkCountedDeferredSet<void>* self, void* value);
 void fn_7100a2e4a0(base::UnkCountedDeferredWalk<void>* walk);
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
+void fn_7100a2bc3c(void*);

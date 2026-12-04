@@ -303,7 +303,7 @@ address,size,name,name_source,subsystem,status
 0x710031cbd4,220,fn_710031cbd4,unknown,game?,O
 0x710031ccb0,220,fn_710031ccb0,unknown,game?,O
 0x710031cd8c,220,fn_710031cd8c,unknown,game?,O
-0x710031ce68,928,fn_710031ce68,unknown,game?,U
+0x710031ce68,928,fn_710031ce68,unknown,game?,M
 0x710031d208,308,fn_710031d208,unknown,game?,O
 0x710031d33c,604,CAbilityMultiLockon_ReleaseTargetsAndClearFadingObjects,inferred,game?,O
 0x710031d5a0,68,fn_710031d5a0,unknown,game?,O

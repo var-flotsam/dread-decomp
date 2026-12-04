@@ -8,6 +8,7 @@
 // model). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CScenario.h"
+#include "game/CTimelineComponent.h"
 #include "game/UnkColor_ovb0092.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -21,8 +22,6 @@
 
 struct UnkStruct_71002334fc;
 class UnkActor_7100233910;
-void fn_7100233910(UnkActor_7100233910* self, bool value);
-void fn_7100a2bc3c(void*);
 template <class Tag>
 struct UnkSlotArray;
 struct UnkTag_710031da18;

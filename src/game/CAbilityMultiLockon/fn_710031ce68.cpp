@@ -2,14 +2,13 @@
 // five aim slots whose target is not active yet (flag at +0x1b4) and returns it, or null.
 // Names and layouts are placeholders.
 #include "game/CScenario.h"
+#include "game/CTimelineComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 class UnkActor_7100233910;
-void fn_7100233910(UnkActor_7100233910* self, bool value);
-void fn_7100a2bc3c(void*);
 
 // A slot's target as the activation sees it.
 struct UnkLockonTarget_l31ce68 {
@@ -39,6 +38,7 @@ struct UnkSlotRef_l31ce68 {
     UnkLockonTarget_l31ce68* Get() const { return reinterpret_cast<UnkLockonTarget_l31ce68*>(p->target); }
 };
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkLockonTarget_l31ce68* fn_710031ce68(UnkMultiLockon_l31ce68* self) {
     for (u32 i = 0; i < 5; ++i) {
         UnkSlotRef_l31ce68 ref(self->slots[i]);
