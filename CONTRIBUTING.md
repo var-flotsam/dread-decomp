@@ -69,6 +69,15 @@ declaration growth). The pre-push hook runs `tools/policy_check.py`'s content ru
 adds, and CI over every commit of a pull request, so content added and later taken out is caught too. The
 rest is on you and on review.
 
+Tool changes and content changes go in separate pull requests when the tool is a verifier, one of the files
+that decide whether a text matches (`tools/trymatch.py`, `tools/check.py`, `tools/batch/lean/try.py` and every
+tools/ module they load; `tools/batch/lean/verifiers.py` lists them). CI's `policy_check.py --base` fails a pull
+request that changes one of them together with anything under `src/` or `drafts/`. When the two have to go
+together (a rule change in `tools/equiv_test.py` that moves `NON_MATCHING(functional)` marks, say), put a
+trailer line `Verifier-Change: <why>` in one of the pull request's commit messages. The check then passes. It
+prints the verifier files and the reason in the `policy` job's log and summary, and the reviewer reads those
+files with that in mind. An empty reason does not count, and there is no other exemption.
+
 ## Fork procedure
 
 ### 1. Fork and clone

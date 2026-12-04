@@ -17,6 +17,15 @@ the hosted `policy` job runs it), and --push does it for a push (tools/hooks/pre
 on stdin): every blob reachable from the pushed commits and from no remote-tracking ref (nor the remote's old tip),
 so an ordinary push reads only its own new blobs and a push that only deletes reads none.
 
+With --base, also: a change set may not touch a verifier file of the lean kit (the code that grades a match:
+tools/batch/lean/verifiers.py derives the list) together with anything under src/ or drafts/. Agents in another
+project edited the script that checked their work; here a tool change and a content change go in separate pull
+requests, so a change to what grades is never reviewed beside the matches it graded. One exemption, and it is
+visible: a commit of the range (<ref>..HEAD) whose message has a `Verifier-Change: <reason>` trailer line with a
+non-empty reason (a change to a verifier that has to move src/ with it, e.g. equiv_test's rules and the
+`NON_MATCHING(functional)` marks they decide). The rule then passes, and the verifier files changed and each
+reason are printed, and written to the job summary ($GITHUB_STEP_SUMMARY) when there is one, for the reviewer.
+
 Usage:
   python tools/policy_check.py                 # every tracked file
   python tools/policy_check.py --base <ref>    # files changed since <ref> (CI on pull requests)
@@ -28,12 +37,16 @@ Exit status 1 if anything is rejected. Standard library only, so CI needs no gam
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "batch" / "lean"))
+import verifiers  # noqa: E402  (tools/batch/lean; standard library only)
+
 MAX_BYTES = 1024 * 1024
 LOCAL_DIRS = ("orig/", "build/")
 FORBIDDEN_EXT = {".nso", ".nro", ".nca", ".nsp", ".xci", ".nsz", ".xcz", ".keys", ".elf", ".bin",
@@ -77,6 +90,57 @@ def tracked(base: str | None) -> list[str]:
     else:
         out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     return [line for line in out.splitlines() if line]
+
+
+def changed_since(base: str) -> list[str]:
+    """Every path changed since `base` (deletions included, renames as a deletion and an addition)."""
+    out = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{base}...HEAD"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [line for line in out.splitlines() if line]
+
+
+VERIFIER_CHANGE = re.compile(r"^Verifier-Change:[ \t]*(.*?)[ \t]*$", re.M)
+
+
+def commit_messages(base: str) -> list[str]:
+    """The full message of every commit in base..HEAD."""
+    out = subprocess.run(["git", "log", "--format=%B%x00", f"{base}..HEAD"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [m.strip() for m in out.split("\0") if m.strip()]
+
+
+def verifier_reasons(messages: list[str]) -> tuple[list[str], int]:
+    """(the non-empty reasons of the `Verifier-Change:` trailer lines in these messages, how many were empty)."""
+    found = [m.group(1) for text in messages for m in VERIFIER_CHANGE.finditer(text)]
+    return [r for r in found if r], sum(1 for r in found if not r)
+
+
+def verifier_split(base: str) -> int:
+    """The verifier/content rule for --base: the number of problems (0 when the change is apart, or exempted by a
+    Verifier-Change trailer, which is then printed for the reviewer)."""
+    changed = changed_since(base)
+    lines = verifiers.mixed(changed, verifiers.files(ROOT))
+    if not lines:
+        return 0
+    reasons, empty = verifier_reasons(commit_messages(base))
+    tools = sorted({line.split(":", 1)[0] for line in lines})
+    if reasons:
+        report = ["policy: verifier files changed together with src/ or drafts/, allowed by a Verifier-Change "
+                  "trailer (review these files):", *(f"  {t}" for t in tools),
+                  *(f"  reason: {r}" for r in reasons)]
+        print("\n".join(report))
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a", encoding="utf-8") as fh:
+                fh.write("### Verifier change (Verifier-Change trailer)\n\n" + "".join(f"- `{t}`\n" for t in tools)
+                         + "".join(f"\nReason: {r}\n" for r in reasons) + "\n")
+        return 0
+    for line in lines:
+        print(f"policy: {line}")
+    print("policy: if the verifier change has to go with these files, say why in a commit trailer "
+          "`Verifier-Change: <reason>`" + (f" ({empty} Verifier-Change trailer(s) found with no reason)" if empty
+                                           else ""))
+    return len(lines)
 
 
 def path_problems(path: str) -> list[str]:
@@ -215,6 +279,8 @@ def main() -> int:
         for p in problems(path):
             print(f"policy: {path}: {p}")
             bad += 1
+    if args.base:
+        bad += verifier_split(args.base)
     print(f"policy: {len(files)} files checked, {bad} problems")
     return 1 if bad else 0
 
