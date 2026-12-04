@@ -179,7 +179,6 @@ void fn_710013c4b4(UnkTunableRegistry* self, const char* name, const char* field
 
 extern UnkParseCallbacks g_unk_710b372778 __attribute__((visibility("hidden")));  // this unit's callbacks
 extern UnkStrPair_0x10 g_unk_710b372748 __attribute__((visibility("hidden")));    // the second tunables file
-extern base::reflection::CType g_unk_710b371c60;                                  // the registry's type
 
 // Parses the file into the target, starting from its last entry's node.
 static inline void Parse(UnkFileReader* reader, UnkReadTarget* target) {
