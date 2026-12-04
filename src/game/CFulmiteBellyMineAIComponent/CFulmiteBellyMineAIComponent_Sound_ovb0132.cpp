@@ -14,7 +14,6 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 struct UnkInterp_7100105d34;
-void fn_71001059f0(UnkInterp_7100105d34* self, f32 time);
 
 struct UnkSoundHandle;
 struct UnkEntityWithSound;

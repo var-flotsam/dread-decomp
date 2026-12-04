@@ -537,12 +537,16 @@ __attribute__((flatten)) void fn_7100e6ba6c(UnkMinimapDef_b0234* self) {
 }
 
 struct UnkIdPair;
-void fn_7100e71cc4(UnkKeyedArrayRaw_b0234* array);  // destroys the 0x18-byte records and their keys
+// Destroys the 0x18-byte records and their keys; typed as its definition
+// (src/game_aca57c/fn_7100e4ee60.cpp) has it.
+template <class Value>
+struct UnkIdRecordTable;
+struct UnkIdRecord18;
 
 void fn_7100e6bb90(UnkMinimapDef_b0234* self) {
     self->vtable = g_unk_7101aa9d58 + 2;
     UnkKeyedArrayRaw_b0234* b = &self->field_0xd0;
-    fn_7100e71cc4(b);
+    fn_7100e71cc4(reinterpret_cast<UnkIdRecordTable<UnkIdRecord18>*>(b));
     if (b->keys)
         b->allocator->Free(b->keys);
     if (b->values)

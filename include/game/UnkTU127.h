@@ -7,6 +7,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
+struct UnkVec3f;
 struct UnkStruct_71001436f4;
 struct UnkModel_ovb0032;
 struct UnkModel;
@@ -18,3 +19,4 @@ void fn_710014333c(UnkTaggedSubObject127* self, UnkTaggedSubArg* arg);
 extern char g_unk_7101a1c170[];
 bool fn_71001436f4(UnkStruct_71001436f4* self, u32 a, const base::math::CVector4D* b, u32 c);
 void fn_7100143578(UnkModel_ovb0032* self, const UnkVec3f* translation);
+void fn_71001435f0(void* model, const UnkVec3f* scale);

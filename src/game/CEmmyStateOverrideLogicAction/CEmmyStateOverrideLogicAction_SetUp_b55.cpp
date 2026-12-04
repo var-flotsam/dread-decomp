@@ -26,7 +26,6 @@ struct UnkEmmyActor_b55 {
 };
 
 void fn_7100541dc8(UnkEmmyActor_b55* self, bool on);
-void fn_7100545138(UnkEmmyActor_b55* self);
 
 struct UnkEmmyEntry_b55 : base::UnkRefCounted {
     u8 pad_0xc[4];

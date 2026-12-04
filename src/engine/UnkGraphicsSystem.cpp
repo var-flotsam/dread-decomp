@@ -1033,7 +1033,9 @@ static inline UnkCountedResource* AsRenderRes(UnkCountedResource* res) {
 
 // The unit's functions the set-up calls (not decompiled yet).
 void fn_71001cab0c(UnkGraphicsSystem* self);
-void fn_71001c9550(UnkGraphicsSystem* self, bool a);
+// As its definition (src/game/UnkTU259/fn_71001c9550.cpp) has it: its view of the camera state at +0x317aa20.
+struct UnkGfxQ2_b0154;
+void fn_71001c9550(UnkGfxQ2_b0154* self, bool full);
 
 // Registers a texture under a name (a render resource only, else none).
 static inline void RegisterTexture(UnkGraphicsSystem* self, const char* name, UnkCountedResource* texture) {
@@ -1253,7 +1255,7 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
     }
     self->field_0x317aa20 = camera;
     fn_710019c198(camera, false);
-    fn_71001c9550(self, settings ? settings->height_shift != 0 : false);
+    fn_71001c9550(reinterpret_cast<UnkGfxQ2_b0154*>(self), settings ? settings->height_shift != 0 : false);
     fn_71001cafa0(reinterpret_cast<UnkStruct_71001cdd74*>(self), 0, 1, 0);
 
     // Indices for quads: 0, 1, 2, 0, 2, 3 for each four vertices.

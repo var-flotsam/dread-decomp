@@ -8,6 +8,7 @@
 // model). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CScenario.h"
+#include "game/CTimelineComponent.h"
 #include "game/UnkColor_ovb0092.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
@@ -20,8 +21,7 @@
 #include "types.h"
 
 struct UnkStruct_71002334fc;
-void fn_7100233910(UnkStruct_71002334fc*, bool);
-void fn_7100a2bc3c(void*);
+class UnkActor_7100233910;
 template <class Tag>
 struct UnkSlotArray;
 struct UnkTag_710031da18;
@@ -170,7 +170,7 @@ found:
     UnkLockonTarget_ovb0092* t = reinterpret_cast<UnkLockonTarget_ovb0092*>(target);
     if (t->field_0x2e8)
         fn_7100a2bc3c(t->field_0x2e8);
-    fn_7100233910(target, false);
+    fn_7100233910(reinterpret_cast<UnkActor_7100233910*>(target), false);
     fn_71002334fc(target, false);
 }
 

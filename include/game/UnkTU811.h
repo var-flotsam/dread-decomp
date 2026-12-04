@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "types.h"
 
+struct UnkEmmyAI_l544fb8;
 struct UnkEmmyAI3_ovb0001;
 struct UnkEmmyAI_l54b93c;
 struct UnkHandleAI_b0193;
@@ -72,3 +73,5 @@ void fn_7100541e64(UnkHandleAI_b0193* self);
 base::math::UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
 extern void* g_unk_7101a49310[];
 void fn_7100546654(UnkEmmyAI3_ovb0001* ai);
+bool fn_7100544fb8(UnkEmmyAI_l544fb8* self, bool force);
+void fn_7100545138(UnkEmmyActor_b55* self);

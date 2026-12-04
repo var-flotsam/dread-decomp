@@ -5,6 +5,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCollisionComponent.h"
 #include "game/CDoorEmmyFXComponent.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"
@@ -16,7 +17,6 @@ using base::reflection::ReflectedObject;
 struct UnkCollisionContainer;
 struct UnkCollisionObject;
 
-UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const CStrId* id, const u32* extra);
 void fn_71008639a8(UnkCollisionContainer* self, const CStrId* id, const u32* extra);
 
 extern CStrId g_unk_71727bc7c8 __attribute__((visibility("hidden")));

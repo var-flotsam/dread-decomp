@@ -4,6 +4,7 @@
 // at +0x10), clamped to just under the track's length (+0x28 of the track's +0x10) and at least 0
 // (fn_710070d970); else the action takes the track's value at +0x30 (+0xa8). Then +0x38 is reset
 // (fn_71007145f0). Names and layouts are placeholders.
+#include "game/UnkTU1134.h"
 #include "types.h"
 
 struct UnkTrackClip_b50 {
@@ -44,7 +45,6 @@ struct UnkTrackAction_b50 {
     f32 start_time;  // 0x160
 };
 
-void fn_710070d970(UnkTrackAction_b50* self, f32 time);
 void fn_71007145f0(void* self, const u32* value);
 
 void fn_710070d8a8(UnkTrackAction_b50* self, UnkTrackStart_b50* start) {

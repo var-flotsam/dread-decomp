@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkTU363.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -46,8 +47,6 @@ struct UnkNavQuery_l5093d4 {
 
 struct UnkNavQuery_ovb0014;
 bool fn_71005091d4(UnkNavQuery_ovb0014* query, UnkNavMeshCell* cell, const UnkNavMeshEdge* side);
-bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side);
 
 static const f32 kMaxDistance = 1000.0f;
 

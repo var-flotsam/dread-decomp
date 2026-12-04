@@ -29,3 +29,4 @@ struct ReflectedObject;
 }
 struct UnkStrIdOut_b0266;  // a string id returned in memory; its users define it
 UnkStrIdOut_b0266 fn_710049c59c(base::reflection::ReflectedObject* ai);
+extern char g_unk_71016499d8[];

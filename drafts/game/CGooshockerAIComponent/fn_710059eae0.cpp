@@ -6,6 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CGooshockerAIComponent.h"
+#include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "game/sound/UnkSoundHandle.h"
@@ -14,7 +15,6 @@
 using base::global::CFilePathStrId;
 
 struct UnkInterp_7100105d34;
-void fn_71001059f0(UnkInterp_7100105d34* self, f32 time);
 
 // The shock sound's file, set up with the unit.
 extern CFilePathStrId g_unk_71726e7a20 __attribute__((visibility("hidden")));

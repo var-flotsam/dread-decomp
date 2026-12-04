@@ -413,7 +413,6 @@ s32 BindLightToConstantAlpha(lua_State* L) {
 void fn_7100df99e4(UnkGameManager* self, s32 a, s32 b);
 void fn_7100dfe36c(UnkGameManager* self);
 s32 fn_7100dfedd0(UnkGameManager* self);
-s32 fn_7100dfecec(UnkGameManager* self, s32 a);
 
 namespace lua_bind {
 s32 LoadGame(lua_State* L) {

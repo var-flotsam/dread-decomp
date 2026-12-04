@@ -843,7 +843,7 @@ address,size,name,name_source,subsystem,status
 0x7100543b30,416,fn_7100543b30,unknown,ai/behaviortree?,O
 0x7100543cd0,1224,fn_7100543cd0,unknown,unknown,U
 0x7100544198,1544,fn_7100544198,unknown,ai/navmesh?,U
-0x71005447a0,644,fn_71005447a0,unknown,game/ai?,U
+0x71005447a0,644,fn_71005447a0,unknown,game/ai?,M
 0x7100544a24,16,fn_7100544a24,unknown,script/bindings?,O
 0x7100544a34,1412,fn_7100544a34,unknown,unknown,U
 0x7100544fb8,384,fn_7100544fb8,unknown,game/characters?,O
@@ -2677,7 +2677,7 @@ address,size,name,name_source,subsystem,status
 0x710059b0c0,612,fn_710059b0c0,unknown,game/ai?,U
 0x710059b324,1224,fn_710059b324,unknown,game/ai?,U
 0x710059b7ec,232,fn_710059b7ec,unknown,game/ai?,m
-0x710059b8d4,580,fn_710059b8d4,unknown,game/ai?,U
+0x710059b8d4,580,fn_710059b8d4,unknown,game/ai?,M
 0x710059bb18,448,fn_710059bb18,unknown,game/ai?,O
 0x710059bcd8,16,fn_710059bcd8,unknown,game/ai?,O
 0x710059bce8,260,fn_710059bce8,unknown,game/ai?,M

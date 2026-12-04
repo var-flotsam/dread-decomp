@@ -1,10 +1,10 @@
 // CScorpiusAIComponent unit: resets the component: the base reset, both node lists emptied, the two state
 // pairs restarted, and the owner's path list re-attached. Names and layouts are placeholders.
+#include "game/CBossAIComponent.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 
 struct UnkObject_71003ad278;
-void fn_71003ad278(UnkObject_71003ad278* self);
 
 struct UnkNode_l691f88 {
     u8 pad_0x0[0x8];

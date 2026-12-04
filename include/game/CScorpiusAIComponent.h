@@ -5,8 +5,11 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkScorpiusAI_l693150;
 struct UnkScorpiusAI_b59a4;
 struct UnkScorpiusAI_l697ce0;
 struct UnkScorpiusKey_b59a4;
 bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bool flag, f32 a, f32 b);
 void fn_71006935a4(UnkScorpiusAI_l697ce0* self, s32 id, bool flag);  // Enters stage `id`.
+void* fn_7100692bb0(void* owner);
+void fn_7100692c8c(UnkScorpiusAI_l693150* self, s32 value, bool flag);

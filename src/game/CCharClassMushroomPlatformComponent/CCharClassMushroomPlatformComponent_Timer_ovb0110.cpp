@@ -4,6 +4,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CCharClassMushroomPlatformComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkCollisionRecord.h"
@@ -171,7 +172,6 @@ extern char g_unk_7101a7c450[];
 extern void* g_unk_7101a7c4a8[];
 
 struct UnkMushroomLinkTarget_ov110;
-void fn_710088c874(UnkMushroomLinkTarget_ov110* list, UnkMushroomLinkTarget_ov110** slot);
 
 struct UnkMushroomHolderTag_ov110;
 using UnkMushroomHolder_ov110 = base::UnkValueHolder<UnkMushroomHolderTag_ov110>;

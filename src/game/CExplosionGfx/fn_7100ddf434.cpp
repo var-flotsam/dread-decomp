@@ -13,7 +13,6 @@ using base::reflection::CFunction;
 using base::reflection::UnkTunable;
 struct UnkReflType;
 
-extern const base::math::CVector2D g_unk_7101647788;
 extern const base::math::CVector4D g_unk_71016477c4;
 void fn_7100ddf434(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("fLength", true), base::reflection::ValueType<f32>(), 0xd4, -1, -1);

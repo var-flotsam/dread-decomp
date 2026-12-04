@@ -186,9 +186,6 @@ struct UnkNavMeshCellsCc98 {
     UnkNavMeshCellSlotCc98* cells;  // +0x290
 };
 
-bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side);
-
 bool fn_710027cc98(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, f32 limit, u32 flags,
                    u16* out_cell, u8* out_side) {
     u16 found_cell = 0xffff;

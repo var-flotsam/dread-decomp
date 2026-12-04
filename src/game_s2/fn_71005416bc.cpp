@@ -6,6 +6,7 @@
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU811.h"
 #include "game/UnkVec3Bits.h"
 #include "types.h"
 
@@ -37,7 +38,6 @@ bool fn_71005528fc(UnkStepper* self, const CVector2D* point);
 void fn_7100552a34(UnkStepper* self, bool a, bool b);
 // Updates whether the owner can reach its target and returns it (src/game/UnkTU811/UnkTU811_UpdateReach_l544fb8.cpp).
 struct UnkEmmyAI_l544fb8;
-bool fn_7100544fb8(UnkEmmyAI_l544fb8* self, bool arg);
 
 struct UnkPos {
     u32 x;

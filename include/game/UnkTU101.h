@@ -25,3 +25,4 @@ void fn_7100105bac(UnkPlayingSound_ovb0074* sound, f32 value);
 void fn_7100105c9c(UnkPlayingSound_ovb0074* sound, f32 value);
 void fn_7100105cf0(UnkPlayingSound_ovb0074* sound, f32 value);
 extern s32 g_unk_7108b6c470 __attribute__((visibility("hidden")));
+void fn_71001059f0(UnkInterp_7100105d34* self, f32 time);

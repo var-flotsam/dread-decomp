@@ -11,6 +11,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshHit.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -30,9 +31,6 @@ u32 fn_7100413fd0(UnkSource_7100286798* self);
 struct Mesh;
 struct Vec2;
 Vec2* CNavMesh_GetVertex(Mesh* mesh, u16 index);
-
-bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side);
 
 // From src/game/navmesh/CNavMesh.cpp (the same definition).
 struct UnkNavMeshHits {

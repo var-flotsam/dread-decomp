@@ -25,7 +25,6 @@ struct UnkTrailColor_ovb0137 {
     UnkTrailColor_ovb0137(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
     UnkTrailColor_ovb0137(const UnkTrailColor_ovb0137& o) : r(o.r), g(o.g), b(o.b), a(o.a) {}
 };
-void fn_7100148190(UnkSceneObject* self, u32 kind, UnkTrailColor_ovb0137 color, bool flag, f32 a, f32 b, f32 c);
 
 struct UnkWallClimbParams_ovb0137 {
     void** vtable;

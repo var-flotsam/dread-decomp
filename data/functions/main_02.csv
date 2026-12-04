@@ -1042,7 +1042,7 @@ address,size,name,name_source,subsystem,status
 0x7100225fd0,104,fn_7100225fd0,unknown,media?,O
 0x7100226038,48,fn_7100226038,unknown,media?,O
 0x7100226068,156,fn_7100226068,unknown,media?,O
-0x7100226104,288,fn_7100226104,unknown,media?,U
+0x7100226104,288,fn_7100226104,unknown,media?,M
 0x7100226224,140,fn_7100226224,unknown,media?,O
 0x71002262b0,28,fn_71002262b0,unknown,media?,O
 0x71002262cc,12,media::CMovieStreamNx::refl_Equals,reflection,media,O
@@ -2290,7 +2290,7 @@ address,size,name,name_source,subsystem,status
 0x710024f694,64,fn_710024f694,unknown,game/components?,O
 0x710024f6d4,20,fn_710024f6d4,unknown,unknown,O
 0x710024f6e8,52,fn_710024f6e8,unknown,game/core?,O
-0x710024f71c,340,fn_710024f71c,unknown,engine/reflection?,U
+0x710024f71c,340,fn_710024f71c,unknown,engine/reflection?,M
 0x710024f870,60,fn_710024f870,unknown,unknown,O
 0x710024f8ac,100,fn_710024f8ac,unknown,game?,O
 0x710024f910,8,fn_710024f910,unknown,game/components?,O
@@ -4786,7 +4786,7 @@ address,size,name,name_source,subsystem,status
 0x71002d2a08,52,fn_71002d2a08,unknown,animation?,O
 0x71002d2a3c,48,fn_71002d2a3c,unknown,animation?,O
 0x71002d2a6c,52,fn_71002d2a6c,unknown,animation?,O
-0x71002d2aa0,524,fn_71002d2aa0,unknown,animation?,U
+0x71002d2aa0,524,fn_71002d2aa0,unknown,animation?,M
 0x71002d2cac,952,fn_71002d2cac,unknown,animation?,O
 0x71002d3064,4,fn_71002d3064,unknown,animation?,O
 0x71002d3068,28,fn_71002d3068,unknown,animation?,O

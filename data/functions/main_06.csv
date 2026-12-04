@@ -325,7 +325,7 @@ address,size,name,name_source,subsystem,status
 0x710060c1bc,1380,fn_710060c1bc,unknown,game/ai?,U
 0x710060c720,1552,fn_710060c720,unknown,game/ai?,m
 0x710060cd30,276,fn_710060cd30,unknown,game/ai?,O
-0x710060ce44,1748,fn_710060ce44,unknown,game/ai?,U
+0x710060ce44,1748,fn_710060ce44,unknown,game/ai?,m
 0x710060d518,508,fn_710060d518,unknown,game/ai?,U
 0x710060d714,100,fn_710060d714,unknown,game/ai?,O
 0x710060d778,220,fn_710060d778,unknown,game/ai?,O
@@ -2333,7 +2333,7 @@ address,size,name,name_source,subsystem,status
 0x710066193c,120,fn_710066193c,unknown,game/ai?,O
 0x71006619b4,68,fn_71006619b4,unknown,game/ai?,O
 0x71006619f8,1068,fn_71006619f8,unknown,game/ai?,U
-0x7100661e24,148,fn_7100661e24,unknown,game/ai?,U
+0x7100661e24,148,fn_7100661e24,unknown,game/ai?,M
 0x7100661eb8,240,fn_7100661eb8,unknown,game/ai?,O
 0x7100661fa8,360,fn_7100661fa8,unknown,game/ai?,U
 0x7100662110,384,fn_7100662110,unknown,game/ai?,O
@@ -3797,7 +3797,7 @@ address,size,name,name_source,subsystem,status
 0x7100691f88,368,fn_7100691f88,unknown,game/ai?,U
 0x71006920f8,1704,fn_71006920f8,unknown,game/ai?,U
 0x71006927a0,76,fn_71006927a0,unknown,game/ai?,O
-0x71006927ec,684,fn_71006927ec,unknown,game/ai?,U
+0x71006927ec,684,fn_71006927ec,unknown,game/ai?,M
 0x7100692a98,280,CScorpiusAIComponent_SetPartColorFromCubedAmount,inferred,game/ai?,O
 0x7100692bb0,220,fn_7100692bb0,unknown,game/ai?,O
 0x7100692c8c,1000,fn_7100692c8c,unknown,game/ai?,U
@@ -4349,7 +4349,7 @@ address,size,name,name_source,subsystem,status
 0x71006b0e98,192,fn_71006b0e98,unknown,game/ai?,O
 0x71006b0f58,484,fn_71006b0f58,unknown,game/ai?,U
 0x71006b113c,236,CShakernautAIComponent_TurnDirectionTowardTarget,inferred,game/ai?,O
-0x71006b1228,708,fn_71006b1228,unknown,game/ai?,U
+0x71006b1228,708,fn_71006b1228,unknown,game/ai?,M
 0x71006b14ec,452,fn_71006b14ec,unknown,game/ai?,O
 0x71006b16b0,288,SetWeakHandleRefAt0x18,inferred,game/ai?,O
 0x71006b17d0,888,fn_71006b17d0,unknown,game/ai?,U

@@ -12,6 +12,16 @@ struct UnkIdsString40_b49;
 // Grows a record array to `capacity`.
 void fn_7100e6f940(void* array, u32 capacity);
 void fn_7100e6fdf4(base::global::CRntSmallDictionary<base::global::CStrId, UnkIdsString40_b49>* self);
+struct UnkIdWords4;
+// Grows a keyed array of 0x18-byte records (an id and four words) to `capacity`.
+void fn_7100e71984(base::global::CRntSmallDictionary<base::global::CStrId, UnkIdWords4>* self, u32 capacity);
+// Shrinks a keyed array of 0x18-byte records to its count.
+void fn_7100e71e04(base::global::CRntSmallDictionary<base::global::CStrId, UnkIdWords4>* self);
+// Destroys a table's 0x18-byte records and their keys (typed as src/game_aca57c/fn_7100e4ee60.cpp defines it).
+template <class Value>
+struct UnkIdRecordTable;
+struct UnkIdRecord18;
+void fn_7100e71cc4(UnkIdRecordTable<UnkIdRecord18>* self);
 extern base::global::StrIdBase g_unk_71727c8018;
 extern base::global::CStrId g_unk_71727c82d8;
 extern base::global::CStrId g_unk_71727c82e0;

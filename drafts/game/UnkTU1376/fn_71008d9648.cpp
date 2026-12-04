@@ -9,6 +9,7 @@
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkObject_0x100.h"
 #include "game/UnkXformNode.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -22,8 +23,6 @@ struct UnkPoint2_l2b5aa8;
 struct UnkLinkKeys_l2b5aa8;
 struct UnkLinkRecord_l2b5aa8;
 
-bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side);
 void fn_71002b5aa8(UnkLinkRecord_l2b5aa8* self, const u16* from_id, const u8* from_kind,
                    const UnkPoint2_l2b5aa8* from_point, const UnkVec3f* from_pos, u32 from_value, const u16* to_id,
                    const u8* to_kind, const UnkPoint2_l2b5aa8* to_point, const UnkVec3f* to_pos, u32 to_value,

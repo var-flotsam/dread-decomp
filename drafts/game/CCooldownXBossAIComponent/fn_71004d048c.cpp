@@ -10,6 +10,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CBossAIComponent.h"
 #include "game/CCooldownXBossAIComponent.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
@@ -22,7 +23,6 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkObject_71003ad278;
-void fn_71003ad278(UnkObject_71003ad278* self);
 
 struct UnkCooldownXRecord_l4d559c;
 void fn_71004d559c(base::global::CRntSmallDictionary<CStrId, UnkCooldownXRecord_l4d559c>* self, u32 capacity);

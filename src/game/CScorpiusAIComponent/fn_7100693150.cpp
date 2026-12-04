@@ -82,8 +82,6 @@ static_assert(__builtin_offsetof(UnkScorpiusAI_l693150, stage3_target) == 0x14dd
 static_assert(__builtin_offsetof(UnkScorpiusAI_l693150, stage2_listener) == 0x14e50, "");
 static_assert(__builtin_offsetof(UnkScorpiusAI_l693150, stage3_listener) == 0x14e68, "");
 
-void fn_7100692c8c(UnkScorpiusAI_l693150* self, s32 value, bool flag);
-
 // The music manager, created on first use.
 static inline UnkMgr_0xf18* MusicManager() {
     void* instance = g_unk_71726bc560;

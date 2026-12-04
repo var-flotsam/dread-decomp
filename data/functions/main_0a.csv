@@ -5074,7 +5074,7 @@ address,size,name,name_source,subsystem,status
 0x7100ad7db8,872,fn_7100ad7db8,unknown,engine/reflection?,O
 0x7100ad8120,280,fn_7100ad8120,unknown,engine/reflection?,O
 0x7100ad8238,792,fn_7100ad8238,unknown,engine/reflection?,U
-0x7100ad8550,788,fn_7100ad8550,unknown,engine/reflection?,U
+0x7100ad8550,788,fn_7100ad8550,unknown,engine/reflection?,M
 0x7100ad8864,396,fn_7100ad8864,unknown,engine/reflection?,O
 0x7100ad89f0,364,base::reflection::refl_InitType<gameeditor::CGameModelRoot*>,reflection,engine/reflection,O
 0x7100ad8b5c,88,fn_7100ad8b5c,unknown,engine/reflection?,O
@@ -5887,7 +5887,7 @@ address,size,name,name_source,subsystem,status
 0x7100afa114,376,fn_7100afa114,unknown,gui?,O
 0x7100afa28c,564,fn_7100afa28c,unknown,gui?,U
 0x7100afa4c0,556,fn_7100afa4c0,unknown,gui?,O
-0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,U
+0x7100afa6ec,1220,fn_7100afa6ec,unknown,gui?,M
 0x7100afabb0,108,fn_7100afabb0,unknown,gui?,O
 0x7100afac1c,28,fn_7100afac1c,unknown,gui?,O
 0x7100afac38,36,fn_7100afac38,unknown,gui?,O

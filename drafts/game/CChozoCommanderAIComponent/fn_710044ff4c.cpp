@@ -1,13 +1,13 @@
 // CChozoCommanderAIComponent unit (tools/tu_map.py): runs the base reset, puts the component's state
 // block (+0x15cf8: flags, per-step flags, a zero position and a range up to FLT_MAX) back to its
 // defaults, then resets three of its attacks. Names and layouts are placeholders.
+#include "game/CBossAIComponent.h"
 #include "types.h"
 
 struct UnkObject_71003ad278;
 struct UnkChargeAttack2_ovb0113;
 struct UnkHypersparkAttack_ovb0023;
 
-void fn_71003ad278(UnkObject_71003ad278* self);
 void fn_71004365a8(void* self);
 void fn_710042dbfc(UnkHypersparkAttack_ovb0023* self);
 void CChozoCommanderAirChargeAttack_ComputeTimelineMotionOffset(UnkChargeAttack2_ovb0113* self);

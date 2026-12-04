@@ -5,3 +5,8 @@
 // Names and layouts are placeholders.
 #include "types.h"
 extern char g_unk_7101a1e278[];  // A vtable.
+
+template <class T>
+struct UnkFrameVector;  // a vector whose element access grows it (game/UnkFrameSource.cpp)
+struct UnkFramePair;    // its pair element (game/UnkFrameSource.cpp)
+UnkFramePair* fn_710019cf9c(UnkFrameVector<UnkFramePair>* v, u32 index);

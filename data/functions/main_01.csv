@@ -452,13 +452,13 @@ address,size,name,name_source,subsystem,status
 0x7100116bec,500,base::reflection::refl_InitType<base::global::CRntVector<base::spatial::CEditorSegment>>,reflection,engine/reflection,O
 0x7100116de0,2312,fn_7100116de0,unknown,unknown,U
 0x71001176e8,960,fn_71001176e8,unknown,unknown,U
-0x7100117aa8,248,fn_7100117aa8,unknown,unknown,U
+0x7100117aa8,248,fn_7100117aa8,unknown,unknown,M
 0x7100117ba0,1016,fn_7100117ba0,unknown,unknown,m
 0x7100117f98,396,fn_7100117f98,unknown,ai/navmesh?,O
 0x7100118124,336,FindNearestPolygonEdgeAndAdjacentEdgeAtVertex,inferred,unknown,O
 0x7100118274,72,fn_7100118274,unknown,unknown,O
 0x71001182bc,1052,fn_71001182bc,unknown,unknown,U
-0x71001186d8,176,fn_71001186d8,unknown,unknown,U
+0x71001186d8,176,fn_71001186d8,unknown,unknown,m
 0x7100118788,196,PolygonHasAdjacentEdgeAlongDirection,inferred,engine/base?,O
 0x710011884c,224,fn_710011884c,unknown,game/player?,O
 0x710011892c,36,fn_710011892c,unknown,game?,O
@@ -3097,11 +3097,11 @@ address,size,name,name_source,subsystem,status
 0x7100192f08,100,fn_7100192f08,unknown,unknown,O
 0x7100192f6c,624,fn_7100192f6c,unknown,unknown,U
 0x71001931dc,256,fn_71001931dc,unknown,unknown,U
-0x71001932dc,116,fn_71001932dc,unknown,unknown,U
+0x71001932dc,116,fn_71001932dc,unknown,unknown,M
 0x7100193350,124,fn_7100193350,unknown,unknown,O
 0x71001933cc,68,fn_71001933cc,unknown,unknown,O
 0x7100193410,208,fn_7100193410,unknown,game/ai?,O
-0x71001934e0,188,fn_71001934e0,unknown,game/ai?,U
+0x71001934e0,188,fn_71001934e0,unknown,game/ai?,M
 0x710019359c,4,operator.delete,symbol,unknown,O
 0x71001935a0,16,fn_71001935a0,unknown,unknown,O
 0x71001935b0,4,operator.delete,symbol,unknown,O
@@ -3286,7 +3286,7 @@ address,size,name,name_source,subsystem,status
 0x710019c9f4,188,fn_710019c9f4,unknown,unknown,O
 0x710019cab0,1260,fn_710019cab0,unknown,engine/reflection?,U
 0x710019cf9c,472,fn_710019cf9c,unknown,game?,O
-0x710019d174,1032,fn_710019d174,unknown,engine/reflection?,U
+0x710019d174,1032,fn_710019d174,unknown,engine/reflection?,M
 0x710019d57c,100,fn_710019d57c,unknown,unknown,O
 0x710019d5e0,128,fn_710019d5e0,unknown,unknown,O
 0x710019d660,100,fn_710019d660,unknown,unknown,O
@@ -3948,7 +3948,7 @@ address,size,name,name_source,subsystem,status
 0x71001c9070,972,fn_71001c9070,unknown,unknown,O
 0x71001c943c,240,fn_71001c943c,unknown,unknown,O
 0x71001c952c,36,fn_71001c952c,unknown,unknown,O
-0x71001c9550,456,fn_71001c9550,unknown,unknown,U
+0x71001c9550,456,fn_71001c9550,unknown,unknown,M
 0x71001c9718,5108,fn_71001c9718,unknown,engine/reflection?,m
 0x71001cab0c,768,fn_71001cab0c,unknown,engine/reflection?,O
 0x71001cae0c,404,fn_71001cae0c,unknown,media?,U

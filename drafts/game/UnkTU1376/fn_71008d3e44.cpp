@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
 #include "game/CLifeComponent.h"
+#include "game/UnkTU101.h"
 #include "game/UnkTU1376.h"
 #include "game/sound/UnkSoundDesc.h"
 #include "game/sound/UnkSoundHandle.h"
@@ -20,7 +21,6 @@ using base::global::CFilePathStrId;
 struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a, bool b, bool c);
 struct UnkInterp_7100105d34;
-void fn_71001059f0(UnkInterp_7100105d34* self, f32 time);
 extern CColor4F g_unk_7172731404[3];
 
 struct UnkDoorTouch_l8d3e44 {

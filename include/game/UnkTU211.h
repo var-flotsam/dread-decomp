@@ -12,6 +12,10 @@ struct UnkEntryListA1_134;
 struct UnkDecalResourceMgr;
 extern UnkDecalResourceMgr* g_unk_716e352450;
 bool fn_7100193410(UnkEntryListA1_134* list, u32 index, u32 slot, const base::math::UnkVector4D& value, u32 flag);
+namespace base { namespace color { struct CColor4F; } }
+// Reads colour `colorIndex` of entry `entryIndex` (selector 0 or 1) into `out`; false for another selector.
+bool fn_71001934e0(UnkEntryListA1_134* list, u32 entryIndex, u32 colorIndex, base::color::CColor4F* out,
+                   u32 selector);
 void fn_7100192f08(void* obj, bool flag);
 void fn_71001933cc(void*);
 u64 fn_710019199c(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, void* track);

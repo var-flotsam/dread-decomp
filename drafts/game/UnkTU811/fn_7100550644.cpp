@@ -13,13 +13,11 @@
 #include "game/UnkPath442.h"
 #include "game/UnkTU362.h"
 #include "game/UnkTU363.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
 using base::math::CVector3D;
-
-bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side);
 
 struct UnkTracked_l550644 {
     virtual void vf_0x0();
