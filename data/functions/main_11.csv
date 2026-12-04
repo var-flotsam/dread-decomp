@@ -38,7 +38,7 @@ address,size,name,name_source,subsystem,status
 0x7101105950,8,fn_7101105950,unknown,game/ai?,O
 0x7101105958,24,fn_7101105958,unknown,unknown,O
 0x7101105970,32,fn_7101105970,unknown,game/ai?,O
-0x7101105990,256,fn_7101105990,unknown,game/ai?,U
+0x7101105990,256,fn_7101105990,unknown,game/ai?,M
 0x7101105a90,4,fn_7101105a90,unknown,unknown,O
 0x7101105a94,252,fn_7101105a94,unknown,game?,U
 0x7101105b90,256,fn_7101105b90,unknown,game/ai?,O
@@ -1041,10 +1041,10 @@ address,size,name,name_source,subsystem,status
 0x710113b7d0,252,CGrabComponent_RemoveFromGrabComponentList,inferred,game/components?,O
 0x710113b8cc,1680,fn_710113b8cc,unknown,game/components?,U
 0x710113bf5c,260,fn_710113bf5c,unknown,game/components?,O
-0x710113c060,676,fn_710113c060,unknown,game/components?,U
+0x710113c060,676,fn_710113c060,unknown,game/components?,M
 0x710113c304,1880,fn_710113c304,unknown,game/components?,U
 0x710113ca5c,280,fn_710113ca5c,unknown,game/components?,O
-0x710113cb74,968,fn_710113cb74,unknown,game/components?,U
+0x710113cb74,968,fn_710113cb74,unknown,game/components?,M
 0x710113cf3c,484,CGrabComponent_ProbeTargetColliderPosition,inferred,game/components?,O
 0x710113d120,316,fn_710113d120,unknown,game/components?,O
 0x710113d25c,284,fn_710113d25c,unknown,game/components?,O
@@ -2605,7 +2605,7 @@ address,size,name,name_source,subsystem,status
 0x71011b965c,352,fn_71011b965c,unknown,unknown,O
 0x71011b97bc,428,fn_71011b97bc,unknown,gui?,O
 0x71011b9968,180,fn_71011b9968,unknown,unknown,O
-0x71011b9a1c,424,fn_71011b9a1c,unknown,gui?,U
+0x71011b9a1c,424,fn_71011b9a1c,unknown,gui?,m
 0x71011b9bc4,288,fn_71011b9bc4,unknown,engine/reflection?,O
 0x71011b9ce4,712,fn_71011b9ce4,unknown,engine/reflection?,O
 0x71011b9fac,84,CGUIManager_FindInEntryListByKey,inferred,gui?,O
@@ -3506,9 +3506,9 @@ address,size,name,name_source,subsystem,status
 0x71011df8b8,1492,fn_71011df8b8,unknown,unknown,O
 0x71011dfe8c,36,fn_71011dfe8c,unknown,unknown,O
 0x71011dfeb0,5460,CHUD_BindLayoutChildren,inferred,gui?,O
-0x71011e1404,340,fn_71011e1404,unknown,gui?,U
+0x71011e1404,340,fn_71011e1404,unknown,gui?,M
 0x71011e1558,2296,fn_71011e1558,unknown,unknown,U
-0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,U
+0x71011e1e50,268,fn_71011e1e50,unknown,script/bindings?,M
 0x71011e1f5c,564,fn_71011e1f5c,unknown,unknown,O
 0x71011e2190,1316,fn_71011e2190,unknown,unknown,U
 0x71011e26b4,284,fn_71011e26b4,unknown,unknown,O

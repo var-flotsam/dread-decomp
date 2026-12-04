@@ -1,33 +1,8 @@
 // Dispatches a query against a collision shape by the shape's type, forwarding to the
 // type-specific query; one type is handled inline with the query box moved into the shape's space.
 #include "game/UnkQueryBox.h"
+#include "game/logic/collision/UnkShapeQuery_d56604.h"
 #include "types.h"
-
-struct UnkFlags_d56604 {
-    u32 bits;
-    UnkFlags_d56604() : bits(0) {}
-    UnkFlags_d56604(const UnkFlags_d56604& o) : bits(o.bits) {}
-    UnkFlags_d56604& operator=(const UnkFlags_d56604& o) {
-        bits = o.bits;
-        return *this;
-    }
-};
-
-inline const UnkFlags_d56604& NoFlags_d56604() {
-    static UnkFlags_d56604 s;
-    return s;
-}
-
-struct Vec3_d56604 {
-    f32 x, y, z;
-    Vec3_d56604(f32 x, f32 y, f32 z) : x(x), y(y), z(z) {}
-    Vec3_d56604(const Vec3_d56604& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
-struct UnkMtx34 {
-    f32 m[12];
-    Vec3_d56604 GetTranslation() const { return Vec3_d56604{m[3], m[7], m[11]}; }
-};
 
 struct UnkShape_7100d56604 {
     virtual void vf_0x0();

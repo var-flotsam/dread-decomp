@@ -9,8 +9,6 @@
 
 using base::color::CColor4F;
 
-struct UnkEntryListA1_134;
-void fn_71001934e0(UnkEntryListA1_134* list, u32 index, u32 slot, CColor4F* out, u32 flag);
 
 struct UnkPolypsModelHolder_ovb0090 {
     u8 pad_0x0[0x78];

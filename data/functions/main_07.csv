@@ -1894,7 +1894,7 @@ address,size,name,name_source,subsystem,status
 0x7100767950,124,fn_7100767950,unknown,game?,O
 0x71007679cc,132,fn_71007679cc,unknown,game?,O
 0x7100767a50,336,fn_7100767a50,unknown,game?,O
-0x7100767ba0,968,fn_7100767ba0,unknown,game?,U
+0x7100767ba0,968,fn_7100767ba0,unknown,game?,M
 0x7100767f68,8,fn_7100767f68,unknown,game?,O
 0x7100767f70,28,fn_7100767f70,unknown,game?,O
 0x7100767f8c,8,CCameraFX_OscillationShake::refl_Equals,reflection,game,O
@@ -5441,7 +5441,7 @@ address,size,name,name_source,subsystem,status
 0x71007fee9c,296,CAreaFXComponent_CollectOwnerColliders,inferred,game/components?,O
 0x71007fefc4,588,fn_71007fefc4,unknown,game/components?,U
 0x71007ff210,328,fn_71007ff210,unknown,game/components?,O
-0x71007ff358,488,fn_71007ff358,unknown,game/components?,U
+0x71007ff358,488,fn_71007ff358,unknown,game/components?,M
 0x71007ff540,168,fn_71007ff540,unknown,game/components?,O
 0x71007ff5e8,64,fn_71007ff5e8,unknown,game/components?,O
 0x71007ff628,44,fn_71007ff628,unknown,game/components?,O

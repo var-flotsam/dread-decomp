@@ -3,12 +3,12 @@
 // objects get the lost flags cleared and the new ones set. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CCollisionComponent.h"
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
 
 using base::global::CStrId;
 
-UnkCollisionObject* CCollisionComponent_AddFlagsToFirstObjectWithId(UnkCollisionContainer* self, const CStrId* id, const u32* extra);
 void fn_71008639a8(UnkCollisionContainer* self, const CStrId* id, const u32* extra);
 
 // A list of record ids and the flags it applies to them.

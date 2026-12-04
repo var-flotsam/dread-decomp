@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderSentenceSphereAttack.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/CNailongThornsAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
@@ -30,7 +31,6 @@ using base::reflection::ReflectedObject;
 struct UnkPlayerMovementCache;
 
 // The unit's "damage" string id.
-extern CStrId g_unk_71726f4d58 __attribute__((visibility("hidden")));
 
 // A collision hit (0x48 bytes): the object hit and a second reference, an id, the point, two more vectors
 // and flags.
@@ -189,8 +189,6 @@ struct UnkThornsAttack_l60c720 {
         return reinterpret_cast<UnkThornsTarget_l60c720*>(fn_7100d7c990(reinterpret_cast<UnkActor*>(owner)));
     }
 };
-
-UnkThornMovement_l60c720* fn_710060d778(UnkThorn_l60c720* thorn);
 
 static inline bool Differs(f32 a, f32 b) {
     return a - 0.001f > b || a + 0.001f < b;

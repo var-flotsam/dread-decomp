@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
+#include "game/UnkTU127.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -14,8 +15,6 @@ using base::global::CStrId;
 
 struct UnkFXComponent_ovb51;
 void fn_71011576dc(UnkFXComponent_ovb51* self, f32 scale);
-
-void fn_71001435f0(void* model, const UnkVec3f* scale);
 
 // The display state as this model reads it (fn_71011cde14).
 struct UnkModelState_l1f48dc {

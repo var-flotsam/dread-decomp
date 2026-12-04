@@ -4,6 +4,7 @@
 // 0x71010f41a0-0x71011173fc). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/reflection/CClass.h"
+#include "base/global/CStrId.h"
 #include "types.h"
 
 namespace base::reflection {
@@ -14,6 +15,12 @@ bool fn_71010fc5fc(base::reflection::ReflectedObject* component, f32* out);
 bool fn_71010fc554(base::reflection::ReflectedObject* component, f32* out);
 #include "base/reflection/TypeObject.h"
 
+struct UnkAnimFlags_l38ce9c;
+struct UnkAnimKey_l38ce9c;
+struct UnkInPathPatrolAI_l38ce9c;
+struct UnkYamplotXAIView_l6f2de0;
+struct UnkYamplotXCandidate_l6f2de0;
+struct UnkYamplotXPosOverride_l6f2de0;
 struct UnkStatics_7101116680;
 struct UnkMeleeRequest_l1065bc;
 struct UnkMeleeSelf_l1065bc;
@@ -125,3 +132,5 @@ void fn_710110f97c(void* emmy, void* block);
 // The AI component's base update: two virtual steps (slots 0x398 and 0x3a0), each passed the same arguments.
 void fn_71011088ec(void* self, void* arg0, void* arg1);
 bool fn_710110c83c(void* object);
+bool fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const base::global::CStrId* anim, const UnkAnimKey_l38ce9c* key, const UnkAnimFlags_l38ce9c* flags, f32 a, f32 b);
+int fn_710110a6bc(UnkYamplotXAIView_l6f2de0* self, const UnkYamplotXCandidate_l6f2de0* candidates, const UnkYamplotXPosOverride_l6f2de0* over);

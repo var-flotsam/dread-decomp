@@ -20,7 +20,9 @@ struct UnkSelf_7100401a14 {
     s32 field_0x2c;
 };
 
-void fn_7100405854(UnkAIComponent_401a14* component, s32 a1);
+// As its definition (src/game/CCentralUnitAIComponent/fn_7100405854.cpp) has it.
+struct UnkCentralUnitAI_l405854;
+bool fn_7100405854(UnkCentralUnitAI_l405854* self, u32 index);
 
 u32 fn_7100401a14(UnkSelf_7100401a14* self) {
     if (self->field_0x2c < 0)
@@ -29,6 +31,6 @@ u32 fn_7100401a14(UnkSelf_7100401a14* self) {
     UnkAIComponent_401a14* found = nullptr;
     if (component && fn_710009d50c(component->vf_0x0(), fn_71004030f4()))
         found = component;
-    fn_7100405854(found, self->field_0x2c);
+    fn_7100405854(reinterpret_cast<UnkCentralUnitAI_l405854*>(found), self->field_0x2c);
     return 5;
 }

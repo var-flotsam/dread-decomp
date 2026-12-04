@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkTrackAction_b50;
 struct UnkTrackObject_710117adc0;
 struct UnkBoneFilter_ovb0138;
 struct UnkCutsceneTimeline;
@@ -26,3 +27,4 @@ void fn_710070d188(UnkBoneFilter_ovb0138* self);
 bool fn_710070d820(UnkTrackObject_710117adc0* obj);
 struct UnkStruct_71007142e8_ovb0257;
 void fn_7100714808(void* part, UnkStruct_71007142e8_ovb0257* motion, s32);
+void fn_710070d970(UnkTrackAction_b50* self, f32 time);

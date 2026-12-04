@@ -35,3 +35,4 @@ bool fn_710027b780(UnkNavMesh* mesh, const base::math::CVector2D* point, u32 fla
 
 // The mesh's vertex `index`, an 8-byte 2D point (src/game/navmesh/CNavMesh/fn_710027a410.cpp).
 Vec2_ebfa7c* CNavMesh_GetVertex(UnkNavMesh* mesh, u16 index);
+bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const base::math::CVector2D* widths, u32 flags, u16* out_cell, u8* out_side);

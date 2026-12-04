@@ -7,6 +7,7 @@
 #include "game/UnkRecord_7101147868.h"
 #include "types.h"
 
+struct UnkObject_71003ad278;
 struct UnkQuetzoaAI_l64a058;
 struct UnkCameraOwner;
 struct UnkSelf;
@@ -43,3 +44,4 @@ void fn_71003aff64(UnkCoreXAI_A2_b73* self, u32 a, u32 b);
 void fn_71003ac9ec(UnkQuetzoaAI_l64a058* self);
 extern void* g_unk_7101a29438[];
 void fn_71003af880(base::global::CRntVector<UnkRecord_7101147868>* self, UnkRecord_7101147868&& value);
+void fn_71003ad278(UnkObject_71003ad278* self);

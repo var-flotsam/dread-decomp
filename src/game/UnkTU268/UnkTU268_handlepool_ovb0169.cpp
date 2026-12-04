@@ -4,7 +4,6 @@
 #include "types.h"
 
 struct UnkHandle;
-void fn_710015c250(char* p0);
 void fn_71001e9f40(void* self);
 
 struct UnkHandleUse_b0169 {
@@ -89,7 +88,7 @@ void fn_71001e9e54(UnkHandlePool_b0169* self) {
     self->use_count = 0;
     for (int i = 0; i < 4; ++i) {
         if (self->slots[i]) {
-            fn_710015c250(reinterpret_cast<char*>(self->slots[i]));
+            fn_710015c250(self->slots[i]);
             self->slots[i] = nullptr;
         }
     }

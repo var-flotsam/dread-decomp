@@ -1,6 +1,7 @@
 // Unit 322 (no reliable name): a player's media object creation and the widget it adds for a video. Names and layouts are placeholders.
 #include <new>
 #include "base/global/CRntVector.h"
+#include "game/UnkTU182.h"
 #include "game/UnkTU223.h"
 #include "game/UnkTU287.h"
 #include "types.h"
@@ -128,7 +129,6 @@ struct UnkMinimapVec3;
 struct UnkBlendLayer_710019c284;
 
 void* fn_71001d086c(UnkGraphicsSystem* self, const CStrId* key);
-void fn_71001606c0(void* obj, u32* a, u32* b);
 void fn_710021d58c(base::UnkPairArrays* self, u32 n);
 
 struct UnkCd80Render_b0246 {

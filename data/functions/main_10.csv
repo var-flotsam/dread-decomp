@@ -2373,7 +2373,7 @@ address,size,name,name_source,subsystem,status
 0x7101066154,76,fn_7101066154,unknown,unknown,O
 0x71010661a0,336,fn_71010661a0,unknown,unknown,O
 0x71010662f0,328,fn_71010662f0,unknown,unknown,U
-0x7101066438,432,fn_7101066438,unknown,game/ai?,U
+0x7101066438,432,fn_7101066438,unknown,game/ai?,m
 0x71010665e8,656,fn_71010665e8,unknown,game/components?,U
 0x7101066878,276,fn_7101066878,unknown,unknown,O
 0x710106698c,228,fn_710106698c,unknown,game/components?,O
@@ -2385,7 +2385,7 @@ address,size,name,name_source,subsystem,status
 0x710106895c,36,fn_710106895c,unknown,unknown,O
 0x7101068980,412,fn_7101068980,unknown,gui?,O
 0x7101068b1c,356,fn_7101068b1c,unknown,unknown,O
-0x7101068c80,132,fn_7101068c80,unknown,unknown,U
+0x7101068c80,132,fn_7101068c80,unknown,unknown,M
 0x7101068d04,108,fn_7101068d04,unknown,unknown,U
 0x7101068d70,524,fn_7101068d70,unknown,game/components?,U
 0x7101068f7c,444,fn_7101068f7c,unknown,game/components?,U
@@ -2403,7 +2403,7 @@ address,size,name,name_source,subsystem,status
 0x710106b490,1828,fn_710106b490,unknown,game/components?,U
 0x710106bbb4,108,fn_710106bbb4,unknown,game/characters?,m
 0x710106bc20,220,fn_710106bc20,unknown,unknown,O
-0x710106bcfc,296,fn_710106bcfc,unknown,game/components?,U
+0x710106bcfc,296,fn_710106bcfc,unknown,game/components?,m
 0x710106be24,3128,fn_710106be24,unknown,unknown,U
 0x710106ca5c,72,fn_710106ca5c,unknown,unknown,O
 0x710106caa4,260,fn_710106caa4,unknown,unknown,O
@@ -2411,7 +2411,7 @@ address,size,name,name_source,subsystem,status
 0x710106cd50,96,fn_710106cd50,unknown,game?,O
 0x710106cdb0,352,fn_710106cdb0,unknown,game/components?,O
 0x710106cf10,100,fn_710106cf10,unknown,game?,O
-0x710106cf74,124,fn_710106cf74,unknown,game/components?,U
+0x710106cf74,124,fn_710106cf74,unknown,game/components?,M
 0x710106cff0,20,fn_710106cff0,unknown,unknown,O
 0x710106d004,4,fn_710106d004,unknown,unknown,O
 0x710106d008,364,fn_710106d008,unknown,unknown,O
@@ -4876,7 +4876,7 @@ address,size,name,name_source,subsystem,status
 0x71010f9e28,4,fn_71010f9e28,unknown,unknown,O
 0x71010f9e2c,440,fn_71010f9e2c,unknown,game/ai?,U
 0x71010f9fe4,684,fn_71010f9fe4,unknown,engine/reflection?,O
-0x71010fa290,1092,fn_71010fa290,unknown,unknown,U
+0x71010fa290,1092,fn_71010fa290,unknown,unknown,M
 0x71010fa6d4,188,fn_71010fa6d4,unknown,unknown,O
 0x71010fa790,152,fn_71010fa790,unknown,game/ai?,M
 0x71010fa828,280,fn_71010fa828,unknown,ai/behaviortree?,O

@@ -4601,7 +4601,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9185c,12,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_TypeOf,reflection,engine/reflection,O
 0x7100c91868,8,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_Construct,reflection,engine/reflection,O
 0x7100c91870,8,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_CopyConstruct,reflection,engine/reflection,O
-0x7100c91878,304,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_MoveConstruct,reflection,engine/reflection,U
+0x7100c91878,304,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_MoveConstruct,reflection,engine/reflection,M
 0x7100c919a8,60,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_Destroy,reflection,engine/reflection,O
 0x7100c919e4,152,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100c91a7c,180,base::reflection::KeyElementValue<base::global::CRntVector<CCutSceneDef::CTakeDef>>::refl_MoveAssign,reflection,engine/reflection,O
@@ -4623,7 +4623,7 @@ address,size,name,name_source,subsystem,status
 0x7100c91ed0,88,fn_7100c91ed0,unknown,unknown,O
 0x7100c91f28,16,fn_7100c91f28,unknown,unknown,O
 0x7100c91f38,16,fn_7100c91f38,unknown,unknown,O
-0x7100c91f48,260,fn_7100c91f48,unknown,unknown,U
+0x7100c91f48,260,fn_7100c91f48,unknown,unknown,M
 0x7100c9204c,16,fn_7100c9204c,unknown,unknown,O
 0x7100c9205c,36,fn_7100c9205c,unknown,unknown,O
 0x7100c92080,208,fn_7100c92080,unknown,game/cutscene?,O
@@ -4770,7 +4770,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9897c,4,CSamusAction::refl_AddFields,reflection,game/ai,O
 0x7100c98980,388,CSamusAction::refl_InitClass,reflection,game/ai,O
 0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,U
-0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,U
+0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,M
 0x7100c99f60,120,fn_7100c99f60,unknown,game/ai?,O
 0x7100c99fd8,28,fn_7100c99fd8,unknown,game/ai?,O
 0x7100c99ff4,12,CSamusAction::refl_Equals,reflection,game/ai,O

@@ -99,7 +99,7 @@ static inline void DestroyIdsString40(UnkIdsString40_b49* p) { fn_7100e6c960(rei
 static inline void DestroyIdWords4(UnkIdWords4* p) { p->~UnkIdWords4(); }
 
 void fn_7100e6fdf4(base::global::CRntSmallDictionary<CStrId, UnkIdsString40_b49>* self) { ShrinkToFit<UnkIdsString40_b49, DestroyIdsString40>(self); }
-void fn_7100e71e04(UnkKeyedArray<UnkIdWords4>* self) { ShrinkToFit<UnkIdWords4, DestroyIdWords4>(self); }
+void fn_7100e71e04(base::global::CRntSmallDictionary<CStrId, UnkIdWords4>* self) { ShrinkToFit<UnkIdWords4, DestroyIdWords4>(self); }
 
 // The 0xc8-byte record's default constructor (fn_7100e6dfbc): the three ids empty, the string built
 // on its storage, the words at +0xa8 and +0xac and the four at +0xb4 cleared; +0x8, +0xb0 and +0xc4
@@ -154,7 +154,7 @@ struct UnkKeyId_b49 {
 // The Reserve of the keyed array of 0x18-byte records (fn_7100e71984): the records are moved over and
 // destroyed inline, the string-id keys taken over (the moved-from ones released in two steps), and the
 // old arrays freed.
-void fn_7100e71984(UnkKeyedArray<UnkIdWords4>* self, u32 capacity) {
+void fn_7100e71984(base::global::CRntSmallDictionary<CStrId, UnkIdWords4>* self, u32 capacity) {
     if (self->capacity >= capacity)
         return;
     auto* values = static_cast<UnkIdWords4*>(

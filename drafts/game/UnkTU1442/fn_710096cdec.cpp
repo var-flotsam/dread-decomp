@@ -18,6 +18,7 @@
 #include "game/UnkTU367.h"
 #include "game/UnkTU376.h"
 #include "game/UnkObject_0x100.h"
+#include "game/navmesh/CNavMesh.h"
 #include "reflected/navmesh/CDynamicSmartLinkRules.h"
 #include "types.h"
 
@@ -94,8 +95,6 @@ void fn_71002681a8(base::global::CRntVector<UnkSmartLinkEntry_ovb0128>* self,
 
 struct UnkSource_7100286798;
 u32 fn_7100413fd0(UnkSource_7100286798* self);
-bool fn_710027c460(UnkNavMesh* self, u16 cell, u8 side, bool forward, const CVector2D* widths, u32 flags,
-                   u16* out_cell, u8* out_side);
 // The widths the owner's body needs to pass an opening.
 UnkVec2Result fn_71010fb200(UnkComponent_7100286798* self);
 // The entries of a smart-link group.

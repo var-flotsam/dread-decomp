@@ -20,7 +20,8 @@
 #include "types.h"
 
 struct UnkStruct_71002334fc;
-void fn_7100233910(UnkStruct_71002334fc*, bool);
+class UnkActor_7100233910;
+void fn_7100233910(UnkActor_7100233910* self, bool value);
 void fn_7100a2bc3c(void*);
 template <class Tag>
 struct UnkSlotArray;
@@ -170,7 +171,7 @@ found:
     UnkLockonTarget_ovb0092* t = reinterpret_cast<UnkLockonTarget_ovb0092*>(target);
     if (t->field_0x2e8)
         fn_7100a2bc3c(t->field_0x2e8);
-    fn_7100233910(target, false);
+    fn_7100233910(reinterpret_cast<UnkActor_7100233910*>(target), false);
     fn_71002334fc(target, false);
 }
 

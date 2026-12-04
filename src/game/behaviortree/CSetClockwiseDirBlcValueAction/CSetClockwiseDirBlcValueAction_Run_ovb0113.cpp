@@ -17,7 +17,9 @@ struct UnkStruct_0x48;
 struct UnkDirVec2_ovb0113 {
     f32 x, y;
 };
-s32 fn_71001186d8(UnkStruct_0x48* polygon, u16 index, const UnkDirVec2_ovb0113* dir);
+// As its definition (src/game/UnkTU108/fn_71001186d8.cpp) has it.
+struct UnkPolygon108;
+u32 fn_71001186d8(const UnkPolygon108* poly, u32 index, const base::math::CVector2D* v);
 
 struct UnkCollection_ovb0113 {
     virtual void vf_0x0();
@@ -83,7 +85,8 @@ s32 CSetClockwiseDirBlcValueAction_SetPropToSignedMultiplierByTargetDir(UnkClock
     UnkDirVec2_ovb0113 dir;
     dir.x = tx;
     dir.y = ty;
-    s32 side = fn_71001186d8(polygon, index, &dir);
+    s32 side = fn_71001186d8(reinterpret_cast<const UnkPolygon108*>(polygon), index,
+                             reinterpret_cast<const base::math::CVector2D*>(&dir));
     f32 out;
     UnkSelf* s = reinterpret_cast<UnkSelf*>(self);
     if (!reinterpret_cast<bool (*)(UnkSelf*, void*, f32*)>(fn_7100394e2c)(s, self->property, &out))

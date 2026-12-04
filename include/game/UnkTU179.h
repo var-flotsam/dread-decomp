@@ -9,6 +9,8 @@ struct UnkBoundTarget;
 struct UnkEntry_71001cdba4;
 struct UnkHandle;
 void fn_710015c1e0(UnkHandle** out, s32 width, s32 height, s32 count, const s32& format);
+// Releases a handle fn_710015c1e0 made.
+void fn_710015c250(UnkHandle* handle);
 void fn_710015c2d0(UnkEntry_71001cdba4* entry);
 void* fn_710015c450(UnkBoundTarget* target);
 s32 fn_710015c460();

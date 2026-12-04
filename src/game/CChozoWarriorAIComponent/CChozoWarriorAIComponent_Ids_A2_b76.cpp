@@ -10,7 +10,6 @@
 struct UnkShakernautCtrl_b53;
 
 bool fn_7101173914(char* p0, char* p1);
-extern char g_unk_71016499d8[];
 
 struct UnkCwOwner_A2_b76 {
     u8 pad_0x0[0x220];

@@ -51,7 +51,6 @@ struct UnkVoiceStat_b56 {
 };
 UnkVoiceStat_b56& fn_7100103da0(UnkVoiceStats_b56* self, u32 index);
 UnkSoundVoice2_b56* fn_71000fd89c(UnkSoundSystemVoices_b56* self);
-void fn_71001059f0(UnkInterp_7100105d34* self, f32 time);
 UnkPlayingHandle_ovb0074 fn_71000fd778(void* member, const CFilePathStrId* path);
 extern const f32 g_unk_71016479f8[] __attribute__((visibility("hidden")));  // level values
 

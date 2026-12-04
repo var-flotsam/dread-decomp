@@ -13,6 +13,7 @@
 #include "game/UnkTU1102.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2560.h"
+#include "game/UnkTU39.h"
 #include "game/sound/CSoundManager.h"
 #include "types.h"
 
@@ -29,8 +30,6 @@ static inline void* Singleton() {
     }
     return p;
 }
-
-void fn_7100030938(base::color::CColor4F* self, u32 mode, f32 r, f32 g, f32 b, f32 a);
 
 struct UnkDropRequest2_ovb0208 {
     u32 field_0x0;

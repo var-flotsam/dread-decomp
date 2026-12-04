@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU2702.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -22,9 +23,6 @@ struct UnkYamplotXAIView_l6f2de0 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
 };
-
-int fn_710110a6bc(UnkYamplotXAIView_l6f2de0* self, const UnkYamplotXCandidate_l6f2de0* candidates,
-                  const UnkYamplotXPosOverride_l6f2de0* over);
 
 inline f32 DistanceSq(const UnkYamplotXCandidate_l6f2de0* c, const CVector2D& pos) {
     if (c->id == -1 || c->slot == 0xff)

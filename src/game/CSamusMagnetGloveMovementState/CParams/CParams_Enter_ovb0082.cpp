@@ -5,6 +5,7 @@
 #include "game/CHydrogigaPolypsAttack.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/CSamusMovementState/CParams.h"
+#include "game/CScorpiusAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkHandleTarget_ovb0082.h"
 #include "game/UnkTU365.h"
@@ -26,7 +27,6 @@ struct UnkHandle {
 
 struct UnkSlidingBlockMovement;
 struct UnkSmTarget_b60;
-void* fn_7100692bb0(void* owner);
 void fn_710092467c(void* target, void* actor);
 void fn_710092567c(void* target, void* actor);
 struct UnkAssignedSlot;

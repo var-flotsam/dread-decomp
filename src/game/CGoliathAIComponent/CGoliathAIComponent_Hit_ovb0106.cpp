@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflTypedPtr.h"
+#include "game/CBossAIComponent.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CCollisionComponent.h"
@@ -198,10 +199,11 @@ struct UnkGoliathAI5_ovb0106 {
     UnkGoliathSource_ovb0106* field_0x14a30;
 };
 
-void fn_71003ad278(UnkGoliathAI5_ovb0106* self);
+// As its definition (src/game/CBossAIComponent/fn_71003ad278.cpp) has it.
+struct UnkObject_71003ad278;
 
 void CGoliathAIComponent_WriteAnimSpeedMultiplierToTunable(UnkGoliathAI5_ovb0106* self) {
-    fn_71003ad278(self);
+    fn_71003ad278(reinterpret_cast<UnkObject_71003ad278*>(self));
     if (UnkGoliathSource_ovb0106* source = self->field_0x14a30) {
         u64 key = g_unk_71726e6750.name->key;
         f32 v = source->field_0x620;

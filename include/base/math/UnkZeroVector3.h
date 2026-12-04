@@ -11,3 +11,6 @@ extern const base::math::CVector3D g_unk_7101647790;
 extern const base::math::CVector3D g_unk_710164779c;
 // The two-float zero vector just before them, the default several units copy for a 2D offset.
 extern const base::math::CVector2D g_unk_7101647780;
+// The two-float vector after it: an explosion effect's attribute default, and what the HUD subtracts
+// from a doubled position.
+extern const base::math::CVector2D g_unk_7101647788;

@@ -3,17 +3,11 @@
 // one of two attacks at random; then defers to fn_71011088ec. Names and layouts are placeholders.
 #include "base/reflection/UnkReflStatics.h"
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/UnkChozoWarriorTuning.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 extern "C" int rand();
-
-struct UnkChozoWarriorTuning_l49a178 {
-    u8 pad_0x0[0x30];
-    f32 field_0x30;
-};
-
-extern UnkChozoWarriorTuning_l49a178 g_unk_71726d0e00;
 
 struct UnkChozoWarriorOwner_l49a178 {
     u8 pad_0x0[0x220];

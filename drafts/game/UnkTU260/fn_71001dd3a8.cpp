@@ -7,6 +7,7 @@
 #include "game/UnkBindList_b0237.h"
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
+#include "game/UnkTU182.h"
 #include "game/UnkTU259.h"
 #include "game/UnkTU54.h"
 #include "game/UnkU64P_b0237.h"
@@ -22,7 +23,6 @@ extern base::math::CVector4D g_unk_7101a1e98c __attribute__((visibility("hidden"
 extern base::math::CVector4D g_unk_7101a1e99c __attribute__((visibility("hidden")));
 
 void fn_710015c3f0(UnkBoundTarget* target);
-void fn_71001606c0(void* obj, u32* a, u32* b);
 void fn_710015c420(void* object, u32* w, u32* h);
 void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);
 void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);

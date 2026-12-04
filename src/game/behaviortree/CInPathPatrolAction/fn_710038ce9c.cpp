@@ -8,6 +8,7 @@
 #include "game/CBlackboard.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkAIComponent.h"
+#include "game/UnkTU2702.h"
 #include "game/UnkTypedValue.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/UnkParams.h"
@@ -35,9 +36,7 @@ struct UnkAnimFlags_l38ce9c {
     explicit UnkAnimFlags_l38ce9c(u32 v) : value(v) {}
 };
 
-// Plays the animation `anim` on the AI.
-void fn_7101110964(UnkInPathPatrolAI_l38ce9c* ai, const CStrId* anim, const UnkAnimKey_l38ce9c* key,
-                   const UnkAnimFlags_l38ce9c* flags, f32 a, f32 b);
+// Plays the animation `anim` on the AI; whether it could (the BigFist actions return it).
 
 // Passes a temporary by address.
 template <class T>
