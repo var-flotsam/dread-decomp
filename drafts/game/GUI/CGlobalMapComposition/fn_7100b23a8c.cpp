@@ -31,8 +31,7 @@ struct UnkMapHolder_lb23a8c {
     u32 number;
     u64 field_0x18;
     u64 field_0x20;
-    u32 field_0x28;
-    u32 field_0x2c;
+    u64 field_0x28;
     u64 pairs[8];
 };
 static_assert(sizeof(UnkMapHolder_lb23a8c) == 0x70, "holder size");
@@ -43,17 +42,21 @@ struct UnkMapRegistration_lb23a8c {
     void* callback;
 };
 
+struct UnkStates_lb23a8c {
+    void* vtable;
+    u64 field_0x8;
+    u64 field_0x10;
+    u64 field_0x18;
+    u32 field_0x20;
+    u8 pad_0x24[0xa4 - 0x24];
+    s32 field_0xa4;
+};
+
 struct UnkMapComposition_lb23a8c {
     void** vtable;
     u8 pad_0x8[0x230 - 0x8];
     u64 field_0x230;
-    void* states_vtable;  // 0x238
-    u64 field_0x240;
-    u64 field_0x248;
-    u64 field_0x250;
-    u32 field_0x258;
-    u8 pad_0x25c[0x2dc - 0x25c];
-    s32 field_0x2dc;
+    UnkStates_lb23a8c states;  // 0x238
     u16 field_0x2e0;
     u8 pad_0x2e2[0x2e8 - 0x2e2];
     UnkMapHolder_lb23a8c holders[6];  // 0x2e8
@@ -124,28 +127,31 @@ static inline void MakeEmpty(CStrId* id) {
     id->data = &g_string_pool->empty;
 }
 
-static inline void InitHolder(UnkMapHolder_lb23a8c* h, u32 number) {
+inline void InitHolder(UnkMapHolder_lb23a8c* h, u32 number) {
     h->vtable = g_unk_7101a9b580 + 0x10;
     h->field_0x8 = 0;
     h->number = number;
     h->field_0x18 = 0;
     h->field_0x20 = 0;
-    h->field_0x28 = 2;
-    h->field_0x2c = 1;
+    h->field_0x28 = 0x100000002ull;
     for (int i = 0; i < 8; ++i)
         h->pairs[i] = 0;
+}
+
+inline void InitStates(UnkStates_lb23a8c* st) {
+    st->vtable = g_unk_7101a9b630 + 0x10;
+    st->field_0xa4 = 0x7fffffff;
 }
 
 void fn_7100b23a8c(UnkMapComposition_lb23a8c* self) {
     fn_71011d8d24(self);
     self->field_0x230 = 0;
-    self->field_0x240 = 0;
-    self->field_0x250 = 0;
+    self->states.field_0x8 = 0;
+    self->states.field_0x18 = 0;
     self->vtable = g_unk_7101a9b310 + 2;
-    self->field_0x248 = 0;
-    self->field_0x258 = 0;
-    self->states_vtable = g_unk_7101a9b630 + 0x10;
-    self->field_0x2dc = 0x7fffffff;
+    self->states.field_0x10 = 0;
+    self->states.field_0x20 = 0;
+    InitStates(&self->states);
     self->field_0x2e0 = 0;
     InitHolder(&self->holders[0], 1);
     InitHolder(&self->holders[1], 6);

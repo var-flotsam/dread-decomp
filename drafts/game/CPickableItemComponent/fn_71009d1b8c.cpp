@@ -32,7 +32,9 @@ extern UnkPropertyEx<> g_unk_717273fe30;
 extern CStrId g_unk_717273ffd8 __attribute__((visibility("hidden")));
 
 struct UnkReporter_lec4454;
-bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b, void* extra);
+struct UnkReportEntry_lec4454;
+bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,
+                   CRntVector<UnkReportEntry_lec4454>* extra);
 
 struct UnkNameEntry_l9d1b8c {
     u8 pad_0x0[0x10];
@@ -186,8 +188,10 @@ void fn_71009d1b8c(UnkPickableItem_l9d1b8c* self, CBlackboard* board, bool found
     }
     if (max > 0 && picked == max && fn_71009d2dc0(scenario)) {
         CBlackboard* profile = &g_unk_7101d47310->field_0x820;
-        bool flag = true;
-        SetPlain(profile, ArchivesSectionId(), &Qid(g_unk_717275ad68), &flag);
+        {
+            bool flag = true;
+            SetPlain(profile, ArchivesSectionId(), &Qid(g_unk_717275ad68), &flag);
+        }
         UnkScenarioList_l9d1b8c scenarios;
         {
             const CStrId& section_id = ArchivesSectionId();

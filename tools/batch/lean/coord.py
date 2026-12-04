@@ -14,7 +14,8 @@
                           config.json or from the committed version (verifiers.py)
   coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
                           drafts/INDEX.csv (tools/drafts.py), `from` = T; the registers-only ones are listed in
-                          build/lean/registers.txt for tools/permute.py and tools/equiv_test.py
+                          build/lean/registers.txt for tools/permute.py and tools/equiv_test.py; a function
+                          prepare.py --from-src took from src/ is never filed (it stays as committed)
   coord.py stats          counts by outcome, tier and model; per-tier match rates; the attempt each match
                           came on (try.py's count), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
@@ -306,6 +307,9 @@ def file_drafts(q, tag):
     registers, filed = [], 0
     for e in q:
         if e["status"] not in ("registers", "failed") or not e["attempts"]:
+            continue
+        if e.get("in_src"):   # prepare.py --from-src: the function stays in src/ as committed; never a draft
+            print(f"IN SRC 0x{e['addr']}: left in src/, not filed ({e['status']}); restore its committed text")
             continue
         last = e["attempts"][-1]
         address = int(e["addr"], 16)

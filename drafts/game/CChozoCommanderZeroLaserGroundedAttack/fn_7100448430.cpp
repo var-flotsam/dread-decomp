@@ -1,20 +1,53 @@
-// CChozoCommanderZeroLaserGroundedAttack: reacts to an event naming one of three animation ids, setting the
-// attack's state (+0x58) and sending the owner's animation component the matching action. Names and layouts are placeholders.
-#include "game_s2/UnkParams.h"
-#include "../../game_s2/UnkSpitSend.h"
+// CChozoCommanderZeroLaserGroundedAttack: handles an event about the attack's sub-object. Depending on the
+// kind of the object the event names, it sets the attack's state (+0x58) and sends the owner's animation
+// the matching action, turning the owner toward the target first when needed. Names and layouts are placeholders.
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
-#include "game/UnkTU1730.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
+#include "game_s2/UnkParams.h"
 #include "types.h"
 
-using base::math::CVector3D;
+struct UnkEventKind_l448430 {
+    u8 pad_0x0[0x30];
+    u64 kind;  // 0x30
+};
 
-struct UnkTurnQuery_448430 {
+struct UnkEventSource_l448430 {
+    u8 pad_0x0[0x38];
+    UnkEventKind_l448430* field_0x38;
+};
+
+struct UnkEventPayload_l448430 {
+    u8 pad_0x0[0x10];
+    UnkEventSource_l448430* source;  // 0x10
+};
+
+struct UnkEvent_l448430 {
+    s32 type;  // 0x0
+    u8 pad_0x4[4];
+    UnkEventPayload_l448430* payload;  // 0x8
+};
+
+struct UnkHolder_l448430 {
+    UnkEventKind_l448430* current;
+};
+
+struct UnkHolderOwner_l448430 {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual UnkHolder_l448430* GetHolder();
+};
+
+// Asks the owner to turn the way `x` points along the x axis.
+struct UnkTurnQuery_l448430 {
     void** vtable;
-    CVector3D field_0x8;
+    f32 x;
+    f32 y;
+    f32 z;
     u8 field_0x14;
     u8 pad_0x15[7];
     u8 field_0x1c;
@@ -25,112 +58,95 @@ struct UnkTurnQuery_448430 {
     u8 pad_0x31[3];
     u32 field_0x34;
 
-    void Set(const CVector3D& dir) {
+    explicit UnkTurnQuery_l448430(f32 dir_x) {
         vtable = g_unk_7101a24b58 + 2;
         field_0x1c = 0;
         field_0x34 = 0;
         field_0x20 = 0;
         field_0x28 = 0;
         field_0x30 = 0;
-        field_0x8 = dir;
+        x = dir_x;
+        y = 0.0f;
+        z = 0.0f;
         field_0x14 = 1;
     }
 };
 
-struct UnkEventKey_448430 {
-    u8 pad_0x0[0x30];
-    u64 id;
-    u8 pad_0x38[8];
-};
-struct UnkEventNode_448430 {
-    u8 pad_0x0[0x38];
-    UnkEventKey_448430* key;
-};
-struct UnkEventPayload_448430 {
-    u8 pad_0x0[0x10];
-    UnkEventNode_448430* node;
-};
-struct UnkEvent_448430 {
-    s32 kind;
-    u8 pad_0x4[4];
-    UnkEventPayload_448430* payload;
-};
-
-struct UnkEventSource_448430 {
-    void** vtable;
-    void** Current() { return reinterpret_cast<void** (*)(UnkEventSource_448430*)>(vtable[3])(this); }
-};
-
-struct UnkZeroLaserGrounded_448430 {
-    u8 pad_0x0[8];
-    UnkActor* owner;
+struct UnkZeroLaserAttack_l448430 {
+    u8 pad_0x0[0x8];
+    UnkActor* owner;  // 0x8
     u8 pad_0x10[0x40];
-    UnkEventSource_448430* source;
-    s32 state;
-    u8 pad_0x5c[8];
-    f32 field_0x64;
-    f32 field_0x68;
-    f32 field_0x6c;
+    UnkHolderOwner_l448430* holder_owner;  // 0x50
+    s32 state;                             // 0x58
+    u8 pad_0x5c[0x8];
+    f32 target_x;  // 0x64
+    f32 target_y;  // 0x68
+    f32 target_z;  // 0x6c
 };
 
-extern "C++" void fn_7100426b54(UnkChozoCommanderAttack* self, u64 id, bool flag);
-
-u32 fn_7100448430(UnkZeroLaserGrounded_448430* self, UnkEvent_448430* event) {
-    void* anim = self->owner->field_0x220;
-    if (!anim || event->kind != 1)
-        return 1;
-    UnkEventNode_448430* node = event->payload->node;
-    void** current = self->source->Current();
-    if (reinterpret_cast<void**>(node->key) == *current) {
+bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
+    void* animation = self->owner->field_0x220;
+    if (!animation || event->type != 1)
+        return true;
+    UnkEventSource_l448430* source = event->payload->source;
+    UnkHolder_l448430* holder = self->holder_owner->GetHolder();
+    if (source->field_0x38 == holder->current) {
         self->state = 1;
-        return 1;
+        return true;
     }
-    UnkEventKey_448430* key = node->key;
-    if (key->id == 0x8a3a9268c0636610) {
-        self->state = 1;
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 1;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(anim, 0x5ffbe1b5c2fa0c1c, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
-    } else if (key->id == 0x1d2e1272ac97bb00) {
+    switch (source->field_0x38->kind) {
+    case 0xb5ce19a18ce52788ull:
+        self->state = 3;
+        base::reflection::UnkReflTypeIdArg mode3;
+        base::reflection::UnkReflTypeIdArg mask3;
+        mode3.id = 1;
+        mask3.id = UnkAll_SpitSend().value;
+        CAnimationComponent_SendActionToTrack(animation, 0xf261f65c993c5792ull, 0xf4061ff25a2163d6ull, &mode3,
+                                              &g_unk_710164b958, &g_unk_7172769740, &mask3);
+        break;
+    case 0x1d2e1272ac97bb00ull: {
         UnkActor* target = fn_7100d7c990(self->owner);
-        self->field_0x64 = target ? target->field_0x44 : self->field_0x64;
-        self->field_0x68 = target ? target->field_0x54 : self->field_0x68;
-        self->field_0x6c = target ? target->field_0x64 : self->field_0x6c;
-        f32 targetX = self->field_0x64;
-        f32 ownerX = self->owner->field_0x44;
-        f32 side = ownerX <= targetX ? 1.0f : -1.0f;
+        if (target) {
+            self->target_x = target->field_0x44;
+            self->target_y = target->field_0x54;
+            self->target_z = target->field_0x64;
+        } else {
+            self->target_x = self->target_x;
+            self->target_y = self->target_y;
+            self->target_z = self->target_z;
+        }
+        bool right = !(self->owner->field_0x44 > self->target_x);
+        f32 dir = right ? 1.0f : -1.0f;
         const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
-        f32 facing = m.m[2];
-        if (f32((facing > 0.0f) - (facing < 0.0f)) == f32((ownerX <= targetX) - (side < 0.0f))) {
-            fn_7100426b54(reinterpret_cast<UnkChozoCommanderAttack*>(self), 0xec3def3d82b1cd59, false);
+        s32 facing = (m.m[2] > 0.0f) - (m.m[2] < 0.0f);
+        s32 wanted = right - (dir < 0.0f);
+        if ((f32)facing == (f32)wanted) {
+            fn_7100426b54(reinterpret_cast<UnkChozoCommanderAttack*>(self), 0x71b15e29dc542a11ull, false);
             self->state = 1;
-            return 1;
+            return true;
         }
         self->state = 2;
-        void* mover = self->owner->field_0x298;
-        if (!mover)
-            return 1;
-        UnkTurnQuery_448430 query;
-        CVector3D dir;
-        dir.x = side;
-        dir.y = 0.0f;
-        dir.z = 0.0f;
-        query.Set(dir);
-        fn_71006f4b0c(mover, &query, 0);
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 1;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(anim, 0x8a3a9268c0636610, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
-    } else if (key->id == 0xb5ce19a18ce52788) {
-        self->state = 3;
-        base::reflection::UnkReflTypeIdArg mode;
-        mode.id = 1;
-        base::reflection::UnkReflTypeIdArg mask;
-        mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(anim, 0xf261f65c993c5792, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+        if (!self->owner->field_0x298)
+            return true;
+        UnkTurnQuery_l448430 query(dir);
+        fn_71006f4b0c(self->owner->field_0x298, &query, 0);
+        base::reflection::UnkReflTypeIdArg mode2;
+        base::reflection::UnkReflTypeIdArg mask2;
+        mode2.id = 1;
+        mask2.id = UnkAll_SpitSend().value;
+        CAnimationComponent_SendActionToTrack(animation, 0x8a3a9268c0636610ull, 0xf4061ff25a2163d6ull, &mode2,
+                                              &g_unk_710164b958, &g_unk_7172769740, &mask2);
+        break;
     }
-    return 1;
+    case 0x8a3a9268c0636610ull:
+        self->state = 1;
+        base::reflection::UnkReflTypeIdArg mode1;
+        base::reflection::UnkReflTypeIdArg mask1;
+        mode1.id = 1;
+        mask1.id = UnkAll_SpitSend().value;
+        CAnimationComponent_SendActionToTrack(animation, 0x5ffbe1b5c2fa0c1cull, 0xf4061ff25a2163d6ull, &mode1,
+                                              &g_unk_710164b958, &g_unk_7172769740, &mask1);
+        break;
+    }
+    return true;
 }

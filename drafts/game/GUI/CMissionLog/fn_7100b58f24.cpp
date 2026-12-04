@@ -134,12 +134,13 @@ struct UnkMissionLog_lb58f24 {
 };
 
 inline bool Contains(const UnkMissionLogRecords_lb58f24& records, const CStrId& id) {
-    const UnkMissionLogRecord_lb58f24* begin = records.data;
-    for (const UnkMissionLogRecord_lb58f24* p = begin + records.count; p != begin;) {
-        --p;
-        if (p->id == id)
+    if (records.count == 0)
+        return false;
+    u64 n = records.count;
+    do {
+        if (records.data[n - 1].id == id)
             return true;
-    }
+    } while (--n != 0);
     return false;
 }
 

@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkGooplotOwner;
 struct UnkHandleList;
 struct UnkRefPtr;
 
@@ -13,3 +14,4 @@ void fn_710059c644(u8* container, u32 a, u32 b, u32 c, u64 d);
 extern void* g_unk_7101a4d918[];
 extern void* g_unk_7101a4d8f8[];
 void fn_710059cecc(UnkHandleList* list, const UnkRefPtr& ref);
+void fn_710059d3ec(void* member, UnkGooplotOwner* owner);

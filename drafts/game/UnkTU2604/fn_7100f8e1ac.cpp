@@ -66,14 +66,21 @@ struct UnkTU2604SoundMap {
     }
 };
 
+// The plain values after the ids; left unset by the constructor.
+struct UnkTU2604Settings {
+    u64 field_0x0;
+    u64 field_0x8;
+    u32 field_0x10;
+
+    UnkTU2604Settings() {}
+};
+
 struct UnkTU2604SoundData {  // CEnvironmentSoundData
     CStrId name;
     CFilePathStrId path;  // 0x8
     CStrId field_0x10;
-    u64 field_0x18;
-    u64 field_0x20;
-    u32 field_0x28;
-    UnkTU2604SoundMap sounds;  // 0x30
+    UnkTU2604Settings settings;  // 0x18
+    UnkTU2604SoundMap sounds;    // 0x30
 };
 static_assert(__builtin_offsetof(UnkTU2604SoundData, sounds) == 0x30, "layout");
 
@@ -122,9 +129,7 @@ void fn_7100f8e1ac(UnkTU2604SoundData* self, UnkTU2604SoundData* other) {
     self->name.ReleaseAndTake(other->name);
     TakeId(&self->path, &other->path, g_file_path_pool);
     TakeId(&self->field_0x10, &other->field_0x10, g_string_pool);
-    self->field_0x18 = other->field_0x18;
-    self->field_0x20 = other->field_0x20;
-    self->field_0x28 = other->field_0x28;
+    self->settings = other->settings;
     for (UnkTU2604SoundNode* node = other->sounds.head; node; node = node->next)
         self->sounds.Insert(node->key, static_cast<UnkTU2604Sound&&>(node->value));
 }

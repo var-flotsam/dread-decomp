@@ -49,4 +49,5 @@ void fn_7100aa3264(UnkElectricGeneratorUpd_ovb0120* self);
 struct UnkLifeRecharge_b45a2;
 bool fn_7100aa3330(UnkLifeRecharge_b45a2* self);  // The recharge test of a linked station.
 extern const u64 g_unk_710164b648[];
+extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));  // The last argument of fn_7100aa0b04.
 bool fn_7100aa1098(UnkUsable_A5_b73* self, UnkWeakTarget* target);

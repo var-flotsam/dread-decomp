@@ -31,7 +31,7 @@ memory limit of T6 (#881).
 | Q8 | Stale derived files and files near the 1 MB limit | partly done: the journal is rolled over by hand (`docs/JOURNAL_through_2026-11-22.md`, `..._2026-11-24.md`); one refresh command, `tools/refresh.py` (#896, first used for the round of #895 to #905) | `journal_sync.py` rolling the journal by itself; `data/names.csv` (741 KB) split by address range. Over 600 KB on 2026-12-01: `data/names.csv`, `docs/JOURNAL.md` (688 KB then, larger after this round), `data/functions/main_0c.csv` (650 KB) and both rolled journals (809 and 745 KB) | a pull request |
 | Q9 | Files by unit: 2,175 of 7,559 hand-written sources are still `fn_<addr>.cpp`; address-slice directories remain (`src/game_lo/`, `game_hi/`, `game_s*`, ...); units under both `UnkTU<N>` and `UnkUnit<N>` | open, no campaign | Each class batch moves its files with `tools/unit_move.py` | none of its own |
 | Low: `tools/trymatch.py`, `tools/equiv_test.py` | Objects named by stem collide (`--obj-dir` is the workaround); `equiv_test.py --write` rewrote `data/equivalence.csv` with no lock | partly done: the table lock, #896 (`data/equivalence.csv.lock` around `--write`, `--write-from`, `--prune --write` and `--restamp --write`) | Take the run lock; name objects by path. (`port_addresses.py`'s part is on hold) | hours |
-| Low: `tools/equiv_test.py`, one function's memory | Since #904 a process releases each function's runs once its verdict is recorded and returns to about 1.25 GB, but one function can still hold several GB while it is judged (5 GB for one 220-byte draft); the three drafts the 2026-12-03 sweep skipped (0x710006981c, 0x7100debf3c, 0x71006ebca4) probably stopped on this | open | A per-function memory bound like the cross-check's `--cross-check-memory`, recorded as inconclusive; then judge the three | hours |
+| Low: `tools/equiv_test.py`, one function's memory | Since #904 a process releases each function's runs once its verdict is recorded and returns to about 1.25 GB, but one function can still hold several GB while it is judged (5 GB for one 220-byte draft); the three drafts the 2026-12-03 sweep skipped (0x710006981c, 0x7100debf3c, 0x71006ebca4) probably stopped on this | in progress (2026-12-04): a worker is adding the bound | A per-function memory bound like the cross-check's `--cross-check-memory`, recorded as inconclusive; then judge the three, and the 300 largest drafts the 2026-12-04 sweep did not reach | hours |
 | Low: `drafts/` index | `drafts/base/global/CRntVector/AssetName_pilot.cpp` has no row in `drafts/INDEX.csv` (2,250 files, 2,249 rows) | partly done: the 16 rows of matched functions and the five matching drafts were settled in #835 and #843; #883 left the pilot unindexed on purpose: it is not one function's draft but a pilot instantiating six `CRntVector<AssetName>` members, five of which match in `src/` now, and the index holds one draft per address, so filing it would replace the draft of the sixth (`InsertMove`, 0x710001ead8), whose note already points at it | Delete the pilot once 0x710001ead8 is settled, or leave it; refresh `drafts/README.md` | minutes |
 | Low: instruction quotes | Backticked instruction quotes in some sources and docs | open, ongoing | Reword in prose as each file is next edited (T7 covers new text) | none of its own |
 | Low: `src/game/UnkTU2668/UnkTU2668_Lua_ovb0211.cpp` | The formatter writes past its 0x400-byte buffer into the bytes after it, as the original does | open | Keep the code; say at the buffer's declaration that the second buffer follows it | minutes |
@@ -221,6 +221,32 @@ their files still existing.
     a `decl_check` rule for destructors. Also from #902: a shared header for the file-local inline-string
     type many files spell out; the two views of unit 112's data block (0x7100140400 and
     `src/base/UnkTunableRegistry.cpp`) to reconcile into one layout.
+  - (k) **Done, 2026-12-04:** a duplicate-code detector, `fakematch.py --duplicates [--normalize]` (#908;
+    advisory, within one directory of `src/`); the GameLua cross-check against DreadGhidraPlugin (no renames
+    came of it); a read of xc2-decomp's tooling (`docs/references.md`).
+  - (l) **Open, from #909:** 29 drafts the any-kind sweep judged `behaves` were held back, each with its reason in
+    its `drafts/INDEX.csv` note, in groups: one inconclusive when judged again (0x7100007320); three whose
+    shared declaration cannot go to a header yet (0x710019d174, 0x71005bb568, 0x7100b2aa4c); twelve whose own
+    definition is typed differently from the tree's declaration; eight whose callee's prototype differs from its
+    definer's; five with a local copy of a header's declaration whose types differ (0x71005447a0, 0x7100767ba0,
+    0x710099bf20, 0x7100afa6ec, 0x7100c99be8). They join the groups still held from #905 under (b).
+    The sweep covered 1,138 drafts; about 300 of the largest are not reached, and wait for the memory bound
+    (the equiv_test row above).
+  - (m) **Trap, from #909:** `equiv_test.py --prune --write` reads statuses from `data/functions/`; run before
+    `check.py --update` it removes the rows of newly promoted functions, which are still U there. Write rows with
+    `--write-from` after `check.py --update` (or prune only after it). A `behaves` can also flip when judged
+    again in place (1 of 57 came back inconclusive on coverage).
+  - (n) **Open, from #907:** the twin re-harvest's remainder, 61 rows at or above 0.95 and 4,104 below it. Of the
+    top band, 60 targets are left; about 9 wait on a twin's steering form (a barrier, an offset cast,
+    `disable_tail_calls`, an inlining attribute, unions), and 3 on the reloc ceiling (0x7100df63a4, 0x710103693c,
+    0x710109f610). Machine transplants of 180 twins between 0.80 and 0.95 matched none, so the lower bands need a
+    hand rewrite.
+  - (o) **Ideas from xc2-decomp, to weigh (2026-12-04; none adopted):** structured blocker records with a leads
+    ranking (a fixed category per function given up on, ranked by functions and bytes held); judge scripts run
+    from `main`'s copy, not the pull request's, so a pull request cannot weaken its own gate (`policy.yml`; a
+    cheap start for `policy_check.py`, `fakematch.py`, `lost_matches.py`); a data-compare baseline in which each
+    accepted problem has a written reason and a fixed one is announced; `clang-tidy` on added lines only,
+    annotating and not blocking. The rest of the report's ideas are lower value or need an owner decision.
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).

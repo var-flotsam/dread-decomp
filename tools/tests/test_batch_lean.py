@@ -100,6 +100,55 @@ class Queue(unittest.TestCase):
         self.assertEqual([x["addr"] for x in self.prepare.sort_entries(self.queue(), "nearest")],
                          ["f", "c", "a", "b", "d", "e"])
 
+    def test_from_src_finds_each_function_s_defining_files(self):
+        grep = ("src/game/A/fn_7100000100.cpp:12:void fn_7100000100(UnkFoo* self) {\n"
+                "src/game/B/fn_7100000200.cpp:3:u32 fn_7100000200(void) {\n"
+                "src/game/C/fn_7100000200_dup.cpp:9:u32 fn_7100000200(void) {\n"
+                "not a grep line\n")
+        self.assertEqual(self.prepare.defining_files(grep),
+                         {0x7100000100: {"src/game/A/fn_7100000100.cpp"},
+                          0x7100000200: {"src/game/B/fn_7100000200.cpp", "src/game/C/fn_7100000200_dup.cpp"}})
+
+    def test_a_from_src_context_opens_with_the_file_and_its_difference(self):
+        text = "// one\n// NON_MATCHING(functional): x\nvoid fn_7100000100() {\n}\n"
+        path = "src/game/A/fn_7100000100.cpp"
+        lines = self.prepare.in_src_lines(path, text, "  87.5%  0x7100000100\n  KIND   operations\n")
+        self.assertTrue(lines[0].startswith(f"ALREADY IN src/: this function is already in {path}"))
+        self.assertIn('worker.md, "A target already in src/"', lines[0])
+        self.assertEqual(lines[1:6], ["----- the current text -----", "// one", "// NON_MATCHING(functional): x",
+                                      "void fn_7100000100() {", "}"])
+        self.assertIn("  KIND   operations", lines)
+        cut = self.prepare.in_src_lines("src/x.cpp", "a\n" * 50, "", limit=10)
+        self.assertIn("[... 91 more characters not shown; read src/x.cpp for the rest]", cut)
+        self.assertIn("(no grade)", cut)
+
+    def test_the_brief_has_the_in_place_rules_its_context_names(self):
+        brief = (KIT / "worker.md").read_text(encoding="utf-8")
+        self.assertIn("## A target already in src/", brief)
+        self.assertIn(f"`{self.prepare.IN_SRC}`", brief)
+        self.assertIn("never delete it", brief)
+
+    def test_a_from_src_function_is_never_filed_as_a_draft(self):
+        e = dict(entry(attempts=[attempt("differs", 60)]), status="failed", in_src={"status": "M"},
+                 file="src/game/A/fn_7100000100.cpp")
+        fake = type(sys)("drafts")
+        fake.init = lambda version: None
+        fake.read_index = lambda: []
+        fake.write_index = lambda rows: None
+        fake.add = lambda *a, **k: self.fail("a from-src function was filed")
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()) as out:
+            old_out, old_mod = coord.OUT, sys.modules.get("drafts")
+            coord.OUT, sys.modules["drafts"] = Path(d), fake
+            try:
+                coord.file_drafts([e], "t")
+            finally:
+                coord.OUT = old_out
+                if old_mod is None:
+                    sys.modules.pop("drafts", None)
+                else:
+                    sys.modules["drafts"] = old_mod
+        self.assertIn("IN SRC 0x7100000100: left in src/, not filed", out.getvalue())
+
     def test_a_match_is_finished(self):
         self.assertIsNone(coord.plan(entry(attempts=[attempt("match", 100)]), {}))
 

@@ -1,6 +1,6 @@
 // Unit 211 of tools/tu_map.py (no name hint): fn_71001922b0 builds the node for one description of a
 // track, by the description's kind: values, a range, two wrappers, an emitter over three value lists,
-// an eight-value node, and the smaller emitters. Names and layouts are placeholders.
+// an eleven-value node, and the smaller emitters. Names and layouts are placeholders.
 #include <new>
 
 #include "base/global/CRntVector.h"
@@ -33,7 +33,6 @@ extern char g_unk_7101a1df58[];
 extern char g_unk_7101a1df88[];
 extern char g_unk_7101a1dfb8[];
 extern char g_unk_7101a1d938[];
-extern char g_unk_7101a1dcf0[];
 
 struct UnkEntry_l1922b0 {
     u32 words[3] = {};
@@ -67,9 +66,9 @@ struct UnkDescWrap_l1922b0 {
     UnkKeyRequest_b0197 header;
     UnkKeyRequest_b0197 inner;  // 0x8
 };
-struct UnkDescNine_l1922b0 {
+struct UnkDescEleven_l1922b0 {
     UnkKeyRequest_b0197 header;
-    u32 values[9];  // 0x8
+    u32 values[11];  // 0x8
 };
 struct UnkDescLabel_l1922b0 {
     UnkKeyRequest_b0197 header;
@@ -79,7 +78,7 @@ struct UnkDescLabel_l1922b0 {
 struct UnkDescFlag_l1922b0 {
     UnkKeyRequest_b0197 header;
     f32 value;  // 0x8
-    u8 flag;  // 0xc
+    bool flag;  // 0xc
 };
 struct UnkDescAngle_l1922b0 {
     UnkKeyRequest_b0197 header;
@@ -124,8 +123,8 @@ struct UnkNodeRange_l1922b0 : UnkNode_l1922b0 {
 struct UnkNodeWrap_l1922b0 : UnkNode_l1922b0 {
     u64 inner;  // 0x10
 };
-struct UnkNodeNine_l1922b0 : UnkNode_l1922b0 {
-    u32 values[9];  // 0x10
+struct UnkNodeEleven_l1922b0 : UnkNode_l1922b0 {
+    u32 values[11];  // 0x10
 };
 struct UnkNodeLabel_l1922b0 : UnkNode_l1922b0 {
     u64 inner;  // 0x10
@@ -243,15 +242,15 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         return reinterpret_cast<u64>(emitter);
     }
     case 5: {
-        const UnkDescNine_l1922b0* desc = reinterpret_cast<const UnkDescNine_l1922b0*>(request);
-        UnkNodeNine_l1922b0* node = Alloc<UnkNodeNine_l1922b0>();
+        const UnkDescEleven_l1922b0* desc = reinterpret_cast<const UnkDescEleven_l1922b0*>(request);
+        UnkNodeEleven_l1922b0* node = Alloc<UnkNodeEleven_l1922b0>();
         u32 v0 = desc->values[0];
         u32 v1 = desc->values[1];
         InitNode(node, track);
         node->vtable = g_unk_7101a1dfb8 + 0x10;
         node->values[0] = v0;
         node->values[1] = v1;
-        for (int i = 2; i < 9; i++)
+        for (int i = 2; i < 11; i++)
             node->values[i] = desc->values[i];
         return reinterpret_cast<u64>(node);
     }
@@ -275,7 +274,7 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         const UnkDescSlot_l1922b0* desc = reinterpret_cast<const UnkDescSlot_l1922b0*>(request);
         UnkEmitter_ovb0167* node = static_cast<UnkEmitter_ovb0167*>(fn_71000839a0(0x18, 0x1a));
         char* slot = nullptr;
-        if (desc->slot - 1 <= 10) {
+        {
             char* scene = static_cast<char*>(track->scene);
             switch (desc->slot) {
             case 1:

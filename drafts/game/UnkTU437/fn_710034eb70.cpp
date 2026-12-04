@@ -195,9 +195,8 @@ void fn_710034eb70(UnkAim_l34eb70* self, f32 dt) {
     if (self->field_0x4d0 >= 0.0f)
         self->field_0x4d0 += dt;
     if (self->cooldown > 0.0f) {
-        f32 left = self->cooldown - dt;
-        self->cooldown = left;
-        if (left < 0.0f)
+        self->cooldown -= dt;
+        if (self->cooldown < 0.0f)
             self->cooldown = 0.0f;
     }
 

@@ -7,7 +7,6 @@
 #include "game/UnkTU1450.h"
 #include "types.h"
 
-// CSamusGrappleMovementState::CTunableSamusGrappleMovementState, the tunable g_unk_717273ba88 is.
 struct UnkGrappleTunable_l983e00 {
     u8 pad_0x0[0x28];
     f32 field_0x28;
@@ -106,7 +105,6 @@ struct UnkMachine_l983e00 {
 
     UnkState_l983e00** States() { return reinterpret_cast<UnkState_l983e00**>(states); }
 
-    // Looks up the registered state with `id`.
     bool Find(u32 id, UnkState_l983e00*& out) {
         UnkState_l983e00** p = States();
         UnkState_l983e00** end = p + count;
@@ -118,7 +116,6 @@ struct UnkMachine_l983e00 {
         return out != nullptr;
     }
 
-    // Switches to state `id`; id 0 with no such state leaves the machine without a state.
     void SwitchTo(u32 id) {
         if (current && current->id == id)
             return;
@@ -184,7 +181,6 @@ UnkAim_l983e00 fn_71009842e4(Unk_l983e00* self, const UnkVec3_l983e00* position,
 void fn_710098475c(Unk_l983e00* self, UnkNoArg, UnkNoArg, const f32* dt);
 void fn_710099c364(void* target, const f32* dt, const UnkParams_l983e00* params, bool flag);
 
-// The aim for the owner's position and the stick's horizontal value.
 inline UnkAim_l983e00 AimFrom(Unk_l983e00* self, f32 stickX) {
     UnkTransformOwner_l983e00* owner =
         reinterpret_cast<UnkTransformOwner_l983e00*>(fn_710097f1b8(reinterpret_cast<UnkUnit1452_b56*>(self)));
@@ -192,11 +188,7 @@ inline UnkAim_l983e00 AimFrom(Unk_l983e00* self, f32 stickX) {
     return fn_71009842e4(self, &position, stickX);
 }
 
-void fn_7100983e00(Unk_l983e00* self, const f32* dt) {
-    UnkStick_l983e00* stick =
-        reinterpret_cast<UnkLink_l983e00*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)))->owner->stick;
-    const UnkGrappleTunable_l983e00& tunable = GrappleTunable();
-
+inline UnkStickState_l983e00 ReadStick(const UnkStick_l983e00* stick) {
     UnkStickState_l983e00 state = {0, 0.0f, 0};
     if (stick) {
         state.x = stick->x;
@@ -205,6 +197,15 @@ void fn_7100983e00(Unk_l983e00* self, const f32* dt) {
         else if (stick->y > 0.5f)
             state.direction = 1;
     }
+    return state;
+}
+
+void fn_7100983e00(Unk_l983e00* self, const f32* dt) {
+    UnkStick_l983e00* stick =
+        reinterpret_cast<UnkLink_l983e00*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)))->owner->stick;
+    const UnkGrappleTunable_l983e00& tunable = GrappleTunable();
+
+    UnkStickState_l983e00 state = ReadStick(stick);
 
     bool counting = false;
     if (state.direction == 0) {
@@ -227,17 +228,19 @@ void fn_7100983e00(Unk_l983e00* self, const f32* dt) {
         self->heldDirection = 0;
     }
 
-    UnkAim_l983e00 aim = AimFrom(self, state.x);
-    UnkStepInput_l983e00 input = {state, aim, dt};
+    UnkStepInput_l983e00 input;
+    input.aim = AimFrom(self, state.x);
+    input.stick = state;
+    input.dt = dt;
 
     UnkMachine_l983e00& machine = self->machine;
     machine.busy = true;
     machine.ApplyPending();
     for (s32 i = 0; i < 10; ++i) {
-        UnkState_l983e00* state = machine.current;
-        if (!state)
+        UnkState_l983e00* cur = machine.current;
+        if (!cur)
             break;
-        state->Update(&input);
+        cur->Update(&input);
         if (machine.pending == 3)
             break;
         machine.ApplyPending();
