@@ -11,3 +11,4 @@ struct UnkGooplotJumpAttack;
 void fn_7100594d5c(UnkGooplotJump_ovb0123* self, u32 state);
 // Whether a jump towards the target is clear; the direction to it through `dir`.
 bool fn_710059462c(UnkGooplotJumpAttack* self, base::math::CVector3D* dir);
+void fn_710059531c(UnkGooplotJump_ovb0123* self, u32 arg);

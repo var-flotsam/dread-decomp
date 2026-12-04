@@ -7,15 +7,14 @@
 #include "base/math/UnkZeroVector3.h"
 #include "game/CGooplotJumpAttack.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkTU852.h"
 #include "types.h"
 
 struct UnkGooplotOwner;
 struct UnkTargetRecord_59d000;
 struct UnkWeakTarget;
 
-void fn_710059531c(UnkGooplotJump_ovb0123* self, u32 arg);
 void fn_710059d000(UnkTargetRecord_59d000* self, UnkWeakTarget* actor);
-void fn_710059d3ec(void* member, UnkGooplotOwner* owner);
 
 // A landing hit (0x48 bytes): two counted references, an id, three vectors and three words.
 struct UnkJumpHit_l594d5c {

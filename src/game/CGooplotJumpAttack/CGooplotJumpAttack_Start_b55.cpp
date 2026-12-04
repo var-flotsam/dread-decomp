@@ -6,6 +6,7 @@
 #include "game/CGooplotAIComponent.h"
 #include "game/CGooplotAIComponentLayout.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkTU852.h"
 
 struct UnkGooplotJumpAttack_b55 {
     u8 pad_0x0[8];
@@ -15,8 +16,6 @@ struct UnkGooplotJumpAttack_b55 {
     u8 pad_0x34[0x24];
     u32 field_0x58;
 };
-
-void fn_710059d3ec(void* member, UnkGooplotOwner* owner);
 
 void fn_7100595ca4(UnkGooplotJumpAttack_b55* self) {
     UnkGooplotAI* ai = self->owner->ai;
