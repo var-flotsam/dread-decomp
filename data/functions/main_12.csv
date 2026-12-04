@@ -568,7 +568,7 @@ address,size,name,name_source,subsystem,status
 0x7101211218,72,fn_7101211218,unknown,unknown,O
 0x7101211260,128,fn_7101211260,unknown,unknown,O
 0x71012112e0,72,fn_71012112e0,unknown,unknown,O
-0x7101211328,112,fn_7101211328,unknown,unknown,U
+0x7101211328,112,fn_7101211328,unknown,unknown,M
 0x7101211398,108,fn_7101211398,unknown,unknown,O
 0x7101211404,20,fn_7101211404,unknown,unknown,O
 0x7101211418,20,nn::atk::detail::SoundArchiveLoader::vf_0x0,rtti,middleware/nn-atk,L
@@ -625,7 +625,7 @@ address,size,name,name_source,subsystem,status
 0x710121371c,8,fn_710121371c,unknown,unknown,O
 0x7101213724,112,fn_7101213724,unknown,unknown,O
 0x7101213794,4,fn_7101213794,unknown,unknown,O
-0x7101213798,192,fn_7101213798,unknown,unknown,U
+0x7101213798,192,fn_7101213798,unknown,unknown,M
 0x7101213858,420,fn_7101213858,unknown,unknown,m
 0x71012139fc,452,fn_71012139fc,unknown,unknown,O
 0x7101213bc0,8,fn_7101213bc0,unknown,unknown,O
@@ -1248,7 +1248,7 @@ address,size,name,name_source,subsystem,status
 0x710122f334,76,fn_710122f334,unknown,unknown,O
 0x710122f380,112,fn_710122f380,unknown,unknown,M
 0x710122f3f0,156,fn_710122f3f0,unknown,unknown,M
-0x710122f48c,132,fn_710122f48c,unknown,unknown,U
+0x710122f48c,132,fn_710122f48c,unknown,unknown,M
 0x710122f510,60,fn_710122f510,unknown,unknown,O
 0x710122f54c,36,fn_710122f54c,unknown,unknown,O
 0x710122f570,8,fn_710122f570,unknown,unknown,O
@@ -1272,7 +1272,7 @@ address,size,name,name_source,subsystem,status
 0x7101230248,8,fn_7101230248,unknown,unknown,O
 0x7101230250,4,fn_7101230250,unknown,unknown,O
 0x7101230254,16,fn_7101230254,unknown,unknown,O
-0x7101230264,176,fn_7101230264,unknown,unknown,U
+0x7101230264,176,fn_7101230264,unknown,unknown,M
 0x7101230314,64,fn_7101230314,unknown,unknown,O
 0x7101230354,20,fn_7101230354,unknown,unknown,O
 0x7101230368,136,fn_7101230368,unknown,unknown,O

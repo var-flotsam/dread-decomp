@@ -2909,7 +2909,7 @@ address,size,name,name_source,subsystem,status
 0x7100eacc30,188,fn_7100eacc30,unknown,game/world?,O
 0x7100eaccec,76,fn_7100eaccec,unknown,game/world?,O
 0x7100eacd38,68,fn_7100eacd38,unknown,game/world?,O
-0x7100eacd7c,116,CMinimapManager::SAreaIconInfo::refl_Equals,reflection,game/world,U
+0x7100eacd7c,116,CMinimapManager::SAreaIconInfo::refl_Equals,reflection,game/world,M
 0x7100eacdf0,8,CMinimapManager::SAreaIconInfo::refl_Hash,reflection,game/world,O
 0x7100eacdf8,12,CMinimapManager::SAreaIconInfo::refl_TypeOf,reflection,game/world,O
 0x7100eace04,176,CMinimapManager::SAreaIconInfo::refl_Construct,reflection,game/world,O
@@ -3182,7 +3182,7 @@ address,size,name,name_source,subsystem,status
 0x7100eb6b48,388,minimap::CAnimatedValue::SAnimConfig::refl_InitClass,reflection,engine/reflection?,O
 0x7100eb6ccc,1292,fn_7100eb6ccc,unknown,engine/reflection?,O
 0x7100eb71d8,384,base::reflection::refl_InitType<minimap::EIconAnimID>,reflection,engine/reflection,O
-0x7100eb7358,280,fn_7100eb7358,unknown,engine/reflection?,U
+0x7100eb7358,280,fn_7100eb7358,unknown,engine/reflection?,M
 0x7100eb7470,192,fn_7100eb7470,unknown,engine/reflection?,O
 0x7100eb7530,96,fn_7100eb7530,unknown,engine/reflection?,O
 0x7100eb7590,240,fn_7100eb7590,unknown,engine/reflection?,U
@@ -3285,7 +3285,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec6660,56,fn_7100ec6660,unknown,game?,O
 0x7100ec6698,124,fn_7100ec6698,unknown,game?,O
 0x7100ec6714,784,fn_7100ec6714,unknown,game?,O
-0x7100ec6a24,72,fn_7100ec6a24,unknown,game?,U
+0x7100ec6a24,72,fn_7100ec6a24,unknown,game?,M
 0x7100ec6a6c,464,fn_7100ec6a6c,unknown,game?,U
 0x7100ec6c3c,28,fn_7100ec6c3c,unknown,game?,O
 0x7100ec6c58,1796,fn_7100ec6c58,unknown,game?,O

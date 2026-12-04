@@ -2502,7 +2502,7 @@ address,size,name,name_source,subsystem,status
 0x7100d43018,84,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Destroy,reflection,engine/reflection,O
 0x7100d4306c,340,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_CopyAssign,reflection,engine/reflection,O
 0x7100d431c0,48,base::reflection::KeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_MoveAssign,reflection,engine/reflection,O
-0x7100d431f0,280,fn_7100d431f0,unknown,engine/reflection?,U
+0x7100d431f0,280,fn_7100d431f0,unknown,engine/reflection?,M
 0x7100d43308,80,fn_7100d43308,unknown,engine/reflection?,O
 0x7100d43358,56,fn_7100d43358,unknown,engine/reflection?,O
 0x7100d43390,224,base::reflection::ConstKeyElementValue<base::global::CRntVector<base::global::CRntVector<game::logic::collision::CCollider*>>>::refl_Equals,reflection,engine/reflection,m
@@ -4117,7 +4117,7 @@ address,size,name,name_source,subsystem,status
 0x7100d87fb0,96,fn_7100d87fb0,unknown,engine/reflection?,O
 0x7100d88010,16,fn_7100d88010,unknown,engine/reflection?,O
 0x7100d88020,16,fn_7100d88020,unknown,engine/reflection?,O
-0x7100d88030,168,fn_7100d88030,unknown,engine/reflection?,U
+0x7100d88030,168,fn_7100d88030,unknown,engine/reflection?,M
 0x7100d880d8,16,fn_7100d880d8,unknown,engine/reflection?,O
 0x7100d880e8,36,fn_7100d880e8,unknown,engine/reflection?,O
 0x7100d8810c,68,fn_7100d8810c,unknown,engine/reflection?,O

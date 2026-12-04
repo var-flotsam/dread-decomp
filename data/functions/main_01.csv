@@ -368,7 +368,7 @@ address,size,name,name_source,subsystem,status
 0x710010efe0,536,fn_710010efe0,unknown,engine/base?,M
 0x710010f200,688,fn_710010f200,unknown,engine/base?,M
 0x710010f4b0,708,fn_710010f4b0,unknown,engine/base?,m
-0x710010f774,196,fn_710010f774,unknown,engine/base?,U
+0x710010f774,196,fn_710010f774,unknown,engine/base?,M
 0x710010f838,56,fn_710010f838,unknown,engine/base?,O
 0x710010f870,1464,fn_710010f870,unknown,engine/base?,O
 0x710010fe28,388,base::spatial::COBox2D::refl_InitClass,reflection,engine/base,O
@@ -2465,7 +2465,7 @@ address,size,name,name_source,subsystem,status
 0x710015e2d0,232,fn_710015e2d0,unknown,unknown,m
 0x710015e3c0,4,fn_710015e3c0,unknown,unknown,O
 0x710015e3d0,220,fn_710015e3d0,unknown,unknown,O
-0x710015e4b0,232,fn_710015e4b0,unknown,unknown,U
+0x710015e4b0,232,fn_710015e4b0,unknown,unknown,M
 0x710015e5a0,96,fn_710015e5a0,unknown,msapi?,O
 0x710015e600,248,fn_710015e600,unknown,unknown,O
 0x710015e700,584,fn_710015e700,unknown,unknown,O
@@ -3177,7 +3177,7 @@ address,size,name,name_source,subsystem,status
 0x7100195548,124,fn_7100195548,unknown,unknown,O
 0x71001955d0,140,fn_71001955d0,unknown,unknown,O
 0x710019565c,36,fn_710019565c,unknown,unknown,O
-0x7100195680,256,fn_7100195680,unknown,unknown,U
+0x7100195680,256,fn_7100195680,unknown,unknown,M
 0x7100195780,176,fn_7100195780,unknown,unknown,O
 0x7100195830,36,fn_7100195830,unknown,unknown,O
 0x7100195854,1544,fn_7100195854,unknown,gui?,U
@@ -3198,7 +3198,7 @@ address,size,name,name_source,subsystem,status
 0x7100196650,36,fn_7100196650,unknown,unknown,O
 0x7100196674,232,GetCachedXformMatrixAdjustedByAspectRatio,inferred,unknown,O
 0x710019675c,40,fn_710019675c,unknown,gui?,O
-0x7100196784,200,fn_7100196784,unknown,gui?,U
+0x7100196784,200,fn_7100196784,unknown,gui?,M
 0x710019684c,240,fn_710019684c,unknown,gui?,O
 0x710019693c,64,fn_710019693c,unknown,gui?,O
 0x710019697c,44,fn_710019697c,unknown,gui?,O
@@ -3404,7 +3404,7 @@ address,size,name,name_source,subsystem,status
 0x71001a883c,340,fn_71001a883c,unknown,msapi?,U
 0x71001a8990,340,fn_71001a8990,unknown,msapi?,U
 0x71001a8ae4,340,fn_71001a8ae4,unknown,msapi?,U
-0x71001a8c38,256,fn_71001a8c38,unknown,msapi?,U
+0x71001a8c38,256,fn_71001a8c38,unknown,msapi?,M
 0x71001a8d38,472,fn_71001a8d38,unknown,msapi?,U
 0x71001a8f10,28,fn_71001a8f10,unknown,msapi?,O
 0x71001a8f2c,28,fn_71001a8f2c,unknown,msapi?,O
@@ -3547,7 +3547,7 @@ address,size,name,name_source,subsystem,status
 0x71001aa480,416,fn_71001aa480,unknown,msapi?,U
 0x71001aa620,680,fn_71001aa620,unknown,msapi?,U
 0x71001aa8c8,276,fn_71001aa8c8,unknown,msapi?,U
-0x71001aa9dc,260,fn_71001aa9dc,unknown,msapi?,U
+0x71001aa9dc,260,fn_71001aa9dc,unknown,msapi?,M
 0x71001aaae0,48,fn_71001aaae0,unknown,msapi?,O
 0x71001aab10,12,msapi::res::CCameraAnimationResource::refl_Equals,reflection,msapi,O
 0x71001aab1c,8,msapi::res::CCameraAnimationResource::refl_Hash,reflection,msapi,O
@@ -3593,8 +3593,8 @@ address,size,name,name_source,subsystem,status
 0x71001ac238,112,fn_71001ac238,unknown,msapi?,O
 0x71001ac2a8,416,fn_71001ac2a8,unknown,msapi?,U
 0x71001ac448,688,fn_71001ac448,unknown,msapi?,U
-0x71001ac6f8,260,fn_71001ac6f8,unknown,msapi?,U
-0x71001ac7fc,344,fn_71001ac7fc,unknown,msapi?,U
+0x71001ac6f8,260,fn_71001ac6f8,unknown,msapi?,M
+0x71001ac7fc,344,fn_71001ac7fc,unknown,msapi?,M
 0x71001ac954,12,msapi::res::CLightResource::refl_Equals,reflection,msapi,O
 0x71001ac960,8,msapi::res::CLightResource::refl_Hash,reflection,msapi,O
 0x71001ac968,12,msapi::res::CLightResource::refl_TypeOf,reflection,msapi,O
@@ -3677,7 +3677,7 @@ address,size,name,name_source,subsystem,status
 0x71001b3694,192,fn_71001b3694,unknown,msapi?,O
 0x71001b3754,296,fn_71001b3754,unknown,msapi?,O
 0x71001b387c,328,fn_71001b387c,unknown,msapi?,m
-0x71001b39c4,88,fn_71001b39c4,unknown,msapi?,U
+0x71001b39c4,88,fn_71001b39c4,unknown,msapi?,M
 0x71001b3a1c,12,msapi::res::CTextureResource::refl_Equals,reflection,msapi,O
 0x71001b3a28,8,msapi::res::CTextureResource::refl_Hash,reflection,msapi,O
 0x71001b3a30,12,msapi::res::CTextureResource::refl_TypeOf,reflection,msapi,O
@@ -3848,7 +3848,7 @@ address,size,name,name_source,subsystem,status
 0x71001c1020,16,fn_71001c1020,unknown,game/components?,O
 0x71001c1030,268,fn_71001c1030,unknown,unknown,O
 0x71001c113c,364,fn_71001c113c,unknown,unknown,m
-0x71001c12a8,344,fn_71001c12a8,unknown,unknown,U
+0x71001c12a8,344,fn_71001c12a8,unknown,unknown,M
 0x71001c1400,64,fn_71001c1400,unknown,unknown,O
 0x71001c1440,16,fn_71001c1440,unknown,game/components?,O
 0x71001c1450,44,fn_71001c1450,unknown,game/components?,O
