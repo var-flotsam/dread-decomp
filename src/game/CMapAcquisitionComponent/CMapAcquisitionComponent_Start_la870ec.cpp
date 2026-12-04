@@ -16,8 +16,6 @@
 #include "reflected/CSamusInteractMovementState/CParams.h"
 #include "types.h"
 
-extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));
-
 struct UnkTeleporterActor_b0233;
 struct UnkTeleporterObject_b0233;
 
