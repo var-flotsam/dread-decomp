@@ -27,7 +27,7 @@ Keep your context small. It is the main cost of this run.
 
 1. Read `build/lean/ctx/<addr>.txt` and, for your first function, `tools/batch/tips.md` (where a tip and the rules below disagree, the
    rules win). The context ends with the reference matches ("Reference matches" below): read them before you
-   write a line.
+   write a line. Before them there may be a prior non-matching attempt ("A prior attempt" below).
 2. Write the target file (replace `<What>` with one readable word for what the function does, e.g.
    `src/game/CFoo/CFoo_Reset_l3a7f10.cpp`). The function is at global scope, named `fn_<addr>`.
 3. Run try.py. Revise from the diff and its KIND line (fix calls first, then control flow, then
@@ -39,6 +39,8 @@ Keep your context small. It is the main cost of this run.
    an attempt (a few are free). Use the whole budget: don't stop early on a low score, since one extra or
    missing instruction near the top shifts everything after it and can make a near-match score under 50%.
    When the budget is spent, go to step 5 with what you have: no other way of grading, and no further edits.
+   If try.py prints `VERIFIER CHANGED` or `VERIFIER CHECK`, stop: write the result as `skipped` with that line
+   as the blocker. Never edit try.py, tools/trymatch.py or any other tool.
    The game was built without strict aliasing, and so is our build: every store may alias a later load, so
    write plain stores (no unions, `memcpy` or `may_alias` to force a reload). Where the original keeps a
    value in a register across a store, our text should read it once too: a local, a member function that
@@ -88,6 +90,24 @@ Rules for both:
 - It is a guide, not a template. Your function does what your disassembly does: where they part, follow the
   disassembly. Don't copy a reference's comment, name or address into your file.
 - "There is no reference" means nothing close has been matched yet: write from the disassembly alone.
+
+## A prior attempt
+
+Most functions in a batch were tried before. When one was, its context has a block between
+`----- prior attempt -----` and `----- end of the prior attempt -----`, headed by its file under `drafts/`, its
+recorded difference (`operations`, `control flow`, `calls`, `registers or order` or `build fails`), its
+similarity and the note its run left. Rules:
+- It is an earlier attempt that did NOT match, not a reference and not a template. It may have wrong types,
+  wrong callees or wrong control flow; where it and the disassembly part, the disassembly is right.
+- Improve on it: start from its structure, declarations and struct layouts where they fit, and fix what its
+  difference names first (`calls` before `control flow` before `operations`). If it is `registers or order`,
+  the function is close: write it as it reads, grade it, and report `registers` or `order` without spending
+  attempts on register choice.
+- A long draft is cut; the line at the cut names the file, which you may read for the rest (it counts as one
+  of your two extra files).
+- try.py does not grade the same text twice in a run (comments and whitespace aside): a text it has graded
+  prints `ALREADY GRADED` with the result it had then and costs no attempt. Change something before you grade
+  again.
 
 ## Readable first (this outranks a match)
 
