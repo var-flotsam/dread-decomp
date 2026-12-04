@@ -24,6 +24,7 @@ struct UnkElemArray2661 {
     u32 count;  // 0x8
 };
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710106ef8c(UnkElemArray2661* self, const u32* index) {
     u64 i = (u64)*index * 3 / 3;
     if ((u32)i < self->count) {

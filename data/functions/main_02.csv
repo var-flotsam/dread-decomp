@@ -425,7 +425,7 @@ address,size,name,name_source,subsystem,status
 0x710020da14,8,fn_710020da14,unknown,unknown,O
 0x710020da1c,236,fn_710020da1c,unknown,unknown,O
 0x710020db08,60,fn_710020db08,unknown,engine/reflection?,O
-0x710020db44,148,fn_710020db44,unknown,engine/reflection?,U
+0x710020db44,148,fn_710020db44,unknown,engine/reflection?,M
 0x710020dbd8,308,SyncSourceSettingsAndApplyBSphereRadius,inferred,engine/reflection?,O
 0x710020dd0c,52,fn_710020dd0c,unknown,game/components?,O
 0x710020dd40,100,fn_710020dd40,unknown,engine/reflection?,O
@@ -3738,7 +3738,7 @@ address,size,name,name_source,subsystem,status
 0x71002ac720,300,fn_71002ac720,unknown,ai/navmesh?,U
 0x71002ac84c,472,fn_71002ac84c,unknown,ai/navmesh?,U
 0x71002aca24,28,fn_71002aca24,unknown,ai/navmesh?,O
-0x71002aca40,364,fn_71002aca40,unknown,ai/navmesh?,U
+0x71002aca40,364,fn_71002aca40,unknown,ai/navmesh?,M
 0x71002acbac,308,fn_71002acbac,unknown,ai/navmesh?,O
 0x71002acce0,144,fn_71002acce0,unknown,ai/navmesh?,O
 0x71002acd70,4,navmesh::SNavMeshPath::refl_AddAttributes,reflection,ai/navmesh,O

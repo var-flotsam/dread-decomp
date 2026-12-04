@@ -33,3 +33,4 @@ UnkGunBeam_ovb0070* fn_7100840828(UnkSamusGun_ovb0070* self);
 base::reflection::ReflectedObject* fn_71008407d8(UnkGunComponent* self);
 extern void* g_unk_7101a77bc0[];
 extern void* g_unk_7101a77dc8[];
+void fn_710083b0b4(void*, void*);

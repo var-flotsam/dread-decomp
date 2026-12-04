@@ -869,7 +869,7 @@ address,size,name,name_source,subsystem,status
 0x7100b18834,60,fn_7100b18834,unknown,gui?,O
 0x7100b18870,8,fn_7100b18870,unknown,gui?,O
 0x7100b18878,88,fn_7100b18878,unknown,gui?,O
-0x7100b188d0,324,fn_7100b188d0,unknown,gui?,U
+0x7100b188d0,324,fn_7100b188d0,unknown,gui?,M
 0x7100b18a14,488,fn_7100b18a14,unknown,gui?,U
 0x7100b18bfc,460,fn_7100b18bfc,unknown,gui?,O
 0x7100b18dc8,440,fn_7100b18dc8,unknown,gui?,O
@@ -5371,7 +5371,7 @@ address,size,name,name_source,subsystem,status
 0x7100bddb58,388,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_InitClass,reflection,game/characters,O
 0x7100bddcdc,340,fn_7100bddcdc,unknown,game/characters?,O
 0x7100bdde30,36,fn_7100bdde30,unknown,game/characters?,O
-0x7100bdde54,344,fn_7100bdde54,unknown,game/characters?,U
+0x7100bdde54,344,fn_7100bdde54,unknown,game/characters?,M
 0x7100bddfac,28,fn_7100bddfac,unknown,game/characters?,O
 0x7100bddfc8,12,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Equals,reflection,game/characters,O
 0x7100bddfd4,8,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Hash,reflection,game/characters,O

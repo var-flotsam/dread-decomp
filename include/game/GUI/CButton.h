@@ -6,6 +6,8 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
 
+struct UnkGuiButtonFocus_ovb0000;
+struct UnkObj_7100af65b4;
 struct UnkButtonClassData_l1c1530;
 struct UnkGuiButton;
 struct UnkGuiButtonIds;
@@ -21,3 +23,5 @@ void fn_71011c0158(UnkGuiDisplayObject* self);
 // Selects what the button's label for `state` (0 to 3) names.
 void fn_71011bf744(UnkGuiButtonIds* button, u32 state);
 extern UnkButtonClassData_l1c1530 g_unk_7172a0d340 __attribute__((visibility("hidden")));
+void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self);
+UnkGuiDisplayObject* fn_71011c068c(UnkObj_7100af65b4* self);

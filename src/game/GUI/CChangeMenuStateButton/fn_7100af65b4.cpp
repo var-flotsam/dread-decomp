@@ -1,6 +1,7 @@
 // Puts an object's state index in a property bag and sends it to the GUI root as a message
 // (built by fn_710120235c around the object's target). Layouts are placeholders.
 #include "../../../game_s7/UnkPropBagS7.h"
+#include "game/GUI/CButton.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkGuiRoot.h"
 
@@ -15,8 +16,6 @@ struct UnkMsg_7100af65b4 : UnkGuiEvent {
     UnkMsg_7100af65b4(UnkGuiDisplayObject* target, const s32& kind, UnkPropBag* bag) { fn_710120235c(this, target, &kind, bag); }
     ~UnkMsg_7100af65b4() { fn_7101202488(this); }
 };
-
-UnkGuiDisplayObject* fn_71011c068c(UnkObj_7100af65b4* self);
 
 void CChangeMenuStateButton_SendNewStateIdxMessage(UnkObj_7100af65b4* self) {
     UnkPropBag bag;

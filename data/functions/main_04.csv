@@ -475,7 +475,7 @@ address,size,name,name_source,subsystem,status
 0x710041c440,48,fn_710041c440,unknown,game/characters?,O
 0x710041c470,4,fn_710041c470,unknown,game/characters?,O
 0x710041c474,36,fn_710041c474,unknown,game/characters?,O
-0x710041c498,212,fn_710041c498,unknown,game/characters?,U
+0x710041c498,212,fn_710041c498,unknown,game/characters?,M
 0x710041c56c,28,fn_710041c56c,unknown,game/characters?,O
 0x710041c588,28,fn_710041c588,unknown,game/characters?,O
 0x710041c5a4,36,fn_710041c5a4,unknown,game/characters?,O
@@ -5539,7 +5539,7 @@ address,size,name,name_source,subsystem,status
 0x71004e44d8,308,fn_71004e44d8,unknown,game/ai?,O
 0x71004e460c,128,CDredhedDiveAttack_CanStart,inferred,game/ai?,O
 0x71004e468c,640,fn_71004e468c,unknown,game/ai?,U
-0x71004e490c,300,fn_71004e490c,unknown,game/ai?,U
+0x71004e490c,300,fn_71004e490c,unknown,game/ai?,M
 0x71004e4a38,2348,fn_71004e4a38,unknown,game/ai?,U
 0x71004e5364,228,fn_71004e5364,unknown,game/ai?,O
 0x71004e5448,1164,fn_71004e5448,unknown,game/ai?,U

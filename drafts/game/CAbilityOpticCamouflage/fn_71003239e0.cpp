@@ -10,7 +10,6 @@ struct UnkListener_b40;
 
 void fn_71002f9de8(UnkAbility_b60a2* self, void*);
 void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
-void fn_710083b0b4(void*, void*);
 
 struct UnkOpticState_l3239e0 {
     u8 pad_0x0[0x10];

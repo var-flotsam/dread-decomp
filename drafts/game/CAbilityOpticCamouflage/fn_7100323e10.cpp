@@ -13,7 +13,6 @@ struct UnkPlayerMovement;
 
 void fn_71010d7c8c(UnkPlayerMovement* self, bool value);
 void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
-void fn_710083b0b4(void*, void*);
 
 struct UnkOpticFlags_l323e10 {
     u8 pad_0x0[0x35c];
@@ -63,6 +62,7 @@ struct UnkOpticAbility_l323e10 {
 static_assert(__builtin_offsetof(UnkOpticAbility_l323e10, phase) == 0x394, "layout");
 static_assert(__builtin_offsetof(UnkOpticAbility_l323e10, listener) == 0x3a0, "layout");
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100323e10(UnkOpticAbility_l323e10* self, s32 kind) {
     if (void* movement = self->owner->actor->movement)
         fn_71009eaa88(movement);

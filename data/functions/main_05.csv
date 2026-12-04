@@ -923,7 +923,7 @@ address,size,name,name_source,subsystem,status
 0x7100550e18,112,fn_7100550e18,unknown,game?,M
 0x7100550e88,172,CEmmyAIComponent_IsCollisionHeadPart,inferred,unknown,O
 0x7100550f34,1340,fn_7100550f34,unknown,unknown,U
-0x7100551470,184,fn_7100551470,unknown,unknown,U
+0x7100551470,184,fn_7100551470,unknown,unknown,M
 0x7100551528,4,fn_7100551528,unknown,unknown,O
 0x710055152c,28,fn_710055152c,unknown,ai/behaviortree?,O
 0x7100551548,64,fn_7100551548,unknown,unknown,O
@@ -934,7 +934,7 @@ address,size,name,name_source,subsystem,status
 0x7100551ce4,180,fn_7100551ce4,unknown,unknown,O
 0x7100551d98,180,fn_7100551d98,unknown,unknown,O
 0x7100551e4c,192,fn_7100551e4c,unknown,engine/reflection?,M
-0x7100551f0c,188,fn_7100551f0c,unknown,engine/reflection?,U
+0x7100551f0c,188,fn_7100551f0c,unknown,engine/reflection?,M
 0x7100551fc8,472,fn_7100551fc8,unknown,unknown,U
 0x71005521a0,372,fn_71005521a0,unknown,game/characters?,O
 0x7100552314,8,fn_7100552314,unknown,game/ai?,O
@@ -1527,7 +1527,7 @@ address,size,name,name_source,subsystem,status
 0x7100566480,536,fn_7100566480,unknown,unknown,O
 0x7100566698,336,fn_7100566698,unknown,unknown,O
 0x71005667e8,192,fn_71005667e8,unknown,unknown,O
-0x71005668a8,136,fn_71005668a8,unknown,unknown,U
+0x71005668a8,136,fn_71005668a8,unknown,unknown,M
 0x7100566930,4284,fn_7100566930,unknown,ai/navmesh?,m
 0x71005679f0,2892,fn_71005679f0,unknown,ai/navmesh?,m
 0x7100568540,1824,fn_7100568540,unknown,ai/navmesh?,m
@@ -2591,7 +2591,7 @@ address,size,name,name_source,subsystem,status
 0x7100596890,36,fn_7100596890,unknown,game/ai?,O
 0x71005968b4,96,fn_71005968b4,unknown,game/ai?,O
 0x7100596914,540,fn_7100596914,unknown,game/ai?,O
-0x7100596b30,160,fn_7100596b30,unknown,game/ai?,U
+0x7100596b30,160,fn_7100596b30,unknown,game/ai?,M
 0x7100596bd0,752,fn_7100596bd0,unknown,game/ai?,m
 0x7100596ec0,28,fn_7100596ec0,unknown,game/ai?,O
 0x7100596edc,12,CGooplotUndoJumpAttack::refl_Equals,reflection,game/ai,O
@@ -2896,7 +2896,7 @@ address,size,name,name_source,subsystem,status
 0x71005a39f4,64,fn_71005a39f4,unknown,game/characters?,O
 0x71005a3a34,44,fn_71005a3a34,unknown,game/characters?,O
 0x71005a3a60,312,fn_71005a3a60,unknown,game/characters?,O
-0x71005a3b98,320,fn_71005a3b98,unknown,game/characters?,U
+0x71005a3b98,320,fn_71005a3b98,unknown,game/characters?,M
 0x71005a3cd8,92,fn_71005a3cd8,unknown,game/characters?,O
 0x71005a3d34,28,fn_71005a3d34,unknown,game/characters?,O
 0x71005a3d50,28,fn_71005a3d50,unknown,game/characters?,O

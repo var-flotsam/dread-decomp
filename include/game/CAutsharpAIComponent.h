@@ -14,3 +14,4 @@ extern void* g_unk_7101a2e208[];  // The member's vtable.
 extern void* g_unk_7101a2e1c0[];  // The member's vtable.
 bool fn_71003cb4f8(UnkAutsharpAI_b0117* self);
 void fn_71003cb864(UnkAutsharpAI_b0117* self);
+extern void* g_unk_7101a2e1e8[];

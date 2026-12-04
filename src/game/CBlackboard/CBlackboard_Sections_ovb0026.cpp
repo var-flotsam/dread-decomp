@@ -24,6 +24,7 @@
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
+#include "game/UnkTU1648.h"
 #include "game/UnkTU80.h"
 #include "game/UnkTU83.h"
 #include "game/UnkTU92.h"
@@ -42,8 +43,6 @@ void fn_71000d97fc(UnkKeyedArray_b62a1<UnkMovedStrId_b62a1>* self, u32 capacity)
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
-
-void fn_7100af0030(UnkSectionData* self, const UnkSectionData* other);
 
 using UnkNameSet_b0026 = base::global::CRntSmallDictionary<CStrId, CStrId>;
 

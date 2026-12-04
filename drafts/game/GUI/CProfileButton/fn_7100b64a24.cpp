@@ -4,6 +4,7 @@
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CButton.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -23,9 +24,7 @@ void fn_7100afa4c0(UnkEntryData_b0235* self, const UnkEntryData_b0235* other);
 // As src/game/GUI/CButton/CButton_Focus_ovb0000.cpp and src/game/GUI/CChangeMenuStateButton/fn_7100af65b4.cpp
 // declare them.
 struct UnkGuiButtonFocus_ovb0000;
-void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self);
 struct UnkObj_7100af65b4;
-UnkGuiDisplayObject* fn_71011c068c(UnkObj_7100af65b4* self);
 
 // A profile slot's entry, copied out of line (fn_7100afa4c0): whether the slot is used, then the
 // profile's name, the only member that needs destroying.
@@ -68,6 +67,7 @@ static inline UnkGuiDisplayObject* AsClass(UnkGuiDisplayObject* obj) {
     return obj;
 }
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100b64a24(UnkProfileButton_lb64a24* self) {
     fn_71011bf558(reinterpret_cast<UnkGuiButtonFocus_ovb0000*>(self));
     UnkGuiDisplayObject* container =

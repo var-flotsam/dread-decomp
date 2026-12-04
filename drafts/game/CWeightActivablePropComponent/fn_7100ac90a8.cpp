@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CWeightActivablePropComponent.h"
 #include "game/UnkComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -12,9 +13,7 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-extern void* g_unk_7101a971b8[];
 extern void* g_unk_7101a97420[];
-extern void* g_unk_7101a97478[];
 
 struct UnkWeightLink_lac90a8 {
     virtual void vf_0x0();
@@ -66,6 +65,7 @@ struct UnkWeightDtor_lac90a8 : UnkBaseComponent {
 static_assert(__builtin_offsetof(UnkWeightDtor_lac90a8, listener.link) == 0x1f8, "link");
 static_assert(__builtin_offsetof(UnkWeightDtor_lac90a8, table) == 0x210, "table");
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_7100ac90a8(UnkWeightDtor_lac90a8* self) {
     self->vtable = g_unk_7101a971b8 + 2;
     self->field_0x40 = g_unk_7101a971b8 + 0x34;

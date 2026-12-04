@@ -6,6 +6,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkTU107.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -41,7 +42,6 @@ struct UnkContactBuffer {
 };
 
 struct UnkCapsule2D;
-bool fn_710010f838(const UnkCircle2D* circle, const UnkCapsule2D* capsule, f32 tolerance);
 
 // The 2D tests' tolerance (0.001).
 extern const f32 g_unk_7101647774;

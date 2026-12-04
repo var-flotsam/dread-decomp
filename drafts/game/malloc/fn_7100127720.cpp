@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "game/UnkTU107.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -39,7 +40,6 @@ struct UnkContactBuffer {
 };
 
 struct UnkCapsule2D;
-bool fn_710010f838(const UnkCircle2D* circle, const UnkCapsule2D* capsule, f32 tolerance);
 
 // Appends a cleared point and returns its index (the count itself once it reaches ~0).
 static inline u32 AddPoint(UnkContactBuffer<2>* out) {

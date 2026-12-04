@@ -1491,7 +1491,7 @@ address,size,name,name_source,subsystem,status
 0x7101046d58,252,fn_7101046d58,unknown,unknown,O
 0x7101046e54,36,fn_7101046e54,unknown,unknown,O
 0x7101046e78,496,fn_7101046e78,unknown,game?,U
-0x7101047068,272,fn_7101047068,unknown,game?,U
+0x7101047068,272,fn_7101047068,unknown,game?,M
 0x7101047178,144,fn_7101047178,unknown,unknown,O
 0x7101047208,104,fn_7101047208,unknown,unknown,O
 0x7101047270,112,fn_7101047270,unknown,unknown,O
@@ -1943,7 +1943,7 @@ address,size,name,name_source,subsystem,status
 0x71010598e0,236,fn_71010598e0,unknown,game/components?,O
 0x71010599cc,56,fn_71010599cc,unknown,game/components?,O
 0x7101059a04,84,fn_7101059a04,unknown,unknown,O
-0x7101059a58,196,fn_7101059a58,unknown,game/components?,U
+0x7101059a58,196,fn_7101059a58,unknown,game/components?,M
 0x7101059b1c,224,fn_7101059b1c,unknown,unknown,O
 0x7101059bfc,324,fn_7101059bfc,unknown,unknown,O
 0x7101059d40,248,fn_7101059d40,unknown,unknown,O
@@ -2243,7 +2243,7 @@ address,size,name,name_source,subsystem,status
 0x710105ed38,96,fn_710105ed38,unknown,engine/reflection?,O
 0x710105ed98,16,fn_710105ed98,unknown,engine/reflection?,O
 0x710105eda8,16,fn_710105eda8,unknown,engine/reflection?,O
-0x710105edb8,260,fn_710105edb8,unknown,engine/reflection?,U
+0x710105edb8,260,fn_710105edb8,unknown,engine/reflection?,M
 0x710105eebc,20,fn_710105eebc,unknown,engine/reflection?,O
 0x710105eed0,40,fn_710105eed0,unknown,engine/reflection?,O
 0x710105eef8,60,fn_710105eef8,unknown,engine/reflection?,O
@@ -4122,7 +4122,7 @@ address,size,name,name_source,subsystem,status
 0x71010c903c,4,fn_71010c903c,unknown,game?,O
 0x71010c9040,40,fn_71010c9040,unknown,game?,O
 0x71010c9068,88,fn_71010c9068,unknown,game?,O
-0x71010c90c0,284,fn_71010c90c0,unknown,game?,U
+0x71010c90c0,284,fn_71010c90c0,unknown,game?,M
 0x71010c91dc,348,fn_71010c91dc,unknown,game?,O
 0x71010c9338,564,fn_71010c9338,unknown,game?,O
 0x71010c956c,8,fn_71010c956c,unknown,game?,O
@@ -4891,7 +4891,7 @@ address,size,name,name_source,subsystem,status
 0x71010fb43c,3132,fn_71010fb43c,unknown,unknown,U
 0x71010fc078,24,fn_71010fc078,unknown,unknown,O
 0x71010fc090,196,fn_71010fc090,unknown,game/components?,O
-0x71010fc154,160,fn_71010fc154,unknown,game?,U
+0x71010fc154,160,fn_71010fc154,unknown,game?,M
 0x71010fc1f4,144,fn_71010fc1f4,unknown,game?,O
 0x71010fc284,152,fn_71010fc284,unknown,unknown,m
 0x71010fc31c,128,CAIComponent_GetPathFirstLegStartX,inferred,unknown,O

@@ -10,8 +10,6 @@
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-extern void* g_unk_7101a2e1e8[];  // vtable
-
 // A string id's destructor on the pool `global` points to, inlined (decrement and test in two
 // steps).
 static inline void ReleaseId(StringPoolEntry*& data, StringPool*& global) {

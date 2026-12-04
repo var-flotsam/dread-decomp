@@ -344,7 +344,7 @@ address,size,name,name_source,subsystem,status
 0x7100a0f888,220,CDemolitionBlockSonarTargetComponent_DestroyAndDelete,inferred,game/components?,O
 0x7100a0f964,556,fn_7100a0f964,unknown,game/components?,U
 0x7100a0fb90,72,fn_7100a0fb90,unknown,game/components?,O
-0x7100a0fbd8,236,fn_7100a0fbd8,unknown,game/components?,U
+0x7100a0fbd8,236,fn_7100a0fbd8,unknown,game/components?,M
 0x7100a0fcc4,128,fn_7100a0fcc4,unknown,game/components?,M
 0x7100a0fd44,28,fn_7100a0fd44,unknown,game/components?,O
 0x7100a0fd60,132,fn_7100a0fd60,unknown,game/components?,O
@@ -4288,7 +4288,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab13c8,624,fn_7100ab13c8,unknown,game?,O
 0x7100ab1638,468,fn_7100ab1638,unknown,game?,O
 0x7100ab180c,196,fn_7100ab180c,unknown,game?,O
-0x7100ab18d0,432,fn_7100ab18d0,unknown,game?,U
+0x7100ab18d0,432,fn_7100ab18d0,unknown,game?,M
 0x7100ab1a80,204,fn_7100ab1a80,unknown,game?,O
 0x7100ab1b4c,32,fn_7100ab1b4c,unknown,game?,O
 0x7100ab1b6c,196,fn_7100ab1b6c,unknown,game?,O
@@ -4662,7 +4662,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac63c4,264,fn_7100ac63c4,unknown,game?,O
 0x7100ac64cc,116,fn_7100ac64cc,unknown,game?,O
 0x7100ac6540,452,fn_7100ac6540,unknown,game?,U
-0x7100ac6704,332,fn_7100ac6704,unknown,game?,U
+0x7100ac6704,332,fn_7100ac6704,unknown,game?,M
 0x7100ac6850,240,fn_7100ac6850,unknown,game?,O
 0x7100ac6940,28,fn_7100ac6940,unknown,game?,O
 0x7100ac695c,132,fn_7100ac695c,unknown,game?,O

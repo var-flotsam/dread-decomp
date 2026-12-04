@@ -4,6 +4,11 @@
 // 0x710082d53c-0x710082f30c). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkTimelineComponent;
+struct WeakHandle;
+
 extern void* g_unk_7101a77000[];  // The listener's vtable.
 extern void* g_unk_7101a76dc0[];  // The class's vtable.
 void* fn_710082e510(void* key);
+void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
