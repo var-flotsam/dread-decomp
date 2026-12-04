@@ -155,6 +155,13 @@ class Index:
         """Up to k references for the function at addr: dicts with addr, size, file, line, lined, named, shared
         (the callees and globals both name), of (how many this function names) and same (the share of
         instructions equal place for place, for a reference of the same length)."""
+        return self.search(addr, size, k)[0]
+
+    def search(self, addr, size, k=3):
+        """(nearest(addr, size, k), best): `best` is {"lined", "ref"}, the highest `lined` score of the shortlist
+        against any matched hand-written function, before the clean-file filter and the MIN_LINED floor (0.0 and
+        None when there is no candidate). prepare.py --order nearest sorts by it: in 10,063 recorded attempts it
+        predicted a match better than anything else measured (AUC 0.71; size alone 0.50)."""
         b = self.code(addr, size)
         toks = tokens(b, addr)
         refs = set(nearcopy.refs(addr, b))
@@ -168,8 +175,12 @@ class Index:
             both = refs & set(self.refs[a])
             return (sum(ref_weight[r] for r in both) / sum(ref_weight.values()) if refs else 0.0), sorted(both)
 
+        scores = {}
+
         def lined(a):
-            return difflib.SequenceMatcher(None, toks, self.toks[a], autojunk=False).ratio()
+            if a not in scores:
+                scores[a] = difflib.SequenceMatcher(None, toks, self.toks[a], autojunk=False).ratio()
+            return scores[a]
 
         def entry(a, how):
             share, both = named(a)
@@ -184,6 +195,18 @@ class Index:
         short = sorted(((w / (mine_total + self.total[a] - w), -abs(self.funcs[a][0] - size), -a)
                         for a, w in usable.items() if size / SIZE_RATIO <= self.funcs[a][0] <= size * SIZE_RATIO),
                        reverse=True)
+        # the best of the shortlist, every candidate counted (clean or not, under MIN_LINED or not)
+        top, top_ref, seen = 0.0, None, []
+        for _, _, neg in short:
+            a = -neg
+            if len(seen) >= SHORTLIST:
+                break
+            if self.toks[a] in seen:
+                continue
+            seen.append(self.toks[a])
+            if lined(a) > top:
+                top, top_ref = lined(a), a
+        best = {"lined": round(top, 4), "ref": top_ref}
         alike, seen = [], []
         for _, _, neg in short:
             a = -neg
@@ -218,7 +241,7 @@ class Index:
 
         picked = [(a, "alike") for a in alike[:1]] + [(a, "slot") for a in slot] + [(a, "names") for a in names]
         picked += [(a, "alike") for a in alike[1:] if a not in names and a not in slot]
-        return [entry(a, how) for a, how in picked[:k]]
+        return [entry(a, how) for a, how in picked[:k]], best
 
 
 def excerpt(lines, line):
