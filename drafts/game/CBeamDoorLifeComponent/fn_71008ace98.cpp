@@ -4,6 +4,7 @@
 // moved onto the timeline and the hit is kept), otherwise the count starts over. Returns 0. Names
 // and layouts are placeholders.
 #include "game/CCentralUnitCannonBeamMovementComponent.h"
+#include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
@@ -15,9 +16,6 @@ extern u64 g_unk_710164afd8;
 extern u64 g_unk_710164afe0;
 extern u64 g_unk_710164afe8;
 extern u64 g_unk_710164aff0;
-
-void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
 
 struct UnkBeamDoorLife_l8ace98;
 void fn_71008ad2b8(UnkBeamDoorLife_l8ace98* self);

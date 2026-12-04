@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
 #include "game/CNavMeshItemComponent.h"
+#include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2523.h"
@@ -18,8 +19,6 @@ struct UnkLockOnTarget_A5_b68 {
 };
 
 UnkLockOnTarget_A5_b68* fn_710031ca1c(u64 key);
-void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
-void fn_710082efe8(UnkTimelineComponent* timeline, WeakHandle** out);
 u32 fn_7100883d84(char* p0, char* p1);
 
 struct UnkClone_fn_710082d0ac;

@@ -3,14 +3,13 @@
 // Names and layouts are placeholders.
 #include "game/CAbilityGhostAura.h"
 #include "game/CComponent.h"
+#include "game/CWeightActivablePropComponent.h"
 #include "types.h"
 
 struct UnkWeightList;
 void fn_7100acac2c(UnkWeightList* self);
 
-extern void* g_unk_7101a971b8[];
 extern void* g_unk_7101a973c8[];
-extern void* g_unk_7101a97478[];
 
 struct UnkWeightActivable {
     void** vtable;

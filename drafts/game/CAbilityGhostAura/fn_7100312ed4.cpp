@@ -43,6 +43,7 @@ static inline f32 ForKey(u64 key, f32 reach, f32 cap) {
 
 // Steps through the animation half a frame at a time until the motion's sideways offset falls under the
 // threshold; the two capped animations never report more than 5 (2.5 while field_0x498 is set).
+// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 f32 fn_7100312ed4(UnkGhostAura_l312ed4* self, const u64* key, f32 threshold) {
     f32 reach = 0.0f;
     f32 cap;

@@ -22,7 +22,6 @@ __attribute__((visibility("hidden"))) extern UnkAimTrackDesc_l344190 g_unk_71726
 
 // Asks an animation for a track under `key` (of kind `kind`), described by `desc`.
 void fn_710117b598(void* animation, u64 key, u64 kind, const UnkAimTrackDesc_l344190* desc, bool flag);
-void fn_710083b0b4(void*, void*);
 void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
 
 // The string ids in the reflection singleton that name the tracks and their kind.

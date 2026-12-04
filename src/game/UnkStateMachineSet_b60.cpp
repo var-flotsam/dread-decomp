@@ -318,7 +318,6 @@ struct UnkSmLink1_b60 {
     u8 pad_0x0[0x10];
     UnkSmLink2_b60* field_0x10;
 };
-void fn_710083b0b4(void*, void*);
 extern const u64 g_unk_710164aea0 __attribute__((visibility("hidden")));
 
 struct UnkLauncherSm2_b60 {

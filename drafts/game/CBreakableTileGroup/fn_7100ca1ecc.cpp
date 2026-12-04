@@ -72,6 +72,7 @@ inline UnkQueryObj* TileAtCell(UnkTileGroup* group, s32 ix, s32 iy) {
     return &group->field_0x48[index];
 }
 
+// NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkTileQuery_A3_b64* fn_7100ca1ecc(base::reflection::ReflectedObject* object, const void* at, void* arg, bool clamp) {
     UnkTileGroup* group = (UnkTileGroup*)object;
     const f32* pos = (const f32*)at;

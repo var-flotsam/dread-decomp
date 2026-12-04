@@ -17,7 +17,6 @@ namespace base { namespace reflection { struct UnkTunable; } }
 
 f32 fn_7100d60238(void* shape);
 f32 fn_7100d60230(void* shape);
-void fn_7100d60184(void* shape, f32 scale);
 
 struct UnkMatrix44_7100078c9c {
     f32 m[16];

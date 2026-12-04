@@ -7,6 +7,7 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "types.h"
 
+struct UnkWeakTarget;
 struct UnkTimelineComponent;
 
 void fn_7100a2d4d0(void*, void*);
@@ -17,3 +18,4 @@ extern char g_unk_7101a8de78[];
 extern char g_unk_7101a8de98[];
 void fn_7100a2e30c(base::UnkCountedDeferredSet<void>* self, void* value);
 void fn_7100a2e4a0(base::UnkCountedDeferredWalk<void>* walk);
+void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);

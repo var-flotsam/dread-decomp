@@ -11,6 +11,7 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
+#include "game/UnkBufferStringPool.h"
 
 using base::global::CRntString;
 
@@ -41,7 +42,6 @@ struct UnkPad118 {
     __attribute__((always_inline)) UnkPad118(UnkPad118&&) {}
 };
 
-extern void* g_unk_7101a1b5a0[];
 using UnkString20_118 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
 
 struct UnkRecord118_b49 {
@@ -80,6 +80,7 @@ struct UnkKeyed118Array_b49 {
 
 void fn_7100eae334(UnkKeyed118Array_b49* self, u32 capacity);
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 UnkRecord118_b49* fn_7100eae988(UnkKeyed118Array_b49* self, const u32* key, UnkRecord118_b49* record) {
     if (self->count == self->capacity)
         fn_7100eae334(self, self->count + self->field_0x18);

@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/GUI/CButton.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CLabel.h"
 #include "game/UnkGameManager.h"
@@ -22,7 +23,6 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkGuiButtonFocus_ovb0000;
-void fn_71011bf558(UnkGuiButtonFocus_ovb0000* self);
 
 struct UnkColor_lb02ff8 {
     f32 r, g, b, a;

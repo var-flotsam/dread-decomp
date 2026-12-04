@@ -13,6 +13,7 @@
 #include "base/math/UnkScaleTolerance.h"
 #include "game/UnkBox2D.h"
 #include "game/UnkContact2D.h"
+#include "game/UnkTU107.h"
 #include "game/UnkTU110.h"
 #include "game/malloc.h"
 #include "types.h"
@@ -941,7 +942,6 @@ bool fn_7100129ff0(const UnkBox2D* box, const UnkShape8Geometry* shape, UnkConta
 // A circle against a segment (declared as src/game/UnkCollisionContacts.cpp does; against two circles
 // is in game/malloc.h), and whether a circle lies inside a capsule (within `tolerance`).
 bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out, bool flag);
-bool fn_710010f838(const UnkCircle2D* circle, const UnkCapsule2D* capsule, f32 tolerance);
 
 // A circle against a capsule, as fn_7100129ff0 (the list is not checked for four contacts after the
 // upper circle). With no contact and `flag` set, a circle inside the capsule gives a contact at the
