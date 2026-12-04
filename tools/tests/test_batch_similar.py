@@ -167,6 +167,50 @@ class Nearest(unittest.TestCase):
             self.assertEqual(t.index().nearest(BASE + 0x800, 36), [])
 
 
+class Best(unittest.TestCase):
+    """Index.search's `best`: the score prepare.py --order nearest sorts by, before the clean-file filter and the
+    MIN_LINED floor."""
+
+    def test_the_best_is_the_reference_that_lines_up(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Nearest().tree(tmp)
+            refs, best = t.index().search(BASE + 0x800, 36)
+            self.assertEqual(best, {"lined": 1.0, "ref": BASE + 0x100})
+            self.assertEqual(refs, t.index().nearest(BASE + 0x800, 36))
+
+    def test_a_file_not_shown_still_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Nearest().tree(tmp)
+            t.add(BASE + 0x100, getter(BASE + 0x100, 8, 0x10, HELPER), "src/game/CFoo/CFoo_Get_l000100.cpp",
+                  "void fn_7100000100(void* self) {\n    asm volatile(\"\" ::: \"memory\");\n}\n")
+            refs, best = t.index().search(BASE + 0x800, 36)
+            self.assertNotIn(BASE + 0x100, [r["addr"] for r in refs])
+            self.assertEqual(best, {"lined": 1.0, "ref": BASE + 0x100})
+
+    def test_a_score_under_the_floor_still_counts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Tree(tmp)
+            pc = BASE + 0x100   # the same callee and global, otherwise little alike
+            t.add(pc, words(STP, adrp(9, pc + 4, GLOBAL), add_imm(9, 9, GLOBAL & 0xFFF), bl(pc + 12, HELPER),
+                            *[ldr_w(k % 4, 0, 4 * k) for k in range(12)], LDP, RET),
+                  "src/game/CFoo/CFoo_l000100.cpp")
+            for i in range(8):
+                a = BASE + 0x1000 + 0x100 * i
+                t.add(a, words(*[movz(k % 8, k + i) for k in range(6 + i)], RET), f"src/game/CBar/CBar_l{i}.cpp")
+            t.add(BASE + 0x800, getter(BASE + 0x800, 10, 0x48, HELPER), status="U")
+            refs, best = t.index().search(BASE + 0x800, 36)
+            self.assertEqual(best["ref"], pc)
+            self.assertGreater(best["lined"], 0.0)
+            self.assertLess(best["lined"], similar.MIN_LINED)
+            self.assertNotIn(pc, [r["addr"] for r in refs if r["kind"] == "alike"])
+
+    def test_no_candidate_is_zero(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Tree(tmp)
+            t.add(BASE + 0x800, getter(BASE + 0x800, 10, 0x48, HELPER), status="U")
+            self.assertEqual(t.index().search(BASE + 0x800, 36), ([], {"lined": 0.0, "ref": None}))
+
+
 class SlotSiblings(unittest.TestCase):
     """A matched function in the same virtual slot (tools/vtables.py) is shown second, however unlike its code."""
 
