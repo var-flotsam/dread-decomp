@@ -547,7 +547,7 @@ address,size,name,name_source,subsystem,status
 0x7101023490,180,fn_7101023490,unknown,engine/reflection?,O
 0x7101023544,164,CSoundManager_DestroyAndDelete,inferred,engine/reflection?,O
 0x71010235e8,180,fn_71010235e8,unknown,engine/reflection?,O
-0x710102369c,1128,fn_710102369c,unknown,engine/reflection?,U
+0x710102369c,1128,fn_710102369c,unknown,engine/reflection?,O
 0x7101023b04,312,fn_7101023b04,unknown,engine/reflection?,O
 0x7101023c3c,576,CSoundManager_UpdateSoundSystemAndPruneDeadRefs,inferred,engine/reflection?,O
 0x7101023e7c,24,fn_7101023e7c,unknown,engine/reflection?,O

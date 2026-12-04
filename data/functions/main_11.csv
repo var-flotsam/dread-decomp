@@ -1133,7 +1133,7 @@ address,size,name,name_source,subsystem,status
 0x710114477c,736,fn_710114477c,unknown,game/components?,U
 0x7101144a5c,11788,fn_7101144a5c,unknown,game/components?,U
 0x7101147868,4868,CInventoryComponent_AppendSamusInventoryRecord,inferred,game/components?,O
-0x7101148b6c,1388,fn_7101148b6c,unknown,game/components?,U
+0x7101148b6c,1388,fn_7101148b6c,unknown,game/components?,O
 0x71011490d8,28,fn_71011490d8,unknown,game/components?,O
 0x71011490f4,132,fn_71011490f4,unknown,game/components?,O
 0x7101149178,28,fn_7101149178,unknown,game/components?,O
@@ -2537,7 +2537,7 @@ address,size,name,name_source,subsystem,status
 0x71011b2cf0,340,fn_71011b2cf0,unknown,gui?,O
 0x71011b2e44,240,fn_71011b2e44,unknown,unknown,O
 0x71011b2f34,36,fn_71011b2f34,unknown,unknown,O
-0x71011b2f58,1140,fn_71011b2f58,unknown,unknown,U
+0x71011b2f58,1140,fn_71011b2f58,unknown,unknown,O
 0x71011b33cc,320,fn_71011b33cc,unknown,unknown,O
 0x71011b350c,320,fn_71011b350c,unknown,unknown,O
 0x71011b364c,284,fn_71011b364c,unknown,script/bindings?,O

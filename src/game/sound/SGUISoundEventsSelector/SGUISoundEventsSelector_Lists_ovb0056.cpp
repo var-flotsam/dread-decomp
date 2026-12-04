@@ -21,8 +21,6 @@
 
 using base::IAllocator;
 
-extern void* g_unk_7101caba70[];  // the sound list's vtable group (two address points)
-
 // A list of playing sounds: entries of two handles (0x20 bytes) with a parallel key array, from an
 // allocator, plus a counted resource. fn_7100fcb0f8 is its destructor, fn_7100fcb190 the deleting one.
 struct UnkSoundList_ovb56 {

@@ -683,7 +683,7 @@ address,size,name,name_source,subsystem,status
 0x7100218aa0,100,fn_7100218aa0,unknown,unknown,O
 0x7100218b04,100,fn_7100218b04,unknown,unknown,O
 0x7100218b68,368,fn_7100218b68,unknown,script/bindings?,O
-0x7100218ce0,1108,fn_7100218ce0,unknown,unknown,U
+0x7100218ce0,1108,fn_7100218ce0,unknown,unknown,O
 0x7100219134,112,fn_7100219134,unknown,unknown,O
 0x71002191a4,108,fn_71002191a4,unknown,unknown,O
 0x7100219210,132,fn_7100219210,unknown,unknown,O

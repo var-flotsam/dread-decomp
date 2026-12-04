@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkSoundSystem_b65a1;
 struct UnkSoundSettings_ovb0074;
 struct UnkSoundSystemMasks_ovb0074;
 struct UnkSoundRef_A5_b76;
@@ -39,3 +40,5 @@ extern UnkSoundSettings_ovb0074 g_unk_7108b6c5f0;
 void CSoundSystem_SetGroupsMuted(UnkSoundSystemMasks_ovb0074* self, bool on, const u32* mask);
 void fn_7100108c94(UnkSoundMgr* self, const base::global::CFilePathStrId* path);
 void fn_7100108b34(UnkSoundMgr* self, u32 group, bool on, f32 fade);
+void fn_7100108030(UnkSoundSystem_b65a1* self, bool a, bool b);
+void fn_7100108b1c(UnkSoundMgr* manager);

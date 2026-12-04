@@ -1232,6 +1232,37 @@ class Resume(unittest.TestCase):
             self.assertEqual(equiv_test.read_resume([a, b])[0x10]["verdict"], "behaves")
             self.assertEqual(equiv_test.read_resume([b, a])[0x10]["verdict"], "fail")
 
+    def test_release_drops_one_function_s_state_and_no_other(self):
+        # (a run over a long list holds steady memory: what judging a function left is dropped after its verdict)
+        import gc
+        import types
+        import weakref
+
+        class Run:   # stands for an emulator machine and the memory it holds
+            pass
+        done, next_one = Run(), Run()
+        gone = weakref.ref(done)
+        oracle = types.SimpleNamespace(orig_runs={0x10: [(0, {}, done)], 0x20: [(0, {}, next_one)]},
+                                       retry_runs={(0x10, 0, ()): done}, dicts={0x10: (1,), 0x20: (2,)})
+        tables = (equiv_test.LAST, equiv_test.EXTRA, equiv_test.EQUIVALENT, equiv_test.ALIAS_STATS)
+        saved = [dict(t) for t in tables]
+        try:
+            for t in tables:
+                t[0x10] = ([(0, {}, done)], None)
+                t[0x20] = ([(0, {}, next_one)], None)
+            equiv_test.release(oracle, 0x10)
+            del done
+            gc.collect()
+            self.assertIsNone(gone())
+            self.assertEqual((list(oracle.orig_runs), oracle.retry_runs, list(oracle.dicts)), ([0x20], {}, [0x20]))
+            for t in tables:
+                self.assertNotIn(0x10, t)
+                self.assertIn(0x20, t)
+        finally:
+            for t, s in zip(tables, saved):
+                t.clear()
+                t.update(s)
+
     def test_resumed_needs_same_code_and_rules(self):
         equiv_test.DONE.clear()
         equiv_test.DONE[0x10] = {"address": "0x10", "digest": "a1:x", "verdict": "behaves"}

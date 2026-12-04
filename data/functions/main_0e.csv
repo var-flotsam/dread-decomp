@@ -9,7 +9,7 @@ address,size,name,name_source,subsystem,status
 0x7100e00cc0,692,fn_7100e00cc0,unknown,unknown,O
 0x7100e00f74,300,fn_7100e00f74,unknown,unknown,O
 0x7100e010a0,196,fn_7100e010a0,unknown,game/ai?,O
-0x7100e01164,1108,fn_7100e01164,unknown,unknown,U
+0x7100e01164,1108,fn_7100e01164,unknown,unknown,O
 0x7100e015b8,200,fn_7100e015b8,unknown,game/components?,O
 0x7100e01680,540,fn_7100e01680,unknown,unknown,m
 0x7100e0189c,220,fn_7100e0189c,unknown,unknown,O

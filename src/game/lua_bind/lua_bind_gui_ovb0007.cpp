@@ -37,6 +37,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2676.h"
 #include "game/UnkTU2677.h"
+#include "game/UnkTU2754.h"
 #include "game/UnkTU2761.h"
 #include "game/UnkTUProperty.h"
 #include "game/lua_bind.h"
@@ -215,7 +216,6 @@ int ShowPowerUpInSamusMenu(lua_State* L) {
 
 struct UnkUnit2754Item;
 UnkUnit2754Item* fn_71011ba1d4(UnkGuiRoot* root, const CStrId& name);
-void fn_71011f5f54(UnkUnit2754Item* self, bool enabled);
 
 namespace lua_bind {
 int SetStageEnabled(lua_State* L) {
