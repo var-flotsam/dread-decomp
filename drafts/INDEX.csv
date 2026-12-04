@@ -1458,7 +1458,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100a7d74c,1016,drafts/game/CElectricGeneratorComponent/fn_7100a7d74c.cpp,control flow,36.2,162,lean-sib3,state lookup tests count==0 instead of the byte count (FindStateById barrier form); null-user return shrink-wr
 0x7100a7ec7c,800,drafts/game/CPowerGeneratorComponent/fn_7100a7ec7c.cpp,operations,94.0,12,lean-r2kf,stack slot offsets only (sends mode/mask and section id at other sp offsets); frame size and all instructions
 0x7100a862b0,416,drafts/game/CMapAcquisitionComponent/fn_7100a862b0.cpp,registers or order,96.2,4,lean-r2kd,return-false constant: original duplicates mov w0;wzr before the final store; ours shares it after
-0x7100a870ec,1152,drafts/game/CMapAcquisitionComponent/fn_7100a870ec.cpp,match,100.0,0,lean-w1c-20261204,byte match held out of src/: 8 references to the inline mask helpers' statics and guards are unchecked (needs a ceiling raise)
 0x7100a8a670,1148,drafts/game/CSaveStationUsableComponent/fn_7100a8a670.cpp,control flow,89.9,29,sib-cloud-1,inlined movement request: cmp #0xe b.hi branch polarity/layout around the state find (ours b.lo #0xf; find blo
 0x7100a8ebe8,944,drafts/game/UnkTU1600/fn_7100a8ebe8.cpp,operations,28.6,168,lean-sib4,hash for fn_7101176690 kept in x1 (spilled across guard) instead of x21; one extra save; handle slot reload
 0x7100a920f0,820,drafts/game/UnkTU1601/fn_7100a920f0.cpp,control flow,72.2,57,sib-cloud-1,stack slot layout (original keeps the CStrId slot apart from mode/mask: mask 0; mode 8; id 0x10) and usable re
@@ -1757,7 +1756,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100ee29a0,256,drafts/game/UnkTU2577/fn_7100ee29a0.cpp,control flow,25.0,43,lean-b1,original keeps null path of node->object before virtual call; clang drops it; loop shape and ccmp differ
 0x7100ee62bc,1480,drafts/game/UnkTU2577/fn_7100ee62bc.cpp,control flow,26.5,266,fable1,
 0x7100ee8470,968,drafts/game/UnkTU2577/fn_7100ee8470.cpp,control flow,44.6,127,fable1,
-0x7100ee8838,1644,drafts/game/UnkTU2577/fn_7100ee8838.cpp,match,100.0,0,lean-w1t-20261204,byte match held out of src/: the inline id table's static and its guard are unchecked (needs a ceiling raise)
 0x7100ee9488,616,drafts/game/UnkTU2577/fn_7100ee9488.cpp,operations,69.5,47,fable1,
 0x7100eea7b0,664,drafts/game/UnkTU2577/fn_7100eea7b0.cpp,control flow,50.6,78,lean-oc2,loop control flow: return-value/cleanup-flag shape and GOT load of g_unk_7101a1a680 hoisted out of the loop
 0x7100eeb87c,820,drafts/game/UnkTU2577/fn_7100eeb87c.cpp,control flow,55.3,90,lean-o1,static empty list offset in merged globals (+0x38 vs +8); erase loop index register; id element uses a union a
