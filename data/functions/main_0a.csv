@@ -2797,7 +2797,7 @@ address,size,name,name_source,subsystem,status
 0x7100a71dac,388,"base::reflection::ConstKeyElementValue<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>>::refl_InitClass",reflection,engine/reflection,O
 0x7100a71f30,220,fn_7100a71f30,unknown,unknown,O
 0x7100a7200c,468,"base::reflection::refl_InitType<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>>",reflection,engine/reflection,O
-0x7100a721e0,1200,fn_7100a721e0,unknown,game?,U
+0x7100a721e0,1200,fn_7100a721e0,unknown,game?,O
 0x7100a72690,28,fn_7100a72690,unknown,game/components?,O
 0x7100a726ac,132,fn_7100a726ac,unknown,unknown,O
 0x7100a72730,128,fn_7100a72730,unknown,unknown,O

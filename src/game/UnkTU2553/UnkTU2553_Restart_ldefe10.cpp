@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
+#include "base/snd/CSoundSystem.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
@@ -16,6 +17,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
+#include "game/UnkTU2730.h"
 #include "game/UnkTU315.h"
 #include "game/UnkTU57.h"
 #include "game/UnkXformNode.h"
@@ -35,13 +37,8 @@ struct CSubAreaManager;
 struct UnkSoundHolder;
 struct UnkRefPtrArray;
 
-void fn_7100108030(UnkSoundSystem_b65a1* self, bool a, bool b);
-void fn_7101196bf4(UnkOwner_b0188* self, bool release);
 void CCameraComponent_RemoveAllQueuedCameras(void* self);
 void fn_7100debf3c(UnkGameManager* self);
-void fn_710008989c(base::file::UnkFileDevice* self);
-void fn_7100def930(UnkGameManager* self, u32 flags);
-void fn_7100e00b48(UnkGameManager* self);
 void fn_7100da201c(void* self);
 void fn_7100da2774(UnkRefPtrArray* self);
 

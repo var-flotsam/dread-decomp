@@ -17,6 +17,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkTU1643.h"
 #include "game/UnkTU2527.h"
+#include "game/UnkTU2624.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
@@ -185,8 +186,8 @@ void fn_71011930c8() {
 
 // The same registration in units 2542 and 2624 of tools/tu_map.py, for factories of the same shape (the
 // registry interface at +8) held in their own singletons, each with its category's record. The
-// startup (src/engine/UnkStartupManagers.cpp) passes fn_7100db256c its singleton, which it ignores.
-extern void* g_unk_71729f0148;     // unit 2624's factory
+// startup (src/engine/UnkStartupManagers.cpp) passes fn_7100db256c its singleton, which it ignores;
+// the sound manager (fn_710102369c) does the same with fn_7100fc8024.
 
 static inline UnkActorDefResFactory* ResFactoryOf(void* factory) {
     return factory ? &static_cast<UnkActorDefFactory*>(factory)->res_factory : nullptr;
@@ -197,7 +198,7 @@ void fn_7100db256c(void* /*unused*/) {
                   AsRegistryEntry(UnkActorDefEntry(g_unk_71726aad48, ResFactoryOf(g_unk_7172758b18))));
 }
 
-void fn_7100fc8024() {
+void fn_7100fc8024(void* /*unused*/) {
     fn_710002002c(g_unk_7101d4bbc0,
                   AsRegistryEntry(UnkActorDefEntry(&g_unk_71727b9d30, ResFactoryOf(g_unk_71729f0148))));
 }

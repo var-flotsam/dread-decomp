@@ -20,3 +20,4 @@ void fn_7100089894(base::file::UnkFileDevice* self);
 void fn_7100089eec(base::file::UnkFileDevice* self, const base::global::CFilePathStrId* path, UnkFilePathList* out);
 // Unloads the pack at `path`.
 bool fn_7100089ef4(base::file::UnkFileDevice* self, const base::global::FilePathStrIdBase* path);
+void fn_710008989c(base::file::UnkFileDevice* self);

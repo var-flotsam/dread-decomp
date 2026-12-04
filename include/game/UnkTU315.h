@@ -43,3 +43,4 @@ void fn_7100219e18(UnkRenderManager*, UnkModel*, bool);
 void fn_710021949c(UnkRenderManager* self, u64 object, u32 arg2, u32 arg3);
 // The three names are strings (CScene3D passes a type, a layer name and a model name); the others pass none.
 void fn_71002198cc(UnkRenderManager* self, const char* type, const char* layer, const char* name, s32 frame, bool flag);
+char* fn_7100219210(char* p0);

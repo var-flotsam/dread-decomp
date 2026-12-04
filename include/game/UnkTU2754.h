@@ -5,5 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkUnit2754Item;
 struct UnkGuiRenderLayer;
 void fn_71011f5eb4(UnkGuiRenderLayer* self);
+void fn_71011f5f54(UnkUnit2754Item* self, bool enabled);
