@@ -27,11 +27,18 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 - **Tier 2 is applied** (owner, 2026-12-01; #856, rules 11 since #888): only `equiv_test.py`'s `proved` (walk
   or symbolic proof, cross-checked by the emulator test, which is bounded in memory and time) grants "verified
   equivalent"; an emulator pass alone is `tested`, tier 3. `tools/progress.py`: 264 of 636 `m` functions
-  proved, 66 tested only (`data/functions/`, counted by script: 636 `m`, 224 `M`, 4,227 `U`);
-  `data/equivalence.csv` holds 592 rows, all at rules 11 and digest format a2 (counted by script): 264 proved,
-  67 tested, 210 `behaves`, 51 `inconclusive` (one tested and one `inconclusive` row are library functions,
+  proved, 66 tested only (`data/functions/`, counted by script: 96,304 `O`, 636 `m`, 277 `M`, 4,156 `U`);
+  `data/equivalence.csv` holds 645 rows, all at rules 11 and digest format a2 (counted by script): 264 proved,
+  67 tested, 263 `behaves`, 51 `inconclusive` (one tested and one `inconclusive` row are library functions,
   status `L`: 0x7101215464, 0x71001323d0). `check.py` was not rerun for this page.
-- **What moved since the last round** (#895 to #905; journal): drafts: #898 matched 6 by the permuter (no new
+- **What moved since the last round** (#907 to #909; journal): #907 landed 18 near-copies of matched functions from
+  their twins (8,536 bytes, all from the 0.95-and-over band; machine transplants below 0.95 matched none of 180);
+  #908 added `fakematch.py --duplicates`, an advisory ranking of repeated statement blocks; #909 landed 53
+  drafts as functional (36,356 bytes) after a second any-kind sweep (1,138 drafts judged, 84 `behaves`) and held
+  29 by reason. Owner decisions of 2026-12-04 (`docs/reference.md`, "Decisions made"): the lean line is
+  reopened in similarity-ordered Sonnet form, its stop line unchanged; the coordinator session moves to Opus from
+  the next thread. A per-function memory bound for `equiv_test.py` is in progress; the 300 largest drafts are not
+  yet swept. Earlier (#895 to #905; journal): drafts: #898 matched 6 by the permuter (no new
   proof), #901's any-kind sweep landed 70 as functional (every draft up to 452 bytes judged; 1,396 larger not
   reached), #905 landed 41 held drafts (10 proved, 31 functional) by reconciling declarations. Lean runs: lean7
   (#897, small tier: 7 matched, 3 proved) stopped at its stop line, and the owner stopped that line; the 1-4 KB
@@ -66,7 +73,7 @@ Target: **Metroid Dread 2.1.0**, `main` build ID `646761F643AFEBB379EDD5E6A5151A
 | Phases 1-3 (dump, recon, compiler) | **Done.** `docs/recon.md`, `docs/compiler.md` |
 | Generators | **In maintenance.** `src/lifted/` 46,443 functions; the lifter's byte mode is at its limit. Output counts once its family passes a sampled read; the reflection family has failed three (`data/family_reads.csv`), and no other family has been read. Its blockers: `followups.md`, "Reflection blockers" |
 | Hand matching | **In progress.** Declarations and type names: `tools/decl_check.py`, `tools/struct_check.py` |
-| Drafts | **2,201 drafts** (`drafts/INDEX.csv`, counted by script on 2026-12-04; 0x7100079de0, which came back in #886, differs from the original). Since the last round: 76 filed by lean runs (#897 12, #902 29, #903 35); out: 6 matched (#898), 70 functional (#901), 41 (#905: 10 proved, 31 functional). #898's regrade found 43 that do not build (2026-12-03). About 32 proved drafts remain held (#898's 42 minus #905's 10, derived, not re-proved); #905 lists every held draft by what holds it (`followups.md`, item (b)). The 1,396 drafts over 452 bytes have no any-kind verdict yet (item (i)) |
+| Drafts | **2,136 drafts** (`drafts/INDEX.csv`, counted by script on 2026-12-04; 0x7100079de0, which came back in #886, differs from the original). Since the last round: 76 filed by lean runs (#897 12, #902 29, #903 35); out: 6 matched (#898), 70 functional (#901), 41 (#905: 10 proved, 31 functional), 15 absorbed by matching twins (#907), 53 functional (#909; 29 more held, each with its reason in the index). #898's regrade found 43 that do not build (2026-12-03). About 32 proved drafts remain held (#898's 42 minus #905's 10, derived, not re-proved); #905 lists every held draft by what holds it (`followups.md`, item (b)). About 300 of the largest drafts have no any-kind verdict yet (item (i)); a per-function memory bound is in progress |
 | Proofs | Renaming walk and symbolic proof, both by default; seven adversarial review rounds, both proofs held in round 7; the one proof/emulator contradiction was the emulator's (#858). V3 (nightly re-judging, digest a2) is merged (#889) and kept off by the owner (2026-12-03). `equiv_test.py` releases each function's runs once its verdict is recorded (#904); one function can still hold several GB while judged (no per-function bound yet). Open: three proved rows (0x710014d9e8, 0x710021f168, 0x7100eeb498) stop on the cross-check's bound; for 0x710014d9e8 the memory growth is not live Python objects and its cause is not found |
 | Port: on hold until 95% of the code matches | **On hold** (#565). `docs/PORT_PLAN.md`, `port/README.md` |
 | Lifted code still in the port (scaffolding; must shrink to zero) | **13,643 semantic lifts, 7.39 MB** linked whole-binary (`build/port/lifted_all14/manifest.json`, lifter round 10, #310). Shrinks only by matching |
@@ -80,16 +87,16 @@ Generated by `tools/progress.py --slice boot --handoff` on 2026-12-04 from `data
 
 | Scope | Functions | Bytes | `O` matching (bytes) | `O`+`m` usable | `U` left |
 |---|---|---|---|---|---|
-| Whole binary (`L` excluded) | 101,374 | 18.77 MB | **72.54%** (96,286) | 75.56% | 4,227 |
-| Boot slice (from `nnMain`, direct calls) | 4,091 | 1.71 MB | **50.14%** (3,242) | 61.16% | 589 |
+| Whole binary (`L` excluded) | 101,374 | 18.77 MB | **72.59%** (96,304) | 75.60% | 4,156 |
+| Boot slice (from `nnMain`, direct calls) | 4,091 | 1.71 MB | **50.25%** (3,245) | 61.28% | 580 |
 
-Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): **73.17%**; 264 of the 636 `m` functions are verified (118,444 bytes); 66 more are tested only (the emulator test alone, tier 3, not done; 20,084 bytes).
+Done, whole binary (`O`, or `m` that `tools/equiv_test.py` proved equivalent): **73.22%**; 264 of the 636 `m` functions are verified (118,444 bytes); 66 more are tested only (the emulator test alone, tier 3, not done; 20,084 bytes).
 
-Completeness, whole binary (`tools/progress.py --quality`): matching and clean in form **18.27%** (10,135 functions; byte-matching, hand-written, no steering form 18.27%, plus generated, read and passed 0.00%); byte-matching but not clean in form yet 54.27% (generated source not yet read 48.81%, hand-written with a steering form 5.46%); identical behaviour with other bytes 0.63% (264 functions, proved, a match for later); tested (same instructions, the emulator test alone, tier 3) 0.11% (66 functions); functional (same results on every input tried, tier 3) 0.31% (210 functions). Names are a second figure, on the next line.
+Completeness, whole binary (`tools/progress.py --quality`): matching and clean in form **18.32%** (10,153 functions; byte-matching, hand-written, no steering form 18.32%, plus generated, read and passed 0.00%); byte-matching but not clean in form yet 54.27% (generated source not yet read 48.81%, hand-written with a steering form 5.46%); identical behaviour with other bytes 0.63% (264 functions, proved, a match for later); tested (same instructions, the emulator test alone, tier 3) 0.11% (66 functions); functional (same results on every input tried, tier 3) 0.51% (263 functions). Names are a second figure, on the next line.
 
 Names, whole binary (`tools/progress.py --quality`), a second figure beside the headline, not a cut to it: named **0.07%** (71 functions) = own name from a source 0.03% (25) + own name inferred 0.04% (46); a real name in the source only, not counted, 0.00% (0). Of byte-matching, hand-written, no steering form: names loose 0.07% (71 functions), names strict 0.05% (53), per function (594 by file); generated, clean, not yet read 0.00% (0); generated, read and failed (reflection-declared, 2026-11-30) 2.34% (4,368); generated, read and passed 0.00% (0). Names are a floor a tool can see, not a reading.
 
-Near misses, whole binary (`tools/progress.py --fuzzy`): 254 functions not yet done are at 95% similarity or more (0.18 MB); fuzzy match, each function's bytes weighted by its similarity, 77.92%. Closeness, not completion: no threshold uses it.
+Near misses, whole binary (`tools/progress.py --fuzzy`): 256 functions not yet done are at 95% similarity or more (0.18 MB); fuzzy match, each function's bytes weighted by its similarity, 77.96%. Closeness, not completion: no threshold uses it.
 <!-- progress:end -->
 
 ## Workstreams and next steps

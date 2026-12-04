@@ -248,10 +248,193 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - `equiv_test.py` kept every judged function's emulator runs until the process ended (14 to 17 GB over a few hundred drafts); `release()` drops them once the verdict is recorded, and memory returns to about 1.25 GB after each function. One function can still hold several GB while judged; a per-function bound is open (session log, #901, #904).
 - An any-kind sweep of the drafts, smallest first: of 592 judged (up to 452 bytes) 139 `behaves`, 79 fail, 374 inconclusive, mostly on coverage; 70 landed as functional and 60 `behaves` were refused by promote on declarations. A verdict `--resume` carries over keeps its `drafts/` path, and `--write-from` records only `src/` rows, so re-judge moved files on their `src/` paths (session log, #901).
 - The detection of an offset cast lives in `tools/dread/forms.py` (`offset_forms`), so a new form there changes three things at once: fakematch's report, the batch screen's refusal, and `progress.py`'s steering count and so the headline (a cast of a member's address, then indexed or offset, moved it from 18.23% to 18.21%) (session log, #867).
+- `equiv_test.py --prune --write` reads statuses from `data/functions/`, so before `check.py --update` it takes out the rows of newly promoted functions (still U there): write rows with `--write-from` after `check.py --update`, or prune only after it. A sweep's `behaves` is not stable: 1 of 57 came back inconclusive on coverage when judged again in place, so judge each landing again on its `src/` path (session log, #909).
+- Twin re-harvest: of 4,183 U functions ranked against matched ones, 25 hand-tried in the 0.95-and-over band landed 18 (72%); machine transplants of 180 twins at 0.80 to 0.95 matched 0 (the best reached 82.8%), and different-size pairs do not transplant. Clang 9 stops inlining a helper once it has two callers in one TU, so a twin's body is never copied as a second static inline helper: move it to a header used once per TU, make it a template over the constant that differs, or write it twice in the same file (session log, #907).
+- `fakematch.py --duplicates [--normalize]` ranks repeated statement blocks (an inlined helper never written once) within a directory of `src/`; advisory, exit 0; it does not see repeats across directories, between `src/` and `include/`, or inside macros (session log, #908).
 
 ## Session log (newest first)
 
-<!-- journal_sync: through acc49160535476465e6eb2f3ec0e9a3e7a401188 -->
+<!-- journal_sync: through 26e289a3640a2d8c2999fe5f3970a18654169af4 -->
+
+**Drafts: 53 land as functional after the 2026-12-04 any-kind sweep (#909, 2026-12-04).**
+
+A verdict-only sweep on 2026-12-04 judged 1,138 drafts with `tools/equiv_test.py --any-kind`; 84 came back `behaves` (58,108 bytes). Nothing was recorded or promoted by the sweep. This pull request promotes them by the procedure of #901 and #905.
+
+- 2 of the 84 had already landed as matching through #907 (0x7100d4a544, 0x7100a0350c): skipped.
+- **Landed: 53 functions, 36,356 bytes, functional** (`// NON_MATCHING(functional)`, status M, tier 3). None turned out registers-or-order, so nothing landed as minor/proved. By kind: 39 operations, 6 control flow, 6 calls, 2 conditions.
+- Every landed function was judged again on its `src/` path in this tree (`equiv_test.py --any-kind`, five files per process, one process at a time), and all 53 rows in `data/equivalence.csv` come from that run (`--write-from`), not from the sweep.
+- `check.py --update`: 53 functions go from U to M. No function leaves O (the `data/functions` diff has only U -> M rows).
+
+Landed: 0x71000127c8, 0x71000791a8, 0x71000949b0, 0x710027d180, 0x71002fc970, 0x710038ce9c, 0x710038dffc, 0x71004819c8, 0x71004869b4, 0x7100511be4, 0x71005bfe64, 0x71005cfdc0, 0x7100621adc, 0x710062ae30, 0x710063f6e8, 0x7100696984, 0x71006cea10, 0x71006fdba4, 0x7100701714, 0x7100736b6c, 0x71007477f8, 0x71008071bc, 0x710080c5d4, 0x7100846ec0, 0x710084b078, 0x7100887074, 0x71008fd5b0, 0x71009433ac, 0x710098cb6c, 0x710099d420, 0x71009a0984, 0x71009f5730, 0x7100a4c170, 0x7100ac4864, 0x7100aca09c, 0x7100d36e9c, 0x7100d7bea0, 0x7100de03e4, 0x7100e134a4, 0x7100e19f84, 0x7100e51258, 0x7100e90c28, 0x7100eae540, 0x7100fc1cd8, 0x71010d8590, 0x71010d9f88, 0x710110893c, 0x71011258e4, 0x7101180224, 0x71011902d4, 0x710119780c, 0x71011aeaf8, 0x71011af5e4.
+
+### Fixes made while landing
+
+- Two drafts had a local copy of a header's type and declarations, identical to the header's. They now include the header instead: 0x710110893c (`base/UnkMatrix44Words.h`) and 0x71006cea10 (`game/UnkTakumakuDir_b58.h`).
+- 0x7100e19f84 includes `game/UnkCentralUnitEntry.h` instead of defining the same layout again (`struct_check`).
+- `decl_plan.py --write --grown origin/main` and `hub_migrate.py --plan` moved the declarations the landed files copied into unit headers: 17 symbols. The new headers are `game/CAreaSoundComponent.h`, `game/CBillboardComponent.h` and `game/CShockWavePoolComponent.h`, and 12 headers were extended. One symbol, fn_7100ae986c, was undone by the tool because its header edit changed another function's code.
+- By hand, through `hub_migrate.py --header`: the two GOT globals of unit 2689 went to `game/UnkTU2689.h`, and `CDoorEmmyFXComponent_SetEmmyChaseKey` went to `game/CDoorEmmyFXComponent.h`.
+- hub_migrate rebuilt every file it edited to the same code. It also carried its edits into 8 drafts; 2 drafts keep their own text.
+- One row of `drafts/INDEX.csv` (0x7100241440, from #905) had an unquoted note with commas, which made `drafts.py promote --write` fail on writing the index. The note is now quoted.
+- A leftover `NON_MATCHING(major)` comment at the top of 0x71009a0984's file is now plain prose, so the file has one mark.
+
+### Held as drafts (29, 20,600 bytes), by reason
+
+Each is back in `drafts/INDEX.csv` with its reason in the note.
+
+**Inconclusive when judged again** (the sweep said `behaves`):
+- 0x7100007320: only 98% of the original's instructions ran. It also defines `UnkBlendSource13` differently from another file.
+
+**A shared declaration that cannot go to a header yet** (decl_check):
+- 0x710019d174: would add a copy of fn_710019cf9c, whose template element type lives in `src/game/UnkFrameSource.cpp`.
+- 0x71005bb568: would add a 17th local copy of fn_7100ae986c. That symbol has no header, and moving it to one changes a CGameBlackboard function.
+- 0x7100b2aa4c: would add a copy of g_unk_7172762d04, whose type is defined in a `src/` file. It needs a layout header first.
+
+**The draft's own definition is typed differently from the tree's declaration of it:** 0x71001c9550, 0x710059b8d4, 0x71006b1228, 0x71008d0a08, 0x710097a1fc, 0x7100ad8550, 0x7100d56b08, 0x7100d570cc, 0x7100d572f8, 0x7100de8ac4, 0x710113c060, 0x710113cb74.
+- 0x7100de8ac4: the tree declares this function as a destructor.
+- 0x71008d0a08: the result is `bool` here and `void` in the tree.
+- 0x7100d56b08, 0x7100d570cc, 0x7100d572f8: the result types differ.
+- The rest differ in their placeholder pointer types.
+
+**A callee's prototype differs from its definer's** (it needs the definer's placeholder type, or a cast with a layout): 0x71002d2aa0, 0x710031ce68, 0x71003e3ab4, 0x71003e438c (fn_7101110964: the tree has a different parameter list and result), 0x7100498b30 (also a tunable global of another type), 0x71006927ec, 0x71007ff358, 0x71010fa290.
+
+**A local copy of a header's declaration whose types differ from the header's** (the header's types would have to replace the draft's local ones):
+- 0x71005447a0: three callees, in `game/UnkTU811.h`, `game/UnkMeshListener.h` and `game/UnkTU1176.h`.
+- 0x7100767ba0: `game/CCameraFX_Shake.h`.
+- 0x710099bf20: two globals that `game/UnkTU1730.h` types as descriptors.
+- 0x7100afa6ec: a constructor in `game/UnkEntryData_b0235.h`, and a callee whose definition has another result.
+- 0x7100c99be8: a constructor and destructor in `game/UnkGameManagerIdTable.h`.
+
+### Reusable
+
+- `equiv_test.py --prune --write` reads statuses from `data/functions/`. Run before `check.py --update`, it takes out the rows of newly promoted functions, which are still U there. Write rows with `--write-from` after `check.py --update`, or prune only after it.
+- The `behaves` verdict is not fully stable between runs: 1 of 57 came back inconclusive (coverage) when judged again in place.
+
+**fakematch.py --duplicates: an advisory ranking of repeated statement blocks (#908, 2026-12-04).**
+
+Adds an advisory duplicate-code detector to `tools/fakematch.py`: `--duplicates`. It lists hand-written sources under `src/` (the generated directories are skipped, as for every other mode) where the same run of statements is written two or more times, because such a repeat usually stands for a helper that was inlined and never written once (CLAUDE.md, "Readable source"). It reports and ranks; it never fails and always exits 0. No other mode's behaviour or exit code changes.
+
+How it works:
+
+- Each outermost function body (found with the mode's existing `blocks()` parser) is tokenised with comments, layout and preprocessor directives left out, and split into statements: a statement ends at a `;` outside parentheses or at a `{`, and a `}` is joined to the statement after it.
+- Statements are compared within each directory under `src/` (`src/game`, `src/engine`, `src/game_s7`...). Candidates are indexed by runs of three statements; each bucket is sorted by what follows each position and its LCP intervals give the sets of copies (a suffix array over the bucket). Only left-maximal blocks are kept, copies in one function never overlap, and a block whose every copy lies inside a copy of a larger block found as often or more is dropped.
+- `--normalize`: copies may rename their identifiers and literals, as long as the renaming is one-to-one across the whole block (positional renaming); near-copies with different variables, fields or constants are found and marked `renamed`.
+- Ranked by (copies - 1) * tokens, in two sections: within one file (scope `function` or `file`) and across files of one directory (`unit`). Each block lists every copy as `path:first-last  function`.
+
+Run it:
+
+```
+python tools/fakematch.py --duplicates [--normalize] [--limit N] [--json] [PATH...]
+python tools/fakematch.py --duplicates --min-statements 6 --min-tokens 50   # the defaults
+```
+
+`--limit` caps each section; `--json` prints the blocks best first; `PATH...` and `--base` narrow the files as in the other modes.
+
+Defaults: blocks of at least 6 statements and 50 tokens. On today's tree, 4 statements / 30 tokens gives 2,254 blocks (mostly short field-store runs), 8 / 80 gives 410; 6 / 50 (981) keeps the list readable while still finding the inlined constructors and release helpers.
+
+Findings on today's tree (7,736 hand-written files):
+
+- As written: 981 repeated blocks; 174 within one file (24 of them within one function), 807 across files of one directory.
+- With `--normalize`: 2,314; 394 within one file (194 within one function), 1,920 across files.
+- Top, as written: an inlined base-class constructor (27 statements, mostly member initialisation) written in 14 files of `src/game_s1`; a string-pool release sequence (7 statements) written as a local `Release()` or destructor in 37 files of `src/game`, with two more variants of it of 34 and 35 copies; a 12-statement block in 28 files of `src/game`; within one file, `src/game/UnkCollisionContacts.cpp` (an 8-statement block in five functions, a 6-statement block six times in one function), `src/game/CActorComponent/fn_7100251f78.cpp` (15 statements in three functions) and `src/game_s7/fn_7100020790.cpp` (15 statements in four functions).
+- Top, normalized: static-initialiser reflection registrations (a 19-statement block, 58 copies across 12 files of `src/game_s7`, 51 across 31 files of `src/game`), and 6-statement registration steps with more than 100 copies each, the shape of a macro or template never written once.
+
+Runtime: about 8 seconds over the whole of `src/` for either mode (measured on Windows).
+
+What it does not catch:
+
+- Repeats across directories (`src/game` against `src/engine`), or between `src/` and `include/`: the comparison stays within one directory under `src/`.
+- Code outside function bodies (struct layouts, tables, declarations).
+- Copies that differ by an inserted or removed statement, by reordered statements, or by an expression rewritten (a gap breaks the block into two smaller ones, each reported only if it reaches the minimum); `--normalize` covers renames only.
+- Repeats a macro already writes once (the macro's uses are not expanded).
+- Blocks longer than 400 statements are reported at 400.
+
+Tests: `tools/tests/test_fakematch.py`, class `Duplicates` (ten cases: within one function, two functions of a file, across files of one directory and not across directories, comments and layout ignored, renamed copies only with `--normalize`, an inconsistent renaming rejected, thresholds, a part of a reported block not reported again, ranking, exit 0). The full tool suite passes (2,343 tests). `docs/commands.md` regenerated.
+
+**Land 18 near-copies of matched functions from their twins (#907, 2026-12-04).**
+
+A twin re-harvest. This PR lands 18 unmatched functions as copies of matched functions they nearly duplicate, adapting each twin's source: 8,536 bytes.
+
+**How the list was built.** Every status-U function was ranked against every hand-written and clone-generated matched function, using `similar.Index.search`'s `lined` score. Pairs of different sizes were ranked as well. Each pair was put in one class, from what differs between its instructions:
+
+- *same*: nothing differs
+- *relocs*: only callees or globals differ
+- *offsets*: only field offsets differ
+- *constants*: only immediates differ
+- *registers*: only registers differ
+- *structure*: anything else
+
+Each pair also notes whether the target already has a draft. The list has 4,183 rows. By score band:
+
+| Band | Rows | Of which have a draft |
+|---|---|---|
+| ≥ 0.95 | 79: same 14, relocs 15, offsets 8, constants 7, registers 1, structure 34 | 47 |
+| 0.90 to 0.95 | 49, all structure | 30 |
+| 0.80 to 0.90 | 131, all structure | 85 |
+| 0.70 to 0.80 | 220, all structure | 130 |
+| 0.60 to 0.70 | 464, all structure | 282 |
+| < 0.60 | 3,240, all structure | 1,661 |
+
+The ranking and transplant scripts are untracked scratch; no tool changed.
+
+**Landed: 18 functions, 8,536 bytes, all from the ≥ 0.95 band.**
+
+| Class | Functions | Bytes |
+|---|---|---|
+| same | 8 | 2,912 |
+| offsets | 3 | 996 |
+| relocs | 1 | 488 |
+| constants | 1 | 452 |
+| registers | 1 | 716 |
+| structure | 4 | 2,972 |
+
+Fifteen of the 18 had drafts, now absorbed.
+
+**How each was landed, so it can be reused.** I never copied a function body as a second static inline helper. Clang 9 stops inlining a helper once it has two callers in one TU, and the function then goes out of line. Each landing took one of these forms:
+
+- **The shared helper moved into a header under `include/`, used once per TU:**
+  - keyed-array equality (`include/base/UnkKeyedVals.h`)
+  - the target array (`include/game/UnkTargetArray_l9f0c34.h`)
+  - the weak-reference list, which gained `Remove` (`include/game/UnkRefList_l59cecc.h`)
+  - the id array (`include/game/UnkIdArray_la749e4.h`)
+  - the small dictionary's equality (`include/game/UnkNavElemMap_ovb0100.h`)
+  - the prop-bag value writer (`src/game_s7/UnkPropBagWriterS7.h`), a `WriteValue<T>` used by the float, integer, bool and vector writers, each in its own unit's file
+- **A template over the constant that differs:** the power-bomb hit list's capacity, 128 or 64.
+- **A static inline helper with both callers in one TU,** where it inlined: the path-node erase and the collision filter's two virtuals.
+- **The body written out a second time in the same file:** the smart object's first-name setter, the audio default constructor's neighbour, the polygon-pair vector insert, and the delete-slot button's second confirmation. The popup gained the flag it sets at 0x3a0.
+- **A per-unit copy:** the remaining offsets and relocs pairs (the drop-reference reset, the attack component's mask-name setter, and the FX component's id-vector erase).
+
+**Held out, all filed in `drafts/` with a note:**
+
+- **The reloc ceiling would have to rise for three functions, so they stay out:**
+  - fn_7100df63a4 matches as a template twin of fn_7100df60c0, but its "SCRIPT" id's function-local static guard is an unchecked relocation. New draft.
+  - fn_710103693c matches, but has the same problem: its preset table's static guard. Its old draft stays.
+  - fn_710109f610 matches as a copy of fn_71010a0190, but has a section relocation. Its old draft stays.
+- **Readability:** fn_710078d524 matches as a copy of the bump-track Ids twin, but it keeps that twin's vtable offset form and its `for(;;)` hang. New draft.
+- **No match:** fn_7100667c84, a 16-byte twin of fn_71011d1cf0; the original keeps a 36-bit mask. New draft.
+- **The twin carries a steering form, so I skipped:** 7100147730 and 7100147454 (a barrier and an offset cast); 71007b70d8 (an offset form); the d87d90, 11312cc, d8a39c and 3f9d0c group (`disable_tail_calls`); 11320dc, 7b0e04 and 111a968 (an inlining attribute); fb0c18 (unions and fixed stores).
+- **Twin structure differs, or the declaration conflicts, so I skipped:** 7100ee8838, 710001c340, 71011f3f88, and the two fade-quad creators 71011bd3b8 and 7100dde5d0. The fade quads differ from fn_710035d9e0 only in instance size and four callees, but that twin reaches its node through casts.
+
+**Hit rate by score band:**
+
+| Band | Tried | Landed | Notes |
+|---|---|---|---|
+| ≥ 0.95 | 25 by hand | 18 (72%) | All 79 rows were also machine-transplanted first. A further 3 matched but are held for the reloc ceiling and 1 for readability. |
+| 0.80 to 0.95 | 180, by machine transplant only | 0 | The best reached 82.8% (71001e5284). The different-size pairs in this band do not transplant. |
+
+Below 0.80 was not tried.
+
+**What remains: 4,165 rows.**
+
+| Band | Rows left |
+|---|---|
+| ≥ 0.95 | 61, of which about 15 were looked at and skipped above |
+| 0.90 to 0.95 | 49 |
+| 0.80 to 0.90 | 131 |
+| 0.70 to 0.80 | 220 |
+| 0.60 to 0.70 | 464 |
+| < 0.60 | 3,240 |
+
+The next pass should be sized for the ≥ 0.95 remainder whose twins are clean, plus the fade-quad pair once its twin is typed. The bands below 0.95 need a hand rewrite, not a transplant.
 
 **Land 41 held drafts by reconciling their declarations with the tree (#905, 2026-12-04).**
 

@@ -43,6 +43,15 @@ worktree. `PY` below is `.venv/Scripts/python`.
      commit, and records each one's hash in `config.json`. try.py (exit 4) and `coord.py land` refuse,
      naming the file, when one differs from that hash or from the committed version. A kit fix found during a
      run is its own pull request; restore the file (`git checkout -- <file>`) to go on with the run.
+   - **The last mile** (`--from-src`, with `--addrs`): functions already in `src/` that do not match (`M`, or
+     `m`), each defined in one file; choose files whose other functions all match, since try.py and `land`
+     grade the whole file, and no two in one file. The worker edits the file in place (`worker.md`, "A target
+     already in src/"). After the workers: step 5 as written (it stages the matches); then `git checkout --
+     src/` puts the committed text back in every file that did not match (the staged matches stay); step 6
+     files none of them; steps 7 and 8 apply only to a `registers` or `order` result
+     (`build/lean/drafts/<addr>.cpp`) you choose to put in place of its functional text; at step 11, after
+     `check.py --update`, `PY tools/equiv_test.py --version 2.1.0 --prune --write` takes out the matches'
+     `behaves` rows, then check again.
 3. `PY tools/decl_check.py > build/lean/decl_before.txt`: the declaration counts the batch must not raise.
 
 ## Workers
