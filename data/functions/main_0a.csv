@@ -4732,7 +4732,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac8e2c,244,CWeightActivablePropComponent::refl_GetClass,reflection,game/components,O
 0x7100ac8f20,4,CWeightActivablePropComponent::refl_AddFields,reflection,game/components,O
 0x7100ac8f24,388,CWeightActivablePropComponent::refl_InitClass,reflection,game/components,O
-0x7100ac90a8,364,fn_7100ac90a8,unknown,game/components?,M
+0x7100ac90a8,364,fn_7100ac90a8,unknown,game/components?,O
 0x7100ac9214,28,fn_7100ac9214,unknown,game/components?,O
 0x7100ac9230,44,fn_7100ac9230,unknown,game/components?,O
 0x7100ac925c,36,fn_7100ac925c,unknown,game/components?,O
