@@ -3859,7 +3859,7 @@ address,size,name,name_source,subsystem,status
 0x7100ee7e74,464,fn_7100ee7e74,unknown,unknown,O
 0x7100ee8044,1068,fn_7100ee8044,unknown,engine/reflection?,M
 0x7100ee8470,968,fn_7100ee8470,unknown,engine/reflection?,U
-0x7100ee8838,1644,fn_7100ee8838,unknown,engine/reflection?,U
+0x7100ee8838,1644,fn_7100ee8838,unknown,engine/reflection?,O
 0x7100ee8ea4,1508,fn_7100ee8ea4,unknown,unknown,U
 0x7100ee9488,616,fn_7100ee9488,unknown,unknown,U
 0x7100ee96f0,484,fn_7100ee96f0,unknown,game/components?,O

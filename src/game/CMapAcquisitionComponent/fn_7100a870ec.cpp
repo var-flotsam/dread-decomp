@@ -1,8 +1,8 @@
 // CMapAcquisitionComponent's unit: the map station's start step with its user. Places the user at the
 // owner's anchor, keeps a weak handle to it (+0xe8), hands the user's movement the access params, starts the
 // use (fn_7100aa0b04) and requests state 6 from the state machine at +0x100. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
-#include "../../../src/game/UnkSmRequest_A5_b73.h"
+#include "../../game_s2/UnkSpitSend.h"
+#include "../UnkSmRequest_A5_b73.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrabComponent.h"

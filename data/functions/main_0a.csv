@@ -3342,7 +3342,7 @@ address,size,name,name_source,subsystem,status
 0x7100a86e5c,320,fn_7100a86e5c,unknown,game/components?,O
 0x7100a86f9c,312,fn_7100a86f9c,unknown,game/components?,O
 0x7100a870d4,24,fn_7100a870d4,unknown,game/components?,O
-0x7100a870ec,1152,fn_7100a870ec,unknown,game/components?,U
+0x7100a870ec,1152,fn_7100a870ec,unknown,game/components?,O
 0x7100a8756c,400,CMapAcquisitionComponent_StartFadeInAndMainMenuLevelMusic,inferred,game/components?,O
 0x7100a876fc,508,fn_7100a876fc,unknown,game/components?,O
 0x7100a878f8,28,fn_7100a878f8,unknown,game/components?,O
