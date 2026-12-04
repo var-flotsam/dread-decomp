@@ -2559,7 +2559,7 @@ address,size,name,name_source,subsystem,status
 0x710059462c,1488,fn_710059462c,unknown,game/ai?,U
 0x7100594bfc,12,fn_7100594bfc,unknown,game/ai?,O
 0x7100594c08,340,CGooplotJumpAttack_StartJump,inferred,game/ai?,O
-0x7100594d5c,1184,fn_7100594d5c,unknown,game/ai?,U
+0x7100594d5c,1184,fn_7100594d5c,unknown,game/ai?,O
 0x71005951fc,288,CGooplotJumpAttack_Update,inferred,game/ai?,O
 0x710059531c,784,fn_710059531c,unknown,game/ai?,U
 0x710059562c,648,fn_710059562c,unknown,game/ai?,U
