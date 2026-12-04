@@ -2656,7 +2656,7 @@ address,size,name,name_source,subsystem,status
 0x710066afd4,1420,fn_710066afd4,unknown,game/ai?,U
 0x710066b560,216,fn_710066b560,unknown,game/ai?,O
 0x710066b638,4096,fn_710066b638,unknown,game/ai?,U
-0x710066c638,308,fn_710066c638,unknown,game/ai?,U
+0x710066c638,308,fn_710066c638,unknown,game/ai?,O
 0x710066c76c,68,fn_710066c76c,unknown,game/ai?,O
 0x710066c7b0,28,fn_710066c7b0,unknown,game/ai?,O
 0x710066c7cc,28,fn_710066c7cc,unknown,game/ai?,O
@@ -4096,7 +4096,7 @@ address,size,name,name_source,subsystem,status
 0x71006a21dc,212,fn_71006a21dc,unknown,unknown,O
 0x71006a22b0,276,fn_71006a22b0,unknown,game/ai?,O
 0x71006a23c4,128,SetWeakTargetUnlessCurrentAlive,inferred,game/ai?,O
-0x71006a2444,88,fn_71006a2444,unknown,game/ai?,U
+0x71006a2444,88,fn_71006a2444,unknown,game/ai?,O
 0x71006a249c,516,fn_71006a249c,unknown,ai/behaviortree?,U
 0x71006a26a0,140,fn_71006a26a0,unknown,unknown,O
 0x71006a272c,4,CCharClassShakernautDoubleGroundShockAttack::refl_AddAttributes,reflection,game/characters,O

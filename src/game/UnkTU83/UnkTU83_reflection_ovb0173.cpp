@@ -7,6 +7,7 @@
 #include "base/UnkCloneRecords.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkKeyedStrIds.h"
+#include "base/UnkKeyedVals.h"
 #include "base/UnkResPathVec.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -26,46 +27,14 @@ using base::global::CStrId;
 
 // ---- Keyed arrays (values at +0, u64 keys at +8, count at +0x10): equality ----
 
-template <class V>
-struct UnkKeyedVals_ovb0173 {
-    V* values;
-    u64* keys;
-    u32 count;
-
-    V* Find(const u64& key) const {
-        for (u32 i = 0; i < count; ++i)
-            if (keys[i] == key)
-                return &values[i];
-        return values + count;
-    }
-};
-
-// Equal when the counts match and every key of the first is in the second with an equal value (the
-// second is read through a copy: the original loads its fields before the first's keys).
-template <class V>
-static inline bool KeyedEqual(const UnkKeyedVals_ovb0173<V>* a,
-                                                              const UnkKeyedVals_ovb0173<V>* b) {
-    if (a->count != b->count)
-        return false;
-    UnkKeyedVals_ovb0173<V> bb = *b;
-    for (u32 i = 0; i < a->count; ++i) {
-        V* v = bb.Find(a->keys[i]);
-        if (v == bb.values + bb.count)
-            return false;
-        if (*v != a->values[i])
-            return false;
-    }
-    return true;
+bool fn_71000def10(const UnkKeyedVals<f32>* a, const UnkKeyedVals<f32>* b) {
+    return KeyedValsEqual(a, b);
 }
-
-bool fn_71000def10(const UnkKeyedVals_ovb0173<f32>* a, const UnkKeyedVals_ovb0173<f32>* b) {
-    return KeyedEqual(a, b);
+bool fn_71000d94dc(const UnkKeyedVals<u64>* a, const UnkKeyedVals<u64>* b) {
+    return KeyedValsEqual(a, b);
 }
-bool fn_71000d94dc(const UnkKeyedVals_ovb0173<u64>* a, const UnkKeyedVals_ovb0173<u64>* b) {
-    return KeyedEqual(a, b);
-}
-bool fn_71000daf10(const UnkKeyedVals_ovb0173<u64>* a, const UnkKeyedVals_ovb0173<u64>* b) {
-    return KeyedEqual(a, b);
+bool fn_71000daf10(const UnkKeyedVals<u64>* a, const UnkKeyedVals<u64>* b) {
+    return KeyedValsEqual(a, b);
 }
 
 // ---- Arrays of strings (CRntVector's layout, 0x30-byte CRntString elements) ----

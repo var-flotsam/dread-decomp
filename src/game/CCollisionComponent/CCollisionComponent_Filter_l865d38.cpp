@@ -60,6 +60,7 @@ struct UnkIgnoreMaskTrack_l865d38 {
 
 struct UnkCollisionFilter_l865d38 {
     virtual u32 vf_0x0(UnkCollisionPair_l865d38* pair);
+    virtual u32 vf_0x8(UnkCollisionPair_l865d38* pair);
 };
 
 // Up to eight filters in place, the count first.
@@ -124,22 +125,46 @@ static inline bool CollidesAgainstIgnored(UnkCollider_l865d38* collider) {
     return !animation || fn_710117b348(animation, fn_7100bf88b8());
 }
 
-u32 fn_7100865d38(UnkCollisionFilters_l865d38* self, UnkCollisionPair_l865d38* pair) {
+// Whether either collider of the pair ignores the other while the other does not collide against
+// ignored colliders.
+static inline bool IgnoredContact(UnkCollisionPair_l865d38* pair) {
     if (pair) {
         UnkCollider_l865d38* a = pair->second ? pair->second->collider : nullptr;
         UnkCollider_l865d38* b = pair->first ? pair->first->collider : nullptr;
         if (a && b) {
             if (Ignores(a, b) && !CollidesAgainstIgnored(b))
-                return 1;
+                return true;
             if (Ignores(b, a) && !CollidesAgainstIgnored(a))
-                return 1;
+                return true;
         }
     }
+    return false;
+}
+
+u32 fn_7100865d38(UnkCollisionFilters_l865d38* self, UnkCollisionPair_l865d38* pair) {
+    if (IgnoredContact(pair))
+        return 1;
     u32 result = 0;
     for (UnkCollisionFilterList_l865d38* list = self->lists; list != self->lists + self->listCount; ++list) {
         UnkCollisionFilterList_l865d38 filters = *list;
         for (UnkCollisionFilter_l865d38** filter = filters.begin(); filter != filters.end(); ++filter) {
             result = (*filter)->vf_0x0(pair);
+            if (result == 1)
+                break;
+        }
+    }
+    return result;
+}
+
+// The same decision through the filters' second check (vf_0x8).
+u32 fn_7100866034(UnkCollisionFilters_l865d38* self, UnkCollisionPair_l865d38* pair) {
+    if (IgnoredContact(pair))
+        return 1;
+    u32 result = 0;
+    for (UnkCollisionFilterList_l865d38* list = self->lists; list != self->lists + self->listCount; ++list) {
+        UnkCollisionFilterList_l865d38 filters = *list;
+        for (UnkCollisionFilter_l865d38** filter = filters.begin(); filter != filters.end(); ++filter) {
+            result = (*filter)->vf_0x8(pair);
             if (result == 1)
                 break;
         }

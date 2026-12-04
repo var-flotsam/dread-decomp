@@ -97,6 +97,14 @@ void fn_7100122160(base::global::CRntVector<UnkPathPair>* self, UnkPathPair* val
     InsertAt(self, value, index);
 }
 
+// A second 8-byte pair type of the unit's arrays, copied as UnkPathPair is; its insert is a copy of
+// fn_7100122160.
+struct UnkPathPair2_ovb0178 : UnkPathPair {};
+
+void fn_7100122378(base::global::CRntVector<UnkPathPair2_ovb0178>* self, UnkPathPair2_ovb0178* value, u32 index) {
+    InsertAt(self, value, index);
+}
+
 __attribute__((flatten)) UnkPathLink* fn_7100122590(base::global::CRntVector<UnkPathLink>* self, u32 index) {
     return &self->GrowAt(index);
 }

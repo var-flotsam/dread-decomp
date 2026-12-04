@@ -27,6 +27,7 @@
 #include "game/CComponent.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/CNavMeshItemStage.h"
+#include "game/UnkNavElemMap_ovb0100.h"
 #include "game/UnkNavMeshManager.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
@@ -303,21 +304,7 @@ void fn_71009c189c(UnkNavPairOwner_ovb0100* self, UnkNavIdPair_ovb0100* pair) {
 
 // ---- The map of arrays ----
 
-using UnkNavElemVector_ovb0100 = base::global::CRntVector<u64>;
-
-using UnkNavElemMap_ovb0100 = base::global::CRntSmallDictionary<CStrId, UnkNavElemVector_ovb0100>;
-
-// The map's find as fn_71009c3d44 inlines it: a 64-bit index truncated to 32 bits, the arrays read
-// once (the shared Find, with a 32-bit index, comes out in other registers).
-static const UnkNavElemVector_ovb0100* FindWide(const UnkNavElemMap_ovb0100* self, const CStrId& key) {
-    const UnkNavElemVector_ovb0100* v = self->values;
-    const CStrId* k = self->keys;
-    for (u64 i = 0; i < self->count; ++i) {
-        if (k[i] == key)
-            return &v[(u32)i];
-    }
-    return &v[self->count];
-}
+// The map and its equality: game/UnkNavElemMap_ovb0100.h.
 
 // Releases the keys, frees the arrays and empties the map (a clone of fn_710027e494).
 void fn_71009c44c8(UnkNavElemMap_ovb0100* self);
@@ -457,27 +444,8 @@ UnkNavElemMap_ovb0100* fn_71009c4308(UnkNavElemMap_ovb0100* self, const UnkNavEl
 }
 
 // Equal when both have the same keys with equal arrays.
-static inline bool Equal(const UnkNavElemVector_ovb0100& a, const UnkNavElemVector_ovb0100& b) {
-    if (b.count != a.count)
-        return false;
-    for (u64 i = 0, n = b.count; i < n; ++i) {
-        if (a.data[i] != b.data[i])
-            return false;
-    }
-    return true;
-}
-
 bool fn_71009c3d44(const UnkNavElemMap_ovb0100* self, const UnkNavElemMap_ovb0100* other) {
-    if (self->count != other->count)
-        return false;
-    for (u32 i = 0; i < self->count; ++i) {
-        const UnkNavElemVector_ovb0100* v = FindWide(other, self->keys[i]);
-        if (v == &other->values[other->count])
-            return false;
-        if (!Equal(self->values[i], *v))
-            return false;
-    }
-    return true;
+    return ElemMapsEqual(self, other);
 }
 
 // ---- The variant ----

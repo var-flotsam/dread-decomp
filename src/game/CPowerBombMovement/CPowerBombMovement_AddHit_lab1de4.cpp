@@ -1,4 +1,4 @@
-// CPowerBombMovement's unit (tools/tu_map.py unit 1612): adds a hit record to the 128-record list unless its
+// CPowerBombMovement's unit (tools/tu_map.py unit 1612): adds a hit record to a 128-record list (fn_7100ab1de4) or a 64-record one (fn_7100ab2148) unless its
 // collision component is already listed (the "skip" result); a collision component the record names is also
 // added to the list's component pointers. Results: 1 added, 2 full, 3 added and now full.
 // Names and layouts are placeholders.
@@ -65,18 +65,22 @@ struct alignas(8) UnkPbFixedList_lab1de4 {
     T* end() { return begin() + count; }
 };
 
+// The hit records and their collision components, N of each.
+template <int N>
 struct UnkPbHitList_lab1de4 {
     void* vtable;
-    UnkPbFixedList_lab1de4<UnkPbHit_lab1de4, 128> hits;           // 0x8
-    UnkPbFixedList_lab1de4<ReflectedObject*, 128> components;  // 0x2410
+    UnkPbFixedList_lab1de4<UnkPbHit_lab1de4, N> hits;           // 0x8
+    UnkPbFixedList_lab1de4<ReflectedObject*, N> components;  // 0x2410 for 128, 0x1210 for 64
 };
-static_assert(__builtin_offsetof(UnkPbHitList_lab1de4, components) == 0x2410, "list");
+static_assert(__builtin_offsetof(UnkPbHitList_lab1de4<128>, components) == 0x2410, "list");
+static_assert(__builtin_offsetof(UnkPbHitList_lab1de4<64>, components) == 0x1210, "list");
 
 static inline bool IsCollision(ReflectedObject* object) {
     return fn_710009d50c(object->refl_GetDynamicClass(), fn_710085fc44());
 }
 
-UnkVisitResult_b0040 fn_7100ab1de4(UnkPbHitList_lab1de4* self, const UnkPbHit_lab1de4& hit) {
+template <int N>
+static inline UnkVisitResult_b0040 AddHit(UnkPbHitList_lab1de4<N>* self, const UnkPbHit_lab1de4& hit) {
     ReflectedObject* object = nullptr;
     bool tracked = false;
     if (hit.owner && hit.owner->holder) {
@@ -96,11 +100,20 @@ UnkVisitResult_b0040 fn_7100ab1de4(UnkPbHitList_lab1de4* self, const UnkPbHit_la
     }
 
     u32 count = self->hits.count;
-    s32 free = 128 - count;
+    s32 free = N - count;
     if (free > 0) {
         new (&self->hits.begin()[count]) UnkPbHit_lab1de4(hit);
         ++self->hits.count;
         return free == 1 ? 3 : 1;
     }
     return 2;
+}
+
+UnkVisitResult_b0040 fn_7100ab1de4(UnkPbHitList_lab1de4<128>* self, const UnkPbHit_lab1de4& hit) {
+    return AddHit(self, hit);
+}
+
+// The same for a list of 64 records.
+UnkVisitResult_b0040 fn_7100ab2148(UnkPbHitList_lab1de4<64>* self, const UnkPbHit_lab1de4& hit) {
+    return AddHit(self, hit);
 }
