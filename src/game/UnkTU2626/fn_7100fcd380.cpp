@@ -14,8 +14,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-const char* fn_710119bdac(s32 language);  // a language's code
-
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
