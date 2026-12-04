@@ -264,7 +264,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x710018f148,1292,drafts/game/UnkTU210/fn_710018f148.cpp,operations,23.1,248,lean-r2kh,loop IV form (orig keeps i and a vertex pointer biased +0x48); size-factor spills; uv and colour forms now rig
 0x710018f654,1180,drafts/game/UnkTU210/fn_710018f654.cpp,operations,20.0,232,lean-r2kh,loop: original reloads emitter pointers/corner floats after every vertex store (stores alias everything); may_
 0x710018faf0,1200,drafts/game/UnkTU210/fn_710018faf0.cpp,operations,21.8,234,large-plan,plain stores with the unit's no-strict-aliasing flag; body lines up; but the loop counter becomes a byte offset with a 64-bit exit compare (original: 64-bit index; 32-bit compare) and setup spills differ
-0x71001922b0,1764,drafts/game/UnkTU211/fn_71001922b0.cpp,control flow,72.9,118,pilot14s,case 5 node has 11 values (0x40 bytes) not 9; extra stp x26;x25 pair; rest of switch shifted after that
+0x71001922b0,1764,drafts/game/UnkTU211/fn_71001922b0.cpp,match,100.0,0,lean-w1t-20261204,byte match held out of src/: its two switch jump tables are unchecked relocations (needs a ceiling raise)
 0x7100192f6c,624,drafts/game/UnkTU211/fn_7100192f6c.cpp,control flow,56.0,67,lean-oc2,block layout: original keeps the any-alive results as materialized bools (not jump-threaded) and places the ho
 0x71001932dc,116,drafts/game/UnkTU211/fn_71001932dc.cpp,control flow,16.1,24,lean-b1,behaves (functional); held: 1 declaration problem: src/game/UnkTU211/fn_71001932dc.cpp:29 fn_71001932dc: defined as bool fn_71001932dc(UnkFlagOwner*) -> declared elsewhere with other types; use this parameter list and result:...
 0x71001934e0,188,drafts/game/UnkTU211/fn_71001934e0.cpp,operations,29.8,33,lean-b1,behaves (functional); held: 1 declaration problem: src/game/UnkTU211/fn_71001934e0.cpp:31 fn_71001934e0: defined as bool fn_71001934e0(UnkColorOwner*; u32; u32; base::color::CColor4F*; u32) -> declared elsewhere with other ty...
@@ -781,7 +781,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100591c50,232,drafts/game/CGoliathAIComponent/fn_7100591c50.cpp,control flow,6.8,54,lean-fam0a,same instructions except the early exits: original keeps a result register zeroed up front and runs the id des
 0x7100592444,684,drafts/game/behaviortree/CIsGooplotOnThePath/fn_7100592444.cpp,control flow,49.1,85,lean-r2ki,near: segment-count operands swapped (closed test first); and the other==owner test is hoisted before the dist
 0x710059462c,1488,drafts/game/CGooplotJumpAttack/fn_710059462c.cpp,operations,2.2,359,lean-r2ki,owner x/y held as i32 in GPRs and spills in original (frame 0xc0 vs 0xb0); stack slot order; low score from sh
-0x7100594d5c,1184,drafts/game/CGooplotJumpAttack/fn_7100594d5c.cpp,build fails,,,pilot14o,stack slots only: case-2 mode/mask and the hit struct swap places (hit should sit above the mode/mask pair)
+0x7100594d5c,1184,drafts/game/CGooplotJumpAttack/fn_7100594d5c.cpp,match,100.0,0,lean-w1t-20261204,byte match held out of src/: a switch jump table and 28 references to the inline mask helpers' statics and guards are unchecked (needs a ceiling raise)
 0x710059562c,648,drafts/game/CGooplotJumpAttack/fn_710059562c.cpp,calls,36.4,96,lean-r2kg,hit query: return path selector (original keeps an inverted flag with a hit-copy that skips the self check bra
 0x7100595e28,448,drafts/game/CGooplotJumpAttack/fn_7100595e28.cpp,calls,14.3,37,lean-oc2,search now lines up; append/grow path differs (ours 500 B vs 448 B); likely EmplaceBack vs the original growth
 0x7100599ec4,396,drafts/game/CGooplotAIComponent/fn_7100599ec4.cpp,control flow,53.5,43,lean-r2kh,original reloads mesh pointer after the colour copy stores (aliasing copy type unknown); part null check folde
@@ -1459,7 +1459,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100a7d74c,1016,drafts/game/CElectricGeneratorComponent/fn_7100a7d74c.cpp,control flow,36.2,162,lean-sib3,state lookup tests count==0 instead of the byte count (FindStateById barrier form); null-user return shrink-wr
 0x7100a7ec7c,800,drafts/game/CPowerGeneratorComponent/fn_7100a7ec7c.cpp,operations,94.0,12,lean-r2kf,stack slot offsets only (sends mode/mask and section id at other sp offsets); frame size and all instructions
 0x7100a862b0,416,drafts/game/CMapAcquisitionComponent/fn_7100a862b0.cpp,registers or order,96.2,4,lean-r2kd,return-false constant: original duplicates mov w0;wzr before the final store; ours shares it after
-0x7100a870ec,1152,drafts/game/CMapAcquisitionComponent/fn_7100a870ec.cpp,control flow,91.0,26,sib-cloud-1,inlined movement request: original keeps cmp #0xe b.hi guard unthreaded with the later range check; ours threa
+0x7100a870ec,1152,drafts/game/CMapAcquisitionComponent/fn_7100a870ec.cpp,match,100.0,0,lean-w1c-20261204,byte match held out of src/: 8 references to the inline mask helpers' statics and guards are unchecked (needs a ceiling raise)
 0x7100a8a670,1148,drafts/game/CSaveStationUsableComponent/fn_7100a8a670.cpp,control flow,89.9,29,sib-cloud-1,inlined movement request: cmp #0xe b.hi branch polarity/layout around the state find (ours b.lo #0xf; find blo
 0x7100a8ebe8,944,drafts/game/UnkTU1600/fn_7100a8ebe8.cpp,operations,28.6,168,lean-sib4,hash for fn_7101176690 kept in x1 (spilled across guard) instead of x21; one extra save; handle slot reload
 0x7100a920f0,820,drafts/game/UnkTU1601/fn_7100a920f0.cpp,control flow,72.2,57,sib-cloud-1,stack slot layout (original keeps the CStrId slot apart from mode/mask: mask 0; mode 8; id 0x10) and usable re
@@ -1758,7 +1758,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100ee29a0,256,drafts/game/UnkTU2577/fn_7100ee29a0.cpp,control flow,25.0,43,lean-b1,original keeps null path of node->object before virtual call; clang drops it; loop shape and ccmp differ
 0x7100ee62bc,1480,drafts/game/UnkTU2577/fn_7100ee62bc.cpp,control flow,26.5,266,fable1,
 0x7100ee8470,968,drafts/game/UnkTU2577/fn_7100ee8470.cpp,control flow,44.6,127,fable1,
-0x7100ee8838,1644,drafts/game/UnkTU2577/fn_7100ee8838.cpp,calls,15.3,139,fable1,
+0x7100ee8838,1644,drafts/game/UnkTU2577/fn_7100ee8838.cpp,match,100.0,0,lean-w1t-20261204,byte match held out of src/: the inline id table's static and its guard are unchecked (needs a ceiling raise)
 0x7100ee9488,616,drafts/game/UnkTU2577/fn_7100ee9488.cpp,operations,69.5,47,fable1,
 0x7100eea7b0,664,drafts/game/UnkTU2577/fn_7100eea7b0.cpp,control flow,50.6,78,lean-oc2,loop control flow: return-value/cleanup-flag shape and GOT load of g_unk_7101a1a680 hoisted out of the loop
 0x7100eeb87c,820,drafts/game/UnkTU2577/fn_7100eeb87c.cpp,control flow,55.3,90,lean-o1,static empty list offset in merged globals (+0x38 vs +8); erase loop index register; id element uses a union a
