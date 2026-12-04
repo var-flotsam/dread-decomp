@@ -28,6 +28,17 @@ worktree. `PY` below is `.venv/Scripts/python`.
      half the matches came on the first attempt, and after the third the odds of one were about a quarter
      (`docs/references.md`, "Model-assisted decompilation").
      `coord.py stats` reports the attempt each match came on: set the next batch's budget from that.
+     A text try.py has already graded for a function in this run (comments and whitespace aside) is not
+     graded again and costs no attempt (`ALREADY GRADED`, with the earlier result).
+   - **Prior drafts, by default.** A function with a row in `drafts/INDEX.csv` gets that draft's text in its
+     context (at most `--prior-draft-chars`, 6000 by default, cut at a line), with its recorded difference
+     and similarity, marked as a non-matching attempt to improve on, not a reference; the job prompt says so
+     too. `--no-prior-drafts` leaves them out. The last line prepare.py prints says how many got one.
+   - **The verifiers are fixed for the run.** prepare.py refuses to start when a verifier file (try.py,
+     `tools/trymatch.py` and every tools/ module they load; `verifiers.py` derives the list) differs from the
+     commit, and records each one's hash in `config.json`. try.py (exit 4) and `coord.py land` refuse,
+     naming the file, when one differs from that hash or from the committed version. A kit fix found during a
+     run is its own pull request; restore the file (`git checkout -- <file>`) to go on with the run.
 3. `PY tools/decl_check.py > build/lean/decl_before.txt`: the declaration counts the batch must not raise.
 
 ## Workers
@@ -55,7 +66,7 @@ or `differs`. Everything but a match is in
 ## After the workers
 
 5. **Matches.** `PY tools/batch/lean/coord.py land` grades each again, checks its declarations against the
-   tree and stages it. Fix what it lists (include the header, or copy the listed signature); a match you
+   tree and stages it (or refuses, staging nothing, when a verifier file changed: step 2). Fix what it lists (include the header, or copy the listed signature); a match you
    cannot fix waits in `drafts/` (the command it prints).
 6. **Everything else becomes a draft.** `PY tools/batch/lean/coord.py file --tag <run>` files each non-match
    under `drafts/` with a graded row of `drafts/INDEX.csv` and lists the registers-only ones in
@@ -83,7 +94,8 @@ or `differs`. Everything but a match is in
     `REGRESSION`, `DUPLICATE`, `EQUIV`, `REFS` or hand-written `RELOC` line), `PY tools/decl_check.py --strict
     --base origin/main` (PASS; compare with `decl_before.txt`), `PY tools/struct_check.py --base origin/main` (PASS:
     no type name gained a second, different definition), `PY tools/name_check.py --version 2.1.0 --strict`,
-    `PY tools/policy_check.py --base origin/main`, `PY tools/port_sweep.py --version 2.1.0 --jobs 8`, the tool tests. A
+    `PY tools/policy_check.py --base origin/main` (it also fails a branch that changes a verifier file together
+    with `src/` or `drafts/`), `PY tools/port_sweep.py --version 2.1.0 --jobs 8`, the tool tests. A
     `REFS` line on a registers-only function is a wrong callee or global: fix it or send the file back.
 12. **Pull request.** Commit (`<run>: ...`, with your session's own attribution lines), push the branch
     and open the pull request with the template's headings; its "What this changes" is the run's journal

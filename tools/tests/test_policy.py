@@ -60,5 +60,36 @@ class Rules(unittest.TestCase):
         self.assertTrue(policy_check.problems("src/x.nso"))
 
 
+class VerifierSplit(unittest.TestCase):
+    """--base fails a change set that touches a lean verifier file (tools/batch/lean/verifiers.py) and src/ or
+    drafts/ together."""
+
+    def run_base(self, changed):
+        import contextlib
+        import io
+        import sys
+        from unittest import mock
+        with mock.patch.object(policy_check, "tracked", lambda base: []), \
+                mock.patch.object(policy_check, "changed_since", lambda base: changed), \
+                mock.patch.object(sys, "argv", ["policy_check.py", "--base", "origin/main"]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            return policy_check.main(), out.getvalue()
+
+    def test_the_real_list_is_used(self):
+        self.assertIn("tools/trymatch.py", policy_check.verifiers.files(policy_check.ROOT))
+
+    def test_a_verifier_with_src_fails(self):
+        status, out = self.run_base(["tools/trymatch.py", "src/game/a.cpp"])
+        self.assertEqual(status, 1)
+        self.assertIn("policy: tools/trymatch.py: a verifier file", out)
+
+    def test_a_verifier_with_drafts_fails(self):
+        self.assertEqual(self.run_base(["tools/batch/lean/try.py", "drafts/INDEX.csv"])[0], 1)
+
+    def test_apart_they_pass(self):
+        self.assertEqual(self.run_base(["tools/trymatch.py", "tools/tests/test_x.py"])[0], 0)
+        self.assertEqual(self.run_base(["src/game/a.cpp", "data/functions/main_00.csv"])[0], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

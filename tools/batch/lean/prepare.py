@@ -17,16 +17,31 @@
   --refs N                          reference matches per function (default 3; 0: none): the hand-written functions
                                     that already match and look most like it, with their source, at the end of its
                                     context (similar.py)
+  --no-prior-drafts                 leave out the prior attempts below
+  --prior-draft-chars N             the most characters of a prior attempt's text in a context (default 6000)
   --stop-usd-per-kb X --stop-after N
                                     coord.py wave's stop line (default 5.00 API-equivalent dollars per matched KB,
                                     applied once 20 functions have an attempt); config.json also records when the
                                     run started, which is where usage.py starts reading worker transcripts
 
 Writes build/lean/queue.json (one entry per function: addr, size, tier, target file, prior attempt) and
-build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare its symbols + reference matches). The kit runs
-in place from tools/batch/lean/; everything it writes is under build/lean/ of the worktree.
+build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare its symbols + a prior attempt +
+reference matches). The kit runs in place from tools/batch/lean/; everything it writes is under build/lean/ of the
+worktree.
+
+A prior attempt. By default a function with a row in drafts/INDEX.csv gets that draft's text in its context,
+headed by its recorded difference (operations, control flow, calls, registers or order, build fails), its
+similarity and its note, and marked as a non-matching attempt to improve on, not a reference (the run of
+2026-12-01 queued 98 functions, 94 of which had a draft their workers never saw). The text is bounded: at most
+--prior-draft-chars characters (default 6000, about 1,500 tokens), cut at a line with a note saying how much
+was left out; the file's own path is given for the rest. Not for a function --drafts already starts from.
+
+The verifiers. prepare.py refuses to start when a verifier file (verifiers.py: try.py, trymatch.py and what they
+load) differs from the commit, and records each one's sha256 in config.json (`verifiers`); try.py and coord.py
+land refuse when one no longer matches.
 """
 import argparse
+import csv
 import glob
 import json
 import random
@@ -43,11 +58,46 @@ sys.path.insert(0, str(ROOT / "tools"))
 import context  # noqa: E402  (this folder)
 import similar  # noqa: E402  (this folder)
 import tu_map  # noqa: E402
+import verifiers  # noqa: E402  (this folder)
 import vtables  # noqa: E402
+
+PRIOR_DRAFT_CHARS = 6000
 
 
 def tier(size):
     return "small" if size <= 600 else "large"
+
+
+def draft_index(root=ROOT):
+    """{address: its drafts/INDEX.csv row}, or {} without the file."""
+    path = Path(root) / "drafts" / "INDEX.csv"
+    if not path.is_file():
+        return {}
+    with path.open(newline="", encoding="utf-8") as fh:
+        return {int(r["address"], 16): r for r in csv.DictReader(fh) if r.get("address")}
+
+
+def prior_draft(row, root=ROOT, limit=PRIOR_DRAFT_CHARS):
+    """(context lines, the queue entry's `draft`) for a drafts/INDEX.csv row, or ([], None) when its file is
+    missing. The text is cut at a line boundary to at most `limit` characters."""
+    path = Path(root) / row["file"]
+    try:
+        text = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return [], None
+    meta = {"file": row["file"], "difference": row.get("difference", ""), "similarity": row.get("similarity", "")}
+    head = [f"A prior attempt that did NOT match: {row['file']} (difference: {meta['difference'] or 'n/a'}; "
+            f"similarity {meta['similarity'] or '?'}%; run {row.get('from') or '?'}).",
+            "It is an earlier non-matching try to improve on, not a reference: where it and the disassembly part, "
+            "the disassembly is right." + (f" Its note: {row['note']}" if row.get("note") else ""),
+            "----- prior attempt -----"]
+    body = text if len(text) <= limit else text[:limit].rsplit("\n", 1)[0]
+    lines = head + body.rstrip("\n").splitlines()
+    if len(body) < len(text):
+        lines.append(f"[... {len(text) - len(body)} more characters not shown; the whole text is {row['file']}]")
+        meta["cut"] = True
+    lines.append("----- end of the prior attempt -----")
+    return lines, meta
 
 
 def main():
@@ -70,11 +120,19 @@ def main():
     ap.add_argument("--max", type=int, default=2000)
     ap.add_argument("--prior", default="")
     ap.add_argument("--refs", type=int, default=3, help="reference matches per function (0: none)")
+    ap.add_argument("--no-prior-drafts", action="store_true",
+                    help="leave a function's drafts/INDEX.csv draft out of its context")
+    ap.add_argument("--prior-draft-chars", type=int, default=PRIOR_DRAFT_CHARS,
+                    help="the most characters of a prior attempt's text in a context")
     ap.add_argument("--seed", type=int, default=1109)
     ap.add_argument("--per-worker", type=int, default=10,
                     help="functions of one unit per worker (coord.py wave); 1 for one worker per function")
     a = ap.parse_args()
 
+    changed = verifiers.uncommitted(verifiers.files())
+    if changed:
+        sys.exit("prepare: these verifier files differ from the commit, so their hashes would not be the committed "
+                 "ones; commit or restore them first:\n  " + "\n  ".join(changed))
     OUT.mkdir(parents=True, exist_ok=True)
     funcs = context.load_functions()
     defs = subprocess.run(["git", "grep", "-hE", r"^[A-Za-z].*\bfn_[0-9a-f]{10}\(.*\)\s*(const\s*)?\{?$", "--",
@@ -106,6 +164,8 @@ def main():
     cfg["per_worker"] = a.per_worker
     cfg["stop_usd_per_kb"], cfg["stop_after"] = a.stop_usd_per_kb, a.stop_after
     cfg["started"] = time.time()   # usage.py reads the worker transcripts written after this
+    cfg["verifiers"] = verifiers.record(ROOT)   # try.py and coord.py land refuse when one of these changes
+    cfg["prior_drafts"] = not a.no_prior_drafts
     (OUT / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
 
     units = tu_map.load_map()
@@ -138,6 +198,7 @@ def main():
     (OUT / "ctx").mkdir(parents=True, exist_ok=True)
     binary = context.Binary()
     hidx = context.header_index()
+    drafts_by_address = {} if a.no_prior_drafts else draft_index(ROOT)
     index = (similar.Index(funcs, similar.definitions(), binary.read, siblings=vtables.sibling_map("2.1.0"))
              if a.refs else None)
 
@@ -153,6 +214,10 @@ def main():
                "Disassembly (calls, globals, strings annotated; read only, never copy into src/):", asm]
         if decls:
             txt += ["", "Headers that already declare some of these symbols:", *decls]
+        if x in drafts_by_address and x not in draft_src:
+            lines, e["draft"] = prior_draft(drafts_by_address[x], ROOT, a.prior_draft_chars)
+            if lines:
+                txt += ["", *lines]
         if index:
             refs = index.nearest(x, e["size"], a.refs)
             e["refs"] = [{"addr": f"{r['addr']:x}", "kind": r["kind"], "lined": r["lined"], "named": r["named"]}
@@ -180,7 +245,8 @@ def main():
     (OUT / "queue.json").write_text(json.dumps(entries, indent=1), encoding="utf-8")
     print(f"queue: {len(entries)} functions; tiers {dict(Counter(e['tier'] for e in entries))}; "
           f"with a prior failed attempt {sum(1 for e in entries if e['prior'])}; skipped as defined {len(defined)}"
-          + (f"; with a reference match {sum(1 for e in entries if e.get('refs'))}" if a.refs else ""))
+          + (f"; with a reference match {sum(1 for e in entries if e.get('refs'))}" if a.refs else "")
+          + ("" if a.no_prior_drafts else f"; with a prior draft {sum(1 for e in entries if e.get('draft'))}"))
 
 
 if __name__ == "__main__":

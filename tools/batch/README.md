@@ -28,10 +28,11 @@ worker gets.
 
 | File | What it does |
 |---|---|
-| `prepare.py` | builds the queue and each function's context (`context.py`: annotated disassembly and the headers that already declare its symbols; `similar.py`: the reference matches; game-derived, so under `build/lean/`, never committed) |
+| `prepare.py` | builds the queue and each function's context (`context.py`: annotated disassembly and the headers that already declare its symbols; the function's draft from `drafts/INDEX.csv`, if it has one, as a prior non-matching attempt, at most 6000 characters, unless `--no-prior-drafts`; `similar.py`: the reference matches; game-derived, so under `build/lean/`, never committed); records the verifier hashes in `config.json` |
 | `similar.py` | the reference matches of a function: the hand-written functions that already match and are closest to it, of two kinds: alike in code (instructions that line up once registers and constants are taken out) and naming the same callees and globals; and, when `tools/vtables.py` has written its table, a matched function in the same virtual slot (another class's override: the same signature); shown to the worker with their source |
 | `coord.py` | hands out jobs (`wave`), records results, then `land` (grade the matches again, check their declarations, stage them) and `file` (every non-match becomes a graded draft under `drafts/`) |
-| `try.py` | the short-diff grader a worker uses; it counts the graded runs of a running job against the job's attempt budget, shows how many are left and stops grading when they are spent |
+| `try.py` | the short-diff grader a worker uses; it counts the graded runs of a running job against the job's attempt budget, shows how many are left and stops grading when they are spent; a text it already graded for that function in the run (comments and whitespace aside) is answered from the earlier result, free; it grades nothing while a verifier file has changed |
+| `verifiers.py` | the verifier files (try.py, coord.py, `tools/trymatch.py` and every tools/ module they load), their hashes, and the checks on them: prepare.py records, try.py and `coord.py land` refuse on a change, `tools/policy_check.py --base` fails a pull request that changes one together with `src/` or `drafts/` |
 | `declfile.py` | a new file's declarations against the tree (`tools/decl_check.py`'s `file_problems`) |
 | `usage.py` | what the workers spent, from their transcripts, each request counted once: the start, the four meters, API-equivalent dollars per matched function and per matched KB, the share on jobs that matched nothing; `coord.py wave` applies the stop line from it |
 | `select_large.py` | a size-stratified sample of large boot-path functions |
@@ -48,6 +49,9 @@ What changed from the kit the runs used, and why:
 | Scripts copied into each worktree's `build/lean/`, with a helper module that was never tracked | Runs in place; nothing to copy | The copies diverged between worktrees |
 | A worker gets its function's disassembly and the headers that declare its symbols | Also up to three reference matches: similar functions that already match, with their source (2026-11-14) | The pilot matched 8 of 50; other model-assisted decompilations put similar matched functions in the prompt (`docs/references.md`, "Model-assisted decompilation"); not yet measured here |
 | The attempt budget is a line of the brief, and the worker reports its own count | `try.py` counts, shows the attempts left after each run and stops at the budget; the recipe's budget is 3, not 6 (2026-11-14) | In the Mizuchi benchmark half the matches came on the first attempt, and after the third the odds of one were about a quarter. `coord.py stats` now reports the attempt each match came on, so the budget is set from our own runs |
+| A function's earlier draft reaches its worker only with `prepare.py --drafts` | Every function with a row in `drafts/INDEX.csv` gets that draft in its context by default, marked as a non-matching attempt with its difference kind (2026-12-04) | The run of 2026-12-01 queued 98 functions, 94 of which had a draft its worker never saw |
+| The grader is whatever the worktree holds | The verifier files are hashed at prepare time; `try.py` and `coord.py land` refuse when one changed, and a pull request may not change one together with `src/` or `drafts/` (2026-12-04) | Agents in another project, told to make a check pass, edited the script that ran it |
+| Every run of `try.py` builds and counts | The same text (comments and whitespace aside) graded twice for one function in a run is answered from the first result and costs no attempt (2026-12-04) | A resubmitted text spends an attempt and learns nothing |
 
 What has been measured (details in `docs/JOURNAL.md`):
 

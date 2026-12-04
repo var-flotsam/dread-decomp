@@ -17,6 +17,11 @@ the hosted `policy` job runs it), and --push does it for a push (tools/hooks/pre
 on stdin): every blob reachable from the pushed commits and from no remote-tracking ref (nor the remote's old tip),
 so an ordinary push reads only its own new blobs and a push that only deletes reads none.
 
+With --base, also: a change set may not touch a verifier file of the lean kit (the code that grades a match:
+tools/batch/lean/verifiers.py derives the list) together with anything under src/ or drafts/. Agents in another
+project edited the script that checked their work; here a tool change and a content change go in separate pull
+requests, so a change to what grades is never reviewed beside the matches it graded. There is no exemption.
+
 Usage:
   python tools/policy_check.py                 # every tracked file
   python tools/policy_check.py --base <ref>    # files changed since <ref> (CI on pull requests)
@@ -34,6 +39,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools" / "batch" / "lean"))
+import verifiers  # noqa: E402  (tools/batch/lean; standard library only)
+
 MAX_BYTES = 1024 * 1024
 LOCAL_DIRS = ("orig/", "build/")
 FORBIDDEN_EXT = {".nso", ".nro", ".nca", ".nsp", ".xci", ".nsz", ".xcz", ".keys", ".elf", ".bin",
@@ -76,6 +84,13 @@ def tracked(base: str | None) -> list[str]:
                              cwd=ROOT, capture_output=True, text=True, check=True).stdout
     else:
         out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return [line for line in out.splitlines() if line]
+
+
+def changed_since(base: str) -> list[str]:
+    """Every path changed since `base` (deletions included, renames as a deletion and an addition)."""
+    out = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{base}...HEAD"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
     return [line for line in out.splitlines() if line]
 
 
@@ -214,6 +229,10 @@ def main() -> int:
     for path in files:
         for p in problems(path):
             print(f"policy: {path}: {p}")
+            bad += 1
+    if args.base:
+        for line in verifiers.mixed(changed_since(args.base), verifiers.files(ROOT)):
+            print(f"policy: {line}")
             bad += 1
     print(f"policy: {len(files)} files checked, {bad} problems")
     return 1 if bad else 0
