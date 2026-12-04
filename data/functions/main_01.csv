@@ -935,7 +935,7 @@ address,size,name,name_source,subsystem,status
 0x7100121d90,488,fn_7100121d90,unknown,unknown,O
 0x7100121f78,488,fn_7100121f78,unknown,unknown,O
 0x7100122160,536,fn_7100122160,unknown,unknown,O
-0x7100122378,536,fn_7100122378,unknown,unknown,U
+0x7100122378,536,fn_7100122378,unknown,unknown,O
 0x7100122590,472,fn_7100122590,unknown,unknown,O
 0x7100122768,12,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CEditorSegment>>::Begin,reflection,engine/reflection,O
 0x7100122774,20,fn_7100122774,unknown,unknown,O

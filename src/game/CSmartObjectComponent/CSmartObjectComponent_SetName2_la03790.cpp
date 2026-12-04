@@ -1,5 +1,5 @@
-// CSmartObjectComponent unit: sets an object's second name id (a default one when the given id is
-// empty), then builds its second "left" and "right" ids from it. Names and layouts are placeholders.
+// CSmartObjectComponent unit: sets an object's first or second name id (a default one when the given id
+// is empty), then builds that name's "left" and "right" ids from it. Names and layouts are placeholders.
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkStrIdSlot.h"
 #include "base/global/CRntString.h"
@@ -10,7 +10,8 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-// The second name an object with an empty one gets.
+// The first and second names an object with an empty one gets.
+__attribute__((visibility("hidden"))) extern CStrId g_unk_7172742da8;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172742db0;
 
 struct UnkSmartObjectNames {
@@ -29,6 +30,27 @@ inline const CRntString& IdString(const CStrId& id) {
     return id.data->String();
 }
 
+// Sets the first name id (a default one when the given id is empty), then builds its "left" and "right" ids.
+void fn_7100a0350c(UnkSmartObjectNames* self, const CStrId* name) {
+    if (name->data == &g_string_pool->empty)
+        self->name = g_unk_7172742da8;
+    else
+        self->name = *name;
+
+    UnkStrIdSlot slot;
+    UnkBufferString<0x80, g_unk_7101a1b750> left("left");
+    UnkBufferString<0x80, g_unk_7101a1b750> right("right");
+    CRntString_Append(left.Str(), &IdString(self->name));
+    CRntString_Append(right.Str(), &IdString(self->name));
+    CStrId_ConstructFromRntString(&slot.id, *left.Str(), true);
+    self->left.ReleaseAndTake(slot.id);
+    slot.id.~CStrId();
+    CStrId_ConstructFromRntString(&slot.id, *right.Str(), true);
+    self->right.ReleaseAndTake(slot.id);
+    slot.id.~CStrId();
+}
+
+// The same for the second name.
 void fn_7100a03790(UnkSmartObjectNames* self, const CStrId* name) {
     if (name->data == &g_string_pool->empty)
         self->other_name = g_unk_7172742db0;

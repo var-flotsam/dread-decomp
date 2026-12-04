@@ -63,7 +63,7 @@ static inline void EraseAt(UnkPathPointVec* self, u32 index) {
     self->count = self->count - 1;
 }
 
-UnkPathStatus fn_710105d3d0(void* context, UnkPathOwner* owner, UnkValueHolder_l05d3d0* const* value) {
+static inline UnkPathStatus EraseByValue(UnkPathOwner* owner, UnkValueHolder_l05d3d0* const* value) {
     UnkValueHolder_l05d3d0* v = *value;
     UnkPathPointVec* array = owner->array;
     const u8* data = (v->mode == 1 || v->type->size >= 9) ? v->data : reinterpret_cast<const u8*>(v);
@@ -74,4 +74,13 @@ UnkPathStatus fn_710105d3d0(void* context, UnkPathOwner* owner, UnkValueHolder_l
     status.field_0x10 = 2;
     status.field_0x14 = 1;
     return status;
+}
+
+UnkPathStatus fn_710105d3d0(void* context, UnkPathOwner* owner, UnkValueHolder_l05d3d0* const* value) {
+    return EraseByValue(owner, value);
+}
+
+// A second setter of the same kind, for another array of path points: the same code.
+UnkPathStatus fn_710105d4d0(void* context, UnkPathOwner* owner, UnkValueHolder_l05d3d0* const* value) {
+    return EraseByValue(owner, value);
 }

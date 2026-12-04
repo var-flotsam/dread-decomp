@@ -2575,7 +2575,7 @@ address,size,name,name_source,subsystem,status
 0x710078d8b0,8,CCharClassAttackComponent::refl_CopyAssign,reflection,game/characters,O
 0x710078d8b8,8,CCharClassAttackComponent::refl_MoveAssign,reflection,game/characters,O
 0x710078d8c0,68,fn_710078d8c0,unknown,game/characters?,O
-0x710078d904,264,fn_710078d904,unknown,game/characters?,U
+0x710078d904,264,fn_710078d904,unknown,game/characters?,O
 0x710078da0c,76,fn_710078da0c,unknown,game/characters?,O
 0x710078da58,68,fn_710078da58,unknown,game/characters?,O
 0x710078da9c,68,fn_710078da9c,unknown,game/characters?,O

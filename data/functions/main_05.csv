@@ -216,7 +216,7 @@ address,size,name,name_source,subsystem,status
 0x710050f04c,544,fn_710050f04c,unknown,game/ai?,U
 0x710050f26c,548,fn_710050f26c,unknown,game/ai?,m
 0x710050f490,28,fn_710050f490,unknown,game/ai?,O
-0x710050f4ac,720,fn_710050f4ac,unknown,game/ai?,U
+0x710050f4ac,720,fn_710050f4ac,unknown,game/ai?,O
 0x710050f77c,12,CEmmyGrabSamusAttack::refl_Equals,reflection,game/ai,O
 0x710050f788,8,CEmmyGrabSamusAttack::refl_Hash,reflection,game/ai,O
 0x710050f790,28,CEmmyGrabSamusAttack::refl_TypeOf,reflection,game/ai,O
