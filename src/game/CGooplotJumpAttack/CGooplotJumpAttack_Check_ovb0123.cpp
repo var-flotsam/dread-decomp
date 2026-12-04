@@ -33,7 +33,6 @@
 using base::reflection::ReflectedObject;
 
 struct UnkGooplotJump_ovb0123;
-void fn_710059531c(UnkGooplotJump_ovb0123* self, u32 arg);
 bool fn_710059d7e4(void* member, UnkActor* owner);
 bool fn_710059edf8(ReflectedObject* ai);
 

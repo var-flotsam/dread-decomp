@@ -496,8 +496,6 @@ void fn_7100a70380(UnkSaveAccessPoint2_A6_b62* self) {
     });
 }
 
-extern const u8 g_unk_710164b590[] __attribute__((visibility("hidden")));
-
 struct UnkSaveUsable3_A6_b62 : UnkSaveUsable_A6_b62 {
     UnkSaveLink_A6_b62* link;
     u8 pad_0xf0[0x548 - 0xf0];

@@ -1,21 +1,20 @@
 // CGooplotJumpAttack unit (tools/tu_map.py): sets the jump attack's state (0 to 3) and runs what entering
 // it does: plays the state's animation, registers the owner with the manager, or sweeps for a landing hit.
 // Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CGooplotJumpAttack.h"
 #include "game/UnkManager_71726af468.h"
+#include "game/UnkTU852.h"
 #include "types.h"
 
 struct UnkGooplotOwner;
 struct UnkTargetRecord_59d000;
 struct UnkWeakTarget;
 
-void fn_710059531c(UnkGooplotJump_ovb0123* self, u32 arg);
 void fn_710059d000(UnkTargetRecord_59d000* self, UnkWeakTarget* actor);
-void fn_710059d3ec(void* member, UnkGooplotOwner* owner);
 
 // A landing hit (0x48 bytes): two counted references, an id, three vectors and three words.
 struct UnkJumpHit_l594d5c {
@@ -118,7 +117,6 @@ void fn_7100594d5c(UnkGooplotJump_ovb0123* attack, u32 state) {
         // Declared before the first case label: no lifetime markers, so each keeps a slot of its own.
         base::reflection::UnkReflTypeIdArg mode_a, mask_a;
         base::reflection::UnkReflTypeIdArg mode_b, mask_b;
-        base::reflection::UnkReflTypeIdArg mode_c, mask_c;
     case 0:
         self->dir.x = g_unk_710164779c.x;
         self->dir.y = g_unk_710164779c.y;
@@ -138,6 +136,7 @@ void fn_7100594d5c(UnkGooplotJump_ovb0123* attack, u32 state) {
         self->vf_0xe8();
         UnkJumpAI_l594d5c* ai = self->owner->ai;
         UnkJumpHit_l594d5c hit;
+        base::reflection::UnkReflTypeIdArg mode_c, mask_c;
         if (fn_710059562c(self, &hit)) {
             fn_710059a45c(ai, &hit);
             self->state = 3;

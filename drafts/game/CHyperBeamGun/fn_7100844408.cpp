@@ -2,7 +2,7 @@
 // resets its charge and turns the glow effect on; otherwise it resets two timeline values, sends the owner's
 // animation the idle action that fits its current state, and stops the two looping sounds. Names and layouts
 // are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "game/CFXComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkSoundRef.h"
@@ -32,17 +32,6 @@ struct UnkHyperBeamOwner_l844408 {
 };
 static_assert(__builtin_offsetof(UnkHyperBeamOwner_l844408, timeline) == 0x2e8, "layout");
 
-struct UnkHyperBeamFlags_l844408 {
-    bool can_charge;  // 0x0
-    u8 pad_0x1;
-    bool active;  // 0x2
-    u8 pad_0x3[0x5];
-    bool charged;  // 0x8
-    bool field_0x9;
-    bool field_0xa;
-    u8 pad_0xb;
-};
-
 struct UnkHyperBeamGun_l844408 {
     u8 pad_0x0[0x18];
     UnkHyperBeamOwner_l844408* owner;  // 0x18
@@ -53,7 +42,16 @@ struct UnkHyperBeamGun_l844408 {
     UnkSoundHandle sound_a;  // 0x18b8
     UnkSoundHandle sound_b;  // 0x18c8
     u8 pad_0x18d8[0x20];
-    UnkHyperBeamFlags_l844408 flags;  // 0x18f8
+    struct Flags {
+        bool can_charge;  // 0x18f8
+        u8 pad_0x1;
+        bool active;  // 0x18fa
+        u8 pad_0x3[5];
+        bool charged;  // 0x1900
+        bool field_0x1901;
+        bool field_0x1902;
+        u8 pad_0x1903;
+    } flags;
     f32 charge;      // 0x1904
     f32 charge_max;  // 0x1908
     u8 pad_0x190c[0x8];
@@ -72,15 +70,14 @@ static inline void StopSound(UnkHyperBeamGun_l844408* self, UnkSoundHandle* soun
 
 void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
     auto* self = reinterpret_cast<UnkHyperBeamGun_l844408*>(gun);
-    UnkHyperBeamFlags_l844408* flags = &self->flags;
-    if (!flags->active)
+    if (!self->flags.active)
         return;
-    if (flags->charged) {
+    if (self->flags.charged) {
         fn_71008458f8(reinterpret_cast<CHyperBeamGunState_ovb0127*>(self), fn_7101196fd8(g_unk_7101d47330));
         self->charge = 0.0f;
         self->field_0x18a4 = self->fire_state;
         self->glow = self->charge_max;
-        flags->field_0xa = false;
+        self->flags.field_0x1902 = false;
         if (self->field_0x18a4 == 0)
             return;
         UnkPart* part = fn_7101152b90(self->owner->fx, kGlowPart);
@@ -101,12 +98,12 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
         resetTimeline(timeline, &g_unk_710164aca8);
     }
     UnkAnimationComponent* animation = self->owner->animation;
-    if (animation && flags->can_charge && !fn_710117ae38(animation, 0x054287c91177295f, false) &&
+    if (animation && self->flags.can_charge && !fn_710117ae38(animation, 0x054287c91177295f, false) &&
         !fn_710117ae38(animation, 0x8b433509a5380892, false)) {
-        switch (fn_710117ae38(animation, 0x90b0b24b6a6a9e1d, false)) {
+        switch (static_cast<int>(fn_710117ae38(animation, 0x90b0b24b6a6a9e1d, false))) {
             // Declared before the first case label: no lifetime markers, so each keeps a slot of its own.
             base::reflection::UnkReflTypeIdArg mode1, mask1, mode2, mask2, mode3, mask3;
-        case true:
+        case 1:
             mode1.id = 0x200;
             mask1.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, 0x2b58fe4f8b7b9dfd, kIdleTrack, &mode1, &g_unk_710164b958,
