@@ -701,7 +701,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x71004fc9c4,716,drafts/game/CEmmyProtoAIComponent/fn_71004fc9c4.cpp,control flow,10.1,155,lean-r2ki,start time kept in a GPR (w22) and an earlier null-return block in the original; ours keeps it in s8 and lays
 0x7100502dd8,644,drafts/game/CEmmyWaveMovementComponent/fn_7100502dd8.cpp,operations,78.3,35,lean-fam0a,stack slot layout of the 2D/3D temporaries (frame 0x80 vs 0x70); rest lines up
 0x7100505190,1460,drafts/game/CEmmyGrabSamusAttack/fn_7100505190.cpp,operations,60.8,140,lean-r2k,written as the class constructor (label comment fn_7100505190); store scheduling of the inlined member inits d
-0x7100505b60,1652,drafts/game/CEmmyGrabSamusAttack/fn_7100505b60.cpp,operations,89.8,41,lean-r2k,only the Find(id) loop in ChangeState differs: ours folds the pointer increment into a post-index load (origin
 0x7100506370,1368,drafts/game/CEmmyGrabSamusAttack/fn_7100506370.cpp,control flow,42.0,189,lean-r2kh,state choice after the blackboard read: original loads the grab kind once after the join and merges one Reques
 0x71005068c8,2996,drafts/game/CEmmyGrabSamusAttack/fn_71005068c8.cpp,build fails,,,pilot14s,large function; no reference; calls 66 vs 71; 73% opcode order; frame 0x180 vs 0x1c0; struct-copy and guarded-
 0x71005093d4,736,drafts/game/CEmmyGrabSamusAttack/fn_71005093d4.cpp,operations,47.8,95,lean-r2kh,2 extra instructions somewhere after the first-overflow branch (likely loop shape / first walk call); early pa
