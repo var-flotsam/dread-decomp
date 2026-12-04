@@ -4,6 +4,7 @@
 // owner's gun (+0x2a8) and animation. Names and layouts are placeholders.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
+#include "game/CAbilityOpticCamouflage.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInputComponent.h"
@@ -22,7 +23,6 @@ __attribute__((visibility("hidden"))) extern UnkAimTrackDesc_l344190 g_unk_71726
 
 // Asks an animation for a track under `key` (of kind `kind`), described by `desc`.
 void fn_710117b598(void* animation, u64 key, u64 kind, const UnkAimTrackDesc_l344190* desc, bool flag);
-void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
 
 // The string ids in the reflection singleton that name the tracks and their kind.
 struct UnkAimTrackKind_l344190;

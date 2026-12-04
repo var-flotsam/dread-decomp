@@ -2512,7 +2512,7 @@ address,size,name,name_source,subsystem,status
 0x7100161520,308,fn_7100161520,unknown,unknown,m
 0x7100161654,396,fn_7100161654,unknown,unknown,O
 0x71001617e0,28,fn_71001617e0,unknown,unknown,O
-0x7100161800,332,fn_7100161800,unknown,unknown,U
+0x7100161800,332,fn_7100161800,unknown,unknown,M
 0x7100161950,4,fn_7100161950,unknown,unknown,O
 0x7100161960,556,fn_7100161960,unknown,msapi?,O
 0x7100161b90,456,fn_7100161b90,unknown,msapi?,m

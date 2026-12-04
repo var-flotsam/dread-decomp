@@ -101,8 +101,6 @@ struct UnkMorphBall_l94b548 {
     }
 };
 
-void fn_710097a664(UnkMorphBall_l94b548* self, UnkProbeHit_l94b548* hit);
-
 void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind) {
     u32 state = self->state;
     if (state != 2 && state != 4 && state != 5)

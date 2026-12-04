@@ -6,6 +6,7 @@
 #include "base/UnkCountedResource.h"
 #include "base/global/CRntVector.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
+#include "game/UnkTU50.h"
 #include "game/operator_new.h"
 #include "types.h"
 
@@ -69,7 +70,6 @@ struct UnkRumbleEffect_l073f48 {
 };
 
 void fn_7100070548(UnkRumbleManager* self, UnkRumbleEffect_l073f48* effect);
-void fn_7100071e9c(UnkRumbleEffect_l073f48* effect);
 
 struct UnkRumbleManager_l073f48 {
     u8 pad_0x0[0x20d0];

@@ -120,3 +120,5 @@ bool fn_7100395a30(CBlackboard::CSection* section, const void* key, s32* out);
 const base::reflection::CType* fn_7101045d7c();
 s32 fn_71010475d0(CBlackboard* self, const base::global::CStrId& key, const base::global::CStrId& name);
 bool fn_710051d464(CBlackboard::CSection*, const void*, base::global::CStrId*);
+namespace base { namespace global { struct CRntFile; } namespace reflection { struct ReflectedObject; } }
+bool fn_71010477f0(base::reflection::ReflectedObject* self, const base::global::CRntFile* file);

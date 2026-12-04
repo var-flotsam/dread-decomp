@@ -1818,7 +1818,7 @@ address,size,name,name_source,subsystem,status
 0x710007916c,60,fn_710007916c,unknown,engine/reflection?,O
 0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,U
 0x71000793c0,452,fn_71000793c0,unknown,engine/reflection?,m
-0x7100079584,232,fn_7100079584,unknown,engine/reflection?,U
+0x7100079584,232,fn_7100079584,unknown,engine/reflection?,M
 0x710007966c,328,fn_710007966c,unknown,engine/reflection?,M
 0x71000797b4,592,fn_71000797b4,unknown,engine/reflection?,U
 0x7100079a04,152,MakePerspectiveFovMatrix,inferred,engine/reflection?,O
@@ -2235,13 +2235,13 @@ address,size,name,name_source,subsystem,status
 0x7100087b0c,492,ListRegistryHandlerPathsAtDepth,inferred,engine/base?,O
 0x7100087cf8,208,fn_7100087cf8,unknown,engine/base?,O
 0x7100087dc8,20,fn_7100087dc8,unknown,engine/base?,O
-0x7100087ddc,240,fn_7100087ddc,unknown,engine/base?,U
+0x7100087ddc,240,fn_7100087ddc,unknown,engine/base?,m
 0x7100087ecc,244,fn_7100087ecc,unknown,engine/base?,O
 0x7100087fc0,256,fn_7100087fc0,unknown,engine/base?,O
 0x71000880c0,244,fn_71000880c0,unknown,engine/base?,O
 0x71000881b4,240,fn_71000881b4,unknown,engine/base?,O
 0x71000882a4,188,fn_71000882a4,unknown,engine/base?,O
-0x7100088360,624,fn_7100088360,unknown,engine/base?,U
+0x7100088360,624,fn_7100088360,unknown,engine/base?,m
 0x71000885d0,188,fn_71000885d0,unknown,engine/base?,O
 0x710008868c,192,fn_710008868c,unknown,engine/base?,O
 0x710008874c,92,fn_710008874c,unknown,engine/base?,O

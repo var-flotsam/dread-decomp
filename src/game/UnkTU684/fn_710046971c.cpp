@@ -5,14 +5,11 @@
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAttack.h"
+#include "game/CCharClassChozoRobotSoldierDisruptionFieldAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 #include "game/UnkTU2553.h"
-
-using base::reflection::UnkTunable;
-
-extern UnkTunable g_unk_71726cb3f8;
 
 using base::math::CVector3D;
 

@@ -200,7 +200,6 @@ s32 PlayCustomMusic(lua_State* L) {
 // ---- the rumble manager ----
 using base::input::UnkRumbleManager;
 struct UnkTunableRumbleManager_b0068;
-void fn_7100075020(UnkTunableRumbleManager_b0068* self, bool flag, const u32* channels);
 
 // A zero whose constructor isn't constexpr, so the static is guarded.
 struct UnkRumbleStaticZero_b0161 {

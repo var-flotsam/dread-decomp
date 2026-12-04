@@ -20,8 +20,6 @@ using base::global::StringPool;
 using base::input::UnkRumbleManager;
 using base::math::CVector3D;
 
-void fn_7100108b34(UnkSoundMgr* self, u32 group, bool on, f32 fade);
-
 struct UnkMusicMode {
     u32 kind;
     u32 field_0x4;
