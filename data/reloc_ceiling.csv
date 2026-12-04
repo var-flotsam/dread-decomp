@@ -104,6 +104,7 @@ generated,unresolved,28389
 0x7100190a8c,section,1
 0x710019199c,section,1
 0x7100191d40,section,1
+0x71001922b0,section,2
 0x7100194a9c,unresolved,4
 0x7100194ba4,unresolved,4
 0x710019c124,section,1
@@ -518,6 +519,8 @@ generated,unresolved,28389
 0x710058f4cc,unresolved,3
 0x7100590cc0,unresolved,6
 0x7100591968,unresolved,10
+0x7100594d5c,section,1
+0x7100594d5c,unresolved,28
 0x7100596080,unresolved,3
 0x710059618c,unresolved,3
 0x7100596f40,unresolved,4
