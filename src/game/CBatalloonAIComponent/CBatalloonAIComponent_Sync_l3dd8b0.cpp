@@ -85,9 +85,6 @@ struct UnkBatalloonGroupHandle_l3dd8b0 {
     void* target;  // +0x10
 };
 
-UnkBatalloonGroupSource_l3dd8b0* fn_71003ddc44(UnkNavGroupInfo* info);
-UnkBatalloonGroup_l3dd8b0* fn_71003ddd20(void* target);
-
 __attribute__((visibility("hidden"))) extern char g_unk_71726c0118[];
 
 static inline bool IsBatalloonAI(UnkBatalloonAI_l3dd8b0* ai) {

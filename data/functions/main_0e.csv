@@ -37,7 +37,7 @@ address,size,name,name_source,subsystem,status
 0x7100e03120,324,fn_7100e03120,unknown,unknown,O
 0x7100e03264,324,fn_7100e03264,unknown,unknown,O
 0x7100e033a8,24,fn_7100e033a8,unknown,gui?,O
-0x7100e033c0,432,fn_7100e033c0,unknown,unknown,U
+0x7100e033c0,432,fn_7100e033c0,unknown,unknown,M
 0x7100e03570,648,fn_7100e03570,unknown,unknown,U
 0x7100e037f8,184,fn_7100e037f8,unknown,script/bindings?,O
 0x7100e038b0,220,fn_7100e038b0,unknown,unknown,O
@@ -1339,7 +1339,7 @@ address,size,name,name_source,subsystem,status
 0x7100e50b74,4,CMinimapData::SMovingMagnetSurfaceData::refl_Destroy,reflection,game/world,O
 0x7100e50b78,240,CMinimapData::SMovingMagnetSurfaceData::refl_CopyAssign,reflection,game/world,O
 0x7100e50c68,48,CMinimapData::SMovingMagnetSurfaceData::refl_MoveAssign,reflection,game/world,O
-0x7100e50c98,392,fn_7100e50c98,unknown,game/world?,U
+0x7100e50c98,392,fn_7100e50c98,unknown,game/world?,M
 0x7100e50e20,600,fn_7100e50e20,unknown,game/world?,O
 0x7100e51078,480,fn_7100e51078,unknown,game/world?,m
 0x7100e51258,688,fn_7100e51258,unknown,game/world?,U
@@ -3437,7 +3437,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed6910,256,fn_7100ed6910,unknown,game?,O
 0x7100ed6a10,224,fn_7100ed6a10,unknown,game?,O
 0x7100ed6af0,212,fn_7100ed6af0,unknown,game?,O
-0x7100ed6bc4,68,fn_7100ed6bc4,unknown,unknown,U
+0x7100ed6bc4,68,fn_7100ed6bc4,unknown,unknown,m
 0x7100ed6c08,1340,fn_7100ed6c08,unknown,unknown,m
 0x7100ed7144,292,CShotManager_StopLiveEffects,inferred,unknown,O
 0x7100ed7268,8,fn_7100ed7268,unknown,game/ai?,O
@@ -3900,7 +3900,7 @@ address,size,name,name_source,subsystem,status
 0x7100eed4b0,160,fn_7100eed4b0,unknown,script/bindings?,U
 0x7100eed550,608,fn_7100eed550,unknown,unknown,U
 0x7100eed7b0,172,fn_7100eed7b0,unknown,unknown,U
-0x7100eed85c,168,fn_7100eed85c,unknown,unknown,U
+0x7100eed85c,168,fn_7100eed85c,unknown,unknown,M
 0x7100eed904,232,fn_7100eed904,unknown,unknown,O
 0x7100eed9ec,2056,fn_7100eed9ec,unknown,game/components?,O
 0x7100eee1f4,4,fn_7100eee1f4,unknown,unknown,O

@@ -13,7 +13,6 @@
 using base::reflection::UnkTunable;
 
 struct UnkGrappleBeam_b50;
-UnkGrappleAnswer_b50 fn_710081b920(UnkGrappleBeam_b50* self);
 
 
 struct UnkGrappleTunable_ovb0047 {

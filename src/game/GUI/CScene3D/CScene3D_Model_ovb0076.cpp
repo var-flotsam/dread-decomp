@@ -16,6 +16,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CInputComponent.h"
+#include "game/GUI/CScene3D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiFrames.h"
@@ -29,9 +30,6 @@
 #include "types.h"
 
 using base::global::CRntString;
-
-extern void* g_unk_7101a9e968[];  // the scene's vtable
-extern void* g_unk_7101a9ebb8[];  // the node list's vtable
 
 struct UnkScene3DNode_ovb0076 {
     void* value;

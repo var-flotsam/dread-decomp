@@ -14,6 +14,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkTU1645.h"
+#include "game/UnkTU2621.h"
 #include "game/UnkTU56.h"
 #include "game/UnkTU57.h"
 #include "types.h"
@@ -35,7 +36,6 @@ extern void* g_unk_7101a978b8[];
 extern const char* g_unk_7101aa99b0;
 extern const char* g_unk_7101aa99b8;
 extern const char g_unk_710164784b;  // the path separator
-extern u8 g_unk_71729f0020[] __attribute__((visibility("hidden")));
 
 // A string on 0x40 bytes of inline storage: the first `length` characters of `str`.
 struct UnkString40_fc4640 : UnkBufferString<0x40, g_unk_7101a1b678> {

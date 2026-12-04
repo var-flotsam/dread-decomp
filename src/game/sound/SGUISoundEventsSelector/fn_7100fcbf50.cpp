@@ -29,8 +29,6 @@ extern UnkEnumType g_unk_71729f01c8;
 extern UnkEnumType g_unk_71729f01d8;
 extern UnkEnumType g_unk_71729f01e0;
 extern UnkEnumType g_unk_71729f01e8;
-extern UnkEnumType g_unk_71729f01f0;
-extern UnkEnumType g_unk_71729f01f8;
 extern UnkEnumType g_unk_71729f0200;
 extern UnkEnumType g_unk_71729f0208;
 extern UnkEnumType g_unk_71729f0210;

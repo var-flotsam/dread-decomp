@@ -3,45 +3,9 @@
 // format, offset 0) and a stream of its own, with the element's stride (or its size from its format)
 // and no divisor. Records the stream count and the highest location. Names and layouts are
 // placeholders.
+#include "game/UnkTU181.h"
+#include "game/UnkVertexLayout_l161fd0.h"
 #include "types.h"
-
-struct UnkNvnVertexAttribState {
-    u32 data;
-};
-
-struct UnkNvnVertexStreamState {
-    u64 data;
-};
-
-
-// An element's type (1 is two bytes per component, 2 and 3 four) and component count.
-struct UnkVertexFormat_l161fd0 {
-    u16 type;
-    u16 count;
-};
-
-struct UnkVertexElement_l161fd0 {
-    u8 pad_0x0[0x18];
-    u32 stride;  // 0x18: 0 when the format gives it
-    s32 format;  // 0x1c: the NVN format
-    u8 pad_0x20[0x8];
-    UnkVertexFormat_l161fd0 layout;  // 0x28
-};
-
-struct UnkVertexLayout_l161fd0 {
-    u8 pad_0x0[0x2c];
-    u32 stream_count;                         // 0x2c
-    u32 max_location;                         // 0x30
-    u8 pad_0x34[0x4];
-    UnkVertexElement_l161fd0* elements[16];  // 0x38
-    UnkNvnVertexAttribState attribs[16];      // 0xb8
-    UnkNvnVertexStreamState streams[16];      // 0xf8
-};
-static_assert(__builtin_offsetof(UnkVertexLayout_l161fd0, attribs) == 0xb8, "layout");
-static_assert(__builtin_offsetof(UnkVertexLayout_l161fd0, streams) == 0xf8, "layout");
-
-// The attribute location of element slot `index`, or a negative value when it has none.
-s32 fn_710015e950(u32 index);
 
 // NVN entry points (reached through the GOT).
 extern void (*g_unk_716e29b6f0)(UnkNvnVertexAttribState* state);  // set defaults

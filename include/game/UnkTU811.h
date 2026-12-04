@@ -46,7 +46,7 @@ void fn_7100541de4(UnkEmmyActor_b55* self);
 f32 fn_7100552d94(UnkSelf_7100552d94* self);
 f32 fn_7100552e3c(UnkEmmyAI* ai);
 void fn_7100554740(void* self, void* arg);
-void fn_7100556c00(UnkEmmyAI_b0068* ai, bool pending, const UnkEmmySearchCallback_b0068* a, const UnkEmmySearchCallback_b0068* b, u32 c, void* data, const UnkEmmySearchCallback_b0068& d);
+bool fn_7100556c00(UnkEmmyAI_b0068* ai, bool pending, const UnkEmmySearchCallback_b0068* a, const UnkEmmySearchCallback_b0068* b, u32 c, void* data, const UnkEmmySearchCallback_b0068& d);
 void fn_710056a010(void* set, const void* value);
 extern char g_unk_7101a48bc0[];
 extern void* g_unk_7101a48c20[];

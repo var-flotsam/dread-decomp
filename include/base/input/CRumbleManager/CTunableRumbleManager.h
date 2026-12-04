@@ -6,6 +6,7 @@
 #include "base/input/UnkRumbleManager.h"
 #include "types.h"
 
+struct UnkTunableRumbleManager_b0068;
 struct UnkHandleTarget;
 
 void fn_7100075104(void* self);  // A destructor (its callers register it).
@@ -15,3 +16,4 @@ void fn_7100074f94(base::input::UnkRumbleManager* self, const u32* mask);
 void fn_7100073f48(base::input::UnkRumbleManager* self, u32 a, u32 b);
 bool fn_710007453c(base::input::UnkRumbleManager* self);
 UnkHandleTarget* fn_7100075b9c(void* slots, u32 index);
+void fn_7100075020(UnkTunableRumbleManager_b0068* self, bool flag, const u32* channels);

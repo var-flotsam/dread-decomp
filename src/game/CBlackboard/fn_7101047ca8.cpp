@@ -23,7 +23,6 @@ struct UnkBlackboardUser_b0026;
 struct UnkBlackboardStrings_b0026;
 void fn_7101047b2c(UnkBlackboardUser_b0026* self, CRntString* out);
 void fn_71010476a0(UnkBlackboardStrings_b0026* self, CRntString* out);
-bool fn_71010477f0(ReflectedObject* self, const CRntFile* file);
 
 // The users listed from +0x70 (the nodes of the map at +0x30, whose count is at +0x3c).
 struct UnkBlackboardUserNode_l047ca8 {

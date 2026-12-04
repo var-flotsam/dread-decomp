@@ -253,8 +253,6 @@ struct UnkSpeedBoosterEnd_ovb0088 {
 };
 static_assert(__builtin_offsetof(UnkSpeedBoosterEnd_ovb0088, boost) == 0x3b8, "layout");
 
-void fn_71002f9de8(UnkSpeedBoosterEnd_ovb0088* self, UnkActor* other);
-
 static inline void ResetModel(ReflectedObject* comp) {
     if (comp && fn_710009d50c(comp->refl_GetDynamicClass(), fn_7100939af4()))
         fn_710093adc0(comp, &g_unk_7101649044, g_unk_7101649054, 0.0f);

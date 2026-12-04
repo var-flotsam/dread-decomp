@@ -4654,7 +4654,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac4c04,92,fn_7100ac4c04,unknown,game?,O
 0x7100ac4c60,356,fn_7100ac4c60,unknown,game?,m
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
-0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,U
+0x7100ac4ec0,268,fn_7100ac4ec0,unknown,game?,M
 0x7100ac4fcc,3008,fn_7100ac4fcc,unknown,game?,U
 0x7100ac5b8c,1852,fn_7100ac5b8c,unknown,game?,U
 0x7100ac62c8,216,fn_7100ac62c8,unknown,game?,O
@@ -4696,7 +4696,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac7db8,336,fn_7100ac7db8,unknown,game?,U
 0x7100ac7f08,948,fn_7100ac7f08,unknown,game?,U
 0x7100ac82bc,4,fn_7100ac82bc,unknown,game?,O
-0x7100ac82c0,872,fn_7100ac82c0,unknown,game?,U
+0x7100ac82c0,872,fn_7100ac82c0,unknown,game?,m
 0x7100ac8628,8,fn_7100ac8628,unknown,game?,O
 0x7100ac8630,28,fn_7100ac8630,unknown,game?,O
 0x7100ac864c,132,fn_7100ac864c,unknown,game?,O
@@ -4732,7 +4732,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac8e2c,244,CWeightActivablePropComponent::refl_GetClass,reflection,game/components,O
 0x7100ac8f20,4,CWeightActivablePropComponent::refl_AddFields,reflection,game/components,O
 0x7100ac8f24,388,CWeightActivablePropComponent::refl_InitClass,reflection,game/components,O
-0x7100ac90a8,364,fn_7100ac90a8,unknown,game/components?,U
+0x7100ac90a8,364,fn_7100ac90a8,unknown,game/components?,M
 0x7100ac9214,28,fn_7100ac9214,unknown,game/components?,O
 0x7100ac9230,44,fn_7100ac9230,unknown,game/components?,O
 0x7100ac925c,36,fn_7100ac925c,unknown,game/components?,O

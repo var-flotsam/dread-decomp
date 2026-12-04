@@ -10,20 +10,10 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkTimelineKey2_b46a3.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// Static timeline keys, 0x18 bytes each: a pointer to the key's record (its id at +0x30), then two words.
-struct UnkTimelineKeyHead_b46a3 {
-    u8 pad_0x0[0x30];
-    u64 id;  // 0x30
-};
-struct UnkTimelineKey2_b46a3 {
-    UnkTimelineKeyHead_b46a3* head;
-    u8 data[0x10];
-};
-extern UnkTimelineKey2_b46a3 g_unk_71727556b8[2] __attribute__((visibility("hidden")));
 
 struct UnkStartOwner_b46a3 {
     u8 pad_0x0[0x44];

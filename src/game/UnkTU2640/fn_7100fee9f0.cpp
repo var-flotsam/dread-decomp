@@ -2,6 +2,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU2640.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -11,7 +12,6 @@ struct UnkHashView_b0213 {
     u64 hash;
 };
 
-void fn_7100fed7b0(void* dst, const void* src);
 void fn_7100fed9dc(void* dst, const void* src);
 
 struct UnkIdMapValue_b0213 {

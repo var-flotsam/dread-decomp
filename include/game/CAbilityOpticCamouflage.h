@@ -5,5 +5,10 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "types.h"
+
+struct UnkWeakTarget;
+struct WeakHandle;
+
 extern void* g_unk_7101a23280[];  // The listener's vtable.
 extern UnkTunable g_unk_71726affc0;
+void fn_7100325184(UnkWeakTarget* self, WeakHandle** out);
