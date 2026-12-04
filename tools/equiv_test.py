@@ -3801,6 +3801,8 @@ def main() -> int:
                 d = d.replace(": ", f": {note}; ", 1) if v == PROVED else f"{note}; {d}"
             out.append({**row, "verdict": v, "detail": d})
             append_verdict(progress, out[-1])
+            if all(b != a for b, _, _, _ in jobs[n:]):   # (an address listed twice keeps its state for the next)
+                release(oracle, a)
             if n % 25 == 0:
                 print(f"  {n} of {len(jobs)} ({time.time() - t:.0f} s)", flush=True)
     counts = collections.Counter(o["verdict"] for o in out)
@@ -3822,6 +3824,19 @@ def main() -> int:
     if args.write:
         record(out, drop=read_table() if args.rejudge else None)
     return 1 if counts["fail"] or counts["contradiction"] else 0
+
+
+def release(oracle, a: int) -> None:
+    """Drop what judging the function at `a` left behind, once its verdict is reached: the original's runs
+    (oracle.orig_runs, LAST: emulator machines with their memory, the bulk of it), the long runs judge() took
+    again (oracle.retry_runs), its dictionary, and the inputs and notes its mutants left (EXTRA, EQUIVALENT,
+    ALIAS_STATS). Nothing else reads them for another function, so a verdict does not change; without this a run
+    over a long list held every function's runs to the end (2026-12-03: 14 to 17 GB over a few hundred drafts)."""
+    oracle.orig_runs.pop(a, None)
+    oracle.retry_runs.clear()
+    oracle.dicts.pop(a, None)
+    for table in (LAST, EXTRA, EQUIVALENT, ALIAS_STATS):
+        table.pop(a, None)
 
 
 RECORDED = (PROVED, TESTED, BEHAVES, "fail", "inconclusive")   # the verdicts data/equivalence.csv holds
