@@ -69,6 +69,37 @@ class Plan(unittest.TestCase):
         self.assertEqual(coord.plan(entry(), {}), ("sonnet", 2))
         self.assertEqual(coord.plan(entry("large"), {}), ("opus", 3))
 
+
+class Queue(unittest.TestCase):
+    """prepare.py: the addresses a run takes and the order it takes them in."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.prepare = load("prepare")
+
+    def test_an_address_list_is_one_per_line_or_a_csv_with_an_address_column(self):
+        self.assertEqual(self.prepare.read_addresses("7100000100\n0x7100000200\n\nfn_7100000300\n"),
+                         [0x7100000100, 0x7100000200, 0x7100000300])
+        ranked = "address,size,subsystem,p_match\n0x7100000400,1416,unknown,0.739\n0x7100000500,96,game,0.5\n"
+        self.assertEqual(self.prepare.read_addresses(ranked), [0x7100000400, 0x7100000500])
+
+    def queue(self):
+        def e(addr, size, lined=None, prior=None):
+            x = dict(entry("small" if size <= 600 else "large", prior), addr=addr, size=size)
+            if lined is not None:
+                x["nearest"] = {"lined": lined, "ref": "7100009000"}
+            return x
+        return [e("a", 900, 0.9), e("b", 100, 0.2), e("c", 300, 0.9), e("d", 50, None),
+                e("e", 200, 0.95, prior={"best": 70, "blocker": ""}), e("f", 120, 0.9)]
+
+    def test_the_default_order_is_unchanged(self):
+        self.assertEqual([x["addr"] for x in self.prepare.sort_entries(self.queue())], ["d", "b", "f", "c", "e", "a"])
+
+    def test_nearest_puts_the_best_score_first_and_size_breaks_ties(self):
+        # prior failures still last; no score counts as 0
+        self.assertEqual([x["addr"] for x in self.prepare.sort_entries(self.queue(), "nearest")],
+                         ["f", "c", "a", "b", "d", "e"])
+
     def test_a_match_is_finished(self):
         self.assertIsNone(coord.plan(entry(attempts=[attempt("match", 100)]), {}))
 

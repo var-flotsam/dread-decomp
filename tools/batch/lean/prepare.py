@@ -4,8 +4,16 @@
   prepare.py --sample 50            stratified test sample (seeded)
   prepare.py --all [--max 2000]     every remaining status-U function from 24 B up to --max bytes
   prepare.py --addrs FILE [--model sonnet --budget 3]
-                                    exactly the addresses in FILE (one hex address per line); the options
-                                    go to build/lean/config.json, which coord.py follows for every job
+                                    exactly the addresses in FILE (one hex address per line, or a CSV with an
+                                    `address` column, such as a ranking's top40.csv; still-U functions not
+                                    defined in src/ only); the options go to build/lean/config.json, which
+                                    coord.py follows for every job
+  --order size|nearest              the queue's order. size (the default): small functions first, then large,
+                                    prior failures last within each tier, then by size. nearest: prior failures
+                                    last, then by the best `lined` score against a matched hand-written function
+                                    (similar.Index.search: the shortlist without the clean-file filter or the
+                                    0.45 floor; 0 with no candidate), highest first, size breaking ties. Each
+                                    entry records its score as `nearest` {lined, ref} whenever the index is built
   prepare.py --drafts DIR [DIR...]  the still-U functions that have a draft DIR/<addr>.cpp or DIR/fn_<addr>.cpp;
                                     each draft is copied to build/lean/drafts/ and the worker starts from it
   --effort high                     the Agent effort for every job (config.json)
@@ -27,6 +35,7 @@ build/lean/ctx/<addr>.txt (annotated disassembly + headers that already declare 
 in place from tools/batch/lean/; everything it writes is under build/lean/ of the worktree.
 """
 import argparse
+import csv
 import glob
 import json
 import random
@@ -46,8 +55,36 @@ import tu_map  # noqa: E402
 import vtables  # noqa: E402
 
 
+ORDERS = ("size", "nearest")
+
+
 def tier(size):
     return "small" if size <= 600 else "large"
+
+
+def read_addresses(text):
+    """The addresses an --addrs file lists: one hex address per line (`0x` and `fn_` optional), or a CSV whose
+    header has an `address` column (tools that rank functions write one, e.g. a pilot's top40.csv)."""
+    lines = [ln for ln in text.splitlines() if ln.strip()]
+    if lines and "address" in [c.strip() for c in lines[0].split(",")]:
+        rows = csv.DictReader(lines)
+        tokens = [r["address"] for r in rows if (r.get("address") or "").strip()]
+    else:
+        tokens = text.split()
+    return [int(t.strip().replace("fn_", ""), 16) for t in tokens]
+
+
+def sort_entries(entries, order="size"):
+    """The queue's order. `size` (the default): small functions first, then large; a function a prior run did
+    not match after the others of its tier; then by size. `nearest`: prior failures last as well, then by the
+    best `lined` score against a matched hand-written function (the entry's `nearest`, similar.Index.search),
+    highest first; size breaks ties. The score predicted a match better than size or tier in 10,063 recorded
+    attempts (AUC 0.71 against 0.50), so the tiers are not kept."""
+    if order == "nearest":
+        entries.sort(key=lambda e: (e["prior"] is not None, -(e.get("nearest") or {}).get("lined", 0.0), e["size"]))
+    else:
+        entries.sort(key=lambda e: (e["tier"] != "small", e["prior"] is not None, e["size"]))
+    return entries
 
 
 def main():
@@ -70,6 +107,9 @@ def main():
     ap.add_argument("--max", type=int, default=2000)
     ap.add_argument("--prior", default="")
     ap.add_argument("--refs", type=int, default=3, help="reference matches per function (0: none)")
+    ap.add_argument("--order", choices=ORDERS, default="size",
+                    help="queue order: size (small first, the default) or nearest (best match to a matched function "
+                         "first)")
     ap.add_argument("--seed", type=int, default=1109)
     ap.add_argument("--per-worker", type=int, default=10,
                     help="functions of one unit per worker (coord.py wave); 1 for one worker per function")
@@ -96,14 +136,13 @@ def main():
             except ValueError:
                 pass
     if a.addrs or a.drafts:
-        want = ({int(x.strip(), 16) for x in a.addrs.read_text().split() if x.strip()} if a.addrs
-                else set(draft_src))
+        want = set(read_addresses(a.addrs.read_text(encoding="utf-8"))) if a.addrs else set(draft_src)
         work = [x for x in want if funcs.get(x, (0, 0, ""))[2] == "U" and x not in defined]
     else:
         work = [x for x, (sz, _, st) in funcs.items() if st == "U" and 24 <= sz <= a.max and x not in defined]
     cfg = ({"model": a.model, "budget": a.budget, "effort": a.effort, "ghidra": a.ghidra, "refs": a.refs} if a.model
            else {"effort": a.effort, "ghidra": a.ghidra, "refs": a.refs})
-    cfg["per_worker"] = a.per_worker
+    cfg["per_worker"], cfg["order"] = a.per_worker, a.order
     cfg["stop_usd_per_kb"], cfg["stop_after"] = a.stop_usd_per_kb, a.stop_after
     cfg["started"] = time.time()   # usage.py reads the worker transcripts written after this
     (OUT / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
@@ -132,14 +171,19 @@ def main():
         k_fresh = round(n * 0.6) - k_retry
         entries = (rng.sample(fresh_small, min(k_fresh, len(fresh_small))) + rng.sample(retry_small, k_retry) +
                    rng.sample(large, min(n - k_fresh - k_retry, len(large))))
-    # small first (cheapest wins first), then large; prior failures last within each tier
-    entries.sort(key=lambda e: (e["tier"] != "small", e["prior"] is not None, e["size"]))
+    binary = context.Binary()
+    index = (similar.Index(funcs, similar.definitions(), binary.read, siblings=vtables.sibling_map("2.1.0"))
+             if a.refs or a.order == "nearest" else None)
+    found = {}   # address -> its reference matches, searched once
+    if index:
+        for e in entries:
+            refs, best = index.search(int(e["addr"], 16), e["size"], a.refs)
+            found[e["addr"]] = refs
+            e["nearest"] = {"lined": best["lined"], "ref": f"{best['ref']:x}" if best["ref"] else None}
+    sort_entries(entries, a.order)
 
     (OUT / "ctx").mkdir(parents=True, exist_ok=True)
-    binary = context.Binary()
     hidx = context.header_index()
-    index = (similar.Index(funcs, similar.definitions(), binary.read, siblings=vtables.sibling_map("2.1.0"))
-             if a.refs else None)
 
     def unit_of(address):
         u = tu_map.find_unit(units, address, starts)
@@ -153,8 +197,8 @@ def main():
                "Disassembly (calls, globals, strings annotated; read only, never copy into src/):", asm]
         if decls:
             txt += ["", "Headers that already declare some of these symbols:", *decls]
-        if index:
-            refs = index.nearest(x, e["size"], a.refs)
+        if index and a.refs:
+            refs = found[e["addr"]]
             e["refs"] = [{"addr": f"{r['addr']:x}", "kind": r["kind"], "lined": r["lined"], "named": r["named"]}
                          for r in refs]
             txt += ["", *similar.render(refs, lambda t: funcs[t][1] if t in funcs else context.global_label(t), unit_of,
