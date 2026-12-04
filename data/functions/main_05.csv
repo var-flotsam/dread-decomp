@@ -310,7 +310,7 @@ address,size,name,name_source,subsystem,status
 0x7100511968,244,behaviortree::CEmmyChaseAction::refl_GetClass,reflection,ai/behaviortree,O
 0x7100511a5c,4,behaviortree::CEmmyChaseAction::refl_AddFields,reflection,ai/behaviortree,O
 0x7100511a60,388,behaviortree::CEmmyChaseAction::refl_InitClass,reflection,ai/behaviortree,O
-0x7100511be4,800,fn_7100511be4,unknown,ai/behaviortree?,U
+0x7100511be4,800,fn_7100511be4,unknown,ai/behaviortree?,M
 0x7100511f04,2056,fn_7100511f04,unknown,ai/behaviortree?,U
 0x710051270c,1160,fn_710051270c,unknown,ai/behaviortree?,U
 0x7100512b94,716,fn_7100512b94,unknown,ai/behaviortree?,O
@@ -3549,7 +3549,7 @@ address,size,name,name_source,subsystem,status
 0x71005bf3cc,912,fn_71005bf3cc,unknown,game/ai?,O
 0x71005bf75c,1068,fn_71005bf75c,unknown,game/ai?,U
 0x71005bfb88,732,fn_71005bfb88,unknown,game/ai?,U
-0x71005bfe64,664,fn_71005bfe64,unknown,game/ai?,U
+0x71005bfe64,664,fn_71005bfe64,unknown,game/ai?,M
 0x71005c00fc,144,CHydrogigaAIComponent_ExtendBoundsToPointAboveOwner,inferred,game/ai?,O
 0x71005c018c,32,fn_71005c018c,unknown,game/ai?,O
 0x71005c01ac,144,fn_71005c01ac,unknown,game/ai?,O
@@ -3947,7 +3947,7 @@ address,size,name,name_source,subsystem,status
 0x71005cf514,536,fn_71005cf514,unknown,game/ai?,U
 0x71005cf72c,872,fn_71005cf72c,unknown,game/ai?,U
 0x71005cfa94,812,fn_71005cfa94,unknown,game/ai?,U
-0x71005cfdc0,528,fn_71005cfdc0,unknown,game/ai?,U
+0x71005cfdc0,528,fn_71005cfdc0,unknown,game/ai?,M
 0x71005cffd0,364,fn_71005cffd0,unknown,game/ai?,O
 0x71005d013c,892,fn_71005d013c,unknown,game/ai?,U
 0x71005d04b8,120,fn_71005d04b8,unknown,game/ai?,O

@@ -12,6 +12,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
 
@@ -19,7 +20,6 @@ using base::global::CStrId;
 
 struct UnkAnimComponent_ovb0009;
 bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32* flags);
-bool fn_710006ba58(void* tracks, const base::reflection::CClass* cls);
 
 struct UnkModesAI_l36b830 {
     void** vtable;

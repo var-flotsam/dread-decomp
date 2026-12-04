@@ -538,7 +538,7 @@ address,size,name,name_source,subsystem,status
 0x7100012180,36,fn_7100012180,unknown,engine/base?,O
 0x71000121b0,672,fn_71000121b0,unknown,engine/base?,U
 0x7100012450,888,fn_7100012450,unknown,engine/base?,U
-0x71000127c8,788,fn_71000127c8,unknown,engine/base?,U
+0x71000127c8,788,fn_71000127c8,unknown,engine/base?,M
 0x7100012ae0,128,fn_7100012ae0,unknown,engine/base?,O
 0x7100012b60,524,EvaluateAnimTrackMatrixAtTime,inferred,engine/base?,O
 0x7100012d6c,856,fn_7100012d6c,unknown,engine/base?,U
@@ -1816,7 +1816,7 @@ address,size,name,name_source,subsystem,status
 0x7100078fc8,368,fn_7100078fc8,unknown,engine/reflection?,m
 0x7100079138,52,fn_7100079138,unknown,engine/reflection?,O
 0x710007916c,60,fn_710007916c,unknown,engine/reflection?,O
-0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,U
+0x71000791a8,536,fn_71000791a8,unknown,engine/reflection?,M
 0x71000793c0,452,fn_71000793c0,unknown,engine/reflection?,m
 0x7100079584,232,fn_7100079584,unknown,engine/reflection?,M
 0x710007966c,328,fn_710007966c,unknown,engine/reflection?,M
@@ -2498,7 +2498,7 @@ address,size,name,name_source,subsystem,status
 0x710009487c,40,fn_710009487c,unknown,unknown,O
 0x71000948a4,108,fn_71000948a4,unknown,unknown,O
 0x7100094910,160,fn_7100094910,unknown,unknown,O
-0x71000949b0,488,fn_71000949b0,unknown,unknown,U
+0x71000949b0,488,fn_71000949b0,unknown,unknown,M
 0x7100094b98,340,fn_7100094b98,unknown,unknown,O
 0x7100094cf0,200,fn_7100094cf0,unknown,engine/reflection?,O
 0x7100094db8,132,fn_7100094db8,unknown,unknown,O

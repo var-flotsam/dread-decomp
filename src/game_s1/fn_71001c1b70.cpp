@@ -11,6 +11,7 @@
 #include "game/UnkTU218.h"
 #include "game/UnkTU222.h"
 #include "game/UnkTU23.h"
+#include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 
 using base::color::CColor4F;
@@ -170,7 +171,6 @@ bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, UnkMatrix44
 // times the parent's, inverted in place (fn_710007839c), times the given one. Kept in the owner's
 // matrices by id (fn_7100015508) when the id has one; the skeleton is then marked for update
 // (fn_71001c1514).
-void fn_710007839c(UnkMatrix44* m);
 
 bool fn_71001c1514(UnkBoneOwner* self, const u64* id, const UnkMatrix44* m) {
     UnkBoneArray* bones = self->holder->bones;

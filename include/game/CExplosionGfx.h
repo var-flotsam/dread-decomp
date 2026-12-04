@@ -33,3 +33,4 @@ void fn_7100ddf1c0(UnkReflType* self, const base::global::CStrId& name, void (*i
 void fn_7100de08f0(CExplosionGfx* self, UnkExplosionTarget* target);
 // The largest of fLength and the two vRandomDelay bounds, never below zero.
 f32 CExplosionGfx_GetMaxOfLengthAndRandomDelay(const CExplosionGfx* self);
+extern char g_unk_7101aa9988[];

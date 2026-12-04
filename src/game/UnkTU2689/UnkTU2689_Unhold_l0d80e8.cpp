@@ -6,6 +6,7 @@
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CInputComponent.h"
+#include "game/UnkTU2689.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
@@ -14,11 +15,7 @@ using base::global::CStrId;
 
 struct UnkPlayerMovementD_b0204;
 struct UnkDoorKeyOwner_dae8a4;
-extern const u64 g_unk_710164cef8;  // reached through the GOT
-extern const u64 g_unk_710164cf00;  // reached through the GOT
 extern const u64 g_unk_710164cf10;  // reached through the GOT
-extern CStrId g_unk_7172a03e18 __attribute__((visibility("hidden")));
-extern CStrId g_unk_7172a03e40 __attribute__((visibility("hidden")));
 
 struct UnkUnholdLife_l0d80e8 {
     u8 pad_0x0[0x70];

@@ -14,6 +14,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
+#include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "game_s2/WeakHandle.h"
@@ -28,7 +29,6 @@ struct UnkSpitVec3_ovb0267;
 void fn_71003f18f8(UnkSpitAim_ovb0267* self, bool a, bool b, const UnkSpitVec3_ovb0267* dir);
 
 // As src/game/nn/time/time_HasTrack_l06ba58.cpp defines it.
-bool fn_710006ba58(void* tracks, const base::reflection::CClass* cls);
 
 // The navigation's facing for an owner looking forward and backward.
 extern const UnkVec3f g_unk_7101649374 __attribute__((visibility("hidden")));

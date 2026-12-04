@@ -4,10 +4,10 @@
 // (fn_710007ecd4), then the member at +8 (fn_71008c1558). Names are placeholders.
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
+#include "game/CSpitclawkAIComponent.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
 
-extern void* g_unk_7101a664a0[];
 struct UnkBase_71003cc474;
 
 struct UnkSpitclawkDtor_A4_b70;

@@ -1991,7 +1991,7 @@ address,size,name,name_source,subsystem,status
 0x7100a4bb64,244,fn_7100a4bb64,unknown,game/components?,O
 0x7100a4bc58,252,fn_7100a4bc58,unknown,game/components?,O
 0x7100a4bd54,1052,fn_7100a4bd54,unknown,game/components?,U
-0x7100a4c170,504,fn_7100a4c170,unknown,game/components?,U
+0x7100a4c170,504,fn_7100a4c170,unknown,game/components?,M
 0x7100a4c368,36,fn_7100a4c368,unknown,game/components?,O
 0x7100a4c38c,184,fn_7100a4c38c,unknown,game/components?,O
 0x7100a4c444,352,CColliderTriggerComponent_RebuildColliderFromShape,inferred,game/components?,O
@@ -4650,7 +4650,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac43ec,184,fn_7100ac43ec,unknown,game?,O
 0x7100ac44a4,588,CProjectileMovement_SpawnCollisionFXAndCameraFX,inferred,game?,O
 0x7100ac46f0,372,fn_7100ac46f0,unknown,game?,O
-0x7100ac4864,928,fn_7100ac4864,unknown,game?,U
+0x7100ac4864,928,fn_7100ac4864,unknown,game?,M
 0x7100ac4c04,92,fn_7100ac4c04,unknown,game?,O
 0x7100ac4c60,356,fn_7100ac4c60,unknown,game?,m
 0x7100ac4dc4,252,CProjectileMovement_AddTimelineEntriesAndSetHitPos,inferred,game?,O
@@ -4744,7 +4744,7 @@ address,size,name,name_source,subsystem,status
 0x7100ac98e4,604,fn_7100ac98e4,unknown,game/components?,O
 0x7100ac9b40,512,fn_7100ac9b40,unknown,game/components?,O
 0x7100ac9d40,860,fn_7100ac9d40,unknown,game/components?,O
-0x7100aca09c,732,fn_7100aca09c,unknown,game/components?,U
+0x7100aca09c,732,fn_7100aca09c,unknown,game/components?,M
 0x7100aca378,204,fn_7100aca378,unknown,game/components?,O
 0x7100aca444,32,fn_7100aca444,unknown,game/components?,O
 0x7100aca464,32,fn_7100aca464,unknown,game/components?,O

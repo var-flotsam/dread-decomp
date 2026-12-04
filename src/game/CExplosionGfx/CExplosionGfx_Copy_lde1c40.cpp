@@ -6,6 +6,7 @@
 #include "base/color/CColor4F.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"
+#include "game/CExplosionGfx.h"
 #include "game/UnkExplosionGfx_de1c40.h"
 #include "game/UnkPair_de1c40.h"
 #include "game/UnkWords2_de1c40.h"
@@ -15,8 +16,6 @@
 using base::color::CColor4F;
 using base::global::CFilePathStrId;
 using base::math::UnkVector4D;
-
-extern char g_unk_7101aa9988[];
 
 static_assert(__builtin_offsetof(UnkExplosionGfx_de1c40, sParticlesPath) == 0xa0, "layout");
 static_assert(__builtin_offsetof(UnkExplosionGfx_de1c40, words_0x228) == 0x228, "layout");

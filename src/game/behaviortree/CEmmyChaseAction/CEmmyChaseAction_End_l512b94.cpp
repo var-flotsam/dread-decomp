@@ -27,8 +27,6 @@ using base::reflection::ReflectedObject;
 struct UnkComponent_71005174e0;
 struct UnkDoorEmmyFX_b50;
 
-void CDoorEmmyFXComponent_SetEmmyChaseKey(UnkDoorEmmyFX_b50* self, bool add);
-
 // The tunable's switch for the doors' EMMY effect.
 struct UnkEmmyDoorTunable_l512b94 {
     u8 pad_0x0[0x28];
@@ -69,8 +67,6 @@ struct UnkEmmyChaseAction_l512b94 {
     u8 field_0x60[0x18];
     WeakHandle* field_0x78;
 };
-
-void fn_7100511f04(UnkEmmyChaseAction_l512b94* self, u32 a, bool b, f32 time);
 
 template <class T>
 static inline void SetProperty(CBlackboard* blackboard, UnkPropertyName* name, T* value) {

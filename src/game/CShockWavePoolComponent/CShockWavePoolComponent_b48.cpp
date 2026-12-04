@@ -4,12 +4,12 @@
 // cleared. Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
+#include "game/CShockWavePoolComponent.h"
 #include "game/CSpitclawkAIComponent.h"
 #include "game/UnkShockWavePoolMember.h"
 #include "types.h"
 
 struct UnkParent;
-void fn_71009f5730(char* self);
 struct UnkShockWavePoolMember;
 
 // A freshly constructed member (fn_71009f5730).

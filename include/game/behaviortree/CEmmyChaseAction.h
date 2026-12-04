@@ -5,5 +5,11 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "types.h"
+
+struct UnkEmmyChaseAction_l512b94;
+struct UnkEmmyChaseAction3_ovb0001;
+
 extern char g_unk_71726debd0[];
 extern UnkPropertyName g_unk_71726debd8;
+void fn_7100511f04(UnkEmmyChaseAction_l512b94* self, u32 a, bool b, f32 time);
+void fn_710051270c(UnkEmmyChaseAction3_ovb0001* self, f32 value);

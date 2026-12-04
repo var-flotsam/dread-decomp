@@ -1,10 +1,10 @@
 // Unit 1120 (tools/tu_map.py, no reflected class): steps the object's frame along a source's frame list
 // (once, back and forth, or looping), copies the new frame's three words and updates the path query at
 // +0x150. Names and layouts are placeholders.
+#include "game/UnkTU1130.h"
 #include "types.h"
 
 struct UnkSelf_nq41;
-void fn_71007071e0(UnkSelf_nq41* self);
 
 struct UnkFrameWords_l701560 {
     u32 x;

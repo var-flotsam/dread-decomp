@@ -15,6 +15,7 @@
 #include "game/UnkTakumakuDir_b58.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
@@ -106,7 +107,6 @@ struct UnkTakumakuDash_ovb0135 {
 struct UnkTakumakuStartAttack_b58;
 bool fn_71006cfcac(UnkTakumakuStartAttack_b58* self);
 struct UnkStruct_7101176ea8;
-bool fn_710006ba58(void* tracks, const base::reflection::CClass* cls);
 
 bool fn_71006cf018(UnkTakumakuDash_ovb0135* self, bool a, bool b);
 bool fn_71006cf55c(UnkTakumakuDash_ovb0135* self, f32 dt);

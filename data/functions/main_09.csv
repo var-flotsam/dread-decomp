@@ -1554,7 +1554,7 @@ address,size,name,name_source,subsystem,status
 0x7100942e14,772,fn_7100942e14,unknown,game?,O
 0x7100943118,460,fn_7100943118,unknown,game?,m
 0x71009432e4,200,fn_71009432e4,unknown,game?,O
-0x71009433ac,608,fn_71009433ac,unknown,game?,U
+0x71009433ac,608,fn_71009433ac,unknown,game?,M
 0x710094360c,732,fn_710094360c,unknown,game?,U
 0x71009438e8,244,fn_71009438e8,unknown,game?,O
 0x71009439dc,1376,fn_71009439dc,unknown,game?,U
@@ -2614,7 +2614,7 @@ address,size,name,name_source,subsystem,status
 0x710098b734,180,fn_710098b734,unknown,game/player?,O
 0x710098b7e8,4804,fn_710098b7e8,unknown,game/player?,U
 0x710098caac,192,fn_710098caac,unknown,game/player?,O
-0x710098cb6c,800,fn_710098cb6c,unknown,game/player?,U
+0x710098cb6c,800,fn_710098cb6c,unknown,game/player?,M
 0x710098ce8c,8,fn_710098ce8c,unknown,game/player?,O
 0x710098ce94,416,fn_710098ce94,unknown,game/player?,O
 0x710098d034,1388,fn_710098d034,unknown,game/player?,U
@@ -2917,7 +2917,7 @@ address,size,name,name_source,subsystem,status
 0x710099d3b0,36,fn_710099d3b0,unknown,game/player?,O
 0x710099d3d4,40,fn_710099d3d4,unknown,game/player?,O
 0x710099d3fc,36,fn_710099d3fc,unknown,game/player?,O
-0x710099d420,720,fn_710099d420,unknown,game/player?,U
+0x710099d420,720,fn_710099d420,unknown,game/player?,M
 0x710099d6f0,68,fn_710099d6f0,unknown,game/player?,O
 0x710099d734,4,fn_710099d734,unknown,game/player?,O
 0x710099d738,52,fn_710099d738,unknown,game/player?,O
@@ -2957,7 +2957,7 @@ address,size,name,name_source,subsystem,status
 0x71009a0084,128,fn_71009a0084,unknown,game/player?,O
 0x71009a0104,496,fn_71009a0104,unknown,game/player?,O
 0x71009a02f4,1680,fn_71009a02f4,unknown,game/player?,U
-0x71009a0984,764,fn_71009a0984,unknown,game/player?,U
+0x71009a0984,764,fn_71009a0984,unknown,game/player?,M
 0x71009a0c80,688,fn_71009a0c80,unknown,game/player?,O
 0x71009a0f30,1252,fn_71009a0f30,unknown,game/player?,U
 0x71009a1414,108,fn_71009a1414,unknown,game/player?,O
@@ -4531,7 +4531,7 @@ address,size,name,name_source,subsystem,status
 0x71009f5680,8,CShockWaveComponent::refl_CopyAssign,reflection,game/components,O
 0x71009f5688,8,CShockWaveComponent::refl_MoveAssign,reflection,game/components,O
 0x71009f5690,160,fn_71009f5690,unknown,game/components?,O
-0x71009f5730,456,fn_71009f5730,unknown,game/components?,U
+0x71009f5730,456,fn_71009f5730,unknown,game/components?,M
 0x71009f58f8,4,CShockWavePoolComponent::refl_AddAttributes,reflection,game/components,O
 0x71009f58fc,244,CShockWavePoolComponent::refl_GetClass,reflection,game/components,O
 0x71009f59f0,4,CShockWavePoolComponent::refl_AddFields,reflection,game/components,O
