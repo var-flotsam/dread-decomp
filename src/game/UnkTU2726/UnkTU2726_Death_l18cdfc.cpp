@@ -5,6 +5,7 @@
 
 #include "../../game_s7/UnkIter.h"
 #include "../../game_s7/UnkPropBagS7.h"
+#include "base/snd/CSoundSystem.h"
 #include "game/UnkMask.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
@@ -29,7 +30,6 @@ using unk_prop_bag::UnkPropBag;
 
 // Calls the script function `name`, collecting what it returns in `results`.
 bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
-void fn_7100108b1c(UnkSoundMgr* manager);
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 
 struct UnkIngameMenu_l18cdfc {

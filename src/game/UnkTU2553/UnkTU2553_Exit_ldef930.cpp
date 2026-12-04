@@ -34,7 +34,6 @@ struct UnkActorDefFactory;
 struct UnkSweepList_b49;
 struct UnkActor_71002329e8;
 
-char* fn_7100219210(char* p0);
 namespace callee { char* fn_71011a2d7c(u64); }
 void fn_71011a19a4(void* self);
 void fn_7100def678(UnkGameManager* self, const CRntString& name, const char* fmt, ...);

@@ -92,3 +92,5 @@ bool fn_7100deac24(UnkGameManager* self);
 base::global::CRntString fn_7100df703c(u32 index);
 s32 fn_7100df97b4(UnkGameManager* self, const base::global::CRntString& name, bool a, bool b);
 const base::global::CRntString* fn_7100def670(UnkGameManager* self);  // The data root.
+void fn_7100def930(UnkGameManager* self, u32 flags);
+void fn_7100e00b48(UnkGameManager* self);
