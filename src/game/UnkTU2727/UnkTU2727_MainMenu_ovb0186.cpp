@@ -17,6 +17,7 @@
 #include "game/UnkSoundRef.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2725.h"
+#include "game/UnkTU2727.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU57.h"
@@ -28,8 +29,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::UnkStringEntry;
-
-extern void* g_unk_7101cb51b8[];               // the menu's vtable
 
 struct UnkCompared_0x30;
 struct UnkPropBag;

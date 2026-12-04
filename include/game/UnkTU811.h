@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "types.h"
 
+struct UnkEmmyAI3_ovb0001;
 struct UnkEmmyAI_l54b93c;
 struct UnkHandleAI_b0193;
 struct UnkEmmyAI_b60;
@@ -70,3 +71,4 @@ void fn_7100541974(UnkEmmyAI_l541974* self);  // stops the AI; derived E.M.M.I.s
 void fn_7100541e64(UnkHandleAI_b0193* self);
 base::math::UnkVector4D fn_710054b4b0(UnkEmmyAI_l54b93c* self);
 extern void* g_unk_7101a49310[];
+void fn_7100546654(UnkEmmyAI3_ovb0001* ai);

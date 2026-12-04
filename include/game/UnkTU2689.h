@@ -1,6 +1,6 @@
 #pragma once
 
-// UnkTU2689: functions of this translation unit that other files call (tools/tu_map.py unit 2689,
+// UnkTU2689: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2689,
 // 0x71010d4ac0-0x71010def48). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
@@ -30,3 +30,7 @@ f32 fn_71010d6858();
 void fn_71010d7b28(UnkMorphBallMovement_01d8* self, f32 dt);
 void* fn_71010d7a6c(UnkPlayerMovementCache* self);
 void fn_71010da468(UnkMoveCopy_b0204* self, UnkMoveSource_b0204* source);
+extern base::global::CStrId g_unk_7172a03e18 __attribute__((visibility("hidden")));
+extern base::global::CStrId g_unk_7172a03e40 __attribute__((visibility("hidden")));
+extern const u64 g_unk_710164cef8;  // reached through the GOT
+extern const u64 g_unk_710164cf00;  // reached through the GOT

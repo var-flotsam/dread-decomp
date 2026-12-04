@@ -18,3 +18,4 @@ UnkTimelineEvent* fn_710006bb80(f32 frame, UnkTimelineEventList* events, const b
 // Converts a narrow string into at most `capacity` UTF-32 characters.
 void fn_710006c000(const base::global::CRntString* src, wchar_t* dst, u32 capacity);
 extern void* g_unk_7101a1a160[];
+bool fn_710006ba58(void* tracks, const base::reflection::CClass* cls);

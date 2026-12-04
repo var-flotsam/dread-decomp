@@ -8,6 +8,7 @@
 #include "game/UnkTU151.h"
 #include "game/UnkTU179.h"
 #include "game/UnkTU259.h"
+#include "game/UnkTU54.h"
 #include "game/UnkU64P_b0237.h"
 #include "types.h"
 
@@ -27,7 +28,6 @@ void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);
 void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
 void fn_710015bef0(UnkMatrix44* m, f32 v);
 void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
-void fn_710007839c(UnkMatrix44* m);
 
 // The camera the pass reads its matrices from.
 struct UnkCamera_1dd3a8 {

@@ -16,6 +16,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU394.h"
+#include "game/behaviortree/CEmmyChaseAction.h"
 #include "game_s2/UnkRefObject.h"
 #include "types.h"
 
@@ -31,7 +32,6 @@ struct UnkScorpiusAI_b69a4;
 const base::reflection::CClass* fn_7100c164e8();  // CCharClassEmmyIgnoreChaseModeReachableTrack::refl_GetClass
 const base::reflection::CClass* fn_7100c317d8();  // CCharClassIgnoreLaunchEmmyGrabByDistanceTrack::refl_GetClass
 bool fn_710054c504(UnkEmmyAI_b57a3* self, bool flag);
-void fn_7100511f04(UnkEmmyChaseAction_l512b94* self, u32 a, bool b, f32 time);
 
 extern CStrId g_unk_71726de3f0;  // the name of the attack started on contact
 

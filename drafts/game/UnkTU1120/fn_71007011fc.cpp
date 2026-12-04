@@ -3,6 +3,7 @@
 // arrives, advances to the next point (or frame) until the list ends. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "game/UnkTU1124.h"
+#include "game/UnkTU1130.h"
 #include "types.h"
 
 using base::math::CVector3D;
@@ -10,7 +11,6 @@ using base::math::CVector3D;
 struct UnkSelf_np41;
 struct UnkSelf_nq41;
 void fn_710070699c(UnkSelf_np41* self, const CVector3D* target);
-void fn_71007071e0(UnkSelf_nq41* self);
 
 template <class T>
 struct UnkOpt_l7011fc {

@@ -12,6 +12,7 @@
 #include "game/UnkAttack.h"
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
+#include "game/nn/time.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -109,7 +110,6 @@ struct UnkSluggerSpitAttackReset;
 void fn_71006c4214();
 void fn_71006c0930(UnkSluggerSpitAttackReset* self);
 void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, UnkVec3f* angles);
-bool fn_710006ba58(void* tracks, const base::reflection::CClass* cls);
 
 void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));

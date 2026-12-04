@@ -9,6 +9,7 @@
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
 #include "game/CActorComponent.h"
+#include "game/CAreaSoundComponent.h"
 #include "game/CCharClassBaseTriggerComponent.h"
 #include "game/UnkSoundRef.h"
 #include "game/UnkTU101.h"
@@ -80,7 +81,6 @@ void CAreaSoundComponent_ListenerThunk_ClearHandleForSound(u8* listener, UnkSoun
 }
 
 void fn_71007181b8(void* self);
-extern char g_unk_7101cb48a0[];  // CAreaSoundComponent's vtables
 
 struct UnkAreaSoundDtor_ovb0062 {
     void* vtable;

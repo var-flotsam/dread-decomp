@@ -13,6 +13,7 @@
 #include "game/UnkXformNode.h"
 #include "game/behaviortree/CEmmyPatrolAction.h"
 #include "game/behaviortree/CEmmyPatrolBaseAction.h"
+#include "game/behaviortree/CEmmyStateAction.h"
 #include "types.h"
 
 struct UnkNodeAllocator_ovb0118 {
@@ -190,7 +191,6 @@ void fn_7100515db8(UnkPatrolBase_ovb0118* self) {
     self->steps = 0;
 }
 
-void fn_710051dae0(UnkPatrolBase_ovb0118* self);
 void fn_71005162a8(void* set, UnkPatrolRegistration_ovb0118* reg);
 void fn_710051645c(UnkPatrolBase_ovb0118* self, u64 a, u64 b);  // passes both on to the object's slot 0xb8
 

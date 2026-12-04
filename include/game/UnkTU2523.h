@@ -55,3 +55,4 @@ char* fn_7100d7820c(char* p0, u32 p1, u32 p2, u32 p3, u32 p4);
 UnkSoundHandle fn_7100d7c42c(UnkEntityWithSound* self, void* a, void* b, void* c, void* d);
 extern void* g_unk_7101aa8e80[];
 UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self);
+void* fn_7100d7c214(char* self);

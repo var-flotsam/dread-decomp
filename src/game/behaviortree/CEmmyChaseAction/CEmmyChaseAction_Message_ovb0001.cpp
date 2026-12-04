@@ -5,13 +5,13 @@
 // Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU811.h"
+#include "game/behaviortree/CEmmyChaseAction.h"
 #include "types.h"
 
 struct UnkEmmyChaseAction3_ovb0001;
 bool fn_710051327c(UnkEmmyChaseAction3_ovb0001* self);
-void fn_710051270c(UnkEmmyChaseAction3_ovb0001* self, f32 value);
 struct UnkEmmyAI3_ovb0001;
-void fn_7100546654(UnkEmmyAI3_ovb0001* ai);
 
 struct UnkIdData_ovb0001 {
     u8 pad_0x0[0x30];

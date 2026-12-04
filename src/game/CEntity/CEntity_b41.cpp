@@ -4,10 +4,12 @@
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CBillboardComponent.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkEntityBox.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU105.h"
+#include "game/UnkTU2523.h"
 #include "game/UnkTU315.h"
 #include "types.h"
 
@@ -29,9 +31,6 @@ UnkReflValue fn_7100d823f4(void*, char* obj) {
 // A reflected getter (a bool): false when the entity's component at +0x228 says so (fn_7101173964);
 // else what fn_7100729978 says of the object fn_7100d7c214 finds for it; else whether the render
 // manager's test (fn_7100219588) passes for the entity's position (+0x44, +0x54, +0x64).
-
-void* fn_7100d7c214(char* self);
-bool fn_7100729978(void* self);
 
 struct alignas(16) UnkEntityPos_b41a3 {
     u32 x, y, z;

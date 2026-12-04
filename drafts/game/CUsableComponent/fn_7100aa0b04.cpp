@@ -15,6 +15,7 @@
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2656.h"
+#include "game/nn/time.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -22,7 +23,6 @@ using base::global::CStrId;
 struct UnkScreenFadeState_b48a3;
 bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
-bool fn_710006ba58(void* tracks, const base::reflection::CClass* cls);
 bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const UnkS16& a,
                    const UnkS12& b, const u32& c);
 
