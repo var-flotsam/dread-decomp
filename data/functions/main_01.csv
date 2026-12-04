@@ -1452,7 +1452,7 @@ address,size,name,name_source,subsystem,status
 0x710013ff0c,176,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::tunable::CTunableManager*>>::ConstEnd,reflection,engine/reflection,O
 0x710013ffbc,744,fn_710013ffbc,unknown,game/ai?,U
 0x71001402a4,336,fn_71001402a4,unknown,unknown,O
-0x7100140400,1416,fn_7100140400,unknown,engine/reflection?,U
+0x7100140400,1416,fn_7100140400,unknown,engine/reflection?,O
 0x7100140990,16,fn_7100140990,unknown,msapi?,O
 0x71001409a0,80,fn_71001409a0,unknown,msapi?,O
 0x71001409f0,24,fn_71001409f0,unknown,msapi?,O

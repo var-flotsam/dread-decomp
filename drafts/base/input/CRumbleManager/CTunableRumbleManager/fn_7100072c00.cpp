@@ -1,0 +1,129 @@
+// base::input::CRumbleManager::CTunableRumbleManager's unit: the file-path id of a rumble file from its
+// name ("vibrations/" + the name's first dotted part + the rumble extension, lower case, '/' only).
+// Names and layouts are placeholders.
+#include "../../../../game_aca57c/UnkBufferString.h"
+#include "base/UnkNodeOwner.h"
+#include "base/global/CFilePathStrId.h"
+#include "base/global/CRntString.h"
+#include "base/global/CRntStringAssign.h"
+#include "base/global/CStrId.h"
+#include "base/input/CRumbleManager/CTunableRumbleManager.h"
+#include "base/res/CRes.h"
+#include "game/UnkTU57.h"
+#include "types.h"
+
+using base::global::CFilePathStrId;
+using base::global::CRntString;
+using base::global::FilePathStrIdBase;
+
+// A string on 0x200 bytes of inline storage.
+typedef UnkBufferString<0x200, g_unk_7101a1a5a8> UnkPathText_l072c00;
+
+// A substring, on the same storage.
+struct UnkPathPart_l072c00 : UnkPathText_l072c00 {
+    UnkPathPart_l072c00(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
+};
+
+// An empty string built out of line.
+struct UnkEmptyString_l072c00 {
+    u8 pad_0x0[0x30];
+    UnkEmptyString_l072c00() { fn_710007e6c4(this); }
+    ~UnkEmptyString_l072c00() { CRntString_Destroy(reinterpret_cast<CRntString*>(this)); }
+};
+
+// A file-path id built from a string out of line.
+struct UnkPathId_l072c00 : FilePathStrIdBase {
+    explicit UnkPathId_l072c00(const CRntString& str) { fn_710001a270(this, str, true); }
+    CFilePathStrId&& Take() { return static_cast<CFilePathStrId&&>(*reinterpret_cast<CFilePathStrId*>(this)); }
+};
+
+// Where `str` goes on after the letters of `prefix`, met in order.
+static inline u32 SkipPrefix(const CRntString* str, const char* prefix) {
+    static const u32 prefix_length = __builtin_strlen(prefix);
+    u32 length = str->length;
+    u32 matched = 0;
+    s32 pos = 0;
+    while (matched < prefix_length) {
+        while ((u32)pos < length) {
+            if (prefix[matched] == str->data[pos]) {
+                ++matched;
+                ++pos;
+                break;
+            }
+            ++pos;
+        }
+    }
+    return pos;
+}
+
+static inline void CopyLower_l072c00(char* dst, const char* src) {
+    dst[0] = 0;
+    u32 length = static_cast<u32>(__builtin_strlen(src));
+    if (length) {
+        for (u32 i = 0; i < length; ++i) {
+            char c = src[i];
+            if (static_cast<u32>(c - 'A') < 26)
+                c += 0x20;
+            dst[i] = c;
+        }
+        dst[length] = 0;
+    }
+}
+
+// A string in lower case.
+static inline UnkPathText_l072c00 Lowered(const char* str) {
+    char text[0x200];
+    CopyLower_l072c00(text, str);
+    return UnkPathText_l072c00(text);
+}
+
+// A string with its backslashes turned to forward slashes.
+static inline UnkPathText_l072c00 WithSlashes(const CRntString* str) {
+    char text[0x200];
+    u32 length = str->length;
+    text[length] = 0;
+    const char* src = str->data;
+    for (u32 i = 0; i < length; ++i) {
+        char c = src[i];
+        text[i] = c == '\\' ? '/' : c;
+    }
+    return UnkPathText_l072c00(text);
+}
+
+bool fn_7100072c00(const void* name, CFilePathStrId* out) {
+    UnkEmptyString_l072c00 unused;
+    const char* text = static_cast<const char*>(name);
+    if (!text || !*text)
+        return false;
+
+    UnkStrList30 parts;
+    parts.field_0x8 = 0;
+    parts.field_0x10 = nullptr;
+    parts.field_0x18 = nullptr;
+    parts.field_0x20 = GetDefaultAllocator();
+    *reinterpret_cast<u32*>(parts.pad_0x28) = 0x13;
+    parts.vtable = g_unk_7101a1a4a8 + 2;
+    parts.field_0x30 = g_unk_7101a1a4c8 + 0x10;
+    parts.field_0x38 = nullptr;
+    fn_710008377c(&parts.field_0x40);
+    *reinterpret_cast<u32*>(parts.pad_0x68) = 0;
+    parts.field_0x6c = 0;
+    fn_71000730a0(text, ".", &parts);
+    {
+        UnkPathText_l072c00 path("vibrations/");
+        const CRntString* first = reinterpret_cast<const CRntString*>(parts.field_0x10);
+        if (CRntString_Contains(first, "vibrations/")) {
+            u32 start = SkipPrefix(first, "vibrations/");
+            CRntString_Append(path.Str(), UnkPathPart_l072c00(first->data + start, first->length - start).Str());
+        } else {
+            CRntString_Append(path.Str(), first);
+        }
+        const base::global::CStrId& extension = g_unk_7101d676d8.extensions[0];
+        ++extension.data->reads;
+        CRntString_Append(path.Str(), &extension.data->string);
+        CRntString_Assign(path.Str(), Lowered(path.Str()->data).Str());
+        *out = UnkPathId_l072c00(*WithSlashes(path.Str()).Str()).Take();
+    }
+    fn_71000732d4(&parts);
+    return true;
+}
