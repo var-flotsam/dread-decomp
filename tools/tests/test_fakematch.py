@@ -647,5 +647,76 @@ class RatchetFiles(ChangedFiles):
         self.assertEqual([p for p, _, _ in files], ["src/game/Kept.cpp"])
 
 
+class Duplicates(unittest.TestCase):
+    """--duplicates: repeated runs of statements, ranked; advisory."""
+    BLOCK = ("    a->x = b->x + 1;\n    a->y = b->y + 2;\n    a->z = b->z + 3;\n    Update(a, b->w);\n"
+             "    a->count = a->count + b->count;\n    Flush(a);\n")
+    RENAMED = ("    p->x = q->x + 1;\n    p->y = q->y + 2;\n    p->z = q->z + 3;\n    Update(p, q->w);\n"
+               "    p->count = p->count + q->count;\n    Flush(p);\n")
+
+    def find(self, texts, **kw):
+        kw.setdefault("min_tokens", 20)
+        return [(g.scope, [(c.path, c.function, c.first, c.last) for c in g.copies], g.statements, g.renamed)
+                for g in fakematch.duplicates(texts, **kw)]
+
+    def test_two_functions_of_one_file(self):
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\n\nvoid g(A* a, B* b) {{\n    Start();\n{self.BLOCK}}}\n"
+        self.assertEqual(self.find({"src/game/X.cpp": src}),
+                         [("file", [("src/game/X.cpp", "f", 2, 7), ("src/game/X.cpp", "g", 12, 17)], 6, False)])
+
+    def test_within_one_function(self):
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}    Next(a);\n{self.BLOCK}}}\n"
+        self.assertEqual(self.find({"src/game/X.cpp": src}),
+                         [("function", [("src/game/X.cpp", "f", 2, 7), ("src/game/X.cpp", "f", 9, 14)], 6, False)])
+
+    def test_comments_and_layout_are_ignored(self):
+        other = self.BLOCK.replace("Update(a, b->w);", "Update(a,\n           b->w);  // the width")
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\nvoid g(A* a, B* b) {{\n    /* again */\n{other}}}\n"
+        self.assertEqual(len(self.find({"src/game/X.cpp": src})), 1)
+
+    def test_a_renamed_copy_needs_normalize(self):
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\nvoid g(A* p, B* q) {{\n{self.RENAMED}}}\n"
+        self.assertEqual(self.find({"src/game/X.cpp": src}), [])
+        found = self.find({"src/game/X.cpp": src}, normalize=True)
+        self.assertEqual([(s, n, r) for s, _, n, r in found], [("file", 6, True)])
+
+    def test_an_inconsistent_renaming_is_not_a_copy(self):
+        swapped = self.RENAMED.replace("Flush(p);", "Flush(q);")   # p and q no longer one-to-one with a and b
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\nvoid g(A* p, B* q) {{\n{swapped}}}\n"
+        self.assertEqual(self.find({"src/game/X.cpp": src}, normalize=True, min_statements=6), [])
+
+    def test_too_short_is_not_reported(self):
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\nvoid g(A* a, B* b) {{\n{self.BLOCK}}}\n"
+        self.assertEqual(self.find({"src/game/X.cpp": src}, min_statements=7), [])
+        self.assertEqual(self.find({"src/game/X.cpp": src}, min_tokens=500), [])
+
+    def test_across_files_of_one_directory_only(self):
+        f = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\n"
+        g = f"void g(A* a, B* b) {{\n{self.BLOCK}}}\n"
+        self.assertEqual([s for s, *_ in self.find({"src/game/X.cpp": f, "src/game/sub/Y.cpp": g})], ["unit"])
+        self.assertEqual(self.find({"src/game/X.cpp": f, "src/engine/Y.cpp": g}), [])
+
+    def test_a_part_of_a_reported_block_is_not_reported_again(self):
+        src = (f"void f(A* a, B* b) {{\n{self.BLOCK}{self.BLOCK.replace('1', '4')}}}\n"
+               f"void g(A* a, B* b) {{\n{self.BLOCK}{self.BLOCK.replace('1', '4')}}}\n")
+        self.assertEqual([n for _, _, n, _ in self.find({"src/game/X.cpp": src})], [12])
+
+    def test_ranked_by_copies_and_size(self):
+        small = "    x = 1;\n    y = 2;\n    z = 3;\n    w = 4;\n    v = 5;\n    u = 6;\n"
+        src = (f"void f(A* a, B* b) {{\n{self.BLOCK}}}\nvoid g(A* a, B* b) {{\n{self.BLOCK}}}\n"
+               f"void h() {{\n{small}}}\nvoid i() {{\n{small}}}\nvoid j() {{\n{small}}}\n")
+        groups = fakematch.duplicates({"src/game/X.cpp": src}, min_tokens=20)
+        self.assertEqual([(len(g.copies), g.tokens, g.score) for g in groups], [(2, 56, 56), (3, 24, 48)])
+
+    def test_report_is_advisory(self):
+        src = f"void f(A* a, B* b) {{\n{self.BLOCK}}}\nvoid g(A* a, B* b) {{\n{self.BLOCK}}}\n"
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            status = fakematch.report_duplicates(fakematch.duplicates({"src/game/X.cpp": src}, min_tokens=20),
+                                                 1, None, 6, 20, False)
+        self.assertEqual(status, 0)
+        self.assertIn("src/game/X.cpp:2-7  f", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

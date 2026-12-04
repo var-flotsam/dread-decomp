@@ -114,12 +114,23 @@ Usage:
                                                 # than at <ref> (policy job); when a file's count rose, every file
                                                 # whose count changed is listed, so a form moved between files
                                                 # shows as one down and one up, and passes
+  python tools/fakematch.py --duplicates [--normalize] [--limit N] [--json] [PATH...]
+                                                # repeated blocks of statements: the same run written twice or more
+                                                # in one function, in two functions of a file, or in two files of
+                                                # one directory under src/ (src/game, src/engine...), each usually
+                                                # a helper inlined and never written once. Ranked by
+                                                # (copies - 1) * tokens; --min-statements (6) and --min-tokens (50)
+                                                # set the smallest block. Comments, layout and directives are left
+                                                # out; --normalize also matches copies that rename their identifiers
+                                                # and literals consistently. Advisory: always exit 0; ~10 s over src/
 """
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import csv
+import json
 import re
 import subprocess
 import sys
@@ -1431,6 +1442,257 @@ def report_unset(found: list[tuple[str, int, str, bool]], failures: list[tuple[s
     return status
 
 
+# Repeated blocks (--duplicates): the same run of statements written twice or more, in one function, in two
+# functions of one file, or in two files of one directory under src/. Advisory: it ranks, it never fails.
+_DUP_TOKEN = re.compile(
+    r"(?P<skip>//[^\n]*|/\*.*?\*/|^[ \t]*#(?:[^\n]*\\\n)*[^\n]*|\s+)"
+    r"|(?P<str>(?:u8|[uUL])?\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*')"
+    r"|(?P<num>\.?\d(?:[\w.]|[eEpP][+-])*)"
+    r"|(?P<id>[A-Za-z_]\w*)"
+    r"|(?P<op>::|->\*?|\.\.\.|<<=|>>=|\+\+|--|&&|\|\||[-+*/%&|^!=<>]=|<<|>>|.)", re.S | re.M)
+_CPP_KEYWORDS = frozenset(
+    "alignas alignof asm auto bool break case catch char char16_t char32_t class const constexpr const_cast continue "
+    "decltype default delete do double dynamic_cast else enum explicit extern false float for friend goto if inline int "
+    "long mutable namespace new noexcept nullptr operator private protected public register reinterpret_cast return "
+    "short signed sizeof static static_assert static_cast struct switch template this throw true try typedef typeid "
+    "typename union unsigned using virtual void volatile wchar_t while".split())
+DUP_MIN_STATEMENTS = 6
+DUP_MIN_TOKENS = 50
+_DUP_WINDOW = 3   # statements a candidate is indexed by; every reported block is at least this long
+
+
+@dataclass
+class Statement:
+    tokens: tuple[str, ...]   # as written, comments and directives left out
+    first: int                # its first line
+    last: int                 # its last line
+
+
+@dataclass
+class DupFunction:
+    path: str
+    name: str
+    statements: list[Statement]
+
+
+@dataclass
+class DupCopy:
+    path: str
+    function: str
+    first: int
+    last: int
+
+
+@dataclass
+class DupGroup:
+    copies: list[DupCopy]
+    statements: int
+    tokens: int
+    renamed: bool    # the copies differ in their names or constants (only with normalize)
+    unit: str        # the directory under src/ the copies are in
+
+    @property
+    def score(self) -> int:
+        return (len(self.copies) - 1) * self.tokens
+
+    @property
+    def scope(self) -> str:
+        """`function` (every copy in one function), `file` (in one file) or `unit` (in several files)."""
+        if len({c.path for c in self.copies}) > 1:
+            return "unit"
+        return "function" if len({c.function for c in self.copies}) == 1 else "file"
+
+
+def statements_of(text: str) -> list[DupFunction]:
+    """The statements of each outermost function body of `text`. A statement ends at a `;` outside parentheses or
+    at a `{`; a `}` starts the statement after it (`} else {`), so braces never make a statement of their own."""
+    code = strip_comments(text)
+    bodies, inside = [], -1
+    for b in blocks(code):
+        if b.kind == "function" and b.start >= inside:   # not one nested in a function body already taken
+            bodies.append(b)
+            inside = b.end
+    if not bodies:
+        return []
+    newlines = [i for i, c in enumerate(text) if c == "\n"]
+    out = []
+    for b in bodies:
+        stmts, cur, first, depth = [], [], 0, 0
+        for m in _DUP_TOKEN.finditer(text, b.start + 1, b.end - 1):
+            if m.lastgroup == "skip":
+                continue
+            tok = m.group()
+            line = bisect.bisect_right(newlines, m.start()) + 1
+            if not cur:
+                first = line
+            cur.append(tok)
+            if tok in "([":
+                depth += 1
+            elif tok in ")]":
+                depth = max(0, depth - 1)
+            elif (tok == ";" and depth == 0) or tok == "{":
+                stmts.append(Statement(tuple(cur), first, line))
+                cur, depth = [], 0
+        if cur:
+            stmts.append(Statement(tuple(cur), first, bisect.bisect_right(newlines, b.end - 2) + 1))
+        if stmts:
+            out.append(DupFunction("", b.name or "?", stmts))
+    return out
+
+
+def _positional(tokens, names: dict[str, str]) -> tuple[str, ...]:
+    """`tokens` with each identifier and literal renamed by the order it first appears in (`names`, shared across
+    calls to rename across statements): `a = b + a;` reads `$0 = $1 + $0;`. Keywords and punctuation stay."""
+    out = []
+    for t in tokens:
+        if t[0].isalpha() or t[0] == "_":
+            if t in _CPP_KEYWORDS:
+                out.append(t)
+                continue
+            out.append(names.setdefault(t, f"${len(names)}"))
+        elif t[0].isdigit() or t[-1] in "'\"" or (t[0] == "." and t[1:2].isdigit()):
+            out.append(names.setdefault(t, f"#{len(names)}"))
+        else:
+            out.append(t)
+    return tuple(out)
+
+
+def _unit_of(path: str) -> str:
+    parts = path.split("/")
+    return "/".join(parts[:2]) if parts[0] == "src" and len(parts) > 2 else "/".join(parts[:-1])
+
+
+def duplicates(texts: dict[str, str], min_statements: int = DUP_MIN_STATEMENTS, min_tokens: int = DUP_MIN_TOKENS,
+               normalize: bool = False) -> list[DupGroup]:
+    """The repeated blocks of `texts` ({path: source}), best first by (copies - 1) * tokens. Compared within each
+    directory under src/ (`_unit_of`). A block is a run of statements of one function at least `min_statements`
+    long and `min_tokens` tokens, found two or more times; copies never overlap. With `normalize`, each copy may
+    rename its identifiers and literals consistently (positionally, across the whole block): near-copies count."""
+    by_unit: dict[str, list[DupFunction]] = defaultdict(list)
+    for path, text in sorted(texts.items()):
+        for f in statements_of(text):
+            f.path = path
+            by_unit[_unit_of(path)].append(f)
+    groups: list[DupGroup] = []
+    for unit, funcs in by_unit.items():
+        groups += _unit_duplicates(unit, funcs, max(min_statements, _DUP_WINDOW), min_tokens, normalize)
+    groups.sort(key=lambda g: (-g.score, g.copies[0].path, g.copies[0].first))
+    return groups
+
+
+def _unit_duplicates(unit: str, funcs: list[DupFunction], min_statements: int, min_tokens: int,
+                     normalize: bool) -> list[DupGroup]:
+    intern: dict[tuple, int] = {}
+    keys = [[intern.setdefault(_positional(s.tokens, {}) if normalize else s.tokens, len(intern))
+             for s in f.statements] for f in funcs]
+    ntok = [[len(s.tokens) for s in f.statements] for f in funcs]
+    windows: dict[tuple, list[tuple[int, int]]] = defaultdict(list)
+    for fi, k in enumerate(keys):
+        for i in range(len(k) - _DUP_WINDOW + 1):
+            windows[tuple(k[i:i + _DUP_WINDOW])].append((fi, i))
+    found: dict[tuple, DupGroup] = {}
+    cap = 400   # statements a block is compared over; longer runs are reported at this length
+    for positions in windows.values():
+        if len(positions) < 2:
+            continue
+        # Sorted by what follows each position, neighbours share the longest runs (a suffix array over the bucket);
+        # each LCP interval is a set of copies of one block.
+        positions.sort(key=lambda p: keys[p[0]][p[1]:p[1] + cap])
+        lcp = []
+        for a, b in zip(positions, positions[1:]):
+            ka, kb = keys[a[0]][a[1]:a[1] + cap], keys[b[0]][b[1]:b[1] + cap]
+            n = 0
+            for x, y in zip(ka, kb):
+                if x != y:
+                    break
+                n += 1
+            lcp.append(n)
+        # Every LCP interval: for each distinct value, the maximal runs of neighbours sharing at least it.
+        stack: list[tuple[int, int]] = []   # (lcp, start index into positions)
+        for j, value in enumerate(lcp + [0]):
+            start = j
+            while stack and stack[-1][0] > value:
+                length, start = stack.pop()
+                _dup_group(found, unit, funcs, keys, ntok, positions[start:j + 1], length, min_statements,
+                           min_tokens, normalize)
+            if value and (not stack or stack[-1][0] < value):
+                stack.append((value, start))
+    # A block whose every copy lies inside a copy of a larger block found as often or more says nothing new.
+    spans: dict[int, list[tuple[int, int, int]]] = defaultdict(list)   # function: (start, end, group)
+    keyed = list(found)
+    for n, (members, length) in enumerate(keyed):
+        for f, i in members:
+            spans[f].append((i, i + length, n))
+
+    def covered(members, length) -> bool:
+        f0, i0 = members[0]
+        for s, e, n in spans[f0]:
+            other, olen = keyed[n]
+            if s <= i0 and i0 + length <= e and (olen, len(other)) != (length, len(members)) \
+                    and len(other) >= len(members) \
+                    and all(any(s2 <= i and i + length <= s2 + olen for f2, s2 in other if f2 == f)
+                            for f, i in members):
+                return True
+        return False
+
+    return [g for key, g in found.items() if not covered(*key)]
+
+
+def _dup_group(found, unit, funcs, keys, ntok, copies, length, min_statements, min_tokens, normalize) -> None:
+    # Left-maximal only: when every copy follows the same statement, the block starting there covers this one.
+    before = {keys[f][i - 1] if i else None for f, i in copies}
+    if len(before) == 1 and None not in before:
+        return
+    copies = sorted(copies)
+    for (fa, ia), (fb, ib) in zip(copies, copies[1:]):   # copies in one function may not overlap
+        if fa == fb:
+            length = min(length, ib - ia)
+    if length < min_statements:
+        return
+    subsets: dict[tuple, list[tuple[int, int]]] = defaultdict(list)
+    for f, i in copies:
+        stmts = funcs[f].statements[i:i + length]
+        if normalize:
+            names: dict[str, str] = {}
+            subsets[tuple(_positional(s.tokens, names) for s in stmts)].append((f, i))
+        else:
+            subsets[()].append((f, i))
+    for members in subsets.values():
+        if len(members) < 2:
+            continue
+        f0, i0 = members[0]
+        tokens = sum(ntok[f0][i0:i0 + length])
+        if tokens < min_tokens:
+            continue
+        key = (tuple(members), length)
+        if key in found:
+            continue
+        written = {tuple(s.tokens for s in funcs[f].statements[i:i + length]) for f, i in members}
+        found[key] = DupGroup(
+            [DupCopy(funcs[f].path, funcs[f].name, funcs[f].statements[i].first,
+                     funcs[f].statements[i + length - 1].last) for f, i in members],
+            length, tokens, len(written) > 1, unit)
+
+
+def report_duplicates(groups: list[DupGroup], nfiles: int, limit: int | None, min_statements: int,
+                      min_tokens: int, normalize: bool) -> int:
+    within = [g for g in groups if g.scope != "unit"]
+    across = [g for g in groups if g.scope == "unit"]
+    print(f"{nfiles} hand-written files scanned; blocks of at least {min_statements} statements and {min_tokens} "
+          f"tokens{', names and literals renamed' if normalize else ', as written'}")
+    print(f"{len(groups)} repeated blocks: {len(within)} within one file "
+          f"({sum(1 for g in within if g.scope == 'function')} within one function), {len(across)} across files of "
+          f"one directory")
+    for title, part in (("Within one file", within), ("Across files of one directory", across)):
+        print(f"\n## {title}  (rank, score = (copies - 1) * tokens)")
+        for n, g in enumerate(part[:limit] if limit else part, 1):
+            print(f"{n:4}. score {g.score:,}: {len(g.copies)} copies of {g.statements} statements, {g.tokens} tokens"
+                  f" ({g.scope}{', renamed' if g.renamed else ''})")
+            for c in g.copies:
+                print(f"        {c.path}:{c.first}-{c.last}  {c.function}")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--unset", action="store_true",
@@ -1451,6 +1713,17 @@ def main() -> int:
     ap.add_argument("--ratchet", action="store_true",
                     help="the barriers and gotos written in the hand-written sources, with and without their comment; "
                          "with --base, exit 1 when the total without their comment grew since that ref")
+    ap.add_argument("--duplicates", action="store_true",
+                    help="repeated blocks of statements (within a file, or across files of one directory under src/), "
+                         "ranked by (copies - 1) * tokens; advisory, exit 0")
+    ap.add_argument("--normalize", action="store_true",
+                    help="with --duplicates: copies may rename their identifiers and literals consistently")
+    ap.add_argument("--min-statements", type=int, default=DUP_MIN_STATEMENTS,
+                    help=f"with --duplicates: the shortest block reported (default {DUP_MIN_STATEMENTS})")
+    ap.add_argument("--min-tokens", type=int, default=DUP_MIN_TOKENS,
+                    help=f"with --duplicates: the fewest tokens a block reported has (default {DUP_MIN_TOKENS})")
+    ap.add_argument("--limit", type=int, help="with --duplicates: at most this many blocks of each section")
+    ap.add_argument("--json", action="store_true", help="with --duplicates: the blocks as JSON, best first")
     args = ap.parse_args()
 
     if args.ratchet:
@@ -1468,6 +1741,18 @@ def main() -> int:
 
     files = changed_files(args.base) if args.base else [p.resolve() for p in args.paths] or [ROOT / "src"]
     files = hand_written(files)
+    if args.duplicates:
+        texts = {f.resolve().relative_to(ROOT).as_posix(): f.read_text(encoding="utf-8", errors="replace")
+                 for f in files}
+        groups = duplicates(texts, args.min_statements, args.min_tokens, args.normalize)
+        if args.json:
+            json.dump([{"score": g.score, "scope": g.scope, "unit": g.unit, "statements": g.statements,
+                        "tokens": g.tokens, "renamed": g.renamed, "copies": [vars(c) for c in g.copies]}
+                       for g in (groups[:args.limit] if args.limit else groups)], sys.stdout, indent=1)
+            print()
+            return 0
+        return report_duplicates(groups, len(files), args.limit, args.min_statements, args.min_tokens,
+                                 args.normalize)
     if args.unset:
         found, failures = unset_scan(files)
         return report_unset(found, failures, len(files), args.strict)

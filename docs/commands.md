@@ -634,6 +634,7 @@ python tools/fakematch.py --unneeded-inlining [--write] [--list] [PATH...]
 python tools/fakematch.py PATH...             # only these files or directories
 python tools/fakematch.py --ratchet           # barriers and gotos written in each file, with and without comment
 python tools/fakematch.py --ratchet --base origin/main   # exit 1 when uncommented ones grew (CI)
+python tools/fakematch.py --duplicates [--normalize] [--limit N] [--json] [PATH...]
 ```
 
 ### `tools/sample_review.py`
