@@ -7,6 +7,7 @@
 #include "base/UnkHashStream.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 
 namespace unk_prop_bag {
@@ -38,6 +39,7 @@ void fn_710033187c(UnkPropBag* bag, const CStrId& key, f32 value);
 void fn_710050f4ac(UnkPropBag* bag, const CStrId& key, bool value);
 void fn_710050e4dc(UnkPropBag* bag, const CStrId& key, const char* value);
 void fn_7100aa3b9c(UnkPropBag* bag, const CStrId& key, u32 value);
+void fn_7101076a90(UnkPropBag* bag, const CStrId& key, const base::math::CVector3D& value);
 
 // The key at `offset` in the id table.
 inline const CStrId& Key(u32 offset) {
