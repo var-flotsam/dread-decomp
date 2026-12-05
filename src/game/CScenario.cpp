@@ -253,7 +253,6 @@ static inline void Setup(UnkGuiRoot* root, UnkGuiDisplayObject* object, const CS
 
 // A GUI::CLabel (0x340 bytes) and a GUI::CSprite (0x1f0 bytes): their constructors.
 struct UnkStruct_71011ebdb4;
-void fn_71011f890c(UnkGuiDisplayObject* self);
 
 void fn_7100e148a0(void* self);
 void fn_710027a24c(UnkNavMesh* navmesh);

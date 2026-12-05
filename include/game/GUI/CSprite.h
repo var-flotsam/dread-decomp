@@ -7,3 +7,4 @@
 #include "types.h"
 extern const char* const g_unk_7101cb6858[2];
 void fn_71011f9878(UnkGuiDisplayObject* sprite);
+void fn_71011f890c(UnkGuiDisplayObject* self);

@@ -27,7 +27,6 @@ struct UnkCounters2571;
 struct UnkReporter_lec4454;
 struct UnkReportEntry_lec4454;
 struct UnkIdHolder_ovb0245;
-void fn_7100dfee18(UnkGameManager*);
 void fn_710118d308(void* gui);
 s64 fn_7100ec4ef8(void* self, UnkIdHolder_ovb0245* key);
 bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,

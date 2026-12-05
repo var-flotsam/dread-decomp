@@ -15,6 +15,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkStateMachineFind.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -254,7 +255,6 @@ struct UnkCls_710117af10;
 extern UnkCls_710117af10* g_unk_71726c7df8 __attribute__((visibility("hidden")));
 struct UnkCommanderAttack_A2_b65;
 void fn_710042692c(UnkCommanderAttack_A2_b65*);
-void fn_7100dfee18(UnkGameManager*);
 void fn_7100dfef0c(UnkGameManager*);
 
 struct UnkKiGrabTarget_A2_b65 {

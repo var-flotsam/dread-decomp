@@ -96,3 +96,4 @@ void fn_7100df9728(UnkGameManager* self);
 void fn_7100def930(UnkGameManager* self, u32 flags);
 void fn_7100e00b48(UnkGameManager* self);
 s32 fn_7100dfecec(UnkGameManager* manager, s32 flag);
+void fn_7100dfee18(UnkGameManager*);

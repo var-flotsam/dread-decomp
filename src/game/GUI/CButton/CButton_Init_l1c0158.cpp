@@ -20,8 +20,6 @@
 using base::global::CStrId;
 
 struct UnkStruct_71011ebdb4;
-void fn_71011f890c(UnkGuiDisplayObject* self);
-UnkWeakTarget* fn_71011cef5c(UnkGuiDisplayObject* self);
 
 struct UnkButtonColor_l1c0158 {
     f32 r, g, b, a;
