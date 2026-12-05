@@ -656,6 +656,7 @@ class FilingFixes(unittest.TestCase):
         self.old_index = []
         self.grade_result = {"difference": "operations", "similarity": "80"}
         self.seen = []
+        self.added = []
         self.index_written = []
         outer = self
 
@@ -663,6 +664,7 @@ class FilingFixes(unittest.TestCase):
             FIELDS = ["address", "file", "difference", "similarity"]
             REGISTERS = "registers or order"
             rehome = staticmethod(real.rehome)
+            unit_named = staticmethod(real.unit_named)
 
             @staticmethod
             def init(version):
@@ -684,6 +686,7 @@ class FilingFixes(unittest.TestCase):
             @staticmethod
             def add(src, address, tag, note="", replace=False, remove=False, rows=None):
                 outer.seen.append(Path(src).read_text(encoding="utf-8"))
+                outer.added.append(Path(src).name)
                 return {"address": hex(address), "file": "drafts/game/fn.cpp", "similarity": "50",
                         **{k: v for k, v in outer.grade_result.items() if k == "difference"}}
 
@@ -770,6 +773,188 @@ class FilingFixes(unittest.TestCase):
         self.assertFalse(old.exists())
         self.assertEqual([r["address"] for r in written[-1]], ["0x7100000200"])
         self.assertIn("drafts/game/fn_7100000100.cpp", run.call_args[0][0])
+
+    def test_the_draft_keeps_the_worker_s_unit_named_file_name(self):
+        self.file(self.worker_draft())
+        self.assertEqual(self.added, ["CFoo_Update_l000100.cpp"])   # drafts.add keeps a name of that form
+        e = self.worker_draft()
+        e["attempts"][-1]["file"] = "src/game/CFoo/CFoo_<What>_l000100.cpp"   # the pattern, never written
+        self.added.clear()
+        self.file(e)
+        self.assertEqual(self.added, ["7100000100.cpp"])
+
+    def test_an_ungraded_final_text_is_counted_as_filing_graded_it(self):
+        # the worker's budget was spent at 65.8%; its last edit, never graded, matches when filed
+        self.grade_result = {"difference": "match", "similarity": "100.0"}
+        e = self.worker_draft()
+        e["attempts"][-1].update(outcome="differs", best=65.8, graded=[50.0, 60.0, 65.8], matched_on=None)
+        e["status"], e["size"] = "failed", 1024
+        other = dict(entry(attempts=[dict(attempt("differs", 40), graded=[40.0])]), addr="7100000200",
+                     status="failed")
+        code, out = self.file(e)
+        self.assertEqual(code, 0)
+        self.assertIn("FILED GRADE DIFFERS 0x7100000100: the worker recorded differs (65.8%), filing graded match",
+                      out)
+        self.assertEqual(e["filed"]["difference"], "match")
+        self.assertEqual(e["status"], "failed")          # the queue keeps the worker's word; the counts do not
+        self.assertEqual(meter.status_of(e), "matched")
+        self.assertEqual(meter.status_of(other), "failed")
+        self.assertEqual(meter.summary([e, other], [])["matched"], 1)
+        st = coord.attempt_stats([e, other])
+        self.assertEqual(st["matched_on_attempt"], {"after the budget": 1})
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            coord.stats([e, other])
+        s = json.loads(printed.getvalue())
+        self.assertEqual(s["status"], {"matched": 1, "failed": 1})
+        self.assertEqual(s["attempts"], {"sonnet/match": 1, "sonnet/differs": 1})
+        self.assertEqual(s["filed_grade_differs"], {"0x7100000100": "differs -> match"})
+
+    def test_a_filed_grade_that_agrees_is_not_printed(self):
+        self.grade_result = {"difference": "registers or order", "similarity": "90"}
+        code, out = self.file(self.worker_draft())
+        self.assertNotIn("FILED GRADE DIFFERS", out)
+
+
+class Recover(unittest.TestCase):
+    """A worker that ends without its result file: coord.py rebuilds the result from try.py's count."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        (self.root / "src" / "game" / "CFoo").mkdir(parents=True)
+        self.out = self.root / "build" / "lean"
+        (self.out / "attempts").mkdir(parents=True)
+        (self.out / "results").mkdir()
+        saved = (coord.ROOT, coord.OUT)
+        coord.ROOT, coord.OUT = self.root, self.out
+        self.addCleanup(lambda: setattr(coord, "ROOT", saved[0]) or setattr(coord, "OUT", saved[1]))
+
+    def count(self, addr, runs, file):
+        state = {"addr": addr, "job": 0, "budget": 3, "build_failures": 0, "confirm": 0, "file": file,
+                 "graded": [{"score": s, "kind": k, "match": m} for s, k, m in runs]}
+        (self.out / "attempts" / f"{addr}.json").write_text(json.dumps(state), encoding="utf-8")
+
+    def running(self, addr):
+        return dict(running(addr=addr), running_model="sonnet", file=f"src/game/CFoo/CFoo_<What>_l{addr[-6:]}.cpp")
+
+    def test_a_match_with_no_result_file_is_rebuilt_and_lands(self):
+        own = "src/game/CFoo/CFoo_Fall_l000100.cpp"
+        (self.root / own).write_text("int x;\n", encoding="utf-8")
+        self.count("7100000100", [(70.0, "operations", False), (100.0, "", True)], own)
+        q = [self.running("7100000100")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(coord.record(q), 0)
+            self.assertEqual(q[0]["status"], "running")   # record alone rebuilds nothing
+            self.assertEqual(coord.recover(q), 1)
+        self.assertIn("RECOVERED 0x7100000100", out.getvalue())
+        self.assertEqual(q[0]["status"], "matched")
+        a = q[0]["attempts"][-1]
+        self.assertEqual((a["outcome"], a["best"], a["attempts"], a["file"], a["matched_on"], a["model"]),
+                         ("match", 100.0, 2, own, 2, "sonnet"))
+        self.assertTrue(a["recovered"])
+
+    def test_a_spent_budget_is_rebuilt_as_its_last_kind(self):
+        self.count("7100000100", [(60.0, "operations", False), (80.0, "registers", False),
+                                  (88.0, "order (3 pairs)", False)], "build/lean/drafts/7100000100.cpp")
+        self.count("7100000200", [(30.0, "control", False)], "src/game/CFoo/CFoo_Get_l000200.cpp")
+        q = [self.running("7100000100"), dict(self.running("7100000200"))]
+        with contextlib.redirect_stdout(io.StringIO()):
+            coord.recover(q)
+        first, second = q[0]["attempts"][-1], q[1]["attempts"][-1]
+        self.assertEqual((first["outcome"], first["best"]), ("order", 88.0))
+        self.assertNotIn("file", first)        # a file outside the job's folder: filing takes build/lean/drafts/
+        self.assertEqual(q[0]["status"], "registers")
+        self.assertEqual((second["outcome"], second["file"]), ("differs", "src/game/CFoo/CFoo_Get_l000200.cpp"))
+
+    def test_a_match_graded_outside_src_is_left_for_filing_to_grade(self):
+        self.count("7100000100", [(100.0, "", True)], "build/lean/drafts/7100000100.cpp")
+        q = [self.running("7100000100")]
+        with contextlib.redirect_stdout(io.StringIO()):
+            coord.recover(q)
+        self.assertEqual(q[0]["attempts"][-1]["outcome"], "differs")
+
+    def test_a_job_try_py_never_counted_is_requeued(self):
+        q = [self.running("7100000300")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(coord.recover(q), 0)
+        self.assertIn("REQUEUED 0x7100000300", out.getvalue())
+        self.assertEqual((q[0]["status"], q[0]["attempts"]), ("queued", []))
+        self.assertNotIn("running_model", q[0])
+
+    def test_a_written_result_is_recorded_as_before(self):
+        self.count("7100000100", [(90.0, "registers", False)], "src/game/CFoo/CFoo_Get_l000100.cpp")
+        (self.out / "results" / "7100000100.json").write_text(json.dumps(
+            {"addr": "7100000100", "outcome": "registers", "best": 90.0, "attempts": 1,
+             "file": "src/game/CFoo/CFoo_Get_l000100.cpp", "blocker": "x8"}), encoding="utf-8")
+        q = [self.running("7100000100")]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(coord.record(q), 1)
+            self.assertEqual(coord.recover(q), 0)
+        self.assertNotIn("RECOVERED", out.getvalue())
+        self.assertNotIn("recovered", q[0]["attempts"][-1])
+
+    def test_try_py_keeps_the_file_it_graded(self):
+        self.assertEqual(grader.repo_path(grader.ROOT / "src" / "x.cpp"), "src/x.cpp")
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(grader.repo_path(Path(tmp) / "x.cpp"), (Path(tmp) / "x.cpp").as_posix())
+
+
+class GivenOrder(unittest.TestCase):
+    def test_the_list_s_order_is_kept(self):
+        prepare = load("prepare")
+        q = [dict(entry(), addr=a, size=s, prior=p) for a, s, p in
+             (("7100000100", 900, None), ("7100000200", 100, {"best": 70, "blocker": ""}), ("7100000300", 300, None))]
+        given = [0x7100000200, 0x7100000300, 0x7100000100, 0x7100000200]
+        self.assertEqual([e["addr"] for e in prepare.sort_entries(q, "given", given)],
+                         ["7100000200", "7100000300", "7100000100"])
+        self.assertIn("given", prepare.ORDERS)
+
+
+class CoordinatorOverhead(Transcripts):
+    """usage.py: the coordinator's own transcript names the queue's functions too; it is overhead, not a job."""
+
+    def coordinator(self, name="coord", agent_call=True, printed_wave=True):
+        path = transcript(self.tmp.name, name, (), [(START, 1), (LATER, 1)], model="claude-opus-5-5")
+        lines = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines()]
+        wave = json.dumps({"addr": "7100000100", "addrs": ["7100000100"], "model": "sonnet",
+                           "prompt": "Follow tools/batch/lean/worker.md exactly.\nAddress: 7100000100 (512 bytes); ctx"})
+        text = wave if printed_wave else "Address: 7100000100 (512 bytes)"
+        lines[2] = {"type": "user", "message": {"role": "user", "content": [
+            {"type": "tool_result", "content": [{"type": "text", "text": text}]}]}}
+        if agent_call:
+            lines[3]["message"]["content"] = [{"type": "tool_use", "name": "Agent",
+                                               "input": {"subagent_type": "lean-worker"}}]
+        path.write_text("\n".join(json.dumps(x) for x in lines), encoding="utf-8")
+        return meter.read_job(path)
+
+    def test_it_is_known_by_its_printed_wave_or_its_agent_calls(self):
+        self.assertTrue(self.coordinator()["coordinator"])
+        self.assertTrue(self.coordinator("c2", agent_call=False)["coordinator"])
+        self.assertTrue(self.coordinator("c3", printed_wave=False)["coordinator"])
+        self.assertFalse(self.job()["coordinator"])
+
+    def test_it_is_reported_apart_with_both_rates(self):
+        q = [dict(entry(attempts=[attempt("match", 100)]), size=1024, status="matched")]
+        worker, boss = self.job("a", addrs=(("7100000100", 1024),)), self.coordinator()
+        s = meter.summary(q, [worker, boss])
+        w, c = meter.dollars(worker)["total"], meter.dollars(boss)["total"]
+        self.assertEqual(s["jobs"], 1)
+        self.assertEqual(list(s["models"]), ["sonnet-5-5"])
+        self.assertAlmostEqual(s["usd_per_kb"], round(w, 4), places=4)
+        self.assertAlmostEqual(s["coordinator"]["usd"], round(c, 4), places=4)
+        self.assertAlmostEqual(s["usd_per_kb_with_overhead"], round(w + c, 4), places=4)
+        text = meter.report(s)
+        self.assertIn("coordinator overhead", text)
+        self.assertIn("workers only: per matched function", text)
+
+    def test_the_stop_line_reads_the_workers_rate(self):
+        q = [dict(entry(attempts=[attempt("match", 100)]), size=1024, status="matched")]
+        worker, boss = self.job("a", addrs=(("7100000100", 1024),)), self.coordinator()
+        w = meter.dollars(worker)["total"]
+        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": w * 1.01, "stop_after": 1}, [worker, boss]))
+        with contextlib.redirect_stderr(io.StringIO()):   # the coordinator alone is no worker to read
+            self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 0.0001, "stop_after": 1}, [boss]))
 
 
 if __name__ == "__main__":

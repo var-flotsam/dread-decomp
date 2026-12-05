@@ -20,7 +20,8 @@ worktree. `PY` below is `.venv/Scripts/python`.
    done; the pilot's result says to stay at 400 bytes or less. `FILE` is one hex address per line, or a CSV
    with an `address` column (a ranking's output, such as `build/order/top40.csv`). `--order nearest` queues
    the functions most like a matched hand-written one first, by the best `lined` score `similar.py` finds
-   (recorded in each queue entry as `nearest`). The default, `--order size`, puts small functions first. What
+   (recorded in each queue entry as `nearest`). The default, `--order size`, puts small functions first.
+   `--order given` keeps the order of the `--addrs` file (a list you ranked yourself). What
    prepare.py writes, and what holds for the run:
    - **Reference matches** (`--refs N`, default 3). Each function's context ends with the hand-written
      functions that already match and are closest to it (alike in code, or naming the same callees and
@@ -62,6 +63,11 @@ worktree. `PY` below is `.venv/Scripts/python`.
    prompt verbatim, description "lean <addr>"), all in the foreground so the wave returns together. Don't
    inspect their work. Then the next wave, until it prints QUEUE EMPTY. After an interrupted wave:
    `coord.py reset-running`.
+   - `wave` (and `land` and `file`) take every worker of the waves before to have returned. A function whose
+     worker ended without its result file (a stall, a worker that stopped early) gets one rebuilt from try.py's
+     count, printed as `RECOVERED 0x<addr>` (its outcome, best score, graded runs and the file last graded);
+     one try.py never counted goes back in the queue (`REQUEUED`). Nothing to write by hand. Mention each
+     `RECOVERED` line in the pull request's kit notes.
    - `lean-worker` (`.claude/agents/lean-worker.md`) carries only the tools a worker uses, no connectors
      and no `CLAUDE.md` (`worker.md` and the definition hold the rules a worker needs), so each worker
      starts smaller: the start is paid on every request a worker makes, a quarter to four fifths of a run's
@@ -87,15 +93,23 @@ or `differs`. Everything but a match is in
    `build/lean/registers.txt` (LF line ends). Each draft is graded as the worker graded it, its relative
    includes written for the worker's `src/` folder. A text that does not compile prints `FILING FAILED`, is
    counted in the last line, and makes the command exit 1: look at it before going on (the draft already
-   filed, if any, stays). `coord.py` is a verifier file: a run prepared before this change keeps the old
+   filed, if any, stays). The grade filing gives a text is the one `stats` and `usage.py` count: a worker whose
+   budget was spent may have left a last edit try.py never graded, so each row whose filed grade is not the
+   worker's outcome is printed (`FILED GRADE DIFFERS`); a filed `match` goes into `src/` at step 8. A draft keeps
+   the worker's unit-named file name (`<Unit>_<What>_l<addr>.cpp`), so step 8 lands it under that name.
+   `drafts.py` refuses a malformed row of `drafts/INDEX.csv` (an unquoted comma) up front, naming its line,
+   before anything is copied: quote the field and run `file` again. `coord.py` is a verifier file: a run prepared before this change keeps the old
    hash in its `config.json`, so a run in flight must be finished with the old file (step 2).
 7. **The free try.** `PY tools/permute.py --version 2.1.0 $(cat build/lean/registers.txt) --write` reorders
    each registers-only draft's source for about two minutes of CPU; about one in nine becomes a match. Read
-   what it changed (`git diff drafts/`), then `PY tools/drafts.py --version 2.1.0 grade --from <run> --write`.
+   what it changed (`git diff drafts/`). Only a match is written back: a function it brought closer without
+   matching has its best text in `build/permute/<addr>.closer.cpp`, not in the draft; grade that file before
+   putting it in. Then `PY tools/drafts.py --version 2.1.0 grade --from <run> --write`.
 8. **Into `src/`.** `PY tools/drafts.py --version 2.1.0 promote <the run's drafts that match or are
    registers-only> --write` moves a draft when every function in it matches or `tools/equiv_test.py` proves
    it (`proved`: the renaming walk or the symbolic proof; `tested`, the emulator test alone, is tier 3 and
-   stays a draft), and its declarations fit the tree; the others stay, each with its reason in its row.
+   stays a draft), and its declarations fit the tree; the others stay, each with its reason in its row. It
+   keeps the draft's file name (a unit-named one lands as `fn_<addr>.cpp` only when its name is taken there).
    Then `PY tools/equiv_test.py --version 2.1.0 <the moved files that do not match> --write`: the `proved`
    verdict in `data/equivalence.csv` is what makes a registers-only function count.
 9. **Readability.** `PY tools/fakematch.py --unneeded-barriers --base origin/main --write` removes the
@@ -124,6 +138,7 @@ or `differs`. Everything but a match is in
 13. **Report.** `PY tools/batch/lean/usage.py` and `coord.py stats`: matches, registers-only results and
     what became of them (matched by the permuter, verified, held and why), the attempt each match came on
     (`matched_on_attempt`) and the matches with and without a reference (`references`), API-equivalent
-    dollars per matched KB and the median start against the earlier runs (`tools/batch/README.md`), the
+    dollars per matched KB and the median start against the earlier runs (`tools/batch/README.md`); usage.py
+    reports your own transcript apart, as coordinator overhead, with the rate for workers only and with it, the
     share spent on jobs where nothing matched, and one recommendation for the next batch's settings. The
     numbers go in the journal entry; the owner decides whether there is a next batch.

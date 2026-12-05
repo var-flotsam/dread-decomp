@@ -76,6 +76,14 @@ Usage:
                        # run's results.json and matches
 Without --write the matching text of each function is left in build/permute/<addr>.cpp (or --out's
 directory) and nothing tracked changes. Needs the dump. After --write, run tools/check.py as after any change of src/.
+
+The figures. Each function's line reads `<start> -> <best>`: the search's cost of the text it started from and of
+the best it found, which is the number of differing instructions (trymatch.py's and drafts.py grade's count) plus
+half the difference in size, so it is never below trymatch's count of the same text. A function that came closer
+without matching is not written back, even with --write: its best text is left in build/permute/<addr>.closer.cpp
+(or .closer.h), and only that file is the text of the `best` figure (until 2026-12-05 it was nowhere: lean-w3
+kept a text for 0x71007b583c that permute reported at 5 -> 3 and trymatch graded at 5). The work folder's t.cpp
+is the last text compiled, not the best one. Grade the .closer file before keeping it.
 """
 
 from __future__ import annotations
@@ -744,6 +752,12 @@ def _run(job: tuple) -> dict:
         row["changes"] = [d for d in difflib.unified_diff(orig, lines, lineterm="", n=0)
                           if d[:1] in "+-" and d[:3] not in ("+++", "---")]
         row["outside"] = changed_outside(orig, lines, addr, name)
+    elif not row.get("note") and row["best"] is not None and row["start"] is not None and row["best"] < row["start"]:
+        # closer, not a match: nothing is written back, so the text the closer figure is of goes beside the matches
+        # (work/<addr>/t.cpp is the last text compiled, not this one)
+        out = OUT / (f"{addr}.closer.h" if header else f"{addr}.closer.cpp")
+        out.write_text("\n".join(lines if header else unprepared(lines, src)), encoding="utf-8", newline="\n")
+        row["closer"] = shown(out)
     return {"file": path, "address": addr, "seconds": round(time.time() - t0, 1), "checked": bool(strict),
             **({"header": f"include/{header[0]}"} if header else {}), **row}
 
@@ -864,6 +878,8 @@ def main() -> int:
                   f"{row['seconds']} s  {row['file']}", flush=True)
             for line in row.get("changes", []):
                 print(f"    {line[:150]}")
+            if row.get("closer"):
+                print(f"    closer, not written back: {row['closer']} has the text of {row['best']}")
             if row["matched"] and not row.get("note") and not row["checked"]:
                 print("    not checked for a read before a set: the file's own text has one. Read the result.")
     (OUT / "results.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")

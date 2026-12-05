@@ -5,7 +5,9 @@
 `drafts/INDEX.csv` has a row for each. Nothing there is built or counted. This is the way in and the way out:
 
   add      file a source as the draft of one function: it is copied to drafts/<unit folder>/fn_<addr>.cpp
-           (the folder its function would have under src/, tools/tu_map.py), graded, and given a row.
+           (the folder its function would have under src/, tools/tu_map.py), graded, and given a row. A source
+           named for its unit and the address as the lean kit's workers name one (`<Unit>_<What>_l<last six
+           digits>.cpp`) keeps its name, so promote lands it under that name (CLAUDE.md, "Files by unit").
            Where a non-match of an agent run goes, and a file of src/ that has to come back (--remove).
   grade    compile the drafts again and say what separates each from the original now. A row is a record
            of the day it was graded: after a header changed, or after tools/permute.py --write, this is how
@@ -14,7 +16,9 @@
            defines matches, or differs in registers or order only and tools/equiv_test.py says `proved` (a
            `tested` verdict, the emulator test alone, is tier 3 and keeps it a draft; owner, 2026-12-01). The copy
            gets its includes rewritten for the new folder and `// NON_MATCHING(minor)` above a function
-           that does not match, and is graded again where it now is. A declaration of a symbol that a header
+           that does not match, and is graded again where it now is. It goes to the draft's folder under
+           src/ with the draft's own name; a unit-named draft whose name is taken there lands as fn_<addr>.cpp.
+           A declaration of a symbol that a header
            under include/ declares is replaced by that header where the file then compiles to the same code.
            Then its declarations are checked against the tree (tools/decl_check.py's file_problems): a draft
            that declares a shared symbol its own way stays a draft, with the reason in its row's note. So does a
@@ -138,8 +142,19 @@ def annotate(text: str, names: list[str], notes: dict[str, str] | None = None) -
 
 
 def read_index() -> list[dict]:
+    """The rows of drafts/INDEX.csv. A row with more or fewer fields than the header (an unquoted comma in a
+    note) is refused here, naming its line, before a caller copies anything: write_index could not write it back."""
     with INDEX.open(newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+        reader = csv.DictReader(fh)
+        rows = []
+        for row in reader:
+            if None in row or None in row.values():
+                n = len(reader.fieldnames or []) + len(row.get(None) or []) - sum(v is None for v in row.values())
+                where = INDEX.relative_to(ROOT).as_posix() if INDEX.is_relative_to(ROOT) else INDEX.as_posix()
+                raise SystemExit(f"drafts: {where} line {reader.line_num}: {n} fields where the header has "
+                                 f"{len(reader.fieldnames or [])} (an unquoted comma?); quote that field and run again")
+            rows.append(row)
+        return rows
 
 
 def write_index(rows: list[dict]) -> None:
@@ -279,13 +294,23 @@ def unit_folder(address: int) -> str:
     return tu_map.source_folder(u)
 
 
+def unit_named(name: str, address: int) -> bool:
+    """Whether a file name is named for its unit and for this address, as the lean kit's workers name a function's
+    file (`<Unit>_<What>_l<last six digits>.cpp`, CLAUDE.md "Files by unit"): add keeps such a name, so promote
+    lands the function under it."""
+    return (not name.startswith("fn_")
+            and re.fullmatch(rf"[A-Za-z_][A-Za-z0-9_]*_l{address & 0xffffff:06x}\.cpp", name) is not None)
+
+
 def add(src: Path, address: int, tag: str, note: str = "", replace: bool = False, remove: bool = False,
         rows: list[dict] | None = None) -> dict:
     """File src as the draft of the function at address; returns its row. With rows, the caller writes the
-    index (a batch); without, it is written here."""
+    index (a batch); without, it is written here. The draft is drafts/<unit folder>/fn_<addr>.cpp, or src's own
+    name when that is named for its unit and this address (unit_named)."""
     own = rows is None
     rows = read_index() if own else rows
-    dst = ROOT / "drafts" / unit_folder(address) / f"fn_{address:x}.cpp"
+    name = src.name if unit_named(src.name, address) else f"fn_{address:x}.cpp"
+    dst = ROOT / "drafts" / unit_folder(address) / name
     rel = dst.relative_to(ROOT).as_posix()
     old = next((r for r in rows if int(r["address"], 16) == address), None)
     if (old or dst.exists()) and not replace:
@@ -453,6 +478,19 @@ def already_defined(found: list[dict] | str, target: int) -> list[str]:
     return [f"{x['name']} ({x['address']:#x})" for x in found if x["address"] != target and x["address"] in defined]
 
 
+def landing(draft: str, address: int) -> Path:
+    """Where promote puts a draft (`draft`: its path from the repository root): the folder its function has under
+    src/ (the draft's own folder with drafts/ for src/), under the draft's own name. A draft named for its unit
+    (add keeps a worker's `<Unit>_<What>_l<addr>.cpp`) whose name is taken there lands as fn_<addr>.cpp instead;
+    when that is taken too, the path returned exists and promote holds the draft."""
+    dst = ROOT / "src" / Path(draft).relative_to("drafts")
+    if dst.exists() and dst.stem not in (f"fn_{address:x}", f"{address:x}"):
+        other = dst.with_name(f"fn_{address:x}.cpp")
+        if not other.exists():
+            return other
+    return dst
+
+
 def cmd_promote(args) -> int:
     import decl_check
     rows = read_index()
@@ -498,7 +536,7 @@ def cmd_promote(args) -> int:
             continue
         # 2. the copy in src/
         src = ROOT / r["file"]
-        dst = ROOT / "src" / Path(r["file"]).relative_to("drafts")
+        dst = landing(r["file"], int(r["address"], 16))
         rel = dst.relative_to(ROOT).as_posix()
         if dst.exists():
             held.append((r, f"{rel} exists"))

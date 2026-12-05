@@ -7,7 +7,13 @@
                           model = the Agent tool's model). A job holds up to K functions of one unit that get the
                           same model (K from --per-worker, else prepare.py --per-worker, else 1); each keeps its
                           own budget. Hands out nothing, and exits 3, once the run is over its stop line (below)
-  coord.py record         fold build/lean/results/*.json into the queue (wave does this first)
+  coord.py record [--ended]
+                          fold build/lean/results/*.json into the queue (wave, land and file do this first).
+                          wave, land and file (and record --ended) then take every job still running to have
+                          ended with its worker: one with no result file gets one rebuilt from try.py's count
+                          (build/lean/attempts/<addr>.json: the graded runs and the file last graded), printed
+                          as RECOVERED; one try.py never counted is requeued (REQUEUED). `record` alone may run
+                          while workers are still at work, so it rebuilds nothing
   coord.py land           grade every match again, check its declarations against the tree and `git add` it;
                           a file that does not match any more becomes a draft. The landed function's old draft
                           (file and drafts/INDEX.csv row) is removed and staged with it (drafts.py absorb).
@@ -19,9 +25,14 @@
                           build/lean/registers.txt (LF line ends) for tools/permute.py and tools/equiv_test.py;
                           a draft is graded as the worker graded it (its includes written for its src/ folder);
                           one that does not compile is reported as FILING FAILED, counted, and exits 1; a function
-                          prepare.py --from-src took from src/ is never filed (it stays as committed)
-  coord.py stats          counts by outcome, tier and model; per-tier match rates; the attempt each match
-                          came on (try.py's count), which is what the attempt budget is set from
+                          prepare.py --from-src took from src/ is never filed (it stays as committed). Each filed
+                          row's grade is kept in the queue (`filed`) and is the one stats and usage.py count: a
+                          worker whose budget was spent may leave a final text try.py never graded. A row whose
+                          filed grade is not the worker's recorded outcome is printed (FILED GRADE DIFFERS). A
+                          draft keeps the worker's file name when it is named for its unit (drafts.py add)
+  coord.py stats          counts by outcome, tier and model (a filed draft by its filed grade); per-tier match
+                          rates; the attempt each match came on (try.py's count; "after the budget" for a
+                          filed match), which is what the attempt budget is set from
   coord.py reset-running  requeue jobs left "running" by an interrupted wave
 
 A worker with several functions pays its start-up once: every lean worker starts at about 100,000 tokens, so
@@ -173,16 +184,65 @@ def record(q):
         e = by.get(str(r.get("addr", "")).replace("0x", "").replace("fn_", ""))
         if not e or e["status"] != "running":
             continue
-        r["model"] = e.pop("running_model", "?")
-        state = graded(e)
-        if state:  # what try.py counted, beside what the worker reported
-            r["graded"] = [g["score"] for g in state["graded"]]
-            r["matched_on"] = next((i for i, g in enumerate(state["graded"], 1) if g["match"]), None)
-            r["budget"] = state["budget"]
-        e["attempts"].append(r)
-        e["status"] = "queued" if plan(e) else STATUS.get(r.get("outcome"), "failed")
+        fold(e, r)
         p.rename(p.with_suffix(f".{len(e['attempts'])}.done"))
         n += 1
+    return n
+
+
+def fold(e, r, state=None):
+    """Close e's running job with its result r: what try.py counted goes beside what the worker reported."""
+    r["model"] = e.pop("running_model", "?")
+    state = state or graded(e)
+    if state:
+        r["graded"] = [g["score"] for g in state["graded"]]
+        r["matched_on"] = next((i for i, g in enumerate(state["graded"], 1) if g["match"]), None)
+        r["budget"] = state["budget"]
+    e["attempts"].append(r)
+    e["status"] = "queued" if plan(e) else STATUS.get(r.get("outcome"), "failed")
+
+
+def recovered(e, state):
+    """The result a worker that ended without writing one would have written, from try.py's count (`state`).
+    `file` is the last file try.py graded for the job when it is the job's own (own_draft), else left out:
+    filing then takes build/lean/drafts/<addr>.cpp."""
+    runs = state.get("graded") or []
+    best = max((g["score"] for g in runs), default=0.0)
+    path, _ = own_draft(e, state.get("file"))
+    kind = (runs[-1].get("kind") or "").split(" ")[0] if runs else ""
+    if any(g["match"] for g in runs) and path is not None:
+        outcome = "match"
+    else:
+        outcome = kind if kind in ("registers", "order") else "differs"
+    r = {"addr": e["addr"], "outcome": outcome, "best": best, "attempts": len(runs),
+         "blocker": f"no result file; rebuilt by coord.py from try.py's count (last KIND {kind or 'n/a'})",
+         "recovered": True}
+    if path is not None:
+        r["file"] = state["file"]
+    return r
+
+
+def recover(q):
+    """For each job still running once its worker has ended (wave, land and file take every worker of the waves
+    before to have returned) with no build/lean/results/*.json: rebuild its result from try.py's count and fold it
+    in, saying so; a job try.py never counted is requeued (as reset-running does). Run after record. Returns the
+    number rebuilt."""
+    n = 0
+    for e in q:
+        if e["status"] != "running":
+            continue
+        state = graded(e)
+        if state is None:
+            e["status"] = "queued"
+            e.pop("running_model", None)
+            print(f"REQUEUED 0x{e['addr']}: its worker ended with no result file and try.py never counted a run of it")
+            continue
+        r = recovered(e, state)
+        fold(e, r, state)
+        n += 1
+        print(f"RECOVERED 0x{e['addr']}: its worker ended with no result file; rebuilt from try.py's count: "
+              f"{r['outcome']} {r['best']:.1f}% after {r['attempts']} graded" + (f", file {r['file']}" if "file" in r
+                                                                                    else ", no file of its own"))
     return n
 
 
@@ -230,6 +290,7 @@ def stop_line(q, cfg=None, jobs=None):
         return None
     if jobs is None:
         jobs = usage.tied_jobs(q, usage.transcripts())
+    jobs = [j for j in jobs if not j.get("coordinator")]   # the workers' rate; the coordinator is overhead
     if not jobs:
         print(f"coord: no worker transcripts tied to the queue, so the stop line (${line:.2f} per matched KB) "
               "is not applied to this wave", file=sys.stderr)
@@ -376,6 +437,12 @@ def file_drafts(q, tag):
             continue
         by_address[address] = row
         filed += 1
+        e["filed"] = {"difference": row.get("difference", ""), "similarity": row.get("similarity", "")}
+        if usage.FILED_STATUS.get(e["filed"]["difference"], "failed") != STATUS.get(last.get("outcome"), "failed"):
+            print(f"FILED GRADE DIFFERS 0x{e['addr']}: the worker recorded {last.get('outcome')} "
+                  f"({last.get('best')}%), filing graded {e['filed']['difference']} ({e['filed']['similarity']}%); "
+                  "stats and usage.py count filing's grade" +
+                  ("; it matches: promote it (drafts.py promote)" if e["filed"]["difference"] == "match" else ""))
         if row["difference"] == drafts.REGISTERS:
             registers.append(row["file"])
         print(",".join(row[f] for f in drafts.FIELDS)[:170])
@@ -398,7 +465,9 @@ def stage_for_grading(src, e, last):
     import drafts
     named = last.get("file")
     worker_dir = (ROOT / (named if isinstance(named, str) and named else e["file"])).parent
-    dst = OUT / "filing" / src.name
+    # the worker's own file name when it is named for its unit (drafts.add keeps it, promote lands under it)
+    own = Path(named).name if isinstance(named, str) and named else ""
+    dst = OUT / "filing" / (own if drafts.unit_named(own, int(e["addr"], 16)) else src.name)
     dst.parent.mkdir(parents=True, exist_ok=True)
     text = src.read_text(encoding="utf-8").replace("\r\n", "\n")
     dst.write_text(drafts.rehome(text, worker_dir, dst.parent), encoding="utf-8", newline="\n")
@@ -437,33 +506,61 @@ def attempt_stats(q):
     attempt budget is set from. Jobs try.py did not count (an older run) are left out."""
     jobs = [a for e in q for a in e["attempts"] if "graded" in a]
     on = Counter(a["matched_on"] for a in jobs if a.get("outcome") == "match" and a.get("matched_on"))
-    refs = Counter(("with a reference" if e.get("refs") else "without a reference", e["status"]) for e in q
+    shown = {str(k): on[k] for k in sorted(on)}
+    # a text the worker left ungraded once its budget was spent, which filing graded as a match
+    late = sum(1 for e in q if e["attempts"] and usage.status_of(e) == "matched"
+               and e["attempts"][-1].get("outcome") != "match")
+    if late:
+        shown["after the budget"] = late
+    refs = Counter(("with a reference" if e.get("refs") else "without a reference", usage.status_of(e)) for e in q
                    if e["attempts"] and "refs" in e)
-    return {"matched_on_attempt": {str(k): on[k] for k in sorted(on)},
+    return {"matched_on_attempt": shown,
             "graded_attempts": sum(len(a["graded"]) for a in jobs),
             "references": {f"{k}/{s}": c for (k, s), c in sorted(refs.items())}}
 
 
+FILED_OUTCOME = {"matched": "match", "registers": "registers", "failed": "differs"}
+
+
+def counted_outcome(e, a):
+    """The outcome counted for attempt a of e: the worker's, but for the last attempt of a function whose filed grade
+    (coord.py file) says otherwise, the filed one."""
+    if a is not e["attempts"][-1] or "filed" not in e:
+        return a["outcome"]
+    status = usage.status_of(e)
+    return a["outcome"] if STATUS.get(a["outcome"], "failed") == status else FILED_OUTCOME[status]
+
+
 def stats(q):
-    st = Counter(e["status"] for e in q)
-    att = Counter((a["model"], a["outcome"]) for e in q for a in e["attempts"])
+    """Counts by status, by model and outcome, and by tier. A function filed as a draft is counted by the grade
+    filing gave it (usage.status_of), which may differ from its worker's word: rows that do are listed."""
+    st = Counter(usage.status_of(e) for e in q)
+    att = Counter((a["model"], counted_outcome(e, a)) for e in q for a in e["attempts"])
     tiers = {}
     for e in q:
         t = tiers.setdefault(e["tier"] + ("/prior" if e["prior"] else ""), Counter())
-        t[e["status"]] += 1
+        t[usage.status_of(e)] += 1
+    moved = {f"0x{e['addr']}": f"{e['attempts'][-1].get('outcome')} -> {e['filed']['difference']}" for e in q
+             if "filed" in e and e["attempts"] and usage.status_of(e) != e["status"]}
     print(json.dumps({"status": st, "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
-                      "tiers": tiers, **attempt_stats(q)}, default=dict))
+                      "tiers": tiers, **attempt_stats(q), **({"filed_grade_differs": moved} if moved else {})},
+                     default=dict))
 
 
 def main():
     cmd = sys.argv[1]
+    if cmd == "file" and "--tag" not in sys.argv:
+        sys.exit("coord.py file --tag <run name>")
     q = load()
-    if cmd in ("record", "wave"):
+    if cmd in ("record", "wave", "land", "file"):
         n = record(q)
+        # every worker of the waves before has returned by now (`record` alone may run mid-wave: --ended says not)
+        r = recover(q) if cmd != "record" or "--ended" in sys.argv else 0
         save(q)
         if cmd == "record":
-            print(f"recorded {n}")
+            print(f"recorded {n}" + (f", rebuilt {r} from try.py's count" if r else ""))
             return 0
+    if cmd == "wave":
         per = int(sys.argv[sys.argv.index("--per-worker") + 1]) if "--per-worker" in sys.argv else None
         stop = None if "--past-stop-line" in sys.argv else stop_line(q)
         if stop:
@@ -486,9 +583,9 @@ def main():
     elif cmd == "land":
         return land(q)
     elif cmd == "file":
-        if "--tag" not in sys.argv:
-            sys.exit("coord.py file --tag <run name>")
-        return file_drafts(q, sys.argv[sys.argv.index("--tag") + 1])
+        code = file_drafts(q, sys.argv[sys.argv.index("--tag") + 1])
+        save(q)   # each filed row's grade (`filed`), which stats and usage.py count
+        return code
     else:
         sys.exit(__doc__)
     return 0

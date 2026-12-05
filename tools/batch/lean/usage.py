@@ -16,6 +16,14 @@ matched function, per matched KB (the stop line's unit, see coord.py wave), and 
 nothing matched. Workers are subagents and run on the subscription, so the dollars compare runs; they are no
 bill and never go in build/name_batch/ledger.csv. A job's final context, the figure the Agent tool reports,
 is a measure of context, not of cost.
+
+The coordinator's own transcript is no worker job. When it is a subagent too, its transcript names the queue's
+functions (it printed coord.py wave's briefs) and would be tied to the queue like a worker's; it is known by
+those briefs printed as JSON and by its Agent calls, left out of every per-job figure and of the stop line's
+rate, and reported on a line of its own as overhead, with the run's dollars per matched KB with it added.
+
+A function counts as matched by the grade coord.py file gave it when it was filed as a draft (status_of), so a
+final text a worker left ungraded and filing graded as a match counts, as in coord.py stats.
 """
 import json
 import re
@@ -33,6 +41,19 @@ from name_batch import price_of  # noqa: E402
 
 KEYS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 ADDRESS = re.compile(r"Address: ([0-9a-f]{10}) \((\d+) bytes\)")
+# what a filed draft's grade (coord.py file: drafts/INDEX.csv's `difference`) counts as; any other is a failure
+FILED_STATUS = {"match": "matched", "registers or order": "registers"}
+AGENT_TOOLS = ("Agent", "Task")   # the tools that start a worker: only the coordinator calls them
+
+
+def status_of(e: dict) -> str:
+    """The status a queue entry counts as: the grade coord.py file gave its text when it was filed as a draft (a
+    worker whose budget was spent may leave a final text try.py never graded, and filing grades it), else the
+    queue's status."""
+    filed = e.get("filed")
+    if filed:
+        return FILED_STATUS.get(filed.get("difference"), "failed")
+    return e["status"]
 
 
 def message_text(message: dict) -> str:
@@ -48,8 +69,10 @@ def message_text(message: dict) -> str:
 def read_job(path: Path) -> dict | None:
     """One worker transcript: the functions its brief names ({addr: size}, from the first user message that
     names any), its model, and its requests' usage, one entry per request in order. None when no message
-    names a function (not a lean worker)."""
-    addrs, model, requests, index = None, None, [], {}
+    names a function (not a lean worker). `coordinator` is True for the run's coordinator: it names the
+    functions too (coord.py wave prints the briefs, as JSON with an "addrs" list) and it starts the workers
+    (an Agent or Task call), which no worker does."""
+    addrs, model, requests, index, coordinator = None, None, [], {}, False
     with open(path, encoding="utf-8", errors="replace") as f:
         lines = f.readlines()
     for line in lines:
@@ -59,7 +82,12 @@ def read_job(path: Path) -> dict | None:
             continue
         msg = ev.get("message") or {}
         if not addrs and ev.get("type") == "user":
-            addrs = {a: int(n) for a, n in ADDRESS.findall(message_text(msg))}
+            text = message_text(msg)
+            addrs = {a: int(n) for a, n in ADDRESS.findall(text)}
+            coordinator = coordinator or bool(addrs and '"addrs":' in text)
+        if ev.get("type") == "assistant" and isinstance(msg.get("content"), list):
+            coordinator = coordinator or any(isinstance(c, dict) and c.get("type") == "tool_use"
+                                             and c.get("name") in AGENT_TOOLS for c in msg["content"])
         usage = msg.get("usage")
         if ev.get("type") != "assistant" or not usage:
             continue
@@ -72,7 +100,7 @@ def read_job(path: Path) -> dict | None:
             requests.append(usage)
     if not addrs or not requests:
         return None
-    return {"file": str(path), "addrs": addrs, "model": model, "requests": requests}
+    return {"file": str(path), "addrs": addrs, "model": model, "requests": requests, "coordinator": coordinator}
 
 
 def context(usage: dict) -> int:
@@ -129,8 +157,14 @@ def tied_jobs(queue: list[dict], paths: list[Path]) -> list[dict]:
 
 
 def summary(queue: list[dict], jobs: list[dict]) -> dict:
+    """The run's figures. The workers' jobs make every per-job figure and the rate the stop line reads
+    (`usd_per_kb`); the coordinator's own transcript, when one is among `jobs`, is reported apart as overhead
+    (`coordinator`), with the rates it gives when added (`usd_per_kb_with_overhead`). A function counts as
+    matched by status_of (a filed draft by its filed grade)."""
     by_addr = {e["addr"]: e for e in queue}
-    matched = [e for e in queue if e["status"] == "matched"]
+    overhead = [j for j in jobs if j.get("coordinator")]
+    jobs = [j for j in jobs if not j.get("coordinator")]
+    matched = [e for e in queue if status_of(e) == "matched"]
     kb = sum(e.get("size") or 0 for e in matched) / 1024
     usd = Counter()
     wasted = 0.0
@@ -139,7 +173,7 @@ def summary(queue: list[dict], jobs: list[dict]) -> dict:
     for job in jobs:
         d = dollars(job)
         usd += d
-        if not any(by_addr[a]["status"] == "matched" for a in job["addrs"]):
+        if not any(status_of(by_addr[a]) == "matched" for a in job["addrs"]):
             wasted += d["total"]
         m = models[(job["model"] or "?").replace("claude-", "")]
         m["jobs"] += 1
@@ -151,6 +185,7 @@ def summary(queue: list[dict], jobs: list[dict]) -> dict:
                 m[k] += u.get(k) or 0
         m["usd"] += d["total"]
     total = usd["total"]
+    extra = sum(dollars(j)["total"] for j in overhead)
     return {
         "jobs": len(jobs),
         "finished": sum(1 for e in queue if e["attempts"]),
@@ -160,6 +195,12 @@ def summary(queue: list[dict], jobs: list[dict]) -> dict:
         "usd_per_match": round(total / len(matched), 4) if matched else None,
         "usd_per_kb": round(total / kb, 4) if kb else None,
         "usd_no_match": round(wasted, 4),
+        "coordinator": {"jobs": len(overhead), "models": sorted({(j["model"] or "?").replace("claude-", "")
+                                                                 for j in overhead}),
+                        "usd": round(extra, 4)},
+        "usd_with_overhead": round(total + extra, 4),
+        "usd_per_match_with_overhead": round((total + extra) / len(matched), 4) if matched else None,
+        "usd_per_kb_with_overhead": round((total + extra) / kb, 4) if kb else None,
         "models": {name: {"jobs": m["jobs"],
                           "median_requests": statistics.median(m["requests"]),
                           "median_start": statistics.median(m["start"]),
@@ -173,6 +214,12 @@ def summary(queue: list[dict], jobs: list[dict]) -> dict:
 def report(s: dict, line: float | None = None) -> str:
     out = [f"{s['jobs']} worker jobs tied to the queue; {s['finished']} functions finished, {s['matched']} "
            f"matched ({s['matched_kb']:.1f} KB). Each request counted once."]
+    c = s.get("coordinator") or {}
+    if c.get("jobs"):
+        per_kb = f"${s['usd_per_kb_with_overhead']:.2f}" if s["usd_per_kb_with_overhead"] is not None else "no match yet"
+        out.append(f"  coordinator overhead (not a worker job; left out of every figure below): {c['jobs']} "
+                   f"transcript{'s' if c['jobs'] != 1 else ''} ({', '.join(c['models'])}), ${c['usd']:.2f}; with it "
+                   f"the run is ${s['usd_with_overhead']:.2f}, per matched KB {per_kb}")
     for name, m in s["models"].items():
         out.append(f"  {name}: {m['jobs']} jobs, median {m['median_requests']:.0f} requests, median start "
                    f"{m['median_start']:,.0f} tokens, median last context {m['median_last']:,.0f}; cache reads "
@@ -188,7 +235,7 @@ def report(s: dict, line: float | None = None) -> str:
                f"{share['output']:.0%}, uncached input {share['input']:.0%}; the starts {share['of which the start']:.0%}")
     per_kb = f"${s['usd_per_kb']:.2f}" if s["usd_per_kb"] is not None else "no match yet"
     per_match = f"${s['usd_per_match']:.2f}" if s["usd_per_match"] is not None else "no match yet"
-    out.append(f"  per matched function {per_match}, per matched KB {per_kb}"
+    out.append(f"  workers only: per matched function {per_match}, per matched KB {per_kb}"
                + (f" (stop line ${line:.2f} per matched KB)" if line else ""))
     out.append(f"  on jobs where nothing matched: ${s['usd_no_match']:.2f} ({s['usd_no_match'] / total:.0%})")
     return "\n".join(out)
