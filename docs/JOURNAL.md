@@ -258,10 +258,743 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - `equiv_test.py --max-memory-mb 6144 --max-seconds-per-function 1200` judges in a supervised worker process, measures its whole process tree, kills it at a limit and goes on with the next function; a limit verdict is `inconclusive`, never written and not resumed. The memory goes to `hardened_rounds` (about 1,040 kept runs of the original for one function, about 3 MB of events each, plus allocator retention), which an in-process object count would miss (session log, #912).
 - The bounded sweeps of 2026-12-04: 304 unjudged drafts gave 6 `behaves`, 265 unjudged minors 4 `behaves`, 35 fail (31 relabelled major) and 218 inconclusive; a band not worth sweeping again. Of the minor fails, 18 differ only before a point where the original itself faults and 13 differ in a value. Start a `--minor` sweep only once the tree is settled (`drafts.py promote --write` moves files while it runs); a sweep wrapper under `build/` must take the repository root from the worktree, since `build/` is a junction and `__file__` resolves to the main checkout (session log, #918).
 - `drafts.py promote` keeps only its last `equiv.json`: re-judge the promoted `src/` files with `--any-kind --json`, five at a time, and record with `--write-from`. A `baseline.py save --all` taken while editing mixes the states before and after: baseline each edit on its own before making it (session log, #917).
+- `check.py` verifies a function's own switch jump table against the original's (151 references) and a sound subset of inline-helper statics and guards (610 references to 83 objects, recorded in `data/inline_statics.csv`). A static stays unverified when several symbols or a named global share its original address, or when one function names it. A branch whose matched functions name a function-local static must merge `main`, run `check.py --update` and commit `data/inline_statics.csv` (and `data/reloc_ceiling.csv`), or CI fails with a `STATIC` "not recorded" line. 345 original addresses are named by several distinct guard or static symbols (mostly the id statics and guards of the MOVEMENT, AI and LIFE reflection kinds, written as many helpers or instantiations): one helper each would let them verify (session log, #922).
+- A function's own local statics, unlike an inline helper's, have local binding and so no class of their own in the ceiling rules: a byte match whose unchecked relocations include them waits on the owner (0x710049a664, held in `drafts/`; session log, #928).
+- For a function of 4 KB or more, trymatch's percentage misleads (a 2-instruction shift left 29.4% beside 99.9% of opcodes in order); the aligned opcode diff (SHAPE) is the measure. Run `equiv_test.py` early: it exposed a float argument the decompiler's view drops, and two NaN-polarity errors. Four large functions cost $7 to $10 each to get within a junction of the original; none matched (session log, #924).
+- A local of an inlined helper sits at the top of the caller's frame, so a temporary that is high in the original's frame was probably built in an inline helper; a local in a block of its own frees its slot for a later one; a flag the original compares as stored is a `u8`, not a `bool`; `--any-kind` compares every float register set at an indirect call (session log, #923). A node insertion inlined into a copy loop matched once it was a member taking key and value by reference, which fixed where the value's address forms and removed two barriers (session log, #921).
+- Lean waves by `lined` rank (byte matches per 40 jobs): 7 in 0.56 to 0.62 (#925), 4 in 0.52 to 0.5755 (#928), 2 in 0.487 to 0.52 (#931), at $1.17, $1.74 and $5.51 per matched KB; ordering by prior-draft similarity matched 0 of 20 (#927: four of the top eight differ only in where function-local statics sit in the original's .bss, which no source form changes; the rest are register and stack-slot sharing). In wave 2, 6 of the 7 matches named inline-helper statics and needed ceilings (session log, #925, #927, #928, #931).
+- Lean kit (#929): `coord.py --ended` rebuilds a worker's missing result from try.py's count (requeue once, then give up); a draft keeps its unit-named file through filing and `promote`; `prepare.py --order given`; a malformed `drafts/INDEX.csv` row is refused at read. `--order given` and the file naming held in wave 5; `--ended` and the filed-grade lines were not exercised (session log, #931).
+- `equiv_test.py` models `__cxa_guard_acquire`, `__cxa_guard_release`, `__cxa_guard_abort` and `__cxa_atexit` in the emulator, gives each guard both states and a lost race, and puts these inputs after each round's key sweep (before it they used up the budget: 95% coverage fell to 65%). A function with an unresolved static is `inconclusive` at once. Rules 12 apply only to the guarded rows; `data/equivalence_kept.csv` lists the addresses whose rules-11 rows stay current (session log, #930).
+- Permuter sweep over 554 registers-or-order candidates (98 minutes, 12 jobs): 17 matched, 4 readable enough to keep; starts of 10 or more differing instructions cost over half the wall time for no kept match, and match by adding temporaries. `permute.py --write` aborts with "no body found" on a batch holding a special-member definition (session log, #932).
+- `__attribute__((flatten))` is the documented way to inline `CRntVector::GrowAt` (Clang 9 will not on its own), as in 0x71007a7c40 (`src/game/CCutsceneComponent/CCutsceneComponent_UpdateActorFlags_l7a7c40.cpp`, #931); `fakematch.py --list` reports it.
 
 ## Session log (newest first)
 
-<!-- journal_sync: through f95b28c7db9676451844f53ec6891376f8fb2c74 -->
+<!-- journal_sync: through db936e36b94482e83d52bb1c669701605bcba586 -->
+
+**equiv_test: model the guard runtime and reach guarded local statics (#930, 2026-12-05).**
+
+`tools/equiv_test.py`'s emulator test can now judge functions that hold a guarded local static (a function-local
+`static` with a non-constant initializer, which the compiler wraps in `__cxa_guard_acquire` / `__cxa_guard_release`).
+Before, such a function either stalled, ran only one side of its guard check, or never reached the code behind it.
+The renaming walk, the symbolic proof and the `proved` verdict are untouched.
+
+- **The guard runtime is modelled** (`tools/pcode_emu.py`: `RUNTIME_CALLS`, `Machine.runtime_call()`).
+  `__cxa_guard_acquire` reads bit 0 of the guard byte. It returns 1, meaning "initialize now", when the bit is
+  clear, unless the input makes it lose the race. `__cxa_guard_release` sets the byte, `__cxa_guard_abort` leaves
+  it clear, and `__cxa_atexit` returns 0. The same handler serves the original and the draft, and it is fed the
+  same input. The machine also logs each guard check (a load-acquire of the guard byte), each acquire and each
+  release, so the input search can see which guards a run touched.
+- **New inputs** (`guard_addresses()`, `guard_inputs()`, `race_inputs()`, and `flips()` inside `more_inputs()`).
+  For each run that checked a guard, the search adds inputs with the guard clear and with it set, each acquire
+  losing the race, and each guard clear again after its release. These go in at three points:
+  - from the first bases;
+  - after each round's key sweep, never before each base's sweep (see "The coverage drop" below);
+  - in a last pass over every kept run that touched a guard, newest first, until no run is kept, time runs out
+    or the search is done.
+- **An unresolved static is judged first.** A function whose own static has no address in the original (the lift
+  cannot resolve it) is now `inconclusive`, with reason `unresolved <name>`, before any input runs. Before this
+  change it ran the whole search on a value neither side could read.
+- **RULES 12, raised only for the affected rows, failing closed.** A row judged under an older rules number is
+  current only at an address that `data/equivalence_kept.csv` (new; `rules,address`, metadata only) lists with that
+  number. It lists the 852 addresses whose rows were under rules 11 when the rules were raised and whose original
+  neither calls the guard runtime or `__cxa_atexit` nor makes a load-acquire. A rules-11 row anywhere else, including
+  a row that does not exist yet (say, judged by an older copy of the tool on a branch that is then rebased), is
+  stale. `rules_current()` reads the list; `check.py`'s stale-verdict check, `current()` and `addresses_with()` all
+  go through it. `check-local.yml`'s `DECOMP_PATHS` names the new file. (The first version of this pull request
+  listed the 96 affected addresses instead, a denylist that let an unknown address through; review finding 1.)
+- **The 65 proved, behaves and tested rows among the 96 were judged again and written** (below), and the four that
+  lost `behaves` went back to `drafts/`.
+- Tests:
+  - `tools/tests/test_equiv_guards.py` (13, new). Besides the model and the inputs, it has negative regression tests
+    (review finding 7). Each of these drafts comes out `fail`: one that ignores acquire's result (caught only by the
+    lost-race input), one that skips the release, one that calls another function in acquire's place, and one that
+    skips the `__cxa_atexit` call.
+  - In `test_equiv_test.py`, two tests of the allowlist. A new rules-11 row at an address not on the list is stale,
+    and the tracked list leaves out a function that uses the guard runtime. Two older tests assumed that the
+    previous rules number is `RULES - 1`; they now use `RULES - 2`.
+  - The full `tools/tests` suite passes (2425 tests).
+
+**Land four permuter matches from the 2026-12-05 sweep (#932, 2026-12-05).**
+
+A compute-only permuter sweep (tools/permute.py, no model drafting) over every registers-or-order near-match, landing the matches that still read as source.
+
+**List.** 562 candidates: 367 functions in src/ (marked NON_MATCHING minor, functional or major, whose compiled difference from the original is registers or order only; generated sources skipped) and 195 `registers or order` rows of drafts/INDEX.csv. Run with the default 1500 tries per function, 12 jobs, in batches of 48 ordered by fewest differing instructions. The whole list finished in 98 minutes of wall time (57,500 CPU seconds in the workers); the 3 hour cap was not reached, so nothing is left untried. 8 candidates were skipped by the tool (an alias of a libc++ sort template, an empty constructor body, or no body found); 554 were tried.
+
+**Landed (4 functions, all from src/ NON_MATCHING(minor), now status O).**
+
+| Address | Size | File | Differing at start | Tries |
+|---|---|---|---|---|
+| 0x710011ec5c | 56 | src/flag_id/fn_710011ec5c.cpp | 2 | 84 |
+| 0x71006c083c | 144 | src/game/CSluggerSpitAttack/fn_71006c083c.cpp | 2 | 127 |
+| 0x7100079ed0 | 216 | src/game/UnkTU54/fn_7100079ed0.cpp | 4 | 106 |
+| 0x71009b699c | 312 | src/game/CSideEnemyMovement/fn_71009b699c.cpp | 9 | 20 |
+
+Each change is a moved declaration or statement, an if/else with its arms exchanged, or one operand read hoisted. Their rows in data/equivalence.csv were pruned.
+
+**Matched, not kept (13).** The permuter matched 17 functions in all. Thirteen were reverted because the text needed throwaway temporaries, a duplicated read, negated operand pairs, a retype or a rewritten loop condition that no developer would write. Six were drafts (0x7100e911c8, 0x71007af5cc, 0x710035d5c4, 0x710112a558, 0x71009da234, 0x7100b23090), so nothing was promoted. Seven were src/ functions (0x7100216568, 0x7100077c70, 0x710012b7f0, 0x710007cee4, 0x7100100088, 0x710007f050, 0x71001d0638); 0x71001d0638 also matched only by changing a shared helper, which the tool will not write into src/. They stay NON_MATCHING and the matched texts are only in untracked build/permsweep/. Nothing is held on declarations or relocations.
+
+**Yield** (tried / matched / closer but not matched, by differing instructions at start):
+
+| Start | Tried | Matched | Kept | Closer only |
+|---|---|---|---|---|
+| 1 to 2 | 116 | 4 | 2 | 1 |
+| 3 to 4 | 75 | 3 | 1 | 11 |
+| 5 to 9 | 141 | 4 | 1 | 25 |
+| 10 to 23 | 134 | 5 | 0 | 65 |
+| 24 or more | 88 | 1 | 0 | 48 |
+| Total | 554 | 17 (3.1%) | 4 (0.7%) | 150 |
+
+Matches came within 1500 tries, usually fewer than 700 (one at 1358), so a larger tries cap on the near end is unlikely to pay. Matches that survived the readability cut all started at 9 differing instructions or fewer, and the tail at 10 or more cost over half the wall time for no kept match. Starting texts with a larger difference match by adding temporaries, which is not worth landing.
+
+**Reusable.** The candidate probe and driver are untracked under build/permsweep/ (cands.py uses permute.py's own registers-only test, drive.py runs batches). permute.py's `--write` aborted its write-back with `ValueError: no body found` in two batches that held a special-member definition (0x710007cee4, 0x710007f050); the matches were still in each batch's output directory. `check.py --update` ends with no REGRESSION, DUPLICATE, RELOC, STATIC failure, REFS or UNCHECKED line; the 8 EQUIV-UNJUDGED warnings are the ones already on main.
+
+**Lean wave 5: 2 byte matches, 26 drafts; the lined ranking runs out below 0.52 (#931, 2026-12-05).**
+
+Lean batch lean-w5 (2026-12-05). It ran 40 one-function Sonnet jobs on status-U functions of 1,024 to 4,095 bytes, with these settings:
+- one arm, with prior drafts shown;
+- a budget of 3 graded attempts;
+- `--ghidra`.
+
+It is the first run on the kit fixes of #929, and it continues down the `prepare.py --order nearest` (`lined`) ranking from where wave 4 (#928) stopped.
+
+Selection: the candidates were all U functions in the size band on this main, less:
+- every function attempted in waves 1 to 4;
+- the addresses held by #905 and #909;
+- drafts under `drafts/game/UnkTU210`;
+- the 11 drafts #917 still holds;
+- #924's probe functions and helpers, and 0x7100e68844;
+- drafts whose kind is registers or order (a permuter sweep is working those on another branch) or match.
+
+That left 1,032 candidates. They were reranked on this main. Since wave 4's four matches all came from functions with no draft or a draft below 60%, the 40 were taken in ranking order below wave 4's last score (0.5206), skipping functions with a draft at 60% or more. That skipped one function, 0x710115d410 (70.5%).
+
+The 40 ran from `lined` 0.5198 to 0.4871: 54,524 bytes in 38 units, 21 with a draft. They were queued with the new `prepare.py --order given`.
+
+**Landed in `src/`: 2 byte matches, 2,196 bytes. No registers-only result.**
+
+| function | bytes | file | rank, `lined` | prior draft |
+|---|---|---|---|---|
+| 0x7100ae8eb0 | 1,160 | `src/game/UnkTU1646/UnkTU1646_AddMinimapArea_lae8eb0.cpp` | 9, 0.5153 | 39.1%, control flow (retired) |
+| 0x71007a7c40 | 1,036 | `src/game/CCutsceneComponent/CCutsceneComponent_UpdateActorFlags_l7a7c40.cpp` | 24, 0.5010 | 0.4%, calls (retired) |
+
+- Both matched on the first attempt.
+- 0x71007a7c40 is marked `__attribute__((flatten))`, so that `CRntVector::GrowAt` inlines. `fakematch.py --list` reports it. It is kept: `include/base/global/CRntVector.h` documents exactly this for `GrowAt` (Clang 9 will not inline it on its own), 122 sources follow it, and the function carries the one-line comment.
+- Neither landed file copies a declaration that needs moving: `decl_plan --grown` planned nothing, and `decl_check --strict` is unchanged.
+
+**Drafts.** 38 jobs ended as `differs`. Filing (`from` = `lean-w5-20261205`) kept 26 new drafts and kept the earlier draft for 11. The closest:
+
+| function | filed | difference |
+|---|---|---|
+| 0x7100dcc404 | 96.9% (was 1.2%) | operations |
+| 0x7101189e6c | 90.1% (new) | operations: two locals share one stack slot (frame 0x50 against 0x60) |
+| 0x71008be4e0 | 88.3% (was 37.0%) | operations |
+| 0x71009906ec | 80.1% (new) | calls: one call or static-guard initialisation fewer |
+| 0x7101187000 | 63.8% (new) | operations: two globals reached through one shared base register |
+
+- 0x71006b3904's final text did not compile when filed (`FILING FAILED`), so its earlier 5.9% draft stays.
+- `drafts.py build-check --base origin/main`: breaks 0, repairs 0, no new draft fails to build.
+
+**Lean kit: rebuild a missing result, count filing's grade, keep unit-named files (#929, 2026-12-05).**
+
+Six kit problems the lean-w2 and lean-w3 runs met (#925, #927, "Kit problems met"), fixed in the lean kit and `tools/drafts.py`, plus the permuter's missing closer text. Tools only: no `src/`, no `drafts/`, no `data/`. The second commit takes the review's follow-ups.
+
+**1. A worker that ends without its result file.** The coordinator passes `--ended` (on `record`, `wave`, `land` or `file`) to say that every worker it started has returned. Without the flag a `running` job is left alone, as before, since a background worker may still be at work. With it, each job still `running` that has no `build/lean/results/*.json` is handled from try.py's count (`build/lean/attempts/<addr>.json`):
+- **Rebuilt.** The job is folded in and printed as `RECOVERED 0x<addr>: ... <outcome> <best>% after N graded, file ...`.
+- **Outcome.** It is the grade of the last graded run, the run of the file try.py saved. A match followed by a differing run is `differs`.
+  - `match` only when that last run matched and the file is the job's own (`own_draft`).
+  - Otherwise the last KIND's `registers` or `order`, else `differs`.
+- **`file`.** Set only when it is the job's own file, so `file` never refuses it.
+- **Never counted.** A job try.py never counted is requeued once (`REQUEUED`, counted in the entry's `requeues`). The second time its worker ends that way, it is finished as `failed` (`skipped`, best 0; `GAVE UP`), so it cannot be handed out forever.
+
+try.py now keeps the file it last graded in its count. COORDINATOR.md says when to pass `--ended`: every `wave` after one whose Agent calls all came back, and `land` and `file` after the last wave. It also says never to pass it while any worker may still be running. worker.md now says the result file is the last required step of each function.
+
+**2. An ungraded final text is miscounted.** `coord.py file` keeps each filed row's grade in the queue entry (`filed`). It prints each row whose filed grade differs from the worker's outcome (`FILED GRADE DIFFERS ...`, with "promote it" for a match). These rows are reported apart, never in the headline counts:
+- `coord.py stats` lists them under `filed_grade_differs`, the matches among them under `filed_as_match_not_landed`, and the counts with filed grades taken under `status_with_filed_grades`. Its status and attempt counts stay the queue's, as before.
+- `usage.py` prints "filed as match, not landed" on a line of its own.
+
+**3. Promote names the landed file `fn_<addr>.cpp`.** Every draft was filed as `fn_<addr>.cpp` by `drafts.add`, so promote had no other name to keep. Now:
+- `drafts.add` keeps a source's name when it is named for its unit and the address, as workers name one (`<Unit>_<What>_l<last six digits>.cpp`, `drafts.unit_named`).
+- `coord.py file` stages the worker's text under that name. A name still holding `<What>` is not kept.
+- `promote` lands a draft under its own name in the folder it already picks (`drafts.landing`). When a file of that name is already in `src/`, it holds the draft. It never puts a second file beside it, which would define the function twice.
+
+**4. usage.py and the coordinator's transcript.** The coordinator's transcript is now recognised: either its first message naming a queue function is `coord.py wave`'s JSON (an `"addrs"` list), or it calls the Agent/Task tool.
+
+What the stop line counts, before and after this PR: the same. It reads `usage.summary`'s `usd_per_kb`. The numerator is the API-equivalent dollars of every transcript tied to the queue, including the coordinator's whenever its transcript names the queue's functions, exactly as before. The denominator is the KB of the queue entries whose `status` is `matched`, as before. A job's status is set by the worker's result and by `land`'s regrade. Two kinds of entry are not added to the denominator:
+- a draft that `coord.py file` graded as a match but that is not landed. It keeps its queue status, as before.
+- a match rebuilt by `--ended` (`RECOVERED`). Such a job would have stayed `running` before this PR. It enters the count once `land` has graded it again (`regraded`).
+
+Nothing is taken out either, and the "coordinator transcript only, so the line is skipped" case does not exist. The new figures sit beside the line on labelled lines of their own, in `usage.py` and in the `STOP LINE` message:
+- "workers only (not the stop line's figure)";
+- "coordinator overhead (inside the stop line's figure, as before)";
+- "filed as match, not landed (not in the matched count)";
+- "rebuilt (RECOVERED) matches not yet graded again by coord.py land".
+
+**5. `prepare.py --order given`** keeps the order of the `--addrs` file (a function listed twice takes its first place), prior failures and all. It needs `--addrs`.
+
+**6. `drafts.read_index` accepts a malformed row.** A row with more or fewer fields than the header is now refused at read time. The refusal is a `SystemExit` naming the file, its line, and the field count against the header's. `coord.py file` reads the index before it copies anything, so a run's drafts are no longer half filed.
+
+**Investigated: permute.py "5 -> 3" against trymatch's 5 (0x71007b583c).**
+- Both count `len(diff_insns)` from `check.diff_with_targets`.
+- permute's figure adds half the size difference, so for the same text it is never below trymatch's.
+- The cause is elsewhere: a function permute brings closer without matching is never written back, even with `--write`, and its best text was kept nowhere. The only text left on disk was `build/permute/work/<addr>/t.cpp`, the last candidate compiled, not the best.
+- So whatever text was kept could not have been the one the "3" was of. This run's permute artefacts are gone from `build/`, so which text was taken can't be shown now.
+- Fixed: permute writes the best closer text to `build/permute/<addr>.closer.cpp` (`.closer.h` for a header body), names it on the function's line and in the results row (`closer`), and its docstring says what the two figures are.
+
+**Docs.** `tools/batch/README.md`, `COORDINATOR.md` (steps 2, 4, 5, 6, 7, 8 and 13) and `worker.md` describe the behaviour. `docs/commands.md` is current (`gen_commands.py --check`).
+
+**Tests** (temporary directories, no game data):
+- `test_batch_lean.py`, `Recover`:
+  - `wave` without `--ended` leaves a live job alone, whether or not it has graded; the same queue with `--ended` recovers and requeues;
+  - a match followed by a differing run is `differs`;
+  - a count from the older try.py is `differs`;
+  - a rebuilt match counts only after `land` grades it again;
+  - one requeue, then failed and never handed out;
+  - a match rebuilt and landing, a spent budget rebuilt as its last KIND, a match graded outside `src/`, a written result recorded as before, and `try.repo_path`.
+- `test_batch_lean.py`, other classes:
+  - `FilingFixes`: the unit-named staging name; a filed match kept out of the headline and reported apart; an agreeing grade not printed.
+  - `GivenOrder`.
+  - `CoordinatorOverhead`: detection; the stop line's figure unchanged, with the coordinator inside it, and the labelled lines beside it; the line still applied with only the coordinator's transcript.
+- `test_drafts.py`:
+  - the malformed-row refusal;
+  - `Names`: `unit_named`; add keeping the name and replacing an address-named draft; promote holding a draft whose name is taken, with no second file landed.
+- `test_permute.py`: `Closer`, `_run` with a stand-in compiler.
+
+The full suite, `python -m unittest discover -s tools/tests -t .`: 2,410 tests, OK. `policy_check.py --base origin/main`: 0 problems.
+
+**Found, not fixed.**
+- A count written by the try.py before this PR has no saved file, so recovering such a job is conservative: it is always `differs`, and filing grades its text.
+- `filed` is the grade at filing time. A later `drafts.py grade --write`, or a permuter match, can make it stale. It is a record of the run, not of the draft now.
+- `drafts/README.md` ("Layout") still says every draft is `fn_<address>.cpp`. That file is under `drafts/`, and `tools/policy_check.py` fails a pull request that changes a verifier file (`coord.py`, `try.py`) together with `drafts/`, so its one-line update belongs to a later docs or drafts change.
+- `prepare.py --drafts DIR` still finds only `<addr>.cpp` and `fn_<addr>.cpp`. Its `DIR` is a build folder, never `drafts/`, so this does not matter.
+- `coord.py` and `try.py` are verifier files. A run prepared before this merges records the old hashes, so it must finish with the old files (COORDINATOR.md, step 2).
+
+**Reusable.**
+- `usage.stop_line_matched(e)` decides what the headline and the stop line count as matched.
+- `usage.status_of(e)` gives a function's status with its filed grade taken.
+- `usage.beside_the_line(s)` prints the labelled lines.
+- `drafts.unit_named` and `drafts.landing` decide a draft's file name.
+
+**Lean wave 4: 3 byte matches landed, 1 held for its ceiling, 20 drafts (#928, 2026-12-05).**
+
+This is lean batch lean-w4 (2026-12-05). It ran 40 one-function Sonnet jobs on status-U functions of 1,024 to 4,095 bytes, with these settings:
+- one arm, with prior drafts shown (the kit default);
+- a budget of 3 graded attempts per job;
+- `--ghidra`.
+
+As wave 3 (#927) recommended, the 40 were taken in order down the `prepare.py --order nearest` (`lined`) ranking, continuing below wave 2's band.
+
+Selection: the candidates were all U functions in the size band on this main, less:
+- the addresses of waves 1 to 3, including all 40 of wave 3's list;
+- the addresses held by #905 and #909;
+- drafts under `drafts/game/UnkTU210`;
+- the 11 drafts #917 still holds;
+- #924's probe functions and their helpers, and 0x7100e68844;
+- drafts that are registers-or-order or held matches.
+
+That left 1,072 candidates. The top 40 by `lined` ran from 0.5755 down to 0.5206: 55,944 bytes in 36 units, 32 of them with a draft. All 40 ran. Neither stop rule was reached: the first match came at job 6, and the cost stayed under the $5.00 line.
+
+**4 byte matches (5,440 bytes). 3 are landed in `src/` (4,336 bytes) and 1 is held in `drafts/`. No registers-only result.**
+
+| function | bytes | file | rank, `lined` | prior draft |
+|---|---|---|---|---|
+| 0x71011c0158 | 1,332 | `src/game/GUI/CButton/CButton_Init_l1c0158.cpp` | 6, 0.5573 | none |
+| 0x7101169b74 | 1,500 | `src/game/CPlayerLifeComponent/CPlayerLifeComponent_EnterIngame_l169b74.cpp` | 14, 0.5442 | none |
+| 0x7100582680 | 1,504 | `src/game/CGobblerAIComponent/CGobblerAIComponent_PlayDistanceAnim_l582680.cpp` | 26, 0.5329 | 6.1% (retired) |
+
+Notes on the landed matches:
+- **The game's id table is read in two places.** 0x7100582680 reads a slot of the table at +0xc80, and the held 0x710049a664 reads one at +0x1780. `include/game/UnkGameManagerIdTable.h` now names both slots, `field_0xc80` and `field_0x1780`, split out of its padding; the size is unchanged. Each function reads its slot through a small inline helper, `RequestHash_l582680()` and `MeleeCameraId_l49a664()`. The helpers use the labelled-static form that 10 other files in the tree already use for this table.
+- **0x7100582680 keeps its `goto`s, each with a comment.** They jump past the argument slots' declarations, which is what gives the original's 0x70-byte frame. The if/else and early-return versions get a 0x40-byte frame and grade 16.2%.
+- **Declarations.**
+  - `decl_plan --grown` and `hub_migrate` moved three copied declarations into unit headers:
+    - `fn_71011f890c` (a `GUI::CSprite` constructor) into `include/game/GUI/CSprite.h`;
+    - `fn_7100dfee18` into `include/game/UnkTU2553.h`;
+    - `fn_71011cef5c` into `include/game/UnkTU2747.h`.
+  - `fn_7100ec4454`, which `decl_plan` could not plan, was moved by hand into `include/game/UnkTU2569.h`. The copies in this batch's 0x7101169b74 file and in `CCentralUnitAIComponent_Defeat_l404c24.cpp` were removed, and both files re-match.
+
+**Held: 0x710049a664 (1,104 bytes, rank 40, `lined` 0.5206; prior draft 33.7%).** It is CChozoWarriorAIComponent's melee camera. Its bytes match, but `check.py` counts 16 unchecked relocations against a ceiling of 0:
+- 5 GOT references to the guard of the inline helper `MeleeCameraId_l49a664()`. These encode the address data/inline_statics.csv records for the table's guard.
+- 9 address references to the function's own two function-local `CStrId` statics, `s_counter` and `s_diss`, and their guards. These have local binding and belong to no inline helper. Each encodes one consistent address in the original's .bss, with each guard 8 bytes after its variable.
+- 2 GOT references to `base::global::CStrId::~CStrId`, the destructor the two static initialisations register. It is not a guard or a static, and our `~CStrId` has no address the check can compare against.
+
+Only the first 5 fall in the 2026-12-04 standing class, so its ceiling is the owner's decision. Until then it is filed in `drafts/` as a match, at `drafts/game/CChozoWarriorAIComponent/fn_710049a664.cpp`, with that reason as its note. The `field_0x1780` slot stays in the table's header for it.
+
+**Drafts.** 36 jobs ended as `differs`. Filing (`from` = `lean-w4-20261205`) kept 20 new drafts and kept the earlier draft for 16.
+- The closest new drafts:
+  - 0x71006935a4: 96.6%, stack-slot order of mask locals;
+  - 0x7100506370: 81.6%, conditions;
+  - 0x7100dae000: 81.5%, calls.
+- The other 17 new drafts are below 60%.
+- 0x7100691600's draft now builds; before this run it did not.
+- `drafts.py build-check --base origin/main`: this branch breaks 0 drafts and repairs 6; no new draft fails to build.
+
+**lean-w3: 1 proved (1,036 bytes) and 7 closer drafts from 20 draft-ordered Sonnet jobs; stopped with no byte match (#927, 2026-12-05).**
+
+Lean batch lean-w3 (2026-12-05). It was planned as 40 one-function Sonnet jobs on status-U functions of 1,024 to 4,095 bytes, in one arm with prior drafts shown (the kit default), a budget of 3 graded attempts, and `--ghidra`. Unlike waves 1 and 2 (#914, #925), the 40 were chosen by **prior-draft quality**, not by `lined`. Wave 2 had suggested that a good prior draft predicts a match better than `lined` does.
+
+Selection: the candidates were all U functions in the band on this main, less:
+- the 80 addresses of waves 1 and 2;
+- the addresses held by #905 and #909;
+- drafts under `drafts/game/UnkTU210`;
+- the 11 drafts #917 still holds;
+- #924's probe functions and helpers;
+- drafts that are registers-or-order or held matches.
+
+That left 1,113 candidates, 69 of them with a draft at 60% or better. The 40 with the highest recorded draft similarity were taken, ties broken by `lined`. All 40 have a draft, so none came from the `--order nearest` ranking. 0x7100e68844 (99.6%) was skipped, since #924 says it cannot be placed until fn_7100e68f44 and the unit initialiser share a file. The 40 ran from 76.5% to 99.8% similarity: 8 at 95% or more, 8 at 90-95%, 20 at 80-90% and 4 at 60-80%. They were 61,864 bytes in all. The queue was put in that order.
+
+**The run stopped after 20 jobs**, under the rule to stop when nothing has matched once 20 functions have an attempt. The kit's dollar stop line was not reached, since with no match it has no figure. The 20 jobs that ran are the top 20 by draft similarity (88.8% to 99.8%). Ranks 21 to 40 were never handed out.
+
+**Landed in `src/`: 1 function, verified equivalent (minor), 1,036 bytes. No byte match.**
+
+| function | bytes | file | tier |
+|---|---|---|---|
+| 0x71007b583c | 1,036 | `src/game/CDoorEmmyFXComponent/CDoorEmmyFXComponent_Shake_l7b583c.cpp` | m, `proved` by the symbolic proof |
+
+- The worker brought it from a 91.1% `control flow` draft to `order` at 98.1% (5 instructions).
+- `permute.py` (1,500 tries) rewrote the clamp in place. It reported 5 -> 3 differing instructions, but `trymatch.py` still grades the result at 5. Its text is kept, since it is as readable.
+- `equiv_test.py` proved it: the row is in `data/equivalence.csv`.
+- `drafts.py promote` moved it to `fn_71007b583c.cpp`, and it was renamed for its unit by hand (a kit problem below).
+- `decl_plan --grown` and `hub_migrate` moved its callee `fn_71007b5c48` into `include/game/CDoorEmmyFXComponent.h`, out of this file and `CDoorEmmyFXComponent_2.cpp`.
+
+**Drafts.** 19 jobs ended as `differs`:
+- 7 attempts were closer than the row there and are filed (`from` = `lean-w3-20261205`):
+
+| function | before | now | kind |
+|---|---|---|---|
+| 0x71004ecb8c | 93.4% | 97.9% | conditions |
+| 0x71009bffdc | 96.9% | 97.4% | operations |
+| 0x7100a7c8e8 | 95.9% | 97.4% | conditions |
+| 0x71006920f8 | 94.8% | 97.2% | operations |
+| 0x71004d9b88 | 89.3% | 92.7% | operations |
+| 0x7100347bd8 | 91.5% | 91.9% | operations |
+| 0x71006bc3f0 | 88.8% | 90.0% | control flow |
+
+- 12 kept the earlier draft, which was as close: 0x7100df492c, 0x71008ceda0, 0x7100c7ab58, 0x7100b6575c, 0x71011807ec, 0x71008c5ad0, 0x7100d8db30, 0x710083b0c4, 0x7100afc774, 0x71009b6568, 0x7101181094, 0x7100a16c50.
+- `drafts.py build-check --base origin/main`: breaks 0 drafts, repairs 0.
+
+**A data fix on main.** The 0x710098558c row of `drafts/INDEX.csv` (from #924) had an unquoted comma in its note. `csv.DictReader` read the row with an extra field, so `drafts.write_index` failed, and `coord.py file` with it. The note is now quoted; its text is unchanged.
+
+### Cost and yield
+
+`usage.py` attributes 21 jobs to the queue: the 20 Sonnet workers and this coordinating Opus session.
+
+| | all attributed | workers only |
+|---|---|---|
+| API-equivalent $ | $8.44 | $3.40 |
+| per matched KB | no byte match | no byte match |
+| per landed KB (1 function proved, 1.01 KB) | $8.34 | $3.36 |
+
+Other figures:
+- All of the money went to jobs with no byte match.
+- Workers' median start: 8,072 tokens (median 7 requests).
+- Graded attempts: 50 for 20 jobs (`coord.py stats`). By the workers' result files, 4 used one graded run, 3 used two and 13 used three.
+- `matched_on_attempt`: none.
+- `references`: 8 jobs had a reference match in their context, 12 did not. No job matched either way.
+
+**Yield by prior-draft similarity band** (byte matches, then proved, by job; wave 1 counts both arms, though its control arm did not show the draft):
+
+| band | w1 jobs | w1 byte / proved | w2 jobs | w2 byte | w3 jobs | w3 byte / proved |
+|---|---|---|---|---|---|---|
+| >= 95 | 0 | - | 1 | 0 | 8 | 0 / 0 |
+| 90-95 | 3 | 1 / 0 | 1 | 1 | 8 | 0 / 1 |
+| 80-90 | 3 | 1 / 0 | 1 | 1 | 4 | 0 / 0 |
+| 60-80 | 4 | 1 / 0 | 0 | - | 0 (4 not run) | - |
+| below 60 or none | 30 | 2 / 3 | 37 | 5 | 0 | - |
+
+Across waves 1 and 2, 4 of 13 jobs with a draft at 60% or better ended in a byte match. Here 0 of 20 did. So a high recorded similarity does not by itself mark a function as close to matching. The workers' blockers show why the top of this list is hard rather than near:
+- **Four of the top eight differ only in the placement of function-local statics.** These are 0x7100df492c (99.8%), 0x7100b6575c, 0x71011807ec and 0x7101181094. In each, every instruction and opcode matches except the offset added to a static's address: an object sits further from its guard, or from a sibling static, in the original's .bss than in ours. No source form changes this; it is how the original laid out the unit's statics. These drafts have sat at the same score across runs (0x7100df492c since lean-r6k).
+- **The rest are register allocation and stack-slot sharing.** Two slots swapped or shared (0x7100c7ab58, 0x7100d8db30, 0x710083b0c4, 0x71008c5ad0); GOT load and float scheduling (0x71009bffdc, 0x71004d9b88, 0x7100347bd8); one store emitted first rather than last (0x7100afc774). These are the last-mile differences of the M pilot and #924. A prompt and three attempts did not move them.
+
+**Recommendation for the next batch.** Do not order a wave by recorded draft similarity alone.
+- The static-placement drafts belong to a tool question: should a static's address offset that differs only by the unit's data layout count against a match? They should not go back to model work.
+- The register and slot drafts belong to the permuter and to `equiv_test.py --any-kind`, not to new attempts.
+- Wave 2's yield came from the `lined` ranking's 0.56-0.62 band with mixed drafts. The next 40 down that ranking remain the better-tested choice.
+
+### Kit problems met
+
+- **A malformed row stopped filing** (the data fix above). `drafts.read_index` could reject a row with extra fields, naming its line, rather than let `write_index` fail after the run's drafts are already copied into `drafts/`.
+- **A promoted draft lands under an address-named file**, as in wave 2: `drafts.py promote` wrote `src/game/CDoorEmmyFXComponent/fn_71007b583c.cpp`. It was renamed to the worker's name by hand.
+- **The permuter and trymatch disagree on a count.** `permute.py` reported 5 -> 3 differing instructions for 0x71007b583c. `trymatch.py` and `drafts.py grade` count 5 on the written text.
+- **`usage.py` attributes the coordinator's own transcript to the queue**, as in wave 2: 1 Opus job, $5.04.
+- **The queue order had to be set by hand.** prepare.py offers only `--order size` and `--order nearest`, so the list's order (by draft similarity) was written into `build/lean/queue.json` after preparing. An `--order given` would keep the input file's order.
+- No worker stalled, and every worker wrote its result file.
+
+**Land the three reloc-held twins: fn_7100df63a4, fn_710103693c, fn_710109f610 (#926, 2026-12-05).**
+
+This lands the three twins from the #907 re-harvest that byte-match but were held on the relocation ceiling (follow-up (n)). All three move from U to O: 1,860 bytes.
+
+| Function | Size | File | Text |
+|---|---|---|---|
+| 0x710109f610 `lua_bind::GetProp_caf720` | 768 | `src/game/lua_bind/lua_bind_GetProp_l09f610.cpp` (new) | A standalone copy of its twin fn_71010a0190 (unit 2675) that reads the game manager's blackboard at +0x820, as its unit sibling SetProp (fn_710109f910) does. It replaces an older draft that did not match, then went through `drafts.py promote` and was renamed for its unit. |
+| 0x7100df63a4 | 740 | `src/game/UnkTU2553/fn_7100df60c0.cpp` | The re-harvest's draft. The "CAMERA" and "SCRIPT" component-def functions are now two uses of one `AddComponentDef<GetClass, Id>` template, each with its own inline id helper. Its twin fn_7100df60c0 still matches. |
+| 0x710103693c | 352 | `src/game/UnkTU2647/UnkTU2647_Copy_l036fb8.cpp` | The unit's default constructor, which the original has twice. It is written out again beside fn_7101041d34 in the same unit file, as in the re-harvest's transplant. This replaces an older draft that read it as a different class. |
+
+Each reads as source in the style of its matched twin. Nothing new is an offset cast or a steering form. The twins' existing `reinterpret_cast`s and their vtable store are unchanged. The three drafts were removed (`drafts.py promote` / `absorb`).
+
+**lean-w2: 7 matches (9,716 bytes) from 40 similarity-ordered Sonnet jobs; 23 drafts (#925, 2026-12-05).**
+
+Lean batch lean-w2 (2026-12-05). It ran 40 one-function Sonnet jobs on status-U functions of 1,024 to 4,095 bytes. They were the next 40 down the `--order nearest` ranking after lean-w1 (#914). The run had one arm, with prior drafts shown (the kit default), a budget of 3 graded attempts, and `--ghidra`. It used the kit after #920. Wave 1's 40 were excluded from the candidates, along with:
+- the addresses held by #905 and #909;
+- drafts under `drafts/game/UnkTU210`;
+- drafts that are registers-or-order or held matches;
+- the 11 drafts #917 still holds.
+
+That left 1,153 candidates. The 40 ranked 1 to 40, with `lined` from 0.5645 to 0.619 (mean 0.593). They range from 1,024 to 3,688 bytes, 56,748 bytes in all, and 29 of them had a prior draft. The stop line ($5.00 API-equivalent per matched KB) was never reached. All five waves ran.
+
+**Landed in `src/`: 7 functions matching (O), 9,716 bytes. None is held.**
+
+| function | bytes | file |
+|---|---|---|
+| 0x710044f230 | 2,532 | `src/game/CChozoCommanderAIComponent/CChozoCommanderAIComponent_Destroy_l44f230.cpp` |
+| 0x7100992c0c | 1,512 | `src/game/CSamusFloorSlideMovementState/CParams/CParams_EndSlide_l992c0c.cpp` |
+| 0x71010d9a1c | 1,388 | `src/game/UnkTU2689/UnkTU2689_CopyHold_l0d9a1c.cpp` |
+| 0x7100329f74 | 1,088 | `src/game/CAbilityShinespark/CAbilityShinespark_Request_l329f74.cpp` |
+| 0x71009b2170 | 1,088 | `src/game/CSamusMovementState/CParams/CParams_FallRequest_l9b2170.cpp` |
+| 0x7100403c5c | 1,068 | `src/game/CCentralUnitAIComponent/CCentralUnitAIComponent_Start_l403c5c.cpp` |
+| 0x71004ec714 | 1,040 | `src/game/CDropterAIComponent/CDropterAIComponent_SetState_l4ec714.cpp` |
+
+- 0x710044f230 matched on attempt 3, from a 0.2% prior draft.
+- The other six need raised relocation ceilings (below).
+- Each landed function's earlier draft is retired.
+- 0x71004ec714's worker spent its 3 graded attempts, the best at 65.8%. Its last edit relabelled the switch cases and was never graded, and it is that text which matches; `coord.py file` graded it. The kit therefore counts it as `differs`, and the figures below give both counts.
+
+### Relocation ceilings raised
+
+The coordinator raised these ceilings under the owner's standing approval of 2026-12-04, which covers guard variables and statics of inline helpers. Six functions each gained one row in `data/reloc_ceiling.csv`, all of kind `unresolved`.
+
+Every one of these relocations is a guard variable or a function-local static of one of these inline helpers:
+- `UnkAll_SpitSend()` and `UnkNone_SpitSend()`, defined in `src/game_s2/UnkSpitSend.h`;
+- `GameManagerIdTable()`, defined in `include/game/UnkGameManagerIdTable.h`;
+- `UnkMaskOf<UnkMusicMaskTag>::All()` and `::None()`, defined in `include/game/UnkMask.h`.
+
+Counts per function (guard / static references):
+
+| function | ceiling | UnkAll_SpitSend | UnkNone_SpitSend | GameManagerIdTable | UnkMaskOf All / None |
+|---|---|---|---|---|---|
+| 0x7100329f74 | 30 | 6 / 5 | 6 / 3 | 6 / 4 | none |
+| 0x7100403c5c | 31 | 5 / 1 | 6 / 3 | 5 / 3 | 3 / 1 and 3 / 1 |
+| 0x71004ec714 | 25 | 8 / 3 | 9 / 5 | none | none |
+| 0x7100992c0c | 50 | 15 / 11 | 15 / 9 | none | none |
+| 0x71009b2170 | 28 | 3 / 3 | 3 / 1 | 12 / 6 | none |
+| 0x71010d9a1c | 38 | 12 / 7 | 12 / 7 | none | none |
+
+What the checks found:
+- Every reference encodes the address that `data/inline_statics.csv` (#922) already records for its symbol. No reference disagrees, and none is anything other than a guard or static.
+- `check.py` leaves these symbols unverified for one reason only, `shared address`: other helpers in the tree name the same original objects under other symbols (for example `UnkAll_l44a540`, `IdAt_b0217`, `GrappleIdTable` and `AllMusicLayers_la6ed50`).
+- 0x71004ec714's own switch jump table needs no ceiling: the tool verifies it since #922.
+
+**Registers/order results: none.** `registers.txt` is empty, so the permuter and the equivalence step had nothing to do.
+
+**Drafts.** 33 jobs did not match:
+- 23 were filed as new draft rows (`from` = `lean-w2-20261205`), where the new attempt is closer than the row already there, or no row existed.
+- 10 kept the earlier draft, which was as close or closer: 0x71004c65c4, 0x71007d9f58, 0x71008d33a8, 0x7100495a84, 0x71008bf4fc, 0x710087afcc, 0x7100634de0, 0x71006619f8, 0x7100b40740, 0x71003aea40.
+- The closest new drafts: 0x710097091c 93.3%, 0x7100350da0 92.9%, 0x7100984e54 92.8% (stack slots only), 0x7100551588 79.0%, 0x71004e9b20 77.7%.
+- `drafts.py build-check --base origin/main`: breaks 0.
+
+**Declarations.**
+- Three of the landed matches were called through local copies whose types differed from the definition's. Each now has one declaration in its unit header with the definition's types, and each caller casts at the call. `tools/baseline.py` showed every includer and caller UNCHANGED: 38 files, then 4.
+  - `fn_71009b2170`: `include/game/CSamusMovementState/CParams.h`; caller `CParams_Slide_ovb0004.cpp`.
+  - `fn_7100992c0c`: `include/game/CSamusFloorSlideMovementState/CParams.h`, with a `bool` result, since the original sets w0; caller `fn_71009931f4.cpp`.
+  - `fn_71004ec714`: `include/game/CDropterAIComponent.h`, taking a `u32` state; caller `CDropterAIComponent_Start_ovb0131.cpp`, which passed `false`.
+- `g_unk_7101a364e8` was not plannable: it is a global in no unit's data span. It is now declared once, in `include/game/CChozoCommanderAttack.h`, and the copy in `CChozoCommanderZeroLaserAttack_Copy_A2_b64.cpp` was removed (baseline: 28 files UNCHANGED).
+- `decl_plan --grown` and `hub_migrate` moved 7 copied symbols into unit headers: `CBehaviorTreeAIComponent.h`, `CMovementComponent.h` and `UnkTU2689.h`. One draft was left keeping its own text: `drafts/game/CDropterAIComponent/fn_71004eddc8.cpp`, which did not build with the edit.
+
+### Cost and yield
+
+`usage.py` attributes 41 jobs to the queue. 40 are the Sonnet workers. The 41st is an Opus transcript: 1 job, 43 requests, about 89k-token start, $2.57. That looks like this coordinating session, not a worker.
+
+| | all attributed | workers only |
+|---|---|---|
+| API-equivalent $ | $12.53 | $9.96 |
+| per matched KB, kit count (6 matches, 8.5 KB) | $1.48 | $1.17 |
+| per matched KB, with 0x71004ec714 (7 matches, 9.49 KB) | $1.32 | $1.05 |
+| per landed KB (7 functions, 9.49 KB) | $1.32 | $1.05 |
+
+Other figures:
+- Share spent on jobs with no match: 89%.
+- Workers' median start: 8,062 tokens (median 11 requests).
+- Graded attempts: 115.
+- `matched_on_attempt`: 2 on attempt 2, 4 on attempt 3 (0x71004ec714 is off-budget).
+- `references`: all 6 kit-counted matches had a reference match in their context. 28 failed with a reference and 6 without.
+
+**Against lean-w1 by `lined` score band** (byte matches; wave 1's own figures from #914, where 4 of its 5 were held):
+
+| wave | `lined` band | jobs | byte matches | matched KB |
+|---|---|---|---|---|
+| w1 | ≥ 0.80 | 5 | 2 | 3.2 |
+| w1 | 0.70-0.80 | 9 | 2 | 2.8 |
+| w1 | 0.65-0.70 | 13 | 0 | 0 |
+| w1 | 0.62-0.65 | 13 | 1 | 1.2 |
+| w2 | 0.59-0.62 | 24 | 5 | 5.7 |
+| w2 | 0.56-0.59 | 16 | 2 | 3.8 |
+
+Wave 2 sits wholly below wave 1's ranking, yet it matched more: 7 of 40 (17.5%) against 5 of 40 (12.5%), and 9.5 KB against 7.3 KB. So the `lined` score does not predict a match below about 0.8. In this band the prior draft did more than the score:
+- 0x7100403c5c started from a 94.4% draft.
+- 0x71010d9a1c started from 87.9%.
+- 0x7100992c0c started from a draft that had built at 97.9%; the fix was one aligned stack slot.
+
+As in wave 1, nearly every match named inline-helper statics: 6 of 7 here. Here they land through the standing approval and #922.
+
+**Recommendation for the next batch.** Wave 1's four byte matches held for the same reason (0x71001922b0, 0x7100594d5c, 0x7100ee8838, 0x7100a870ec) can now be re-checked the same way. The next 40 down the ranking (`lined` below 0.5645) are worth one more run at these settings, since `lined` has not predicted the yield in this range.
+
+### Kit problems met
+
+- **A worker stalled on a shell permission prompt.** The worker on 0x7100495a84 asked for a Bash permission that nobody could answer overnight, and the session stopped it. It had already spent its 3 graded attempts (best 6.6%). The coordinator wrote its result file from try.py's state, moved its source to `build/lean/drafts/`, and recorded it as `differs`. Filing kept the older 24.5% draft.
+- **A worker wrote no result file.** The worker on 0x71009b2170 reported a match but wrote no `build/lean/results/*.json`, so the queue left it `running`. The coordinator wrote the file from try.py's state: a match on attempt 3, re-confirmed with try.py's `ALREADY GRADED`.
+- **The match count misses an ungraded final text.** A worker whose budget is spent can leave an ungraded final text that matches (0x71004ec714). `coord.py file` then grades it as a `match` row, but `coord.py stats` and `usage.py` count it as `differs`. Possible fix: have `file` report such rows, or `record` count them.
+- **A matched draft lands under an address-named file.** `drafts.py promote` moves a matched draft to `src/<dir>/fn_<addr>.cpp`, not the worker's class-named file. Each of the seven moved files was renamed for its unit by hand.
+- **`usage.py` attributes the coordinator's own transcript to the queue** (above).
+- **Prepare hit a locked Ghidra project once.** The first `prepare.py --ghidra` found the shared Ghidra project locked and wrote no views. A rerun a minute later wrote all 40.
+
+**Large-function probe: four large drafts, one helper functional, layouts settled (#924, 2026-12-05).**
+
+The large-function probe (plan row R9, 2026-12-04): four Opus workers, one per status-U function of 4 KB or more,
+each told to settle the function's helpers, types and layouts first and then write the function in pieces, with
+dollar gates and a $50 API-equivalent cap for all four. This pull request lands what they left: four drafts of
+large functions, three helper drafts, one helper landed functional, and the layouts and declarations settled on
+the way. No large function reached matching or proved.
+
+### What landed
+
+| Function | Bytes | Tier | Similarity | SHAPE (opcodes in order) | Difference |
+|---|---|---|---|---|---|
+| fn_71009868dc (unit 1454, grapple swing step) | 4,128 | draft | 8.4% | 74.4% | calls: frame 0xf0 vs 0x70 |
+| fn_7100985390 (its helper) | 508 | draft (new) | 99.2% | 100% | registers: one float add's operands |
+| fn_710098558c (its helper) | 488 | draft (60.3% before) | 82.8% | 99.2% | operations: clamp tail, select polarity |
+| fn_710080d4a0 (CHecathonPlanktonFXComponent) | 6,092 | draft (88.3% before) | 29.4% | 99.9% | operations: a 2-instruction gap |
+| fn_7100ddbfc4 (unit 2548) | 6,864 | draft (new) | 12.9% | 92.4% | calls: 266 vs 267 |
+| fn_71011d968c (GUI::CDisplayObjectContainer, its helper) | 244 | **functional** (`NON_MATCHING(functional)`, status M) | 15.9% | 87.1% | control flow; `behaves`, 8 of 8 mutants rejected |
+| fn_7100e68f44 (unit 2564, the map-icon kind table) | 10,960 | draft (new) | 86.1% | 99.3% | control flow: one junction |
+
+fn_710080d4a0's similarity fell from 88.3% to 29.4% while its opcodes in order rose from 95.6% to 99.9% and its
+stack slots went from 23 to 21 (equal to the original's): trymatch's percentage is positional, and the
+two-instruction gap shifts every later register (below).
+
+Layouts, declarations and helpers settled:
+- Unit 1454: `include/game/UnkGrappleSwing_TU1454.h` (the swing object, its rope and input, the swing's state
+  machine with its request/switch written once); the helpers' signatures in `game/UnkTU1454.h` (fn_7100984e54
+  takes a float sign and an int kind, which equiv_test exposed); seven more ids in `UnkGameManagerIdTable`.
+  The older drafts fn_710098558c and fn_7100984e54 still define local types of their own rather than these
+  (noted in their `drafts/INDEX.csv` rows).
+- Unit 1271 (plankton): the point, emitter and FX layouts in `UnkPlanktonPoint/Emitter/FX_l808234.h`, the render
+  instance in the new `game/UnkPlanktonInstance_b44a2.h`; fn_7100148148 and fn_7100149230 (a colour array of
+  `UnkVector4D`) declared in `game/UnkSceneObject.h`; the 0.001 near-test written once as
+  `include/base/math/IsNear.h`. Rewritten onto them and still matching: `CHecathonPlanktonFXComponent_b44.cpp`,
+  `UnkTU140_GrowAt_ovb0243.cpp` (its record type with offset casts is gone), `UnkTU2566_Minimap_ovb0201.cpp`,
+  `malloc/fn_7100125c64.cpp`.
+- GUI: the display object's id at +0x130 in `UnkGuiDisplayObject.h`; fn_71011ba2bc declared once in
+  `UnkGuiRoot.h` (out of fn_71011d93e4.cpp, which still matches); fn_7100f014e8 declared in `UnkTU2578.h`.
+- Unit 2564: a default `CStrId()` (the pool's empty string, made first if there is no pool) in
+  `base/global/CStrId.h`, and an initializer-list constructor of `base::UnkStrIdVec` over
+  `ConstructStrIdVectorFromIdArray` (now declared once in `base/UnkCloneRecords.h`); the 23 icon-kind ids moved
+  to `game/UnkTU2564.h` and fn_71009ba4ac to `game/UnkNamedIds.h` by `tools/hub_migrate.py`. The default
+  constructor also makes one older draft build again (drafts/game/lua_lib/fn_7100fbff50.cpp).
+
+Checks on the merged tree (with #922 and #923): `check.py --version 2.1.0 --update` reports no REGRESSION,
+DUPLICATE, REFS, EQUIV, STATIC, UNCHECKED or RELOC line, 0 relocation mismatches and no ceiling change; its one
+status change is fn_71011d968c U -> M. The existing `behaves` row of fn_71011d93e4 still holds its digest (only a
+local declaration left its file), and `equiv_test.py --prune --write` takes out no row. `decl_check --strict`,
+`struct_check`, `fakematch --unset --strict`, `fakematch --unneeded-barriers` and `rename --check` pass;
+`drafts.py build-check` reports no draft broken and one repaired.
+
+### Cost curve (API-equivalent dollars from `build/bigprobe/spend.py`, the workers' own logs)
+
+| Candidate | Helpers (gate a) | Skeleton (b) | Iteration (c) | Landed (d) | spend.py total |
+|---|---|---|---|---|---|
+| 0x71009868dc, near twin, 4.1 KB | $2.80: helpers 60.3 -> 82.8% and new 77.2% | $3.48: 4.4%, SHAPE 73.9 | $5.02: 8.4%, SHAPE 74.1; helper revisit to 99.2% (~$5.40) | $6.90: 8.4%, SHAPE 74.4 | **$7.19** |
+| 0x710080d4a0, good draft, 6.0 KB | $3.40: 29.5%, SHAPE 99.5 (from 88.3% / 95.6) | $3.45: unchanged, readable | $4.96: SHAPE 99.9, slots 21 = 21; $6.24 and $6.68 no gain | $8.71: 29.4%, SHAPE 99.9 | **$9.03** |
+| 0x7100ddbfc4, cold, 6.7 KB | $3.25: one helper functional, four settled or left | $4.99: 6.5%, SHAPE 79.4 | $6.90: 9.8% / 83.6; $8.12: 11.6% / 92.5; $9.10: 12.9% / 92.4 | $10.26: 12.9%, SHAPE 92.4 | **$10.46** |
+| 0x7100e68f44, helpers matched, 10.7 KB | $3.23: types and the first entry | $4.00: 80.5%, SHAPE 98.9, frame equal | $4.60: 86.1%, SHAPE 99.3; $5.29 no gain | $7.02: 86.1%, SHAPE 99.3 | **$7.33** |
+| **all four** | | | | $32.89 at the last log line | **$34.01** of the $50 cap |
+
+spend.py's totals are a little above the logs' last figures (the workers' final reports came after their last
+log line); the table's last column is the tool's.
+
+### What blocked each
+
+- **0x71009868dc**: the original gives each of nine send sites its own mode and mask stack slots and shares only
+  the final send call (frame 0xf0); ours shares one set of temporaries and the compiler merges three of the nine
+  sites (frame 0x70). No form tried (non-static inline helper, by-value mode, always_inline, rvalue temporaries)
+  moved the slot structure. equiv_test --any-kind found no failure but stopped at 85% coverage: the guarded-static
+  slow paths are out of its reach, so the draft is not functional.
+- **0x7100ddbfc4**: after the first divergence the block layout (the string pool's lazy set-up, one caption
+  release) and the scheduling and register allocation from about instruction 150 on differ; three slices gained
+  1.3 to 1.8 points each. equiv_test --any-kind says `fail` (an event before the original's fault on one input),
+  not diagnosed within the budget.
+- **0x710080d4a0**: one 2-instruction register-allocation gap: the emitter address for the segment reset stays
+  live in a register where the original recomputes it from the spilled base, which shifts every later register.
+  permute.py (1,800 tries over two seeds) reached closer scores only by reordering semantics. equiv_test
+  --any-kind is inconclusive on "x0 differs at the return" of a function that returns nothing.
+- **0x7100e68f44**: all 19 entries line up; one junction in the tail (the last entry's releases into the result's
+  empty-id construction) places the pool set-up block and the found path's cold release elsewhere, which shifts
+  every branch target after it. equiv_test --any-kind stalled (no verdict in 1,100 s) on the guarded local
+  statics, as it has before.
+
+### Reading against the probe's rule (README section 5)
+
+No candidate reached matching or proved, and none of the four large functions landed functional (only a 244-byte
+helper did). By the probe's own rule, large functions are **parked** as a line of model work until the lean line
+is spent and generators have taken the table-shaped ones. The two near results (fn_710080d4a0 at 99.9% and
+fn_7100e68f44 at 99.3% of opcodes in order) say the limit is the same last mile as the M pilot (register
+allocation and block placement) plus equiv_test's reach, not the size: both got within a junction of the original
+for about $7 to $9 each. The cold candidate shows the other end: helpers cost about $3 of its $10.46 and the
+function itself plateaued near 13% / 92% SHAPE.
+
+### Reusable findings
+
+- **trymatch's percentage misleads at this size**: a 2-instruction shift hides about 99% agreement
+  (fn_710080d4a0: 29.4% with 99.9% of opcodes in order). SHAPE, an aligned opcode diff, is the measure for large
+  functions; the probe's scratch script for it (build/bigprobe/scratch/bp4a0/opdiff.py, untracked) could become
+  a tool.
+- **Run equiv_test early**: on fn_7100985390 it exposed a float argument Ghidra's view drops (fn_7100984e54
+  takes the sign as a float), which fixed the order difference outright, and on fn_71009868dc it found two
+  NaN-polarity errors and a u32 read as a bool. Read branch polarity from the instructions, not from the
+  decompiler's view.
+- Tool follow-ups: `equiv_test.py --any-kind` should not compare the return register of a function that returns
+  nothing, and needs reach into guarded-static slow paths (two of the four stalled or stopped there).
+- fn_7100e68844 stays unplaceable until fn_7100e68f44 and the unit initialiser share a file with the statics
+  struct split.
+- Drafts that still carry old local types rather than the headers settled here: fn_710080d024, fn_710080ca2c
+  (unit 1271), UnkTU811/fn_7100543148, UnkTU818/fn_7100573f30, and fn_710098558c and fn_7100984e54 (unit 1454).
+
+**check.py verifies own jump tables and inline-function statics itself (#922, 2026-12-05).**
+
+`check.py` now verifies two kinds of relocation it used to only count against `data/reloc_ceiling.csv`. These are the two classes in the owner's standing approval of 2026-12-04 (`docs/reference.md`, "Decisions made"; follow-up (p)). Jump tables are verified almost entirely; inline-function statics and guards only in a narrow sub-case, and the rest stay under the ceiling as before. No ceiling was raised, `--raise-reloc-ceiling` was not used, and the ceiling file was rebuilt from `origin/main`'s by `check.py --update`'s lowering alone.
+
+Revised after an independent review: the first version counted a static as verified when several symbols, or a named global, shared its address, and counted single-use statics as verified. Both now stay unchecked (below).
+
+### (ii) A function's own switch jump tables: kind `jumptable` (`asmdiff.jump_table`, `asmdiff.compare_jump_table`)
+
+A section-relative adrp + add into the function's own `.rodata.<symbol>` section (beside its `.text.<symbol>`) counts as a jump table only when all of these hold:
+- The dispatch after it decodes: an `ldrb`/`ldrh` of the entry from the table register, an `adr` anchor, an add that scales the entry by 4 (extended or shifted register), then a `br`.
+- Nothing scheduled among those instructions branches or names a register still in use.
+- The dispatch has no relocated fields, and our table has no relocations of its own.
+
+The original's table is the one at the address the original's adrp + add encode. It must:
+- lie in the module's read-only data;
+- hold our table's bytes over our table's whole length (up to the next table or the section's end): the same entries, width, relative targets and padding;
+- satisfy the bound compare before the dispatch (`cmp` with `b.hi`/`b.hs`), when that compare is found, with no more entries than the table holds;
+- send every entry to a target inside the function.
+
+When any of these fails, a `RELOC ... jumptable` line says which, and the function is demoted, as for strings and constants. A reference into the own section that this does not decode as a dispatch (a test covers one whose `br` is replaced) stays `section`, unchecked, under the ceiling.
+
+### (i) Guard variables and function-local statics of inline functions: kind `static` (`tools/dread/inline_statics.py`)
+
+`asmdiff.check_relocs` still counts these as `unresolved`, and lists the ones it can locate: a `_ZGV...`/`_ZZ...` symbol of weak, global or undefined binding, reached through a GOT slot whose RELATIVE target the original gives, or through an adrp + lo12 pair. `check.py` then judges each symbol across every matching function in the tree.
+
+**Fails the run** (`STATIC <name> <why>`):
+- two matching functions encode different addresses for one symbol;
+- the address differs from the row in `data/inline_statics.csv`;
+- without `--update`, a symbol that would be recorded has no row yet.
+
+**Verified** (moved from unchecked to checked `static`) only when all hold:
+- one address for the symbol in every matching function, agreeing with its row;
+- the address is in writable data (a guard in .bss);
+- at least two distinct matching functions name it;
+- no other distinct symbol is referenced at that address, anywhere in the tree;
+- the address is not one a named global or function resolves to (`g_unk_`/`unk_`/`fn_<addr>` in `src/` or `include/`, a row of `data/global_names.csv` or `data/functions/`);
+- a guard lies after its variable.
+
+**Unverified, under the ceiling** (`STATIC-UNVERIFIED <name> <reason>`, the first ten per reason, then counts; does not fail): shared address, named global, single user, not writable data, guard order. The address of a single user is still recorded, so a second user is checked against it.
+
+**The record.** `--update` adds rows and never changes one; it drops a row only when no matching function names the symbol any more. A row whose symbol is still named at its old address is kept, and a contradicting address prints `STATIC`.
+
+### Figures (full `check.py --version 2.1.0 --update` on the merge with current `origin/main`; clean, and it changed no tracked file)
+
+- **`static` verified:** 610 references to 83 objects.
+- **Not verified, under the ceiling:** shared address 15,232 references to 1,642 objects; single user 7,966 to 2,674; named global 6 to 4. None outside writable data or out of order. `data/inline_statics.csv` records 4,403 objects.
+- **`jumptable` verified:** 151 references.
+- **Unchecked overall:** 40,236 relocations (unresolved 40,211, section 16, string 9): hand-written 12,147, generated 28,089.
+- **`data/reloc_ceiling.csv` against `origin/main`:** 172 rows removed (28 unresolved, 144 section) and 8 lowered (7 unresolved, 1 section); none raised and none new, checked by a script over every scope. Hand-written unresolved 12,432 to 12,122, section 167 to 16, string 9 unchanged; generated unresolved 28,389 to 28,089. Function scopes 1,563 to 1,424.
+- From #915 and #916: 0x71001922b0's row is gone; 0x7100594d5c lost its section row and keeps its unresolved one; 0x7100a870ec and 0x7100ee8838 are unchanged (their statics are at shared addresses).
+- **Statuses** (after merging `origin/main` with #923): 97,294 functions (O 96,333, m 615, M 345, W 1); no REGRESSION, RELOC, STATIC, UNCHECKED, DUPLICATE or REFS line; `data/functions/` untouched.
+
+### Two findings on main, fixed here
+
+The source fixes go with the tool; the first commit has a `Verifier-Change` trailer saying why.
+- **`fn_7100e9c258`** (O) had cases 2 to 4 of its switch permuted. The code and every callee matched, but the original's table sends case 2 to the default and cases 3 and 4 to what our source had as cases 2 and 3. The cases are relabelled to match the original's table; the function stays O.
+- **`UnkTU1501_Movement_ovb0152.cpp` and `UnkTU1501_Reset_ovo0310.cpp`** each defined an inline `StaticZero_b152()`. Their statics carry different asm labels, but the two share one guard name, while the original has two guards. The Reset one is renamed `StaticZero_ovo0310()`; the bytes are unchanged.
+
+### Found, not fixed here
+
+- **345 original addresses are named by several distinct guard or static symbols:** 25 by hand-written code only, 212 by generated code only, 108 by both. The worst four have 91 symbols each: the id static and its guard for the MOVEMENT and AI reflection kinds, named by a hand-written `Kind_...()` helper and by many `refl_GetStaticStrId<...>` instantiations. Two more have 49 each (the LIFE kind's id and guard). Most are one object written as several helpers or instantiations; giving each one helper would let them verify.
+- **28 addresses are both a static's and a named global's:** 17 named by both kinds of code, 9 by hand-written code only, 2 by generated code only. Among them: string and file-path pool holders (a `base::global` copy beside a lifted guard's), id-table statics (`GameManagerIdTable`, `GrappleIdTable`, `IdTable_ovb0208`), action and bit masks, rumble channel guards (one reached by hand through a `g_unk_` name), the `StaticZero` guards at 0x71726b5358 and 0x71726aec18, music-layer masks, camera and subarea mask statics, and enum-zero statics beside lifted copies. Only 4 of them count as "named global" in the figures above; the rest are already counted as shared address.
+- **Own-section tables not decoded:** about 7 of the 16 `section` references left (0x7100065b14, 0x7100076020, 0x7100161410, 0x71001a080c (2), 0x71008e7708, 0x7101043f74), where the table's address is hoisted out of a loop and the dispatch is behind branches; following the register across control flow is not attempted. The rest are local `.rodata`/`.data.rel.ro` data, four of them in functions not inspected (0x7100222ab4, 0x7100414270, 0x710041440c, 0x710041b2a4).
+- **Local-binding statics** (a function's own `fn_X()::s`) are not attempted: no other unit names the object, so nothing can agree with it.
+
+### The three twins held on a ceiling (not landed here)
+
+Re-evaluated under the tightened rules, against the twin re-harvest's objects:
+- **0x7100df63a4:** 7 unresolved stay unchecked, all class (i): the id static of `ScriptId_7100df63a4()` and its guard, at addresses shared with `Kind_SCRIPT()`'s and two other symbols (shared address).
+- **0x710103693c:** 3 unresolved stay unchecked, all class (i): the guard of `PresetIds_l036fb8()::s_table`, whose address is shared with 18 other guards (shared address).
+- **0x710109f610:** every relocation is verified, including 1 `jumptable`; nothing is left unchecked, so it could land with no ceiling.
+
+The first two still need a ceiling under the standing approval (class (i)), or the shared helpers merged first.
+
+### Gates (local)
+
+- `tools/tests` (unittest discover): 2,387 tests OK. The revised `tools/tests/test_reloc_verify.py` covers: an agreeing compiled switch; a disagreeing table (two entries swapped); a shorter original table; a table outside read-only data; an entry outside the function; another function's section; a reference into the own read-only section that is not a jump table; two functions disagreeing on a guard's address; a disagreement with the record; two symbols at one address; a static at a named global's address; a single user (unverified, recorded, a second user checked against the row); addresses outside writable data; a guard before its variable; an unrecorded symbol failing without `--update`; `--update` never changing or dropping a still-named row; the record's round trip; `check.py`'s counts and `STATIC` line.
+- `policy_check.py --base origin/main`: 0 problems.
+- `gen_commands.py --check`: current.
+- `decl_check.py --strict --base origin/main`: PASS.
+- `struct_check.py --base origin/main`: PASS.
+- `fakematch.py --unset --strict`: exit 0, "7860 files: 5 reads of a variable that is not set, in 3 files; 5 marked as the original's own; 0 files not compiled" (run before the last merge of `origin/main`, which brought #923's four source files; the other gates and the check were run after it).
+- `.github/workflows/check-local.yml`: `data/inline_statics.csv` is in `DECOMP_PATHS`.
+
+**Fix six of the value differences #918 found (2 O, 3 proved, 1 no longer failing) (#923, 2026-12-05).**
+
+Follow-up to #918: of the functions it relabelled `NON_MATCHING(major)` because `tools/equiv_test.py --any-kind` found a real value differing (13 of them), this fixes the source of six and records what blocks the other seven.
+
+### Fixed
+
+- **0x71011cf2a4** (`src/game_hi/fn_71011cdce8.cpp`), **O**. The bug: the original compares the flag's byte at +0x181 as stored with the new state, ours turned it into a bool first, so a byte other than 0 or 1 made ours return where the original calls the root. The old state is now the byte itself (`u8`), with a comment saying why; the function matches byte for byte.
+- **0x7100e01680** (`src/game_aca57c/fn_7100e01680.cpp`), **O**. The bug: the key passed to the property read (fn_7100e03f50) stayed live over the whole block, so the second string id went to another stack slot and the id passed to fn_7100000850 held other bytes. The key now lives in its own block (its slot is reused for the id, as in the original), and the start points are read before the hash; the function matches.
+- **0x7100d54f28** and **0x7100d551c8** (`src/game/UnkCollisionContacts.cpp`), **proved minor**. The bug: the hit reported to the sink (through the shared `MakeHit`) was built so that s0 held another of its sums at the virtual call than in the original. `MakeHit` now sets the index, the word and the flags first and the position as one `MakeVec3`; both are `order` now and the symbolic proof holds.
+- **0x7100d53d24** (same file, same helper), was `NON_MATCHING(functional)`, now **proved minor**: the same `MakeHit` change leaves only an order difference (81% similar, from 23%).
+- **0x7100ec32c0** (`src/game/UnkPlayReport.cpp`), **still major, no longer failing**. The bug: the typed value passed to fn_7100332c80 sat right below the new profile-id string, so the callee's out-parameter reached the string's data pointer before its destructor (fn_710007ecd4). The blackboard store is now an inline helper (`SetStringValue`), whose local the compiler places at the top of the frame as in the original; every stack slot now sits at the original's offset. `--any-kind` finds no difference but gives no verdict: the original's 7 release calls for the moved-from records never run, so only 75% of its instructions are covered. Note updated.
+
+### Not fixed (restored to main's text, still major)
+
+- **0x710007e7f8** (`CRntStringAssign.cpp`): ours calls the string destructor fn_710007ecd4 for each temporary where the original inlines it. The temporaries are `CRntString`s whose destructor is declared out of line; inlining it would change every other caller. Needs a temporary type of its own with an inline destructor, or the header's destructor made inline with the other callers checked.
+- **0x7100129ff0** and **0x710012a9a0** (`SystemStartup.cpp`): putting both segments in one scope (as the original lays them out) fixes the stack object passed to fn_7100125b1c, but then the merge loops over a callee-made count read into the caller's frame 0x10 bytes sooner than the original does, because the original's frame is 0x10 larger (two more spill slots). Needs the original's register pressure.
+- **0x710023b580** (`CActor.cpp`): the reflected value is stored inline in the frame and its address escapes into a new weak handle; the original's frame is 0x10 larger (it keeps the pointee pair's address in x23, one more saved register), so the stored address differs by 0x10.
+- **0x7100b8b3bc** (`UnkTimelineMotion.cpp`): the virtual call's v3 holds the track length in the original and a clamp temporary in ours (the callee takes two floats; the test compares every float register the caller set). Register allocation; several clamp and helper spellings left it as is.
+- **0x7100d54020** (`UnkCollisionContacts.cpp`): as the three above, a different sum of the hit is left in s2 at the sink call; the swapped copy in `MakeHit` keeps another load pairing here. Statement orders that fix it break the other users of `MakeHit`.
+- **0x7100d668d4** (`CPolygonCollectionShape.cpp`): the edge returned by fn_710012436c is followed in our frame by the found-points buffer, which the callee's out-parameter overwrites; in the original the edge shares its slot with the hit. An inline helper for the query call fixes the frame size and the sharing but puts the buffer below the edge, and ours copies the contact with a call (memmove) the original does not make.
+
+### Reusable
+
+- A local of an inlined helper is placed at the top of the caller's frame (the inliner moves its allocas to the entry block). When the original has a temporary high in its frame, above locals declared before it, the original probably built it in an inline helper (`SetStringValue` here; the same moved a key to the top in a try on 0x7100e01680).
+- A local in a block of its own frees its slot for a later one (0x7100e01680's key and string id).
+- `--any-kind` compares every float register the caller set at an indirect call, so a scheduling difference that leaves another value in an unused float argument register fails it. In `UnkCollisionContacts.cpp` the order of the hit's fields in `MakeHit` decides that.
+- A `bool` field the original compares as stored is a `u8` read in our source (0x71011cf2a4).
+
+**One layout for unit 2640's id maps; fn_7100fee85c and fn_7100fee9f0 match (#921, 2026-12-05).**
+
+One layout for unit 2640's id maps, `UnkIdMapNode_b0213` and `UnkIdMapValue_b0213` (the follow-up from #913: 0x7100fee9f0's barrier-free text could not land because the two files that use the types defined them twice). With it, both assignment functions match.
+
+**The layout** (`include/game/UnkIdMap_b0213.h`, a header of its own; `include/game/UnkTU2640.h` stays declarations only):
+- `UnkIdMapOf_b0213<Node>`: a string id, then `base::global::CRntDictionary`'s layout (allocator, flags, count, the bucket vector at 0x18, the list's tail and head at 0x40 and 0x48). Moved unchanged from `UnkTU2640_Paths_ovb0213.cpp`, where the matched copy and constructor functions use it, less the anonymous union that wrapped the bucket vector (nothing needs it: every function in the three files matches without it).
+- `UnkIdMapNodeOf_b0213<Value>`: key, value, list next and previous, next node of the bucket (the next link at 0x58 and the node size 0x70 are the allocation size and the offsets the two functions read; static asserts hold them).
+- `Insert(key, value)`: the inlined insertion both functions have (the bucket from the key's `CStrId::Hash()` modulo the bucket capacity, read even with no buckets, as the original does). It copies the value with a `CopyConstruct` overload per value type.
+- Two instantiations, because the two maps' values are copied by different functions: `UnkIdMapValue_b0213` (values copied by fn_7100fed7b0, a map of the Paths unit's `UnkIdArrayNode_b0213`) for fn_7100fee85c, and `UnkNamedMapValue_b0213` (copied by fn_7100fed9dc, a map of the Records unit's `UnkMapNode_ovb0214`) for fn_7100fee9f0. Both values are 0x50 bytes with the same shape; a distinct type per copy function is what lets one overload set pick the callee.
+- fn_7100fed9dc's declaration moves into `include/game/UnkTU2640.h` beside fn_7100fed7b0's.
+
+**Users switched:** `src/game/UnkTU2640/fn_7100fee85c.cpp`, `src/game/UnkTU2640/fn_7100fee9f0.cpp` (each had its own copies of the node, value, map and hash-view structs; all gone, the hash comes from `CStrId::Hash()`), `src/game/UnkTU2640/UnkTU2640_Paths_ovb0213.cpp` (takes the template and the value alias from the header; its 18 functions still match). `UnkTU2640_Records_ovb0214.cpp` is unchanged (still matches).
+
+**Status changes:**
+- 0x7100fee9f0: M (functional) -> O. The text has neither of its two empty barriers nor the memcpy that stored the previous-node pointer; #913's text was not kept anywhere, so this one is new: the copy-assign loop written as an insertion through the map's own `Insert`.
+- 0x7100fee85c: m -> O. The same `Insert` fixes the order difference its minor note described (the source value's address now forms where the original forms it).
+
+Reusable: a node insertion inlined into a copy loop matched once the insertion was written as a member taking the key and value by reference; the references fix where the value's address is formed, which the barriers had been forcing.
+
+**Lean kit fixes from lean-w1: filing grades includes as the worker did, LF registers.txt, land retires old drafts, worker.md in-src rules (#920, 2026-12-04).**
+
+Four fixes to the lean matching kit (`tools/batch/lean/`), the kit problems found while landing lean-w1 (#914) and listed in `docs/reviews/2026-12-01/followups.md` item (r). No budget, stop line, model choice or other kit behaviour changes; no `src/` change.
+
+1. **`coord.py file` graded a draft where the worker's includes do not resolve.** It graded `build/lean/drafts/<addr>.cpp` in place, but the worker's relative includes (`../../game_sN/...`) were written for its `src/<unit>/` folder, so the attempt failed to build or scored 0%, and `file_drafts` then treated that as "not closer" and kept the older draft. Now each such draft is first copied to `build/lean/filing/` with its relative includes rewritten (`drafts.rehome`, the code `drafts.py add` uses) from the folder the worker graded in (the result's `file`, else the job's target file); it is graded and filed from there, and the copy is removed. A text that does not compile is no longer silently skipped: it prints `FILING FAILED 0x<addr>` (the draft already filed stays), is counted in a final `FILING FAILED: N drafts` line, and `coord.py file` exits 1.
+2. **`registers.txt` had CRLF ends on Windows.** `Path.write_text` translates newlines. It is now written with `newline="\n"`. `tools/permute.py` also strips each file argument (and skips an empty one), so a list that went through a shell with a trailing carriage return no longer fails with an OSError.
+3. **`coord.py land` left the matched function's old draft.** After staging the matches it now retires each landed function's draft file and its `drafts/INDEX.csv` row through `drafts.absorb` (what `drafts.py absorb --write` runs), writes the index and stages the removals. A draft whose function the landed file does not define is left and named (`draft not retired`, exit 1).
+4. **`worker.md`, "A target already in src/".** Two lines: read the target file with Read before the first Edit (it is not one of the 2 extra files), and never run try.py after a failed Edit (the file is unchanged, so the run measures nothing). `COORDINATOR.md` steps 5 and 6 and the `coord.py` docstring describe the new behaviour. `config.json` records verifier hashes only for the verifier files (`coord.py` is one): nothing to regenerate; a run already prepared keeps its old hash and must finish with the old `coord.py` (note added to step 6), and the next `prepare.py` records the new one. `worker.md` is not hashed.
 
 **Land the 2026-12-04 bounded any-kind sweeps: large drafts and unjudged minors (#918, 2026-12-04).**
 
