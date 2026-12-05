@@ -47,8 +47,6 @@ struct UnkHashedName {
     u64 hash;
 };
 
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the id's stack slot (8 bytes higher in the original) and the order of the
-// final hash load against the start-point lookup's argument setup.
 void* fn_7100e01680(UnkObj_7100e01680* self) {
     UnkBuiltId_e01680 built(self->field_0x518);
     CStrId& id = built.id;
@@ -60,8 +58,12 @@ void* fn_7100e01680(UnkObj_7100e01680* self) {
         s.vtable = &g_unk_7101a1b750[2];
         s.field_0xb8 = 0;
         s.field_0xc0 = 0;
-        u64 key = StringCrc64("StartPoint", 10);
-        if (fn_7100e03f50(&bag, &key, &s, false) && s.str && *s.str) {
+        bool found;
+        {
+            u64 key = StringCrc64("StartPoint", 10);
+            found = fn_7100e03f50(&bag, &key, &s, false);
+        }
+        if (found && s.str && *s.str) {
             UnkBuiltId_e01680 built_tmp(s);
             CStrId& tmp = built_tmp.id;
             // Move-assign: release the old id, then take over the new one.
@@ -74,6 +76,7 @@ void* fn_7100e01680(UnkObj_7100e01680* self) {
     }
     if (id.data == &g_string_pool->empty)
         return nullptr;
+    UnkGameManagerSub_0x608* start_points = self->field_0x608;
     u64 hash = reinterpret_cast<UnkHashedName*>(id.data)->hash;
-    return fn_71011a3d74(self->field_0x608, &hash);
+    return fn_71011a3d74(start_points, &hash);
 }

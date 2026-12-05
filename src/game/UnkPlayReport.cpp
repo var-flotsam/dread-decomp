@@ -119,14 +119,29 @@ static inline void FormatUuid(char* buffer, const nn::util::Uuid& u) {
                         u.data[15]);
 }
 
+// Sets the string value `name` of the blackboard's section (made when missing), unless the
+// blackboard is locked (+0xe8).
+static inline void SetStringValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+                                  CRntString* value) {
+    if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
+        if (!blackboard->field_0xe8) {
+            UnkTypedValue v;
+            v.type = base::reflection::ValueType<CRntString>();
+            v.value = value;
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+        }
+    }
+}
+
 // Appends the report's header records; false (nothing appended) when there is no profile id.
 // `fixed_mode` replaces the mode the game manager gives with 0x1b.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: after each append the original reloads the moved-from record's two ids from
+// NON_MATCHING(major): after each append the original reloads the moved-from record's two ids from
 // the stack before destroying it (it keeps them without type-based alias information); here the
 // stored values are reused, so the string id's release test (its value is the pool's empty id) is
-// folded away and the key's test compares the stored value: 504 bytes shorter, 7 fewer (never
-// taken) release calls. The stack slots of the profile id, the record and the typed value differ,
-// and the blackboard and array pointers swap registers (x20/x21).
+// folded away and the key's test compares the stored value: 7 fewer (never taken) release calls,
+// and the blackboard and array pointers swap registers (x20/x21). tools/equiv_test.py --any-kind
+// (2026-12-05) finds no difference but gives no verdict: those release calls never run, so only 75%
+// of the original's instructions are covered.
 bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
     UnkGameManager* gm = g_unk_7101d47310;
     CBlackboard* profile = reinterpret_cast<CBlackboard*>(reinterpret_cast<char*>(gm) + 0x820);
@@ -153,14 +168,7 @@ bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
             const CStrId& section = IdTableKey(0x1148);
             const UnkQualifiedId& name = Qid(g_unk_71727594b8);
             CRntString value(text);
-            if (CBlackboard::CSection* s = fn_71010472e0(profile, section)) {
-                if (!profile->field_0xe8) {
-                    UnkTypedValue v;
-                    v.type = base::reflection::ValueType<CRntString>();
-                    v.value = &value;
-                    fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
-                }
-            }
+            SetStringValue(profile, section, name, &value);
         }
         UnkProfileSaveArg arg = {nullptr, nullptr};
         fn_7100df99f8(g_unk_7101d47310, 0, &arg, 0);

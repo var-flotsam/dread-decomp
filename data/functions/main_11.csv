@@ -2905,7 +2905,7 @@ address,size,name,name_source,subsystem,status
 0x71011cf288,4,fn_71011cf288,unknown,unknown,O
 0x71011cf28c,4,fn_71011cf28c,unknown,unknown,O
 0x71011cf290,20,fn_71011cf290,unknown,gui?,O
-0x71011cf2a4,192,fn_71011cf2a4,unknown,gui?,M
+0x71011cf2a4,192,fn_71011cf2a4,unknown,gui?,O
 0x71011cf364,44,fn_71011cf364,unknown,gui?,O
 0x71011cf390,4,fn_71011cf390,unknown,unknown,O
 0x71011cf394,8,fn_71011cf394,unknown,gui?,O
