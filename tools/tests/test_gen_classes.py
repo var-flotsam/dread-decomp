@@ -143,6 +143,13 @@ class ExtraTables(unittest.TestCase):
         mid = {**FIELDS, "CMid": [(0x10, "sName", "base::global::CStrId")]}
         self.assertEqual(gc.data_size("CMid", TYPES, mid, extra), 0x18)
 
+    def test_a_documented_unknown_has_its_note_above(self):
+        note = "Documented unknown: nothing reads it"
+        extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x24", "f32", "field_0x24", note=note)]})
+        lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, extra)
+        at = lines.index("    f32 field_0x24;  // 0x24")
+        self.assertEqual(lines[at - 1], f"    // {note}")
+
     def test_a_root_keeps_a_class_pointer(self):
         root = "base::core::CRoot"
         extra = gc.Extra(members={root: [member(root, "0x8", "const base::reflection::CClass*", "cls")]})

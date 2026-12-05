@@ -17,7 +17,7 @@ tables that this merges in (a header is never edited by hand):
       A member the reflection does not describe, at its offset: `type` is a spelling (f32, bool,
       base::math::CVector3D, ...) or a reflected type name, `name` its real name or a placeholder
       (`field_0x50`) when none is known (the rules for names are CLAUDE.md's), `note` a comment written
-      after it. A row at a reflected member's offset, with its name, adds only `init`: the member's
+      after it (above it when it starts "Documented unknown": data/documented_unknowns.csv). A row at a reflected member's offset, with its name, adds only `init`: the member's
       default initializer, as the class's constructor sets it. `source` says where the knowledge comes
       from (the matched function that uses it, RTTI, a string).
   data/class_methods.csv  class,kind,declaration,address,definition,source
@@ -128,6 +128,9 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # yet, and a component's header needs no more of its definition's class than the name.
     "CActor*": ("CActor*", 8, 8, "class CActor;"),
     "CActorComponentDef*": ("CActorComponentDef*", 8, 8, "class CActorComponentDef;"),
+    # The actor definition a component definition belongs to (CActorComponentDef's `owner`); CActorDef has no
+    # header of its own yet.
+    "CActorDef*": ("CActorDef*", 8, 8, "class CActorDef;"),
     # The tree a behaviour node belongs to (behaviortree::CBehavior's `tree`); a node's header needs only the name.
     "behaviortree::CBehaviorTree*": (
         "behaviortree::CBehaviorTree*", 8, 8, "namespace behaviortree { class CBehaviorTree; }"),
@@ -138,6 +141,9 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
         "base::global::CRntVector<ComponentFunction>", 0x28, 8, "game/ComponentFunction.h"),
 }
 KINDS = ("vtable", "ctor", "dtor", "static", "plain")
+# A member row whose note starts with this (any case) is a documented unknown: the note is written as a comment
+# directly above the member (CLAUDE.md, "Names"; tools/dread/documented_unknowns.py's MARK).
+DOCUMENTED_UNKNOWN = "documented unknown"
 
 
 class LayoutError(Exception):
@@ -409,7 +415,13 @@ def layout(name: str, types: dict[str, dict], fields: dict,
         if m.offset > align_up(at, malign):
             body.append(pad(at, m.offset - at))
         init = f" = {m.init}" if m.init else ""
-        note = f": {m.note}" if m.note else ""
+        if m.note.lower().startswith(DOCUMENTED_UNKNOWN):
+            # A documented unknown (data/documented_unknowns.csv): its note goes directly above it, where
+            # tools/documented_unknowns.py --check looks for the mark.
+            body.append(f"    // {m.note}")
+            note = ""
+        else:
+            note = f": {m.note}" if m.note else ""
         body.append(f"    {spelled} {m.name}{init};  // {m.offset:#x}{note}")
         if header:
             includes.add(header)

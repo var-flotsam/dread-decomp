@@ -6,8 +6,11 @@
 #include <cstddef>
 
 #include "reflected/base/core/CBaseObject.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
+
+class CActorDef;
 
 class CActorComponentDef : public base::core::CBaseObject {
 public:
@@ -26,6 +29,23 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CActorComponentDef() override;
-    u8 pad_0x8[0x28];
+    base::global::CStrId name;  // 0x8: the component's name in its actor definition (the name is inferred)
+    base::global::CStrId type;  // 0x10: the name of the component's class (the name is mercury-engine-data-structures')
+    s32 priority;  // 0x18: the order of the component among its actor's, largest first (the name is inferred)
+    s32 updates_per_second;  // 0x1c: how many times a second the component updates; zero for every frame (the name is inferred)
+    bool bStartEnabled;  // 0x20: whether the component starts enabled (the name is the reflected property's)
+    // Documented unknown: set to true by the constructor and read nowhere a whole-binary search found (data/documented_unknowns.csv)
+    bool field_0x21;  // 0x21
+    CActorDef* owner;  // 0x28: the actor definition the component definition belongs to (the name is inferred)
 };
 static_assert(sizeof(CActorComponentDef) == 0x30, "CActorComponentDef size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CActorComponentDef, name) == 0x8, "CActorComponentDef::name");
+static_assert(offsetof(CActorComponentDef, type) == 0x10, "CActorComponentDef::type");
+static_assert(offsetof(CActorComponentDef, priority) == 0x18, "CActorComponentDef::priority");
+static_assert(offsetof(CActorComponentDef, updates_per_second) == 0x1c, "CActorComponentDef::updates_per_second");
+static_assert(offsetof(CActorComponentDef, bStartEnabled) == 0x20, "CActorComponentDef::bStartEnabled");
+static_assert(offsetof(CActorComponentDef, field_0x21) == 0x21, "CActorComponentDef::field_0x21");
+static_assert(offsetof(CActorComponentDef, owner) == 0x28, "CActorComponentDef::owner");
+#pragma GCC diagnostic pop
