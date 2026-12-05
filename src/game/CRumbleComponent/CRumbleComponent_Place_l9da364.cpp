@@ -5,7 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -17,7 +17,6 @@
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::UnkStringEntry;
 using base::global::StringPool;
 
 static_assert(sizeof(UnkRumbleEntry_ovb0083) == 0x68, "UnkRumbleEntry_ovb0083 layout");
@@ -65,7 +64,7 @@ void CRumbleComponent_UpdateRumblePositions(UnkRumbleComponent_l9da364* self) {
         // The name gives a point of its own when it is set and is neither of two ids of the table.
         if (target && !SameId(it->name, base::global::CStrId::Empty()) && !SameId(it->name, GameManagerIdTable().field_0xd40) &&
             !SameId(it->name, IdTableSlot2128())) {
-            u64 hash = reinterpret_cast<const UnkStringEntry*>(it->name.data)->buffer.key;
+            u64 hash = it->name.data->string.key;
             found = fn_710117364c(target, &hash, reinterpret_cast<UnkGrappleAnswer_b50*>(&point));
         }
         if (found) {

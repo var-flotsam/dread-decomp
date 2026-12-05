@@ -10,7 +10,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/reflection.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
@@ -23,7 +23,7 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 extern "C" int __cxa_guard_acquire(u64* guard);
 extern "C" void __cxa_guard_release(u64* guard);
@@ -248,9 +248,9 @@ void* fn_71011a3234(UnkScenarioLayer_ovb0032* layers, u32 index, UnkScenarioKey_
 
 // The text of a string id, counting the use; "" when it has none.
 static inline const char* TextOrEmpty_ovb0032(const CStrId& id) {
-    UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-    ++entry->tail.field_0x44;
-    const char* text = entry->buffer.data;
+    StringPoolEntry* entry = id.data;
+    ++entry->reads;
+    const char* text = entry->string.data;
     return text ? text : g_empty_text;
 }
 

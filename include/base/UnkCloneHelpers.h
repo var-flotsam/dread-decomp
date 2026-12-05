@@ -9,6 +9,7 @@
 #include "UnkClone.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkBlockFreeList.h"
+#include "base/UnkBlockPool.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "base/UnkCountedResource.h"
@@ -1086,38 +1087,13 @@ void refl_CallbackBaseDeletingDtor(char* self) {
 // pool and makes it the list's allocator. Layouts and names are placeholders.
 
 
-// The block pool's free list is UnkBlockFreeList (base/UnkBlockFreeList.h).
+// The block pool is UnkBlockPool (base/UnkBlockPool.h), its free list UnkBlockFreeList
+// (base/UnkBlockFreeList.h).
 
 namespace base {
 // vtable(): the list's; base_vtable(): its base's.
 template <class Tag>
 struct UnkPoolListTraits;
-
-// An allocator handing out blocks of a buffer taken from `parent`.
-struct UnkBlockPool {
-    char* vtable;
-    IAllocator* parent;
-    UnkBlockFreeList blocks;
-    u32 field_0x38;
-    bool field_0x3c;
-
-    void Init() {
-        vtable = g_unk_7101a1a4c8 + 0x10;
-        parent = nullptr;
-        fn_710008377c(&blocks);
-    }
-    ~UnkBlockPool() {
-        vtable = g_unk_7101a1a4c8 + 0x10;
-        Release();
-    }
-    void Release() {
-        if (void* b = blocks.buffer) {
-            fn_71000837f4(&blocks);
-            parent->Free(b);
-            parent = nullptr;
-        }
-    }
-};
 
 template <class Tag, u32 Next>
 struct UnkPoolListBase {

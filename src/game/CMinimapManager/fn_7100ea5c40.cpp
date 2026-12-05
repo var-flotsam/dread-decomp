@@ -4,7 +4,7 @@
 // the first non-empty bucket and first node on if they were this one's, destroys the node's
 // value and frees the node; a stale iterator is reset to the end first.
 #include "base/global/CRntVector.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "game/UnkTU2566.h"
 
 using base::global::UnkPoolIter;

@@ -6,7 +6,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 
 using base::global::StringPoolEntry;
 using base::global::StringPool;

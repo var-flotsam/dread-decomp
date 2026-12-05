@@ -3,12 +3,12 @@
 // no entry qualifies. Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 // The global object as this function reads it: one more flag than game/UnkGlobal_710b372a98.h shows.
 struct UnkGlobalView_l1c12a8 {
@@ -59,9 +59,9 @@ struct UnkSlotsOwner_ovb0176;
 
 // Whether the id's text contains `str`; reading the text counts a use.
 static inline bool NameContains(const CStrId& id, const char* str) {
-    UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-    ++entry->tail.field_0x44;
-    return id.data != &g_string_pool->empty && CRntString_Contains(&entry->buffer, str);
+    StringPoolEntry* entry = id.data;
+    ++entry->reads;
+    return id.data != &g_string_pool->empty && CRntString_Contains(&entry->string, str);
 }
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.

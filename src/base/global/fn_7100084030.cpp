@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 #include "base/global/UnkStringHeap.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 
 using base::global::UnkStringBlock;
 using base::global::UnkStringBlockClass;

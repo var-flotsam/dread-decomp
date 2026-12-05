@@ -6,7 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "../../../src/game_s7/UnkPropBagS7.h"
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
@@ -20,7 +20,7 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 // As src/game/CAreaMusicComponent/CAreaMusicComponent_b52.cpp declares it.
 void fn_7100718388(void* self, void* arg);
@@ -41,15 +41,15 @@ struct UnkPlayingHandle_ovb0074 {
 
 // The text of a string id (its use count at +0x44 goes up first).
 static inline const CRntString* Text(base::global::StringPoolEntry* data) {
-    UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(data);
-    ++entry->tail.field_0x44;
-    return &entry->buffer;
+    StringPoolEntry* entry = data;
+    ++entry->reads;
+    return &entry->string;
 }
 
 // The text of a file path; its use count goes up first (as a shared name's, game_s7/UnkPropBagS7.h).
 static inline const CRntString* PathText(const CFilePathStrId& path) {
     ++reinterpret_cast<unk_prop_bag::UnkName*>(path.data)->use_count;
-    return &reinterpret_cast<UnkStringEntry*>(path.data)->buffer;
+    return &reinterpret_cast<StringPoolEntry*>(path.data)->string;
 }
 
 // The file path of a string id's text.

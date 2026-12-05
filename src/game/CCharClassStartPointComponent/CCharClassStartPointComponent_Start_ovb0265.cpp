@@ -11,7 +11,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CElectricReactionComponent.h"
 #include "game/CElevatorUsableComponent.h"

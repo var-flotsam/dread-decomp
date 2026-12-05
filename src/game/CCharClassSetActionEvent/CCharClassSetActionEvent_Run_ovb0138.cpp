@@ -5,7 +5,6 @@
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
 #include "game/CAttackComponent.h"
 #include "types.h"
 
@@ -55,7 +54,7 @@ void CCharClassSetActionEvent_ApplyActionToActorByProbability(UnkSetActionEvent_
     }
     if (void* animation = actor->animation) {
         u32 flag = self->flag;
-        u64 hash = reinterpret_cast<base::global::UnkStringEntry*>(self->action.data)->buffer.key;
+        u64 hash = self->action.data->string.key;
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = flag;
         f32 v = (f32)self->value;
