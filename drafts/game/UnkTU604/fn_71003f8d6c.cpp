@@ -1,7 +1,7 @@
 // Unit 604 of tools/tu_map.py: files an actor under the group keyed by its AI group (making the group on first
 // use); a later actor of the group has the weak handle of the group's last member stored in its slot.
 // Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2704.h"
@@ -17,7 +17,7 @@ template <>
 struct base::UnkListOwnerTraits<UnkPoolNodeList_b256> {
     static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a32660); }
     static char* base_vtable() { return reinterpret_cast<char*>(g_unk_7101a32680); }
-    static char* member_vtable() { return g_unk_7101a1a4c8; }
+    static char* member_vtable() { return g_block_pool_vtable; }
 };
 
 char* fn_71003f9d0c(char* dst, char* src);
@@ -99,7 +99,7 @@ static inline void DestroyNodeList(char* self) {
     *reinterpret_cast<char**>(self + 0x20) = nullptr;
     *reinterpret_cast<char**>(self + 0x30) = Traits::member_vtable() + 0x10;
     if (char* p = *reinterpret_cast<char**>(self + 0x60)) {
-        fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self + 0x40));
+        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self + 0x40));
         (*reinterpret_cast<IAllocator**>(self + 0x38))->Free(p);
         *reinterpret_cast<char**>(self + 0x38) = nullptr;
     }

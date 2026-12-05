@@ -1,10 +1,10 @@
 #pragma once
 
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkPathNode.h"
 #include "types.h"
 
-using UnkPathMap = base::global::UnkBucketSet<UnkPathNode>;
+using UnkPathMap = base::global::ChainedHashSet<UnkPathNode>;
 
 // Stops (node null) at the end or once the map has changed.
 struct UnkPathMapIterator {

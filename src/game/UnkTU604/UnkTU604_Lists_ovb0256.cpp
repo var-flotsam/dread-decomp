@@ -1,6 +1,6 @@
 // Unit 604 of tools/tu_map.py (no name hint): destructors of pooled node lists (the node's destructor body
 // inlined into its owners) and a lookup that clears a slot's reference. Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkListEntry_b256.h"
@@ -19,7 +19,7 @@ template <>
 struct base::UnkListOwnerTraits<UnkPoolNodeList_b256> {
     static char* vtable() { return reinterpret_cast<char*>(g_unk_7101a32660); }
     static char* base_vtable() { return reinterpret_cast<char*>(g_unk_7101a32680); }
-    static char* member_vtable() { return g_unk_7101a1a4c8; }
+    static char* member_vtable() { return g_block_pool_vtable; }
 };
 
 // The destructor of one pooled list (the deleting form's body without the free).
@@ -34,7 +34,7 @@ static inline void DestroyNodeList(char* self) {
     *reinterpret_cast<char**>(self + 0x20) = nullptr;
     *reinterpret_cast<char**>(self + 0x30) = Traits::member_vtable() + 0x10;
     if (char* p = *reinterpret_cast<char**>(self + 0x60)) {
-        fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self + 0x40));
+        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self + 0x40));
         (*reinterpret_cast<IAllocator**>(self + 0x38))->Free(p);
         *reinterpret_cast<char**>(self + 0x38) = nullptr;
     }

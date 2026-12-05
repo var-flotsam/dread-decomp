@@ -1,6 +1,6 @@
 // Unit 1036: the copy constructor of a pooled list of reference-counted values (16-byte nodes; a source without
 // a pool only gives its allocator). Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU852.h"
 #include "types.h"
@@ -23,7 +23,7 @@ struct UnkCountedNode_b260 {
 struct UnkCountedPool_b260 {
     char* vtable;
     base::IAllocator* parent;
-    UnkBlockFreeList blocks;
+    BlockFreeList blocks;
 };
 
 struct UnkCountedList_b260 {
@@ -58,9 +58,9 @@ void fn_71006a15c8(UnkCountedList_b260* self, const UnkCountedList_b260* other) 
     self->allocator = GetDefaultAllocator();
     self->flags = 0x13;
     self->vtable = reinterpret_cast<char*>(g_unk_7101a4d8f8) + 0x10;
-    self->pool.vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool.vtable = g_block_pool_vtable + 0x10;
     self->pool.parent = nullptr;
-    fn_710008377c(&self->pool.blocks);
+    BlockFreeList_Construct(&self->pool.blocks);
     self->field_0x68 = 0;
     self->field_0x6c = false;
     u32 flags = other->flags;
@@ -72,7 +72,7 @@ void fn_71006a15c8(UnkCountedList_b260* self, const UnkCountedList_b260* other) 
     }
     u64 other_size = other->pool.blocks.size;
     if (void* buffer = self->pool.blocks.buffer) {
-        fn_71000837f4(&self->pool.blocks);
+        BlockFreeList_Reset(&self->pool.blocks);
         self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
@@ -80,7 +80,7 @@ void fn_71006a15c8(UnkCountedList_b260* self, const UnkCountedList_b260* other) 
     if (size) {
         self->pool.parent = source;
         void* buffer = source->Allocate(size, 8, flags);
-        fn_710008378c(&self->pool.blocks, buffer, size, 0x10);
+        BlockFreeList_Init(&self->pool.blocks, buffer, size, 0x10);
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(self) +
                                                             __builtin_offsetof(UnkCountedList_b260, pool));

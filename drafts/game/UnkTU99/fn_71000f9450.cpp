@@ -388,7 +388,7 @@ struct UnkPlayingHandle_ovb0074 {
 
 struct UnkVoicePool_b56;
 struct UnkSoundVoice2_b56;
-u64 fn_7100083854(UnkVoicePool_b56* self, UnkSoundVoice2_b56* voice);
+u64 BlockFreeList_IndexOf(UnkVoicePool_b56* self, UnkSoundVoice2_b56* voice);
 
 // A slot of the voice statistics: what the handle of a voice points at.
 struct UnkVoiceStat_b0185 {

@@ -1,13 +1,13 @@
 #include "base/global/CRntVector.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "types.h"
 #include "base/global/timeline/CEvent.h"
 
 struct UnkResBucket_b257j;
 
-// The resource registry's chained set (base/global/UnkBucketSet.h), the path map at +0x10 of the
+// The resource registry's chained set (base/global/ChainedHashSet.h), the path map at +0x10 of the
 // registry (src/base/UnkResRegistry.cpp).
-using UnkResSetInit_b257j = base::global::UnkBucketSet<UnkResBucket_b257j>;
+using UnkResSetInit_b257j = base::global::ChainedHashSet<UnkResBucket_b257j>;
 
 void fn_71000e9d60(void* set, u32 buckets, u32 flags) {
     UnkResSetInit_b257j* self = static_cast<UnkResSetInit_b257j*>(set);

@@ -7,7 +7,7 @@
 
 struct UnkPooledChainedMap {
     UnkChainedMap map;
-    base::UnkBlockPool pool;  // 0x48
+    base::BlockPool pool;  // 0x48
 };
 static_assert(__builtin_offsetof(UnkPooledChainedMap, pool) == 0x48, "UnkPooledChainedMap layout");
 

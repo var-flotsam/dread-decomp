@@ -4,7 +4,7 @@
 // or the name is split at '@' (fn_7100b6f1a8) over the labels in turn, the labels left over blanked.
 // Names and layouts are placeholders.
 #include "UnkClone.h"
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -43,16 +43,16 @@ struct UnkScrollStrList_lb75894 {
     u64 field_0x30;
     void* pool_vtable;              // 0x38
     base::IAllocator* pool_allocator;  // 0x40
-    UnkBlockFreeList free_list;     // 0x48
+    BlockFreeList free_list;     // 0x48
     u32 field_0x70;
     u8 field_0x74;
 
     UnkScrollStrList_lb75894()
         : count(0), head(nullptr), tail(nullptr), field_0x20(0x10), allocator(GetDefaultAllocator()), field_0x30(0) {
         vtable = g_unk_7101a9e928 + 2;
-        pool_vtable = g_unk_7101a1a4c8 + 0x10;
+        pool_vtable = g_block_pool_vtable + 0x10;
         pool_allocator = nullptr;
-        fn_710008377c(&free_list);
+        BlockFreeList_Construct(&free_list);
         field_0x70 = 0;
         field_0x74 = 0;
     }

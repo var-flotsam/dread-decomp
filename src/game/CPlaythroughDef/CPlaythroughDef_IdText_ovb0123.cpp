@@ -2,7 +2,7 @@
 // it from a comma-separated string (split by fn_71002f271c into a string list, base/UnkNodeOwner.h,
 // destroyed by fn_71002f2974); fn_71002f2478 joins it back with commas. Names and layouts are
 // placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneRecords.h"
 #include "base/UnkNodeOwner.h"
@@ -59,9 +59,9 @@ void fn_71002f25ec(UnkPlaythroughIdsOwner_ovb0123* self, const char* const* text
     tokens.field_0x20 = GetDefaultAllocator();
     *reinterpret_cast<u32*>(tokens.pad_0x28) = 0x13;
     tokens.vtable = g_unk_7101a222a8 + 2;
-    tokens.field_0x30 = g_unk_7101a1a4c8 + 0x10;
+    tokens.field_0x30 = g_block_pool_vtable + 0x10;
     tokens.field_0x38 = nullptr;
-    fn_710008377c(&tokens.field_0x40);
+    BlockFreeList_Construct(&tokens.field_0x40);
     *reinterpret_cast<u32*>(tokens.pad_0x68) = 0;
     tokens.field_0x6c = 0;
     fn_71002f271c(*text, ",", &tokens);

@@ -1,6 +1,6 @@
 // The constructor of the object of unit 51, whose reflected class base::input::CRumbleManager::
 // CTunableRumbleManager names the file (the object's own type is unverified; base/input/UnkRumbleManager.h).
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/math/UnkZeroVector3.h"
 
@@ -53,10 +53,10 @@ void fn_71000733e4(UnkRumbleManager* self) {
     base::IAllocator* a = GetDefaultAllocator();
     m->last = nullptr;
     m->first = nullptr;
-    m->pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    m->pool_vtable = g_block_pool_vtable + 0x10;
     m->buckets.allocator = a;
     m->field_0x50 = 0;
-    fn_710008377c(&m->pool);
+    BlockFreeList_Construct(&m->pool);
     m->field_0x80 = 0;
     m->field_0x84 = false;
     fn_7100075958(m, 0xb, 0x200);
@@ -67,7 +67,7 @@ void fn_71000733e4(UnkRumbleManager* self) {
     self->field_0x2170 = 0xf;
     self->alloc_0x2178 = GetDefaultAllocator();
     self->field_0x2180 = 0;
-    fn_710008377c(&self->pool_0x2190);
+    BlockFreeList_Construct(&self->pool_0x2190);
     self->field_0x21c0 = 0;
     self->field_0x21b8 = 0;
     self->field_0x21c8 = 10;

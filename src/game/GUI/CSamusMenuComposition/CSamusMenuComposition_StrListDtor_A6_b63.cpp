@@ -19,7 +19,7 @@ struct UnkStrListOwner_A6_b63 {
     u8 pad_0x30[8];
     void* field_0x38;
     base::IAllocator* field_0x40;
-    UnkBlockFreeList field_0x48;  // the sub-object's free list; its buffer is at +0x68
+    BlockFreeList field_0x48;  // the sub-object's free list; its buffer is at +0x68
     u8 pad_0x70[4];
     u8 field_0x74;
 
@@ -40,9 +40,9 @@ void fn_7100b6f3c0(UnkStrListOwner_A6_b63* self) {
     self->count = 0;
     __builtin_memset(&self->head, 0, 16);
     self->allocator = nullptr;
-    self->field_0x38 = g_unk_7101a1a4c8 + 0x10;
+    self->field_0x38 = g_block_pool_vtable + 0x10;
     if (void* block = self->field_0x48.buffer) {
-        fn_71000837f4(&self->field_0x48);
+        BlockFreeList_Reset(&self->field_0x48);
         self->field_0x40->Free(block);
         self->field_0x40 = nullptr;
     }

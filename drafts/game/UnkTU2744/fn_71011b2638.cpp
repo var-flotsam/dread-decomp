@@ -1,6 +1,6 @@
 // Unit 2744 (gui manager): destructor of a large manager object; tears down its members last to first.
 // Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/file/nx/CDeviceNX.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -154,7 +154,7 @@ struct UnkGuiManager_l1b2638 {
     u8 pad_0xde8[8];
     void* vtable_0xdf0;                            // 0xdf0
     UnkAlloc_l1b2638* alloc_0xdf8;                 // 0xdf8
-    UnkBlockFreeList free_list;                    // 0xe00
+    BlockFreeList free_list;                    // 0xe00
     u8 pad_0xe28[4];
     u8 flag_0xe2c;                                 // 0xe2c
 };
@@ -179,10 +179,10 @@ void fn_71011b2638(UnkGuiManager_l1b2638* self) {
     self->flag_0xe2c = 1;
     FreeList(self);
     self->list_alloc = nullptr;
-    self->vtable_0xdf0 = g_unk_7101a1a4c8 + 0x10;
+    self->vtable_0xdf0 = g_block_pool_vtable + 0x10;
     void* buffer = self->free_list.buffer;
     if (buffer) {
-        fn_71000837f4(&self->free_list);
+        BlockFreeList_Reset(&self->free_list);
         self->alloc_0xdf8->Free(buffer);
         self->alloc_0xdf8 = nullptr;
         self->vtable_0xdb8 = g_unk_7101cb58a8 + 0x10;

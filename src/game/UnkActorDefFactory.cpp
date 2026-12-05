@@ -7,7 +7,7 @@
 // layouts are placeholders inferred from the code.
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/animation/CBlendSpace1D.h"
 #include "base/global/CRntVector.h"
@@ -24,7 +24,7 @@
 #include "game/animtree/CAnimTreeRes.h"
 #include "types.h"
 
-using base::UnkBlockPool;
+using base::BlockPool;
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
@@ -57,14 +57,14 @@ struct UnkActorDefMap {
     union {
         u32 version;
     };
-    UnkBlockPool pool;
+    BlockPool pool;
 
     UnkActorDefMap()
         : buckets(0xe), first_bucket(-1), first_node(nullptr), allocator(GetDefaultAllocator()), flags(0xe), count(0),
           version(1) {
         pool.Init();
-        pool.field_0x38 = 0;
-        pool.field_0x3c = false;
+        pool.used_blocks = 0;
+        pool.ignore_frees = false;
     }
 };
 static_assert(sizeof(UnkActorDefMap) == 0x90, "UnkActorDefMap layout");

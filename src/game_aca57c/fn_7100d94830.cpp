@@ -1,7 +1,7 @@
 // Erase by key from five hash maps keyed by object pointers (hashed by the two words at +0x30 of
 // the object): find the node and its predecessor, then hand the iterator to the map's erase.
 // Each map type has its own bucket getter and erase.
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkHashIter.h"
 #include "game/UnkHashKeyObj.h"
 #include "game/UnkHashNode.h"

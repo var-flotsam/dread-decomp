@@ -8,7 +8,7 @@
 
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -294,7 +294,7 @@ void refl_ListOwnerDeletingDtor(char* self) {
     *reinterpret_cast<char**>(self + 0x20) = nullptr;
     *reinterpret_cast<char**>(self + 0x30) = Traits::member_vtable() + 0x10;
     if (char* p = *reinterpret_cast<char**>(self + 0x60)) {
-        fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self + 0x40));
+        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self + 0x40));
         (*reinterpret_cast<IAllocator**>(self + 0x38))->Free(p);
         *reinterpret_cast<char**>(self + 0x38) = nullptr;
     }

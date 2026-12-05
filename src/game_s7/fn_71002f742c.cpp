@@ -5,7 +5,7 @@
 // count still the one read at the start). fn_7100d94220 and its copies take the map at 8.
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkPathIdList_7100d94220.h"
 #include "game/UnkPathMapIterator.h"
 #include "game/UnkPathNode.h"

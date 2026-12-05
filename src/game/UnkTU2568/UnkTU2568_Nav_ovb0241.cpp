@@ -7,7 +7,7 @@
 // can reach each other; fn_7100ec1710 finds which of a list of candidate points is nearest to a goal
 // by running a navigation query from each (creating the manager on first use). Names and layouts
 // are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCountedResource.h"
 #include "base/UnkDestructors.h"
@@ -139,7 +139,7 @@ struct UnkNavNodePool_af414 {
     UnkNavNode_af414* tail;
     base::IAllocator* allocator;
     u32 flags;
-    base::UnkBlockPool pool;  // 0x30
+    base::BlockPool pool;  // 0x30
 
     void FreeNodes() {
         for (UnkNavNode_af414* n = head; n;) {
@@ -156,13 +156,13 @@ struct UnkNavNodePool_af414 {
 
 void fn_7100ebf414(UnkNavNodePool_af414* self) {
     self->vtable = g_unk_7101ca9f70 + 0x10;
-    self->pool.field_0x3c = true;
+    self->pool.ignore_frees = true;
     self->FreeNodes();
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
     self->allocator = nullptr;
-    self->pool.~UnkBlockPool();
+    self->pool.~BlockPool();
     self->vtable = reinterpret_cast<char*>(g_unk_7101ca9f90) + 0x10;
     self->FreeNodes();
     self->count = 0;

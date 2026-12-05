@@ -106,7 +106,7 @@ void fn_7100a0e310(UnkBreakableTileGroupSonarTarget_la0e310* self, const CVector
                 continue;
             g_unk_71727436c0.free--;
             marker = static_cast<UnkTileMarker_la0e310*>(
-                fn_7100083804(reinterpret_cast<UnkVoicePool_b56*>(g_unk_71727436c0.allocator)));
+                BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(g_unk_71727436c0.allocator)));
             void* owner = g_unk_71727436b8;
             UnkCallback_la0e310 on_a = {self, fn_7100a0e69c};
             UnkCallback_la0e310 on_b = {self, fn_7100a0e71c};

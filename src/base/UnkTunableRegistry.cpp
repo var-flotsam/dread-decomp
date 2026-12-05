@@ -109,7 +109,7 @@ void fn_710013ec80(UnkTunableGroupArrays* self, u32 new_capacity) {
 #include <stdlib.h>
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/math/CVector.h"
@@ -193,9 +193,9 @@ struct UnkTunableTokens {
     UnkTunableToken* tail;
     base::IAllocator* allocator;
     u32 flags;
-    char* pool_vtable;  // +0x30: the node pool (base::UnkBlockPool's layout)
+    char* pool_vtable;  // +0x30: the node pool (base::BlockPool's layout)
     base::IAllocator* pool_parent;
-    UnkBlockFreeList pool_blocks;
+    BlockFreeList pool_blocks;
     u32 field_0x68;
     bool field_0x6c;
 };
@@ -433,9 +433,9 @@ bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {
                 tokens.allocator = GetDefaultAllocator();
                 tokens.flags = 0x13;
                 tokens.vtable = reinterpret_cast<char*>(g_unk_7101a1bcd0 + 2);
-                tokens.pool_vtable = g_unk_7101a1a4c8 + 0x10;
+                tokens.pool_vtable = g_block_pool_vtable + 0x10;
                 tokens.pool_parent = nullptr;
-                fn_710008377c(&tokens.pool_blocks);
+                BlockFreeList_Construct(&tokens.pool_blocks);
                 tokens.field_0x68 = 0;
                 tokens.field_0x6c = false;
                 fn_71000fc570(value.Data(), ",", &tokens);

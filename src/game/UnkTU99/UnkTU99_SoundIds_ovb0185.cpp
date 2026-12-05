@@ -335,7 +335,7 @@ UnkPlayingHandle_ovb0074 fn_71000fe418(void* member, StringPoolEntry** path, u32
             continue;
         if (v->field_0x104 < 0.0f) {
             UnkSndPlaying_b0185* playing = reinterpret_cast<UnkSndPlaying_b0185*>(self);
-            u32 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(playing->pool),
+            u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(playing->pool),
                                       reinterpret_cast<UnkSoundVoice2_b56*>(v));
             UnkVoiceStat_b0185* stat = playing->stats + index;
             result = {stat, stat->released};

@@ -7,7 +7,7 @@
 // and the sub-object's block, then the base part runs the list cleanup again. Each user names its
 // node type (the offset of the next link) and the two vtables. Names and layouts are placeholders.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -29,7 +29,7 @@ struct UnkNodeOwner {
     u8 pad_0x28[8];
     void* field_0x30;
     base::IAllocator* field_0x38;
-    UnkBlockFreeList field_0x40;  // the sub-object's free list; its buffer is at +0x60
+    BlockFreeList field_0x40;  // the sub-object's free list; its buffer is at +0x60
     u8 pad_0x68[4];
     u8 field_0x6c;
 
@@ -50,9 +50,9 @@ struct UnkNodeOwner {
         field_0x10 = nullptr;
         field_0x18 = nullptr;
         field_0x20 = nullptr;
-        field_0x30 = g_unk_7101a1a4c8 + 0x10;
+        field_0x30 = g_block_pool_vtable + 0x10;
         if (void* block = field_0x40.buffer) {
-            fn_71000837f4(&field_0x40);
+            BlockFreeList_Reset(&field_0x40);
             field_0x38->Free(block);
             field_0x38 = nullptr;
         }

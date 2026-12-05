@@ -3,7 +3,7 @@
 // in the order they were first seen. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkHashStream.h"
 #include "base/global/CRntVector.h"
 #include "game/CGoliathXBurstProjectionBombMovement.h"
@@ -52,15 +52,15 @@ struct UnkWeldMap_le3dc3c {
     UnkWeldNode_le3dc3c* head;      // 0x40
     char* pool_vtable;              // 0x48
     IAllocator* pool_parent;      // 0x50
-    UnkBlockFreeList pool_blocks;   // 0x58
+    BlockFreeList pool_blocks;   // 0x58
     u32 field_0x80;
     bool field_0x84;
 
     UnkWeldMap_le3dc3c()
         : allocator(GetDefaultAllocator()), flags(0xe), count(0), buckets(nullptr), bucket_count(0), bucket_capacity(0),
           bucket_step(10), field_0x24(true), bucket_flags(0xe), bucket_allocator(GetDefaultAllocator()), tail(nullptr),
-          head(nullptr), pool_vtable(g_unk_7101a1a4c8 + 0x10), pool_parent(nullptr) {
-        fn_710008377c(&pool_blocks);
+          head(nullptr), pool_vtable(g_block_pool_vtable + 0x10), pool_parent(nullptr) {
+        BlockFreeList_Construct(&pool_blocks);
         field_0x80 = 0;
         field_0x84 = false;
     }

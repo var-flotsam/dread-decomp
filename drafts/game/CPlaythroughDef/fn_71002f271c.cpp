@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -48,7 +48,7 @@ inline void ReserveTokens(UnkPlaythroughTokens_ovb0123* out, u32 n) {
     base::IAllocator* alloc = own ? own : list;
     u32 flags = *reinterpret_cast<u32*>(out->pad_0x28);
     if (void* block = out->field_0x40.buffer) {
-        fn_71000837f4(&out->field_0x40);
+        BlockFreeList_Reset(&out->field_0x40);
         out->field_0x38->Free(block);
         out->field_0x38 = nullptr;
     }
@@ -57,7 +57,7 @@ inline void ReserveTokens(UnkPlaythroughTokens_ovb0123* out, u32 n) {
             alloc = GetDefaultAllocator();
         out->field_0x38 = alloc;
         u64 size = n * sizeof(UnkSplitToken_l2f271c);
-        fn_710008378c(&out->field_0x40, alloc->Allocate(size, 8, flags), size, sizeof(UnkSplitToken_l2f271c));
+        BlockFreeList_Init(&out->field_0x40, alloc->Allocate(size, 8, flags), size, sizeof(UnkSplitToken_l2f271c));
     }
     out->field_0x20 = reinterpret_cast<base::IAllocator*>(&out->field_0x30);
 }

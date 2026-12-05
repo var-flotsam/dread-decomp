@@ -7,7 +7,7 @@
 #include <string.h>
 
 #include "base/global/CRntDictionary.h"
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkCloneHelpers.h"
@@ -58,7 +58,7 @@ void fn_71011a96d4(char* self) {
         *reinterpret_cast<char**>(self + 0x40) = nullptr;
     }
     *reinterpret_cast<char**>(self) = nullptr;
-    reinterpret_cast<base::UnkBlockPool*>(self + 0x48)->~UnkBlockPool();
+    reinterpret_cast<base::BlockPool*>(self + 0x48)->~BlockPool();
     fn_71011ab1d0(self);
 }
 

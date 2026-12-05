@@ -5,7 +5,7 @@
 #include "base/UnkResKey.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -22,7 +22,7 @@ struct UnkResLoadPathNode {
 };
 
 // A chained map of paths to resources (the registry's at +0x10, and each type node's at +0x8).
-using UnkResLoadPathMap = base::global::UnkBucketSet<UnkResLoadPathNode>;
+using UnkResLoadPathMap = base::global::ChainedHashSet<UnkResLoadPathNode>;
 
 // A type's node: its name, its paths and the next node in the bucket.
 struct UnkResLoadTypeNode {
@@ -32,7 +32,7 @@ struct UnkResLoadTypeNode {
 };
 
 // The registry's type map, with its node pool.
-using UnkResLoadTypeMap = base::global::UnkPooledBucketSet<UnkResLoadTypeNode>;
+using UnkResLoadTypeMap = base::global::PooledChainedHashSet<UnkResLoadTypeNode>;
 
 // An iterator into the type map.
 struct UnkResLoadTypeIter {

@@ -13,7 +13,7 @@
 // they share besides the layout is in base/global/StringPoolInternals.h.
 
 #include "base/global/CRntString.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "types.h"
 
 namespace base::global {
@@ -58,10 +58,10 @@ struct StringPoolNode {
 };
 static_assert(sizeof(StringPoolNode) == 0x58, "StringPoolNode layout");
 
-// The pool's entries by key: a chained hash set (base/global/UnkBucketSet.h) followed by the block pool
+// The pool's entries by key: a chained hash set (base/global/ChainedHashSet.h) followed by the block pool
 // its nodes come from. Built with as many buckets as nodes (StringPool_Capacity, FilePathPool_Capacity).
 // The name is inferred.
-using StringPoolSet = UnkPooledBucketSet<StringPoolNode>;
+using StringPoolSet = PooledChainedHashSet<StringPoolNode>;
 
 // The pool. The names of the type and its members are inferred.
 struct StringPool {
@@ -89,4 +89,4 @@ static_assert(sizeof(StringPool) == 0xe8, "StringPool layout");
 void StringPoolSet_Reserve(base::global::StringPoolSet* set, u32 buckets, u32 nodes);
 // Tears the set down: frees every node, empties the buckets, releases the node pool's memory and
 // frees the bucket array.
-void fn_71000800dc(base::global::StringPoolSet* set);
+void StringPoolSet_Destroy(base::global::StringPoolSet* set);

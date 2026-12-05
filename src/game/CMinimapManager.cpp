@@ -730,7 +730,7 @@ void fn_7100e9d1f8(UnkMinimapOwner* self, s32 kind) {
 // ---- The owner's constructor (fn_7100e8c114) ----
 // The same object as UnkMinimapOwner, laid out as its constructor builds it.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 
 void fn_7100eb2cc0(void* self, u32 a, u32 b);         // sets up the pooled set at 0xd64210
 
@@ -868,7 +868,7 @@ struct UnkMinimapPooledSet {
     u32 field_0x48;
     char* pool_vtable;  // 0x50
     base::IAllocator* pool_parent;
-    UnkBlockFreeList pool_blocks;  // 0x60
+    BlockFreeList pool_blocks;  // 0x60
     u32 pool_field_0x38;
     bool pool_field_0x3c;
 };
@@ -1071,9 +1071,9 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     set.flags = 0xe;
     set.count = 0;
     set.field_0x48 = 1;
-    set.pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    set.pool_vtable = g_block_pool_vtable + 0x10;
     set.pool_parent = nullptr;
-    fn_710008377c(&set.pool_blocks);
+    BlockFreeList_Construct(&set.pool_blocks);
     set.pool_field_0x38 = 0;
     set.pool_field_0x3c = false;
     fn_7100eb2cc0(&set, 0x7d, 500);

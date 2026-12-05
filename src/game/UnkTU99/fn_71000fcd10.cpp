@@ -79,7 +79,7 @@ UnkSoundHandle fn_71000fcd10(UnkSoundSystemATK* self, const CStrId& id, bool low
     if (!found) {
         result = {g_unk_7108b6c460.ref, g_unk_7108b6c460.serial};
     } else {
-        u32 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(system->pool),
+        u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(system->pool),
                                   reinterpret_cast<UnkSoundVoice2_b56*>(found));
         UnkVoiceStat* stat = system->stats + index;
         result = {reinterpret_cast<UnkSoundRef*>(stat), stat->serial};

@@ -1,6 +1,6 @@
 // Unit 2553 of tools/tu_map.py (no reliable name; hint CGameManager::CTunableGameManager): resetting a
 // string-id keyed map and its block pool. Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
@@ -28,9 +28,9 @@ void fn_7100de7c70(char* self_) {
     self->map.Clear();
     self->map.allocator = nullptr;
     void* block = self->pool_block;
-    self->pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool_vtable = g_block_pool_vtable + 0x10;
     if (block) {
-        fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self->pool_list));
+        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self->pool_list));
         self->pool_allocator->Free(block);
         self->pool_allocator = nullptr;
     }

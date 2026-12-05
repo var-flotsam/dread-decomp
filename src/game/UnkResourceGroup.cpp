@@ -9,7 +9,7 @@
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU23.h"
@@ -102,7 +102,7 @@ struct UnkResourceSetNode {
 };
 
 // version counts removals: an iteration stops when it moves.
-using UnkResourceSet = base::global::UnkBucketSet<UnkResourceSetNode>;
+using UnkResourceSet = base::global::ChainedHashSet<UnkResourceSetNode>;
 
 struct UnkResourceGroup {
     u8 pad_0x0[0x8];

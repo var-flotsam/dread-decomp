@@ -43,7 +43,7 @@ struct UnkTokenList_0x70 {
     u32 field_0x28;
     void* vtable2;
     void* field_0x38;
-    UnkBlockFreeList field_0x40;
+    BlockFreeList field_0x40;
     u32 field_0x68;
     u8 field_0x6c;
 };
@@ -78,9 +78,9 @@ UnkGuiDisplayObject* fn_71011d9508(UnkGuiDisplayObject* self, const char* const*
     list.allocator = GetDefaultAllocator();
     list.field_0x28 = 0x13;
     list.vtable = g_unk_7101a838c8 + 0x10;
-    list.vtable2 = g_unk_7101a1a4c8 + 0x10;
+    list.vtable2 = g_block_pool_vtable + 0x10;
     list.field_0x38 = nullptr;
-    fn_710008377c(&list.field_0x40);
+    BlockFreeList_Construct(&list.field_0x40);
     list.field_0x68 = 0;
     list.field_0x6c = 0;
     fn_71009319dc(*path, ".", &list);

@@ -1,7 +1,7 @@
 // Unit 604: the copy constructor of a list of 8-byte values in 0x10-byte nodes over an embedded block
 // pool: the pool is sized like the other's, then the other's values are appended in order. Names and
 // layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU604.h"
@@ -19,7 +19,7 @@ struct UnkValueList_l3f9d0c {
     UnkValueNode_l3f9d0c* tail;     // 0x18
     base::IAllocator* allocator;  // 0x20: the pool once it has one
     u32 flags;                      // 0x28
-    base::UnkBlockPool pool;        // 0x30
+    base::BlockPool pool;        // 0x30
 };
 static_assert(__builtin_offsetof(UnkValueList_l3f9d0c, pool) == 0x30, "");
 
@@ -34,8 +34,8 @@ void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other
     self->allocator = allocator;
     self->vtable = g_unk_7101a32660 + 2;
     self->pool.Init();
-    self->pool.field_0x38 = 0;
-    self->pool.field_0x3c = false;
+    self->pool.used_blocks = 0;
+    self->pool.ignore_frees = false;
     u32 flags = other->flags;
     self->flags = flags;
 
@@ -49,7 +49,7 @@ void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other
     if (n) {
         self->pool.parent = parent;
         u64 size = (u64)n * sizeof(Node);
-        fn_710008378c(&self->pool.blocks, parent->Allocate(size, 8, flags), size, sizeof(Node));
+        BlockFreeList_Init(&self->pool.blocks, parent->Allocate(size, 8, flags), size, sizeof(Node));
     }
     // The pool's address, formed as an integer (as in base::UnkPoolList::Init).
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<u64>(self) + 0x30);

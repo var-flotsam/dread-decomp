@@ -33,11 +33,11 @@ struct UnkWidePoolListBase_b44a3 {
 };
 
 struct UnkWidePoolList_b44a3 : UnkWidePoolListBase_b44a3 {
-    base::UnkBlockPool pool;  // 0x38
+    base::BlockPool pool;  // 0x38
 
     ~UnkWidePoolList_b44a3() {
         vtable = g_unk_7101cb25b8 + 0x10;
-        pool.field_0x3c = true;
+        pool.ignore_frees = true;
         FreeNodes();
         count = 0;
         __builtin_memset(&head, 0, 0x10);
