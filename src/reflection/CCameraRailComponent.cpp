@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCameraRailComponent
-void fn_7100769f4c();
+base::reflection::CTypedValue fn_7100769f4c(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace SCameraRail { const base::reflection::CClass* refl_GetClass(); }
 namespace CCameraRailComponent {
 void refl_AddAttributes(CClass*) {}

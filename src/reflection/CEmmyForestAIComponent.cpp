@@ -20,8 +20,8 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEmmyForestAIComponent
-void fn_71004f337c();
-void fn_71004f33b0();
+base::reflection::CTypedValue fn_71004f337c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71004f33b0(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CEmmyForestAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

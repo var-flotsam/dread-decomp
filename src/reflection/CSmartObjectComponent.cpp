@@ -19,19 +19,19 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CSmartObjectComponent
-void fn_7100a04d10();
+base::reflection::CTypedValue fn_7100a04d10(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a01964(CFunction* fn, const char* name);
-void fn_7100a04e10();
+base::reflection::CTypedValue fn_7100a04e10(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a01ae0(CFunction* fn, const char* name);
-void fn_7100a04f10();
+base::reflection::CTypedValue fn_7100a04f10(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a01c5c(CFunction* fn, const char* name);
-void fn_7100a05010();
+base::reflection::CTypedValue fn_7100a05010(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a01dd8(CFunction* fn, const char* name);
-void fn_7100a05110();
+base::reflection::CTypedValue fn_7100a05110(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a01f54(CFunction* fn, const char* name);
-void fn_7100a051b8();
+base::reflection::CTypedValue fn_7100a051b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a020d0(CFunction* fn, const char* name);
-void fn_7100a05260();
+base::reflection::CTypedValue fn_7100a05260(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a0224c(CFunction* fn, const char* name);
 void fn_7100a023c8(CFunction* fn, const char* name);
 void fn_7100a02540(CFunction* fn, const char* name);

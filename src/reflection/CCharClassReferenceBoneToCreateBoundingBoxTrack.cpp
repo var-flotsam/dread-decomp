@@ -18,7 +18,7 @@ namespace base::global { class CName; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CName>::Get();
 
 // CCharClassReferenceBoneToCreateBoundingBoxTrack
-void fn_7100c47e64();
+base::reflection::CTypedValue fn_7100c47e64(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c47bb8(CFunction* fn, const char* name);
 void CCharClassReferenceBoneToCreateBoundingBoxTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Reference Bone To Create Bounding Box");

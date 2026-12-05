@@ -21,7 +21,7 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CTimelineComponent
-void fn_7100a2dbb4();
+base::reflection::CTypedValue fn_7100a2dbb4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a2d930(CFunction* fn);
 void fn_7100a2a998(CFunction* fn, const char* name);
 namespace CTimelineComponent {

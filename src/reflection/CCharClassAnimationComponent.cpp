@@ -21,7 +21,7 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassAnimationComponent
-void fn_7100711508();
+base::reflection::CTypedValue fn_7100711508(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710071108c(CFunction* fn, const char* name);
 namespace CCharClassAnimationComponent {
 void refl_AddAttributes(CClass*) {}

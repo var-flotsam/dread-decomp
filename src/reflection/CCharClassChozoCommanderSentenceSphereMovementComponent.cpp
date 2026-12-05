@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassChozoCommanderSentenceSphereMovementComponent
-void fn_7100459370();
+base::reflection::CTypedValue fn_7100459370(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71004590e4(CFunction* fn, const char* name);
 namespace CCharClassChozoCommanderSentenceSphereMovementComponent {
 void refl_AddAttributes(CClass*) {}

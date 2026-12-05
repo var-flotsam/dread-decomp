@@ -85,8 +85,8 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusMovement::CTunableSamusMovement, base::tunable::CTunable);
 
 // CSamusMovement
-void fn_71009f0f38();
-void fn_71009f0f7c();
+base::reflection::CTypedValue fn_71009f0f38(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71009f0f7c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009df12c(CFunction* fn, const char* name);
 namespace CSamusMovement {
 void refl_AddAttributes(CClass*) {}

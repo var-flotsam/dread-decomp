@@ -123,7 +123,11 @@ UnkReflValue fn_71008dcbb8(void*, char* obj) {
     fn_71008d5200(Target(obj));
     return MakeValue<base::reflection::ValueType<s32>, s32>(1);
 }
-UnkReflValue fn_71007adbe8(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(fn_71007aa610(Target(obj))); }
+// Registered by a hand-written source (src/game/CCutsceneComponent/fn_71007a2fb4.cpp), so declared as the
+// base::reflection::FunctionInvoker it is stored as.
+base::reflection::CTypedValue fn_71007adbe8(void* data, void* object, base::reflection::FunctionArguments* args) {
+    return MakeValue<base::reflection::ValueType<bool>, bool>(fn_71007aa610(Target(static_cast<char*>(object))));
+}
 UnkReflValue fn_71008dcc08(void*, char* obj) { return MakeValue<base::reflection::ValueType<bool>, bool>(OpenDoorUnlessOpen(Target(obj))); }
 
 UnkReflValue fn_7101132928(void*, char* obj) {

@@ -18,7 +18,7 @@ namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CSoundListenerComponent
-void fn_710090ee6c();
+base::reflection::CTypedValue fn_710090ee6c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710090e924(CFunction* fn, const char* name);
 void CSoundListenerComponent::refl_AddAttributes(CClass*) {}
 void CSoundListenerComponent::refl_AddFields(CClass* cls) {

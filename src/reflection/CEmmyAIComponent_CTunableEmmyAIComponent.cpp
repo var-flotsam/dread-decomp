@@ -36,7 +36,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<i
 
 // CEmmyAIComponent::CTunableEmmyAIComponent
 namespace CEmmyAIComponent::CTunableEmmyAIComponent { extern bool refl_fields_added asm("g_unk_71726e0bb0"); }
-void fn_7100564f50();
+base::reflection::CTypedValue fn_7100564f50(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053b4fc(CFunction* fn, const char* name);
 namespace CEmmyAIComponent::CTunableEmmyAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e0aa8"); }
 namespace CEmmyAIComponent::CTunableEmmyAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710053b678"); }
@@ -144,31 +144,31 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CEmmyAIComponent::CTunableEmmyAIComponent, base::tunable::CTunable);
 
 // CEmmyAIComponent
-void fn_7100565044();
+base::reflection::CTypedValue fn_7100565044(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053d6e8(CFunction* fn, const char* name);
-void fn_7100565114();
+base::reflection::CTypedValue fn_7100565114(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053d864(CFunction* fn, const char* name);
-void fn_71005651f8();
+base::reflection::CTypedValue fn_71005651f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053d9e0(CFunction* fn, const char* name);
-void fn_71005652f8();
+base::reflection::CTypedValue fn_71005652f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053db5c(CFunction* fn, const char* name);
-void fn_71005653dc();
+base::reflection::CTypedValue fn_71005653dc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053dcd8(CFunction* fn, const char* name);
-void fn_71005654e4();
+base::reflection::CTypedValue fn_71005654e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053de54(CFunction* fn, const char* name);
-void fn_71005655dc();
+base::reflection::CTypedValue fn_71005655dc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053dfd0(CFunction* fn, const char* name);
-void fn_71005656c0();
+base::reflection::CTypedValue fn_71005656c0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053e14c(CFunction* fn, const char* name);
-void fn_71005657a4();
+base::reflection::CTypedValue fn_71005657a4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053e2c8(CFunction* fn, const char* name);
-void fn_7100565888();
+base::reflection::CTypedValue fn_7100565888(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710053e444(CFunction* fn, const char* name);
-void fn_7100565954();
-void fn_7100565b44();
+base::reflection::CTypedValue fn_7100565954(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100565b44(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005659a8(CFunction* fn);
-void fn_7100565c1c();
-void fn_7100565c50();
+base::reflection::CTypedValue fn_7100565c1c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100565c50(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CEmmyAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

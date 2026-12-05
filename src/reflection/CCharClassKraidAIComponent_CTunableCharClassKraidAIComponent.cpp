@@ -73,7 +73,7 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent, base::tunable::CTunable);
 
 // CCharClassKraidAIComponent
-void fn_71005faa98();
+base::reflection::CTypedValue fn_71005faa98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005fa5e4(CFunction* fn, const char* name);
 namespace CCharClassKraidAcidBlobsAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassKraidBackSlapAttack { const base::reflection::CClass* refl_GetClass(); }

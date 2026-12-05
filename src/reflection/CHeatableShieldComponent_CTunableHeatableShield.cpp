@@ -67,11 +67,11 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CHeatableShieldComponent::CTunableHeatableShield, base::tunable::CTunable);
 
 // CHeatableShieldComponent
-void fn_710086ce20();
+base::reflection::CTypedValue fn_710086ce20(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710086cb28(CFunction* fn);
-void fn_710086d4f8();
+base::reflection::CTypedValue fn_710086d4f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
-void fn_710086d530();
+base::reflection::CTypedValue fn_710086d530(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CHeatableShieldComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

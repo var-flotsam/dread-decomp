@@ -50,7 +50,7 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassTunnelTrapMorphballComponent, CCharClas
 #pragma GCC diagnostic pop
 
 // CTunnelTrapMorphballComponent
-void fn_7100a44fc0();
+base::reflection::CTypedValue fn_7100a44fc0(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CTunnelTrapMorphballComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

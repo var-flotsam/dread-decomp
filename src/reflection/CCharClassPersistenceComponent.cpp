@@ -21,13 +21,13 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassPersistenceComponent
-void fn_71009c9bec();
+base::reflection::CTypedValue fn_71009c9bec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009c932c(CFunction* fn, const char* name);
-void fn_71009c9cd8();
+base::reflection::CTypedValue fn_71009c9cd8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009c94a0(CFunction* fn, const char* name);
-void fn_71009c9dc4();
+base::reflection::CTypedValue fn_71009c9dc4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009c9614(CFunction* fn, const char* name);
-void fn_71009c9eb0();
+base::reflection::CTypedValue fn_71009c9eb0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009c9788(CFunction* fn, const char* name);
 void CCharClassPersistenceComponent::refl_AddAttributes(CClass*) {}
 void CCharClassPersistenceComponent::refl_AddFields(CClass* cls) {

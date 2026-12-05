@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // base::core::CBaseObject
-void fn_7100024edc();
+base::reflection::CTypedValue fn_7100024edc(void* data, void* object, base::reflection::FunctionArguments* args);
 void base::core::CBaseObject::refl_AddAttributes(CClass*) {}
 void base::core::CBaseObject::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("PrintTypeLists") {

@@ -25,15 +25,15 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CAimComponent
-void fn_7100353e98();
+base::reflection::CTypedValue fn_7100353e98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100340cac(CFunction* fn, const char* name);
-void fn_7100353f28();
+base::reflection::CTypedValue fn_7100353f28(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100340e28(CFunction* fn, const char* name);
-void fn_7100353fb8();
+base::reflection::CTypedValue fn_7100353fb8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100340fa4(CFunction* fn, const char* name);
-void fn_7100354048();
+base::reflection::CTypedValue fn_7100354048(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100341120(CFunction* fn, const char* name);
-void fn_7100354274();
+base::reflection::CTypedValue fn_7100354274(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003540d8(CFunction* fn);
 namespace CAimComponent {
 void refl_AddAttributes(CClass*) {}

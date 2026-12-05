@@ -11,7 +11,8 @@ using base::reflection::CFunction;
 #include "base/reflection/TypeObject.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
-void fn_7100a199a0();                            // the invoker (reached through the GOT)
+// The invoker (reached through the GOT).
+base::reflection::CTypedValue fn_7100a199a0(void* data, void* object, base::reflection::FunctionArguments* args);
 
 // CEmmySpawnPointComponent's "AddPatrolShape": one CStrId parameter.
 void fn_7100a19530(CFunction* fn, const char* name) {
@@ -20,6 +21,6 @@ void fn_7100a19530(CFunction* fn, const char* name) {
     fn->returns_reference = false;
     fn->returns_const = false;
     fn->invoker_data = nullptr;
-    fn->invoker = reinterpret_cast<void*>(&fn_7100a199a0);
+    fn->invoker = &fn_7100a199a0;
     fn->params.PushBack(base::reflection::ValueType<base::global::CStrId>());
 }

@@ -22,7 +22,7 @@ extern template const base::reflection::CType* base::reflection::PointerType<CLo
 
 // CLogicCameraComponent
 const base::reflection::CType* fn_7100910720();
-void fn_71009115e0();
+base::reflection::CTypedValue fn_71009115e0(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CLogicCameraComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

@@ -18,7 +18,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // ICharClassPlayAudioPresetEvent
-void fn_7100beee0c();
+base::reflection::CTypedValue fn_7100beee0c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100bee960(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

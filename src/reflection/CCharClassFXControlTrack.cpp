@@ -18,9 +18,9 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassFXControlTrack
-void fn_7100cfd080();
+base::reflection::CTypedValue fn_7100cfd080(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100cfc500(CFunction* fn, const char* name);
-void fn_7100cfd18c();
+base::reflection::CTypedValue fn_7100cfd18c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100cfc67c(CFunction* fn, const char* name);
 void CCharClassFXControlTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "FX Control");

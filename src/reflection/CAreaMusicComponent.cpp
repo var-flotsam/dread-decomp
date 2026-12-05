@@ -22,7 +22,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CAreaMusicComponent
-void fn_71007161c4();
+base::reflection::CTypedValue fn_71007161c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100715c7c(CFunction* fn, const char* name);
 namespace CAreaMusicComponent {
 void refl_AddAttributes(CClass*) {}

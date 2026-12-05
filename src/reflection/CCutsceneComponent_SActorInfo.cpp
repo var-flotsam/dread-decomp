@@ -34,7 +34,7 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCutsceneComponent::SActorInfo
-void fn_71007ad0ec();
+base::reflection::CTypedValue fn_71007ad0ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007a2ac8(CFunction* fn, const char* name);
 namespace CCutsceneComponent::SActorInfo {
 void refl_AddAttributes(CClass*) {}
@@ -301,8 +301,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_71007abea0();
-void fn_71007abef0();
+base::reflection::CTypedValue fn_71007abea0(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71007abef0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007a13a4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71007abea0);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
@@ -316,8 +316,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_71007ac010();
-void fn_71007ac060();
+base::reflection::CTypedValue fn_71007ac010(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71007ac060(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007a1994(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_71007ac010);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);

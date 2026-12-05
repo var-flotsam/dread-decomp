@@ -84,9 +84,10 @@ static inline const CType* AnyListType() { return reinterpret_cast<const CType*>
 const base::reflection::AttributeKey& fn_710025d550();
 const base::reflection::AttributeKey& fn_710025dcc0();
 
-// The getters' invokers and the functions' set-up (each given the function's name).
-void fn_7100260928();
-void fn_7100260950();
+// The getters' invokers (base::reflection::FunctionInvoker) and the functions' set-up (each given the function's
+// name).
+base::reflection::CTypedValue fn_7100260928(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100260950(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710025915c(CFunction* fn, const char* name);
 void fn_71002592d0(CFunction* fn, const char* name);
 void fn_7100259444(CFunction* fn, const char* name);

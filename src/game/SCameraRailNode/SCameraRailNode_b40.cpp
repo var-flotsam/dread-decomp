@@ -2,6 +2,7 @@
 // argument and its second (null when it has no type) to fn_7100c038b8 on the object at 8 and returns the
 // reflected object it gives, by reference, described by its dynamic class. Names are placeholders.
 #include "base/reflection/CClass.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -19,9 +20,9 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7100c07c58(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+UnkReflValue fn_7100c07c58(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     u32 index = *base::reflection::refl_ArgValue<u32>(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
     ReflectedObject* o = fn_7100c038b8(target, index, p1);

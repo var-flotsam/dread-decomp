@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassSwarmAttackComponent
-void fn_710073332c();
+base::reflection::CTypedValue fn_710073332c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007330e4(CFunction* fn, const char* name);
 namespace CCharClassSwarmAttackComponent {
 void refl_AddAttributes(CClass*) {}

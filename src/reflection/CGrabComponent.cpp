@@ -21,7 +21,7 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CGrabComponent
-void fn_710113f59c();
+base::reflection::CTypedValue fn_710113f59c(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CGrabComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

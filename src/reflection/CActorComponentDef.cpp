@@ -17,13 +17,13 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CActorComponentDef
-void fn_7100254640();
+base::reflection::CTypedValue fn_7100254640(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002530c0(CFunction* fn, const char* name);
-void fn_71002546d0();
+base::reflection::CTypedValue fn_71002546d0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710025323c(CFunction* fn, const char* name);
-void fn_7100254728();
+base::reflection::CTypedValue fn_7100254728(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002533b8(CFunction* fn, const char* name);
-void fn_7100254784();
+base::reflection::CTypedValue fn_7100254784(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100253534(CFunction* fn, const char* name);
 void CActorComponentDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x70200u);

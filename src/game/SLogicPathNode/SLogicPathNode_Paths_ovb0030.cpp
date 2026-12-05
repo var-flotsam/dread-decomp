@@ -232,7 +232,7 @@ ReflectedObject* fn_71010590dc(char* self, u32 index, void* arg) {
 
 // ---- Reflection ----
 
-UnkReflValue fn_710105d0d0(void*, char* obj, UnkReflValue* const* args);
+UnkReflValue fn_710105d0d0(void* data, void* object, base::reflection::FunctionArguments* args);
 
 void fn_7101055b34(CFunction* fn, const char* name) {
     fn->name.ReleaseAndTake(base::global::CStrId(name, true));
@@ -241,7 +241,7 @@ void fn_7101055b34(CFunction* fn, const char* name) {
     fn->returns_reference = true;
     fn->returns_const = true;
     fn->invoker_data = nullptr;
-    fn->invoker = reinterpret_cast<void*>(&fn_710105d0d0);
+    fn->invoker = &fn_710105d0d0;
     fn_710011ddc0(fn);
 }
 

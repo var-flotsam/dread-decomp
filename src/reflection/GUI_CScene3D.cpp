@@ -20,25 +20,25 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // GUI::CScene3D
-void fn_7100b7439c();
+base::reflection::CTypedValue fn_7100b7439c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b714a8(CFunction* fn, const char* name);
-void fn_7100b74484();
+base::reflection::CTypedValue fn_7100b74484(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b71624(CFunction* fn, const char* name);
-void fn_7100b74580();
+base::reflection::CTypedValue fn_7100b74580(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b717a0(CFunction* fn, const char* name);
-void fn_7100b746b8();
+base::reflection::CTypedValue fn_7100b746b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b7191c(CFunction* fn, const char* name);
-void fn_7100b747b4();
+base::reflection::CTypedValue fn_7100b747b4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b71a98(CFunction* fn, const char* name);
-void fn_7100b74878();
+base::reflection::CTypedValue fn_7100b74878(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b71c14(CFunction* fn, const char* name);
-void fn_7100b74908();
+base::reflection::CTypedValue fn_7100b74908(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b71d90(CFunction* fn, const char* name);
-void fn_7100b74998();
+base::reflection::CTypedValue fn_7100b74998(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b71f0c(CFunction* fn, const char* name);
-void fn_7100b74a28();
+base::reflection::CTypedValue fn_7100b74a28(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b72088(CFunction* fn, const char* name);
-void fn_7100b74ab8();
+base::reflection::CTypedValue fn_7100b74ab8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b72204(CFunction* fn, const char* name);
 void GUI::CScene3D::refl_AddAttributes(CClass*) {}
 void GUI::CScene3D::refl_AddFields(CClass* cls) {

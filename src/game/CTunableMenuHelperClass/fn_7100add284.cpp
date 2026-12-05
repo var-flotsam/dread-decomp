@@ -12,9 +12,11 @@ using base::reflection::UnkTunable;
 #include "base/reflection/TypeObject.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern const base::reflection::CType g_unk_71727586d0 __attribute__((visibility("hidden")));
-void fn_7100adeaf4();
+// The functions' invokers (base::reflection::FunctionInvoker).
+base::reflection::CTypedValue fn_7100adeaf4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100add688(CFunction* fn, const char* name);
-base::reflection::UnkReflValue CTunableMenuHelperClass_InvokeSetInfo(void*, char* obj, base::reflection::UnkReflValue* const* args);
+base::reflection::UnkReflValue CTunableMenuHelperClass_InvokeSetInfo(void* data, void* object,
+                                                                     base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
 
 void fn_7100add284(CClass* cls) {
@@ -24,7 +26,7 @@ void fn_7100add284(CClass* cls) {
         fn->returns_reference = true;
         fn->returns_const = false;
         fn->invoker_data = nullptr;
-        fn->invoker = reinterpret_cast<void*>(&fn_7100adeaf4);
+        fn->invoker = &fn_7100adeaf4;
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetKey", true)))
         fn_7100add688(fn, "SetKey");
@@ -34,7 +36,7 @@ void fn_7100add284(CClass* cls) {
         fn->returns_reference = false;
         fn->returns_const = false;
         fn->invoker_data = nullptr;
-        fn->invoker = reinterpret_cast<void*>(&CTunableMenuHelperClass_InvokeSetInfo);
+        fn->invoker = &CTunableMenuHelperClass_InvokeSetInfo;
         fn_7100500260(fn);
     }
 }

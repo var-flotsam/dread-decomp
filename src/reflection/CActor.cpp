@@ -35,18 +35,18 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CActor
-void fn_710023e0f8();
+base::reflection::CTypedValue fn_710023e0f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002289a8(CFunction* fn, const char* name);
-void fn_710023e1ac();
-void fn_710023e278();
+base::reflection::CTypedValue fn_710023e1ac(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710023e278(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100228b24(CFunction* fn, const char* name);
-void fn_710023e348();
+base::reflection::CTypedValue fn_710023e348(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100228ee4(CFunction* fn, const char* name);
-void fn_710023e44c();
+base::reflection::CTypedValue fn_710023e44c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710022913c(CFunction* fn, const char* name);
-void fn_710023e8b4();
+base::reflection::CTypedValue fn_710023e8b4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002292b4(CFunction* fn, const char* name);
-void fn_710023e998();
+base::reflection::CTypedValue fn_710023e998(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100229430(CFunction* fn, const char* name);
 namespace CActor {
 void refl_AddAttributes(CClass* cls) {

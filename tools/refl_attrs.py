@@ -306,6 +306,13 @@ def result_flags(value: int) -> tuple[bool, bool] | None:
     return bool(low), bool(high)
 
 
+def invoker_declaration(addr: int) -> str:
+    """The declaration of the invoker at `addr` a registration stores (CFunction::invoker): a
+    base::reflection::FunctionInvoker, the signature CFunction::Invoke calls it with."""
+    return (f"base::reflection::CTypedValue fn_{addr:x}(void* data, void* object, "
+            f"base::reflection::FunctionArguments* args);")
+
+
 def result_statements(value: int, indent: str) -> list[str] | None:
     """The two statements that set a reflected function's flags from the stored 16-bit `value`, or None."""
     flags = result_flags(value)
@@ -674,7 +681,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             result = result_statements(flags[0] if flags else 0, "        ")
             if len(invoker) != 1 or len(stores) != 1 or len(flags) > 1 or result is None:
                 return None
-            decls.append(f"void fn_{invoker[0]:x}();")
+            decls.append(invoker_declaration(invoker[0]))
             r = function_attrs(k)
             if r is None:
                 return None
@@ -684,7 +691,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                        f"        fn->return_type = {ret_expr};",
                        *result,
                        "        fn->invoker_data = nullptr;",
-                       f"        fn->invoker = reinterpret_cast<void*>(&fn_{invoker[0]:x});",
+                       f"        fn->invoker = &fn_{invoker[0]:x};",
                        *extra,
                        "    }"]
         # Out-of-line initialiser (setters): init(fn, name).
@@ -964,13 +971,13 @@ def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]
     result = result_statements(flag, "    ")
     if result is None:
         return None
-    decls.append(f"void fn_{inv[1]:x}();")
+    decls.append(invoker_declaration(inv[1]))
     body = [f"void fn_{addr:x}(CFunction* fn, const char* name) {{",
             "    fn->name.ReleaseAndTake(base::global::CStrId(name, true));",
             f"    fn->return_type = {ret_expr};",
             *result,
             "    fn->invoker_data = nullptr;",
-            f"    fn->invoker = reinterpret_cast<void*>(&fn_{inv[1]:x});"]
+            f"    fn->invoker = &fn_{inv[1]:x};"]
     body += [f"    fn->params.PushBack({e});" for e in params]
     for t in tail:
         decls.append(f"void fn_{t:x}(CFunction* fn);")

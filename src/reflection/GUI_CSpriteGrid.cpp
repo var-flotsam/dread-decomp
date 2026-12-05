@@ -22,19 +22,19 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // GUI::CSpriteGrid
-void fn_71011fde04();
+base::reflection::CTypedValue fn_71011fde04(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc00c(CFunction* fn, const char* name);
-void fn_71011fdf34();
+base::reflection::CTypedValue fn_71011fdf34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc188(CFunction* fn, const char* name);
-void fn_71011fe028();
+base::reflection::CTypedValue fn_71011fe028(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc304(CFunction* fn, const char* name);
-void fn_71011fe114();
+base::reflection::CTypedValue fn_71011fe114(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc480(CFunction* fn, const char* name);
-void fn_71011fe200();
+base::reflection::CTypedValue fn_71011fe200(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc5fc(CFunction* fn, const char* name);
-void fn_71011fe2ec();
+base::reflection::CTypedValue fn_71011fe2ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc778(CFunction* fn, const char* name);
-void fn_71011fe3d8();
+base::reflection::CTypedValue fn_71011fe3d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011fc8f4(CFunction* fn, const char* name);
 void GUI::CSpriteGrid::refl_AddAttributes(CClass*) {}
 void GUI::CSpriteGrid::refl_AddFields(CClass* cls) {

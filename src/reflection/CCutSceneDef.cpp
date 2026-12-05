@@ -31,7 +31,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCutSceneDef
-void fn_7100c8d374();
+base::reflection::CTypedValue fn_7100c8d374(void* data, void* object, base::reflection::FunctionArguments* args);
 extern base::reflection::CType g_unk_7172793b40;
 extern base::reflection::CType g_unk_7172793350;
 namespace CFXPoolPack { const base::reflection::CClass* refl_GetClass(); }
@@ -652,8 +652,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_7100c8e80c();
-void fn_7100c8e85c();
+base::reflection::CTypedValue fn_7100c8e80c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100c8e85c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c8398c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c8e80c);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
@@ -667,8 +667,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_7100c8e974();
-void fn_7100c8e9c4();
+base::reflection::CTypedValue fn_7100c8e974(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100c8e9c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c83f7c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c8e974);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
@@ -682,8 +682,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_7100c901dc();
-void fn_7100c9022c();
+base::reflection::CTypedValue fn_7100c901dc(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100c9022c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c84f5c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c901dc);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
@@ -697,8 +697,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_7100c903f8();
-void fn_7100c90448();
+base::reflection::CTypedValue fn_7100c903f8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100c90448(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c8554c(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c903f8);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
@@ -712,8 +712,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_7100c91b30();
-void fn_7100c91b80();
+base::reflection::CTypedValue fn_7100c91b30(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100c91b80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c86aa4(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c91b30);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);
@@ -727,8 +727,8 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
-void fn_7100c91e20();
-void fn_7100c91e70();
+base::reflection::CTypedValue fn_7100c91e20(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100c91e70(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c87094(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_key_GetterFunction", &base::reflection::PrimitiveType<unsigned int>::Get(), ByConstReference, fn_7100c91e20);
     CVariable* field0 = AddReflectedField(cls, base::reflection::KeyFieldName(), &base::reflection::PrimitiveType<unsigned int>::Get(), 0xffffffff, cls->m_functions.size() - 1, -1);

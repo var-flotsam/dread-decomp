@@ -18,7 +18,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 // base::reflection::CType
 DREAD_REFL_TAG(710009cab0);
 void fn_710009c7b4(base::reflection::CClass*) {}
-void fn_710009f1a4();
+base::reflection::CTypedValue fn_710009f1a4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710009c8a8(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("sName", true), &base::reflection::PrimitiveType<base::global::CStrId>::Get(), 0x8, -1, -1);
     [&] {

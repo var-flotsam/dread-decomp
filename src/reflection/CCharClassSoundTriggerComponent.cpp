@@ -46,9 +46,9 @@ struct CCharClassSoundTriggerComponent::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSoundTriggerComponent, CCharClassBaseTriggerComponent);
 
 // CSoundTrigger
-void fn_7100718544();
+base::reflection::CTypedValue fn_7100718544(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100717e9c(CFunction* fn, const char* name);
-void fn_71007185d0();
+base::reflection::CTypedValue fn_71007185d0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100718010(CFunction* fn, const char* name);
 void CSoundTrigger::refl_AddAttributes(CClass*) {}
 void CSoundTrigger::refl_AddFields(CClass* cls) {

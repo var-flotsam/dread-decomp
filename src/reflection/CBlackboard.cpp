@@ -24,9 +24,9 @@ namespace CBlackboard { class TSectionContainer; }
 template <> base::reflection::CType base::reflection::TypeObject<CBlackboard::TSectionContainer>::object asm("g_unk_71729fc870");
 
 // CBlackboard
-void fn_7101049fa8();
+base::reflection::CTypedValue fn_7101049fa8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101045544(CFunction* fn, const char* name);
-void fn_710104a108();
+base::reflection::CTypedValue fn_710104a108(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CBlackboard {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x30001u);

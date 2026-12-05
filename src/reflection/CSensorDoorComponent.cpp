@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CSensorDoorComponent
-void fn_71007b9228();
+base::reflection::CTypedValue fn_71007b9228(void* data, void* object, base::reflection::FunctionArguments* args);
 void CSensorDoorComponent::refl_AddAttributes(CClass*) {}
 void CSensorDoorComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("ForceOpen", &base::reflection::TypeObject<void>::object, ByValue, fn_71007b9228);

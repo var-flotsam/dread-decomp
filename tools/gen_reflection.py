@@ -1082,7 +1082,7 @@ DESCRIPTION_RE = re.compile(r'^(\s*)DREAD_REFLECTED_FUNCTION\(("(?:[^"\\]|\\.)*"
                             r'\s*fn->returns_reference = (true|false);\n'
                             r'\s*fn->returns_const = (true|false);\n'
                             r'\s*fn->invoker_data = nullptr;\n'
-                            r'\s*fn->invoker = reinterpret_cast<void\*>\(&(\w+)\);\n'
+                            r'\s*fn->invoker = &(\w+);\n'
                             r'(\1\}\n)?', re.M)
 
 
@@ -1123,7 +1123,7 @@ INIT_DESCRIPTION_RE = re.compile(r'^(\s*)fn->name\.ReleaseAndTake\(base::global:
                                  r'\s*fn->returns_reference = (true|false);\n'
                                  r'\s*fn->returns_const = (true|false);\n'
                                  r'\s*fn->invoker_data = nullptr;\n'
-                                 r'\s*fn->invoker = reinterpret_cast<void\*>\(&(\w+)\);\n', re.M)
+                                 r'\s*fn->invoker = &(\w+);\n', re.M)
 
 
 # An attribute key whose values are of its own enum type (base/reflection/ReflectedFields.h, TypedAttrKey).

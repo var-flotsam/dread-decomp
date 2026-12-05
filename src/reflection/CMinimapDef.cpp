@@ -23,8 +23,8 @@ template <> base::reflection::CType base::reflection::TypeObject<base::core::CAs
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CMinimapDef
-void fn_7100e6e81c();
-void fn_7100e6e850();
+base::reflection::CTypedValue fn_7100e6e81c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100e6e850(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CMinimapDef {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);

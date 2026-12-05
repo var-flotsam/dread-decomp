@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CPlayerMovement
-void fn_71010dced0();
+base::reflection::CTypedValue fn_71010dced0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010d74bc(CFunction* fn, const char* name);
 void fn_71010d7570(CFunction* fn, const char* name);
 void fn_71010d7624(CFunction* fn, const char* name);

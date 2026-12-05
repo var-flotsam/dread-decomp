@@ -17,9 +17,9 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassEmmyAIComponent
-void fn_710051ef68();
+base::reflection::CTypedValue fn_710051ef68(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710051e7a8(CFunction* fn, const char* name);
-void fn_710051eff8();
+base::reflection::CTypedValue fn_710051eff8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710051e924(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

@@ -25,7 +25,7 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CScorpiusAIComponent
-void fn_7100698300();
+base::reflection::CTypedValue fn_7100698300(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CScorpiusAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

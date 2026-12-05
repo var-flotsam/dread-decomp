@@ -20,9 +20,9 @@ namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CModelInstanceComponent
-void fn_71009374ac();
+base::reflection::CTypedValue fn_71009374ac(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009368f8(CFunction* fn, const char* name);
-void fn_7100937554();
+base::reflection::CTypedValue fn_7100937554(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100936a74(CFunction* fn, const char* name);
 void CModelInstanceComponent::refl_AddAttributes(CClass*) {}
 void CModelInstanceComponent::refl_AddFields(CClass* cls) {

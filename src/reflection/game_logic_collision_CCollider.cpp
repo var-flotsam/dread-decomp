@@ -22,7 +22,7 @@ namespace game::logic::collision { class CShape; }
 extern template const base::reflection::CType* base::reflection::PointerType<game::logic::collision::CShape*>::Get();
 
 // game::logic::collision::CCollider
-void fn_7100d3f7f4();
+base::reflection::CTypedValue fn_7100d3f7f4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71000e8118(CVariable* field, u64 index);
 namespace game::logic::collision::CCollider {
 void refl_AddAttributes(CClass*) {}

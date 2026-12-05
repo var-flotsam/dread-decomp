@@ -39,14 +39,14 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<i
 
 // CSpawnPointComponent
 void fn_71011255e4(CFunction* fn, const char* name);
-void fn_7101132780();
-void fn_71011327d8();
+base::reflection::CTypedValue fn_7101132780(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011327d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101125760(CFunction* fn, const char* name);
-void fn_71011328d8();
-void fn_7101132928();
-void fn_7101132978();
-void fn_71011329bc();
-void fn_7101132a0c();
+base::reflection::CTypedValue fn_71011328d8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7101132928(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7101132978(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011329bc(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7101132a0c(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CSpawnPointComponent {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<bool>(base::reflection::attr::SPointChClassSelectEnabled(), true);

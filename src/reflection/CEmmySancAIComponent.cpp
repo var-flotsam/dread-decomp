@@ -28,9 +28,9 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CEmmySancAIComponent
-void fn_71005003fc();
+base::reflection::CTypedValue fn_71005003fc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
-void fn_71005004a4();
+base::reflection::CTypedValue fn_71005004a4(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CEmmySancAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

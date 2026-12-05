@@ -20,10 +20,10 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CComponent
-void fn_71010c57bc();
-void fn_71010c580c();
+base::reflection::CTypedValue fn_71010c57bc(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71010c580c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010c2d24(CFunction* fn, const char* name);
-void fn_71010c58b4();
+base::reflection::CTypedValue fn_71010c58b4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010c2ea0(CFunction* fn, const char* name);
 void CComponent::refl_AddAttributes(CClass*) {}
 void CComponent::refl_AddFields(CClass* cls) {

@@ -21,9 +21,9 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CDroppableMissileComponent
-void fn_71007bc918();
+base::reflection::CTypedValue fn_71007bc918(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007bc318(CFunction* fn, const char* name);
-void fn_71007bca98();
+base::reflection::CTypedValue fn_71007bca98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007bc494(CFunction* fn, const char* name);
 namespace CDroppableMissileComponent {
 void refl_AddAttributes(CClass*) {}

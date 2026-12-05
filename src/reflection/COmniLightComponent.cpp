@@ -18,19 +18,19 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // COmniLightComponent
-void fn_71008f1f54();
+base::reflection::CTypedValue fn_71008f1f54(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f0d98(CFunction* fn, const char* name);
-void fn_71008f2004();
+base::reflection::CTypedValue fn_71008f2004(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f0f14(CFunction* fn, const char* name);
-void fn_71008f20d8();
+base::reflection::CTypedValue fn_71008f20d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f1090(CFunction* fn, const char* name);
-void fn_71008f2180();
+base::reflection::CTypedValue fn_71008f2180(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f120c(CFunction* fn, const char* name);
-void fn_71008f2228();
+base::reflection::CTypedValue fn_71008f2228(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f1388(CFunction* fn, const char* name);
-void fn_71008f22e4();
+base::reflection::CTypedValue fn_71008f22e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f1504(CFunction* fn, const char* name);
-void fn_71008f238c();
+base::reflection::CTypedValue fn_71008f238c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f1680(CFunction* fn, const char* name);
 void COmniLightComponent::refl_AddAttributes(CClass*) {}
 void COmniLightComponent::refl_AddFields(CClass* cls) {

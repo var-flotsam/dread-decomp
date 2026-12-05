@@ -28,9 +28,11 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
 
-// A reflected getter: a copy of the CStrId at +0x148 of the object at 8, as a reflected value.
-UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void*, char* obj) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
+// A reflected getter's invoker (base::reflection::FunctionInvoker; no arguments): a copy of the CStrId at +0x148
+// of the object at 8, as a reflected value.
+UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void* data, void* object,
+                                                         base::reflection::FunctionArguments* args) {
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     base::global::CStrId value = *reinterpret_cast<base::global::CStrId*>(target + 0x148);
     const base::reflection::CType* type = base::reflection::ValueType<CStrId>();
     UnkReflValue r;

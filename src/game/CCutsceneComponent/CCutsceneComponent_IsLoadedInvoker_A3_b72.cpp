@@ -25,8 +25,10 @@ static inline bool IsLoaded_A3_b72(UnkCutsceneComponent_A3_b72* self) {
     return fn_71011986e0(manager, &path) != 0;
 }
 
-UnkReflValue CCutsceneComponent_InvokeHasCutsceneBeenPlayed(void*, char* obj) {
-    bool value = IsLoaded_A3_b72(*reinterpret_cast<UnkCutsceneComponent_A3_b72**>(obj + 8));
+// A base::reflection::FunctionInvoker with no arguments.
+UnkReflValue CCutsceneComponent_InvokeHasCutsceneBeenPlayed(void* data, void* object,
+                                                            base::reflection::FunctionArguments* args) {
+    bool value = IsLoaded_A3_b72(*reinterpret_cast<UnkCutsceneComponent_A3_b72**>(static_cast<char*>(object) + 8));
     const base::reflection::CType* type = base::reflection::ValueType<bool>();
     UnkReflValue r;
     r.kind = 2;

@@ -22,7 +22,7 @@ void fn_7101175470(CFunction* fn, const char* name);
 void fn_7101175524(CFunction* fn, const char* name);
 void fn_71011755d8(CFunction* fn, const char* name);
 void fn_710117568c(CFunction* fn, const char* name);
-void fn_710117c12c();
+base::reflection::CTypedValue fn_710117c12c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101175740(CFunction* fn, const char* name);
 void CAnimationComponent::refl_AddAttributes(CClass*) {}
 void CAnimationComponent::refl_AddFields(CClass* cls) {

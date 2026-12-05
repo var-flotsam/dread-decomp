@@ -52,7 +52,7 @@ DREAD_REFLECTED_CLASS(CLineBombGun, CSecondaryGun);
 
 // CLineBombGun::CTunableLineBomb
 namespace CLineBombGun::CTunableLineBomb { extern bool refl_fields_added asm("g_unk_7172726bb0"); }
-void fn_710084b964();
+base::reflection::CTypedValue fn_710084b964(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710084ac1c(CFunction* fn, const char* name);
 namespace CLineBombGun::CTunableLineBomb { extern base::tunable::CTunable refl_tunable asm("g_unk_7172726b48"); }
 namespace CLineBombGun::CTunableLineBomb { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710084ad98"); }

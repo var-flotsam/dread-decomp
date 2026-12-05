@@ -21,7 +21,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // GUI::CPowerDescriptionButton
-void fn_7100b631e8();
+base::reflection::CTypedValue fn_7100b631e8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b62574(CFunction* fn, const char* name);
 namespace GUI::CPowerDescriptionButton {
 void refl_AddAttributes(CClass*) {}

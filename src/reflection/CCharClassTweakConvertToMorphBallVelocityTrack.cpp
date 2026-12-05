@@ -18,9 +18,9 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassTweakConvertToMorphBallVelocityTrack
-void fn_7100d2eb80();
+base::reflection::CTypedValue fn_7100d2eb80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d2e758(CFunction* fn, const char* name);
-void fn_7100d2ec10();
+base::reflection::CTypedValue fn_7100d2ec10(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d2e8d4(CFunction* fn, const char* name);
 void CCharClassTweakConvertToMorphBallVelocityTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Tweak Convert Velocity");

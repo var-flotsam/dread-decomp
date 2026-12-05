@@ -29,9 +29,9 @@ namespace gameeditor { enum class EPersistenceTarget : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
 
 // CScenario
-void fn_71011a4a54();
-void fn_71011a4a7c();
-void fn_71011a4aa4();
+base::reflection::CTypedValue fn_71011a4a54(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011a4a7c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011a4aa4(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CScenario {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x310200u);

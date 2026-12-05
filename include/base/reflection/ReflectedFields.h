@@ -59,14 +59,14 @@ inline constexpr ResultPassing ByConstReference{true, true};
 
 // The description a registration gives `fn` in place: its name (the string it is registered under), return
 // type, how the result is given (ByValue, ByConstValue, ByReference or ByConstReference) and invoker (the
-// function that calls the accessor), set in this order.
+// function that calls the accessor, a base::reflection::FunctionInvoker), set in this order.
 #define DREAD_REFLECTED_FUNCTION_DESCRIPTION(NAME, RETURN_TYPE, RESULT, INVOKER) \
     fn->name.ReleaseAndTake(base::global::CStrId(NAME, true));                     \
     fn->return_type = RETURN_TYPE;                                                 \
     fn->returns_reference = base::reflection::RESULT.reference;                    \
     fn->returns_const = base::reflection::RESULT.is_const;                         \
     fn->invoker_data = nullptr;                                                    \
-    fn->invoker = reinterpret_cast<void*>(&INVOKER)
+    fn->invoker = &INVOKER
 
 // A reflected function whose registration is its description alone, in one line.
 #define DREAD_REFLECTED_FUNCTION_OF(NAME, RETURN_TYPE, RESULT, INVOKER) \

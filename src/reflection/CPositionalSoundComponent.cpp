@@ -18,13 +18,13 @@ namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType* base::reflection::PointerType<base::global::CFilePathStrId const*>::Get();
 
 // CPositionalSoundComponent
-void fn_710114cf08();
+base::reflection::CTypedValue fn_710114cf08(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710114affc(CFunction* fn, const char* name);
-void fn_710114d078();
+base::reflection::CTypedValue fn_710114d078(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710114b178(CFunction* fn, const char* name);
-void fn_710114d1e8();
+base::reflection::CTypedValue fn_710114d1e8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710114b2f4(CFunction* fn, const char* name);
-void fn_710114d358();
+base::reflection::CTypedValue fn_710114d358(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710114b470(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

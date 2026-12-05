@@ -29,11 +29,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CHecathonAIComponent
-void fn_71005abe98();
+base::reflection::CTypedValue fn_71005abe98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005a9250(CFunction* fn, const char* name);
-void fn_71005abef0();
+base::reflection::CTypedValue fn_71005abef0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005a93cc(CFunction* fn, const char* name);
-void fn_71005abf48();
+base::reflection::CTypedValue fn_71005abf48(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005a9548(CFunction* fn, const char* name);
 namespace CHecathonAIComponent {
 void refl_AddAttributes(CClass*) {}

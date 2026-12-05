@@ -52,7 +52,7 @@ DREAD_REFLECTED_CLASS(CBombGun, CPrimaryGun);
 
 // CBombGun::CTunableBomb
 namespace CBombGun::CTunableBomb { extern bool refl_fields_added asm("g_unk_71727254f0"); }
-void fn_7100831618();
+base::reflection::CTypedValue fn_7100831618(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008308dc(CFunction* fn, const char* name);
 namespace CBombGun::CTunableBomb { extern base::tunable::CTunable refl_tunable asm("g_unk_7172725488"); }
 namespace CBombGun::CTunableBomb { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100830a58"); }

@@ -43,9 +43,9 @@ struct CCharClassEmmyValveComponent::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyValveComponent, CCharClassComponent);
 
 // CEmmyValveComponent
-void fn_71007b4bb0();
+base::reflection::CTypedValue fn_71007b4bb0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100302d14(CFunction* fn);
-void fn_71007b4c44();
+base::reflection::CTypedValue fn_71007b4c44(void* data, void* object, base::reflection::FunctionArguments* args);
 void CEmmyValveComponent::refl_AddAttributes(CClass*) {}
 void CEmmyValveComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetState") {

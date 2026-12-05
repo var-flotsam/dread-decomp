@@ -26,9 +26,9 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 
 // CPlaythroughDef
 extern base::reflection::CType g_unk_71726adc98;
-void fn_71002f4644();
+base::reflection::CTypedValue fn_71002f4644(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002f0664(CFunction* fn, const char* name);
-void fn_71002f471c();
+base::reflection::CTypedValue fn_71002f471c(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CPlaythroughDef {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);
@@ -59,7 +59,7 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CPlaythroughDef, base::core::CAsset);
 
 // CPlaythroughDef::SCheckpointDef
-void fn_71002f4f44();
+base::reflection::CTypedValue fn_71002f4f44(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002f0f90(CFunction* fn, const char* name);
 void fn_71002f110c(CFunction* fn, const char* name);
 namespace CPlaythroughDef::SCheckpointDef {

@@ -20,11 +20,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CDirLightComponent
-void fn_71008eba60();
+base::reflection::CTypedValue fn_71008eba60(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008eabb0(CFunction* fn, const char* name);
-void fn_71008ebb34();
+base::reflection::CTypedValue fn_71008ebb34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008ead2c(CFunction* fn, const char* name);
-void fn_71008ebbec();
+base::reflection::CTypedValue fn_71008ebbec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008eaea8(CFunction* fn, const char* name);
 void CDirLightComponent::refl_AddAttributes(CClass*) {}
 void CDirLightComponent::refl_AddFields(CClass* cls) {

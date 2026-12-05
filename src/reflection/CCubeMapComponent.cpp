@@ -24,24 +24,24 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCubeMapComponent
-void fn_71007a07a0();
+base::reflection::CTypedValue fn_71007a07a0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079e864(CFunction* fn, const char* name);
-void fn_71007a088c();
+base::reflection::CTypedValue fn_71007a088c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079e9e0(CFunction* fn, const char* name);
-void fn_71007a0938();
+base::reflection::CTypedValue fn_71007a0938(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079eb5c(CFunction* fn, const char* name);
-void fn_71007a0a3c();
+base::reflection::CTypedValue fn_71007a0a3c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079ecd8(CFunction* fn, const char* name);
-void fn_71007a0b28();
+base::reflection::CTypedValue fn_71007a0b28(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079ee54(CFunction* fn, const char* name);
-void fn_71007a0bdc();
+base::reflection::CTypedValue fn_71007a0bdc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079efd0(CFunction* fn, const char* name);
-void fn_71007a0cac();
+base::reflection::CTypedValue fn_71007a0cac(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079f14c(CFunction* fn, const char* name);
-void fn_71007a0d58();
+base::reflection::CTypedValue fn_71007a0d58(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710079f2c8(CFunction* fn, const char* name);
 void fn_710079f444(CFunction* fn, const char* name);
-void fn_71007a0efc();
+base::reflection::CTypedValue fn_71007a0efc(void* data, void* object, base::reflection::FunctionArguments* args);
 void CCubeMapComponent::refl_AddAttributes(CClass*) {}
 void CCubeMapComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_vCubePos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstValue, fn_71007a07a0);

@@ -55,7 +55,7 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CCharClassLiquidPoolComponent, CCharClassBaseDamageTriggerComponent);
 
 // CLiquidPoolBaseComponent
-void fn_7100903928();
+base::reflection::CTypedValue fn_7100903928(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008fec3c(CFunction* fn, const char* name);
 namespace CLiquidPoolBaseComponent {
 void refl_AddAttributes(CClass*) {}

@@ -423,6 +423,11 @@ struct FunctionArguments {
     u64 count;
 };
 
+// The function a reflected function calls its accessor through (CFunction::invoker; the name is inferred): Invoke
+// (fn_710009ad50) calls it with the function's invoker_data, the object and the converted arguments, and returns
+// its result, a reflected value that holds the accessor's result (empty for a function that returns nothing).
+using FunctionInvoker = CTypedValue (*)(void* data, void* object, FunctionArguments* args);
+
 // A reflected function (CFunction is the engine's name; 0xb8 bytes, CClass::m_functions). A polymorphic class:
 // its virtual table (0x7101a1b460) holds a type-info entry and 14 slots, and no other table derives from it. The
 // slots are matched as free functions under their addresses (the destructor in
@@ -467,7 +472,7 @@ struct CFunction {  // vtable g_unk_7101a1b460
     // the name is inferred). Every registration sets it null and every invoker ignores its first parameter
     // (base/reflection/UnkReflValue.h), so what an invoker would keep there is not shown.
     void* invoker_data;
-    void* invoker;  // the function that calls the accessor
+    FunctionInvoker invoker;  // the function that calls the accessor
     // The function's attributes (slots 8 and 9 return them) and its parameters' (slots 10 and 11 return one,
     // slot 12 the count; ResizeParameterAttributes sizes them).
     Attributes attrs;

@@ -24,10 +24,10 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CInputComponent
-void fn_710087412c();
+base::reflection::CTypedValue fn_710087412c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100874050(CFunction* fn);
 void fn_7100870a5c(CFunction* fn, const char* name);
-void fn_7100874290();
+base::reflection::CTypedValue fn_7100874290(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CInputComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

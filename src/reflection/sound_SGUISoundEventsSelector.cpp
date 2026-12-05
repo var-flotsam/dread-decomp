@@ -21,7 +21,7 @@ namespace base::global { class TRntString256; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::TRntString256>::Get();
 
 // sound::SGUISoundEventsSelector
-void fn_7100fcbc78();
+base::reflection::CTypedValue fn_7100fcbc78(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100fc8c70(CFunction* fn, const char* name);
 namespace sound::SGUISoundEventsSelector {
 void refl_AddAttributes(CClass*) {}

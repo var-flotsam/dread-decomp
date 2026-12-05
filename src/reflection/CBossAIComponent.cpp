@@ -29,7 +29,7 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CBossAIComponent
-void fn_71003b0e60();
+base::reflection::CTypedValue fn_71003b0e60(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100302d14(CFunction* fn);
 namespace CBossAIComponent {
 void refl_AddAttributes(CClass*) {}

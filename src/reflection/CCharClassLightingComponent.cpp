@@ -18,7 +18,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassLightingComponent
-void fn_71008e8694();
+base::reflection::CTypedValue fn_71008e8694(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008e70f4(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

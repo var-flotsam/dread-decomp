@@ -22,7 +22,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassDropItemOverwriteProbabilitiesEvent
-void fn_7100cb869c();
+base::reflection::CTypedValue fn_7100cb869c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100cb7a04(CFunction* fn, const char* name);
 namespace CCharClassDropItemOverwriteProbabilitiesEvent {
 void refl_AddAttributes(CClass* cls) {

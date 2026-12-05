@@ -17,9 +17,9 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // querysystem::CDistanceEvaluator
-void fn_71002bbee8();
+base::reflection::CTypedValue fn_71002bbee8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002bb714(CFunction* fn, const char* name);
-void fn_71002bbf78();
+base::reflection::CTypedValue fn_71002bbf78(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002bb890(CFunction* fn, const char* name);
 void querysystem::CDistanceEvaluator::refl_AddAttributes(CClass*) {}
 void querysystem::CDistanceEvaluator::refl_AddFields(CClass* cls) {

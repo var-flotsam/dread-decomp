@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CPickableComponent
-void fn_71009ce3e4();
+base::reflection::CTypedValue fn_71009ce3e4(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CPickableComponent::refl_AddAttributes(CClass*) {}

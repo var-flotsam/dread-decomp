@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassMovementComponent
-void fn_710097b370();
+base::reflection::CTypedValue fn_710097b370(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710097b0d4(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

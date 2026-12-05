@@ -28,9 +28,9 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 // CNavMeshItemComponent
 void fn_71009be10c(CFunction* fn, const char* name);
 void fn_71009be288(CFunction* fn, const char* name);
-void fn_71009c29f0();
+base::reflection::CTypedValue fn_71009c29f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
-void fn_71009c2b04();
+base::reflection::CTypedValue fn_71009c2b04(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009be404(CFunction* fn, const char* name);
 void fn_71009be580(CFunction* fn, const char* name);
 void fn_71009be6fc(CFunction* fn, const char* name);

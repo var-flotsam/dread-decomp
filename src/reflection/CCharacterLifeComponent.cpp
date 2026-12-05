@@ -18,7 +18,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharacterLifeComponent
-void fn_71011592e0();
+base::reflection::CTypedValue fn_71011592e0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101158a9c(CFunction* fn, const char* name);
 void CCharacterLifeComponent::refl_AddAttributes(CClass*) {}
 void CCharacterLifeComponent::refl_AddFields(CClass* cls) {

@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEmmyCaveAIComponent
-void fn_71004f1524();
+base::reflection::CTypedValue fn_71004f1524(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CEmmyCaveAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

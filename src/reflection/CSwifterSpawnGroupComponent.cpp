@@ -22,7 +22,7 @@ enum class ESwifterSpawnGroupDirection : u32;
 template <> base::reflection::CType base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object asm("g_unk_7172743e90");
 
 // CSwifterSpawnGroupComponent
-void fn_7100a13530();
+base::reflection::CTypedValue fn_7100a13530(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a12648(CFunction* fn, const char* name);
 namespace CSwifterSpawnGroupComponent {
 void refl_AddAttributes(CClass*) {}

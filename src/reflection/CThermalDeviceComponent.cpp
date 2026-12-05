@@ -22,9 +22,9 @@ namespace CThermalDeviceComponent { enum class EPipeGroup : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
 
 // CThermalDeviceComponent
-void fn_7100a94804();
+base::reflection::CTypedValue fn_7100a94804(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a90798(CFunction* fn, const char* name);
-void fn_7100a94890();
+base::reflection::CTypedValue fn_7100a94890(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a9090c(CFunction* fn, const char* name);
 namespace CThermalDeviceComponent {
 void refl_AddAttributes(CClass*) {}

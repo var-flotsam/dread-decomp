@@ -23,7 +23,7 @@ namespace CMinimapGrid { class SGridDef; }
 template <> base::reflection::CType base::reflection::TypeObject<CMinimapGrid::SGridDef>::object asm("g_unk_71727c9380");
 
 // CMinimapData
-void fn_7100e51c54();
+base::reflection::CTypedValue fn_7100e51c54(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CMinimapData {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);

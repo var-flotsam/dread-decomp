@@ -20,15 +20,15 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassBossAIComponent
-void fn_710041a4e0();
+base::reflection::CTypedValue fn_710041a4e0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100419a2c(CFunction* fn, const char* name);
-void fn_710041a570();
+base::reflection::CTypedValue fn_710041a570(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100419ba8(CFunction* fn, const char* name);
-void fn_710041a600();
+base::reflection::CTypedValue fn_710041a600(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100419d24(CFunction* fn, const char* name);
-void fn_710041a690();
+base::reflection::CTypedValue fn_710041a690(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100419ea0(CFunction* fn, const char* name);
-void fn_710041a720();
+base::reflection::CTypedValue fn_710041a720(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710041a01c(CFunction* fn, const char* name);
 namespace CCharClassBossAIComponent {
 void refl_AddAttributes(CClass*) {}

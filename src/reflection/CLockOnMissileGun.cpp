@@ -44,7 +44,7 @@ DREAD_REFLECTED_CLASS(CLockOnMissileGun, CMissileBaseGun);
 
 // CLockOnMissileGun::CTunableLockOnMissile
 namespace CLockOnMissileGun::CTunableLockOnMissile { extern bool refl_fields_added asm("g_unk_7172726e98"); }
-void fn_710084db80();
+base::reflection::CTypedValue fn_710084db80(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710084c724(CFunction* fn, const char* name);
 namespace CLockOnMissileGun::CTunableLockOnMissile { extern base::tunable::CTunable refl_tunable asm("g_unk_7172726e58"); }
 namespace CLockOnMissileGun::CTunableLockOnMissile { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710084c8a0"); }

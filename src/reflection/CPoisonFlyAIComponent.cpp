@@ -20,9 +20,9 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CPoisonFlyAIComponent
-void fn_7100639afc();
+base::reflection::CTypedValue fn_7100639afc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100639960(CFunction* fn);
-void fn_7100639bc8();
+base::reflection::CTypedValue fn_7100639bc8(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CPoisonFlyAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

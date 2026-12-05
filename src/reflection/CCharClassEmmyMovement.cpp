@@ -21,456 +21,344 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassEmmyMovement
-void fn_710052d8f8();
+base::reflection::CTypedValue fn_710052d8f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100527ee0(CFunction* fn, const char* name);
-void fn_710052d9f8();
+base::reflection::CTypedValue fn_710052d9f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052805c(CFunction* fn, const char* name);
-void fn_710052daf8();
+base::reflection::CTypedValue fn_710052daf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005281d8(CFunction* fn, const char* name);
-void fn_710052dbf8();
+base::reflection::CTypedValue fn_710052dbf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100528354(CFunction* fn, const char* name);
-void fn_710052dcf8();
+base::reflection::CTypedValue fn_710052dcf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005284d0(CFunction* fn, const char* name);
-void fn_710052ddf8();
+base::reflection::CTypedValue fn_710052ddf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052864c(CFunction* fn, const char* name);
-void fn_710052def8();
+base::reflection::CTypedValue fn_710052def8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005287c8(CFunction* fn, const char* name);
-void fn_710052dff8();
+base::reflection::CTypedValue fn_710052dff8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100528944(CFunction* fn, const char* name);
-void fn_710052e0f8();
+base::reflection::CTypedValue fn_710052e0f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100528ac0(CFunction* fn, const char* name);
-void fn_710052e1f8();
+base::reflection::CTypedValue fn_710052e1f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100528c3c(CFunction* fn, const char* name);
-void fn_710052e2f8();
+base::reflection::CTypedValue fn_710052e2f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100528db8(CFunction* fn, const char* name);
-void fn_710052e3f8();
+base::reflection::CTypedValue fn_710052e3f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100528f34(CFunction* fn, const char* name);
-void fn_710052e4f8();
+base::reflection::CTypedValue fn_710052e4f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005290b0(CFunction* fn, const char* name);
-void fn_710052e5f8();
+base::reflection::CTypedValue fn_710052e5f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052922c(CFunction* fn, const char* name);
-void fn_710052e6f8();
+base::reflection::CTypedValue fn_710052e6f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005293a8(CFunction* fn, const char* name);
-void fn_710052e7f8();
+base::reflection::CTypedValue fn_710052e7f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100529524(CFunction* fn, const char* name);
-void fn_710052e8f8();
+base::reflection::CTypedValue fn_710052e8f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005296a0(CFunction* fn, const char* name);
-void fn_710052e9f8();
+base::reflection::CTypedValue fn_710052e9f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052981c(CFunction* fn, const char* name);
-void fn_710052eaf8();
+base::reflection::CTypedValue fn_710052eaf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100529998(CFunction* fn, const char* name);
-void fn_710052ebf8();
+base::reflection::CTypedValue fn_710052ebf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100529b14(CFunction* fn, const char* name);
-void fn_710052ecf8();
+base::reflection::CTypedValue fn_710052ecf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100529c90(CFunction* fn, const char* name);
-void fn_710052edf8();
+base::reflection::CTypedValue fn_710052edf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100529e0c(CFunction* fn, const char* name);
-void fn_710052eef8();
+base::reflection::CTypedValue fn_710052eef8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100529f88(CFunction* fn, const char* name);
-void fn_710052eff8();
+base::reflection::CTypedValue fn_710052eff8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a104(CFunction* fn, const char* name);
-void fn_710052f0f8();
+base::reflection::CTypedValue fn_710052f0f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a280(CFunction* fn, const char* name);
-void fn_710052f1f8();
+base::reflection::CTypedValue fn_710052f1f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a3fc(CFunction* fn, const char* name);
-void fn_710052f2f8();
+base::reflection::CTypedValue fn_710052f2f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a578(CFunction* fn, const char* name);
-void fn_710052f3f8();
+base::reflection::CTypedValue fn_710052f3f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a6f4(CFunction* fn, const char* name);
-void fn_710052f4f8();
+base::reflection::CTypedValue fn_710052f4f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a870(CFunction* fn, const char* name);
-void fn_710052f5f8();
+base::reflection::CTypedValue fn_710052f5f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052a9ec(CFunction* fn, const char* name);
-void fn_710052f6f8();
+base::reflection::CTypedValue fn_710052f6f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052ab68(CFunction* fn, const char* name);
-void fn_710052f7f8();
+base::reflection::CTypedValue fn_710052f7f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052ace4(CFunction* fn, const char* name);
-void fn_710052f8f8();
+base::reflection::CTypedValue fn_710052f8f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052ae60(CFunction* fn, const char* name);
-void fn_710052f9f8();
+base::reflection::CTypedValue fn_710052f9f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052afdc(CFunction* fn, const char* name);
-void fn_710052faf8();
+base::reflection::CTypedValue fn_710052faf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052b158(CFunction* fn, const char* name);
-void fn_710052fbf8();
+base::reflection::CTypedValue fn_710052fbf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052b2d4(CFunction* fn, const char* name);
-void fn_710052fcf8();
+base::reflection::CTypedValue fn_710052fcf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052b450(CFunction* fn, const char* name);
-void fn_710052fdf8();
+base::reflection::CTypedValue fn_710052fdf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052b5cc(CFunction* fn, const char* name);
-void fn_710052fef8();
+base::reflection::CTypedValue fn_710052fef8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052b748(CFunction* fn, const char* name);
-void fn_710052fff8();
+base::reflection::CTypedValue fn_710052fff8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052b8c4(CFunction* fn, const char* name);
-void fn_71005300f8();
+base::reflection::CTypedValue fn_71005300f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052ba40(CFunction* fn, const char* name);
-void fn_71005301f8();
+base::reflection::CTypedValue fn_71005301f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052bbbc(CFunction* fn, const char* name);
-void fn_71005302f8();
+base::reflection::CTypedValue fn_71005302f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052bd38(CFunction* fn, const char* name);
-void fn_71005303f8();
+base::reflection::CTypedValue fn_71005303f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052beb4(CFunction* fn, const char* name);
-void fn_71005304f8();
+base::reflection::CTypedValue fn_71005304f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c030(CFunction* fn, const char* name);
-void fn_71005305f8();
+base::reflection::CTypedValue fn_71005305f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c1ac(CFunction* fn, const char* name);
-void fn_71005306f8();
+base::reflection::CTypedValue fn_71005306f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c328(CFunction* fn, const char* name);
-void fn_71005307f8();
+base::reflection::CTypedValue fn_71005307f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c4a4(CFunction* fn, const char* name);
-void fn_71005308f8();
+base::reflection::CTypedValue fn_71005308f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c620(CFunction* fn, const char* name);
-void fn_71005309f8();
+base::reflection::CTypedValue fn_71005309f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c79c(CFunction* fn, const char* name);
-void fn_7100530af8();
+base::reflection::CTypedValue fn_7100530af8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052c918(CFunction* fn, const char* name);
-void fn_7100530bf8();
+base::reflection::CTypedValue fn_7100530bf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052ca94(CFunction* fn, const char* name);
-void fn_7100530cf8();
+base::reflection::CTypedValue fn_7100530cf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052cc10(CFunction* fn, const char* name);
-void fn_7100530df8();
+base::reflection::CTypedValue fn_7100530df8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052cd8c(CFunction* fn, const char* name);
-void fn_7100530ef8();
+base::reflection::CTypedValue fn_7100530ef8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052cf08(CFunction* fn, const char* name);
-void fn_7100530ff8();
+base::reflection::CTypedValue fn_7100530ff8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710052d084(CFunction* fn, const char* name);
 namespace CCharClassEmmyMovement {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052d8f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpRelaxAnim_SetterFunction")
-            fn_7100527ee0(fn, "_m_sWalkingWallUpRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052d8f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpRelaxAnim_SetterFunction")
+        fn_7100527ee0(fn, "_m_sWalkingWallUpRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052d9f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontAnim_SetterFunction")
-            fn_710052805c(fn, "_m_sWalkingWallUpFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052d9f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontAnim_SetterFunction")
+        fn_710052805c(fn, "_m_sWalkingWallUpFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052daf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackAnim_SetterFunction")
-            fn_71005281d8(fn, "_m_sWalkingWallUpBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052daf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackAnim_SetterFunction")
+        fn_71005281d8(fn, "_m_sWalkingWallUpBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dbf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontInitAnim_SetterFunction")
-            fn_7100528354(fn, "_m_sWalkingWallUpFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dbf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontInitAnim_SetterFunction")
+        fn_7100528354(fn, "_m_sWalkingWallUpFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dcf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackInitAnim_SetterFunction")
-            fn_71005284d0(fn, "_m_sWalkingWallUpBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dcf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackInitAnim_SetterFunction")
+        fn_71005284d0(fn, "_m_sWalkingWallUpBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ddf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontEndAnim_SetterFunction")
-            fn_710052864c(fn, "_m_sWalkingWallUpFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ddf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpFrontEndAnim_SetterFunction")
+        fn_710052864c(fn, "_m_sWalkingWallUpFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052def8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackEndAnim_SetterFunction")
-            fn_71005287c8(fn, "_m_sWalkingWallUpBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052def8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpBackEndAnim_SetterFunction")
+        fn_71005287c8(fn, "_m_sWalkingWallUpBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dff8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownRelaxAnim_SetterFunction")
-            fn_7100528944(fn, "_m_sWalkingWallDownRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052dff8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownRelaxAnim_SetterFunction")
+        fn_7100528944(fn, "_m_sWalkingWallDownRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e0f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontAnim_SetterFunction")
-            fn_7100528ac0(fn, "_m_sWalkingWallDownFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e0f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontAnim_SetterFunction")
+        fn_7100528ac0(fn, "_m_sWalkingWallDownFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e1f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackAnim_SetterFunction")
-            fn_7100528c3c(fn, "_m_sWalkingWallDownBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e1f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackAnim_SetterFunction")
+        fn_7100528c3c(fn, "_m_sWalkingWallDownBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e2f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontInitAnim_SetterFunction")
-            fn_7100528db8(fn, "_m_sWalkingWallDownFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e2f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontInitAnim_SetterFunction")
+        fn_7100528db8(fn, "_m_sWalkingWallDownFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e3f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackInitAnim_SetterFunction")
-            fn_7100528f34(fn, "_m_sWalkingWallDownBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e3f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackInitAnim_SetterFunction")
+        fn_7100528f34(fn, "_m_sWalkingWallDownBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e4f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontEndAnim_SetterFunction")
-            fn_71005290b0(fn, "_m_sWalkingWallDownFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e4f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownFrontEndAnim_SetterFunction")
+        fn_71005290b0(fn, "_m_sWalkingWallDownFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e5f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackEndAnim_SetterFunction")
-            fn_710052922c(fn, "_m_sWalkingWallDownBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e5f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownBackEndAnim_SetterFunction")
+        fn_710052922c(fn, "_m_sWalkingWallDownBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e6f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilRelaxAnim_SetterFunction")
-            fn_71005293a8(fn, "_m_sWalkingCeilRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e6f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilRelaxAnim_SetterFunction")
+        fn_71005293a8(fn, "_m_sWalkingCeilRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e7f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontAnim_SetterFunction")
-            fn_7100529524(fn, "_m_sWalkingCeilFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e7f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontAnim_SetterFunction")
+        fn_7100529524(fn, "_m_sWalkingCeilFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e8f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackAnim_SetterFunction")
-            fn_71005296a0(fn, "_m_sWalkingCeilBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e8f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackAnim_SetterFunction")
+        fn_71005296a0(fn, "_m_sWalkingCeilBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e9f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontInitAnim_SetterFunction")
-            fn_710052981c(fn, "_m_sWalkingCeilFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052e9f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontInitAnim_SetterFunction")
+        fn_710052981c(fn, "_m_sWalkingCeilFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eaf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackInitAnim_SetterFunction")
-            fn_7100529998(fn, "_m_sWalkingCeilBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eaf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackInitAnim_SetterFunction")
+        fn_7100529998(fn, "_m_sWalkingCeilBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ebf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontEndAnim_SetterFunction")
-            fn_7100529b14(fn, "_m_sWalkingCeilFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ebf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilFrontEndAnim_SetterFunction")
+        fn_7100529b14(fn, "_m_sWalkingCeilFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ecf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackEndAnim_SetterFunction")
-            fn_7100529c90(fn, "_m_sWalkingCeilBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052ecf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilBackEndAnim_SetterFunction")
+        fn_7100529c90(fn, "_m_sWalkingCeilBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052edf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolRelaxAnim_SetterFunction")
-            fn_7100529e0c(fn, "_m_sWalkingPatrolRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052edf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolRelaxAnim_SetterFunction")
+        fn_7100529e0c(fn, "_m_sWalkingPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eef8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontAnim_SetterFunction")
-            fn_7100529f88(fn, "_m_sWalkingPatrolFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eef8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontAnim_SetterFunction")
+        fn_7100529f88(fn, "_m_sWalkingPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eff8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackAnim_SetterFunction")
-            fn_710052a104(fn, "_m_sWalkingPatrolBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052eff8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackAnim_SetterFunction")
+        fn_710052a104(fn, "_m_sWalkingPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f0f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontInitAnim_SetterFunction")
-            fn_710052a280(fn, "_m_sWalkingPatrolFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f0f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontInitAnim_SetterFunction")
+        fn_710052a280(fn, "_m_sWalkingPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f1f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackInitAnim_SetterFunction")
-            fn_710052a3fc(fn, "_m_sWalkingPatrolBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f1f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackInitAnim_SetterFunction")
+        fn_710052a3fc(fn, "_m_sWalkingPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f2f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontEndAnim_SetterFunction")
-            fn_710052a578(fn, "_m_sWalkingPatrolFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f2f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolFrontEndAnim_SetterFunction")
+        fn_710052a578(fn, "_m_sWalkingPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f3f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackEndAnim_SetterFunction")
-            fn_710052a6f4(fn, "_m_sWalkingPatrolBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f3f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingPatrolBackEndAnim_SetterFunction")
+        fn_710052a6f4(fn, "_m_sWalkingPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f4f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction")
-            fn_710052a870(fn, "_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f4f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction")
+        fn_710052a870(fn, "_m_sWalkingWallUpPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f5f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontAnim_SetterFunction")
-            fn_710052a9ec(fn, "_m_sWalkingWallUpPatrolFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f5f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontAnim_SetterFunction")
+        fn_710052a9ec(fn, "_m_sWalkingWallUpPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f6f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackAnim_SetterFunction")
-            fn_710052ab68(fn, "_m_sWalkingWallUpPatrolBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f6f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackAnim_SetterFunction")
+        fn_710052ab68(fn, "_m_sWalkingWallUpPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f7f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction")
-            fn_710052ace4(fn, "_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f7f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction")
+        fn_710052ace4(fn, "_m_sWalkingWallUpPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f8f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction")
-            fn_710052ae60(fn, "_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f8f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction")
+        fn_710052ae60(fn, "_m_sWalkingWallUpPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f9f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction")
-            fn_710052afdc(fn, "_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052f9f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction")
+        fn_710052afdc(fn, "_m_sWalkingWallUpPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052faf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction")
-            fn_710052b158(fn, "_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallUpPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052faf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction")
+        fn_710052b158(fn, "_m_sWalkingWallUpPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallUpPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fbf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction")
-            fn_710052b2d4(fn, "_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fbf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction")
+        fn_710052b2d4(fn, "_m_sWalkingWallDownPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fcf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontAnim_SetterFunction")
-            fn_710052b450(fn, "_m_sWalkingWallDownPatrolFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fcf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontAnim_SetterFunction")
+        fn_710052b450(fn, "_m_sWalkingWallDownPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fdf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackAnim_SetterFunction")
-            fn_710052b5cc(fn, "_m_sWalkingWallDownPatrolBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fdf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackAnim_SetterFunction")
+        fn_710052b5cc(fn, "_m_sWalkingWallDownPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fef8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction")
-            fn_710052b748(fn, "_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fef8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction")
+        fn_710052b748(fn, "_m_sWalkingWallDownPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fff8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction")
-            fn_710052b8c4(fn, "_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710052fff8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction")
+        fn_710052b8c4(fn, "_m_sWalkingWallDownPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005300f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction")
-            fn_710052ba40(fn, "_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005300f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction")
+        fn_710052ba40(fn, "_m_sWalkingWallDownPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005301f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction")
-            fn_710052bbbc(fn, "_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingWallDownPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005301f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction")
+        fn_710052bbbc(fn, "_m_sWalkingWallDownPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingWallDownPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005302f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolRelaxAnim_SetterFunction")
-            fn_710052bd38(fn, "_m_sWalkingCeilPatrolRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005302f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolRelaxAnim_SetterFunction")
+        fn_710052bd38(fn, "_m_sWalkingCeilPatrolRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005303f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontAnim_SetterFunction")
-            fn_710052beb4(fn, "_m_sWalkingCeilPatrolFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005303f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontAnim_SetterFunction")
+        fn_710052beb4(fn, "_m_sWalkingCeilPatrolFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005304f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackAnim_SetterFunction")
-            fn_710052c030(fn, "_m_sWalkingCeilPatrolBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005304f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackAnim_SetterFunction")
+        fn_710052c030(fn, "_m_sWalkingCeilPatrolBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005305f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction")
-            fn_710052c1ac(fn, "_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005305f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction")
+        fn_710052c1ac(fn, "_m_sWalkingCeilPatrolFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005306f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackInitAnim_SetterFunction")
-            fn_710052c328(fn, "_m_sWalkingCeilPatrolBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005306f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackInitAnim_SetterFunction")
+        fn_710052c328(fn, "_m_sWalkingCeilPatrolBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005307f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction")
-            fn_710052c4a4(fn, "_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005307f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction")
+        fn_710052c4a4(fn, "_m_sWalkingCeilPatrolFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005308f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackEndAnim_SetterFunction")
-            fn_710052c620(fn, "_m_sWalkingCeilPatrolBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingCeilPatrolBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005308f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingCeilPatrolBackEndAnim_SetterFunction")
+        fn_710052c620(fn, "_m_sWalkingCeilPatrolBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingCeilPatrolBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005309f8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelRelaxAnim_SetterFunction")
-            fn_710052c79c(fn, "_m_sWalkingTunnelRelaxAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelRelaxAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71005309f8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelRelaxAnim_SetterFunction")
+        fn_710052c79c(fn, "_m_sWalkingTunnelRelaxAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelRelaxAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530af8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontAnim_SetterFunction")
-            fn_710052c918(fn, "_m_sWalkingTunnelFrontAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530af8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontAnim_SetterFunction")
+        fn_710052c918(fn, "_m_sWalkingTunnelFrontAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelFrontAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530bf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackAnim_SetterFunction")
-            fn_710052ca94(fn, "_m_sWalkingTunnelBackAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530bf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackAnim_SetterFunction")
+        fn_710052ca94(fn, "_m_sWalkingTunnelBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelBackAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530cf8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontInitAnim_SetterFunction")
-            fn_710052cc10(fn, "_m_sWalkingTunnelFrontInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530cf8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontInitAnim_SetterFunction")
+        fn_710052cc10(fn, "_m_sWalkingTunnelFrontInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelFrontInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530df8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackInitAnim_SetterFunction")
-            fn_710052cd8c(fn, "_m_sWalkingTunnelBackInitAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackInitAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530df8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackInitAnim_SetterFunction")
+        fn_710052cd8c(fn, "_m_sWalkingTunnelBackInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelBackInitAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530ef8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontEndAnim_SetterFunction")
-            fn_710052cf08(fn, "_m_sWalkingTunnelFrontEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelFrontEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530ef8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelFrontEndAnim_SetterFunction")
+        fn_710052cf08(fn, "_m_sWalkingTunnelFrontEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelFrontEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
-    [&] {
-        DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530ff8);
-        DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackEndAnim_SetterFunction")
-            fn_710052d084(fn, "_m_sWalkingTunnelBackEndAnim_SetterFunction");
-    }();
+    DREAD_REFLECTED_FUNCTION_OF("_m_sWalkingTunnelBackEndAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100530ff8);
+    DREAD_REFLECTED_FUNCTION("_m_sWalkingTunnelBackEndAnim_SetterFunction")
+        fn_710052d084(fn, "_m_sWalkingTunnelBackEndAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sWalkingTunnelBackEndAnim", (DefaultValue, CStrId(CStrId::Empty())));
 }
 bool refl_Equals(const void*, const void*) { return false; }

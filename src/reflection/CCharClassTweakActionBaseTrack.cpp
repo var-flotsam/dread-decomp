@@ -21,9 +21,9 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassTweakActionBaseTrack
-void fn_7100d2c7f0();
+base::reflection::CTypedValue fn_7100d2c7f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d2c1e8(CFunction* fn, const char* name);
-void fn_7100d2c880();
+base::reflection::CTypedValue fn_7100d2c880(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d2c364(CFunction* fn, const char* name);
 namespace CCharClassTweakActionBaseTrack {
 void refl_AddAttributes(CClass* cls) {

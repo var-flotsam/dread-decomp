@@ -1,6 +1,7 @@
 // CCutsceneComponent's unit: a reflected function's invoker with two u32 arguments: looks up the entry
 // the first names (fn_710106b284 on the object at +0x200 of the target) and stores the second in it
 // (+8); answers the empty status {0, 0, 2, 1}. Names are placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU2661.h"
 #include "types.h"
@@ -23,9 +24,9 @@ static inline void* ArgPtr2_A5_b65(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_71007ade14(void*, char* obj, UnkReflValue* const* args) {
-    UnkCutsceneTarget2_A5_b65* target = *reinterpret_cast<UnkCutsceneTarget2_A5_b65**>(obj + 8);
-    UnkReflValue* values = args[0];
+base::reflection::CTypedValue fn_71007ade14(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkCutsceneTarget2_A5_b65* target = *reinterpret_cast<UnkCutsceneTarget2_A5_b65**>(static_cast<char*>(object) + 8);
+    UnkReflValue* values = args->values;
     u32 id = *static_cast<u32*>(ArgPtr2_A5_b65(&values[0]));
     u32 value = *static_cast<u32*>(ArgPtr2_A5_b65(&values[1]));
     fn_710106b284(target->field_0x200, id)->field_0x8 = value;

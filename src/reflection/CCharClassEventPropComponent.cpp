@@ -43,7 +43,7 @@ struct CCharClassEventPropComponent::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEventPropComponent, CCharClassComponent);
 
 // CEventPropComponent
-void fn_71007dcd08();
+base::reflection::CTypedValue fn_71007dcd08(void* data, void* object, base::reflection::FunctionArguments* args);
 void CEventPropComponent::refl_AddAttributes(CClass*) {}
 void CEventPropComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("LaunchEvent", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dcd08);

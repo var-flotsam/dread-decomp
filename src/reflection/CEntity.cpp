@@ -28,14 +28,14 @@ template <> base::reflection::CType base::reflection::TypeObject<base::spatial::
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CEntity
-void fn_7100d823f4();
-void fn_7100d82448();
+base::reflection::CTypedValue fn_7100d823f4(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100d82448(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71000e8118(CVariable* field, u64 index);
 void fn_7100d71900(CFunction* fn, const char* name);
 void fn_7100d719b4(CFunction* fn, const char* name);
 void fn_7100d71a68(CFunction* fn, const char* name);
 void fn_7100d71b1c(CFunction* fn, const char* name);
-void fn_7100d82864();
+base::reflection::CTypedValue fn_7100d82864(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d826c8(CFunction* fn);
 void fn_7100d71c98(CFunction* fn, const char* name);
 namespace CEntity {

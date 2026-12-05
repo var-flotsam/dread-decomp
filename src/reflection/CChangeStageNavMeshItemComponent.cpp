@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CChangeStageNavMeshItemComponent
-void fn_71009ba658();
+base::reflection::CTypedValue fn_71009ba658(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CChangeStageNavMeshItemComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

@@ -19,13 +19,13 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // GUI::CText
-void fn_7100b8708c();
+base::reflection::CTypedValue fn_7100b8708c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b85f78(CFunction* fn, const char* name);
-void fn_7100b8719c();
+base::reflection::CTypedValue fn_7100b8719c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b860f4(CFunction* fn, const char* name);
-void fn_7100b87318();
+base::reflection::CTypedValue fn_7100b87318(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b86270(CFunction* fn, const char* name);
-void fn_7100b87488();
+base::reflection::CTypedValue fn_7100b87488(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b863ec(CFunction* fn, const char* name);
 void GUI::CText::refl_AddAttributes(CClass*) {}
 void GUI::CText::refl_AddFields(CClass* cls) {

@@ -18,9 +18,9 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // game::logic::collision::CCircleShape2D
-void fn_7100d61b7c();
+base::reflection::CTypedValue fn_7100d61b7c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d6136c(CFunction* fn, const char* name);
-void fn_7100d61c30();
+base::reflection::CTypedValue fn_7100d61c30(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d614e8(CFunction* fn, const char* name);
 void game::logic::collision::CCircleShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CCircleShape2D::refl_AddFields(CClass* cls) {

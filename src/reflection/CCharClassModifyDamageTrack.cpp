@@ -22,7 +22,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassModifyDamageTrack
-void fn_7100d2279c();
+base::reflection::CTypedValue fn_7100d2279c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d21e7c(CFunction* fn, const char* name);
 namespace CCharClassModifyDamageTrack {
 void refl_AddAttributes(CClass* cls) {

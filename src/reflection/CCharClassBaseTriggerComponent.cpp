@@ -44,7 +44,7 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassBaseTriggerComponent, CCharClassActivat
 
 // CBaseTriggerComponent
 void fn_7100a46978(CFunction* fn, const char* name);
-void fn_7100a4953c();
+base::reflection::CTypedValue fn_7100a4953c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003540d8(CFunction* fn);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
