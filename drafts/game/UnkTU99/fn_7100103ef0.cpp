@@ -10,7 +10,7 @@
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/UnkTU99.h"
 #include "game/UnkTUInit.h"

@@ -4,7 +4,7 @@
 // 0x7100d975d8-0x7100d9cf1c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "game/UnkTUInit.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"

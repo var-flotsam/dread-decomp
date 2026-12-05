@@ -20,7 +20,7 @@
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "game/UnkTU57.h"
@@ -712,14 +712,13 @@ void SetUpTypeRegistry(UnkVersionRegistry* self_) {
     for (base::reflection::TypeConverter* c = g_unk_7101d5bdc8; c; c = c->next) {
         if (self->set_a.buckets.count == 0)
             continue;
-        const u32* halves = reinterpret_cast<const u32*>(&c->from);
-        u32 index = (halves[0] ^ halves[1]) % self->set_a.buckets.capacity;
+        u32 index = (static_cast<u32>(c->from) ^ static_cast<u32>(c->from >> 32)) % self->set_a.buckets.capacity;
         if (index >= self->set_a.buckets.count)
             continue;
         UnkFileCacheSetNode* node = *fn_71000a5c1c(&self->set_a.buckets, index);
         for (; node; node = node->next) {
-            if (node->key->id == reinterpret_cast<u64>(c->from)) {
-                CType_AddConversion(node->owner, reinterpret_cast<const u64*>(&c->to), c);
+            if (node->key->id == c->from) {
+                CType_AddConversion(node->owner, &c->to, c);
                 break;
             }
         }

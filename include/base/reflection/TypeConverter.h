@@ -14,10 +14,10 @@ struct TypeConverter {
     // Converts the source value into the destination, which already holds a value of the target type.
     using Function = void (*)(void* dst, const void* src);
 
-    // The source and target types' name keys: the 64-bit key of the type's name (CType::sName), which the type
-    // objects' view in the static initialisers (game/UnkTUInit.h, UnkReflTypeInfo) declares as a pointer.
-    void* from;
-    void* to;
+    // The source and target types' name keys: the 64-bit key of the type's name (CType::sName), the key
+    // fn_71000a497c compares with each type's and CType::m_conversions is keyed by.
+    u64 from;
+    u64 to;
     Function convert;
     // The converter registered before this one (the registry is a list, newest first).
     TypeConverter* next;

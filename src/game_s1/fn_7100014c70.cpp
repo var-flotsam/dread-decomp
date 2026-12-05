@@ -5,7 +5,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTU22.h"
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
@@ -39,15 +39,15 @@ void RegisterEBlendFunctionEnum() {
     }
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d4d6e8, &base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object);
-    void* a = base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object.desc_0x8->field_0x30;
-    void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+    u64 a = base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object.desc_0x8->field_0x30;
+    u64 b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     g_unk_7101d4d6f0.from = a;
     g_unk_7101d4d6f0.to = b;
     g_unk_7101d4d6f0.convert = fn_7100014be4;
     g_unk_7101d4d6f0.next = nullptr;
     fn_71000a16c4(&g_unk_7101d4d6f0);
-    void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
-    void* d = base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object.desc_0x8->field_0x30;
+    u64 c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+    u64 d = base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object.desc_0x8->field_0x30;
     g_unk_7101d4d710.from = c;
     g_unk_7101d4d710.to = d;
     g_unk_7101d4d710.convert = fn_7100014bf0;

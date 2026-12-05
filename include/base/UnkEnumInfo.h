@@ -6,7 +6,7 @@
 
 struct UnkEnumDesc {
     u8 pad_0x0[0x30];
-    void* field_0x30;
+    u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
 };
 
 struct UnkEnumInfo {
