@@ -1,7 +1,7 @@
 // Unit 2739: the model manager's destructor. Each of its seven models is released (fn_71011a91c4)
 // and cleared, the rest is torn down (fn_71011a9390), then its members are destroyed in reverse:
 // two pooled lists, a map and the block at +0x38. Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2739.h"
 #include "types.h"
@@ -34,7 +34,7 @@ struct UnkPooledList_l1a8f60 {
     u32 flags;                      // 0x28
     char* pool_vtable;              // 0x30
     base::IAllocator* pool_allocator;  // 0x38
-    UnkBlockFreeList pool;               // 0x40
+    BlockFreeList pool;               // 0x40
     u8 pad_0x68[4];
     bool clearing;  // 0x6c
 
@@ -55,9 +55,9 @@ struct UnkPooledList_l1a8f60 {
         head = nullptr;
         tail = nullptr;
         allocator = nullptr;
-        pool_vtable = g_unk_7101a1a4c8 + 0x10;
+        pool_vtable = g_block_pool_vtable + 0x10;
         if (void* buffer = pool.buffer) {
-            fn_71000837f4(&pool);
+            BlockFreeList_Reset(&pool);
             pool_allocator->Free(buffer);
             pool_allocator = nullptr;
         }

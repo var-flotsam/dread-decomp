@@ -1,8 +1,8 @@
 // Unit 2729 (no reliable name): a cache of pooled hash maps, its node release and erase. Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkTU2729.h"
 #include "types.h"
 
@@ -32,7 +32,7 @@ struct UnkMapNode_b0246 {
     UnkMapNode_b0246* next;  // 0x10
 };
 
-using UnkMap_b0246 = base::global::UnkBucketSet<UnkMapNode_b0246>;
+using UnkMap_b0246 = base::global::ChainedHashSet<UnkMapNode_b0246>;
 
 struct UnkMapIter_b0246 {
     UnkMapNode_b0246* node;  // 0x0
@@ -57,20 +57,20 @@ void fn_7101192ee8(void* member);
 void fn_71011954cc(void* map);
 void fn_71011951e8(void* map);
 
-// A hash map of nodes over a block pool (base/global/UnkBucketSet.h); nodes.field_0x3c is set once
+// A hash map of nodes over a block pool (base/global/ChainedHashSet.h); nodes.ignore_frees is set once
 // it is being released.
 struct UnkPooledNode_b0246;
-using UnkPooledMap_b0246 = base::global::UnkPooledBucketSet<UnkPooledNode_b0246>;
+using UnkPooledMap_b0246 = base::global::PooledChainedHashSet<UnkPooledNode_b0246>;
 
 // Frees the pool's buffer through its allocator and the bucket array.
 static inline void Release_b0246(UnkPooledMap_b0246* map, void (*clear)(void*)) {
-    map->nodes.field_0x3c = true;
+    map->nodes.ignore_frees = true;
     clear(map);
     map->node_allocator = nullptr;
     void* buffer = map->nodes.blocks.buffer;
-    map->nodes.vtable = g_unk_7101a1a4c8 + 0x10;
+    map->nodes.vtable = g_block_pool_vtable + 0x10;
     if (buffer) {
-        fn_71000837f4(&map->nodes.blocks);
+        BlockFreeList_Reset(&map->nodes.blocks);
         map->nodes.parent->Free(buffer);
         map->nodes.parent = nullptr;
     }

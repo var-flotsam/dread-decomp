@@ -3,7 +3,7 @@
 #include <new>
 
 #include "base/UnkAtExit.h"
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CRntVector.h"
 #include "base/file/nx/CDeviceNX.h"
@@ -27,7 +27,7 @@ struct UnkSmartLinkParts_ovb0137 {
     u32 pad_0x2c;
     void* field_0x30;
     base::IAllocator* field_0x38;
-    UnkBlockFreeList field_0x40;
+    BlockFreeList field_0x40;
     u32 field_0x68;
     u8 field_0x6c;
 
@@ -39,9 +39,9 @@ struct UnkSmartLinkParts_ovb0137 {
         allocator = GetDefaultAllocator();
         field_0x28 = 4;
         vtable = g_unk_7101a1a4a8 + 2;
-        field_0x30 = g_unk_7101a1a4c8 + 0x10;
+        field_0x30 = g_block_pool_vtable + 0x10;
         field_0x38 = nullptr;
-        fn_710008377c(&field_0x40);
+        BlockFreeList_Construct(&field_0x40);
         field_0x68 = 0;
         field_0x6c = 0;
     }

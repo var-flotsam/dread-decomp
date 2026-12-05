@@ -631,10 +631,10 @@ struct UnkObserverGroupsBase_ovb0055 {
 
 // ... and the pool its nodes come from.
 struct UnkObserverGroups_ovb0055 : UnkObserverGroupsBase_ovb0055 {
-    base::UnkBlockPool nodes;  // 0x48
+    base::BlockPool nodes;  // 0x48
 
     ~UnkObserverGroups_ovb0055() {
-        nodes.field_0x3c = true;
+        nodes.ignore_frees = true;
         fn_7100ca7900(&map);
         map.allocator = nullptr;
     }

@@ -4,7 +4,8 @@
 // reads each action with fn_7100b8c420). Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
+#include "base/BlockPool.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkStrIdPathPair.h"
@@ -22,14 +23,6 @@
 using base::global::CStrId;
 
 extern void* g_unk_7101a9ff78[];
-
-struct UnkActionBlockPool_b0104 {
-    char* vtable;  // 0x0
-    base::IAllocator* parent;  // 0x8
-    UnkBlockFreeList blocks;  // 0x10
-    u32 field_0x38;
-    bool field_0x3c;
-};
 
 struct UnkActionBuckets_b0104 {
     void* data;
@@ -52,7 +45,7 @@ struct UnkActionSetCtor_b0104 {
     UnkActionBuckets_b0104 buckets;  // 0x78
     void* last;  // 0xa0
     void* first;  // 0xa8
-    UnkActionBlockPool_b0104 pool;  // 0xb0
+    base::BlockPool pool;  // 0xb0
 };
 static_assert(__builtin_offsetof(UnkActionSetCtor_b0104, pool) == 0xb0, "layout");
 
@@ -76,11 +69,11 @@ void fn_7100b8be4c(UnkActionSetCtor_b0104* self) {
     self->buckets.allocator = GetDefaultAllocator();
     self->last = nullptr;
     self->first = nullptr;
-    self->pool.vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool.vtable = g_block_pool_vtable + 0x10;
     self->pool.parent = nullptr;
-    fn_710008377c(&self->pool.blocks);
-    self->pool.field_0x38 = 0;
-    self->pool.field_0x3c = false;
+    BlockFreeList_Construct(&self->pool.blocks);
+    self->pool.used_blocks = 0;
+    self->pool.ignore_frees = false;
 }
 
 extern void* g_unk_7101a9ff78[];

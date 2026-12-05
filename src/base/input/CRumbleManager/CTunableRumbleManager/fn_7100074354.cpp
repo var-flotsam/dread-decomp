@@ -95,7 +95,7 @@ UnkHandle fn_7100074354(UnkRumbleManager* manager, const UnkRumbleParams* desc) 
         auto* object = reinterpret_cast<UnkUnit50Object*>(effect);
         fn_7100071ef0(object, reinterpret_cast<const UnkUnit50Desc*>(&local));
         fn_71000722c4(object);
-        u64 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(self->effect_blocks),
+        u64 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(self->effect_blocks),
                                   reinterpret_cast<UnkSoundVoice2_b56*>(effect));
         UnkHandleTarget* slot = fn_7100075b9c(self->slots, index);
         handle.target = slot;

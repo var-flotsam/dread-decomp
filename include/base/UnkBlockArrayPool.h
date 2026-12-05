@@ -5,7 +5,7 @@
 // (src/base/input/CRumbleManager.cpp); other units have their own block sizes. (Re)creating it is
 // each unit's copy of one template. Names and layouts are placeholders.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -18,7 +18,7 @@ struct UnkBlockArrayEntry {
 struct UnkBlockArrayPool {
     base::IAllocator* allocator;  // owns the buffer
     u32 flags;
-    UnkBlockFreeList list;                         // +0x10
+    BlockFreeList list;                         // +0x10
     base::global::CRntVector<UnkBlockArrayEntry> entries;  // +0x38
     u64 count;                                     // +0x60
 };
@@ -31,7 +31,7 @@ __attribute__((always_inline)) inline void UnkBlockArrayPoolCreate(UnkBlockArray
     // The list's buffer, read as a word at +0x30: the original recomputes the list's address for
     // each call instead of keeping it from this read.
     if (void* buffer = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x30)) {
-        fn_71000837f4(&self->list);
+        BlockFreeList_Reset(&self->list);
         self->entries.Clear();
         self->allocator->Free(buffer);
         self->allocator = nullptr;
@@ -41,7 +41,7 @@ __attribute__((always_inline)) inline void UnkBlockArrayPoolCreate(UnkBlockArray
         allocator = GetDefaultAllocator();
     self->allocator = allocator;
     u8* mem = static_cast<u8*>(allocator->Allocate(n * Size, 8, flags));
-    fn_710008378c(&self->list, mem, n * Size, Size);
+    BlockFreeList_Init(&self->list, mem, n * Size, Size);
     self->entries.Reserve(n);
     for (u64 i = 0; i < n; ++i) {
         UnkBlockArrayEntry e = {mem + i * Size, 0};

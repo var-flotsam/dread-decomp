@@ -55,8 +55,8 @@ struct UnkFocusList_l1b1f30 : UnkParentPoolList {
         pool_parent = nullptr;
         vtable = reinterpret_cast<char*>(g_unk_7101cb58c8 + 2);
         pool.Init();
-        pool.field_0x38 = 0;
-        pool.field_0x3c = false;
+        pool.used_blocks = 0;
+        pool.ignore_frees = false;
     }
 };
 

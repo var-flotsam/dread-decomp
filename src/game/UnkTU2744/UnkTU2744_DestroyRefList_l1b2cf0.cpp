@@ -1,7 +1,7 @@
 // Unit 2744 (gui/scripts/guimanager.lua): the destructor of a pooled list of counted references: the
 // nodes are released twice (as the derived and then the base class), the block pool is torn down.
 // Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU2744.h"
 #include "game_s2/WeakHandle.h"
@@ -17,11 +17,11 @@ struct UnkRefNode_l1b2cf0 {
 struct UnkRefPool_l1b2cf0 {
     char* vtable;
     base::IAllocator* parent;
-    UnkBlockFreeList blocks;
+    BlockFreeList blocks;
     void Destroy() {
-        vtable = g_unk_7101a1a4c8 + 0x10;
+        vtable = g_block_pool_vtable + 0x10;
         if (void* buffer = blocks.buffer) {
-            fn_71000837f4(&blocks);
+            BlockFreeList_Reset(&blocks);
             parent->Free(buffer);
             parent = nullptr;
         }
@@ -62,7 +62,7 @@ void fn_71011b2cf0(UnkRefList_l1b2cf0* self) {
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
-    self->pool.vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool.vtable = g_block_pool_vtable + 0x10;
     self->allocator = nullptr;
     self->pool.Destroy();
     self->vtable = &g_unk_7101cb58e8[2];

@@ -2,7 +2,7 @@
 // CBTObserverComponent reflection data it registers: the constructor of an observer object
 // (fn_7100ca6844, called by fn_7100de4b98) with a pooled hash map, two pairs of parallel arrays and
 // three callbacks on itself. Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkPairArrays.h"
@@ -20,7 +20,7 @@ struct UnkBTObserverCallback {
 struct UnkBTObserver {
     char* vtable;
     UnkChainedMap map;         // 0x8, its nodes from the pool below
-    base::UnkBlockPool nodes;  // 0x50
+    base::BlockPool nodes;  // 0x50
     base::UnkPairArrays field_0x90;
     u32 field_0xb8;
     u64 field_0xc0;
@@ -42,8 +42,8 @@ void fn_7100ca6844(UnkBTObserver* self) {
     self->vtable = g_unk_7101aa52b0 + 0x10;
     new (&self->map) UnkChainedMap();
     self->nodes.Init();
-    self->nodes.field_0x38 = 0;
-    self->nodes.field_0x3c = false;
+    self->nodes.used_blocks = 0;
+    self->nodes.ignore_frees = false;
     fn_7100caab7c(&self->map, 0xb, 100);
     self->field_0x90.keys = nullptr;
     self->field_0x90.values = nullptr;

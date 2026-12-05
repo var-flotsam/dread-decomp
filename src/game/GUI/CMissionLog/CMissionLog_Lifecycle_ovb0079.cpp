@@ -4,7 +4,7 @@
 // the list object (fn_7100b59f20), the "Button<n>" naming of a button with its text (fn_7100b599f0),
 // and the copy constructor of a pooled list of 0x10-byte nodes (fn_7100b59c4c; a source without a
 // pool only gives its allocator). Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
@@ -126,7 +126,7 @@ void fn_7100b599f0(void* self, u32 index, const UnkMissionLogButtonText_ovb0079*
 struct UnkMissionLogPool_ovb0079 {
     char* vtable;
     base::IAllocator* parent;
-    UnkBlockFreeList blocks;
+    BlockFreeList blocks;
 };
 
 struct UnkMissionLogNode_ovb0079 {
@@ -167,9 +167,9 @@ void fn_7100b59c4c(UnkMissionLogList_ovb0079* self, const UnkMissionLogList_ovb0
     self->allocator = GetDefaultAllocator();
     self->flags = 0x13;
     self->vtable = g_unk_7101a9d490 + 0x10;
-    self->pool.vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool.vtable = g_block_pool_vtable + 0x10;
     self->pool.parent = nullptr;
-    fn_710008377c(&self->pool.blocks);
+    BlockFreeList_Construct(&self->pool.blocks);
     self->field_0x68 = 0;
     self->field_0x6c = false;
     u32 flags = other->flags;
@@ -181,7 +181,7 @@ void fn_7100b59c4c(UnkMissionLogList_ovb0079* self, const UnkMissionLogList_ovb0
     }
     u64 other_size = other->pool.blocks.size;
     if (void* buffer = self->pool.blocks.buffer) {
-        fn_71000837f4(&self->pool.blocks);
+        BlockFreeList_Reset(&self->pool.blocks);
         self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
@@ -190,7 +190,7 @@ void fn_7100b59c4c(UnkMissionLogList_ovb0079* self, const UnkMissionLogList_ovb0
         self->pool.parent = source;
         u64 size = (u64)capacity * sizeof(UnkMissionLogNode_ovb0079);
         void* buffer = source->Allocate(size, 8, flags);
-        fn_710008378c(&self->pool.blocks, buffer, size, sizeof(UnkMissionLogNode_ovb0079));
+        BlockFreeList_Init(&self->pool.blocks, buffer, size, sizeof(UnkMissionLogNode_ovb0079));
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(self) +
                                                             __builtin_offsetof(UnkMissionLogList_ovb0079, pool));

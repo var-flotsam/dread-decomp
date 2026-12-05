@@ -7,7 +7,7 @@
 // the kinds through fn_7100fac2d4). Names and layouts are placeholders.
 // Holds fn_7100fac2d4 (switches one kind on or off), fn_7100facbe8 (hands one kind over between
 // two setups' ids) and fn_7100faba64 (applies the chain of setups the blackboard names).
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -329,9 +329,9 @@ static inline void InitStrList(UnkSetupStrList* list) {
     list->field_0x20 = GetDefaultAllocator();
     *reinterpret_cast<u32*>(list->pad_0x28) = 0x13;
     list->vtable = g_unk_7101a1a4a8 + 2;
-    list->field_0x30 = g_unk_7101a1a4c8 + 0x10;
+    list->field_0x30 = g_block_pool_vtable + 0x10;
     list->field_0x38 = nullptr;
-    fn_710008377c(&list->field_0x40);
+    BlockFreeList_Construct(&list->field_0x40);
     *reinterpret_cast<u32*>(list->pad_0x68) = 0;
     list->field_0x6c = 0;
 }

@@ -92,11 +92,11 @@ struct UnkItemListBase_b0025 : base::UnkVtableList<Node> {
 // The list with its own block pool for the nodes (vtable Vtable).
 template <class Node, char* BaseVtable, char* Vtable>
 struct UnkItemList_b0025 : UnkItemListBase_b0025<Node, BaseVtable> {
-    base::UnkBlockPool pool;
+    base::BlockPool pool;
 
     __attribute__((always_inline)) ~UnkItemList_b0025() {
         this->vtable = Vtable + 0x10;
-        pool.field_0x3c = true;
+        pool.ignore_frees = true;
         this->FreeNodes();
         this->count = 0;
         this->head = nullptr;

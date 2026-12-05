@@ -1,12 +1,12 @@
 #pragma once
 
-// A container whose nodes come from an embedded block pool (base/UnkCloneHelpers.h's UnkBlockPool),
+// A container whose nodes come from an embedded block pool (base/UnkCloneHelpers.h's BlockPool),
 // laid out like UnkPoolList but with the flags before the allocator and an optional parent for the
 // pool at +0x30. Its constructor (fn_71011b250c for 0x18-byte nodes, fn_71010f8804 for 0x28-byte
 // ones) sets the base's vtable, then the class's, and sizes the pool for `n` nodes. Names and layouts
 // are placeholders.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
@@ -19,7 +19,7 @@ struct UnkParentPoolList {
     u32 flags;
     base::IAllocator* allocator;
     base::IAllocator* pool_parent;  // the pool's parent when set, else the allocator
-    base::UnkBlockPool pool;
+    base::BlockPool pool;
 };
 static_assert(sizeof(UnkParentPoolList) == 0x78, "UnkParentPoolList placeholder layout");
 
@@ -39,8 +39,8 @@ __attribute__((always_inline)) inline void refl_ParentPoolListCtor(UnkParentPool
     self->vtable = Vtable + 0x10;
     self->pool.Init();
     base::IAllocator* parent = self->pool_parent;
-    self->pool.field_0x38 = 0;
-    self->pool.field_0x3c = false;
+    self->pool.used_blocks = 0;
+    self->pool.ignore_frees = false;
     if (!parent)
         parent = self->allocator;
     u32 f = self->flags;
@@ -50,7 +50,7 @@ __attribute__((always_inline)) inline void refl_ParentPoolListCtor(UnkParentPool
             parent = GetDefaultAllocator();
         self->pool.parent = parent;
         u64 size = (u64)n * Elem;
-        fn_710008378c(&self->pool.blocks, parent->Allocate(size, 8, f), size, Elem);
+        BlockFreeList_Init(&self->pool.blocks, parent->Allocate(size, 8, f), size, Elem);
     }
     // The pool's address, formed as an integer (as in UnkPoolList::Init).
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<u64>(self) + 0x38);

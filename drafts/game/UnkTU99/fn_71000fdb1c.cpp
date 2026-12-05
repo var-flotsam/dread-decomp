@@ -146,7 +146,7 @@ struct UnkStartSystem_l0fdb1c {
     }
 
     UnkSoundHandle HandleOf(UnkStartVoice_l0fdb1c* voice) {
-        u32 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(pool),
+        u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(pool),
                                   reinterpret_cast<UnkSoundVoice2_b56*>(voice));
         UnkVoiceStat_b56& stat = fn_7100103da0(reinterpret_cast<UnkVoiceStats_b56*>(stats), index);
         return {reinterpret_cast<UnkSoundRef*>(&stat), static_cast<s64>(stat.released)};

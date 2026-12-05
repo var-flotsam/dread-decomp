@@ -2,7 +2,7 @@
 // value is destroyed, then the nodes are freed and the buckets emptied. Names and layouts are placeholders.
 #include "base/UnkHashMap.h"
 #include "base/file/CFileCacheDevice.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "types.h"
 
 struct UnkCacheValue_l085d8c {
@@ -16,7 +16,7 @@ struct UnkCacheNode_l085d8c {
     UnkCacheNode_l085d8c* next;
 };
 
-using UnkCacheSet_l085d8c = base::global::UnkBucketSet<UnkCacheNode_l085d8c>;
+using UnkCacheSet_l085d8c = base::global::ChainedHashSet<UnkCacheNode_l085d8c>;
 
 struct UnkCacheCursor_l085d8c {
     UnkCacheNode_l085d8c* node;

@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CRntVector.h"
@@ -30,7 +30,7 @@ struct UnkStrList_b6f {
     IAllocator* parent;  // +0x30: where the pool's block comes from
     void* pool_vtable;  // +0x38: the node pool
     IAllocator* pool_parent;  // +0x40
-    UnkBlockFreeList pool_blocks;  // +0x48
+    BlockFreeList pool_blocks;  // +0x48
 
     void Clear() {
         for (UnkStrNode_b6f* node = head; node;) {
@@ -54,7 +54,7 @@ struct UnkStrList_b6f {
         if (!from)
             from = own;
         if (void* block = pool_blocks.buffer) {
-            fn_71000837f4(&pool_blocks);
+            BlockFreeList_Reset(&pool_blocks);
             pool_parent->Free(block);
             pool_parent = nullptr;
         }
@@ -63,7 +63,7 @@ struct UnkStrList_b6f {
         pool_parent = from;
         u64 size = (u64)nodes * sizeof(UnkStrNode_b6f);
         void* buffer = from->Allocate(size, 8, block_flags);
-        fn_710008378c(&pool_blocks, buffer, size, sizeof(UnkStrNode_b6f));
+        BlockFreeList_Init(&pool_blocks, buffer, size, sizeof(UnkStrNode_b6f));
         allocator = reinterpret_cast<IAllocator*>(&pool_vtable);
     }
 

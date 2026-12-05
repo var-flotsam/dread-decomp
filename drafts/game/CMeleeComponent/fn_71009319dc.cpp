@@ -6,7 +6,7 @@
 #include <new>
 
 #include "../../../src/game_aca57c/UnkBufferString.h"
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CRntVector.h"
@@ -26,7 +26,7 @@ static_assert(sizeof(UnkStringNode_l9319dc) == 0x90, "UnkStringNode_l9319dc layo
 struct UnkStringNodePool_l9319dc {
     void* vtable;
     base::IAllocator* backing;  // 0x8
-    UnkBlockFreeList blocks;      // 0x10
+    BlockFreeList blocks;      // 0x10
 
     u64 Capacity() const { return blocks.size / sizeof(UnkStringNode_l9319dc); }
 };
@@ -77,7 +77,7 @@ struct UnkStringList_l9319dc {
         base::IAllocator* alloc = pool.backing ? pool.backing : allocator;
         u32 alloc_flags = flags;
         if (void* buffer = pool.blocks.buffer) {
-            fn_71000837f4(&pool.blocks);
+            BlockFreeList_Reset(&pool.blocks);
             pool.backing->Free(buffer);
             pool.backing = nullptr;
         }
@@ -86,7 +86,7 @@ struct UnkStringList_l9319dc {
                 alloc = GetDefaultAllocator();
             pool.backing = alloc;
             u64 size = (u64)n * sizeof(UnkStringNode_l9319dc);
-            fn_710008378c(&pool.blocks, alloc->Allocate(size, 8, alloc_flags), size, sizeof(UnkStringNode_l9319dc));
+            BlockFreeList_Init(&pool.blocks, alloc->Allocate(size, 8, alloc_flags), size, sizeof(UnkStringNode_l9319dc));
         }
         allocator = reinterpret_cast<base::IAllocator*>(&pool);
     }

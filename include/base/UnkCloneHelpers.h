@@ -8,8 +8,8 @@
 
 #include "UnkClone.h"
 #include "base/UnkAtExit.h"
-#include "base/UnkBlockFreeList.h"
-#include "base/UnkBlockPool.h"
+#include "base/BlockFreeList.h"
+#include "base/BlockPool.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "base/UnkCountedResource.h"
@@ -1087,8 +1087,8 @@ void refl_CallbackBaseDeletingDtor(char* self) {
 // pool and makes it the list's allocator. Layouts and names are placeholders.
 
 
-// The block pool is UnkBlockPool (base/UnkBlockPool.h), its free list UnkBlockFreeList
-// (base/UnkBlockFreeList.h).
+// The block pool is BlockPool (base/BlockPool.h), its free list BlockFreeList
+// (base/BlockFreeList.h).
 
 namespace base {
 // vtable(): the list's; base_vtable(): its base's.
@@ -1132,7 +1132,7 @@ struct UnkPoolListBase {
 
 template <class Tag, u32 Next, u32 Elem>
 struct UnkPoolList : UnkPoolListBase<Tag, Next> {
-    UnkBlockPool pool;
+    BlockPool pool;
 
     // The constructor, as a function: the class's vtable is stored before the pool is set up.
     __attribute__((always_inline)) void Init(u32 n, u32 flags, IAllocator* a) {
@@ -1140,8 +1140,8 @@ struct UnkPoolList : UnkPoolListBase<Tag, Next> {
         this->vtable = UnkPoolListTraits<Tag>::vtable() + 0x10;
         pool.Init();
         IAllocator* parent = this->allocator;
-        pool.field_0x38 = 0;
-        pool.field_0x3c = false;
+        pool.used_blocks = 0;
+        pool.ignore_frees = false;
         u32 f = this->flags;
         pool.Release();
         if (n) {
@@ -1149,7 +1149,7 @@ struct UnkPoolList : UnkPoolListBase<Tag, Next> {
                 parent = GetDefaultAllocator();
             pool.parent = parent;
             u64 size = (u64)n * Elem;
-            fn_710008378c(&pool.blocks, parent->Allocate(size, 8, f), size, Elem);
+            BlockFreeList_Init(&pool.blocks, parent->Allocate(size, 8, f), size, Elem);
         }
         // The pool's address, formed as an integer: the original recomputes it here rather than
         // keeping &pool live across the calls.
@@ -1157,7 +1157,7 @@ struct UnkPoolList : UnkPoolListBase<Tag, Next> {
     }
     ~UnkPoolList() {
         this->vtable = UnkPoolListTraits<Tag>::vtable() + 0x10;
-        pool.field_0x3c = true;
+        pool.ignore_frees = true;
         this->FreeNodes();
         this->count = 0;
         this->head = nullptr;
@@ -1442,7 +1442,7 @@ void refl_HashMapInit(char* self, u32 buckets, u32 nodes) {
     IAllocator* a = *reinterpret_cast<IAllocator**>(self);
     IAllocator*& pool_alloc = *reinterpret_cast<IAllocator**>(self + 0x50);
     if (void* block = *reinterpret_cast<void**>(self + 0x78)) {
-        fn_71000837f4(reinterpret_cast<UnkBlockFreeList*>(self + 0x58));
+        BlockFreeList_Reset(reinterpret_cast<BlockFreeList*>(self + 0x58));
         pool_alloc->Free(block);
         pool_alloc = nullptr;
     }
@@ -1452,7 +1452,7 @@ void refl_HashMapInit(char* self, u32 buckets, u32 nodes) {
         pool_alloc = a;
         u64 size = (u64)nodes * NodeSize;
         void* block = a->Allocate(size, 8, flags);
-        fn_710008378c(reinterpret_cast<UnkBlockFreeList*>(self + 0x58), block, size, NodeSize);
+        BlockFreeList_Init(reinterpret_cast<BlockFreeList*>(self + 0x58), block, size, NodeSize);
     }
     *reinterpret_cast<char**>(self) = self + 0x48;
     global::CRntVector<void*>* v = reinterpret_cast<global::CRntVector<void*>*>(self + 0x10);

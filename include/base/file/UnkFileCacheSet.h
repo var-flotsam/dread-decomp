@@ -5,16 +5,16 @@
 // refl_ChainedSetClear; and unit 68, base::file::CThreadSafeDevice): setting up its storage, with
 // nodes of each unit's size. Names and layouts are placeholders inferred from the code.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "types.h"
 
 struct UnkFileCacheSetNode;
 
-// The set (base/global/UnkBucketSet.h) with its node pool at +0x50.
-using UnkFileCacheSet = base::global::UnkPooledBucketSet<UnkFileCacheSetNode>;
+// The set (base/global/ChainedHashSet.h) with its node pool at +0x50.
+using UnkFileCacheSet = base::global::PooledChainedHashSet<UnkFileCacheSetNode>;
 
 // Releases the node pool's old block, carves a block of `nodes` nodes of `NodeSize` bytes (from the
 // set's allocator, or the default one) into the pool, makes the pool the set's allocator, then
@@ -30,7 +30,7 @@ __attribute__((always_inline)) inline void UnkFileCacheSetSetUp(UnkFileCacheSet*
         self->nodes.parent = a;
         u64 size = (u64)nodes * NodeSize;
         void* block = a->Allocate(size, 8, flags);
-        fn_710008378c(&self->nodes.blocks, block, size, NodeSize);
+        BlockFreeList_Init(&self->nodes.blocks, block, size, NodeSize);
     }
     // The pool's address, formed as an integer: the original recomputes it here rather than
     // keeping it live across the calls (as base::UnkPoolList::Init).

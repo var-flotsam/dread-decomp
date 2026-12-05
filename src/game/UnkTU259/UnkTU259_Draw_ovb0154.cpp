@@ -4,7 +4,7 @@
 // per-frame draw-object passes. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkGlobal_710b372a98.h"
@@ -104,7 +104,7 @@ struct UnkSlotGroup_b0154 {
 struct UnkPoolSub_b0154 {
     UnkPoolOwner_b0154* owner_a;  // 0x0
     u8 pad_0x8[0x8];
-    UnkBlockFreeList list;  // 0x10
+    BlockFreeList list;  // 0x10
     void* buffer_b;         // 0x38
     u32 field_0x40;
     u32 field_0x44;
@@ -160,7 +160,7 @@ static inline __attribute__((always_inline)) void Destroy(UnkDecalResourceMgr* s
     DestroyGroups(self->slots_a);
     void* buffer = self->sub.list.buffer;
     if (buffer) {
-        fn_71000837f4(&self->sub.list);
+        BlockFreeList_Reset(&self->sub.list);
         UnkPoolOwner_b0154* owner = self->sub.owner_a;
         self->sub.field_0x40 = 0;
         owner->vf_0x48(buffer);
@@ -193,7 +193,7 @@ void fn_71001d7548(UnkDecalResourceMgr* self) {
     self->field_0x20 = 0;
     self->field_0x28 = 0;
     self->sub.owner_a = (UnkPoolOwner_b0154*)GetDefaultAllocator();
-    fn_710008377c(&self->sub.list);
+    BlockFreeList_Construct(&self->sub.list);
     self->sub.field_0x48 = 10;
     self->sub.buffer_b = nullptr;
     self->sub.field_0x40 = 0;

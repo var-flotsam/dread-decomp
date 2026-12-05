@@ -1,7 +1,7 @@
 // CAIAttackComponent's unit (tools/tu_map.py unit 2705): the destructor of a member object with no vtable of
 // its own: its three string ids (+0x100, +0xf8, +0xf0), its string (+0xb8) and its node list (+0x10, over a
 // block pool). Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -23,7 +23,7 @@ struct UnkAttackList_l133b58 {
     u8 pad_0x2c[4];
     char* pool_vtable;                  // +0x40
     base::IAllocator* pool_allocator; // +0x48
-    UnkBlockFreeList pool;              // +0x50
+    BlockFreeList pool;              // +0x50
     u8 pad_0x78[4];
     bool clearing;                      // +0x7c
 
@@ -62,9 +62,9 @@ void fn_7101133b58(UnkAttackData_l133b58* self) {
     list.head = nullptr;
     list.tail = nullptr;
     list.allocator = nullptr;
-    list.pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    list.pool_vtable = g_block_pool_vtable + 0x10;
     if (void* buffer = list.pool.buffer) {
-        fn_71000837f4(&list.pool);
+        BlockFreeList_Reset(&list.pool);
         list.pool_allocator->Free(buffer);
         list.pool_allocator = nullptr;
     }

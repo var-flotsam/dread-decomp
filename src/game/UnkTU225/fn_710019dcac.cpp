@@ -3,7 +3,7 @@
 // emptied: its nodes go back to the allocator and the buckets are cleared.
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "game/UnkGfxSceneRegistry.h"
 #include "game/UnkTU225.h"
 #include "types.h"
@@ -29,9 +29,9 @@ void fn_710019dcac(UnkGfxSceneRegistry* self) {
     m->buckets.allocator = a;
     m->last = nullptr;
     m->first = nullptr;
-    m->pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    m->pool_vtable = g_block_pool_vtable + 0x10;
     m->field_0x50 = 0;
-    fn_710008377c(&m->pool);
+    BlockFreeList_Construct(&m->pool);
     m->field_0x80 = 0;
     m->field_0x84 = false;
     fn_710019e58c(m, 0x400, 0x4000);

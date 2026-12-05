@@ -1,6 +1,6 @@
 // The default allocator's own functions: construction, the memory split between its four
 // sub-allocators, and the slots that look a pointer up in them (newest sub-allocator first).
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkDefaultAllocator.h"
 
 using base::UnkDefaultAllocator;
@@ -98,15 +98,15 @@ bool fn_71000835a0(UnkDefaultAllocator* self, void* ptr) {
            self->subs[3]->vf_0x58(ptr);
 }
 
-// ---- fn_710008378c: a block free list over a buffer (base/UnkBlockFreeList.h) ----
+// ---- BlockFreeList_Init: a block free list over a buffer (base/BlockFreeList.h) ----
 
-// Sets the list up over `size` bytes of `buffer` in blocks of `elem` bytes: the buffer is cleared and
-// each block starts with the (1-based) index of the block after it.
+// Sets the list up over `size` bytes of `buffer` in blocks of `elem` bytes: the buffer is cleared, the
+// first block is the first free one, and each block starts with the index of the block after it.
 // NON_MATCHING(minor): same behaviour; the original stores the count and buffer as a pair after
 // the clear word and the sizes (ours stores the buffer first), and keeps the next index in its own
 // register from 1 (ours adds 1 to a counter from 0); 104 bytes either way.
-void fn_710008378c(UnkBlockFreeList* list, void* buffer, u64 size, u64 elem) {
-    list->field_0x10 = 0;
+void BlockFreeList_Init(BlockFreeList* list, void* buffer, u64 size, u64 elem) {
+    list->first_free = 0;
     list->size = size;
     list->elem = elem;
     list->count = size / elem;

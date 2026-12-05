@@ -108,9 +108,9 @@ bool fn_7100072c00(const void* name, CFilePathStrId* out) {
     parts.field_0x20 = GetDefaultAllocator();
     *reinterpret_cast<u32*>(parts.pad_0x28) = 0x13;
     parts.vtable = g_unk_7101a1a4a8 + 2;
-    parts.field_0x30 = g_unk_7101a1a4c8 + 0x10;
+    parts.field_0x30 = g_block_pool_vtable + 0x10;
     parts.field_0x38 = nullptr;
-    fn_710008377c(&parts.field_0x40);
+    BlockFreeList_Construct(&parts.field_0x40);
     *reinterpret_cast<u32*>(parts.pad_0x68) = 0;
     parts.field_0x6c = 0;
     fn_71000730a0(text, ".", &parts);
