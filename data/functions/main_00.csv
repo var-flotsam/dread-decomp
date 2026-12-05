@@ -5658,7 +5658,7 @@ address,size,name,name_source,subsystem,status
 0x71000f05ec,92,fn_71000f05ec,unknown,engine/base?,O
 0x71000f0648,412,fn_71000f0648,unknown,engine/base?,O
 0x71000f07e4,24,fn_71000f07e4,unknown,engine/base?,O
-0x71000f07fc,732,fn_71000f07fc,unknown,engine/base?,m
+0x71000f07fc,732,fn_71000f07fc,unknown,engine/base?,O
 0x71000f0ad8,1120,fn_71000f0ad8,unknown,engine/base?,U
 0x71000f0f38,1512,fn_71000f0f38,unknown,engine/base?,U
 0x71000f1520,680,fn_71000f1520,unknown,engine/base?,O

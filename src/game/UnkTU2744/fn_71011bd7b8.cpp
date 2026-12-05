@@ -46,7 +46,6 @@ struct UnkGuiObjectMap_71011bd7b8 {
     Unk1_71011bd7b8* field_0x40;  // 0x40
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkTaggedWidgetObject* fn_71011bd7b8(UnkGuiObjectMap_71011bd7b8* self, const base::global::CFilePathStrId& path,
                                      UnkTaggedWidgetObject** out, UnkWidgetArg* arg) {
     UnkTaggedWidgetObject* result = nullptr;
@@ -63,7 +62,7 @@ UnkTaggedWidgetObject* fn_71011bd7b8(UnkGuiObjectMap_71011bd7b8* self, const bas
 
         // The object is kept in the map under its own address.
         Unk1_71011bd7b8** bucket =
-            self->field_0x18 ? &self->field_0x10[static_cast<u32>(reinterpret_cast<u64>(obj)) % self->field_0x1c] : nullptr;
+            self->field_0x18 ? static_cast<u32>(reinterpret_cast<u64>(obj)) % self->field_0x1c + self->field_0x10 : nullptr;
         Unk1_71011bd7b8* old = *bucket;
         Unk1_71011bd7b8* node =
             static_cast<Unk1_71011bd7b8*>(self->field_0x0->vf_0x40(0x28, 8, self->field_0x8));
