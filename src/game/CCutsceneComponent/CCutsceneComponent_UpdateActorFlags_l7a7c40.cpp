@@ -4,14 +4,13 @@
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "game/CCutsceneComponent.h"
+#include "game/UnkTU2661.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CRntVector;
 
-struct UnkCutsceneEntry_A5_b65;
-UnkCutsceneEntry_A5_b65* fn_710106b284(void* object, u32 id);
 
 struct UnkCutsceneSource_l7a7c40 {
     u8 pad_0x0[0x130];
@@ -79,7 +78,8 @@ static inline UnkStruct_71002334fc* Get(UnkCutsceneActorRef_l7a7c40* e) {
     return Target(e->actor);
 }
 
-void fn_71007a7c40(UnkCutsceneComponent_l7a7c40* self) {
+// GrowAt is inlined here (clang does not inline it by itself).
+__attribute__((flatten)) void fn_71007a7c40(UnkCutsceneComponent_l7a7c40* self) {
     u32 index = 99999;
     for (u32 i = 0; i < self->source->count; ++i) {
         if (fn_710106b284(self->source, i) == self->source->current) {

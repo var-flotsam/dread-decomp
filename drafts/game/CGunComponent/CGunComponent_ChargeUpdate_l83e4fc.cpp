@@ -88,7 +88,9 @@ static_assert(__builtin_offsetof(UnkGunComponent_l83e4fc, secondary_full) == 0x1
 static inline f32 ClampCharge(f32 value, const f32& max) {
     if (value <= 0.0f)
         return 0.0f;
-    return value >= max ? max : value;
+    if (value > max)
+        return max;
+    return value == max ? max : value;
 }
 
 // The first weapon of the groups with the given id that is selectable; null if none.
@@ -104,7 +106,7 @@ static inline UnkGunWeapon_l83e4fc* FindWeapon(base::global::CRntVector<UnkGunWe
 }
 
 // Gives the timeline the key `id` with every flag set.
-static inline void SetKey(UnkTimelineComponent* timeline, const u64* id, base::reflection::UnkReflTypeIdArg& mask) {
+inline void SetKey(UnkTimelineComponent* timeline, const u64* id, base::reflection::UnkReflTypeIdArg& mask) {
     mask.id = UnkAll_SpitSend().value;
     fn_7100a2cb7c(timeline, id, &mask.id, false, -1.0f);
 }

@@ -146,17 +146,17 @@ void fn_7100771ea4(UnkCentralUnit_l771ea4* self, f32 dt) {
                 speed = tunable.hunt_speed;
             }
         } else if (self->emmy->actor->field_0x1b4) {
-            alarmed = ai->field_0x14c35 ? fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(ai)) : false;
+            const bool& flag = ai->field_0x14c35;
+            alarmed = flag ? fn_71005436e8(reinterpret_cast<UnkEmmyAIComponent_b46a1*>(ai)) : false;
             if (hunting) {
                 phase_2 = false;
                 interval = tunable.hunt_interval;
                 speed = tunable.hunt_speed;
             }
         } else {
-            s32 state = 8;
-            if (self->field_0x40)
-                state = self->field_0x40->state;
-            alarmed = state == 5 || state == 6;
+            const UnkStateHolder_l771ea4* holder = self->field_0x40;
+            s32 state = holder ? holder->state : 8;
+            alarmed = (state == 5) | (state == 6);
         }
     }
 

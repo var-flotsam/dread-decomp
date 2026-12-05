@@ -22,6 +22,9 @@ using base::global::CStrId;
 extern UnkPropertyEx<> g_unk_71727592f8;
 extern u8 g_unk_717274ec10[];  // A UnkProperty.
 
+struct UnkNamedIds;
+void fn_7100a72af4(UnkNamedIds* self);
+
 struct UnkRef_la6e354 {
     WeakHandle* ptr;
     ~UnkRef_la6e354() {
@@ -49,6 +52,44 @@ struct UnkAccessNode_la6e354 {
     UnkAccessNode_la6e354* next;  // 0x40
 };
 
+struct UnkDefaultNode_la6e354 {
+    CStrId key;
+    u8 payload[0x28];
+};
+
+// An iterator on a default entry whose current element is kept in a two-state variant.
+struct UnkDefaultIter_la6e354 {
+    UnkDefaultNode_la6e354* node;
+    union {
+        char object[0x30];
+        struct {
+            void* first;
+            void* second;
+        } pair;
+    };
+    s32 state;
+
+    explicit UnkDefaultIter_la6e354(UnkDefaultNode_la6e354* n) {
+        void* payload = n->payload;
+        node = n;
+        state = 2;
+        pair.first = n;
+        pair.second = payload;
+    }
+    ~UnkDefaultIter_la6e354() {
+        switch (state) {
+        case 1:
+            fn_7100a72af4(reinterpret_cast<UnkNamedIds*>(object));
+            state = 0;
+            break;
+        case 2:
+            state = 0;
+            break;
+        }
+    }
+    const CStrId& operator*() const { return node->key; }
+};
+
 struct UnkAccessPoint_la6e354 {
     u8 pad_0x0[0x4d0];
     UnkAccessValue_la6e354* values;  // 0x4d0
@@ -63,7 +104,7 @@ struct UnkAccessPoint_la6e354 {
     u32 table_count;                  // 0x5b8
     u32 bucket_count;                 // 0x5bc
     u8 pad_0x5c0[0x20];
-    UnkAccessNode_la6e354* fallback;  // 0x5e0
+    UnkDefaultNode_la6e354* fallback;  // 0x5e0
     u8 pad_0x5e8[0x898 - 0x5e8];
     u8 links[8];  // 0x898
     u32 link_count;  // 0x8a0
@@ -71,6 +112,8 @@ struct UnkAccessPoint_la6e354 {
     UnkAccessValue_la6e354* values2;  // 0x938
     u64* keys2;                       // 0x940
     u32 key_count2;                   // 0x948
+
+    void ReadFlag(CBlackboard* blackboard, UnkGameManagerSub_0x608* sub, bool* out);
 };
 
 UnkAccessLink_la6e354* fn_71007b0e04(void* array, u32 index);
@@ -94,11 +137,21 @@ static inline u64 IndexOf(const u64* keys, u32 count, const void* property) {
     return index;
 }
 
+inline void UnkAccessPoint_la6e354::ReadFlag(CBlackboard* blackboard, UnkGameManagerSub_0x608* sub, bool* out) {
+    if (!sub)
+        return;
+    CStrId section_id = fn_71011a2fbc(sub);
+    u64 index = IndexOf(keys2, key_count2, g_unk_717274ec10);
+    UnkAccessValue_la6e354* values = values2;
+    if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
+        fn_710006d11c(s, reinterpret_cast<const CStrId*>(&values[index].name), out);
+}
+
 void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
     fn_7100a9f300(reinterpret_cast<UnkTeleporterSelf_b0233*>(self));
     UnkGameManager* manager = g_unk_7101d47310;
-    auto* sub = manager->field_0x608;
     CBlackboard* blackboard = &manager->field_0x968;
+    auto* sub = manager->field_0x608;
     if (sub) {
         {
             CStrId section_id = fn_71011a2fbc(sub);
@@ -128,8 +181,10 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
             }
         }
     }
-    if (!known && self->fallback)
-        self->id = self->fallback->key;
+    if (!known && self->fallback) {
+        UnkDefaultIter_la6e354 it(self->fallback);
+        self->id = *it;
+    }
 
     for (u32 i = 0; i < self->link_count; ++i) {
         UnkAccessLink_la6e354* link = fn_71007b0e04(self->links, i);
@@ -146,13 +201,7 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
         if (!door || !fn_71008d1e10(door))
             continue;
         bool value = false;
-        if (sub) {
-            CStrId section_id = fn_71011a2fbc(sub);
-            u64 index = IndexOf(self->keys2, self->key_count2, g_unk_717274ec10);
-            UnkAccessValue_la6e354* values = self->values2;
-            if (CBlackboard::CSection* s = fn_7101047270(blackboard, section_id))
-                fn_710006d11c(s, reinterpret_cast<const CStrId*>(&values[index].name), &value);
-        }
+        self->ReadFlag(blackboard, sub, &value);
         CDoorLifeComponent_SetControlledByUsable(door, !value);
     }
 }
