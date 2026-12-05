@@ -9,7 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
-namespace base { struct UnkRefCounted; }
+struct WeakHandle;
 
 namespace behaviortree {
 class CBehavior : public CGameObject {
@@ -28,7 +28,7 @@ public:
     ~CBehavior() override;
     void* field_0x10;  // 0x10: what the behaviour runs in; the type it points to is not shown
     void* field_0x18;  // 0x18: the object the behaviour acts for; not a plain CActor (whose reflected size is 0x1b8), so the type is not shown
-    base::UnkRefCounted* field_0x20;  // 0x20: a counted reference (count at +8, deleted through its vtable)
+    WeakHandle* parent;  // 0x20: a weak reference to the node that holds this one, a composite or a decorator (the name is inferred)
     s32 status;  // 0x28: the behaviour's status (the name is inferred; no enum is reflected for it)
 };
 }  // namespace behaviortree
@@ -37,6 +37,6 @@ static_assert(sizeof(behaviortree::CBehavior) == 0x30, "behaviortree::CBehavior 
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(behaviortree::CBehavior, field_0x10) == 0x10, "behaviortree::CBehavior::field_0x10");
 static_assert(offsetof(behaviortree::CBehavior, field_0x18) == 0x18, "behaviortree::CBehavior::field_0x18");
-static_assert(offsetof(behaviortree::CBehavior, field_0x20) == 0x20, "behaviortree::CBehavior::field_0x20");
+static_assert(offsetof(behaviortree::CBehavior, parent) == 0x20, "behaviortree::CBehavior::parent");
 static_assert(offsetof(behaviortree::CBehavior, status) == 0x28, "behaviortree::CBehavior::status");
 #pragma GCC diagnostic pop
