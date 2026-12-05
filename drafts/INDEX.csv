@@ -1643,7 +1643,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100debf3c,332,drafts/game/UnkTU2553/fn_7100debf3c.cpp,operations,44.0,46,lean-b1,behaves (functional); held: 1 declaration problem: src/game/UnkTU2553/fn_7100debf3c.cpp:102 fn_7100debf3c: defined as void fn_7100debf3c(UnkTU2553Manager*) -> declared elsewhere with other types; use this parameter list and r...
 0x7100df492c,2524,drafts/game/UnkTU2553/fn_7100df492c.cpp,operations,99.8,1,lean-r6k,only the static object offset from its guard differs (+0x90 in the original: other unit statics lie between th
 0x7100df5e50,624,drafts/game/UnkTU2553/fn_7100df5e50.cpp,operations,58.6,61,lean-oc2,vec3 brace-inits load from rodata; original stores the constants field by field (write components one by one);
-0x7100df63a4,740,drafts/game/UnkTU2553/fn_7100df63a4.cpp,match,100.0,0,twin-reharvest,matches as a template twin of fn_7100df60c0 but its id's static guard needs a raised reloc ceiling
 0x7100df8288,3812,drafts/game/UnkTU2553/fn_7100df8288.cpp,build fails,,,lean-r6k,"whole body written; the two inner loops (rewards rank search: original ORs a match flag each step; flags 3..5: | B3 (2026-12-01): still does not build: it reads pad_0x1bf0 of UnkGameManagerIdTable, which the shared declaration does not have"
 0x7100e0c0d4,384,drafts/game/CLightManager/fn_7100e0c0d4.cpp,control flow,41.4,55,lean-b6,found-node return path and register allocation differ; draft is the 58.2% (first) version; restructured shared
 0x7100e0ebdc,144,drafts/game/CLightManager/fn_7100e0ebdc.cpp,operations,47.2,18,lean-b6,store to out->node merged with hoisted add x0 (post-index); original adds x0 only in the destroy branch
@@ -1816,7 +1815,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7101024b28,768,drafts/game/sound/CSoundManager/fn_7101024b28.cpp,control flow,67.5,61,lean-oc2,block layout: ours duplicates the handle-validity check on the muted (field_0x5c5) path; also needs CSoundMana
 0x710102576c,448,drafts/game/sound/CSoundManager/fn_710102576c.cpp,control flow,14.2,95,lean-o2,block layout of the two inlined key finds and the erase loop addressing
 0x71010366a4,664,drafts/game/UnkTU2647/fn_71010366a4.cpp,operations,31.3,113,lean-r2kd,erase move needs a reloading CFilePathStrId move (CStrId::MoveConstructReloading on pool 7101d47200; scratch w
-0x710103693c,352,drafts/game/UnkTU2647/fn_710103693c.cpp,calls,0.0,1,lean-b4,constructor inlined into fn_710103693c wrapper (placement new) so it was not emitted as the function itself; b
 0x710103c9e8,200,drafts/game/UnkTU2647/fn_710103c9e8.cpp,calls,30.0,27,lean-b4,iterator Begin: state reset order in the header's Reset differs; any-kind test (RULES 11; 2026-12-03): fail; it writes a byte that the original leaves unwritten by the return; not to be promoted unchanged
 0x710103cab0,180,drafts/game/UnkTU2647/fn_710103cab0.cpp,operations,42.2,25,lean-b4,iterator End: state reset order in the header's Reset (destroy then clear) differs
 0x710103edc0,896,drafts/game/UnkTU2648/fn_710103edc0.cpp,operations,17.8,184,lean-oc2,guarded static prefix length now emitted but its value is not folded to the constant 9 as in the original; reg
@@ -1858,7 +1856,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7101095fb0,552,drafts/game/UnkTU2666/fn_7101095fb0.cpp,registers or order,99.3,1,overnight,
 0x710109703c,448,drafts/game/UnkTU2666/fn_710109703c.cpp,calls,14.3,37,lean-oc2,original reloads count after each element store (record type field aliases the vector count; ours is struct-pa
 0x71010971fc,452,drafts/game/UnkTU2666/fn_71010971fc.cpp,control flow,23.0,82,lean-oc2,grow loop copies 24 bytes (original 20 bytes field-wise with count reload); exhausted-search block placed inli
-0x710109f610,768,drafts/game/lua_bind/fn_710109f610.cpp,operations,78.1,42,lean-r2kf,cleanup-exit flag (x22) has the opposite placement: ours sets 1 early; original sets 0 before the switch and 1
 0x71010c7e6c,516,drafts/game/CEnemyMovement/fn_71010c7e6c.cpp,operations,0.8,119,lean-oc1,state 0/5 compare order (cmp 5 first) and found/next/enter merged into one value: two fewer saved registers; 1
 0x71010c8314,896,drafts/game/CEnemyMovement/fn_71010c8314.cpp,operations,3.6,209,lean-r2kb,state-add search: original tests count*8 bytes (lsl+cbz x) and stores at states+n; every barrier-free loop for
 0x71010c8694,2232,drafts/game/CEnemyMovement/fn_71010c8694.cpp,calls,0.0,36,sib-cloud-a,only a stub of the reset: inlined state-machine transition; fall animation send; nav/effect block and tail not

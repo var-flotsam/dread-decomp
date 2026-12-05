@@ -941,7 +941,7 @@ address,size,name,name_source,subsystem,status
 0x71010364ec,220,fn_71010364ec,unknown,unknown,O
 0x71010365c8,220,fn_71010365c8,unknown,unknown,O
 0x71010366a4,664,fn_71010366a4,unknown,audio?,U
-0x710103693c,352,fn_710103693c,unknown,audio?,U
+0x710103693c,352,fn_710103693c,unknown,audio?,O
 0x7101036a9c,920,fn_7101036a9c,unknown,engine/reflection?,O
 0x7101036e34,200,fn_7101036e34,unknown,engine/reflection?,O
 0x7101036efc,152,fn_7101036efc,unknown,unknown,O
@@ -3484,7 +3484,7 @@ address,size,name,name_source,subsystem,status
 0x710109f3b0,40,lua_bind::Load_caf720,string,script/bindings,O
 0x710109f3e0,208,lua_bind::ExistsProps_caf720,string,script/bindings,O
 0x710109f4b0,340,lua_bind::ExistsProp_caf720,string,script/bindings,O
-0x710109f610,768,lua_bind::GetProp_caf720,string,script/bindings,U
+0x710109f610,768,lua_bind::GetProp_caf720,string,script/bindings,O
 0x710109f910,796,lua_bind::SetProp_caf720,string,script/bindings,O
 0x710109fc30,48,lua_bind::Reset_caf720,string,script/bindings,O
 0x710109fc60,576,lua_bind::ResetWithExceptionList_caf720,string,script/bindings,U
