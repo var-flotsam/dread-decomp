@@ -21,14 +21,14 @@ memory limit of T6 (#881).
 | Code | Finding (where, what) | State | What is left | Size |
 |---|---|---|---|---|
 | T2 | The model-output screen (`FORBIDDEN` in `tools/match_batch.py`) has no IR-level check: inline asm, volatile accesses and new inlining attributes are not recognisable in the object the tools hold | partly done: the spellings, directives, digraphs, trigraphs, raw strings, digit separators and a `// build-flags:` line are refused, one shared definition in `tools/dread/forms.py` (#881; "Closed") | The IR check: a second compile of each candidate with `-S -emit-llvm` (about doubling harvest compile time) and a scan for `asm sideeffect`, `module asm`, `volatile` loads and stores and `alwaysinline`/`noinline`/`optnone` attributes the replaced text's IR does not have; `progress.py` reading the shared spellings (it counts `fakematch`'s kinds, which do); `__builtin_expect` and `__builtin_unreachable` are not screened (not in the review's list) | a pull request |
-| V1 | `tools/asmdiff.py` counts a relocation whose symbol resolves to no original address as unchecked, never a mismatch, so a matched function can name a wrong static, vtable or table | partly done: ratchet (#829), `name_check --strict` on the runner (#829), `__cxa_atexit`/`__dso_handle` (#837), vtables by agreement (#841); 71,246 unchecked became 40,872 | Function-local statics and their guards (about 34,200; no non-circular address source yet); destructors through the GOT (about 4,950); 105 classes' vtables (860 references: 76 from too few files, 29 placeholder names sharing 8 tables, a naming finding); `switch` jump tables (an `adrp`/`add` into the function's own `.rodata` with no symbol, first met in #848 for 0x710120ffc8); one line per remaining unresolved name in hand-written code (`check.py` prints `UNCHECKED` only per function over its ceiling; the review's fallback to a unique last name component is in `check.target_resolver` already); the owner's rewording of `CLAUDE.md`'s "every callee, global and GOT slot ... must be the original's", which still reads as if all were checked | a batch |
+| V1 | `tools/asmdiff.py` counts a relocation whose symbol resolves to no original address as unchecked, never a mismatch, so a matched function can name a wrong static, vtable or table | partly done: ratchet (#829), `name_check --strict` on the runner (#829), `__cxa_atexit`/`__dso_handle` (#837), vtables by agreement (#841); 71,246 unchecked became 40,872 | Function-local statics and their guards (about 34,200; no non-circular address source yet; #922 verifies a sound subset, item (p)); destructors through the GOT (about 4,950; the `CStrId` and `CFilePathStrId` destructors verify through `data/special_copies.csv` since #940 and #942, the rest are item (z)); 105 classes' vtables (860 references: 76 from too few files, 29 placeholder names sharing 8 tables, a naming finding); `switch` jump tables (an `adrp`/`add` into the function's own `.rodata` with no symbol, first met in #848 for 0x710120ffc8); one line per remaining unresolved name in hand-written code (`check.py` prints `UNCHECKED` only per function over its ceiling; the review's fallback to a unique last name component is in `check.target_resolver` already); the owner's rewording of `CLAUDE.md`'s "every callee, global and GOT slot ... must be the original's", which still reads as if all were checked | a batch |
 | T6 | Model output is compiled with no memory limit (`match_batch.py` candidate compiles, `drafts.py` grading) | partly done: the time limit is done, with the process tree killed (#881; "Closed") | A memory limit: on POSIX one `setrlimit` in the child, on Windows a job object through the Win32 API; one system only would make a grade depend on where the harvest ran. Template-depth and constexpr flags were not added (Clang's defaults bound them; the time limit covers the rest) | hours |
 | T9 | Generated output depends on tree state: `gen_clones.py` cuts `src/clones/` by count (one candidate more moves every later boundary); `gen_statics.py` reads its own previous output as input | open | Cut by address range as `gen_lift.py` does; compute statics' candidates from the binary and the function list only; a nightly regenerate-and-compare | a pull request |
 | Q3 | Inline functions with conflicting definitions: compiled without inlining, about 21 inline symbols have different code in different objects (106 sources); at `-O2` nothing shows | open: no check exists | A nightly hosted check that compiles without inlining, hashes every weak function and ratchets the count; bring it down with internal linkage or one header definition, proved by `check.py` | a pull request |
 | Q4 | `decl_check.py` scans hand-written files only; about 1,857 hand declarations of generated-defined functions differ in parameter count and 1,118 in return kind, 171 of them in files that call the function | open | Give `decl_check.py` the generated definitions as a second source, report the figure, fail a pull request that adds one; fix the 171 calling sites first | a pull request |
 | Q6 | One layout per object holds only in name: most hand structs are `.cpp`-local views with batch or address suffixes (`CEmmyAIComponent`: 27 views over 39 functions); few have size or offset assertions | open | A freeze check (no new view struct in a class directory that has a class header); the reduction rides on class batches (C4) | hours for the freeze |
 | Q7 | Barriers and `goto`s without their comment: `fakematch.py` counted 283 uncommented barriers in 132 files and 465 uncommented `goto`s (2026-12-02); `--strict` is not in CI | partly done, #895: 2 unneeded barriers removed, 87 comments written from a compile without the barrier, and `fakematch.py --ratchet --base` in the `policy` job fails a rise in the total of uncommented barriers or `goto`s written in hand-written sources | 56 uncommented barriers written (55 under `src/`, 1 in `include/base/file/UnkFileDevice.h`; 6 in headers or macros `--unneeded-barriers` does not try); 206 uncommented `goto`s, each needing a reading of why the original plausibly had it; `--strict` in CI once the count is zero | a pull request |
-| Q8 | Stale derived files and files near the 1 MB limit | partly done: the journal is rolled over by hand (`docs/JOURNAL_through_2026-11-22.md`, `..._2026-11-24.md`); one refresh command, `tools/refresh.py` (#896, first used for the round of #895 to #905) | `journal_sync.py` rolling the journal by itself; `data/names.csv` (741 KB) split by address range. Over 600 KB on 2026-12-01: `data/names.csv`, `docs/JOURNAL.md` (688 KB then, larger after this round), `data/functions/main_0c.csv` (650 KB) and both rolled journals (809 and 745 KB) | a pull request |
+| Q8 | Stale derived files and files near the 1 MB limit | partly done: the journal is rolled over by hand (`docs/JOURNAL_through_2026-11-22.md`, `..._2026-11-24.md`, `..._2026-12-02.md`, the last on 2026-12-05 at 981 KB, which left `docs/JOURNAL.md` at about 300 KB before that round's entries); one refresh command, `tools/refresh.py` (#896, first used for the round of #895 to #905) | `journal_sync.py` rolling the journal by itself; `data/names.csv` (741 KB) split by address range. Over 600 KB on 2026-12-01: `data/names.csv`, `docs/JOURNAL.md` (688 KB then, larger after this round), `data/functions/main_0c.csv` (650 KB) and both rolled journals (809 and 745 KB) | a pull request |
 | Q9 | Files by unit: 2,175 of 7,559 hand-written sources are still `fn_<addr>.cpp`; address-slice directories remain (`src/game_lo/`, `game_hi/`, `game_s*`, ...); units under both `UnkTU<N>` and `UnkUnit<N>` | open, no campaign | Each class batch moves its files with `tools/unit_move.py` | none of its own |
 | Low: `tools/trymatch.py`, `tools/equiv_test.py` | Objects named by stem collide (`--obj-dir` is the workaround); `equiv_test.py --write` rewrote `data/equivalence.csv` with no lock | partly done: the table lock, #896 (`data/equivalence.csv.lock` around `--write`, `--write-from`, `--prune --write` and `--restamp --write`) | Take the run lock; name objects by path. (`port_addresses.py`'s part is on hold) | hours |
 | Low: `tools/equiv_test.py`, one function's memory | Since #904 a process releases each function's runs once its verdict is recorded and returns to about 1.25 GB, but one function can still hold several GB while it is judged (5 GB for one 220-byte draft); the three drafts the 2026-12-03 sweep skipped (0x710006981c, 0x7100debf3c, 0x71006ebca4) probably stopped on this | done: per-function limits by a supervised worker process (#912, `--max-memory-mb`, `--max-seconds-per-function`; a limit verdict is `inconclusive` and never written); the 304 drafts no sweep had judged were swept with them (#918). Three drafts need more than 10 GB and were left out (0x7100d4db00, 0x71009ebbd8, 0x7100c8dde4) | A lower peak: compare each hardened run as it is made, or store its events more compactly (#912, "No peak reduction"); its own change | hours |
@@ -170,6 +170,12 @@ their files still existing.
 
 - **Every matching pull request must commit its status rows.** Run `check.py --version 2.1.0 --update` and
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise.
+- **Needs the owner (as of 2026-12-05, after #942):** 0x710049a664, held in `drafts/` as a byte match (14
+  unchecked relocations since #940: 9 to its own local statics and their guards, outside the standing class,
+  and 5 to an inline helper's guard; item (p)); whether `equiv_test.py` may ignore the return register of a
+  function declared void (item (s)); the `flatten` attribute on 0x71007a7c40 (item (v)); 0x7100d54d78, a proved
+  minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
+  #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
 - **Reflection blockers** (`refl_families.py --census`, first placeholder in reach; deterministic since #855),
   each function counted once under its first placeholder: `CActorComponent: pad_0x10` 1,520,
   `CBehavior: UnkRefCounted` 1,282, `CCharClassComponent: UnkCharClassEntry_ovb0127` 1,076, `name: UnkStrId`
@@ -251,7 +257,8 @@ their files still existing.
   - (p) **Partly done, from #914 to #916 and #922 (relocation ceilings):** the owner's standing approval of
     2026-12-04 covers inline-helper statics and guards, and a function's own jump tables once compared with the
     original's (`docs/reference.md`, "Decisions made"); #915 and #916 landed four matches under it, and #925,
-    #926 and #928 more (the ceilings are listed there). **Done 2026-12-05 (#922):** `check.py` verifies own jump
+    #926 and #928 more, and #937 and #941 four held byte matches (0x7100b23090, 0x7100d55920, 0x7100d55b80,
+    0x710112a558; the ceilings are listed there). **Done 2026-12-05 (#922):** `check.py` verifies own jump
     tables and a sound subset of inline statics itself; a branch must record its statics (`data/inline_statics.csv`)
     or CI fails with `STATIC`. **Open from #922:** (1) 345 original addresses are named by several distinct guard
     or static symbols (25 by hand-written code only, 212 by generated code only, 108 by both); the worst four have
@@ -262,7 +269,9 @@ their files still existing.
     action and bit masks, rumble channel guards, `StaticZero` guards, music-layer, camera and subarea masks).
     (3) About 7 of the 16 remaining `section` references are own-section tables whose address is hoisted out of a
     loop; following a register across branches is not attempted. (4) A function's own local statics (local
-    binding) have no class: see 0x710049a664 in "Decisions made", held for the owner. The first version of #922
+    binding) have no class: see 0x710049a664 in "Decisions made", held for the owner (14 unchecked since #940:
+    9 to its own statics and their guards, 5 to an inline helper's guard; its `drafts/INDEX.csv` note still
+    says 16). The first version of #922
     counted a shared or named address as verified; an independent review caught it and the counts above are the
     revised ones.
   - (q) **Partly done, from #918 and #923:** 13 functions marked minor failed with a difference in a value and
@@ -305,15 +314,14 @@ their files still existing.
     have no time check of their own; 25 inconclusive and 6 fail rows among the 96 guarded functions stay under
     rules 11 and are not held to the rules; the four functions that lost `behaves` need inputs the search does
     not make.
-  - (t) **Open, from #932 (permuter):** `permute.py --write` aborted its write-back with "no body found" on a
-    batch holding a special-member definition (0x710007cee4, 0x710007f050), so those matches were only in the
-    batch's output directory; fix the write-back for special members. 13 matches were not kept for needing
-    unnatural forms (drafts 0x7100e911c8, 0x71007af5cc, 0x710035d5c4, 0x710112a558, 0x71009da234, 0x7100b23090;
-    `src/` functions 0x7100216568, 0x7100077c70, 0x710012b7f0, 0x710007cee4, 0x7100100088, 0x710007f050,
-    0x71001d0638, the last also needing a shared helper changed, which the tool will not write into `src/`);
-    their texts are untracked scratch. A follow-up job is using them as clues (branch
-    `claude/permuter-clues-20261205`, in progress, not merged). A sweep of the same list should start at 9
-    differing instructions or fewer: the tail cost over half the wall time for no kept match.
+  - (t) **Partly done, from #932 (permuter):** `permute.py --write` aborted its write-back with "no body found"
+    on a batch holding a special-member definition (0x710007cee4, 0x710007f050), so those matches were only in
+    the batch's output directory; **open:** fix the write-back for special members. **Done (#934):** the 13
+    matches not kept for needing unnatural forms were read as clues and all 13 matched in natural form: 7 `src/`
+    minors and 2 drafts landed in #934, 0x7100e911c8 and 0x710035d5c4 in #936 (declarations settled),
+    0x7100b23090 in #937 and 0x710112a558 in #941 (ceilings raised; the journal index has the clue recipes). A
+    sweep of the same list should start at 9 differing instructions or fewer: the tail cost over half the wall
+    time for no kept match.
   - (u) **Open, from #924 (large-function probe):** `build/bigprobe/scratch/bp4a0/opdiff.py` (SHAPE, an aligned
     opcode diff) could become a tool, since trymatch's percentage misleads at this size; `equiv_test.py --any-kind`
     needs reach into guarded-static slow paths (done in part by #930); drafts that still carry old local types
@@ -326,6 +334,33 @@ their files still existing.
     (`include/base/global/CRntVector.h` says Clang 9 will not inline `GrowAt` on its own; 122 sources follow it,
     and the function carries the one-line comment); `fakematch.py --list` reports it. Say if it should instead
     be reproduced some other way.
+  - (w) **For the owner's notice, a tool change, from #941:** 0x7100d54d78 (`src/game/UnkCollisionContacts.cpp`)
+    stays a proved minor although the `MoveBy` edit matches it: it references the vtable of the file-local
+    class `UnkLocalQuery` through the GOT, and `data/vtable_addresses.csv` records a vtable only when three
+    source files agree (only this file reaches it). Its matched siblings 0x7100d54a08 and 0x7100d54bc0 hold the
+    same reference under older ceilings. A verifiable name for a file-local class's vtable would let it land.
+  - (x) **Open, from #936 and #941 (one text where there are several):** the inline `NoContact()` is the same
+    text in four files (`src/game/UnkCollisionContacts.cpp`,
+    `src/game/logic/collision/CPolygonCollectionShape.cpp`, `src/game_s7/fn_7100d541c0.cpp`, and
+    `src/game/UnkTU2509/UnkTU2509_BoxVsPolygons_ld52bd0.cpp`, where it is `static inline`); one header helper
+    would be cleaner. From #936: `UnkRenderItemPair_b64a2` stays the release functions' view of the first 0x10
+    bytes of `UnkFadeQuads_ovb0259`; merging the two (and the item and quad-node types) is a follow-up.
+  - (y) **Open, from #935, #938 and #939 (the minors' last mile):** the band of 1 to 4 differing instructions is
+    done (8 of 24 in #935; 8 of the other 104 in #938 and #939, 5 landed there, 2 more in #941, 0x7100d54d78 as
+    (w)); the recipes and the classes not worth trying are in the journal's index and `docs/reference.md`,
+    "Decisions made". Next: the three other minors of `src/game/UnkEnvironmentFade.cpp` (0x7100f98370,
+    0x7100f98410, 0x7100f990e0), which #939's sibling recipe may match; then the minors with 5 to 9 differing
+    instructions, untried. Closer but not kept: 0x710006cd9c, 0x7100b06c00, 0x7100f984ac (#935), 0x71001b387c
+    (#938), 0x7100d5b720, 0x7100fbaeb0 (#939).
+  - (z) **Open, from #940 and #942 (inline special members):** `data/special_copies.csv` has two rows (the
+    `CStrId` and `CFilePathStrId` destructors). The other candidates cannot take a row as they are: the objects
+    reference the D1 of a destructor declared out of line and define no weak copy, so a row would change
+    nothing. A declaration label plus a name would do for `CClass` (2,354 references, target 0x7100096604),
+    `AttributeKey` (89, 0x7100005358), `UnkReflRegistry` (88, 0x71002eba40) and `CType` (39, 0x710009cc04);
+    `CPointerType` (1,160) first needs its 4-byte target 0x710009c128 confirmed as the destructor; `UnkIdTable`,
+    `UnkStrIdTable<...>` and `UnkReflSingleton` (153, 86, 81) share one slot and one unmatched target,
+    0x71000407f0, listed at 95,944 bytes (a bound to fix first), and the table rightly refuses three classes at
+    one address. Also unresolved: `lift_static::StrId::~StrId` (6) and a few local record destructors.
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
