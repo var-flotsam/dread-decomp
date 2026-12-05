@@ -23,10 +23,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassGooplotAIComponen
 void fn_7100598b1c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005989d0();
 extern char g_unk_71726e7430[];
-extern UnkConversion g_unk_71726e7438;
-extern UnkConversion g_unk_71726e7458;
-void fn_71005992e0() __attribute__((visibility("hidden")));
-void fn_71005992ec() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e7438;
+extern TypeConverter g_unk_71726e7458;
+void fn_71005992e0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005992ec(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726e7478[];
 
 void CCharClassGooplotAIComponent_InitStatics() {

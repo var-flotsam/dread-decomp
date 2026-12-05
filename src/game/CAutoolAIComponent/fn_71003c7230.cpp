@@ -20,10 +20,10 @@ template <> UnkEnumType base::reflection::TypeObject<CAutoolAIComponent::EThrust
 void fn_71003c2f9c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003c2df0();
 extern char g_unk_71726be948[];
-extern UnkConversion g_unk_71726be950;
-extern UnkConversion g_unk_71726be970;
-void fn_71003c6db8() __attribute__((visibility("hidden")));
-void fn_71003c6dc4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726be950;
+extern TypeConverter g_unk_71726be970;
+void fn_71003c6db8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003c6dc4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CAutoolAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726be9a0.ids);

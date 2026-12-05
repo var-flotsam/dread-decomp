@@ -39,8 +39,8 @@ UnkEnumType* fn_71005aed7c();
 extern UnkEnumType g_unk_71726e9b38;
 void fn_71005aee58(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726e9ca8[];
-extern UnkConversion g_unk_71726e9cb0;
-void fn_71005b0d08() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e9cb0;
+void fn_71005b0d08(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726e9cd0[];
 
 void CPolypFallPattern_InitStatics() {

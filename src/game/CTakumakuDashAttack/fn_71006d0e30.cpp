@@ -17,10 +17,10 @@ template <> UnkEnumType base::reflection::TypeObject<CTakumakuDashAttack::EState
 void fn_71006ce58c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006ce320();
 extern char g_unk_7172709400[];
-extern UnkConversion g_unk_7172709408;
-extern UnkConversion g_unk_7172709428;
-void fn_71006d0858() __attribute__((visibility("hidden")));
-void fn_71006d0864() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172709408;
+extern TypeConverter g_unk_7172709428;
+void fn_71006d0858(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006d0864(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CTakumakuDashAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172709448.ids);

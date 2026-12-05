@@ -79,8 +79,8 @@ namespace CCharClassToStateTrack { enum class EMaintainFrameMode : u32; }
 template <> UnkReflType base::reflection::TypeObject<CCharClassToStateTrack::EMaintainFrameMode, UnkReflType>::object asm("g_unk_71727adf10");
 void fn_7100d29ec0();
 extern char g_unk_71727ae028;
-void fn_7100d2aa68() __attribute__((visibility("hidden")));
-void fn_7100d2aa74() __attribute__((visibility("hidden")));
+void fn_7100d2aa68(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100d2aa74(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727ae030;
 extern base::reflection::TypeConverter g_unk_71727ae050;
 extern char g_unk_71727ae070;

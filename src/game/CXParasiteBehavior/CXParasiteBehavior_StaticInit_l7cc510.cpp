@@ -20,8 +20,8 @@ extern char g_unk_717271bef1[];
 UnkEnumType* fn_71007c9104();
 extern char g_unk_717271bef2[];
 UnkEnumType* fn_71007c91e0();  // base::reflection::refl_GetType<std::unique_ptr<CXParasiteBehavior>>
-extern UnkConversion g_unk_717271bef8;
-void fn_71007cb588();
+extern TypeConverter g_unk_717271bef8;
+void fn_71007cb588(void* dst, const void* src);
 extern char g_unk_717271bf18[];
 UnkEnumType* fn_71007c92bc();
 extern char g_unk_717271bf19[];

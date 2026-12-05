@@ -15,17 +15,17 @@ extern UnkStatics_710035d230 g_unk_71726b2078 __attribute__((visibility("hidden"
 void fn_710035c5fc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710035c4b0();
 extern char g_unk_71726b1ec8[];
-extern UnkConversion g_unk_71726b1ed0;
-extern UnkConversion g_unk_71726b1ef0;
-void fn_710035d094() __attribute__((visibility("hidden")));
-void fn_710035d0a0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726b1ed0;
+extern TypeConverter g_unk_71726b1ef0;
+void fn_710035d094(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710035d0a0(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710035c9e8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710035c77c();
 extern char g_unk_71726b2028[];
-extern UnkConversion g_unk_71726b2030;
-extern UnkConversion g_unk_71726b2050;
-void fn_710035d0ac() __attribute__((visibility("hidden")));
-void fn_710035d0b8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726b2030;
+extern TypeConverter g_unk_71726b2050;
+void fn_710035d0ac(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710035d0b8(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726b2070[];
 
 void SDeathImpactDisplacement_InitStatics() {

@@ -36,9 +36,9 @@ UnkEnumType* fn_710036567c();
 extern UnkEnumType g_unk_71726b28e0;
 void fn_7100365758(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726b2a50[];
-extern UnkConversion g_unk_71726b2a58;
+extern TypeConverter g_unk_71726b2a58;
 UnkEnumType* fn_71003648fc();
-void fn_7100367d78() __attribute__((visibility("hidden")));
+void fn_7100367d78(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726b2a78[];
 
 void CAttackPreset_InitStatics() {

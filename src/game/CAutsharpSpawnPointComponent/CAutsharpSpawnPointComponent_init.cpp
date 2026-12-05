@@ -17,8 +17,8 @@ template <> UnkReflType base::reflection::TypeObject<EAutsharpSpawnPointDir, Unk
 void fn_7100a138a0();
 void fn_7100a13a4c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 extern char g_unk_71727443c8;
-void fn_7100a14774() __attribute__((visibility("hidden")));
-void fn_7100a14780() __attribute__((visibility("hidden")));
+void fn_7100a14774(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a14780(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727443d0;
 extern base::reflection::TypeConverter g_unk_71727443f0;
 extern char g_unk_7172744410;

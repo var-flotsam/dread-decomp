@@ -34,10 +34,10 @@ extern UnkEnumType g_unk_71726f8c68;
 void fn_71006284d4(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_71006281a8(void* e);
 extern char g_unk_71726f8d80[];
-extern UnkConversion g_unk_71726f8d88;
-extern UnkConversion g_unk_71726f8da8;
-void fn_710062a990() __attribute__((visibility("hidden")));
-void fn_710062a99c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f8d88;
+extern TypeConverter g_unk_71726f8da8;
+void fn_710062a990(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710062a99c(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71003da2a0(void* self);
 
 // A vector of the unit built with allocation flags 0xf, its destructor registered.

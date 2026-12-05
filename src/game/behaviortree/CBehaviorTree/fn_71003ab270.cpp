@@ -16,19 +16,19 @@ template <> UnkEnumType base::reflection::TypeObject<behaviortree::SStatus::Enum
 void fn_71003a9a9c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003a9710();
 extern char g_unk_71726bc248[];
-extern UnkConversion g_unk_71726bc250;
-extern UnkConversion g_unk_71726bc270;
-void fn_71003aaf38() __attribute__((visibility("hidden")));
-void fn_71003aaf44() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726bc250;
+extern TypeConverter g_unk_71726bc270;
+void fn_71003aaf38(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003aaf44(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace behaviortree::SCompareOperator { enum class Enum : u32; }
 template <> UnkEnumType base::reflection::TypeObject<behaviortree::SCompareOperator::Enum, UnkEnumType>::object asm("g_unk_71726bc290");
 void fn_71003a9ee8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003a9c1c();
 extern char g_unk_71726bc3a8[];
-extern UnkConversion g_unk_71726bc3b0;
-extern UnkConversion g_unk_71726bc3d0;
-void fn_71003aaf50() __attribute__((visibility("hidden")));
-void fn_71003aaf5c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726bc3b0;
+extern TypeConverter g_unk_71726bc3d0;
+void fn_71003aaf50(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003aaf5c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726bc3f0[];
 
 void CBehaviorTree_InitStatics() {

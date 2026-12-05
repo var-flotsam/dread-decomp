@@ -44,26 +44,26 @@ struct UnkStatics_7101116680 {
 };
 void fn_71010f41a0(void* self, const UnkIdValue* items, u32 count);
 void fn_71010f48b0(void* self);  // its destructor, as registered
-extern UnkConversion g_unk_7172a05640;
-extern UnkConversion g_unk_7172a05660;
-void fn_71011121f0() __attribute__((visibility("hidden")));
-void fn_71011121fc() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172a05640;
+extern TypeConverter g_unk_7172a05660;
+void fn_71011121f0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71011121fc(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172a05638[];
 void fn_71010f4e10(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71010f4c04();
-extern UnkConversion g_unk_7172a057a0;
-extern UnkConversion g_unk_7172a057c0;
-void fn_7101112208() __attribute__((visibility("hidden")));
-void fn_7101112214() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172a057a0;
+extern TypeConverter g_unk_7172a057c0;
+void fn_7101112208(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7101112214(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class ELOSCheckLevel : u32;
 template <> UnkEnumType base::reflection::TypeObject<ELOSCheckLevel, UnkEnumType>::object asm("g_unk_7172a05680");
 extern char g_unk_7172a05798[];
 void fn_71010f531c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71010f4f90();
-extern UnkConversion g_unk_7172a05900;
-extern UnkConversion g_unk_7172a05920;
-void fn_7101112220() __attribute__((visibility("hidden")));
-void fn_710111222c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172a05900;
+extern TypeConverter g_unk_7172a05920;
+void fn_7101112220(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710111222c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CAIComponent { enum class PathLimitSelectionMode : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CAIComponent::PathLimitSelectionMode, UnkEnumType>::object asm("g_unk_7172a057e0");
 extern char g_unk_7172a058f8[];

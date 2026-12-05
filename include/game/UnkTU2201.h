@@ -14,10 +14,10 @@ struct UnkMaskedId;
 void fn_7100c932c4();
 void fn_7100c935f0();
 void fn_7100c939dc(UnkMaskedId* self);
-void fn_7100c93c48() __attribute__((visibility("hidden")));
-void fn_7100c93c54() __attribute__((visibility("hidden")));
-void fn_7100c93c60() __attribute__((visibility("hidden")));
-void fn_7100c93c6c() __attribute__((visibility("hidden")));
+void fn_7100c93c48(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100c93c54(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100c93c60(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100c93c6c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727950c8;
 extern char g_unk_7172795228;
 namespace cutscene { enum class ETakePlayMode : u32; }

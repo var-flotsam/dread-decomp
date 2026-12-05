@@ -22,10 +22,10 @@ template <> UnkEnumType base::reflection::TypeObject<CBigFistAttack::EBigFistAtt
 void fn_71003e045c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003e0250();
 extern char g_unk_71726c04c8[];
-extern UnkConversion g_unk_71726c04d0;
-extern UnkConversion g_unk_71726c04f0;
-void fn_71003e13b8() __attribute__((visibility("hidden")));
-void fn_71003e13c4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726c04d0;
+extern TypeConverter g_unk_71726c04f0;
+void fn_71003e13b8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003e13c4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726c0510[];
 
 void CBigFistAttack_InitStatics() {

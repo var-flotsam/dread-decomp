@@ -28,19 +28,19 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassVulkranAIComponen
 void fn_71006da1f8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006d9fec();
 extern char g_unk_717270a2b0[];
-extern UnkConversion g_unk_717270a2b8;
-extern UnkConversion g_unk_717270a2d8;
-void fn_71006daccc() __attribute__((visibility("hidden")));
-void fn_71006dacd8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270a2b8;
+extern TypeConverter g_unk_717270a2d8;
+void fn_71006daccc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006dacd8(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CCharClassVulkranAIComponent { enum class ESubspecies : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassVulkranAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_717270a2f8");
 void fn_71006da4c4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006da378();
 extern char g_unk_717270a410[];
-extern UnkConversion g_unk_717270a418;
-extern UnkConversion g_unk_717270a438;
-void fn_71006dace4() __attribute__((visibility("hidden")));
-void fn_71006dacf0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270a418;
+extern TypeConverter g_unk_717270a438;
+void fn_71006dace4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006dacf0(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CCharClassVulkranAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_717270a458.ids);

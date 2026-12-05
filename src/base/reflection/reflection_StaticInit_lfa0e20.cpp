@@ -56,7 +56,7 @@ const base::reflection::CType* fn_7100ee1014();
 extern char g_unk_71729ecc12[];
 // The converter from unique_ptr<CSubareaCharclassGroup> to CSubareaCharclassGroup*.
 extern base::reflection::TypeConverter g_unk_71729ecc18;
-void fn_7100f9fc9c() __attribute__((visibility("hidden")));
+void fn_7100f9fc9c(void* dst, const void* src) __attribute__((visibility("hidden")));
 // The "No Enemies" string id.
 extern CStrId g_unk_71729ecc38;
 

@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CNailongAIComponent::EType,
 void fn_710061f9e8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710061f83c();
 extern char g_unk_71726f7df8[];
-extern UnkConversion g_unk_71726f7e00;
-extern UnkConversion g_unk_71726f7e20;
-void fn_710062228c() __attribute__((visibility("hidden")));
-void fn_7100622298() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f7e00;
+extern TypeConverter g_unk_71726f7e20;
+void fn_710062228c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100622298(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CNailongAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726f7e40.ids);

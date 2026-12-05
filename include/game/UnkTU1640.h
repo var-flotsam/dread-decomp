@@ -12,10 +12,10 @@ struct UnkReflType;
 struct UnkTUHeader;
 
 void fn_7100adf0bc();
-void fn_7100adf658() __attribute__((visibility("hidden")));
-void fn_7100adf664() __attribute__((visibility("hidden")));
-void fn_7100adf670() __attribute__((visibility("hidden")));
-void fn_7100adf67c() __attribute__((visibility("hidden")));
+void fn_7100adf658(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100adf664(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100adf670(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100adf67c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172758950;
 extern char g_unk_7172758a88;
 enum class EPickingMode : u32;

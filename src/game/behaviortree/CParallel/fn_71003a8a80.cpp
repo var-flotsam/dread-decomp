@@ -16,10 +16,10 @@ template <> UnkEnumType base::reflection::TypeObject<behaviortree::CParallel::EP
 void fn_71003a76bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003a7570();
 extern char g_unk_71726bbcc8[];
-extern UnkConversion g_unk_71726bbcd0;
-extern UnkConversion g_unk_71726bbcf0;
-void fn_71003a879c() __attribute__((visibility("hidden")));
-void fn_71003a87a8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726bbcd0;
+extern TypeConverter g_unk_71726bbcf0;
+void fn_71003a879c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003a87a8(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726bbd10[];
 
 void CParallel_InitStatics() {

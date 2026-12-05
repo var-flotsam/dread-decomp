@@ -23,10 +23,10 @@ template <> UnkEnumType base::reflection::TypeObject<EForceOpticCamouflageMode, 
 void fn_710068de8c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710068dce0();
 extern char g_unk_7172703e38[];
-extern UnkConversion g_unk_7172703e40;
-extern UnkConversion g_unk_7172703e60;
-void fn_71006907c4() __attribute__((visibility("hidden")));
-void fn_71006907d0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172703e40;
+extern TypeConverter g_unk_7172703e60;
+void fn_71006907c4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006907d0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172703e80[];
 extern void* g_unk_7101a60f28[];
 extern char g_unk_7172703ee9[];

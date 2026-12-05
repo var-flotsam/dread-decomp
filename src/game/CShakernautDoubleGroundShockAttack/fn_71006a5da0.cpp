@@ -35,19 +35,19 @@ template <> UnkEnumType base::reflection::TypeObject<CShakernautDoubleGroundShoc
 void fn_71006a3d0c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006a37a0();
 extern char g_unk_71727055f8[];
-extern UnkConversion g_unk_7172705600;
-extern UnkConversion g_unk_7172705620;
-void fn_71006a5780() __attribute__((visibility("hidden")));
-void fn_71006a578c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172705600;
+extern TypeConverter g_unk_7172705620;
+void fn_71006a5780(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006a578c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CShakernautDoubleGroundShockAttack { enum class ESide : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CShakernautDoubleGroundShockAttack::ESide, UnkEnumType>::object asm("g_unk_7172705640");
 void fn_71006a4038(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006a3e8c();
 extern char g_unk_7172705758[];
-extern UnkConversion g_unk_7172705760;
-extern UnkConversion g_unk_7172705780;
-void fn_71006a5798() __attribute__((visibility("hidden")));
-void fn_71006a57a4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172705760;
+extern TypeConverter g_unk_7172705780;
+void fn_71006a5798(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006a57a4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CShakernautDoubleGroundShockAttack_InitStatics() {
     InitHeaderIds(&g_unk_71727057a0.ids);

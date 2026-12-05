@@ -11,10 +11,10 @@ struct UnkStatics_7100168450 {
     HeaderIds ids;
 };
 extern UnkStatics_7100168450 g_unk_716e34c1b0 __attribute__((visibility("hidden")));
-extern UnkConversion g_unk_716e34b090;
-extern UnkConversion g_unk_716e34b0b0;
-void fn_7100167cf8() __attribute__((visibility("hidden")));
-void fn_7100167d04() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_716e34b090;
+extern TypeConverter g_unk_716e34b0b0;
+void fn_7100167cf8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100167d04(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace msapi::api::shdr { enum class EShaderType : u32; }
 template <> UnkEnumType base::reflection::TypeObject<msapi::api::shdr::EShaderType, UnkEnumType>::object asm("g_unk_716e34af70");
 extern char g_unk_716e34b088[];

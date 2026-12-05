@@ -16,10 +16,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassNailongThornsAtta
 void fn_71006098b4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100609708();
 extern char g_unk_71726f49f8[];
-extern UnkConversion g_unk_71726f4a00;
-extern UnkConversion g_unk_71726f4a20;
-void fn_710060a6e4() __attribute__((visibility("hidden")));
-void fn_710060a6f0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f4a00;
+extern TypeConverter g_unk_71726f4a20;
+void fn_710060a6e4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710060a6f0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726f4a40[];
 
 void CCharClassNailongThornsAttack_InitStatics() {

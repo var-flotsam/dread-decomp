@@ -19,10 +19,10 @@ template <> UnkEnumType base::reflection::TypeObject<CGoliathAttack::EGoliathAtt
 void fn_710058df44(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710058dd38();
 extern char g_unk_71726e6270[];
-extern UnkConversion g_unk_71726e6278;
-extern UnkConversion g_unk_71726e6298;
-void fn_710058f314() __attribute__((visibility("hidden")));
-void fn_710058f320() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e6278;
+extern TypeConverter g_unk_71726e6298;
+void fn_710058f314(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710058f320(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726e62b8[];
 
 void CGoliathAttack_InitStatics() {

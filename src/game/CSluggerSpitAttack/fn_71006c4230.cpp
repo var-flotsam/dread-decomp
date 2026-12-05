@@ -25,10 +25,10 @@ template <> UnkEnumType base::reflection::TypeObject<CSluggerSpitAttack::EState,
 void fn_71006c06bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006c0450();
 extern char g_unk_7172707b48[];
-extern UnkConversion g_unk_7172707b50;
-extern UnkConversion g_unk_7172707b70;
-void fn_71006c3b84() __attribute__((visibility("hidden")));
-void fn_71006c3b90() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172707b50;
+extern TypeConverter g_unk_7172707b70;
+void fn_71006c3b84(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006c3b90(void* dst, const void* src) __attribute__((visibility("hidden")));
 using UnkVec3 = base::math::CVector3D;
 extern UnkVec3 g_unk_7172707b90;
 

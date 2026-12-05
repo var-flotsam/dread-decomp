@@ -55,7 +55,7 @@ const base::reflection::CType* fn_7100ee0f38();
 extern char g_unk_71729ef392[];
 // The converter from unique_ptr<CSubareaSetup> to CSubareaSetup*.
 extern base::reflection::TypeConverter g_unk_71729ef398;
-void fn_7100fb64c8() __attribute__((visibility("hidden")));
+void fn_7100fb64c8(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void fn_7100fb7480() {
     InitHeader(g_unk_71729efa18);

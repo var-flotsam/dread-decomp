@@ -12,8 +12,8 @@ struct UnkReflType;
 struct UnkTUHeader;
 
 void fn_7100da3810();
-void fn_7100da3e00() __attribute__((visibility("hidden")));
-void fn_7100da3e0c() __attribute__((visibility("hidden")));
+void fn_7100da3e00(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100da3e0c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727bba00;
 extern char g_unk_71727bba48;
 namespace IPath { enum class EType : u32; }

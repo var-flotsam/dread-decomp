@@ -22,10 +22,10 @@ template <> UnkEnumType base::reflection::TypeObject<CShelmitPlasmaRayAttack::EA
 void fn_71006b36bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006b31b0();
 extern char g_unk_71727068d8[];
-extern UnkConversion g_unk_71727068e0;
-extern UnkConversion g_unk_7172706900;
-void fn_71006b67c8() __attribute__((visibility("hidden")));
-void fn_71006b67d4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727068e0;
+extern TypeConverter g_unk_7172706900;
+void fn_71006b67c8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006b67d4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CShelmitPlasmaRayAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172706920.ids);

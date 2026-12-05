@@ -25,8 +25,8 @@ extern base::reflection::TypeConverter g_unk_7172a0d2f8;
 extern char g_unk_7172a0d318;
 void fn_71011be0d0(void* e);
 void fn_71011be27c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
-void fn_71011c1358() __attribute__((visibility("hidden")));
-void fn_71011c1364() __attribute__((visibility("hidden")));
+void fn_71011c1358(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71011c1364(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CButton_InitStatics() {
     InitHeader(g_unk_7172a0d320.header);

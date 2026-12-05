@@ -57,12 +57,12 @@ UnkEnumType* fn_7100a5b344();
 extern UnkEnumType g_unk_717274dad8;
 void fn_7100a5b420(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717274dc48[];
-extern UnkConversion g_unk_717274dc50;
-void fn_7100a62ed0() __attribute__((visibility("hidden")));
-extern UnkConversion g_unk_717274dd90;
-extern UnkConversion g_unk_717274ddb0;
-void fn_7100a62edc() __attribute__((visibility("hidden")));
-void fn_7100a62ee8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717274dc50;
+void fn_7100a62ed0(void* dst, const void* src) __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717274dd90;
+extern TypeConverter g_unk_717274ddb0;
+void fn_7100a62edc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a62ee8(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CTriggerComponent { enum class EEvent : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CTriggerComponent::EEvent, UnkEnumType>::object asm("g_unk_717274dc70");
 extern char g_unk_717274dd88[];

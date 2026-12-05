@@ -20,10 +20,10 @@ template <> UnkEnumType base::reflection::TypeObject<ETrainDirection, UnkEnumTyp
 void fn_710042fd24(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a98a00();
 extern char g_unk_7172752cc8[];
-extern UnkConversion g_unk_7172752cd0;
-extern UnkConversion g_unk_7172752cf0;
-void fn_7100a9a480() __attribute__((visibility("hidden")));
-void fn_7100a9a48c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172752cd0;
+extern TypeConverter g_unk_7172752cf0;
+void fn_7100a9a480(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a9a48c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172752d10[];
 
 void fn_7100a98b4c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

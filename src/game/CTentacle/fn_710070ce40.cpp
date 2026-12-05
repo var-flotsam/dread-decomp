@@ -33,8 +33,8 @@ UnkEnumType* fn_71007099d0();
 extern UnkEnumType g_unk_717270d668;
 void fn_7100709aac(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717270d7d8[];
-extern UnkConversion g_unk_717270d7e0;
-void fn_710070ba20() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270d7e0;
+void fn_710070ba20(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CTentacle_InitStatics() {
     InitHeaderIds(&g_unk_717270de60.ids);

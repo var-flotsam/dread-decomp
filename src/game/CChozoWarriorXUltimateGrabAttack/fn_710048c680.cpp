@@ -22,10 +22,10 @@ template <> UnkEnumType base::reflection::TypeObject<CChozoWarriorXUltimateGrabA
 void fn_7100486004(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100485a98();
 extern char g_unk_71726cf450[];
-extern UnkConversion g_unk_71726cf458;
-extern UnkConversion g_unk_71726cf478;
-void fn_710048a930() __attribute__((visibility("hidden")));
-void fn_710048a93c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726cf458;
+extern TypeConverter g_unk_71726cf478;
+void fn_710048a930(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710048a93c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726cf498[];
 extern char g_unk_71726cf499[];
 extern UnkTunable g_unk_71726cf4a0;

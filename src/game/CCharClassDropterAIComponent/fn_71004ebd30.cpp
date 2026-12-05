@@ -16,10 +16,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassDropterAIComponen
 void fn_71004eb14c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004eafa0();
 extern char g_unk_71726daf30[];
-extern UnkConversion g_unk_71726daf38;
-extern UnkConversion g_unk_71726daf58;
-void fn_71004ebc1c() __attribute__((visibility("hidden")));
-void fn_71004ebc28() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726daf38;
+extern TypeConverter g_unk_71726daf58;
+void fn_71004ebc1c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71004ebc28(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726daf78[];
 
 void CCharClassDropterAIComponent_InitStatics() {

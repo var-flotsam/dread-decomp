@@ -17,8 +17,8 @@ extern char g_unk_7172729cd8;
 extern char g_unk_7172729df8;
 extern base::reflection::TypeConverter g_unk_7172729e00;
 extern base::reflection::TypeConverter g_unk_7172729e20;
-void fn_71008756f0() __attribute__((visibility("hidden")));
-void fn_71008756fc() __attribute__((visibility("hidden")));
+void fn_71008756f0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71008756fc(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 // The registration helpers see a type through the placeholder layout (UnkReflType).
 static inline UnkReflType* AsUnk(base::reflection::CType* t) {

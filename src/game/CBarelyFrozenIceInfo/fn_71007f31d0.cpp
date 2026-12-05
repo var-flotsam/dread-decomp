@@ -39,8 +39,8 @@ UnkEnumType* fn_71007eff98();
 extern UnkEnumType g_unk_7172720320;
 void fn_71007f0074(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_7172720490[];
-extern UnkConversion g_unk_7172720498;
-void fn_71007f1e30() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172720498;
+void fn_71007f1e30(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727204b8[];
 
 void CBarelyFrozenIceInfo_InitStatics() {

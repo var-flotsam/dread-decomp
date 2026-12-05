@@ -52,10 +52,10 @@ struct UnkStatics_7100ef2780 {
     u8 field_0x150[8];
 };
 extern UnkStatics_7100ef2780 g_unk_71729daec0 __attribute__((visibility("hidden")));
-extern UnkConversion g_unk_71729da830;
-extern UnkConversion g_unk_71729da850;
-void fn_7100ef0060() __attribute__((visibility("hidden")));
-void fn_7100ef006c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71729da830;
+extern TypeConverter g_unk_71729da850;
+void fn_7100ef0060(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100ef006c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern UnkEnumType g_unk_71729da710;
 extern char g_unk_71729da828[];
 void fn_7100edf860(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

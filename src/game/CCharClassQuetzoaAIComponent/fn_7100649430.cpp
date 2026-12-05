@@ -23,10 +23,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassQuetzoaAIComponen
 void fn_7100648b5c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100648a10();
 extern char g_unk_71726fbd38[];
-extern UnkConversion g_unk_71726fbd40;
-extern UnkConversion g_unk_71726fbd60;
-void fn_7100649274() __attribute__((visibility("hidden")));
-void fn_7100649280() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726fbd40;
+extern TypeConverter g_unk_71726fbd60;
+void fn_7100649274(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100649280(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726fbd80[];
 
 void CCharClassQuetzoaAIComponent_InitStatics() {
