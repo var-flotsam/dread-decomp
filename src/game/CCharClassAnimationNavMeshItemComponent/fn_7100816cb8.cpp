@@ -9,14 +9,14 @@
 #include "game/CCharClassGrapplePointComponent.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkAnimationNavMeshItemDef {
     void** vtable;
     u8 pad_0x8[0x50];
     bool field_0x58;
     u8 pad_0x59[0x7];
-    UnkStrId field_0x60;
+    CStrId field_0x60;
 };
 
 // The base constructor (declared as src/game/CCharClassLifeComponent/fn_71008bca30.cpp does).
@@ -26,6 +26,6 @@ void fn_7100816cb8(UnkAnimationNavMeshItemDef* self) {
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->vtable = &g_unk_7101a751e0[2];
     self->field_0x58 = true;
-    new (&self->field_0x60) UnkStrId("", true);
+    new (&self->field_0x60) CStrId("", true);
     reinterpret_cast<void (*)(UnkAnimationNavMeshItemDef*)>(self->vtable[3])(self);
 }

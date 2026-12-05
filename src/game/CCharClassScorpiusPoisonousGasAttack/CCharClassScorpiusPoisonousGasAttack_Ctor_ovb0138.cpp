@@ -8,7 +8,7 @@
 #include "game/CCharClassScorpiusPoisonousGasAttack.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 extern void* g_unk_7101a60148[];
@@ -17,7 +17,7 @@ void fn_710067dfdc(char*);
 struct UnkScorpiusGasAttack_ovb0138 {
     void** vtable;
     u8 pad_0x8[0xc0];
-    UnkStrId name;  // 0xc8
+    CStrId name;  // 0xc8
     u8 pad_0xd0[0x28];
     StringPoolEntry* ids[2];  // 0xf8
 };
@@ -37,5 +37,5 @@ void fn_7100681a6c(void* member) {
     self->vtable = g_unk_7101a60148 + 2;
     MakeEmpty(&self->ids[0]);
     MakeEmpty(&self->ids[1]);
-    self->name = UnkStrId("PoisonousGas", true);
+    self->name.ReleaseAndTake(CStrId("PoisonousGas", true));
 }

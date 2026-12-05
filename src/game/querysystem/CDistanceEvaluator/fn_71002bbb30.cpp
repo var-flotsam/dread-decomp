@@ -5,7 +5,7 @@
 #include "game/querysystem/CEvaluator.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a212a0[];
 
@@ -14,5 +14,5 @@ void fn_71002bbb30(UnkQueryParam* self) {
     self->vtable = &g_unk_7101a212a0[2];
     self->field_0x20 = -1.0f;
     self->field_0x24 = -1.0f;
-    self->field_0x8 = UnkStrId("DIST", true);
+    self->field_0x8.ReleaseAndTake(CStrId("DIST", true));
 }

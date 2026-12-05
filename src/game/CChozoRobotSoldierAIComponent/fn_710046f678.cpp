@@ -6,7 +6,7 @@
 #include "game/CBossAIComponent.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkNode_710046f678 {
     u8 pad_0x0[0x15a0];

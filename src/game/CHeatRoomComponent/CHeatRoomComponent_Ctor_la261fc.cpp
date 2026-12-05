@@ -15,7 +15,6 @@
 using base::global::CFilePathStrId;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 struct UnkBaseDamageTrigger3;
 
@@ -31,7 +30,7 @@ struct UnkHeatRoom_la261fc {
     bool field_0xae9;
     u8 pad_0xaea[0xb74 - 0xaea];
     u32 field_0xb74;
-    UnkStrId name;  // 0xb78
+    CStrId name;  // 0xb78
     u8 pad_0xb80[0xbe0 - 0xb80];
     bool field_0xbe0;
     u8 pad_0xbe1[0xc24 - 0xbe1];
@@ -68,7 +67,7 @@ void fn_7100a261fc(UnkHeatRoom_la261fc* self) {
     self->sound.serial = -1;
     self->field_0xc80 = false;
     self->field_0xc81 = false;
-    self->name = UnkStrId("Heat Zone", true);
+    self->name.ReleaseAndTake(CStrId("Heat Zone", true));
     self->field_0xb74 = 0x20000;
     self->field_0xae1 = true;
     self->field_0xadc = 2;

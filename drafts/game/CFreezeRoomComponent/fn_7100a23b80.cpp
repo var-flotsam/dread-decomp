@@ -14,7 +14,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
@@ -32,7 +31,7 @@ struct UnkSoundName_la23b80 {
         if (&g_string_pool->empty != data)
             ++data->ref_count;
     }
-    UnkSoundName_la23b80& operator=(UnkStrId&& other) {
+    UnkSoundName_la23b80& operator=(CStrId&& other) {
         StringPool* pool = g_string_pool;
         if (pool) {
             if (data && data != &pool->empty) {
@@ -128,7 +127,7 @@ void fn_7100a23b80(UnkFreezeRoom_la23b80* self, void* actor, void* arg) {
         if (!IsPlaying(self->enter_sound)) {
             static UnkSoundDesc_la23b80 desc;
             desc.field_0x8 = 0;
-            desc.name = UnkStrId("ThermalRoomEnter", true);
+            desc.name = CStrId("ThermalRoomEnter", true);
             desc.path = self->enter_path;
             desc.field_0x38 = 0.4f;
             self->enter_sound =

@@ -31,7 +31,7 @@ struct UnkFixedRule_l270448 {
     u8 pad_0x78[0x9];
     bool both_ways;  // 0x81
     u8 pad_0x82[0x6];
-    base::global::UnkStrId name;  // 0x88
+    base::global::CStrId name;  // 0x88
 };
 static_assert(__builtin_offsetof(UnkFixedRule_l270448, name) == 0x88, "layout");
 

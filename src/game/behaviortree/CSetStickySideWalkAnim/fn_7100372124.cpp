@@ -6,11 +6,11 @@
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkNode_372124 : UnkBehaviorTreeNodeBase {
     u32 field_0x2c;
-    UnkStrId field_0x30;
+    CStrId field_0x30;
 };
 
 extern void* g_unk_7101a24f60[];
@@ -19,6 +19,6 @@ void fn_7100372124(UnkNode_372124* self) {
     fn_7100393e68(self);
     self->vtable = &g_unk_7101a24f60[2];
     self->field_0x2c = 6;
-    new (&self->field_0x30) UnkStrId("", true);
+    new (&self->field_0x30) CStrId("", true);
     reinterpret_cast<void (*)(UnkNode_372124*)>(self->vtable[3])(self);
 }

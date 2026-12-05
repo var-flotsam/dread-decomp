@@ -6,11 +6,11 @@
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkNode_3750e4 : UnkBehaviorTreeNodeBase {
     u8 pad_0x2c[4];
-    UnkStrId field_0x30;
+    CStrId field_0x30;
     u8 field_0x38;
 };
 
@@ -20,7 +20,7 @@ template <class Base, void (*BaseCtor)(Base*), void** Vtable, class Self>
 static inline void Construct(Self* self) {
     BaseCtor(reinterpret_cast<Base*>(self));
     self->vtable = &Vtable[2];
-    new (&self->field_0x30) UnkStrId("", true);
+    new (&self->field_0x30) CStrId("", true);
     self->field_0x38 = 0;
     reinterpret_cast<void (*)(Self*)>(self->vtable[3])(self);
 }
@@ -35,7 +35,7 @@ extern void* g_unk_7101a8b150[];
 struct UnkNode_7100a07cb4 {
     void** vtable;
     u8 pad_0x8[0x140];
-    UnkStrId field_0x30;  // at 0x148
+    CStrId field_0x30;  // at 0x148
     u8 field_0x38;        // at 0x150
 };
 

@@ -10,7 +10,7 @@
 #include "game/UnkBossAIComponent.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkNode_4979dc : UnkBossAIComponent {
     u8 oChozoWarriorGlaiveSpinAttackDef[0xf0];  // the glaive spin attack's part (fn_71004923f4)

@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CBTObserverComponent() override;
-    u8 pad_0x30[0x10];
+    alignas(8) u8 pad_0x30[0x10];
 };
 static_assert(sizeof(CBTObserverComponent) == 0x40, "CBTObserverComponent size");

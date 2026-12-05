@@ -18,7 +18,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrId;
 using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 using base::reflection::CType;
@@ -65,7 +64,7 @@ struct UnkBuiltId_b21f20 {
     explicit UnkBuiltId_b21f20(const CRntString& text) {
         CStrId_ConstructFromRntString(reinterpret_cast<StrIdBase*>(this), text, true);
     }
-    ~UnkBuiltId_b21f20() { reinterpret_cast<UnkStrId*>(this)->~UnkStrId(); }
+    ~UnkBuiltId_b21f20() { reinterpret_cast<CStrId*>(this)->~CStrId(); }
 };
 
 // Releases `id` and takes the built one's string; the built id is left with the empty string of the pool

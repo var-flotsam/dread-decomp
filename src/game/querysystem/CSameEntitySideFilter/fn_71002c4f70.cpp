@@ -5,7 +5,7 @@
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a214c8[];
 
@@ -15,5 +15,5 @@ void fn_71002c4f70(UnkQueryParam* self) {
     self->field_0x14 = 0;
     self->field_0x18 = 0;
     self->field_0x1c = 0;
-    self->field_0x8 = UnkStrId("SAME_SIDE", true);
+    self->field_0x8.ReleaseAndTake(CStrId("SAME_SIDE", true));
 }
