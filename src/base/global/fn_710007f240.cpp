@@ -2,7 +2,7 @@
 // a pointer and a 32-bit length; a null or empty string equals any other null or empty one.
 #include <string.h>
 
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 
 namespace base::global {
 

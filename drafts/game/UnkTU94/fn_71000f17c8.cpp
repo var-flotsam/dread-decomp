@@ -6,7 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"

@@ -3,7 +3,7 @@
 // nothing to destroy before it is freed (buckets through fn_7100086810): fn_71000866dc.
 #include "base/global/CRntVector.h"
 #include "base/file/CFileCacheDevice.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 
 using base::global::UnkPoolIter;
 

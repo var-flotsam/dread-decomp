@@ -2,7 +2,7 @@
 // g_unk_7101d58d40, with a fixed number of blocks per size class.
 #include "base/global/CStrId.h"
 #include "base/global/UnkStringHeap.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 
 using base::global::UnkStringHeap;
 

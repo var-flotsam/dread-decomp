@@ -12,7 +12,7 @@
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU56.h"
 #include "types.h"
@@ -23,7 +23,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::UnkStringEntry;
 using base::global::StringPool;
 
 // A localized text (0x20 bytes: the UTF-32 characters at +0x8, null when empty, and their count at
@@ -68,8 +67,8 @@ static_assert(sizeof(UnkLanguageNode) == 0x40, "UnkLanguageNode placeholder layo
 
 // A key's hash: its string's CRC-64, the halves xored.
 static inline u32 Hash(const CStrId& key) {
-    const UnkStringEntry* e = reinterpret_cast<const UnkStringEntry*>(key.data);
-    return (u32)e->buffer.key ^ (u32)((u64)e->buffer.key >> 32);
+    const StringPoolEntry* e = key.data;
+    return (u32)e->string.key ^ (u32)((u64)e->string.key >> 32);
 }
 
 // The bucket array's slot for a hash.
@@ -195,12 +194,12 @@ void fn_710119cb44(UnkLanguage* self, const char* path, bool keep_texts) {
         CStrId id(key, true);
         if (!text.chars || !text.count)
             continue;
-        UnkStringEntry* e = reinterpret_cast<UnkStringEntry*>(id.data);
-        if (!e->buffer.length || self->Contains(id))
+        StringPoolEntry* e = id.data;
+        if (!e->string.length || self->Contains(id))
             continue;
         // The id's string (counting the use), null for the empty id.
-        ++e->tail.field_0x44;
-        const CRntString* str = e == reinterpret_cast<UnkStringEntry*>(&g_string_pool->empty) ? nullptr : &e->buffer;
+        ++e->reads;
+        const CRntString* str = e == &g_string_pool->empty ? nullptr : &e->string;
         if (str && CRntString_Contains(str, "CREDIT_")) {
             fn_710119ce68(self, id, text);
         } else if (!keep_texts) {

@@ -21,7 +21,7 @@
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"

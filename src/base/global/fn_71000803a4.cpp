@@ -5,7 +5,7 @@
 #include <new>
 
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 
 using base::global::UnkPoolIter;
 using base::global::StringPoolEntry;
@@ -35,9 +35,6 @@ inline void UnkPoolFind(UnkPoolIter* it, char* set, u64 key) {
 
 }  // namespace base::global
 
-// NON_MATCHING(minor): block layout of the inlined lookup. The original computes the
-// iterator's `ref` address (sp+0x10) in both branches and stores through it after the join,
-// and stores a not-found result with one `stp`; we fold the address (3 instructions fewer).
 void StringPool_Release(StringPool* pool_, StringPoolEntry* data_) {
     char* pool = reinterpret_cast<char*>(pool_);
     char* data = reinterpret_cast<char*>(data_);

@@ -64,7 +64,7 @@ void fn_71008e3034(UnkPowerBombBlockLife_ovb0127* self) {
     fn_710115f91c(self);
 }
 
-// A string id's entry (base::global::UnkStringEntry in base/global/UnkStringPoolBody.h) as these
+// A string id's entry (base::global::StringPoolEntry in base/global/StringPool.h) as these
 // functions see it: the use count at +0x44 is a union member, as its store makes the original reload
 // the entry pointer.
 struct UnkPowerBombNameEntry_ovb0127 {

@@ -11,7 +11,7 @@
 #include "game/CBlackboard.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CDrop.h"
 #include "game/CInventoryComponent.h"

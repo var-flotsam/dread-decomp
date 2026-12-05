@@ -20,7 +20,7 @@
 #include "game/UnkTU2677.h"
 #include "game/UnkTU341.h"
 #include "game/sound/CMusicManager.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/ReflectedAttributes.h"

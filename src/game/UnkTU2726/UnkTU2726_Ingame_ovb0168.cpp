@@ -12,7 +12,7 @@
 #include "base/file/UnkFileDevice.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/reflection/UnkClassGetters.h"

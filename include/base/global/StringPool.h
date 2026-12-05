@@ -1,47 +1,92 @@
 #pragma once
 
-// The string pool's chained hash set (StringPool+0x58) and the helpers its functions share
-// (src/base/global/). Layouts are placeholders inferred from the code. A node is the key (+0,
-// the string's CRC-64), its StringPoolEntry (+0x8) and the next node in its bucket (+0x50). The
-// data keeps the heap copy of the string at +0, the reference count at +0x8, a string buffer
-// at +0x10 (pointer, 32-bit length, the key again at +0x20) and the copy flag at +0x40.
-// The set: bucket count +0x8, hash modulus +0xc, first non-empty bucket +0x28, first node
-// +0x30, node allocator +0x38 with its flags at +0x40, node count +0x44, modification count
-// +0x48.
+// base::global::StringPool, the engine's string pool (0xe8 bytes): what g_string_pool and
+// g_file_path_pool point at, and what every string id's entry (StringPoolEntry) lives in. A
+// pooled string is kept once, under its CRC-64, with a count of the ids that hold it; the pool
+// keeps its own empty entry, which every empty id points at.
+//
+// No source names the pool or any part of it (no RTTI, reflection, string or
+// mercury-engine-data-structures entry): every name in this header is inferred from what the
+// pool's own functions do with the thing. The constructor and destructor are
+// base::global::StringPoolStorage's (base/global/CStrId.h, src/base/global/StringPoolStorage.cpp);
+// the insert, find and release are StringPool_Insert, StringPool_Find and StringPool_Release; what
+// they share besides the layout is in base/global/StringPoolInternals.h.
 
 #include "base/global/CRntString.h"
+#include "base/global/UnkBucketSet.h"
 #include "types.h"
 
 namespace base::global {
 
-// The set, a bucket index (-1 when out of range) and the set's modification count.
-struct UnkPoolBucketRef {
-    char* set;
-    u32 bucket;
-    u32 version;
+struct StringPool;
 
-    UnkPoolBucketRef(char* set, u32 bucket)
-        : set(set), bucket(bucket), version(*reinterpret_cast<u32*>(set + 0x48)) {}
+// A pooled string (0x48 bytes), what an id points at. The pool builds it (StringPool_Insert; its own
+// empty one in its constructor): the pool's copy of the text, the count, the string, whether the copy
+// is the pool's, the read count. The names are inferred.
+struct StringPoolEntry {
+    // The pool's own copy of the text, when it keeps one (null in the empty entry).
+    char* heap_copy;
+    // How many ids hold the entry.
+    s32 ref_count;  // 0x8
+    // The string itself (0x10 to 0x40), of which only the text and the key are read through an id.
+    CRntString string;
+    // The flag the entry was created with (StringPool_Insert's last argument, the string-id constructors'
+    // `flag`): when set and there is text, the pool copies the text into heap_copy and the string refers to
+    // the copy. The pool's empty entry has it set.
+    bool copy_text;  // 0x40
+    // How often the text was read (StrIdBase::Text).
+    s32 reads;  // 0x44
+
+    // The key, the string's 64-bit hash (the timeline and parasite lookups).
+    u64 Key() const { return string.key; }
+    // The bucket hash: the key folded to one word.
+    u32 Hash() const { return static_cast<u32>(Key() ^ (Key() >> 32)); }
+    // The whole string, for the calls that take the CRntString by reference.
+    const CRntString& String() const { return string; }
 };
+static_assert(__builtin_offsetof(StringPoolEntry, string) == 0x10, "StringPoolEntry layout");
+static_assert(__builtin_offsetof(StringPoolEntry, reads) == 0x44, "StringPoolEntry layout");
+static_assert(__builtin_offsetof(StringPoolEntry, copy_text) == 0x40, "StringPoolEntry layout");
+static_assert(sizeof(StringPoolEntry) == 0x48, "StringPoolEntry layout");
 
-// Where a lookup in the set ended: the node found (or null) and the node before it.
-struct UnkPoolIter {
-    char* node;
-    char* prev;
-    UnkPoolBucketRef ref;
-
-    UnkPoolIter(char* node, char* prev, char* set, u32 bucket) : node(node), prev(prev), ref(set, bucket) {}
+// A node of the pool's set (0x58 bytes): the entry's key, the entry, and the next node of its bucket.
+// The name is inferred.
+struct StringPoolNode {
+    u64 key;
+    StringPoolEntry entry;  // 0x8: what the ids of this string point at
+    StringPoolNode* next;   // 0x50
 };
+static_assert(sizeof(StringPoolNode) == 0x58, "StringPoolNode layout");
+
+// The pool's entries by key: a chained hash set (base/global/UnkBucketSet.h) followed by the block pool
+// its nodes come from. Built with as many buckets as nodes (StringPool_Capacity, FilePathPool_Capacity).
+// The name is inferred.
+using StringPoolSet = UnkPooledBucketSet<StringPoolNode>;
+
+// The pool. The names of the type and its members are inferred.
+struct StringPool {
+    // The global the pool is published in once it is built, and cleared when it is torn down.
+    StringPool** published_in;
+    // A byte the constructor clears and nothing reads; the name says just that (inferred). Its one access in
+    // the binary is the constructor's store (fn_710007fe68, at 0x710007fe94): the pool's own functions (insert,
+    // find, release, the destructor) do not touch it, and no load through either pool pointer's GOT slot
+    // (8,868 of them) is followed by a byte read at +8.
+    bool unused_flag;
+    // The empty string, which every default id points at. It is in the set as well, under the key -1.
+    StringPoolEntry empty;  // 0x10
+    // Every entry, the empty one included, by key.
+    StringPoolSet set;  // 0x58
+};
+static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout");
+static_assert(__builtin_offsetof(StringPool, set) == 0x58, "StringPool layout");
+static_assert(sizeof(StringPool) == 0xe8, "StringPool layout");
 
 }  // namespace base::global
 
-char** fn_7100080824(char* set, u32 bucket);  // the address of a bucket
-bool StringBuffer_Differs(char* buffer, const char* str);  // the buffer differs from str
-void fn_710007ecb4(char* buffer, const char* str, u32 length, s64 key);  // buffer constructor
-// The buffer's destructor is fn_710007ecd4 (base/global/CRntString.h): the buffer is a CRntString.
-void StringBuffer_Assign(char* buffer, const char* str, u32 length, s64 key);   // buffer assign
-void fn_7100080a00(char* set, base::global::UnkPoolIter* it);             // erase
-char* StringHeap_Alloc(void* heap, u32 size);    // allocate; the block's first field is the memory
-void StringHeap_Free(void* heap, char* block);  // free
-
-extern void* g_unk_7101d58d40;  // the heap the string copies come from (reached through the GOT)
+// Sets the set up: gives its node pool room for `nodes` nodes (freeing the memory it had) and makes
+// the pool the set's node allocator, then makes the bucket array `buckets` long (growing it, the new
+// buckets empty, or just cutting the count).
+void StringPoolSet_Reserve(base::global::StringPoolSet* set, u32 buckets, u32 nodes);
+// Tears the set down: frees every node, empties the buckets, releases the node pool's memory and
+// frees the bucket array.
+void fn_71000800dc(base::global::StringPoolSet* set);

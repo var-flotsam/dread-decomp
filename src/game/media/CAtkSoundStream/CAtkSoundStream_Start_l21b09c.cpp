@@ -5,7 +5,7 @@
 #include "base/UnkPlayingRef_ovb0074.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
@@ -15,7 +15,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 using UnkPathMember_l21b09c = base::UnkStrIdMemberOf<g_file_path_pool>;
 
@@ -24,9 +24,9 @@ struct UnkStreamPath_l21b09c {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l21b09c(const CStrId& id) {
-        UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-        ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
+        StringPoolEntry* entry = id.data;
+        ++entry->reads;
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
     }
     ~UnkStreamPath_l21b09c() { reinterpret_cast<UnkPathMember_l21b09c*>(this)->~UnkPathMember_l21b09c(); }
     void operator=(const UnkPathMember_l21b09c& other) { *reinterpret_cast<UnkPathMember_l21b09c*>(this) = other; }

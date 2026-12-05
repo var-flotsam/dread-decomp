@@ -5,7 +5,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2733.h"
 #include "game/UnkTU57.h"

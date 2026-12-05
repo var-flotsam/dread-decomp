@@ -8,7 +8,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/UnkTU2733.h"
 #include "types.h"
@@ -16,7 +16,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStringEntry;
 
 #define HIDDEN __attribute__((visibility("hidden")))
 

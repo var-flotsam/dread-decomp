@@ -6,7 +6,7 @@
 // the mask at +0x28 (slots 0xc0 and 0xc8). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "game/UnkNodeOwner_ovb0138.h"
 #include "game/UnkTU1134.h"
 #include "game/animtree/CAnimTreeElement.h"
@@ -115,7 +115,7 @@ struct UnkBoneId_ovb0138 {
                 StringPool_Release(pool, data);
         }
     }
-    s64 Hash() const { return reinterpret_cast<base::global::UnkStringEntry*>(data)->buffer.key; }
+    s64 Hash() const { return data->string.key; }
 };
 
 void fn_71002d24cc(UnkAnimatedNode_ovb0138* self) {
