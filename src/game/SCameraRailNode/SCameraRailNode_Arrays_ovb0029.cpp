@@ -37,7 +37,7 @@ void fn_7100bfff5c(CFunction* fn, const char* name) {
     fn->return_type = reinterpret_cast<const CType*>(g_unk_717277cb68);
     fn->returns_reference = true;
     fn->returns_const = true;
-    fn->field_0x40 = nullptr;
+    fn->invoker_data = nullptr;
     fn->invoker = reinterpret_cast<void*>(&fn_7100c07c58);
     fn_710011ddc0(fn);
 }

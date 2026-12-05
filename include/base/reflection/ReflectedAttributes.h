@@ -460,10 +460,10 @@ struct CFunction {  // vtable g_unk_7101a1b460
     base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
     base::global::UnkStrId name;
     const CType* return_type;
-    // Passed to the invoker as its first argument (matched src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp:
-    // `invoker(field_0x40, object, args)`). Every registration sets it null and every invoker ignores it, so
-    // what it is for is not shown.
-    void* field_0x40;
+    // Data for the invoker: Invoke passes it as the invoker's first argument (invoker(invoker_data, object, args);
+    // the name is inferred). Every registration sets it null and every invoker ignores its first parameter
+    // (base/reflection/UnkReflValue.h), so what an invoker would keep there is not shown.
+    void* invoker_data;
     void* invoker;  // the function that calls the accessor
     // The function's attributes (slots 8 and 9 return them) and its parameters' (slots 10 and 11 return one,
     // slot 12 the count; ResizeParameterAttributes sizes them).

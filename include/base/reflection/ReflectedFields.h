@@ -65,7 +65,7 @@ inline constexpr ResultPassing ByConstReference{true, true};
     fn->return_type = RETURN_TYPE;                                                 \
     fn->returns_reference = base::reflection::RESULT.reference;                    \
     fn->returns_const = base::reflection::RESULT.is_const;                         \
-    fn->field_0x40 = nullptr;                                                      \
+    fn->invoker_data = nullptr;                                                    \
     fn->invoker = reinterpret_cast<void*>(&INVOKER)
 
 // A reflected function whose registration is its description alone, in one line.
