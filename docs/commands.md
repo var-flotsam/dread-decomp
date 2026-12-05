@@ -506,6 +506,15 @@ python tools/rename_global.py --check                # the map is valid and appl
 python tools/rename_global.py --list                 # the map
 ```
 
+### `tools/documented_unknowns.py`
+
+The documented-unknown table, data/documented_unknowns.csv: list it, or check it against the source.
+
+```sh
+python tools/documented_unknowns.py            # the rows
+python tools/documented_unknowns.py --check    # the table against the source (CI)
+```
+
 ### `tools/name_batch.py`
 
 Review, and propose, inferred function names through the Claude Message Batches API, with a hard spend stop.

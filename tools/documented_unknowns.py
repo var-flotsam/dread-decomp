@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""The documented-unknown table, data/documented_unknowns.csv: list it, or check it against the source.
+
+A documented unknown (owner, 2026-12-05: "yes to the documented unknown tier") is a data member or virtual slot the
+binary gives no meaning for: it keeps its neutral placeholder name with a comment directly above it recording the
+search, it does not make a function placeholder-bearing (tools/progress.py --quality, tools/refl_families.py), and
+it is reported as its own figure. The table's columns, the rule that ties a listed name to its class, and the
+helper every tool uses are in tools/dread/documented_unknowns.py.
+
+`--check` (CI's policy job) fails when a row is malformed (a column missing; a member that is not a neutral data
+member or slot placeholder, `field_0x..`, `unk_0x..`, `vf_0x..` or `vf_<n>`: never a function's own name in the
+function list, a type, a global or a `pad_` array; an empty evidence sentence; a row listed twice), or when the
+source no longer agrees: the header is gone, does not define the class's block inside its namespaces, the block
+does not declare a member of that name directly (renamed, or removed), or the comment directly above the member
+does not say "Documented unknown". It also fails when any source under src/, include/, drafts/ or lib/ (its
+submodules when checked out) defines another type with a listed class's short name, defines the class outside
+its listed header, aliases the name or uses it as a template parameter, or declares it ahead in another
+namespace: the rule ties names by what a text shows, so the tree must hold one type of that name. And it pins
+the uses through a variable: it fails, naming the file and line, where the variable rule would tie a use in a
+file the row's `uses` column does not list, and on a listed file that no longer has such a use (stale), so a new
+use, true or false, waits for a person to check the variable's type and add the file. A row is added by a pull request that records a
+whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
+(CLAUDE.md, "Names").
+
+Usage: python tools/documented_unknowns.py            # the rows
+       python tools/documented_unknowns.py --check    # the table against the source (CI)
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dread import documented_unknowns as du  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true", help="fail on a malformed row or one the source contradicts")
+    args = ap.parse_args(argv)
+    rows = du.read()
+    if args.check:
+        found = du.problems(rows)
+        for p in found:
+            print(p)
+        if found:
+            print(f"{len(found)} problem(s) in data/documented_unknowns.csv")
+            return 1
+        print(f"data/documented_unknowns.csv: {len(rows)} row(s), each agreeing with the source")
+        return 0
+    for r in rows:
+        print(f"{r['class']}::{r['member']}  ({r['header']}, {r['date']})\n    {r['evidence']}")
+        if (r.get("uses") or "").strip():
+            print(f"    uses through a variable, checked: {', '.join(r['uses'].split())}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

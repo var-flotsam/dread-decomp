@@ -276,6 +276,58 @@ class Report(unittest.TestCase):
                       progress.names_line(changed, q, {"bytes": 384}))
         self.assertEqual(progress.headline(q, changed), progress.headline(q, n))
 
+    def test_documented_unknowns(self):
+        """A member data/documented_unknowns.csv lists for its class is not a placeholder (owner, 2026-12-05), and
+        the loose functions that touch one are their own figure; the same name elsewhere still fails. Made-up
+        table."""
+        from unittest import mock
+        code = ("using ns::CVar;\n"
+                "void CThing::Set(CVar* v) {\n    v->field_0xa9 = true;\n}\n"
+                "void CThing::Other(COther* o) {\n    o->field_0xa9 = true;\n}\n"
+                "void CThing::Plain(int x) {\n    x = 1;\n}\n")
+        table = {"ns::CVar": frozenset({"field_0xa9"})}
+        here = "src/game/Thing.cpp"
+        uses = {("ns::CVar", "field_0xa9"): frozenset({here})}   # the variable use's file, acknowledged
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(progress.documented_unknowns, "_DEFAULT", table), \
+                mock.patch.object(progress.documented_unknowns, "_DEFAULT_USES", uses):
+            root = Path(d)
+            (root / "src" / "game").mkdir(parents=True)
+            (root / "src" / "game" / "Thing.cpp").write_text(code, encoding="utf-8")
+            rows = [{"address": f"{a:x}", "size": "16", "name": n, "name_source": "inferred"}
+                    for a, n in ((0x10, "CThing::Set"), (0x11, "CThing::Other"), (0x12, "CThing::Plain"))]
+            progress._CACHE_OBJECTS["doc"] = [(Path("game/Thing.o.diff.json"), [
+                {"address": 0x10, "name": "CThing::Set"}, {"address": 0x11, "name": "CThing::Other"},
+                {"address": 0x12, "name": "CThing::Plain"}])]
+            qa = {a: ("complete", False) for a in (0x10, 0x11, 0x12)}
+            old = progress.ROOT
+            progress.ROOT = root
+            try:
+                n = progress.names_report("doc", rows, qa, root / "none.csv")
+                s = progress.code_only(code)
+                self.assertEqual(progress.names_of(s, "CThing::Set", here), (True, True, False))
+                self.assertEqual(progress.names_of(s, "CThing::Other", here), (False, False, False))
+                self.assertEqual(progress.loose_reason(s, "CThing::Other", here), "member")
+                # the file's using-declaration ties it: the rule runs on the whole file, not the definition alone
+                self.assertEqual(progress.documented_of(s, "CThing::Set", here), ["ns::CVar::field_0xa9"])
+                self.assertEqual(progress.documented_of(s, "CThing::Plain", here), [])
+                # not found: nothing counted, rather than the whole file's
+                self.assertEqual(progress.documented_of(s, "CThing::Missing", here), [])
+                # a use through a variable in a file the row does not acknowledge (or no file) stays a placeholder
+                self.assertEqual(progress.names_of(s, "CThing::Set", "src/game/Other.cpp"), (False, False, False))
+                self.assertEqual(progress.names_of(s, "CThing::Set"), (False, False, False))
+                self.assertEqual(progress.loose_reason(s, "CThing::Set", "src/game/Other.cpp"), "member")
+            finally:
+                progress.ROOT = old
+                del progress._CACHE_OBJECTS["doc"]
+        self.assertEqual(n["loose"], {"functions": 2, "bytes": 32})
+        self.assertEqual(n["documented"], {"functions": 1, "bytes": 16})
+        self.assertIn("names loose touching a documented unknown 4.17% (1).", progress.named_line(n, {"bytes": 384}))
+        q = {k: {"functions": 0, "bytes": 0} for k in progress.QUALITIES}
+        self.assertIn("touching a documented unknown 4.17%, 1)", progress.names_line(n, q, {"bytes": 384}))
+        # without the row the member is a placeholder again
+        s = progress.code_only(code)
+        self.assertEqual(progress.names_of(s, "CThing::Set"), (False, False, False))
+
     def test_name_tiers(self):
         self.assertEqual(progress.name_tier({"name": "CThing::Update", "name_source": "reflection"}), "named_sourced")
         self.assertEqual(progress.name_tier({"name": "nn::os::Lock", "name_source": "library"}), "named_sourced")
