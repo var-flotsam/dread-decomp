@@ -18,6 +18,7 @@
 #include "base/reflection/CClass.h"
 #include "game/UnkKeyId_b0129.h"
 #include "game/UnkTUProperty.h"
+#include "reflected/CActorComponentDef.h"
 #include "game/sound/UnkMgr_0xf18.h"
 
 using base::global::CStrId;
@@ -30,15 +31,9 @@ struct UnkRegClassView_7100df60c0 {
     void (*field_0x28)(void*);  // 0x28
 };
 
-struct UnkComponentDef_7100df60c0 {
-    u8 pad_0x0[8];
-    CStrId field_0x8;   // 0x8
-    CStrId field_0x10;  // 0x10
-};
-
 struct UnkOwner_7100df60c0 {
     u8 pad_0x0[0xa0];
-    base::global::CRntVector<UnkComponentDef_7100df60c0*> field_0xa0;  // 0xa0
+    base::global::CRntVector<CActorComponentDef*> field_0xa0;  // 0xa0
 };
 
 // The "CAMERA" id, built on first use and released at exit.
@@ -53,7 +48,7 @@ inline const CStrId& CameraId_7100df60c0() {
 }
 
 // Creates an instance of the registered class when it is an actor component def.
-static inline UnkComponentDef_7100df60c0* CreateDef_7100df60c0(UnkRegClass_b0129* reg) {
+static inline CActorComponentDef* CreateDef_7100df60c0(UnkRegClass_b0129* reg) {
     if (!fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(reg),
                        reinterpret_cast<const base::reflection::CType*>(fn_71002525c0())))
         return nullptr;
@@ -63,11 +58,11 @@ static inline UnkComponentDef_7100df60c0* CreateDef_7100df60c0(UnkRegClass_b0129
     void* p = GetDefaultAllocator()->Allocate(c->field_0x18, 8, 5);
     if (p)
         c->field_0x28(p);
-    return static_cast<UnkComponentDef_7100df60c0*>(p);
+    return static_cast<CActorComponentDef*>(p);
 }
 
-static inline void SetClassName_7100df60c0(UnkComponentDef_7100df60c0* def, CStrId name) {
-    def->field_0x10 = name;
+static inline void SetClassName_7100df60c0(CActorComponentDef* def, CStrId name) {
+    def->type = name;
 }
 
 // The "SCRIPT" id, built on first use and released at exit.
@@ -84,21 +79,21 @@ inline const CStrId& ScriptId_7100df63a4() {
 // Creates the def registered for a component class, names it with the given id and the class's name,
 // and appends it to the owner's defs.
 template <const base::reflection::CClass* (*GetClass)(), const CStrId& (*Id)()>
-static inline UnkComponentDef_7100df60c0* AddComponentDef(UnkOwner_7100df60c0* self) {
+static inline CActorComponentDef* AddComponentDef(UnkOwner_7100df60c0* self) {
     UnkRegClass_b0129* reg = fn_7100253834(reinterpret_cast<const UnkKeyId_b0129*>(&GetClass()->sName));
-    UnkComponentDef_7100df60c0* def = CreateDef_7100df60c0(reg);
-    def->field_0x8 = Id();
+    CActorComponentDef* def = CreateDef_7100df60c0(reg);
+    def->name = Id();
     SetClassName_7100df60c0(def, GetClass()->sName);
     self->field_0xa0.PushBack(def);
     return def;
 }
 
 // The camera component's def, "CAMERA".
-UnkComponentDef_7100df60c0* fn_7100df60c0(UnkOwner_7100df60c0* self) {
+CActorComponentDef* fn_7100df60c0(UnkOwner_7100df60c0* self) {
     return AddComponentDef<fn_71010df7a0, CameraId_7100df60c0>(self);
 }
 
 // The script component's def, "SCRIPT".
-UnkComponentDef_7100df60c0* fn_7100df63a4(UnkOwner_7100df60c0* self) {
+CActorComponentDef* fn_7100df63a4(UnkOwner_7100df60c0* self) {
     return AddComponentDef<fn_7101139a60, ScriptId_7100df63a4>(self);
 }
