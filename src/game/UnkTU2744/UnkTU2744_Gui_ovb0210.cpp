@@ -217,7 +217,7 @@ UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntS
     s32 end = dot == -1 ? (s32)path.length : dot;
     u32 length = end - start;
     const char* text = path.data + start;
-    UnkBufferString<0x100, g_unk_7101a194b8> part;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> part;
     CRntString_AssignPrefix(part.Str(), text, length);
     UnkScriptManager_ovb0085* manager = ScriptManager();
     WeakHandle* handle = nullptr;

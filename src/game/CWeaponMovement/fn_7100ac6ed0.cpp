@@ -25,7 +25,7 @@ struct UnkHitObject_lac6ed0 {
 };
 
 // A string on 0x100 bytes of inline storage, copied from a string or from part of one.
-struct UnkText_lac6ed0 : UnkBufferString<0x100, g_unk_7101a194b8> {
+struct UnkText_lac6ed0 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
     explicit UnkText_lac6ed0(const CRntString& text) { CRntString_Assign(Str(), &text); }
     UnkText_lac6ed0(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
 };

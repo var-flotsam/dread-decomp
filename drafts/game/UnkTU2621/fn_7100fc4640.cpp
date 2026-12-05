@@ -38,7 +38,7 @@ extern const char* g_unk_7101aa99b8;
 extern const char g_unk_710164784b;  // the path separator
 
 // A string on 0x40 bytes of inline storage: the first `length` characters of `str`.
-struct UnkString40_fc4640 : UnkBufferString<0x40, g_unk_7101a1b678> {
+struct UnkString40_fc4640 : UnkBufferString<0x40, g_inline_string_64_allocator_vtable> {
     UnkString40_fc4640(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
     CRntString&& Take() { return static_cast<CRntString&&>(*Str()); }
 };
@@ -47,7 +47,7 @@ struct UnkString40_fc4640 : UnkBufferString<0x40, g_unk_7101a1b678> {
 static inline void Assign(CRntString* self, const CRntString& other) { CRntString_Assign(self, &other); }
 
 // A string on 0x100 bytes of inline storage.
-using UnkString100_fc4640 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString100_fc4640 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // A game blackboard: a CBlackboard (fn_7101046974) with the game's vtable.
 struct UnkGameBlackboardBase_fc4640 {

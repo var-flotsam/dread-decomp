@@ -21,7 +21,7 @@ UnkBlob_u71* fn_7100094910(UnkBlob_u71* self, const UnkBlob_u71* other) {
             self->data = nullptr;
             self->size = 0;
             self->owns = true;
-            self->data = fn_7100083ba0(other_size, 0xf);
+            self->data = AllocateArray(other_size, 0xf);
             self->size = other_size;
             size = other->size;
         }
@@ -90,7 +90,7 @@ static inline void Alloc_u71(UnkBlob_u71* self, u32 size) {
     self->data = nullptr;
     self->size = 0;
     self->owns = true;
-    self->data = fn_7100083ba0(size, 0xf);
+    self->data = AllocateArray(size, 0xf);
     self->size = size;
 }
 

@@ -21,7 +21,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-typedef UnkBufferString<0x100, g_unk_7101a194b8> UnkStartPointName_l16c388;
+typedef UnkBufferString<0x100, g_inline_string_256_allocator_vtable> UnkStartPointName_l16c388;
 
 // A name string built from another string.
 struct UnkStartPointNameCopy_l16c388 : UnkStartPointName_l16c388 {

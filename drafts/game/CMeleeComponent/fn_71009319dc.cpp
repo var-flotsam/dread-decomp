@@ -12,10 +12,10 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-extern void* g_unk_7101a1b678[];
+extern void* g_inline_string_64_allocator_vtable[];
 
 struct UnkStringNode_l9319dc {
-    UnkBufferString<0x40, g_unk_7101a1b678> text;
+    UnkBufferString<0x40, g_inline_string_64_allocator_vtable> text;
     UnkStringNode_l9319dc* next;  // 0x88
 
     UnkStringNode_l9319dc() : next(nullptr) {}

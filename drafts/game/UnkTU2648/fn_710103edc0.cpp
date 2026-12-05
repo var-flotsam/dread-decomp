@@ -17,7 +17,7 @@ using base::global::CStrId;
 using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 
-using UnkPresetText_l03edc0 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkPresetText_l03edc0 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkPresetSource_l03edc0 {
     CStrId name;

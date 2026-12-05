@@ -72,7 +72,7 @@ void CBreakableTileGroupComponent_ReadTileStatesAndWriteFakeHusks(UnkTileGroupCo
     CBlackboard::CSection* section = fn_71010472e0(blackboard, fn_71011a2fbc(g_unk_7101d47310->field_0x608));
     if (!section)
         return;
-    UnkBufferString<0x100, g_unk_7101a194b8> states;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> states;
     if (fn_7100395c38(section, &self->Find(g_unk_7172711538)->id, states.Str())) {
         for (u32 i = 0; i < states.Str()->length; ++i) {
             UnkQueryObj* tile = reinterpret_cast<UnkQueryObj*>(fn_7100ca1ea8(self->group, i));

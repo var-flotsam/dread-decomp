@@ -40,7 +40,7 @@ struct UnkStr_7100134020 {
     }
 };
 
-using UnkString100_7100134020 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString100_7100134020 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkEntry_7100134020 {
     UnkStr_7100134020 field_0x0;

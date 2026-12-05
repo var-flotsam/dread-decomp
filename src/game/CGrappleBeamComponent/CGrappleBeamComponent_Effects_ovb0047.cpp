@@ -106,7 +106,7 @@ void CGrappleBeamComponent_LoadLightningModel(UnkGrappleBeamLightning_ovb0047* s
     fn_71001436a0(self->lightning_model, 0);
     fn_71001c0968(reinterpret_cast<UnkGrappleModel_ovb0047*>(self->lightning_model)->data, 1);
     u64 size = (u64)self->lightning_count * sizeof(void*);
-    void* data = fn_7100083ba0(size, 0x42);
+    void* data = AllocateArray(size, 0x42);
     __builtin_memset(data, 0, size);
     self->lightnings = static_cast<void**>(data);
 }

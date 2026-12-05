@@ -55,7 +55,7 @@ bool fn_710000fbb0(CRntFile* file, u32, UnkTypedRef* value, const base::global::
             CRntFile_Read(file, buffer, sizeof(buffer->size), 1);
             u32 size = buffer->size;
             buffer->Reset();
-            buffer->data = static_cast<u8*>(fn_7100083ba0(size, 0xf));
+            buffer->data = static_cast<u8*>(AllocateArray(size, 0xf));
             buffer->size = size;
             return fn_710007c70c(file, buffer->data, size) == buffer->size;
         }

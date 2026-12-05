@@ -20,7 +20,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-using UnkString40_b49 = UnkBufferString<0x40, g_unk_7101a1b678>;
+using UnkString40_b49 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
 // Copied as a block.
 struct UnkWord_b49 {

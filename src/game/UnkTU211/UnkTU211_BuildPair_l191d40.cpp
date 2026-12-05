@@ -134,7 +134,7 @@ static inline void InitNode(UnkNode_l191d40* node, UnkTrack_l191d40* track) {
     node->track = track;
     if (!track->entries) {
         u32 n = fn_710016bad0(track->scene);
-        UnkEntry_l191d40* p = static_cast<UnkEntry_l191d40*>(fn_7100083ba0((u64)n * sizeof(UnkEntry_l191d40), 0x1a));
+        UnkEntry_l191d40* p = static_cast<UnkEntry_l191d40*>(AllocateArray((u64)n * sizeof(UnkEntry_l191d40), 0x1a));
         for (u32 i = 0; i < n; i++)
             new (&p[i]) UnkEntry_l191d40;
         track->entries = p;

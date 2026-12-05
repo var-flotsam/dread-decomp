@@ -33,7 +33,7 @@ extern UnkChainedMap g_unk_7172a0c400;
 // The 16 variant names.
 extern const char* const g_unk_7101cb5738[16] __attribute__((visibility("hidden")));
 
-using UnkString_l1a7fcc = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString_l1a7fcc = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // A file path whose move leaves the source empty.
 struct UnkPath_l1a7fcc : FilePathStrIdBase {

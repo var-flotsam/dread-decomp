@@ -80,7 +80,7 @@ UnkExtPair_ovb0274 fn_710001a0ac(const UnkExtKey_ovb0274* key) {
     if (dot == -1)
         dot = reinterpret_cast<const CRntString*>(stemData + 0x10)->length;
     const char* stemChars = reinterpret_cast<const CRntString*>(stemData + 0x10)->data;
-    UnkBufferString<0x100, g_unk_7101a194b8> text;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> text;
     CRntString_AssignPrefix(text.Str(), stemChars, dot);
     CRntString_AppendChar(text.Str(), '.');
     CRntString_Append(text.Str(), IdText(key->id));

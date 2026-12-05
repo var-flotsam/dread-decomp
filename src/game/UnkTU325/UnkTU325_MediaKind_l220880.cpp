@@ -12,7 +12,7 @@ using base::global::CRntString;
 bool CRntString_EqualsIgnoreCase(const CRntString* self, const char* str);
 
 // A string on 0x100 bytes of inline storage.
-struct UnkNameString_220880 : UnkBufferString<0x100, g_unk_7101a194b8> {
+struct UnkNameString_220880 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
     explicit UnkNameString_220880(const char* str) : UnkBufferString(str) {}
     // The first `length` characters of `str`.
     UnkNameString_220880(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }

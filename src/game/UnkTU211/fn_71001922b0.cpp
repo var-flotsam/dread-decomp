@@ -149,7 +149,7 @@ static inline void InitNode(UnkNode_l1922b0* node, UnkTrack_l1922b0* track) {
     node->track = track;
     if (!track->entries) {
         u32 n = fn_710016bad0(track->scene);
-        UnkEntry_l1922b0* p = static_cast<UnkEntry_l1922b0*>(fn_7100083ba0((u64)n * sizeof(UnkEntry_l1922b0), 0x1a));
+        UnkEntry_l1922b0* p = static_cast<UnkEntry_l1922b0*>(AllocateArray((u64)n * sizeof(UnkEntry_l1922b0), 0x1a));
         if (n != 0) {
             UnkEntry_l1922b0* end = p + n;
             UnkEntry_l1922b0* cur = p;
@@ -260,7 +260,7 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         fn_710016c3e8(node, reinterpret_cast<UnkOwner_ovb0167*>(track), desc->flag, desc->value);
         if (parent && !parent->table) {
             u32 n = fn_710016bad0(parent->scene);
-            parent->table = fn_7100083ba0((u64)n * 8, 0x1a);
+            parent->table = AllocateArray((u64)n * 8, 0x1a);
         }
         return reinterpret_cast<u64>(node);
     }

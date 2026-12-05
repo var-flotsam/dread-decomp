@@ -22,7 +22,7 @@ using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-using UnkPathString_l01b12c = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkPathString_l01b12c = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // The string of an id, counting the read (the id is read again after the count is written).
 template <class Id>

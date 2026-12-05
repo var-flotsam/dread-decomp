@@ -47,7 +47,7 @@ int fn_71010a0190(lua_State* L) {
                     fn_7100395a30(found, &handle.id, &value);
                 return fn_71010c0b40(L, "i", value);
             } else if (type == 's') {
-                UnkBufferString<0x100, g_unk_7101a194b8> value(g_empty_text);
+                UnkBufferString<0x100, g_inline_string_256_allocator_vtable> value(g_empty_text);
                 if (CBlackboard::CSection* found = fn_7101047270(blackboard, sectionId))
                     fn_7100395c38(found, &handle.id, value.Str());
                 const char* text = value.Str()->data;

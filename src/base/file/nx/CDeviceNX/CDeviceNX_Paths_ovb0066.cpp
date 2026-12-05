@@ -43,7 +43,7 @@ CRntString fn_710002df80(void* table, CRntString path) {
             else
                 text[i] = path.data[i];
         }
-        UnkBufferString<0x100, g_unk_7101a194b8> converted(text);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> converted(text);
         CRntString_Assign(&path, converted.Str());
     }
     return static_cast<CRntString&&>(path);

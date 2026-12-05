@@ -436,7 +436,7 @@ void fn_7100161654(UnkGfxObject* obj);  // constructs an object
 // materialised into each other's registers; the stores are the same.
 void fn_7100161520() {
     GfxTextureAllocator()->vf_0x90();
-    auto* objects = static_cast<UnkGfxObject*>(fn_7100083ba0(0x4000 * sizeof(UnkGfxObject), 0x44));
+    auto* objects = static_cast<UnkGfxObject*>(AllocateArray(0x4000 * sizeof(UnkGfxObject), 0x44));
     for (u32 i = 0; i < 0x4000; ++i)
         fn_7100161654(&objects[i]);
     g_unk_716e2aadf0 = objects;
@@ -444,7 +444,7 @@ void fn_7100161520() {
         unk_716e2aadf8[i] = reinterpret_cast<UnkObj_7100161b90*>(&objects[i]);
     unk_716e2cadf8 = 0;
     GfxTextureAllocator()->vf_0x90();
-    auto* children = new (fn_7100083ba0(0x10000 * sizeof(UnkGfxChild), 0x44)) UnkGfxChild[0x10000];
+    auto* children = new (AllocateArray(0x10000 * sizeof(UnkGfxChild), 0x44)) UnkGfxChild[0x10000];
     g_unk_716e2cae00 = children;
     for (u32 i = 0; i < 0x10000; ++i)
         unk_716e2cae08[i] = reinterpret_cast<UnkChild_7100161b90*>(&children[i]);

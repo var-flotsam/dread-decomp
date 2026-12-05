@@ -18,7 +18,7 @@ __attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* 
     if (self->data) {
         if (self->data == str)
             return;
-        if (self->data != g_unk_7101647847)
+        if (self->data != g_rnt_string_empty_text)
             self->GetAllocator()->Free(self->data);
         self->data = nullptr;
         self->length = 0;
@@ -27,7 +27,7 @@ __attribute__((noinline)) void CRntString_SetText(CRntString* self, const char* 
     if (!str && !length)
         return;
     self->data = static_cast<char*>(self->GetAllocator()->Allocate(length + 1, 8, 0x11));
-    strcpy(self->data, length && str ? str : g_unk_7101647847);
+    strcpy(self->data, length && str ? str : g_rnt_string_empty_text);
     self->length = strlen(self->data);
     self->key = key;
 }
@@ -274,7 +274,7 @@ void CRntString_AppendChars(CRntString* self, const char* str, u32 length) {
                 strcpy(p + (u32)old, str);
             u32 n = strlen(p);
             CRntString_SetText(self, p, n, StringCrc64(p, n));
-            if (p && p != g_unk_7101647847)
+            if (p && p != g_rnt_string_empty_text)
                 GetDefaultAllocator()->Free(p);
         } else {
             CRntString_SetText(self, nullptr, 0, -1);
@@ -320,7 +320,7 @@ static inline void ClearTemporary(UnkTrimString& s) {
     if (!s.borrowed) {
         if (!s.data)
             return;
-        if (s.data != g_unk_7101647847)
+        if (s.data != g_rnt_string_empty_text)
             s.GetAllocator()->Free(s.data);
     }
     s.data = nullptr;
@@ -337,7 +337,7 @@ static inline void AssignShort(CRntString* self, const char* str, u32 count) {
     tmp.str.data = nullptr;
     tmp.str.length = 0;
     tmp.str.key = -1;
-    tmp.allocator_vtable = g_unk_7101a194b8 + 2;
+    tmp.allocator_vtable = g_inline_string_256_allocator_vtable + 2;
     tmp.field_0x138 = 0;
     tmp.field_0x140 = 0;
     CRntString_AssignPrefix(tmp.str.Str(), str, count);
@@ -363,7 +363,7 @@ static inline void AssignLong(CRntString* self, const char* str, u32 count) {
     if (!tmp.borrowed) {
         if (!data)
             return;
-        if (data != g_unk_7101647847)
+        if (data != g_rnt_string_empty_text)
             tmp.GetAllocator()->Free(data);
     }
     tmp.data = nullptr;

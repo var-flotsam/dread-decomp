@@ -21,7 +21,7 @@ struct UnkBlob_71000947e4 {
                 data = nullptr;
                 size = 0;
                 owned = true;
-                data = fn_7100083ba0(n, 0xf);
+                data = AllocateArray(n, 0xf);
                 size = n;
                 memcpy(data, other.data, other.size);
                 return;

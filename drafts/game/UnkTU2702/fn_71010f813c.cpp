@@ -333,7 +333,7 @@ void fn_71010f813c(UnkBtAI_A2_b76* component) {
     new (&table->name) CRntString("IA");
     table->capacity = 20;
     // The entries, with their count in front of them.
-    u64* block = static_cast<u64*>(fn_7100083ba0(sizeof(u64) + 20 * sizeof(UnkNamedEntry_l0f813c), 5));
+    u64* block = static_cast<u64*>(AllocateArray(sizeof(u64) + 20 * sizeof(UnkNamedEntry_l0f813c), 5));
     *block = 20;
     table->items = reinterpret_cast<UnkNamedEntry_l0f813c*>(block + 1);
     table->field_0x48 = 0;

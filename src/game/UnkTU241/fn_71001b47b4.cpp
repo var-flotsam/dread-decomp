@@ -20,7 +20,7 @@ struct UnkInlineString_71001b47b4 {
     CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
     UnkInlineString_71001b47b4() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_unk_7101a194b8 + 2);
+        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
         field_0x138 = 0;
         field_0x140 = 0;
     }

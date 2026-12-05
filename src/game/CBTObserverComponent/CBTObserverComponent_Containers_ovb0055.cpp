@@ -741,7 +741,7 @@ static inline void Attach(void** link, void* manager, u32 offset) {
 
 // Loads the ten block models and hooks up the three callbacks.
 void fn_7100ca6ba0(UnkObserverSetUp_ovb0055* self) {
-    self->models = static_cast<UnkModel**>(fn_7100083ba0(0x50, 0x1e));
+    self->models = static_cast<UnkModel**>(AllocateArray(0x50, 0x1e));
     for (u64 i = 0; i < 10; ++i) {
         UnkModel* model;
         CFilePathStrId path(g_unk_7172796d70[i]);

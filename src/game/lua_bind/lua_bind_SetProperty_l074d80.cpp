@@ -45,7 +45,7 @@ static inline void SetSectionString(CBlackboard* blackboard, const CStrId& secti
     if (CBlackboard::CSection* found = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
-            UnkBufferString<0x100, g_unk_7101a194b8> value(text);
+            UnkBufferString<0x100, g_inline_string_256_allocator_vtable> value(text);
             v.type = reinterpret_cast<const base::reflection::CType*>(fn_710009ffd4());
             v.value = &value;
             fn_7100332c80(found, reinterpret_cast<UnkPropertyName*>(&name), &v);

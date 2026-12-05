@@ -42,7 +42,7 @@ void fn_71002f4820(UnkNode_2f4820* self) {
     self->field_0x10 = &g_string_pool->empty;
     CRntString_InitWithAllocator(reinterpret_cast<base::global::CRntString*>(self->field_0x18),
                   reinterpret_cast<base::IAllocator*>(&self->field_0x48));
-    self->field_0x48.vtable = g_unk_7101a1b678 + 2;
+    self->field_0x48.vtable = g_inline_string_64_allocator_vtable + 2;
     self->field_0x48.field_0x48 = 0;
     self->field_0x48.field_0x50 = 0;
     self->field_0x48.field_0x58 = nullptr;

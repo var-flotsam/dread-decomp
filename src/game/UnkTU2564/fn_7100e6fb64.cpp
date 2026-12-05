@@ -26,7 +26,7 @@ struct UnkMinimapRecord_le6fb64 {
     u64 field_0x8;
     CStrId field_0x10;
     CStrId field_0x18;
-    UnkBufferString<0x40, g_unk_7101a1b678> field_0x20;
+    UnkBufferString<0x40, g_inline_string_64_allocator_vtable> field_0x20;
     u32 field_0xa8;
     u32 field_0xac;
     UnkWords5_le6fb64 field_0xb0;

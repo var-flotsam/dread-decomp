@@ -110,7 +110,7 @@ static inline void InitNode(UnkNode_l19199c* node, UnkTrack_l19199c* track) {
     node->vtable = g_unk_7101a1db78 + 0x10;
     node->track = track;
     if (!track->entries)
-        track->entries = static_cast<f32*>(fn_7100083ba0((u64)fn_710016bad0(track->scene) * sizeof(f32), 0x1a));
+        track->entries = static_cast<f32*>(AllocateArray((u64)fn_710016bad0(track->scene) * sizeof(f32), 0x1a));
 }
 
 u64 fn_710019199c(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, void* trackArg) {

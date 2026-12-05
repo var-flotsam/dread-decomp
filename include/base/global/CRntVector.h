@@ -42,23 +42,27 @@ struct IAllocator {
 
 }  // namespace base
 
-// Creates that allocator over [mem, mem + size) the first time it is called (nninitStartup gives
-// it the memory heap's first 0x4e700000 bytes; src/base/UnkDefaultAllocatorGlobal.cpp).
-void fn_7100083870(void* mem, u64 size);
+// The free functions around the default allocator (src/base/UnkDefaultAllocatorGlobal.cpp). Their
+// names are inferred (data/names.csv), except the four operators below.
+//
+// Creates that allocator over [mem, mem + size) the first time it is called, under the name "Default"
+// (nninitStartup gives it the memory heap's first 0x4e700000 bytes).
+void InitDefaultAllocator(void* mem, u64 size);
 // Returns the allocator new arrays are created with.
 base::IAllocator* GetDefaultAllocator();
 // Allocates `size` bytes from that allocator (its Allocate, 8-byte aligned) with the given flags.
 void* fn_71000839a0(u64 size, u32 flags);
-// Allocates `size` bytes from that allocator, 8-byte aligned, with the given flags (the system
-// start-up fn_71001325d0 takes the RomFS cache with flags 0x16; src/base/UnkDefaultAllocatorGlobal.cpp).
-void* fn_7100083ba0(u64 size, u32 flags);
+// The same, beside operator new[]: callers put an element count in front of the block and free it with
+// operator delete[] (the system start-up fn_71001325d0 takes the RomFS cache with flags 0x16).
+void* AllocateArray(u64 size, u32 flags);
+// Allocates from `allocator`, or from the default allocator when it is null.
+void* AllocateFrom(u64 size, u32 flags, u64 align, base::IAllocator* allocator);
 // The game's own operator new, new[], delete and delete[] (0x7100083b60, 0x7100083b80,
-// 0x7100083c00, 0x7100083c30) and the allocation from a given allocator next to them: all through
-// the default allocator (flags 2). Named by address, because on the port the C++ names are the
-// runtime's (port/runtime/src/heap.cpp, which comes here once the allocator exists).
+// 0x7100083c00, 0x7100083c30): all through the default allocator (flags 2). Spelled by address,
+// because on the port the C++ names are the runtime's (port/runtime/src/heap.cpp, which comes here
+// once the allocator exists).
 void* fn_7100083b60(u64 size);
 void* fn_7100083b80(u64 size);
-void* fn_7100083bc0(u64 size, u32 flags, u64 align, base::IAllocator* allocator);
 void fn_7100083c00(void* ptr);
 void fn_7100083c30(void* ptr);
 

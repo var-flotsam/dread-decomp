@@ -353,7 +353,7 @@ void fn_7100aa2570(UnkUsableDialog_A6_b62* self, bool show) {
 // user's name as strings with 0x40 bytes of storage, and a callback (this, a function of the unit).
 using base::global::CRntString;
 
-using UnkString40_A6_b62 = UnkBufferString<0x40, g_unk_7101a1b678>;
+using UnkString40_A6_b62 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
 typedef u32 UnkAliasU32_A6_b62;
 

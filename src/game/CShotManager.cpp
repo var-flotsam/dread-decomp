@@ -276,7 +276,7 @@ extern UnkParseCallbacks g_unk_71729da548 __attribute__((visibility("hidden")));
 // The shot kinds (15) and the presets of each kind (8), as indices.
 extern const u32 g_unk_710164befc[8];
 
-using UnkPresetText = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkPresetText = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // The managers' preset names (string ids at +0x308, by kind and preset) and the resolved presets
 // (+0x6c8, 0x18 bytes each).

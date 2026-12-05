@@ -23,9 +23,9 @@ using base::global::CStrId;
 
 struct UnkKey_71011938bc;
 
-using UnkActorName_l25539c = UnkBufferString<0x40, g_unk_7101a1b678>;
+using UnkActorName_l25539c = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 using UnkActorFileName_l25539c = UnkBufferString<0x80, g_unk_7101a1b750>;
-using UnkActorPath_l25539c = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkActorPath_l25539c = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // A resource category as registered (game_s7/fn_7100d96670.cpp): its types, each starting with the
 // type's file extension id.
