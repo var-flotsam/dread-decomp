@@ -513,6 +513,10 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
     if own:
         lines += OFFSETOF_ALLOWED
         for m in own:
+            if m.note.lower().startswith(DOCUMENTED_UNKNOWN):
+                # Its neighbours' asserts hold its place; outside the class's block, its name would read as a
+                # placeholder to tools/refl_families.py (tools/dread/documented_unknowns.py ties it only there).
+                continue
             lines.append(f'static_assert(offsetof({name}, {m.name}) == {m.offset:#x}, "{name}::{m.name}");')
         lines.append("#pragma GCC diagnostic pop")
     return lines, includes

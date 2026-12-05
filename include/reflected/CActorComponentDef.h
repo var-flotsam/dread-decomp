@@ -46,6 +46,5 @@ static_assert(offsetof(CActorComponentDef, type) == 0x10, "CActorComponentDef::t
 static_assert(offsetof(CActorComponentDef, priority) == 0x18, "CActorComponentDef::priority");
 static_assert(offsetof(CActorComponentDef, updates_per_second) == 0x1c, "CActorComponentDef::updates_per_second");
 static_assert(offsetof(CActorComponentDef, bStartEnabled) == 0x20, "CActorComponentDef::bStartEnabled");
-static_assert(offsetof(CActorComponentDef, field_0x21) == 0x21, "CActorComponentDef::field_0x21");
 static_assert(offsetof(CActorComponentDef, owner) == 0x28, "CActorComponentDef::owner");
 #pragma GCC diagnostic pop

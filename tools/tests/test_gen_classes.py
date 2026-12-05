@@ -149,6 +149,7 @@ class ExtraTables(unittest.TestCase):
         lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, extra)
         at = lines.index("    f32 field_0x24;  // 0x24")
         self.assertEqual(lines[at - 1], f"    // {note}")
+        self.assertNotIn("field_0x24", " ".join(line for line in lines if line.startswith("static_assert")))
 
     def test_a_root_keeps_a_class_pointer(self):
         root = "base::core::CRoot"
