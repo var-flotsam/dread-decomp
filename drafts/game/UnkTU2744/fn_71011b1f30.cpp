@@ -161,7 +161,7 @@ void fn_71011b1f30(UnkGuiRoot* root) {
             CStrId* src = names.data;
             CStrId* dst = p;
             for (u32 i = 0; i < names.count; ++i, ++dst, ++src) {
-                new (dst) CStrId(static_cast<CStrId&&>(*src));
+                CStrId::MoveConstruct(dst, *src);
                 src->~CStrId();
             }
             names.allocator->Free(names.data);

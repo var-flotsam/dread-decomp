@@ -30,9 +30,8 @@ inline u64 RequestHash_l582680() {
     return static_cast<const StringPoolEntry*>(id.data)->Key();
 }
 
-static inline void Send_l582680(void* animation, const void* desc, base::reflection::UnkReflTypeIdArg* mode,
+static inline void Send_l582680(void* animation, u64 hash, const void* desc, base::reflection::UnkReflTypeIdArg* mode,
                                 base::reflection::UnkReflTypeIdArg* mask) {
-    u64 hash = RequestHash_l582680();
     mode->id = 2;
     mask->id = UnkAll_SpitSend().value;
     CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, desc, mask);
@@ -48,23 +47,24 @@ void fn_7100582680(UnkGobblerAI_l582680* self, UnkActor* other) {
         goto far;
     if (distance < 600.0f && distance >= 500.0f)
         goto mid;
-    if ((distance < 500.0f) & (distance >= 400.0f))
-        goto near;
-    goto close;
+    goto rest;
     // The gotos skip these declarations, so they get no lifetime markers and keep slots of their own.
     base::reflection::UnkReflTypeIdArg far_mode, far_mask;
     base::reflection::UnkReflTypeIdArg mid_mode, mid_mask;
     base::reflection::UnkReflTypeIdArg near_mode, near_mask;
     base::reflection::UnkReflTypeIdArg close_mode, close_mask;
 far:
-    Send_l582680(animation, g_unk_71726e5158, &far_mode, &far_mask);
+    Send_l582680(animation, RequestHash_l582680(), g_unk_71726e5158, &far_mode, &far_mask);
     return;
 mid:
-    Send_l582680(animation, g_unk_71726e5168, &mid_mode, &mid_mask);
+    Send_l582680(animation, RequestHash_l582680(), g_unk_71726e5168, &mid_mode, &mid_mask);
     return;
-near:
-    Send_l582680(animation, g_unk_71726e5178, &near_mode, &near_mask);
-    return;
-close:
-    Send_l582680(animation, g_unk_71726e5188, &close_mode, &close_mask);
+rest : {
+    bool near = (distance < 500.0f) & (distance >= 400.0f);
+    u64 hash = RequestHash_l582680();
+    if (near)
+        Send_l582680(animation, hash, g_unk_71726e5178, &near_mode, &near_mask);
+    else
+        Send_l582680(animation, hash, g_unk_71726e5188, &close_mode, &close_mask);
+}
 }

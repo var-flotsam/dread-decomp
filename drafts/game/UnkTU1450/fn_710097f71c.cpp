@@ -173,19 +173,21 @@ void fn_710097f71c(UnkUnit1452_b56* object, void* arg, UnkReflValue* value) {
         params.transition.flags |= 1;
         const UnkMatrix44& orientation = owner->xform.GetMatrix();
         if (self->mode == 2) {
-            bool locked = state->field_0x360;
+            const char* ids = reinterpret_cast<const char*>(&GameManagerIdTable());
+            const UnkOwnerState_l97f71c& st = *state;
+            bool locked = st.field_0x360;
             if (orientation.m[5] > 0.98f && !locked) {
-                params.transition.id = IdAt(0x1228).data->Key();
+                params.transition.id = reinterpret_cast<const CStrId*>(ids + 0x1228)->data->Key();
                 params.transition.flags |= 2;
             } else {
-                params.transition.id = IdAt(0xfd0).data->Key();
+                params.transition.id = reinterpret_cast<const CStrId*>(ids + 0xfd0)->data->Key();
                 params.transition.desc.a = -1;
                 params.transition.desc.b = SetValue(0.06f);
             }
         } else {
-            params.transition.id = IdAt(0xfd0).data->Key();
-            params.transition.flags |= 0x80;
             params.transition.desc = *reinterpret_cast<const UnkDesc16_l97f71c*>(&g_unk_710164b968);
+            params.transition.flags |= 0x80;
+            params.transition.id = IdAt(0xfd0).data->Key();
         }
         params.field_0x38 = 1;
         f32 speed = fn_71009e754c(reinterpret_cast<UnkMove_b152*>(movement));

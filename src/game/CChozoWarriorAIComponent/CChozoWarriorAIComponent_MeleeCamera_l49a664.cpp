@@ -100,14 +100,14 @@ void fn_710049a664(UnkChozoWarriorAI_l49a664* self) {
     auto* ctrl = reinterpret_cast<UnkMeleeCameraCtrl_l49a664*>(found);
     CSynchronizedBlockCameraCtrl_SetTarget(reinterpret_cast<UnkSyncBlockCameraTarget*>(ctrl),
                   reinterpret_cast<UnkWeakTarget*>(self->owner));
+    ctrl->field_0x304 = 0.5f;
+    ctrl->field_0x308 = 1800.0f;
     ctrl->field_0x2ec = 100.0f;
     ctrl->field_0x2f0 = 50.0f;
     ctrl->field_0x2f4 = 0.0f;
     ctrl->field_0x2f8 = 100.0f;
     ctrl->field_0x2fc = 50.0f;
     ctrl->field_0x300 = 0.0f;
-    ctrl->field_0x304 = 0.5f;
-    ctrl->field_0x308 = 1800.0f;
     CVector3D dir = Forward(fn_710002614c(&self->owner->transform));
     UnkTrackQuery query;
     query.cls = CCharClassOverrideMeleeCameraFXPresetTrack::refl_GetClass();
@@ -115,7 +115,10 @@ void fn_710049a664(UnkChozoWarriorAI_l49a664* self) {
     query.value = -1.0f;
     if (UnkAnimationComponent* animation = self->owner->animation)
         fn_710117b08c(animation, &query);
-    ctrl->preset = query.result ? static_cast<CCharClassOverrideMeleeCameraFXPresetTrack*>(query.result)->sCameraFXPreset : s_counter;
+    if (query.result)
+        ctrl->preset = static_cast<CCharClassOverrideMeleeCameraFXPresetTrack*>(query.result)->sCameraFXPreset;
+    else
+        ctrl->preset = s_counter;
     ctrl->dir = dir;
     ctrl->field_0x2d4 = 0.5f;
     ctrl->field_0x2d8 = 0.01f;

@@ -1,7 +1,7 @@
 // CMorphBallLauncherComponent's unit: starts the launcher. It copies the linked actor's position, clears
 // a flag, enables its input and an ability, sends the owner animations their start requests and then, when
 // the launched target is not yet usable, sends more. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
@@ -74,13 +74,13 @@ struct UnkLauncherVec_l887454 {
     f32 x, y, z;
 };
 
-u64 fn_7100323590();
-UnkLauncherTrack_l887454* CAnimationComponent_FindTrackByNameHash(void* animation, u64 hash);
-void* fn_7100887b50(UnkActor* object);
 struct UnkLauncherPart_l887454 {
     u8 pad_0x0[0x5d];
     bool field_0x5d;
 };
+
+u64 fn_7100323590();
+void* fn_7100887b50(UnkActor* object);
 UnkLauncherPart_l887454* fn_7100887c30(UnkActor* object);
 __attribute__((visibility("hidden"))) extern u8 g_unk_717272bec0[];
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164ae88;
@@ -139,7 +139,8 @@ void fn_7100887454(UnkLauncher_l887454* self) {
         key = &g_unk_710164aea8;
     } else {
         Send(self->owner->field_0x220, 0x190088acaa81dde2ull, 0x71b15e29dc542a11ull, &mode2, &mask2);
-        UnkLauncherTrack_l887454* track = CAnimationComponent_FindTrackByNameHash(self->owner->field_0x220, 0x71b15e29dc542a11ull);
+        UnkLauncherTrack_l887454* track = reinterpret_cast<UnkLauncherTrack_l887454*>(
+            CAnimationComponent_FindTrackByNameHash(self->owner->field_0x220, 0x71b15e29dc542a11ull));
         track->field_0x164 = 0;
         track->field_0x168 = true;
         key = &g_unk_710164ae88;
@@ -155,13 +156,12 @@ void fn_7100887454(UnkLauncher_l887454* self) {
             Refresh(self);
             target = static_cast<UnkLauncherTarget_l887454*>(self->handle.ptr);
             void* animation = target->object->field_0x220;
-            auto& table = reinterpret_cast<UnkLauncherIdTable_l887454&>(GameManagerIdTable());
-            base::global::StringPoolEntry* send_id;
+            base::global::StringPoolEntry** slot;
             if (fn_7100d7bea0(target ? target->object : nullptr, 0))
-                send_id = reinterpret_cast<UnkLauncherIdTable_l887454&>(GameManagerIdTable()).field_0x1b28;
+                slot = &reinterpret_cast<UnkLauncherIdTable_l887454&>(GameManagerIdTable()).field_0x1b28;
             else
-                send_id = table.field_0x1b40;
-            Send(animation, send_id->Key(), 0xf4061ff25a2163d6ull, &mode3, &mask3);
+                slot = &reinterpret_cast<UnkLauncherIdTable_l887454&>(GameManagerIdTable()).field_0x1b40;
+            Send(animation, (*slot)->Key(), 0xf4061ff25a2163d6ull, &mode3, &mask3);
         }
     }
 

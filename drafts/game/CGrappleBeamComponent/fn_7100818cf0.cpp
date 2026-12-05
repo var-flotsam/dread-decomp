@@ -50,53 +50,61 @@ struct UnkGrappleMachine_l818cf0 {
     u32 pending;                        // 0xa4
     bool busy;                          // 0xa8
 
-    // Leaves the current state for state `id` (none when it is 0 and missing) and clears the pending id.
-    inline void Switch(u32 id) {
-        UnkGrappleState_l818cf0* from = current;
-        if (!from || from->id != id) {
-            UnkGrappleState_l818cf0* found = FindStateById(states, count, id);
-            bool enter = found != nullptr;
-            if (enter || id == 0) {
-                UnkGrappleState_l818cf0* next = enter ? found : nullptr;
-                if (from) {
-                    from->vf_0x18(id);
-                    vf_0x28(current, next);
-                }
-                previous = current;
-                current = found;
-                if (enter) {
-                    next->vf_0x10(previous ? previous->id : 5);
-                    vf_0x20(previous, next);
-                }
-            }
-        }
-        pending = 5;
-    }
-
-    inline void Request(u32 id) {
-        pending = id;
-        if (id > 4 || busy)
-            return;
-        Switch(id);
-    }
-
-    inline void Update(f32 dt) {
-        busy = true;
-        if (pending <= 4)
-            Switch(pending);
-        for (u32 steps = 0; current;) {
-            current->vf_0x20(dt);
-            if (pending == 5)
-                break;
-            if (pending <= 4)
-                Switch(pending);
-            if (++steps == 10)
-                break;
-        }
-        busy = false;
-    }
 };
 static_assert(__builtin_offsetof(UnkGrappleMachine_l818cf0, pending) == 0xa4, "UnkGrappleMachine_l818cf0 layout");
+
+// Leaves the current state for state `id` (none when it is 0 and missing) and clears the pending id.
+static inline void SwitchState(UnkGrappleMachine_l818cf0* self, u32 id, UnkGrappleState_l818cf0* from) {
+    if (!from || from->id != id) {
+        UnkGrappleState_l818cf0* found = FindStateById(self->states, self->count, id);
+        UnkGrappleState_l818cf0* next;
+        u32 enter;
+        if (found) {
+            next = found;
+            enter = true;
+        } else {
+            if (id != 0)
+                goto done;
+            enter = false;
+            next = nullptr;
+        }
+        if (from) {
+            from->vf_0x18(id);
+            self->vf_0x28(self->current, next);
+        }
+        self->previous = self->current;
+        self->current = found;
+        if (enter) {
+            next->vf_0x10(self->previous ? self->previous->id : 5);
+            self->vf_0x20(self->previous, next);
+        }
+    }
+done:
+    self->pending = 5;
+}
+
+static inline void RequestState(UnkGrappleMachine_l818cf0* self, u32 id) {
+    self->pending = id;
+    if (id > 4 || self->busy)
+        return;
+    SwitchState(self, id, self->current);
+}
+
+static inline void UpdateMachine(UnkGrappleMachine_l818cf0* self, f32 dt) {
+    self->busy = true;
+    if (self->pending <= 4)
+        SwitchState(self, self->pending, self->current);
+    for (u32 steps = 0; self->current;) {
+        self->current->vf_0x20(dt);
+        if (self->pending == 5)
+            break;
+        if (self->pending <= 4)
+            SwitchState(self, self->pending, self->current);
+        if (++steps == 10)
+            break;
+    }
+    self->busy = false;
+}
 
 struct UnkGrappleSamusAnimation_l818cf0 : ReflectedObject {
     u8 pad_0x8[0x530 - 0x8];
@@ -141,7 +149,7 @@ void fn_7100818cf0(UnkGrappleBeam_l818cf0* self, f32 dt) {
     self->aim = dir;
 
     UnkGrappleMachine_l818cf0* machine = &self->machine;
-    machine->Update(dt);
+    UpdateMachine(machine, dt);
     if (machine->pending == 5 && machine->current && machine->current->id == 1)
         return;
     fn_71008194e8(self);
@@ -151,5 +159,5 @@ void fn_7100818cf0(UnkGrappleBeam_l818cf0* self, f32 dt) {
     turn = !(turn >= 1.0f) ? turn : 1.0f;
     turn = !(turn < -1.0f) ? turn : -1.0f;
     if (acosf(turn) > 0.785398185f)
-        machine->Request(1);
+        RequestState(machine, 1);
 }
