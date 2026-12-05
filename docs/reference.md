@@ -317,7 +317,8 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   `data/special_copies.csv` records it (`tools/dread/special_copies.py`, since 2026-12-05: `CStrId`'s
   destructor, 0x710000051c): only in an object that defines the copy itself, when the copy matches the
   recorded function byte for byte with every relocation of its own checked, and that function is `O` under
-  the recorded name in `data/functions/`; each reference is then compared with the original's target as any
+  the recorded name in `data/functions/` (the status recorded there as of the last `--update`, not this run's
+  result; a row whose name is not the function's current one stops the run with the name to write); each reference is then compared with the original's target as any
   callee is. A label on the declaration would not do: it maps every unit's weak copy as a definition. A class's vtable resolves when `data/vtable_addresses.csv`
   records it: `tools/gen_vtable_addresses.py` derives it from the original's targets at every reference,
   only when all agree, from three source files or more, on a table no other class name reaches (rerun it
