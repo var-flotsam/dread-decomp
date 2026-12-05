@@ -3452,7 +3452,7 @@ address,size,name,name_source,subsystem,status
 0x710109db98,228,fn_710109db98,unknown,game?,O
 0x710109dc7c,20,fn_710109dc7c,unknown,game?,O
 0x710109dc90,220,fn_710109dc90,unknown,game?,O
-0x710109dd6c,820,fn_710109dd6c,unknown,game?,m
+0x710109dd6c,820,fn_710109dd6c,unknown,game?,O
 0x710109e0a0,268,fn_710109e0a0,unknown,game?,O
 0x710109e1ac,188,fn_710109e1ac,unknown,game?,O
 0x710109e268,4,fn_710109e268,unknown,game?,O
