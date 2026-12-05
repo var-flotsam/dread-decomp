@@ -9,6 +9,9 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CActor;
+class CActorComponentDef;
+
 class CActorComponent : public CGameObject {
 public:
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
@@ -26,6 +29,20 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CActorComponent() override;
-    u8 pad_0x10[0x20];
+    CActorComponentDef* definition;  // 0x10: the component's definition, its character class (the name is inferred)
+    CActor* owner;  // 0x18: the actor the component belongs to (the name is inferred)
+    bool bWantsEnabled;  // 0x20: whether the component should be enabled (the name is the reflected property's)
+    bool bUseDefaultValues;  // 0x21: whether the component takes its character class's values (the name is the reflected property's)
+    f32 update_elapsed;  // 0x24: the time counted towards the component's next update (the name is inferred)
+    f32 update_period;  // 0x28: how often the component updates; zero for every frame (the name is inferred)
 };
 static_assert(sizeof(CActorComponent) == 0x30, "CActorComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CActorComponent, definition) == 0x10, "CActorComponent::definition");
+static_assert(offsetof(CActorComponent, owner) == 0x18, "CActorComponent::owner");
+static_assert(offsetof(CActorComponent, bWantsEnabled) == 0x20, "CActorComponent::bWantsEnabled");
+static_assert(offsetof(CActorComponent, bUseDefaultValues) == 0x21, "CActorComponent::bUseDefaultValues");
+static_assert(offsetof(CActorComponent, update_elapsed) == 0x24, "CActorComponent::update_elapsed");
+static_assert(offsetof(CActorComponent, update_period) == 0x28, "CActorComponent::update_period");
+#pragma GCC diagnostic pop

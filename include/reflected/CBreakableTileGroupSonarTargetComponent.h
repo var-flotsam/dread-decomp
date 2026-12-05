@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CBreakableTileGroupSonarTargetComponent() override;
-    u8 pad_0x40[0x8];
+    alignas(4) u8 pad_0x40[0x8];
 };
 static_assert(sizeof(CBreakableTileGroupSonarTargetComponent) == 0x48, "CBreakableTileGroupSonarTargetComponent size");

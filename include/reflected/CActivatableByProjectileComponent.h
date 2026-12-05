@@ -26,6 +26,5 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CActivatableByProjectileComponent() override;
-    u8 pad_0x3d[0x3];
 };
 static_assert(sizeof(CActivatableByProjectileComponent) == 0x40, "CActivatableByProjectileComponent size");

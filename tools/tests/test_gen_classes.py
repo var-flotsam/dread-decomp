@@ -88,9 +88,19 @@ class ClassLines(unittest.TestCase):
         self.assertIn("    u8 pad_0x11[0x3];", gc.class_lines(
             "CBase", deeper, {**fields, "CGrand": [(0x14, "bOn", "bool")]})[0])
         # A class with no members that is larger than its base declares its own padding at the base's size,
-        # which would start at 0x11 without the base's: it stays.
+        # aligned so that it does not start at 0x11: the base needs none. (The base's size for a derived class is
+        # 0x14 here, where CKid starts inside its reflected 0x18.)
         larger = {**types, "CEmpty": {**types["CEmpty"], "size": "0x20"}}
-        self.assertIn("    u8 pad_0x11[0x3];", gc.class_lines("CBase", larger, fields)[0])
+        self.assertNotIn("pad_0x11", " ".join(gc.class_lines("CBase", larger, fields)[0]))
+        self.assertIn("    alignas(4) u8 pad_0x14[0xc];", gc.class_lines("CEmpty", larger, fields)[0])
+        # So does a class whose first member starts past where its alignment puts it (a leading array).
+        later = {**fields, "CKid": [(0x1c, "fMax", "float")]}
+        self.assertNotIn("pad_0x11", " ".join(gc.class_lines("CBase", types, later)[0]))
+        self.assertIn("    alignas(8) u8 pad_0x18[0x4];", gc.class_lines("CKid", {**types, "CKid": {
+            **types["CKid"], "size": "0x20"}}, later)[0])
+        # A class whose first member's type is not spelled has no declaration: it does not hold the padding.
+        unspelled = {**fields, "CKid": [(0x18, "tList", "base::global::CRntVector<int>")]}
+        self.assertNotIn("pad_0x11", " ".join(gc.class_lines("CBase", types, unspelled)[0]))
 
     def test_include_path(self):
         self.assertEqual(gc.include_of("base::core::CRoot"), "reflected/base/core/CRoot.h")

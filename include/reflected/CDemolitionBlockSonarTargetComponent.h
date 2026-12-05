@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CDemolitionBlockSonarTargetComponent() override;
-    u8 pad_0x40[0x30];
+    alignas(4) u8 pad_0x40[0x30];
 };
 static_assert(sizeof(CDemolitionBlockSonarTargetComponent) == 0x70, "CDemolitionBlockSonarTargetComponent size");
