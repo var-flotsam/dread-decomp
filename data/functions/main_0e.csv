@@ -3431,7 +3431,7 @@ address,size,name,name_source,subsystem,status
 0x7100ed5e8c,160,fn_7100ed5e8c,unknown,unknown,O
 0x7100ed5f2c,852,fn_7100ed5f2c,unknown,unknown,O
 0x7100ed6280,456,fn_7100ed6280,unknown,game?,O
-0x7100ed6448,148,fn_7100ed6448,unknown,game?,m
+0x7100ed6448,148,fn_7100ed6448,unknown,game?,O
 0x7100ed64dc,192,CShotManager_StartExplosionEffect,inferred,game?,O
 0x7100ed659c,884,fn_7100ed659c,unknown,game?,U
 0x7100ed6910,256,fn_7100ed6910,unknown,game?,O

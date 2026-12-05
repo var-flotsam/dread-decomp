@@ -24,8 +24,7 @@ struct UnkShotManager_ed6448 {
     u32 shotCount;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_7100ed6448(UnkShotManager_ed6448* self, u32 value) {
+UnkShot_ed6448* fn_7100ed6448(UnkShotManager_ed6448* self, u32 value) {
     UnkShot_ed6448* best = nullptr;
     UnkShot_ed6448* free = nullptr;
     f32 bestDist = -1.0f;
@@ -34,10 +33,12 @@ void fn_7100ed6448(UnkShotManager_ed6448* self, u32 value) {
             free = it;
             break;
         }
-        f32 dx = it->field_0xd0 - it->field_0xac;
-        f32 dy = it->field_0xd4 - it->field_0xb0;
-        f32 dz = it->field_0xd8 - it->field_0xb4;
-        f32 d = dx * dx + dy * dy + dz * dz;
+        f32 sx = it->field_0xac, sy = it->field_0xb0, sz = it->field_0xb4;
+        f32 dx = it->field_0xd0 - sx;
+        f32 dy = it->field_0xd4 - sy;
+        f32 d = dx * dx + dy * dy;
+        f32 dz = it->field_0xd8 - sz;
+        d += dz * dz;
         if (d > bestDist) {
             bestDist = d;
             best = it;
@@ -48,4 +49,5 @@ void fn_7100ed6448(UnkShotManager_ed6448* self, u32 value) {
         shot->field_0x8 = value;
         shot->field_0x14a = true;
     }
+    return shot;
 }
