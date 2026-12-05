@@ -4,6 +4,7 @@
 // CBlackboard::CSection pointer (fn_7101045d7c). Names and layouts are placeholders.
 #include <new>
 
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "types.h"
@@ -11,9 +12,9 @@
 using base::global::CStrId;
 using base::reflection::UnkReflValue;
 
-UnkReflValue fn_7101049fe0(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    CBlackboard* self = *reinterpret_cast<CBlackboard**>(obj + 8);
+UnkReflValue fn_7101049fe0(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    CBlackboard* self = *reinterpret_cast<CBlackboard**>(static_cast<char*>(object) + 8);
     const CStrId* key;
     if (!a->type)
         key = nullptr;

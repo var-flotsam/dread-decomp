@@ -1,5 +1,6 @@
 // Functions in the CAutofocusAimCameraCtrl unit (tools/tu_map.py). Names and layouts are
 // placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -8,9 +9,9 @@ using base::reflection::refl_ArgValue;
 using base::reflection::refl_EmptyValue;
 
 // A property setter: writes the f32 argument at +0x70, clamped to [0, 90] (NaN passes the lower bound).
-UnkReflValue fn_7100723730(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
-    f32 v = *refl_ArgValue<f32>(args[0]);
+UnkReflValue fn_7100723730(void* data, void* object, base::reflection::FunctionArguments* args) {
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
+    f32 v = *refl_ArgValue<f32>(args->values);
     f32 clamped = v >= 90.0f ? 90.0f : v;
     f32 r = 0.0f;
     if (!(v <= 0.0f))
