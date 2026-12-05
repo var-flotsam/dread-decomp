@@ -1,6 +1,7 @@
 // Unit 2647 (sound::CAudioPreset): builds a preset as a copy of another: the asset base is copied, the
 // members get their defaults, then the other's values are assigned over them; and the default
-// constructor (fn_7101041d34). Names and layouts are placeholders.
+// constructor, which the original has twice (fn_7101041d34 and fn_710103693c). Names and layouts are
+// placeholders.
 #include <new>
 
 #include "base/core/CAsset.h"
@@ -115,6 +116,17 @@ void fn_7101036fb8(void* value, const void* arg) {
 
 // Builds a preset with its defaults; `arg` is not read.
 void fn_7101041d34(void* value, const void* arg) {
+    auto* self = static_cast<UnkAudioPreset_l036fb8*>(value);
+    fn_7100016ad8(self);
+    self->vtable = g_unk_7101cac748 + 0x10;
+    new (&self->id_a) CStrId(PresetIds_l036fb8().field_0x14e0);
+    new (&self->id_b) CStrId(base::global::CStrId::Empty());
+    fn_7101036a9c(reinterpret_cast<UnkPathIdTable_710103c4e8*>(self->items));
+    new (&self->settings) UnkPresetSettings_l036fb8;
+}
+
+// The same constructor again, as a second function of its own in the original.
+void fn_710103693c(void* value, const void* arg) {
     auto* self = static_cast<UnkAudioPreset_l036fb8*>(value);
     fn_7100016ad8(self);
     self->vtable = g_unk_7101cac748 + 0x10;
