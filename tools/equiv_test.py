@@ -194,7 +194,12 @@ to the other side and one step past it either way (placed_variants); a call's x0
 callee might leave it (("w", ...) inputs); and a run that crashed given valid pointers. A function-local
 static and its guard variable, which data/ does not name, sit at the original's addresses (pair_statics), and
 no guard is preset (prepare()): the guard is an input, so a run takes the initialisation or skips it, both
-versions alike.
+versions alike. Since 2026-12-05 the runtime calls around it are modelled (RUNTIME_CALLS): __cxa_guard_acquire
+returns 1 on a clear guard and 0 on a set one (or loses the race to another thread, which sets it), release sets
+the guard, __cxa_atexit returns 0; each is still a call event, compared. And inputs with every guard the original
+checks clear, every one set, each one clear alone, each acquire losing the race and each guard cleared again after
+its release (guard_inputs, race_inputs), from the first runs, the runs each later phase keeps, and every sweep's
+frontier: a guard checked late in a large function, or a second time, was before seen in one state only.
 
 Needs the dump, the Ghidra-derived caches of the port oracle (build/port/abi_facts_v*.pickle and
 pcode_cache.pickle; tools/worktree_setup.py --oracle copies them into a worktree) and, for names other than
@@ -263,7 +268,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 11  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
+RULES = 12  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
 #            raise when a rule above, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
@@ -305,6 +310,50 @@ RULES = 11  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            paired through their guards resolve only names that were unresolved before; for every function of
 #            data/equivalence.csv and of the --any-kind dry run whose names all resolved, load() and the paired
 #            statics came out identical, so no verdict a function could already reach changes.)
+#            (12, 2026-12-05: the guard runtime modelled (RUNTIME_CALLS: __cxa_guard_acquire's result given by the
+#            guard, release sets it, __cxa_atexit returns 0) and the guard inputs (guard_inputs, race_inputs and
+#            more_inputs' flips); an unresolved name reported before the search, with the comparison's own verdict
+#            and detail. These change runs only where the original calls the guard runtime or __cxa_atexit, or
+#            makes a load-acquire, so the rows judged under 11 at the other addresses stay current
+#            (data/equivalence_kept.csv, rules_current()); the proofs are untouched.)
+# A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
+# data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
+# listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
+# tool, say) is stale. 11 -> 12: every row under 11 in data/equivalence.csv on 2026-12-05 whose original calls none
+# of __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort and __cxa_atexit and makes no load-acquire (852 of
+# 948). Addresses only, the binary's metadata; a raise that changes every function's runs empties the file.
+KEPT_TABLE = ROOT / "data" / "equivalence_kept.csv"
+_kept: dict[str, frozenset[int]] | None = None
+
+
+def read_kept(path: Path) -> dict[str, frozenset[int]]:
+    """{older rules: the addresses whose rows judged under it are still current}, from an allowlist like
+    data/equivalence_kept.csv (none when the file is missing)."""
+    kept: dict[str, set[int]] = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                kept.setdefault(r["rules"], set()).add(int(r["address"], 16))
+    return {k: frozenset(v) for k, v in kept.items()}
+
+
+def rules_kept() -> dict[str, frozenset[int]]:
+    """read_kept(KEPT_TABLE), read once."""
+    global _kept
+    if _kept is None:
+        _kept = read_kept(KEPT_TABLE)
+    return _kept
+
+
+def rules_current(row: dict, kept: dict[str, frozenset[int]] | None = None) -> bool:
+    """Whether a row of data/equivalence.csv was judged under rules that still hold for its function: today's
+    RULES, or an older one whose allowlist (rules_kept()) names the row's address."""
+    if row["rules"] == str(RULES):
+        return True
+    ok = (rules_kept() if kept is None else kept).get(row["rules"])
+    return ok is not None and bool(row.get("address")) and int(row["address"], 16) in ok
+
+
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
@@ -1549,7 +1598,7 @@ def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str =
     under today's rules, of exactly this code. `code_digest` is digest(), or digests() (a tuple of the digests
     accepted: today's format only, so a row of an older format is not current until --restamp rewrites it)."""
     known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
-    return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
+    return bool(row) and row["verdict"] == verdict and row["digest"] in known and rules_current(row)
 
 
 def prunable(table: dict[int, dict], statuses: dict[str, str | None]) -> list[tuple[int, str]]:
@@ -1595,7 +1644,7 @@ def addresses_with(verdict: str, table: dict[int, dict] | None = None) -> frozen
     """The addresses whose row has this verdict under today's rules (tools/progress.py and tools/tu_status.py
     count from these; tools/check.py keeps the digests true to the tree)."""
     table = read_table() if table is None else table
-    return frozenset(a for a, r in table.items() if r["verdict"] == verdict and r["rules"] == str(RULES))
+    return frozenset(a for a, r in table.items() if r["verdict"] == verdict and rules_current(r))
 
 
 def settle(kind: str, proof: str | None, v: str, d: str) -> tuple[str, str]:
@@ -2853,6 +2902,95 @@ def result_variants(sides, results: list[int], fresults: list[int], outs=()) -> 
     return out
 
 
+# --- the two states of a guarded static (2026-12-05) ------------------------------------------------------
+# A guard variable's state was whatever the input's memory held there: a static's construction (the acquire, the
+# constructor, the atexit registration, the release) ran or not as the seed's bytes fell, and the systematic sweep
+# sets only the first SYS_WORDS (then WIDE_WORDS) words a run reads, so a guard checked late in a large function,
+# or reached only behind a targeted input, was seen in one state only. Since pcode_emu.RUNTIME_CALLS models release
+# (it sets the guard), a second check of the same guard in one run finds it set, as on the console, and its
+# construction path is reached only by an input that clears it again. So: from the first GUARD_BASES runs and,
+# after the wide sweep and each targeted round, from up to GUARD_FRONTIER of the runs they kept, inputs with every
+# guard the original checks clear, every one set, and each one clear alone; from each of those runs and from the
+# all-clear one, each acquire losing the race to another thread (("c", n) = 0: it finds the guard set) and each guard
+# clear again after its release (race_inputs); and in every sweep, the same for the guards each frontier run checked
+# (flips, inside more_inputs). They are inputs like any other: kept for new coverage, run on both versions, with
+# their CLOBBER twins (hardened_rounds); a paired guard sits at the original's address in both (pair_statics).
+
+
+
+
+GUARD_BASES = 2          # of the first runs, those the guard inputs start from
+GUARD_FRONTIER = 8       # of the runs a later round (or a later phase: the wide sweep, a targeted round) kept, those
+GUARD_ROUNDS = 3         # rounds: the next starts from the runs the last kept, while it kept any
+GUARD_SINGLE = 16        # guards cleared one at a time, at most
+GUARD_RACES = 64         # acquires of one run that lose the race (and releases undone), at most
+
+
+def guard_addresses(oracle, a: int, runs=()) -> list[int]:
+    """The guard variables of the original function at `a`: the addresses it checks with an acquire load (`ldarb`,
+    original_targets: directly or through a GOT slot), then any other its runs read with one or passed to
+    __cxa_guard_acquire (pcode_emu.Machine.acquire_loads, guard_log: a guard whose address the straight scan loses,
+    an inline helper's), in that order, once each. (Any other place an acquire load reads, an atomic's, is one more
+    word set to 0 and 1: an input like any other.)"""
+    out: dict[int, None] = {}
+    orig = oracle.orig
+    got = getattr(orig, "got_slot", None)
+    try:
+        code = orig.function(a)
+        targets = original_targets(code, a, (lambda s: got(s)[0]) if got is not None else (lambda s: None))
+    except Exception:  # (a stand-in original without the image's tables: the runs' acquires only)
+        targets = []
+    for t, _, acquired in targets:
+        if acquired:
+            out.setdefault(t)
+    import pcode_emu
+    for r in runs:
+        if isinstance(r[2], str):
+            continue
+        for g in [*getattr(r[2], "acquire_loads", ()), *(g for _, g, _ in getattr(r[2], "guard_log", ()))]:
+            if pcode_emu.NULL_PAGE <= g and not pcode_emu.STACK_LO <= g < pcode_emu.STACK_TOP:
+                out.setdefault(g)
+    return list(out)
+
+
+def guard_inputs(base, ovr: dict, guards: list[int], mutable) -> list[tuple[dict, bool]]:
+    """(overrides, every guard clear) inputs on top of a run's (`base`, its overrides `ovr`): every guard's first
+    byte clear, then every one set (to 1), then (with two or more) each one clear alone, up to GUARD_SINGLE. Only the
+    guard's byte changes; the rest of its word stays as the run held it (or as `ovr` set it). Guards whose word is
+    not `mutable` are left alone."""
+    guards = [g for g in guards if mutable(g & ~7)]
+    if not guards:
+        return []
+
+    def with_byte(o: dict, gs, b: int) -> dict:
+        o = dict(o)
+        for g in gs:
+            w, shift = g & ~7, 8 * (g & 7)
+            full = o.get(("m", w), whole_word(base, w))
+            o[("m", w)] = (full & ~(0xFF << shift)) | (b << shift)
+        return o
+    out = [(with_byte(ovr, guards, 0), True), (with_byte(ovr, guards, 1), False)]
+    if len(guards) > 1:
+        out += [(with_byte(ovr, [g], 0), False) for g in guards[:GUARD_SINGLE]]
+    return out
+
+
+def race_inputs(m, ovr: dict) -> list[dict]:
+    """From a run with its guards clear: for each __cxa_guard_acquire it made on a clear guard (its guard_log), the
+    same input with that call losing the race (("c", n) = 0); then for each __cxa_guard_release (its release_log),
+    the guard's byte clear again after it (("w", (n, word)): what a callee leaves, as the targeted rounds' reloads), so
+    that a second check of the same guard later in the run takes its construction path too. Up to GUARD_RACES of
+    each."""
+    out = [{**ovr, ("c", n): 0} for n, _, byte in getattr(m, "guard_log", ())[:GUARD_RACES]
+           if not byte and ("c", n) not in ovr]
+    for n, g in getattr(m, "release_log", ())[:GUARD_RACES]:
+        w, shift = g & ~7, 8 * (g & 7)
+        if ("w", (n, w)) not in ovr:
+            full = ovr.get(("m", w), whole_word(m, w))
+            out.append({**ovr, ("w", (n, w)): full & ~(0xFF << shift)})
+    return out
+
+
 def more_inputs(oracle, a: int) -> int:
     """Systematic inputs on top of the oracle's; returns how many runs were added to its list for `a`.
 
@@ -2907,6 +3045,14 @@ def more_inputs(oracle, a: int) -> int:
             return True
         return False
 
+    def flips(base, ovr: dict) -> list[dict]:
+        """guard_inputs() for the guards `base` itself checked (its acquire loads and acquires), then its
+        race_inputs()."""
+        checked = [g for g in dict.fromkeys([*getattr(base, "acquire_loads", ()),
+                                             *(g for _, g, _ in getattr(base, "guard_log", ()))])
+                   if pcode_emu.NULL_PAGE <= g and not pcode_emu.STACK_LO <= g < pcode_emu.STACK_TOP]
+        return [o for o, _ in guard_inputs(base, ovr, checked, mutable)] + race_inputs(base, ovr)
+
     def sweep(words_n: int, rounds: int, frontier_n: int, frontier: list) -> bool:
         """The systematic sweep; False when out of time or done."""
         for _ in range(rounds):
@@ -2933,6 +3079,20 @@ def more_inputs(oracle, a: int) -> int:
                             continue
                         if keep(seed, o, m):
                             found.append((seed, o, m))
+            # then the guards each run checked, in their other states (flips): a guard read past the first words.
+            # (After the whole round's sweep, not before each run's: a search that ends at its budget gets the same
+            # sweep as before first. Run before each, they made 0x7100ee4f84's coverage at the default budget
+            # fall from 95% to 65% on three runs of five; after, 94% on four of four. 2026-12-05.)
+            for seed, ovr, base in frontier:
+                for o in flips(base, ovr):
+                    if done() or oracle.out_of_time("systematic inputs"):
+                        return False
+                    try:
+                        m = oracle.run_original(a, seed, o)
+                    except pcode_emu.Inconclusive:
+                        continue
+                    if keep(seed, o, m):
+                        found.append((seed, o, m))
             frontier = found[:frontier_n]
             if not frontier:
                 break
@@ -3016,20 +3176,75 @@ def more_inputs(oracle, a: int) -> int:
                         return None
         return found
 
+    def guarded(bases: list) -> list | None:
+        """guard_inputs() and race_inputs() on top of each of `bases`, then on top of the runs those kept
+        (GUARD_ROUNDS rounds at most): each guard of the function clear and set, each acquire losing its race, each
+        guard clear again after its release; the runs kept, or None when out of time or done."""
+        kept: list = []
+        for _ in range(GUARD_ROUNDS):
+            if not bases:
+                break
+            guards = guard_addresses(oracle, a, runs)
+            found = []
+            for seed, ovr, base in bases:
+                todo = guard_inputs(base, ovr, guards, mutable) + [(r, False) for r in race_inputs(base, ovr)]
+                while todo:
+                    o, clear = todo.pop(0)
+                    if done() or oracle.out_of_time("guard inputs"):
+                        return None
+                    try:
+                        m = oracle.run_original(a, seed, o)
+                    except pcode_emu.Inconclusive:
+                        continue
+                    if keep(seed, o, m):
+                        found.append((seed, o, m))
+                    if clear:   # (with every guard clear: each acquire also loses the race once, and so on)
+                        todo += [(r, False) for r in race_inputs(m, o)]
+            kept += found
+            bases = found[:GUARD_FRONTIER]
+        return kept
+
+    def newest(n: int) -> list:
+        return [r for r in runs if not isinstance(r[2], str)][-n:]
     first = [r for r in runs if not isinstance(r[2], str)][:SYS_FRONTIER]
-    if sweep(SYS_WORDS, SYS_ROUNDS, SYS_FRONTIER, first) and equalize() and not done():
+    if guarded(first[:GUARD_BASES]) is not None and sweep(SYS_WORDS, SYS_ROUNDS, SYS_FRONTIER, first) \
+            and equalize() and not done():
         # from the newest runs: the equal inputs open paths whose own words no sweep has set yet
-        wide = [r for r in runs if not isinstance(r[2], str)][-WIDE_FRONTIER:]
-        if sweep(WIDE_WORDS, WIDE_ROUNDS, WIDE_FRONTIER, wide) and equalize() and not done():
-            frontier = [r for r in runs if not isinstance(r[2], str)][-TARGET_RUNS:]
+        wide = newest(WIDE_FRONTIER)
+        if sweep(WIDE_WORDS, WIDE_ROUNDS, WIDE_FRONTIER, wide) and equalize() and not done() \
+                and guarded(newest(GUARD_FRONTIER)) is not None:
+            frontier = newest(TARGET_RUNS)
             for _ in range(EXTRA_ROUNDS):
                 kept = targeted(frontier)
                 if not kept:
                     break
-                # what the new runs open: their own words swept once, then aimed at again
-                if not sweep(SYS_WORDS, 1, SYS_FRONTIER, kept[-SYS_FRONTIER:]) or done():
+                # what the new runs open: their guards in both states, then their own words swept once, then
+                # aimed at again (2026-12-05: a guard reached only behind a targeted input stayed in one state)
+                more = guarded(kept[-GUARD_FRONTIER:])
+                if more is None or not sweep(SYS_WORDS, 1, SYS_FRONTIER, (kept + more)[-SYS_FRONTIER:]) or done():
                     break
-                frontier = [r for r in runs if not isinstance(r[2], str)][-TARGET_RUNS:]
+                frontier = newest(TARGET_RUNS)
+    # last, every run kept that checked a guard or called the guard runtime, newest first, in its guards' other
+    # states, each of its acquires losing the race and each guard clear again after its release (flips), until
+    # nothing more is kept, out of time or done (2026-12-05: a guard's second check, or the result of an acquire,
+    # reached only in a run no phase above started from, went one way; of five `behaves` rows that lost their
+    # verdict so, this pass gives one back and takes another from 75% to 99% coverage)
+    tried: set = set()
+    while not done():
+        todo = [r for r in reversed(runs) if not isinstance(r[2], str) and id(r[2]) not in tried
+                and (getattr(r[2], "acquire_loads", None) or getattr(r[2], "guard_log", None))]
+        if not todo:
+            break
+        for seed, ovr, base in todo:
+            tried.add(id(base))
+            for o in flips(base, ovr):
+                if done() or oracle.out_of_time("guard inputs"):
+                    return state["added"]
+                try:
+                    m = oracle.run_original(a, seed, o)
+                except pcode_emu.Inconclusive:
+                    continue
+                keep(seed, o, m)
     return state["added"]
 
 
@@ -3052,18 +3267,30 @@ def strict(result: int | None = None, own: int | None = None):
     pcode_emu.KNOWN_EFFECTS = LIBC_EFFECTS
     params = PARAMS.get(own) if own is not None else None
     pcode_emu.SELF_ARGS = {own: frozenset(n if c == "x" else 100 + n for c, n in params)} if params is not None else {}
+    pcode_emu.RUNTIME_CALLS = RUNTIME_CALLS
     try:
         yield
     finally:
         pcode_emu.same_arg, pcode_emu.WINDOW, pcode_emu.MODELED = _LOOSE, window, modeled
         pcode_emu.WHOLE_OBJECTS, pcode_emu.RESULT_OBJECT = whole, None
-        pcode_emu.KNOWN_EFFECTS, pcode_emu.SELF_ARGS = frozenset(), {}
+        pcode_emu.KNOWN_EFFECTS, pcode_emu.SELF_ARGS, pcode_emu.RUNTIME_CALLS = frozenset(), {}, {}
 
 
 # The C library functions whose effect on memory the strict rules take as the C library's (owner, 2026-12-02,
 # exactly these): strcmp, strlen and memcmp write nothing, memcpy, memmove and memset only their destination, the
 # bytes their length covers (pcode_emu.KNOWN_EFFECTS). Every other callee may write any memory it can reach.
 LIBC_EFFECTS = frozenset({"strcmp", "strlen", "memcmp", "memcpy", "memmove", "memset"})
+# The C++ runtime's calls around a guarded static, modelled alike in both runs (2026-12-05; pcode_emu.RUNTIME_CALLS):
+# each stays a call event, compared and numbered as before, and its out-parameters and clobber are any call's; only
+# its result and the guard byte are defined. __cxa_guard_acquire returns 1 when the guard is clear and 0 when it is
+# set (or, ("c", n) == 0, when another thread finished first: then it sets the guard), __cxa_guard_release sets the
+# guard, __cxa_guard_abort leaves it, and __cxa_atexit (fn_7100000250, RUNTIME) returns 0. Before, acquire's result
+# was an input like any call's (a seed's word, so almost always non-zero) and release left the guard as it was, so
+# acquire could report a guard set that the inline check had just found clear, and a second check of the same guard
+# in one run found it still clear: neither happens on the console. The guard's two states now come from inputs
+# (guard_inputs, race_inputs).
+RUNTIME_CALLS = {("import", "__cxa_guard_acquire"): "acquire", ("import", "__cxa_guard_release"): "release",
+                 ("import", "__cxa_guard_abort"): "abort", RUNTIME["__cxa_atexit"]: "atexit"}
 
 
 def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60.0) -> tuple[str, str]:
@@ -3091,6 +3318,13 @@ def judge(ctx: Context, oracle, obj: Path, a: int, text: str, budget: float = 60
         ret = sig[0]
         if ret == UNKNOWN:
             return "inconclusive", "the result's shape in the IR is not one the test compares"
+        # A name our function refers to that has no address in the original (a function-local static pair_statics
+        # could not pair): port_lift.Oracle.check gives this verdict before it compares any input, so it is given
+        # here before the input search too, the same verdict and detail (2026-12-05: 0x7100e68f44's draft spent its
+        # whole budget searching, then 1,080 hardened runs, before it got this verdict, past the worker's time limit).
+        unresolved = [n for p, ns in lo.unresolved.items() if start <= p < start + size for n in ns]
+        if unresolved:
+            return "inconclusive", f"unresolved {unresolved[0]}"
         # Our IR says void (and no result goes through memory, x8), but callers may read x0 or s0/d0 (result_used
         # is not False: a direct caller reads it, or the function is called through a pointer): those registers are
         # compared at the return anyway (void_registers). Equal on every input, the function is judged on the rest;

@@ -4770,7 +4770,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9897c,4,CSamusAction::refl_AddFields,reflection,game/ai,O
 0x7100c98980,388,CSamusAction::refl_InitClass,reflection,game/ai,O
 0x7100c98b04,4324,fn_7100c98b04,unknown,game/ai?,U
-0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,M
+0x7100c99be8,888,fn_7100c99be8,unknown,game/ai?,U
 0x7100c99f60,120,fn_7100c99f60,unknown,game/ai?,O
 0x7100c99fd8,28,fn_7100c99fd8,unknown,game/ai?,O
 0x7100c99ff4,12,CSamusAction::refl_Equals,reflection,game/ai,O
