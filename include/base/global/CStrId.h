@@ -2,8 +2,7 @@
 
 // base::global::CStrId: a pooled, reference-counted string id. The name comes from
 // reflection: fn_7100009658 (refl_GetType<base::global::CStrId>) describes the values built by
-// fn_71000003d4. Reflection descriptors take their type name as one. Members keep
-// offset-based names.
+// fn_71000003d4. Reflection descriptors take their type name as one.
 //
 // Every other name in this header is inferred from what matched code does with the thing, with no
 // source for it (no RTTI, no reflection, no string, nothing in mercury-engine-data-structures):
