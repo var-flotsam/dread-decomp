@@ -29,7 +29,7 @@ struct UnkLavaPoolComponent_71008fbb64 {
     bool field_0xae9;                    // 0xae9
     u8 pad_0xaea[0x8a];
     u32 field_0xb74;                     // 0xb74
-    base::global::UnkStrId field_0xb78;  // 0xb78
+    base::global::CStrId field_0xb78;  // 0xb78
     u8 pad_0xb80[0x60];
     bool field_0xbe0;                    // 0xbe0
     u8 pad_0xbe1[0xaf];
@@ -56,7 +56,7 @@ void fn_71008fbb64(UnkLavaPoolComponent_71008fbb64* self) {
     self->field_0xc90[4] = 0;
     self->field_0xca8 = nullptr;
     fn_71008fd1e0(&self->field_0xcc8);
-    self->field_0xb78 = base::global::UnkStrId("Lava Pool", true);
+    self->field_0xb78.ReleaseAndTake(base::global::CStrId("Lava Pool", true));
     self->field_0xb74 = 0x100000;
     self->field_0xae1 = true;
     self->field_0xbe0 = true;

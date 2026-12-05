@@ -10,11 +10,11 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkNode_71003a3e64 : UnkBehaviorTreeNode {
     CRntString sRawValue;
-    UnkStrId field_0x68;
+    CStrId field_0x68;
 
     void vf_0x18() { reinterpret_cast<void (*)(UnkNode_71003a3e64*)>(vtable[3])(this); }
 };
@@ -23,6 +23,6 @@ void fn_71003a3e64(UnkNode_71003a3e64* self) {
     fn_71003944e8(self);
     self->vtable = g_unk_7101a28ac0 + 2;
     new (&self->sRawValue) CRntString("");
-    new (&self->field_0x68) UnkStrId("", true);
+    new (&self->field_0x68) CStrId("", true);
     self->vf_0x18();
 }

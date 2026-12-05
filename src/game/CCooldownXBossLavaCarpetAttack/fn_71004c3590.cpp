@@ -10,7 +10,7 @@
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 void CCooldownXBossLavaCarpetAttack_Construct(UnkNode_71004c3590* self) {
     fn_71004c1894(self);

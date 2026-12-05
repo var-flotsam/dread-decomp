@@ -104,7 +104,7 @@ class ValueExpr(unittest.TestCase):
 
 
 FN_STMT = ["    if (CFunction* fn = AddReflectedFunction(cls, CStrId(\"Get\", true))) {",
-           "        fn->name = base::global::UnkStrId(\"Get\", true);", "    }"]
+           "        fn->name.ReleaseAndTake(base::global::CStrId(\"Get\", true));", "    }"]
 
 
 class Statements(unittest.TestCase):

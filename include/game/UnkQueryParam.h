@@ -6,7 +6,7 @@
 // querysystem::CFilter, the filters' base (constructor fn_71002bedc8, which clears the flag at +0x10).
 struct UnkQueryParam {
     void** vtable;
-    base::global::UnkStrId field_0x8;
+    base::global::CStrId field_0x8;
     bool field_0x10;  // cleared by the constructor: a one-byte store at +0x10
     u8 pad_0x11[0x3];
     u32 field_0x14;

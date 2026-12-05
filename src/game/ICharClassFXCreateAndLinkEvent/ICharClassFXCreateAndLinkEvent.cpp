@@ -11,20 +11,20 @@
 #include "types.h"
 
 using base::global::CFilePathStrId;
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkFXCreateAndLinkEvent {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkStrId field_0x10;
+    CStrId field_0x10;
     u32 field_0x18;
     CFilePathStrId field_0x20;
     u32 field_0x28;
-    UnkStrId field_0x30;
+    CStrId field_0x30;
     f32 position[3];  // 0x38
     f32 angle[3];     // 0x44
     f32 scale[3];     // 0x50
-    UnkStrId field_0x60;
+    CStrId field_0x60;
     bool field_0x68;
     f32 field_0x6c;
 };
@@ -32,11 +32,11 @@ struct UnkFXCreateAndLinkEvent {
 void fn_7100bebf70(UnkFXCreateAndLinkEvent* self) {
     fn_7100067ea4(self);
     self->vtable = reinterpret_cast<void**>(g_unk_7101aa08c8 + 0x10);
-    new (&self->field_0x10) UnkStrId("", true);
+    new (&self->field_0x10) CStrId("", true);
     self->field_0x18 = 0;
     new (&self->field_0x20) CFilePathStrId("", true);
     self->field_0x28 = 0;
-    new (&self->field_0x30) UnkStrId("", true);
+    new (&self->field_0x30) CStrId("", true);
     self->position[0] = 0.0f;
     self->position[1] = 0.0f;
     self->position[2] = 0.0f;
@@ -46,7 +46,7 @@ void fn_7100bebf70(UnkFXCreateAndLinkEvent* self) {
     self->scale[0] = 1.0f;
     self->scale[1] = 1.0f;
     self->scale[2] = 1.0f;
-    new (&self->field_0x60) UnkStrId("", true);
+    new (&self->field_0x60) CStrId("", true);
     self->field_0x68 = false;
     self->field_0x6c = -1.0f;
 }

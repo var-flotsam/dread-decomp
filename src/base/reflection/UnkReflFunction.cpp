@@ -5,7 +5,7 @@
 #include "base/reflection/CType.h"
 #include "base/reflection/ReflectedAttributes.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::CFunction;
 #include "base/reflection/TypeObject.h"
@@ -15,7 +15,7 @@ void fn_7100a199a0();                            // the invoker (reached through
 
 // CEmmySpawnPointComponent's "AddPatrolShape": one CStrId parameter.
 void fn_7100a19530(CFunction* fn, const char* name) {
-    fn->name = UnkStrId(name, true);
+    fn->name.ReleaseAndTake(CStrId(name, true));
     fn->return_type = &base::reflection::TypeObject<void>::object;
     fn->returns_reference = false;
     fn->returns_const = false;

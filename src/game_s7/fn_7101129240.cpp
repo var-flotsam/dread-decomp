@@ -11,8 +11,7 @@ struct UnkObj_7101129240 {
     u8 unk_0x0[0x48];
     CStrId field_0x48;
     u8 unk_0x50[0x50];
-    // UnkStrId: the temporary moved into it folds away only with UnkStrId's destructor.
-    base::global::UnkStrId field_0xa0;
+    CStrId field_0xa0;
     CRntString field_0xa8;
     CRntString field_0xd8;
     bool field_0x108;
@@ -41,7 +40,7 @@ u32 fn_7101129240(UnkObj_7101129240* self, UnkProp* p) {
     if (Is(p, Key(0x21c8)) && p->set) {
         char buf[0x80];
         CRntFile_ReadFormat(p->stream, "s", buf);
-        self->field_0xa0 = base::global::UnkStrId(buf, true);
+        self->field_0xa0.ReleaseAndTake(base::global::CStrId(buf, true));
         return true;
     }
     if (Is(p, Key(0x2148)) && p->set) {

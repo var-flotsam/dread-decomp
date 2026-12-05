@@ -61,7 +61,7 @@ inline constexpr ResultPassing ByConstReference{true, true};
 // type, how the result is given (ByValue, ByConstValue, ByReference or ByConstReference) and invoker (the
 // function that calls the accessor), set in this order.
 #define DREAD_REFLECTED_FUNCTION_DESCRIPTION(NAME, RETURN_TYPE, RESULT, INVOKER) \
-    fn->name = base::global::UnkStrId(NAME, true);                                 \
+    fn->name.ReleaseAndTake(base::global::CStrId(NAME, true));                     \
     fn->return_type = RETURN_TYPE;                                                 \
     fn->returns_reference = base::reflection::RESULT.reference;                    \
     fn->returns_const = base::reflection::RESULT.is_const;                         \
