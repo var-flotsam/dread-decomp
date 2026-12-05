@@ -4,10 +4,12 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.tests import _path  # noqa: F401
 
@@ -632,6 +634,142 @@ class FileDrafts(unittest.TestCase):
         self.assertIn("REFUSED", out)
         self.assertTrue(victim.exists())
         self.assertEqual(self.filed, [])
+
+
+class FilingFixes(unittest.TestCase):
+    """coord.py file grades a draft where the worker's includes resolve and says aloud when one does not
+    compile; registers.txt has LF ends; coord.py land retires the landed function's old draft; permute.py reads
+    a list with carriage returns."""
+
+    def setUp(self):
+        import drafts as real
+        self.real = real
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        (self.root / "src" / "game" / "CFoo").mkdir(parents=True)
+        (self.root / "src" / "game" / "shared").mkdir()
+        (self.root / "src" / "game" / "shared" / "H.h").write_text("int h;\n", encoding="utf-8")
+        (self.root / "drafts" / "game").mkdir(parents=True)
+        self.out = self.root / "build" / "lean"
+        (self.out / "drafts").mkdir(parents=True)
+        self.old_index = []
+        self.grade_result = {"difference": "operations", "similarity": "80"}
+        self.seen = []
+        self.index_written = []
+        outer = self
+
+        class Fake:
+            FIELDS = ["address", "file", "difference", "similarity"]
+            REGISTERS = "registers or order"
+            rehome = staticmethod(real.rehome)
+
+            @staticmethod
+            def init(version):
+                pass
+
+            @staticmethod
+            def read_index():
+                return list(outer.old_index)
+
+            @staticmethod
+            def write_index(rows):
+                outer.index_written.append(list(rows))
+
+            @staticmethod
+            def grade(src, address):
+                outer.seen.append(Path(src).read_text(encoding="utf-8"))
+                return dict(outer.grade_result)
+
+            @staticmethod
+            def add(src, address, tag, note="", replace=False, remove=False, rows=None):
+                outer.seen.append(Path(src).read_text(encoding="utf-8"))
+                return {"address": hex(address), "file": "drafts/game/fn.cpp", "similarity": "50",
+                        **{k: v for k, v in outer.grade_result.items() if k == "difference"}}
+
+        self.fake = Fake
+        saved = (coord.ROOT, coord.OUT, sys.modules.get("drafts"))
+        coord.ROOT, coord.OUT = self.root, self.out
+        sys.modules["drafts"] = Fake
+
+        def restore():
+            coord.ROOT, coord.OUT = saved[0], saved[1]
+            sys.modules["drafts"] = saved[2]
+        self.addCleanup(restore)
+
+    def worker_draft(self):
+        # written for src/game/CFoo/, where "../shared/H.h" resolves; it does not from build/lean/drafts/
+        (self.out / "drafts" / "7100000100.cpp").write_text('#include "../shared/H.h"\nint x;\n', encoding="utf-8")
+        return dict(entry(attempts=[dict(attempt("registers", 90), file="src/game/CFoo/CFoo_Update_l000100.cpp")]),
+                    status="registers")
+
+    def file(self, e):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = coord.file_drafts([e], "T")
+        return code, out.getvalue()
+
+    def test_the_draft_is_graded_where_the_workers_includes_resolve(self):
+        code, _ = self.file(self.worker_draft())
+        self.assertEqual(code, 0)
+        self.assertTrue(self.seen)
+        for text in self.seen:   # graded from build/lean/filing/: the include is written for that folder
+            m = re.search(r'#include "([^"]+)"', text)
+            self.assertTrue((self.out / "filing" / m.group(1)).resolve().is_file(), text)
+        self.assertFalse(list((self.out / "filing").glob("*.cpp")))   # the staged copy is not left behind
+
+    def test_a_compile_failure_is_loud_and_keeps_the_old_draft(self):
+        self.old_index = [{"address": "0x7100000100", "file": "drafts/game/fn.cpp", "difference": "operations",
+                           "similarity": "40"}]
+        self.grade_result = {"difference": "build fails", "similarity": "", "error": "unknown type name"}
+        code, out = self.file(self.worker_draft())
+        self.assertEqual(code, 1)
+        self.assertIn("FILING FAILED 0x7100000100", out)
+        self.assertIn("FILING FAILED: 1 draft", out)
+        self.assertNotIn("kept the draft there is", out)
+
+    def test_a_compile_failure_with_no_old_draft_is_counted_too(self):
+        self.grade_result = {"difference": "build fails", "similarity": ""}
+        code, out = self.file(self.worker_draft())
+        self.assertEqual(code, 1)
+        self.assertIn("FILING FAILED: 1 draft", out)
+
+    def test_registers_txt_has_lf_ends(self):
+        self.grade_result = {"difference": "registers or order", "similarity": "90"}
+        self.file(self.worker_draft())
+        raw = (self.out / "registers.txt").read_bytes()
+        self.assertEqual(raw, b"drafts/game/fn.cpp\n")
+
+    def test_permute_skips_nothing_for_a_carriage_return(self):
+        import permute
+        (self.root / "drafts" / "game" / "fn.cpp").write_text("int x;\n", encoding="utf-8")
+        args = mock.Mock(files=[str(self.root / "drafts" / "game" / "fn.cpp") + "\r", "\r"], drafts=False, minor=False)
+        with mock.patch.object(permute, "ROOT", self.root):
+            self.assertEqual(permute.targets(args), [("drafts/game/fn.cpp", None)])
+
+    def test_land_retires_the_old_draft_and_its_row(self):
+        real = self.real
+        (self.root / "src" / "game" / "CFoo" / "CFoo_Update_l000100.cpp").write_text(
+            "int fn_7100000100(int a) { return a; }\n", encoding="utf-8")
+        old = self.root / "drafts" / "game" / "fn_7100000100.cpp"
+        old.write_text("int fn_7100000100(int a) { return a + 0; }\n", encoding="utf-8")
+        rows = [{"address": "0x7100000100", "file": "drafts/game/fn_7100000100.cpp"},
+                {"address": "0x7100000200", "file": "drafts/game/fn_7100000200.cpp"}]
+        written = []
+        e = dict(entry(attempts=[dict(attempt("match", 100), file="src/game/CFoo/CFoo_Update_l000100.cpp")]),
+                 status="matched")
+        fake_functions = mock.Mock(rows=lambda: [])
+        sys.modules["drafts"] = real
+        with mock.patch.object(real, "ROOT", self.root), mock.patch.object(real, "init"), \
+                mock.patch.object(real, "read_index", lambda: rows), \
+                mock.patch.object(real, "write_index", lambda r: written.append(list(r))), \
+                mock.patch.dict(sys.modules, {"dread.functions": fake_functions}), \
+                mock.patch.object(coord.subprocess, "run") as run, \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            code = coord.retire_drafts([e], ["src/game/CFoo/CFoo_Update_l000100.cpp"])
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertFalse(old.exists())
+        self.assertEqual([r["address"] for r in written[-1]], ["0x7100000200"])
+        self.assertIn("drafts/game/fn_7100000100.cpp", run.call_args[0][0])
 
 
 if __name__ == "__main__":
