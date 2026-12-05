@@ -71,15 +71,8 @@ struct Attributes;   // an element's attributes (0x38 bytes), created on first u
 struct CVariable;    // a member field descriptor; its attributes are at +0x38
 // A reflected function (0xb8 bytes, in CClass+0x110). Getter/setter-backed fields register
 // one getter and one setter function and then a field that refers to them by index.
-struct CFunction;
-// The reflected function's virtual table, as far as the registration functions use it.
-struct UnkReflFunctionVtbl {
-    void* unk_0x0[9];
-    Attributes* (*vf_0x48)(CFunction* self);  // the function's attributes
-    void* unk_0x50;
-    Attributes* (*vf_0x58)(CFunction* self, u32 index);  // a parameter's attributes
-};
 // (CFunction's definition follows Attributes', below: it holds them by value.)
+struct CFunction;
 
 // The hand-written sources' older name for the object a CTunable* class registers with the tunable manager
 // (a base::tunable::CTunable; the manager is in base/tunable/CTunableManager.h), which they declare themselves.
@@ -402,9 +395,12 @@ struct CVariable {
     // and bWeakLink on vectors of links, FileFilter, AssetType).
     Attributes element_attrs;
     // Two flags the field's constructor clears with one 16-bit store (fn_71000e6e4c) and the copy copies
-    // (fn_71000e6fd8); CDaivoAIComponent's fields set the second on the inherited field they show under another
-    // name (fn_71004ded68). No function of the reflection reads either, so what they mean is not shown.
-    bool field_0xa8;
+    // (fn_71000e6fd8). The first says the field is its parent class's (the name is inferred): the class's
+    // finalization (fn_7100096884) sets it, clearing the second with the same store, on each copy of a parent's
+    // field it adds to the class (CFunction::inherited is the same for functions). CDaivoAIComponent's fields set
+    // the second on the inherited field they show under another name (fn_71004ded68); no function of the
+    // reflection reads it, so what it means is not shown.
+    bool inherited;
     bool field_0xa9;
 
     // Its own reflection: the functions its descriptor points to and the description naming them
@@ -419,10 +415,48 @@ struct CVariable {
 };
 static_assert(sizeof(CVariable) == 0xb0, "CClass::m_fields stride; CVariable's description gives the size");
 
-// A reflected function (CFunction is the engine's name; 0xb8 bytes, CClass::m_functions). Its virtual table
-// (0x7101a1b460) has 14 slots, all matched as free functions; the member names are inferred from their use.
-struct CFunction {
-    const UnkReflFunctionVtbl* vtbl;
+// The arguments of a reflected call (CFunction::Invoke): the values, in parameter order. The name is inferred.
+struct FunctionArguments {
+    CTypedValue* values;
+    u64 count;
+};
+
+// A reflected function (CFunction is the engine's name; 0xb8 bytes, CClass::m_functions). A polymorphic class:
+// its virtual table (0x7101a1b460) holds a type-info entry and 14 slots, and no other table derives from it. The
+// slots are matched as free functions under their addresses (the destructor in
+// src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp, the rest generated); the virtual functions' names and
+// the member names are inferred from what each does.
+struct CFunction {  // vtable g_unk_7101a1b460
+    // Slots 0 and 1: the destructor (fn_710009aae8: the parameter attributes, the attributes, the name, the
+    // parameter types) and the deleting destructor (fn_710009ad28).
+    virtual ~CFunction();  // fn_710009aae8
+    // Slot 2 (fn_710009ad50): calls the function on `object`, each argument whose type is not a kind of its
+    // parameter's converted first; an empty value when there is no invoker, too few arguments, or an argument
+    // that cannot be converted. Otherwise the invoker's result: invoker(invoker_data, object, args).
+    virtual CTypedValue Invoke(void* object, FunctionArguments* args);
+    // Slot 3 (fn_710009b670): `inherited`.
+    virtual bool IsInherited() const;
+    // Slot 4 (fn_710009b678): field_0xb1, whose meaning is not shown.
+    virtual bool vf_0x20() const;
+    // Slot 5 (fn_710009b680): the return type.
+    virtual const CType* GetReturnType() const;
+    // Slots 6 and 7 (fn_710009b688 CFunction_ReturnsReference, fn_710009b690 CFunction_ReturnsMutableReference):
+    // whether the result is a reference, and a reference to a mutable value.
+    virtual bool ReturnsReference() const;
+    virtual bool ReturnsMutableReference() const;
+    // Slots 8 and 9 (fn_710009b6b0, fn_710009b6b8, the same body): the function's attributes. The registrations
+    // call the second, so it is the one a non-const function gets.
+    virtual const Attributes* Attrs() const;
+    virtual Attributes* Attrs();
+    // Slots 10 and 11 (fn_710009b6c0, fn_710009b6d0, the same body): a parameter's attributes.
+    virtual const Attributes* ParamAttrs(u32 index) const;
+    virtual Attributes* ParamAttrs(u32 index);
+    // Slot 12 (fn_710009b6e0): the count of the parameters' attributes.
+    virtual u32 ParamAttrCount() const;
+    // Slot 13 (fn_710009b6e8): the name. The class's finalization (fn_7100096884) matches a parent's functions to
+    // the class's own by it.
+    virtual const base::global::UnkStrId& GetName() const;
+
     base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
     base::global::UnkStrId name;
     const CType* return_type;
@@ -435,9 +469,13 @@ struct CFunction {
     // slot 12 the count; ResizeParameterAttributes sizes them).
     Attributes attrs;
     base::global::CRntVector<Attributes> param_attrs;
-    // Two flags slots 3 and 4 return; fn_710009b594 sets them to 1 and 0 after copying another function's
-    // attributes. No registration sets either, so what they mean is not shown.
-    bool field_0xb0;
+    // Whether the function is also its parent class's (the name is inferred; slot 3 returns it). The class's
+    // finalization (fn_7100096884) sets it, clearing field_0xb1 with the same 16-bit store, on every function it
+    // takes from the parent: on a copy of the parent's when the class has none by that name, and through
+    // fn_710009b594, which adds the parent's attributes to the class's own, when it has one. No registration sets
+    // it.
+    bool inherited;
+    // Cleared with `inherited` (slot 4 returns it); nothing sets it, so what it means is not shown.
     bool field_0xb1;
     // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Four functions of the binary read them: the
     // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference
@@ -451,9 +489,6 @@ struct CFunction {
     // src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp; 205 element getters each way across the binary).
     bool returns_reference;
     bool returns_const;
-
-    Attributes* Attrs() { return vtbl->vf_0x48(this); }
-    Attributes* ParamAttrs(u32 index) { return vtbl->vf_0x58(this, index); }
 };
 static_assert(sizeof(CFunction) == 0xb8, "function array stride");
 
