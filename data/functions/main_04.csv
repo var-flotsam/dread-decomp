@@ -3472,7 +3472,7 @@ address,size,name,name_source,subsystem,status
 0x7100499f78,512,CChozoWarriorAIComponent_SignalShieldImpactAndPickAttack,inferred,game/ai?,O
 0x710049a178,468,fn_710049a178,unknown,game/ai?,O
 0x710049a34c,792,fn_710049a34c,unknown,game/ai?,U
-0x710049a664,1104,fn_710049a664,unknown,game/ai?,O
+0x710049a664,1104,fn_710049a664,unknown,game/ai?,U
 0x710049aab4,216,fn_710049aab4,unknown,game/ai?,O
 0x710049ab8c,108,CChozoWarriorAIComponent_FindBlockGhostAuraHit,inferred,game/ai?,O
 0x710049abf8,100,fn_710049abf8,unknown,game/ai?,O
