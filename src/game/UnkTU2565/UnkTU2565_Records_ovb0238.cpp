@@ -155,8 +155,7 @@ struct UnkRowCell_b0238 {
     u8 unk_0x9[0x3f];
 };
 
-// GrowAt inlined (flatten), as the original has it here.
-__attribute__((flatten)) void fn_7100e7a110(UnkRowCell_b0238* cells, s32 row, CRntString* out) {
+void fn_7100e7a110(UnkRowCell_b0238* cells, s32 row, CRntString* out) {
     s32 first = (s32)((u32)row * 0x28a);
     CRntString_Assign(out, &g_empty_rnt_string);
     u8 previous = 0;
