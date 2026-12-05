@@ -16,7 +16,7 @@
 #include "game/UnkTU341.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkBaseDamageTrigger3;
 struct UnkLiquidPool_b44a2;
@@ -55,7 +55,7 @@ struct UnkSteamJet_ovb0008 {
     u8 pad_0x38[0xab1];
     bool field_0xae9;
     u8 pad_0xaea[0x8e];
-    UnkStrId name;  // 0xb78
+    CStrId name;  // 0xb78
     u8 pad_0xb80[0x40];
     u32 field_0xbc0;
     u8 pad_0xbc4[0x20];
@@ -126,7 +126,7 @@ void fn_710089dfe4(UnkSteamJet_ovb0008* self) {
     self->field_0xc68 = nullptr;
     self->field_0xc70 = 1.0f;
     self->field_0xc74 = 1.0f;
-    self->name = UnkStrId("Steam Jet", true);
+    self->name.ReleaseAndTake(CStrId("Steam Jet", true));
     self->field_0xc80 = 0;
     self->field_0xc88 = 2.0f;
     self->field_0xc8c = 0;

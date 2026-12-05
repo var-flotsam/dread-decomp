@@ -9,7 +9,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 extern char g_unk_7101a21230[];  // CEvaluator's vtable
 
@@ -18,7 +17,7 @@ struct UnkQueryParam;
 
 struct UnkEvaluator_b46a1 {
     char* vtable;
-    UnkStrId name;
+    CStrId name;
     f32 field_0x10;
     CStrId field_0x18;
 };
@@ -26,7 +25,7 @@ struct UnkEvaluator_b46a1 {
 void fn_71002b7fb0(UnkQueryParam* param) {
     UnkEvaluator_b46a1* self = reinterpret_cast<UnkEvaluator_b46a1*>(param);
     self->vtable = g_unk_7101a21230 + 0x10;
-    new (&self->name) UnkStrId("XXXX", true);
+    new (&self->name) CStrId("XXXX", true);
     self->field_0x10 = 100.0f;
     new (&self->field_0x18) CStrId(base::global::CStrId::Empty());
 }

@@ -74,8 +74,8 @@ struct UnkPickableStream_ovb0023 {
 
 struct UnkPickableIds_ovb0023 {
     u8 pad_0x0[0x40];
-    base::global::UnkStrId field_0x40;
-    base::global::UnkStrId field_0x48;
+    base::global::CStrId field_0x40;
+    base::global::CStrId field_0x48;
 };
 
 void fn_71009cd2c4(UnkPickableIds_ovb0023* self, UnkPickableStream_ovb0023* stream) {
@@ -83,14 +83,14 @@ void fn_71009cd2c4(UnkPickableIds_ovb0023* self, UnkPickableStream_ovb0023* stre
     if (stream->pos < stream->size) {
         const char* name;
         CRntFile_ReadCString(stream, &name);
-        base::global::UnkStrId id(name, true);
-        self->field_0x40 = static_cast<base::global::UnkStrId&&>(id);
+        base::global::CStrId id(name, true);
+        self->field_0x40.ReleaseAndTake(id);
     }
     if (stream->pos < stream->size) {
         const char* name;
         CRntFile_ReadCString(stream, &name);
-        base::global::UnkStrId id(name, true);
-        self->field_0x48 = static_cast<base::global::UnkStrId&&>(id);
+        base::global::CStrId id(name, true);
+        self->field_0x48.ReleaseAndTake(id);
     }
 }
 

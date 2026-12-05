@@ -11,7 +11,7 @@
 #include "game/UnkChozoWarriorCharClass.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 void fn_7100497584(UnkChozoWarriorCharClass* self) {
     fn_710041a198(self);

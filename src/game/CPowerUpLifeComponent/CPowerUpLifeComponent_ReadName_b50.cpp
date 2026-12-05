@@ -4,11 +4,11 @@
 #include "game/UnkTU56.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 bool CPowerUpLifeComponent_ReadStrIdFromStream(char* self, void* stream) {
     char text[0x80];
     CRntFile_ReadFormat(stream, "s", text);
-    *reinterpret_cast<UnkStrId*>(self + 0x3d0) = UnkStrId(text, true);
+    reinterpret_cast<CStrId*>(self + 0x3d0)->ReleaseAndTake(CStrId(text, true));
     return true;
 }

@@ -8,7 +8,7 @@
 #include "game/UnkBossAIComponent.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkNode_46e130 : UnkBossAIComponent {
     u8 oChozoRobotSoldierCannonShotAttackDef[0x118];
@@ -16,13 +16,13 @@ struct UnkNode_46e130 : UnkBossAIComponent {
     u8 oChozoRobotSoldierDisruptionFieldAttackDef[0xf0];
     u8 oChozoRobotSoldierUppercutAttackDef[0x100];
     void** field_0x920;
-    UnkStrId field_0x928;
-    UnkStrId field_0x930;
-    UnkStrId field_0x938;
-    UnkStrId field_0x940;
-    UnkStrId field_0x948;
-    UnkStrId field_0x950;
-    UnkStrId field_0x958;
+    CStrId field_0x928;
+    CStrId field_0x930;
+    CStrId field_0x938;
+    CStrId field_0x940;
+    CStrId field_0x948;
+    CStrId field_0x950;
+    CStrId field_0x958;
     u8 oShootingPositionQuerySystemDef[0x58];
     u8 oSelectedShootingPositionQuerySystemDef[0x58];
     u8 oNoPathFoundShootingPositionQuerySystemDef[0x58];
@@ -46,13 +46,13 @@ void fn_710046e130(UnkNode_46e130* self) {
     fn_71004632ac(self->oChozoRobotSoldierDisruptionFieldAttackDef);
     fn_710046424c(self->oChozoRobotSoldierUppercutAttackDef);
     self->field_0x920 = &g_unk_7101a38c40[2];
-    new (&self->field_0x928) UnkStrId("relax", true);
-    new (&self->field_0x930) UnkStrId("walk", true);
-    new (&self->field_0x938) UnkStrId("back", true);
-    new (&self->field_0x940) UnkStrId("walkinit", true);
-    new (&self->field_0x948) UnkStrId("backinit", true);
-    new (&self->field_0x950) UnkStrId("walkend", true);
-    new (&self->field_0x958) UnkStrId("backend", true);
+    new (&self->field_0x928) CStrId("relax", true);
+    new (&self->field_0x930) CStrId("walk", true);
+    new (&self->field_0x938) CStrId("back", true);
+    new (&self->field_0x940) CStrId("walkinit", true);
+    new (&self->field_0x948) CStrId("backinit", true);
+    new (&self->field_0x950) CStrId("walkend", true);
+    new (&self->field_0x958) CStrId("backend", true);
     fn_71002c6c6c(self->oShootingPositionQuerySystemDef);
     fn_71002c6c6c(self->oSelectedShootingPositionQuerySystemDef);
     fn_71002c6c6c(self->oNoPathFoundShootingPositionQuerySystemDef);

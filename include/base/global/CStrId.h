@@ -71,8 +71,8 @@ struct StrIdInline {};
 
 namespace base::global {
 
-// What CStrId and UnkStrId share: the pointer and the constructor (fn_71000003d4). Its
-// destructor is trivial; each id type releases the string in its own destructor.
+// What every string id shares: the pointer and the constructor (fn_71000003d4). Its destructor is
+// trivial; CStrId releases the string in its own.
 class StrIdBase {
 public:
     StringPoolEntry* data;
@@ -186,7 +186,11 @@ public:
     // The move assignment of the records that hold an id (fn_71002e1dc0, fn_71003eeca8) and of the
     // keyed arrays' iterator values (fn_7100e558f8, fn_7100e5ae40): the id is released like a
     // destructor would, but in two steps (the original reloads `data` and the count after the
-    // decrement), then takes the other's; the other gets the empty id.
+    // decrement), left empty, then takes the other's; the other gets the empty id. The game has
+    // this second move form beside operator=: the emptying store is overwritten at once, but with
+    // it a moved-from temporary's destructor folds away entirely (CFunction's name in every
+    // reflected function registration, fn_7100a19530), while operator= has no emptying store
+    // (fn_71001a6f54 matches only that way).
     void ReleaseAndTake(CStrId& other) {
         if (StringPool* pool = g_string_pool) {
             if (data && data != &pool->empty) {
@@ -201,6 +205,8 @@ public:
         data = other.data;
         other.data = &g_string_pool->empty;
     }
+    // The same, from a temporary: `id.ReleaseAndTake(CStrId(text, true))`.
+    void ReleaseAndTake(CStrId&& other) { ReleaseAndTake(other); }
     // The same take into a slot that holds no id yet (an array's grown or moved-into storage):
     // nothing is released first (fn_71002a6d38, fn_7100e6164c).
     static void MoveConstruct(CStrId* slot, CStrId& other) {
@@ -212,31 +218,6 @@ public:
     bool operator==(const CStrId& other) const { return data == other.data; }
     // The bucket hash of an id: its string's hash, folded to one word.
     u32 Hash() const { return data->Hash(); }
-};
-
-// The id type of a reflected function's name (CFunction+0x30). It is built by the same
-// constructor as CStrId but destroyed differently: in fn_71004f01a8 the CStrId passed to
-// fn_7100097550 is released by CStrId's destructor (empty id from the pool reloaded after a
-// release), while the moved-from temporary assigned to the name folds away only if its
-// destructor ends with `data = &pool->empty` on the pool it loaded first. The getter and
-// setter initialisers (fn_71004f01a8, fn_7100a19530) match that way. Their release branch
-// is dead, so the release part of this destructor is unverified.
-class UnkStrId : public StrIdBase {
-public:
-    using StrIdBase::StrIdBase;
-    UnkStrId& operator=(UnkStrId&& other) {
-        MoveFrom(other);
-        return *this;
-    }
-    ~UnkStrId() {
-        if (StringPool* pool = g_string_pool) {
-            if (data && data != &pool->empty) {
-                if (--data->ref_count == 0)
-                    StringPool_Release(pool, data);
-            }
-            data = &pool->empty;
-        }
-    }
 };
 
 }  // namespace base::global

@@ -30,7 +30,7 @@ std::unique_ptr<void, std::function<void(void*)>> fn_7100013484(const CFilePathS
 // An entry's members: the group name, a second id and the loaded resource with its deleter.
 struct UnkAnimEntryBody_l9f1f60 {
     CStrId name;
-    base::global::UnkStrId id;
+    base::global::CStrId id;
     std::unique_ptr<void, std::function<void(void*)>> resource;
 };
 static_assert(sizeof(UnkAnimEntryBody_l9f1f60) == 0x50, "entry size");
@@ -88,7 +88,7 @@ bool fn_71009f1f60(UnkSceneModelAnimDef_l9f1f60* self, CRntFile* file) {
             UnkAnimEntryBody_l9f1f60& entry = self->entries.Add().Body();
             entry.name = name;
             CRntFile_ReadCString(file, &str);
-            entry.id = base::global::UnkStrId(str, true);
+            entry.id.ReleaseAndTake(base::global::CStrId(str, true));
             CRntFile_ReadCString(file, &str);
             CFilePathStrId path(base::global::StrIdInline(), str, true);
             entry.resource = fn_7100013484(path);

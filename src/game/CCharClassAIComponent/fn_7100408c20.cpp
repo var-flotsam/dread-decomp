@@ -125,7 +125,7 @@ void fn_7100408c20(CClass* cls) {
     field8->attrs.Add<const char*>(base::reflection::attr::Description(), "(When using random chase center) Distance desired from previous chase center");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bUseElectricAreaAttackFX_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_bUseElectricAreaAttackFX_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_bUseElectricAreaAttackFX_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -140,7 +140,7 @@ void fn_7100408c20(CClass* cls) {
     field9->attrs.Add<const char*>(base::reflection::attr::Description(), "Use Electric Area Attack FX");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fElectricAreaAttackMaxDist_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_fElectricAreaAttackMaxDist_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_fElectricAreaAttackMaxDist_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -155,7 +155,7 @@ void fn_7100408c20(CClass* cls) {
     field10->attrs.Add<const char*>(base::reflection::attr::Description(), "Electric Area Attack Max dist");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fShortDistance_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_fShortDistance_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_fShortDistance_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -169,7 +169,7 @@ void fn_7100408c20(CClass* cls) {
     field11->attrs.Add<f32>(base::reflection::attr::DefaultValue(), -1.0f);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fLongDistance_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_fLongDistance_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_fLongDistance_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -186,7 +186,7 @@ void fn_7100408c20(CClass* cls) {
     field13->attrs.Add<const char*>(base::reflection::attr::Description(), "Use the position of the target when deciding the next attack");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bSuspendIfNotInFrustum_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_bSuspendIfNotInFrustum_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_bSuspendIfNotInFrustum_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -201,7 +201,7 @@ void fn_7100408c20(CClass* cls) {
     field14->attrs.Add<const char*>(base::reflection::attr::Description(), "Suspend if not in frustum");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_eInFrustumMode_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_eInFrustumMode_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_eInFrustumMode_GetterFunction", true));
             fn->return_type = &base::reflection::TypeObject<EInFrustumMode>::object;
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -216,7 +216,7 @@ void fn_7100408c20(CClass* cls) {
     field15->attrs.Add<const char*>(base::reflection::attr::Description(), "How to check if entity is in frustum");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bWantsAdjustHeightOnMelee_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_bWantsAdjustHeightOnMelee_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_bWantsAdjustHeightOnMelee_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -231,7 +231,7 @@ void fn_7100408c20(CClass* cls) {
     field16->attrs.Add<const char*>(base::reflection::attr::Description(), "Wants Adjust Height On Melee");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bWantsMeleeCamera_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_bWantsMeleeCamera_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_bWantsMeleeCamera_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -245,7 +245,7 @@ void fn_7100408c20(CClass* cls) {
     field17->attrs.Add<bool>(base::reflection::attr::DefaultValue(), true);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCameraMinExtraZDist_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_fMeleeCameraMinExtraZDist_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_fMeleeCameraMinExtraZDist_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -259,7 +259,7 @@ void fn_7100408c20(CClass* cls) {
     field18->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 1400.0f);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCameraTime_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_fMeleeCameraTime_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_fMeleeCameraTime_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -273,7 +273,7 @@ void fn_7100408c20(CClass* cls) {
     field19->attrs.Add<f32>(base::reflection::attr::DefaultValue(), -1.0f);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCounterCameraMinExtraZDist_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_fMeleeCounterCameraMinExtraZDist_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_fMeleeCounterCameraMinExtraZDist_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -323,7 +323,7 @@ void fn_7100408c20(CClass* cls) {
     field38->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(base::global::CStrId::Empty()));
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshNavigationModes_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_sNavMeshNavigationModes_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_sNavMeshNavigationModes_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
@@ -337,7 +337,7 @@ void fn_7100408c20(CClass* cls) {
     field39->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(base::global::CStrId::Empty()));
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshEnvironmentTypes_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_sNavMeshEnvironmentTypes_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_sNavMeshEnvironmentTypes_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
@@ -351,7 +351,7 @@ void fn_7100408c20(CClass* cls) {
     field40->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(base::global::CStrId::Empty()));
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
@@ -365,7 +365,7 @@ void fn_7100408c20(CClass* cls) {
     field41->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(base::global::CStrId::Empty()));
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
@@ -382,7 +382,7 @@ void fn_7100408c20(CClass* cls) {
     field43->attrs.Add<const char*>(base::reflection::attr::Description(), "Calculate paths to target just until tunnel entrances");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshGlobalSmartLinkTypes_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_sNavMeshGlobalSmartLinkTypes_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_sNavMeshGlobalSmartLinkTypes_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
@@ -396,7 +396,7 @@ void fn_7100408c20(CClass* cls) {
     field44->attrs.Add<CStrId>(base::reflection::attr::DefaultValue(), CStrId(base::global::CStrId::Empty()));
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_fVisitedNavMeshEdgesDistance_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_fVisitedNavMeshEdgesDistance_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_fVisitedNavMeshEdgesDistance_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -518,7 +518,7 @@ void fn_7100408c20(CClass* cls) {
     CVariable* field89 = AddReflectedField(cls, CStrId("tTrespassCollidersTags", true), &g_unk_7101d5c998, 0x3e0, -1, -1);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bMeleeBigAIReaction_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_bMeleeBigAIReaction_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_bMeleeBigAIReaction_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -533,7 +533,7 @@ void fn_7100408c20(CClass* cls) {
     field90->attrs.Add<const char*>(base::reflection::attr::Description(), "Determines if Samus reacts as a big enemy or not");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bAllowMultipleMeleeHits_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_bAllowMultipleMeleeHits_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_bAllowMultipleMeleeHits_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
@@ -583,7 +583,7 @@ void fn_7100408c20(CClass* cls) {
     field108->attrs.Add<f32>(base::reflection::attr::DefaultValue(), 1.2f);
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sDefaultInvulnerableDamageMask_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_sDefaultInvulnerableDamageMask_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_sDefaultInvulnerableDamageMask_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
@@ -598,7 +598,7 @@ void fn_7100408c20(CClass* cls) {
     field109->attrs.Add<const char*>(base::reflection::attr::Description(), "Invulnerability to damage sources by default");
     [&] {
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sArmoredInvulnerableDamageMask_GetterFunction", true))) {
-            fn->name = base::global::UnkStrId("_m_sArmoredInvulnerableDamageMask_GetterFunction", true);
+            fn->name.ReleaseAndTake(base::global::CStrId("_m_sArmoredInvulnerableDamageMask_GetterFunction", true));
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;

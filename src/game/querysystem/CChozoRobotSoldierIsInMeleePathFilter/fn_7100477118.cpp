@@ -5,12 +5,12 @@
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a39538[];
 
 void fn_7100477118(UnkQueryParam* self) {
     CFilter_Construct(self);
     self->vtable = &g_unk_7101a39538[2];
-    self->field_0x8 = UnkStrId("IN_MELEE_PATH", true);
+    self->field_0x8.ReleaseAndTake(CStrId("IN_MELEE_PATH", true));
 }

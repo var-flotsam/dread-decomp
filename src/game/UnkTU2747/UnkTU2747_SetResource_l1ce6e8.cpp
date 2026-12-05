@@ -11,7 +11,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 // A string with 0x100 bytes of inline storage (0x148 bytes).
 struct UnkInlineString_l1ce6e8 {
@@ -74,7 +73,7 @@ struct UnkDisplayObject_l1ce6e8 {
     u8 pad_0x8[0x8];
     bool field_0x10;
     u8 pad_0x11[0xf];
-    UnkStrId name;                            // 0x20
+    CStrId name;                            // 0x20
     UnkDisplayResourceSet_l1ce6e8* resources;  // 0x28
     UnkDisplayInstance_l1ce6e8* instance;     // 0x30
 };
@@ -113,7 +112,7 @@ void fn_71011ce6e8(UnkDisplayObject_l1ce6e8* self, const char* name, bool flag) 
             return;
     }
 
-    self->name = UnkStrId(name, true);
+    self->name.ReleaseAndTake(CStrId(name, true));
     self->field_0x10 = flag;
     if (self->instance) {
         fn_7100b03c78(self->instance);

@@ -157,21 +157,21 @@ struct UnkShootPlayer_ovb0126 {
 // A string id built from a string out of line (fn_7100000850); moved from, its release folds away.
 struct UnkShootBuiltId_ovb0126 {
     union {
-        base::global::UnkStrId id;
+        base::global::CStrId id;
     };
 
     explicit UnkShootBuiltId_ovb0126(const base::global::CRntString& str) { CStrId_ConstructFromRntString(&id, str, true); }
-    ~UnkShootBuiltId_ovb0126() { id.~UnkStrId(); }
+    ~UnkShootBuiltId_ovb0126() { id.~CStrId(); }
 };
 
 struct UnkShootCamera_ovb0126 {
     u8 pad_0x0[0x4d0];
-    base::global::UnkStrId id;
+    base::global::CStrId id;
 };
 
 // The id's move assignment: the old string released (count tested in two steps, the pool reloaded after a
 // release), then the other's taken, the other left the empty string of a freshly loaded pool.
-static inline void MoveId(base::global::UnkStrId* self, base::global::UnkStrId* other) {
+static inline void MoveId(base::global::CStrId* self, base::global::CStrId* other) {
     using base::global::StringPool;
     StringPool* pool = g_string_pool;
     if (pool) {

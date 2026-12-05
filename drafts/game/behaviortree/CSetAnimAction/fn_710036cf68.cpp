@@ -17,7 +17,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 // A string with 0x100 bytes of inline storage (0x148 bytes).
 struct UnkInlineString_l36cf68 {
@@ -35,7 +34,7 @@ struct UnkInlineString_l36cf68 {
         field_0x140 = 0;
     }
     // The text of a string id.
-    explicit UnkInlineString_l36cf68(const UnkStrId* id) : UnkInlineString_l36cf68() { CRntString_AssignStrId(Str(), id); }
+    explicit UnkInlineString_l36cf68(const CStrId* id) : UnkInlineString_l36cf68() { CRntString_AssignStrId(Str(), id); }
     ~UnkInlineString_l36cf68() {
         CRntString_Clear(Str());
         CRntString_Destroy(Str());
@@ -46,16 +45,16 @@ struct UnkSetAnimAction_l36cf68 {
     u8 pad_0x0[0x18];
     UnkActor* actor;  // 0x18
     u8 pad_0x20[0x30 - 0x20];
-    UnkStrId name;        // 0x30
-    UnkStrId name_ref;    // 0x38: resolved through the blackboard when set
+    CStrId name;        // 0x30
+    CStrId name_ref;    // 0x38: resolved through the blackboard when set
     u8 mode;              // 0x40
     bool mode_flag;       // 0x41
     u8 pad_0x42[2];
     s32 min_index;        // 0x44
     s32 max_index;        // 0x48
     s32 index;            // 0x4c
-    UnkStrId timeline_set;    // 0x50
-    UnkStrId timeline_clear;  // 0x58
+    CStrId timeline_set;    // 0x50
+    CStrId timeline_clear;  // 0x58
     bool started;         // 0x60
     bool second_desc;     // 0x61
 };

@@ -16,7 +16,6 @@
 using base::global::CRntFile;
 using base::global::CRntVector;
 using base::global::CStrId;
-using base::global::UnkStrId;
 using base::global::StrIdBase;
 
 struct UnkCollisionClassDef;
@@ -62,8 +61,8 @@ static_assert(sizeof(UnkBillboardRecord_l73043c) == 0xb0, "record layout");
 
 struct UnkBillboardClass_l73043c {
     u8 pad_0x0[0xd0];
-    UnkStrId name;         // 0xd0
-    UnkStrId record_name;  // 0xd8
+    CStrId name;         // 0xd0
+    CStrId record_name;  // 0xd8
 };
 
 static inline void* BillboardManager() {
@@ -81,7 +80,11 @@ bool CCharClassBillboardComponent_ReadFromFile(UnkBillboardClass_l73043c* self, 
     if (result) {
         const char* name;
         CRntFile_ReadCString(file, &name);
-        self->name = UnkStrId(name, true);
+        // Each id is built before its slot is named, then taken by the slot.
+        {
+            CStrId id(name, true);
+            self->name.ReleaseAndTake(id);
+        }
 
         s32 request_count = 0;
         CRntFile_Read(file, &request_count, 4, 1);
@@ -105,7 +108,10 @@ bool CCharClassBillboardComponent_ReadFromFile(UnkBillboardClass_l73043c* self, 
         // The second name is read, but the id is built from the first one again, as in the original.
         const char* record_name;
         CRntFile_ReadCString(file, &record_name);
-        self->record_name = UnkStrId(name, true);
+        {
+            CStrId id(name, true);
+            self->record_name.ReleaseAndTake(id);
+        }
 
         s32 record_count = 0;
         CRntFile_Read(file, &record_count, 4, 1);
