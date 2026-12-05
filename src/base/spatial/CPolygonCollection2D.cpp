@@ -74,7 +74,8 @@ static inline UnkSegment2D FollowingEdge(UnkPolygon2D* polygon, u32 vertex, cons
 
 // True when the probe's position projects inside the edge at `handle`; at either end, whether its
 // direction points into the corner there (within a tenth of each edge).
-// NON_MATCHING(minor): the same calls, loads and arithmetic, but the branches' shared tail is merged
+// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with
+// full coverage (2026-12-04); owes a match. The same calls, loads and arithmetic, but the branches' shared tail is merged
 // differently (the original sinks only the last load of the adjacent edge into the join; ours more,
 // keeping three more addresses in callee-saved registers), so the frame, stack slots and register
 // allocation differ, and the probe's position is copied word by word instead of as a pair.

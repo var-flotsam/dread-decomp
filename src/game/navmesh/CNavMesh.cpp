@@ -1250,7 +1250,7 @@ __attribute__((always_inline)) static inline void ReadRecordTail(UnkNavLoadRecor
 // reads without initialising them first (the narrowed flags and counters of the records, the cell
 // of the last record kind, the key ids and kinds, the cell ids of the full records) are left
 // uninitialised here too.
-// NON_MATCHING(minor): the frame layout, register allocation and block order differ throughout
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the frame layout, register allocation and block order differ throughout
 // (the same calls, loads and stores in the same order); the first key list's append
 // (base::global::CRntVector<UnkIdKindKey>::EmplaceBack) is a weak out-of-line instantiation where the
 // original inlines it; the graph array's element accessor keeps an element-construction loop the

@@ -113,7 +113,7 @@ UnkGuiObj* fn_7100b4190c(UnkMapMenuController* self, const CStrId* key, CStrId n
 // 16 bytes, the name's string first, then the owner (declared in game/UnkTU782.h).
 
 // Lays out the markers of the current map.
-// NON_MATCHING(minor): register allocation and scheduling: the original knows fn_7100b4190c (its
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and scheduling: the original knows fn_7100b4190c (its
 // unit neighbour) leaves the name it is passed alone, so it keeps that name's string in a register
 // for the release instead of reloading it, spills the blackboard pointer instead, and selects the
 // horizontal side of a flat marker where ours branches.

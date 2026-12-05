@@ -261,7 +261,7 @@ static_assert(sizeof(CEnvironmentData) == 0x3a8, "CEnvironmentData layout");
 
 }  // namespace env_move
 
-// NON_MATCHING(minor): the same stores, copies and calls in the same order (5772 bytes against 5756); the
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same stores, copies and calls in the same order (5772 bytes against 5756); the
 // original keeps the members' addresses it reuses (the colours, the vectors) in stack slots from the
 // constructor on, so its register allocation and spills differ throughout.
 void fn_7100f44fd8(env_move::CEnvironmentData* self, env_move::CEnvironmentData* other) {

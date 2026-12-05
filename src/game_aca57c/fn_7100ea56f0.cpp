@@ -50,7 +50,7 @@ struct UnkTempStrIdT : base::UnkPooledString {
     }
 };
 
-// NON_MATCHING(minor): the original keeps the moved-from temporary's empty-string stores (it
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the original keeps the moved-from temporary's empty-string stores (it
 // outlives the string here), which ours drops as dead.
 void fn_7100ea56f0(UnkNumberedIds* self, u32 number) {
     self->field_0x4 = number;

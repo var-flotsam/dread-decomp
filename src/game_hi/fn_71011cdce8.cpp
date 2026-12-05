@@ -51,7 +51,7 @@ static inline bool IsActiveFlag_71011cf2a4(UnkGuiDisplayObject* self) {
     return self->field_0x76 && self->field_0x74 && self->field_0x181;
 }
 
-// NON_MATCHING(minor): same behaviour; the original keeps one store-and-compare tail for the shown
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: same behaviour; the original keeps one store-and-compare tail for the shown
 // and the not-shown paths (comparing two zeros in the latter) and computes the new state as a
 // bitwise and of the active byte and the value, where ours folds the not-shown and not-active
 // paths into an early store-and-return.

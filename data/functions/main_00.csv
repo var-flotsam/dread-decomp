@@ -1932,7 +1932,7 @@ address,size,name,name_source,subsystem,status
 0x710007e704,120,CRntString_ConstructFromCString,inferred,unknown,M
 0x710007e77c,92,CRntString_AssignCString,inferred,unknown,M
 0x710007e7d8,32,fn_710007e7d8,unknown,unknown,O
-0x710007e7f8,616,CRntString_AssignPrefix,inferred,unknown,m
+0x710007e7f8,616,CRntString_AssignPrefix,inferred,unknown,M
 0x710007ea60,64,CRntString_CopyConstruct,inferred,unknown,O
 0x710007eaa0,20,CRntString_Assign,inferred,unknown,O
 0x710007eab4,108,CRntString_MoveConstruct,inferred,unknown,O
@@ -2473,7 +2473,7 @@ address,size,name,name_source,subsystem,status
 0x7100093280,260,base::reflection::attr::ShowInDevConfig,inferred,game/characters?,O
 0x7100093390,260,base::reflection::attr::DeprecatedVar,inferred,unknown,O
 0x71000934a0,24,fn_71000934a0,unknown,unknown,O
-0x71000934b8,752,SetAttribute,inferred,engine/reflection?,m
+0x71000934b8,752,SetAttribute,inferred,engine/reflection?,M
 0x71000937a8,680,fn_71000937a8,unknown,engine/reflection?,U
 0x7100093a50,360,fn_7100093a50,unknown,engine/reflection?,O
 0x7100093bb8,536,HashFlaggedAttributeKeysAndValues,inferred,engine/reflection?,O

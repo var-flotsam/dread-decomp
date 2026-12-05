@@ -53,7 +53,7 @@ UnkLinkList* fn_7100ca7a64(void* manager, u32 id);
 void fn_71009c1130(void* component, u32 value, void* owner);
 s32 fn_71009c0b8c(void* component);
 
-// NON_MATCHING(minor): the entry loop is strength-reduced to a pointer induction here; the original keeps
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the entry loop is strength-reduced to a pointer induction here; the original keeps
 // a byte offset (and spills the weak handle vtable address). Same behaviour.
 void fn_71002b3828(UnkOwner_71002b3828* self) {
     if (self->field_0x1ec) {

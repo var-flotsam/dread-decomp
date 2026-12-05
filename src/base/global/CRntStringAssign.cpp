@@ -36,7 +36,7 @@ static inline void ReleaseTemporary(CRntString& s) {
     ClearInline(s);
 }
 
-// NON_MATCHING(minor): the two temporaries' destruction (the string's clear and destructor, both
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the two temporaries' destruction (the string's clear and destructor, both
 // inlined) is emitted in a different shape: the original keeps the old data pointer in a register
 // and tests it again after the clear. Ours also calls the string's destructor (fn_710007ecd4) for each
 // temporary where the original has that same body inlined. The behaviour is the same.

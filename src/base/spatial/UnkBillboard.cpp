@@ -149,7 +149,8 @@ static inline void InitEmpty(CStrId* id) {
 
 // The constructor: the header words, the sphere, the drawable and its part, zeroed state with a few
 // scales of 1, the empty material id, default colours, then the shared values on first use.
-// NON_MATCHING(minor): the stores between +0x1d0 and +0x2ef (after the part is built) and those
+// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with
+// full coverage (2026-12-04); owes a match. The stores between +0x1d0 and +0x2ef (after the part is built) and those
 // after the empty id come in another order and are paired and merged differently (for example
 // +0x2ac..+0x2ef from one base register in the original); between each pair of calls the same
 // bytes get the same values (660 B original, 664 B here).

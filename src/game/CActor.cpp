@@ -37,7 +37,7 @@ typedef UnkReflTypedPtr (*UnkPointeeFn)(void* pointer);
 
 // The reference to the object the reflected value `member` reads as (an actor, directly or through
 // a pointer), or null.
-// NON_MATCHING(minor): same behaviour; the original has a 0x80-byte frame, keeps the pointee pair in
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: same behaviour; the original has a 0x80-byte frame, keeps the pointee pair in
 // a stack slot addressed through x23 and lays the two branches out differently.
 UnkRefPtr fn_710023b580(void* member) {
     UnkReflReadResult read = fn_7100ad7cc0(member);

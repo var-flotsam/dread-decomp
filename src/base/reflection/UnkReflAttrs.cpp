@@ -118,7 +118,7 @@ static inline void SetValue(UnkReflValue* slot, const CType* type, const TypedVa
 // registry knows it, it accepts the value's type and applies to this element's target (without a
 // registry, "_EditorOnly" alone). The value is stored converted to the attribute's type when that
 // differs and can be copied.
-// NON_MATCHING(minor): block layout and registers: the original falls through to the new-key checks
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: block layout and registers: the original falls through to the new-key checks
 // after the lookup (here the existing-key path does), keeps the attributes in x21 and the type in
 // x20 (swapped here), and tests the "refused" byte as (byte ^ 1) where this tests it for nonzero
 // (the same for a bool); the same calls with the same arguments (752 B original, 708 B here).

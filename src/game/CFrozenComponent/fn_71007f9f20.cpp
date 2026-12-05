@@ -24,7 +24,8 @@ struct UnkFrozenComponent_7f9f20 {
     UnkFrozenState* field_0x238;
 };
 
-// NON_MATCHING(minor): the original loads the owner in each arm of the state test and keeps the two
+// NON_MATCHING(functional): behaves the same on every input tools/equiv_test.py --any-kind tried, with
+// full coverage (2026-12-04); owes a match. The original loads the owner in each arm of the state test and keeps the two
 // "state 4" results apart; Clang merges them. The behaviour is the same.
 bool fn_71007f9f20(void* component) {
     UnkFrozenComponent_7f9f20* self = static_cast<UnkFrozenComponent_7f9f20*>(component);
