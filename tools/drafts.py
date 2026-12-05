@@ -17,7 +17,7 @@
            `tested` verdict, the emulator test alone, is tier 3 and keeps it a draft; owner, 2026-12-01). The copy
            gets its includes rewritten for the new folder and `// NON_MATCHING(minor)` above a function
            that does not match, and is graded again where it now is. It goes to the draft's folder under
-           src/ with the draft's own name; a unit-named draft whose name is taken there lands as fn_<addr>.cpp.
+           src/ with the draft's own name; when a file of that name is there already, the draft is held.
            A declaration of a symbol that a header
            under include/ declares is replaced by that header where the file then compiles to the same code.
            Then its declarations are checked against the tree (tools/decl_check.py's file_problems): a draft
@@ -478,17 +478,12 @@ def already_defined(found: list[dict] | str, target: int) -> list[str]:
     return [f"{x['name']} ({x['address']:#x})" for x in found if x["address"] != target and x["address"] in defined]
 
 
-def landing(draft: str, address: int) -> Path:
+def landing(draft: str) -> Path:
     """Where promote puts a draft (`draft`: its path from the repository root): the folder its function has under
-    src/ (the draft's own folder with drafts/ for src/), under the draft's own name. A draft named for its unit
-    (add keeps a worker's `<Unit>_<What>_l<addr>.cpp`) whose name is taken there lands as fn_<addr>.cpp instead;
-    when that is taken too, the path returned exists and promote holds the draft."""
-    dst = ROOT / "src" / Path(draft).relative_to("drafts")
-    if dst.exists() and dst.stem not in (f"fn_{address:x}", f"{address:x}"):
-        other = dst.with_name(f"fn_{address:x}.cpp")
-        if not other.exists():
-            return other
-    return dst
+    src/ (the draft's own folder with drafts/ for src/), under the draft's own name (add keeps a worker's
+    `<Unit>_<What>_l<addr>.cpp`). When that path exists promote holds the draft, whatever its name: a second file
+    under another name beside it would define the function twice."""
+    return ROOT / "src" / Path(draft).relative_to("drafts")
 
 
 def cmd_promote(args) -> int:
@@ -536,7 +531,7 @@ def cmd_promote(args) -> int:
             continue
         # 2. the copy in src/
         src = ROOT / r["file"]
-        dst = landing(r["file"], int(r["address"], 16))
+        dst = landing(r["file"])
         rel = dst.relative_to(ROOT).as_posix()
         if dst.exists():
             held.append((r, f"{rel} exists"))

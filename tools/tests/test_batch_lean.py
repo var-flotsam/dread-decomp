@@ -796,18 +796,23 @@ class FilingFixes(unittest.TestCase):
         self.assertIn("FILED GRADE DIFFERS 0x7100000100: the worker recorded differs (65.8%), filing graded match",
                       out)
         self.assertEqual(e["filed"]["difference"], "match")
-        self.assertEqual(e["status"], "failed")          # the queue keeps the worker's word; the counts do not
+        self.assertEqual(e["status"], "failed")          # the queue keeps the worker's word
         self.assertEqual(meter.status_of(e), "matched")
         self.assertEqual(meter.status_of(other), "failed")
-        self.assertEqual(meter.summary([e, other], [])["matched"], 1)
+        # reported on its own line, never in the headline matched count or the stop line's figure
+        s = meter.summary([e, other], [])
+        self.assertEqual((s["matched"], s["filed_match"]), (0, {"functions": 1, "kb": 1.0}))
+        self.assertIn("filed as match, not landed (not in the matched count): 1 function, 1.0 KB; drafts.py "
+                      "promote lands them", meter.beside_the_line(s))
         st = coord.attempt_stats([e, other])
-        self.assertEqual(st["matched_on_attempt"], {"after the budget": 1})
+        self.assertEqual((st["matched_on_attempt"], st["filed_as_match_not_landed"]), ({}, ["0x7100000100"]))
         with contextlib.redirect_stdout(io.StringIO()) as printed:
             coord.stats([e, other])
         s = json.loads(printed.getvalue())
-        self.assertEqual(s["status"], {"matched": 1, "failed": 1})
-        self.assertEqual(s["attempts"], {"sonnet/match": 1, "sonnet/differs": 1})
+        self.assertEqual(s["status"], {"failed": 2})
+        self.assertEqual(s["attempts"], {"sonnet/differs": 2})
         self.assertEqual(s["filed_grade_differs"], {"0x7100000100": "differs -> match"})
+        self.assertEqual(s["status_with_filed_grades"], {"matched": 1, "failed": 1})
 
     def test_a_filed_grade_that_agrees_is_not_printed(self):
         self.grade_result = {"difference": "registers or order", "similarity": "90"}
@@ -874,13 +879,70 @@ class Recover(unittest.TestCase):
             coord.recover(q)
         self.assertEqual(q[0]["attempts"][-1]["outcome"], "differs")
 
-    def test_a_job_try_py_never_counted_is_requeued(self):
+    def test_a_match_then_a_differing_run_is_differs(self):
+        own = "src/game/CFoo/CFoo_Fall_l000100.cpp"
+        self.count("7100000100", [(100.0, "", True), (91.0, "operations", False)], own)   # then the worker died
+        q = [self.running("7100000100")]
+        with contextlib.redirect_stdout(io.StringIO()):
+            coord.recover(q)
+        a = q[0]["attempts"][-1]
+        self.assertEqual((a["outcome"], a["best"]), ("differs", 100.0))
+        self.assertNotEqual(q[0]["status"], "matched")
+
+    def test_a_count_an_older_try_py_wrote_is_differs(self):
+        self.count("7100000100", [(100.0, "", True)], None)
+        q = [self.running("7100000100")]
+        with contextlib.redirect_stdout(io.StringIO()):
+            coord.recover(q)
+        self.assertEqual(q[0]["attempts"][-1]["outcome"], "differs")
+
+    def test_a_rebuilt_match_counts_only_once_land_graded_it_again(self):
+        own = "src/game/CFoo/CFoo_Fall_l000100.cpp"
+        self.count("7100000100", [(100.0, "", True)], own)
+        q = [dict(self.running("7100000100"), size=1024)]
+        with contextlib.redirect_stdout(io.StringIO()):
+            coord.recover(q)
+        self.assertEqual(q[0]["status"], "matched")
+        s = meter.summary(q, [])
+        self.assertEqual((s["matched"], s["recovered_match"]), (0, 1))
+        q[0]["attempts"][-1]["regraded"] = True   # what coord.land sets when its grade still matches
+        self.assertEqual(meter.summary(q, [])["matched"], 1)
+
+    def test_a_job_try_py_never_counted_is_requeued_once_then_failed(self):
         q = [self.running("7100000300")]
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(coord.recover(q), 0)
         self.assertIn("REQUEUED 0x7100000300", out.getvalue())
-        self.assertEqual((q[0]["status"], q[0]["attempts"]), ("queued", []))
+        self.assertEqual((q[0]["status"], q[0]["attempts"], q[0]["requeues"]), ("queued", [], 1))
         self.assertNotIn("running_model", q[0])
+        q[0].update(status="running", running_model="sonnet", budget=3)   # handed out again; its worker dies again
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            coord.recover(q)
+        self.assertIn("GAVE UP 0x7100000300", out.getvalue())
+        self.assertEqual((q[0]["status"], q[0]["attempts"][-1]["outcome"]), ("failed", "skipped"))
+        self.assertEqual(coord.wave(q, 8, cfg={}), [])   # never handed out again
+
+    def run_main(self, q, *argv):
+        (self.out / "queue.json").write_text(json.dumps(q), encoding="utf-8")
+        with mock.patch.object(coord, "Q", self.out / "queue.json"), \
+                mock.patch.object(coord, "stop_line", lambda q: None), \
+                mock.patch.object(coord, "wave", lambda q, k, per=None: []), \
+                mock.patch.object(coord.sys, "argv", ["coord.py", *argv]), \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            coord.main()
+        return json.loads((self.out / "queue.json").read_text(encoding="utf-8")), out.getvalue()
+
+    def test_wave_without_ended_leaves_a_running_job_alone(self):
+        self.count("7100000100", [(70.0, "operations", False)], "src/game/CFoo/CFoo_Fall_l000100.cpp")
+        live = [self.running("7100000100"), self.running("7100000300")]   # one has graded, one not yet
+        q, out = self.run_main(live, "wave", "8")
+        self.assertEqual([e["status"] for e in q], ["running", "running"])
+        self.assertEqual([e["attempts"] for e in q], [[], []])
+        self.assertNotIn("RECOVERED", out)
+        self.assertNotIn("REQUEUED", out)
+        q, out = self.run_main(live, "wave", "8", "--ended")
+        self.assertIn("RECOVERED 0x7100000100", out)
+        self.assertIn("REQUEUED 0x7100000300", out)
 
     def test_a_written_result_is_recorded_as_before(self):
         self.count("7100000100", [(90.0, "registers", False)], "src/game/CFoo/CFoo_Get_l000100.cpp")
@@ -934,27 +996,31 @@ class CoordinatorOverhead(Transcripts):
         self.assertTrue(self.coordinator("c3", printed_wave=False)["coordinator"])
         self.assertFalse(self.job()["coordinator"])
 
-    def test_it_is_reported_apart_with_both_rates(self):
+    def test_the_stop_line_s_figure_is_unchanged_and_the_parts_are_beside_it(self):
         q = [dict(entry(attempts=[attempt("match", 100)]), size=1024, status="matched")]
         worker, boss = self.job("a", addrs=(("7100000100", 1024),)), self.coordinator()
         s = meter.summary(q, [worker, boss])
         w, c = meter.dollars(worker)["total"], meter.dollars(boss)["total"]
-        self.assertEqual(s["jobs"], 1)
-        self.assertEqual(list(s["models"]), ["sonnet-5-5"])
-        self.assertAlmostEqual(s["usd_per_kb"], round(w, 4), places=4)
+        # the headline, as before: every tied transcript, the coordinator's included
+        self.assertEqual(s["jobs"], 2)
+        self.assertAlmostEqual(s["usd_per_kb"], round(w + c, 4), places=4)
+        self.assertAlmostEqual(s["workers"]["usd_per_kb"], round(w, 4), places=4)
         self.assertAlmostEqual(s["coordinator"]["usd"], round(c, 4), places=4)
-        self.assertAlmostEqual(s["usd_per_kb_with_overhead"], round(w + c, 4), places=4)
-        text = meter.report(s)
-        self.assertIn("coordinator overhead", text)
-        self.assertIn("workers only: per matched function", text)
+        text = meter.report(s, 5.0)
+        self.assertIn("the stop line's figure: per matched function", text)
+        self.assertIn("workers only (not the stop line's figure)", text)
+        self.assertIn("coordinator overhead (inside the stop line's figure, as before)", text)
 
-    def test_the_stop_line_reads_the_workers_rate(self):
+    def test_the_stop_line_counts_the_coordinator_as_before(self):
         q = [dict(entry(attempts=[attempt("match", 100)]), size=1024, status="matched")]
         worker, boss = self.job("a", addrs=(("7100000100", 1024),)), self.coordinator()
-        w = meter.dollars(worker)["total"]
-        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": w * 1.01, "stop_after": 1}, [worker, boss]))
-        with contextlib.redirect_stderr(io.StringIO()):   # the coordinator alone is no worker to read
-            self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": 0.0001, "stop_after": 1}, [boss]))
+        w, c = meter.dollars(worker)["total"], meter.dollars(boss)["total"]
+        self.assertIsNone(coord.stop_line(q, {"stop_usd_per_kb": (w + c) * 1.01, "stop_after": 1}, [worker, boss]))
+        why = coord.stop_line(q, {"stop_usd_per_kb": w * 1.01, "stop_after": 1}, [worker, boss])
+        self.assertTrue(why.startswith("STOP LINE"))       # over the line once the coordinator's cost is in
+        self.assertIn("workers only (not the stop line's figure)", why)
+        # the coordinator's transcript alone is still read, as before: the line applies
+        self.assertTrue(coord.stop_line(q, {"stop_usd_per_kb": 0.0001, "stop_after": 1}, [boss]).startswith("STOP"))
 
 
 if __name__ == "__main__":

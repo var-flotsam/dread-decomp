@@ -57,17 +57,23 @@ worktree. `PY` below is `.venv/Scripts/python`.
 
 ## Workers
 
-4. `PY tools/batch/lean/coord.py wave 8` prints up to 8 JSON jobs `{addr, addrs, model, prompt}`, each with up to
+4. `PY tools/batch/lean/coord.py wave 8` (`wave 8 --ended` for every wave after the first: below) prints up to 8 JSON jobs `{addr, addrs, model, prompt}`, each with up to
    `--per-worker` functions of one unit (`prepare.py`'s value unless given here). In ONE message,
    start one Agent per job (subagent_type lean-worker, model = the job's model, prompt = the job's
    prompt verbatim, description "lean <addr>"), all in the foreground so the wave returns together. Don't
    inspect their work. Then the next wave, until it prints QUEUE EMPTY. After an interrupted wave:
    `coord.py reset-running`.
-   - `wave` (and `land` and `file`) take every worker of the waves before to have returned. A function whose
-     worker ended without its result file (a stall, a worker that stopped early) gets one rebuilt from try.py's
-     count, printed as `RECOVERED 0x<addr>` (its outcome, best score, graded runs and the file last graded);
-     one try.py never counted goes back in the queue (`REQUEUED`). Nothing to write by hand. Mention each
-     `RECOVERED` line in the pull request's kit notes.
+   - `--ended` (on `wave`, `land`, `file` or `record`) says every worker you started has returned. Pass it
+     only then: the next `wave` after a wave whose Agent calls all came back (foreground, as above), and `land`
+     and `file` once the last wave is back. Never pass it while any worker may still be running (a background
+     agent, a wave you did not wait for): a live job would be closed under its worker, lose try.py's budget cap,
+     and have its own result dropped. Without it, a running job is left alone, as before. With it, a function
+     whose worker ended without its result file (a stall, a worker that stopped early) gets one rebuilt from
+     try.py's count, printed as `RECOVERED 0x<addr>` (the grade of the last graded run, best score, graded runs
+     and the file last graded); one try.py never counted goes back in the queue once (`REQUEUED`) and is
+     finished as failed the second time (`GAVE UP`). Nothing to write by hand. Mention each `RECOVERED`,
+     `REQUEUED` and `GAVE UP` line in the pull request's kit notes. A rebuilt match counts as matched (stop line
+     included) only once `land` has graded it again.
    - `lean-worker` (`.claude/agents/lean-worker.md`) carries only the tools a worker uses, no connectors
      and no `CLAUDE.md` (`worker.md` and the definition hold the rules a worker needs), so each worker
      starts smaller: the start is paid on every request a worker makes, a quarter to four fifths of a run's
@@ -84,18 +90,19 @@ or `differs`. Everything but a match is in
 
 ## After the workers
 
-5. **Matches.** `PY tools/batch/lean/coord.py land` grades each again, checks its declarations against the
+5. **Matches.** `PY tools/batch/lean/coord.py land --ended` (once every worker is back: step 4) grades each again, checks its declarations against the
    tree and stages it (or refuses, staging nothing, when a verifier file changed: step 2). Fix what it lists (include the header, or copy the listed signature); a match you
    cannot fix waits in `drafts/` (the command it prints). The landed function's old draft and its row of
    `drafts/INDEX.csv` are removed and staged with it (`drafts.py absorb`); a draft it could not retire is named.
-6. **Everything else becomes a draft.** `PY tools/batch/lean/coord.py file --tag <run>` files each non-match
+6. **Everything else becomes a draft.** `PY tools/batch/lean/coord.py file --tag <run> --ended` files each non-match
    under `drafts/` with a graded row of `drafts/INDEX.csv` and lists the registers-only ones in
    `build/lean/registers.txt` (LF line ends). Each draft is graded as the worker graded it, its relative
    includes written for the worker's `src/` folder. A text that does not compile prints `FILING FAILED`, is
    counted in the last line, and makes the command exit 1: look at it before going on (the draft already
-   filed, if any, stays). The grade filing gives a text is the one `stats` and `usage.py` count: a worker whose
-   budget was spent may have left a last edit try.py never graded, so each row whose filed grade is not the
-   worker's outcome is printed (`FILED GRADE DIFFERS`); a filed `match` goes into `src/` at step 8. A draft keeps
+   filed, if any, stays). A worker whose budget was spent may have left a last edit try.py never graded, which
+   filing grades: each row whose filed grade is not the worker's outcome is printed (`FILED GRADE DIFFERS`), and
+   `stats` and `usage.py` report those apart (`filed_grade_differs`, "filed as match, not landed"), never in the
+   headline matched count or the stop line; a filed `match` goes into `src/` at step 8. A draft keeps
    the worker's unit-named file name (`<Unit>_<What>_l<addr>.cpp`), so step 8 lands it under that name.
    `drafts.py` refuses a malformed row of `drafts/INDEX.csv` (an unquoted comma) up front, naming its line,
    before anything is copied: quote the field and run `file` again. `coord.py` is a verifier file: a run prepared before this change keeps the old
@@ -109,7 +116,7 @@ or `differs`. Everything but a match is in
    registers-only> --write` moves a draft when every function in it matches or `tools/equiv_test.py` proves
    it (`proved`: the renaming walk or the symbolic proof; `tested`, the emulator test alone, is tier 3 and
    stays a draft), and its declarations fit the tree; the others stay, each with its reason in its row. It
-   keeps the draft's file name (a unit-named one lands as `fn_<addr>.cpp` only when its name is taken there).
+   keeps the draft's file name, and holds a draft whose name is taken there already.
    Then `PY tools/equiv_test.py --version 2.1.0 <the moved files that do not match> --write`: the `proved`
    verdict in `data/equivalence.csv` is what makes a registers-only function count.
 9. **Readability.** `PY tools/fakematch.py --unneeded-barriers --base origin/main --write` removes the
@@ -138,7 +145,8 @@ or `differs`. Everything but a match is in
 13. **Report.** `PY tools/batch/lean/usage.py` and `coord.py stats`: matches, registers-only results and
     what became of them (matched by the permuter, verified, held and why), the attempt each match came on
     (`matched_on_attempt`) and the matches with and without a reference (`references`), API-equivalent
-    dollars per matched KB and the median start against the earlier runs (`tools/batch/README.md`); usage.py
-    reports your own transcript apart, as coordinator overhead, with the rate for workers only and with it, the
+    dollars per matched KB and the median start against the earlier runs (`tools/batch/README.md`); beside the
+    stop line's figure (unchanged: your own transcript is in it when it is tied) usage.py prints the workers-only
+    figure and your coordinator overhead on lines of their own, the
     share spent on jobs where nothing matched, and one recommendation for the next batch's settings. The
     numbers go in the journal entry; the owner decides whether there is a next batch.

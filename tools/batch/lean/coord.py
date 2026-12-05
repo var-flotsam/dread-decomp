@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lean run coordinator helper (all state in build/lean/queue.json; runs in place from tools/batch/lean/).
 
-  coord.py wave <n> [--per-worker K] [--past-stop-line]
+  coord.py wave <n> [--per-worker K] [--past-stop-line] [--ended]
                           record finished results, then print the next n jobs as JSON lines
                           {"addr", "addrs", "model", "prompt"}: one Agent call each (subagent_type lean-worker,
                           model = the Agent tool's model). A job holds up to K functions of one unit that get the
@@ -9,11 +9,12 @@
                           own budget. Hands out nothing, and exits 3, once the run is over its stop line (below)
   coord.py record [--ended]
                           fold build/lean/results/*.json into the queue (wave, land and file do this first).
-                          wave, land and file (and record --ended) then take every job still running to have
-                          ended with its worker: one with no result file gets one rebuilt from try.py's count
-                          (build/lean/attempts/<addr>.json: the graded runs and the file last graded), printed
-                          as RECOVERED; one try.py never counted is requeued (REQUEUED). `record` alone may run
-                          while workers are still at work, so it rebuilds nothing
+                          --ended (on record, wave, land and file): the coordinator says every worker it started
+                          has returned, so a job still running has ended without its result file. Each gets one
+                          rebuilt from try.py's count (build/lean/attempts/<addr>.json: the graded runs and the
+                          file last graded; the outcome is the last run's grade), printed as RECOVERED; one try.py
+                          never counted is requeued once (REQUEUED), then finished as failed (GAVE UP). Without
+                          --ended a running job is left alone, as before (a worker may still be at work)
   coord.py land           grade every match again, check its declarations against the tree and `git add` it;
                           a file that does not match any more becomes a draft. The landed function's old draft
                           (file and drafts/INDEX.csv row) is removed and staged with it (drafts.py absorb).
@@ -75,6 +76,7 @@ OUT = ROOT / "build" / "lean"
 Q = OUT / "queue.json"
 PY = sys.executable
 RETRY_AT = 75
+MAX_REQUEUES = 1         # recover: times a job its worker never graded goes back in the queue
 VERSION = "2.1.0"
 STOP_USD_PER_KB = 5.00   # the default line, API-equivalent dollars per matched KB (module docstring)
 STOP_AFTER = 20          # functions with a recorded attempt before the line applies
@@ -204,13 +206,19 @@ def fold(e, r, state=None):
 
 def recovered(e, state):
     """The result a worker that ended without writing one would have written, from try.py's count (`state`).
-    `file` is the last file try.py graded for the job when it is the job's own (own_draft), else left out:
-    filing then takes build/lean/drafts/<addr>.cpp."""
+    The outcome is the grade of the last graded run, the one of the file try.py saved (a match followed by a
+    differing run is `differs`): `match` only when that run matched and the file is the job's own (own_draft),
+    `registers` or `order` by its KIND, else `differs`. A count an older try.py wrote has no saved file: it is
+    `differs`, whatever its runs. `file` is set only when it is the job's own; otherwise filing takes
+    build/lean/drafts/<addr>.cpp."""
     runs = state.get("graded") or []
     best = max((g["score"] for g in runs), default=0.0)
     path, _ = own_draft(e, state.get("file"))
-    kind = (runs[-1].get("kind") or "").split(" ")[0] if runs else ""
-    if any(g["match"] for g in runs) and path is not None:
+    last = runs[-1] if runs else {}
+    kind = (last.get("kind") or "").split(" ")[0]
+    if not state.get("file"):
+        outcome = "differs"
+    elif last.get("match") and path is not None:
         outcome = "match"
     else:
         outcome = kind if kind in ("registers", "order") else "differs"
@@ -223,19 +231,28 @@ def recovered(e, state):
 
 
 def recover(q):
-    """For each job still running once its worker has ended (wave, land and file take every worker of the waves
-    before to have returned) with no build/lean/results/*.json: rebuild its result from try.py's count and fold it
-    in, saying so; a job try.py never counted is requeued (as reset-running does). Run after record. Returns the
-    number rebuilt."""
+    """For each job still running, run only when the coordinator says every worker has returned (`--ended`), with
+    no build/lean/results/*.json: rebuild its result from try.py's count and fold it in, saying so. A job try.py
+    never counted is requeued once (as reset-running does, counted in the entry's `requeues`); the second time its
+    worker ends so, it is finished as a failure (`skipped`, best 0), so it is never handed out for ever. Run after
+    record. Returns the number rebuilt."""
     n = 0
     for e in q:
         if e["status"] != "running":
             continue
         state = graded(e)
         if state is None:
+            if e.get("requeues", 0) >= MAX_REQUEUES:
+                fold(e, {"addr": e["addr"], "outcome": "skipped", "best": 0, "attempts": 0, "recovered": True,
+                         "blocker": f"its worker ended before try.py graded a run, {e['requeues'] + 1} times"})
+                e["status"] = "failed"
+                print(f"GAVE UP 0x{e['addr']}: its worker ended again before try.py graded a run; finished as failed")
+                continue
+            e["requeues"] = e.get("requeues", 0) + 1
             e["status"] = "queued"
             e.pop("running_model", None)
-            print(f"REQUEUED 0x{e['addr']}: its worker ended with no result file and try.py never counted a run of it")
+            print(f"REQUEUED 0x{e['addr']}: its worker ended with no result file and try.py never counted a run of it "
+                  f"(requeue {e['requeues']} of {MAX_REQUEUES})")
             continue
         r = recovered(e, state)
         fold(e, r, state)
@@ -280,8 +297,10 @@ def wave(q, k, per_worker=None, cfg=None):
 
 
 def stop_line(q, cfg=None, jobs=None):
-    """Why the run stops here, or None to go on. `jobs`: the run's worker jobs (usage.tied_jobs), read from the
-    transcripts when not given."""
+    """Why the run stops here, or None to go on. `jobs`: the run's transcripts tied to the queue (usage.tied_jobs),
+    read from the transcripts when not given. The line reads usage.summary's `usd_per_kb`, which counts as it did
+    before 2026-12-05: every tied transcript, the coordinator's included when it is tied, over the KB of the queue's
+    `matched` functions (a rebuilt match not yet graded again by land, and a filed draft, are not among them)."""
     cfg = CFG if cfg is None else cfg
     line = float(cfg.get("stop_usd_per_kb", STOP_USD_PER_KB))
     after = int(cfg.get("stop_after", STOP_AFTER))
@@ -290,7 +309,6 @@ def stop_line(q, cfg=None, jobs=None):
         return None
     if jobs is None:
         jobs = usage.tied_jobs(q, usage.transcripts())
-    jobs = [j for j in jobs if not j.get("coordinator")]   # the workers' rate; the coordinator is overhead
     if not jobs:
         print(f"coord: no worker transcripts tied to the queue, so the stop line (${line:.2f} per matched KB) "
               "is not applied to this wave", file=sys.stderr)
@@ -302,7 +320,8 @@ def stop_line(q, cfg=None, jobs=None):
     rate = "nothing matched" if s["usd_per_kb"] is None else f"${s['usd_per_kb']:.2f} per matched KB"
     return (f"STOP LINE: {finished} functions finished, {s['matched']} matched ({s['matched_kb']:.1f} KB), "
             f"${spent:.2f} API-equivalent: {rate}, over the line of ${line:.2f} (build/lean/config.json). "
-            "No jobs handed out; going on is the owner's call (wave --past-stop-line).")
+            "No jobs handed out; going on is the owner's call (wave --past-stop-line)."
+            + "".join(f"\n  {x}" for x in usage.beside_the_line(s)))
 
 
 def land(q):
@@ -326,6 +345,7 @@ def land(q):
         r = subprocess.run([PY, str(KIT / "try.py"), f], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0 and "RELOC" not in r.stdout:
             ok.append(f)
+            last["regraded"] = True   # a rebuilt (RECOVERED) match counts as matched from here (usage.summary)
         else:
             print("NOT A MATCH NOW (it will be filed as a draft):", f, r.stdout.strip().splitlines()[0:1])
             e["status"], last["outcome"] = "failed", "differs"
@@ -507,44 +527,36 @@ def attempt_stats(q):
     jobs = [a for e in q for a in e["attempts"] if "graded" in a]
     on = Counter(a["matched_on"] for a in jobs if a.get("outcome") == "match" and a.get("matched_on"))
     shown = {str(k): on[k] for k in sorted(on)}
-    # a text the worker left ungraded once its budget was spent, which filing graded as a match
-    late = sum(1 for e in q if e["attempts"] and usage.status_of(e) == "matched"
-               and e["attempts"][-1].get("outcome") != "match")
-    if late:
-        shown["after the budget"] = late
-    refs = Counter(("with a reference" if e.get("refs") else "without a reference", usage.status_of(e)) for e in q
+    refs = Counter(("with a reference" if e.get("refs") else "without a reference", e["status"]) for e in q
                    if e["attempts"] and "refs" in e)
-    return {"matched_on_attempt": shown,
-            "graded_attempts": sum(len(a["graded"]) for a in jobs),
-            "references": {f"{k}/{s}": c for (k, s), c in sorted(refs.items())}}
-
-
-FILED_OUTCOME = {"matched": "match", "registers": "registers", "failed": "differs"}
-
-
-def counted_outcome(e, a):
-    """The outcome counted for attempt a of e: the worker's, but for the last attempt of a function whose filed grade
-    (coord.py file) says otherwise, the filed one."""
-    if a is not e["attempts"][-1] or "filed" not in e:
-        return a["outcome"]
-    status = usage.status_of(e)
-    return a["outcome"] if STATUS.get(a["outcome"], "failed") == status else FILED_OUTCOME[status]
+    out = {"matched_on_attempt": shown,
+           "graded_attempts": sum(len(a["graded"]) for a in jobs),
+           "references": {f"{k}/{s}": c for (k, s), c in sorted(refs.items())}}
+    # a text the worker left ungraded once its budget was spent, which filing graded as a match: on its own line,
+    # never inside the counts above (it is a draft until drafts.py promote lands it)
+    late = [f"0x{e['addr']}" for e in q if usage.status_of(e) == "matched" and e["status"] != "matched"]
+    if late:
+        out["filed_as_match_not_landed"] = late
+    return out
 
 
 def stats(q):
-    """Counts by status, by model and outcome, and by tier. A function filed as a draft is counted by the grade
-    filing gave it (usage.status_of), which may differ from its worker's word: rows that do are listed."""
-    st = Counter(usage.status_of(e) for e in q)
-    att = Counter((a["model"], counted_outcome(e, a)) for e in q for a in e["attempts"])
+    """Counts by the queue's status (the workers' word, land's regrade), by model and outcome, and by tier, as
+    before. Beside them, on their own: each function whose filed grade (coord.py file) is not its worker's outcome
+    (`filed_grade_differs`), the matches among them (`filed_as_match_not_landed`), and the status counts with the
+    filed grades taken (`status_with_filed_grades`)."""
+    st = Counter(e["status"] for e in q)
+    att = Counter((a["model"], a["outcome"]) for e in q for a in e["attempts"])
     tiers = {}
     for e in q:
         t = tiers.setdefault(e["tier"] + ("/prior" if e["prior"] else ""), Counter())
-        t[usage.status_of(e)] += 1
+        t[e["status"]] += 1
     moved = {f"0x{e['addr']}": f"{e['attempts'][-1].get('outcome')} -> {e['filed']['difference']}" for e in q
              if "filed" in e and e["attempts"] and usage.status_of(e) != e["status"]}
+    extra = {"filed_grade_differs": moved, "status_with_filed_grades": Counter(usage.status_of(e) for e in q)} \
+        if moved else {}
     print(json.dumps({"status": st, "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
-                      "tiers": tiers, **attempt_stats(q), **({"filed_grade_differs": moved} if moved else {})},
-                     default=dict))
+                      "tiers": tiers, **attempt_stats(q), **extra}, default=dict))
 
 
 def main():
@@ -554,8 +566,8 @@ def main():
     q = load()
     if cmd in ("record", "wave", "land", "file"):
         n = record(q)
-        # every worker of the waves before has returned by now (`record` alone may run mid-wave: --ended says not)
-        r = recover(q) if cmd != "record" or "--ended" in sys.argv else 0
+        # only the coordinator knows that every worker it started has returned: it says so with --ended
+        r = recover(q) if "--ended" in sys.argv else 0
         save(q)
         if cmd == "record":
             print(f"recorded {n}" + (f", rebuilt {r} from try.py's count" if r else ""))

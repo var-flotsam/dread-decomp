@@ -222,19 +222,37 @@ class Names(unittest.TestCase):
         self.assertFalse((self.root / first["file"]).exists())   # the old draft goes with its row
         self.assertTrue((self.root / row["file"]).is_file())
 
-    def test_promote_lands_it_under_its_name_or_fn_addr_when_that_is_taken(self):
+    def test_promote_lands_it_under_its_own_name(self):
         named = "drafts/game/CFoo/CDoorEmmyFXComponent_Shake_l7b583c.cpp"
         dst = self.root / "src" / "game" / "CFoo" / "CDoorEmmyFXComponent_Shake_l7b583c.cpp"
-        self.assertEqual(drafts.landing(named, 0x71007b583c), dst)
-        self.assertEqual(drafts.landing("drafts/game/CFoo/fn_71007b583c.cpp", 0x71007b583c),
-                         dst.with_name("fn_71007b583c.cpp"))
-        dst.parent.mkdir(parents=True)
-        dst.write_text("", encoding="utf-8")
-        self.assertEqual(drafts.landing(named, 0x71007b583c), dst.with_name("fn_71007b583c.cpp"))
-        dst.with_name("fn_71007b583c.cpp").write_text("", encoding="utf-8")
-        self.assertEqual(drafts.landing(named, 0x71007b583c), dst)   # both taken: promote holds it ("exists")
-        self.assertEqual(drafts.landing("drafts/game/CFoo/fn_71007b583c.cpp", 0x71007b583c),
-                         dst.with_name("fn_71007b583c.cpp"))
+        self.assertEqual(drafts.landing(named), dst)
+        self.assertEqual(drafts.landing("drafts/game/CFoo/fn_71007b583c.cpp"), dst.with_name("fn_71007b583c.cpp"))
+
+    def test_promote_holds_a_draft_whose_name_is_taken_and_lands_no_second_file(self):
+        import argparse
+        import contextlib
+        import io
+        from unittest import mock
+        named = "drafts/game/CFoo/CDoorEmmyFXComponent_Shake_l7b583c.cpp"
+        (self.root / named).parent.mkdir(parents=True)
+        (self.root / named).write_text("void fn_71007b583c() {}\n", encoding="utf-8")
+        taken = self.root / "src" / "game" / "CFoo" / "CDoorEmmyFXComponent_Shake_l7b583c.cpp"
+        taken.parent.mkdir(parents=True)
+        taken.write_text("void fn_71007b583c() {}\n", encoding="utf-8")
+        row = {"address": "0x71007b583c", "file": named, "difference": "match", "note": ""}
+        found = [{"address": 0x71007b583c, "name": "fn_71007b583c", "difference": "match"}]
+        out = io.StringIO()
+        with mock.patch.object(drafts, "read_index", lambda: [row]), \
+                mock.patch.object(drafts, "functions", lambda src: found), \
+                mock.patch.object(drafts, "write_index", lambda rows: None), \
+                mock.patch.dict(drafts._state, {"defined": set()}), contextlib.redirect_stdout(out):
+            args = argparse.Namespace(files=[self.root / named], jobs=1, functional=False, verdicts=None,
+                                      version="2.1.0", write=True)
+            self.assertEqual(drafts.cmd_promote(args), 0)
+        self.assertIn("held   0x71007b583c", out.getvalue())
+        self.assertIn("CDoorEmmyFXComponent_Shake_l7b583c.cpp exists", out.getvalue())
+        self.assertEqual(sorted(p.name for p in taken.parent.iterdir()), [taken.name])   # no fn_<addr>.cpp beside it
+        self.assertTrue((self.root / named).is_file())
 
 
 class FileVerdicts(unittest.TestCase):
