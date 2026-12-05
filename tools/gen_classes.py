@@ -128,11 +128,14 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # yet, and a component's header needs no more of its definition's class than the name.
     "CActor*": ("CActor*", 8, 8, "class CActor;"),
     "CActorComponentDef*": ("CActorComponentDef*", 8, 8, "class CActorComponentDef;"),
+    # The tree a behaviour node belongs to (behaviortree::CBehavior's `tree`); a node's header needs only the name.
+    "behaviortree::CBehaviorTree*": (
+        "behaviortree::CBehaviorTree*", 8, 8, "namespace behaviortree { class CBehaviorTree; }"),
     # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
     "void*": ("void*", 8, 8, None),
-    # CCharClassComponent's table of 0x98-byte entries (game/UnkCharClassEntry.h defines the entry).
-    "base::global::CRntVector<UnkCharClassEntry_ovb0127>": (
-        "base::global::CRntVector<UnkCharClassEntry_ovb0127>", 0x28, 8, "game/UnkCharClassEntry.h"),
+    # CCharClassComponent's functions (game/ComponentFunction.h defines the element).
+    "base::global::CRntVector<ComponentFunction>": (
+        "base::global::CRntVector<ComponentFunction>", 0x28, 8, "game/ComponentFunction.h"),
 }
 KINDS = ("vtable", "ctor", "dtor", "static", "plain")
 

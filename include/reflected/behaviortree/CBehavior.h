@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CEntity;
+namespace behaviortree { class CBehaviorTree; }
 struct WeakHandle;
 
 namespace behaviortree {
@@ -26,8 +28,8 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CBehavior() override;
-    void* field_0x10;  // 0x10: what the behaviour runs in; the type it points to is not shown
-    void* field_0x18;  // 0x18: the object the behaviour acts for; not a plain CActor (whose reflected size is 0x1b8), so the type is not shown
+    behaviortree::CBehaviorTree* tree;  // 0x10: the behaviour tree the node belongs to (the name is inferred)
+    CEntity* entity;  // 0x18: the entity the behaviour acts for: the entity of the AI component that runs the tree (the name is inferred)
     WeakHandle* parent;  // 0x20: a weak reference to the node that holds this one, a composite or a decorator (the name is inferred)
     s32 status;  // 0x28: the behaviour's status (the name is inferred; no enum is reflected for it)
 };
@@ -35,8 +37,8 @@ public:
 static_assert(sizeof(behaviortree::CBehavior) == 0x30, "behaviortree::CBehavior size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(behaviortree::CBehavior, field_0x10) == 0x10, "behaviortree::CBehavior::field_0x10");
-static_assert(offsetof(behaviortree::CBehavior, field_0x18) == 0x18, "behaviortree::CBehavior::field_0x18");
+static_assert(offsetof(behaviortree::CBehavior, tree) == 0x10, "behaviortree::CBehavior::tree");
+static_assert(offsetof(behaviortree::CBehavior, entity) == 0x18, "behaviortree::CBehavior::entity");
 static_assert(offsetof(behaviortree::CBehavior, parent) == 0x20, "behaviortree::CBehavior::parent");
 static_assert(offsetof(behaviortree::CBehavior, status) == 0x28, "behaviortree::CBehavior::status");
 #pragma GCC diagnostic pop

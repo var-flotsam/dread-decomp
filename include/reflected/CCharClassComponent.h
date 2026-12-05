@@ -7,7 +7,7 @@
 
 #include "reflected/CActorComponentDef.h"
 #include "base/reflection/ReflectedClass.h"
-#include "game/UnkCharClassEntry.h"
+#include "game/ComponentFunction.h"
 #include "types.h"
 
 class CCharClassComponent : public CActorComponentDef {
@@ -27,10 +27,10 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassComponent() override;
-    base::global::CRntVector<UnkCharClassEntry_ovb0127> entries;  // 0x30: the table of entries the component reads from its file (the name is inferred; the entry type has none yet)
+    base::global::CRntVector<ComponentFunction> functions;  // 0x30: the functions the component calls on the entity's component of its name when the entity is created or reset (the name is from mercury-engine-data-structures; the element type's name is inferred, game/ComponentFunction.h)
 };
 static_assert(sizeof(CCharClassComponent) == 0x58, "CCharClassComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(CCharClassComponent, entries) == 0x30, "CCharClassComponent::entries");
+static_assert(offsetof(CCharClassComponent, functions) == 0x30, "CCharClassComponent::functions");
 #pragma GCC diagnostic pop
