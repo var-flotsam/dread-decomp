@@ -36,7 +36,9 @@ struct UnkGameManagerIdTable {
     u8 pad_0xa08[0xb08 - 0xa08];
     base::global::CStrId field_0xb08;
     base::global::CStrId field_0xb10;
-    u8 pad_0xb18[0xcc8 - 0xb18];
+    u8 pad_0xb18[0xc80 - 0xb18];
+    base::global::CStrId field_0xc80;
+    u8 pad_0xc88[0xcc8 - 0xc88];
     base::global::CStrId field_0xcc8;
     u8 pad_0xcd0[0xd30 - 0xcd0];
     base::global::CStrId field_0xd30;
@@ -92,7 +94,9 @@ struct UnkGameManagerIdTable {
     base::global::CStrId field_0x16d8;
     u8 pad_0x16e0[0x1770 - 0x16e0];
     base::global::CStrId field_0x1770;
-    u8 pad_0x1778[0x17a0 - 0x1778];
+    u8 pad_0x1778[0x1780 - 0x1778];
+    base::global::CStrId field_0x1780;
+    u8 pad_0x1788[0x17a0 - 0x1788];
     base::global::CStrId field_0x17a0;
     u8 pad_0x17a8[0x17e0 - 0x17a8];
     base::global::CStrId field_0x17e0;

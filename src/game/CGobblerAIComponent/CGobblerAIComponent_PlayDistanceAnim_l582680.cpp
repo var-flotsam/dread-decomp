@@ -23,11 +23,10 @@ struct UnkGobblerAI_l582680 {
     UnkActor* owner;  // 0x30
 };
 
-// The id table's slot at +0x8c0 from its +0xb18 padding: UnkGameManagerIdTable has no member for +0xc80 yet.
+// The request's id: the game's id table's slot at +0xc80.
 inline u64 RequestHash_l582680() {
     static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    const CStrId& id = reinterpret_cast<const CStrId*>(&s_table)[0xc80 / sizeof(CStrId)];
-    return static_cast<const StringPoolEntry*>(id.data)->Key();
+    return static_cast<const StringPoolEntry*>(s_table.field_0xc80.data)->Key();
 }
 
 static inline void Send_l582680(void* animation, u64 hash, const void* desc, base::reflection::UnkReflTypeIdArg* mode,
@@ -43,12 +42,16 @@ void fn_7100582680(UnkGobblerAI_l582680* self, UnkActor* other) {
     if (!animation)
         return;
     f32 distance = fabsf(self->owner->field_0x44 - other->field_0x44);
+    // goto: the jumps skip the argument slots' declarations below, so they get no lifetime markers and each
+    // send keeps slots of its own (frame 0x70), as in the original; an if/else chain or early returns with
+    // the slots at function scope let the compiler share them (frame 0x40).
     if (distance >= 600.0f)
         goto far;
+    // goto: as above.
     if (distance < 600.0f && distance >= 500.0f)
         goto mid;
+    // goto: as above.
     goto rest;
-    // The gotos skip these declarations, so they get no lifetime markers and keep slots of their own.
     base::reflection::UnkReflTypeIdArg far_mode, far_mask;
     base::reflection::UnkReflTypeIdArg mid_mode, mid_mask;
     base::reflection::UnkReflTypeIdArg near_mode, near_mask;

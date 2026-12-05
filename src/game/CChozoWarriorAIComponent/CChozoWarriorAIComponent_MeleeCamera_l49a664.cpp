@@ -25,11 +25,10 @@ struct UnkImpactAI_l108b98;
 void CSynchronizedBlockCameraCtrl_SetTarget(UnkSyncBlockCameraTarget* self, UnkWeakTarget* target);
 void fn_7101108b98(UnkImpactAI_l108b98* self);
 
-// The melee camera's id: the slot at +0x1780 of the game's id table, which the table's header has not
-// laid out yet.
+// The melee camera's id: the game's id table's slot at +0x1780.
 inline const CStrId& MeleeCameraId_l49a664() {
     static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    return *reinterpret_cast<const CStrId*>(reinterpret_cast<const char*>(&s_table) + 0x1780);
+    return s_table.field_0x1780;
 }
 
 // A CMeleeCameraCtrl: its FX preset, the direction it looks along and its tuning.
