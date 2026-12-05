@@ -52,8 +52,6 @@ static inline bool UnkNear(f32 a, f32 b) {
     return a - kSamePointEpsilon <= b && a + kSamePointEpsilon >= b;
 }
 
-// NON_MATCHING(minor): the box's x0 and x1 live in swapped registers (s3/s2), the border test
-// compares y1 before y0, and the normal's z store is scheduled before the first distance compare.
 bool fn_710012b7f0(const UnkSweep2D* seg, const UnkBox2D* box, UnkContact2D* out, s32 mode) {
     CVector2D dir;
     UnkCopy(dir, seg->delta);
@@ -76,7 +74,7 @@ bool fn_710012b7f0(const UnkSweep2D* seg, const UnkBox2D* box, UnkContact2D* out
     f32 py = sy + enter * dir.y;
     if (enter == 0.0f) {
         // Starting inside the box is no hit; starting on its border is one unless `mode` has bit 1.
-        if (!(py == y1 || py == y0 || px == x1 || px == x0))
+        if (!(py == y0 || py == y1 || px == x1 || px == x0))
             return false;
         if (UnkNear(px, sx) && UnkNear(py, sy))
             return (mode & 2) == 0;
@@ -85,10 +83,10 @@ bool fn_710012b7f0(const UnkSweep2D* seg, const UnkBox2D* box, UnkContact2D* out
     // The normal of the nearest face.
     CVector2D face;
     CVector3D normal;
+    f32 best = __builtin_fabsf(px - x0);
     normal.x = -1.0f;
     normal.y = 0.0f;
     normal.z = 0.0f;
-    f32 best = __builtin_fabsf(px - x0);
     f32 dist = __builtin_fabsf(px - x1);
     if (dist < best) {
         best = dist;

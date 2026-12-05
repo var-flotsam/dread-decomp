@@ -4188,7 +4188,7 @@ address,size,name,name_source,subsystem,status
 0x71009da040,104,CRumbleComponent_MarkRumbleStopped,inferred,game/components?,O
 0x71009da0a8,104,fn_71009da0a8,unknown,game/components?,O
 0x71009da110,292,fn_71009da110,unknown,game/components?,m
-0x71009da234,304,fn_71009da234,unknown,game/components?,U
+0x71009da234,304,fn_71009da234,unknown,game/components?,O
 0x71009da364,548,CRumbleComponent_UpdateRumblePositions,inferred,game/components?,O
 0x71009da588,684,fn_71009da588,unknown,game/components?,U
 0x71009da834,192,fn_71009da834,unknown,game/components?,O

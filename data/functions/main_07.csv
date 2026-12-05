@@ -3464,7 +3464,7 @@ address,size,name,name_source,subsystem,status
 0x71007af56c,56,fn_71007af56c,unknown,game?,O
 0x71007af5a4,4,fn_71007af5a4,unknown,game?,O
 0x71007af5a8,36,fn_71007af5a8,unknown,game?,O
-0x71007af5cc,792,fn_71007af5cc,unknown,game?,U
+0x71007af5cc,792,fn_71007af5cc,unknown,game?,O
 0x71007af8e4,64,fn_71007af8e4,unknown,game?,O
 0x71007af924,28,fn_71007af924,unknown,game?,O
 0x71007af940,8,CDeathCameraCtrl::refl_Equals,reflection,game,O

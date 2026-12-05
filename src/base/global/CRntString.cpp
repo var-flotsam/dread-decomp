@@ -202,12 +202,12 @@ CRntString CRntString_Concat(const CRntString* a, const CRntString* b) {
     return result;
 }
 
-// NON_MATCHING(minor): as fn_710007eee0 (the order of the result's initial stores).
 CRntString CRntString_ConcatCStringFirst(const char* a, const CRntString* b) {
     u32 a_length = a ? strlen(a) : 0;
-    u32 total = b->length + a_length;
     const char* b_data = b->data;
+    u32 b_length = b->length;
     CRntString result;
+    u32 total = a_length + b_length;
     CRntString_SetText(&result, nullptr, total, 0);
     if (total) {
         if (a)

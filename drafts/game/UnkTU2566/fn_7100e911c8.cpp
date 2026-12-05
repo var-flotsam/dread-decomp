@@ -72,8 +72,6 @@ struct UnkMmOwner_b0199 {
     f32 cam[9];           // 0xd63d6c
 };
 
-UnkGameManagerTarget* fn_7100decab0(UnkGameManager*);
-UnkGameManagerTarget* fn_7100decab0(UnkGameManager* self);
 void fn_7100e796c4(void* target, const UnkBox* box, const UnkBox* bounds);
 bool fn_710113d83c(void*);
 UnkMinimapRect fn_7100e94e10();
@@ -87,9 +85,10 @@ void fn_7100e911c8(UnkMmOwner_b0199* self) {
         return;
     if (!reinterpret_cast<bool (*)(UnkCameraCtrl*)>(cam->vtable[0x110 / 8])(cam))
         return;
+    f32 x = self->cam[0];
     f32 margin = self->margin;
-    const f32* p = (const f32*)((u8*)self + 0xd63d6c);
-    UnkMinimapRect box(p[0] - margin, p[1] - margin, margin + p[0], margin + p[1]);
+    f32 y = self->cam[1];
+    UnkMinimapRect box(x - margin, y - margin, x + margin, y + margin);
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if (player) {
         void* x = *(void**)((u8*)player + 0x260);

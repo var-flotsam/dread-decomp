@@ -181,16 +181,14 @@ u64 CRntFile_Fill(CRntFile* file, s32 value, u64 size) {
 
 // Reads a string in place: points `out` at the position and moves the position past the string's
 // terminator, or on by 0x200 bytes when none comes first; returns the bytes passed.
-// NON_MATCHING(minor): the original reloads the position and the block in every pass of the loop
-// (and loads the block before storing the position); Clang keeps the position in a register and
-// counts from it. The behaviour is the same.
 s64 CRntFile_ReadCString(void* stream, const char** out) {
     CRntFile* file = static_cast<CRntFile*>(stream);
     *out = reinterpret_cast<const char*>(file->data + file->position);
     s32 count = 0;
     while (count != 0x200) {
+        char c = file->data[file->position++];
         ++count;
-        if (file->data[file->position++] == '\0')
+        if (c == '\0')
             break;
     }
     return count;

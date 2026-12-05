@@ -1,5 +1,5 @@
 address,size,name,name_source,subsystem,status
-0x7100100088,232,fn_7100100088,unknown,unknown,m
+0x7100100088,232,fn_7100100088,unknown,unknown,O
 0x7100100170,336,fn_7100100170,unknown,script/bindings?,U
 0x71001002c0,220,fn_71001002c0,unknown,engine/base?,O
 0x710010039c,336,fn_710010039c,unknown,unknown,O
@@ -1024,7 +1024,7 @@ address,size,name,name_source,subsystem,status
 0x710012a9a0,2336,fn_710012a9a0,unknown,unknown,M
 0x710012b2c0,108,fn_710012b2c0,unknown,unknown,O
 0x710012b330,1212,fn_710012b330,unknown,game/components?,U
-0x710012b7f0,772,fn_710012b7f0,unknown,unknown,m
+0x710012b7f0,772,fn_710012b7f0,unknown,unknown,O
 0x710012bb00,464,fn_710012bb00,unknown,unknown,m
 0x710012bcd0,412,fn_710012bcd0,unknown,unknown,U
 0x710012be70,824,fn_710012be70,unknown,unknown,m
@@ -3990,7 +3990,7 @@ address,size,name,name_source,subsystem,status
 0x71001cfe44,712,fn_71001cfe44,unknown,unknown,U
 0x71001d010c,748,fn_71001d010c,unknown,unknown,O
 0x71001d03f8,576,fn_71001d03f8,unknown,unknown,O
-0x71001d0638,564,fn_71001d0638,unknown,unknown,m
+0x71001d0638,564,fn_71001d0638,unknown,unknown,O
 0x71001d086c,136,fn_71001d086c,unknown,unknown,O
 0x71001d08f4,12,fn_71001d08f4,unknown,unknown,O
 0x71001d0900,160,fn_71001d0900,unknown,msapi?,O

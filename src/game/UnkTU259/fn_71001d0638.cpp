@@ -61,9 +61,9 @@ static inline void DrawItem(UnkGfx_l1d0638* self, UnkGfxItem_b0155* data, UnkRen
         state.field_0x19 = 0;
         state.field_0x0 = 0;
         state.field_0x4 = 0;
-        state.field_0x8 = 2;
         state.mode = 0;
         state.field_0x10 = 3;
+        state.field_0x8 = 2;
         state.field_0x14 = 1;
         PushStencilStateAndApply(reinterpret_cast<UnkFlags_b0237*>(&state));
         Draw(self, data);
@@ -74,7 +74,6 @@ static inline void DrawItem(UnkGfx_l1d0638* self, UnkGfxItem_b0155* data, UnkRen
     Draw(self, data);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71001d0638(UnkGlobal_710b372a98* gfx, void* item_, void* a, u32 b) {
     if (!item_)
         return;

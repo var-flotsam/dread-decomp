@@ -30,10 +30,8 @@ struct UnkMapNameId {
 
 // Whether the id's text contains `str` (an empty id's does not); reading it counts a read of the id.
 static inline bool NameHas(const CStrId& id, const char* str) {
-    StringPoolEntry* string = id.data;
-    StringPoolEntry* empty = &g_string_pool->empty;
-    ++string->reads;
-    if (id.data == empty)
+    ++id.data->reads;
+    if (id.data == &g_string_pool->empty)
         return false;
     return CRntString_Contains(&id.data->String(), str);
 }
