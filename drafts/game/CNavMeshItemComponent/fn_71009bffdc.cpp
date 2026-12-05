@@ -217,10 +217,17 @@ static inline void WriteNodeMap(UnkGameManager* manager, const CStrId& scenario,
     }
 }
 
+static inline bool NearlyEqualY(f32 a, f32 b) {
+    f32 lo = a - g_unk_7101647774;
+    f32 hi = g_unk_7101647774;
+    hi += a;
+    return !(hi < b) && !(lo > b);
+}
+
 static inline bool NearlyEqual(f32 a, f32 b) {
     f32 lo = a - g_unk_7101647774;
     f32 hi = a + g_unk_7101647774;
-    return hi >= b && lo <= b;
+    return !(lo > b) && !(hi < b);
 }
 
 // Appends the field_0x18 of each of the source's nodes whose kind is one of the navigable ones.
@@ -252,7 +259,7 @@ void fn_71009bffdc(UnkNavMeshItem_l9bffdc* self, bool force) {
         if (self->field_0x20 && actor->field_0x1b4 && self->current && self->field_0x1b8) {
             CRntVector<u64> nodes(0xf);
             UnkNavPoint_l9bffdc pos = self->current->vf_0x28();
-            if (!NearlyEqual(pos.x, g_unk_7101647780.x) || !NearlyEqual(pos.y, g_unk_7101647780.y)) {
+            if (!NearlyEqual(pos.x, g_unk_7101647780.x) || !NearlyEqualY(pos.y, g_unk_7101647780.y)) {
                 UnkTypedValue v;
                 UnkSubId_7100fc4b34 key = PositionKey(self->actor->name);
                 CBlackboard::CSection* section = fn_71010472e0(blackboard, scenario);

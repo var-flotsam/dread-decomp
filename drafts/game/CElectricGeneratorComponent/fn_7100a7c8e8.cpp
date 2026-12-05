@@ -181,11 +181,13 @@ void fn_7100a7c8e8(UnkElectricGenerator_la7c8e8* self) {
     ReadUsed(self, &used);
 
     UnkGeneratorSubAreas_la7c8e8* sub_areas = SubAreaManager();
-    for (u32 i = 0; i < self->ids.count; ++i) {
-        for (u32 j = 0; j < sub_areas->records.count; ++j) {
-            UnkGeneratorRecord_ovb0120* record = fn_7100a7cd10(&sub_areas->records, j);
+    auto* records = &sub_areas->records;
+    auto* ids = &self->ids;
+    for (u32 i = 0; i < ids->count; ++i) {
+        for (u32 j = 0; j < records->count; ++j) {
+            UnkGeneratorRecord_ovb0120* record = fn_7100a7cd10(records, j);
             CStrId name = *reinterpret_cast<const CStrId*>(record);
-            if (fn_71000ce740(&self->ids, i)->data != name.data)
+            if (fn_71000ce740(ids, i)->data != name.data)
                 continue;
 
             UnkGeneratorParts_la7c8e8* switches = RecordParts(record, 0, 4);
@@ -211,17 +213,17 @@ void fn_7100a7c8e8(UnkElectricGenerator_la7c8e8* self) {
     u64 hash = StringCrc64("BLACKOUT_LEVEL", 14);
     fn_710021a0bc(g_unk_7101d47300, &hash, &self->blackout);
     switch (self->mode) {
-    case 0:
-        if (blackout)
-            self->blackout.x = 1.0f;
-        else
-            self->blackout.x = 0.0f;
-        break;
     case 1:
         if (blackout)
             self->blackout.y = 1.0f;
         else
             self->blackout.y = 0.0f;
+        break;
+    case 0:
+        if (blackout)
+            self->blackout.x = 1.0f;
+        else
+            self->blackout.x = 0.0f;
         break;
     }
     fn_710021a0b4(g_unk_7101d47300, &hash, &self->blackout);

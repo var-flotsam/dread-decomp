@@ -3611,7 +3611,7 @@ address,size,name,name_source,subsystem,status
 0x71007b55e4,244,CDoorEmmyFXComponent::refl_GetClass,reflection,game/components,O
 0x71007b56d8,4,CDoorEmmyFXComponent::refl_AddFields,reflection,game/components,O
 0x71007b56dc,352,CDoorEmmyFXComponent::refl_InitClass,reflection,game/components,O
-0x71007b583c,1036,fn_71007b583c,unknown,game/components?,U
+0x71007b583c,1036,fn_71007b583c,unknown,game/components?,m
 0x71007b5c48,328,fn_71007b5c48,unknown,unknown,O
 0x71007b5d90,24,fn_71007b5d90,unknown,unknown,O
 0x71007b5da8,8,fn_71007b5da8,unknown,game?,O

@@ -56,9 +56,10 @@ struct UnkAimFrame_l347bd8 {
 
 static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
     UnkVec3f r;
-    r.x = b.z * a.y - b.y * a.z;
-    r.y = b.x * a.z - b.z * a.x;
-    r.z = b.y * a.x - b.x * a.y;
+    f32 by = b.y, bz = b.z, bx = b.x;
+    r.x = bz * a.y - by * a.z;
+    r.y = bx * a.z - bz * a.x;
+    r.z = by * a.x - bx * a.y;
     return r;
 }
 
@@ -108,8 +109,8 @@ void fn_7100347bd8(UnkAimFrameSelf_l347bd8* self, f32 angle, UnkAimFrame_l347bd8
     out->right = UnkVec3f(o.x + side.x * self->width, o.y + side.y * self->width, o.z + side.z * self->width);
     out->leftNear = UnkVec3f(self->length * dir.x + out->left.x, self->length * dir.y + out->left.y,
                              self->length * dir.z + out->left.z);
-    out->rightNear = UnkVec3f(out->right.x + dir.x * self->length, out->right.y + dir.y * self->length,
-                              out->right.z + dir.z * self->length);
+    out->rightNear = UnkVec3f(out->right.x + dir.x * self->length, dir.y * self->length + out->right.y,
+                              dir.z * self->length + out->right.z);
     f32 far = self->tunable->length - self->length;
     out->leftFar = UnkVec3f(out->leftNear.x + dir.x * far, out->leftNear.y + dir.y * far,
                             out->leftNear.z + dir.z * far);

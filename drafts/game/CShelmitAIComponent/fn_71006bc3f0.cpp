@@ -76,6 +76,17 @@ struct UnkShelmitAI_l6bc3f0 {
 };
 static_assert(__builtin_offsetof(UnkShelmitAI_l6bc3f0, sub_mode) == 0x14784, "layout");
 
+struct Pos3 {
+    f32 x, y, z;
+};
+static inline Pos3 PosOf(f32 x, f32 y, f32 z) {
+    Pos3 p = {x, y, z};
+    return p;
+}
+static inline Pos3 operator-(const Pos3& a, const Pos3& b) {
+    return PosOf(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
 static const u64 kAbortTrack = 0xf4061ff25a2163d6;
 
 static inline f32 AtLeastZero(f32 value) {
@@ -90,9 +101,11 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
     UnkActor* other = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     UnkAnimationComponent* animation = self->owner->animation;
     UnkShelmitAttack_l6bc3f0* attack = self->owner->attack;
-    if (msg->field_0x20 && self->mode == 1 && attack && self->sub_mode != 1 && !fn_7101136308(attack)) {
-        fn_7100232c68(self->owner);
-        return 0;
+    if (msg->field_0x20 && self->mode == 1) {
+        if (attack && self->sub_mode != 1 && !fn_7101136308(attack)) {
+            fn_7100232c68(self->owner);
+            return 0;
+        }
     }
     if (!other || !animation || !attack)
         return 0;
@@ -141,11 +154,10 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
     }
 
     UnkShelmitOwner_l6bc3f0* owner = self->owner;
-    f32 dx = owner->xform.m[0][3] - other->field_0x44;
-    f32 dy = owner->xform.m[1][3] - other->field_0x54;
-    f32 dz = owner->xform.m[2][3] - other->field_0x64;
+    Pos3 delta = PosOf(owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]) -
+                 PosOf(other->field_0x44, other->field_0x54, other->field_0x64);
     f32 limit = reinterpret_cast<const UnkShelmitTunable_l6bc3f0*>(&g_unk_71727bc558)->distance;
-    if (dx * dx + dy * dy + dz * dz > limit * limit)
+    if (delta.x * delta.x + delta.y * delta.y + delta.z * delta.z > limit * limit)
         fn_7100232c68(owner);
     return 0;
 }
