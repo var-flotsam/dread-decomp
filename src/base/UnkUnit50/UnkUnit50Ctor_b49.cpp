@@ -49,7 +49,7 @@ inline UnkUnit50Object_b49a1::UnkUnit50Object_b49a1(u32 id)
       manager(nullptr), field_0x60(0), field_0x68(0), field_0x70(0xffffffff), field_0x74(),
       field_0x8c(), scale_0x90(1.0f), scale_0x94(-1.0f), field_0x98(0), field_0xa0(0) {
     if (!g_unk_7101d47348) {
-        auto* m = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        auto* m = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(m);
         g_unk_7101d47348 = m;
     }

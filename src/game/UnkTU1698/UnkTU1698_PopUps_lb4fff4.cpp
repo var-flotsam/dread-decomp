@@ -48,7 +48,7 @@ struct UnkGameManagerState_lb4fff4 {
 static inline UnkUserDataOwner* GetOwner() {
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {
-        owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }

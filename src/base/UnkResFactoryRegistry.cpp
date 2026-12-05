@@ -145,7 +145,7 @@ using UnkRegistryFactoryInit = void (*)(u64* self, void* unk, u32 n);
 static inline UnkRegistryFactory* Factory(UnkRegistryFactory*& instance, char* vtable,
                                           UnkRegistryFactoryInit init) {
     if (!instance) {
-        auto* f = static_cast<UnkRegistryFactory*>(fn_71000839a0(0x58, 0x3f));
+        auto* f = static_cast<UnkRegistryFactory*>(AllocateObject(0x58, 0x3f));
         for (u64& w : f->field_0x8)
             w = 0;
         f->vtable = vtable + 0x10;

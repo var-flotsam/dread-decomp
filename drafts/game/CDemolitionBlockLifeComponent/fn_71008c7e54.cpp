@@ -288,7 +288,7 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, s32 state, void* info) {
             "_DemolitionBlock_Destroyed");
     UnkManager* events_manager = g_unk_7101d47360;
     if (!events_manager) {
-        events_manager = static_cast<UnkManager*>(fn_71000839a0(0xae8, 0x3f));
+        events_manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(events_manager);
         g_unk_7101d47360 = events_manager;
     }

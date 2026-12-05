@@ -62,7 +62,7 @@ void fn_71006ad944(UnkShakernautAI_l6ad944* self) {
     fn_710117662c(static_cast<UnkActorTarget*>(self->owner->animation), 11, 0, false, false, -1.0f);
     f32 progress = handle ? fn_7101177ea0(static_cast<UnkAnimationComponent*>(self->owner->animation), track) : -1.0f;
 
-    UnkBufferString<0x100, g_unk_7101a194b8> name;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> name;
     CRntString_AssignStrId(name.Str(), g_unk_71727064a0);
     base::reflection::UnkReflTypeIdArg mode, mask, mode2, mask2, mode3, mask3;
     {

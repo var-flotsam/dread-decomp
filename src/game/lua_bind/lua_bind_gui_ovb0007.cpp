@@ -281,7 +281,7 @@ int CreateMSCPInstanceEx(lua_State* L) {
 int DispatchEvent(lua_State* L) {
     const char* name = g_empty_text;
     s32 kind;
-    UnkPropBag* bag = new (fn_71000839a0(sizeof(UnkPropBag), 0xc)) UnkPropBag;
+    UnkPropBag* bag = new (AllocateObject(sizeof(UnkPropBag), 0xc)) UnkPropBag;
     if (UnkGuiDisplayObject* object = fn_710109b870(L, 1)) {
         if (fn_71010c0270(L, "_st", &name, bag)) {
             s32 result;
@@ -543,7 +543,7 @@ int AddLuaEventHandler(lua_State* L) {
         return 0;
     UnkWeakRef_b0007* ref = nullptr;
     if (UnkGuiDisplayObject* target = fn_710109b870(L, 4)) {
-        ref = new (fn_71000839a0(sizeof(UnkWeakRef_b0007), 0xc)) UnkWeakRef_b0007;
+        ref = new (AllocateObject(sizeof(UnkWeakRef_b0007), 0xc)) UnkWeakRef_b0007;
         AssignRef(&ref->handle, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(target)));
     }
     u32 mode = 6;
@@ -552,7 +552,7 @@ int AddLuaEventHandler(lua_State* L) {
     s32 kind;
     CRntString event(name);
     kind = fn_7101202300(&event);
-    void* holder = fn_71000839a0(0x10, 0xc);
+    void* holder = AllocateObject(0x10, 0xc);
     fn_7100b33f90(holder, &handler);
     fn_71011cf394(object, &kind, holder, ref, mode);
     return 0;

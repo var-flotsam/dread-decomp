@@ -88,12 +88,12 @@ void fn_71002183e0(UnkRenderManager* self, const UnkRenderSetup* setup, const CF
 void fn_71002182c0(const UnkRenderSetup* setup, const CFilePathStrId* root) {
     UnkRenderManager* manager = g_unk_7101d47300;
     if (!manager) {
-        manager = reinterpret_cast<UnkRenderManager*>(new (fn_71000839a0(0x270, 0x3f)) UnkRenderManagerData);
+        manager = reinterpret_cast<UnkRenderManager*>(new (AllocateObject(0x270, 0x3f)) UnkRenderManagerData);
         g_unk_7101d47300 = manager;
     }
     fn_71002183e0(manager, setup, root);
     if (!g_unk_716e554378) {
-        UnkPlayer* player = static_cast<UnkPlayer*>(fn_71000839a0(0x1278, 0x3f));
+        UnkPlayer* player = static_cast<UnkPlayer*>(AllocateObject(0x1278, 0x3f));
         fn_71002236ac(player);
         UnkPlayerData* data = reinterpret_cast<UnkPlayerData*>(player);
         data->vtable = unk_7101a20280 + 0x10;

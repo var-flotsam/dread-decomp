@@ -57,7 +57,7 @@ void fn_7100e7b410(UnkString200IterValue* self, UnkString200IterValue* other) {
 // A text buffer of 0x200 characters, written by fn_71000a1784 from an object and its word at 8,
 // and returned as a string with 0x100 bytes of storage.
 extern void* g_unk_7101a1b958[];
-using UnkString100 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString100 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkTextBuffer200 {
     void** vtable;
@@ -109,7 +109,7 @@ void fn_7100ebee14(UnkScaledString* self, const UnkScaledString* other) { new (s
 // empty string; the string is copied).
 using base::global::CStrId;
 
-using UnkString40 = UnkBufferString<0x40, g_unk_7101a1b678>;
+using UnkString40 = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 
 // Copied as a block.
 struct UnkWord_e7b084 {

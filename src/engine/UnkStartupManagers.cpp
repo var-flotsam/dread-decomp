@@ -46,7 +46,7 @@ using base::global::CRntString;
 template <class T, u64 Size, u32 Flags, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, Flags));
+        T* p = static_cast<T*>(AllocateObject(Size, Flags));
         Ctor(p);
         instance = p;
     }

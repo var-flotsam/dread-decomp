@@ -37,7 +37,7 @@ bool fn_7100f00778(UnkStruct_0x128* self);
 static inline UnkStruct_0x128* Music() {
     UnkStruct_0x128* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }

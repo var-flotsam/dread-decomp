@@ -126,7 +126,7 @@ bool fn_710059e6a0(UnkGooshockerAI_l59e6a0* self, u16 cell) {
             u8 side = hit.side;
             UnkNavMeshManager* manager = g_unk_71726a4510;
             if (!manager) {
-                manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(sizeof(UnkNavMeshManager), 0x3f));
+                manager = static_cast<UnkNavMeshManager*>(AllocateObject(sizeof(UnkNavMeshManager), 0x3f));
                 fn_7100ebf278(manager);
                 g_unk_71726a4510 = manager;
             }

@@ -151,7 +151,7 @@ static_assert(__builtin_offsetof(UnkChozoRobotSoldierAI_l46f6a0, field_0x27790) 
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }
@@ -161,7 +161,7 @@ static inline UnkNavMeshManager* NavMeshManager() {
 static inline UnkManager_71726af468* Registry() {
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

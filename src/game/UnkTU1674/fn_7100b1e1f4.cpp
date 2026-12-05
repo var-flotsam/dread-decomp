@@ -48,7 +48,7 @@ UnkUnit1674List* fn_7100b1e1f4(void* a, void* b, bool create) {
     if (found) {
         list = found->field_0x8;
     } else if (create) {
-        list = static_cast<UnkList_7100b1e1f4*>(fn_71000839a0(0x30, 0xc));
+        list = static_cast<UnkList_7100b1e1f4*>(AllocateObject(0x30, 0xc));
         list->field_0x0 = &g_unk_7101a9a900[2];
         list->field_0x8 = 0;
         list->field_0x10 = nullptr;

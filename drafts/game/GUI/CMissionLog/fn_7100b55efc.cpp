@@ -117,14 +117,14 @@ void fn_7100b55efc(UnkMissionLog_lb55efc* self) {
             content = AsContainer(Lookup(self, path));
         }
         UnkGuiRoot* root = g_unk_717271e8f8;
-        auto* list = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x268, 0xc));
+        auto* list = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x268, 0xc));
         fn_71011ff474(list);
         if (list)
             Register(root, list, g_unk_7172765040);
         self->objectives = list;
         fn_71011d968c(content, list);
         root = g_unk_717271e8f8;
-        auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+        auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
         fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
         if (label)
             Register(root, label, g_unk_7172765048);

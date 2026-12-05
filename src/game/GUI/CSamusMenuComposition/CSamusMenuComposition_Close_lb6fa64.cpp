@@ -36,7 +36,7 @@ struct UnkSamusMenuCloseArgs_b6fa64 {
 static inline UnkMgr_0xf18* MusicManager() {
     UnkMgr_0xf18* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = static_cast<UnkMgr_0xf18*>(fn_71000839a0(0xf18, 0x3f));
+        manager = static_cast<UnkMgr_0xf18*>(AllocateObject(0xf18, 0x3f));
         fn_7100fd3804(manager);
         g_unk_71726bc560 = manager;
     }

@@ -88,7 +88,7 @@ static_assert(__builtin_offsetof(UnkShotManager_led55d4, field_0x1268) == 0x1268
 
 static inline char* LightManager() {
     if (!g_unk_71726b1688) {
-        void* p = fn_71000839a0(0x198, 0x3f);
+        void* p = AllocateObject(0x198, 0x3f);
         fn_7100359118(p);
         g_unk_71726b1688 = p;
     }

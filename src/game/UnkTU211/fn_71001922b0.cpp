@@ -140,7 +140,7 @@ struct UnkArgValueNode_l1922b0 : UnkArg_l1922b0 {
 
 template <class T>
 static inline T* Alloc() {
-    return static_cast<T*>(fn_71000839a0(sizeof(T), 0x1a));
+    return static_cast<T*>(AllocateObject(sizeof(T), 0x1a));
 }
 
 // The base node: the track, whose zeroed entry buffer is made on first use.
@@ -149,7 +149,7 @@ static inline void InitNode(UnkNode_l1922b0* node, UnkTrack_l1922b0* track) {
     node->track = track;
     if (!track->entries) {
         u32 n = fn_710016bad0(track->scene);
-        UnkEntry_l1922b0* p = static_cast<UnkEntry_l1922b0*>(fn_7100083ba0((u64)n * sizeof(UnkEntry_l1922b0), 0x1a));
+        UnkEntry_l1922b0* p = static_cast<UnkEntry_l1922b0*>(AllocateArray((u64)n * sizeof(UnkEntry_l1922b0), 0x1a));
         if (n != 0) {
             UnkEntry_l1922b0* end = p + n;
             UnkEntry_l1922b0* cur = p;
@@ -235,7 +235,7 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         const UnkListLink_l1922b0* second = desc->lists->next;
         const UnkValueList_l1922b0* b = second->list;
         const UnkValueList_l1922b0* c = second->next->list;
-        UnkValueNode3* emitter = static_cast<UnkValueNode3*>(fn_71000839a0(0x78, 0x1a));
+        UnkValueNode3* emitter = static_cast<UnkValueNode3*>(AllocateObject(0x78, 0x1a));
         f32 scale = desc->scale;
         fn_710016d854(emitter, reinterpret_cast<UnkNodeOwner_d854*>(track), arg, a->count, a->values, b->count,
                       b->values, c->count, c->values, scale);
@@ -256,23 +256,23 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
     }
     case 8: {
         const UnkDescFlag_l1922b0* desc = reinterpret_cast<const UnkDescFlag_l1922b0*>(request);
-        UnkEmitter3_ovb0167* node = static_cast<UnkEmitter3_ovb0167*>(fn_71000839a0(0x28, 0x1a));
+        UnkEmitter3_ovb0167* node = static_cast<UnkEmitter3_ovb0167*>(AllocateObject(0x28, 0x1a));
         fn_710016c3e8(node, reinterpret_cast<UnkOwner_ovb0167*>(track), desc->flag, desc->value);
         if (parent && !parent->table) {
             u32 n = fn_710016bad0(parent->scene);
-            parent->table = fn_7100083ba0((u64)n * 8, 0x1a);
+            parent->table = AllocateArray((u64)n * 8, 0x1a);
         }
         return reinterpret_cast<u64>(node);
     }
     case 9: {
         const UnkDescAngle_l1922b0* desc = reinterpret_cast<const UnkDescAngle_l1922b0*>(request);
-        UnkSceneMatrixNode* node = static_cast<UnkSceneMatrixNode*>(fn_71000839a0(0x58, 0x1a));
+        UnkSceneMatrixNode* node = static_cast<UnkSceneMatrixNode*>(AllocateObject(0x58, 0x1a));
         fn_710016c760(node, reinterpret_cast<UnkSceneEntryOwner*>(track), desc->value, desc->angle);
         return reinterpret_cast<u64>(node);
     }
     case 10: {
         const UnkDescSlot_l1922b0* desc = reinterpret_cast<const UnkDescSlot_l1922b0*>(request);
-        UnkEmitter_ovb0167* node = static_cast<UnkEmitter_ovb0167*>(fn_71000839a0(0x18, 0x1a));
+        UnkEmitter_ovb0167* node = static_cast<UnkEmitter_ovb0167*>(AllocateObject(0x18, 0x1a));
         char* slot = nullptr;
         {
             char* scene = static_cast<char*>(track->scene);
@@ -304,12 +304,12 @@ u64 fn_71001922b0(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         return reinterpret_cast<u64>(node);
     }
     case 11: {
-        UnkEmitter_ovb0167* node = static_cast<UnkEmitter_ovb0167*>(fn_71000839a0(0x20, 0x1a));
+        UnkEmitter_ovb0167* node = static_cast<UnkEmitter_ovb0167*>(AllocateObject(0x20, 0x1a));
         fn_710016bdec(node, reinterpret_cast<UnkOwner_ovb0167*>(track));
         return reinterpret_cast<u64>(node);
     }
     case 12: {
-        UnkEmitter2_ovb0167* node = static_cast<UnkEmitter2_ovb0167*>(fn_71000839a0(0x28, 0x1a));
+        UnkEmitter2_ovb0167* node = static_cast<UnkEmitter2_ovb0167*>(AllocateObject(0x28, 0x1a));
         fn_710016c038(node, reinterpret_cast<UnkOwner_ovb0167*>(track), self);
         return reinterpret_cast<u64>(node);
     }

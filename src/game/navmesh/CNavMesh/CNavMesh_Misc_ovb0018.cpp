@@ -279,7 +279,7 @@ void fn_710027e02c(UnkNavMesh* navmesh, UnkNode* link) {
     auto* mesh = reinterpret_cast<UnkNavMeshLinksE02c*>(navmesh);
     UnkNavLinkListE02c* list = ListAt(mesh, cell);
     if (!list) {
-        ListAt(mesh, cell) = new (fn_71000839a0(0x28, 0x57)) UnkNavLinkListE02c(0xf);
+        ListAt(mesh, cell) = new (AllocateObject(0x28, 0x57)) UnkNavLinkListE02c(0xf);
         list = ListAt(mesh, cell);
     }
     if (list)

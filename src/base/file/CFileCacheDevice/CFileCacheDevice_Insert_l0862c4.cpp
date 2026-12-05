@@ -29,7 +29,7 @@ struct UnkCacheNode_l0862c4 {
 using UnkCacheSet_l0862c4 = base::global::UnkBucketSet<UnkCacheNode_l0862c4>;
 
 UnkCacheEntry_l0862c4* fn_71000862c4(UnkCacheSet_l0862c4* set, const UnkCacheKey_l0862c4* key, void* owner, u32 flags) {
-    auto* entry = static_cast<UnkCacheEntry_l0862c4*>(fn_71000839a0(0x20, 3));
+    auto* entry = static_cast<UnkCacheEntry_l0862c4*>(AllocateObject(0x20, 3));
     entry->flag = 0;
     entry->vtable = g_unk_7101a1ae78 + 0x10;
     entry->owner = owner;

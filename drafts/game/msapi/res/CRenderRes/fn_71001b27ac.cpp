@@ -105,7 +105,7 @@ void fn_71001ac238(void* self, UnkRenderResState_l1b27ac* state);
 void fn_71001b2c18(UnkRenderRes_l1b27ac* self);
 UnkTextureHolder_l1b27ac* fn_7100224c54(UnkPlayer* player, u32 index);
 
-static inline void* NewData(u64 size) { return fn_7100083bc0(size, 0x3b, 0x80, nullptr); }
+static inline void* NewData(u64 size) { return AllocateFrom(size, 0x3b, 0x80, nullptr); }
 
 bool fn_71001b27ac(UnkRenderRes_l1b27ac* self, UnkResLoadRequest_l0e8fa8* request) {
     if (!fn_71000e8fa8(reinterpret_cast<UnkRes_l0e8fa8*>(self), request))

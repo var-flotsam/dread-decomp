@@ -119,7 +119,7 @@ void fn_7100ac7628(UnkComponent_0x5d0* self);
 // The global manager, created on first use.
 static inline void* UnkGetManager() {
     if (!g_unk_7101d47360) {
-        void* manager = fn_71000839a0(0xae8, 0x3f);
+        void* manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }

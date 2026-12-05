@@ -92,7 +92,7 @@ static_assert(__builtin_offsetof(UnkEventScenario_l7e0ef4, field_0x1a8) == 0x1a8
 static inline UnkManager_7100863a8c* CollisionManager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }

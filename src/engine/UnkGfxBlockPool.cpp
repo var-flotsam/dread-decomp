@@ -53,7 +53,7 @@ static inline UnkGfxPoolAllocator* GfxPoolAllocator() {
 // free size is read before and after (the results are unused).
 void fn_7100153f40() {
     GfxPoolAllocator()->vf_0x90();
-    auto* blocks = static_cast<UnkGfxBlock*>(fn_7100083ba0(kGfxBlockCount * sizeof(UnkGfxBlock), 0x45));
+    auto* blocks = static_cast<UnkGfxBlock*>(AllocateArray(kGfxBlockCount * sizeof(UnkGfxBlock), 0x45));
     for (UnkGfxBlock *p = blocks, *end = blocks + kGfxBlockCount; p != end; ++p)
         p->flags = 0;
     g_unk_716e29ab38 = blocks;

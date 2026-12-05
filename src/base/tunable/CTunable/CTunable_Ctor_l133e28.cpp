@@ -33,7 +33,7 @@ void fn_7100133e28(UnkIdsInlineString_l133e28* self) {
     MakeEmpty(&self->ids[1]);
     MakeEmpty(&self->ids[2]);
     CRntString_InitWithAllocator(&self->str.str, reinterpret_cast<base::IAllocator*>(&self->str.vtable));
-    self->str.vtable = &g_unk_7101a194b8[2];
+    self->str.vtable = &g_inline_string_256_allocator_vtable[2];
     self->str.field_0x138 = 0;
     self->str.field_0x140 = 0;
 }

@@ -202,7 +202,7 @@ void fn_71008d9648(UnkLinkBuilder_l8d9648* self, const UnkNavPath_l8d9648* from_
     const char* text = door->entity->name->text;
     char name[0x100];
     sprintf(name, "%s [%s]", text ? text : g_empty_text, label);
-    UnkNode* link = static_cast<UnkNode*>(fn_71000839a0(0x110, 4));
+    UnkNode* link = static_cast<UnkNode*>(AllocateObject(0x110, 4));
     CStrId id(name, true);
     fn_71002b563c(link, &id, true, reinterpret_cast<const UnkLinkRecord_l2b5aa8*>(&desc));
     door->links[door->count++] = link;

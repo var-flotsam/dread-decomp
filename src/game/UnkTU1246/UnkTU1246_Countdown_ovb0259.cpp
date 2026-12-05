@@ -220,7 +220,7 @@ static inline void* Block() { return reinterpret_cast<u8*>(g_unk_7101d47310) + 0
 static inline void* Manager() {
     UnkManager* instance = g_unk_7101d47360;
     if (!instance) {
-        instance = static_cast<UnkManager*>(fn_71000839a0(0xae8, 0x3f));
+        instance = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(instance);
         g_unk_7101d47360 = instance;
     }

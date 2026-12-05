@@ -56,7 +56,7 @@ using UnkBillboardSet_ovb0113 = base::global::CRntDictionary<u64, u64>;
 
 UnkBillboardObject_ovb0113* fn_7100729eac(UnkBillboardSet_ovb0113* set, const UnkResKey* key,
                                           UnkBillboardObject_ovb0113** out, UnkWidgetArg* arg) {
-    auto* object = static_cast<UnkBillboardObject_ovb0113*>(fn_71000839a0(sizeof(UnkBillboardObject_ovb0113), 0x38));
+    auto* object = static_cast<UnkBillboardObject_ovb0113*>(AllocateObject(sizeof(UnkBillboardObject_ovb0113), 0x38));
     fn_71001431ec(reinterpret_cast<UnkTaggedWidgetObject*>(object), arg);
     UnkBillboardObject_ovb0113* result = nullptr;
     if (object) {

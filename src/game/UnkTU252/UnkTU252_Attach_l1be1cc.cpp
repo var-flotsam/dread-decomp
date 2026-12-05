@@ -46,7 +46,7 @@ void fn_71001be1cc(UnkPooledOwner_l1be1cc* self, void* owner) {
     if (!owner)
         return;
     UnkPool252* pool = static_cast<UnkPool252*>(g_unk_716e34c2e0);
-    void* obj = fn_71000839a0(0x29d0, 0x1e);
+    void* obj = AllocateObject(0x29d0, 0x1e);
     fn_7100198aac(obj);
     if (obj) {
         fn_710019e95c(obj, owner);

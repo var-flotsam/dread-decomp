@@ -26,7 +26,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkTypedRef;
 
-using UnkString100 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString100 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkFormatSource;
 UnkString100 FormatValueAsString(UnkFormatSource* self);

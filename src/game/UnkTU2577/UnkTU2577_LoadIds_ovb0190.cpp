@@ -37,7 +37,7 @@ void fn_7100ee96f0(UnkSubAreaMgr_b190_ee96f0* self, UnkIdSource_b190* source) {
         for (const CStrId *it = source->ids.data, *end = it + source->ids.count; it != end; ++it) {
             UnkSubAreaGuiCache* cache = g_unk_71727254f8;
             if (!cache) {
-                cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+                cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
                 fn_710119d484(cache);
                 g_unk_71727254f8 = cache;
             }

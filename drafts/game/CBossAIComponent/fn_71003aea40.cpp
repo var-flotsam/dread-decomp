@@ -121,7 +121,7 @@ static inline const CRntString& StringOf(StringPoolEntry* const& id) {
 static inline u8* Counters() {
     u8* t = g_unk_71726bc558;
     if (!t) {
-        t = static_cast<u8*>(fn_71000839a0(0x10, 0x3f));
+        t = static_cast<u8*>(AllocateObject(0x10, 0x3f));
         fn_7100ec65fc(t);
         g_unk_71726bc558 = t;
     }
@@ -136,7 +136,7 @@ static inline void MarkVisited(u8* counters, const char* name) {
 static inline void* SetupManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -146,7 +146,7 @@ static inline void* SetupManager() {
 static inline void* MusicManager() {
     void* instance = g_unk_71726bc560;
     if (!instance) {
-        instance = fn_71000839a0(0xf18, 0x3f);
+        instance = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }
@@ -187,7 +187,7 @@ void fn_71003aea40(UnkBossAIComponent* base, void* arg) {
     if (!self->flags->field_0x50f) {
         char* team = g_unk_71726b2398;
         if (!team) {
-            team = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+            team = static_cast<char*>(AllocateObject(0x108, 0x3f));
             fn_71011a664c(team);
             g_unk_71726b2398 = team;
         }
@@ -219,7 +219,7 @@ void fn_71003aea40(UnkBossAIComponent* base, void* arg) {
             UnkReportSettings_l3aea40* settings =
                 reinterpret_cast<UnkReportSettings_l3aea40*>(g_unk_71726bc568);
             if (!settings) {
-                settings = static_cast<UnkReportSettings_l3aea40*>(fn_71000839a0(0x30, 0x3f));
+                settings = static_cast<UnkReportSettings_l3aea40*>(AllocateObject(0x30, 0x3f));
                 new (settings) UnkReportSettings_l3aea40;
                 g_unk_71726bc568 = reinterpret_cast<UnkSettings_b0158*>(settings);
             }

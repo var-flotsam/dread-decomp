@@ -40,7 +40,7 @@ static inline UnkGuiDisplayObject* Target(WeakHandle* handle) {
 }
 
 static inline UnkWeakTarget* CreateIngameMenuRoot(UnkGuiRoot* root, const CStrId& name, UnkPropBag* bag) {
-    UnkWeakTarget* object = static_cast<UnkWeakTarget*>(fn_71000839a0(0x498, 0xc));
+    UnkWeakTarget* object = static_cast<UnkWeakTarget*>(AllocateObject(0x498, 0xc));
     fn_7100b2e54c(reinterpret_cast<UnkMenuStates*>(object));
     if (object)
         object->vf_0x18();

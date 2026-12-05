@@ -222,7 +222,7 @@ void fn_7100fd8404(void* manager, bool flag, f32 value);
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
@@ -369,7 +369,7 @@ s32 ReleaseLibrary(lua_State* L) {
     if (fn_71010c0270(L, "s", &name)) {
         UnkScriptManager_ovb0085* scripts = g_unk_71727bed90;
         if (!scripts) {
-            scripts = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+            scripts = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
             fn_710109d810(scripts);
             g_unk_71727bed90 = scripts;
         }
@@ -392,7 +392,7 @@ s32 DelSF(lua_State* L) {
     if (fn_71010c0270(L, "s", &name)) {
         UnkObj_71011a50cc* object = g_unk_71727bc260;
         if (!object) {
-            object = static_cast<UnkObj_71011a50cc*>(fn_71000839a0(0x98, 0x3f));
+            object = static_cast<UnkObj_71011a50cc*>(AllocateObject(0x98, 0x3f));
             fn_71011a50cc(object);
             g_unk_71727bc260 = object;
         }
@@ -411,7 +411,7 @@ s32 SetSubAreaEnvironmentLocked(lua_State* L) {
     if (fn_71010c0270(L, "bbb", &first, &second, &third)) {
         void* environment = g_unk_7101d47368;
         if (!environment) {
-            environment = fn_71000839a0(0x4c8, 0x3f);
+            environment = AllocateObject(0x4c8, 0x3f);
             fn_7100d8ced8(environment);
             g_unk_7101d47368 = environment;
         }
@@ -436,7 +436,7 @@ namespace lua_bind {
 s32 GetBoss(lua_State* L) {
     UnkHolder_0x100_b0157* holder = reinterpret_cast<UnkHolder_0x100_b0157*>(g_unk_71726b2398);
     if (!holder) {
-        holder = static_cast<UnkHolder_0x100_b0157*>(fn_71000839a0(0x108, 0x3f));
+        holder = static_cast<UnkHolder_0x100_b0157*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(reinterpret_cast<char*>(holder));
         g_unk_71726b2398 = reinterpret_cast<char*>(holder);
     }
@@ -457,7 +457,7 @@ namespace lua_bind {
 s32 GetSelectedAI(lua_State* L) {
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
@@ -478,7 +478,7 @@ namespace lua_bind {
 s32 GetTunables(lua_State* L) {
     base::reflection::UnkTunableRegistry* registry = g_unk_7101d47350;
     if (!registry) {
-        registry = static_cast<base::reflection::UnkTunableRegistry*>(fn_71000839a0(0x58, 0x3f));
+        registry = static_cast<base::reflection::UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
         g_unk_7101d47350 = registry;
     }

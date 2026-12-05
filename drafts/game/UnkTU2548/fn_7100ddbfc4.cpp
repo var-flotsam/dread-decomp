@@ -127,7 +127,7 @@ struct UnkMusicVolume_ddbfc4 {
 static inline UnkStruct_0x128* Music() {
     UnkStruct_0x128* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -140,7 +140,7 @@ static inline void SetMusicVolume(f32 volume) {
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }
@@ -150,7 +150,7 @@ static inline UnkLanguage* Language() {
 static inline void* Captions() {
     void* player = g_unk_7172758b20;
     if (!player) {
-        player = fn_71000839a0(0x40, 0x3f);
+        player = AllocateObject(0x40, 0x3f);
         fn_7101192628(player);
         g_unk_7172758b20 = player;
     }
@@ -183,7 +183,7 @@ static inline void ClearEffect(const char* name) {
 // A label named `name`, handed to the root when it is to be shown.
 __attribute__((always_inline)) static inline UnkGuiDisplayObject* NewLabel(UnkGuiRoot* root, const char* name) {
     CStrId id(name, true);
-    auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+    auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
     fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
     if (label) {
         label->vf_0x18();

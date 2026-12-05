@@ -99,7 +99,7 @@ static_assert(__builtin_offsetof(UnkCtrl_l7643c0, field_0x298) == 0x298, "layout
 
 static inline UnkSubAreaManagerView_l7643c0* SubAreaManager() {
     if (!g_unk_7101d47360) {
-        void* m = fn_71000839a0(0xae8, 0x3f);
+        void* m = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(m);
         g_unk_7101d47360 = static_cast<UnkManager*>(m);
     }

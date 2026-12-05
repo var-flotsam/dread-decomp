@@ -79,7 +79,7 @@ inline const UnkMask& UnkMaskAll4() {
 
 static inline UnkSceneState_l189e6c* SceneState() {
     if (!g_unk_7101d47320) {
-        auto* state = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        auto* state = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(state);
         g_unk_7101d47320 = state;
     }
@@ -88,7 +88,7 @@ static inline UnkSceneState_l189e6c* SceneState() {
 
 static inline void* Music() {
     if (!g_unk_71726bc560) {
-        void* music = fn_71000839a0(0xf18, 0x3f);
+        void* music = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(music);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
     }

@@ -55,7 +55,7 @@ void* fn_7100ec1278(UnkNavMeshManager* self, const CStrId* name) {
     if (slot == &r->values[r->count])
         return nullptr;
     if (slot->first == nullptr) {
-        void* obj = fn_71000839a0(0x128, 0x57);
+        void* obj = AllocateObject(0x128, 0x57);
         fn_71002879ec(obj, r->navmesh);
         slot->first = obj;
     }
@@ -320,7 +320,7 @@ f32 fn_71002aca24(void* result);
 static inline UnkNavMeshManager* GetRegistry() {
     UnkNavMeshManager* registry = g_unk_71726a4510;
     if (!registry) {
-        registry = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        registry = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         registry->navmesh = nullptr;
         fn_71002810b0(&registry->state);
         fn_71002b4934(&registry->reach);

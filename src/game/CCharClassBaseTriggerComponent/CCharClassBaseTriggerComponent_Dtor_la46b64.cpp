@@ -82,7 +82,7 @@ void fn_7100a47170(UnkBaseTrigger_la46b64* self, UnkTriggerEntry_la46b64* const*
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }

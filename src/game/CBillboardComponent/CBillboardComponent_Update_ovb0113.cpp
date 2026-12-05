@@ -43,7 +43,7 @@ static inline UnkBillboardEntry_ovb0113* Find_ovb0113(void* manager, u32 id) {
 static inline void* Manager_ovb0113() {
     void* manager = g_unk_71726da048;
     if (!manager) {
-        manager = fn_71000839a0(0xe0, 0x3f);
+        manager = AllocateObject(0xe0, 0x3f);
         fn_7100e1bca4(manager);
         g_unk_71726da048 = manager;
     }

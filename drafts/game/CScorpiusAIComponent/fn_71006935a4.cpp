@@ -101,13 +101,13 @@ void fn_71006935a4(UnkScorpiusAI_l6935a4* self, bool first, bool second) {
     }
     if (self->field_0x14d80) {
         if (!g_unk_71726bc560) {
-            void* block = fn_71000839a0(0xf18, 0x3f);
+            void* block = AllocateObject(0xf18, 0x3f);
             fn_7100fd3804(block);
             g_unk_71726bc560 = reinterpret_cast<UnkMgr_0xf18*>(block);
         }
         fn_7100fdcf2c(g_unk_71726bc560, 0, true, 0.2f);
         if (!g_unk_71726bc560) {
-            void* block = fn_71000839a0(0xf18, 0x3f);
+            void* block = AllocateObject(0xf18, 0x3f);
             fn_7100fd3804(block);
             g_unk_71726bc560 = reinterpret_cast<UnkMgr_0xf18*>(block);
         }

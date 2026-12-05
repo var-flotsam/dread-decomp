@@ -216,7 +216,7 @@ struct UnkCollisionComponent_Clear_ovb0107 {
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }
@@ -484,7 +484,7 @@ static inline void InitSkip() {
 static inline UnkShapeTester_A5_b68* Tester() {
     UnkShapeTester_A5_b68* t = g_unk_71726a47a0;
     if (!t) {
-        t = static_cast<UnkShapeTester_A5_b68*>(fn_71000839a0(8, 0x3f));
+        t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
         fn_7100d5134c(t);
         g_unk_71726a47a0 = t;
     }

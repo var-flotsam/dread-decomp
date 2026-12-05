@@ -144,7 +144,7 @@ static_assert(__builtin_offsetof(UnkHydrogigaShooter_l89754c, time) == 0x614, "l
 
 static inline UnkHydrogigaRegistry_l89754c* Registry() {
     if (!g_unk_71726b2398) {
-        char* instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        char* instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(instance);
         g_unk_71726b2398 = instance;
     }

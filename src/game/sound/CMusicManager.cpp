@@ -78,7 +78,7 @@ void fn_7100fd3804(void* block) {
             self->slots.count = (u32)end;
         }
         slot = &self->slots.data[i];
-        UnkMusicSlotData_0x10* d = static_cast<UnkMusicSlotData_0x10*>(fn_71000839a0(0x10, 0xb));
+        UnkMusicSlotData_0x10* d = static_cast<UnkMusicSlotData_0x10*>(AllocateObject(0x10, 0xb));
         d->vtable = g_unk_7101cac2d0 + 0x10;
         d->field_0x8 = fn_7100fd37f0;
         slot->field_0x30 = d;

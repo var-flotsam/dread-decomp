@@ -30,7 +30,7 @@ struct UnkRumbleManagerFlags_l06cea8 {
 static inline UnkRumbleManager* RumbleManager() {
     UnkRumbleManager* manager = g_unk_7101d47348;
     if (!manager) {
-        manager = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        manager = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(manager);
         g_unk_7101d47348 = manager;
     }
@@ -46,7 +46,7 @@ void fn_710006cea8(UnkSoundHolder* holder_, bool value) {
     bool enabled = reinterpret_cast<UnkRumbleManagerFlags_l06cea8*>(RumbleManager())->enabled;
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {
-        owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }

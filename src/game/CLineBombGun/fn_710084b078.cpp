@@ -63,7 +63,7 @@ static inline UnkQualifiedId& Qid_l84b078(UnkPropertyEx<>& item) {
 static inline UnkSubAreaGuiCache* GuiCache_l84b078() {
     UnkSubAreaGuiCache* cache = g_unk_71727254f8;
     if (!cache) {
-        cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(cache);
         g_unk_71727254f8 = cache;
     }

@@ -52,7 +52,7 @@ template <class T, class A, void (*Ctor)(A*)>
 static inline T* Instance(T*& slot, u32 size) {
     T* m = slot;
     if (!m) {
-        m = static_cast<T*>(fn_71000839a0(size, 0x3f));
+        m = static_cast<T*>(AllocateObject(size, 0x3f));
         Ctor(m);
         slot = m;
     }

@@ -12,7 +12,7 @@
 using base::global::CRntString;
 
 // A string on 0x40 bytes of inline storage.
-struct UnkString40_a5178 : UnkBufferString<0x40, g_unk_7101a1b678> {
+struct UnkString40_a5178 : UnkBufferString<0x40, g_inline_string_64_allocator_vtable> {
     explicit UnkString40_a5178(const char* str) : UnkBufferString(str) {}
     // The first `length` characters of `str`.
     UnkString40_a5178(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }

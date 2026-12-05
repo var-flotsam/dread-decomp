@@ -23,7 +23,7 @@ UnkReflValue fn_7100639afc(void*, char*, UnkReflValue* const* args) {
     f32 y = *static_cast<const f32*>(ArgPtr_b67a4(&a[1]));
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

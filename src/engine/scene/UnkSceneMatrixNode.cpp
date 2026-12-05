@@ -44,7 +44,7 @@ void fn_710016c760(UnkSceneMatrixNode* self, UnkSceneEntryOwner* owner, const vo
     if (!owner->entries) {
         u32 n = *reinterpret_cast<const u32*>(owner->scene + 0x38c);
         u64 size = (u64)n * sizeof(UnkSceneEntry_UnkSceneMatrixNode);
-        UnkSceneEntry_UnkSceneMatrixNode* p = static_cast<UnkSceneEntry_UnkSceneMatrixNode*>(fn_7100083ba0(size, 0x1a));
+        UnkSceneEntry_UnkSceneMatrixNode* p = static_cast<UnkSceneEntry_UnkSceneMatrixNode*>(AllocateArray(size, 0x1a));
         if (n) {
             UnkSceneEntry_UnkSceneMatrixNode* e = p;
             do {

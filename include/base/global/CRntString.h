@@ -9,19 +9,21 @@
 //
 // The string is a heap copy from `allocator` (the default allocator when null), unless
 // `borrowed` is set: then it points at memory the string doesn't own (fn_710007ecb4) and
-// assignments leave it alone. An empty string is null or points at g_unk_7101647847.
+// assignments leave it alone. An empty string is null or points at g_rnt_string_empty_text.
 
 #include "base/global/CRntVector.h"
 #include "types.h"
 
+// The three names below are inferred from what matched code does with the objects (the game has no
+// RTTI); data/global_names.csv maps each to the original's object (tools/rename_global.py).
 // The empty string the copies use; never freed.
-extern const char g_unk_7101647847[] __attribute__((visibility("hidden")));
-// The vtable of the allocator object that follows a string with inline storage: callers store
-// `g_unk_7101a194b8 + 2` (the address point) after fn_710007e6e4. Reached through the GOT slot at
-// 0x7101cbb250, which is not itself the vtable.
-extern void* g_unk_7101a194b8[];
+extern const char g_rnt_string_empty_text[] __attribute__((visibility("hidden")));
+// The vtable of the allocator object that follows a string with 0x100 bytes of inline storage: callers
+// store `g_inline_string_256_allocator_vtable + 2` (the address point) after CRntString_InitWithAllocator.
+// Reached through the GOT slot at 0x7101cbb250, which is not itself the vtable.
+extern void* g_inline_string_256_allocator_vtable[];
 // The same for a string with 0x40 bytes of inline storage.
-extern void* g_unk_7101a1b678[];
+extern void* g_inline_string_64_allocator_vtable[];
 
 namespace base::global {
 

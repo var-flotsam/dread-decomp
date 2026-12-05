@@ -29,7 +29,7 @@ struct UnkShapeOwner;
 
 template <void (*Construct)(void*)>
 static inline UnkCollisionShape_d462b4* NewShape(u64 size) {
-    void* p = fn_71000839a0(size, 7);
+    void* p = AllocateObject(size, 7);
     Construct(p);
     return static_cast<UnkCollisionShape_d462b4*>(p);
 }

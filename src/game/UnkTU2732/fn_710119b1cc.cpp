@@ -45,6 +45,6 @@ struct UnkSingleton_710119b1cc {
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_710119b1cc() {
     if (!g_unk_7172729910)
-        g_unk_7172729910 = new (fn_71000839a0(0x2208, 0x3f)) UnkSingleton_710119b1cc();
+        g_unk_7172729910 = new (AllocateObject(0x2208, 0x3f)) UnkSingleton_710119b1cc();
     fn_710119b75c(static_cast<UnkPadRecorder_l19b75c*>(g_unk_7172729910));
 }

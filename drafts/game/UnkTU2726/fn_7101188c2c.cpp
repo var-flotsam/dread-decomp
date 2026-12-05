@@ -240,7 +240,7 @@ static inline UnkScriptValue_l188c2c* FindValue_l188c2c(UnkPropBag& results, con
 static inline UnkSceneState_l188c2c* SceneState() {
     UnkStruct_0x128* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -426,7 +426,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
 
             base::input::UnkRumbleManager* rumble = g_unk_7101d47348;
             if (!rumble) {
-                rumble = static_cast<base::input::UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+                rumble = static_cast<base::input::UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
                 fn_71000733e4(rumble);
                 g_unk_7101d47348 = rumble;
             }
@@ -435,7 +435,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
 
             void* music = g_unk_71726bc560;
             if (!music) {
-                music = fn_71000839a0(0xf18, 0x3f);
+                music = AllocateObject(0xf18, 0x3f);
                 fn_7100fd3804(music);
                 g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
             }

@@ -125,7 +125,7 @@ struct UnkArgValueNode_l191d40 : UnkArg_l191d40 {
 
 template <class T>
 static inline T* Alloc() {
-    return static_cast<T*>(fn_71000839a0(sizeof(T), 0x1a));
+    return static_cast<T*>(AllocateObject(sizeof(T), 0x1a));
 }
 
 // The base player: the track, whose zeroed entry buffer is made on first use.
@@ -134,7 +134,7 @@ static inline void InitNode(UnkNode_l191d40* node, UnkTrack_l191d40* track) {
     node->track = track;
     if (!track->entries) {
         u32 n = fn_710016bad0(track->scene);
-        UnkEntry_l191d40* p = static_cast<UnkEntry_l191d40*>(fn_7100083ba0((u64)n * sizeof(UnkEntry_l191d40), 0x1a));
+        UnkEntry_l191d40* p = static_cast<UnkEntry_l191d40*>(AllocateArray((u64)n * sizeof(UnkEntry_l191d40), 0x1a));
         for (u32 i = 0; i < n; i++)
             new (&p[i]) UnkEntry_l191d40;
         track->entries = p;
@@ -217,7 +217,7 @@ u64 fn_7100191d40(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
         const UnkValueLists_l191d40* lists = desc->lists;
         const UnkValueList_l191d40* a = lists->a;
         const UnkValueList_l191d40* b = *lists->b;
-        UnkValueNode* emitter = static_cast<UnkValueNode*>(fn_71000839a0(0x58, 0x1a));
+        UnkValueNode* emitter = static_cast<UnkValueNode*>(AllocateObject(0x58, 0x1a));
         f32 scale = desc->head.value;
         fn_710016d59c(emitter, reinterpret_cast<UnkNodeOwner*>(track), arg, a->count, a->values, b->count, b->values,
                       scale);
@@ -243,7 +243,7 @@ u64 fn_7100191d40(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
     case 6: {
         const UnkDescGrid_l191d40* desc = reinterpret_cast<const UnkDescGrid_l191d40*>(request);
         UnkArg_l191d40* arg = MakeArg(&desc->head);
-        UnkGridEmitter_ovb0167* emitter = static_cast<UnkGridEmitter_ovb0167*>(fn_71000839a0(0x30, 0x1a));
+        UnkGridEmitter_ovb0167* emitter = static_cast<UnkGridEmitter_ovb0167*>(AllocateObject(0x30, 0x1a));
         fn_710016cea4(emitter, reinterpret_cast<UnkOwner8_ovb0167*>(track), arg, (s32)(desc->head.value + 0.5f),
                       desc->columns, desc->rows, const_cast<u8*>(desc->cells));
         return reinterpret_cast<u64>(emitter);

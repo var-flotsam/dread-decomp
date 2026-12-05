@@ -64,7 +64,7 @@ void fn_7100b32578(UnkIntTunableButton_lb32578* self) {
     UnkGuiRoot* root = g_unk_717271e8f8;
     {
         CStrId id("TunableLabel", true);
-        auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+        auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
         fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
         if (label) {
             label->vf_0x18();

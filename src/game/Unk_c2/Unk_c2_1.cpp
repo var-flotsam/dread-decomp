@@ -39,7 +39,7 @@ void fn_710118b384(UnkObj_710118b384* self) {
     UnkInlineString_710118b384 s;
     auto* str = reinterpret_cast<CRntString*>(&s);
     CRntString_InitWithAllocator(str, reinterpret_cast<base::IAllocator*>(&s.vtable));
-    s.vtable = &g_unk_7101a194b8[2];
+    s.vtable = &g_inline_string_256_allocator_vtable[2];
     s.field_0x138 = 0;
     s.field_0x140 = 0;
     CRntString_AssignPrefix(str, text, length);

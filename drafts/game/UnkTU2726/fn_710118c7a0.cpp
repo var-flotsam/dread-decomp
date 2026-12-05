@@ -179,7 +179,7 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
 
     void* environment = g_unk_7101d47368;
     if (!environment) {
-        environment = fn_71000839a0(0x4c8, 0x3f);
+        environment = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(environment);
         g_unk_7101d47368 = environment;
     }

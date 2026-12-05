@@ -311,7 +311,7 @@ bool fn_71001587f0() {
     if (g_unk_716e29c188)
         Call(g_unk_716e29ae98, g_unk_716e29c188);
     else
-        g_unk_716e29c188 = fn_71000839a0(0x180, 8);
+        g_unk_716e29c188 = AllocateObject(0x180, 8);
 
     fn_71001b3dc0();
     fn_71000668f8(&g_unk_716e29bca0);

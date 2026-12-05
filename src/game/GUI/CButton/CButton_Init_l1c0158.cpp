@@ -53,7 +53,7 @@ void fn_71011c0158(UnkGuiDisplayObject* button) {
         UnkGuiRoot* root = g_unk_717271e8f8;
         {
             CStrId id("Background", true);
-            auto* sprite = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x1f0, 0xc));
+            auto* sprite = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x1f0, 0xc));
             fn_71011f890c(sprite);
             if (sprite)
                 Setup_l1c0158(root, sprite, id);
@@ -73,7 +73,7 @@ void fn_71011c0158(UnkGuiDisplayObject* button) {
         UnkGuiRoot* root = g_unk_717271e8f8;
         {
             CStrId id("Label", true);
-            auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+            auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
             fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
             if (label)
                 Setup_l1c0158(root, label, id);

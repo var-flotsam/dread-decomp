@@ -121,7 +121,7 @@ static inline const char* PathText(const CFilePathStrId& id) {
 // The pack sets singleton (created on first use).
 static inline UnkFileDevice* PackSets() {
     if (!g_unk_7101d4d828) {
-        auto* p = static_cast<UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* p = static_cast<UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         UnkFileDeviceConstruct(p);
         g_unk_7101d4d828 = p;
     }

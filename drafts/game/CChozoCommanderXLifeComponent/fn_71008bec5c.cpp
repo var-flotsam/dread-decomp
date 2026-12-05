@@ -192,7 +192,7 @@ u32 fn_71008bec5c(UnkCommanderLife_l8bec5c* self, UnkEvent_l8bec5c* event) {
         CInventoryComponent_AppendSamusInventoryRecord(inventory, &records);
         UnkSettings_b0158* board = g_unk_71726bc568;
         if (!board) {
-            board = reinterpret_cast<UnkSettings_b0158*>(new (fn_71000839a0(0x30, 0x3f)) UnkReportBoard_l8bec5c());
+            board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l8bec5c());
             g_unk_71726bc568 = board;
         }
         fn_7100ec4454(reinterpret_cast<UnkReporter_lec4454*>(board), true, g_unk_71727302b8, g_unk_71727302c0,

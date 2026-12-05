@@ -71,7 +71,7 @@ struct UnkNavRegion_2916e8 {
 static inline UnkManager_7100863a8c* ColliderManager() {
     UnkManager_7100863a8c* instance = g_unk_71726a4788;
     if (!instance) {
-        instance = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        instance = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(instance);
         g_unk_71726a4788 = instance;
     }
@@ -86,7 +86,7 @@ static inline UnkNavCollider_2916e8* CreateCollider(UnkManager_7100863a8c* manag
 
 // A new, empty polygon collection shape.
 static inline UnkTileOutlines* NewShape() {
-    UnkTileOutlines* shape = static_cast<UnkTileOutlines*>(fn_71000839a0(0x120, 7));
+    UnkTileOutlines* shape = static_cast<UnkTileOutlines*>(AllocateObject(0x120, 7));
     fn_7100d62b04(shape);
     return shape;
 }

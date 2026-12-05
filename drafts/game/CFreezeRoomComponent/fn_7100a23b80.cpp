@@ -103,7 +103,7 @@ static inline bool IsPlaying(const UnkSoundHandle& handle) {
 static inline void* EnvironmentManager() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
-        manager = fn_71000839a0(0x4c8, 0x3f);
+        manager = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
     }

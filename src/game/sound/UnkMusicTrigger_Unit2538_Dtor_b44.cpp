@@ -67,7 +67,7 @@ struct UnkSoundHolder;
 void fn_7100da6524(char* self) {
     fn_71011867ec(self);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }

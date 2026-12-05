@@ -25,7 +25,7 @@ using UnkFactoryInit_7100d92158 = void (*)(u64* self, void* unk, u32 n);
 static inline UnkFactory_7100d92158* Factory(UnkFactory_7100d92158*& instance, void** vtable,
                                              UnkFactoryInit_7100d92158 init) {
     if (!instance) {
-        auto* f = static_cast<UnkFactory_7100d92158*>(fn_71000839a0(0x58, 0x3f));
+        auto* f = static_cast<UnkFactory_7100d92158*>(AllocateObject(0x58, 0x3f));
         for (u64& w : f->field_0x8)
             w = 0;
         f->vtable = vtable + 2;

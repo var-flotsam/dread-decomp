@@ -47,7 +47,7 @@ static inline UnkMenuQuad_l186a80* Quad(UnkItemBase_71011a91c4* item) {
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }

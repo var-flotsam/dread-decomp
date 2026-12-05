@@ -215,7 +215,7 @@ namespace lua_bind {
 s32 IsSaveDataBusy(lua_State* L) {
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {
-        owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }
@@ -403,7 +403,7 @@ s32 ImportLibrary(lua_State* L) {
     if (fn_71010c0270(L, "s|b", &name, &flag)) {
         UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
         if (!manager) {
-            manager = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+            manager = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
             fn_710109d810(manager);
             g_unk_71727bed90 = manager;
         }
@@ -431,7 +431,7 @@ s32 SetSendReports(lua_State* L) {
     if (fn_71010c0270(L, "b", &flag)) {
         UnkSettings_b0158* settings = g_unk_71726bc568;
         if (!settings) {
-            settings = static_cast<UnkSettings_b0158*>(fn_71000839a0(0x30, 0x3f));
+            settings = static_cast<UnkSettings_b0158*>(AllocateObject(0x30, 0x3f));
             new (settings) UnkSettings_b0158;
             *reinterpret_cast<u32*>(&settings->field_0x10) = 10;
             reinterpret_cast<u8*>(settings)[0x14] = 1;

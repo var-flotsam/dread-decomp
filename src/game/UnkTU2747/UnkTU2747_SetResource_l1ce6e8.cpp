@@ -24,7 +24,7 @@ struct UnkInlineString_l1ce6e8 {
     CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
     UnkInlineString_l1ce6e8() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_unk_7101a194b8 + 2);
+        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
         field_0x138 = 0;
         field_0x140 = 0;
     }
@@ -121,7 +121,7 @@ void fn_71011ce6e8(UnkDisplayObject_l1ce6e8* self, const char* name, bool flag) 
         instance->resource = *found;
     } else {
         UnkDisplayInstance_l1ce6e8* instance =
-            static_cast<UnkDisplayInstance_l1ce6e8*>(fn_71000839a0(sizeof(UnkDisplayInstance_l1ce6e8), 0xc));
+            static_cast<UnkDisplayInstance_l1ce6e8*>(AllocateObject(sizeof(UnkDisplayInstance_l1ce6e8), 0xc));
         fn_7100b039a4(instance, *found);
         self->instance = instance;
     }

@@ -139,7 +139,7 @@ void fn_7101196284(UnkCutsceneManagerCtor* self) {
 
     char* helper = static_cast<char*>(g_unk_7172a0bca8_ptr);
     if (!helper) {
-        helper = static_cast<char*>(fn_71000839a0(0x30, 0x3f));
+        helper = static_cast<char*>(AllocateObject(0x30, 0x3f));
         fn_7100ddbcec(helper);
         g_unk_7172a0bca8_ptr = helper;
     }

@@ -132,7 +132,7 @@ struct UnkShotLight_b0011 {
 
 static inline char* LightManager_b0011() {
     if (!g_unk_71726b1688) {
-        void* p = fn_71000839a0(0x198, 0x3f);
+        void* p = AllocateObject(0x198, 0x3f);
         fn_7100359118(p);
         g_unk_71726b1688 = p;
     }
@@ -156,7 +156,7 @@ void fn_71011aa898(UnkModelManager* self, u64* model);
 
 static inline UnkModelManager* ModelManager_b0011() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* p = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* p = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(p);
         g_unk_71726b0cd8 = p;
     }

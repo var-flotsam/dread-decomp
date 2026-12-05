@@ -282,7 +282,7 @@ static inline void Erase(UnkGrabList_ovb0057* list, UnkGrabList_ovb0057::Node* p
 static inline UnkSubAreaGuiCache* GuiCache() {
     UnkSubAreaGuiCache* cache = g_unk_71727254f8;
     if (!cache) {
-        cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(cache);
         g_unk_71727254f8 = cache;
     }
@@ -481,7 +481,7 @@ void fn_710113bf5c(UnkGrabComponent_ovb0057* self, bool flag) {
     }
     char* instance = g_unk_71726b2398;
     if (!instance) {
-        instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(instance);
         g_unk_71726b2398 = instance;
     }

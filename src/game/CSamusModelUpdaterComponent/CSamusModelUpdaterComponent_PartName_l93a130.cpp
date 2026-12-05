@@ -92,7 +92,7 @@ void CSamusModelUpdaterComponent_RemapMeshNameToCurrentSuit(char* self, char* en
     const CRntString* text = Str_l93a130(name);
     u32 rest_length = text->length - skip;
     const char* rest = text->data + skip;
-    UnkBufferString<0x40, g_unk_7101a1b678> suffix;
+    UnkBufferString<0x40, g_inline_string_64_allocator_vtable> suffix;
     CRntString_AssignPrefix(suffix.Str(), rest, rest_length);
 
     const CStrId* mesh;

@@ -271,7 +271,7 @@ void* fn_7100555e14(UnkNavAI_b0194* self, UnkActor* actor, u32 flag, u32 flags, 
     query.field_0x1a8 = 45.0f;
     query.field_0x1a0 = 1;
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }
@@ -333,7 +333,7 @@ bool fn_71005576e4(UnkCellAI_b0194* self, UnkNavCandidate_b0194* candidate, u16 
     if (self->field_0x2a6f4)
         return fn_710110fbb4(self, candidate, cell);
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }

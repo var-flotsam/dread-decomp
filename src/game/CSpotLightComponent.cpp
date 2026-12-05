@@ -28,7 +28,7 @@ using UnkSpotLightMap = base::global::CRntDictionary<UnkSpotLightBase*, UnkSpotL
 // its base.
 UnkSpotLightBase* fn_71008fa8f8(UnkSpotLightMap* map, UnkCountedResource* resource, UnkSpotLightObject** out,
                                 const void* arg) {
-    auto* obj = static_cast<UnkSpotLightObject*>(fn_71000839a0(sizeof(UnkSpotLightObject), 0x38));
+    auto* obj = static_cast<UnkSpotLightObject*>(AllocateObject(sizeof(UnkSpotLightObject), 0x38));
     fn_7100144bac(obj, arg);
     UnkSpotLightBase* base = nullptr;
     if (obj) {

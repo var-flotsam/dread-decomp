@@ -52,7 +52,7 @@ struct UnkWeakTarget;
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton_b0161(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }
@@ -88,7 +88,7 @@ f32 fn_7100fdc500(UnkTuneMgrView_b0019* self, const u64* id);
 static inline void* MusicManager_b0161() {
     void* manager = reinterpret_cast<void*&>(g_unk_71726bc560);
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         reinterpret_cast<void*&>(g_unk_71726bc560) = manager;
     }

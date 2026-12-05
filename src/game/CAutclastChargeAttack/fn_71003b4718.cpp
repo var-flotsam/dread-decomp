@@ -23,7 +23,7 @@ void fn_71003b4718(UnkSelf* self, UnkActor_71003b4718* actor) {
     fn_71003606c8(self, actor);
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

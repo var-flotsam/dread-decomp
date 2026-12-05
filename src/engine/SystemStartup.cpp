@@ -125,7 +125,7 @@ extern "C" void nninitStartup() {
     const u64 size = (s_available - s_used) & ~0x1FFFFFull;
     nn::os::SetMemoryHeapSize(size);
     nn::os::AllocateMemoryBlock(&g_unk_7108b6fed0, size);
-    fn_7100083870(reinterpret_cast<void*>(g_unk_7108b6fed0), 0x4e700000);
+    InitDefaultAllocator(reinterpret_cast<void*>(g_unk_7108b6fed0), 0x4e700000);
 }
 
 void fn_71001325d0() {
@@ -134,7 +134,7 @@ void fn_71001325d0() {
     nv::InitializeGraphics(g_unk_710ab71000, 0x800000);
     nn::fs::SetAllocator(fn_7100132b20, fn_7100132b54);
     nn::fs::QueryMountRomCacheSize(&g_unk_710b371018);
-    void* cache = fn_7100083ba0(g_unk_710b371018, 0x16);
+    void* cache = AllocateArray(g_unk_710b371018, 0x16);
     g_unk_710b371020 = cache;
     if (cache) {
         alignas(8) s32 result = nn::fs::MountRom("rom", cache, g_unk_710b371018);

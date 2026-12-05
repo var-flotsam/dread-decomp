@@ -75,7 +75,7 @@ template <class T>
 struct UnkScopedArray_l02e6e0 {
     T* ptr;
 
-    explicit UnkScopedArray_l02e6e0(u64 count) : ptr(static_cast<T*>(fn_7100083ba0(count * sizeof(T), 0x16))) {}
+    explicit UnkScopedArray_l02e6e0(u64 count) : ptr(static_cast<T*>(AllocateArray(count * sizeof(T), 0x16))) {}
     ~UnkScopedArray_l02e6e0() {
         if (ptr)
             fn_7100083c30(ptr);

@@ -41,7 +41,7 @@ struct UnkMenu_l189cdc {
 inline UnkTeamManager_l189cdc* TeamManager_l189cdc() {
     char* instance = g_unk_71726b2398;
     if (!instance) {
-        instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(instance);
         g_unk_71726b2398 = instance;
     }
@@ -60,7 +60,7 @@ inline UnkWeakTarget* CurrentTarget_l189cdc() {
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

@@ -122,7 +122,7 @@ bool fn_71006af438(UnkShakernautAI_l6aeff0* self, const CVector3D* pos, bool* ou
 static inline UnkSubAreaManager_l6aeff0* SubAreaManager_l6aeff0() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }

@@ -289,7 +289,7 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
         VCall(missile, 0x2c0, nullptr);
         UnkManager* manager = g_unk_7101d47360;
         if (!manager) {
-            manager = static_cast<UnkManager*>(fn_71000839a0(0xae8, 0x3f));
+            manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
             fn_7100ee1f34(manager);
             g_unk_7101d47360 = manager;
         }

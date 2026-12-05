@@ -43,7 +43,7 @@ static inline void Parse(UnkFileReader* reader, UnkReadTarget* target) {
 void fn_7100f947b0(void* self, const UnkEntry_0x30* path) {
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }

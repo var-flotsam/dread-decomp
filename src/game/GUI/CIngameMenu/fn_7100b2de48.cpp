@@ -213,7 +213,7 @@ template <void (*Play)(UnkSoundGroup*, u32) = fn_710006d2a0>
 static inline void PlaySound(u32 id) {
     UnkSoundHolder* holder = g_unk_7101d47340;
     if (!holder) {
-        holder = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -447,7 +447,7 @@ void fn_7100b2d868(UnkStateOwner* self) {
     }
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }

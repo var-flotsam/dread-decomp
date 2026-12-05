@@ -25,7 +25,7 @@ using base::global::StringPool;
 // The file device singleton (created on first use; src/game/CGameManager.cpp).
 static inline base::file::UnkFileDevice* FileDevice() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }

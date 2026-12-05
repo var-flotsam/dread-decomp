@@ -17,7 +17,7 @@ using base::global::CStrId;
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }
@@ -35,7 +35,7 @@ struct UnkInlineString_lfcd380 {
     CRntString* Str() { return reinterpret_cast<CRntString*>(str); }
     UnkInlineString_lfcd380() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
-        storage_vtable = reinterpret_cast<char*>(g_unk_7101a194b8 + 2);
+        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
         field_0x138 = 0;
         field_0x140 = 0;
     }

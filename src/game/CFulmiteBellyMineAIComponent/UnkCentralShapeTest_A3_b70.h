@@ -49,7 +49,7 @@ template <class Point>
 inline bool CentralShapeTest_A3_b70(Point point) {
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }
@@ -69,7 +69,7 @@ inline bool CentralShapeTest_A3_b70(Point point) {
         return false;
     UnkShapeTester_A5_b68* tester = g_unk_71726a47a0;
     if (!tester) {
-        tester = static_cast<UnkShapeTester_A5_b68*>(fn_71000839a0(8, 0x3f));
+        tester = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
         fn_7100d5134c(tester);
         g_unk_71726a47a0 = tester;
     }

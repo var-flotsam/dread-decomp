@@ -37,7 +37,7 @@ struct UnkShapeHandle_b0261 {
 
 template <u32 Size, void (*Ctor)(void*)>
 static inline void Build_b0261(UnkShapeHandle_b0261* out, CRntFile* file) {
-    void* memory = fn_71000839a0(Size, 7);
+    void* memory = AllocateObject(Size, 7);
     Ctor(memory);
     out->shape = static_cast<UnkShape_b0261*>(memory);
     if (out->shape)

@@ -119,7 +119,7 @@ struct UnkBoneId_ovb0138 {
 };
 
 void fn_71002d24cc(UnkAnimatedNode_ovb0138* self) {
-    UnkBoneFilter_ovb0138* filter = static_cast<UnkBoneFilter_ovb0138*>(fn_71000839a0(0x178, 0x40));
+    UnkBoneFilter_ovb0138* filter = static_cast<UnkBoneFilter_ovb0138*>(AllocateObject(0x178, 0x40));
     fn_710070d188(filter);
     UnkBoneFilter_ovb0138* old = self->filter;
     self->filter = filter;

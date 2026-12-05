@@ -75,7 +75,7 @@ struct UnkPoolMap_b0247 {
 
 void* fn_7100e13abc(UnkPoolMap_b0247* pool, const CFilePathStrId* path, UnkTexObject_b0247** out,
                     UnkWidgetArg* arg) {
-    auto* object = static_cast<UnkTexObject_b0247*>(fn_71000839a0(0x158, 0x38));
+    auto* object = static_cast<UnkTexObject_b0247*>(AllocateObject(0x158, 0x38));
     fn_7100147b0c(reinterpret_cast<UnkTaggedWidgetObject*>(object), arg);
     void* node = nullptr;
     if (object) {

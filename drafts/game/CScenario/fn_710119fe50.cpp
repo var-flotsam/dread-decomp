@@ -180,7 +180,7 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
         __builtin_strcpy(category, "entities");
         // The id is built in place by the out-of-line constructor from a string (fn_7100000850).
         alignas(CStrId) u8 storage[sizeof(CStrId)];
-        UnkBufferString<0x100, g_unk_7101a194b8> text(category);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> text(category);
         CStrId* id = reinterpret_cast<CStrId*>(storage);
         CStrId_ConstructFromRntString(id, *text.Str(), true);
         PushBackMoved(&self->categories, *id);
@@ -191,7 +191,7 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
         __builtin_strcpy(category, "sounds");
         // The id is built in place by the out-of-line constructor from a string (fn_7100000850).
         alignas(CStrId) u8 storage[sizeof(CStrId)];
-        UnkBufferString<0x100, g_unk_7101a194b8> text(category);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> text(category);
         CStrId* id = reinterpret_cast<CStrId*>(storage);
         CStrId_ConstructFromRntString(id, *text.Str(), true);
         PushBackMoved(&self->categories, *id);
@@ -202,7 +202,7 @@ void fn_710119fe50(UnkScenarioScript_ovb0032* scenario, const char* level, const
         __builtin_strcpy(category, "lights");
         // The id is built in place by the out-of-line constructor from a string (fn_7100000850).
         alignas(CStrId) u8 storage[sizeof(CStrId)];
-        UnkBufferString<0x100, g_unk_7101a194b8> text(category);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> text(category);
         CStrId* id = reinterpret_cast<CStrId*>(storage);
         CStrId_ConstructFromRntString(id, *text.Str(), true);
         PushBackMoved(&self->categories, *id);

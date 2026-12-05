@@ -57,7 +57,7 @@ void fn_71009c7a48(UnkPerceptionComponent_b0266* self) {
     new (&self->list) base::global::CRntVector<UnkPerceptionPtr_b0266>(0xf);
     self->field_0x18 = 5000;
     static CStrId s_hearing("Hearing", true);
-    auto* perception = static_cast<UnkPerceptionRaw_b0266*>(fn_71000839a0(0x10, 5));
+    auto* perception = static_cast<UnkPerceptionRaw_b0266*>(AllocateObject(0x10, 5));
     *reinterpret_cast<void***>(perception) = g_unk_7101a88cb0 + 2;
     new (&perception->name) CStrId(s_hearing);
     *reinterpret_cast<void***>(perception) = g_unk_7101caa358 + 2;

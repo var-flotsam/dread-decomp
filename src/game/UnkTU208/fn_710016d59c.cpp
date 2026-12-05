@@ -38,7 +38,7 @@ void fn_710016d59c(UnkValueNode* self, UnkNodeOwner* owner, void* arg, u32 count
     self->vtable = g_unk_7101a1db48 + 0x10;
     if (!owner->entries) {
         u32 n = *reinterpret_cast<const u32*>(owner->scene + 0x38c);
-        UnkNodeEntry* p = static_cast<UnkNodeEntry*>(fn_7100083ba0((u64)n * sizeof(UnkNodeEntry), 0x1a));
+        UnkNodeEntry* p = static_cast<UnkNodeEntry*>(AllocateArray((u64)n * sizeof(UnkNodeEntry), 0x1a));
         if (n) {
             UnkNodeEntry* e = p;
             do {

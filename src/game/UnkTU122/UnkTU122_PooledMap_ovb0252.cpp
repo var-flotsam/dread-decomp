@@ -64,7 +64,7 @@ static inline void Assign(UnkCountedResource** slot, UnkCountedResource* r) {
 }
 
 void* fn_7100141f1c(UnkPoolMap_b0252* map, UnkCountedResource* resource, UnkResourceHolder_b0252** out, UnkTaggedSubArg* name) {
-    UnkResourceHolder_b0252* object = static_cast<UnkResourceHolder_b0252*>(fn_71000839a0(0x218, 0x32));
+    UnkResourceHolder_b0252* object = static_cast<UnkResourceHolder_b0252*>(AllocateObject(0x218, 0x32));
     fn_710014333c(reinterpret_cast<UnkTaggedSubObject127*>(object), name);
     void* node = nullptr;
     if (object) {

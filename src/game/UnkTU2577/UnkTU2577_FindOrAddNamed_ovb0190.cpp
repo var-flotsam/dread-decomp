@@ -22,7 +22,7 @@ UnkNamedObject_b190* fn_7100eeebb0(UnkSubAreaMgr_b190_eeebb0* self, const CStrId
         if (o->name.data == id->data)
             return o;
     }
-    UnkNamedObject_b190* o = static_cast<UnkNamedObject_b190*>(fn_71000839a0(0x38, 0x53));
+    UnkNamedObject_b190* o = static_cast<UnkNamedObject_b190*>(AllocateObject(0x38, 0x53));
     fn_7100fb4b4c(o);
     if (!o)
         return o;

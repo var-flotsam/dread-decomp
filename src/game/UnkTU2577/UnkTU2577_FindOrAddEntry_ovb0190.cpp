@@ -37,7 +37,7 @@ void* fn_7100eef488(char* self, u32 index, void* arg) {
         if (e->key == key->data)
             return e;
     }
-    UnkEntry_b190* e = static_cast<UnkEntry_b190*>(fn_71000839a0(0x30, 0x53));
+    UnkEntry_b190* e = static_cast<UnkEntry_b190*>(AllocateObject(0x30, 0x53));
     fn_7100f9e7fc(e, key);
     if (!e)
         return e;

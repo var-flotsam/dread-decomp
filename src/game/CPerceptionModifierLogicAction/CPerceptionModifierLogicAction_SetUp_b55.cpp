@@ -42,7 +42,7 @@ struct UnkPerceptionModifierAction_b55 {
 
 static inline UnkManager_71726af468* AIManager() {
     if (!g_unk_71726af468) {
-        auto* m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        auto* m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

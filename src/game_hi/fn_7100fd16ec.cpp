@@ -18,7 +18,7 @@ struct UnkRequest_7100fd16ec {
 
 static inline UnkMgr_0xf18* GetMgr() {
     if (!g_unk_71726bc560) {
-        UnkMgr_0xf18* m = static_cast<UnkMgr_0xf18*>(fn_71000839a0(0xf18, 0x3f));
+        UnkMgr_0xf18* m = static_cast<UnkMgr_0xf18*>(AllocateObject(0xf18, 0x3f));
         fn_7100fd3804(m);
         g_unk_71726bc560 = m;
     }

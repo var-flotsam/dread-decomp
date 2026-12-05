@@ -92,7 +92,7 @@ void fn_71011a5958(UnkScheduler_b0253* self, UnkTimed_b0253* object) {
 u32 fn_71011a5ac0(UnkScheduler_b0253* self, u32 a, u32 b, f32 time, void* x, void* y, void* z) {
     u32 id = self->next_id;
     self->next_id = id + 1;
-    UnkTimed_b0253* object = static_cast<UnkTimed_b0253*>(fn_71000839a0(0x50, 5));
+    UnkTimed_b0253* object = static_cast<UnkTimed_b0253*>(AllocateObject(0x50, 5));
     fn_7101073b80(object, time, id, a & 1, b & 1, x, y, z);
     if (time < 0.0f) {
         fn_7101073c30(object);

@@ -53,7 +53,7 @@ void CBreakableTileGroup_AllocTileArrays(UnkTileGroupB* self, u32 capacity) {
         self->field_0x48 = nullptr;
     }
     u32 n = self->field_0x3c;
-    u64* block = static_cast<u64*>(fn_7100083ba0((u64)n * sizeof(UnkBreakableTile_b49) + 8, 5));
+    u64* block = static_cast<u64*>(AllocateArray((u64)n * sizeof(UnkBreakableTile_b49) + 8, 5));
     *block = n;
     self->field_0x48 = new (block + 1) UnkBreakableTile_b49[n];
     if (self->field_0x50) {
@@ -61,7 +61,7 @@ void CBreakableTileGroup_AllocTileArrays(UnkTileGroupB* self, u32 capacity) {
         self->field_0x50 = nullptr;
     }
     u32 m = self->field_0x3c;
-    UnkTilePos* pos = static_cast<UnkTilePos*>(fn_7100083ba0((u64)m * sizeof(UnkTilePos), 5));
+    UnkTilePos* pos = static_cast<UnkTilePos*>(AllocateArray((u64)m * sizeof(UnkTilePos), 5));
     if (m)
         __builtin_memset(pos, 0, (u64)m * sizeof(UnkTilePos));
     self->field_0x50 = pos;

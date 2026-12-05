@@ -52,7 +52,7 @@ struct UnkScriptTable_ovb0245;
 struct UnkScriptItem_ovb0245;
 UnkScriptItem_ovb0245* fn_710109da60(UnkScriptTable_ovb0245* self, UnkScriptItem_ovb0245* key);
 
-using UnkScriptName_l09d890 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkScriptName_l09d890 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // Copies `src` lower-cased (ASCII) into `dst`.
 static inline void ToLower(char* dst, const char* src) {

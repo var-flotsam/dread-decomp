@@ -161,7 +161,7 @@ void fn_7100aaa1a0(UnkPbMovement_lab0ab0* self, f32 dt);
 static inline void* HitManager() {
     void* instance = g_unk_71726eb3e8;
     if (!instance) {
-        instance = fn_71000839a0(0xa0f8, 0x3f);
+        instance = AllocateObject(0xa0f8, 0x3f);
         fn_7100e211cc(instance);
         g_unk_71726eb3e8 = instance;
     }

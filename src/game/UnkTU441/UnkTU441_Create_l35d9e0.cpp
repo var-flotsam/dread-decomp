@@ -27,7 +27,7 @@ using UnkQuadSet_l35d9e0 = base::global::CRntDictionary<u64, u64>;
 UnkQuadNode_ovb0259* fn_710035d9e0(void* pool, const base::global::CFilePathStrId* path, UnkQuadNode_ovb0259** out,
                                    const base::global::CStrId* name) {
     UnkQuadSet_l35d9e0* set = static_cast<UnkQuadSet_l35d9e0*>(pool);
-    auto* quad = static_cast<UnkQuadNode_ovb0259*>(fn_71000839a0(sizeof(UnkQuadNode_ovb0259), 0x38));
+    auto* quad = static_cast<UnkQuadNode_ovb0259*>(AllocateObject(sizeof(UnkQuadNode_ovb0259), 0x38));
     fn_7100147c4c(reinterpret_cast<UnkModelInstance*>(quad), name);
     UnkQuadNode_ovb0259* result = nullptr;
     if (quad) {

@@ -55,7 +55,7 @@ inline const u32& AllMusicLayers_la876fc() {
 static inline void* MusicManager() {
     void* music = g_unk_71726bc560;
     if (!music) {
-        music = fn_71000839a0(0xf18, 0x3f);
+        music = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(music);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
     }
@@ -78,7 +78,7 @@ void fn_7100a876fc(UnkMapAcquisition_la876fc* self, f32 dt) {
     }
     void* lua = g_unk_7101d47368;
     if (!lua) {
-        lua = fn_71000839a0(0x4c8, 0x3f);
+        lua = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(lua);
         g_unk_7101d47368 = lua;
     }

@@ -200,7 +200,7 @@ using UnkItemList = base::UnkSList<UnkItemListTag>;
 
 static inline void* ItemList_ovb0076() {
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }
@@ -306,7 +306,7 @@ static inline void Assign_ovb0076(CRntString* self, const CRntString& other) { C
 
 static inline base::file::UnkFileDevice* FileDevice_ovb0076() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }

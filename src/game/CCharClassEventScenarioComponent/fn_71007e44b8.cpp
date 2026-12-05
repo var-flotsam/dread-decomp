@@ -39,7 +39,7 @@ struct UnkStruct_71007e44b8 {
 };
 
 UnkObj_71007e44b8* fn_71007e44b8(UnkStruct_71007e44b8* self, void* owner, const CStrId* name, u32 index) {
-    UnkObj_71007e44b8* obj = static_cast<UnkObj_71007e44b8*>(fn_71000839a0(0x188, self->obj_flags));
+    UnkObj_71007e44b8* obj = static_cast<UnkObj_71007e44b8*>(AllocateObject(0x188, self->obj_flags));
     fn_7100d36624(obj);
     if (obj) {
         obj->vf_0x18();

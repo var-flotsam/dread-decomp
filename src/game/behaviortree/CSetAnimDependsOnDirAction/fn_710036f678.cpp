@@ -67,7 +67,7 @@ void fn_710036f678(UnkNode_36f678* self) {
     self->field_0x90.data = &g_string_pool->empty;
     CRntString_InitWithAllocator(reinterpret_cast<base::global::CRntString*>(&self->field_0x98),
                   reinterpret_cast<base::IAllocator*>(&self->field_0x98.vtable));
-    self->field_0x98.vtable = &g_unk_7101a194b8[2];
+    self->field_0x98.vtable = &g_inline_string_256_allocator_vtable[2];
     self->field_0x98.field_0x138 = 0;
     self->field_0x98.field_0x140 = 0;
 }

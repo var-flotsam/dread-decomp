@@ -188,7 +188,7 @@ static inline void StoreName(UnkArenaEntry_ovb0108* entry, UnkGameManagerSub_0x6
     const char* text = name.Text();
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
-            UnkBufferString<0x100, g_unk_7101a194b8> str(text);
+            UnkBufferString<0x100, g_inline_string_256_allocator_vtable> str(text);
             v.type = &PrimitiveType<base::global::TRntString256>::Get();
             v.value = &str;
             fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(value), &v);

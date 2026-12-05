@@ -68,7 +68,7 @@ static_assert(__builtin_offsetof(UnkAIManagerParts_da8a10, groups[1][0]) == 0x18
 
 static inline void ModelManager() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

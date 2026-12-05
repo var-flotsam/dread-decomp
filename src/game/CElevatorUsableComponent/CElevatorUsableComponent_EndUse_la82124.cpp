@@ -109,7 +109,7 @@ static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section
 static inline UnkLoadingScreen* LoadingScreen() {
     UnkLoadingScreen* screen = g_unk_7101d47380;
     if (!screen) {
-        screen = static_cast<UnkLoadingScreen*>(fn_71000839a0(0x220, 0x3f));
+        screen = static_cast<UnkLoadingScreen*>(AllocateObject(0x220, 0x3f));
         fn_7100e0f89c(screen);
         g_unk_7101d47380 = screen;
     }
@@ -120,7 +120,7 @@ static inline UnkLoadingScreen* LoadingScreen() {
 static inline void* EnvironmentManager() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
-        manager = fn_71000839a0(0x4c8, 0x3f);
+        manager = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
     }

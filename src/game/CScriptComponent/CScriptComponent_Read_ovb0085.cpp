@@ -44,7 +44,7 @@ static_assert(__builtin_offsetof(UnkScriptComponent_ovb0085, name_0x98) == 0x98,
 static inline UnkScriptManager_ovb0085* ScriptManager() {
     UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
     if (!manager) {
-        manager = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+        manager = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
         fn_710109d810(manager);
         g_unk_71727bed90 = manager;
     }

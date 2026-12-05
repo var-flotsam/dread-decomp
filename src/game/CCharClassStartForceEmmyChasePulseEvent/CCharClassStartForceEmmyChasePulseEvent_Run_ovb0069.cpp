@@ -23,7 +23,7 @@ void CCharClassStartForceEmmyChasePulseEvent_StartForcedChasePulseById(UnkChaseP
         return;
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }

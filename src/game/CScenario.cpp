@@ -179,7 +179,7 @@ struct UnkDialogText : UnkGuiText {
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }
@@ -289,7 +289,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
         if (!self->level_label && shown && labels->Find(self->sScenarioID) != labels->values + labels->count) {
             {
                 CStrId name("LevelNameLabel", true);
-                UnkGuiDisplayObject* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+                UnkGuiDisplayObject* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
                 fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
                 if (label)
                     Setup(root, label, name);
@@ -321,7 +321,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
         if (!self->level_sprite) {
             {
                 CStrId name("LevelNameSprite", true);
-                UnkGuiDisplayObject* sprite = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x1f0, 0xc));
+                UnkGuiDisplayObject* sprite = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x1f0, 0xc));
                 fn_71011f890c(sprite);
                 if (sprite)
                     Setup(root, sprite, name);
@@ -345,7 +345,7 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
     fn_7100e148a0(self->field_0x858);
     UnkNavMeshManager* nav = g_unk_71726a4510;
     if (!nav) {
-        nav = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        nav = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(nav);
         g_unk_71726a4510 = nav;
     }

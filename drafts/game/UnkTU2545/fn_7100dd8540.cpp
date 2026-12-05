@@ -66,7 +66,7 @@ struct UnkInput_ldd8540 {
 
 static inline UnkSoundHolder* SoundHolder() {
     if (!g_unk_7101d47340) {
-        auto* h = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        auto* h = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(h);
         g_unk_7101d47340 = h;
     }

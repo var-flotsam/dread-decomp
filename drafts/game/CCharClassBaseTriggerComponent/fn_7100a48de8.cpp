@@ -75,7 +75,7 @@ static inline void ProjectBox_7100a48de8(UnkBox2D* out, const Unk1_7100a48de8& b
 static inline UnkManager_7100863a8c* Manager_7100a48de8() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }
@@ -104,7 +104,7 @@ void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self_, const UnkVec3f* size_, const
         Unk1_7100a48de8 box;
         box.field_0x0 = Sub_7100a48de8(center, half);
         box.field_0xc = Add_7100a48de8(half, center);
-        UnkCollisionShape* shape = static_cast<UnkCollisionShape*>(fn_71000839a0(0xc0, 5));
+        UnkCollisionShape* shape = static_cast<UnkCollisionShape*>(AllocateObject(0xc0, 5));
         UnkBox2D box2d;
         ProjectBox_7100a48de8(&box2d, box);
         fn_7100d5e1f8(shape, &box2d);

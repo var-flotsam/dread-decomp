@@ -49,8 +49,8 @@ struct UnkRenderResString_l1b1680 : UnkBufferString<N, Vtable> {
     UnkRenderResString_l1b1680(const char* chars, u32 length) { CRntString_AssignPrefix(this->Str(), chars, length); }
 };
 
-typedef UnkRenderResString_l1b1680<0x40, g_unk_7101a1b678> UnkShortString_l1b1680;
-typedef UnkRenderResString_l1b1680<0x100, g_unk_7101a194b8> UnkLongString_l1b1680;
+typedef UnkRenderResString_l1b1680<0x40, g_inline_string_64_allocator_vtable> UnkShortString_l1b1680;
+typedef UnkRenderResString_l1b1680<0x100, g_inline_string_256_allocator_vtable> UnkLongString_l1b1680;
 
 // A file-path id built from a string out of line (fn_710001a270).
 struct UnkRenderResPathId_l1b1680 {

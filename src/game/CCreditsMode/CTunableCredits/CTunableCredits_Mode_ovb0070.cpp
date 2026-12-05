@@ -28,7 +28,7 @@
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
@@ -124,7 +124,7 @@ void fn_71011841b4(UnkCreditsMode_ovb0070* self, f32 dt) {
     if (self->flags & 1)
         fn_71011843d0(self, dt);
     if (!g_unk_71727bc260)
-        g_unk_71727bc260 = new (fn_71000839a0(0x98, 0x3f)) UnkObj_71011a50cc();
+        g_unk_71727bc260 = new (AllocateObject(0x98, 0x3f)) UnkObj_71011a50cc();
     fn_71011a5798(g_unk_71727bc260, 0, dt);
     if (!(self->flags & 8) && self->time > 0.25f) {
         self->flags |= 8;

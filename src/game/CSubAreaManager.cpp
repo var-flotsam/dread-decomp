@@ -302,7 +302,7 @@ void CSubAreaManager_LoadScenarioCollision(CSubAreaManager* self, const CRntStri
     CFilePathStrId path = fn_7100e01d98(g_unk_7101d47310, UnkBuiltId(scenario).id, name, g_unk_71729daef0);
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }
@@ -459,7 +459,7 @@ void fn_7100d418c8(UnkSubAreaColliders* self);
 
 static inline UnkManager_7100863a8c* CollisionManager() {
     if (!g_unk_71726a4788) {
-        UnkManager_7100863a8c* m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        UnkManager_7100863a8c* m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }
@@ -537,14 +537,14 @@ void CSubAreaManager_Reset(CSubAreaManager* self) {
     void* gui = g_unk_7101d47330;
     UnkSubAreaGuiCache* cache = g_unk_71727254f8;
     if (!cache) {
-        cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(cache);
         g_unk_71727254f8 = cache;
     }
     UnkGameManager* gm = g_unk_7101d47310;
     UnkModelManager* models = g_unk_71726b0cd8;
     if (!models) {
-        models = static_cast<UnkModelManager*>(fn_71000839a0(sizeof(UnkModelManager), 0x3f));
+        models = static_cast<UnkModelManager*>(AllocateObject(sizeof(UnkModelManager), 0x3f));
         fn_71011a870c(models);
         g_unk_71726b0cd8 = models;
     }
@@ -573,7 +573,7 @@ void CSubAreaManager_Reset(CSubAreaManager* self) {
     reinterpret_cast<UnkSubAreaDropTargetView*>(g_unk_7101d47318)->vf_0x38(0, 0);
     UnkRumbleManager* rumble = g_unk_7101d47348;
     if (!rumble) {
-        rumble = static_cast<UnkRumbleManager*>(fn_71000839a0(sizeof(UnkRumbleManager), 0x3f));
+        rumble = static_cast<UnkRumbleManager*>(AllocateObject(sizeof(UnkRumbleManager), 0x3f));
         fn_71000733e4(rumble);
         g_unk_7101d47348 = rumble;
     }
@@ -586,7 +586,7 @@ void CSubAreaManager_Reset(CSubAreaManager* self) {
 
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
@@ -626,7 +626,7 @@ extern CStrId g_unk_71729daf08 __attribute__((visibility("hidden")));
 
 static inline UnkEnvironmentManager* EnvironmentManager() {
     if (!g_unk_7101d47368) {
-        void* m = fn_71000839a0(0x4c8, 0x3f);
+        void* m = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(m);
         g_unk_7101d47368 = m;
     }

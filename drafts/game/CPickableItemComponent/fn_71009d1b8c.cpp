@@ -140,7 +140,7 @@ struct UnkReportBoard_l9d1b8c {
 static inline UnkSettings_b0158* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (fn_71000839a0(0x30, 0x3f)) UnkReportBoard_l9d1b8c());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l9d1b8c());
         g_unk_71726bc568 = board;
     }
     return board;

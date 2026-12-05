@@ -36,7 +36,7 @@ void fn_7100fd5348(void* manager);
 
 static inline void* MusicManager() {
     if (!g_unk_71726bc560) {
-        void* m = fn_71000839a0(0xf18, 0x3f);
+        void* m = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(m);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(m);
     }
@@ -65,7 +65,7 @@ void fn_7100f89450(void*, const UnkEntry_0x30* path) {
     fn_7100fd5348(MusicManager());
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }

@@ -128,7 +128,7 @@ bool fn_710055749c(UnkNavAI_b0193* self, const base::math::CVector2D* point, u16
                    u32 a7, u32 a8) {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(sizeof(UnkNavMeshManager), 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(sizeof(UnkNavMeshManager), 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }
@@ -342,7 +342,7 @@ struct UnkEmmyActor2_b0193 {
 static inline UnkManager_71726af468* AIManager_b0193() {
     UnkManager_71726af468* m = g_unk_71726af468;
     if (!m) {
-        m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

@@ -15,7 +15,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-void* fn_71000839a0(u64 size, u32 flags);
+void* AllocateObject(u64 size, u32 flags);
 bool fn_71006a1238(void* state, UnkActor* actor, bool* moving, CVector3D* pos, u8* mode);
 bool fn_71006a249c(void* list, UnkActor* actor, bool flag);
 void fn_7100395600(UnkSelf* behavior, void* record, const CVector3D* value);
@@ -98,7 +98,7 @@ s32 fn_710069d8c4(UnkScourgeAttackPos_l69d8c4* self) {
         fn_71006a0884(reinterpret_cast<CScourgeAIComponent*>(ai))) {
         UnkManager_71726af468* manager = g_unk_71726af468;
         if (!manager) {
-            manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+            manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
             fn_7100da7e2c(manager);
             g_unk_71726af468 = manager;
         }

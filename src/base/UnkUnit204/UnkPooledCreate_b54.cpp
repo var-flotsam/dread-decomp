@@ -19,7 +19,7 @@ struct UnkPool_b54a1 {
 
     template <u64 Size, void (*Ctor)(void*)>
     void* Create(void* owner, u32 flags) {
-        void* obj = fn_71000839a0(Size, flags);
+        void* obj = AllocateObject(Size, flags);
         Ctor(obj);
         if (obj) {
             if (owner)

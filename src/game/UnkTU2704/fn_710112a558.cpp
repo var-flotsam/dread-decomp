@@ -106,7 +106,7 @@ static inline f32 Now() {
 
 static inline UnkManager_71726af468* Manager() {
     if (!g_unk_71726af468) {
-        auto* manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        auto* manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
@@ -115,7 +115,7 @@ static inline UnkManager_71726af468* Manager() {
 
 static inline UnkSubAreaGuiCache* Cache() {
     if (!g_unk_71727254f8) {
-        auto* cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        auto* cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(cache);
         g_unk_71727254f8 = cache;
     }

@@ -77,7 +77,7 @@ struct UnkHudSlots_ldab040 {
 static inline UnkMgr_0xf18* MusicManager() {
     UnkMgr_0xf18* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = static_cast<UnkMgr_0xf18*>(fn_71000839a0(0xf18, 0x3f));
+        manager = static_cast<UnkMgr_0xf18*>(AllocateObject(0xf18, 0x3f));
         fn_7100fd3804(manager);
         g_unk_71726bc560 = manager;
     }
@@ -121,7 +121,7 @@ void fn_7100dab040(void* component, UnkNoArg, s32 state) {
         params.field_0x10 = 4;
         params.field_0x34 = 0.1f;
         if (!g_unk_7101d47348) {
-            g_unk_7101d47348 = static_cast<base::input::UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+            g_unk_7101d47348 = static_cast<base::input::UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
             fn_71000733e4(g_unk_7101d47348);
         }
         fn_7100074354(g_unk_7101d47348, reinterpret_cast<const UnkRumbleParams*>(&params));

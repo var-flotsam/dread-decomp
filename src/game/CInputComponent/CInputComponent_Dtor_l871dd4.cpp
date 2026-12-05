@@ -50,7 +50,7 @@ static_assert(__builtin_offsetof(UnkInputComponent_l871dd4, lists) == 0xc70, "la
 void fn_7100871dd4(UnkInputComponent_l871dd4* self) {
     self->vtable = &g_unk_7101a7a568[2];
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }

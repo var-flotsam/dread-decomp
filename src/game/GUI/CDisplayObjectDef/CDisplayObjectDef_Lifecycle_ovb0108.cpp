@@ -86,7 +86,7 @@ bool CDisplayObjectDef_AddChildIfNameUnique(UnkDisplayObjectDef_ovb0108* self, U
     return true;
 }
 
-using UnkDisplayName_ovb0108 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkDisplayName_ovb0108 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // Copies `src` lower-cased (ASCII) into `dst`.
 static inline void ToLower(char* dst, const char* src) {

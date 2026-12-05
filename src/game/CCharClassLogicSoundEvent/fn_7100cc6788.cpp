@@ -144,7 +144,7 @@ UnkSoundEventRef_lcc6788 fn_7100cc6788(UnkSoundEventLogic_lcc6788* self, const C
     const UnkSoundEventDef_lcc6788* def = self->defs.Find(*name);
     if (!def)
         return result;
-    UnkSoundEvent_lcc6788* event = static_cast<UnkSoundEvent_lcc6788*>(fn_71000839a0(0x48, 5));
+    UnkSoundEvent_lcc6788* event = static_cast<UnkSoundEvent_lcc6788*>(AllocateObject(0x48, 5));
     fn_7100f0475c(event, def, owner, *arg, *arg2);
     UnkSoundEventRef_lcc6788 ref(event);
     result = ref;

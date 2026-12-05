@@ -83,7 +83,7 @@ using UnkInstanceSet = base::global::CRntDictionary<u64, u64>;
 UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, UnkCountedResource* resource, UnkModelInstance** out,
                                 const base::global::CStrId* name) {
     UnkInstanceSet* set = reinterpret_cast<UnkInstanceSet*>(pool);
-    auto* instance = static_cast<UnkModelInstance*>(fn_71000839a0(sizeof(UnkModelInstance), 0x38));
+    auto* instance = static_cast<UnkModelInstance*>(AllocateObject(sizeof(UnkModelInstance), 0x38));
     fn_7100147c4c(instance, name);
     UnkModelInstance* result = nullptr;
     if (instance) {

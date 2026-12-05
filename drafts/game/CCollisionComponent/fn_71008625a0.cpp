@@ -54,7 +54,7 @@ struct UnkCollisionOwner {
 
 // NON_MATCHING(minor): same instructions; register assignment (x19/x20 swapped) and one store order differ
 UnkRecord* fn_71008625a0(UnkCollisionOwner* self, void* owner, base::UnkPooledString* name) {
-    UnkRecord* rec = (UnkRecord*)fn_71000839a0(0x330, self->alloc_flags);
+    UnkRecord* rec = (UnkRecord*)AllocateObject(0x330, self->alloc_flags);
     fn_7100d45754((char*)rec);
     if (rec) {
         rec->vtable->init(rec);

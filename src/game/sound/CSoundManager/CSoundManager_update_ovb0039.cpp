@@ -96,7 +96,7 @@ void CSoundManager_UpdateSoundSystemAndPruneDeadRefs(UnkSoundManager_ovb0039* se
 
     UnkStatsObject* stats = g_unk_7101d47100;
     if (!stats) {
-        stats = static_cast<UnkStatsObject*>(fn_71000839a0(0x78, 0x3f));
+        stats = static_cast<UnkStatsObject*>(AllocateObject(0x78, 0x3f));
         fn_7100131f48(stats);
         g_unk_7101d47100 = stats;
     }

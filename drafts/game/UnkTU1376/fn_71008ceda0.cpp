@@ -188,7 +188,7 @@ static_assert(__builtin_offsetof(UnkDoorLifeD_l8ceda0, entries) == 0xbd8, "layou
 
 static inline UnkFxCache* FxCache() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }
@@ -203,7 +203,7 @@ static inline void ReleaseEffect(const char* name) {
 
 static inline UnkNavMeshManager* NavManager() {
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }

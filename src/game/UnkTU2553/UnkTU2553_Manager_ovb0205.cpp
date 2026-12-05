@@ -526,7 +526,7 @@ struct UnkUserDataOwner;
 
 static inline UnkUserDataOwner* GetOwner() {
     if (!g_unk_7101d47308) {
-        UnkUserDataOwner* owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        UnkUserDataOwner* owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }
@@ -672,7 +672,7 @@ void fn_7100dfff10(UnkGameManager* manager) {
     fn_7100e00640(self);
     UnkSubAreaGuiCache* cache = g_unk_71727254f8;
     if (!cache) {
-        cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(cache);
         g_unk_71727254f8 = cache;
     }
@@ -692,7 +692,7 @@ extern const CStrId g_unk_71727bedd0 __attribute__((visibility("hidden")));
 
 static inline base::file::UnkFileDevice* FileDevice() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }

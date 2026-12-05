@@ -122,7 +122,7 @@ void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
     if (self->field_0xc0c) {
         UnkSoundHolder* holder = g_unk_7101d47340;
         if (!holder) {
-            holder = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+            holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
             fn_710006cd9c(reinterpret_cast<UnkSoundHolder*>(holder));
             g_unk_7101d47340 = holder;
         }

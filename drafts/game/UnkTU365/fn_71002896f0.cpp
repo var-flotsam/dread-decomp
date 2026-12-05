@@ -74,7 +74,7 @@ struct UnkScenario_l2896f0 {
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }
@@ -86,7 +86,7 @@ static inline UnkCollider_l2896f0* CreateCollider(UnkManager_7100863a8c* manager
 }
 
 static inline UnkTileOutlines* NewPolygonCollectionShape() {
-    void* mem = fn_71000839a0(0x120, 7);
+    void* mem = AllocateObject(0x120, 7);
     fn_7100d62b04(mem);
     return static_cast<UnkTileOutlines*>(mem);
 }

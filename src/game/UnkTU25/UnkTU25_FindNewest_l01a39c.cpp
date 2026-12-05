@@ -166,7 +166,7 @@ UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key) {
             return UnkPair_l01a39c(g_unk_7101d4e578, key->path);
     }
 
-    UnkBufferString<0x100, g_unk_7101a194b8> dir;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> dir;
     if (entry->directory.data != &g_file_path_pool->empty) {
         CRntString_Assign(dir.Str(), &IdString(entry->directory));
         // The key's file name: what follows the last '/' of its path.
@@ -174,7 +174,7 @@ UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key) {
         u32 start = CRntString_FindLastChar(&IdString(key->path), '/', -1) + 1;
         u32 length = path.length - start;
         const char* text = path.data + start;
-        UnkBufferString<0x100, g_unk_7101a194b8> name;
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> name;
         CRntString_AssignPrefix(name.Str(), text, length);
         CRntString_Append(dir.Str(), name.Str());
     } else {
@@ -189,7 +189,7 @@ UnkPair_l01a39c fn_710001a39c(const UnkKey_l01a39c* key) {
         UnkFileInfo_l01a39c info;
         UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
         if (!reg) {
-            reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+            reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
             fn_7100087388(reg);
             g_unk_7101d4b5a0 = reg;
         }

@@ -13,7 +13,7 @@
 
 using base::global::CRntString;
 
-using UnkNameBuffer_le161c0 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkNameBuffer_le161c0 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // The object the manager holds under the key of `name` (its CRC-64), looked up with `flags`.
 inline void* FindByName_le161c0(UnkGameManager* manager, u32 kind, const CRntString* name) {

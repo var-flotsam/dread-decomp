@@ -136,7 +136,7 @@ struct UnkNamedList_ovb0244 : base::UnkSList<UnkNamedList_ovb0244> {
 char* fn_7100d4b708(char* p0);
 
 UnkNamed_ovb0244* fn_7100d475ec(UnkNamedList_ovb0244* self, base::UnkStrIdMember* id, u32) {
-    UnkNamed_ovb0244* obj = static_cast<UnkNamed_ovb0244*>(fn_71000839a0(0x660, self->field_0x30));
+    UnkNamed_ovb0244* obj = static_cast<UnkNamed_ovb0244*>(AllocateObject(0x660, self->field_0x30));
     fn_7100d4b708(reinterpret_cast<char*>(obj));
     if (obj)
         self->PushBack(reinterpret_cast<u64>(obj));

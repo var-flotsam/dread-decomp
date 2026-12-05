@@ -272,7 +272,7 @@ struct UnkSoundGroup_b0164 {
 
 static inline UnkSoundHolder* SoundHolder_b0164() {
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }
@@ -402,7 +402,7 @@ s32 GetDifficultyModesUnlocked(lua_State* L) {
     bool second = false;
     UnkUserDataOwner* provider = g_unk_7101d47308;
     if (!provider) {
-        provider = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        provider = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(provider);
         g_unk_7101d47308 = provider;
     }

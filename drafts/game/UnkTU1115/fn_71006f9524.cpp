@@ -96,7 +96,7 @@ struct UnkRegistry_l6f9524 {
 // Allocates an object and constructs it for the registry.
 static UnkRegObj_l6f9524* NewObject(UnkRegistry_l6f9524* owner, const CStrId& name, u32 id,
                                     const UnkIdList_l6f9524& ids, const UnkU32List_l6f9524& values) {
-    auto* obj = static_cast<UnkRegObj_l6f9524*>(fn_71000839a0(0x70, 4));
+    auto* obj = static_cast<UnkRegObj_l6f9524*>(AllocateObject(0x70, 4));
     fn_71006f8120(obj, owner, name, id, ids, values);
     return obj;
 }
