@@ -15,7 +15,6 @@ struct UnkPickable {
 static_assert(__builtin_offsetof(UnkPickable, partCount) == 0x30);
 static_assert(__builtin_offsetof(UnkPickable, pos) == 0x7c);
 
-// NON_MATCHING(minor): same instructions; the load of pos[2] and the multiply by zero are scheduled in a different order
 void fn_7100f06034(UnkPickable* self, const f32* pos) {
     self->pos[0] = pos[0];
     self->pos[1] = pos[1];
@@ -31,12 +30,10 @@ void fn_7100f06034(UnkPickable* self, const f32* pos) {
         f32 px = pos[0];
         f32 py = pos[1];
         f32 pz = pos[2];
-        f32 z = step + pz;
-        f32 x = spread + px;
-        f32 y = spread + py;
-        out[0] = x;
-        out[1] = y;
-        out[2] = z;
-        fn_710074566c(self->parts[i], out);
+        UnkStruct_71007455dc* part = self->parts[i];
+        out[0] = spread + px;
+        out[1] = spread + py;
+        out[2] = step + pz;
+        fn_710074566c(part, out);
     }
 }

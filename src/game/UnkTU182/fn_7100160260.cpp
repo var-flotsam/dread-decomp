@@ -45,35 +45,34 @@ static inline R CallNvn_7100160260(R (*&fn)(A...), B... args) {
 // The object `offset` bytes after `base`.
 template <class T>
 static inline T* AtOffset_7100160260(void* base, u32 offset) {
-    return reinterpret_cast<T*>(reinterpret_cast<u64>(base) + offset);
+    return reinterpret_cast<T*>(static_cast<char*>(base) + offset);
 }
 
 static inline UnkGfxHeap* TextureHeap_7100160260() {
     return reinterpret_cast<UnkGfxHeap*>(g_unk_716e2a76a0);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100160260(UnkRenderTargetSlot* out, u32 format, u32 width, u32 a, void* b, void* b2, u32 d) {
     UnkGfxTexture** result = reinterpret_cast<UnkGfxTexture**>(out);
     *result = nullptr;
     u32 n = g_unk_716e2a7568;
     if (n >= 0x800)
         return;
-    u32 levels = d;
-    if (levels <= 1)
-        levels = 1;
     UnkGfxTexture* t = g_unk_716e2a3568[n];
     t->kind = 0;
     UnkTexFile_7100160260* file = static_cast<UnkTexFile_7100160260*>(b);
     UnkTexSection_7100160260* section = AtOffset_7100160260<UnkTexSection_7100160260>(file, file->field_0x4);
     UnkTexInfo_7100160260* info = AtOffset_7100160260<UnkTexInfo_7100160260>(section, section->field_0x4);
     void* data = AtOffset_7100160260<void>(file, info->field_0x8);
+    u32 levels = d;
+    if (levels <= 1)
+        levels = 1;
     t->width = info->field_0xc;
     t->height = info->field_0x10;
     t->format = fn_7100161410(a);
     t->field_0x10 = info->field_0x18;
     t->storage = file;
-    t->size = section->field_0x8 + file->field_0x4 + info->field_0x0;
+    t->size = file->field_0x4 + section->field_0x8 + info->field_0x0;
     t->field_0xf0 = levels;
     CallNvn_7100160260(g_unk_716e29b0c8, fn_7100153df0());
     CallNvn_7100160260(g_unk_716e29b0d8, fn_7100153df0(), t->field_0x10);

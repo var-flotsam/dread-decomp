@@ -2482,7 +2482,7 @@ address,size,name,name_source,subsystem,status
 0x710015f880,1220,fn_710015f880,unknown,unknown,U
 0x710015fd50,664,fn_710015fd50,unknown,unknown,O
 0x710015fff0,624,CreateRowStridedTextureRecord,inferred,unknown,O
-0x7100160260,632,fn_7100160260,unknown,unknown,m
+0x7100160260,632,fn_7100160260,unknown,unknown,O
 0x71001604e0,164,fn_71001604e0,unknown,unknown,m
 0x7100160590,292,fn_7100160590,unknown,unknown,O
 0x71001606c0,20,fn_71001606c0,unknown,media?,O
