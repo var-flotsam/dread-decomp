@@ -6,8 +6,6 @@
 #include "game/UnkObject_0x100.h"
 #include "types.h"
 
-using base::global::UnkStrId;
-
 struct UnkNode_71002b5698 {
     UnkStrIdTwoStep field_0x0;
     UnkObject_0x100 field_0x8;

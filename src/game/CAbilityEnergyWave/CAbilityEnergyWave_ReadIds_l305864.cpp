@@ -19,9 +19,9 @@ struct UnkIdMessage_l305864 {
 
 struct UnkWaveIds_l305864 {
     u8 pad_0x0[0x390];
-    base::global::UnkStrId field_0x390;
-    base::global::UnkStrId field_0x398;
-    base::global::UnkStrId field_0x3a0;
+    base::global::CStrId field_0x390;
+    base::global::CStrId field_0x398;
+    base::global::CStrId field_0x3a0;
 };
 
 bool fn_7100305864(UnkWaveIds_l305864* self, UnkIdMessage_l305864* message) {
@@ -35,16 +35,16 @@ bool fn_7100305864(UnkWaveIds_l305864* self, UnkIdMessage_l305864* message) {
     CRntFile_ReadCString(stream, &second);
     CRntFile_ReadCString(stream, &third);
     {
-        base::global::UnkStrId id(first, true);
-        self->field_0x390 = static_cast<base::global::UnkStrId&&>(id);
+        base::global::CStrId id(first, true);
+        self->field_0x390.ReleaseAndTake(id);
     }
     {
-        base::global::UnkStrId id(second, true);
-        self->field_0x398 = static_cast<base::global::UnkStrId&&>(id);
+        base::global::CStrId id(second, true);
+        self->field_0x398.ReleaseAndTake(id);
     }
     {
-        base::global::UnkStrId id(third, true);
-        self->field_0x3a0 = static_cast<base::global::UnkStrId&&>(id);
+        base::global::CStrId id(third, true);
+        self->field_0x3a0.ReleaseAndTake(id);
     }
     return true;
 }

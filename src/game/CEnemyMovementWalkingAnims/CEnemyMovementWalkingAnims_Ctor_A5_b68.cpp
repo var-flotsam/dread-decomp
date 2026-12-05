@@ -7,26 +7,26 @@
 #include "game/CCharClassChozoRobotSoldierAIComponent.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkEnemyMovementWalkingAnims_A5_b68 {
     void** vtable;
-    UnkStrId field_0x8;
-    UnkStrId field_0x10;
-    UnkStrId field_0x18;
-    UnkStrId field_0x20;
-    UnkStrId field_0x28;
-    UnkStrId field_0x30;
-    UnkStrId field_0x38;
+    CStrId field_0x8;
+    CStrId field_0x10;
+    CStrId field_0x18;
+    CStrId field_0x20;
+    CStrId field_0x28;
+    CStrId field_0x30;
+    CStrId field_0x38;
 };
 
 void fn_71009689cc(UnkEnemyMovementWalkingAnims_A5_b68* self) {
     self->vtable = &g_unk_7101a38c40[2];
-    new (&self->field_0x8) UnkStrId("relax", true);
-    new (&self->field_0x10) UnkStrId("walk", true);
-    new (&self->field_0x18) UnkStrId("back", true);
-    new (&self->field_0x20) UnkStrId("walkinit", true);
-    new (&self->field_0x28) UnkStrId("backinit", true);
-    new (&self->field_0x30) UnkStrId("walkend", true);
-    new (&self->field_0x38) UnkStrId("backend", true);
+    new (&self->field_0x8) CStrId("relax", true);
+    new (&self->field_0x10) CStrId("walk", true);
+    new (&self->field_0x18) CStrId("back", true);
+    new (&self->field_0x20) CStrId("walkinit", true);
+    new (&self->field_0x28) CStrId("backinit", true);
+    new (&self->field_0x30) CStrId("walkend", true);
+    new (&self->field_0x38) CStrId("backend", true);
 }

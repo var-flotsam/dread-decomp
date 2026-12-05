@@ -5,7 +5,7 @@
 #include "game/querysystem/CEvaluator.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a212d8[];
 
@@ -14,5 +14,5 @@ void fn_71002bcbbc(UnkQueryParam* self) {
     self->vtable = &g_unk_7101a212d8[2];
     self->field_0x20 = -1.0f;
     self->field_0x24 = -1.0f;
-    self->field_0x8 = UnkStrId("DTGT", true);
+    self->field_0x8.ReleaseAndTake(CStrId("DTGT", true));
 }

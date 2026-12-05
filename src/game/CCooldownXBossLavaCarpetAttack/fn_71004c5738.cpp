@@ -10,7 +10,7 @@
 #include "game/logic/collision/CPolygonCollectionShape.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 void fn_71004c5738(UnkNode_71004c3590* self) {
     fn_71004c1894(self);

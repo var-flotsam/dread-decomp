@@ -8,7 +8,7 @@
 #include "game/UnkGrapplePointDef.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 void fn_71009bbbd8(UnkGrapplePointDef* self);
 extern void* g_unk_7101a880e8[];
@@ -16,7 +16,7 @@ extern void* g_unk_7101a880e8[];
 void fn_71009b747c(UnkGrapplePointDef* self) {
     fn_71009bbbd8(self);
     self->vtable = &g_unk_7101a880e8[2];
-    new (&self->field_0x68) UnkStrId("", true);
+    new (&self->field_0x68) CStrId("", true);
     self->field_0x1c = 30;
     reinterpret_cast<void (*)(UnkGrapplePointDef*)>(self->vtable[3])(self);
 }

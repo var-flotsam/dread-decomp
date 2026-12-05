@@ -10,8 +10,8 @@ using base::global::CStrId;
 
 struct UnkIdRecord_lec4d1c {
     u32 kind;
-    base::global::UnkStrId field_0x8;
-    base::global::UnkStrId field_0x10;
+    base::global::CStrId field_0x8;
+    base::global::CStrId field_0x10;
     UnkIdVec_ovb0245 entries;  // 0x18
 };
 
@@ -33,12 +33,12 @@ static inline void Release(base::global::StrIdBase* id) {
 void fn_7100ec4d1c(UnkIdRecord_lec4d1c* self) {
     self->kind = 6;
     {
-        base::global::UnkStrId empty(g_empty_text, true);
-        self->field_0x8 = static_cast<base::global::UnkStrId&&>(empty);
+        base::global::CStrId empty(g_empty_text, true);
+        self->field_0x8.ReleaseAndTake(empty);
     }
     {
-        base::global::UnkStrId empty(g_empty_text, true);
-        self->field_0x10 = static_cast<base::global::UnkStrId&&>(empty);
+        base::global::CStrId empty(g_empty_text, true);
+        self->field_0x10.ReleaseAndTake(empty);
     }
     fn_7100ec4fd4(&self->entries, 0);
     if (self->entries.data) {

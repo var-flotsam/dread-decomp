@@ -20,6 +20,9 @@ still the owner's call:
 - workers are the `lean-worker` agent (`.claude/agents/lean-worker.md`), Sonnet or Opus, not Fable (owner,
   2026-12-01), and the run stops at its line (`coord.py wave`: 5.00 API-equivalent dollars per matched KB
   once 20 functions have an attempt, unless the owner sets another).
+- no helper script of a worker or coordinator lives under `build/`: in a worktree `build/` is a junction to
+  the main checkout's, so a script that finds the repository root from its own path reads and writes the main
+  checkout (twice on 2026-12-05: a probe's evidence was void, and a converter changed 164 files there).
 
 ## lean/: the kit
 

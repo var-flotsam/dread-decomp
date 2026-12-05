@@ -9,7 +9,7 @@
 #include "game/UnkGrapplePointDef.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkStruct_71008bca30;
 
@@ -20,5 +20,5 @@ void fn_7100816b28(char* raw) {
     fn_71011acd10(reinterpret_cast<UnkStruct_71008bca30*>(self));
     self->vtable = &g_unk_7101a751e0[2];
     self->field_0x58 = true;
-    new (&self->field_0x60) UnkStrId("", true);
+    new (&self->field_0x60) CStrId("", true);
 }

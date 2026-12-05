@@ -6,12 +6,12 @@
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 using base::global::StrIdBase;
 
 struct UnkNode_36dd1c : UnkBehaviorTreeNodeBase {
-    UnkStrId field_0x30;
-    UnkStrId field_0x38;
+    CStrId field_0x30;
+    CStrId field_0x38;
     StrIdBase field_0x40;
     bool bWaitAnimEnd;
     bool bWaitIfFrozen;
@@ -23,8 +23,8 @@ extern void* g_unk_7101a24c58[];
 void fn_710036dd1c(UnkNode_36dd1c* self) {
     fn_7100393e68(self);
     self->vtable = &g_unk_7101a24c58[2];
-    new (&self->field_0x30) UnkStrId("", true);
-    new (&self->field_0x38) UnkStrId("", true);
+    new (&self->field_0x30) CStrId("", true);
+    new (&self->field_0x38) CStrId("", true);
     self->field_0x40.data = nullptr;
     if (!g_string_pool)
         base::global::EnsureStringPool();

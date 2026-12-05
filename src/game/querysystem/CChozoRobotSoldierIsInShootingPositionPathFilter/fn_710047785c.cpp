@@ -6,7 +6,7 @@
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a39568[];
 
@@ -14,7 +14,7 @@ template <class Base, void (*BaseCtor)(Base*), void** Vtable, class Self>
 static inline void Construct(Self* self, const char* name) {
     BaseCtor(reinterpret_cast<Base*>(self));
     self->vtable = &Vtable[2];
-    self->field_0x8 = UnkStrId(name, true);
+    self->field_0x8.ReleaseAndTake(CStrId(name, true));
 }
 
 void fn_710047785c(UnkQueryParam* self) { Construct<UnkQueryParam, CFilter_Construct, g_unk_7101a39568>(self, "IN_MELEE_PATH"); }
@@ -24,7 +24,7 @@ void fn_710047785c(UnkQueryParam* self) { Construct<UnkQueryParam, CFilter_Const
 struct UnkNamed_71006807f8 {
     void** vtable;
     u8 pad_0x8[0xc0];
-    UnkStrId field_0x8;  // at 0xc8
+    CStrId field_0x8;  // at 0xc8
 };
 
 extern void* g_unk_7101a600a0[];

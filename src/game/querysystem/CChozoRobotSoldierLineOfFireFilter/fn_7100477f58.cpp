@@ -5,12 +5,12 @@
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a39598[];
 
 void fn_7100477f58(UnkQueryParam* self) {
     CFilter_Construct(self);
     self->vtable = &g_unk_7101a39598[2];
-    self->field_0x8 = UnkStrId("LINE_OF_FIRE", true);
+    self->field_0x8.ReleaseAndTake(CStrId("LINE_OF_FIRE", true));
 }

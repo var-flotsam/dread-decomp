@@ -66,7 +66,8 @@ registers-only or other non-match and goes by `CLAUDE.md`, "Matching standard".
 ## Shapes the game uses
 - Class checks: the original calls the object's `vf_0x0` before the `refl_GetClass` getter; a helper
   templated on the getter keeps that order.
-- `CStrId` temporaries whose destructor must fold away: build them with `UnkStrId` and move-assign. Two-step
+- `CStrId` temporaries whose destructor must fold away: take them with `id.ReleaseAndTake(CStrId(...))`, which
+  empties the released id before taking the other's; `id = CStrId(...)` (operator=) has no emptying store. Two-step
   string-id release in destructors: `CStrId::Reset()`.
 - Linear searches in some units only match as libc++ `std::find_if` / `find_if_not` over
   `src/game_s7/UnkIter.h`. Lookup by name: `std::find_if` with the lambda capturing the key by value (`[key]`).

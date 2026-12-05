@@ -9,7 +9,7 @@
 #include "game/behaviortree/CInPathPatrolAction.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 typedef u64 u64_a4 __attribute__((aligned(4)));
 
@@ -26,12 +26,12 @@ struct UnkNode_38d404 : UnkBehaviorTreeNodeBase {
     u32 field_0x54;
     u64 field_0x58;
     u64 field_0x60;
-    UnkStrId field_0x68;
-    UnkStrId field_0x70;
-    UnkStrId field_0x78;
-    UnkStrId field_0x80;
-    UnkStrId field_0x88;
-    UnkStrId field_0x90;
+    CStrId field_0x68;
+    CStrId field_0x70;
+    CStrId field_0x78;
+    CStrId field_0x80;
+    CStrId field_0x88;
+    CStrId field_0x90;
     u16 field_0x98;
     u8 field_0x9a;
     u8 pad_0x9b;
@@ -61,12 +61,12 @@ void fn_710038d404(UnkNode_38d404* self) {
     self->field_0x54 = 0x7fffffff;
     self->field_0x58 = 0;
     self->field_0x60 = 0;
-    new (&self->field_0x68) UnkStrId("", true);
-    new (&self->field_0x70) UnkStrId("", true);
-    new (&self->field_0x78) UnkStrId("", true);
-    new (&self->field_0x80) UnkStrId("", true);
-    new (&self->field_0x88) UnkStrId("", true);
-    new (&self->field_0x90) UnkStrId("", true);
+    new (&self->field_0x68) CStrId("", true);
+    new (&self->field_0x70) CStrId("", true);
+    new (&self->field_0x78) CStrId("", true);
+    new (&self->field_0x80) CStrId("", true);
+    new (&self->field_0x88) CStrId("", true);
+    new (&self->field_0x90) CStrId("", true);
     self->field_0x98 = 0;
     self->field_0x9a = 0;
     self->field_0x9c = 0;

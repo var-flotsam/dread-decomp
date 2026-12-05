@@ -1,5 +1,5 @@
 // The string-id constructors, out of line: from a C string (StrIdBase(const char*, bool),
-// fn_71000003d4), which game code calls for every CStrId and UnkStrId it builds from a literal,
+// fn_71000003d4), which game code calls for every CStrId it builds from a literal,
 // and from a CRntString (fn_7100000850), which reuses the string's cached CRC-64 as the pool hash.
 #include <new>
 

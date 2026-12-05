@@ -10,7 +10,7 @@
 #include "game/behaviortree/CSetAnimDependsOnDirAction.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 using base::global::StrIdBase;
 
 struct UnkInlineStr {
@@ -22,13 +22,13 @@ struct UnkInlineStr {
 };
 
 struct UnkNode_36f678 : UnkBehaviorTreeNodeBase {
-    UnkStrId field_0x30;
-    UnkStrId field_0x38;
-    UnkStrId field_0x40;
-    UnkStrId field_0x48;
-    UnkStrId field_0x50;
-    UnkStrId field_0x58;
-    UnkStrId field_0x60;
+    CStrId field_0x30;
+    CStrId field_0x38;
+    CStrId field_0x40;
+    CStrId field_0x48;
+    CStrId field_0x50;
+    CStrId field_0x58;
+    CStrId field_0x60;
     u64 field_0x68[2];
     u8 pad_0x78[4];
     UnkPacked<u64> field_0x7c;
@@ -46,13 +46,13 @@ struct UnkNode_36f678 : UnkBehaviorTreeNodeBase {
 void fn_710036f678(UnkNode_36f678* self) {
     fn_7100393e68(self);
     self->vtable = &g_unk_7101a24d08[2];
-    new (&self->field_0x30) UnkStrId("", true);
-    new (&self->field_0x38) UnkStrId("", true);
-    new (&self->field_0x40) UnkStrId("", true);
-    new (&self->field_0x48) UnkStrId("", true);
-    new (&self->field_0x50) UnkStrId("", true);
-    new (&self->field_0x58) UnkStrId("", true);
-    new (&self->field_0x60) UnkStrId("", true);
+    new (&self->field_0x30) CStrId("", true);
+    new (&self->field_0x38) CStrId("", true);
+    new (&self->field_0x40) CStrId("", true);
+    new (&self->field_0x48) CStrId("", true);
+    new (&self->field_0x50) CStrId("", true);
+    new (&self->field_0x58) CStrId("", true);
+    new (&self->field_0x60) CStrId("", true);
     *reinterpret_cast<u16*>(&self->pad_0x78) = 0x100;
     self->field_0x68[0] = 0;
     self->field_0x68[1] = 0;

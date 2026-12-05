@@ -65,11 +65,6 @@ void fn_7100fb9564(void* object) {
 
 void fn_7100b02384(UnkMissionLogTarget_ovb0079* self);
 
-// The target's id slot taking a temporary's id (the move assignment, with the temporary's release folded away).
-struct UnkIdSlot_ovb0215 : base::global::StrIdBase {
-    void Take(base::global::UnkStrId& other) { MoveFrom(other); }
-};
-
 struct UnkDialogHolder {
     u8 unk_0x0[0x10];
     UnkMissionLogTarget_ovb0079* target;
@@ -100,8 +95,9 @@ void fn_7100fb927c(UnkDialogState_ovb0215* self) {
                 fn_710120235c(&event, reinterpret_cast<UnkGuiDisplayObject*>(target), &kind, nullptr);
             }
             {
-                base::global::UnkStrId exit_id("OnExit", true);
-                reinterpret_cast<UnkIdSlot_ovb0215*>(&target->field_0x260)->Take(exit_id);
+                base::global::CStrId exit_id("OnExit", true);
+                // The target's id slot takes the temporary's id (its release folds away).
+                reinterpret_cast<base::global::CStrId*>(&target->field_0x260)->ReleaseAndTake(exit_id);
             }
             reinterpret_cast<void (*)(UnkMissionLogTarget_ovb0079*, s32)>(
                 (*reinterpret_cast<void***>(target))[0x1e0 / 8])(target, 0);
