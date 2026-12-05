@@ -6,6 +6,7 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
+#include "game/UnkFadeQuads_ovb0259.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU441.h"
@@ -22,7 +23,6 @@ struct UnkRenderItemPair_b64a2;
 void fn_71003adb60(UnkBossColorAI_ovb0102* self, f32 dt, bool counting);
 void CBossAIComponent_UpdateTimersAndRestoreDefaultCamera(UnkBossAITimers_ovb0102* self, f32 dt);
 void CBossAIComponent_UpdateDamageFX(UnkBossBlinkAI_ovb0102* self, f32 dt);
-void fn_710035d5c4(UnkRenderItemPair_b64a2* self, f32 value);
 bool fn_71010e390c(void* menu, const CStrId* id);
 bool fn_710110c4f8(void* self, bool flag);
 
@@ -69,10 +69,11 @@ struct UnkBossAI_l3ae15c {
     bool field_0x148d8;
     f32 field_0x148dc;
     u8 pad_0x148e0[0x148f0 - 0x148e0];
-    u8 life_bar[0x18];  // 0x148f0
+    UnkFadeQuads_ovb0259 life_bar;  // 0x148f0
     UnkBossFlags_l3ae15c* flags;  // 0x14908
 
-    UnkRenderItemPair_b64a2* LifeBar() { return reinterpret_cast<UnkRenderItemPair_b64a2*>(life_bar); }
+    // The life bar as the release functions see it (its first 0x10 bytes).
+    UnkRenderItemPair_b64a2* LifeBarPair() { return reinterpret_cast<UnkRenderItemPair_b64a2*>(&life_bar); }
 };
 static_assert(__builtin_offsetof(UnkBossAI_l3ae15c, near_height_time) == 0x14724, "layout");
 static_assert(__builtin_offsetof(UnkBossAI_l3ae15c, field_0x147f4) == 0x147f4, "layout");
@@ -100,14 +101,14 @@ void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt) {
     }
     if (self->owner->field_0x1b8 &&
         fn_71010e390c(fn_7100defcec(g_unk_7101d47310), &LifeBarId_l3ae15c())) {
-        UnkRenderItemPair_b64a2* bar = self->LifeBar();
+        UnkFadeQuads_ovb0259* bar = &self->life_bar;
         UnkBossLife_l3ae15c* life = static_cast<UnkBossLife_l3ae15c*>(self->owner->field_0x1b8);
         if (life->max > 1.1920929e-07f)
             fn_710035d5c4(bar, life->current / life->max);
         else
             fn_710035d5c4(bar, 0.0f);
     } else {
-        fn_710035d558(self->LifeBar());
+        fn_710035d558(self->LifeBarPair());
     }
     self->field_0x148dc = self->field_0x148d8 ? self->field_0x148dc + dt : 0.0f;
 

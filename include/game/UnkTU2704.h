@@ -14,6 +14,7 @@
 void fn_7101130010(base::global::CRntVector<base::reflection::UnkReflValue>* self, u32 capacity);
 
 struct UnkSpawnHolder;
+bool fn_710112a3bc(void* holder);
 struct UnkAIGroup_g;
 // The AI group of an actor's AI source.
 UnkAIGroup_g* fn_71011277a4(void* src);

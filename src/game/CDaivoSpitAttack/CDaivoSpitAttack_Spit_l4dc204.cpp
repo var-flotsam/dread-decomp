@@ -34,7 +34,6 @@ struct UnkDaivoController_b46a1;
 
 // The spit actor's definition.
 extern CStrId g_unk_71726d93f8 __attribute__((visibility("hidden")));
-extern u32 g_unk_7172a0ba4c;
 // The mouth's point on the Daivo's model.
 extern const u64 g_unk_7101649be0;
 

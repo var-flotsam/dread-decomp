@@ -18,6 +18,8 @@ struct UnkKey_71011934b0;
 UnkGuiDef_b52* fn_7101193e88(UnkActorDefFactory*, const void*);
 void fn_7101193cb4(UnkCache_71011934b0* self, UnkCounted_71011934b0* value, UnkKey_71011934b0* const* key);
 extern u32 g_unk_7172a0ba48;
+// Debug switches: bit 4 checks the sub-area cache before spawning.
+extern u32 g_unk_7172a0ba4c;
 extern char g_unk_7101cb5270[];  // The factory's vtable (its second base's at +0x60).
 UnkSpawnDefRef_b52 fn_71011938bc(UnkActorDefFactory* factory, const base::global::CStrId* type, const base::global::CFilePathStrId* path);
 UnkPowerUpLifeEntry_b52* fn_710119438c(UnkActorDefFactory* factory, const char* path, base::global::CStrId* id, const UnkPowerUpLifeType_b52& type, void* arg);
