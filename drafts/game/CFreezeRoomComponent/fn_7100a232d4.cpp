@@ -77,10 +77,10 @@ static inline void ReadRooms(CBlackboard* blackboard, const CStrId& section_key,
     UnkReflValue* value = Find(properties, key.id);
     if (value == End(properties))
         return;
-    const char* type = value->type;
+    const base::reflection::CType* type = value->type;
     if (!type)
         return;
-    void* p = value->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? value->data : value;
+    void* p = value->by_reference == 1 || type->m_size > 8 ? value->data : value;
     if (!p)
         return;
     const base::reflection::CType* t = &g_unk_7101d5c998;

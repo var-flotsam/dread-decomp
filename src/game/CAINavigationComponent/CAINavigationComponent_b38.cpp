@@ -72,7 +72,7 @@ void fn_71006f4d84(UnkNavSelf* self, const UnkMatrix44* xform, const u8* flags) 
     if (!state || !state->entry)
         return;
     UnkReflValue* v = &state->entry->value;
-    const CType* type = reinterpret_cast<const CType*>(v->type);
+    const CType* type = v->type;
     if (!type || !fn_710009d50c(type, reinterpret_cast<const CType*>(&g_unk_717270d1c0)))
         return;
     if (!v->type)

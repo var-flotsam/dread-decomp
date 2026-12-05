@@ -151,7 +151,7 @@ bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self) {
     UnkWriterContext_f07fc* context = writer->stack.Top();
     UnkReader_f07fc* reader = context->reader;
     if (!reader && writer->field_0x5468)
-        reader = FindClassReader(reinterpret_cast<const CType*>(context->value.type));
+        reader = FindClassReader(context->value.type);
     if (reader && writer->field_0x5468) {
         base::IAllocator* allocator = GetDefaultAllocator();
         UnkReflValue* copy;
@@ -160,8 +160,7 @@ bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self) {
             ref.data = nullptr;
             ref.type = nullptr;
             ref.kind = context->value.kind;
-            fn_71000a18d4(&ref, reinterpret_cast<const CType*>(context->value.type), ValueAddress(context->value),
-                          1);
+            fn_71000a18d4(&ref, context->value.type, ValueAddress(context->value), 1);
             copy = static_cast<UnkReflValue*>(allocator->Allocate(0xf0, 8, 0x59));
             fn_71000a179c(copy, &ref);
             fn_71000a1c60(&ref);

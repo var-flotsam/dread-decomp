@@ -133,8 +133,7 @@ static inline const CType* CastTo(const CType* type, const CClass* (*get)()) {
 
 // The attributes of the function's parameter `index` (vtable slot 0x50).
 static inline const UnkAttrSet_l08ef70* ParamAttrs(CFunction* function, u32 index) {
-    using Fn = const UnkAttrSet_l08ef70* (*)(CFunction*, u32);
-    return reinterpret_cast<Fn>(function->vtbl->unk_0x50)(function, index);
+    return reinterpret_cast<const UnkAttrSet_l08ef70*>(static_cast<const CFunction*>(function)->ParamAttrs(index));
 }
 
 // `self` and `node` are not read here.

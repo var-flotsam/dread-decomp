@@ -38,9 +38,9 @@ inline void** Find_b41a1(UnkEntries_b41a1* self, const u64* id) {
 
 }  // namespace
 
-UnkReflValue fn_710023e7cc(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkEntries_b41a1**>(obj + 8);
+UnkReflValue fn_710023e7cc(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* target = *reinterpret_cast<UnkEntries_b41a1**>(static_cast<char*>(object) + 8);
     const u64* id = static_cast<const u64*>(ArgPtr_b41a1(a));
     void** it = Find_b41a1(target, id);
     void* v = it == target->values + target->count ? nullptr : *it;

@@ -63,7 +63,7 @@ UnkReflResult_ovb0106 fn_7100ada848(UnkReflAccessor_ovb0106* self, const UnkRefl
         UnkReflValue converted = fn_71000a1774(arg, self->arg_type);
         auto fn = self->fn;
         void* p = obj->ptr;
-        const CType* t = reinterpret_cast<const CType*>(converted.type);
+        const CType* t = converted.type;
         const void* q = nullptr;
         if (t)
             q = converted.by_reference == 1 || t->m_size >= 9 ? converted.data : &converted;

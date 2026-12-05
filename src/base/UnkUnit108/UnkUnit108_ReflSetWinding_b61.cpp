@@ -3,6 +3,7 @@
 // changes and the polygon is flagged at +0x2c, the signed area of its 12-byte points (x at +0, y at
 // +4) decides whether they are reversed first (fn_7100118c78). Answers the empty status {0, 0, 2, 1}.
 // Names are placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU108.h"
 #include "types.h"
@@ -41,9 +42,9 @@ static inline void* ArgPtr_b61(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_710011e40c(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkPolygon_b61**>(obj + 8);
+UnkReflValue fn_710011e40c(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* self = *reinterpret_cast<UnkPolygon_b61**>(static_cast<char*>(object) + 8);
     u8 ccw = *static_cast<const u8*>(ArgPtr_b61(&a[0]));
     if (ccw ? self->winding != 2 : self->winding != 1) {
         if (self->field_0x2c) {

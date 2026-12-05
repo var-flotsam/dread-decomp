@@ -423,7 +423,7 @@ struct UnkAnimComponent_b1c8 {
 
 // Stores the value in place when `v` already holds a compatible type, else rebuilds it.
 static inline void SetValue(UnkReflValue* v, const CType* t, const void* obj) {
-    const CType* cur = reinterpret_cast<const CType*>(v->type);
+    const CType* cur = v->type;
     if (cur && v->by_reference == 0 &&
         (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                   : fn_710009d52c(t, cur))) {

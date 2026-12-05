@@ -15,7 +15,7 @@ struct UnkDoorLife;
 bool fn_71008d5b80(char* self, void*, UnkReflValue* out) {
     bool value = IsPlayerOutsideDoorBounds(reinterpret_cast<UnkDoorLife*>(self));
     const CType* t = base::reflection::ValueType<bool>();
-    const CType* cur = reinterpret_cast<const CType*>(out->type);
+    const CType* cur = out->type;
     if (cur && out->by_reference == 0 &&
         (cur == t ? t->m_copyAssign != nullptr
                   : fn_710009d52c(t, cur))) {

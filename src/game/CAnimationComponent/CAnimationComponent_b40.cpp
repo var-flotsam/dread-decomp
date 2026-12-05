@@ -22,9 +22,9 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_710117bc98(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+UnkReflValue fn_710117bc98(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     void* p0 = ArgPtr_b40a3(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
     CAnimationComponent_ScriptTestPlayingTracksForClassName(target, p0, p1);
@@ -49,9 +49,9 @@ static inline UnkReflValue ReturnBool_b40a3(bool& v) {
 }
 
 // The same with a bool second argument (never null), returning fn_710117af10's bool.
-UnkReflValue fn_710117c05c(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+UnkReflValue fn_710117c05c(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     void* p0 = ArgPtr_b40a3(&a[0]);
     bool skip = *base::reflection::refl_ArgValue<bool>(&a[1]);
     bool v = CAnimationComponent_IsPlayingActionNameContaining(reinterpret_cast<UnkStruct_710117af10*>(target), static_cast<UnkCls_710117af10**>(p0), skip);
@@ -59,9 +59,9 @@ UnkReflValue fn_710117c05c(void*, char* obj, UnkReflValue* const* args) {
 }
 
 // Two nullable arguments to fn_7101177898, returning its bool.
-UnkReflValue fn_710117c194(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+UnkReflValue fn_710117c194(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     void* p0 = ArgPtr_b40a3(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
     bool v = CAnimationComponent_SendActionByIdPairToMainTrack(target, p0, p1);
