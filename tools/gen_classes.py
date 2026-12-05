@@ -41,7 +41,9 @@ the compiler, so the implicit copy of a class copies its members, not its paddin
 gap ends where the first member of a derived class starts when that is before the end of the base (the
 derived class reuses the base's tail padding, as the Itanium C++ ABI lays out a derived class whose base is
 not a POD), unless every derived class's first member starts where its alignment puts it anyway (a derived
-class with no members passes the question to its own): that gap is left to the compiler too.
+class with no members passes the question to its own): that gap is left to the compiler too. A derived class
+whose own bytes start with a padding array declares it `alignas` the base's size, so it does not move into that
+gap either; a derived class with a member the generator cannot spell is not declared, so it does not count.
 
 A root class's virtual table is declared as the reflection sources call it: the class getter in slot 0
 and the destructor after it (base/reflection/ReflectedClass.h, ClassOf and Destroy). The getter has no
@@ -122,10 +124,12 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     "WeakHandle*": ("WeakHandle*", 8, 8, "struct WeakHandle;"),
     # A reflected class with no header of its own yet (CComponent's owner, kept when it is an entity).
     "CEntity*": ("CEntity*", 8, 8, "class CEntity;"),
+    # CActorComponent's owner and its definition (data/class_members.csv); CActor has no header of its own
+    # yet, and a component's header needs no more of its definition's class than the name.
+    "CActor*": ("CActor*", 8, 8, "class CActor;"),
+    "CActorComponentDef*": ("CActorComponentDef*", 8, 8, "class CActorComponentDef;"),
     # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
     "void*": ("void*", 8, 8, None),
-    # A counted reference (count at +8, deleted through its vtable; base/UnkDestructors.h defines the type).
-    "base::UnkRefCounted*": ("base::UnkRefCounted*", 8, 8, "namespace base { struct UnkRefCounted; }"),
     # CCharClassComponent's table of 0x98-byte entries (game/UnkCharClassEntry.h defines the entry).
     "base::global::CRntVector<UnkCharClassEntry_ovb0127>": (
         "base::global::CRntVector<UnkCharClassEntry_ovb0127>", 0x28, 8, "game/UnkCharClassEntry.h"),
@@ -294,24 +298,50 @@ def children_aligned_after(name: str, at: int, types: dict[str, dict], fields: d
     """Whether every class derived from `name` starts its own members where the compiler puts them anyway when
     `name`'s members end at `at` (the first one's alignment explains the gap): then the base's trailing gap
     needs no padding member. A derived class with no members of its own and the base's size passes the
-    question on to its own derived classes (it ends where its base does); one larger than its base keeps the
-    padding (its own padding array, declared at the base's size, would start at `at` instead), and so does
-    one whose first member's type is not spelled here."""
+    question on to its own derived classes (it ends where its base does). A derived class whose own bytes
+    start with a padding array (one larger than its base with no members, or one whose first member starts
+    past where its alignment would put it) is no obstacle: that array is declared aligned to start at the
+    base's size (lead_alignment). One whose first member's type is not spelled here has no declaration (the
+    rule selects no class with a member it cannot spell), so it lays out nothing against the base: the question
+    is asked again once the type is spelled. One whose first member would move into the gap keeps the padding."""
     kids = children(types).get(name, [])
     if not kids:
         return False
+    start = data_size(name, types, fields, extra)  # where a derived class's own layout starts
     for k in kids:
         own = members(k, fields, extra)
         if not own:
             if int(types[k]["size"] or "0", 16) != int(types[name]["size"], 16):
-                return False
+                continue  # its padding array leads, aligned
             if children(types).get(k) and not children_aligned_after(k, at, types, fields, extra):
                 return False
             continue
         t = member_type(own[0].type)
-        if t is None or own[0].offset != align_up(at, t[2]):
+        if t is None:
+            continue
+        if own[0].offset != align_up(at, t[2]) and own[0].offset <= align_up(start, t[2]):
             return False
     return True
+
+
+def declared_end(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA) -> int:
+    """Where the bytes class `name` declares end (its members and padding arrays, its bases' included): the
+    data size the compiler gives it, before its tail padding, which a derived class may reuse."""
+    return layout(name, types, fields, extra)[3]
+
+
+def lead_alignment(parent: str, start: int, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA) -> int:
+    """The alignment a derived class's leading padding array needs to start at `start` (its base's size) when the
+    base's declared bytes end before it (the base's tail padding is the compiler's): 0 when they do not."""
+    end = declared_end(parent, types, fields, extra)
+    if end >= start:
+        return 0
+    a = 1
+    while align_up(end, a) != start:
+        a *= 2
+        if a > 16:
+            raise LayoutError(f"{parent}: its declared bytes end at {end:#x}, which no alignment takes to {start:#x}")
+    return a
 
 
 def virtual_slots(name: str, types: dict[str, dict], extra: Extra) -> int:
@@ -343,20 +373,28 @@ REFL_MEMBERS = [
 REFL_NAME = re.compile(r"\brefl_(?!Description\b)\w+")
 
 
-def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA,
-                refl: dict[str, set[str]] | None = None) -> tuple[list[str], set[str]]:
-    """The declaration of `name` and the headers its members need; `refl` ({class: its refl_ functions}) limits
-    the reflection functions declared to those the class has (None: all of them)."""
+def layout(name: str, types: dict[str, dict], fields: dict,
+           extra: Extra = NO_EXTRA) -> tuple[list[str], set[str], list[Member], int]:
+    """The member lines of `name` (its members and padding arrays), the headers they need, its own members, and
+    where its declared bytes end (declared_end)."""
     row = types[name]
     parent = row["parent"]
-    *outer, short = name.split("::")
     size = int(row["size"], 16)
     end = data_size(name, types, fields, extra)
     at = data_size(parent, types, fields, extra) if parent else 8  # a root starts after its virtual table pointer
+    start = at
+    # A padding array at `start` when the base leaves its tail to the compiler: aligned, so that it does not
+    # move into that tail.
+    lead = lead_alignment(parent, start, types, fields, extra) if parent else 0
     leaf = not children(types).get(name)
     align = 8  # the virtual table pointer's
     includes: set[str] = set()
     body: list[str] = []
+
+    def pad(offset: int, n: int) -> str:
+        aligned = f"alignas({lead}) " if lead and offset == start else ""
+        return f"    {aligned}u8 pad_{offset:#x}[{n:#x}];"
+
     own = members(name, fields, extra)
     for m in own:
         t = member_type(m.type)
@@ -366,7 +404,7 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
         if m.offset < at or m.offset % malign:
             raise LayoutError(f"{name}::{m.name} at {m.offset:#x}: overlaps or misaligned (next free {at:#x})")
         if m.offset > align_up(at, malign):
-            body.append(f"    u8 pad_{at:#x}[{m.offset - at:#x}];")
+            body.append(pad(at, m.offset - at))
         init = f" = {m.init}" if m.init else ""
         note = f": {m.note}" if m.note else ""
         body.append(f"    {spelled} {m.name}{init};  // {m.offset:#x}{note}")
@@ -378,11 +416,25 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
         raise LayoutError(f"{name}: members end at {at:#x}, past {end:#x}")
     if end > at and not (leaf and end == size == align_up(at, align)) \
             and not (align_up(at, align) == size and children_aligned_after(name, at, types, fields, extra)):
-        body.append(f"    u8 pad_{at:#x}[{end - at:#x}];")
+        body.append(pad(at, end - at))
         at = end
     if align_up(at, align) != size:
         # e.g. a base whose subclasses start inside its reflected size, but with nothing to pad it out to it
         raise LayoutError(f"{name}: lays out to {align_up(at, align):#x} bytes, not its reflected {size:#x}")
+    if not body and parent:
+        at = declared_end(parent, types, fields, extra)  # nothing of its own: it ends where its base does
+    return body, includes, own, at
+
+
+def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA,
+                refl: dict[str, set[str]] | None = None) -> tuple[list[str], set[str]]:
+    """The declaration of `name` and the headers its members need; `refl` ({class: its refl_ functions}) limits
+    the reflection functions declared to those the class has (None: all of them)."""
+    row = types[name]
+    parent = row["parent"]
+    *outer, short = name.split("::")
+    size = int(row["size"], 16)
+    body, includes, own, _ = layout(name, types, fields, extra)
 
     vtable = ""
     methods: list[str] = []

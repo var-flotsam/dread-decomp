@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CMagnetSurfaceComponent() override;
-    u8 pad_0x30[0x10];
+    alignas(8) u8 pad_0x30[0x10];
 };
 static_assert(sizeof(CMagnetSurfaceComponent) == 0x40, "CMagnetSurfaceComponent size");
