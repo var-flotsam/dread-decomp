@@ -318,7 +318,7 @@ void fn_71011a7f34(void* map);
 void fn_71011aba10() {
     InitHeader(g_unk_7172a0c448.header);
     new (&g_unk_7172a0c448.path) CFilePathStrId("system/engine/models/arealightning.bcmdl", true);
-    fn_7100000250(fn_7100000c7c, &g_unk_7172a0c448.path, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &g_unk_7172a0c448.path, &g_unk_7101a19000);
     new (&g_unk_7172a0c400) UnkChainedMap();
     g_unk_7172a0c400.ResizeBuckets(11);
     fn_7100000250(fn_71011a7f34, &g_unk_7172a0c400, &g_unk_7101a19000);

@@ -80,7 +80,7 @@ void CDemolitionBlockLifeComponent_InitStatics() {
     new (&tu.material) CStrId("cascamat", true);
     fn_7100000250(CStrId_Destroy, &tu.material, &g_unk_7101a19000);
     new (&tu.dissolve_fx) CFilePathStrId("actors/props/breakablecave006/fx/dissolve_cascarilla.bcptl", true);
-    fn_7100000250(fn_7100000c7c, &tu.dissolve_fx, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &tu.dissolve_fx, &g_unk_7101a19000);
     fn_71008c4688();
     fn_710009ec00(&g_unk_7172730ce8, &tu.type);
 }

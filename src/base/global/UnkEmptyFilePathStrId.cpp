@@ -14,7 +14,7 @@ void fn_7100001480() {
         if (!g_file_path_pool)
             base::global::EnsureFilePathPool();
         g_empty_file_path_id.data = &g_file_path_pool->empty;
-        fn_7100000250(fn_7100000c7c, &g_empty_file_path_id, g_unk_7101a19000);
+        fn_7100000250(CFilePathStrId_Destroy, &g_empty_file_path_id, g_unk_7101a19000);
         g_unk_7101d470f8 = 1;
     }
 }

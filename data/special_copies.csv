@@ -1,2 +1,3 @@
 symbol,address,name
 _ZN4base6global6CStrIdD2Ev,0x710000051c,CStrId_Destroy
+_ZN4base6global14CFilePathStrIdD2Ev,0x7100000c7c,CFilePathStrId_Destroy

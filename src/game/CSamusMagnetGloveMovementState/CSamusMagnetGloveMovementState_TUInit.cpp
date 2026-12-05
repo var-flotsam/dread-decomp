@@ -62,7 +62,7 @@ void CSamusMagnetGloveMovementState_InitStatics() {
     new (&tu.melee_magnet_ceiling) CStrId("meleemagnetceiling", true);
     fn_7100000250(CStrId_Destroy, &tu.melee_magnet_ceiling, &g_unk_7101a19000);
     new (&tu.loop_vibration) CFilePathStrId("props/magnetplatform/platformmagnetbig_loop.bnvib", true);
-    fn_7100000250(fn_7100000c7c, &tu.loop_vibration, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &tu.loop_vibration, &g_unk_7101a19000);
     new (&tu.grapple_init_angle) CStrId("GrappleInitAngle", true);
     fn_7100000250(CStrId_Destroy, &tu.grapple_init_angle, &g_unk_7101a19000);
 }
