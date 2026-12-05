@@ -142,7 +142,7 @@ static inline void VisitValue(UnkObjectVisitor_l0a23f0* self, UnkVisitedField_l0
 bool fn_71000a23f0(UnkObjectVisitor_l0a23f0* self, const UnkReflTypedPtr* obj) {
     if (self->WalksClasses() == 1) {
         const CClass* cls = ClassOf(obj);
-        auto* fields = static_cast<UnkVisitedField_l0a23f0*>(cls->m_fields.data);
+        auto* fields = reinterpret_cast<UnkVisitedField_l0a23f0*>(cls->m_fields.values);
         for (u64 i = 0, n = cls->m_fields.count; i != n; ++i) {
             UnkVisitedField_l0a23f0* field = &fields[i];
             if (self->AcceptsField(field) == 1) {
@@ -164,7 +164,7 @@ bool fn_71000a23f0(UnkObjectVisitor_l0a23f0* self, const UnkReflTypedPtr* obj) {
             }
             self->EndField(field);
         }
-        auto* functions = static_cast<UnkVisitedFunction_l0a23f0*>(cls->m_functions.data);
+        auto* functions = reinterpret_cast<UnkVisitedFunction_l0a23f0*>(cls->m_functions.values);
         for (auto* function = functions; function != functions + cls->m_functions.count; ++function)
             self->VisitFunction(function);
     }

@@ -80,7 +80,7 @@ static_assert(sizeof(UnkReflFunctionData) == 0xb8, "CFunction layout");
 
 using namespace refl_function_shrink_l096c80;
 
-void fn_7100096c80(base::reflection::UntypedSmallDictionary* dict) {
+void fn_7100096c80(base::global::CRntSmallDictionary<CStrId, base::reflection::CFunction>* dict) {
     auto* self = reinterpret_cast<UnkKeyedArray<UnkReflFunctionData>*>(dict);
     if (self->count == self->capacity)
         return;

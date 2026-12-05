@@ -75,7 +75,8 @@ static inline bool IsKindOf_ovb0053(const CType* t, const CType* base) {
 }
 
 static inline UnkConversionTable_ovb0053* ConversionsOf_ovb0053(const CType* t) {
-    return reinterpret_cast<UnkConversionTable_ovb0053*>(const_cast<base::reflection::UntypedSmallDictionary*>(&t->m_conversions));
+    return reinterpret_cast<UnkConversionTable_ovb0053*>(
+        const_cast<base::global::CRntSmallDictionary<u64, UnkConverter*>*>(&t->m_conversions));
 }
 
 static inline u64 NameKey_ovb0053(const CType* t) {
@@ -108,12 +109,12 @@ __attribute__((always_inline)) void fn_710009cee0(CType* type) {
 void fn_710009cc04(CType* self) {
     *reinterpret_cast<void***>(self) = &g_unk_7101a1b540[2];
     fn_710009cee0(self);
-    base::reflection::UntypedSmallDictionary& links = self->m_conversions;
+    auto& links = self->m_conversions;
     links.count = 0;
     if (links.keys)
         links.allocator->Free(links.keys);
-    if (links.data)
-        links.allocator->Free(links.data);
+    if (links.values)
+        links.allocator->Free(links.values);
     self->m_derivedTypes.Free();
     static_cast<CStrId&>(self->sName).Reset();
 }
