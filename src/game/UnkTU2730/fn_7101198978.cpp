@@ -48,7 +48,8 @@ static inline void MoveBack(base::UnkStrIdVec* vec, UnkTextStrId_l198978& id) {
         for (;;) {
         }
     vec->Reserve(c);
-    vec->data[vec->count].data = id.data;
+    CStrId* slot = &vec->data[vec->count];
+    slot->data = id.data;
     id.data = &g_string_pool->empty;
     ++vec->count;
 }
@@ -63,7 +64,6 @@ static inline UnkReflValue* FindValue(UnkPropertyArrays* properties, const CStrI
     return &static_cast<UnkReflValue*>(properties->values)[i];
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7101198978(UnkCutsceneManager* self) {
     CBlackboard::CSection* section = fn_7101047484(&g_unk_7101d47310->field_0x968, self->section);
     if (!section)

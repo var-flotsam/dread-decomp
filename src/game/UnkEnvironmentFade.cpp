@@ -89,13 +89,20 @@ static_assert(__builtin_offsetof(UnkEnvironmentFade, done) == 0x430, "UnkEnviron
 static_assert(__builtin_offsetof(UnkEnvironmentFade, field_0x17c) == 0x17c, "UnkEnvironmentFade placeholder layout");
 static_assert(__builtin_offsetof(UnkEnvironmentFade, field_0x31c) == 0x31c, "UnkEnvironmentFade placeholder layout");
 
+// Whether a fade's time is (nearly) zero: the channel is done at once. Some setters below start their
+// channel by hand, the flag cleared before the duration is set: with Start's order the original's
+// schedule of the render manager's GOT load differs.
+static inline bool NearlyZero(f32 time) {
+    return time - 0.001f <= 0.0f && time + 0.001f >= 0.0f;
+}
+
 // The render manager's current values.
 void fn_7100219fa0(UnkRenderManager* self, UnkEnvFadeColor* out, u32 arg);
 
-// NON_MATCHING(minor): the original schedules the render manager's GOT page (adrp) before the
-// zero argument and the progress store instead of after them (independent instructions).
 void fn_7100f97f64(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to) {
-    self->Start(0, time);
+    self->done[0] = false;
+    self->duration[0] = time;
+    self->progress[0] = NearlyZero(time) ? 1.0f : 0.0f;
     UnkEnvFadeColor now;
     fn_7100219fa0(g_unk_7101d47300, &now, 0);
     Assign(self->field_0x0, now);
@@ -113,13 +120,6 @@ void fn_7100f9800c(f32 to, f32 time, UnkEnvironmentFade* self) {
     self->field_0x30 = now;
     self->field_0x34 = now;
     self->field_0x38 = to;
-}
-
-// Whether a fade's time is (nearly) zero: the channel is done at once. The setters below start their
-// channel by hand, the flag cleared before the duration is set: with Start's order the original's
-// schedule of the render manager's GOT load differs.
-static inline bool NearlyZero(f32 time) {
-    return time - 0.001f <= 0.0f && time + 0.001f >= 0.0f;
 }
 
 // The render manager's current values for channel 2, one out-pointer each.
