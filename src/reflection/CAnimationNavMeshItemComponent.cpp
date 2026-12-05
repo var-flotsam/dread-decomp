@@ -21,7 +21,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 
 // CAnimationNavMeshItemComponent
 void fn_71009b7998(CFunction* fn, const char* name);
-void fn_71009b84d0();
+base::reflection::CTypedValue fn_71009b84d0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
 namespace CAnimationNavMeshItemComponent {
 void refl_AddAttributes(CClass*) {}

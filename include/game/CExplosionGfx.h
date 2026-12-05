@@ -3,7 +3,7 @@
 // CExplosionGfx: functions and globals of this translation unit that other files use (tools/tu_map.py unit 2552,
 // 0x7100dded9c-0x7100de277c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/TypeObject.h"
 #include "game/CExplosionGfxLayout.h"

@@ -332,27 +332,27 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassAttackComponent::CTunableCharClassAttackComponent, base::tunable::CTunable);
 
 // CCharClassAttackComponent
-void fn_710078d8c0();
+base::reflection::CTypedValue fn_710078d8c0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078bfc4(CFunction* fn, const char* name);
-void fn_710078da0c();
+base::reflection::CTypedValue fn_710078da0c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078c140(CFunction* fn, const char* name);
-void fn_710078da9c();
+base::reflection::CTypedValue fn_710078da9c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078c2bc(CFunction* fn, const char* name);
-void fn_710078db9c();
+base::reflection::CTypedValue fn_710078db9c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078c438(CFunction* fn, const char* name);
-void fn_710078dc9c();
+base::reflection::CTypedValue fn_710078dc9c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078c5b4(CFunction* fn, const char* name);
-void fn_710078dd9c();
+base::reflection::CTypedValue fn_710078dd9c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078c730(CFunction* fn, const char* name);
-void fn_710078de9c();
+base::reflection::CTypedValue fn_710078de9c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078c8ac(CFunction* fn, const char* name);
-void fn_710078df2c();
+base::reflection::CTypedValue fn_710078df2c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078ca28(CFunction* fn, const char* name);
-void fn_710078dfbc();
+base::reflection::CTypedValue fn_710078dfbc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078cba4(CFunction* fn, const char* name);
-void fn_710078e048();
+base::reflection::CTypedValue fn_710078e048(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078cd18(CFunction* fn, const char* name);
-void fn_710078e0d8();
+base::reflection::CTypedValue fn_710078e0d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078ce94(CFunction* fn, const char* name);
 namespace CCharClassAttackComponent {
 void refl_AddAttributes(CClass*) {}

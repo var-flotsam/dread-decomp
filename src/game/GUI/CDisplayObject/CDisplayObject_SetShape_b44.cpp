@@ -40,7 +40,7 @@ struct UnkGuiShapeOwner_b44a3 {
 UnkReflValue fn_71011d403c(UnkGuiShapeOwner_b44a3* owner, UnkReflValue** source) {
     UnkReflValue* src = *source;
     UnkGuiShapeView_b44a3* target = owner->target;
-    if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) > 8)
+    if (src->by_reference == 1 || src->type->m_size > 8)
         src = static_cast<UnkReflValue*>(src->data);
     CStrId id(*reinterpret_cast<const CStrId*>(src));
     bool has;

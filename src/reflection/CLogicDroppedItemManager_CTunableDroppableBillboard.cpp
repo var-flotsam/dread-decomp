@@ -23,9 +23,9 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 
 // CLogicDroppedItemManager::CTunableDroppableBillboard
 namespace CLogicDroppedItemManager::CTunableDroppableBillboard { extern bool refl_fields_added asm("g_unk_71727c1320"); }
-void fn_7100e2f79c();
+base::reflection::CTypedValue fn_7100e2f79c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e20c1c(CFunction* fn, const char* name);
-void fn_7100e2f894();
+base::reflection::CTypedValue fn_7100e2f894(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e20d98(CFunction* fn, const char* name);
 namespace CLogicDroppedItemManager::CTunableDroppableBillboard { extern base::tunable::CTunable refl_tunable asm("g_unk_71727c10c8"); }
 namespace CLogicDroppedItemManager::CTunableDroppableBillboard { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e20f14"); }

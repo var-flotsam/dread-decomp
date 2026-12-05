@@ -18,7 +18,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CSceneModelAnimationComponent
-void fn_71009f3394();
+base::reflection::CTypedValue fn_71009f3394(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009f2f60(CFunction* fn, const char* name);
 void CSceneModelAnimationComponent::refl_AddAttributes(CClass*) {}
 void CSceneModelAnimationComponent::refl_AddFields(CClass* cls) {

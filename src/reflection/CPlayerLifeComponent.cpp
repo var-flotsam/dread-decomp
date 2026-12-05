@@ -24,9 +24,9 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CPlayerLifeComponent
-void fn_710116a30c();
+base::reflection::CTypedValue fn_710116a30c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011623bc(CFunction* fn, const char* name);
-void fn_710116a3b4();
+base::reflection::CTypedValue fn_710116a3b4(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CPlayerLifeComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

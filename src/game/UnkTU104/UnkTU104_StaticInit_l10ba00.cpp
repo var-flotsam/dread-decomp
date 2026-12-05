@@ -6,7 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/TypeObject.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/UnkTUInit.h"
 #include "types.h"

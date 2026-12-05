@@ -23,19 +23,19 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 
 // GUI::CSprite
 void fn_71011f7b70(CFunction* fn, const char* name);
-void fn_71011fa690();
+base::reflection::CTypedValue fn_71011fa690(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f7cec(CFunction* fn, const char* name);
-void fn_71011fa760();
+base::reflection::CTypedValue fn_71011fa760(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f7e68(CFunction* fn, const char* name);
-void fn_71011fa830();
+base::reflection::CTypedValue fn_71011fa830(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f7fe4(CFunction* fn, const char* name);
-void fn_71011fa900();
+base::reflection::CTypedValue fn_71011fa900(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f8160(CFunction* fn, const char* name);
-void fn_71011faaa0();
+base::reflection::CTypedValue fn_71011faaa0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f82dc(CFunction* fn, const char* name);
-void fn_71011fabe8();
+base::reflection::CTypedValue fn_71011fabe8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f8458(CFunction* fn, const char* name);
-void fn_71011fadf8();
+base::reflection::CTypedValue fn_71011fadf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f85d4(CFunction* fn, const char* name);
 namespace GUI::CSprite {
 void refl_AddAttributes(CClass*) {}

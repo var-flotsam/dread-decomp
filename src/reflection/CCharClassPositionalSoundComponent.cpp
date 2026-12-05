@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassPositionalSoundComponent
-void fn_7100795488();
+base::reflection::CTypedValue fn_7100795488(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100795238(CFunction* fn, const char* name);
 void CCharClassPositionalSoundComponent::refl_AddAttributes(CClass*) {}
 void CCharClassPositionalSoundComponent::refl_AddFields(CClass* cls) {

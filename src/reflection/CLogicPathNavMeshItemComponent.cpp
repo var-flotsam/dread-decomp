@@ -21,7 +21,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 
 // CLogicPathNavMeshItemComponent
 void fn_71009bcc50(CFunction* fn, const char* name);
-void fn_71009bd120();
+base::reflection::CTypedValue fn_71009bd120(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
 namespace CLogicPathNavMeshItemComponent {
 void refl_AddAttributes(CClass*) {}

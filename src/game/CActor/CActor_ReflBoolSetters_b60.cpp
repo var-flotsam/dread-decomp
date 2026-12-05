@@ -32,7 +32,7 @@ struct UnkActorFlags_b60 : UnkVirtual_b60 {
 };
 
 static inline const bool* BoolArg_b60(const UnkReflValue* v) {
-    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) >= 9)
+    if (v->by_reference == 1 || v->type->m_size >= 9)
         return static_cast<const bool*>(v->data);
     return reinterpret_cast<const bool*>(v);
 }

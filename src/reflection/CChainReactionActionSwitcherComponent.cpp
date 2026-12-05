@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CChainReactionActionSwitcherComponent
-void fn_7100876cfc();
+base::reflection::CTypedValue fn_7100876cfc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
 void CChainReactionActionSwitcherComponent::refl_AddAttributes(CClass*) {}
 void CChainReactionActionSwitcherComponent::refl_AddFields(CClass* cls) {

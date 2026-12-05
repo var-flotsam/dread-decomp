@@ -23,7 +23,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<i
 
 // CInventoryComponent::CTunableInventoryComponent
 namespace CInventoryComponent::CTunableInventoryComponent { extern bool refl_fields_added asm("g_unk_7172a09290"); }
-void fn_7101149248();
+base::reflection::CTypedValue fn_7101149248(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710113ff7c(CFunction* fn, const char* name);
 namespace CInventoryComponent::CTunableInventoryComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09268"); }
 namespace CInventoryComponent::CTunableInventoryComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011400f8"); }

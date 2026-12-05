@@ -25,7 +25,7 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CFootstepPlatformComponent
-void fn_71007e8b58();
+base::reflection::CTypedValue fn_71007e8b58(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CFootstepPlatformComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

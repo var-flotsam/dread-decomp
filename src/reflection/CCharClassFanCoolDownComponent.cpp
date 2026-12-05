@@ -43,9 +43,9 @@ struct CCharClassFanCoolDownComponent::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFanCoolDownComponent, CCharClassComponent);
 
 // CFanCoolDownComponent
-void fn_7100880ea4();
-void fn_7100880ed8();
-void fn_7100880f0c();
+base::reflection::CTypedValue fn_7100880ea4(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100880ed8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100880f0c(void* data, void* object, base::reflection::FunctionArguments* args);
 void CFanCoolDownComponent::refl_AddAttributes(CClass*) {}
 void CFanCoolDownComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("StartFan", &base::reflection::TypeObject<void>::object, ByValue, fn_7100880ea4);

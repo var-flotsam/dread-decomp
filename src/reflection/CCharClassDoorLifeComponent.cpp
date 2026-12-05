@@ -23,27 +23,27 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassDoorLifeComponent
-void fn_71008b2d64();
+base::reflection::CTypedValue fn_71008b2d64(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b1b68(CFunction* fn, const char* name);
-void fn_71008b2df4();
+base::reflection::CTypedValue fn_71008b2df4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b1ce4(CFunction* fn, const char* name);
-void fn_71008b2e84();
+base::reflection::CTypedValue fn_71008b2e84(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b1e60(CFunction* fn, const char* name);
-void fn_71008b2f14();
+base::reflection::CTypedValue fn_71008b2f14(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b1fdc(CFunction* fn, const char* name);
-void fn_71008b2fa4();
+base::reflection::CTypedValue fn_71008b2fa4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b2158(CFunction* fn, const char* name);
-void fn_71008b3034();
+base::reflection::CTypedValue fn_71008b3034(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b22d4(CFunction* fn, const char* name);
-void fn_71008b311c();
+base::reflection::CTypedValue fn_71008b311c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b2450(CFunction* fn, const char* name);
-void fn_71008b3204();
+base::reflection::CTypedValue fn_71008b3204(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b25cc(CFunction* fn, const char* name);
-void fn_71008b3294();
+base::reflection::CTypedValue fn_71008b3294(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b2748(CFunction* fn, const char* name);
-void fn_71008b3324();
+base::reflection::CTypedValue fn_71008b3324(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b28c4(CFunction* fn, const char* name);
-void fn_71008b33b4();
+base::reflection::CTypedValue fn_71008b33b4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008b2a40(CFunction* fn, const char* name);
 namespace CCharClassDoorLifeComponent {
 void refl_AddAttributes(CClass*) {}

@@ -11,7 +11,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "types.h"
 
 // Type-kind names are hashed with StringCrc64 (base/global/CStrId.h): "base::reflection::CClass",
@@ -61,7 +61,7 @@ struct ReflectedObjectDestructorFirst {
 // flags and the allocator; 0x28 bytes): a class's member fields under their names' hashes (CClass+0xe8), its
 // functions under their names (CClass+0x110), and a type's conversions under the target type's name hash
 // (CType+0xb8). The element types are in base/reflection/ReflectedAttributes.h (CVariable, CFunction) and
-// base/reflection/UnkReflConverter.h (TypeConverter).
+// base/reflection/TypeConverter.h (TypeConverter).
 struct CVariable;
 struct CFunction;
 

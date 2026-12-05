@@ -159,7 +159,7 @@ void fn_7100ee48ec(UnkMgrPaths_b189* self) {
 
 // ---- reflected removals of an owned entry by index ----
 static inline void* ArgPtr_b189(UnkReflValue* arg) {
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

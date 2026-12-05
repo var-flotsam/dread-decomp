@@ -121,7 +121,7 @@ bool fn_7101043a04(UnkCameraCtrl* controller, const char* name, lua_State* L, s3
             return false;
         UnkTyped_l043a04 obj = {controller->vf_0x0(), controller};
         base::reflection::UnkTypedRef ref;
-        fn_71000a16e0(&ref, reinterpret_cast<const char*>(enumType), &value);
+        fn_71000a16e0(&ref, enumType, &value);
         return SetReflectedFieldValue(reinterpret_cast<UnkReflField*>(field), reinterpret_cast<const UnkReflFieldObject*>(&obj),
                              reinterpret_cast<UnkReflValueArg*>(&ref));
     }

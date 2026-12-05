@@ -82,7 +82,7 @@ void fn_7100fc0a80(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name);
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+    if (v->by_reference == 1 || v->type->m_size > 8)
         return v->data;
     return v;
 }
@@ -100,7 +100,7 @@ int fn_7100fc0950(lua_State* L) {
         return 0;
     CStrId name(luaL_checkstring(L, 2), true);
     void* obj = ValuePtr(v);
-    UnkTypedPair_ovb0016 pair = {fn_710009dcd8(const_cast<char*>(v->type), obj), obj};
+    UnkTypedPair_ovb0016 pair = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(v->type)), obj), obj};
     return fn_7100fbd670(L, &pair, &name);
 }
 
@@ -119,7 +119,7 @@ int fn_7100fc0810(lua_State* L) {
     }
     CStrId name(luaL_checkstring(L, 2), true);
     void* obj = ValuePtr(v);
-    UnkTypedPair_ovb0016 pair = {fn_710009dcd8(const_cast<char*>(v->type), obj), obj};
+    UnkTypedPair_ovb0016 pair = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(v->type)), obj), obj};
     fn_7100fc0a80(L, &pair, &name);
     return 0;
 }

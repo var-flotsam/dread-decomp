@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CLogicPathComponent
-void fn_7100912888();
+base::reflection::CTypedValue fn_7100912888(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace SLogicPath { const base::reflection::CClass* refl_GetClass(); }
 namespace CLogicPathComponent {
 void refl_AddAttributes(CClass*) {}

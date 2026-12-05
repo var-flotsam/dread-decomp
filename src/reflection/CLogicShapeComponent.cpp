@@ -22,7 +22,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 // CLogicShapeComponent
 const base::reflection::CType* fn_7100913068();
 const base::reflection::CType* fn_71009155a8();
-void fn_71009158dc();
+base::reflection::CTypedValue fn_71009158dc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100913144(CFunction* fn, const char* name);
 namespace CLogicShapeComponent {
 void refl_AddAttributes(CClass*) {}

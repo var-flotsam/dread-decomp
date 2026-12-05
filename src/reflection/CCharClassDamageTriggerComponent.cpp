@@ -22,7 +22,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassDamageTriggerComponent
-void fn_7100a4b3d8();
+base::reflection::CTypedValue fn_7100a4b3d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a4a448(CFunction* fn, const char* name);
 namespace CCharClassDamageTriggerComponent {
 void refl_AddAttributes(CClass*) {}

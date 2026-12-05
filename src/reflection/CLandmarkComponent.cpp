@@ -18,7 +18,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CLandmarkComponent
-void fn_71008a34f0();
+base::reflection::CTypedValue fn_71008a34f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void CLandmarkComponent::refl_AddAttributes(CClass*) {}
 void CLandmarkComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sLandmarkID_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71008a34f0);

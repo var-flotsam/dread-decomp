@@ -13,7 +13,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkStaticInitIds.h"
 #include "game/UnkTUSymbols.h"
@@ -78,7 +78,7 @@ inline void InitId(StrIdBase* id, const char* str) {
 // fn_71000a16c4: from the enum to int and back. Layouts are placeholders.
 struct UnkTypeInfo {
     u8 pad_0x0[0x30];
-    void* field_0x30;
+    u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
 };
 
 struct UnkEnumType {
@@ -86,7 +86,7 @@ struct UnkEnumType {
     UnkTypeInfo* field_0x8;
 };
 
-// The conversion record and fn_71000a16c4 are declared in base/reflection/UnkReflConverter.h.
+// The conversion record and fn_71000a16c4 are declared in base/reflection/TypeConverter.h.
 using base::reflection::TypeConverter;
 
 // A reflected type's getter (base/reflection/ReflectedAttributes.h declares the plain types'), as
@@ -114,10 +114,10 @@ inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
     }
     fn_7100000250(CEnumType_Destroy, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
-    void* from = type->field_0x8->field_0x30;
+    u64 from = type->field_0x8->field_0x30;
     *to_int = {from, TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(to_int);
-    void* i = TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30;
+    u64 i =TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30;
     *from_int = {i, type->field_0x8->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(from_int);
 }
@@ -135,10 +135,10 @@ inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
     }
     fn_7100000250(dtor, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
-    void* from = type->field_0x8->field_0x30;
+    u64 from = type->field_0x8->field_0x30;
     *to_int = {from, int_type()->field_0x8->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(to_int);
-    void* i = int_type()->field_0x8->field_0x30;
+    u64 i =int_type()->field_0x8->field_0x30;
     *from_int = {i, type->field_0x8->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(from_int);
 }
@@ -146,7 +146,7 @@ inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
 // A conversion between two reflected types, registered on its own.
 inline void InitConversion(TypeConverter* c, UnkEnumType* (*from_type)(),
                                   UnkEnumType* (*to_type)(), TypeConverter::Function fn) {
-    void* from = from_type()->field_0x8->field_0x30;
+    u64 from = from_type()->field_0x8->field_0x30;
     *c = {from, to_type()->field_0x8->field_0x30, fn, nullptr};
     fn_71000a16c4(c);
 }

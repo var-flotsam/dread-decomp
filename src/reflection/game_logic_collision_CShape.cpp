@@ -22,9 +22,9 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // game::logic::collision::CShape
-void fn_7100d6e0d4();
+base::reflection::CTypedValue fn_7100d6e0d4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d69d64(CFunction* fn, const char* name);
-void fn_7100d6e19c();
+base::reflection::CTypedValue fn_7100d6e19c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d69ee0(CFunction* fn, const char* name);
 void game::logic::collision::CShape::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CShape::refl_AddFields(CClass* cls) {

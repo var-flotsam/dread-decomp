@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CMovementComponent
-void fn_71010d499c();
+base::reflection::CTypedValue fn_71010d499c(void* data, void* object, base::reflection::FunctionArguments* args);
 void CMovementComponent::refl_AddAttributes(CClass*) {}
 void CMovementComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsFlying_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010d499c);

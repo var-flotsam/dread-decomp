@@ -44,9 +44,9 @@ DREAD_REFLECTED_CLASS(CAutofocusAimCameraCtrl, CCameraCtrl);
 
 // CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl
 namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl { extern bool refl_fields_added asm("g_unk_717270f988"); }
-void fn_71007236e4();
+base::reflection::CTypedValue fn_71007236e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100721b74(CFunction* fn, const char* name);
-void fn_710072378c();
+base::reflection::CTypedValue fn_710072378c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100721cf0(CFunction* fn, const char* name);
 namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl { extern base::tunable::CTunable refl_tunable asm("g_unk_717270f910"); }
 namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100721e6c"); }

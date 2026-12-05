@@ -1,6 +1,7 @@
 // Builds a value of kind 2 holding the word at +0xc8 of the object at +0x8 of its argument
 // (fn_71000a18d4 fills in the rest from the global descriptor).
 #include "base/reflection/CEnumType.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -20,8 +21,10 @@ struct UnkArgument {
     UnkSource_415e18* field_0x8;
 };
 
-UnkReflValue CCharClassAIComponent_GetInFrustumModeReflValue(void* unused, UnkArgument* argument) {
-    u32 value = argument->field_0x8->field_0xc8;
+// The getter's invoker (base::reflection::FunctionInvoker): the arguments are not read.
+UnkReflValue CCharClassAIComponent_GetInFrustumModeReflValue(void* data, void* object,
+                                                             base::reflection::FunctionArguments* args) {
+    u32 value = static_cast<UnkArgument*>(object)->field_0x8->field_0xc8;
     UnkReflValue result;
     result.data = nullptr;
     result.type = nullptr;

@@ -21,7 +21,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 
 // CEmmyProtoAIComponent
 void fn_71004fa958(CFunction* fn, const char* name);
-void fn_71004fd4d8();
+base::reflection::CTypedValue fn_71004fd4d8(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CEmmyProtoAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

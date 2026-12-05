@@ -26,7 +26,7 @@ using base::IAllocator;
 
 extern char g_unk_717277cb68[] __attribute__((visibility("hidden")));
 
-UnkReflValue fn_7100c07c58(void*, char* obj, UnkReflValue* const* args);
+UnkReflValue fn_7100c07c58(void* data, void* object, base::reflection::FunctionArguments* args);
 
 // Sets up a reflected function taking a camera-rail node: its name, the node class as its return
 // type, its invoker fn_7100c07c58 (src/game/SCameraRailNode/SCameraRailNode_b40.cpp), then its
@@ -38,7 +38,7 @@ void fn_7100bfff5c(CFunction* fn, const char* name) {
     fn->returns_reference = true;
     fn->returns_const = true;
     fn->invoker_data = nullptr;
-    fn->invoker = reinterpret_cast<void*>(&fn_7100c07c58);
+    fn->invoker = &fn_7100c07c58;
     fn_710011ddc0(fn);
 }
 

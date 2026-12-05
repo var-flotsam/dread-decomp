@@ -16,12 +16,12 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
-void fn_71011fdfc4();
-void fn_71011fe074();
-void fn_71011fe160();
-void fn_71011fe24c();
-void fn_71011fe338();
-void fn_71011fe48c();
+base::reflection::CTypedValue fn_71011fdfc4(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011fe074(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011fe160(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011fe24c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011fe338(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71011fe48c(void* data, void* object, base::reflection::FunctionArguments* args);
 
 void fn_71011fc188(CFunction* fn, const char* name) {
     DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &base::reflection::TypeObject<void>::object, ByValue, fn_71011fdfc4);

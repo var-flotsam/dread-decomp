@@ -35,13 +35,13 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 
 // CCentralUnitComponent
 void fn_710076e66c(CFunction* fn, const char* name);
-void fn_710077b704();
-void fn_710077b740();
-void fn_710077b774();
-void fn_710077b7a8();
-void fn_710077b7dc();
-void fn_710077b810();
-void fn_710077b844();
+base::reflection::CTypedValue fn_710077b704(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710077b740(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710077b774(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710077b7a8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710077b7dc(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710077b810(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710077b844(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710076e7e8(CFunction* fn, const char* name);
 namespace CCentralUnitComponent {
 void refl_AddAttributes(CClass*) {}

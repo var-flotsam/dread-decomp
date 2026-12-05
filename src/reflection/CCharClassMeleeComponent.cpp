@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassMeleeComponent
-void fn_71009284a4();
+base::reflection::CTypedValue fn_71009284a4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710092816c(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

@@ -26,41 +26,41 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 
 // CMinimapManager::CTunableMinimapManager
 namespace CMinimapManager::CTunableMinimapManager { extern bool refl_fields_added asm("g_unk_71727ca6d0"); }
-void fn_7100eaa764();
+base::reflection::CTypedValue fn_7100eaa764(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e83c40(CFunction* fn, const char* name);
-void fn_7100eaa8f8();
+base::reflection::CTypedValue fn_7100eaa8f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e83dbc(CFunction* fn, const char* name);
-void fn_7100eaaa8c();
+base::reflection::CTypedValue fn_7100eaaa8c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e83f38(CFunction* fn, const char* name);
-void fn_7100eaac20();
+base::reflection::CTypedValue fn_7100eaac20(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e840b4(CFunction* fn, const char* name);
-void fn_7100eaadb4();
+base::reflection::CTypedValue fn_7100eaadb4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84230(CFunction* fn, const char* name);
-void fn_7100eaaf48();
+base::reflection::CTypedValue fn_7100eaaf48(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e843ac(CFunction* fn, const char* name);
-void fn_7100eab0dc();
+base::reflection::CTypedValue fn_7100eab0dc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84528(CFunction* fn, const char* name);
-void fn_7100eab270();
+base::reflection::CTypedValue fn_7100eab270(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e846a4(CFunction* fn, const char* name);
-void fn_7100eab404();
+base::reflection::CTypedValue fn_7100eab404(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84820(CFunction* fn, const char* name);
-void fn_7100eab58c();
+base::reflection::CTypedValue fn_7100eab58c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e8499c(CFunction* fn, const char* name);
-void fn_7100eab714();
+base::reflection::CTypedValue fn_7100eab714(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84b18(CFunction* fn, const char* name);
-void fn_7100eab89c();
+base::reflection::CTypedValue fn_7100eab89c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84c94(CFunction* fn, const char* name);
-void fn_7100eaba24();
+base::reflection::CTypedValue fn_7100eaba24(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84e10(CFunction* fn, const char* name);
-void fn_7100eabbac();
+base::reflection::CTypedValue fn_7100eabbac(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e84f8c(CFunction* fn, const char* name);
-void fn_7100eabd34();
+base::reflection::CTypedValue fn_7100eabd34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e85108(CFunction* fn, const char* name);
-void fn_7100eabebc();
+base::reflection::CTypedValue fn_7100eabebc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e85284(CFunction* fn, const char* name);
-void fn_7100eac044();
+base::reflection::CTypedValue fn_7100eac044(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e85400(CFunction* fn, const char* name);
-void fn_7100eac1cc();
+base::reflection::CTypedValue fn_7100eac1cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e8557c(CFunction* fn, const char* name);
 namespace CMinimapManager::CTunableMinimapManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71727ca410"); }
 namespace CMinimapManager::CTunableMinimapManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e856f8"); }

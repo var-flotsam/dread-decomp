@@ -21,7 +21,7 @@ enum class EShellState : u32;
 template <> base::reflection::CType base::reflection::TypeObject<EShellState>::object asm("g_unk_7172707020");
 
 // CShelmitAIComponent
-void fn_71006bcb7c();
+base::reflection::CTypedValue fn_71006bcb7c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006b9d50(CFunction* fn, const char* name);
 namespace CShelmitAIComponent {
 void refl_AddAttributes(CClass*) {}

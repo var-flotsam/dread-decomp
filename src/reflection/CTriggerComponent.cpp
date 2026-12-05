@@ -30,11 +30,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<i
 
 // CTriggerComponent
 void fn_7100a5cbcc(CFunction* fn, const char* name);
-void fn_7100a6463c();
+base::reflection::CTypedValue fn_7100a6463c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a5cc80(CFunction* fn, const char* name);
-void fn_7100a646ec();
+base::reflection::CTypedValue fn_7100a646ec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a5cdfc(CFunction* fn, const char* name);
-void fn_7100a64790();
+base::reflection::CTypedValue fn_7100a64790(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a5cf78(CFunction* fn, const char* name);
 void fn_7100a5d0f4(CFunction* fn, const char* name);
 namespace CTriggerComponent {

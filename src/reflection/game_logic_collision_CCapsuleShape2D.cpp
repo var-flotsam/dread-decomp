@@ -21,11 +21,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // game::logic::collision::CCapsuleShape2D
-void fn_7100d60978();
+base::reflection::CTypedValue fn_7100d60978(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d5f950(CFunction* fn, const char* name);
-void fn_7100d60a2c();
+base::reflection::CTypedValue fn_7100d60a2c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d5facc(CFunction* fn, const char* name);
-void fn_7100d60ae0();
+base::reflection::CTypedValue fn_7100d60ae0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d5fc48(CFunction* fn, const char* name);
 void game::logic::collision::CCapsuleShape2D::refl_AddAttributes(CClass*) {}
 void game::logic::collision::CCapsuleShape2D::refl_AddFields(CClass* cls) {

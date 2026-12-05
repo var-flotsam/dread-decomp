@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassGrapplePointComponent
-void fn_7100816d34();
+base::reflection::CTypedValue fn_7100816d34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008169ac(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

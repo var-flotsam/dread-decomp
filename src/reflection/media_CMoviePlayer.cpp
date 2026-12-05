@@ -24,10 +24,10 @@ namespace media { enum class EMovieStatus : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<media::EMovieStatus>::object asm("g_unk_716e599948");
 
 // media::CMoviePlayer
-void fn_710021e50c();
-void fn_710021e558();
-void fn_710021e58c();
-void fn_710021e5d8();
+base::reflection::CTypedValue fn_710021e50c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710021e558(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710021e58c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710021e5d8(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace media::CMoviePlayer {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

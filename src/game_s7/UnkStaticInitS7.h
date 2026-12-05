@@ -68,14 +68,14 @@ namespace unk_static_init {
 // A conversion between a reflected type object of this unit and a type reached through its getter.
 inline void InitConversion(TypeConverter* c, UnkEnumType* from_type,
                            UnkEnumType* (*to_type)(), TypeConverter::Function fn) {
-    void* from = from_type->field_0x8->field_0x30;
+    u64 from = from_type->field_0x8->field_0x30;
     *c = {from, to_type()->field_0x8->field_0x30, fn, nullptr};
     fn_71000a16c4(c);
 }
 
 inline void InitConversion(TypeConverter* c, UnkEnumType* (*from_type)(),
                            UnkEnumType* to_type, TypeConverter::Function fn) {
-    void* from = from_type()->field_0x8->field_0x30;
+    u64 from = from_type()->field_0x8->field_0x30;
     *c = {from, to_type->field_0x8->field_0x30, fn, nullptr};
     fn_71000a16c4(c);
 }

@@ -26,31 +26,31 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // GUI::CLabel
-void fn_71011ef99c();
+base::reflection::CTypedValue fn_71011ef99c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eaa68(CFunction* fn, const char* name);
-void fn_71011efa60();
+base::reflection::CTypedValue fn_71011efa60(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eabe4(CFunction* fn, const char* name);
-void fn_71011efb14();
+base::reflection::CTypedValue fn_71011efb14(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011ead60(CFunction* fn, const char* name);
-void fn_71011efc28();
+base::reflection::CTypedValue fn_71011efc28(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eaedc(CFunction* fn, const char* name);
-void fn_71011efd60();
+base::reflection::CTypedValue fn_71011efd60(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb058(CFunction* fn, const char* name);
-void fn_71011efe68();
+base::reflection::CTypedValue fn_71011efe68(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb1d4(CFunction* fn, const char* name);
-void fn_71011effbc();
+base::reflection::CTypedValue fn_71011effbc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb350(CFunction* fn, const char* name);
-void fn_71011f0110();
+base::reflection::CTypedValue fn_71011f0110(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb4cc(CFunction* fn, const char* name);
-void fn_71011f01c4();
+base::reflection::CTypedValue fn_71011f01c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb648(CFunction* fn, const char* name);
-void fn_71011f0278();
+base::reflection::CTypedValue fn_71011f0278(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb7c4(CFunction* fn, const char* name);
-void fn_71011f0364();
+base::reflection::CTypedValue fn_71011f0364(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011eb940(CFunction* fn, const char* name);
-void fn_71011f0418();
+base::reflection::CTypedValue fn_71011f0418(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011ebabc(CFunction* fn, const char* name);
-void fn_71011f04cc();
+base::reflection::CTypedValue fn_71011f04cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011ebc38(CFunction* fn, const char* name);
 namespace GUI::CLabel {
 void refl_AddAttributes(CClass*) {}

@@ -27,14 +27,14 @@ template <> base::reflection::CType base::reflection::TypeObject<game::logic::co
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CBreakableTileGroupComponent
-void fn_710075d2e4();
+base::reflection::CTypedValue fn_710075d2e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007542cc(CFunction* fn, const char* name);
-void fn_710075d374();
+base::reflection::CTypedValue fn_710075d374(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100754448(CFunction* fn, const char* name);
-void fn_710075d73c();
+base::reflection::CTypedValue fn_710075d73c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710075d430(CFunction* fn);
 void fn_71007545bc(CFunction* fn, const char* name);
-void fn_710075d94c();
+base::reflection::CTypedValue fn_710075d94c(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CBreakableTileGroupComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

@@ -24,8 +24,8 @@ namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<SWorldGraphNode>>::object asm("g_unk_7172756230");
 
 // CWorldGraph
-void fn_7100acceb8();
-void fn_7100accfc8();
+base::reflection::CTypedValue fn_7100acceb8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100accfc8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100acceec(CFunction* fn);
 void fn_7100acbea0(CFunction* fn, const char* name);
 namespace CWorldGraph {

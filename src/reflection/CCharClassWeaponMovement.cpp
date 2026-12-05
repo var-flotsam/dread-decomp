@@ -24,11 +24,11 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassWeaponMovement
-void fn_7100ab3a44();
+base::reflection::CTypedValue fn_7100ab3a44(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100ab342c(CFunction* fn, const char* name);
-void fn_7100ab3af0();
+base::reflection::CTypedValue fn_7100ab3af0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100ab35a8(CFunction* fn, const char* name);
-void fn_7100ab3bb4();
+base::reflection::CTypedValue fn_7100ab3bb4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100ab3724(CFunction* fn, const char* name);
 namespace CCharClassWeaponMovement {
 void refl_AddAttributes(CClass*) {}

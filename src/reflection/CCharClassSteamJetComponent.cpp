@@ -67,19 +67,19 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS(CCharClassSteamJetComponent, CCharClassBaseDamageTriggerComponent);
 
 // CSteamJetComponent
-void fn_710089fcb4();
+base::reflection::CTypedValue fn_710089fcb4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089d17c(CFunction* fn, const char* name);
-void fn_710089fd6c();
+base::reflection::CTypedValue fn_710089fd6c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089d2f8(CFunction* fn, const char* name);
-void fn_710089fe14();
+base::reflection::CTypedValue fn_710089fe14(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089d474(CFunction* fn, const char* name);
-void fn_710089fee0();
+base::reflection::CTypedValue fn_710089fee0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089d5f0(CFunction* fn, const char* name);
-void fn_710089ffa4();
+base::reflection::CTypedValue fn_710089ffa4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089d76c(CFunction* fn, const char* name);
-void fn_71008a0044();
+base::reflection::CTypedValue fn_71008a0044(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089d8e8(CFunction* fn, const char* name);
-void fn_71008a00d4();
+base::reflection::CTypedValue fn_71008a00d4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710089da64(CFunction* fn, const char* name);
 namespace CSteamJetComponent {
 void refl_AddAttributes(CClass*) {}

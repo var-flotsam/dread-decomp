@@ -23,8 +23,8 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CMorphBallMovement
-void fn_710094fe70();
-void fn_710094feb8();
+base::reflection::CTypedValue fn_710094fe70(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710094feb8(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CMorphBallMovement {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -74,7 +74,7 @@ DREAD_REFLECTED_CLASS(CMorphBallMovement, CPlayerMovement);
 
 // CMorphBallMovement::CTunableMorphBallMovement
 namespace CMorphBallMovement::CTunableMorphBallMovement { extern bool refl_fields_added asm("g_unk_7172739438"); }
-void fn_710094ff98();
+base::reflection::CTypedValue fn_710094ff98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710093d6cc(CFunction* fn, const char* name);
 namespace CMorphBallMovement::CTunableMorphBallMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_71727393d8"); }
 namespace CMorphBallMovement::CTunableMorphBallMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710093d848"); }

@@ -99,10 +99,10 @@ static inline bool ReadIds_lae8eb0(CBlackboard* blackboard, const CStrId& sectio
     UnkReflValue* v = FindValue_lae8eb0(properties, name.id);
     if (v == End_lae8eb0(properties))
         return false;
-    const char* type = v->type;
+    const CType* type = v->type;
     if (!type)
         return false;
-    void* p = v->by_reference == 1 || reinterpret_cast<const CType*>(type)->m_size > 8 ? v->data : v;
+    void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
     if (!p)
         return false;
     UnkTypedRef dst{&g_unk_7101d5c998, out};

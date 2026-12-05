@@ -18,9 +18,9 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassIgnoreCollisionMaskTrack
-void fn_7100c29f5c();
+base::reflection::CTypedValue fn_7100c29f5c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c299c0(CFunction* fn, const char* name);
-void fn_7100c2a0d0();
+base::reflection::CTypedValue fn_7100c2a0d0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c29b3c(CFunction* fn, const char* name);
 void CCharClassIgnoreCollisionMaskTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Ignore Collision Mask");

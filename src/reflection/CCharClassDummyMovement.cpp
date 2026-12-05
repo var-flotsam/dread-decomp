@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassDummyMovement
-void fn_710078ef60();
+base::reflection::CTypedValue fn_710078ef60(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710078ed14(CFunction* fn, const char* name);
 void CCharClassDummyMovement::refl_AddAttributes(CClass*) {}
 void CCharClassDummyMovement::refl_AddFields(CClass* cls) {

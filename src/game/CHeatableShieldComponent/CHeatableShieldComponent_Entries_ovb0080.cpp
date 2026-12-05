@@ -112,7 +112,7 @@ void fn_710086c218(UnkHeatableShield_b0080* self, const void* a0, bool a1, const
                    const void* a4, const void* a5, const void* a6, const void* a7, const void* a8);
 
 static inline void* ArgPtr_b0080(UnkReflValue* arg) {
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

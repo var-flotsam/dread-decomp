@@ -40,7 +40,7 @@ static inline const void* ValueAddress(const UnkReflValue* v) {
         return nullptr;
     if (v->by_reference == 1)
         return v->data;
-    if (*reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+    if (v->type->m_size > 8)
         return v->data;
     return v;
 }
@@ -55,8 +55,7 @@ void fn_7100095684(UnkReflFunctionEx_7100095bdc* self, void* owner, const UnkRef
     self->value.type = nullptr;
     // A plain word store: it may alias the source's flag, which is read again.
     *reinterpret_cast<u32*>(&self->value.kind) = value->kind;
-    fn_71000a18d4(&self->value, reinterpret_cast<const base::reflection::CType*>(value->type), ValueAddress(value),
-                  by_ref);
+    fn_71000a18d4(&self->value, value->type, ValueAddress(value), by_ref);
     new (&self->words) base::global::CRntVector<void*>(0x59);
     fn_7100094fc0(self, owner, x3);
 }

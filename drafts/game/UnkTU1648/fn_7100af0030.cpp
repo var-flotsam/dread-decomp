@@ -24,7 +24,7 @@ struct UnkPropertyValue_af0030 : UnkReflValue {
         const void* value;
         if (!other.type)
             value = nullptr;
-        else if (other.by_reference == 1 || *reinterpret_cast<const u64*>(other.type + 0x18) > 8)
+        else if (other.by_reference == 1 || other.type->m_size > 8)
             value = other.data;
         else
             value = &other;

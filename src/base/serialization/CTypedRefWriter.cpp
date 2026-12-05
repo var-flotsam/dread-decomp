@@ -42,12 +42,11 @@ struct UnkOwnedReflValue : UnkReflValue {
 static inline void* ValueAddress(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    return value->by_reference == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8 ? value->data
-                                                                                           : value;
+    return value->by_reference == 1 || value->type->m_size > 8 ? value->data : value;
 }
 static inline UnkReflTypedPtr TypedAddress(UnkReflValue* value) {
     UnkReflTypedPtr r;
-    r.type = const_cast<char*>(value->type);
+    r.type = const_cast<char*>(reinterpret_cast<const char*>(value->type));
     r.ptr = ValueAddress(value);
     return r;
 }

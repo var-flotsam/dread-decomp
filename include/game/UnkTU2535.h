@@ -4,7 +4,7 @@
 // 0x7100da4720-0x7100da56a4). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "types.h"
 
 struct UnkReflType;

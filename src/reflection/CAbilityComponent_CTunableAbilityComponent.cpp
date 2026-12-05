@@ -74,14 +74,14 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CAbilityComponent::CTunableAbilityComponent, base::tunable::CTunable);
 
 // CAbilityComponent
-void fn_7100302530();
+base::reflection::CTypedValue fn_7100302530(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002fc5c0(CFunction* fn, const char* name);
-void fn_71003028f0();
+base::reflection::CTypedValue fn_71003028f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003025c0(CFunction* fn);
 void fn_71002fc73c(CFunction* fn, const char* name);
-void fn_7100302aa4();
+base::reflection::CTypedValue fn_7100302aa4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002fc8b4(CFunction* fn, const char* name);
-void fn_7100302eb0();
+base::reflection::CTypedValue fn_7100302eb0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100302d14(CFunction* fn);
 namespace CAbilityComponent {
 void refl_AddAttributes(CClass*) {}

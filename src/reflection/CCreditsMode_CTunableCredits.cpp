@@ -24,11 +24,11 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 
 // CCreditsMode::CTunableCredits
 namespace CCreditsMode::CTunableCredits { extern bool refl_fields_added asm("g_unk_7172a0b678"); }
-void fn_7101186130();
+base::reflection::CTypedValue fn_7101186130(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101183378(CFunction* fn, const char* name);
-void fn_71011862f0();
+base::reflection::CTypedValue fn_71011862f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011834f4(CFunction* fn, const char* name);
-void fn_71011864b0();
+base::reflection::CTypedValue fn_71011864b0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101183670(CFunction* fn, const char* name);
 namespace CCreditsMode::CTunableCredits { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0b630"); }
 namespace CCreditsMode::CTunableCredits { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011837ec"); }

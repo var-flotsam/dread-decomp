@@ -20,7 +20,7 @@
 #include "base/reflection.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CBlackboard.h"
 #include "game/UnkTU57.h"
@@ -227,12 +227,12 @@ struct UnkReflValueElem_b0174 {
         value.kind = other.value.kind;
         const void* src = nullptr;
         if (other.value.type) {
-            if (other.value.by_reference == 1 || *reinterpret_cast<const u64*>(other.value.type + 0x18) >= 9)
+            if (other.value.by_reference == 1 || other.value.type->m_size >= 9)
                 src = other.value.data;
             else
                 src = &other.value;
         }
-        fn_71000a18d4(&value, reinterpret_cast<const base::reflection::CType*>(other.value.type), src, false);
+        fn_71000a18d4(&value, other.value.type, src, false);
     }
     ~UnkReflValueElem_b0174() { fn_71000a1c60(&value); }
 };
@@ -317,12 +317,12 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
             dst->kind = src->kind;
             const void* p = nullptr;
             if (src->type) {
-                if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) >= 9)
+                if (src->by_reference == 1 || src->type->m_size >= 9)
                     p = src->data;
                 else
                     p = src;
             }
-            fn_71000a18d4(dst, reinterpret_cast<const base::reflection::CType*>(src->type), p, false);
+            fn_71000a18d4(dst, src->type, p, false);
         }
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {
@@ -712,14 +712,13 @@ void SetUpTypeRegistry(UnkVersionRegistry* self_) {
     for (base::reflection::TypeConverter* c = g_unk_7101d5bdc8; c; c = c->next) {
         if (self->set_a.buckets.count == 0)
             continue;
-        const u32* halves = reinterpret_cast<const u32*>(&c->from);
-        u32 index = (halves[0] ^ halves[1]) % self->set_a.buckets.capacity;
+        u32 index = (static_cast<u32>(c->from) ^ static_cast<u32>(c->from >> 32)) % self->set_a.buckets.capacity;
         if (index >= self->set_a.buckets.count)
             continue;
         UnkFileCacheSetNode* node = *fn_71000a5c1c(&self->set_a.buckets, index);
         for (; node; node = node->next) {
-            if (node->key->id == reinterpret_cast<u64>(c->from)) {
-                CType_AddConversion(node->owner, reinterpret_cast<const u64*>(&c->to), c);
+            if (node->key->id == c->from) {
+                CType_AddConversion(node->owner, &c->to, c);
                 break;
             }
         }

@@ -2,6 +2,7 @@
 // two u32 arguments and a bool with the object at +8 to fn_71007a8724 and answers the empty status {0, 0, 2, 1}.
 // Names are placeholders.
 #include "base/global/CRntVector.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCutsceneComponent.h"
 #include "types.h"
@@ -11,14 +12,15 @@ using base::reflection::UnkReflValue;
 void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* self, u32 a, u32 b, bool flag);
 
 static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }
 
-UnkReflValue CCutsceneComponent_InvokeOnExtraActorVisibilityPerTakeChanged(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    void* self = *reinterpret_cast<void**>(obj + 8);
+UnkReflValue CCutsceneComponent_InvokeOnExtraActorVisibilityPerTakeChanged(void* data, void* object,
+                                                                           base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    void* self = *reinterpret_cast<void**>(static_cast<char*>(object) + 8);
     u32 x = *static_cast<const u32*>(ArgPtr_A5_b69(&a[0]));
     u32 y = *static_cast<const u32*>(ArgPtr_A5_b69(&a[1]));
     bool flag = *static_cast<const bool*>(ArgPtr_A5_b69(&a[2]));
@@ -45,7 +47,7 @@ void fn_71007a95f8(UnkCutsceneOwner_A5_b69* self, u32 index, bool a, bool b, boo
 static inline void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }
@@ -55,9 +57,10 @@ struct UnkElemView_A5_b69 {
     u64 field_0x30;  // 0x30
 };
 
-UnkReflValue CCutsceneComponent_InvokeSetExtraActorStatus(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    UnkCutsceneOwner_A5_b69* self = *reinterpret_cast<UnkCutsceneOwner_A5_b69**>(obj + 8);
+UnkReflValue CCutsceneComponent_InvokeSetExtraActorStatus(void* data, void* object,
+                                                         base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    UnkCutsceneOwner_A5_b69* self = *reinterpret_cast<UnkCutsceneOwner_A5_b69**>(static_cast<char*>(object) + 8);
     const u64* id = static_cast<const u64*>(ArgPtrOrNull_A5_b69(&a[0]));
     u8 first = *static_cast<const u8*>(ArgPtr_A5_b69(&a[1]));
     u8 second = *static_cast<const u8*>(ArgPtr_A5_b69(&a[2]));

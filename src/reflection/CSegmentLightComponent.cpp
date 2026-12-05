@@ -19,17 +19,17 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CSegmentLightComponent
-void fn_71008f49e4();
+base::reflection::CTypedValue fn_71008f49e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f36b4(CFunction* fn, const char* name);
-void fn_71008f4c34();
+base::reflection::CTypedValue fn_71008f4c34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f3830(CFunction* fn, const char* name);
-void fn_71008f4db0();
+base::reflection::CTypedValue fn_71008f4db0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f39ac(CFunction* fn, const char* name);
-void fn_71008f4e60();
+base::reflection::CTypedValue fn_71008f4e60(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f3b28(CFunction* fn, const char* name);
-void fn_71008f4f34();
+base::reflection::CTypedValue fn_71008f4f34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f3ca4(CFunction* fn, const char* name);
-void fn_71008f4fdc();
+base::reflection::CTypedValue fn_71008f4fdc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f3e20(CFunction* fn, const char* name);
 void CSegmentLightComponent::refl_AddAttributes(CClass*) {}
 void CSegmentLightComponent::refl_AddFields(CClass* cls) {

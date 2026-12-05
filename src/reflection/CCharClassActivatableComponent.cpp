@@ -43,8 +43,8 @@ struct CCharClassActivatableComponent::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassActivatableComponent, CCharClassComponent);
 
 // CActivatableComponent
-void fn_7100878d94();
-void fn_7100878dd4();
+base::reflection::CTypedValue fn_7100878d94(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100878dd4(void* data, void* object, base::reflection::FunctionArguments* args);
 void CActivatableComponent::refl_AddAttributes(CClass*) {}
 void CActivatableComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("Activate", &base::reflection::TypeObject<void>::object, ByValue, fn_7100878d94);

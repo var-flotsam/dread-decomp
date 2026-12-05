@@ -22,7 +22,7 @@ extern template void base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(char*, bo
 static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }
@@ -77,7 +77,7 @@ static inline void* ArgPtrNull_A5_b67(UnkReflValue* arg) {
         void* null = nullptr;
         return null;
     }
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

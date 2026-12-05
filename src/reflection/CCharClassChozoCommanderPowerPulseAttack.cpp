@@ -20,7 +20,7 @@ using base::reflection::DestroyDestructorFirst;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassChozoCommanderPowerPulseAttack
-void fn_7100422470();
+base::reflection::CTypedValue fn_7100422470(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100422084(CFunction* fn, const char* name);
 namespace CCharClassChozoCommanderPowerPulseAttack {
 void refl_AddAttributes(CClass*) {}

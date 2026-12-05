@@ -23,12 +23,12 @@ namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 
 // CVideoManagerComponent
-void fn_7100aa8ef8();
+base::reflection::CTypedValue fn_7100aa8ef8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100aa7c00(CFunction* fn, const char* name);
-void fn_7100aa8fa0();
+base::reflection::CTypedValue fn_7100aa8fa0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100aa7d7c(CFunction* fn, const char* name);
-void fn_7100aa9048();
-void fn_7100aa9090();
+base::reflection::CTypedValue fn_7100aa9048(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100aa9090(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CVideoManagerComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

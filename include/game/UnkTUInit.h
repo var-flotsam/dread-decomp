@@ -13,7 +13,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "base/reflection/UnkReflTypeDtors.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTUSymbols.h"
@@ -23,7 +23,7 @@ using base::global::CStrId;
 
 struct UnkReflTypeInfo {
     u8 unk_0x0[0x30];
-    void* field_0x30;
+    u64 field_0x30;  // the 64-bit key of the type's name (a TypeConverter's from and to)
 };
 struct UnkValue;
 struct UnkReflType {
@@ -86,7 +86,7 @@ __attribute__((always_inline)) static inline void InitEnum(UnkReflType* type, co
 }
 
 // A converter between two types (base::reflection::TypeConverter) is registered with fn_71000a16c4: both are
-// declared in base/reflection/UnkReflConverter.h.
+// declared in base/reflection/TypeConverter.h.
 
 // The enums' integer type is fn_7100014768 (int); the flag sets' is fn_7100005178 (unsigned).
 __attribute__((always_inline)) static inline void InitEnumConverters(UnkReflType* type,

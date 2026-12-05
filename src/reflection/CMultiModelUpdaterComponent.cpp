@@ -21,7 +21,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CMultiModelUpdaterComponent
-void fn_71009393fc();
+base::reflection::CTypedValue fn_71009393fc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100937dd0(CFunction* fn, const char* name);
 void fn_7100937f48(CFunction* fn, const char* name);
 namespace CMultiModelUpdaterComponent {

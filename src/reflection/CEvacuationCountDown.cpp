@@ -21,7 +21,7 @@ using base::reflection::DestroyDestructorFirst;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CEvacuationCountDown
-void fn_71007db614();
+base::reflection::CTypedValue fn_71007db614(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CEvacuationCountDown {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

@@ -28,11 +28,11 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CAIComponent
-void fn_7101115758();
+base::reflection::CTypedValue fn_7101115758(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011155bc(CFunction* fn);
 void fn_71010f7d90(CFunction* fn, const char* name);
 void fn_71010f7f0c(CFunction* fn, const char* name);
-void fn_7101115c1c();
+base::reflection::CTypedValue fn_7101115c1c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010f7fc0(CFunction* fn, const char* name);
 namespace CAIComponent {
 void refl_AddAttributes(CClass*) {}

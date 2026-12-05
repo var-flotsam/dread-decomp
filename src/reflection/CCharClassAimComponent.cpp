@@ -17,19 +17,19 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassAimComponent
-void fn_710035c020();
+base::reflection::CTypedValue fn_710035c020(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035b488(CFunction* fn, const char* name);
-void fn_710035c0b0();
+base::reflection::CTypedValue fn_710035c0b0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035b604(CFunction* fn, const char* name);
-void fn_710035c140();
+base::reflection::CTypedValue fn_710035c140(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035b780(CFunction* fn, const char* name);
-void fn_710035c1d0();
+base::reflection::CTypedValue fn_710035c1d0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035b8fc(CFunction* fn, const char* name);
-void fn_710035c260();
+base::reflection::CTypedValue fn_710035c260(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035ba78(CFunction* fn, const char* name);
-void fn_710035c2f0();
+base::reflection::CTypedValue fn_710035c2f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035bbf4(CFunction* fn, const char* name);
-void fn_710035c380();
+base::reflection::CTypedValue fn_710035c380(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710035bd70(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

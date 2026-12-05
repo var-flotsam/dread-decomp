@@ -27,7 +27,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 void fn_71011d8690(CFunction* fn, const char* name);
 void fn_71011d8808(CFunction* fn, const char* name);
 void fn_71011d8980(CFunction* fn, const char* name);
-void fn_71011dc5bc();
+base::reflection::CTypedValue fn_71011dc5bc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011d8af8(CFunction* fn, const char* name);
 void fn_71011d8bac(CFunction* fn, const char* name);
 namespace GUI::CDisplayObjectContainer {

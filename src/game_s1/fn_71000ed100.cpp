@@ -5,7 +5,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTU89.h"
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
@@ -40,15 +40,15 @@ void RegisterEPersistenceEnumType() {
     }
     fn_7100000250(CEnumType_Destroy, &reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<base::serialization::EPersistence>::object), &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d67b08, &reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<base::serialization::EPersistence>::object));
-    void* a = reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<base::serialization::EPersistence>::object).desc_0x8->field_0x30;
-    void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+    u64 a = reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<base::serialization::EPersistence>::object).desc_0x8->field_0x30;
+    u64 b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
     g_unk_7101d67b10.from = a;
     g_unk_7101d67b10.to = b;
     g_unk_7101d67b10.convert = fn_71000ed06c;
     g_unk_7101d67b10.next = nullptr;
     fn_71000a16c4(&g_unk_7101d67b10);
-    void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
-    void* d = reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<base::serialization::EPersistence>::object).desc_0x8->field_0x30;
+    u64 c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+    u64 d = reinterpret_cast<UnkEnumInfo&>(base::reflection::TypeObject<base::serialization::EPersistence>::object).desc_0x8->field_0x30;
     g_unk_7101d67b30.from = c;
     g_unk_7101d67b30.to = d;
     g_unk_7101d67b30.convert = fn_71000ed078;

@@ -17,8 +17,8 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CWeightActivatedPlatformSmartObjectComponent
-void fn_7100a0d274();
-void fn_7100a0d2a8();
+base::reflection::CTypedValue fn_7100a0d274(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7100a0d2a8(void* data, void* object, base::reflection::FunctionArguments* args);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CWeightActivatedPlatformSmartObjectComponent::refl_AddAttributes(CClass*) {}

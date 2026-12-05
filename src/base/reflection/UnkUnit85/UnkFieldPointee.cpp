@@ -39,11 +39,11 @@ UnkReflTypedPtr GetReflectedFieldTypedPtr(const UnkReflFieldInfo* field, UnkFiel
     UnkReflTypedPtr r;
     if (field->offset == 0xffffffff) {
         UnkReflValue value = field->accessor->vf_0x10(owner, UnkTypedRef{nullptr, nullptr}, 0);
-        r.type = const_cast<char*>(value.type);
+        r.type = const_cast<char*>(reinterpret_cast<const char*>(value.type));
         void* ptr;
         if (!value.type)
             ptr = nullptr;
-        else if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size >= 9)
+        else if (value.by_reference == 1 || value.type->m_size >= 9)
             ptr = value.data;
         else
             ptr = &value;

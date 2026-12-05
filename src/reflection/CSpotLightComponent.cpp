@@ -26,37 +26,37 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CSpotLightComponent
-void fn_71008f9c3c();
+base::reflection::CTypedValue fn_71008f9c3c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f76e8(CFunction* fn, const char* name);
-void fn_71008f9cec();
+base::reflection::CTypedValue fn_71008f9cec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f7864(CFunction* fn, const char* name);
-void fn_71008f9dc0();
+base::reflection::CTypedValue fn_71008f9dc0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f79e0(CFunction* fn, const char* name);
-void fn_71008f9ee0();
+base::reflection::CTypedValue fn_71008f9ee0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f7b5c(CFunction* fn, const char* name);
-void fn_71008fa018();
+base::reflection::CTypedValue fn_71008fa018(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f7cd8(CFunction* fn, const char* name);
-void fn_71008fa0c0();
+base::reflection::CTypedValue fn_71008fa0c0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f7e54(CFunction* fn, const char* name);
-void fn_71008fa168();
+base::reflection::CTypedValue fn_71008fa168(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f7fd0(CFunction* fn, const char* name);
-void fn_71008fa23c();
+base::reflection::CTypedValue fn_71008fa23c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f814c(CFunction* fn, const char* name);
-void fn_71008fa2f4();
+base::reflection::CTypedValue fn_71008fa2f4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f82c8(CFunction* fn, const char* name);
-void fn_71008fa3b0();
+base::reflection::CTypedValue fn_71008fa3b0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f8444(CFunction* fn, const char* name);
-void fn_71008fa458();
+base::reflection::CTypedValue fn_71008fa458(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f85c0(CFunction* fn, const char* name);
-void fn_71008fa500();
+base::reflection::CTypedValue fn_71008fa500(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f873c(CFunction* fn, const char* name);
-void fn_71008fa5a8();
+base::reflection::CTypedValue fn_71008fa5a8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f88b8(CFunction* fn, const char* name);
-void fn_71008fa660();
+base::reflection::CTypedValue fn_71008fa660(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f8a34(CFunction* fn, const char* name);
-void fn_71008fa708();
+base::reflection::CTypedValue fn_71008fa708(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f8bb0(CFunction* fn, const char* name);
-void fn_71008fa834();
+base::reflection::CTypedValue fn_71008fa834(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008f8d2c(CFunction* fn, const char* name);
 void CSpotLightComponent::refl_AddAttributes(CClass*) {}
 void CSpotLightComponent::refl_AddFields(CClass* cls) {

@@ -24,9 +24,9 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CGobblerSpawnPointComponent
-void fn_7100a1a994();
+base::reflection::CTypedValue fn_7100a1a994(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1a1e8(CFunction* fn, const char* name);
-void fn_7100a1ac00();
+base::reflection::CTypedValue fn_7100a1ac00(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1a35c(CFunction* fn, const char* name);
 namespace CGobblerSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}

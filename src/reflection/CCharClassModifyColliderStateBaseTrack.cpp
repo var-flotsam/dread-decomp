@@ -18,29 +18,29 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassModifyColliderStateBaseTrack
-void fn_7100d206e4();
+base::reflection::CTypedValue fn_7100d206e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1dcc4(CFunction* fn, const char* name);
-void fn_7100d207f4();
+base::reflection::CTypedValue fn_7100d207f4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1de40(CFunction* fn, const char* name);
-void fn_7100d2089c();
+base::reflection::CTypedValue fn_7100d2089c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1dfbc(CFunction* fn, const char* name);
-void fn_7100d209ac();
+base::reflection::CTypedValue fn_7100d209ac(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1e138(CFunction* fn, const char* name);
-void fn_7100d20a54();
+base::reflection::CTypedValue fn_7100d20a54(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1e2b4(CFunction* fn, const char* name);
-void fn_7100d20b64();
+base::reflection::CTypedValue fn_7100d20b64(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1e430(CFunction* fn, const char* name);
-void fn_7100d20c0c();
+base::reflection::CTypedValue fn_7100d20c0c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1e5ac(CFunction* fn, const char* name);
-void fn_7100d20d1c();
+base::reflection::CTypedValue fn_7100d20d1c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1e728(CFunction* fn, const char* name);
-void fn_7100d20dc4();
+base::reflection::CTypedValue fn_7100d20dc4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1e8a4(CFunction* fn, const char* name);
-void fn_7100d20ed4();
+base::reflection::CTypedValue fn_7100d20ed4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1ea20(CFunction* fn, const char* name);
-void fn_7100d20f7c();
+base::reflection::CTypedValue fn_7100d20f7c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1eb9c(CFunction* fn, const char* name);
-void fn_7100d2108c();
+base::reflection::CTypedValue fn_7100d2108c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d1ed18(CFunction* fn, const char* name);
 void CCharClassModifyColliderStateBaseTrack::refl_AddAttributes(CClass*) {}
 void CCharClassModifyColliderStateBaseTrack::refl_AddFields(CClass* cls) {

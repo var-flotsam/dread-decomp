@@ -21,15 +21,15 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CCharClassSwarmControllerComponent
-void fn_7100737778();
+base::reflection::CTypedValue fn_7100737778(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100736400(CFunction* fn, const char* name);
-void fn_7100737808();
+base::reflection::CTypedValue fn_7100737808(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710073657c(CFunction* fn, const char* name);
-void fn_7100737898();
+base::reflection::CTypedValue fn_7100737898(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007366f8(CFunction* fn, const char* name);
-void fn_7100737928();
+base::reflection::CTypedValue fn_7100737928(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100736874(CFunction* fn, const char* name);
-void fn_71007379b8();
+base::reflection::CTypedValue fn_71007379b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007369f0(CFunction* fn, const char* name);
 namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassSwarmControllerComponent {

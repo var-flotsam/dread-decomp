@@ -68,13 +68,13 @@ DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSpecialEnergyComponent::CTunableSpec
 
 // CSpecialEnergyComponent
 void fn_7100a1eff8(CFunction* fn, const char* name);
-void fn_7100a20250();
+base::reflection::CTypedValue fn_7100a20250(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1f0ac(CFunction* fn, const char* name);
-void fn_7100a202f8();
+base::reflection::CTypedValue fn_7100a202f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71000e8118(CVariable* field, u64 index);
 void fn_7100a1f228(CFunction* fn, const char* name);
 void fn_71000e8180(CVariable* field, u64 index);
-void fn_7100a203a8();
+base::reflection::CTypedValue fn_7100a203a8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1f3a4(CFunction* fn, const char* name);
 namespace CSpecialEnergyComponent {
 void refl_AddAttributes(CClass*) {}

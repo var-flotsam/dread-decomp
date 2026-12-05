@@ -18,7 +18,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassIgnoreBumpFXTrack
-void fn_7100c27bd8();
+base::reflection::CTypedValue fn_7100c27bd8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c2736c(CFunction* fn, const char* name);
 void CCharClassIgnoreBumpFXTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "IgnoreBumpFX");

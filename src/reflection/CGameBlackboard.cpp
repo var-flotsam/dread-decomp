@@ -23,7 +23,7 @@ namespace base::global { template <class, class> class CRntSmallDictionary; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, CGameBlackboard::TPropDeltaValues>>::object asm("g_unk_717275b988");
 
 // CGameBlackboard
-void fn_7100aed380();
+base::reflection::CTypedValue fn_7100aed380(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CGameBlackboard {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

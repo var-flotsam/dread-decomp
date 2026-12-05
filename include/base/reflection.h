@@ -8,7 +8,7 @@
 #include "base/global/CStrId.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTUInit.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"

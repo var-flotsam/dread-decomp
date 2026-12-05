@@ -41,7 +41,7 @@ bool IsLinkAttributeSet(UnkVersionEntry* self) {
     if (self) {
         ok = 0;
         UnkReflValue v = CType_GetAttributeValue(self, base::reflection::attr::IsLink());
-        const CType* type = reinterpret_cast<const CType*>(v.type);
+        const CType* type = v.type;
         if (type && fn_710009d50c(type, base::reflection::ValueType<bool>()))
             ok = *base::reflection::refl_ArgValue<u8>(&v);
         fn_71000a1c60(&v);
@@ -82,7 +82,7 @@ struct UnkReflField_ovb0221 {
 static inline void* ValueData85(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+    if (v->by_reference == 1 || v->type->m_size > 8)
         return v->data;
     return v;
 }
@@ -97,7 +97,7 @@ UnkReflTypedPtr fn_71000e7614(UnkReflField_ovb0221* self, const UnkReflTypedPtr*
         void* p = o.ptr;
         UnkTypedRef typed = {reinterpret_cast<const CType*>(fn_710009dcd8(o.type, p)), p};
         UnkReflValue value = self->accessor->vf_0x10(typed, UnkFieldArgs85{nullptr, nullptr}, 0);
-        r.type = const_cast<char*>(value.type);
+        r.type = const_cast<char*>(reinterpret_cast<const char*>(value.type));
         r.ptr = ValueData85(&value);
         fn_71000a1c60(&value);
         return r;
@@ -127,8 +127,8 @@ UnkReflValue fn_71000e77dc(UnkReflField_ovb0221* field, const UnkReflTypedPtr* o
     fn_71000a2014(&r, reinterpret_cast<const CType*>(field->type));
     char* type = field->type;
     UnkTypedRef ref;
-    fn_71000a16e0(&ref, type, static_cast<char*>(obj->ptr) + field->offset);
-    UnkTypedRef dst = {reinterpret_cast<const CType*>(r.type), ValueData85(&r)};
+    fn_71000a16e0(&ref, reinterpret_cast<const CType*>(type), static_cast<char*>(obj->ptr) + field->offset);
+    UnkTypedRef dst = {r.type, ValueData85(&r)};
     CType_AssignOrConvertValue(reinterpret_cast<const CType*>(type), &ref, &dst);
     return r;
 }

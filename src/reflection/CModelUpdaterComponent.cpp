@@ -21,7 +21,7 @@ namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
 
 // CModelUpdaterComponent
-void fn_7101174534();
+base::reflection::CTypedValue fn_7101174534(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011704b4(CFunction* fn, const char* name);
 void fn_7101170630(CFunction* fn, const char* name);
 void fn_71011706e4(CFunction* fn, const char* name);
@@ -29,7 +29,7 @@ void fn_7101170798(CFunction* fn, const char* name);
 void fn_710117084c(CFunction* fn, const char* name);
 void fn_7101170900(CFunction* fn, const char* name);
 void fn_71011709b4(CFunction* fn, const char* name);
-void fn_7101174a28();
+base::reflection::CTypedValue fn_7101174a28(void* data, void* object, base::reflection::FunctionArguments* args);
 void CModelUpdaterComponent::refl_AddAttributes(CClass*) {}
 void CModelUpdaterComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_sDefaultModelPath_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_7101174534);

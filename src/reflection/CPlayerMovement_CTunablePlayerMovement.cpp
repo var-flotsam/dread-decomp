@@ -23,7 +23,7 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<i
 
 // CPlayerMovement::CTunablePlayerMovement
 namespace CPlayerMovement::CTunablePlayerMovement { extern bool refl_fields_added asm("g_unk_7172a03df0"); }
-void fn_71010dce08();
+base::reflection::CTypedValue fn_71010dce08(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010d6424(CFunction* fn, const char* name);
 namespace CPlayerMovement::CTunablePlayerMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a03d80"); }
 namespace CPlayerMovement::CTunablePlayerMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010d65a0"); }

@@ -105,7 +105,7 @@ struct UnkReaderId_f07fc {
 static inline void* ValueAddress(UnkReflValue& value) {
     if (!value.type)
         return nullptr;
-    if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
+    if (value.by_reference == 1 || value.type->m_size > 8)
         return value.data;
     return &value;
 }
@@ -113,7 +113,7 @@ static inline void* ValueAddress(UnkReflValue& value) {
 // The value's type and address.
 static inline UnkReflTypedPtr TypedAddress(UnkReflValue& value) {
     UnkReflTypedPtr r;
-    r.type = const_cast<char*>(value.type);
+    r.type = const_cast<char*>(reinterpret_cast<const char*>(value.type));
     r.ptr = ValueAddress(value);
     return r;
 }

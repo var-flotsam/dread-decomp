@@ -4,7 +4,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTU22.h"
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
@@ -46,15 +46,15 @@ void InitStatics_TimelineLayerEnums() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d580a8, &base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object);
     {
-        void* a = base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 a = base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d580b0.from = a;
         g_unk_7101d580b0.to = b;
         g_unk_7101d580b0.convert = fn_710006aa24;
         g_unk_7101d580b0.next = nullptr;
         fn_71000a16c4(&g_unk_7101d580b0);
-        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
-        void* d = base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 d = base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d580d0.from = c;
         g_unk_7101d580d0.to = d;
         g_unk_7101d580d0.convert = fn_710006aa30;
@@ -68,15 +68,15 @@ void InitStatics_TimelineLayerEnums() {
     fn_7100000250(fn_710009a368, &base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d581e0, &base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object);
     {
-        void* a = base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
+        u64 a = base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 b = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
         g_unk_7101d581e8.from = a;
         g_unk_7101d581e8.to = b;
         g_unk_7101d581e8.convert = fn_710006aa3c;
         g_unk_7101d581e8.next = nullptr;
         fn_71000a16c4(&g_unk_7101d581e8);
-        void* c = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
-        void* d = base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 c = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
+        u64 d = base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d58208.from = c;
         g_unk_7101d58208.to = d;
         g_unk_7101d58208.convert = fn_710006aa48;

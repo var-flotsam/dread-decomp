@@ -4,7 +4,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTU22.h"
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
@@ -47,15 +47,15 @@ void ETransformSpaceAndEMaxAxis_InitStatics() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d58a18, &base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object);
     {
-        void* a = base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 a = base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d58a20.from = a;
         g_unk_7101d58a20.to = b;
         g_unk_7101d58a20.convert = fn_710007b0f4;
         g_unk_7101d58a20.next = nullptr;
         fn_71000a16c4(&g_unk_7101d58a20);
-        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
-        void* d = base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 d = base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d58a40.from = c;
         g_unk_7101d58a40.to = d;
         g_unk_7101d58a40.convert = fn_710007b100;
@@ -69,15 +69,15 @@ void ETransformSpaceAndEMaxAxis_InitStatics() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d58b78, &base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object);
     {
-        void* a = base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 a = base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d58b80.from = a;
         g_unk_7101d58b80.to = b;
         g_unk_7101d58b80.convert = fn_710007b10c;
         g_unk_7101d58b80.next = nullptr;
         fn_71000a16c4(&g_unk_7101d58b80);
-        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
-        void* d = base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 d = base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d58ba0.from = c;
         g_unk_7101d58ba0.to = d;
         g_unk_7101d58ba0.convert = fn_710007b118;

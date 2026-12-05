@@ -23,7 +23,7 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CEnemyLifeComponent
-void fn_710115dae8();
+base::reflection::CTypedValue fn_710115dae8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101159e64(CFunction* fn, const char* name);
 namespace CEnemyLifeComponent {
 void refl_AddAttributes(CClass*) {}

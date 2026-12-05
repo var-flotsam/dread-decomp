@@ -23,11 +23,11 @@ extern template const base::reflection::CType* base::reflection::PointerType<GUI
 
 // GUI::CDisplayObjectDef
 extern base::reflection::CType g_unk_717275f310;
-void fn_7100b086b8();
+base::reflection::CTypedValue fn_7100b086b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b05218(CFunction* fn, const char* name);
 extern base::reflection::CType g_unk_717275e480;
 const base::reflection::CType* fn_7100b05394();
-void fn_7100b087d4();
+base::reflection::CTypedValue fn_7100b087d4(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace GUI::CDisplayObjectDef {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

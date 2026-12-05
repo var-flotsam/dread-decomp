@@ -31,9 +31,9 @@ template <> base::reflection::CType base::reflection::TypeObject<base::global::C
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CSpawnGroupComponent
-void fn_710111fc58();
-void fn_710111fcf8();
-void fn_710111fd34();
+base::reflection::CTypedValue fn_710111fc58(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710111fcf8(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_710111fd34(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CSpawnGroupComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

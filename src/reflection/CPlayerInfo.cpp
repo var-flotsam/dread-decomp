@@ -21,14 +21,14 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CPlayerInfo
-void fn_7100f0ed90();
+base::reflection::CTypedValue fn_7100f0ed90(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f07cf0(CFunction* fn, const char* name);
 void fn_7100f07da4(CFunction* fn, const char* name);
-void fn_7100f0ef94();
+base::reflection::CTypedValue fn_7100f0ef94(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f07e58(CFunction* fn, const char* name);
 void fn_7100f07f0c(CFunction* fn, const char* name);
 void fn_7100f07fc0(CFunction* fn, const char* name);
-void fn_7100f0f0e0();
+base::reflection::CTypedValue fn_7100f0f0e0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100f08074(CFunction* fn, const char* name);
 void fn_7100f08128(CFunction* fn, const char* name);
 void fn_7100f081dc(CFunction* fn, const char* name);
@@ -38,7 +38,7 @@ void fn_7100f083f8(CFunction* fn, const char* name);
 void fn_7100f084ac(CFunction* fn, const char* name);
 void fn_7100f08560(CFunction* fn, const char* name);
 void fn_7100f08614(CFunction* fn, const char* name);
-void fn_7100f0f428();
+base::reflection::CTypedValue fn_7100f0f428(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003540d8(CFunction* fn);
 void CPlayerInfo::refl_AddAttributes(CClass*) {}
 void CPlayerInfo::refl_AddFields(CClass* cls) {

@@ -16,7 +16,7 @@ UnkReflValue fn_7101174944(void*, char* obj, UnkReflValue* const* args) {
     const void* name;
     if (!arg->type)
         name = nullptr;
-    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    else if (arg->by_reference == 1 || arg->type->m_size > 8)
         name = arg->data;
     else
         name = arg;

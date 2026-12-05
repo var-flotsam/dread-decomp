@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "types.h"
 
 struct UnkPolygonCollectionShape;

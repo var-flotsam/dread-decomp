@@ -47,7 +47,7 @@ static inline UnkReflValue RemoveById_b41a3(char* obj, UnkReflValue* const* args
     const CStrId* id;
     if (!arg->type)
         id = nullptr;
-    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    else if (arg->by_reference == 1 || arg->type->m_size > 8)
         id = static_cast<const CStrId*>(arg->data);
     else
         id = reinterpret_cast<const CStrId*>(arg);

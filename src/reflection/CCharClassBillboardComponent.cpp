@@ -20,27 +20,27 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CCharClassBillboardComponent
-void fn_7100730cc0();
+base::reflection::CTypedValue fn_7100730cc0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072e150(CFunction* fn, const char* name);
-void fn_7100730d50();
+base::reflection::CTypedValue fn_7100730d50(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072e2cc(CFunction* fn, const char* name);
-void fn_7100730de0();
+base::reflection::CTypedValue fn_7100730de0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072e448(CFunction* fn, const char* name);
-void fn_7100730e70();
+base::reflection::CTypedValue fn_7100730e70(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072e5c4(CFunction* fn, const char* name);
-void fn_7100730f00();
+base::reflection::CTypedValue fn_7100730f00(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072e740(CFunction* fn, const char* name);
-void fn_7100730f98();
+base::reflection::CTypedValue fn_7100730f98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072e8bc(CFunction* fn, const char* name);
-void fn_7100731028();
+base::reflection::CTypedValue fn_7100731028(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072ea38(CFunction* fn, const char* name);
-void fn_71007310c0();
+base::reflection::CTypedValue fn_71007310c0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072ebb4(CFunction* fn, const char* name);
-void fn_7100731150();
+base::reflection::CTypedValue fn_7100731150(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072ed30(CFunction* fn, const char* name);
-void fn_71007311e0();
+base::reflection::CTypedValue fn_71007311e0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072eeac(CFunction* fn, const char* name);
-void fn_7100731270();
+base::reflection::CTypedValue fn_7100731270(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710072f028(CFunction* fn, const char* name);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

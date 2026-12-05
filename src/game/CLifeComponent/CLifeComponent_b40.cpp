@@ -15,7 +15,7 @@ UnkReflValue fn_7101161298(void*, char* obj, UnkReflValue* const* args) {
     void* stream;
     if (!arg->type)
         stream = nullptr;
-    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    else if (arg->by_reference == 1 || arg->type->m_size > 8)
         stream = arg->data;
     else
         stream = arg;

@@ -79,7 +79,7 @@ static_assert(sizeof(UnkReflField) == 0xb0, "UnkReflField layout");
 static inline void* UnkReflValueData(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->by_reference == 1 || *reinterpret_cast<const u64*>(v->type + 0x18) > 8)
+    if (v->by_reference == 1 || v->type->m_size > 8)
         return v->data;
     return v;
 }
@@ -107,7 +107,7 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
         attr.data = nullptr;
         attr.type = nullptr;
         attr.kind = it->kind;
-        fn_71000a18d4(&attr, reinterpret_cast<const CType*>(it->type), UnkReflValueData(it), 0);
+        fn_71000a18d4(&attr, it->type, UnkReflValueData(it), 0);
     }
     if (attr.type) {
         UnkReflValueArg arg;
@@ -130,7 +130,7 @@ bool fn_71000e7b5c(UnkReflField* self, const UnkReflFieldObject* obj) {
             } else {
                 UnkReflReadArgs args = {nullptr, nullptr};
                 new (&v) UnkReflValue(self->accessor->Read(obj, args, false));
-                type = const_cast<char*>(v.type);
+                type = const_cast<char*>(reinterpret_cast<const char*>(v.type));
                 ptr = UnkReflValueData(&v);
                 fn_71000a1c60(&v);
             }

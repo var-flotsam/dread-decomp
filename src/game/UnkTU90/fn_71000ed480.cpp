@@ -54,11 +54,11 @@ void fn_71000ed480(UnkWriter_b0202* self, const TypedValueRef* ref) {
     UnkReflValue value = fn_71000a1774(ref, base::reflection::ValueType<base::global::CRntString>());
     UnkValueGuard_b0202 guard = {&value};
     UnkString200 text;
-    const CType* value_type = reinterpret_cast<const CType*>(value.type);
+    const CType* value_type = value.type;
     if (value_type && fn_710009d50c(value_type, base::reflection::ValueType<base::global::CRntString>())) {
         const base::global::CRntString* src = nullptr;
         if (value.type)
-            src = value.by_reference == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8
+            src = value.by_reference == 1 || value.type->m_size > 8
                       ? static_cast<const base::global::CRntString*>(value.data)
                       : reinterpret_cast<const base::global::CRntString*>(&value);
         CRntString_Assign(text.Str(), src);

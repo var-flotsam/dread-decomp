@@ -18,7 +18,7 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassDoorEmmyFXComponent
-void fn_71007b6f68();
+base::reflection::CTypedValue fn_71007b6f68(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007b5464(CFunction* fn, const char* name);
 void CCharClassDoorEmmyFXComponent::refl_AddAttributes(CClass*) {}
 void CCharClassDoorEmmyFXComponent::refl_AddFields(CClass* cls) {

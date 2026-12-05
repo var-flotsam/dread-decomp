@@ -24,20 +24,20 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCameraComponent
-void fn_71010e70d0();
-void fn_71010e711c();
+base::reflection::CTypedValue fn_71010e70d0(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71010e711c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e0ce0(CFunction* fn, const char* name);
-void fn_71010e7218();
+base::reflection::CTypedValue fn_71010e7218(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e0e5c(CFunction* fn, const char* name);
-void fn_71010e7314();
+base::reflection::CTypedValue fn_71010e7314(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e0fd8(CFunction* fn, const char* name);
-void fn_71010e73a4();
+base::reflection::CTypedValue fn_71010e73a4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e1154(CFunction* fn, const char* name);
-void fn_71010e7434();
+base::reflection::CTypedValue fn_71010e7434(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e12d0(CFunction* fn, const char* name);
-void fn_71010e74c4();
+base::reflection::CTypedValue fn_71010e74c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e144c(CFunction* fn, const char* name);
-void fn_71010e7828();
+base::reflection::CTypedValue fn_71010e7828(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010e7554(CFunction* fn);
 void fn_71010e15c8(CFunction* fn, const char* name);
 void fn_71010e167c(CFunction* fn, const char* name);

@@ -49,15 +49,15 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassFanComponent, CCharClassBaseTriggerComp
 #pragma GCC diagnostic pop
 
 // CFanComponent
-void fn_710087f868();
+base::reflection::CTypedValue fn_710087f868(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710087d4b0(CFunction* fn, const char* name);
-void fn_710087f914();
+base::reflection::CTypedValue fn_710087f914(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710087d62c(CFunction* fn, const char* name);
-void fn_710087f9a4();
+base::reflection::CTypedValue fn_710087f9a4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710087d7a8(CFunction* fn, const char* name);
-void fn_710087fa34();
+base::reflection::CTypedValue fn_710087fa34(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710087d924(CFunction* fn, const char* name);
-void fn_710087fae0();
+base::reflection::CTypedValue fn_710087fae0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710087daa0(CFunction* fn, const char* name);
 void CFanComponent::refl_AddAttributes(CClass*) {}
 void CFanComponent::refl_AddFields(CClass* cls) {

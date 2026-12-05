@@ -22,17 +22,17 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<b
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassAINavigationComponent
-void fn_71006f7b0c();
+base::reflection::CTypedValue fn_71006f7b0c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006f7008(CFunction* fn, const char* name);
-void fn_71006f7b9c();
+base::reflection::CTypedValue fn_71006f7b9c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006f7184(CFunction* fn, const char* name);
-void fn_71006f7c2c();
+base::reflection::CTypedValue fn_71006f7c2c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006f7300(CFunction* fn, const char* name);
-void fn_71006f7cbc();
+base::reflection::CTypedValue fn_71006f7cbc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006f747c(CFunction* fn, const char* name);
-void fn_71006f7d4c();
+base::reflection::CTypedValue fn_71006f7d4c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006f75f8(CFunction* fn, const char* name);
-void fn_71006f7ddc();
+base::reflection::CTypedValue fn_71006f7ddc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71006f7774(CFunction* fn, const char* name);
 namespace CCharClassAINavigationComponent {
 void refl_AddAttributes(CClass*) {}

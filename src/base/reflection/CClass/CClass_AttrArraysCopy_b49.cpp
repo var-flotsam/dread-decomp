@@ -12,15 +12,6 @@ using base::global::StringPoolEntry;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-namespace {
-
-// The size of a value of the type (CType+0x18).
-inline u64 AttrTypeSize(const char* type) {
-    return *reinterpret_cast<const u64*>(type + 0x18);
-}
-
-}  // namespace
-
 void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
     self->ids = nullptr;
     self->count = 0;
@@ -37,11 +28,11 @@ void fn_7100095d68(UnkPropertyArrays* self, const UnkPropertyArrays* other) {
         dst->data = nullptr;
         dst->type = nullptr;
         dst->kind = src->kind;
-        const char* type = src->type;
+        const CType* type = src->type;
         const void* value = nullptr;
         if (type)
-            value = (src->by_reference == 1 || AttrTypeSize(type) > 8) ? src->data : src;
-        fn_71000a18d4(dst, reinterpret_cast<const CType*>(type), value, 0);
+            value = (src->by_reference == 1 || type->m_size > 8) ? src->data : src;
+        fn_71000a18d4(dst, type, value, 0);
     }
     self->count = other->count;
     for (u64 i = 0; i < self->count; ++i) {

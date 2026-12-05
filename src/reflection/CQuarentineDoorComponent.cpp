@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CQuarentineDoorComponent
-void fn_71007dfb00();
+base::reflection::CTypedValue fn_71007dfb00(void* data, void* object, base::reflection::FunctionArguments* args);
 void CQuarentineDoorComponent::refl_AddAttributes(CClass*) {}
 void CQuarentineDoorComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("ForceOpen", &base::reflection::TypeObject<void>::object, ByValue, fn_71007dfb00);

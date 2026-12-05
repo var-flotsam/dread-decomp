@@ -65,7 +65,7 @@ static inline UnkReflValue RemoveMusicEntry_b41a3(char* obj,
     const CStrId* id;
     if (!arg->type)
         id = nullptr;
-    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    else if (arg->by_reference == 1 || arg->type->m_size > 8)
         id = static_cast<const CStrId*>(arg->data);
     else
         id = reinterpret_cast<const CStrId*>(arg);
@@ -122,7 +122,7 @@ static inline UnkReflValue AddMusicPart_b41a3(UnkReflValue* const* args) {
     char* object;
     if (!a[0].type)
         object = nullptr;
-    else if (a[0].by_reference == 1 || *reinterpret_cast<const u64*>(a[0].type + 0x18) > 8)
+    else if (a[0].by_reference == 1 || a[0].type->m_size > 8)
         object = static_cast<char*>(a[0].data);
     else
         object = reinterpret_cast<char*>(&a[0]);
@@ -152,7 +152,7 @@ static inline UnkReflValue SendMusicObject_b41a3(UnkReflValue* const* args) {
     char* object;
     if (!a[0].type)
         object = nullptr;
-    else if (a[0].by_reference == 1 || *reinterpret_cast<const u64*>(a[0].type + 0x18) > 8)
+    else if (a[0].by_reference == 1 || a[0].type->m_size > 8)
         object = static_cast<char*>(a[0].data);
     else
         object = reinterpret_cast<char*>(&a[0]);

@@ -17,9 +17,9 @@ using base::reflection::ClassDescription;
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassOverrideAnalogAimInvalidAnglesTrack
-void fn_7100c431fc();
+base::reflection::CTypedValue fn_7100c431fc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c42dd8(CFunction* fn, const char* name);
-void fn_7100c432bc();
+base::reflection::CTypedValue fn_7100c432bc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c42f54(CFunction* fn, const char* name);
 void CCharClassOverrideAnalogAimInvalidAnglesTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Override Analog Aim Invalid Angles");

@@ -17,7 +17,7 @@ using base::reflection::ClassDescription;
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CProfessorDoorComponent
-void fn_71007dde04();
+base::reflection::CTypedValue fn_71007dde04(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007dd7fc(CFunction* fn, const char* name);
 void CProfessorDoorComponent::refl_AddAttributes(CClass*) {}
 void CProfessorDoorComponent::refl_AddFields(CClass* cls) {

@@ -83,7 +83,7 @@ inline UnkWriterContext_f1520* ContextAt_f1520(UnkTypedRefWriter* self, u32 inde
 static inline void* ValueAddress(UnkReflValue& value) {
     if (!value.type)
         return nullptr;
-    if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
+    if (value.by_reference == 1 || value.type->m_size > 8)
         return value.data;
     return &value;
 }
@@ -94,7 +94,7 @@ bool fn_71000f1520(UnkTypedRefWriter* self, UnkWriterField_f1520* field) {
         if (field->field_0x28) {
             auto* top = static_cast<UnkWriterContext_f1520*>(self->entries()[self->count - 1].context);
             UnkReflFieldObject object;
-            object.type = const_cast<char*>(parent->value.type);
+            object.type = const_cast<char*>(reinterpret_cast<const char*>(parent->value.type));
             object.ptr = ValueAddress(parent->value);
             UnkReflValueArg value;
             fn_71000a1710(&value, &top->value);

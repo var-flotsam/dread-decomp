@@ -25,18 +25,18 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 
 // CLifeComponent
 void fn_710115f078(CFunction* fn, const char* name);
-void fn_710116132c();
+base::reflection::CTypedValue fn_710116132c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710115f12c(CFunction* fn, const char* name);
-void fn_71011613dc();
+base::reflection::CTypedValue fn_71011613dc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71000e8118(CVariable* field, u64 index);
 void fn_710115f2a8(CFunction* fn, const char* name);
 void fn_71000e8180(CVariable* field, u64 index);
-void fn_7101161490();
+base::reflection::CTypedValue fn_7101161490(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710115f424(CFunction* fn, const char* name);
 void fn_710115f5a0(CFunction* fn, const char* name);
 void fn_710115f654(CFunction* fn, const char* name);
 void fn_710115f708(CFunction* fn, const char* name);
-void fn_7101161700();
+base::reflection::CTypedValue fn_7101161700(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100302d14(CFunction* fn);
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"

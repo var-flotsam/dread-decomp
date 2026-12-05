@@ -31,8 +31,8 @@ namespace sound { class CAudioPresets; }
 extern template const base::reflection::CType* base::reflection::PointerType<sound::CAudioPresets*>::Get();
 
 // sound::CSoundEventsDef
-void fn_7101028a7c();
-void fn_7101028aa4();
+base::reflection::CTypedValue fn_7101028a7c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_7101028aa4(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace sound::CSoundEventsDef {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);
@@ -94,7 +94,7 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_ROOT_CLASS(sound::CSoundEventsDef::SSoundEventsSelector);
 
 // sound::CSoundManager
-void fn_7101028f4c();
+base::reflection::CTypedValue fn_7101028f4c(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace sound::CSoundManager {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

@@ -26,9 +26,9 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSabotoruSpawnPointComponent
-void fn_7100a1c60c();
+base::reflection::CTypedValue fn_7100a1c60c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1bef8(CFunction* fn, const char* name);
-void fn_7100a1c878();
+base::reflection::CTypedValue fn_7100a1c878(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1c06c(CFunction* fn, const char* name);
 namespace CSabotoruSpawnPointComponent {
 void refl_AddAttributes(CClass*) {}

@@ -526,7 +526,7 @@ class FunctionsInOneLine(unittest.TestCase):
             "        fn->returns_reference = true;",
             "        fn->returns_const = true;",
             "        fn->invoker_data = nullptr;",
-            "        fn->invoker = reinterpret_cast<void*>(&fn_7101049fa8);"]
+            "        fn->invoker = &fn_7101049fa8;"]
 
     def test_description_alone_is_one_line(self):
         out = gr.functions_in_one_line("\n".join(self.HEAD + ["    }", ""]))
@@ -546,7 +546,7 @@ class FunctionsInOneLine(unittest.TestCase):
                           "    fn->return_type = &g_unk_7101d5af48;",
                           f"    fn->returns_reference = {reference};", f"    fn->returns_const = {const};",
                           "    fn->invoker_data = nullptr;",
-                          "    fn->invoker = reinterpret_cast<void*>(&fn_7100027268);", "}", ""])
+                          "    fn->invoker = &fn_7100027268;", "}", ""])
 
     def test_initialiser(self):
         self.assertIn("    DREAD_REFLECTED_FUNCTION_DESCRIPTION(name, &g_unk_7101d5af48, ByValue, fn_7100027268);",

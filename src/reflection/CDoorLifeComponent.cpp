@@ -32,25 +32,25 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CDoorLifeComponent
-void fn_71008dc010();
+base::reflection::CTypedValue fn_71008dc010(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cca04(CFunction* fn, const char* name);
-void fn_71008dc0a8();
+base::reflection::CTypedValue fn_71008dc0a8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008ccb80(CFunction* fn, const char* name);
-void fn_71008dc150();
+base::reflection::CTypedValue fn_71008dc150(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cccfc(CFunction* fn, const char* name);
-void fn_71008dc1e0();
+base::reflection::CTypedValue fn_71008dc1e0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cce78(CFunction* fn, const char* name);
-void fn_71008dc34c();
+base::reflection::CTypedValue fn_71008dc34c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008dc270(CFunction* fn);
 void fn_71008ccff4(CFunction* fn, const char* name);
-void fn_71008dc890();
+base::reflection::CTypedValue fn_71008dc890(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100302d14(CFunction* fn);
-void fn_71008dca4c();
+base::reflection::CTypedValue fn_71008dca4c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003540d8(CFunction* fn);
 void fn_71008cd0a8(CFunction* fn, const char* name);
 void fn_71008cd15c(CFunction* fn, const char* name);
 void fn_71008cd210(CFunction* fn, const char* name);
-void fn_71008dcc08();
+base::reflection::CTypedValue fn_71008dcc08(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CDoorLifeComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
@@ -131,7 +131,7 @@ DREAD_REFLECTED_CLASS(CDoorLifeComponent, CItemLifeComponent);
 
 // CDoorLifeComponent::CTunableDoorLifeComponent
 namespace CDoorLifeComponent::CTunableDoorLifeComponent { extern bool refl_fields_added asm("g_unk_71727313a0"); }
-void fn_71008dccec();
+base::reflection::CTypedValue fn_71008dccec(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71008cda44(CFunction* fn, const char* name);
 namespace CDoorLifeComponent::CTunableDoorLifeComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172731368"); }
 namespace CDoorLifeComponent::CTunableDoorLifeComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008cdbc0"); }

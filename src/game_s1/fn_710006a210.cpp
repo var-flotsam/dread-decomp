@@ -4,7 +4,7 @@
 #include "base/UnkAtExit.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "base/reflection/UnkReflConverter.h"
+#include "base/reflection/TypeConverter.h"
 #include "game/UnkTU22.h"
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
@@ -46,15 +46,15 @@ void RegisterEEventPropsAndTEventPropsFlagsTypes() {
     fn_7100000250(CEnumType_Destroy, &base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d57e10, &base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object);
     {
-        void* a = base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 a = base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 b = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
         g_unk_7101d57e18.from = a;
         g_unk_7101d57e18.to = b;
         g_unk_7101d57e18.convert = fn_710006a0f0;
         g_unk_7101d57e18.next = nullptr;
         fn_71000a16c4(&g_unk_7101d57e18);
-        void* c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
-        void* d = base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 c = TypeOf<base::reflection::ValueType<s32>>()->desc_0x8->field_0x30;
+        u64 d = base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d57e38.from = c;
         g_unk_7101d57e38.to = d;
         g_unk_7101d57e38.convert = fn_710006a0fc;
@@ -68,15 +68,15 @@ void RegisterEEventPropsAndTEventPropsFlagsTypes() {
     fn_7100000250(fn_710009a368, &base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d57f48, &base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object);
     {
-        void* a = base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object.desc_0x8->field_0x30;
-        void* b = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
+        u64 a = base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 b = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
         g_unk_7101d57f50.from = a;
         g_unk_7101d57f50.to = b;
         g_unk_7101d57f50.convert = fn_710006a108;
         g_unk_7101d57f50.next = nullptr;
         fn_71000a16c4(&g_unk_7101d57f50);
-        void* c = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
-        void* d = base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object.desc_0x8->field_0x30;
+        u64 c = TypeOf<base::reflection::ValueType<u32>>()->desc_0x8->field_0x30;
+        u64 d = base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object.desc_0x8->field_0x30;
         g_unk_7101d57f70.from = c;
         g_unk_7101d57f70.to = d;
         g_unk_7101d57f70.convert = fn_710006a114;

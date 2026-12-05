@@ -31,12 +31,12 @@ namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CPlaythrough
-void fn_71002edffc();
+base::reflection::CTypedValue fn_71002edffc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71002ea054(CFunction* fn, const char* name);
-void fn_71002ee0fc();
-void fn_71002ee124();
-void fn_71002ee14c();
-void fn_71002ee510();
+base::reflection::CTypedValue fn_71002ee0fc(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71002ee124(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71002ee14c(void* data, void* object, base::reflection::FunctionArguments* args);
+base::reflection::CTypedValue fn_71002ee510(void* data, void* object, base::reflection::FunctionArguments* args);
 namespace CPlaythrough {
 void refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10200u);

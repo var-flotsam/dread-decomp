@@ -2,6 +2,7 @@
 // places the cutscene object at +0x200 at the actor's position plus the current take's offset and returns an
 // empty reflected value. The types repeat CCutsceneComponent_b40.cpp's. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkActor.h"
 #include "game/UnkCutsceneComponent_cs.h"
@@ -18,8 +19,10 @@ static inline UnkVec3_cs Add_A5_b70(const UnkVec3_cs& a, const UnkVec3_cs& b) {
     return {a.x + b.x, a.y + b.y, a.z + b.z};
 }
 
-UnkReflValue CCutsceneComponent_InvokeSetupCurrentTakePositions(void*, char* obj) {
-    UnkCutsceneComponent_cs* self = *reinterpret_cast<UnkCutsceneComponent_cs**>(obj + 8);
+// A base::reflection::FunctionInvoker with no arguments.
+UnkReflValue CCutsceneComponent_InvokeSetupCurrentTakePositions(void* data, void* owner,
+                                                                base::reflection::FunctionArguments* args) {
+    UnkCutsceneComponent_cs* self = *reinterpret_cast<UnkCutsceneComponent_cs**>(static_cast<char*>(owner) + 8);
     UnkCutsceneObject_cs* object = self->object;
     const base::global::CStrId* name = object->take ? object->take->name : &base::global::CStrId::Empty();
     if (object) {
