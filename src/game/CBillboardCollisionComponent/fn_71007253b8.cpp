@@ -3,7 +3,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "types.h"
 
-// The original has GrowAt inlined; flatten keeps it from being emitted out of line.
+// GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
 __attribute__((flatten)) UnkCollisionRecord& fn_71007253b8(base::global::CRntVector<UnkCollisionRecord>* self, u32 index) {
     return self->GrowAt(index);
 }

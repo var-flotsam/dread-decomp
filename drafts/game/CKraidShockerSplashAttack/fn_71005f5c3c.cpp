@@ -82,10 +82,11 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
     UnkActorDefFactory* factory = g_unk_71726a0220;
     UnkSplashName_l5f5c3c* name = reinterpret_cast<UnkSplashName_l5f5c3c*>(g_unk_71726f3018.data);
     ++name->use_count;
+    const char* text = name->text;
     UnkSplashDefType_l5f5c3c type;
     type.id = g_unk_7172a0ba48;
     UnkActor* splash = reinterpret_cast<UnkActor*>(fn_710119438c(
-        factory, name->text, &g_unk_71726f3018, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
+        factory, text, &g_unk_71726f3018, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
     if (!splash)
         return;
 
@@ -136,8 +137,8 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
     f32 dy = targetY - position.y;
     f32 dx = fabsf(targetX - position.x);
     f32 gravity = movement->vf_0x2d0();
-    f32 denominator = (dy - dx) * -2.0f * cos45 * cos45;
-    f32 speedSq = dx * (dx * gravity) / denominator;
+    f32 numerator = dx * (dx * gravity);
+    f32 speedSq = numerator / ((dy - dx) * -2.0f * cos45 * cos45);
     movement->speed = sqrtf(fabsf(speedSq)) / charClass->field_0xd4;
     movement->vf_0x2c0();
 }

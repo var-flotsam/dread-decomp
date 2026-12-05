@@ -170,17 +170,15 @@ their files still existing.
 
 - **Every matching pull request must commit its status rows.** Run `check.py --version 2.1.0 --update` and
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise.
-- **Needs the owner (as of 2026-12-05, after #942):** 0x710049a664, held in `drafts/` as a byte match (14
-  unchecked relocations since #940: 9 to its own local statics and their guards, outside the standing class,
-  and 5 to an inline helper's guard; item (p)); whether `equiv_test.py` may ignore the return register of a
-  function declared void (item (s)); the `flatten` attribute on 0x71007a7c40 (item (v)); 0x7100d54d78, a proved
+- **Needs the owner (as of 2026-12-05, after #957):** #956, open, "FOR THE OWNER: one string-id class
+  (removes UnkStrId)" (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
+  relocations since #940: 9 to its own local statics and their guards, outside the standing class, and 5 to an
+  inline helper's guard; item (p)) and 0x71005c3160 (4, its own static and guard; item (ad)); whether
+  `equiv_test.py` may ignore the return register of a function declared void (item (s); the coordinator
+  recommends no). Also for the owner's notice: what is left of `flatten` (item (v)); 0x7100d54d78, a proved
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
   #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
-- **Reflection blockers** (`refl_families.py --census`, first placeholder in reach; deterministic since #855),
-  each function counted once under its first placeholder: `CActorComponent: pad_0x10` 1,520,
-  `CBehavior: UnkRefCounted` 1,282, `CCharClassComponent: UnkCharClassEntry_ovb0127` 1,076, `name: UnkStrId`
-  612 (the engine's `CStrId` with a different destructor, kept as a placeholder by decision; notes in
-  `build/reflread/RESUME.md`), and at the declaration level `attrs_0x70` (`CVariable`) 252.
+- **Reflection blockers:** as of 2026-12-05 after #957, item (ac).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
@@ -190,8 +188,8 @@ their files still existing.
 - **Equivalence test:** under the tier policy a draft moves only on `proved`. Five inconclusive drafts contain
   code the original can never run; they need an unreachability proof. #844 judged 15 drafts (sent there by
   #838) as behaving, without writing them; their promotion as functional is a separate `drafts.py promote
-  --functional`. 2 rows in `src/` stay `inconclusive` on a differing result register (0x7100ed6448,
-  0x7101110e18), and `ret_used` over-counts for a caller of unknown result use (#838).
+  --functional`. 2 rows in `src/` stayed `inconclusive` on a differing result register (0x7100ed6448,
+  which matched in #953 once it returned its value, and 0x7101110e18), and `ret_used` over-counts for a caller of unknown result use (#838).
 - **Items of 2026-12-02:**
   - (a) `EQUIV-UNJUDGED`: done in #863 (a warning; 257 minors with no row at #876).
   - (b) **Open:** 59 proved drafts were left in `drafts/` after #860 and #862; 17 were promoted on 2026-12-03
@@ -271,7 +269,10 @@ their files still existing.
     loop; following a register across branches is not attempted. (4) A function's own local statics (local
     binding) have no class: see 0x710049a664 in "Decisions made", held for the owner (14 unchecked since #940:
     9 to its own statics and their guards, 5 to an inline helper's guard; its `drafts/INDEX.csv` note still
-    says 16). The first version of #922
+    says 16; not re-verified in the docs round of #945 to #957, which found no check result for the draft).
+    **Since (#952, #957):** 0x7100f8e1ac landed on a ceiling of 12 that the coordinator raised (all 12 are
+    guards or statics of the inline pool helpers `EnsureStringPool()` and `EnsureFilePathPool()`); two more
+    byte matches are held, item (ad). The first version of #922
     counted a shared or named address as verified; an independent review caught it and the counts above are the
     revised ones.
   - (q) **Partly done, from #918 and #923:** 13 functions marked minor failed with a difference in a value and
@@ -313,7 +314,13 @@ their files still existing.
     by default), so coverage near a budget varies with machine load; `hardened_rounds()` and the oracle check
     have no time check of their own; 25 inconclusive and 6 fail rows among the 96 guarded functions stay under
     rules 11 and are not held to the rules; the four functions that lost `behaves` need inputs the search does
-    not make.
+    not make. **Evidence since (#953, #957):** 0x7100ed6448, one of the two `src/` rows inconclusive on x0,
+    matched once it returned the picked shot: its x0 difference was real (its lifted callers use the value),
+    so ignoring x0 would have hidden a real difference. #957 tried the "not really void" reading on one
+    state-machine template behind five minors (0x7100acb14c, 0x7100b2bb00, 0x7100b486dc, 0x7100dd1250,
+    0x7100dd8f54) and found x0 there is scratch (the callers discard it). The coordinator's recommendation to
+    the owner is no: the inconclusive-on-x0 rows are a to-do list for the "not really void" check, one function
+    at a time, against its callers.
   - (t) **Partly done, from #932 (permuter):** `permute.py --write` aborted its write-back with "no body found"
     on a batch holding a special-member definition (0x710007cee4, 0x710007f050), so those matches were only in
     the batch's output directory; **open:** fix the write-back for special members. **Done (#934):** the 13
@@ -333,7 +340,17 @@ their files still existing.
     `__attribute__((flatten))` so that `CRntVector::GrowAt` inlines. It is the documented precedent
     (`include/base/global/CRntVector.h` says Clang 9 will not inline `GrowAt` on its own; 122 sources follow it,
     and the function carries the one-line comment); `fakematch.py --list` reports it. Say if it should instead
-    be reproduced some other way.
+    be reproduced some other way. **Partly answered (#955):** Clang 9 gives the inline hint only to a function
+    with `inline` written on it (threshold 325 against 250); `CRntVector::GrowAt` now has it, and its cost
+    separates the original's uses exactly (320, a constant index or a byte or bool array, inlines; 350 and up
+    stays a call). 10 functions in 7 files, 0x71007a7c40 among them, lost `flatten` and still match. **Open:**
+    the 32 files that are GrowAt's own out-of-line copies, written as a one-line wrapper named by address
+    (about 40 functions): dropping `flatten` there needs `symbol_address` in `tools/asmdiff.py` to accept an
+    explicit instantiation of a real element type (from a table, say), or one element type per copy (several
+    share `UnkOwnedList`); a tool change plus a sweep. And about 75 other `flatten` files for other helpers
+    (copy constructors, destructor chains, reflection helpers; `CEmmyAIComponent_DefCopy` is the same kind of
+    out-of-line copy at cost 405) that nobody has examined: the same cost-window test could be run on them and
+    on the `always_inline` helpers under `include/base/`.
   - (w) **For the owner's notice, a tool change, from #941:** 0x7100d54d78 (`src/game/UnkCollisionContacts.cpp`)
     stays a proved minor although the `MoveBy` edit matches it: it references the vtable of the file-local
     class `UnkLocalQuery` through the GOT, and `data/vtable_addresses.csv` records a vtable only when three
@@ -351,7 +368,13 @@ their files still existing.
     "Decisions made". Next: the three other minors of `src/game/UnkEnvironmentFade.cpp` (0x7100f98370,
     0x7100f98410, 0x7100f990e0), which #939's sibling recipe may match; then the minors with 5 to 9 differing
     instructions, untried. Closer but not kept: 0x710006cd9c, 0x7100b06c00, 0x7100f984ac (#935), 0x71001b387c
-    (#938), 0x7100d5b720, 0x7100fbaeb0 (#939).
+    (#938), 0x7100d5b720, 0x7100fbaeb0 (#939). **Since (#946, #947, #949, #953, #957):** `UnkEnvironmentFade.cpp`
+    is done but 0x7100f990e0 (0x7100f98370 and 0x7100f98410 matched; permuter 5 to 5 on the third). The 5-to-9
+    band is fully triaged (#946 8 of 47, #947 6 of 55), the 10-to-14 band too (#953, 1 matched of 32); the
+    recipe sweep #949 landed 2; #953 matched 5 with three recipes, which then gave 0 of 31 further minors and
+    majors in #957: that vein is spent. Two small recipes came of #957 (an FP quotient's dividend as its own
+    local first; a pointer argument read into a local ahead of an unrelated global read). **Left:** 18 minors
+    of the 15-to-19 band untried (6 of 24 triaged in #953); the recipes are in the journal's index.
   - (z) **Open, from #940 and #942 (inline special members):** `data/special_copies.csv` has two rows (the
     `CStrId` and `CFilePathStrId` destructors). The other candidates cannot take a row as they are: the objects
     reference the D1 of a destructor declared out of line and define no weak copy, so a row would change
@@ -361,6 +384,57 @@ their files still existing.
     `UnkStrIdTable<...>` and `UnkReflSingleton` (153, 86, 81) share one slot and one unmatched target,
     0x71000407f0, listed at 95,944 bytes (a bound to fix first), and the table rightly refuses three classes at
     one address. Also unresolved: `lift_static::StrId::~StrId` (6) and a few local record destructors.
+  - (aa) **For the owner, #956 (open):** "FOR THE OWNER: one string-id class (removes UnkStrId)". One
+    `CStrId` with two move forms (`operator=` as on main, and `ReleaseAndTake`, which empties the id between
+    release and take, at the 91 former `UnkStrId` sites and in the generators) reproduces every match on the
+    whole tree: its check line is main's, with no status change. The decision of 2026-12-01 to keep
+    `UnkStrId` as a placeholder stands until the owner merges or closes it; no session merges it.
+    **Corrected history** (the coordinator's account; no pull request body records it): an earlier probe's claim that "190 files still match" without `UnkStrId` was void:
+    its script, saved under `build/`, took its repository root from its own path, which the junction resolves
+    to the main checkout, so it measured the main checkout and not the probe's tree (item (ab)). #954's probe
+    found that retyping `CFunction::name` alone moves no function out of `reflection-open` (item (ac)).
+  - (ab) **A rule for workers and coordinators: no helper scripts under `build/`.** In a worktree `build/` is
+    a junction to the main checkout's `build/`, so a script there that finds the repository root from its own
+    path (`__file__`) reads and writes the main checkout. Twice on 2026-12-05: the void evidence of (aa), and
+    the #954 worker's converter script, which changed 164 files in the main checkout before it reversed exactly
+    its own patch. #918 had met the same trap with a sweep wrapper. Written as a batch rule in
+    `tools/batch/README.md`, "Batches"; a brief should forbid it, and only a direct `trymatch.py` or `check.py`
+    run is evidence.
+  - (ac) **Open, the reflection family's read (#943, #945, #948, #950, #951, #954).** The independent read of
+    `reflection-declared` on 2026-12-05 (seed 2026120501) failed: 5 of 20 passed, all 15 failures on the
+    untyped descriptor dictionary (row in `data/family_reads.csv`, #945). The census
+    (`tools/refl_families.py --census`, read-only, run for the docs round after #957): `reflection-declared`
+    2,060 functions (32,172 bytes), `reflection-open` 8,193, `reflection-functions` 79,
+    `reflection-undeclared` 11,888, `reflection-other` 3,870. First placeholder in reach, by where it is:
+    `CFunction: UnkStrId` 2,943, `CActorComponent: pad_0x10` 1,520, `CBehavior: UnkRefCounted` 1,282,
+    `CCharClassComponent: UnkCharClassEntry_ovb0127` 1,076, `CVariable: field_0xa9` 239, then `CAnimTreeElement:
+    pad_0x10` 133 and `CParams: pad_0x48, pad_0x8` 128. #954's probe: retyping `CFunction::name` alone moves
+    none of the 2,943 out; they fall to `CVariable::field_0xa9` next (3,178 functions in all), so that member
+    is the one to settle with `UnkStrId`. Not done in #954: the destructor view and the move-constructor views
+    of `CFunction` (item (af)). A new read is due only once those placeholders are clean.
+  - (ad) **Held byte matches in `drafts/`, from #957** (the table is in the untracked
+    `build/recipes2/reloc_held.md`): 0x71005c3160 (CHydrogigaAIComponent's unit) has 4 unchecked relocations,
+    all to its own local static `s_rail` and that static's guard: the same class as 0x710049a664, outside the
+    standing approvals, so it waits for the owner. When promoted, its two placeholder structs need file-local
+    names (`struct_check` fails on a clash with `UnkTU883_Hydrogiga_ovb0166.cpp`). 0x71005f5c3c
+    (CKraidShockerSplashAttack) has 1: the call to the generated `refl_FindTyped` specialization for
+    0x71005f5f1c, which is `O`; the fix is for `check.py` to resolve that generated template name to its
+    address, not a ceiling.
+  - (ae) **CI, two transient failures on 2026-12-05.** The optional "tool tests (Windows)" job on the hosted
+    runner failed once on #951 with no failing test named and passed on a rerun (the full suite, 2,448 tests,
+    passed locally on the same commit): a flaky test to find. One `check` run on #954 died when the
+    self-hosted runner lost its connection (the machine restarted); a rerun fixed it.
+  - (af) **Open from the string-pool and reflection layouts (#948, #950, #951, #954):** rerun `gen_clones.py`
+    so `src/clones/` names `g_block_pool_vtable` instead of `g_unk_7101a1a4c8`; fold the files' local
+    string-entry types into `StringPoolEntry` where they are that type; other copies of the pool layouts
+    (`UnkVoicePool_b56`, `UnkMemoryBlock_7100075730`, `base::UnkChainMap`, and owner structs spelling a
+    `BlockFreeList` out field by field); the pool's vtable slot functions (`fn_7100075684` allocate,
+    `fn_71000756d4` free, `fn_7100075730` owns, ...) still named by address; `StringPoolSet_Destroy` defined
+    only in `src/lifted/`. From #954: the destructor view of `CFunction` in
+    `reflection_FunctionAttrs_ovb0102.cpp` (it stores the vtable pointer by hand) and the move-constructor views
+    (`CClass/fn_7100096c80.cpp`, `fn_7100097550.cpp`, `CClass_ReserveFunctions_l097f80.cpp`,
+    `UnkReflFunctionArrayInsert_b62a1.cpp`, `UnkReflFunctionIterMove_A1_b75.cpp`, `UnkTU83/fn_71000dded4.cpp`),
+    which need a move constructor on `CFunction` and so on its `name`'s type (item (aa)).
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).

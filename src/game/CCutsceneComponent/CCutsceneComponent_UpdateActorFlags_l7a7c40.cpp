@@ -78,8 +78,7 @@ static inline UnkStruct_71002334fc* Get(UnkCutsceneActorRef_l7a7c40* e) {
     return Target(e->actor);
 }
 
-// GrowAt is inlined here (clang does not inline it by itself).
-__attribute__((flatten)) void fn_71007a7c40(UnkCutsceneComponent_l7a7c40* self) {
+void fn_71007a7c40(UnkCutsceneComponent_l7a7c40* self) {
     u32 index = 99999;
     for (u32 i = 0; i < self->source->count; ++i) {
         if (fn_710106b284(self->source, i) == self->source->current) {
