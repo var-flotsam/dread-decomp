@@ -14,7 +14,7 @@ struct UnkTarget_378d84 {
     virtual void vf_0x28();
     virtual void vf_0x30();
     virtual void vf_0x38();
-    virtual void vf_0x40(u8 flag);
+    virtual void vf_0x40(bool flag);
 };
 struct UnkLookupResult {
     UnkTarget_378d84* target;
@@ -32,7 +32,7 @@ struct UnkSelf_378d84 {
     UnkOwnerObjects* owner;
     u8 unk_0x20[0x10];
     UnkIdData_378d84* id;
-    u8 field_0x38;
+    bool field_0x38;
     u8 unk_0x39;
     u8 done;
 };
@@ -40,7 +40,6 @@ struct UnkSelf_378d84 {
 struct UnkStruct_0x68;
 UnkLookupResult* CFXComponent_FindEffectEntryByHash(void* objects, u64 key);
 
-// NON_MATCHING(minor): the flag load and the slot load swap order in the call.
 void fn_7100378d84(UnkSelf_378d84* self) {
     fn_7100394bd0(reinterpret_cast<UnkStruct_0x68*>(self));
     self->done = 0;
