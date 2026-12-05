@@ -1,25 +1,16 @@
-// CCharClassComponent's unit (tools/tu_map.py): a record's constructor (two empty string ids, an
-// array, an in-memory file) and a table's reader (a count, then that many 0x98-byte entries, the old
-// ones destroyed first). Names and layouts are placeholders.
+// CCharClassComponent's unit (tools/tu_map.py): the empty message of a component function (two empty
+// string ids, the argument array, the argument stream) and the reader of the component's functions (a
+// count, then that many functions, the old ones destroyed first). Other names and layouts are placeholders.
 #include <new>
 
 #include "base/UnkHashStream.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "game/UnkCharClassEntry.h"
+#include "game/ComponentFunction.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkCharClassRecord_ovb0127 {
-    CStrId field_0x0;
-    CStrId field_0x8;
-    base::global::CRntVector<void*> field_0x10;
-    UnkHashStream_0x38 field_0x38;
-    u64 field_0x70;
-};
-static_assert(__builtin_offsetof(UnkCharClassRecord_ovb0127, field_0x70) == 0x70, "layout");
 
 // The empty id, the pool created first when there is none yet.
 static inline void InitEmpty(CStrId* id) {
@@ -29,21 +20,21 @@ static inline void InitEmpty(CStrId* id) {
     id->data = &g_string_pool->empty;
 }
 
-void fn_71011ad358(UnkCharClassRecord_ovb0127* self) {
-    InitEmpty(&self->field_0x0);
-    InitEmpty(&self->field_0x8);
-    new (&self->field_0x10) base::global::CRntVector<void*>(5);
-    fn_710007be8c(&self->field_0x38, 0x16, nullptr);
-    self->field_0x70 = 0;
+void fn_71011ad358(UnkCommand_b0163* self) {
+    InitEmpty(&self->component);
+    InitEmpty(&self->function);
+    new (&self->args) base::global::CRntVector<base::reflection::CTypedValue>(5);
+    fn_710007be8c(&self->stream, 0x16, nullptr);
+    self->source = nullptr;
 }
 
 
-void fn_71011ad29c(UnkCharClassEntry_ovb0127* self);
-void fn_71011ad580(UnkCharClassEntry_ovb0127* self);
-void fn_71011ad60c(UnkCharClassEntry_ovb0127* self, void* context, base::global::CRntFile* file);
+void fn_71011ad29c(ComponentFunction* self);
+void fn_71011ad580(ComponentFunction* self);
+void fn_71011ad60c(ComponentFunction* self, void* context, base::global::CRntFile* file);
 
 struct UnkCharClassEntries_ovb0127 {
-    UnkCharClassEntry_ovb0127* data;
+    ComponentFunction* data;
     u32 count;
 };
 void fn_71011ad054(UnkCharClassEntries_ovb0127* self, u32 capacity);  // grows the array to at least `capacity`
@@ -55,13 +46,13 @@ struct UnkCharClassTable_ovb0127 {
 };
 
 // Adds a default entry and returns it.
-static inline UnkCharClassEntry_ovb0127& AddEntry(UnkCharClassEntries_ovb0127* entries) {
+static inline ComponentFunction& AddEntry(UnkCharClassEntries_ovb0127* entries) {
     u32 n = entries->count + 1;
     fn_71011ad054(entries, n);
     for (u32 i = entries->count; i < n; ++i)
         fn_71011ad29c(&entries->data[i]);
     entries->count = n;
-    UnkCharClassEntry_ovb0127* end = &entries->data[n];
+    ComponentFunction* end = &entries->data[n];
     return n ? end[-1] : *end;
 }
 
