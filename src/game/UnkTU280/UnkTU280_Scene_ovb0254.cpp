@@ -145,11 +145,11 @@ struct UnkItemSet_ovb0254 {
     base::global::CRntVector<UnkItem*> items;
 };
 
-__attribute__((flatten)) void fn_71001fd07c(UnkItemSet_ovb0254* self, void* arg, bool value) {
+void fn_71001fd07c(UnkItemSet_ovb0254* self, void* arg, bool value) {
     fn_7100202d00(self->items.GrowAt(0), arg, value);
 }
 
-__attribute__((flatten)) void fn_71001fd1b4(UnkItemSet_ovb0254* self, void* arg1, void* arg2) {
+void fn_71001fd1b4(UnkItemSet_ovb0254* self, void* arg1, void* arg2) {
     fn_7100202d14(self->items.GrowAt(0), arg1, arg2);
 }
 

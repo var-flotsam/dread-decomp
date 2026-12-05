@@ -42,8 +42,7 @@ struct UnkRequestArray_lfdcf2c {
 void fn_7100108ab0(UnkSoundMgr* mgr, u64 handle, bool flag, f32 value);
 
 // The header declares `active` as u32; the original treats it as a bool (it masks bit 0 at each use).
-// GrowAt inlined (flatten), as the original has it here.
-__attribute__((flatten)) void fn_7100fdcf2c(void* manager, u32 slot, bool active, f32 time) {
+void fn_7100fdcf2c(void* manager, u32 slot, bool active, f32 time) {
     UnkMusicManager* self = static_cast<UnkMusicManager*>(manager);
     if (slot >= self->slot_count)
         return;

@@ -134,15 +134,13 @@ base::global::CRntVector<CRntString>* AssignRntStringVectorFromCString(base::glo
 
 // ---- Byte arrays: set the element at an index, growing the array first ----
 
-// GrowAt inlined (flatten), as the original has it here.
-__attribute__((flatten)) void fn_71000e1518(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
+void fn_71000e1518(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
     u8 v = *value;
     self->GrowAt(*index) = v;
 }
 
 // An identical copy.
-// GrowAt inlined (flatten), as the original has it here.
-__attribute__((flatten)) void fn_71000e1660(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
+void fn_71000e1660(base::global::CRntVector<u8>* self, const u32* index, const u8* value) {
     u8 v = *value;
     self->GrowAt(*index) = v;
 }

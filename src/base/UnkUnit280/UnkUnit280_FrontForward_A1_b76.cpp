@@ -11,12 +11,10 @@ struct UnkUnit280ItemA1;
 void fn_7100202cf0(UnkUnit280ItemA1* item, void* arg);
 struct UnkItem;
 
-// GrowAt inlined (flatten), as the original has it here.
-__attribute__((flatten)) void fn_71001fcf54(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
+void fn_71001fcf54(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
     fn_7100202cf0(items->GrowAt(0), arg);
 }
 
-// GrowAt inlined (flatten), as the original has it here.
-__attribute__((flatten)) void fn_71001fd330(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
+void fn_71001fd330(base::global::CRntVector<UnkUnit280ItemA1*>* items, void* arg) {
     fn_7100202d24(reinterpret_cast<UnkItem*>(items->GrowAt(0)), arg);
 }
