@@ -24,15 +24,10 @@ UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self) {
 }
 
 // The other way round: stores `pos` as the offset from the parent's position (or as it is, as above).
-// NON_MATCHING(minor): register allocation only.
 void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos) {
     if (self->parent && self->mode != 1) {
         UnkVec3Result p = fn_7100745e24(self->parent);
-        f32 px = p.x, py = p.y, pz = p.z;
-        f32 x = pos[0], y = pos[1], z = pos[2];
-        self->offset.x = x - px;
-        self->offset.y = y - py;
-        self->offset.z = z - pz;
+        self->offset = UnkVec3Result(pos[0] - p.x, pos[1] - p.y, pos[2] - p.z);
         return;
     }
     self->offset.x = pos[0];

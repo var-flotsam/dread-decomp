@@ -174,11 +174,10 @@ void fn_7100f98244(base::math::CVector4D a, base::math::CVector4D b, UnkEnvironm
 
 void fn_7100219fec(UnkRenderManager* self, u32 arg, f32* out_value, UnkEnvFadeColor* out_color);
 
-// NON_MATCHING(minor): the original schedules the render manager's GOT page (adrp) before the
-// argument addresses and the progress store instead of after the local's zeroing (independent
-// instructions).
 void fn_7100f98370(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to) {
-    self->Start(6, time);
+    self->done[6] = false;
+    self->duration[6] = time;
+    self->progress[6] = NearlyZero(time) ? 1.0f : 0.0f;
     f32 value;
     UnkEnvFadeColor now;
     fn_7100219fec(g_unk_7101d47300, 1, &value, &now);
@@ -186,11 +185,10 @@ void fn_7100f98370(f32 time, UnkEnvironmentFade* self, const UnkEnvFadeColor* to
     Assign(self->field_0xf4, *to);
 }
 
-// NON_MATCHING(minor): the original computes the scalar out-argument's address (sub x2) right
-// after the flag store and saves `self` before zeroing the local colour (independent
-// instructions scheduled in another order).
 void fn_7100f98410(f32 to, f32 time, UnkEnvironmentFade* self) {
-    self->Start(7, time);
+    self->done[7] = false;
+    self->duration[7] = time;
+    self->progress[7] = NearlyZero(time) ? 1.0f : 0.0f;
     f32 now;
     UnkEnvFadeColor color;
     fn_7100219fec(g_unk_7101d47300, 1, &now, &color);

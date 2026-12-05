@@ -1573,7 +1573,7 @@ address,size,name,name_source,subsystem,status
 0x7101238b58,52,fn_7101238b58,unknown,unknown,O
 0x7101238b8c,84,fn_7101238b8c,unknown,unknown,O
 0x7101238be0,52,fn_7101238be0,unknown,unknown,O
-0x7101238c14,212,fn_7101238c14,unknown,unknown,m
+0x7101238c14,212,fn_7101238c14,unknown,unknown,O
 0x7101238ce8,12,fn_7101238ce8,unknown,unknown,O
 0x7101238cf4,96,fn_7101238cf4,unknown,unknown,O
 0x7101238d80,16,end,symbol,linker,L

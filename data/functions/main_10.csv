@@ -1687,7 +1687,7 @@ address,size,name,name_source,subsystem,status
 0x710104da80,192,fn_710104da80,unknown,game?,O
 0x710104db40,192,fn_710104db40,unknown,game?,O
 0x710104dc00,140,CFXPool_AcquireFreeObject,inferred,game?,O
-0x710104dc8c,320,fn_710104dc8c,unknown,game?,m
+0x710104dc8c,320,fn_710104dc8c,unknown,game?,O
 0x710104ddcc,176,CFXPool_ReleaseObject,inferred,game?,O
 0x710104de7c,32,fn_710104de7c,unknown,game?,O
 0x710104de9c,108,fn_710104de9c,unknown,game?,O
