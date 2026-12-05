@@ -39,7 +39,6 @@ static inline void ForVoice(UnkFlagVoice** voices, u32 count, s32 id, F set) {
     }
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100100088(UnkSoundSystemATK* self, const s32* payload) {
     if (__builtin_expect(g_unk_7108b6ab60 & 1, 1))
         return;
@@ -47,7 +46,8 @@ void fn_7100100088(UnkSoundSystemATK* self, const s32* payload) {
     fn_7100132cd0();
     fn_710006691c(&system->mutex);
     auto set = [payload](UnkFlagVoice* voice) {
-        if (voice->enabled != (payload[2] != 0) && payload[2] != 0)
+        bool enable = payload[2] != 0;
+        if (voice->enabled != enable && enable)
             fn_7100105034(voice);
     };
     if (payload[1] != 0)

@@ -4,15 +4,16 @@
 #include "game/UnkRanges.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100216568(UnkRanges* self, const f32* minDelta, const f32* maxDelta) {
     for (int i = 0; i < 3; ++i) {
         UnkRange& r = self->ranges[i];
-        f32 min = r.min;
         f32 max = r.max;
+        f32 min = r.min;
         if (min <= max) {
-            f32 newMin = min + minDelta[i];
-            f32 newMax = max + maxDelta[i];
+            f32 dmax = maxDelta[i];
+            f32 dmin = minDelta[i];
+            f32 newMin = min + dmin;
+            f32 newMax = max + dmax;
             r.max = newMax;
             r.min = newMin;
         }

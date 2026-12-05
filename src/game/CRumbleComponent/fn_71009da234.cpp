@@ -109,8 +109,10 @@ void fn_71009da234(UnkRumbleComponent_l9da364* self) {
     UnkRumbleEntry_ovb0083* data = entries->data;
     u32 count = entries->count;
     UnkRumbleEntry_ovb0083* it = data;
-    while (count != 0 && it != data + count) {
-        if (!it->Get() && it->stopped) {
+    while (count != 0 && data + count != it) {
+        void* rumble = it->Get();
+        bool stopped = it->stopped;
+        if (!rumble && stopped) {
             u32 index = it - data;
             fn_71009dc0cc(entries, index);
             data = entries->data;

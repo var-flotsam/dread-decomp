@@ -19,21 +19,10 @@ using base::global::CStrId;
 u64 fn_71010e383c(char* p0);
 char* fn_71010e217c(char* p0);
 
-// A string id's data as the text reads see it: the text at +0x10 and a use count at +0x44 (a union
-// member: the original reloads the id after the increment).
-struct UnkStrIdText_l7af5cc {
-    u8 pad_0x0[0x10];
-    CRntString str;
-    u8 pad_0x40[4];
-    union {
-        s32 field_0x44;
-    };
-};
-
-// Whether the id names the same text as `s` (by key); counts the use.
+// Whether the id names the same text as `s` (by key); counts the read.
 static inline bool NameIs(const CStrId& id, const CRntString& s) {
-    ++reinterpret_cast<UnkStrIdText_l7af5cc*>(id.data)->field_0x44;
-    return reinterpret_cast<UnkStrIdText_l7af5cc*>(id.data)->str.key == s.key;
+    ++id.data->reads;
+    return id.data->Key() == s.key;
 }
 
 struct UnkDeathCamPlayer_l7af5cc {
@@ -94,18 +83,16 @@ void fn_71007af5cc(UnkDeathCamera_l7af5cc* self, UnkDeathCamArg_l7af5cc* arg) {
         f32 dist = sqrtf(dx * dx + dy * dy + dz * dz);
         f32 limit = self->tuning && self->tuning->tuning ? self->tuning->tuning->distance : 1665.8074f;
         f32 d = dist < limit ? dist : limit;
-        self->pos.x = px - self->dir.x * d;
-        self->pos.y = py - d * self->dir.y;
-        self->pos.z = pz - d * self->dir.z;
+        UnkVec3f dir = self->dir;
+        self->pos.x = px - dir.x * d;
+        self->pos.y = py - dir.y * d;
+        self->pos.z = pz - dir.z * d;
         if (self->target && self->target->target) {
             auto* target = reinterpret_cast<UnkDeathCamTarget_l7af5cc*>(
                 fn_71010e383c(reinterpret_cast<char*>(self->target->target)));
             if (target && (NameIs(target->kind, CRntString("METROID")) || NameIs(target->kind, CRntString("BOSS")))) {
-                f32 ox = target->offset_x;
-                f32 x = self->pos.x;
-                f32 y = self->pos.y;
-                self->pos.x = ox + x;
-                self->pos.y = y + target->offset_y;
+                self->pos.x = target->offset_x + self->pos.x;
+                self->pos.y = target->offset_y + self->pos.y;
             }
         }
     } else {

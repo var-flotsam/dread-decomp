@@ -43,7 +43,7 @@ UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* s
 void fn_710112ab08(CSpawnPointComponent* self, UnkVec3f* pos, UnkVec3f* angle);
 
 // Debug switches: bit 4 checks the sub-area cache before spawning.
-extern u8 g_unk_7172a0ba4c;
+extern u32 g_unk_7172a0ba4c;
 // The Autector's tunable.
 extern UnkTunable g_unk_71726bdb98;
 
@@ -201,16 +201,18 @@ bool fn_710112a558(CSpawnPointComponent* self, f32 time) {
             if (char_class) {
                 ReflectedObject* component = reinterpret_cast<ReflectedObject*>(
                     CActorDef_FindComponentByType(reinterpret_cast<UnkActorDef_A1b71*>(char_class), Kind_COLLISION().Text()));
-                f32 x = 0.0f;
                 f32 y = 0.0f;
+                f32 x = 0.0f;
                 if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710079a218())) {
                     x = static_cast<UnkCollisionDef_l12a558*>(component)->field_0x8c;
                     y = static_cast<UnkCollisionDef_l12a558*>(component)->field_0x90;
                 }
                 base::math::CVector2D half;
                 {
-                    f32 cx = (x + char_class->field_0x14c) * 0.5f;
-                    f32 cy = (y + char_class->field_0x150) * 0.5f;
+                    f32 sum_x = x + char_class->field_0x14c;
+                    f32 sum_y = y + char_class->field_0x150;
+                    f32 cx = sum_x * 0.5f;
+                    f32 cy = sum_y * 0.5f;
                     base::math::CVector3D centre = {cx, cy, 0.0f};
                     fn_710007b430(&half, &centre);
                 }
