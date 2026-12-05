@@ -26,7 +26,7 @@ static inline UnkActionSetNode* FindNode(UnkActionSetMap* self, const u64* key1,
         return nullptr;
     u64 sum = *key2 + *key1;
     u32 hash = (u32)(sum >> 32) ^ (u32)sum;
-    UnkActionSetNode** bucket = &self->buckets[hash % self->bucket_count];
+    UnkActionSetNode** bucket = hash % self->bucket_count + self->buckets;
     if (!bucket)
         return nullptr;
     UnkActionSetNode* node = *bucket;
@@ -36,8 +36,6 @@ static inline UnkActionSetNode* FindNode(UnkActionSetMap* self, const u64* key1,
 }
 
 // The value stored under the pair of keys, or null.
-// NON_MATCHING(minor): scheduling: the original loads the bucket count and the bucket array after
-// folding the hash (other registers for the division); the behaviour is the same.
 void* fn_7100b8c61c(UnkActionSetMap* self, const u64* key1, const u64* key2) {
     UnkActionSetNode* node = FindNode(self, key1, key2);
     return node ? node->value : nullptr;

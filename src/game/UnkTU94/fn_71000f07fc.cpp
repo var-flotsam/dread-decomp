@@ -73,8 +73,9 @@ struct UnkContextStack_f07fc {
     u32 count;
     u8 storage[100 * sizeof(UnkWriterEntry_f07fc)];
 
-    UnkWriterEntry_f07fc* entries() { return reinterpret_cast<UnkWriterEntry_f07fc*>(storage); }
-    UnkWriterContext_f07fc* Top() { return entries()[count - 1].context; }
+    UnkWriterContext_f07fc* Top() {
+        return reinterpret_cast<UnkWriterEntry_f07fc*>(&storage[(count - 1) * sizeof(UnkWriterEntry_f07fc)])->context;
+    }
 };
 
 // The writer with its whole context stack.
@@ -146,7 +147,6 @@ static inline UnkReader_f07fc* FindClassReader(const CType* type) {
     return reader;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 bool fn_71000f07fc(UnkTypedRefWriter_ovb0243* self) {
     auto* writer = reinterpret_cast<UnkTypedRefWriterFull_f07fc*>(self);
     UnkWriterContext_f07fc* context = writer->stack.Top();
