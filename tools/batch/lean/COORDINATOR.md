@@ -80,10 +80,15 @@ or `differs`. Everything but a match is in
 
 5. **Matches.** `PY tools/batch/lean/coord.py land` grades each again, checks its declarations against the
    tree and stages it (or refuses, staging nothing, when a verifier file changed: step 2). Fix what it lists (include the header, or copy the listed signature); a match you
-   cannot fix waits in `drafts/` (the command it prints).
+   cannot fix waits in `drafts/` (the command it prints). The landed function's old draft and its row of
+   `drafts/INDEX.csv` are removed and staged with it (`drafts.py absorb`); a draft it could not retire is named.
 6. **Everything else becomes a draft.** `PY tools/batch/lean/coord.py file --tag <run>` files each non-match
    under `drafts/` with a graded row of `drafts/INDEX.csv` and lists the registers-only ones in
-   `build/lean/registers.txt`.
+   `build/lean/registers.txt` (LF line ends). Each draft is graded as the worker graded it, its relative
+   includes written for the worker's `src/` folder. A text that does not compile prints `FILING FAILED`, is
+   counted in the last line, and makes the command exit 1: look at it before going on (the draft already
+   filed, if any, stays). `coord.py` is a verifier file: a run prepared before this change keeps the old
+   hash in its `config.json`, so a run in flight must be finished with the old file (step 2).
 7. **The free try.** `PY tools/permute.py --version 2.1.0 $(cat build/lean/registers.txt) --write` reorders
    each registers-only draft's source for about two minutes of CPU; about one in nine becomes a match. Read
    what it changed (`git diff drafts/`), then `PY tools/drafts.py --version 2.1.0 grade --from <run> --write`.

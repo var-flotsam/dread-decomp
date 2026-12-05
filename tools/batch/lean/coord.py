@@ -9,12 +9,16 @@
                           own budget. Hands out nothing, and exits 3, once the run is over its stop line (below)
   coord.py record         fold build/lean/results/*.json into the queue (wave does this first)
   coord.py land           grade every match again, check its declarations against the tree and `git add` it;
-                          a file that does not match any more becomes a draft. Commits nothing. Refuses (exit 1,
+                          a file that does not match any more becomes a draft. The landed function's old draft
+                          (file and drafts/INDEX.csv row) is removed and staged with it (drafts.py absorb).
+                          Commits nothing. Refuses (exit 1,
                           naming the file) when a verifier file differs from the hash prepare.py recorded in
                           config.json or from the committed version (verifiers.py)
   coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
                           drafts/INDEX.csv (tools/drafts.py), `from` = T; the registers-only ones are listed in
-                          build/lean/registers.txt for tools/permute.py and tools/equiv_test.py; a function
+                          build/lean/registers.txt (LF line ends) for tools/permute.py and tools/equiv_test.py;
+                          a draft is graded as the worker graded it (its includes written for its src/ folder);
+                          one that does not compile is reported as FILING FAILED, counted, and exits 1; a function
                           prepare.py --from-src took from src/ is never filed (it stays as committed)
   coord.py stats          counts by outcome, tier and model; per-tier match rates; the attempt each match
                           came on (try.py's count), which is what the attempt budget is set from
@@ -277,7 +281,39 @@ def land(q):
         return 1
     subprocess.run(["git", "add", *ok], cwd=ROOT, check=True)
     print(f"{len(ok)} matching files staged; nothing is committed")
-    return 0
+    return retire_drafts(q, ok)
+
+
+def retire_drafts(q, landed):
+    """Remove the draft (file and drafts/INDEX.csv row) of each function that now matches in src/, through
+    tools/drafts.py absorb (the code `drafts.py absorb --write` runs), and stage the removals. A draft the file
+    does not define the function of is left and named. 1 when one was left, else 0."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import drafts
+    from dread import functions as function_list
+    drafts.init(VERSION)
+    rows = drafts.read_index()
+    listed = {int(r["address"], 16): r["name"] for r in function_list.rows()}
+    by_file = {e["attempts"][-1].get("file"): e for e in q if e["status"] == "matched" and e["attempts"]}
+    gone, left = [], 0
+    for f in landed:
+        e = by_file.get(f)
+        mine = [r for r in rows if e and int(r["address"], 16) == int(e["addr"], 16)]
+        if not mine:
+            continue
+        files = [ROOT / r["file"] for r in mine]
+        done, problems = drafts.absorb(files, ROOT / f, rows, listed, True)
+        for line in done:
+            print(line)
+        for line in problems:
+            print(f"draft not retired  {line}")
+        left += len(problems)
+        gone += [r["file"] for r in mine if r not in rows]
+    if gone:
+        drafts.write_index(rows)
+        subprocess.run(["git", "add", "-A", "--", "drafts/INDEX.csv", *gone], cwd=ROOT)   # a draft never committed is no error
+        print(f"{len(gone)} superseded draft{'s' if len(gone) != 1 else ''} retired and staged")
+    return 1 if left else 0
 
 
 def own_draft(e, rel):
@@ -304,7 +340,7 @@ def file_drafts(q, tag):
     drafts.init(VERSION)
     rows = drafts.read_index()
     by_address = {int(r["address"], 16): r for r in rows}
-    registers, filed = [], 0
+    registers, filed, failed = [], 0, 0
     for e in q:
         if e["status"] not in ("registers", "failed") or not e["attempts"]:
             continue
@@ -325,25 +361,75 @@ def file_drafts(q, tag):
         if not src.is_file():
             print("NO DRAFT", e["addr"], last.get("blocker") or "")
             continue
-        old = by_address.get(address)
-        if old:
-            new = drafts.grade(src, address)
-            if float(new["similarity"] or 0) <= float(old["similarity"] or 0):
-                print(f"kept the draft there is  0x{e['addr']}  ({old['similarity']}% against {new['similarity'] or 0}%)")
-                if kept:
-                    src.unlink()
-                continue
-        row = drafts.add(src, address, tag, note=(last.get("blocker") or "")[:110], replace=bool(old),
-                         remove=bool(kept), rows=rows)
+        staged = None
+        if not kept:   # the worker graded this text in its src/ folder: grade it where its includes resolve
+            staged = stage_for_grading(src, e, last)
+            src = staged
+        try:
+            row, ok = file_one(drafts, rows, by_address, src, e, last, kept, tag)
+        finally:
+            if staged is not None and staged.is_file():
+                staged.unlink()
+        if not ok:
+            failed += 1
+        if row is None:
+            continue
         by_address[address] = row
         filed += 1
         if row["difference"] == drafts.REGISTERS:
             registers.append(row["file"])
         print(",".join(row[f] for f in drafts.FIELDS)[:170])
     drafts.write_index(rows)
-    (OUT / "registers.txt").write_text("\n".join(registers) + ("\n" if registers else ""), encoding="utf-8")
+    # LF on every platform: the list goes through a shell into tools/permute.py
+    with open(OUT / "registers.txt", "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(registers) + ("\n" if registers else ""))
     print(f"{filed} drafts filed ({tag}); {len(registers)} registers-only, listed in build/lean/registers.txt")
+    if failed:
+        print(f"FILING FAILED: {failed} draft{'s' if failed != 1 else ''} did not compile when filed "
+              "(see the FILING FAILED lines above; a draft already filed was kept)")
+        return 1
     return 0
+
+
+def stage_for_grading(src, e, last):
+    """A copy of the worker's draft in build/lean/filing/ whose relative includes are written for that folder.
+    The worker's try.py runs graded the text in its src/ folder (`last['file']`, else the job's target file), where
+    `#include "../../x.h"` resolves; build/lean/drafts/ is not a folder those includes were written for."""
+    import drafts
+    named = last.get("file")
+    worker_dir = (ROOT / (named if isinstance(named, str) and named else e["file"])).parent
+    dst = OUT / "filing" / src.name
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    text = src.read_text(encoding="utf-8").replace("\r\n", "\n")
+    dst.write_text(drafts.rehome(text, worker_dir, dst.parent), encoding="utf-8", newline="\n")
+    return dst
+
+
+def file_one(drafts, rows, by_address, src, e, last, kept, tag):
+    """File one job's draft at `src`: (its row, True); (None, True) when the draft already there was closer and
+    stayed; (None or its row, False) when the text did not compile, said aloud (FILING FAILED), never silently
+    kept over."""
+    address = int(e["addr"], 16)
+    old = by_address.get(address)
+    if old:
+        new = drafts.grade(src, address)
+        if new["difference"] == "build fails":
+            print(f"FILING FAILED 0x{e['addr']}: the text does not compile when filed ({new.get('error', '')[:120]}); "
+                  f"the draft there is kept ({old['similarity']}%)")
+            if kept:
+                src.unlink()
+            return None, False
+        if float(new["similarity"] or 0) <= float(old["similarity"] or 0):
+            print(f"kept the draft there is  0x{e['addr']}  ({old['similarity']}% against {new['similarity'] or 0}%)")
+            if kept:
+                src.unlink()
+            return None, True
+    row = drafts.add(src, address, tag, note=(last.get("blocker") or "")[:110], replace=bool(old),
+                     remove=bool(kept), rows=rows)
+    if row["difference"] == "build fails":
+        print(f"FILING FAILED 0x{e['addr']}: the text does not compile when filed; filed as 'build fails'")
+        return row, False
+    return row, True
 
 
 def attempt_stats(q):
