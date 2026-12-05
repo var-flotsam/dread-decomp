@@ -12,10 +12,13 @@ member or slot placeholder, `field_0x..`, `unk_0x..`, `vf_0x..` or `vf_<n>`: nev
 function list, a type, a global or a `pad_` array; an empty evidence sentence; a row listed twice), or when the
 source no longer agrees: the header is gone, does not define the class's block inside its namespaces, the block
 does not declare a member of that name directly (renamed, or removed), or the comment directly above the member
-does not say "Documented unknown". It also fails when any source under src/, include/ or drafts/ defines
-another type with a listed class's short name, defines the class outside its listed header, aliases the name or
-uses it as a template parameter, or declares it ahead in another namespace: the rule ties names by what a text
-shows, so the tree must hold one type of that name. A row is added by a pull request that records a
+does not say "Documented unknown". It also fails when any source under src/, include/, drafts/ or lib/ (its
+submodules when checked out) defines another type with a listed class's short name, defines the class outside
+its listed header, aliases the name or uses it as a template parameter, or declares it ahead in another
+namespace: the rule ties names by what a text shows, so the tree must hold one type of that name. And it pins
+the uses through a variable: it fails, naming the file and line, where the variable rule would tie a use in a
+file the row's `uses` column does not list, and on a listed file that no longer has such a use (stale), so a new
+use, true or false, waits for a person to check the variable's type and add the file. A row is added by a pull request that records a
 whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
 (CLAUDE.md, "Names").
 
@@ -49,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     for r in rows:
         print(f"{r['class']}::{r['member']}  ({r['header']}, {r['date']})\n    {r['evidence']}")
+        if (r.get("uses") or "").strip():
+            print(f"    uses through a variable, checked: {', '.join(r['uses'].split())}")
     return 0
 
 

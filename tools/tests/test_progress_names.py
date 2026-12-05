@@ -286,7 +286,10 @@ class Report(unittest.TestCase):
                 "void CThing::Other(COther* o) {\n    o->field_0xa9 = true;\n}\n"
                 "void CThing::Plain(int x) {\n    x = 1;\n}\n")
         table = {"ns::CVar": frozenset({"field_0xa9"})}
-        with tempfile.TemporaryDirectory() as d, mock.patch.object(progress.documented_unknowns, "_DEFAULT", table):
+        here = "src/game/Thing.cpp"
+        uses = {("ns::CVar", "field_0xa9"): frozenset({here})}   # the variable use's file, acknowledged
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(progress.documented_unknowns, "_DEFAULT", table), \
+                mock.patch.object(progress.documented_unknowns, "_DEFAULT_USES", uses):
             root = Path(d)
             (root / "src" / "game").mkdir(parents=True)
             (root / "src" / "game" / "Thing.cpp").write_text(code, encoding="utf-8")
@@ -301,14 +304,18 @@ class Report(unittest.TestCase):
             try:
                 n = progress.names_report("doc", rows, qa, root / "none.csv")
                 s = progress.code_only(code)
-                self.assertEqual(progress.names_of(s, "CThing::Set"), (True, True, False))
-                self.assertEqual(progress.names_of(s, "CThing::Other"), (False, False, False))
-                self.assertEqual(progress.loose_reason(s, "CThing::Other"), "member")
+                self.assertEqual(progress.names_of(s, "CThing::Set", here), (True, True, False))
+                self.assertEqual(progress.names_of(s, "CThing::Other", here), (False, False, False))
+                self.assertEqual(progress.loose_reason(s, "CThing::Other", here), "member")
                 # the file's using-declaration ties it: the rule runs on the whole file, not the definition alone
-                self.assertEqual(progress.documented_of(s, "CThing::Set"), ["ns::CVar::field_0xa9"])
-                self.assertEqual(progress.documented_of(s, "CThing::Plain"), [])
+                self.assertEqual(progress.documented_of(s, "CThing::Set", here), ["ns::CVar::field_0xa9"])
+                self.assertEqual(progress.documented_of(s, "CThing::Plain", here), [])
                 # not found: nothing counted, rather than the whole file's
-                self.assertEqual(progress.documented_of(s, "CThing::Missing"), [])
+                self.assertEqual(progress.documented_of(s, "CThing::Missing", here), [])
+                # a use through a variable in a file the row does not acknowledge (or no file) stays a placeholder
+                self.assertEqual(progress.names_of(s, "CThing::Set", "src/game/Other.cpp"), (False, False, False))
+                self.assertEqual(progress.names_of(s, "CThing::Set"), (False, False, False))
+                self.assertEqual(progress.loose_reason(s, "CThing::Set", "src/game/Other.cpp"), "member")
             finally:
                 progress.ROOT = old
                 del progress._CACHE_OBJECTS["doc"]

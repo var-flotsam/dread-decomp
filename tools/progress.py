@@ -582,12 +582,13 @@ def definitions(code: str, name: str) -> list[tuple[str, str]]:
     return out
 
 
-def names_of(code: str, name: str) -> tuple[bool, bool, bool]:
+def names_of(code: str, name: str, path: str | None = None) -> tuple[bool, bool, bool]:
     """(loose, strict, by_file) for the function `name` in a file (code_only): by its own definitions where
     definitions() finds them, else by the whole file. Its signature is its own name, class and parameter types,
-    so every placeholder there counts in both figures."""
+    so every placeholder there counts in both figures. `path` is the file, repository-relative: a documented
+    unknown used through a variable is tied only in a file its row acknowledges (none without one)."""
     defs = definitions(code, short_name(name))
-    found = documented_unknowns.spans(code)   # on the whole file: its namespaces and using-declarations count
+    found = documented_unknowns.spans(code, path=path)   # on the whole file: its namespaces and usings count
     if not defs:
         return not placeholders(code, True, skip=found), not placeholders(code, skip=found), True
     loose = strict = True
@@ -600,10 +601,10 @@ def names_of(code: str, name: str) -> tuple[bool, bool, bool]:
     return loose, strict, False
 
 
-def documented_of(code: str, name: str) -> list[str]:
-    """The documented unknowns (`Class::member`) in the function `name`'s own definitions (code_only). None when
-    definitions() does not find it: the whole file would over-count the figure."""
-    found = documented_unknowns.spans(code)
+def documented_of(code: str, name: str, path: str | None = None) -> list[str]:
+    """The documented unknowns (`Class::member`) in the function `name`'s own definitions (code_only), in the
+    file `path` (as names_of). None when definitions() does not find it: the whole file would over-count."""
+    found = documented_unknowns.spans(code, path=path)
     return sorted({d for s, b in definitions(code, short_name(name)) for d in _in_file(code, s + b, found).values()})
 
 
@@ -615,9 +616,10 @@ LOOSE_REASONS = {"own_name": "its own name is a placeholder",
                  "body_type": "a local or other type in its body (`Unk...`)"}
 
 
-def loose_reason(code: str, name: str) -> str | None:
+def loose_reason(code: str, name: str, path: str | None = None) -> str | None:
     """Why the function `name` fails the loose test (a key of LOOSE_REASONS), by the first reason in that order;
-    None when it passes. By the whole file where definitions() does not find it, as names_of."""
+    None when it passes. By the whole file where definitions() does not find it, and in the file `path`, as
+    names_of."""
     short = short_name(name)
     parts, depth, cur = [], 0, ""  # the cache's name, cut at top-level `::`, template arguments kept
     for ch in name:
@@ -641,8 +643,8 @@ def loose_reason(code: str, name: str) -> str | None:
             quals.append(m.group(1))
     if any(placeholders(q) for q in quals):
         return "own_class"
-    doc = documented_unknowns.spans(code)
-    skips = [_in_file(code, sig + body, doc) for sig, body in defs]
+    doc = documented_unknowns.spans(code, path=path)
+    skips =[_in_file(code, sig + body, doc) for sig, body in defs]
     if any(placeholders(sig + body, end=len(sig), skip=k) for (sig, body), k in zip(defs, skips)):
         return "signature_type"
     found = ([t for (sig, body), k in zip(defs, skips) for t in placeholders(sig + body, True, len(sig), skip=k)]
@@ -884,16 +886,17 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
                 continue
             if s is None:
                 continue
-            loose, strict, by_file = names_of(s, e.get("name", ""))
+            where = src.relative_to(ROOT).as_posix()
+            loose, strict, by_file = names_of(s, e.get("name", ""), where)
             for k, v in (("loose", loose), ("strict", strict), ("by_file", by_file)):
                 if v:
                     add(out[k], a)
             if loose:
                 add(out[name_tier(by_addr[a])], a)
-                if documented_of(s, e.get("name", "")):
+                if documented_of(s, e.get("name", ""), where):
                     add(out["documented"], a)
             else:
-                why = loose_reason(s, e.get("name", "")) or "body_type"
+                why = loose_reason(s, e.get("name", ""), where) or "body_type"
                 add(out["loose_fails"][why], a)
                 if why == "own_name" and not PLACEHOLDER.search(by_addr[a].get("name", "")):
                     add(out["own_name_listed"], a)  # the function list has a real name the source does not use yet

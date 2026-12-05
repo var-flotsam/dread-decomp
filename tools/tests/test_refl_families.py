@@ -519,6 +519,46 @@ class DocumentedUnknown(unittest.TestCase):
         self.assertEqual([t for _, t, _ in fam[1]], ["field_0xb1"])
         self.assertEqual(ok, ("reflection-declared", []))
 
+    def test_a_piece_in_two_files_is_judged_the_same_whichever_comes_first(self):   # round 3, item D
+        from unittest import mock
+        block = "struct CFunc {\n    bool field_0xb1;\n};\n"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "include" / "a.h").write_text("namespace ns {\n" + block + "}\n", encoding="utf-8")
+            (root / "include" / "b.h").write_text("namespace game {\n" + block + "}\n", encoding="utf-8")
+            got = []
+            with mock.patch.object(rf.du, "_DEFAULT", {"ns::CFunc": frozenset({"field_0xb1"})}):
+                for order in (("a.h",), ("a.h", "b.h"), ("b.h", "a.h")):
+                    h = rf.Headers(root)
+                    facts = []
+                    for name in order:
+                        h.parsed(root / "include" / name)
+                        piece = next(p for _, is_type, p in h.decls["CFunc"] if is_type)
+                        facts.append(h.facts(piece))
+                    got.append(facts)
+                (root / "include" / "b.h").unlink()
+                alone = rf.Headers(root)
+                alone.parsed(root / "include" / "a.h")
+                tied = alone.facts(next(p for _, t, p in alone.decls["CFunc"] if t))
+        for facts in got:
+            for f in facts:
+                self.assertEqual((f[0], f[2]), (["field_0xb1"], []))   # the game:: copy refuses for both
+        self.assertEqual((tied[0], tied[2]), ([], ["ns::CFunc::field_0xb1"]))
+
+    def test_the_real_header_s_three_members(self):   # round 3, item E: a positive tie through the real path
+        h = rf.Headers()
+        path = (h.root / "include" / "base" / "reflection" / "ReflectedAttributes.h").resolve()
+        h.parsed(path)
+        documented = set()
+        for name in ("CVariable", "CFunction"):
+            for p, is_type, piece in h.decls.get(name, ()):
+                if is_type and p == path:
+                    documented.update(h.facts(piece)[2])
+        self.assertEqual(documented, {"base::reflection::CVariable::field_0xa9",
+                                      "base::reflection::CFunction::field_0xb1",
+                                      "base::reflection::CFunction::vf_0x20"})
+
     def test_the_census_line(self):
         rows = [(None, 1, "a", "reflection-declared", [], ["CFunc::vf_0x20"]),
                 (None, 2, "b", "reflection-open", [(1, "UnkX", "")], ["CFunc::field_0xb1"]),

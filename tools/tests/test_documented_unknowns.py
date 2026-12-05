@@ -13,10 +13,12 @@ from dread import documented_unknowns as du
 import documented_unknowns as tool
 
 TABLE = {"ns::CVar": frozenset({"field_0xa9"}), "ns::CFunc": frozenset({"field_0xb1", "vf_0x20"})}
+# Every member's variable uses acknowledged in src/a.cpp, so the rule itself is what these tests see.
+USES = {(q, m): frozenset({"src/a.cpp"}) for q, ms in TABLE.items() for m in ms}
 
 
-def found(code: str) -> list[str]:
-    s = du.spans(du.strip(code), TABLE)
+def found(code: str, path: str | None = "src/a.cpp", uses=None) -> list[str]:
+    s = du.spans(du.strip(code), TABLE, path, USES if uses is None else uses)
     return [s[k] for k in sorted(s)]
 
 
@@ -43,6 +45,76 @@ class Ties(unittest.TestCase):
                                "using ns::CVar;\nvoid g() { CVar* path = Find(); path->field_0xa9 = true; "
                                "const ns::CFunc& fn = F(); fn.vf_0x20(); }"),
                          ["ns::CVar::field_0xa9", "ns::CVar::field_0xa9", "ns::CFunc::vf_0x20"])
+
+    def test_the_nearest_declaration_in_scope_decides(self):
+        self.assertEqual(found("void f(Foo* p) { { ns::CVar* p = G(); p->field_0xa9 = 1; } }"),
+                         ["ns::CVar::field_0xa9"])
+        self.assertEqual(found("void f(ns::CVar* p) { if (c) { Foo* p = G(); } p->field_0xa9 = 1; }"),
+                         ["ns::CVar::field_0xa9"])
+        self.assertEqual(found("void f(ns::CVar* p) { auto l = [](Foo* p) { return 0; }; p->field_0xa9 = 1; }"),
+                         ["ns::CVar::field_0xa9"])
+        self.assertEqual(found("void f(ns::CVar* p, int k) { g(k, p); x = *q; p->field_0xa9 = !p; }"),
+                         ["ns::CVar::field_0xa9"])
+
+
+class AnonymousNamespace(unittest.TestCase):
+    """An anonymous namespace is a level of the qualified name (round 3, item C)."""
+
+    def test_a_class_in_an_anonymous_namespace_is_another_class(self):
+        self.assertEqual(found("namespace ns { namespace { struct CVar { bool field_0xa9; }; } }"), [])
+        self.assertEqual(found("namespace ns { namespace { struct CVar { bool field_0xa9; }; } }\n"
+                               "void f(ns::CVar* v) { v->field_0xa9 = 1; }"), [])   # the name is not plainly ns's
+        s = du.Scopes(du.strip("namespace ns { namespace { struct CVar {}; } }"))
+        self.assertEqual([s.full_name(i) for i, r in enumerate(s.regions) if r[2] == "type"], ["ns::(anonymous)::CVar"])
+
+    def test_the_review_s_input(self):
+        table = {"base::reflection::CVariable": frozenset({"field_0xa9"})}
+        code = "namespace base { namespace reflection { namespace { struct CVariable { bool field_0xa9; }; } } }"
+        self.assertEqual(du.spans(du.strip(code), table, "src/a.cpp",
+                                  {("base::reflection::CVariable", "field_0xa9"): frozenset({"src/a.cpp"})}), {})
+
+
+class PinnedUses(unittest.TestCase):
+    """A use through a variable is tied only in a file the row's `uses` acknowledges (round 3, item A)."""
+
+    CODE = "void f(ns::CVar* v) { v->field_0xa9 = 1; }\nnamespace ns { struct CVar { bool field_0xa9; }; }"
+
+    def test_only_in_an_acknowledged_file(self):
+        self.assertEqual(found(self.CODE), ["ns::CVar::field_0xa9", "ns::CVar::field_0xa9"])
+        self.assertEqual(found(self.CODE, path="src/b.cpp"), ["ns::CVar::field_0xa9"])   # the declaration only
+        self.assertEqual(found(self.CODE, path=None), ["ns::CVar::field_0xa9"])
+        self.assertEqual(found(self.CODE, uses={}), ["ns::CVar::field_0xa9"])
+        self.assertEqual(list(du.variable_ties(du.strip(self.CODE), TABLE).values()), ["ns::CVar::field_0xa9"])
+
+    def files(self, files: dict[str, str], uses: str) -> list[str]:
+        with tree(HEADER, files) as d:
+            return du.uses_problems([dict(ROW, uses=uses)], Path(d))
+
+    def test_a_use_in_a_file_not_acknowledged_fails(self):
+        got = self.files({"src/a.cpp": "void f(ns::CVar* v) {\n    v->field_0xa9 = 1;\n}\n",
+                          "src/b.cpp": "void g(Other* v) { v->field_0xa9 = 1; }\n"}, "")
+        self.assertEqual(len(got), 1, got)
+        self.assertTrue(got[0].startswith("src/a.cpp:2: a use of ns::CVar::field_0xa9 through a variable"), got)
+        self.assertEqual(self.files({"src/a.cpp": "void f(ns::CVar* v) { v->field_0xa9 = 1; }\n"}, "src/a.cpp"), [])
+
+    def test_a_stale_acknowledgement_fails(self):
+        got = self.files({"src/a.cpp": "void f(Other* v) { v->field_0xa9 = 1; }\n"}, "src/a.cpp src/gone.cpp")
+        self.assertEqual(len(got), 2, got)
+        self.assertTrue(all("stale" in g for g in got), got)
+        self.assertTrue(any("lists src/a.cpp" in g for g in got) and any("lists src/gone.cpp" in g for g in got))
+
+    def test_the_column_s_form(self):
+        self.assertIn("is not a source file", du.row_problems([dict(ROW, uses="orig/x.cpp")])[0])
+        self.assertEqual(du.row_problems([dict(ROW, uses="src/a.cpp include/b.h")]), [])
+
+    def test_the_real_uses(self):   # item E: the two acknowledged files tie through the real path
+        import progress
+        for rel, fn in (("src/game/CDaivoAIComponent/CDaivoAIComponent_Fields_l4ded68.cpp", "fn_71004ded68"),
+                        ("src/game/UnkTU85/UnkTU85_Field_ovb0221.cpp", "fn_71000e6e4c")):
+            code = progress.code_only((du.ROOT / rel).read_text(encoding="utf-8"))
+            self.assertEqual(progress.documented_of(code, fn, rel), ["base::reflection::CVariable::field_0xa9"], rel)
+            self.assertEqual(progress.documented_of(code, fn), [], rel)   # no file, no variable tie
+            self.assertEqual(progress.documented_of(code, fn, "src/elsewhere.cpp"), [], rel)
 
 
 class NoTie(unittest.TestCase):
@@ -96,6 +168,26 @@ class NoTie(unittest.TestCase):
                                "void f(Other* o, auto* p) { o->field_0xa9 = 1; p->field_0xa9 = 1; o->vf_0x20(); "
                                "ns::CVar::field_0xb1; }\nvoid g(ns::CVar* v) { v->field_0xb1 = 0; }"), [])
 
+    def test_the_second_review_s_inputs(self):   # round 3, item B: scope and declarators the pattern cannot read
+        table = {"base::reflection::CVariable": frozenset({"field_0xa9"})}
+        uses = {("base::reflection::CVariable", "field_0xa9"): frozenset({"src/a.cpp"})}
+        head = "namespace base { namespace reflection { struct CVariable { bool field_0xa9; }; } }\n" \
+               "using base::reflection::CVariable;\n"
+        for body in ("void f() { { CVariable* p = p0; } Foo *a, *p = get(); p->field_0xa9 = 1; }",
+                     "void f() { { CVariable* p = x; } Holder<Foo<int>>* p = get(); p->field_0xa9 = 1; }",
+                     "void f() { { CVariable* p = x; } for (auto& [k, p] : m) p->field_0xa9 = 1; }",
+                     "void f() { { CVariable* p = x; } decltype(f) p = f; p->field_0xa9 = 1; }",
+                     "void h(CVariable* p){ auto l = [](Holder<Foo<int>>* p){ return p->field_0xa9; }; }",
+                     "struct S { Foo* p; void b(){ if (x) { CVariable* p = y; } p->field_0xa9 = 1; } };",
+                     # and with the outer declaration in scope, the unreadable one still refuses
+                     "void f(CVariable* p) { Foo *a, *p = get(); p->field_0xa9 = 1; }",
+                     "void f(CVariable* p) { for (auto& [k, p] : m) p->field_0xa9 = 1; }",
+                     "void f(CVariable* p) { decltype(f) p = f; p->field_0xa9 = 1; }",
+                     "void f(CVariable* p) { Foo a, p; p->field_0xa9 = 1; }",
+                     "void f(CVariable* p) { for (Foo* p : v) p->field_0xa9 = 1; }"):
+            got = du.spans(du.strip(head + body), table, "src/a.cpp", uses)
+            self.assertEqual([v for v in got.values()], ["base::reflection::CVariable::field_0xa9"], body)
+
     def test_comments_do_not_count(self):
         self.assertEqual(found("// ns::CVar* x; x->field_0xa9\nvoid f(Other* x) { x->field_0xa9 = 0; }"), [])
 
@@ -104,7 +196,7 @@ class NoTie(unittest.TestCase):
 
 
 ROW = {"class": "ns::CVar", "member": "field_0xa9", "header": "include/ns/CVar.h", "date": "2026-12-05",
-       "evidence": "A whole-binary scan found one writer and no reader."}
+       "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
 
 
 class Rows(unittest.TestCase):
@@ -205,7 +297,11 @@ class Tree(unittest.TestCase):
     def test_clean(self):
         self.assertEqual(self.check({"src/a.cpp": '#include "ns/CVar.h"\nnamespace ns { struct CVar; }\n'
                                                   "void f(ns::CVar* v) { v->field_0xa9 = 1; }\n"
-                                                  "struct S { friend class CVar; };\n"}), [])
+                                                  "struct S { friend class CVar; };\n"
+                                                  "struct T { friend  class CVar; friend\n  struct CVar; };\n"}), [])
+
+    def test_lib_is_scanned(self):   # round 3, item F
+        self.assertTrue(self.check({"lib/x/a.h": "using CVar = int;\n"})[0].startswith("lib/x/a.h:1: aliases"))
 
     def test_each_kind_of_other_type(self):
         got = self.check({"src/a.cpp": "namespace game { struct CVar { int x; }; }\n",

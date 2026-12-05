@@ -15,10 +15,13 @@ whole-binary search for its readers and writers found nothing that says what it 
   header    the header under include/ that declares the class
   date      the day the row was added (YYYY-MM-DD)
   evidence  one sentence in words: who writes it, who reads it, what search was done
+  uses      the files (repository-relative, separated by spaces) where a use through a variable is tied to the
+            member, each checked by a person (the variable rule below); empty for none
 
 The member's declaration carries a comment directly above it that says "Documented unknown". A row is deleted
 when a source for a name turns up (CLAUDE.md, "Names"). tools/documented_unknowns.py --check holds the table to
-the source, and holds the tree to one type of each listed class's name (tree_problems).
+the source, holds the tree to one type of each listed class's name (tree_problems) and pins the uses through a
+variable to the files the rows list (uses_problems).
 
 Every tool that tests names asks here, so the rule is written once: spans() finds the places in a text where a
 listed name is a member of its listed class, and those are not placeholders. A missed tie costs nothing (the
@@ -31,12 +34,17 @@ show the class plainly. A name is tied only:
   - bare, or after `this->`, in the body of a member function of the class defined out of its block at
     namespace scope, outside any type the body defines, when neither the body nor the parameters declare that
     name themselves;
-  - after `->` or `.` on a plain variable (not itself the right-hand side of `->`, `.` or `::`) that the same
-    function declares (its parameters or its body), every declaration of that name in the function having the
-    listed class as its type.
+  - after `->` or `.` on a plain variable (not itself the right-hand side of `->`, `.` or `::`) whose nearest
+    declaration before the use, in a region of the same function that holds the use (its parameters count as
+    its body's), has the listed class as its type, when the function spells the name in no declarator the
+    pattern cannot read (after `,` in a declarator list, in a structured binding's `[ ]`, after a `>` or
+    `decltype(...)` type, as a lambda's parameter), and only in a file the row's `uses` column acknowledges.
+    The uses are pinned because no pattern parses C++: tools/documented_unknowns.py --check fails on a file where
+    this rule would tie a use and the row does not acknowledge it, and on an acknowledged file that no longer
+    has one, so a person has looked at each variable's type.
 A text that defines another type of the class's short name, aliases it (`using C = ...`, `typedef`) or uses it
-as a template parameter ties nothing to that class. The same name on any other class, or on an object whose type
-the text does not show, stays a placeholder.
+as a template parameter ties nothing to that class. An anonymous namespace is a level of the name of what it
+holds. The same name on any other class, or on an object whose type the text does not show, stays a placeholder.
 
 Standard library only (CI's policy job reads it).
 """
@@ -50,14 +58,16 @@ from pathlib import Path
 from dread.paths import DATA, ROOT
 
 PATH = DATA / "documented_unknowns.csv"
-COLUMNS = ["class", "member", "header", "date", "evidence"]
+COLUMNS = ["class", "member", "header", "date", "evidence", "uses"]
+ANONYMOUS = "(anonymous)"   # an anonymous namespace's level in a qualified name
 # The neutral placeholder forms a data member or a virtual slot may keep (tools/progress.py's PLACEHOLDER, member
 # forms only): field_0x.., unk_0x.., vf_0x.., vf_<n>.
 MEMBER = re.compile(r"(?:field|unk)_0x[0-9a-f]+|vf_0x[0-9a-f]+|vf_\d+")
 CLASS = re.compile(r"(?:[A-Za-z_]\w*::)*[A-Za-z_]\w*")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 MARK = "documented unknown"   # the comment directly above the member says this (any case)
-SOURCE_DIRS = ("src", "include", "drafts")
+SOURCE_DIRS = ("src", "include", "drafts", "lib")   # a submodule not checked out is an empty directory
+USE_PATH = re.compile(r"(?:src|include|drafts|lib)/[\w.+/-]+\.(?:h|hpp|inc|inl|cpp|cc|c)")
 SOURCE_SUFFIXES = (".h", ".hpp", ".inc", ".inl", ".cpp", ".cc", ".c")
 
 _COMMENT_OR_STRING = re.compile(r"//[^\n]*|/\*.*?\*/|\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'", re.S)
@@ -97,7 +107,18 @@ def index(rows: list[dict]) -> dict[str, frozenset[str]]:
     return {c: frozenset(ms) for c, ms in out.items()}
 
 
+def uses_index(rows: list[dict]) -> dict[tuple[str, str], frozenset[str]]:
+    """{(qualified class, member): the files its `uses` column acknowledges}."""
+    out: dict[tuple[str, str], set[str]] = {}
+    for r in rows:
+        c, m = (r.get("class") or "").strip().lstrip(":"), (r.get("member") or "").strip()
+        if c and m:
+            out.setdefault((c, m), set()).update((r.get("uses") or "").split())
+    return {k: frozenset(v) for k, v in out.items()}
+
+
 _DEFAULT: dict[str, frozenset[str]] | None = None
+_DEFAULT_USES: dict[tuple[str, str], frozenset[str]] | None = None
 
 
 def default() -> dict[str, frozenset[str]]:
@@ -106,6 +127,14 @@ def default() -> dict[str, frozenset[str]]:
     if _DEFAULT is None:
         _DEFAULT = index(read())
     return _DEFAULT
+
+
+def default_uses() -> dict[tuple[str, str], frozenset[str]]:
+    """The uses index of data/documented_unknowns.csv, read once."""
+    global _DEFAULT_USES
+    if _DEFAULT_USES is None:
+        _DEFAULT_USES = uses_index(read())
+    return _DEFAULT_USES
 
 
 def strip(text: str) -> str:
@@ -120,7 +149,8 @@ def _parts(chain: str) -> list[str]:
 class Scopes:
     """The brace regions of a text (comments and strings blanked): per region its start (the `{`), its end (past
     the `}`), its kind (`namespace`, `type` or `other`: a body, an initializer, a block), its name (a namespace's
-    or a type's, as written: `a::b`; "" when anonymous or other), its parent and where its head starts."""
+    or a type's, as written: `a::b`; ANONYMOUS for an anonymous namespace, "" for an anonymous type, `extern`
+    block or other), its parent and where its head starts."""
 
     def __init__(self, code: str):
         self.code = code
@@ -149,7 +179,7 @@ class Scopes:
         head = head.rstrip()
         m = _NAMESPACE.search(head)
         if m:
-            return "namespace", re.sub(r"\s+", "", m.group(1))
+            return "namespace", re.sub(r"\s+", "", m.group(1)) or ANONYMOUS
         if _EXTERN.search(head):
             return "namespace", ""
         m = _TYPE_HEAD.search(head)
@@ -243,19 +273,124 @@ def _member_decl(code: str, m: re.Match) -> bool:
     return bool(re.compile(r"\s*(?:\[[^\]]*\]\s*)*(?:[;=,{(]|:(?!:))").match(code, m.end()))
 
 
-def _declares(text: str, name: str) -> list[tuple[int, str]]:
-    """(offset, type) of each declaration of `name` in `text`: a type written directly before it (with `*`, `&`
-    and `const`), followed by `=`, `;`, `,`, `)`, `[`, `{`, `(` or `:`."""
+def _declares(text: str, name: str) -> list[tuple[int, int, str]]:
+    """(offset, offset of the name, type) of each declaration of `name` in `text`: a type written directly before
+    it (with `*`, `&` and `const`), followed by `=`, `;`, `,`, `)`, `[`, `{`, `(` or `:`."""
     rx = re.compile(r"(?<![\w:.>])((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*(?:<[^<>;{}()]*>)?"
-                    r"(?:\s*\bconst\b)?(?:\s*[*&]+(?:\s*\bconst\b)?)*\s*\b" + re.escape(name)
-                    + r"\b(?=\s*(?:[=;,)\[{(]|:(?!:)))")
-    return [(m.start(), m.group(1)) for m in rx.finditer(text)
+                    r"(?:\s*\bconst\b)?(?:\s*[*&]+(?:\s*\bconst\b)?)*\s*\b(" + re.escape(name)
+                    + r")\b(?=\s*(?:[=;,)\[{(]|:(?!:)))")
+    return [(m.start(), m.start(2), m.group(1)) for m in rx.finditer(text)
             if _parts(m.group(1))[-1] not in _NOT_A_TYPE and m.group(1).strip() != name]
 
 
-def spans(code: str, table: dict[str, frozenset[str]] | None = None) -> dict[int, str]:
+# What may stand before a variable's name where it is read, not declared (after `(`, an operator or a keyword
+# that takes an expression); `,` counts only inside parentheses (an argument), never at statement level.
+_EXPR_BEFORE = re.compile(r"(?:[;{}(=!?+\-/%^|<]|&&|\b(?:return|delete|sizeof|throw|case|else|do)\b)\s*$")
+
+
+def _paren_depth(code: str, start: int, pos: int) -> int:
+    d = 0
+    for ch in code[start:pos]:
+        d += (ch == "(") - (ch == ")")
+    return d
+
+
+def _statement_start(code: str, o: int) -> int:
+    """Where the statement holding `o` starts: past the last `;`, `{` or `}` before it."""
+    return max(code.rfind(c, 0, o) for c in ";{}") + 1
+
+
+def _unreadable(code: str, f0: int, f1: int, var: str, parsed: set[int]) -> bool:
+    """Whether the function in code[f0:f1] (its head and body) spells `var` where the declaration pattern cannot
+    read it and it is not plainly read: as a declarator after `,` or `*` in a list, in a structured binding,
+    after a `>` or `decltype(...)` type, as a lambda's parameter. Each spelling must be a declaration `_declares`
+    read (`parsed`), the right-hand side of `->`, `.` or `::`, a read for a member (`var->`, `var.`: no
+    declarator is followed by those), after something that takes an expression, or after `,` inside parentheses
+    (an argument); anything else refuses, at the cost of a tie at most."""
+    for m in re.finditer(r"\b" + re.escape(var) + r"\b", code[f0:f1]):
+        o = f0 + m.start()
+        if o in parsed:
+            continue
+        before = code[f0:o].rstrip()
+        if before.endswith(("->", ".", "::")) or re.match(r"\s*(?:->|\.(?!\.))", code[o + len(var):]):
+            continue
+        if _EXPR_BEFORE.search(before):
+            continue
+        s = _statement_start(code, o)
+        if before.endswith(",") and _paren_depth(code, s, o) > 0 and not re.search(r"\[[^\[\]]*$", code[s:o]):
+            continue
+        return True
+    return False
+
+
+def _scope_of(code: str, scopes: Scopes, fn: int, o: int) -> int | None:
+    """The region a declaration at `o` (in function `fn`, its head or body) is visible in: the region whose head
+    holds it (a parameter list, a condition), else the innermost region that holds it; None when it sits inside
+    parentheses that belong to no braced region (`for (T p : v) stmt;`), whose scope the text does not show."""
+    for k in range(len(scopes.regions) - 1, -1, -1):
+        r = scopes.regions[k]
+        if r[5] <= o < r[0] and (k == fn or fn in scopes.chain_of(k)):
+            return k
+    inner = scopes.innermost(o)
+    if inner == -1 or _paren_depth(code, _statement_start(code, o), o) > 0:
+        return None
+    return inner
+
+
+def _variable_ties(code: str, scopes: Scopes, usings, q: str, members: frozenset[str]) -> dict[int, str]:
+    """{offset: "qualified::member"} of the uses the variable rule would tie, wherever the text is."""
+    out: dict[int, str] = {}
+    for a in re.finditer(r"\b(\w+)\s*(?:->|\.)\s*(\w+)\b", code):
+        var, mem = a.group(1), a.group(2)
+        if mem not in members or var == "this":
+            continue
+        if code[:a.start()].rstrip().endswith(("->", ".", "::")):
+            continue   # a member of something else, not a plain variable
+        ch = scopes.chain(a.start())
+        fn = next((k for k in ch if scopes.regions[k][2] == "other"), None)
+        if fn is None or any(scopes.regions[k][2] == "type" for k in ch if k > fn):
+            continue
+        f0, f1 = scopes.regions[fn][5], scopes.regions[fn][1]
+        decls = [(f0 + o, f0 + n, t) for o, n, t in _declares(code[f0:f1], var)]
+        if _unreadable(code, f0, f1, var, {n for _, n, _ in decls}):
+            continue
+        seen = []
+        for o, n, t in decls:
+            if n >= a.start():
+                break
+            k = _scope_of(code, scopes, fn, n)
+            if k is None:
+                seen = None
+                break
+            if k in ch:
+                seen.append((o, t))
+        if seen and resolves(seen[-1][1], seen[-1][0], scopes, q, usings):
+            out[a.start(2)] = f"{q}::{mem}"
+    return out
+
+
+def variable_ties(code: str, table: dict[str, frozenset[str]] | None = None) -> dict[int, str]:
+    """{offset: "qualified::member"} of the uses in `code` (comments and strings already blanked) the variable
+    rule would tie in any file, acknowledged or not: what tools/documented_unknowns.py --check pins."""
+    table = default() if table is None else table
+    todo = {q: ms for q, ms in table.items() if short(q) in code and any(m in code for m in ms)}
+    if not todo:
+        return {}
+    scopes, usings, out = Scopes(code), _usings(code), {}
+    for q, members in todo.items():
+        if not _conflicts(code, scopes, q):
+            out.update(_variable_ties(code, scopes, usings, q, members))
+    return out
+
+
+def spans(code: str, table: dict[str, frozenset[str]] | None = None, path: str | None = None,
+          uses: dict[tuple[str, str], frozenset[str]] | None = None) -> dict[int, str]:
     """{offset: "qualified::member"} of each place in `code` (comments and strings already blanked) where a
-    listed name is a member of its listed class, by the rules of the module docstring."""
+    listed name is a member of its listed class, by the rules of the module docstring. `path` is the text's
+    repository-relative file; a use through a variable is tied only when `uses` (by default the table's, else
+    none) acknowledges that file for that member."""
+    if uses is None:
+        uses = default_uses() if table is None else {}
     table = default() if table is None else table
     todo = {q: ms for q, ms in table.items() if short(q) in code and any(m in code for m in ms)}
     if not todo:
@@ -306,22 +441,11 @@ def spans(code: str, table: dict[str, frozenset[str]] | None = None) -> dict[int
                                                                                            before)):
                     continue
                 out[u.start()] = f"{q}::{u.group(1)}"
-        # on a plain variable the same function declares with the class as its type
-        for a in re.finditer(r"\b(\w+)\s*(?:->|\.)\s*(\w+)\b", code):
-            var, mem = a.group(1), a.group(2)
-            if mem not in members or var == "this":
-                continue
-            if code[:a.start()].rstrip().endswith(("->", ".", "::")):
-                continue   # a member of something else, not a plain variable
-            ch = scopes.chain(a.start())
-            fn = next((k for k in ch if scopes.regions[k][2] == "other"), None)
-            if fn is None or any(scopes.regions[k][2] == "type" for k in ch if k > fn):
-                continue
-            f0, f1 = scopes.regions[fn][5], scopes.regions[fn][1]
-            decls = [(f0 + o, t) for o, t in _declares(code[f0:f1], var)]
-            if (decls and decls[0][0] < a.start()
-                    and all(resolves(t, o, scopes, q, usings) for o, t in decls)):
-                out[a.start(2)] = f"{q}::{mem}"
+        # on a plain variable of the class's type, in a file the row acknowledges
+        if path is not None:
+            for o, name in _variable_ties(code, scopes, usings, q, members).items():
+                if path in uses.get((q, name.rsplit("::", 1)[1]), ()):
+                    out.setdefault(o, name)
     return out
 
 
@@ -333,7 +457,10 @@ def row_problems(rows: list[dict]) -> list[str]:
         if set(r) != set(COLUMNS) or any(r[k] is None for k in COLUMNS):
             out.append(f"{where}: columns must be {','.join(COLUMNS)}")
             continue
-        c, m, h, d, e = (r[k].strip() for k in COLUMNS)
+        c, m, h, d, e, u = (r[k].strip() for k in COLUMNS)
+        for f in u.split():
+            if not USE_PATH.fullmatch(f):
+                out.append(f"{where}: use {f!r} is not a source file under src/, include/, drafts/ or lib/")
         if not CLASS.fullmatch(c):
             out.append(f"{where}: class {c!r} is not a (qualified) class name")
         if not MEMBER.fullmatch(m):
@@ -421,8 +548,9 @@ def file_problems(rel: str, text: str, rows: list[dict]) -> list[str]:
             out.append(f"{rel}:{line(m.start())}: aliases the name {s}")
         for m in re.finditer(r"\b(?:class|typename)\s+" + e + r"\s*(?=[,>=])", code):
             out.append(f"{rel}:{line(m.start())}: uses {s} as a template parameter")
-        for m in re.finditer(r"(?<!friend)(?<!friend\s)\b(?:struct|class|union)\s+((?:\w+\s*::\s*)*)" + e + r"\s*;",
-                             code):
+        for m in re.finditer(r"\b(?:struct|class|union)\s+((?:\w+\s*::\s*)*)" + e + r"\s*;", code):
+            if re.search(r"\bfriend\s*$", code[:m.start()]):
+                continue   # a friend declaration names, it does not declare
             ns = scopes.namespaces(m.start())
             if ns is None or ns + _parts(m.group(1)) + [s] != _parts(c):
                 out.append(f"{rel}:{line(m.start())}: declares a {s} outside {c.rsplit('::', 1)[0] or 'the global'} "
@@ -430,13 +558,13 @@ def file_problems(rel: str, text: str, rows: list[dict]) -> list[str]:
     return out
 
 
-def tree_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
-    """file_problems over every source under src/, include/ and drafts/."""
+def _sources(rows: list[dict], root: Path):
+    """(relative path, text) of every source under SOURCE_DIRS that spells a listed class's short name. lib/'s
+    submodules (lib/nnsdk, lib/musl) are scanned when checked out; one that is not is an empty directory."""
     names = sorted({short((r.get("class") or "").strip()) for r in rows} - {""})
     if not names:
-        return []
+        return
     probe = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
-    out = []
     for d in SOURCE_DIRS:
         base = root / d
         if not base.is_dir():
@@ -446,11 +574,40 @@ def tree_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
                 continue
             text = p.read_text(encoding="utf-8", errors="replace")
             if probe.search(text):
-                out += file_problems(p.relative_to(root).as_posix(), text, rows)
+                yield p.relative_to(root).as_posix(), text
+
+
+def tree_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
+    """file_problems over every source under src/, include/, drafts/ and lib/."""
+    out = []
+    for rel, text in _sources(rows, root):
+        out += file_problems(rel, text, rows)
+    return out
+
+
+def uses_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
+    """The pinned uses: each place the variable rule would tie a use in a file its row does not acknowledge, and
+    each acknowledged file that has no such use (stale)."""
+    table, acknowledged = index(rows), uses_index(rows)
+    found: dict[tuple[str, str], set[str]] = {}
+    out = []
+    for rel, text in _sources(rows, root):
+        code = strip(text.replace("\r\n", "\n"))
+        for o, name in sorted(variable_ties(code, table).items()):
+            q, m = name.rsplit("::", 1)
+            found.setdefault((q, m), set()).add(rel)
+            if rel not in acknowledged.get((q, m), ()):
+                out.append(f"{rel}:{code.count(chr(10), 0, o) + 1}: a use of {name} through a variable, in a file "
+                           "its row's `uses` does not list: check the variable's type, then add the file")
+    for (q, m), files in sorted(acknowledged.items()):
+        for f in sorted(files - found.get((q, m), set())):
+            out.append(f"data/documented_unknowns.csv: {q}::{m} lists {f} in `uses`, which has no use of it "
+                       "through a variable (stale: remove it)")
     return out
 
 
 def problems(rows: list[dict] | None = None, root: Path = ROOT) -> list[str]:
-    """Every problem of the table: on its own, against its header, and against the tree."""
+    """Every problem of the table: on its own, against its header, against the tree and its pinned uses."""
     rows = read() if rows is None else rows
-    return row_problems(rows) + source_problems(rows, root) + tree_problems(rows, root)
+    return (row_problems(rows) + source_problems(rows, root) + tree_problems(rows, root)
+            + uses_problems(rows, root))
