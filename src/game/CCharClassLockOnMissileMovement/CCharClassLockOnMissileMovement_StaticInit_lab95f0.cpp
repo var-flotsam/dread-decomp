@@ -40,10 +40,10 @@ extern UnkEnumType g_unk_71727548d8;
 void fn_7100ab5fdc(void* e);
 void fn_7100ab6188(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 extern char g_unk_71727549f0[];
-extern UnkConversion g_unk_71727549f8;
-extern UnkConversion g_unk_7172754a18;
-void fn_7100ab8dfc() __attribute__((visibility("hidden")));
-void fn_7100ab8e08() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727549f8;
+extern TypeConverter g_unk_7172754a18;
+void fn_7100ab8dfc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100ab8e08(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CCharClassLockOnMissileMovement_InitStatics() {
     InitHeaderIds(&g_unk_7172754a38.ids);

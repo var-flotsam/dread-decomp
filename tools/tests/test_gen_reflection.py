@@ -525,7 +525,7 @@ class FunctionsInOneLine(unittest.TestCase):
             "        fn->return_type = &base::reflection::PointerType<A<B, C>>::Get();",
             "        fn->returns_reference = true;",
             "        fn->returns_const = true;",
-            "        fn->field_0x40 = nullptr;",
+            "        fn->invoker_data = nullptr;",
             "        fn->invoker = reinterpret_cast<void*>(&fn_7101049fa8);"]
 
     def test_description_alone_is_one_line(self):
@@ -544,7 +544,7 @@ class FunctionsInOneLine(unittest.TestCase):
         return "\n".join(["void fn_7100026684(CFunction* fn, const char* name) {",
                           "    fn->name = base::global::UnkStrId(name, true);", "    fn->return_type = &g_unk_7101d5af48;",
                           f"    fn->returns_reference = {reference};", f"    fn->returns_const = {const};",
-                          "    fn->field_0x40 = nullptr;",
+                          "    fn->invoker_data = nullptr;",
                           "    fn->invoker = reinterpret_cast<void*>(&fn_7100027268);", "}", ""])
 
     def test_initialiser(self):

@@ -13,10 +13,10 @@ namespace animtree::CAnimatedNodeDef { enum class EAnimNodeType : u32; }
 template <> UnkEnumType base::reflection::TypeObject<animtree::CAnimatedNodeDef::EAnimNodeType, UnkEnumType>::object asm("g_unk_71726a8fa0");
 void fn_71002d3a24();
 extern char g_unk_71726a90b8[];
-extern UnkConversion g_unk_71726a90c0;
-extern UnkConversion g_unk_71726a90e0;
-void fn_71002d3ef4() __attribute__((visibility("hidden")));
-void fn_71002d3f00() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726a90c0;
+extern TypeConverter g_unk_71726a90e0;
+void fn_71002d3ef4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71002d3f00(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CAnimatedNodeDef_InitStatics() {
     InitHeaderIds(&g_unk_71726a9100.ids);

@@ -43,8 +43,8 @@ extern char g_unk_7172745fd9;
 
 void fn_7100a21a4c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_7100a21900();
-void fn_7100a2439c() __attribute__((visibility("hidden")));
-void fn_7100a243a8() __attribute__((visibility("hidden")));
+void fn_7100a2439c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a243a8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a21fc8(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100a21bcc();
 void fn_7100a2253c(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);

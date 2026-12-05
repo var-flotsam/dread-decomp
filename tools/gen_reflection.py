@@ -1081,7 +1081,7 @@ DESCRIPTION_RE = re.compile(r'^(\s*)DREAD_REFLECTED_FUNCTION\(("(?:[^"\\]|\\.)*"
                             r'\s*fn->return_type = ?([^;\n]+);\n'
                             r'\s*fn->returns_reference = (true|false);\n'
                             r'\s*fn->returns_const = (true|false);\n'
-                            r'\s*fn->field_0x40 = nullptr;\n'
+                            r'\s*fn->invoker_data = nullptr;\n'
                             r'\s*fn->invoker = reinterpret_cast<void\*>\(&(\w+)\);\n'
                             r'(\1\}\n)?', re.M)
 
@@ -1122,7 +1122,7 @@ INIT_DESCRIPTION_RE = re.compile(r'^(\s*)fn->name = base::global::UnkStrId\(name
                                  r'\s*fn->return_type = ?([^;\n]+);\n'
                                  r'\s*fn->returns_reference = (true|false);\n'
                                  r'\s*fn->returns_const = (true|false);\n'
-                                 r'\s*fn->field_0x40 = nullptr;\n'
+                                 r'\s*fn->invoker_data = nullptr;\n'
                                  r'\s*fn->invoker = reinterpret_cast<void\*>\(&(\w+)\);\n', re.M)
 
 

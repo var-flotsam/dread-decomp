@@ -16,10 +16,10 @@ template <> UnkEnumType base::reflection::TypeObject<CGrabComponent::ELinkMode, 
 void fn_710113a9ec(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710113a840();
 extern char g_unk_7172a09070[];
-extern UnkConversion g_unk_7172a09078;
-extern UnkConversion g_unk_7172a09098;
-void fn_710113f520() __attribute__((visibility("hidden")));
-void fn_710113f52c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172a09078;
+extern TypeConverter g_unk_7172a09098;
+void fn_710113f520(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710113f52c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 extern char g_unk_7101cb33a8[];
 void fn_710113ad50(void* list);

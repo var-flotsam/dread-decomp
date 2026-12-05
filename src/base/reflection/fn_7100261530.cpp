@@ -71,10 +71,10 @@ extern base::reflection::TypeConverter g_unk_71726a0df8;
 extern base::reflection::TypeConverter g_unk_71726a0e18;
 extern base::reflection::TypeConverter g_unk_71726a0e38;
 extern base::reflection::TypeConverter g_unk_71726a0e58;
-void fn_710025ef30() __attribute__((visibility("hidden")));
-void fn_710025ef3c() __attribute__((visibility("hidden")));
-void fn_710025ef48() __attribute__((visibility("hidden")));
-void fn_710025ef54() __attribute__((visibility("hidden")));
+void fn_710025ef30(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710025ef3c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710025ef48(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710025ef54(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void fn_7100261530() {
     InitHeader(g_unk_71726a1cc0);

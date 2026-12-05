@@ -19,10 +19,10 @@ template <> UnkEnumType base::reflection::TypeObject<CEscapeSequenceExplosionCom
 void fn_71007d573c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007d5590();
 extern char g_unk_717271e250[];
-extern UnkConversion g_unk_717271e258;
-extern UnkConversion g_unk_717271e278;
-void fn_71007d5f58() __attribute__((visibility("hidden")));
-void fn_71007d5f64() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717271e258;
+extern TypeConverter g_unk_717271e278;
+void fn_71007d5f58(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71007d5f64(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717271e298[];
 
 void CEscapeSequenceExplosionComponent_InitStatics() {

@@ -16,10 +16,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassInfesterAICompone
 void fn_71005c9acc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005c9980();
 extern char g_unk_71726ec268[];
-extern UnkConversion g_unk_71726ec270;
-extern UnkConversion g_unk_71726ec290;
-void fn_71005ca3c4() __attribute__((visibility("hidden")));
-void fn_71005ca3d0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726ec270;
+extern TypeConverter g_unk_71726ec290;
+void fn_71005ca3c4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005ca3d0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726ec2b0[];
 
 void CCharClassInfesterAIComponent_InitStatics() {

@@ -14,7 +14,7 @@ void fn_7100aef674(void* self);
 void fn_7100ae963c();
 void fn_7100aea424();
 void fn_7100aeaa08();
-void fn_7100aebf80() __attribute__((visibility("hidden")));
+void fn_7100aebf80(void* dst, const void* src) __attribute__((visibility("hidden")));
 void* fn_7100aec000(void*, void*) __attribute__((visibility("hidden")));
 extern char g_unk_717275b6b8;
 extern char g_unk_717275b700;

@@ -104,10 +104,10 @@ extern char g_unk_71727bea50[];
 void fn_7100de47a8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100de459c();
 extern char g_unk_71727beb70[];
-extern UnkConversion g_unk_71727beb78;
-extern UnkConversion g_unk_71727beb98;
-void fn_7100e04e68() __attribute__((visibility("hidden")));
-void fn_7100e04e74() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727beb78;
+extern TypeConverter g_unk_71727beb98;
+void fn_7100e04e68(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100e04e74(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void fn_7100e06590() {
     UnkStatics_le06590& s = g_unk_71727bed98;

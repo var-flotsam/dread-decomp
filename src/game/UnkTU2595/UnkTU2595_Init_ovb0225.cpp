@@ -23,8 +23,8 @@ extern base::reflection::TypeConverter g_unk_71729dc1d0;
 extern base::reflection::TypeConverter g_unk_71729dc1f0;
 void fn_7100f12f8c(void* e);
 void fn_7100f13198(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
-void fn_7100f1457c() __attribute__((visibility("hidden")));
-void fn_7100f14588() __attribute__((visibility("hidden")));
+void fn_7100f1457c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100f14588(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void fn_7100f149a0() {
     InitHeader(g_unk_71729dc218);

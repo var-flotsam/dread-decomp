@@ -19,10 +19,10 @@ template <> UnkEnumType base::reflection::TypeObject<CGroundShockerAttack::EStat
 void fn_71005a0814(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005a0488();
 extern char g_unk_71726e7fe0[];
-extern UnkConversion g_unk_71726e7fe8;
-extern UnkConversion g_unk_71726e8008;
-void fn_71005a1250() __attribute__((visibility("hidden")));
-void fn_71005a125c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e7fe8;
+extern TypeConverter g_unk_71726e8008;
+void fn_71005a1250(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005a125c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CGroundShockerAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726e8028.ids);

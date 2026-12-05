@@ -12,8 +12,8 @@ struct UnkReflType;
 struct UnkTUHeaderAndClass;
 
 void fn_7100cd17a8();
-void fn_7100cd1c90() __attribute__((visibility("hidden")));
-void fn_7100cd1c9c() __attribute__((visibility("hidden")));
+void fn_7100cd1c90(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100cd1c9c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717279caf8;
 extern char g_unk_717279cc18;
 namespace CCharClassSetCameraNearEvent { enum class EDir : u32; }

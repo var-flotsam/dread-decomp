@@ -19,10 +19,10 @@ template <> UnkEnumType base::reflection::TypeObject<CChozoZombieXPoisonClawsAtt
 void fn_710049e34c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710049e0e0();
 extern char g_unk_71726d16a0[];
-extern UnkConversion g_unk_71726d16a8;
-extern UnkConversion g_unk_71726d16c8;
-void fn_710049ee80() __attribute__((visibility("hidden")));
-void fn_710049ee8c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726d16a8;
+extern TypeConverter g_unk_71726d16c8;
+void fn_710049ee80(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710049ee8c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CChozoZombieXPoisonClawsAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726d16e8.ids);

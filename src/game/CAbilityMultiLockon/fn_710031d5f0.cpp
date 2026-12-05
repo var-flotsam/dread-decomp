@@ -25,10 +25,10 @@ template <> UnkEnumType base::reflection::TypeObject<CAbilityMultiLockon::SSubSt
 void fn_71003164b4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003162a8();
 extern char g_unk_71726af860[];
-extern UnkConversion g_unk_71726af868;
-extern UnkConversion g_unk_71726af888;
-void fn_710031d8ac() __attribute__((visibility("hidden")));
-void fn_710031d8b8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726af868;
+extern TypeConverter g_unk_71726af888;
+void fn_710031d8ac(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710031d8b8(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726af8a8[];
 extern char g_unk_71726af8a9[];
 extern void* g_unk_7101a22f60[];

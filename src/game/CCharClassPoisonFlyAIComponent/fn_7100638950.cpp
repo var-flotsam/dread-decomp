@@ -23,10 +23,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassPoisonFlyAICompon
 void fn_7100638090(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100637f44();
 extern char g_unk_71726fa278[];
-extern UnkConversion g_unk_71726fa280;
-extern UnkConversion g_unk_71726fa2a0;
-void fn_71006387b8() __attribute__((visibility("hidden")));
-void fn_71006387c4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726fa280;
+extern TypeConverter g_unk_71726fa2a0;
+void fn_71006387b8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006387c4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726fa2c0[];
 extern StrIdBase g_unk_71726fa2c8;
 extern StrIdBase g_unk_71726fa2d0;

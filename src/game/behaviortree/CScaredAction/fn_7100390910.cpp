@@ -17,10 +17,10 @@ template <> UnkEnumType base::reflection::TypeObject<behaviortree::CScaredAction
 void fn_710038fde8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710038fb1c();
 extern char g_unk_71726b7170[];
-extern UnkConversion g_unk_71726b7178;
-extern UnkConversion g_unk_71726b7198;
-void fn_7100390730() __attribute__((visibility("hidden")));
-void fn_710039073c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726b7178;
+extern TypeConverter g_unk_71726b7198;
+void fn_7100390730(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710039073c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CScaredAction_InitStatics() {
     InitHeaderIds(&g_unk_71726b71b8.ids);

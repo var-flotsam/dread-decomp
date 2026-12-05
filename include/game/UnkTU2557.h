@@ -14,8 +14,8 @@ struct UnkLoadingScreenData;
 struct UnkLoadingScreen;
 void fn_7100e0f89c(UnkLoadingScreen* self);  // Constructor.
 void fn_7100e0f028();
-void fn_7100e1389c() __attribute__((visibility("hidden")));
-void fn_7100e138a8() __attribute__((visibility("hidden")));
+void fn_7100e1389c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100e138a8(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern void* g_unk_71727c0708;  // A render object the loading screen keeps (pool 0).
 extern char g_unk_71727c0828;
 extern UnkLoadingScreenData g_unk_71727c0870 __attribute__((visibility("hidden")));

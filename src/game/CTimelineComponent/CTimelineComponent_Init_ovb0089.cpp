@@ -23,8 +23,8 @@ template <> UnkReflType base::reflection::TypeObject<CTimelineComponent::ENextPo
 void fn_7100a29e60();
 void fn_7100a2a00c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 extern char g_unk_7172746eb0;
-void fn_7100a2d660() __attribute__((visibility("hidden")));
-void fn_7100a2d66c() __attribute__((visibility("hidden")));
+void fn_7100a2d660(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a2d66c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_7172746eb8;
 extern base::reflection::TypeConverter g_unk_7172746ed8;
 extern char g_unk_7172746ef8;

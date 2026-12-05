@@ -20,7 +20,7 @@ void fn_7100d6b240();
 void fn_7100d6b824();
 void fn_7100d6bfd8(void* self);  // The shape base's constructor.
 void fn_7100d6c034(UnkShape2D_b46a3* self, const void* transform);
-void fn_7100d6e22c();
+void fn_7100d6e22c(void* dst, const void* src);
 extern char g_unk_71727b3dd8;
 extern char g_unk_71727b3dd9;
 extern char g_unk_71727b3dda;

@@ -19,10 +19,10 @@ template <> UnkEnumType base::reflection::TypeObject<EJumpType, UnkEnumType>::ob
 void fn_71003badfc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003bacb0();
 extern char g_unk_71726bd860[];
-extern UnkConversion g_unk_71726bd868;
-extern UnkConversion g_unk_71726bd888;
-void fn_71003bbaf4() __attribute__((visibility("hidden")));
-void fn_71003bbb00() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726bd868;
+extern TypeConverter g_unk_71726bd888;
+void fn_71003bbaf4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003bbb00(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726bd8a8[];
 
 void CAutectorAIComponent_InitStatics() {

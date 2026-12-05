@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CSabotoruTurnInDoorAttack::
 void fn_710067307c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100672e10();
 extern char g_unk_71726fff98[];
-extern UnkConversion g_unk_71726fffa0;
-extern UnkConversion g_unk_71726fffc0;
-void fn_7100673d40() __attribute__((visibility("hidden")));
-void fn_7100673d4c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726fffa0;
+extern TypeConverter g_unk_71726fffc0;
+void fn_7100673d40(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100673d4c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CSabotoruTurnInDoorAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726fffe0.ids);

@@ -16,8 +16,8 @@ void fn_71009d7ac0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_71727408a0;
 extern base::reflection::TypeConverter g_unk_71727408a8;
 extern base::reflection::TypeConverter g_unk_71727408c8;
-void fn_71009d8fe4() __attribute__((visibility("hidden")));
-void fn_71009d8ff0() __attribute__((visibility("hidden")));
+void fn_71009d8fe4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71009d8ff0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern CStrId g_unk_71727408e8;
 extern char g_unk_7101a89e08[];
 void fn_71009d93f4(UnkProperty* p);

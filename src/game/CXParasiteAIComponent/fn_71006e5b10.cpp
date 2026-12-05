@@ -29,10 +29,10 @@ template <> UnkEnumType base::reflection::TypeObject<CXParasiteAIComponent::EXPa
 void fn_71006e590c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006e5520();
 extern char g_unk_717270b828[];
-extern UnkConversion g_unk_717270b830;
-extern UnkConversion g_unk_717270b850;
-void fn_71006ebac8() __attribute__((visibility("hidden")));
-void fn_71006ebad4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270b830;
+extern TypeConverter g_unk_717270b850;
+void fn_71006ebac8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006ebad4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717270b880[];
 
 void CXParasiteAIComponent_InitStatics() {

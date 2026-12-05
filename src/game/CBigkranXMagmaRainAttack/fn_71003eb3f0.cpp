@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CBigkranXMagmaRainAttack::E
 void fn_71003ea384(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003ea178();
 extern char g_unk_71726c17b8[];
-extern UnkConversion g_unk_71726c17c0;
-extern UnkConversion g_unk_71726c17e0;
-void fn_71003eaf60() __attribute__((visibility("hidden")));
-void fn_71003eaf6c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726c17c0;
+extern TypeConverter g_unk_71726c17e0;
+void fn_71003eaf60(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003eaf6c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CBigkranXMagmaRainAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726c1800.ids);

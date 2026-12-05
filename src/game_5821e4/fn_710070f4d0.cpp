@@ -33,10 +33,10 @@ template <> UnkEnumType base::reflection::TypeObject<CAnimationPrefix::SPrefix::
 void fn_710070ef18(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710070e70c();
 extern char g_unk_717270e0e8[];
-extern UnkConversion g_unk_717270e0f0;
-extern UnkConversion g_unk_717270e110;
-void fn_710070f32c() __attribute__((visibility("hidden")));
-void fn_710070f338() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270e0f0;
+extern TypeConverter g_unk_717270e110;
+void fn_710070f32c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710070f338(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void InitAnimationPrefixEnumStatics() {
     InitHeaderIds(&g_unk_717270e130.ids);

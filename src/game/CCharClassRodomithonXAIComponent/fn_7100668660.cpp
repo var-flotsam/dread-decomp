@@ -21,10 +21,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassRodomithonXAIComp
 void fn_7100665544(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100665338();
 extern char g_unk_71726fdd38[];
-extern UnkConversion g_unk_71726fdd40;
-extern UnkConversion g_unk_71726fdd60;
-void fn_7100666bd0() __attribute__((visibility("hidden")));
-void fn_7100666bdc() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726fdd40;
+extern TypeConverter g_unk_71726fdd60;
+void fn_7100666bd0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100666bdc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71006656c4();
 extern UnkEnumType g_unk_71726fdd80;
 void fn_7100665984(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);

@@ -27,10 +27,10 @@ void fn_710116d760(UnkReflType* self, const base::global::CStrId& name, void (*i
 void fn_710116daec(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);
 void fn_710116d5b4(void* e);
 void fn_710116d8e0(void* e);
-void fn_710116e89c() __attribute__((visibility("hidden")));
-void fn_710116e8a8() __attribute__((visibility("hidden")));
-void fn_710116e8b4() __attribute__((visibility("hidden")));
-void fn_710116e8c0() __attribute__((visibility("hidden")));
+void fn_710116e89c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710116e8a8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710116e8b4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710116e8c0(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CInterpolationComponent_InitStatics() {
     InitHeader(g_unk_7172a0ab88.header);

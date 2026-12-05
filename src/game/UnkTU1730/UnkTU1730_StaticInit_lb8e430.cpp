@@ -14,54 +14,54 @@ extern UnkEnumType g_unk_7172768f18;
 void fn_7100b8caec(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100b8c7c0(void* e);
 extern char g_unk_7172769030[];
-extern UnkConversion g_unk_7172769038;
-extern UnkConversion g_unk_7172769058;
-void fn_7100b8e0dc() __attribute__((visibility("hidden")));
-void fn_7100b8e0e8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172769038;
+extern TypeConverter g_unk_7172769058;
+void fn_7100b8e0dc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b8e0e8(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 extern UnkEnumType g_unk_7172769078;
 void fn_7100b8cdb8(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100b8cc6c(void* e);
 extern char g_unk_7172769190[];
-extern UnkConversion g_unk_7172769198;
-extern UnkConversion g_unk_71727691b8;
-void fn_7100b8e0f4() __attribute__((visibility("hidden")));
-void fn_7100b8e100() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172769198;
+extern TypeConverter g_unk_71727691b8;
+void fn_7100b8e0f4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b8e100(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 extern UnkEnumType g_unk_71727691d8;
 void fn_7100b8d144(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100b8cf38(void* e);
 extern char g_unk_71727692f0[];
-extern UnkConversion g_unk_71727692f8;
-extern UnkConversion g_unk_7172769318;
-void fn_7100b8e10c() __attribute__((visibility("hidden")));
-void fn_7100b8e118() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727692f8;
+extern TypeConverter g_unk_7172769318;
+void fn_7100b8e10c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b8e118(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 extern UnkEnumType g_unk_7172769338;
 void fn_7100b8d470(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100b8d2c4(void* e);
 extern char g_unk_7172769450[];
-extern UnkConversion g_unk_7172769458;
-extern UnkConversion g_unk_7172769478;
-void fn_7100b8e124() __attribute__((visibility("hidden")));
-void fn_7100b8e130() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172769458;
+extern TypeConverter g_unk_7172769478;
+void fn_7100b8e124(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b8e130(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 extern UnkEnumType g_unk_7172769498;
 void fn_7100b8dc1c(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100b8d5f0(void* e);
 extern char g_unk_71727695b0[];
-extern UnkConversion g_unk_71727695b8;
-extern UnkConversion g_unk_71727695d8;
-void fn_7100b8e13c() __attribute__((visibility("hidden")));
-void fn_7100b8e148() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727695b8;
+extern TypeConverter g_unk_71727695d8;
+void fn_7100b8e13c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b8e148(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 extern UnkEnumType g_unk_71727695f8;
 void fn_7100b8dd9c(UnkEnumType* type, const CStrId& name, void* arg);
 extern char g_unk_71727696e8[];
-extern UnkConversion g_unk_71727696f0;
-extern UnkConversion g_unk_7172769710;
-void fn_7100b8e154() __attribute__((visibility("hidden")));
-void fn_7100b8e160() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727696f0;
+extern TypeConverter g_unk_7172769710;
+void fn_7100b8e154(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b8e160(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 // A transition's blend setting: its kind and mode in one word, and a value (unset for some kinds).
 struct __attribute__((packed, aligned(4))) UnkTrackBlend {

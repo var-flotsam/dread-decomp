@@ -50,10 +50,10 @@ template <> UnkEnumType base::reflection::TypeObject<CSamusMovement::EUpdateColl
 void fn_71009df32c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71009df1e0();
 extern char g_unk_7172740f80[];
-extern UnkConversion g_unk_7172740f88;
-extern UnkConversion g_unk_7172740fa8;
-void fn_71009f0c1c() __attribute__((visibility("hidden")));
-void fn_71009f0c28() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172740f88;
+extern TypeConverter g_unk_7172740fa8;
+void fn_71009f0c1c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71009f0c28(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern void* g_unk_7101a8a468[];
 
 void InitSamusMovementStatics() {

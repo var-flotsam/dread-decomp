@@ -16,19 +16,19 @@ template <> UnkEnumType base::reflection::TypeObject<EFollowPathRotationMode, Un
 void fn_71006f5aac(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006f57e0();
 extern char g_unk_717270ca18[];
-extern UnkConversion g_unk_717270ca20;
-extern UnkConversion g_unk_717270ca40;
-void fn_71006f7934() __attribute__((visibility("hidden")));
-void fn_71006f7940() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270ca20;
+extern TypeConverter g_unk_717270ca40;
+void fn_71006f7934(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006f7940(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class EFollowInPathOrientation : u32;
 template <> UnkEnumType base::reflection::TypeObject<EFollowInPathOrientation, UnkEnumType>::object asm("g_unk_717270ca60");
 void fn_71006f5e38(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006f5c2c();
 extern char g_unk_717270cb78[];
-extern UnkConversion g_unk_717270cb80;
-extern UnkConversion g_unk_717270cba0;
-void fn_71006f794c() __attribute__((visibility("hidden")));
-void fn_71006f7958() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270cb80;
+extern TypeConverter g_unk_717270cba0;
+void fn_71006f794c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006f7958(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717270cbc0[];
 
 void CCharClassAINavigationComponent_InitStatics() {

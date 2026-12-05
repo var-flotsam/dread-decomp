@@ -20,10 +20,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCentralUnitCannonAICompone
 void fn_71003fb528(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003fb1fc();
 extern char g_unk_71726c3098[];
-extern UnkConversion g_unk_71726c30a0;
-extern UnkConversion g_unk_71726c30c0;
-void fn_71003fe278() __attribute__((visibility("hidden")));
-void fn_71003fe284() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726c30a0;
+extern TypeConverter g_unk_71726c30c0;
+void fn_71003fe278(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003fe284(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CCentralUnitCannonAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726c30e0.ids);

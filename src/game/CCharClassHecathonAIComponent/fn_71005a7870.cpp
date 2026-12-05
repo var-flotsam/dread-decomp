@@ -21,10 +21,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassHecathonAICompone
 void fn_71005a610c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005a5fc0();
 extern char g_unk_71726e8cb0[];
-extern UnkConversion g_unk_71726e8cb8;
-extern UnkConversion g_unk_71726e8cd8;
-void fn_71005a7694() __attribute__((visibility("hidden")));
-void fn_71005a76a0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e8cb8;
+extern TypeConverter g_unk_71726e8cd8;
+void fn_71005a7694(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005a76a0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726e8cf8[];
 extern char g_unk_71726e8cf9[];
 extern void* g_unk_7101a4f768[];

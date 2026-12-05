@@ -37,9 +37,9 @@ UnkEnumType* fn_71002dcd7c();
 extern UnkEnumType g_unk_71726aa3a0;
 void fn_71002dce58(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726aa510[];
-extern UnkConversion g_unk_71726aa518;
+extern TypeConverter g_unk_71726aa518;
 UnkEnumType* fn_71002dbffc();
-void fn_71002de038() __attribute__((visibility("hidden")));
+void fn_71002de038(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CAnimTreeElementDef_InitStatics() {
     InitHeaderIds(&g_unk_71726aaa88.ids);

@@ -17,8 +17,8 @@ template <> UnkReflType base::reflection::TypeObject<EElevatorDirection, UnkRefl
 void fn_7100a80f20();
 void fn_7100a8106c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 extern char g_unk_71727508a8;
-void fn_7100a827ac() __attribute__((visibility("hidden")));
-void fn_7100a827b8() __attribute__((visibility("hidden")));
+void fn_7100a827ac(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a827b8(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727508b0;
 extern base::reflection::TypeConverter g_unk_71727508d0;
 extern char g_unk_71727508f0;

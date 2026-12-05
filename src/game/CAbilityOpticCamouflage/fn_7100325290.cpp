@@ -25,19 +25,19 @@ template <> UnkEnumType base::reflection::TypeObject<CAbilityOpticCamouflage::ES
 void fn_7100320638(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003204ec();
 extern char g_unk_71726afe10[];
-extern UnkConversion g_unk_71726afe18;
-extern UnkConversion g_unk_71726afe38;
-void fn_7100324a80() __attribute__((visibility("hidden")));
-void fn_7100324a8c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726afe18;
+extern TypeConverter g_unk_71726afe38;
+void fn_7100324a80(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100324a8c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CAbilityOpticCamouflage { enum class ESelectionInput : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CAbilityOpticCamouflage::ESelectionInput, UnkEnumType>::object asm("g_unk_71726afe58");
 void fn_7100320904(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003207b8();
 extern char g_unk_71726aff70[];
-extern UnkConversion g_unk_71726aff78;
-extern UnkConversion g_unk_71726aff98;
-void fn_7100324a98() __attribute__((visibility("hidden")));
-void fn_7100324aa4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726aff78;
+extern TypeConverter g_unk_71726aff98;
+void fn_7100324a98(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100324aa4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726affb8[];
 extern void* g_unk_7101a23250[];
 
