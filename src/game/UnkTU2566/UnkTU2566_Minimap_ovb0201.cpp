@@ -428,7 +428,6 @@ void fn_7100ea40b4(UnkMinimapOwner* self, CBlackboard* blackboard, CBlackboard::
 void fn_7100ea4504(UnkMinimapOwner* self);
 void fn_7100ea4740(UnkMinimapOwner* self, CBlackboard* blackboard, CBlackboard::CSection* section);
 void fn_7100ea4ee0(UnkMinimapOwner* self);
-void fn_7100148148(UnkSceneObject* self, u32 layer, const UnkSceneSpan& a, const UnkSceneSpan& b);
 
 // A draw list as the scene object takes it.
 struct UnkSpan_u : UnkSceneSpan {

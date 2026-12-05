@@ -4,22 +4,11 @@
 // block (+0x1f0, its +0x30) when there is one. Names and layout are placeholders.
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkPlanktonInstance_b44a2.h"
 #include "game/UnkTU252.h"
 #include "types.h"
 
 using base::math::CVector4D;
-
-struct UnkPlanktonMaterial_b44a2 {
-    u8 pad_0x0[0x30];
-    CVector4D* params;
-};
-
-struct UnkPlanktonInstance_b44a2 {
-    u8 pad_0x0[0x14c];
-    CVector4D param;
-    u8 pad_0x15c[0x94];
-    UnkPlanktonMaterial_b44a2* material;  // 0x1f0
-};
 
 struct UnkPlanktonModel_b44a2 {
     u8 pad_0x0[0x130];
