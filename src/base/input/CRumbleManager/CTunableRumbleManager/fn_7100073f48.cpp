@@ -109,14 +109,13 @@ static inline T* Erase(base::global::CRntVector<T>& v, T* it) {
     return v.data + index;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_7100073f48(UnkRumbleManager* manager, u32 stopAll, u32 unloadAll) {
+void fn_7100073f48(UnkRumbleManager* manager, bool stopAll, bool unloadAll) {
     UnkRumbleManager_l073f48* self = reinterpret_cast<UnkRumbleManager_l073f48*>(manager);
     if (self->effects.count) {
         UnkRumbleEffect_l073f48** it = self->effects.data;
         do {
             UnkRumbleEffect_l073f48* effect = *it;
-            if (!(stopAll & 1) && !(unloadAll & 1) && !effect->finished) {
+            if (!stopAll && !unloadAll && !effect->finished) {
                 ++it;
                 continue;
             }
@@ -148,7 +147,7 @@ void fn_7100073f48(UnkRumbleManager* manager, u32 stopAll, u32 unloadAll) {
     UnkFileHashNode* node = self->files.head;
     if (!node)
         return;
-    if (unloadAll & 1) {
+    if (unloadAll) {
         while (node) {
             UnkRumbleFile_l073f48* file = reinterpret_cast<UnkCachedFile_l073f48*>(node)->file;
             if (UnkCountedResource* resource = file->resource) {

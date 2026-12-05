@@ -37,7 +37,6 @@ static inline UnkGfxHeap* BufferHeap_710015fd50() {
     return reinterpret_cast<UnkGfxHeap*>(g_unk_716e2a76a0);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710015fd50(UnkRenderTargetSlot* out, u32 width, u32 a, void* b, void* c, u32 d) {
     UnkGfxTexture** result = reinterpret_cast<UnkGfxTexture**>(out);
     *result = nullptr;
@@ -50,9 +49,9 @@ void fn_710015fd50(UnkRenderTargetSlot* out, u32 width, u32 a, void* b, void* c,
     t->height = width;
     t->width = width;
     t->format = fn_7100161410(a);
+    t->field_0x10 = 8;
     t->storage = nullptr;
     t->size = 0;
-    t->field_0x10 = 8;
     t->field_0xf0 = levels;
     CallNvn_710015fd50(g_unk_716e29b0c8, fn_7100153df0());
     CallNvn_710015fd50(g_unk_716e29b0d8, fn_7100153df0(), 8);
@@ -68,8 +67,9 @@ void fn_710015fd50(UnkRenderTargetSlot* out, u32 width, u32 a, void* b, void* c,
         total = given;
     u8* p = static_cast<u8*>(GetDefaultAllocator()->Allocate(total, 0x1000, 0x46));
     t->storage = p;
-    u32 pad = -static_cast<u32>(reinterpret_cast<u64>(p)) & 0xfff;
-    u8* dst = p + pad + align;
+    // The block rounded up to 4 KiB, then past the alignment the texture asked for.
+    u64 addr = reinterpret_cast<u64>(p);
+    u8* dst = reinterpret_cast<u8*>(addr + (-addr & 0xfff)) + align;
     u8* blob = static_cast<u8*>(b);
     UnkBlobHeader_710015fd50* header = static_cast<UnkBlobHeader_710015fd50*>(b);
     UnkBlobBlock_710015fd50* block = reinterpret_cast<UnkBlobBlock_710015fd50*>(blob + header->field_0x4);

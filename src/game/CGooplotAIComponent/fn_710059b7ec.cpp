@@ -6,7 +6,6 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkVec3f fn_710059b7ec(UnkGooplotAI* self) {
     UnkGooplotPointList& points = self->points;
     if (points.count == 0) {

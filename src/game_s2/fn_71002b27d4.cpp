@@ -23,7 +23,6 @@ struct UnkTable_2b27d4 {
     u32 modulus;
 };
 
-// NON_MATCHING(minor): the final add has its operands swapped (s1 + s0 in the original; same value)
 f32 fn_71002b27d4(UnkTable_2b27d4* self, u32 a, u32 b, f32* value) {
     u32 key = PackIdAndKindIntoHashKey(a, b);
     if (self->count != 0) {
@@ -31,15 +30,10 @@ f32 fn_71002b27d4(UnkTable_2b27d4* self, u32 a, u32 b, f32* value) {
         if (index < self->count) {
             for (UnkNode_71002b27d4* node = self->buckets[index]; node; node = node->next) {
                 if (node->key == key) {
-                    f32 factor = self->field_0xc;
-                    f32 result = *value;
-                    if (factor >= 1.0f) {
-                        result = factor * result;
-                        *value = result;
-                    }
-                    result = self->field_0x8 + result;
-                    *value = result;
-                    return result;
+                    if (self->field_0xc >= 1.0f)
+                        *value = self->field_0xc * *value;
+                    *value = self->field_0x8 + *value;
+                    return *value;
                 }
             }
         }
