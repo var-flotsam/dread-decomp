@@ -135,6 +135,8 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A 12-byte forward that matches only with unused `u64` parameters is steering the tail call's scratch register; the register count is the real argument count, and the slot's matched overrides (or a callback type the tree already has) give the signature, with which it matches. A callee that ignores the singleton its caller passes, like its sibling, takes an unused `void*` and its caller then matches (session log, #897, #902).
 - A function that registers a destructor with the exit handler through a free function declared under the destructor's label conflicts with the header's `~T` declaration (`decl_check --strict`): it waits for an out-of-line destroy function or a `decl_check` rule for destructors (0x7100103ef0, session log, #902).
 - The function-local statics and guards of an inline helper (`UnkMaskOf<...>::All()`, `refl_GetStrIdTable`, `EnsureFilePathPool()`) cannot carry an address: a matched function that uses one needs its relocation ceiling raised, with the owner's approval, as its siblings already have (session log, #898, #902, #903).
+- Since 2026-12-04 that approval is standing for two classes, run by the coordinator only: inline-helper statics and their guards (each symbol through one GOT slot, each slot at its own .bss address in the original, so the references name that many variables and no more), and the function's own switch jump tables once each is compared with the original's (entry count from the bound compare equals the emitted table, the original's bytes over that length identical, every target inside the function); no table bytes are tracked (session log, #915, #916; `docs/reference.md`, "Decisions made").
+- Retyping a definition's parameter can change its code even with a `reinterpret_cast` straight back to the local layout (0x71001c9550 fell from 93% to 17.6%): re-grade after every draft-side retype, and where it changes the code copy the definition's signature into the caller instead. A held draft's conflict is settled from an `O` definer's prototype, `abi_facts` (argument count, result used) and the other callers; 48 landed that way (session log, #917).
 
 **Names and batch runs**
 - Inferred function names through the Message Batches API (`tools/name_batch.py`): one request proposes a name with one line of evidence or declines, a separate request that sees only the code, the name and that line judges it right, vague or wrong, and `apply` renames through `rename.py` only what was judged right on true evidence. Fixed role verbs (`_Destroy`, `_DestroyAndDelete`, `_InitStatics`); units without a class name take no prefix; a behavioural name for a function nothing under `src/` calls, with no string or reflected member in its evidence, is held. About 1,700 names at 2 to 7 cents a landed name (session log, #665, #678, #679, #683 to #707).
@@ -148,6 +150,8 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A small-tier lean queue (400 bytes or less) cannot come in under a per-KB cost line at any match rate once the easy functions are drafted: lean7's matches were 12 to 60 bytes, $11.62 per matched KB; take whole units of larger functions (session log, #897).
 - Lean workers must not be able to grade with an edited grader: `tools/batch/lean/verifiers.py` lists the verifier files from their imports, `prepare.py`, `try.py` and `coord.py land` refuse a changed one, and `policy_check.py` fails a change set that touches a verifier together with `src/` or `drafts/` unless a commit carries a `Verifier-Change: <reason>` trailer. `try.py` grades a resubmitted text (comments and whitespace removed) once, without charging the budget; prior drafts go into each worker's context by default (session log, #899).
 - Workers still edit through the shell (copies, in-place rewrites) against `worker.md`; check for it after a run (session log, #902).
+- The M last mile (`prepare.py --from-src`, #911: a `NON_MATCHING(functional)` text already in `src/` as the start): 24 Sonnet jobs, 1 model match, $8.22 per matched KB, parked. The recurring causes: stack slots the original keeps apart and ours merges, a pointer walk where ours counts an index, a member's address kept in a register where the original reloads it (or the reverse), compare-chain order and polarity, the store order of adjacent fields. The permuter matched one of five `order` results for no model tokens, so run it on every registers-or-order result before a model retry (session log, #913).
+- lean-w1, similarity-ordered Sonnet (40 jobs, 1-2.5 KB): 5 byte matches and 3 proved; showing each worker the prior draft made no measurable difference (3 of 25 at $1.11 per matched KB against 2 of 15 at $1.30). In each arm the function queued first matched. Its commonest blockers: a reload or re-check the original keeps and Clang folds (or the reverse), an address formed from a large member offset kept in a callee-saved register, a duplicated tail, one stack temporary more or less. Kit problems: `coord.py file` grades a draft where the worker's relative includes do not resolve (refile with `drafts.py add --replace`), `registers.txt` has CRLF ends that make `permute.py` skip each path, `coord.py land` leaves the old draft (session log, #914).
 - Effort levels for `match_batch.py` (12 functions, K=4, 32,000-token cap): low kept 2 for $0.54, medium 3 for $0.81, high 1 for $6.12, with 7 of 12 high requests cut off at `max_tokens` ($4.55 of the $6.12); the default is now medium and every step reports truncation. A candidate that casts a member's address to an item pointer and indexes it is an offset cast in disguise, which the screen does not report (session log, #853).
 - What the compile keeps is not what a reader keeps: about one matching candidate in five only moved the steering form. The screen must refuse, or the reader reject, a byte-array member with a made-up size, an empty struct invented as a member's type (not refused yet), the offset moved into integer or pointer arithmetic or an index on a cast pointer, a second view of a struct the file already defines, a `reinterpret_cast` hidden in a member function, signedness casts in place of a barrier, and invented descriptive names for new view members (session log, #691, #700, #702).
 
@@ -251,10 +255,377 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - `equiv_test.py --prune --write` reads statuses from `data/functions/`, so before `check.py --update` it takes out the rows of newly promoted functions (still U there): write rows with `--write-from` after `check.py --update`, or prune only after it. A sweep's `behaves` is not stable: 1 of 57 came back inconclusive on coverage when judged again in place, so judge each landing again on its `src/` path (session log, #909).
 - Twin re-harvest: of 4,183 U functions ranked against matched ones, 25 hand-tried in the 0.95-and-over band landed 18 (72%); machine transplants of 180 twins at 0.80 to 0.95 matched 0 (the best reached 82.8%), and different-size pairs do not transplant. Clang 9 stops inlining a helper once it has two callers in one TU, so a twin's body is never copied as a second static inline helper: move it to a header used once per TU, make it a template over the constant that differs, or write it twice in the same file (session log, #907).
 - `fakematch.py --duplicates [--normalize]` ranks repeated statement blocks (an inlined helper never written once) within a directory of `src/`; advisory, exit 0; it does not see repeats across directories, between `src/` and `include/`, or inside macros (session log, #908).
+- `equiv_test.py --max-memory-mb 6144 --max-seconds-per-function 1200` judges in a supervised worker process, measures its whole process tree, kills it at a limit and goes on with the next function; a limit verdict is `inconclusive`, never written and not resumed. The memory goes to `hardened_rounds` (about 1,040 kept runs of the original for one function, about 3 MB of events each, plus allocator retention), which an in-process object count would miss (session log, #912).
+- The bounded sweeps of 2026-12-04: 304 unjudged drafts gave 6 `behaves`, 265 unjudged minors 4 `behaves`, 35 fail (31 relabelled major) and 218 inconclusive; a band not worth sweeping again. Of the minor fails, 18 differ only before a point where the original itself faults and 13 differ in a value. Start a `--minor` sweep only once the tree is settled (`drafts.py promote --write` moves files while it runs); a sweep wrapper under `build/` must take the repository root from the worktree, since `build/` is a junction and `__file__` resolves to the main checkout (session log, #918).
+- `drafts.py promote` keeps only its last `equiv.json`: re-judge the promoted `src/` files with `--any-kind --json`, five at a time, and record with `--write-from`. A `baseline.py save --all` taken while editing mixes the states before and after: baseline each edit on its own before making it (session log, #917).
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 26e289a3640a2d8c2999fe5f3970a18654169af4 -->
+<!-- journal_sync: through f95b28c7db9676451844f53ec6891376f8fb2c74 -->
+
+**Land the 2026-12-04 bounded any-kind sweeps: large drafts and unjudged minors (#918, 2026-12-04).**
+
+This runs two bounded `tools/equiv_test.py --any-kind` sweeps on 2026-12-04, with the per-function limits from #912 (`--max-memory-mb 6144 --max-seconds-per-function 1200`, three shards), and lands what they found.
+
+- **Sweep A** judged the drafts that earlier sweeps had not: the drafts in `drafts/INDEX.csv` with no verdict from the 2026-12-03 or 2026-12-04 sweeps and no row in `data/equivalence.csv`. `build fails` and `registers or order` rows were skipped, as the earlier sweeps skipped them, and so were the three drafts that need more than 10 GB (0x7100d4db00, 0x71009ebbd8, 0x7100c8dde4). That leaves 304 drafts, 595,496 bytes.
+- **Sweep B** judged the functions under `src/` marked `NON_MATCHING(minor)` that had no row in `data/equivalence.csv` (`--minor --unjudged`). Their difference is not registers or order, so no proof applies to them.
+
+### Counts
+
+| | behaves | fail | inconclusive | stopped at a limit | total |
+|---|---|---|---|---|---|
+| A (drafts) | 6 | 106 | 185 | 7 (4 memory, 3 time) | 304 |
+| B (minors) | 4 | 35 | 218 | 8 (7 memory, 1 time) | 265 |
+
+Sweep B judged 265 distinct functions. The list made beforehand from the `m` rows of `data/functions/` had 257, but the tool takes its set from the marks in the source, which is larger. One of the 265 (0x7100227448) is a byte match on main now, after #913 to #917. A limit verdict is never written.
+
+### Landed
+
+- **2 drafts promoted as functional** (`drafts.py promote --functional --write`; status U to M, tier 3): 0x71001e0820 (`src/game/UnkTU260/`) and 0x71009ca9fc (`src/game/CPhotoModeCameraCtrl/`). Both were judged again in place on their `src/` path. Both still behave, and their rows come from that run (`--write-from`). The earlier note on 0x71009ca9fc said `inconclusive` (a void result whose callers read one); today's rules compare it, and it behaves.
+- **4 minors relabelled `NON_MATCHING(functional)`** (status m to M; rows `behaves`): 0x71001244ac, 0x71001b4aac, 0x71007f9f20, 0x7100e2d39c. Each keeps its old reason after the new mark.
+- **31 minors relabelled `NON_MATCHING(major)`** because they fail. A minor mark claims the same behaviour, and the test found inputs where they differ. Their code is not changed; the bug list below has them.
+- **`data/equivalence.csv`**: 259 rows written: 257 from sweep B and 2 from judging the promoted drafts in place (6 behaves, 35 fail, 218 inconclusive in all). `--prune --write` then took out one row: the sweep's inconclusive row for 0x7100227448, which is a byte match on main now. Every minor that was judged and could not be decided keeps its minor mark and now has an `inconclusive` row. 8 minors remain without a row; those are the ones stopped at a limit.
+- `check.py --update`: 35 functions go from m to M and 2 from U to M. No function leaves O.
+
+### Held (sweep A: 4 drafts that behave)
+
+`drafts.py promote` held them on `decl_check`. The reason is in each one's note in `drafts/INDEX.csv`.
+- 0x7100158130: declares g_unk_716e29bcd0 as an array of another element type than the tree's declaration (`UnkPool_1587f0`).
+- 0x7100ab7774: its own definition has another parameter list than the tree's declaration of it.
+- 0x7100b37c90: declares g_unk_7101a9cc50 as an array of pointers where the tree declares an array of bytes.
+- 0x7100debf3c: its own definition takes `UnkTU2553Manager*` where the tree's declaration takes `UnkGameManager*`.
+
+### Minor fail list (bugs, by address; not fixed)
+
+Two kinds of failure. Most (18) differ only on an input where the original itself faults: our code makes a call, store or return before the point where the original faults, or makes one differently. That is most likely a load moved across a call or a store, and harmless on valid inputs, but no test or proof shows it. The other 13 differ in a value.
+
+Differ before the original's fault (event number in brackets): 0x71000934b8 (1), 0x710013b0e0 (56), 0x71001b83f8 (0), 0x71001c9718 (8), 0x71001cb604 (13), 0x710027563c (13), 0x71002b3828 (13), 0x710086697c (7), 0x7100943118 (3), 0x7100b414f8 (4), 0x7100cfca0c (8), 0x7100d1f764 (8), 0x7100d64f70 (1), 0x7100d65410 (1), 0x7100d658e0 (1), 0x7100ea56f0 (5), 0x7100f44fd8 (16), 0x71011ed1e8 (7).
+
+Differ in a value:
+- 0x710007e7f8: ours returns where the original makes a call.
+- 0x71011cf2a4: ours makes a call where the original returns.
+- 0x7100129ff0, 0x710012a9a0: the stack object passed as the first argument of fn_7100125b1c holds other bytes.
+- 0x710023b580: a byte of memory differs at a call.
+- 0x7100b8b3bc: a float argument of a call through a pointer differs (zero where the original passes another value).
+- 0x7100d54020: the third float argument of the first call through a pointer differs.
+- 0x7100d54f28, 0x7100d551c8, 0x7100d55484: the first float argument of the fourth call through a pointer differs.
+- 0x7100d668d4: the stack object passed as the third argument of fn_7100129910 holds other bytes.
+- 0x7100e01680: the stack object passed to fn_7100000850 holds the original's bytes 8 bytes further on.
+- 0x7100ec32c0: the stack object passed to fn_710007ecd4 differs in its first word.
+
+Four more minors failed but were already relabelled major on main by #913 to #917. They keep main's text and are not in the counts of relabels above: 0x7100e0fc00, 0x7100ed5a04 and 0x7100ee6d00 (they differ before the original's fault), and 0x71000f4ebc (the stack object passed to fn_710120a274 differs). Their `fail` rows are recorded.
+
+### Reusable
+
+- `drafts.py promote --write` moves files while it runs. A sweep started at the same time died on a draft that promote had copied to `src/` and then moved back (`FileNotFoundError`). Start `--minor` sweeps only once the tree is settled.
+- `--write-from` does not take a draft's verdict for the same function once it is in `src/` (a different file path). Judge promoted drafts again in place, as #909 did.
+- A sweep run through a wrapper under `build/` must take the repository root from the worktree, not from `__file__`: `build/` is a junction to the main checkout, so `__file__` resolves to the main checkout's `tools/`.
+
+**Land 48 drafts held by declaration or type conflicts (#917, 2026-12-04).**
+
+This lands drafts that were held only because a declaration or type conflicted, from the #909 pool and the drafts #905 still held. Each conflict was settled from evidence:
+- **An O definer** defines its own prototype.
+- **`abi_facts`** gives argument counts and says whether the result is used.
+- **The other callers** show what the function is passed and what they do with the result.
+
+The losing side was then retyped:
+- Usually the draft or a caller's local copy took the definer's signature exactly, with a cast at the call or inside the definition.
+- The tree's header changed where the tree was wrong.
+
+Every edit to an existing `src/` file or header was checked with `tools/baseline.py`, and every one came back UNCHANGED. That includes all 131 includers of `UnkGameManagerIdTable.h`, all 21 includers of `UnkTU2564.h`, and 68 includers of `CCollisionComponent.h` (through `hub_migrate.py`).
+
+### Landed: 48 functions
+
+| Tier | Functions | Bytes |
+|---|---|---|
+| O, matching | 2 | 1,072 |
+| m, minor (equivalence `proved`) | 6 | 3,376 |
+| M, `NON_MATCHING(functional)` (`behaves`) | 40 | 21,144 |
+| **Total** | **48** | **25,592** |
+
+**Matching:** 0x7100405854, 0x7100e711dc.
+
+**Proved (minor):** 0x71001186d8, 0x710060ce44, 0x7100e71858, 0x7101066438, 0x710106bcfc, 0x71011b9a1c.
+
+**Functional:** 0x7100117aa8, 0x71001932dc, 0x71001934e0, 0x710019d174, 0x71001c9550, 0x7100226104, 0x710024f71c, 0x71002d2aa0, 0x71003e3ab4, 0x71003e438c, 0x7100474d40, 0x7100498b30, 0x71005447a0, 0x710059b8d4, 0x7100661e24, 0x71006927ec, 0x71006b1228, 0x7100767ba0, 0x71007ff358, 0x71008d0a08, 0x710097a1fc, 0x710099bf20, 0x7100ad8550, 0x7100afa6ec, 0x7100c91878, 0x7100c91f48, 0x7100c99be8, 0x7100d56b08, 0x7100d570cc, 0x7100d5a990, 0x7100e71b88, 0x7101068c80, 0x710106cf74, 0x71010fa290, 0x7101105990, 0x710113c060, 0x710113cb74, 0x71011e1404, 0x71011e1e50, 0x710031ce68.
+
+`data/equivalence.csv` gains one row for each non-matching function. They were judged with `equiv_test.py --any-kind --json` in batches of five and recorded with `--write-from`.
+
+### Declarations changed in the tree
+
+Each entry gives the symbol, the change, and the evidence.
+
+- **`fn_71008d0a08`** (`include/game/UnkTU1376.h`): the result changes from void to bool.
+  - `abi_facts` says callers use the result.
+  - The definition returns a flag on every path.
+  - The existing callers ignore it, which is harmless.
+- **`fn_7101110964`** (the local copy in `CInPathPatrolAction/fn_710038ce9c.cpp`): the result changes from void to bool ("whether it could").
+  - `abi_facts`: the result is used.
+  - The BigFist callers test it.
+- **`fn_71001932dc`** (the local copy in `UnkUnit285_UpdateActive_b46.cpp`): the f32 argument is dropped.
+  - `abi_facts`: 1 integer and 0 float arguments.
+- **`fn_71001934e0`** (`include/game/UnkTU211.h`): the result changes from void to bool, and the declaration moves into the header.
+  - Its caller's local copy in `CHydrogigaPolypsAttack_Glow_ovb0090.cpp` is removed.
+- **`fn_7100233910`** (`CAbilityMultiLockon_Targets_ovb0092.cpp`), **`fn_71003ad278`** (`CGoliathAIComponent_Hit_ovb0106.cpp`), **`fn_7100e71cc4`** (`UnkTU2564_Defs_ovb0234.cpp`, now in `UnkTU2564.h`):
+  - Each caller's local copy now takes its matched definer's signature, with a cast at the call.
+- **`fn_7100405854`** (`CCentralUnitAttackAction/fn_7100401a14.cpp`), **`fn_71001c9550`** (`UnkGraphicsSystem.cpp`), **`fn_71001186d8`** (`CSetClockwiseDirBlcValueAction_Run_ovb0113.cpp`):
+  - Each caller's copy now takes the signature of the definition this PR lands, with a cast.
+  - For 0x71001c9550 the definition keeps its own parameter type. Retyping that parameter in the definition changed its code (93% fell to 17.6%).
+- **`fn_710015c250`** (`UnkTU179.h`): new header declaration taking `UnkHandle*`.
+  - The `char*` copy in `UnkTU268_handlepool_ovb0169.cpp` is dropped, and so is its cast.
+- **`fn_7100e71984`** and **`fn_7100e71e04`** (`UnkTU2564.h`): both now declared on `CRntSmallDictionary<CStrId, UnkIdWords4>`.
+  - Their definitions in `CMinimapDef_ShrinkToFit_b49.cpp` spelled that same type through a local alias; the definitions now spell it out.
+- **`fn_710019cf9c`** (`UnkTU224.h`, through `hub_migrate.py`).
+- **`UnkGameManagerIdTable`**: six `CStrId` fields at 0x1d48 to 0x1d70 replace padding.
+  - 0x7100c99be8 reads them.
+  - All 131 includers are unchanged.
+- **New layout headers for layouts that lived in `src/` files:**
+  - `include/game/logic/collision/UnkShapeQuery_d56604.h`, from `src/game_hi/fn_7100d56604.cpp`.
+  - `include/game/UnkChozoWarriorTuning.h`, holding `g_unk_71726d0e00`'s tuning block, from `CChozoWarriorAIComponent/fn_710049a178.cpp`.
+- **Declarations the promoted files copied** went into unit headers with `decl_plan.py --grown origin/main` and `hub_migrate.py --plan`: 23 symbols, 47 copies.
+  - New headers: `CNailongThornsAttack.h`, `CCharClassMushroomPlatformComponent.h`, and the two BigFist action headers.
+  - `fn_7100233910` went into `UnkTU341.h` and `fn_7100a2bc3c` into `CTimelineComponent.h`.
+  - Four more were placed by hand: `fn_7100e71cc4` in `UnkTU2564.h`, `g_unk_7101647788` in `base/math/UnkZeroVector3.h`, `g_unk_71016499d8` in `CChozoWarriorAIComponent.h`, and `CCollisionComponent_AddFlagsToFirstObjectWithId` in `CCollisionComponent.h`.
+- **struct_check:**
+  - `fn_710113c060` includes the existing `UnkStatics_710113f730.h` instead of its own copy.
+  - `fn_710024f71c`'s local `UnkNamed` is renamed `UnkNamed_l24f71c`.
+  - The cutscene drafts' shared placeholder names took per-file suffixes.
+
+### Still held
+
+**The tree side would change matched code, or needs a header move left for later:**
+- **0x71005bb568:** the 16 local copies of `fn_7100ae986c` include one in `CGameBlackboard_Maps_ovb0064.cpp` that carries a load-bearing `noescape` attribute. A single header declaration would change either that file or the other callers.
+- **0x7100b2aa4c:** its statics' member types live in a `src/` header (`src/game_s7/UnkStaticInitS7.h`) and need a layout move first.
+- **0x7100de8ac4:** the tree declares it as `UnkLoadResult`'s asm-labelled destructor in `CGameManager.cpp`. Landing it needs a layout header and a real destructor.
+- **0x7100d572f8:** its result type, an 8-byte record that only has a copy constructor, differs from the type the callers infer from their frames.
+
+**Retyping changes code:**
+- **0x7100494c9c:** it matches as it stands, but taking the callers' signature dropped it to an operations difference that `equiv_test` judges inconclusive. Its draft is restored.
+- **0x7100e2eef8:** retyping its callee changes code, as #905 found.
+
+**Declaration still unsettled:**
+- **0x7100380a04:** its six u64 parameters are a steering form.
+- **0x71004cee70:** the draft takes an `initializer_list`, while its callers pass a pointer and a count.
+
+**Other:**
+- **0x7100e948b4** and **0x7100eae988:** they now show no declaration problem, but they are held for the reasons in their `drafts/INDEX.csv` rows. These were not reworked here.
+- **0x7100007320:** left alone, as asked.
+
+### Reusable
+- **Retyping a definition's parameter can change its code**, even with a `reinterpret_cast` straight back to the local layout. Re-grade after every draft-side retype. Where it does change the code, copy the definition's signature into the caller instead.
+- **`drafts.py promote` keeps only its last `equiv.json`.** To record verdicts afterwards, re-judge the promoted `src/` files with `--any-kind --json` (five at a time) and use `--write-from`.
+- **A full `baseline.py save --all` taken while editing mixes the states before and after the edits.** Baseline each edit on its own before making it, and for a header with many includers, save, revert, compare, and re-apply.
+
+No function that is O on origin/main leaves O (`check.py --update`, compared row by row with origin/main).
+
+**Land 0x71001922b0 and 0x7100594d5c: two matches held on the relocation ceiling (own jump tables) (#916, 2026-12-04).**
+
+Lands two byte matches that #914 held in `drafts/` only because `check.py` counted unchecked relocations in them over a ceiling of 0. Both move to `src/` with `drafts.py promote` (no declaration changes were needed) and are `O`:
+
+- 0x71001922b0 (1,764 bytes), `src/game/UnkTU211/fn_71001922b0.cpp`
+- 0x7100594d5c (1,184 bytes), `src/game/CGooplotJumpAttack/fn_7100594d5c.cpp`
+
+Every other relocation in the two functions is checked against the original and agrees. The owner approved raising the ceiling for these two jump-table cases on 2026-12-04.
+
+### The unchecked relocations, and why each cannot carry an address
+
+**0x71001922b0: 2 section-relative, both to the function's own switch jump tables.** Each is an ADRP + ADD pair whose target is the read-only data section the compiler emits for this function alone (`.rodata.<this function's mangled name>`), at offset 0 and offset 0x1c.
+- The outer switch on the request's mode: 14 halfword entries (cases 0 to 13; the bound compare before the dispatch says 14). Each entry is scaled by 4 and added to an `adr` anchor inside the function; every target lands inside the function, cases 6 and 7 at the shared `return 0`.
+- The inner switch on the slot (case 10): 11 byte entries (slots 1 to 11); every target lands inside the function, slots 7 to 10 at the shared null slot.
+
+**0x7100594d5c: 1 section-relative and 28 unresolved.**
+- Section-relative, 1: the switch on the new state, 4 byte entries (states 0 to 3) in the function's own read-only data section, offset 0; every target lands inside the function.
+- Unresolved, 28, all GOT loads of the function-local statics of two inline helpers defined in `src/game_s2/UnkSpitSend.h` (`UnkAll_SpitSend()` initializes its static from `UnkNone_SpitSend()`, so both appear; they come in through the inlined send helper of each animation request):
+  - `UnkAll_SpitSend()::s_value`, 5 loads, all through one GOT slot that points into .bss in the original.
+  - The guard variable for `UnkAll_SpitSend()::s_value`, 9 loads (the tests, `__cxa_guard_acquire`, `__cxa_guard_release`), all through one GOT slot: .bss, just after the static.
+  - `UnkNone_SpitSend()::s_value`, 5 loads, one GOT slot: .bss.
+  - The guard variable for `UnkNone_SpitSend()::s_value`, 9 loads, one GOT slot: .bss, just after the static.
+  These are the same four .bss variables #915 found for 0x7100a870ec. Such a symbol is emitted as a weak object in every unit that inlines the helper and has no name that can be bound to an address.
+
+### How the jump tables were compared with the original's
+
+For each table, a script outside the repository read the matched object's relocation records (the ADRP + ADD pair and the target section and offset) and the table's bytes in that section, then decoded the original's ADRP + ADD at the same instructions to find the original's table. In each case:
+- the original's table lies in the module's .rodata (the two tables of 0x71001922b0 are adjacent there, as ours are in the function's section);
+- the entry count from the bound compare (identical on both sides, since the code bytes match) equals the size of the table the compiler emitted, with nothing else in that section range;
+- the original's bytes over that length are identical to ours, entry width included, and the `adr` anchor and dispatch instructions are part of the matched code, so the relative targets are the same;
+- every decoded target lies inside the function.
+
+No table bytes are recorded anywhere tracked.
+
+### Gates (local)
+
+- `check.py --version 2.1.0 --update`: both `O`; no REGRESSION, DUPLICATE, REFS or hand-written RELOC line. The only failures are the three expected `UNCHECKED` lines above (0x71001922b0: section 2 > 0; 0x7100594d5c: section 1 > 0 and unresolved 28 > 0). The coordinator then raised the ceilings with `check.py --version 2.1.0 --update --raise-reloc-ceiling 0x71001922b0,0x7100594d5c`, which passed with none of those lines; the second commit carries `data/reloc_ceiling.csv`.
+- `decl_check.py --strict --base origin/main`: PASS (multi-file 166 -> 166).
+- `struct_check.py --base origin/main`: PASS.
+- `fakematch.py --unset --strict`: no new unset reads (the 5 already marked as the original's own).
+- `policy_check.py --base origin/main`: 0 problems (5 files checked).
+
+**Land 0x7100a870ec and 0x7100ee8838: two matches held on the relocation ceiling (#915, 2026-12-04).**
+
+Lands two byte matches that #914 held in `drafts/` only because `check.py` counted unchecked relocations in them over a ceiling of 0. Both move to `src/` with `drafts.py promote` (no declaration changes were needed) and are `O`:
+
+- 0x7100ee8838 (1,644 bytes), `src/game/UnkTU2577/fn_7100ee8838.cpp`
+- 0x7100a870ec (1,152 bytes), `src/game/CMapAcquisitionComponent/fn_7100a870ec.cpp`
+
+Every other relocation in the two functions is checked against the original and agrees.
+
+### The unchecked relocations, and why each cannot carry an address
+
+Each one is a GOT reference to a function-local static of an inline helper, or to that static's guard variable. Such a symbol has no name that can be bound to an address (it is emitted as a weak object in every unit that inlines the helper), so the ratchet allows it only by raising the function's own ceiling.
+
+**0x7100ee8838: 2 unresolved.**
+- `GameManagerIdTable()::s_table`, 1 GOT load: the static of the inline `GameManagerIdTable()`, defined in `include/game/UnkGameManagerIdTable.h`. In the original its GOT slot points into .bss, at a block exactly the size of `UnkGameManagerIdTable` (0x2578 bytes).
+- The guard variable for `GameManagerIdTable()::s_table`, 1 GOT load. In the original it points into .bss immediately after the table, and the function passes it to `__cxa_guard_acquire` and `__cxa_guard_release` (both calls checked).
+
+**0x7100a870ec: 8 unresolved.** Both helpers are defined in `src/game_s2/UnkSpitSend.h`; `UnkAll_SpitSend()` initializes its static from `UnkNone_SpitSend()`, which is why both appear. They come in through the default constructor of the function's local transition record.
+- `UnkAll_SpitSend()::s_value`, 1 GOT load: .bss in the original.
+- The guard variable for `UnkAll_SpitSend()::s_value`, 3 GOT loads (the test, `__cxa_guard_acquire`, `__cxa_guard_release`), all through one GOT slot: .bss, just after the static.
+- `UnkNone_SpitSend()::s_value`, 1 GOT load: .bss.
+- The guard variable for `UnkNone_SpitSend()::s_value`, 3 GOT loads, all through one GOT slot: .bss, just after the static.
+
+Each target was read from the matched object's relocation records and from the original's GOT slot at the same instruction. Each symbol goes through one slot only, and each slot points at its own .bss address, so the 8 references name four distinct variables, no more.
+
+### Gates (local)
+
+- `check.py --version 2.1.0 --update`: both `O`; no REGRESSION, DUPLICATE, REFS or hand-written RELOC line. The only failures are the two expected `UNCHECKED` lines above (0x7100a870ec: 8 > 0; 0x7100ee8838: 2 > 0). The ceilings are raised with `check.py --version 2.1.0 --update --raise-reloc-ceiling 0x7100a870ec,0x7100ee8838` (not yet run on this branch).
+- `decl_check.py --strict --base origin/main`: PASS (multi-file 166 -> 166).
+- `struct_check.py --base origin/main`: PASS.
+- `fakematch.py --unset --strict`: no new unset reads (the 5 already marked as the original's own).
+- `policy_check.py --base origin/main`: 0 problems.
+
+**lean-w1 (two arms): 1 match and 3 proved functions land, 4 matches held for ceilings (#914, 2026-12-04).**
+
+Lean batch lean-w1 (2026-12-04): 40 one-function Sonnet jobs on 1-2.5 KB functions, queued by `--order nearest`, budget 3 graded attempts, in two arms for #899. The treatment arm (`lean-w1t-20261204`, 25 jobs) was shown each function's prior draft; the control arm (`lean-w1c-20261204`, 15 jobs) was not. The control arm's commits are cherry-picked onto this branch (the arms share no source file).
+
+**Landed in `src/`: 4 functions, 5,528 bytes.**
+- Matching (O): 0x7100505b60 (1,652 bytes, control), `src/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_InitStates_l505b60.cpp`. Its old draft is retired (`drafts.py absorb`).
+- Verified equivalent (minor, `proved` by the symbolic proof, rows in `data/equivalence.csv`):
+  - 0x710050e4dc (1,032 bytes, treatment): two loads of the second id search in the other order.
+  - 0x71005a9a04 (1,192 bytes, treatment): after the permuter, 2 instructions in another order (5 before). The draft declared its callee 0x71005a9eac with its own struct; it now declares it with the type the callee's definition uses (`UnkHecathonAI_b60`) and casts at the call, which let `promote` take it.
+  - 0x71005fb718 (1,652 bytes, control): vtable GOT load and offset adds in the prologue in another order.
+
+**Byte matches held in `drafts/` (4, 5,744 bytes).** They match, but `check.py` counts unchecked relocations in them over a ceiling of 0, and this branch raises no ceiling. Each is filed as a `match` row whose note gives the reason; the owner decides whether to raise the ceilings:
+- 0x71001922b0 (1,764 bytes, treatment): 2 section-relative references, both to the function's own switch jump tables.
+- 0x7100594d5c (1,184 bytes, treatment): 1 section-relative reference (its switch jump table) and 28 unresolved: the local statics of the inline `UnkAll_SpitSend()` and `UnkNone_SpitSend()` (5 each) and their guard variables (9 each).
+- 0x7100ee8838 (1,644 bytes, treatment): 2 unresolved: the static of the inline `GameManagerIdTable()` and its guard variable.
+- 0x7100a870ec (1,152 bytes, control): 8 unresolved: the statics of `UnkAll_SpitSend()` and `UnkNone_SpitSend()` (1 each) and their guard variables (3 each).
+
+**Registers/order results (5).** The permuter (`permute.py --write`, 1,500 tries each) matched none. It moved 0x71005a9a04 from 5 differing instructions to 2 and 0x7100a9ad48 from 6 to 5; 0x7100f8e1ac (8), 0x710050e4dc (2) and 0x71005fb718 (10) did not move. The symbolic proof proved 0x710050e4dc, 0x71005a9a04 and 0x71005fb718 (above). 0x7100f8e1ac and 0x7100a9ad48 came back inconclusive and stay drafts (`registers or order`).
+
+**Drafts.** 32 jobs ended as drafts: 30 that differ and the 2 inconclusive registers/order results. A new attempt was filed where it is closer than the row already there (18: treatment 11, control 7). Where the earlier draft was closer, it was kept (14: treatment 9, control 5). Each has a graded row in `drafts/INDEX.csv`. `drafts.py build-check --base origin/main`: the branch breaks no draft and repairs 5.
+
+**Declarations.** `decl_plan`/`hub_migrate` moved 0x710059531c into `include/game/CGooplotJumpAttack.h` and 0x710059d3ec into `include/game/UnkTU852.h`. `g_unk_710164b590` was not plannable (a global in no unit's data span). It is now declared once, by hand, in `include/game/CUsableComponent.h`, beside the callee that takes it.
+
+### The two arms, apart
+
+| | treatment (drafts shown) | control (no drafts) |
+|---|---|---|
+| jobs | 25 | 15 |
+| byte matches | 3 (0x7100ee8838, 0x71001922b0, 0x7100594d5c) | 2 (0x7100505b60, 0x7100a870ec) |
+| matched KB | 4.48 | 2.74 |
+| registers/order | 4 (2 proved) | 1 (proved) |
+| graded attempts | 69 | 38 |
+| matched_on_attempt | 2: two, 3: one | 1: one, 2: one |
+| API-equivalent $ | $4.96 | $3.56 |
+| $ per matched KB | $1.11 | $1.30 |
+| share on jobs with no match | 89% | 87% |
+| median start | 8,072 tokens | 7,963 tokens |
+
+**Contamination.** The control worker on 0x7100a870ec reported that it opened that function's prior draft in `drafts/`, which its arm was not meant to see. It says it did not reuse it. Count that job as contaminated: without it, the control arm has 14 jobs, 1 match, 1.61 KB and about $2.21 per matched KB.
+
+**Conclusion.** With 3 matches against 2 (or 1 uncontaminated), this does not measure whether showing prior drafts makes a difference. The match rates are 12% and 13%. The dollars per matched KB are within the noise of one match either way. The treatment arm's longer contexts did not visibly raise its start (8.1k against 8.0k tokens). What the batch does show: in each arm, the function queued first (nearest score 0.99 and 0.97) matched. The other matches came at queue ranks 6 and 19 of 25 (treatment) and 5 of 15 (control). The registers/order results came at ranks 2, 3, 5 and 16 (treatment) and 12 (control). Against earlier runs: the pilot's top-sample Sonnet arm cost $1.86 per matched KB and #903 cost $2.61. Both arms here are cheaper per byte matched, but 4 of the 5 matches cannot land without a ceiling raise.
+
+**Recommendation for the next batch.** Decide the ceiling policy for jump tables and the statics of inline helpers before running it: here they kept 4 of 5 byte matches out of `src/`.
+
+### Reusable findings (from the workers' notes)
+
+- The commonest blocker is a reload or re-check that the original keeps and Clang folds. Examples: a member reloaded and tested for null again before hiding an effect (0x710087aa74); a global string pool reloaded and null-checked before each of eight default inits (0x7100edb95c). The opposite also happens: the original reuses one pool load across several inits where ours reloads (0x71010f41a0). A stack vector is reloaded from memory after calls in the original but kept in registers in ours (0x71001e6cf4).
+- Register choice around large member offsets: the original keeps an address formed from a large offset in a callee-saved register, where ours forms it again (0x7100844408) or hoists it where the original rematerializes it (0x7100899780).
+- Tail duplication: in an inlined state request, Clang duplicates a tail and its bound test where the original shares one tail (0x7100a8a670).
+- Stack-slot sharing and frame size (one temporary more or less) are the next commonest differences (0x7100a39310, 0x71004fb4ec, 0x710054efb0).
+
+### Kit problems met while landing (for a kit pull request)
+
+- `coord.py file` grades `build/lean/drafts/<addr>.cpp` in place. A worker's include written relative to its `src/` path (`../../game_sN/...`) does not resolve there, so the attempt grades as 0% or does not build, and the older draft is kept. Six were filed again from the path the worker graded, with `drafts.py add --replace` (which rewrites the includes): 0x710050e4dc, 0x7101191cc0 and 0x7100844408 (treatment); 0x7100448430, 0x71008bdd84 and 0x710054efb0 (control).
+- `build/lean/registers.txt` is written with CRLF line ends. Under Git Bash, `$(cat build/lean/registers.txt)` passes each path with a trailing carriage return, and `permute.py` skips it with an OSError.
+- `coord.py land` leaves the function's earlier draft in `drafts/` when the match goes to `src/`.
+
+**Land the M last-mile pilot: two matches, one order-only text; line parked (#913, 2026-12-04).**
+
+Lands the M last-mile pilot (lean kit, `prepare.py --from-src`, #911): one-function Sonnet jobs that start from a `NON_MATCHING(functional)` text already in `src/` and try to take it to a match. The kit's stop line ($5.00 API-equivalent per matched KB, applied once 20 functions were finished) ended the run after 24 of the 40 queued jobs; 16 stay queued and were not run.
+
+**Outcome in numbers.** 24 jobs: 1 match, 5 registers-or-order results (4 `order`, 1 reported as `registers` that trymatch grades as operations), 18 failures. $3.27 API-equivalent, 95% of it on jobs where nothing matched; $8.22 per matched KB, over the $5.00 line, so **the M last-mile line is parked** (the plan's rule: fewer than 3 matches or over $5/KB). The one model match came on attempt 3, with a reference; it started at 76.5% closeness. Counting the permuter's match below, the run turned 772 bytes from M to O, about $4.3 per matched KB, still too few matches to reopen the line.
+
+**Landed.**
+- `fn_71001545d0` (408 B), **matching** (M -> O). The worker rewrote the inline identity-matrix helper as one zeroing loop over the sixteen elements from the second on, a stride-5 loop for the diagonal, then the first element, which is the store order the original has. Its `behaves` row is pruned.
+- `fn_7100ac90a8` (364 B), **matching** (M -> O). The worker's text (an `order` result) split the 16-byte pair at 0x120 into two 64-bit fields and moved the vtable store at 0x130 first; `tools/permute.py` then matched it by moving one pair's reset one line up (65 tries). Its `behaves` row goes with the match.
+- `fn_7100fee85c` (404 B), **order only, tested** (M -> m, tier 3). The worker's text drops a `__builtin_memcpy` used to store the previous-node pointer (now a plain assignment) and forms the source value's address before the null check; it is `order` (the original forms that address before touching the key's reference count). The permuter found nothing in 5000 tries; `equiv_test.py` says `tested` (the symbolic proof refuses: a register live into the loop's join block holds a value ours does not). Kept because it is no worse in tier than the committed functional text and reads better (no memcpy steering form); marked `NON_MATCHING(minor)`.
+
+**Restored to the committed text.**
+- `fn_71009a0984` (`order`, 99%): tested, not proved (the symbolic proof refuses on a guard variable's GOT slot); the text only traded a 4-byte-aligned 64-bit field for two 32-bit fields and a chained zeroing, no clearer than what is committed. Keeps its `behaves` verdict.
+- `fn_7100fee9f0` (`order` with a node constructor that removes both of the committed text's barriers): tested, not proved; the constructor puts a second, different definition of `UnkIdMapNode_b0213` and `UnkIdMapValue_b0213` beside `fn_7100fee85c`'s (the two functions copy the value with different callees), so `struct_check` fails. Keeps its `behaves` verdict.
+- `fn_710119780c`: the worker's "registers" result grades as operations (the section pointer and a GOT slot trade registers, plus a local alias); same tier, no clearer, so restored.
+- The 18 failures: every edited text (and the locals some renamed) went back.
+
+**Recurring causes in the failures (build/lean/results), for whoever picks this up:**
+- Frame slot merging: the original keeps separate stack slots for ids or masks used on two branches, ours shares them (frames 0x80 vs 0x90, 0x30 vs 0x40), in three functions.
+- Loop form: the original walks a pointer to base plus count times 8 where ours counts an index; another has loop strength reduction biasing the record base so offsets go negative; another a pre-index writeback load the original lacks.
+- Hoisted address of a member: the compiler forms the address of a member once with a writeback load where the original reloads it from the object (a weak-handle release), and the reverse in the two hash-map copies (address formed before a reference-count compare in the original).
+- Compare chains: guard polarity, a `kind == N && ptr` test emitted as a null check first, an `fccmp` chain in another order, a bool tested with `cbnz` instead of a bit test.
+- Store order of adjacent fields: two of the five near results were only this; the permuter fixed one.
+
+Reusable: a pilot of this kind matched about one job in 24 at about $0.14 a job; the permuter on the `order` results was worth one match in five for no model tokens, so it should run on every registers-or-order result before a model retry.
+
+**equiv_test: per-function time and memory limits, by a supervised worker process (#912, 2026-12-04).**
+
+`tools/equiv_test.py` gets per-function limits: `--max-seconds-per-function SECONDS` and `--max-memory-mb MB`. Both are off by default. Without them the run takes the same path as before and no committed verdict changes. Until now an unattended sweep needed an outside driver to kill a whole invocation when one function grew past what the machine could hold, and every other function in that invocation was lost with it (2026-12-04: three drafts went past a 10 GB cap).
+
+**Mechanism: a supervised worker process.** With a limit set, the process judges nothing itself. It starts a worker, the same command line in a child process (a wrapper script that patches the module works too, since the worker reruns `sys.orig_argv`). The worker judges the functions in order. Before each one it writes that function's row to a "starts" file, and it appends each verdict to the progress `.jsonl`. The supervisor polls every second. It measures the worker's whole process tree (`tree_memory`; on Windows a venv's `python.exe` is a launcher, so the real interpreter is its child) and the current function's wall-clock time. When a limit is passed it kills the tree (`kill_tree`), gives that function a limit verdict, and starts a new worker. The new worker takes every verdict reached so far as resumed and goes on with the next function. A worker that crashes while judging a function gives that function a limit verdict too (`exit`). The summary, `--json` and `--write` happen once, in the supervisor (`finish()`, moved out of `main()`), from the last worker's complete list.
+
+I chose a child process over in-process checks because a kill cannot leave shared state half updated. The worker's memory goes with it. Only the supervisor writes the table, and only at the end. The files a worker writes are either replaced whole (the P-code cache, through a temporary file and a rename) or rewritten by the next worker (objects, mutants). The other option was an asynchronous exception at a cooperative check, like `bounded()` for the cross-check. That can arrive between any two bytecodes of a cache update. It also could not have used an object count as its measure (see below).
+
+**Limit verdict: `inconclusive`, never recorded.** Its detail reads `limit: memory (past N MB after T s)` or `limit: time (...)`, and `--json` gets a `"limit"` field. `--write` writes nothing for it. The row the function already had stays as it was, including under `--rejudge`, which would otherwise take it out. A limit describes what the machine could afford, not what the function does. `--resume` does not take a limit verdict either, so a later run with more headroom judges the function again. A proved function stopped during its cross-check also gets the limit verdict, and its detail says the proof holds. This differs from `cross_check()`'s own bound, which leaves the function proved. The new limits grant nothing; a `--cross-check-memory` below `--max-memory-mb` lets the old bound act first.
+
+**Where the memory goes** (0x7100d4db00, profiled in one process). It is not the oracle's first inputs: 8 kept runs and about 1.16 GB of process memory after `more_inputs`. It is `hardened_rounds`. `hardened_inputs` plans 1,032 extra runs of the original for this function (512 alias shapes, the most `ALIAS_LIMIT` allows, plus a CLOBBER twin of each and of every kept input). Each run is appended to `oracle.orig_runs[a]` and kept alive until the comparison. Memory grew steadily with them: 2.2 GB at 415 runs, 8.6 GB at 737, and 9 GB (the profile's cap) at 754, which is 754 of the roughly 1,040 runs that would be kept. Later alias inputs make longer runs: about 3 MB of `events` per run (the per-byte memory deltas each checkpoint records, the tuple built in `pcode_emu.Machine`), then `stale_ev`, `traced` and `call_log`. tracemalloc saw much less live data than the process held (1.3 GB traced at 5 GB), so the rest is allocator retention around those runs. An in-process count of objects would have missed it, which is a second reason to measure the process. #904 already shows the memory comes back once the runs are released.
+
+**No peak reduction is included.** The lever is clear: compare each hardened run against the lift as it is made and keep only what coverage, `LAST` and the mutant gate read, or store `events` deltas more compactly. Either changes what `check()` and `survivor()` see, so neither is cheap enough here to show unchanged verdicts. It is left for its own change.
+
+**Measured** with `--max-memory-mb 6144 --max-seconds-per-function 1200`, on the three drafts last night's driver killed, in one invocation:
+
+| draft | verdict | peak | time |
+|---|---|---|---|
+| 0x7100d4db00 (484 bytes) | inconclusive, limit: memory | 6.0 GB | 176 s |
+| 0x71009ebbd8 (484 bytes) | inconclusive, limit: memory | 6.0 GB | 185 s |
+| 0x7100c8dde4 (592 bytes) | inconclusive, limit: memory | 6.0 GB | 417 s |
+
+The memory limit stopped all three, so the time limit never applied. Each stop took 3 to 7 minutes, against 7 to 10 minutes before last night's driver killed them at 10 GB. Each draft would need well over 10 GB to finish. The run ended normally, and its summary reads "3 stopped at a limit: 3 memory; not recorded".
+
+All three in one invocation: without the limits, the driver lost the whole batch each time.
+
+**Verdicts unchanged.** 30 random rows of `data/equivalence.csv` (seed 20261204: 16 behaves, 11 proved, 3 inconclusive), `--rejudge --only`, without `--write`:
+- Supervised (`--max-memory-mb 8000 --max-seconds-per-function 1800`, no limit reached) against unsupervised: 30 of 30 identical verdicts. 29 of 30 have an identical detail and mutant record. The other one is an `inconclusive` row whose coverage figure was 35% in one run and 43% in the other; its search is cut by the 60 s wall-clock `--budget`.
+- Against the committed rows: 28 of 28 judged functions have the same verdict. The other 2 are `inconclusive` rows whose difference is not registers or order, which `--rejudge` without `--any-kind` reports as `not registers`, as before.
+
+A smoke run (3000 MB / 900 s) over a quick draft, 0x7100d4db00 and another quick draft gave `fail`, `limit: memory` after 120 s and `behaves`, with no worker left running.
+
+**Sweep command line, now:**
+`python tools/equiv_test.py --version 2.1.0 --all-drafts --work build/<run>/work --json build/<run>/out.json --max-memory-mb 6144 --max-seconds-per-function 1200` (add `--shard K/N` per process for parallel runs, each with its own `--work` and `--json`; `--resume build/<run>/out.jsonl` to continue a stopped one, which judges limit verdicts again).
+
+Tests: `tools/tests/test_equiv_test.py`, `Limits`. A stand-in worker script covers the time limit, the memory limit (a mocked measure), a worker that crashes, and a run under its limits. Each run gives every function exactly one verdict and goes on after the limit. Other tests check that a limit verdict grants nothing and is not resumed, that `--write` (and `--rejudge --write`) leaves the table as it was, and that another process tree's memory is measured and the whole tree killed. None needs game files.
+
+This is a change to the tools only. It touches no `src/` or `drafts/` file and no verdict.
+
+**Lean kit: prepare.py --from-src for the last mile of functions already in src/ (#911, 2026-12-04).**
+
+The lean kit can now take a function that is already in `src/` and does not match, for the "M last mile" pilot the owner approved on 2026-12-04 (40 jobs: functional `NON_MATCHING(functional)` texts brought to a byte match). Until now `prepare.py` queued only status-U functions not defined in `src/`, and the worker brief deleted the target file on a non-match, so the kit could not be pointed at an M function by configuration alone.
+
+- `prepare.py --from-src` (with `--addrs`): queues functions of status M or m that are defined in exactly one `src/` file (others are listed as left out, with their status and file count). The target is that file. The context opens with `ALREADY IN src/`, then the file's text (cut at `--prior-draft-chars`, as a prior draft is) and its difference from the original, graded once at prepare time with `trymatch.py` into `build/lean/obj/prep_<stem>/`, outside any job's attempt count. Reference matches, `--order nearest` and `--ghidra` work as for U functions. `config.json` records `from_src`, and each queue entry `in_src` (status, score, KIND, whether it matches as it is).
+- `worker.md`, "A target already in src/": edit the file in place, the target function only; start from the behaving text and change how it is written, not what it does; on a match delete the `NON_MATCHING` comment; otherwise never delete the file (the coordinator puts the committed text back), and write a `registers` or `order` result to `build/lean/drafts/<addr>.cpp` for the permuter and the proof.
+- `coord.py file` never files such a function as a draft (it would otherwise move the file out of `src/` into `drafts/`). This is a verifier file of the kit (`verifiers.py`): a lean run prepared before this merge keeps working only in a worktree at its own commit, since `try.py` refuses when a verifier differs from the hash recorded at prepare time.
+- `COORDINATOR.md`, step 2: how a last-mile batch lands: step 5 as written stages the matches, `git checkout -- src/` restores every other file from the index, step 6 files nothing, and after `check.py --update` `equiv_test.py --prune --write` takes out the matched functions' `behaves` rows.
+- Tests: the defining-file map, the context's opening block and its cut, the brief's new section, and that `file` leaves a from-src function alone.
+
+Tried on the pilot's 40 functions in a scratch worktree with its own `build/`: see the pilot's notes (not tracked). No `src/` or `drafts/` file changes here, so no `Verifier-Change` trailer is needed.
 
 **Drafts: 53 land as functional after the 2026-12-04 any-kind sweep (#909, 2026-12-04).**
 

@@ -31,7 +31,7 @@ memory limit of T6 (#881).
 | Q8 | Stale derived files and files near the 1 MB limit | partly done: the journal is rolled over by hand (`docs/JOURNAL_through_2026-11-22.md`, `..._2026-11-24.md`); one refresh command, `tools/refresh.py` (#896, first used for the round of #895 to #905) | `journal_sync.py` rolling the journal by itself; `data/names.csv` (741 KB) split by address range. Over 600 KB on 2026-12-01: `data/names.csv`, `docs/JOURNAL.md` (688 KB then, larger after this round), `data/functions/main_0c.csv` (650 KB) and both rolled journals (809 and 745 KB) | a pull request |
 | Q9 | Files by unit: 2,175 of 7,559 hand-written sources are still `fn_<addr>.cpp`; address-slice directories remain (`src/game_lo/`, `game_hi/`, `game_s*`, ...); units under both `UnkTU<N>` and `UnkUnit<N>` | open, no campaign | Each class batch moves its files with `tools/unit_move.py` | none of its own |
 | Low: `tools/trymatch.py`, `tools/equiv_test.py` | Objects named by stem collide (`--obj-dir` is the workaround); `equiv_test.py --write` rewrote `data/equivalence.csv` with no lock | partly done: the table lock, #896 (`data/equivalence.csv.lock` around `--write`, `--write-from`, `--prune --write` and `--restamp --write`) | Take the run lock; name objects by path. (`port_addresses.py`'s part is on hold) | hours |
-| Low: `tools/equiv_test.py`, one function's memory | Since #904 a process releases each function's runs once its verdict is recorded and returns to about 1.25 GB, but one function can still hold several GB while it is judged (5 GB for one 220-byte draft); the three drafts the 2026-12-03 sweep skipped (0x710006981c, 0x7100debf3c, 0x71006ebca4) probably stopped on this | in progress (2026-12-04): a worker is adding the bound | A per-function memory bound like the cross-check's `--cross-check-memory`, recorded as inconclusive; then judge the three, and the 300 largest drafts the 2026-12-04 sweep did not reach | hours |
+| Low: `tools/equiv_test.py`, one function's memory | Since #904 a process releases each function's runs once its verdict is recorded and returns to about 1.25 GB, but one function can still hold several GB while it is judged (5 GB for one 220-byte draft); the three drafts the 2026-12-03 sweep skipped (0x710006981c, 0x7100debf3c, 0x71006ebca4) probably stopped on this | done: per-function limits by a supervised worker process (#912, `--max-memory-mb`, `--max-seconds-per-function`; a limit verdict is `inconclusive` and never written); the 304 drafts no sweep had judged were swept with them (#918). Three drafts need more than 10 GB and were left out (0x7100d4db00, 0x71009ebbd8, 0x7100c8dde4) | A lower peak: compare each hardened run as it is made, or store its events more compactly (#912, "No peak reduction"); its own change | hours |
 | Low: `drafts/` index | `drafts/base/global/CRntVector/AssetName_pilot.cpp` has no row in `drafts/INDEX.csv` (2,250 files, 2,249 rows) | partly done: the 16 rows of matched functions and the five matching drafts were settled in #835 and #843; #883 left the pilot unindexed on purpose: it is not one function's draft but a pilot instantiating six `CRntVector<AssetName>` members, five of which match in `src/` now, and the index holds one draft per address, so filing it would replace the draft of the sixth (`InsertMove`, 0x710001ead8), whose note already points at it | Delete the pilot once 0x710001ead8 is settled, or leave it; refresh `drafts/README.md` | minutes |
 | Low: instruction quotes | Backticked instruction quotes in some sources and docs | open, ongoing | Reword in prose as each file is next edited (T7 covers new text) | none of its own |
 | Low: `src/game/UnkTU2668/UnkTU2668_Lua_ovb0211.cpp` | The formatter writes past its 0x400-byte buffer into the bytes after it, as the original does | open | Keep the code; say at the buffer's declaration that the second buffer follows it | minutes |
@@ -230,8 +230,9 @@ their files still existing.
     definition is typed differently from the tree's declaration; eight whose callee's prototype differs from its
     definer's; five with a local copy of a header's declaration whose types differ (0x71005447a0, 0x7100767ba0,
     0x710099bf20, 0x7100afa6ec, 0x7100c99be8). They join the groups still held from #905 under (b).
-    The sweep covered 1,138 drafts; about 300 of the largest are not reached, and wait for the memory bound
-    (the equiv_test row above).
+    The sweep covered 1,138 drafts; the rest were swept under the per-function limits in #918 (item (q)).
+    #917 landed 48 of the held drafts of (b) and (l) (2 matching, 6 proved, 40 functional) and lists what still
+    holds the others by reason.
   - (m) **Trap, from #909:** `equiv_test.py --prune --write` reads statuses from `data/functions/`; run before
     `check.py --update` it removes the rows of newly promoted functions, which are still U there. Write rows with
     `--write-from` after `check.py --update` (or prune only after it). A `behaves` can also flip when judged
@@ -247,6 +248,22 @@ their files still existing.
     cheap start for `policy_check.py`, `fakematch.py`, `lost_matches.py`); a data-compare baseline in which each
     accepted problem has a written reason and a fixed one is announced; `clang-tidy` on added lines only,
     annotating and not blocking. The rest of the report's ideas are lower value or need an owner decision.
+  - (p) **Open, from #914 to #916 (relocation ceilings):** the owner's standing approval of 2026-12-04 covers
+    inline-helper statics and guards, and a function's own jump tables once compared with the original's
+    (`docs/reference.md`, "Decisions made"); #915 and #916 landed four matches under it. Next: teach `check.py`
+    to verify own-jump-table and guard relocations itself, so such ceilings become unnecessary; meanwhile the
+    three twins of (n) held on the ceiling (0x7100df63a4, 0x710103693c, 0x710109f610) can land under the
+    standing classes if their relocations fall in them.
+  - (q) **Open, from #918:** 13 functions marked minor failed with a difference in a value and are now major:
+    real bugs to fix (listed by address in #918's entry); 18 more differ only before a point where the original
+    faults. Sweep A's 4 held drafts that behave are held on `decl_check` (their notes say why). The band swept
+    (unjudged drafts and minors) yielded 10 `behaves` of 569 and is not worth sweeping again.
+  - (r) **Open, from #913 and #914 (lean kit):** before the next similarity-ordered Sonnet wave, fix `coord.py
+    file` (it grades a draft where the worker's relative includes do not resolve), the CRLF ends of
+    `build/lean/registers.txt` (`permute.py` skips each entry), `coord.py land` (it leaves the matched
+    function's old draft) and `worker.md` (read the target file before the first Edit). The M last-mile line is
+    parked. 0x7100fee9f0's text that removes both barriers waits on one layout for `UnkIdMapNode_b0213` and
+    `UnkIdMapValue_b0213` (a small layout job).
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
