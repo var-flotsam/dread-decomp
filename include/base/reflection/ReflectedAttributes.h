@@ -455,7 +455,7 @@ struct CFunction {  // vtable g_unk_7101a1b460
     virtual u32 ParamAttrCount() const;
     // Slot 13 (fn_710009b6e8): the name. The class's finalization (fn_7100096884) matches a parent's functions to
     // the class's own by it.
-    virtual const base::global::UnkStrId& GetName() const;
+    virtual const base::global::CStrId& GetName() const;
 
     base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
     base::global::CStrId name;
