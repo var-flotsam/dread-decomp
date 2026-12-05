@@ -112,12 +112,6 @@ static inline bool TakeTarget_l51c018(UnkEmmyMovement_l51c018* movement, UnkEmmy
 void fn_710051c018(UnkEmmySearchingAction_b0068* action, bool* fromTarget, bool* played) {
     auto* self = reinterpret_cast<UnkEmmySearchingAction_l51c018*>(action);
     // The requests' arguments, each with a slot of its own.
-    base::reflection::UnkReflTypeIdArg modeA;
-    base::reflection::UnkReflTypeIdArg maskA;
-    base::reflection::UnkReflTypeIdArg modeC;
-    base::reflection::UnkReflTypeIdArg maskC;
-    base::reflection::UnkReflTypeIdArg modeB;
-    base::reflection::UnkReflTypeIdArg maskB;
     *played = false;
     *fromTarget = false;
     base::reflection::ReflectedObject* ai = self->actor->ai;
@@ -130,10 +124,9 @@ void fn_710051c018(UnkEmmySearchingAction_b0068* action, bool* fromTarget, bool*
 
     if (fn_71010cc3a4(movement) == 4) {
         UnkEmmyTarget_l51c018 target;
-        if (movement->locked || fn_710117b348(static_cast<UnkAnimationComponent*>(animation), fn_7100c0f988()) ||
-            !TakeTarget_l51c018(movement, &target)) {
+        if (movement->locked || fn_710117b348(static_cast<UnkAnimationComponent*>(animation), fn_7100c0f988())) {
             fn_7100974798(reinterpret_cast<UnkUnit1444_Event*>(movement->event), 1);
-        } else {
+        } else if (TakeTarget_l51c018(movement, &target)) {
             self->targetPlayed = true;
             self->targetAnimation = target.name->Key();
             self->link.context = self;
@@ -145,7 +138,14 @@ void fn_710051c018(UnkEmmySearchingAction_b0068* action, bool* fromTarget, bool*
         }
     }
 
-    if (fn_71010cc3a4(movement) == 1) {
+    switch (fn_71010cc3a4(movement)) {
+    case 1:
+        base::reflection::UnkReflTypeIdArg modeA;
+        base::reflection::UnkReflTypeIdArg maskA;
+        base::reflection::UnkReflTypeIdArg modeC;
+        base::reflection::UnkReflTypeIdArg maskC;
+        base::reflection::UnkReflTypeIdArg modeB;
+        base::reflection::UnkReflTypeIdArg maskB;
         bool sent;
         if (fn_7100979ef0(movement)) {
             modeA.id = 0;
@@ -170,6 +170,9 @@ void fn_710051c018(UnkEmmySearchingAction_b0068* action, bool* fromTarget, bool*
             *played = true;
             return;
         }
+        break;
+    default:
+        break;
     }
     fn_7100519b48(reinterpret_cast<UnkEmmySearchingAction_b63a3*>(self));
 }

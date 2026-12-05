@@ -1,5 +1,5 @@
 // CChozoCommanderAIComponent's unit (tools/tu_map.py unit 665): the destructor. Its members go last first:
-// the navigation links, a listener, the callback lists, then the attacks and helper parts, then the boss
+// the navigation links, listeners, the callback lists, then the attacks and helper parts, then the boss
 // base destructor (fn_71003ac388). Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
@@ -10,6 +10,7 @@
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChozoCommanderAIComponent.h"
 #include "game/CChozoCommanderAirChargeAttack.h"
+#include "game/CChozoCommanderAttack.h"
 #include "game/CChozoCommanderBeamBurstAttack.h"
 #include "game/CChozoCommanderHypersparkAttack.h"
 #include "game/CChozoCommanderLandingSlamAttack.h"
@@ -22,11 +23,12 @@
 
 extern void* g_unk_7101a36ac0[];  // the component's vtable
 extern void* g_unk_7101a36078[];
-extern void* g_unk_7101a364e8[];
 extern void* g_unk_7101a355b0[];
-extern void* g_unk_7101a35998[];
-void fn_710043348c(void*);
-void fn_7100441658(void*);
+extern void* g_unk_7101a35a10[];
+struct UnkKiGrab_b0266;
+void fn_710043348c(UnkKiGrab_b0266*);
+struct UnkUltimateGrab_441658;
+void fn_7100441658(UnkUltimateGrab_441658*);
 
 struct UnkChozoCallbacksA_l44f230;
 template <>
@@ -86,20 +88,15 @@ struct UnkChozoTriCombo_l44f230 : UnkChozoPartBase_l44f230 {
     ~UnkChozoTriCombo_l44f230() { vtable = g_unk_7101a36190 + 2; }
 };
 
-struct UnkChozoRefPart_l44f230 : UnkChozoPartBase_l44f230 {
-    u8 pad_0x8[0x50];
-    UnkChozoLink_l44f230* ref;  // 0x58
-    void** vt;
-};
-
 struct UnkChozoRefPartA_l44f230 : UnkChozoPartBase_l44f230 {
     u8 pad_0x8[0x50];
     UnkChozoLink_l44f230* ref;  // 0x58
     u8 pad_0x60[8];
     ~UnkChozoRefPartA_l44f230() {
         vtable = g_unk_7101a36078 + 2;
-        if (ref && --ref->ref_count == 0)
-            ref->Release();
+        UnkChozoLink_l44f230* held = ref;
+        if (held && --held->ref_count == 0)
+            held->Release();
     }
 };
 
@@ -108,8 +105,9 @@ struct UnkChozoRefPartF_l44f230 : UnkChozoPartBase_l44f230 {
     UnkChozoLink_l44f230* ref;  // 0x58
     ~UnkChozoRefPartF_l44f230() {
         vtable = g_unk_7101a355b0 + 2;
-        if (ref && --ref->ref_count == 0)
-            ref->Release();
+        UnkChozoLink_l44f230* held = ref;
+        if (held && --held->ref_count == 0)
+            held->Release();
     }
 };
 
@@ -148,7 +146,7 @@ struct UnkChozoNavB_l44f230 {
 struct UnkChozoNavPart_l44f230 : UnkChozoPartBase_l44f230 {
     u8 pad_0x8[0x58];
     UnkChozoNav_l44f230 nav;  // 0x60
-    ~UnkChozoNavPart_l44f230() { vtable = g_unk_7101a35998 + 2; }
+    ~UnkChozoNavPart_l44f230() { vtable = g_unk_7101a35a10 + 2; }
 };
 
 struct UnkChozoLanding_l44f230 : UnkChozoPartBase_l44f230 {
@@ -186,27 +184,25 @@ struct UnkChozoHyper_l44f230 : UnkChozoPartBase_l44f230 {
     ~UnkChozoHyper_l44f230() { vtable = g_unk_7101a358f8 + 2; }
 };
 
-struct UnkChozoZero_l44f230 : UnkChozoPartBase_l44f230 {
-    u8 pad_0x8[0x70];
-    base::global::CRntVector<u32> items;  // 0x78
-    UnkChozoListener_l44f230 listener;    // 0xa0
-    ~UnkChozoZero_l44f230() {
-        vtable = g_unk_7101a36718 + 2;
-        items.Free();
-    }
+// A vector that frees itself when it goes.
+struct UnkChozoItems_l44f230 {
+    base::global::CRntVector<u32> items;
+    ~UnkChozoItems_l44f230() { items.Free(); }
 };
 
-// The listener and the first navigation link, which the original reaches from one base.
+struct UnkChozoZero_l44f230 : UnkChozoPartBase_l44f230 {
+    u8 pad_0x8[0x70];
+    UnkChozoItems_l44f230 items;        // 0x78
+    UnkChozoListener_l44f230 listener;  // 0xa0
+    ~UnkChozoZero_l44f230() { vtable = g_unk_7101a36718 + 2; }
+};
+
+// Two listeners and the first navigation link, which the original reaches from one base.
 struct UnkChozoTail_l44f230 {
-    u8 pad_0x0[0x20];
-    UnkChozoListener_l44f230 listener;  // 0x20
+    UnkChozoListener_l44f230 listener_a;  // 0x0
+    UnkChozoListener_l44f230 listener_b;  // 0x20
     u8 pad_0x40[0x10];
     UnkChozoNav_l44f230 nav_a;  // 0x50
-
-    ~UnkChozoTail_l44f230() {
-        nav_a.~UnkChozoNav_l44f230();
-        listener.~UnkChozoListener_l44f230();
-    }
 };
 
 struct UnkChozoCommander_l44f230 {
@@ -250,7 +246,9 @@ static_assert(__builtin_offsetof(UnkChozoCommander_l44f230, nav_c) == 0x15f70, "
 void fn_710044f230(UnkChozoCommander_l44f230* self) {
     self->vtable = g_unk_7101a36ac0 + 2;
     self->nav_c.~UnkChozoNav_l44f230();
-    self->tail.~UnkChozoTail_l44f230();
+    self->tail.nav_a.~UnkChozoNav_l44f230();
+    self->tail.listener_b.~UnkChozoListener_l44f230();
+    self->tail.listener_a.~UnkChozoListener_l44f230();
     self->list_a.~UnkChozoCallbackListA_l44f230();
     self->list_b.~UnkChozoCallbackListA_l44f230();
     self->list_c.~UnkChozoCallbackListA_l44f230();
@@ -258,8 +256,8 @@ void fn_710044f230(UnkChozoCommander_l44f230* self) {
     self->list_e.~UnkChozoCallbackListA_l44f230();
     self->list_f.~UnkChozoCallbackListB_l44f230();
     self->nav_b.~UnkChozoNavB_l44f230();
-    fn_710043348c(self->pad_0x157f0);
-    fn_7100441658(self->pad_0x150d0);
+    fn_710043348c(reinterpret_cast<UnkKiGrab_b0266*>(self->pad_0x157f0));
+    fn_7100441658(reinterpret_cast<UnkUltimateGrab_441658*>(self->pad_0x150d0));
     fn_71003606c0(self->pad_0x15078);
     self->zero.~UnkChozoZero_l44f230();
     self->part_f.~UnkChozoRefPartF_l44f230();

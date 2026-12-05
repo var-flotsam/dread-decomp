@@ -2,16 +2,13 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkTU2689.h"
 #include "game_s2/UnkChargeComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 WeakHandle* fn_7100d78378(UnkWeakTarget* self);
 struct UnkPlayerMovementD_b0204;
-void fn_71010d80e8(UnkPlayerMovementD_b0204* self, u32 kind);
-void fn_71010d9f88(UnkPlayerMovementD_b0204* self);
-void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind);
-void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c);
 extern void* g_unk_71726dbf68;
 extern base::global::CStrId g_unk_71726dda50;
 extern base::reflection::UnkTunable g_unk_7172a03d80;

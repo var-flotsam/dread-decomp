@@ -12,7 +12,6 @@
 #include "types.h"
 
 struct UnkGroundPlayer_b52;
-bool fn_71010d15b4(UnkGroundPlayer_b52*);
 struct UnkMovementTransitions;
 
 struct UnkFloorSlideFx_b57 {

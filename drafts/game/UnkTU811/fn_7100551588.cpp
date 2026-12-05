@@ -19,7 +19,7 @@ struct UnkEntityWithSound;
 UnkSoundHandle fn_7100d7c374(UnkEntityWithSound* self, void* a, void* b, bool c, bool d, bool e);
 
 using UnkPathMember_l551588 = base::UnkStrIdMemberOf<g_file_path_pool>;
-__attribute__((visibility("hidden"))) extern UnkPathMember_l551588 g_unk_71726e2048;
+static UnkPathMember_l551588 s_path_l551588;
 
 inline const UnkGameManagerIdTable& IdTable_l551588() {
     static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
@@ -48,10 +48,13 @@ struct UnkSoundPath_l551588 {
 };
 
 // Two distances copied as one.
-struct UnkSoundRange_l551588 {
-    f32 min;
-    f32 max;
-};
+typedef u64 __attribute__((aligned(4))) UnkSoundRange_l551588;
+static inline UnkSoundRange_l551588 MakeRange_l551588(f32 min, f32 max) {
+    u32 lo, hi;
+    __builtin_memcpy(&lo, &min, 4);
+    __builtin_memcpy(&hi, &max, 4);
+    return (u64)hi << 32 | lo;
+}
 
 // A sound description with its defaults; destroyed out of line.
 struct UnkSoundDesc_l551588 {
@@ -82,7 +85,7 @@ struct UnkSoundDesc_l551588 {
 
     UnkSoundDesc_l551588()
         : kind(0), field_0x4(0), field_0x8(0), field_0x10(0), name(g_empty_str_id), path(g_empty_file_path_id),
-          position{0.0f, 0.0f, 0.0f}, field_0x34(-1.0f), field_0x38(1.0f), range{500.0f, 2000.0f},
+          position{0.0f, 0.0f, 0.0f}, field_0x34(-1.0f), field_0x38(1.0f), range(MakeRange_l551588(500.0f, 2000.0f)),
           field_0x44(1.0f), field_0x48(0.0f), field_0x4c(0.0f), field_0x50(0.0f), field_0x54(-1.0f),
           field_0x58(-1.0f), field_0x5c(-1.0f), field_0x60(0.5f), field_0x64(5.0f), field_0x68(10.0f),
           field_0x6c(false), field_0x6d(false), field_0x6e(false) {}
@@ -124,13 +127,13 @@ bool fn_7100551588(UnkEmmyAI_l551588* self, const CStrId* message) {
         }
         if (void* animation = self->entity->animation)
             UnkSpitSend(animation, 0x76df0a29ce276deaull, 0x7c5476647f60cdaaull);
-        static UnkSoundDesc_l551588 s_sound asm("g_unk_71726e2320");
+        static UnkSoundDesc_l551588 s_sound;
         s_sound.kind = 6;
-        s_sound.path = g_unk_71726e2048;
+        s_sound.path = s_path_l551588;
         s_sound.field_0x38 = 2.0f;
         s_sound.field_0x6d = true;
         s_sound.field_0x4 = 0;
-        s_sound.range = UnkSoundRange_l551588{100.0f, 5000.0f};
+        s_sound.range = MakeRange_l551588(100.0f, 5000.0f);
         s_sound.field_0x44 = 1.0f;
         fn_7100d7c374(reinterpret_cast<UnkEntityWithSound*>(self->entity), &s_sound,
                       const_cast<CStrId*>(&g_empty_str_id), false, true, true);

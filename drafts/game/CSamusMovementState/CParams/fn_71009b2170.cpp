@@ -1,10 +1,11 @@
 // CSamusMovementState::CParams' unit: while no state change is pending, sends the state machine a request that
 // the track fills in, or else picks its id from the movement's speed and flags. Names and layouts are placeholders.
-#include "../../../game_s2/UnkSpitSend.h"
+#include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMovementComponent.h"
+#include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -116,14 +117,15 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
         if (!flagged) {
             if (speed > 0.0f) {
                 request.params.id = MoveIds().field_0xff0.data->Key();
+                request.params.flags |= 1;
             } else if (boosted) {
                 request.params.id = 0xf646dbcca84b1693;
             } else {
                 request.params.id = MoveIds().field_0xfe8.data->Key();
                 if (reinterpret_cast<UnkMoveView_l9b2170*>(self->movement)->field_0x7e4)
                     request.params.id = 0x4383cd25a060d4e1;
+                request.params.flags |= 1;
             }
-            request.params.flags |= 1;
         } else {
             if (speed > 0.0f)
                 request.params.id = MoveIds().field_0x2198.data->Key();
@@ -136,6 +138,7 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
             request.params.desc[1] = desc.words[1];
         }
     }
-    request.params.flags |= *flags;
+    u32 own = request.params.flags;
+    request.params.flags = *flags | own;
     fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->machine), reinterpret_cast<UnkAirRequest_B71a6*>(&request));
 }

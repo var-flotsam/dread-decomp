@@ -1571,7 +1571,7 @@ address,size,name,name_source,subsystem,status
 0x710044e7fc,1160,CChozoCommanderAIComponent::refl_AddFields,reflection,game/ai,O
 0x710044ec84,356,CChozoCommanderAIComponent::refl_InitClass,reflection,game/ai,O
 0x710044ede8,1096,fn_710044ede8,unknown,game/ai?,U
-0x710044f230,2532,fn_710044f230,unknown,game/ai?,U
+0x710044f230,2532,fn_710044f230,unknown,game/ai?,O
 0x710044fc14,36,fn_710044fc14,unknown,game/ai?,O
 0x710044fc38,788,CChozoCommanderAIComponent_InitAttacksFromCharClass,inferred,game/ai?,O
 0x710044ff4c,172,fn_710044ff4c,unknown,game/ai?,U

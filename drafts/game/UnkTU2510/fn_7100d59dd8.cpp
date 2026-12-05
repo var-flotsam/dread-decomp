@@ -33,22 +33,15 @@ struct UnkTU2510Item : UnkWeakTarget {
 };
 static_assert(__builtin_offsetof(UnkTU2510Item, field_0x60) == 0x60, "UnkTU2510Item layout");
 
-// A counted reference to a weak handle.
-struct UnkTU2510Ref {
-    WeakHandle* handle;
+typedef base::global::CRntVector<WeakHandle*> UnkTU2510RefVector;
 
-    UnkTU2510Ref() : handle(nullptr) {}
-    UnkTU2510Ref(WeakHandle* h) : handle(nullptr) { AssignRef(&handle, h); }
-    UnkTU2510Ref(const UnkTU2510Ref& other) : handle(nullptr) { AssignRef(&handle, other.handle); }
-    ~UnkTU2510Ref() {
-        if (handle) {
-            if (--handle->ref_count == 0)
-                handle->vf_0x10();
-        }
+// Drops one count of a weak handle.
+static inline void DropRef(WeakHandle* handle) {
+    if (handle) {
+        if (--handle->ref_count == 0)
+            handle->vf_0x10();
     }
-};
-
-typedef base::global::CRntVector<UnkTU2510Ref> UnkTU2510RefVector;
+}
 
 // Grows the array to at least `capacity` elements.
 void fn_7100864cec(UnkTU2510RefVector* self, u32 capacity);
@@ -67,7 +60,10 @@ struct UnkTU2510Owner {
 static_assert(__builtin_offsetof(UnkTU2510Owner, field_0x5c) == 0x5c, "UnkTU2510Owner layout");
 static_assert(__builtin_offsetof(UnkTU2510Owner, field_0x90) == 0x90, "UnkTU2510Owner layout");
 
-static inline void PushRef(UnkTU2510RefVector* v, const UnkTU2510Ref& value) {
+// Appends a counted reference to `handle`.
+static inline void PushRef(UnkTU2510RefVector* v, WeakHandle* handle) {
+    if (handle)
+        ++handle->ref_count;
     u32 n = v->count;
     u32 new_capacity = v->capacity;
     if (new_capacity <= n && v->step != 0)
@@ -76,19 +72,48 @@ static inline void PushRef(UnkTU2510RefVector* v, const UnkTU2510Ref& value) {
         for (;;) {
         }
     fn_7100864cec(v, new_capacity);
-    new (&v->data[v->count]) UnkTU2510Ref(value);
+    WeakHandle** slot = &v->data[v->count];
+    *slot = nullptr;
+    if (handle) {
+        DropRef(*slot);
+        *slot = handle;
+    }
     ++v->count;
+    DropRef(handle);
 }
 
+// Removes the reference at `index`, moving the later ones down.
 static inline void EraseRef(UnkTU2510RefVector* v, u32 index) {
     if (index < v->count) {
-        v->data[index].~UnkTU2510Ref();
+        DropRef(v->data[index]);
         for (u64 i = index; i < v->count - 1; ++i) {
-            new (&v->data[i]) UnkTU2510Ref(v->data[i + 1]);
-            v->data[i + 1].~UnkTU2510Ref();
+            WeakHandle* next = v->data[i + 1];
+            v->data[i] = nullptr;
+            if (next) {
+                ++next->ref_count;
+                DropRef(v->data[i]);
+                v->data[i] = next;
+            }
+            DropRef(v->data[i + 1]);
         }
         v->count = v->count - 1;
     }
+}
+
+// The weak handle of `target`, created on first use (count set before the vtable).
+static inline WeakHandle* WeakHandleOf(UnkWeakTarget* target) {
+    WeakHandle** slot = target->vf_0x28();
+    if (!slot)
+        return nullptr;
+    WeakHandle* handle = *slot;
+    if (!handle) {
+        handle = static_cast<WeakHandle*>(fn_71000839a0(0x18, 0x3e));
+        handle->ref_count = 0;
+        *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];
+        handle->target = target;
+        AssignRef(slot, handle);
+    }
+    return handle;
 }
 
 void fn_7100d59dd8(UnkTU2510Owner* self) {
@@ -96,15 +121,17 @@ void fn_7100d59dd8(UnkTU2510Owner* self) {
         return;
 
     self->field_0x5c = 0;
-    self->field_0x90.Clear();
+    for (u32 i = 0; i < self->field_0x90.count; ++i)
+        DropRef(self->field_0x90.data[i]);
+    self->field_0x90.count = 0;
     fn_7100864cec(&self->field_0x90, self->field_0x8.count);
 
     base::global::CRntVector<void*> active(5);
     active.Reserve(self->field_0x8.count);
 
-    UnkTU2510Ref* it = self->field_0x8.data;
-    while (it != &self->field_0x8.data[self->field_0x8.count]) {
-        WeakHandle* handle = it->handle;
+    WeakHandle** it = self->field_0x8.data;
+    while (&self->field_0x8.data[self->field_0x8.count] != it) {
+        WeakHandle* handle = *it;
         UnkTU2510Item* item = handle ? static_cast<UnkTU2510Item*>(handle->target) : nullptr;
         if (!item) {
             u32 index = (u32)(it - self->field_0x8.data);
@@ -113,15 +140,13 @@ void fn_7100d59dd8(UnkTU2510Owner* self) {
             continue;
         }
         if (item->field_0x28) {
+            u32 index = self->field_0x90.count;
             item->field_0x30 = self;
-            item->field_0x38 = self->field_0x90.count;
-            {
-                UnkTU2510Ref ref(GetWeakHandle(item));
-                PushRef(&self->field_0x90, ref);
-            }
+            item->field_0x38 = index;
+            PushRef(&self->field_0x90, WeakHandleOf(item));
             if (item->field_0x60)
                 item->vf_0x98();
-            active.PushBack(&item->field_0x40);
+            active.PushBackCopy(item->field_0x40);
             self->field_0x5c |= item->vf_0x58();
         }
         ++it;

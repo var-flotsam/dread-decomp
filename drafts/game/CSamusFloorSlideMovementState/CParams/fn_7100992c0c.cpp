@@ -1,7 +1,7 @@
 // The CSamusFloorSlideMovementState::CParams unit: ends the floor slide in the way fn_7100995c28 picks.
 // Plays the end-wall request (kind 2), the end request the end track fills in, or a plain action for kinds
 // 1, 3 and 4, then sets the state to 3 and grows the body back. Names and layouts are placeholders.
-#include "../../../game_s2/UnkSpitSend.h"
+#include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -64,7 +64,6 @@ struct UnkFloorSlide_l992c0c {
 };
 
 s32 fn_7100995c28(UnkFloorSlide_l992c0c* self, s32 arg);
-bool fn_71010d15b4(UnkGroundPlayer_b52*);
 void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
 
 using base::reflection::UnkReflTypeIdArg;
@@ -131,7 +130,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
     } else {
         switch (kind) {
             // Declared before the first case label: no lifetime markers, so each keeps a slot of its own.
-            u32 aimMode;  // only the id word: a 4-byte slot of its own
+            alignas(8) u32 aimMode;  // only the id word, in a slot of its own
             UnkReflTypeIdArg aimMask;
             UnkReflTypeIdArg groundMode, groundMask;
             UnkReflTypeIdArg airMode, airMask;

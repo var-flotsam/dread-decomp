@@ -21,8 +21,6 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-bool fn_71010d15b4(UnkGroundPlayer_b52*);
-
 extern UnkDesc_SpitSend g_unk_7172769764;
 
 // A reference to a counted object, released when the count drops to zero.

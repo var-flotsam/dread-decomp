@@ -1,4 +1,4 @@
-// CChozoWarriorXChangeWallAttack's unit (tools/tu_map.py): its event handler. On a kind-1 event with a fixed
+// CChozoWarriorXChangeWallAttack's unit: its event handler. On a kind-1 event with a fixed
 // id it sends the owner's tracked object a mode-2 request under the AI's id and unhooks the attack's link;
 // on a named "attack_walljump_end" event it hands the effect sink a kind-3 block and sends a fixed request.
 // Names and layouts are placeholders.
@@ -129,9 +129,7 @@ start:
                 UnkEffectSink* sink = self->owner->field_0x218;
                 ReflectedObject* ai = self->owner->field_0x240;
                 ReflectedObject* warrior = ai && IsChozoWarrior_l480aa8(ai) ? ai : nullptr;
-                if (sink == nullptr || warrior == nullptr)
-                    return true;
-                {
+                if (sink && warrior) {
                     if (void* target = self->owner->field_0x220) {
                         UnkWallParams_l480aa8 params;
                         params.field_0xc = 0;

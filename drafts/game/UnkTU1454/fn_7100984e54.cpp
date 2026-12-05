@@ -73,14 +73,18 @@ struct UnkGrappleLink_l984e54 {
     UnkGrappleStateParams_l984e54* state;
 };
 
+struct UnkPair_l984e54 {
+    f32 a;
+    f32 b;
+};
+
 struct Unk_l984e54 {
     u8 pad_0x0[0x8];
     UnkGrappleLink_l984e54* link;
     u8 pad_0x10[0x3c4 - 0x10];
     f32 value;
     s32 kind;
-    f32 field_0x3cc;
-    f32 field_0x3d0;
+    UnkPair_l984e54 pair;
     u8 pad_0x3d4[0x3e4 - 0x3d4];
     f32 sign;
 };
@@ -91,10 +95,9 @@ static inline u64 TableKey(u32 offset) {
 }
 
 void fn_7100984e54(Unk_l984e54* self, UnkSwingInfo_l984e54* info, f32 value, s32 kind) {
-    self->value = value;
     self->kind = kind;
-    self->field_0x3cc = 0.0f;
-    self->field_0x3d0 = 0.0f;
+    self->value = value;
+    self->pair = UnkPair_l984e54{0.0f, 0.0f};
     switch (kind) {
     case 1:
         base::reflection::UnkReflTypeIdArg track_mode;
@@ -116,20 +119,23 @@ void fn_7100984e54(Unk_l984e54* self, UnkSwingInfo_l984e54* info, f32 value, s32
             fn_710117b08c(animation, &query);
             UnkTrackRecord_l984e54* record = reinterpret_cast<UnkTrackRecord_l984e54*>(query.result);
             if (record && record->name.data != &g_string_pool->empty) {
+                u64 track_key = record->name.data->Key();
                 track_mode.id = 1;
                 track_mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, record->name.data->Key(), 0xf4061ff25a2163d6, &track_mode, &g_unk_710164b958,
+                CAnimationComponent_SendActionToTrack(animation, track_key, 0xf4061ff25a2163d6, &track_mode, &g_unk_710164b958,
                               &g_unk_7172769740, &track_mask);
             } else {
+                u64 grapple_key = TableKey(0x1278);
                 grapple_mode.id = 1;
                 grapple_mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, TableKey(0x1278), 0xf4061ff25a2163d6, &grapple_mode, &g_unk_710164b958,
+                CAnimationComponent_SendActionToTrack(animation, grapple_key, 0xf4061ff25a2163d6, &grapple_mode, &g_unk_710164b958,
                               &g_unk_7172769740, &grapple_mask);
             }
         } else if (info->field_0x49) {
+            u64 side_key = TableKey(0x12a8);
             side_mode.id = 1;
             side_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, TableKey(0x12a8), 0xf4061ff25a2163d6, &side_mode, &g_unk_710164b958,
+            CAnimationComponent_SendActionToTrack(animation, side_key, 0xf4061ff25a2163d6, &side_mode, &g_unk_710164b958,
                           &g_unk_7172769740, &side_mask);
         } else {
             default_mode.id = 1;
@@ -137,7 +143,7 @@ void fn_7100984e54(Unk_l984e54* self, UnkSwingInfo_l984e54* info, f32 value, s32
             CAnimationComponent_SendActionToTrack(animation, 0x5c3ed5663c71384c, 0xf4061ff25a2163d6, &default_mode, &g_unk_710164b958,
                           &g_unk_7172769740, &default_mask);
         }
-        self->field_0x3d0 = 0.0f;
+        self->pair.b = 0.0f;
         f32 current;
         current = self->value;
         self->sign = (current > 0.0f) - (current < 0.0f);

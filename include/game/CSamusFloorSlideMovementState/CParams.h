@@ -8,6 +8,8 @@
 
 struct UnkSlideState_ovb0004;
 struct UnkMovementTransitions;
+struct UnkFloorSlide_l992c0c;
+bool fn_7100992c0c(UnkFloorSlide_l992c0c* self);
 void fn_7100997128(UnkMovementTransitions* self, const u32* state);
 void fn_7100992724(UnkSlideState_ovb0004* self);
 // The slide collider's name.

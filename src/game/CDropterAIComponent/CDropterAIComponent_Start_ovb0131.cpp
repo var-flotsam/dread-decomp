@@ -74,9 +74,6 @@ void fn_71004ee434(UnkDropterAI_ovb0131* self, void* arg) {
     fn_71004ee590(reinterpret_cast<UnkDropterHit_b58*>(self));
 }
 
-struct UnkDropterHitAI_ovb0131;
-void fn_71004ec714(UnkDropterHitAI_ovb0131* self, bool flag);
-
 static inline void SetSectionBool(CBlackboard* blackboard, const CStrId& section, UnkPropertyName* name, bool* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
@@ -151,5 +148,5 @@ void CDropterAIComponent_StartDyingOnMessage(UnkDropterHitAI_ovb0131* self, UnkD
     msg->handled = true;
     if (msg->flags & 0x40000)
         block->dying_hit = true;
-    fn_71004ec714(self, false);
+    fn_71004ec714(reinterpret_cast<UnkDropterSelf_l4ec714*>(self), 0);
 }

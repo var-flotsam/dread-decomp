@@ -1,6 +1,6 @@
 // CDropterAIComponent unit: sets the dropter's state (+0x14864) and runs the state's entry: animation, timeline
 // ids, effects and render item of the owner. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCollisionComponent.h"
 #include "game/CDropterAIComponent.h"
@@ -91,19 +91,11 @@ void fn_71004ec714(UnkDropterSelf_l4ec714* self, u32 state) {
         fn_710114fe8c(self->owner->effects, 0x1865cf2096e1d55dull, 1, 0);
         break;
     }
-    case 1:
-        block->value = block->config->stateValue1;
-        fn_71001be020(block->holder->object, g_unk_71726db108);
-        if (block->renderLink) {
-            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(block->renderLink->item), 0);
-            block->renderLink = nullptr;
-        }
-        break;
-    case 2:
+    case 3:
         block->value = 0;
         fn_710114fe8c(self->owner->effects, 0x1865cf2096e1d55dull, 0, 0);
         break;
-    case 3: {
+    case 1: {
         UnkWorld* effects = self->owner->effects;
         fn_710114fe8c(effects, 0x1865cf2096e1d55dull, 0, 0);
         fn_710114fe8c(effects, 0xb1fd954dc1d337abull, 0, 0);
@@ -121,5 +113,13 @@ void fn_71004ec714(UnkDropterSelf_l4ec714* self, u32 state) {
         fn_7100861148(self->owner->collision);
         break;
     }
+    case 2:
+        block->value = block->config->stateValue1;
+        fn_71001be020(block->holder->object, g_unk_71726db108);
+        if (UnkDropterRenderLink_l4ec714* link = block->renderLink) {
+            fn_71002199d8(g_unk_7101d47300, reinterpret_cast<UnkItemBase_71011a91c4*>(link->item), 0);
+            block->renderLink = nullptr;
+        }
+        return;
     }
 }
