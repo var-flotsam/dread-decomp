@@ -2450,7 +2450,7 @@ address,size,name,name_source,subsystem,status
 0x7100e90e6c,428,fn_7100e90e6c,unknown,unknown,m
 0x7100e91018,228,fn_7100e91018,unknown,engine/reflection?,m
 0x7100e910fc,204,fn_7100e910fc,unknown,unknown,O
-0x7100e911c8,196,fn_7100e911c8,unknown,game/components?,U
+0x7100e911c8,196,fn_7100e911c8,unknown,game/components?,O
 0x7100e9128c,392,fn_7100e9128c,unknown,unknown,O
 0x7100e91414,1556,fn_7100e91414,unknown,unknown,U
 0x7100e91a28,832,fn_7100e91a28,unknown,unknown,U

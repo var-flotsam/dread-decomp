@@ -6,11 +6,10 @@
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1102.h"
+#include "game/UnkTU2704.h"
 #include "game/UnkXParasiteAI.h"
 #include "game/UnkXParasiteResult.h"
 #include "types.h"
-
-bool fn_710112a3bc(void* holder);
 
 using base::math::CVector3D;
 static inline CVector3D Pos(const UnkActor* a) { return {a->field_0x44, a->field_0x54, a->field_0x64}; }

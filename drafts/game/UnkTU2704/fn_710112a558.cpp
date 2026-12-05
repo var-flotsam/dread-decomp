@@ -12,11 +12,15 @@
 #include "game/CBombGun.h"
 #include "game/CDrop.h"
 #include "game/CSpawnPointComponent.h"
+#include "game/UnkCollisionShape.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkSubAreaGuiCache.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU2523.h"
+#include "game/UnkTU2704.h"
+#include "game/UnkTU2729.h"
 #include "game/UnkTU2734.h"
 #include "game/UnkTU344.h"
 #include "game/UnkTU54.h"
@@ -35,15 +39,12 @@ struct UnkActorDef_A1b71;
 struct UnkActorDefEntry_A1b71;
 struct UnkActor;
 
-bool fn_710112a3bc(void* holder);
 bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
 bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
 void fn_710112ab08(CSpawnPointComponent* self, UnkVec3f* pos, UnkVec3f* angle);
 
-// Debug switches: bit 4 checks the sub-area cache before spawning.
-extern u32 g_unk_7172a0ba4c;
 // The Autector's tunable.
 extern UnkTunable g_unk_71726bdb98;
 
@@ -52,12 +53,6 @@ struct UnkAutectorTunable_l12a558 : UnkTunable {
     bool field_0x30;
 };
 
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
-struct UnkCollisionShape {
-    u8 data[0xc0];
-};
 struct UnkBox2D {
     f32 min_x, min_y, max_x, max_y;
 

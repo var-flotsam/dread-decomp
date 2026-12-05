@@ -8,6 +8,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "engine/scene/UnkToggle.h"
+#include "game/UnkFadeQuads_ovb0259.h"
 #include "game/UnkQuadNode_ovb0259.h"
 #include "game/UnkQuadRender_ovb0259.h"
 #include "game/UnkRenderManager.h"
@@ -28,16 +29,8 @@ struct UnkWhiteTexture_ovb0259 {
 };
 extern UnkWhiteTexture_ovb0259 g_unk_71726b21e8 __attribute__((visibility("hidden")));
 
-struct UnkQuadNode_ovb0259;
 struct UnkMinimapVec3;
 struct UnkStruct_710020a5a0;
-
-struct UnkFadeQuads_ovb0259 {
-    UnkQuadNode_ovb0259* second;  // 0x0
-    UnkQuadNode_ovb0259* first;   // 0x8
-    f32 field_0x10;
-    f32 field_0x14;
-};
 
 void fn_710035d7bc(UnkFadeQuads_ovb0259* self) {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726b21e8.guard), __ATOMIC_ACQUIRE) & 1), 0)) {
@@ -51,8 +44,8 @@ void fn_710035d7bc(UnkFadeQuads_ovb0259* self) {
         return;
     u32 n = g_unk_71726b21d4;
     f32 y = (f32)n * 0.04f - 0.5f;
-    self->field_0x10 = 0.1f;
-    self->field_0x14 = y;
+    self->origin.x = 0.1f;
+    self->origin.y = y;
     g_unk_71726b21d4 = n + 1;
     UnkRenderManager* manager = g_unk_7101d47300;
     {
@@ -81,8 +74,8 @@ void fn_710035d7bc(UnkFadeQuads_ovb0259* self) {
         u32 pos[3];
         void* node = self->second->node;
         u32 lo, hi;
-        __builtin_memcpy(&lo, &self->field_0x10, 4);
-        __builtin_memcpy(&hi, &self->field_0x14, 4);
+        __builtin_memcpy(&lo, &self->origin.x, 4);
+        __builtin_memcpy(&hi, &self->origin.y, 4);
         pos[0] = lo;
         pos[1] = hi;
         pos[2] = 0;

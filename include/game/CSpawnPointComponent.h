@@ -121,3 +121,7 @@ static_assert(__builtin_offsetof(CSpawnPointComponent, wpXCellActivationAreaShap
 static_assert(__builtin_offsetof(CSpawnPointComponent, tDynamicSpawnPositions) == 0x358, "CSpawnPointComponent layout");
 static_assert(__builtin_offsetof(CSpawnPointComponent, voActorBlueprint) == 0x390, "CSpawnPointComponent layout");
 static_assert(sizeof(CSpawnPointComponent) == 0x3b8, "CSpawnPointComponent layout");
+
+// Whether the spawn point may spawn now (`time` is checked against fTimeToActivate; a negative one passes),
+// the check a derived spawn point's own check passes on (drafted in drafts/game/UnkTU2704/fn_710112a558.cpp).
+bool fn_710112a558(CSpawnPointComponent* self, f32 time);

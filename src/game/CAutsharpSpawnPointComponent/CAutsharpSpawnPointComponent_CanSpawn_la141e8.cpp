@@ -5,6 +5,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkRefHandle.h"
 #include "base/math/CVector.h"
+#include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2523.h"
@@ -36,10 +37,8 @@ struct UnkAutsharpLinkRef_la141e8 : base::UnkRefCounted {
     void* object;  // 0x10
 };
 
-struct UnkAutsharpSpawn_la141e8 {
-    u8 pad_0x0[0x30];
-    UnkActor* owner;  // 0x30
-    u8 pad_0x38[0x3b8 - 0x38];
+// The component: a spawn point (fn_710112a558 is the base check) with the side, the link and the flag.
+struct UnkAutsharpSpawn_la141e8 : CSpawnPointComponent {
     s32 side;  // 0x3b8: 0 the player left of the owner, 1 right of it, 2 not beside it
     u8 pad_0x3bc[0x3c8 - 0x3bc];
     u8 link_source[0x28];  // 0x3c8
@@ -51,8 +50,6 @@ struct UnkAutsharpSpawn_la141e8 {
 static_assert(__builtin_offsetof(UnkAutsharpSpawn_la141e8, side) == 0x3b8, "layout");
 static_assert(__builtin_offsetof(UnkAutsharpSpawn_la141e8, link) == 0x3f8, "layout");
 static_assert(__builtin_offsetof(UnkAutsharpSpawn_la141e8, sent) == 0x400, "layout");
-
-bool fn_710112a558(UnkAutsharpSpawn_la141e8* self);
 
 // The tracker of the linked object, the handle to it fetched on first use; null without a link.
 static inline UnkTracker* LinkedTracker(UnkAutsharpSpawn_la141e8* self) {
@@ -74,8 +71,8 @@ static inline f32 Margin(UnkActor* player) {
     return player->field_0x37c + player->field_0x37c + 50.0f;
 }
 
-bool fn_7100a141e8(UnkAutsharpSpawn_la141e8* self) {
-    bool ready = fn_710112a558(self);
+bool fn_7100a141e8(UnkAutsharpSpawn_la141e8* self, f32 time) {
+    bool ready = fn_710112a558(self, time);
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkTracker* tracker = LinkedTracker(self);
     UnkAutsharpArea_la141e8* area =
@@ -94,16 +91,16 @@ bool fn_7100a141e8(UnkAutsharpSpawn_la141e8* self) {
 
     switch (self->side) {
     case 0:
-        if (self->owner->field_0x44 - Margin(player) < player->field_0x44)
+        if (self->Owner<UnkActor>()->field_0x44 - Margin(player) < player->field_0x44)
             return false;
         break;
     case 1:
-        if (self->owner->field_0x44 + Margin(player) > player->field_0x44)
+        if (self->Owner<UnkActor>()->field_0x44 + Margin(player) > player->field_0x44)
             return false;
         break;
     case 2:
-        if (player->field_0x44 < self->owner->field_0x44 + Margin(player) &&
-            player->field_0x44 > self->owner->field_0x44 - Margin(player))
+        if (player->field_0x44 < self->Owner<UnkActor>()->field_0x44 + Margin(player) &&
+            player->field_0x44 > self->Owner<UnkActor>()->field_0x44 - Margin(player))
             return false;
         break;
     }
@@ -112,9 +109,9 @@ bool fn_7100a141e8(UnkAutsharpSpawn_la141e8* self) {
         return false;
     if (fn_7101053a7c(g_unk_7101d47310->field_0x1040))
         return false;
-    if (!fn_7100d7bea0(self->owner, 0))
+    if (!fn_7100d7bea0(self->Owner<UnkActor>(), 0))
         return false;
-    void* target = self->owner->field_0x220;
+    void* target = self->Owner<UnkActor>()->field_0x220;
     if (!target)
         return true;
     // UnkSpitSend written out, so that the point keeps the top stack slot.

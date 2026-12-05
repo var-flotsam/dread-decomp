@@ -1,14 +1,19 @@
+// Unit 441's fade quads: each frame, sizes the bar to `t` and colours it green, yellow or red by thirds,
+// placing it left-aligned on the back; releases both instead when the AI tunables' flag is clear or the
+// camera controller is of the class fn_71010e7f90 gives. Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkCameraCtrl.h"
+#include "game/UnkFadeQuads_ovb0259.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU223.h"
+#include "game/UnkTU287.h"
+#include "game/UnkTU441.h"
 #include "types.h"
-
-extern u32 g_unk_71726b21d4 __attribute__((visibility("hidden")));  // live pairs
 
 // The AI tunables (g_unk_71727bc558) as this function reads them.
 struct UnkTunableBlock_ovb0259 {
@@ -18,28 +23,6 @@ struct UnkTunableBlock_ovb0259 {
 
 struct UnkMinimapVec3;
 struct UnkStruct_710020a5a0;
-void fn_710019c564(void* target, f32 a, f32 b, f32 c, f32 d);
-void fn_710020a4c4(void* p, const UnkMinimapVec3& pos);
-void fn_710020a5a0(UnkStruct_710020a5a0* self, const base::math::CVector2D* scale);
-
-struct UnkQuadRender_ovb0259 {
-    u8 pad_0x0[0x78];
-    void* field_0x78;
-};
-
-struct UnkQuadNode_ovb0259 {
-    u8 pad_0x0[0x18];
-    u8 node[0x160];  // 0x18
-    UnkQuadRender_ovb0259* render;  // 0x178
-};
-
-struct UnkFadeQuads_ovb0259 {
-    UnkQuadNode_ovb0259* second;  // 0x0
-    UnkQuadNode_ovb0259* first;   // 0x8
-    base::math::CVector2D origin;  // 0x10
-};
-
-void fn_710035d7bc(UnkFadeQuads_ovb0259* self);
 
 void fn_710035d5c4(UnkFadeQuads_ovb0259* self, f32 t) {
     bool release = false;

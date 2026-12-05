@@ -15,3 +15,10 @@ UnkQuadNode_ovb0259* fn_710035d9e0(void* pool, const base::global::CFilePathStrI
 void fn_710035d4e0(void* member);
 void fn_710035d4ec(UnkRenderItemPair_b64a2* self);
 void fn_710035d558(UnkRenderItemPair_b64a2* self);
+struct UnkFadeQuads_ovb0259;
+// Creates the pair's two quads once (src/game/UnkTU441/UnkTU441_Fade_ovb0259.cpp).
+void fn_710035d7bc(UnkFadeQuads_ovb0259* self);
+// Sizes, colours and places the bar of the pair for `t` (clamped to [0, 1]); instead releases the pair when
+// the AI tunables' flag at +0x28 is clear or the current camera controller is of the class fn_71010e7f90
+// gives (src/game/UnkTU441/fn_710035d5c4.cpp).
+void fn_710035d5c4(UnkFadeQuads_ovb0259* self, f32 t);

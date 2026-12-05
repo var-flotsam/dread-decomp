@@ -404,7 +404,6 @@ void fn_7100ea9b04(UnkMinimapModifiers* self, u32 size) {
     self->count = size;
 }
 
-UnkMinimapRect fn_7100e94e10();
 void fn_7100205f98(void* xform, f32 fov, f32 near, f32 far, const UnkMinimapVec3* eye);
 void fn_7100145400(UnkMinimapCamera* camera, const UnkMinimapVec3* target);
 
