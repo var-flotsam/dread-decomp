@@ -97,7 +97,7 @@ void fn_71007ea564(UnkForcedAreaTouch_l7e9ee8* self, UnkTouchHit_l7e9ee8* hit, U
 static inline void* Manager_l7e9ee8() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -107,7 +107,7 @@ static inline void* Manager_l7e9ee8() {
 static inline UnkTouchUnit_l7e9ee8* CentralUnit_l7e9ee8() {
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }

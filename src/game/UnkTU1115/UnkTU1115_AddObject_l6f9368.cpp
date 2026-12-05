@@ -46,7 +46,7 @@ void CreateAndRegisterObjectByNameAndId(UnkQueryHolder_b50* holder, UnkQueryTag_
     auto* self = reinterpret_cast<UnkRegistry_l6f9368*>(holder);
     const auto* name = static_cast<const base::global::CStrId*>(data);
     u32 id = mode;
-    UnkRegObj_l6f9368* obj = new (fn_71000839a0(sizeof(UnkRegObj_l6f9368), 4)) 
+    UnkRegObj_l6f9368* obj = new (AllocateObject(sizeof(UnkRegObj_l6f9368), 4)) 
         UnkRegObj_l6f9368(self, *name, id, g_unk_7101a6b7f0);
     self->objects.PushBack(obj);
     AppendU32KeyU64ValueToSmallDictionary(self->index, &id, reinterpret_cast<UnkQueryEntry_b50* const*>(&obj));

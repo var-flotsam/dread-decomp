@@ -88,7 +88,7 @@ struct UnkTag_710031da18;
 static inline void* MusicManager() {
     void* instance = g_unk_71726bc560;
     if (!instance) {
-        instance = fn_71000839a0(0xf18, 0x3f);
+        instance = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }
@@ -213,7 +213,7 @@ struct UnkManagerSub_ovb0008 {
 static inline UnkManagerSub_ovb0008* ManagerSub() {
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

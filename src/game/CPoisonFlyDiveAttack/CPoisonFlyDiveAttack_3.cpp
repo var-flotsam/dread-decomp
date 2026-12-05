@@ -32,7 +32,7 @@ void CPoisonFlyDiveAttack_ClearStateAndReleaseHandle(UnkPoisonFlyDive* self) {
     self->field_0x54 = 0;
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 3));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 3));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

@@ -180,7 +180,7 @@ s32 LaunchCutscene(lua_State* L) {
         }
         UnkPackLoader_b0163* loader = static_cast<UnkPackLoader_b0163*>(g_unk_7172758b20);
         if (!loader) {
-            loader = static_cast<UnkPackLoader_b0163*>(fn_71000839a0(0x40, 0x3f));
+            loader = static_cast<UnkPackLoader_b0163*>(AllocateObject(0x40, 0x3f));
             fn_7101192628(loader);
             g_unk_7172758b20 = loader;
         }
@@ -206,7 +206,7 @@ s32 LaunchCutsceneSyncLoad(lua_State* L) {
         }
         UnkPackLoader_b0163* loader = static_cast<UnkPackLoader_b0163*>(g_unk_7172758b20);
         if (!loader) {
-            loader = static_cast<UnkPackLoader_b0163*>(fn_71000839a0(0x40, 0x3f));
+            loader = static_cast<UnkPackLoader_b0163*>(AllocateObject(0x40, 0x3f));
             fn_7101192628(loader);
             g_unk_7172758b20 = loader;
         }
@@ -247,7 +247,7 @@ bool fn_7100089864(base::file::UnkFileDevice* self, const CFilePathStrId* path);
 
 static inline base::file::UnkFileDevice* FileDevice_b0163() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
@@ -355,7 +355,7 @@ s32 StopMusic(lua_State* L) {
         u32 bits = name ? 1u << fn_7101097578(name) : UnkMaskOf<UnkMusicMaskTag>::All().bits;
         void* manager = g_unk_71726bc560;
         if (!manager) {
-            manager = fn_71000839a0(0xf18, 0x3f);
+            manager = AllocateObject(0xf18, 0x3f);
             fn_7100fd3804(manager);
             g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
         }
@@ -512,7 +512,7 @@ inline u32 UnkSubareaAllMask() {
 static inline void* SubareaManager_b0163() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -690,7 +690,7 @@ s32 LaunchCutsceneAtFrame(lua_State* L) {
         }
         UnkPackLoader_b0163* loader = static_cast<UnkPackLoader_b0163*>(g_unk_7172758b20);
         if (!loader) {
-            loader = static_cast<UnkPackLoader_b0163*>(fn_71000839a0(0x40, 0x3f));
+            loader = static_cast<UnkPackLoader_b0163*>(AllocateObject(0x40, 0x3f));
             fn_7101192628(loader);
             g_unk_7172758b20 = loader;
         }
@@ -775,7 +775,7 @@ struct UnkRegistryNotify_b0163 {
 static inline UnkRegistry_0x70* Registry_b0163() {
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }

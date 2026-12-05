@@ -318,7 +318,7 @@ s32 SetStat(lua_State* L) {
     if (fn_71010c0270(L, "sf", &name, &value)) {
         UnkStatsObject* single = g_unk_7101d47100;
         if (!single) {
-            single = static_cast<UnkStatsObject*>(fn_71000839a0(0x78, 0x3f));
+            single = static_cast<UnkStatsObject*>(AllocateObject(0x78, 0x3f));
             fn_7100131f48(single);
             g_unk_7101d47100 = single;
         }
@@ -450,7 +450,7 @@ s32 SetCurrentEnvironmentPreset(lua_State* L) {
     if (fn_71010c0ad0(L, 0, 1, "s|b", &name, &flag)) {
         void* mgr = g_unk_7101d47368;
         if (!mgr) {
-            mgr = fn_71000839a0(0x4c8, 0x3f);
+            mgr = AllocateObject(0x4c8, 0x3f);
             fn_7100d8ced8(mgr);
             g_unk_7101d47368 = mgr;
         }
@@ -467,7 +467,7 @@ s32 PushSetup(lua_State* L) {
     if (fn_71010c0ad0(L, 0, 1, "sb|b", &name, &first, &second)) {
         void* mgr = g_unk_7101d47360;
         if (!mgr) {
-            mgr = fn_71000839a0(0xae8, 0x3f);
+            mgr = AllocateObject(0xae8, 0x3f);
             fn_7100ee1f34(mgr);
             g_unk_7101d47360 = static_cast<UnkManager*>(mgr);
         }
@@ -484,7 +484,7 @@ s32 PopSetup(lua_State* L) {
     if (fn_71010c0ad0(L, 0, 1, "sb|b", &name, &first, &second)) {
         void* mgr = g_unk_7101d47360;
         if (!mgr) {
-            mgr = fn_71000839a0(0xae8, 0x3f);
+            mgr = AllocateObject(0xae8, 0x3f);
             fn_7100ee1f34(mgr);
             g_unk_7101d47360 = static_cast<UnkManager*>(mgr);
         }
@@ -500,7 +500,7 @@ s32 ResetToDefaultSetup(lua_State* L) {
     if (fn_71010c0ad0(L, 0, 1, "b|b", &first, &second)) {
         void* mgr = g_unk_7101d47360;
         if (!mgr) {
-            mgr = fn_71000839a0(0xae8, 0x3f);
+            mgr = AllocateObject(0xae8, 0x3f);
             fn_7100ee1f34(mgr);
             g_unk_7101d47360 = static_cast<UnkManager*>(mgr);
         }
@@ -592,7 +592,7 @@ u32 fn_71010976c0(const char* name);
 static inline UnkMgr_0xf18* MusicManager_b0160() {
     void* instance = g_unk_71726bc560;
     if (!instance) {
-        instance = fn_71000839a0(0xf18, 0x3f);
+        instance = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }
@@ -625,7 +625,7 @@ s32 ShowVirtualKeyboard(lua_State* L) {
     if (fn_71010c0270(L, "ssss", &first, &second, &third, &fourth)) {
         UnkEngineObject_0xf0* mgr = g_unk_7101d47338;
         if (!mgr) {
-            mgr = static_cast<UnkEngineObject_0xf0*>(fn_71000839a0(0xf0, 0x3f));
+            mgr = static_cast<UnkEngineObject_0xf0*>(AllocateObject(0xf0, 0x3f));
             fn_7100075db8(mgr);
             g_unk_7101d47338 = mgr;
         }
@@ -695,7 +695,7 @@ s32 ReloadLuaScripts(lua_State* L) {
     UnkLuaNameList_b0160 names;
     UnkScriptManager_ovb0085* finder = g_unk_71727bed90;
     if (!finder) {
-        finder = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+        finder = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
         fn_710109d810(finder);
         g_unk_71727bed90 = finder;
     }

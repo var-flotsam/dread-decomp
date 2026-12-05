@@ -68,7 +68,7 @@ UnkPosition_l476618* fn_71004739f8(UnkSoldierAI_l476618* soldier);
 
 static inline UnkManager_71726af468* GetManager_l476618() {
     if (!g_unk_71726af468) {
-        UnkManager_71726af468* m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        UnkManager_71726af468* m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

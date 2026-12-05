@@ -207,7 +207,7 @@ void fn_7101104274(UnkCommandAI_l104274* self) {
         if (UnkManager_71726af468* manager = g_unk_71726af468) {
             fn_7100daa2ac(manager, false);
         } else {
-            manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(sizeof(UnkManager_71726af468), 0x3f));
+            manager = static_cast<UnkManager_71726af468*>(AllocateObject(sizeof(UnkManager_71726af468), 0x3f));
             fn_7100da7e2c(manager);
             g_unk_71726af468 = manager;
             fn_7100daa2ac(manager, false);

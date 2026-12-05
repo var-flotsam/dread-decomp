@@ -305,7 +305,7 @@ void fn_710009d1ec(CType* type, base::global::CRntVector<CType*>* out, bool flag
 static inline Attributes* AttrsOf_ovb0053(CType* type) {
     Attributes* attrs = type->m_attributes;
     if (!attrs) {
-        attrs = static_cast<Attributes*>(fn_71000839a0(0x38, 0x3e));
+        attrs = static_cast<Attributes*>(AllocateObject(0x38, 0x3e));
         attrs->values.values = nullptr;
         attrs->values.keys = nullptr;
         attrs->values.count = 0;

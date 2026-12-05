@@ -95,7 +95,7 @@ inline WeakHandle* HandleOf(UnkWeakTarget* target) {
         return nullptr;
     WeakHandle* handle = *slot;
     if (!handle) {
-        handle = static_cast<WeakHandle*>(fn_71000839a0(0x18, 0x3e));
+        handle = static_cast<WeakHandle*>(AllocateObject(0x18, 0x3e));
         handle->ref_count = 0;
         handle->target = target;
         *reinterpret_cast<void***>(handle) = &g_unk_7101a209e0[2];

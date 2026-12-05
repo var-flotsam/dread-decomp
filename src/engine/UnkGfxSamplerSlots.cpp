@@ -159,7 +159,7 @@ static inline void ResetGroup(u32 group) {
 void fn_710015f100() {
     GfxTextureAllocator()->vf_0x90();
     for (u32 i = 0; i < 0x800; ++i)
-        g_unk_716e2a3568[i] = new (fn_71000839a0(sizeof(UnkGfxTexture), 0x46)) UnkGfxTexture;
+        g_unk_716e2a3568[i] = new (AllocateObject(sizeof(UnkGfxTexture), 0x46)) UnkGfxTexture;
     g_unk_716e2a7568 = 0;
     GfxTextureAllocator()->vf_0x90();
     s32 texture_size = 0;

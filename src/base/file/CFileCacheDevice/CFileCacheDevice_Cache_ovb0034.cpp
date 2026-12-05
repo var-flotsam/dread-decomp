@@ -132,7 +132,7 @@ bool CFileCacheDevice_LoadToc(UnkFileCacheDevice_ovb0034* self, UnkCacheFile_ovb
         } else {
             UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
             if (!reg) {
-                reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+                reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
                 fn_7100087388(reg);
                 g_unk_7101d4b5a0 = reg;
             }

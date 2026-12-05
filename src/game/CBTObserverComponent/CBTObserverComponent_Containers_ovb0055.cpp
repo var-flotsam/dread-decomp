@@ -493,7 +493,7 @@ u32 fn_7100ca6f00(UnkObserverById_ovb0055* self, u32 id) {
     if (id == 0)
         id = next++;
     self->next_id = next;
-    auto* observer = static_cast<UnkBTObserver_ovb0055*>(fn_71000839a0(0xe0, 5));
+    auto* observer = static_cast<UnkBTObserver_ovb0055*>(AllocateObject(0xe0, 5));
     fn_7100ca06f0(observer);
     fn_7100ca08b0(observer, id);
     u32 n = self->count;
@@ -722,7 +722,7 @@ struct UnkObserverSetUp_ovb0055 {
 static inline void* CallbackManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }

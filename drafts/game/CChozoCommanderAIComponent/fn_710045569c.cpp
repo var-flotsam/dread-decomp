@@ -114,7 +114,7 @@ void fn_7100fd54c4(UnkMgr_0xf18* manager, u32 slot, UnkMusicStart_l45569c* reque
 static inline UnkMgr_0xf18* MusicManager() {
     void* instance = g_unk_71726bc560;
     if (!instance) {
-        instance = fn_71000839a0(0xf18, 0x3f);
+        instance = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }

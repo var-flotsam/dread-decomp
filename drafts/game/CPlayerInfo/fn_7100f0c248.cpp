@@ -117,7 +117,7 @@ static inline UnkActor_lf0c248* OtherActor() {
 static inline UnkManager* SubAreaManager() {
     UnkManager* m = g_unk_7101d47360;
     if (!m) {
-        m = static_cast<UnkManager*>(fn_71000839a0(0xae8, 0x3f));
+        m = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(m);
         g_unk_7101d47360 = m;
     }
@@ -127,7 +127,7 @@ static inline UnkManager* SubAreaManager() {
 static inline UnkModelManager* ModelManager() {
     UnkModelManager* m = g_unk_71726b0cd8;
     if (!m) {
-        m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

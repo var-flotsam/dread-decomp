@@ -73,7 +73,7 @@ static_assert(__builtin_offsetof(UnkLightManager_le09794, initialised) == 0x190,
 // The manager, created on first use.
 static inline void* LightManager() {
     if (!g_unk_71726b1688) {
-        void* manager = fn_71000839a0(0x198, 3);
+        void* manager = AllocateObject(0x198, 3);
         fn_7100359118(manager);
         g_unk_71726b1688 = manager;
     }

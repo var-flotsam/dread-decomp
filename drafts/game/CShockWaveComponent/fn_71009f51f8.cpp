@@ -104,7 +104,7 @@ static_assert(__builtin_offsetof(UnkFx_l9f51f8, field_0x15a) == 0x15a, "layout")
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

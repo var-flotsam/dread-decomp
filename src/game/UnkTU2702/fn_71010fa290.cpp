@@ -203,7 +203,7 @@ static_assert(__builtin_offsetof(UnkAI_l0fa290, target) == 0x14678, "layout");
 static inline char* TeamManager() {
     char* instance = g_unk_71726b2398;
     if (!instance) {
-        instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(instance);
         g_unk_71726b2398 = instance;
     }
@@ -213,7 +213,7 @@ static inline char* TeamManager() {
 static inline UnkSubAreaManager_l0fa290* SubAreaManager() {
     UnkManager* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = static_cast<UnkManager*>(fn_71000839a0(0xae8, 0x3f));
+        manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = manager;
     }

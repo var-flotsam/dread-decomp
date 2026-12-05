@@ -118,7 +118,7 @@ void fn_710118d308(UnkIngameMenu_l18d308* self) {
 
     void* music = g_unk_71726bc560;
     if (!music) {
-        music = fn_71000839a0(0xf18, 0x3f);
+        music = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(music);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
     }
@@ -130,7 +130,7 @@ void fn_710118d308(UnkIngameMenu_l18d308* self) {
 
     base::input::UnkRumbleManager* rumble = g_unk_7101d47348;
     if (!rumble) {
-        rumble = static_cast<base::input::UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        rumble = static_cast<base::input::UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(rumble);
         g_unk_7101d47348 = rumble;
     }

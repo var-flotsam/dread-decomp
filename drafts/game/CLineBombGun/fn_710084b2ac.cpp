@@ -206,7 +206,7 @@ bool fn_710084b2ac(UnkLineBombGun_l84b2ac* self) {
 
     char* manager = g_unk_71726b2398;
     if (!manager) {
-        manager = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }

@@ -50,7 +50,7 @@ static inline void Resolve(UnkFloatCondition_ovb0121c* self, UnkFloatOperand_ovb
         operand.name != reinterpret_cast<UnkTunableName_ovb0121*>(&g_string_pool->empty)) {
         UnkTunableRegistry* registry = g_unk_7101d47350;
         if (!registry) {
-            registry = static_cast<UnkTunableRegistry*>(fn_71000839a0(0x58, 0x3f));
+            registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
             CTunableManager_Construct(registry);
             g_unk_7101d47350 = registry;
         }

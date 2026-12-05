@@ -218,7 +218,7 @@ extern CStrId g_unk_7172a04a38 __attribute__((visibility("hidden")));
 static inline void* SubAreaManager() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -255,7 +255,7 @@ void fn_71010ef41c(UnkFreeCameraCtrl_b0058* self) {
     self->field_0xc10 = self->owner->target->field_0xe4;
     fn_7100decc74(g_unk_7101d47310);
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }

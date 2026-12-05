@@ -16,7 +16,7 @@ struct UnkSetLockEnvironmentEvent {
 void CCharClassSetLockEnvironmentEvent_ApplyLockFlags(UnkSetLockEnvironmentEvent* self) {
     void* m = g_unk_7101d47368;
     if (!m) {
-        m = fn_71000839a0(0x4c8, 0x3f);
+        m = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(m);
         g_unk_7101d47368 = m;
     }

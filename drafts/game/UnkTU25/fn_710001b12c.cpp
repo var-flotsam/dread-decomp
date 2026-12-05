@@ -151,7 +151,7 @@ struct UnkTable_l01b12c {
 inline UnkRegistry_0x70* FileRegistry() {
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }

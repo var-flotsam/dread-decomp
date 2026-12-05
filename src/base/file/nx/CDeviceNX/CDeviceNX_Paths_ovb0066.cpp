@@ -160,7 +160,7 @@ u32 fn_710002ed98(void* table, CRntString* path, void* out, u32 b, void* allocat
     if (nn::fs::OpenFile(&file, full.data ? full.data : g_empty_text, 1) == 0) {
         s64 size = 0;
         nn::fs::GetFileSize(&size, file);
-        void* mem = fn_71000839a0(0x28, 3);
+        void* mem = AllocateObject(0x28, 3);
         fn_71000810cc(static_cast<base::UnkBuffer*>(mem), size, static_cast<base::IAllocator*>(allocator),
                       align, flags);
         UnkFileBuffer_ovb0066* buffer = static_cast<UnkFileBuffer_ovb0066*>(mem);

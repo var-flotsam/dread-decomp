@@ -51,7 +51,7 @@ struct UnkNameRef_l289ec0 {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkObj_l289ec0* fn_7100289ec0(UnkList_l289ec0* self, void* owner, const UnkNameRef_l289ec0* ref) {
-    UnkObj_l289ec0* obj = static_cast<UnkObj_l289ec0*>(fn_71000839a0(0x188, self->obj_flags));
+    UnkObj_l289ec0* obj = static_cast<UnkObj_l289ec0*>(AllocateObject(0x188, self->obj_flags));
     fn_7100d36624(reinterpret_cast<UnkObj_71007e44b8*>(obj));
     if (obj) {
         obj->vf_0x18();

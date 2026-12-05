@@ -98,7 +98,7 @@ static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 co
         pool = node->value;
         found = true;
     } else {
-        pool = static_cast<UnkFxObjectPool_ovb0135*>(fn_71000839a0(0x40, 0x1a));
+        pool = static_cast<UnkFxObjectPool_ovb0135*>(AllocateObject(0x40, 0x1a));
         fn_710104da24(pool);
         found = false;
     }
@@ -125,7 +125,7 @@ void CPowerBeamGun_PreloadEffects(UnkPlasmaBeamGun_ovb0135* self);
 
 static inline UnkFxCache* FxCache() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

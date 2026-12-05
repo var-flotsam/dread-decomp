@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkKraidAI_l6002e0, link) == 0x14e38, "layout")
 static inline UnkMgr_0xf18* MusicManager_l6002e0() {
     void* instance = g_unk_71726bc560;
     if (!instance) {
-        instance = fn_71000839a0(0xf18, 0x3f);
+        instance = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }
@@ -92,7 +92,7 @@ static inline UnkMgr_0xf18* MusicManager_l6002e0() {
 static inline UnkManager_71726af468* AIManager_l6002e0() {
     UnkManager_71726af468* instance = g_unk_71726af468;
     if (!instance) {
-        instance = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        instance = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(instance);
         g_unk_71726af468 = instance;
     }

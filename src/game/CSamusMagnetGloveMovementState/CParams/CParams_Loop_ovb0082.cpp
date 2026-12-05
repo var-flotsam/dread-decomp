@@ -32,7 +32,7 @@ extern CFilePathStrId g_unk_717273c6f0 __attribute__((visibility("hidden")));
 
 static inline UnkRumbleManager* RumbleManager() {
     if (!g_unk_7101d47348) {
-        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(fn_71000839a0(sizeof(UnkRumbleManager), 0x3f));
+        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(AllocateObject(sizeof(UnkRumbleManager), 0x3f));
         fn_71000733e4(m);
         g_unk_7101d47348 = m;
     }

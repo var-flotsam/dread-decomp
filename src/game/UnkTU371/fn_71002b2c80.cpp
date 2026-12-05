@@ -25,7 +25,7 @@ void fn_71002b2c80(void* e, u32 a, u32 b, f32* value) {
     Unk1_71002b2c80* self = static_cast<Unk1_71002b2c80*>(e);
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (manager == nullptr) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(sizeof(UnkNavMeshManager), 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(sizeof(UnkNavMeshManager), 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

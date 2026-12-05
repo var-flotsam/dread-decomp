@@ -80,7 +80,7 @@ static_assert(sizeof(UnkBillboardRecord) == 0xb0, "record size");
 static inline void* Singleton() {
     void* p = g_unk_71726da048;
     if (!p) {
-        p = fn_71000839a0(0xe0, 0x3f);
+        p = AllocateObject(0xe0, 0x3f);
         fn_7100e1bca4(p);
         g_unk_71726da048 = p;
     }

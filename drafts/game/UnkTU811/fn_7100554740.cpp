@@ -85,7 +85,7 @@ struct UnkReportBoard_l554740 {
 static inline UnkCounters_b0166* Counters() {
     u8* counters = g_unk_71726bc558;
     if (!counters) {
-        counters = static_cast<u8*>(fn_71000839a0(0x10, 0x3f));
+        counters = static_cast<u8*>(AllocateObject(0x10, 0x3f));
         fn_7100ec65fc(counters);
         g_unk_71726bc558 = counters;
     }
@@ -95,7 +95,7 @@ static inline UnkCounters_b0166* Counters() {
 static inline UnkSettings_b0158* Board() {
     UnkSettings_b0158* board = g_unk_71726bc568;
     if (!board) {
-        board = reinterpret_cast<UnkSettings_b0158*>(new (fn_71000839a0(0x30, 0x3f)) UnkReportBoard_l554740());
+        board = reinterpret_cast<UnkSettings_b0158*>(new (AllocateObject(0x30, 0x3f)) UnkReportBoard_l554740());
         g_unk_71726bc568 = board;
     }
     return board;

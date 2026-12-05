@@ -41,7 +41,7 @@ void fn_71003f8210(UnkSelf_3f8210* self) {
         state->field_0x4c = 1;
         UnkManager_71726af468* manager = g_unk_71726af468;
         if (!manager) {
-            manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+            manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
             fn_7100da7e2c(manager);
             g_unk_71726af468 = manager;
         }
@@ -53,7 +53,7 @@ void fn_71003f8210(UnkSelf_3f8210* self) {
         state->field_0x20->vf_0x178(self->field_0x30);
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

@@ -191,7 +191,7 @@ UnkVariantList_l1a7fcc* fn_71011a7fcc(const UnkPath_l1a7fcc* key) {
                     // Kept when the file registry knows the file.
                     UnkRegistry_0x70* registry = g_unk_7101d4b5a0;
                     if (!registry) {
-                        registry = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+                        registry = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
                         fn_7100087388(registry);
                         g_unk_7101d4b5a0 = registry;
                     }

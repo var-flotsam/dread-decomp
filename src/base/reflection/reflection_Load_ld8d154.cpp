@@ -49,9 +49,9 @@ inline const UnkEntry_0x30* Entry_ld8d154(const CRntString& str) {
 
 void fn_7100d8d154(UnkRecord_ld8d154* self, const CRntString* path) {
     fn_7100d8d45c(reinterpret_cast<UnkRecord_ld8d45c*>(self));
-    self->a = new (fn_71000839a0(sizeof(UnkOwnedMap_ld8d154), 5)) UnkOwnedMap_ld8d154();
-    self->b = new (fn_71000839a0(sizeof(UnkOwnedMap_ld8d154), 5)) UnkOwnedMap_ld8d154();
-    UnkOwnedPair_ld8d154* c = new (fn_71000839a0(sizeof(UnkOwnedPair_ld8d154), 5)) UnkOwnedPair_ld8d154();
+    self->a = new (AllocateObject(sizeof(UnkOwnedMap_ld8d154), 5)) UnkOwnedMap_ld8d154();
+    self->b = new (AllocateObject(sizeof(UnkOwnedMap_ld8d154), 5)) UnkOwnedMap_ld8d154();
+    UnkOwnedPair_ld8d154* c = new (AllocateObject(sizeof(UnkOwnedPair_ld8d154), 5)) UnkOwnedPair_ld8d154();
     fn_7100d8d670(reinterpret_cast<UnkMapPair_ovb56*>(c));
     self->c = c;
     fn_7100f9bf8c(self->a, Entry_ld8d154(CRntString_ConcatCString(path, ".brev")));

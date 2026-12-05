@@ -190,7 +190,7 @@ void fn_7100f9ac60(f32 dt, UnkEnvironmentFade* fade) {
     f32 t = self->Step(9, dt);
     UnkEnvManager* manager = static_cast<UnkEnvManager*>(g_unk_7101d47368);
     if (!manager) {
-        manager = static_cast<UnkEnvManager*>(fn_71000839a0(0x4c8, 0x3f));
+        manager = static_cast<UnkEnvManager*>(AllocateObject(0x4c8, 0x3f));
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
         t = self->progress[9];

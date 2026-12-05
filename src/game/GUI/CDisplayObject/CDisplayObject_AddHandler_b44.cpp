@@ -46,12 +46,12 @@ void fn_71011d3568(UnkGuiCallOwner_b44a3* owner, UnkGuiCallArgs_b44a3** args) {
     char* target = owner->target;
     void* first = PickArg_b44a3(&a->first);
     void* second = PickArg_b44a3(&a->second);
-    void* built = fn_71000839a0(0x40, 0xc);
+    void* built = AllocateObject(0x40, 0xc);
     fn_710109e8dc(static_cast<UnkLuaEventHandler*>(built), g_unk_7172a01d18,
                   static_cast<const base::global::CRntString*>(second));
     void* object = built;
     s32 kind = fn_7101202300(static_cast<const base::global::CRntString*>(first));
-    void* handle = fn_71000839a0(0x10, 0xc);
+    void* handle = AllocateObject(0x10, 0xc);
     fn_7100b33f90(handle, &object);
     fn_7100b1e34c(target + 0xb8, &kind, handle, nullptr, 6);
 }

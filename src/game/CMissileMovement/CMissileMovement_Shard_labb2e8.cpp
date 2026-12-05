@@ -25,7 +25,7 @@ static inline f32 RandomRange_labb2e8(f32 lo, f32 hi) {
 
 static inline UnkGameObject_0x150* Shards_labb2e8() {
     if (!g_unk_7101d47370) {
-        UnkGameObject_0x150* p = static_cast<UnkGameObject_0x150*>(fn_71000839a0(0x150, 0x3f));
+        UnkGameObject_0x150* p = static_cast<UnkGameObject_0x150*>(AllocateObject(0x150, 0x3f));
         fn_7100dde0c8(p);
         g_unk_7101d47370 = p;
     }

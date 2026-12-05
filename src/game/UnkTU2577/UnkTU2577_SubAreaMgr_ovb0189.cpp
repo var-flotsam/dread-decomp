@@ -148,7 +148,7 @@ struct UnkMgrPaths_b189 {
 void fn_7100ee48ec(UnkMgrPaths_b189* self) {
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }

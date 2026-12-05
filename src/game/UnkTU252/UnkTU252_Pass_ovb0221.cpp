@@ -92,7 +92,7 @@ struct UnkPassOwner252 {
 
 void fn_71001bef34(UnkPassOwner252* self, u32 index, u32 width, u32 height) {
     UnkPool252* pool = static_cast<UnkPool252*>(g_unk_716e34c2e0);
-    void* obj = fn_71000839a0(0x40, 0x3c);
+    void* obj = AllocateObject(0x40, 0x3c);
     fn_710019545c(obj);
     if (obj)
         pool->objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));

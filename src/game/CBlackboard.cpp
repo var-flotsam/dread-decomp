@@ -29,7 +29,7 @@ CBlackboard::CSection* fn_71010472e0(CBlackboard* self, const CStrId& key) {
     CBlackboard::CSection** slot = UnkBlackboardFindSlot(self, key);
     if (slot != &self->sections[self->count])
         return *slot;
-    CBlackboard::CSection* section = static_cast<CBlackboard::CSection*>(fn_71000839a0(sizeof(CBlackboard::CSection), 0x15));
+    CBlackboard::CSection* section = static_cast<CBlackboard::CSection*>(AllocateObject(sizeof(CBlackboard::CSection), 0x15));
     new (&section->key) CStrId(key);
     section->data.reserve = 200;
     section->blackboard = self;

@@ -140,7 +140,7 @@ static inline base::math::CVector2D MakeVector2D(f32 x, f32 y) {
 
 static inline UnkShapeTester_A5_b68* GetTester_leea7b0() {
     if (!g_unk_71726a47a0) {
-        UnkShapeTester_A5_b68* t = static_cast<UnkShapeTester_A5_b68*>(fn_71000839a0(8, 0x3f));
+        UnkShapeTester_A5_b68* t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
         fn_7100d5134c(t);
         g_unk_71726a47a0 = t;
     }

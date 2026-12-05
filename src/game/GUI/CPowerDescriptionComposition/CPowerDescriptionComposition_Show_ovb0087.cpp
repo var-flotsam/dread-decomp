@@ -36,7 +36,7 @@ struct UnkStruct_0x128;
 static inline UnkStruct_0x128* Music() {
     UnkStruct_0x128* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -245,7 +245,7 @@ static inline bool IsA(UnkGuiDisplayObject* obj) {
 static inline void* Environment() {
     void* m = g_unk_7101d47368;
     if (!m) {
-        m = fn_71000839a0(0x4c8, 0x3f);
+        m = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(m);
         g_unk_7101d47368 = m;
     }

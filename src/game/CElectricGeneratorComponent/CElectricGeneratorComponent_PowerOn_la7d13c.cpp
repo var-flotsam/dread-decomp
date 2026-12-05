@@ -94,7 +94,7 @@ static_assert(__builtin_offsetof(UnkElectricGenerator_la7d13c, script) == 0x570,
 static inline UnkSubAreaManager_la7d13c* SubAreaManager_la7d13c() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }

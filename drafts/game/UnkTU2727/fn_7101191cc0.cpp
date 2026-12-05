@@ -105,7 +105,7 @@ static inline void HideBackgrounds(UnkGuiDisplayObject* menu) {
 }
 
 static inline UnkWeakTarget* CreateMainMenu(UnkGuiRoot* root, const CStrId& name, UnkPropBag* bag) {
-    UnkWeakTarget* object = static_cast<UnkWeakTarget*>(fn_71000839a0(0x558, 0xc));
+    UnkWeakTarget* object = static_cast<UnkWeakTarget*>(AllocateObject(0x558, 0xc));
     fn_7100b34488(reinterpret_cast<UnkMenuItem_ovb0186*>(object));
     if (object)
         object->vf_0x18();

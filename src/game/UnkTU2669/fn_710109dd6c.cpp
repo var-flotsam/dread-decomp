@@ -61,7 +61,7 @@ static_assert(sizeof(UnkScriptNode_l09dd6c) == 0x50, "layout");
 static inline UnkScriptManager_ovb0085* ScriptManager() {
     UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
     if (!manager) {
-        UnkPooledChainedMap* self = static_cast<UnkPooledChainedMap*>(fn_71000839a0(0x88, 0x3f));
+        UnkPooledChainedMap* self = static_cast<UnkPooledChainedMap*>(AllocateObject(0x88, 0x3f));
         new (&self->map) UnkChainedMap();
         self->pool.Init();
         self->pool.field_0x38 = 0;
@@ -135,7 +135,7 @@ u32 fn_710109dd6c(void* self, void* source, UnkUnit2669Str* name, bool a, bool b
         ++node->script->refs;
         result = 1;
     } else {
-        UnkScript_l09dd6c* script = static_cast<UnkScript_l09dd6c*>(fn_71000839a0(sizeof(UnkScript_l09dd6c), 6));
+        UnkScript_l09dd6c* script = static_cast<UnkScript_l09dd6c*>(AllocateObject(sizeof(UnkScript_l09dd6c), 6));
         CRntString_CopyConstruct(&script->source, static_cast<const UnkNamedEntry*>(source));
         CRntString_CopyConstruct(&script->name, reinterpret_cast<const UnkNamedEntry*>(name));
         script->refs = 0;

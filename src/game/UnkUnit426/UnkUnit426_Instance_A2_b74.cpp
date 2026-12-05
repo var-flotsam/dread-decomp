@@ -29,7 +29,7 @@ static_assert(sizeof(UnkUnit426Instance_A2_b74) == 0x98, "size");
 void fn_71002f6620() {
     UnkResourceManager* instance = g_unk_71726ae8a8;
     if (!instance) {
-        auto* p = static_cast<UnkUnit426Instance_A2_b74*>(fn_71000839a0(0x98, 0x3f));
+        auto* p = static_cast<UnkUnit426Instance_A2_b74*>(AllocateObject(0x98, 0x3f));
         p->vtable = g_unk_7101a22378 + 2;
         p->vtable2 = g_unk_7101a22398 + 2;
         fn_71002f75ac(p->member, nullptr, 0xe);

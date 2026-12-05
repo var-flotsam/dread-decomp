@@ -110,7 +110,7 @@ struct UnkPickableItem_l9d16c4 {
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
@@ -120,7 +120,7 @@ static inline void* MusicManager() {
 // The rumble manager, created on first use.
 static inline UnkRumbleManager* RumbleManager() {
     if (!g_unk_7101d47348) {
-        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(fn_71000839a0(sizeof(UnkRumbleManager), 0x3f));
+        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(AllocateObject(sizeof(UnkRumbleManager), 0x3f));
         fn_71000733e4(m);
         g_unk_7101d47348 = m;
     }

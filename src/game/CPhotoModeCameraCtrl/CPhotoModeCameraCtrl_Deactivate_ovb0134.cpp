@@ -75,7 +75,7 @@ void fn_71009cb260(UnkPhotoModeCameraCtrl_ovb0134* self) {
     if (fn_7100decc5c(g_unk_7101d47310))
         fn_7100decc74(g_unk_7101d47310);
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }

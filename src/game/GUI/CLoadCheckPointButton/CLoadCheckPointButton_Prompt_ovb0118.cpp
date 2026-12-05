@@ -87,7 +87,7 @@ void fn_7100b33d28(UnkLoadCheckPointButton_ovb0118* self) {
     }
     UnkLoadCheckPointSingleton_ovb0118* singleton = g_unk_7172763578;
     if (!singleton) {
-        singleton = static_cast<UnkLoadCheckPointSingleton_ovb0118*>(fn_71000839a0(0x28, 0x3f));
+        singleton = static_cast<UnkLoadCheckPointSingleton_ovb0118*>(AllocateObject(0x28, 0x3f));
         fn_7100e17cc8(singleton);
         g_unk_7172763578 = singleton;
     }

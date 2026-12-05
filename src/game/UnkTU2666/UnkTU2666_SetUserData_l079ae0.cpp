@@ -76,7 +76,7 @@ s32 SetDifficultyModesUnlocked(lua_State* L) {
     ReadBool_l079ae0(bag, g_unk_7172a01968[1], &second);
     UnkUserDataOwner* provider = g_unk_7101d47308;
     if (!provider) {
-        provider = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        provider = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(provider);
         g_unk_7101d47308 = provider;
     }

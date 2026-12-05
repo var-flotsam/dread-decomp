@@ -149,7 +149,7 @@ static void AddNewCells(UnkRobotSoldierAI_l46fe1c* self, const UnkNavCells_l46fe
 void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
@@ -237,7 +237,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
     f32 radius = self->owner->field_0x37c;
     UnkNavMeshManager* nav = g_unk_71726a4510;
     if (!nav) {
-        nav = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        nav = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(nav);
         g_unk_71726a4510 = nav;
     }

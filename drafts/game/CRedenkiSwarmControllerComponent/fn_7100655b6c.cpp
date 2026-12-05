@@ -40,7 +40,7 @@ struct UnkSubAreaManager_l655b6c {
 static inline UnkSubAreaManager_l655b6c* SubAreaManager_l655b6c() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }

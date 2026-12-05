@@ -56,7 +56,7 @@ static inline UnkFxObjectVtable_ovb0111* FxVtable(UnkFxObject_ovb0041* fx) {
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

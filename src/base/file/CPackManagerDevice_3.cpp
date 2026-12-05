@@ -132,7 +132,7 @@ bool fn_710008aa90(UnkPackManagerView* self, const UnkPackPathKey& path) {
             if (status != 1) {
                 UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
                 if (!reg) {
-                    reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+                    reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
                     fn_7100087388(reg);
                     g_unk_7101d4b5a0 = reg;
                 }
@@ -140,7 +140,7 @@ bool fn_710008aa90(UnkPackManagerView* self, const UnkPackPathKey& path) {
             }
             goto done;
         }
-        pack = static_cast<UnkMountedPack*>(fn_71000839a0(0xd8, 3));
+        pack = static_cast<UnkMountedPack*>(AllocateObject(0xd8, 3));
         fn_7100088dfc(pack, self, &path, file);
         fn_710008abd4(self, pack);
         if (!pack)

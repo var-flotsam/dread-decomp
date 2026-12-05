@@ -224,7 +224,7 @@ static inline bool IsEmpty(const CStrId& id) { return id.data == &g_string_pool-
 static inline UnkModelManager* ModelManager() {
     UnkModelManager* manager = g_unk_71726b0cd8;
     if (!manager) {
-        manager = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        manager = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(manager);
         g_unk_71726b0cd8 = manager;
     }

@@ -106,7 +106,7 @@ void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CS
         return;
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }
@@ -140,7 +140,7 @@ static inline const char* IdText(const CStrId& id) {
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }

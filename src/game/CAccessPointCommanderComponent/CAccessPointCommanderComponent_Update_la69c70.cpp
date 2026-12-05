@@ -61,7 +61,7 @@ struct UnkSubArea_la69c70 {
 static inline UnkSubArea_la69c70* SubAreaManager_la69c70() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -71,7 +71,7 @@ static inline UnkSubArea_la69c70* SubAreaManager_la69c70() {
 static inline void* DialogManager_la69c70() {
     void* manager = g_unk_717274ea80;
     if (!manager) {
-        manager = fn_71000839a0(0xa0, 0x3f);
+        manager = AllocateObject(0xa0, 0x3f);
         fn_7100fb790c(manager);
         g_unk_717274ea80 = manager;
     }

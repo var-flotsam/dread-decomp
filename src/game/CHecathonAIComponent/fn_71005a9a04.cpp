@@ -106,7 +106,7 @@ void fn_71005a9a04(UnkHecathonAI_l5a9a04* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     UnkManager_71726af468* m = g_unk_71726af468;
     if (!m) {
-        m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

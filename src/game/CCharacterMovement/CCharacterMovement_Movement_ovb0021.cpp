@@ -170,7 +170,7 @@ struct UnkPlace;
 static inline UnkNavMeshManager* NavManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }
@@ -225,7 +225,7 @@ struct UnkCharacterMovementOwner_ovb0021 {
 static inline UnkManager_7100863a8c* CollisionManager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }

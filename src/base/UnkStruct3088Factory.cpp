@@ -16,18 +16,18 @@ void fn_71001e83cc(UnkStruct_0x178* self, u32 id, bool flag);
 // when `none` is set, else the small one when `small` is set and the large one otherwise.
 void* fn_7100150ff0(u32 id, bool small, bool large, bool none) {
     if (large) {
-        auto* obj = static_cast<UnkStruct_0x3088*>(fn_71000839a0(0x3088, 8));
+        auto* obj = static_cast<UnkStruct_0x3088*>(AllocateObject(0x3088, 8));
         fn_71001d81f8(obj, id, small);
         return obj;
     }
     if (none)
         return nullptr;
     if (small) {
-        auto* obj = static_cast<UnkStruct_0x178*>(fn_71000839a0(0x178, 8));
+        auto* obj = static_cast<UnkStruct_0x178*>(AllocateObject(0x178, 8));
         fn_71001e83cc(obj, id, true);
         return obj;
     }
-    auto* obj = static_cast<UnkStruct_0x3088*>(fn_71000839a0(0x3088, 8));
+    auto* obj = static_cast<UnkStruct_0x3088*>(AllocateObject(0x3088, 8));
     fn_71001d81f8(obj, id, false);
     return obj;
 }

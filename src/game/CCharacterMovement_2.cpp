@@ -24,7 +24,7 @@ void fn_71009796dc(UnkMovement_71009796dc* self) {
     void* block = self->field_0x280;
     UnkManager_7100863a8c* m = g_unk_71726a4788;
     if (!m) {
-        m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }

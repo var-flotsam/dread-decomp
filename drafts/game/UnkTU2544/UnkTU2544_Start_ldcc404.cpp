@@ -239,7 +239,7 @@ void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, u32 leve
     }
     UnkRushBoard_dcc404* board = reinterpret_cast<UnkRushBoard_dcc404*>(g_unk_71726bc568);
     if (!board) {
-        board = new (fn_71000839a0(0x30, 0x3f)) UnkRushBoard_dcc404();
+        board = new (AllocateObject(0x30, 0x3f)) UnkRushBoard_dcc404();
         g_unk_71726bc568 = reinterpret_cast<UnkSettings_b0158*>(board);
     }
     board->active = false;

@@ -190,7 +190,7 @@ static inline bool InShape_ovb0124(UnkShapeTester_A5_b68* tester, void* shape, c
 void CForcedMovementAreaComponent_SetOffsetSideFromShapeTest(UnkForcedArea_ovb0124* self) {
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }
@@ -202,7 +202,7 @@ void CForcedMovementAreaComponent_SetOffsetSideFromShapeTest(UnkForcedArea_ovb01
             if (shape) {
                 UnkShapeTester_A5_b68* tester = g_unk_71726a47a0;
                 if (!tester) {
-                    tester = static_cast<UnkShapeTester_A5_b68*>(fn_71000839a0(8, 0x3f));
+                    tester = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
                     fn_7100d5134c(tester);
                     g_unk_71726a47a0 = tester;
                 }
@@ -323,7 +323,7 @@ void fn_71007ea408(UnkForcedMovementArea_A5_b68e* area) {
     auto* self = reinterpret_cast<UnkForcedAreaPush_ovb0124*>(area);
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }
@@ -371,7 +371,7 @@ struct UnkForcedAreaEmmy_ovb0124 {
 static inline void* Manager_ovb0124() {
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -383,7 +383,7 @@ void fn_71007ec21c(UnkForcedAreaEmmy_ovb0124* self) {
         return;
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }
@@ -609,7 +609,7 @@ struct UnkForcedAreaDoor_ovb0124 {
 bool fn_71007eca08(UnkForcedAreaDoor_ovb0124* self) {
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }

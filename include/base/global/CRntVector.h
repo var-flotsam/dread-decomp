@@ -50,8 +50,9 @@ struct IAllocator {
 void InitDefaultAllocator(void* mem, u64 size);
 // Returns the allocator new arrays are created with.
 base::IAllocator* GetDefaultAllocator();
-// Allocates `size` bytes from that allocator (its Allocate, 8-byte aligned) with the given flags.
-void* fn_71000839a0(u64 size, u32 flags);
+// Allocates `size` bytes from that allocator (its Allocate, 8-byte aligned) with the given flags: the
+// single-object allocation (singletons created on first use are built in it).
+void* AllocateObject(u64 size, u32 flags);
 // The same, beside operator new[]: callers put an element count in front of the block and free it with
 // operator delete[] (the system start-up fn_71001325d0 takes the RomFS cache with flags 0x16).
 void* AllocateArray(u64 size, u32 flags);

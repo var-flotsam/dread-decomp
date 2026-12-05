@@ -101,21 +101,21 @@ void fn_710102369c(UnkSoundManager_l2369c* self) {
     }
 
     if (!g_unk_71729f0148)
-        g_unk_71729f0148 = new (fn_71000839a0(0x10, 0xb)) UnkSoundService_l2369c(g_unk_7101cab9b0);
+        g_unk_71729f0148 = new (AllocateObject(0x10, 0xb)) UnkSoundService_l2369c(g_unk_7101cab9b0);
     fn_7100fc8024(g_unk_71729f0148);
 
-    self->slots = new (fn_71000839a0(0x48, 0xb)) UnkSoundSlots_l2369c();
+    self->slots = new (AllocateObject(0x48, 0xb)) UnkSoundSlots_l2369c();
 
     if (!g_unk_717275c380)
         g_unk_717275c380 =
-            reinterpret_cast<UnkStateSink*>(new (fn_71000839a0(0x40, 0xb)) UnkSoundList40_l2369c(g_unk_7101caba70));
+            reinterpret_cast<UnkStateSink*>(new (AllocateObject(0x40, 0xb)) UnkSoundList40_l2369c(g_unk_7101caba70));
     fn_7100fc9808(g_unk_717275c380);
 
     if (!g_unk_71727b85d0)
-        g_unk_71727b85d0 = new (fn_71000839a0(0x38, 0xb)) UnkSoundList_l2369c(g_unk_7101cac578);
+        g_unk_71727b85d0 = new (AllocateObject(0x38, 0xb)) UnkSoundList_l2369c(g_unk_7101cac578);
     fn_710101e754(g_unk_71727b85d0);
 
     if (!g_unk_71729efa48)
-        g_unk_71729efa48 = new (fn_71000839a0(0x38, 0xb)) UnkSoundList_l2369c(g_unk_7101cabb00);
+        g_unk_71729efa48 = new (AllocateObject(0x38, 0xb)) UnkSoundList_l2369c(g_unk_7101cabb00);
     fn_7100fcd710(g_unk_71729efa48);
 }

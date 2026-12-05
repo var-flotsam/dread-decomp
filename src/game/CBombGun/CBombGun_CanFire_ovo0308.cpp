@@ -38,7 +38,7 @@ static inline UnkQualifiedId& Qid_ovb0266(UnkPropertyEx<>& item) {
 static inline UnkSubAreaGuiCache* GuiCache_ovb0266() {
     UnkSubAreaGuiCache* cache = g_unk_71727254f8;
     if (!cache) {
-        cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(cache);
         g_unk_71727254f8 = cache;
     }
@@ -93,7 +93,7 @@ bool fn_7100830d38(UnkBombGun_b0266* self) {
         return false;
     char* manager = g_unk_71726b2398;
     if (!manager) {
-        manager = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }

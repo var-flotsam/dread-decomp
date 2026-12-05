@@ -295,7 +295,7 @@ struct UnkFilePathList;
 
 static inline base::file::UnkFileDevice* FileDevice() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
@@ -557,7 +557,7 @@ static inline void* RefObject(UnkGameManagerObjRef* ref) {
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }

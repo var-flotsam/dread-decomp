@@ -102,7 +102,7 @@ struct UnkArgValueNode_l19199c : UnkArg_l19199c {
 
 template <class T>
 static inline T* Alloc() {
-    return static_cast<T*>(fn_71000839a0(sizeof(T), 0x1a));
+    return static_cast<T*>(AllocateObject(sizeof(T), 0x1a));
 }
 
 // The base player: the track, whose entry buffer is made on first use.
@@ -181,7 +181,7 @@ u64 fn_710019199c(UnkKeyPlayer_b0197* self, const UnkKeyRequest_b0197* request, 
             break;
         }
         const UnkValueList_l19199c* list = *desc->list;
-        UnkCurveEmitter_ovb0167* emitter = static_cast<UnkCurveEmitter_ovb0167*>(fn_71000839a0(0x40, 0x1a));
+        UnkCurveEmitter_ovb0167* emitter = static_cast<UnkCurveEmitter_ovb0167*>(AllocateObject(0x40, 0x1a));
         f32 scale = desc->scale;
         fn_710016d154(emitter, reinterpret_cast<UnkOwner4_ovb0167*>(track), arg, list->count, list->values, scale);
         return reinterpret_cast<u64>(emitter);

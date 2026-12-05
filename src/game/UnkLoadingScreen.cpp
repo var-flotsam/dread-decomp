@@ -46,7 +46,7 @@ struct UnkStruct_0x128;
 static inline UnkStruct_0x128* SceneState() {
     UnkStruct_0x128* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -58,7 +58,7 @@ void fn_7100fdca28(void* manager, bool);
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
@@ -184,7 +184,7 @@ using UnkSceneObjSet = base::global::CRntDictionary<void*, UnkCreatedSceneObj*>;
 void fn_7100e13928(void* set_, void* model_, UnkSceneObj_71010e2278** out, const CStrId* name) {
     auto* set = static_cast<UnkSceneObjSet*>(set_);
     auto* model = static_cast<UnkCountedResource*>(model_);
-    auto* obj = static_cast<UnkCreatedSceneObj*>(fn_71000839a0(0x210, 0x38));
+    auto* obj = static_cast<UnkCreatedSceneObj*>(AllocateObject(0x210, 0x38));
     fn_710014520c(obj, name);
     if (obj) {
         fn_71001b7a60(obj->field_0x128);
@@ -230,7 +230,7 @@ static_assert(__builtin_offsetof(UnkTipLabelView, field_0x188) == 0x188, "UnkTip
 // A label named `name`, handed to the root when it is to be shown.
 __attribute__((always_inline)) static inline UnkGuiDisplayObject* NewLabel(UnkGuiRoot* root, const char* name) {
     CStrId id(name, true);
-    auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+    auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
     fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
     if (label) {
         label->vf_0x18();

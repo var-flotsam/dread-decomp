@@ -102,7 +102,7 @@ using base::reflection::AttributeKey;
 static inline base::reflection::Attributes* AttrsOf(base::reflection::CType* type) {
     base::reflection::Attributes* attrs = type->m_attributes;
     if (!attrs) {
-        attrs = static_cast<base::reflection::Attributes*>(fn_71000839a0(0x38, 0x3e));
+        attrs = static_cast<base::reflection::Attributes*>(AllocateObject(0x38, 0x3e));
         attrs->values.values = nullptr;
         attrs->values.keys = nullptr;
         attrs->values.count = 0;

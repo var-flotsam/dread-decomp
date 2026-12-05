@@ -28,7 +28,7 @@ void* fn_7100ec0d20(UnkNavMeshManager* manager, void* key);
 static inline UnkNavMeshManager* GetRegistry() {
     UnkNavMeshManager* registry = g_unk_71726a4510;
     if (!registry) {
-        registry = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        registry = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(registry);
         g_unk_71726a4510 = registry;
     }

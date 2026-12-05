@@ -166,7 +166,7 @@ struct UnkSoundMgr;
 void fn_7101187e2c() {
     base::file::UnkFileDevice* device = g_unk_7101d4d828;
     if (!device) {
-        device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
@@ -265,7 +265,7 @@ struct UnkUserDataOwner;
 void fn_7101187c30() {
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {
-        owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }
@@ -287,7 +287,7 @@ void fn_7101187c30() {
     }
     UnkRumbleManager* manager = g_unk_7101d47348;
     if (!manager) {
-        manager = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        manager = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(manager);
         g_unk_7101d47348 = manager;
     }

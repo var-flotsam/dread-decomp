@@ -32,7 +32,7 @@ inline void SetChild(void** slot, void* owner) {
     if (!owner)
         return;
     auto* registry = static_cast<UnkRegistry_b58*>(g_unk_716e34c2e0);
-    void* obj = fn_71000839a0(Size, 0x3b);
+    void* obj = AllocateObject(Size, 0x3b);
     Ctor(obj);
     if (obj) {
         fn_710019e95c(obj, owner);

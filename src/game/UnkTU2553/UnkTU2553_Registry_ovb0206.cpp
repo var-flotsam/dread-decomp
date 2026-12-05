@@ -80,7 +80,7 @@ void fn_7100fd0e74(void* bank);
 static inline char* MusicManager_df5cec() {
     char* object = reinterpret_cast<char*>(g_unk_71726bc560);
     if (!object) {
-        object = static_cast<char*>(fn_71000839a0(0xf18, 0x3f));
+        object = static_cast<char*>(AllocateObject(0xf18, 0x3f));
         fn_7100fd3804(object);
         reinterpret_cast<void*&>(g_unk_71726bc560) = object;
     }
@@ -178,7 +178,7 @@ static_assert(__builtin_offsetof(UnkGameManagerLists_decc8c, pending) == 0x27e0,
 static inline base::file::UnkFileDevice* Singleton_decc8c() {
     base::file::UnkFileDevice* object = g_unk_7101d4d828;
     if (!object) {
-        object = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        object = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(object);
         g_unk_7101d4d828 = object;
     }
@@ -330,7 +330,7 @@ struct UnkFilePathList : base::UnkVtableList<UnkListedPath> {
 static inline base::file::UnkFileDevice* PackSets_e00b48() {
     base::file::UnkFileDevice* object = g_unk_7101d4d828;
     if (!object) {
-        object = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        object = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(object);
         g_unk_7101d4d828 = object;
     }
@@ -398,7 +398,7 @@ CRntString fn_7100dfb1b0(UnkGameManager* manager, const base::UnkNamedEntry* key
     }
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }
@@ -565,7 +565,7 @@ struct UnkUserDataOwner;
 
 static inline UnkUserDataOwner* GetOwner_e04b00() {
     if (!g_unk_7101d47308) {
-        UnkUserDataOwner* owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        UnkUserDataOwner* owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }
@@ -821,7 +821,7 @@ void fn_7100de6ee8(UnkGameManager* self) {
             fn_71002329e8(reinterpret_cast<UnkActor_71002329e8*>(object));
         UnkSubAreaGuiCache* cache = g_unk_71727254f8;
         if (!cache) {
-            cache = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+            cache = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
             fn_710119d484(cache);
             g_unk_71727254f8 = cache;
         }
@@ -870,7 +870,7 @@ static_assert(__builtin_offsetof(UnkGameManagerIngame_dfe36c, field_0x29b8) == 0
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton_dfe36c(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }
@@ -909,7 +909,7 @@ void fn_7100dfe36c(UnkGameManager* manager) {
     fn_7101198c0c(g_unk_7101d47330);
     char* music = reinterpret_cast<char*>(g_unk_71726bc560);
     if (!music) {
-        music = static_cast<char*>(fn_71000839a0(0xf18, 0x3f));
+        music = static_cast<char*>(AllocateObject(0xf18, 0x3f));
         fn_7100fd3804(music);
         reinterpret_cast<void*&>(g_unk_71726bc560) = music;
     }
@@ -1044,7 +1044,7 @@ struct UnkStrVector;
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton_df916c(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }

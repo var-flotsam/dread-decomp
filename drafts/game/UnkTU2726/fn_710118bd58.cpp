@@ -40,7 +40,7 @@ struct Unk2_710118bd58 {
 static inline UnkEnvironmentFade* GetEnvFade_710118bd58() {
     void* env = g_unk_7101d47368;
     if (!env) {
-        env = fn_71000839a0(0x4c8, 0x3f);
+        env = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(env);
         g_unk_7101d47368 = env;
     }

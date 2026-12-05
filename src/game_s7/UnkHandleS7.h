@@ -57,7 +57,7 @@ inline UnkRefCounted* Handle(T* obj) {
     if (UnkRefPtr* slot = obj->GetHandleSlot()) {
         handle = slot->ptr;
         if (!handle) {
-            handle = new (fn_71000839a0(0x18, 0x3e)) UnkHandle(obj);
+            handle = new (AllocateObject(0x18, 0x3e)) UnkHandle(obj);
             SetRef(*slot, handle);
         }
     }

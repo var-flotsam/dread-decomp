@@ -62,7 +62,7 @@ static inline UnkActorName_l25539c LowerCase(const char* text) {
 inline bool IsRegistered(const CRntString& path) {
     UnkRegistry_0x70* registry = g_unk_7101d4b5a0;
     if (!registry) {
-        registry = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        registry = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(registry);
         g_unk_7101d4b5a0 = registry;
     }

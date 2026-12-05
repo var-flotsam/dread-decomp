@@ -69,7 +69,7 @@ using UnkSceneMap_lc93ff8 = base::global::CRntDictionary<UnkSceneObject_lc93ff8*
 
 UnkSceneObject_lc93ff8* fn_7100c93ff8(UnkSceneMap_lc93ff8* map, UnkCountedResource* resource,
                                       UnkSceneObject_lc93ff8** out, const void* arg) {
-    auto* obj = static_cast<UnkSceneObject_lc93ff8*>(fn_71000839a0(sizeof(UnkSceneObject_lc93ff8), 0x38));
+    auto* obj = static_cast<UnkSceneObject_lc93ff8*>(AllocateObject(sizeof(UnkSceneObject_lc93ff8), 0x38));
     fn_7100147eec(obj, arg);
     UnkSceneObject_lc93ff8* result = nullptr;
     if (obj) {

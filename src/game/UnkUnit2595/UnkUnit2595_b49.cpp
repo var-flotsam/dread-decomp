@@ -27,7 +27,7 @@ struct UnkVec3_b49a6 {
 
 static inline UnkSingleton2595_b49a6* Singleton2595() {
     if (!g_unk_71729dc210) {
-        void* mem = fn_71000839a0(sizeof(UnkSingleton2595_b49a6), 0x3f);
+        void* mem = AllocateObject(sizeof(UnkSingleton2595_b49a6), 0x3f);
         g_unk_71729dc210 = new (mem) UnkSingleton2595_b49a6();
     }
     return g_unk_71729dc210;

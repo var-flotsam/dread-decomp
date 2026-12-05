@@ -385,7 +385,7 @@ void CRedenkiSwarmControllerComponent_InitTimersAndBuildPath(UnkRedenkiStart_ovb
     if (self->FindPath(&pos, self->path, flag)) {
         void* manager = g_unk_71726da048;
         if (!manager) {
-            manager = fn_71000839a0(0xe0, 0x3f);
+            manager = AllocateObject(0xe0, 0x3f);
             fn_7100e1bca4(manager);
             g_unk_71726da048 = manager;
         }
@@ -840,7 +840,7 @@ void fn_710065a37c(UnkRedenkiFxCtrl_ovb0084* self, UnkRedenkiDart_ovb0084* membe
             : nullptr;
     void* manager = g_unk_71726da048;
     if (!manager) {
-        manager = fn_71000839a0(0xe0, 0x3f);
+        manager = AllocateObject(0xe0, 0x3f);
         fn_7100e1bca4(manager);
         g_unk_71726da048 = manager;
     }
@@ -1069,7 +1069,7 @@ bool fn_710065ab50(UnkRedenkiHandler_ovb0084* self, UnkRedenkiMemberFx_ovb0084* 
     }
     void* manager = g_unk_71726da048;
     if (!manager) {
-        manager = fn_71000839a0(0xe0, 0x3f);
+        manager = AllocateObject(0xe0, 0x3f);
         fn_7100e1bca4(manager);
         g_unk_71726da048 = manager;
     }

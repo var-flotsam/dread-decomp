@@ -120,7 +120,7 @@ static inline void ClearMap(UnkNavMap_l274df0<V>* map) {
 
 static inline UnkNavMeshManager* GetNavMeshManager() {
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

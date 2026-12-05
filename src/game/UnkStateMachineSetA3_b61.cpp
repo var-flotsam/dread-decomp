@@ -170,7 +170,7 @@ void fn_710050be58(UnkGrabSm_b61* self, f32 dt) {
     fn_7100df6c78(g_unk_7101d47310, 1.0f, 0.0f);
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
@@ -423,7 +423,7 @@ void fn_71005c27f8(UnkHydrogigaSm2_b61* self, f32 dt) {
 
 static inline void* MusicManager_b61() {
     if (!g_unk_71726bc560) {
-        void* m = fn_71000839a0(0xf18, 0x3f);
+        void* m = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(m);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(m);
     }

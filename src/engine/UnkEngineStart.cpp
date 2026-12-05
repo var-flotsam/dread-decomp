@@ -34,7 +34,7 @@ using base::reflection::ReflectedObject;
 template <class T, u64 Size, void (*Ctor)(T*), u32 Flags = 0x3f>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, Flags));
+        T* p = static_cast<T*>(AllocateObject(Size, Flags));
         Ctor(p);
         instance = p;
     }
@@ -187,7 +187,7 @@ bool fn_7100089c1c(UnkFileDevice* self, const CFilePathStrId& path);
 bool CFileCacheDevice_LoadToc(UnkDevice* cache, const CFilePathStrId& path);
 
 static inline UnkDevice* NewHostDevice(const char* name, const char* path) {
-    UnkDevice* device = static_cast<UnkDevice*>(fn_71000839a0(0x48, 3));
+    UnkDevice* device = static_cast<UnkDevice*>(AllocateObject(0x48, 3));
     fn_710002dd34(device, CStrId(name, true), CFilePathStrId(path, true));
     return device;
 }
@@ -206,14 +206,14 @@ void fn_7100015fc0(const CFilePathStrId& root) {
     UnkDevice* textures = NewHostDevice("textures", "rom:/textures/");
     AddDevice(devices, textures);
     base::IAllocator* allocator = fn_7100083724(GetDefaultAllocator(), 3);
-    UnkDevice* packs = static_cast<UnkDevice*>(fn_71000839a0(0x88, 3));
+    UnkDevice* packs = static_cast<UnkDevice*>(AllocateObject(0x88, 3));
     fn_710008a288(packs, CStrId("packs", true), rom, allocator, 0x1b);
-    CDeviceQueue* queue = static_cast<CDeviceQueue*>(fn_71000839a0(0x40, 3));
+    CDeviceQueue* queue = static_cast<CDeviceQueue*>(AllocateObject(0x40, 3));
     fn_71000846f8(queue, CStrId("binaries_queue", true));
     fn_7100084e34(queue, packs);
     fn_7100084e34(queue, rom);
     fn_7100084e34(queue, textures);
-    UnkDevice* binaries = static_cast<UnkDevice*>(fn_71000839a0(0x148, 3));
+    UnkDevice* binaries = static_cast<UnkDevice*>(AllocateObject(0x148, 3));
     fn_7100086d08(binaries, CStrId("binaries", true), queue);
     AddDevice(devices, binaries);
     AddDevice(devices, queue);

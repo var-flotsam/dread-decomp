@@ -45,7 +45,7 @@ namespace base::tunable {
 inline CTunableManager* TunableManager() {
     CTunableManager* manager = g_unk_7101d47350;
     if (!manager) {
-        manager = static_cast<CTunableManager*>(fn_71000839a0(0x58, 0x3f));
+        manager = static_cast<CTunableManager*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(manager);
         g_unk_7101d47350 = manager;
     }

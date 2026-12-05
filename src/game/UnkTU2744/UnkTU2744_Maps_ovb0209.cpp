@@ -103,7 +103,7 @@ struct UnkGuiLayer_b0209 {
 static_assert(sizeof(UnkGuiLayer_b0209) == 0x48, "layout");
 
 UnkGuiLayer_b0209* fn_71011ba3b0(UnkGuiMap_b0209* self, const CStrId* key) {
-    auto* layer = static_cast<UnkGuiLayer_b0209*>(fn_71000839a0(0x48, 0xc));
+    auto* layer = static_cast<UnkGuiLayer_b0209*>(AllocateObject(0x48, 0xc));
     layer->field_0x0 = 0;
     layer->field_0x8 = 0;
     layer->field_0x10 = 10;
@@ -208,7 +208,7 @@ void fn_71011b9ce4(UnkGuiRoot* root, const UnkStrPair_0x10* path);
 static inline UnkRegistry_0x70* Registry() {
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }
@@ -260,7 +260,7 @@ bool fn_71011b3778(UnkGuiFlags_b0209* self) {
     if (fn_710002fb70(self->timer) && !self->field_0xd58)
         return false;
     if (!g_unk_7101d47308) {
-        UnkUserDataOwner* owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        UnkUserDataOwner* owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }
@@ -336,7 +336,7 @@ struct UnkScriptManager_ovb0085;
 static inline UnkScriptManager_ovb0085* ScriptManager() {
     UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
     if (!manager) {
-        manager = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+        manager = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
         fn_710109d810(manager);
         g_unk_71727bed90 = manager;
     }

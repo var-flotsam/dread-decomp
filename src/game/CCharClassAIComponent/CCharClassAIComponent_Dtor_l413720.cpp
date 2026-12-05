@@ -84,7 +84,7 @@ static_assert(__builtin_offsetof(UnkCharClassAI_l413720, id_0x4e8) == 0x4e8, "la
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* m = g_unk_71726a4510;
     if (!m) {
-        m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }

@@ -77,7 +77,7 @@ int fn_71010981d0(lua_State* L) {
     {
         UnkGuiRoot* root = g_unk_717271e8f8;
         CStrId id(name, true);
-        panel = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x230, 0xc));
+        panel = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x230, 0xc));
         fn_71011d8d24(panel);
         if (panel)
             Setup_l0981d0(root, panel, id);
@@ -96,7 +96,7 @@ int fn_71010981d0(lua_State* L) {
     UnkGuiDisplayObject* sprite;
     {
         CStrId id("Background", true);
-        sprite = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x1f0, 0xc));
+        sprite = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x1f0, 0xc));
         fn_71011f890c(sprite);
         if (sprite)
             Setup_l0981d0(root, sprite, id);

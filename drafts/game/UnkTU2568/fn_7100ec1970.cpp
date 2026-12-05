@@ -55,7 +55,7 @@ struct UnkNavCandidate_ec1970 {
 inline UnkNavMeshManager* GetNavMeshManager() {
     UnkNavMeshManager* registry = g_unk_71726a4510;
     if (!registry) {
-        registry = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        registry = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         registry->navmesh = nullptr;
         fn_71002810b0(&registry->state);
         fn_71002b4934(&registry->reach);

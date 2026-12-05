@@ -25,7 +25,7 @@ struct UnkViewPair265 {
 static_assert(__builtin_offsetof(UnkViewPair265, gfx) == 0x180, "UnkViewPair265 layout");
 
 static inline UnkCullView* NewView() {
-    UnkCullView* view = static_cast<UnkCullView*>(fn_71000839a0(0x4e8, 8));
+    UnkCullView* view = static_cast<UnkCullView*>(AllocateObject(0x4e8, 8));
     fn_71001b76ec(view);
     return view;
 }

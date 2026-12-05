@@ -17,7 +17,7 @@
 
 static inline void* MusicManager_b59a3() {
     if (!g_unk_71726bc560) {
-        void* m = fn_71000839a0(0xf18, 0x3f);
+        void* m = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(m);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(m);
     }

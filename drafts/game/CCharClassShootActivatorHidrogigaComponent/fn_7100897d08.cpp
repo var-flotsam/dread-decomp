@@ -146,7 +146,7 @@ static_assert(__builtin_offsetof(UnkHidrogigaActivator_l897d08, enabled) == 0x60
 static inline char* Manager_l897d08() {
     char* manager = g_unk_71726b2398;
     if (!manager) {
-        manager = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }

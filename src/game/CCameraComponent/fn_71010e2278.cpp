@@ -112,7 +112,7 @@ struct UnkOwner_71010e2278 {
     template <class T>
     inline T* Create(u32 key, UnkArg1_71010e2278* a1,
                      UnkArg2_71010e2278* a2) {
-        T* s = new (fn_71000839a0(sizeof(T), 5)) T;
+        T* s = new (AllocateObject(sizeof(T), 5)) T;
         if (s)
             s->vf_0x18();
         s->Init(this, &Key(key), a1, a2, field_0xe4, field_0xe8, field_0x48);

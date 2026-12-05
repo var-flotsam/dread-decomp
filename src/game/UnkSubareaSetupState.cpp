@@ -79,7 +79,7 @@ struct UnkManager;
 static inline UnkSubAreaManagerView_UnkSubareaSetupState* SubAreaManager() {
     void* instance = g_unk_7101d47360;
     if (!instance) {
-        instance = fn_71000839a0(0xae8, 0x3f);
+        instance = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(instance);
         g_unk_7101d47360 = static_cast<UnkManager*>(instance);
     }

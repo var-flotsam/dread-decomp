@@ -31,7 +31,7 @@ struct UnkSingleton2595_b49a6;
 static inline UnkSingleton2595_b0225* Singleton2595() {
     UnkSingleton2595_b0225*& slot = reinterpret_cast<UnkSingleton2595_b0225*&>(g_unk_71729dc210);
     if (!slot) {
-        void* mem = fn_71000839a0(sizeof(UnkSingleton2595_b0225), 0x3f);
+        void* mem = AllocateObject(sizeof(UnkSingleton2595_b0225), 0x3f);
         slot = new (mem) UnkSingleton2595_b0225();
     }
     return slot;
@@ -153,7 +153,7 @@ void fn_7100f135d8(UnkSmOwner_b0225* self, void* arg) {
     fn_7100132aa0(true);
     reinterpret_cast<void (*)(char*, void*)>(fn_71011867ec)(reinterpret_cast<char*>(self), arg);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }
@@ -162,7 +162,7 @@ void fn_7100f135d8(UnkSmOwner_b0225* self, void* arg) {
     RequestState_b0225(&self->machine, 1);
     void* music = g_unk_71726bc560;
     if (!music) {
-        music = fn_71000839a0(0xf18, 0x3f);
+        music = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(music);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
     }

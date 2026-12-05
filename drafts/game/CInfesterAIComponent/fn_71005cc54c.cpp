@@ -92,7 +92,7 @@ u32 fn_7100413fd0(ReflectedObject* ai);
 
 static inline UnkNavMeshManager* UnkNavManager() {
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }

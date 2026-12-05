@@ -233,7 +233,7 @@ void fn_710109cc50(u32, void*) {
     fn_7100fb96a0(g_unk_7172a01d18);
     UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
     if (!manager) {
-        manager = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+        manager = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
         fn_710109d810(manager);
         g_unk_71727bed90 = manager;
     }

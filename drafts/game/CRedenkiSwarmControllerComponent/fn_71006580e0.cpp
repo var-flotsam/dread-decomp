@@ -21,7 +21,7 @@ extern void* g_unk_7101a23080[];
 static inline UnkShapeTester_A5_b68* Tester() {
     UnkShapeTester_A5_b68* t = g_unk_71726a47a0;
     if (!t) {
-        t = static_cast<UnkShapeTester_A5_b68*>(fn_71000839a0(8, 0x3f));
+        t = static_cast<UnkShapeTester_A5_b68*>(AllocateObject(8, 0x3f));
         fn_7100d5134c(t);
         g_unk_71726a47a0 = t;
     }
@@ -31,7 +31,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

@@ -22,7 +22,7 @@ struct UnkCaptionVoiceEvent {
 void CCharClassPlayCaptionVoiceEvent_PlayCaptionVoice(UnkCaptionVoiceEvent* self) {
     void* player = g_unk_7172758b20;
     if (!player) {
-        player = fn_71000839a0(0x40, 0x3f);
+        player = AllocateObject(0x40, 0x3f);
         fn_7101192628(player);
         g_unk_7172758b20 = player;
     }

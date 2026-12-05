@@ -20,7 +20,7 @@ bool fn_7101047068(CBlackboard* self, CBlackboard* other) {
         CBlackboard::CSection* src = *slot;
         if (!src)
             continue;
-        auto* section = static_cast<CBlackboard::CSection*>(fn_71000839a0(sizeof(CBlackboard::CSection), 0x15));
+        auto* section = static_cast<CBlackboard::CSection*>(AllocateObject(sizeof(CBlackboard::CSection), 0x15));
         new (&section->key) CStrId(src->key);
         section->blackboard = self;
         section->field_0x10 = nullptr;

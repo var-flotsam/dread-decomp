@@ -65,7 +65,7 @@ struct UnkAltActionList_l712e04 {
 static inline char* TeamManager() {
     char* manager = g_unk_71726b2398;
     if (!manager) {
-        manager = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }
@@ -75,7 +75,7 @@ static inline char* TeamManager() {
 static inline UnkDoorRegistry_b61* DoorRegistry() {
     UnkDoorRegistry_b61* registry = g_unk_71726bee10;
     if (!registry) {
-        registry = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        registry = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(registry);
         g_unk_71726bee10 = registry;
     }
@@ -85,7 +85,7 @@ static inline UnkDoorRegistry_b61* DoorRegistry() {
 static inline UnkManager_71726af468* Manager() {
     UnkManager_71726af468* m = g_unk_71726af468;
     if (!m) {
-        m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

@@ -68,7 +68,7 @@ void fn_71001e74bc(UnkHolder_b0247* self) {
     self->field_0xd0 = 0;
     new (&self->list_0xd8) base::global::CRntVector<void*>(8);
     new (&self->list_0x100) base::global::CRntVector<void*>(8);
-    UnkAuxObject_b0247* aux = static_cast<UnkAuxObject_b0247*>(fn_71000839a0(0x10, 0x38));
+    UnkAuxObject_b0247* aux = static_cast<UnkAuxObject_b0247*>(AllocateObject(0x10, 0x38));
     fn_710020e93c(aux);
     self->aux = aux;
 }

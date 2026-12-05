@@ -100,7 +100,7 @@ template <class T>
 static inline T* Instance(T*& slot, u64 size, void (*construct)(T*)) {
     T* object = slot;
     if (!object) {
-        object = static_cast<T*>(fn_71000839a0(size, 0x3f));
+        object = static_cast<T*>(AllocateObject(size, 0x3f));
         construct(object);
         slot = object;
     }
@@ -125,7 +125,7 @@ static inline void Assign(CFilePathStrId& dst, const CFilePathStrId& src) {
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }

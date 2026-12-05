@@ -86,7 +86,7 @@ static inline UnkGuiObj* Label(UnkRumbleTunableButton_lb6575c* self) {
 static inline UnkRumbleManager* RumbleManager() {
     UnkRumbleManager* manager = g_unk_7101d47348;
     if (!manager) {
-        manager = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        manager = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(manager);
         g_unk_7101d47348 = manager;
     }
@@ -96,7 +96,7 @@ static inline UnkRumbleManager* RumbleManager() {
 static inline UnkUserDataOwner* UserDataOwner() {
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {
-        owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(owner);
         g_unk_7101d47308 = owner;
     }

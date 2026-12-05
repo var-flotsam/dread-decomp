@@ -63,7 +63,7 @@ static_assert(__builtin_offsetof(UnkPadRecorder_l19b75c, count) == 0x21f0, "");
 template <class T, u64 Size, void (*Ctor)(T*), u32 Flags = 0x3f>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, Flags));
+        T* p = static_cast<T*>(AllocateObject(Size, Flags));
         Ctor(p);
         instance = p;
     }

@@ -187,7 +187,7 @@ UnkRefHandle* refl_AssignHandle(UnkRefHandle* self, const UnkRefHandle* other) {
             if (UnkRefHandle* slot = src->vf_0x28()) {
                 h = slot->ptr;
                 if (!h) {
-                    char* n = static_cast<char*>(fn_71000839a0(0x18, 0x3e));
+                    char* n = static_cast<char*>(AllocateObject(0x18, 0x3e));
                     *reinterpret_cast<s32*>(n + 8) = 0;
                     *reinterpret_cast<char**>(n) = UnkRefSlotTraits<Tag>::vtable() + 0x10;
                     *reinterpret_cast<UnkRefSource**>(n + 0x10) = src;
@@ -763,7 +763,7 @@ void refl_AssignHandleFromSource(UnkRefHandle* self, const char* holder) {
         if (UnkRefHandle* slot = src->vf_0x28()) {
             h = slot->ptr;
             if (!h) {
-                char* n = static_cast<char*>(fn_71000839a0(0x18, 0x3e));
+                char* n = static_cast<char*>(AllocateObject(0x18, 0x3e));
                 *reinterpret_cast<char**>(n) = UnkRefSlotTraits<Tag>::vtable() + 0x10;
                 *reinterpret_cast<s32*>(n + 8) = 0;
                 *reinterpret_cast<UnkRefSource**>(n + 0x10) = src;

@@ -108,7 +108,7 @@ void fn_7100f9a844(f32 dt, UnkEnvironmentFade* fade) {
     self->Advance(8, dt);
     auto* manager = static_cast<UnkLightEnvManager_lf9a844*>(g_unk_7101d47368);
     if (!manager) {
-        manager = static_cast<UnkLightEnvManager_lf9a844*>(fn_71000839a0(0x4c8, 0x3f));
+        manager = static_cast<UnkLightEnvManager_lf9a844*>(AllocateObject(0x4c8, 0x3f));
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
     }

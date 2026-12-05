@@ -83,7 +83,7 @@ static inline const CRntString* IdString(const CStrId& id) {
 }
 
 static inline UnkCreditEntry_ovb0215* NewEntry(UnkLanguage* self, const UnkLanguageText& text) {
-    void* p = fn_71000839a0(0x28, 5);
+    void* p = AllocateObject(0x28, 5);
     UnkCreditEntry_ovb0215* e = static_cast<UnkCreditEntry_ovb0215*>(p);
     fn_7100066cac(e, &text);
     e->after_end = false;

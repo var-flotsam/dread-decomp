@@ -283,7 +283,7 @@ void fn_710065922c(UnkRedenkiSteerCtrl_l65922c* self, UnkRedenkiMember_l65922c* 
                         : nullptr;
                 void* manager = g_unk_71726da048;
                 if (!manager) {
-                    manager = fn_71000839a0(0xe0, 0x3f);
+                    manager = AllocateObject(0xe0, 0x3f);
                     fn_7100e1bca4(manager);
                     g_unk_71726da048 = manager;
                 }

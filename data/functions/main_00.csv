@@ -2087,7 +2087,7 @@ address,size,name,name_source,subsystem,status
 0x7100083870,264,InitDefaultAllocator,inferred,unknown,O
 0x7100083980,4,fn_7100083980,unknown,unknown,O
 0x7100083990,12,GetDefaultAllocator,inferred,unknown,O
-0x71000839a0,32,fn_71000839a0,unknown,unknown,O
+0x71000839a0,32,AllocateObject,inferred,unknown,O
 0x71000839c0,80,fn_71000839c0,unknown,unknown,O
 0x7100083a10,56,fn_7100083a10,unknown,unknown,O
 0x7100083a50,32,fn_7100083a50,unknown,unknown,O

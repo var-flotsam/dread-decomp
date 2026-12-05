@@ -22,7 +22,7 @@ struct UnkManager_7100863a8c {
 
 static inline UnkManager_7100863a8c* GetManager() {
     if (!g_unk_71726a4788) {
-        UnkManager_7100863a8c* m = static_cast<UnkManager_7100863a8c*>(fn_71000839a0(0x6b0, 0x3f));
+        UnkManager_7100863a8c* m = static_cast<UnkManager_7100863a8c*>(AllocateObject(0x6b0, 0x3f));
         fn_7100d46804(m);
         g_unk_71726a4788 = m;
     }

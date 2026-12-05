@@ -388,7 +388,7 @@ struct UnkLanguage;
 static inline UnkLanguage* LabelLanguage() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }
@@ -478,7 +478,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
         if (i >= (self->text.chars ? self->text.count : 0))
             break;
         if (new_line || line->runs.count >= self->max_runs) {
-            line = static_cast<UnkLabelLine*>(fn_71000839a0(sizeof(UnkLabelLine), 0xc));
+            line = static_cast<UnkLabelLine*>(AllocateObject(sizeof(UnkLabelLine), 0xc));
             line->runs.count = 0;
             line->runs.head = nullptr;
             line->runs.tail = nullptr;
@@ -493,7 +493,7 @@ void fn_71011ed1e8(UnkLabelLayout* self, bool only_if_shown) {
         }
 
         // The run: its text object takes the label's font, and the line's first run the colour '0'.
-        auto* run = static_cast<UnkLabelRun*>(fn_71000839a0(sizeof(UnkLabelRun), 0xc));
+        auto* run = static_cast<UnkLabelRun*>(AllocateObject(sizeof(UnkLabelRun), 0xc));
         s32 frame = state->frame;
         run->frame = frame;
         fn_7100066b38(reinterpret_cast<UnkWideStr_0x20*>(&run->text), "");

@@ -121,7 +121,7 @@ void fn_71011ce6e8(UnkDisplayObject_l1ce6e8* self, const char* name, bool flag) 
         instance->resource = *found;
     } else {
         UnkDisplayInstance_l1ce6e8* instance =
-            static_cast<UnkDisplayInstance_l1ce6e8*>(fn_71000839a0(sizeof(UnkDisplayInstance_l1ce6e8), 0xc));
+            static_cast<UnkDisplayInstance_l1ce6e8*>(AllocateObject(sizeof(UnkDisplayInstance_l1ce6e8), 0xc));
         fn_7100b039a4(instance, *found);
         self->instance = instance;
     }

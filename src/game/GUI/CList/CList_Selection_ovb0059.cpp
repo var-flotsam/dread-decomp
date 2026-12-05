@@ -280,7 +280,7 @@ UnkList_ovb0059* CList_CreateListComposition() {
     UnkList_ovb0059* list;
     {
         CStrId name("ListComposition", true);
-        list = static_cast<UnkList_ovb0059*>(fn_71000839a0(0x268, 0xc));
+        list = static_cast<UnkList_ovb0059*>(AllocateObject(0x268, 0xc));
         fn_71011d8d24(list);
         list->Init();
         if (list)

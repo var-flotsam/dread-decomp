@@ -27,7 +27,7 @@ struct UnkLutManager_la721e0 {
 static inline UnkLutManager_la721e0* LutManager() {
     void* manager = g_unk_717274ea80;
     if (!manager) {
-        manager = fn_71000839a0(0xa0, 0x3f);
+        manager = AllocateObject(0xa0, 0x3f);
         fn_7100fb790c(manager);
         g_unk_717274ea80 = manager;
     }
@@ -37,7 +37,7 @@ static inline UnkLutManager_la721e0* LutManager() {
 static inline UnkLanguage* Language() {
     UnkLanguage* language = g_unk_7101d47358;
     if (!language) {
-        language = static_cast<UnkLanguage*>(fn_71000839a0(0x2068, 0x3f));
+        language = static_cast<UnkLanguage*>(AllocateObject(0x2068, 0x3f));
         fn_710119c020(language);
         g_unk_7101d47358 = language;
     }

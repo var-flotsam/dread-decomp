@@ -150,7 +150,7 @@ s32 fn_71010475d0(CBlackboard* self, const CStrId& key, const CStrId& name) {
 }
 
 UnkSectionGroup_b0026* fn_71010486bc(UnkBlackboardGroups_b0026* self, const CStrId& key) {
-    auto* group = new (fn_71000839a0(sizeof(UnkSectionGroup_b0026), 0x15))
+    auto* group = new (AllocateObject(sizeof(UnkSectionGroup_b0026), 0x15))
         UnkSectionGroup_b0026(reinterpret_cast<CBlackboard*>(self), key);
     self->groups.Insert(key, group);
     return group;

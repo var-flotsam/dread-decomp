@@ -270,7 +270,7 @@ void fn_71001b7a60(UnkCullView* self) {
         self->cull = nullptr;
     }
     auto* registry = static_cast<UnkCullRegistry*>(g_unk_716e34c2e0);
-    auto* cull = static_cast<UnkCullObject*>(fn_71000839a0(0xb8, 0x34));
+    auto* cull = static_cast<UnkCullObject*>(AllocateObject(0xb8, 0x34));
     fn_71001691ac(cull);
     if (cull)
         registry->objects.InsertChecked((u64)cull, (u64)cull);

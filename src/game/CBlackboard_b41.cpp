@@ -21,7 +21,7 @@ UnkReflValue fn_7101049fe0(void*, char* obj, UnkReflValue* const* args) {
         key = static_cast<const CStrId*>(a->data);
     else
         key = reinterpret_cast<const CStrId*>(a);
-    CBlackboard::CSection* section = static_cast<CBlackboard::CSection*>(fn_71000839a0(sizeof(CBlackboard::CSection), 0x15));
+    CBlackboard::CSection* section = static_cast<CBlackboard::CSection*>(AllocateObject(sizeof(CBlackboard::CSection), 0x15));
     new (&section->key) CStrId(*key);
     section->data.reserve = 200;
     section->blackboard = self;

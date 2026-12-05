@@ -156,7 +156,7 @@ template <class T, T** Instance, u64 Size, void (*Construct)(void*), const CType
 static inline UnkReflValue GetSingleton() {
     void* instance = *Instance;
     if (!instance) {
-        instance = fn_71000839a0(Size, Flags);
+        instance = AllocateObject(Size, Flags);
         Construct(instance);
         *Instance = static_cast<T*>(instance);
     }

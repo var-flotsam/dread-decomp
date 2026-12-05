@@ -26,7 +26,7 @@ struct UnkRewardText_b0242 {
 static inline u8* Timer() {
     u8* t = g_unk_71726bc558;
     if (!t) {
-        t = static_cast<u8*>(fn_71000839a0(0x10, 0x3f));
+        t = static_cast<u8*>(AllocateObject(0x10, 0x3f));
         fn_7100ec65fc(t);
         g_unk_71726bc558 = t;
     }

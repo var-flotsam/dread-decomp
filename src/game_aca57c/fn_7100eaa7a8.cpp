@@ -56,7 +56,7 @@ static inline void SetProperty(UnkMinimapSettings* self, const T* value,
     Assign(self->*Field, *value);
     UnkTunableRegistry* notifier = g_unk_7101d47350;
     if (!notifier) {
-        notifier = static_cast<UnkTunableRegistry*>(fn_71000839a0(0x58, 0x3f));
+        notifier = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(notifier);
         g_unk_7101d47350 = notifier;
     }
