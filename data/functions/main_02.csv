@@ -4849,7 +4849,7 @@ address,size,name,name_source,subsystem,status
 0x71002d5748,100,fn_71002d5748,unknown,animation?,O
 0x71002d57ac,240,fn_71002d57ac,unknown,animation?,M
 0x71002d589c,72,fn_71002d589c,unknown,animation?,O
-0x71002d58e4,116,fn_71002d58e4,unknown,animation?,m
+0x71002d58e4,116,fn_71002d58e4,unknown,animation?,O
 0x71002d5958,20,fn_71002d5958,unknown,animation?,O
 0x71002d596c,284,fn_71002d596c,unknown,animation?,O
 0x71002d5a88,80,fn_71002d5a88,unknown,animation?,O
