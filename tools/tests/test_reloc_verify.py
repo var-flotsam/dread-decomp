@@ -1,0 +1,293 @@
+"""The two kinds of relocation check.py verifies without a name for the target (docs/reference.md, "Decisions made",
+2026-12-04): a function's own switch jump table (asmdiff.jump_table, asmdiff.compare_jump_table) and the guard
+variables and statics of inline functions (asmdiff.inline_static, tools/dread/inline_statics.py).
+
+The jump-table cases compile a small switch with the project compiler and use the object's own code and table as
+the "original", placed at made-up addresses, so no game data is involved; they are skipped without the compiler.
+The rest is hand-assembled."""
+
+import argparse
+import contextlib
+import io
+import struct
+import subprocess
+import tempfile
+import unittest
+from collections import Counter
+from pathlib import Path
+from unittest import mock
+
+from tools.tests import _path  # noqa: F401
+import buildcfg
+import fetch_toolchains
+from dread import inline_statics
+
+try:
+    import asmdiff
+    import check
+except ImportError:  # pyelftools missing
+    asmdiff = check = None
+
+SWITCH = """
+extern "C" void fn_7100000200(int);
+extern "C" int fn_7100000300(int);
+extern "C" int fn_7100000100(int x) {
+    switch (x) {
+    case 0: fn_7100000200(10); break;
+    case 1: fn_7100000200(3); return 2;
+    case 2: fn_7100000200(7); break;
+    case 3: return fn_7100000300(x);
+    case 4: fn_7100000200(1); return 9;
+    case 6: fn_7100000200(4); break;
+    }
+    return 0;
+}
+"""
+ADDRESS = 0x7100000100
+TABLE = 0x7101000204   # where the "original" keeps its table: read-only data, an odd page offset
+
+
+class TableOriginal:
+    """The compiled function as the original, its adrp + add pointing at `memory`'s table, in `part` of the module."""
+
+    def __init__(self, code: bytes, page_off: int, lo_off: int, memory: bytes, part: str = "rodata"):
+        code = bytearray(code)
+        adrp, add = (struct.unpack_from("<I", code, o)[0] for o in (page_off, lo_off))
+        delta = (TABLE >> 12) - ((ADDRESS + page_off) >> 12)
+        adrp = adrp & 0x9F00001F | (delta & 3) << 29 | (delta >> 2 & 0x7FFFF) << 5
+        add = add & ~(0xFFF << 10) & 0xFFFFFFFF | (TABLE & 0xFFF) << 10
+        struct.pack_into("<I", code, page_off, adrp)
+        struct.pack_into("<I", code, lo_off, add)
+        self.code, self.memory, self.part = bytes(code), memory, part
+        self.sizes = {ADDRESS: len(code)}
+
+    def function(self, address: int) -> bytes:
+        return self.code
+
+    def data_at(self, address: int, size: int):
+        if TABLE <= address and address + size <= TABLE + len(self.memory):
+            return self.memory[address - TABLE:address - TABLE + size]
+        return None
+
+    def region(self, address: int, size: int = 1):
+        return self.part if self.data_at(address, size) is not None else None
+
+    def plt_import(self, address: int):
+        return None
+
+
+@unittest.skipUnless(asmdiff and fetch_toolchains.clang_path(buildcfg.COMPILER).is_file(),
+                     "needs the project compiler and pyelftools")
+class JumpTables(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        d = Path(tempfile.mkdtemp())
+        src, obj = d / "switch.cpp", d / "switch.o"
+        src.write_text(SWITCH, encoding="utf-8")
+        subprocess.run(buildcfg.cxx_command(src, obj), check=True)
+        cls.fn = next(f for f in asmdiff.read_object(obj) if f.symbol == "fn_7100000100")
+        cls.page_off, cls.page = next((o, r) for o, r in sorted(cls.fn.relocs.items())
+                                      if r.section and r.type == 275)
+        cls.lo_off = next(o for o, r in sorted(cls.fn.relocs.items()) if o > cls.page_off and r.type == 277
+                          and r.symbol == cls.page.symbol)
+        cls.table = next(d.data for d in cls.fn.rodata if d.via == (cls.page_off,))
+
+    def report(self, memory: bytes, part: str = "rodata", fn=None):
+        fn = fn or self.fn
+        original = TableOriginal(fn.code, self.page_off, self.lo_off, memory, part)
+        res, = asmdiff.diff_functions([fn], original)
+        self.assertTrue(res.bytes_match)
+        return asmdiff.check_relocs(res, original, lambda sym: None)
+
+    def test_the_fixture_has_its_own_table(self):
+        self.assertEqual(self.fn.section, ".text.fn_7100000100")
+        self.assertEqual(self.page.symbol, ".rodata.fn_7100000100")
+        res = asmdiff.FunctionResult("fn_7100000100", ADDRESS, len(self.fn.code), len(self.fn.code),
+                                     relocs=self.fn.relocs, rodata=self.fn.rodata, section=self.fn.section)
+        table = asmdiff.jump_table(res, self.fn.code, self.page_off, self.lo_off)
+        self.assertIsNotNone(table)
+        self.assertEqual((table.width, table.bound), (1, 7))   # cases 0 to 6, the compare's bound
+        self.assertEqual(len(table.entries()), 7)
+        self.assertTrue(all(0 <= table.target(e) < len(self.fn.code) for e in table.entries()))
+
+    def test_agreeing_table_is_checked(self):
+        rep = self.report(self.table)
+        self.assertEqual((rep.checked["jumptable"], rep.unchecked["section"], rep.mismatches), (1, 0, []))
+
+    def test_disagreeing_table_fails(self):
+        swapped = bytearray(self.table)
+        swapped[1], swapped[2] = swapped[2], swapped[1]   # cases 1 and 2 lead to each other's code
+        self.assertNotEqual(bytes(swapped), self.table)
+        rep = self.report(bytes(swapped))
+        self.assertEqual(rep.checked["jumptable"], 0)
+        self.assertEqual([(m.kind, m.actual) for m in rep.mismatches], [("jumptable", TABLE)])
+        self.assertIn("the original's entry 1 differs", asmdiff.format_mismatch(rep.mismatches[0]))
+
+    def test_shorter_original_table_fails(self):
+        rep = self.report(self.table[:-1])
+        self.assertEqual([m.kind for m in rep.mismatches], ["jumptable"])
+
+    def test_table_outside_read_only_data_fails(self):
+        rep = self.report(self.table, part="data")
+        self.assertIn("not in the module's read-only data", asmdiff.format_mismatch(rep.mismatches[0]))
+
+    def test_entry_outside_the_function_fails(self):
+        far = bytes([0xFF]) + self.table[1:]   # entry 0 now leads 1020 bytes past the anchor, past the end
+        data = tuple(asmdiff.ObjData(d.via, far if d.via == (self.page_off,) else d.data, d.relocs)
+                     for d in self.fn.rodata)
+        fn = asmdiff.ObjFunction(self.fn.symbol, self.fn.code, self.fn.relocs, data, self.fn.section)
+        rep = self.report(far, fn=fn)
+        self.assertIn("entry 0 leads outside the function", asmdiff.format_mismatch(rep.mismatches[0]))
+
+    def test_another_functions_section_stays_unchecked(self):
+        relocs = dict(self.fn.relocs)
+        for o in (self.page_off, self.lo_off):
+            r = relocs[o]
+            relocs[o] = asmdiff.ObjReloc(r.type, ".rodata.fn_7100000999", r.addend, section=True)
+        fn = asmdiff.ObjFunction(self.fn.symbol, self.fn.code, relocs, self.fn.rodata, self.fn.section)
+        rep = self.report(self.table, fn=fn)
+        self.assertEqual((rep.checked["jumptable"], rep.unchecked["section"]), (0, 1))
+
+
+@unittest.skipIf(asmdiff is None, "pyelftools not installed")
+class TableEntries(unittest.TestCase):
+    def test_extend_options(self):
+        t = asmdiff.JumpTable(b"\x01\xff", 1, 0x40, 3, None)          # UXTX (lsl #2 of a zero-extended load)
+        self.assertEqual([t.target(e) for e in t.entries()], [0x44, 0x40 + 0xFF * 4])
+        t = asmdiff.JumpTable(b"\xff", 1, 0x40, 4, None)              # SXTB
+        self.assertEqual(t.target(t.entries()[0]), 0x3C)
+        t = asmdiff.JumpTable(b"\x02\x00\x00\x80", 2, 0x40, 1, 2)     # UXTH, halfword entries
+        self.assertEqual([t.target(e) for e in t.entries()], [0x48, 0x40 + 0x8000 * 4])
+
+
+GUARD = "_ZGVZ6Helperv1s"
+VAR = "_ZZ6Helperv1s"
+BSS, DATA = 0x7172000000, 0x7101d00000
+
+
+def region(address: int, size: int = 1):
+    return "bss" if address >= BSS else "data" if address >= DATA else "rodata"
+
+
+class GotOriginal:
+    """A function that loads two GOT slots (adrp x8 / ldr x8, [x8, #lo12]) whose RELATIVE targets are `targets`."""
+
+    SLOTS = (0x7101000008, 0x7101000010)
+
+    def __init__(self, targets):
+        self.targets = dict(zip(self.SLOTS, targets))
+        delta = (0x7101000000 >> 12) - (0x7100001000 >> 12)
+        adrp = 0x90000008 | (delta & 3) << 29 | (delta >> 2) << 5
+        self.code = struct.pack("<5I", adrp, 0xF9400508, adrp, 0xF9400908, 0xD65F03C0)
+
+    def function(self, address: int) -> bytes:
+        return self.code
+
+    def got_slot(self, slot: int):
+        return self.targets.get(slot), None
+
+    def plt_import(self, address: int):
+        return None
+
+
+@unittest.skipIf(asmdiff is None, "pyelftools not installed")
+class StaticReferences(unittest.TestCase):
+    def report(self, bind: str, targets=(BSS + 0x10, BSS + 0x18)):
+        relocs = {0: asmdiff.ObjReloc(asmdiff.GOT_PAGE, VAR, 0, bind=bind),
+                  4: asmdiff.ObjReloc(asmdiff.GOT_LO12, VAR, 0, bind=bind),
+                  8: asmdiff.ObjReloc(asmdiff.GOT_PAGE, GUARD, 0, bind=bind),
+                  12: asmdiff.ObjReloc(asmdiff.GOT_LO12, GUARD, 0, bind=bind)}
+        res = asmdiff.FunctionResult("fn_7100001000", 0x7100001000, 20, 20, relocs=relocs)
+        return asmdiff.check_relocs(res, GotOriginal(targets), lambda sym: None)
+
+    def test_weak_statics_are_collected_and_stay_unresolved(self):
+        rep = self.report("weak")
+        self.assertEqual(rep.unchecked["unresolved"], 2)
+        self.assertEqual(rep.statics, [(VAR, "got", BSS + 0x10), (GUARD, "got", BSS + 0x18)])
+
+    def test_local_statics_are_not(self):
+        self.assertEqual(self.report("local").statics, [])
+        self.assertEqual(self.report("").statics, [])
+
+
+def uses(*rows):
+    return [inline_statics.Use(fn, sym, "got", addr) for fn, sym, addr in rows]
+
+
+class InlineStatics(unittest.TestCase):
+    def test_agreeing_uses_are_verified(self):
+        ok, problems = inline_statics.verify(
+            uses(("0x7100001000", VAR, BSS), ("0x7100002000", VAR, BSS), ("0x7100001000", GUARD, BSS + 8),
+                 ("0x7100002000", GUARD, BSS + 8)), {}, region)
+        self.assertEqual((ok, problems), ({VAR: BSS, GUARD: BSS + 8}, []))
+
+    def test_two_functions_disagreeing_on_a_guard_fail(self):
+        ok, problems = inline_statics.verify(
+            uses(("0x7100001000", GUARD, BSS + 8), ("0x7100002000", GUARD, BSS + 0x28)), {}, region)
+        self.assertEqual(ok, {})
+        self.assertEqual([(p.symbol, p.fails) for p in problems], [(GUARD, True)])
+        self.assertIn("0x7172000008 in 0x7100001000; 0x7172000028 in 0x7100002000", problems[0].why)
+
+    def test_disagreeing_with_the_record_fails(self):
+        ok, problems = inline_statics.verify(uses(("0x7100001000", GUARD, BSS + 8)), {GUARD: BSS + 0x28}, region)
+        self.assertEqual((ok, [(p.symbol, p.fails) for p in problems]), ({}, [(GUARD, True)]))
+
+    def test_outside_writable_data_is_left_unverified(self):
+        ok, problems = inline_statics.verify(
+            uses(("0x7100001000", GUARD, DATA), ("0x7100001000", VAR, 0x7101000000)), {}, region)
+        self.assertEqual(ok, {})   # a guard must be in .bss, a static in .data or .bss
+        self.assertEqual(sorted((p.symbol, p.fails) for p in problems), [(GUARD, False), (VAR, False)])
+        ok, _ = inline_statics.verify(uses(("0x7100001000", VAR, DATA)), {}, region)
+        self.assertEqual(ok, {VAR: DATA})
+
+    def test_a_guard_before_its_variable_is_left_unverified(self):
+        ok, problems = inline_statics.verify(
+            uses(("0x7100001000", GUARD, BSS), ("0x7100001000", VAR, BSS + 8)), {}, region)
+        self.assertEqual(ok, {})
+        self.assertEqual(sorted((p.symbol, p.fails) for p in problems), [(GUARD, False), (VAR, False)])
+
+    def test_record(self):
+        self.assertEqual(inline_statics.guarded(GUARD), VAR)
+        after = inline_statics.recorded_after({VAR: BSS}, {VAR, GUARD}, {GUARD: BSS + 8, "_ZZ4Gonev1s": BSS + 64})
+        self.assertEqual(after, {VAR: BSS, GUARD: BSS + 8})   # kept while named, dropped once not
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "inline_statics.csv"
+            self.assertEqual(inline_statics.read(p), {})
+            inline_statics.write(after, p)
+            self.assertEqual(inline_statics.read(p), after)
+            self.assertEqual(p.read_text(encoding="utf-8").splitlines(),
+                             ["symbol,address", f"{GUARD},0x7172000008", f"{VAR},0x7172000000"])
+
+
+@unittest.skipIf(check is None, "pyelftools not installed")
+class CheckCounts(unittest.TestCase):
+    ENTRY = {"address": 0x7100001000, "matching": True, "checked": {"got": 1}, "unchecked": {"unresolved": 3},
+             "unresolved": [["got", "Helper()::s"], ["got", "guard variable for Helper()::s"], ["call", "Other"]],
+             "statics": [[VAR, "got", BSS, "Helper()::s"], [GUARD, "got", BSS + 8, "guard variable for Helper()::s"]]}
+
+    def test_verified_references_count_as_checked(self):
+        checked, unchecked, unresolved = check.with_statics(self.ENTRY, {VAR: BSS, GUARD: BSS + 8})
+        self.assertEqual((checked, unchecked, unresolved),
+                         (Counter({"got": 1, "static": 2}), Counter({"unresolved": 1}), [["call", "Other"]]))
+        checked, unchecked, _ = check.with_statics(self.ENTRY, {})
+        self.assertEqual((checked, unchecked), (Counter({"got": 1}), Counter({"unresolved": 3})))
+
+    def test_disagreement_fails_and_record_is_written(self):
+        other = dict(self.ENTRY, address=0x7100002000,
+                     statics=[[GUARD, "got", BSS + 0x28, "guard variable for Helper()::s"]])
+        entries = [self.ENTRY, other]
+        found = check.static_uses(entries)
+        ok, problems = inline_statics.verify(found, {}, region)
+        args = argparse.Namespace(update=True)
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "inline_statics.csv"
+            with mock.patch.object(inline_statics, "PATH", path), contextlib.redirect_stdout(out):
+                failures = check.report_statics(problems, ok, found, {}, entries, args, failed=False)
+            self.assertEqual(failures, 1)
+            self.assertIn("STATIC  guard variable for Helper()::s  the functions that name it disagree", out.getvalue())
+            self.assertEqual(inline_statics.read(path), {VAR: BSS})   # the disagreeing guard is not recorded
+
+
+if __name__ == "__main__":
+    unittest.main()

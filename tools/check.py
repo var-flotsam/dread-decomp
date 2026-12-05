@@ -32,10 +32,17 @@ the address plus the addend must equal what the original encodes
 (BL/B offset, ADRP+lo12 address, or the GOT slot's RELATIVE relocation). Imports are
 compared by name through the original's PLT stub or GOT slot. The content of a string
 literal and of a constant-pool entry (a floating-point or vector constant, a switch's
-lookup table) must equal the original's at the address its instructions encode. Other
-section-relative references (jump tables, wide strings), conditional branches and symbols
-that do not resolve are counted as unchecked, never as a mismatch, except a call to a constructor
-or destructor that the object does not define and whose address nothing names (kind `special`).
+lookup table) must equal the original's at the address its instructions encode, and so must a
+switch's jump table in the function's own read-only section, with every entry inside the function
+(kind `jumptable`; asmdiff.jump_table). A reference to a guard variable or a function-local static of an
+inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
+the tree instead (tools/dread/inline_statics.py, kind `static`): the original's address is in writable data
+(a guard in .bss), every matching function naming the symbol encodes the same address, and it agrees with
+data/inline_statics.csv, which --update keeps; a disagreement prints `STATIC  <name>  <why>` and fails the
+run. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
+call to a constructor or destructor that the object does not define and whose address nothing names (kind
+`special`).
 The unchecked count is a ratchet (data/reloc_ceiling.csv, tools/dread/reloc_ceiling.py): per hand-written
 function and kind, and for all generated sources together per kind, it may not rise above its ceiling. A rise
 prints `UNCHECKED  <addr>  <name>  <kind> <n> > ceiling <c>: <use> <target>, ...` and fails the run: give each
@@ -96,7 +103,8 @@ for in words. Other differences of the sets are for `python tools/ref_check.py` 
 
 Usage:
   python tools/check.py --version 2.1.0            # report; exit 1 if an O function regressed or a function is defined in two files
-  python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv
+  python tools/check.py --version 2.1.0 --update   # also write O/m/M/W into data/functions/, lower data/reloc_ceiling.csv,
+                                                   # record data/inline_statics.csv
   python tools/check.py --version 2.1.0 --no-reloc # bytes only, as before the relocation check
   python tools/check.py --version 2.1.0 --no-cache # rebuild and rediff every source
   python tools/check.py --compile-only             # compile every source, no dump needed (hosted CI)
@@ -119,7 +127,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
-from dread import asm_labels, check_orphans, functions, reloc_ceiling, runlock, runtime_symbols, vtable_addresses  # noqa: E402
+from dread import (asm_labels, check_orphans, functions, inline_statics, reloc_ceiling, runlock,  # noqa: E402
+                   runtime_symbols, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -470,7 +479,7 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
     for res in diffs:
         e = {"symbol": res.symbol, "name": names.get(res.symbol, res.symbol), "address": res.address,
              "matching": res.matching, "score": res.score, "checked": {}, "unchecked": {},
-             "unresolved": [], "mismatches": [], "reloc_lines": []}
+             "unresolved": [], "statics": [], "mismatches": [], "reloc_lines": []}
         if res.matching and not no_reloc:
             rep = asmdiff.check_relocs(res, original, targets)
             special = special_mismatches(res, original, targets, full_names, source, defined)
@@ -482,6 +491,8 @@ def diff_entries(src: Path, functions: list[asmdiff.ObjFunction], full_names: di
             e["checked"], e["unchecked"] = dict(rep.checked), dict(rep.unchecked)
             # What each unresolved relocation names, for the ratchet's message (tools/dread/reloc_ceiling.py).
             e["unresolved"] = [[use, strip_params(full_names.get(sym, sym))] for sym, use in rep.unresolved]
+            # The unresolved references to guards and inline-function statics, verified across the tree in run().
+            e["statics"] = [[sym, use, where, strip_params(full_names.get(sym, sym))] for sym, use, where in rep.statics]
             e["mismatches"] = [dataclasses.asdict(m) for m in rep.mismatches]
             e["reloc_lines"] = [reloc_line(f"{res.address:#x}", m, full_names, src) for m in rep.mismatches]
         out.append(e)
@@ -703,9 +714,10 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
               "never compared with the original's, so a wrong callee or global there would pass. Give each target a "
               "name that resolves to its address: fn_<addr>/g_unk_<addr>, a function name unique in data/functions/ "
               "(tools/rename.py), a global in data/global_names.csv (tools/rename_global.py), or a declaration "
-              "under include/ that names its address. A target that cannot carry an address (a function-local "
-              "static, its guard) is allowed only by raising that one function's ceiling, with the reason in the "
-              "pull request:")
+              "under include/ that names its address. A target that cannot carry an address and that check.py does "
+              "not verify itself (a function's own local static and its guard; an inline function's static whose "
+              "address could not be verified, see the STATIC lines) is allowed only by raising that one function's "
+              "ceiling, with the reason in the pull request:")
         for scope in sorted({s for s, _k, _n, _c in rises if s != reloc_ceiling.GENERATED}, key=lambda s: int(s, 16)):
             print(f"  python tools/check.py --version {args.version} --update --raise-reloc-ceiling {scope}")
     lower = reloc_ceiling.falls(current, ceiling)
@@ -715,6 +727,49 @@ def unchecked_ratchet(unchecked: Counter, unresolved_of: dict[str, list[str]], r
     elif args.update and ceiling != committed:
         print("data/reloc_ceiling.csv written")
     return rises
+
+
+def static_uses(entries) -> list[inline_statics.Use]:
+    """Every reference to a guard or an inline-function static that the matching functions among `entries` (diff
+    entries, diff_entries) make, for inline_statics.verify."""
+    return [inline_statics.Use(f"{e['address']:#x}", sym, use, where)
+            for e in entries if e["matching"] for sym, use, where, _name in e.get("statics", [])]
+
+
+def with_statics(e: dict, verified: dict[str, int]) -> tuple[Counter, Counter, list[list[str]]]:
+    """An entry's (checked, unchecked, unresolved) once its references to verified guards and statics
+    (dread/inline_statics.py) count as checked (kind `static`) instead of unresolved."""
+    checked, unchecked, unresolved = Counter(e["checked"]), Counter(e["unchecked"]), list(e["unresolved"])
+    for sym, use, _where, name in e.get("statics", []):
+        if sym in verified and [use, name] in unresolved:
+            unresolved.remove([use, name])
+            unchecked["unresolved"] -= 1
+            checked["static"] += 1
+    return checked, +unchecked, unresolved
+
+
+def report_statics(problems: list[inline_statics.Problem], verified: dict[str, int], uses: list[inline_statics.Use],
+                   recorded: dict[str, int], entries, args: argparse.Namespace, failed: bool) -> int:
+    """Print the guards' and inline-function statics' verification (dread/inline_statics.py): a `STATIC` line per
+    disagreement (they fail the run), a `STATIC-UNVERIFIED` note per symbol left unverified otherwise, and a count.
+    With --update (and every source compiled) write data/inline_statics.csv. Returns the number of disagreements."""
+    names = {sym: name for e in entries for sym, _use, _where, name in e.get("statics", [])}
+    failing = [p for p in problems if p.fails]
+    for p in problems:
+        print(f"{'STATIC' if p.fails else 'STATIC-UNVERIFIED'}  {names.get(p.symbol, p.symbol)}  {p.why}")
+    n = sum(1 for u in uses if u.symbol in verified)
+    print(f"guards and inline-function statics: {n} references to {len(verified)} objects verified, "
+          f"{len(uses) - n} not; data/inline_statics.csv records {len(recorded)}")
+    if failing:
+        print(f"{len(failing)} guards or inline-function statics are named with more than one address: the source "
+              "names one object where the original has two (give the helpers distinct names), or names the wrong "
+              "one")
+    if args.update and not failed:
+        after = inline_statics.recorded_after(verified, {u.symbol for u in uses}, recorded)
+        if after != recorded:
+            inline_statics.write(after)
+            print("data/inline_statics.csv written")
+    return len(failing)
 
 
 def raise_scopes(text: str) -> list[str]:
@@ -797,6 +852,10 @@ def run(args: argparse.Namespace) -> int:
     pairs = [(src, obj) for src, obj in zip(srcs, objects) if obj is not None]
     entries, reused = diff_all(pairs, original, by_name, diff_inputs(args.version, rows, args.no_reloc),
                                args.no_reloc, cache)
+    # Guards and inline-function statics: verified across every matching function at once (dread/inline_statics.py).
+    statics_recorded = inline_statics.read()
+    statics_uses = [] if args.no_reloc else static_uses(e for src, _ in pairs for e in entries[src])
+    statics_ok, statics_problems = inline_statics.verify(statics_uses, statics_recorded, original.region)
     where: dict[str, list[tuple[Path, str]]] = {}  # address -> (object, symbol) of every definition
     note_of: dict[str, str] = {}  # address of a NON_MATCHING(minor) function -> its note
     functional: set[str] = set()  # addresses of NON_MATCHING(functional) functions
@@ -812,13 +871,14 @@ def run(args: argparse.Namespace) -> int:
             status = "O" if e["matching"] else notes.get(short, "W")
             addr = f"{e['address']:#x}"
             if e["matching"] and not args.no_reloc:
-                report.merge(asmdiff.RelocReport(Counter(e["checked"]), Counter(e["unchecked"]),
+                checked_e, unchecked_e, unresolved_e = with_statics(e, statics_ok)
+                report.merge(asmdiff.RelocReport(checked_e, unchecked_e,
                                                  [asmdiff.RelocMismatch(**m) for m in e["mismatches"]]))
                 scope = reloc_ceiling.scope_of(e["address"], generated)
-                for kind, n in e["unchecked"].items():
+                for kind, n in unchecked_e.items():
                     unchecked[(scope, kind)] += n
-                if not generated and e.get("unresolved"):
-                    unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in e["unresolved"])
+                if not generated and unresolved_e:
+                    unresolved_of.setdefault(scope, []).extend(f"{use} {name}" for use, name in unresolved_e)
                 if e["mismatches"]:
                     if report_only:
                         report_only_addrs.add(addr)
@@ -866,6 +926,9 @@ def run(args: argparse.Namespace) -> int:
               f"{len(report.mismatches)} mismatched in {len(reloc_lines)} functions"
               f" ({len(report_only_addrs - demoted)} in generated or sample files, reported only), "
               f"{sum(report.unchecked.values())} unchecked ({kinds(report.unchecked)})")
+    static_failures = 0 if args.no_reloc else report_statics(
+        statics_problems, statics_ok, statics_uses, statics_recorded,
+        [e for src, _ in pairs for e in entries[src]], args, failed)
     rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
     # The Phase 3 identification samples overlap other sources by design and are not counted.
@@ -941,7 +1004,7 @@ def run(args: argparse.Namespace) -> int:
         print("statuses written to data/functions/")
     if not failed:   # a full run: every source compiled, so the cache's other results are known orphans or not
         prune_orphans(args.version)
-    return 1 if failed or regressions or duplicates or stale or refs or rises else 0
+    return 1 if failed or regressions or duplicates or stale or refs or rises or static_failures else 0
 
 
 if __name__ == "__main__":
