@@ -738,10 +738,10 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
             if r is None:
                 return None
             i, line = r
-            # The field's second attribute container (+0x70) instead of its first (+0x38).
+            # The field's element attributes (+0x70) instead of its own (+0x38).
             off = [e.regs.get("attroff") for e in evs[k:i] if e.kind == "bl" and e.target == ADD_ATTR]
             if off == [("off", 0x70)]:
-                line = line.replace(f"{var}->attrs.", f"{var}->attrs_0x70.", 1)
+                line = line.replace(f"{var}->attrs.", f"{var}->element_attrs.", 1)
             elif off not in ([("off", 0x38)], [None]):
                 return None
             body.append(line)

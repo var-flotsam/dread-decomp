@@ -96,7 +96,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossWindTunnelAttack, "oCooldownXBossWindTunnelAttackDef", 0x9f0);
     DREAD_REFLECTED_CLASS_FIELD(CCharClassCooldownXBossLaserBiteAttack, "oCooldownXBossLaserBiteAttackDef", 0xb38);
     CVariable* field6 = AddReflectedField(cls, CStrId("tTentacles", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object, 0xc40, -1, -1);
-    field6->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field6->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FIELD(f32, "fMinTimeToRelaxAction", 0xc68, (DefaultValue, 30.0f));
     DREAD_REFLECTED_FIELD(f32, "fMaxTimeToRelaxAction", 0xc6c, (DefaultValue, 50.0f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToGoToPhase3After4WPDestroyed", 0xc70, (DefaultValue, 1.3f));

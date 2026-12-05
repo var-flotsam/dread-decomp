@@ -36,8 +36,8 @@ template <> base::reflection::CType base::reflection::TypeObject<EDemolitionPhas
 void fn_71008c448c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71008c4220();
 extern char g_unk_7172730c48;
-extern UnkConverter g_unk_7172730c50;
-extern UnkConverter g_unk_7172730c70;
+extern base::reflection::TypeConverter g_unk_7172730c50;
+extern base::reflection::TypeConverter g_unk_7172730c70;
 void fn_71008c89d8() __attribute__((visibility("hidden")));
 void fn_71008c89e4() __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_7172730c90;

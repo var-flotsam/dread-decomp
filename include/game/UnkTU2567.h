@@ -28,8 +28,8 @@ namespace minimap { enum class EIconAnimID : u32; }
 template <> UnkReflType base::reflection::TypeObject<minimap::EIconAnimID, UnkReflType>::object asm("g_unk_71729cdeb8");
 extern UnkTUHeader g_unk_71729ce040 __attribute__((visibility("hidden")));
 extern UnkTUData g_unk_71729ce058 __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_71729cdfd8;
-extern UnkConverter g_unk_71729cdff8;
+extern base::reflection::TypeConverter g_unk_71729cdfd8;
+extern base::reflection::TypeConverter g_unk_71729cdff8;
 void fn_7100eb6b48(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100eb71d8(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);
 // Refreshes a text block (the flag arguments as the map menu passes them).

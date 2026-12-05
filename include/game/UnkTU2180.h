@@ -18,6 +18,6 @@ extern char g_unk_7172792120;
 namespace game::curves { enum class EProcessorType : u32; }
 template <> UnkReflType base::reflection::TypeObject<game::curves::EProcessorType, UnkReflType>::object asm("g_unk_7172792008");
 extern UnkTUHeader g_unk_7172792168 __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_7172792128;
-extern UnkConverter g_unk_7172792148;
+extern base::reflection::TypeConverter g_unk_7172792128;
+extern base::reflection::TypeConverter g_unk_7172792148;
 void fn_7100c797bc(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

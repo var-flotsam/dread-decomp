@@ -20,6 +20,6 @@ namespace IPath { enum class EType : u32; }
 template <> UnkReflType base::reflection::TypeObject<IPath::EType, UnkReflType>::object asm("g_unk_71727bb8e8");
 extern UnkTUHeader g_unk_71727bba50 __attribute__((visibility("hidden")));
 extern UnkReflType g_unk_71727bba70 __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_71727bba08;
-extern UnkConverter g_unk_71727bba28;
+extern base::reflection::TypeConverter g_unk_71727bba08;
+extern base::reflection::TypeConverter g_unk_71727bba28;
 void fn_7100da3a1c(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

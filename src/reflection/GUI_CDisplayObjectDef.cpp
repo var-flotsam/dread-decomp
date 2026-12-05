@@ -34,7 +34,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sID", 0x8);
     CVariable* field1 = AddReflectedField(cls, CStrId("lstpStates", true), &g_unk_717275f310, 0x38, -1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewDOStateDef", true));
-    field1->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterStateDeserialization", true));
+    field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterStateDeserialization", true));
     DREAD_REFLECTED_FUNCTION_OF("AddNewDOStateDef", base::reflection::PointerType<GUI::CDisplayObjectStateDef*>::Get(), ByValue, fn_7100b086b8);
     DREAD_REFLECTED_FUNCTION("AfterStateDeserialization")
         fn_7100b05218(fn, "AfterStateDeserialization");

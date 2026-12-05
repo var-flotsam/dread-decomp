@@ -22,12 +22,12 @@ static inline UnkEnumInfo* TypeOf() {
 }
 
 extern u8 g_unk_7101d67d28[];
-extern UnkConverter g_unk_7101d67d30;
-extern UnkConverter g_unk_7101d67d50;
+extern base::reflection::TypeConverter g_unk_7101d67d30;
+extern base::reflection::TypeConverter g_unk_7101d67d50;
 
 void fn_71000ef058();
-void fn_71000ef384() HIDDEN;
-void fn_71000ef390() HIDDEN;
+void fn_71000ef384(void* dst, const void* src) HIDDEN;
+void fn_71000ef390(void* dst, const void* src) HIDDEN;
 void fn_71000ef204(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 
 void RegisterEDeserializeCollectionElementModeEnum() {

@@ -20,6 +20,6 @@ enum class EWings : u32;
 template <> UnkReflType base::reflection::TypeObject<EWings, UnkReflType>::object asm("g_unk_717277df90");
 extern UnkTUHeader g_unk_717277e0f8 __attribute__((visibility("hidden")));
 extern UnkReflType g_unk_717277e118 __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_717277e0b0;
-extern UnkConverter g_unk_717277e0d0;
+extern base::reflection::TypeConverter g_unk_717277e0b0;
+extern base::reflection::TypeConverter g_unk_717277e0d0;
 void fn_7100c10e2c(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

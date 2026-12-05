@@ -97,7 +97,7 @@ void fn_71007a2fb4(CClass* cls) {
     CVariable* field4 = AddReflectedField(cls, CStrId("vctExtraInvolvedSubareas", true), &g_unk_7101d5c998, 0x80, -1, -1);
     CVariable* field5 = AddReflectedField(cls, CStrId("vctExtraInvolvedActors", true), &g_unk_7172719170, 0xd0, -1, -1);
     field5->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateExtraActor", true));
-    field5->attrs_0x70.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Extra Actor", true));
+    field5->element_attrs.Add<CStrId>(base::reflection::attr::DisplayName(), CStrId("Extra Actor", true));
     CVariable* field6 = AddReflectedField(cls, CStrId("vctOnBeforeCutsceneStartsLA", true), &g_unk_717274caa0, 0xf8, -1, -1);
     CVariable* field7 = AddReflectedField(cls, CStrId("vctOnAfterCutsceneEndsLA", true), &g_unk_717274caa0, 0x120, -1, -1);
     CVariable* field8 = AddReflectedField(cls, CStrId("bHasSamusAsExtraActor", true), base::reflection::ValueType<bool>(), 0x210, -1, -1);

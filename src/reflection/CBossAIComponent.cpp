@@ -39,7 +39,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fArenaLimitDist", 0x14700, (DefaultValue, 0.0f));
     CVariable* field3 = AddReflectedField(cls, CStrId("tDoors", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x146c8, -1, -1);
     field3->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Door to lock on emmy spawn"));
-    field3->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
+    field3->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field4 = AddReflectedField(cls, CStrId("wpBossCamera", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14728, -1, -1);
     field4->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     CVariable* field5 = AddReflectedField(cls, CStrId("wpBossCameraFloorLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x14768, -1, -1);

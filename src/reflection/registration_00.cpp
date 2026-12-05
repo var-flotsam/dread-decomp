@@ -1455,7 +1455,7 @@ void fn_7100261c94(CClass* cls) {
     field1->attrs.Add<bool>(base::reflection::attr::SetRenderItemSelectionIdCall(), true);
     field1->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
     field1->attrs.Add<s32>(base::reflection::attr::ePersistenceTargetExclude(), &base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object, 1);
-    field1->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorDeserialization");
+    field1->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewActor") {
         fn_710026264c(fn, "CreateNewActor");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Actor");

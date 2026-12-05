@@ -111,10 +111,10 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fTimePerShot", 0x4b4, (DefaultValue, 0.3f), (MinValue, 0.0f), (MaxValue, 100.0f));
     CVariable* field3 = AddReflectedField(cls, CStrId("vTargetsToActivate", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x388, -1, -1);
     field3->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field3->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
+    field3->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
     CVariable* field4 = AddReflectedField(cls, CStrId("vTargetsToDeactivate", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x3b0, -1, -1);
     field4->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field4->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
+    field4->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
     DREAD_REFLECTED_FIELD(CStrId, "sOnUseEntityTimeline", 0x4d8, (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field6 = AddReflectedField(cls, CStrId("wpAtmosphereEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x530, -1, -1);
     field6->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);

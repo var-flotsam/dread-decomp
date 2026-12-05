@@ -25,8 +25,8 @@ void fn_7100a2a00c(UnkReflType* self, const CStrId& name, void (*init)(), void* 
 extern char g_unk_7172746eb0;
 void fn_7100a2d660() __attribute__((visibility("hidden")));
 void fn_7100a2d66c() __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_7172746eb8;
-extern UnkConverter g_unk_7172746ed8;
+extern base::reflection::TypeConverter g_unk_7172746eb8;
+extern base::reflection::TypeConverter g_unk_7172746ed8;
 extern char g_unk_7172746ef8;
 extern char g_unk_7172746f98 __attribute__((visibility("hidden")));
 extern UnkBlockArrayPool g_unk_7172746f00;

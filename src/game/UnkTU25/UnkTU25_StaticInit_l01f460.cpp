@@ -60,9 +60,9 @@ extern char g_unk_7101d4de90[];
 extern char g_unk_7101d4de91[];
 extern char g_unk_7101d4de98[];  // base::global::CRntVector<base::core::AssetName>
 extern char g_unk_7101d4e008[];
-extern UnkConverter g_unk_7101d4e010;
-extern UnkConverter g_unk_7101d4e030;
-extern UnkConverter g_unk_7101d4e050;
+extern base::reflection::TypeConverter g_unk_7101d4e010;
+extern base::reflection::TypeConverter g_unk_7101d4e030;
+extern base::reflection::TypeConverter g_unk_7101d4e050;
 
 void fn_7100018bc4(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(),
                    void* b);

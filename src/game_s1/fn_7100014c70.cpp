@@ -25,12 +25,12 @@ static inline UnkEnumInfo* TypeOf() {
 namespace base::animation { enum class EBlendFunction : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object asm("g_unk_7101d4d5d0");
 extern u8 g_unk_7101d4d6e8[];
-extern UnkConverter g_unk_7101d4d6f0;
-extern UnkConverter g_unk_7101d4d710;
+extern base::reflection::TypeConverter g_unk_7101d4d6f0;
+extern base::reflection::TypeConverter g_unk_7101d4d710;
 
 void fn_710001449c();
-void fn_7100014be4() HIDDEN;
-void fn_7100014bf0() HIDDEN;
+void fn_7100014be4(void* dst, const void* src) HIDDEN;
+void fn_7100014bf0(void* dst, const void* src) HIDDEN;
 
 void RegisterEBlendFunctionEnum() {
     {

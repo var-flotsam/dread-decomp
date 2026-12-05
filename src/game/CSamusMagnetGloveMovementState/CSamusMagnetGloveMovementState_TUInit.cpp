@@ -33,8 +33,8 @@ template <> base::reflection::CType base::reflection::TypeObject<CSamusMagnetGlo
 void fn_71009a4b9c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71009a49f0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_717273c600;
-extern UnkConverter g_unk_717273c608;
-extern UnkConverter g_unk_717273c628;
+extern base::reflection::TypeConverter g_unk_717273c608;
+extern base::reflection::TypeConverter g_unk_717273c628;
 void fn_71009af32c() __attribute__((visibility("hidden")));
 void fn_71009af338() __attribute__((visibility("hidden")));
 extern char g_unk_717273c648;

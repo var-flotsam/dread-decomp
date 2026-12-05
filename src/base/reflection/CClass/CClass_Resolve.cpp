@@ -13,10 +13,10 @@ using base::reflection::CClass;
 using base::reflection::CFunction;
 using base::reflection::CVariable;
 
-struct UnkReflClassEntry;
 struct UnkReflClassFunction;
 
-void fn_71000e7420(UnkReflClassEntry* self, CClass* owner);
+// Hands each attribute of the field to the handler registered for its key (src/game/UnkTU85/UnkTU85_Field_ovb0221.cpp).
+void fn_71000e7420(CVariable* self, CClass* owner);
 void fn_710009ad4c(UnkReflClassFunction* self, CClass* owner);
 
 void fn_7100096f30(CClass* self) {
@@ -25,7 +25,7 @@ void fn_7100096f30(CClass* self) {
         hook(self);
     CVariable* entries = self->m_fields.values;
     for (CVariable* it = entries, *end = entries + self->m_fields.count; it != end; ++it)
-        fn_71000e7420(reinterpret_cast<UnkReflClassEntry*>(it), self);
+        fn_71000e7420(it, self);
     CFunction* functions = self->m_functions.values;
     for (CFunction* it = functions, *end = functions + self->m_functions.count; it != end; ++it)
         fn_710009ad4c(reinterpret_cast<UnkReflClassFunction*>(it), self);

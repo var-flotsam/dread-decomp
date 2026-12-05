@@ -24,12 +24,12 @@ static inline UnkEnumInfo* TypeOf() {
 namespace base::snd { enum class ESoundGroupIds : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::snd::ESoundGroupIds, UnkEnumInfo>::object asm("g_unk_7108b6c488");
 extern u8 g_unk_7108b6c5a0[];
-extern UnkConverter g_unk_7108b6c5a8;
-extern UnkConverter g_unk_7108b6c5c8;
+extern base::reflection::TypeConverter g_unk_7108b6c5a8;
+extern base::reflection::TypeConverter g_unk_7108b6c5c8;
 
 void fn_71001061f4();
-void fn_71001069b4() HIDDEN;
-void fn_71001069c0() HIDDEN;
+void fn_71001069b4(void* dst, const void* src) HIDDEN;
+void fn_71001069c0(void* dst, const void* src) HIDDEN;
 void fn_71001066a0(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 
 void RegisterESoundGroupIdsEnumType() {

@@ -20,8 +20,8 @@ template <> CType TypeObject<base::snd::ESndType>::object asm("g_unk_7108b6c9c8"
 void fn_7100109230(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ESndType>
 void fn_7100108ea4(void* e);
 extern char g_unk_7108b6cae0[];
-extern UnkConverter g_unk_7108b6cae8;
-extern UnkConverter g_unk_7108b6cb08;
+extern base::reflection::TypeConverter g_unk_7108b6cae8;
+extern base::reflection::TypeConverter g_unk_7108b6cb08;
 void fn_710010b628() __attribute__((visibility("hidden")));
 void fn_710010b634() __attribute__((visibility("hidden")));
 
@@ -30,8 +30,8 @@ template <> CType TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_71
 void fn_71001094fc(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::EAttenuationCurve>
 void fn_71001093b0(void* e);
 extern char g_unk_7108b6cc40[];
-extern UnkConverter g_unk_7108b6cc48;
-extern UnkConverter g_unk_7108b6cc68;
+extern base::reflection::TypeConverter g_unk_7108b6cc48;
+extern base::reflection::TypeConverter g_unk_7108b6cc68;
 void fn_710010b640() __attribute__((visibility("hidden")));
 void fn_710010b64c() __attribute__((visibility("hidden")));
 
@@ -40,8 +40,8 @@ template <> CType TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_710
 void fn_71001098e8(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::EReverbIntensity>
 void fn_710010967c(void* e);
 extern char g_unk_7108b6cda0[];
-extern UnkConverter g_unk_7108b6cda8;
-extern UnkConverter g_unk_7108b6cdc8;
+extern base::reflection::TypeConverter g_unk_7108b6cda8;
+extern base::reflection::TypeConverter g_unk_7108b6cdc8;
 void fn_710010b658() __attribute__((visibility("hidden")));
 void fn_710010b664() __attribute__((visibility("hidden")));
 
@@ -50,8 +50,8 @@ template <> CType TypeObject<base::snd::ELowPassFilter>::object asm("g_unk_7108b
 void fn_710010a454(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ELowPassFilter>
 void fn_7100109a68(void* e);
 extern char g_unk_7108b6cf00[];
-extern UnkConverter g_unk_7108b6cf08;
-extern UnkConverter g_unk_7108b6cf28;
+extern base::reflection::TypeConverter g_unk_7108b6cf08;
+extern base::reflection::TypeConverter g_unk_7108b6cf28;
 void fn_710010b670() __attribute__((visibility("hidden")));
 void fn_710010b67c() __attribute__((visibility("hidden")));
 
@@ -60,8 +60,8 @@ template <> CType TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108
 void fn_710010a720(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::EPositionalType>
 void fn_710010a5d4(void* e);
 extern char g_unk_7108b6d060[];
-extern UnkConverter g_unk_7108b6d068;
-extern UnkConverter g_unk_7108b6d088;
+extern base::reflection::TypeConverter g_unk_7108b6d068;
+extern base::reflection::TypeConverter g_unk_7108b6d088;
 void fn_710010b688() __attribute__((visibility("hidden")));
 void fn_710010b694() __attribute__((visibility("hidden")));
 
@@ -70,8 +70,8 @@ template <> CType TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d
 void fn_710010ae7c(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ESndPlayerId>
 void fn_710010aaf0(void* e);
 extern char g_unk_7108b6d228[];
-extern UnkConverter g_unk_7108b6d230;
-extern UnkConverter g_unk_7108b6d250;
+extern base::reflection::TypeConverter g_unk_7108b6d230;
+extern base::reflection::TypeConverter g_unk_7108b6d250;
 void fn_710010b6a0() __attribute__((visibility("hidden")));
 void fn_710010b6ac() __attribute__((visibility("hidden")));
 
@@ -80,8 +80,8 @@ template <> CType TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d2
 void fn_710010b4a8(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ESndLogicId>
 void fn_710010affc(void* e);
 extern char g_unk_7108b6d388[];
-extern UnkConverter g_unk_7108b6d390;
-extern UnkConverter g_unk_7108b6d3b0;
+extern base::reflection::TypeConverter g_unk_7108b6d390;
+extern base::reflection::TypeConverter g_unk_7108b6d3b0;
 void fn_710010b6b8() __attribute__((visibility("hidden")));
 void fn_710010b6c4() __attribute__((visibility("hidden")));
 
