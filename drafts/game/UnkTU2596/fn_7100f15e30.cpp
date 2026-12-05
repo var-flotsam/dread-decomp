@@ -2,7 +2,7 @@
 // fonts, texts, positions and colours; the third one shows the game mode. Names and layouts are placeholders.
 #include <cstdio>
 
-#include "../../game_s7/UnkGuiS7.h"
+#include "../../../src/game_s7/UnkGuiS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
@@ -95,7 +95,7 @@ void fn_7100f15e30(u32 mode) {
             UnkStatsText_lf15e30 text = row.make_text(row.key);
             fn_71011ec468(g_unk_71729dc2a8[i], text, false);
         }
-        UnkGuiDisplayObject* label = g_unk_71729dc2a8[i];
+        UnkGuiDisplayObject*& label = g_unk_71729dc2a8[i];
         fn_71011cdc30(label, false);
         unk_gui::fn_71011cfc24(label, row.color, 1);
         fn_71011d0088(label, true);

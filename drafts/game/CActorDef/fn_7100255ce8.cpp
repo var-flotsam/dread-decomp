@@ -131,7 +131,7 @@ UnkCounted_71011934b0* fn_7100255ce8(const CStrId& name, UnkKey_71011934b0* cons
         CStrId className(str, true);
         UnkActorDefClass_l255ce8* cls = FindClass(className);
         UnkActorDefLoadRequest_l255ce8 request(id, &file);
-        bool loaded;
+        bool loaded = false;
         if (object) {
             loaded = fn_7100017390(reinterpret_cast<UnkRefCounted*>(object), &request);
         } else if (cls) {
@@ -139,13 +139,11 @@ UnkCounted_71011934b0* fn_7100255ce8(const CStrId& name, UnkKey_71011934b0* cons
             if (object)
                 loaded = fn_71000171a0(object, reinterpret_cast<const char*>(&fileId), &request);
         }
-        if (object) {
-            if (loaded) {
-                result = object;
-            } else {
-                object->vf_0x28();
-                object->vf_0x10();
-            }
+        if (loaded) {
+            result = object;
+        } else if (object) {
+            object->vf_0x28();
+            object->vf_0x10();
         }
     }
     fn_710007c0e4(&file);

@@ -12,12 +12,11 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "../../../game_s7/UnkGuiS7.h"
+#include "game/UnkTU2747.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-UnkWeakTarget* fn_71011cef5c(UnkGuiDisplayObject* self);
 
 // The id table (its slots at +0x8a8 and +0x1588 are the sprite and label names).
 inline const UnkGameManagerIdTable& ButtonIds_l1bfd28() {

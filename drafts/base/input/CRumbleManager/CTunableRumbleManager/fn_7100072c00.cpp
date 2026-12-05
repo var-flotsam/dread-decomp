@@ -1,7 +1,7 @@
 // base::input::CRumbleManager::CTunableRumbleManager's unit: the file-path id of a rumble file from its
 // name ("vibrations/" + the name's first dotted part + the rumble extension, lower case, '/' only).
 // Names and layouts are placeholders.
-#include "../../../../game_aca57c/UnkBufferString.h"
+#include "../../../../../src/game_aca57c/UnkBufferString.h"
 #include "base/UnkNodeOwner.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -44,13 +44,18 @@ static inline u32 SkipPrefix(const CRntString* str, const char* prefix) {
     u32 matched = 0;
     s32 pos = 0;
     while (matched < prefix_length) {
-        while ((u32)pos < length) {
-            if (prefix[matched] == str->data[pos]) {
-                ++matched;
+        char wanted = prefix[matched];
+        if ((u32)pos < length) {
+            do {
+                if (wanted == str->data[pos]) {
+                    ++matched;
+                    ++pos;
+                    break;
+                }
                 ++pos;
-                break;
-            }
-            ++pos;
+                if ((u32)pos == length)
+                    break;
+            } while (true);
         }
     }
     return pos;
