@@ -343,13 +343,11 @@ static inline void CopySwapped(CVector3D* out_a, CVector3D* out_b, const CVector
 // reported the other way round.
 static inline void MakeHit(UnkContactHit* hit, const UnkContactPoint* p, const CVector3D* offset, bool swapped) {
     hit->field_0x0 = -1;
-    CVector3D pos = p->pos;
-    hit->pos.x = pos.x + offset->x;
-    hit->pos.y = pos.y + offset->y;
-    hit->pos.z = pos.z + offset->z;
-    CopySwapped(&hit->field_0x10, &hit->field_0x1c, &p->field_0xc, &p->field_0x18, swapped);
     hit->field_0x28 = p->field_0x24;
     hit->flags = p->flags | 8;
+    CVector3D pos = p->pos;
+    hit->pos = MakeVec3(pos.x + offset->x, pos.y + offset->y, pos.z + offset->z);
+    CopySwapped(&hit->field_0x10, &hit->field_0x1c, &p->field_0xc, &p->field_0x18, swapped);
 }
 
 static inline UnkContactHit HitFor(const UnkContactPoint* p, const CVector3D* offset) {
@@ -363,7 +361,8 @@ static inline UnkColliderResult ReportPoint(UnkContactSink* sink, const UnkConta
     return sink ? sink->vf_0x10(HitFor(p, offset)) : MakeContact(3);
 }
 
-// NON_MATCHING(functional): Operations differ from the original (the two loop bodies address the point from each other's base offset, 0x14 and 0x28 swapped, so the same loads pair and schedule differently, and the offset is added to the position with the fadd operands the other way round); behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
+// NON_MATCHING(minor): the same instructions in another order: in both loop bodies the hit's word
+// copies and its flags are loaded and stored in another order.
 UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const CVector3D* offset, u16 flags, UnkContactSink* sink) {
     UnkColliderResult result = NoContact();
     if (!sink) {
@@ -564,8 +563,8 @@ static inline UnkColliderResult TestSingle(UnkShape* a, void* ta, UnkShape* b, v
 }
 
 // The circle `a` against the type-1 shape `b`; the flag pass places the circle at b's own position.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor:the single point's hit is built in another order (the same loads and stores,
-// paired differently).
+// NON_MATCHING(minor): the same instructions in another order: the single point's hit is stored in
+// another order (its -1, word copies and flags).
 UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     return TestSingle<UnkCircle2D, UnkPlacedCircle>(
@@ -580,8 +579,8 @@ UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 }
 
 // The box `a` against the type-1 shape `b`.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor:the single point's hit is built in another order (the same loads and stores,
-// paired differently).
+// NON_MATCHING(minor): the same instructions in another order: the single point's hit is stored in
+// another order (its -1, word copies and flags).
 UnkColliderResult fn_7100d551c8(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     return TestSingle<UnkBox2D, UnkBox2D>(
@@ -605,8 +604,10 @@ bool fn_710012d960(const UnkSegment2D* segment, const base::math::CVector2D* del
 
 // The oriented shape `a` (type 0x40) against the type-1 shape `b`. The single contact point is
 // reported to the sink, but its result is dropped: only the flag pass's result is returned.
-// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the angles temporary shares the point's stack slot instead of the hit's, and
-// the hit is built in another order (the same loads and stores, paired differently).
+// NON_MATCHING(major): the angles temporary shares the point's stack slot instead of the hit's, and
+// the hit is built in another order. tools/equiv_test.py --any-kind (2026-12-05) finds the same
+// behaviour on every input but cannot tell apart a mutant passing 0 for self to fn_7100d5337c, so
+// it gives no verdict.
 UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
     const UnkXform* xa = static_cast<const UnkXform*>(ta);
