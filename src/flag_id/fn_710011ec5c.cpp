@@ -19,14 +19,14 @@ struct UnkHolder_11ec5c {
 };
 
 
-// NON_MATCHING(minor): one temporary lands in w8 instead of w9 (register allocation only).
 UnkReflValue fn_710011ec5c(void* self, const UnkHolder_11ec5c* holder) {
-    void* data = &holder->payload->data;
-    if (holder->payload->kind == 2)
-        data = *static_cast<void**>(data);
     UnkReflValue result;
-    result.data = nullptr;
+    auto kind = holder->payload->kind;
+    void* data = &holder->payload->data;
+    if (kind == 2)
+        data = *static_cast<void**>(data);
     result.type = nullptr;
+    result.data = nullptr;
     result.kind = 2;
     fn_71000a18d4(&result, &g_unk_7108b6d8f0, data, true);
     return result;

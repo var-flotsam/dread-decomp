@@ -28,7 +28,6 @@ struct UnkSluggerSpitAttack {
     u64 field_0xe0;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71006c083c(UnkSluggerSpitAttack* self) {
     fn_710036069c(self);
     self->vtable = g_unk_7101a64db0 + 2;
@@ -39,12 +38,12 @@ void fn_71006c083c(UnkSluggerSpitAttack* self) {
     self->field_0x48[0] = 0;
     self->field_0x48[1] = 0;
     self->field_0x58 = -1.0f;
+    self->field_0x88[1] = 0;
     for (int i = 0; i < 9; ++i)
         self->field_0x5c[i] = 0;
-    self->field_0x88[0] = 0;
-    self->field_0x88[1] = 0;
     self->field_0x98 = -1;
     for (int i = 0; i < 12; ++i)
         self->field_0x9c[i] = 0;
+    self->field_0x88[0] = 0;
     self->field_0xe0 = 0;
 }

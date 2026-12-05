@@ -26,22 +26,21 @@ struct UnkSideEnemyMovement_l9b699c {
     f32 fixedY;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 UnkVec3f fn_71009b699c(UnkSideEnemyMovement_l9b699c* self) {
     UnkVec3f dir;
     if (fn_71010cc3a4(self) == 1) {
         dir = UnkVec3f(0.0f, 0.0f, 0.0f);
         void* animation = self->owner->field_0x220;
         if (animation) {
-            if (self->useFixedDirection) {
-                dir = UnkVec3f(self->fixedX, self->fixedY, 0.0f);
-            } else {
+            if (!self->useFixedDirection) {
                 dir = UnkVec3f(self->toX - self->fromX, self->toY - self->fromY, 0.0f);
                 if (fn_7101178524(static_cast<UnkAnimFlagsHolder_b47a3*>(animation), 2)) {
                     dir.x = -dir.x;
                     dir.y = -dir.y;
                     dir.z = -dir.z;
                 }
+            } else {
+                dir = UnkVec3f(self->fixedX, self->fixedY, 0.0f);
             }
         }
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
