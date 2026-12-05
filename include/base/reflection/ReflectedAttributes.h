@@ -401,6 +401,8 @@ struct CVariable {
     // the second on the inherited field they show under another name (fn_71004ded68); no function of the
     // reflection reads it, so what it means is not shown.
     bool inherited;
+    // Documented unknown (data/documented_unknowns.csv): cleared and copied with `inherited`, set only by
+    // fn_71004ded68, read nowhere in the binary.
     bool field_0xa9;
 
     // Its own reflection: the functions its descriptor points to and the description naming them
@@ -436,7 +438,8 @@ struct CFunction {  // vtable g_unk_7101a1b460
     virtual CTypedValue Invoke(void* object, FunctionArguments* args);
     // Slot 3 (fn_710009b670): `inherited`.
     virtual bool IsInherited() const;
-    // Slot 4 (fn_710009b678): field_0xb1, whose meaning is not shown.
+    // Slot 4 (fn_710009b678): returns field_0xb1. Documented unknown (data/documented_unknowns.csv): no caller
+    // in the binary, its only references the two vtable entries.
     virtual bool vf_0x20() const;
     // Slot 5 (fn_710009b680): the return type.
     virtual const CType* GetReturnType() const;
@@ -475,7 +478,8 @@ struct CFunction {  // vtable g_unk_7101a1b460
     // fn_710009b594, which adds the parent's attributes to the class's own, when it has one. No registration sets
     // it.
     bool inherited;
-    // Cleared with `inherited` (slot 4 returns it); nothing sets it, so what it means is not shown.
+    // Documented unknown (data/documented_unknowns.csv): cleared with `inherited`, copied by the move
+    // constructor, read only by slot 4, set nowhere in the binary.
     bool field_0xb1;
     // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Four functions of the binary read them: the
     // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference

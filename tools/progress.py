@@ -47,7 +47,10 @@ the function list records: from a source (`name_source` rtti, reflection, string
 (`inferred`, through data/names.csv), the two parts shown apart (owner, 2026-11-23: inferred names count as named,
 as their own tier). A function whose source spells a real name while its row in data/functions/ has none (a
 placeholder name, `name_source` unknown) is shown apart and not counted as named: a name counts once the list
-records it with its source (tools/rename.py). Per generated directory, the matching functions whose file has no
+records it with its source (tools/rename.py). A documented unknown (owner, 2026-12-05: "yes to the documented
+unknown tier"), a member data/documented_unknowns.csv lists where the text ties it to its class
+(tools/dread/documented_unknowns.py), is not a placeholder; the loose functions that touch one are their own figure.
+Per generated directory, the matching functions whose file has no
 placeholder ("clean, not yet read"), and those of them a family's passing sampled read covers ("read and passed").
 A family's latest row decides, pass or fail; `scope` is a path glob relative to the repository or a list file of
 globs and addresses. A family whose latest read failed has a row of its own ("generated, read and failed", with the
@@ -97,7 +100,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dread import functions  # noqa: E402
+from dread import documented_unknowns, functions  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 STATUSES = ["O", "m", "M", "W", "U"]
@@ -469,6 +472,10 @@ NAME_TIERS = {"named_sourced": "of which own name from a source (`name_source` r
               "named_inferred": "of which own name inferred (`name_source` inferred, `data/names.csv`)",
               "named_unlisted": "of which a real name in the source only, not in `data/functions/` (not counted as "
                                 "named)"}
+# Of the loose ones, those whose own text touches a documented unknown (owner, 2026-12-05: "yes to the documented
+# unknown tier"): a member data/documented_unknowns.csv lists, which is not a placeholder; its own figure.
+DOCUMENTED = ("of which touching a documented unknown (a member with no meaning in the binary, kept neutral; "
+              "`data/documented_unknowns.csv`)")
 
 
 def name_tier(row: dict) -> str:
@@ -487,11 +494,21 @@ def code_only(text: str) -> str:
     return _NOT_CODE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text.replace("\r\n", "\n"))
 
 
-def placeholders(code: str, loose: bool = False) -> list[str]:
-    """The placeholder names in `code` (already code_only); loose skips those that refer to another function."""
-    return [m.group(0) for m in PLACEHOLDER.finditer(code)
-            if not (loose and (_LOOSE_OK.match(m.group(0))
-                               or (m.group(0).startswith("Unk") and _QUALIFIES_CALL.match(code, m.end()))))]
+def placeholders(code: str, loose: bool = False, start: int = 0, end: int | None = None) -> list[str]:
+    """The placeholder names in `code` (already code_only), in `code[start:end]` when given; loose skips those
+    that refer to another function. A documented unknown (owner, 2026-12-05: a member data/documented_unknowns.csv
+    lists, where the whole of `code` ties it to its class: tools/dread/documented_unknowns.py) is not one."""
+    skip = documented_unknowns.spans(code)
+    return [m.group(0) for m in PLACEHOLDER.finditer(code, start, len(code) if end is None else end)
+            if m.start() not in skip
+            and not (loose and (_LOOSE_OK.match(m.group(0))
+                                or (m.group(0).startswith("Unk") and _QUALIFIES_CALL.match(code, m.end()))))]
+
+
+def documented_in(code: str) -> list[str]:
+    """The documented unknowns (`Class::member`) `code` (already code_only) ties to their class."""
+    found = documented_unknowns.spans(code)
+    return [found[k] for k in sorted(found)]
 
 
 def short_name(name: str) -> str:
@@ -564,9 +581,18 @@ def names_of(code: str, name: str) -> tuple[bool, bool, bool]:
     defs = definitions(code, short_name(name))
     if not defs:
         return not placeholders(code, loose=True), not placeholders(code), True
-    loose = all(not placeholders(sig) and not placeholders(body, loose=True) for sig, body in defs)
+    # each definition whole, so that a parameter's type ties a member its body names to the class
+    loose = all(not placeholders(sig + body, end=len(sig)) and not placeholders(sig + body, True, len(sig))
+                for sig, body in defs)
     strict = all(not placeholders(sig + body) for sig, body in defs)
     return loose, strict, False
+
+
+def documented_of(code: str, name: str) -> list[str]:
+    """The documented unknowns (`Class::member`) in the function `name`'s own text (code_only), by file where
+    definitions() does not find it, as names_of."""
+    defs = definitions(code, short_name(name))
+    return sorted({d for text in ([s + b for s, b in defs] or [code]) for d in documented_in(text)})
 
 
 LOOSE_REASONS = {"own_name": "its own name is a placeholder",
@@ -603,9 +629,10 @@ def loose_reason(code: str, name: str) -> str | None:
             quals.append(m.group(1))
     if any(placeholders(q) for q in quals):
         return "own_class"
-    if any(placeholders(sig) for sig in sigs):
+    if any(placeholders(sig + body, end=len(sig)) for sig, body in defs):
         return "signature_type"
-    found = [t for b in bodies for t in placeholders(b, loose=True)]
+    found = ([t for sig, body in defs for t in placeholders(sig + body, True, len(sig))] if defs
+             else [t for b in bodies for t in placeholders(b, loose=True)])
     if any(t.startswith("field_") or t.startswith("unk_0x") for t in found):
         return "member"
     if any(t.startswith("g_unk_") or t.startswith("unk_") for t in found):
@@ -755,6 +782,7 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
     by_addr = {int(r["address"], 16): r for r in rows}
     zero = lambda: {"functions": 0, "bytes": 0}  # noqa: E731
     out = {"loose": zero(), "strict": zero(), "by_file": zero(), "loose_fails": {k: zero() for k in LOOSE_REASONS}, "own_name_listed": zero(),
+           "documented": zero(),
            **{k: zero() for k in NAME_TIERS},
            "generated": {d: {"matching": zero(), "clean": zero()} for d in sorted(GENERATED_DIRS)},
            "read_passed": zero(), "read_failed": {}, "read_stale": {}, "subfamilies": {}, "read_history": []}
@@ -848,6 +876,8 @@ def names_report(version: str, rows: list[dict], qa: dict[int, tuple[str, bool]]
                     add(out[k], a)
             if loose:
                 add(out[name_tier(by_addr[a])], a)
+                if documented_of(s, e.get("name", "")):
+                    add(out["documented"], a)
             else:
                 why = loose_reason(s, e.get("name", "")) or "body_type"
                 add(out["loose_fails"][why], a)
@@ -879,6 +909,7 @@ def print_names(n: dict, q: dict, overall: dict) -> None:
     row(NAME_KINDS["loose"], n["loose"])
     for k, label in NAME_TIERS.items():
         row(label, n[k])
+    row(DOCUMENTED, n.get("documented", {"functions": 0, "bytes": 0}))
     row(NAME_KINDS["strict"], n["strict"])
     for d, g in n["generated"].items():
         if d in n.get("subfamilies", {}):
@@ -909,7 +940,8 @@ def print_names(n: dict, q: dict, overall: dict) -> None:
           "data/functions/ that their source does not use yet.)")
     print(f"(names are tested on each such function's own text; {n['by_file']['functions']:,} of them by file, "
           "where the tool did not find the definition. Placeholders: fn_<addr>, Unk... types other than UnkNoArg, "
-          "field_0x.., unk_<addr>, g_unk_..., vf_<slot>; refl_ roles are names. Comments and strings do not count. "
+          "field_0x.., unk_<addr>, g_unk_..., vf_<slot>; refl_ roles are names, and so is a documented unknown "
+          "of its class. Comments and strings do not count. "
           "Names are a floor a tool can see, not a reading.)")
     print(named_line(n, overall))
 
@@ -926,9 +958,11 @@ def named_line(n: dict, overall: dict) -> str:
     def pct(v: dict) -> str:
         return f"{100 * v['bytes'] / total:.2f}%"
     s, i, u, a = n["named_sourced"], n["named_inferred"], n["named_unlisted"], named(n)
+    d = n.get("documented", {"functions": 0, "bytes": 0})
     return (f"Named (names loose, own name in the function list): **{pct(a)}** ({a['functions']:,} functions) = from a "
             f"source {pct(s)} ({s['functions']:,}) + inferred {pct(i)} ({i['functions']:,}); a real name in the "
-            f"source only, not counted, {pct(u)} ({u['functions']:,}).")
+            f"source only, not counted, {pct(u)} ({u['functions']:,}); names loose touching a documented unknown "
+            f"{pct(d)} ({d['functions']:,}).")
 
 
 def names_line(n: dict, q: dict, overall: dict) -> str:
@@ -939,11 +973,13 @@ def names_line(n: dict, q: dict, overall: dict) -> str:
     clean = {"functions": sum(g["clean"]["functions"] for g in n["generated"].values()),
              "bytes": sum(g["clean"]["bytes"] for g in n["generated"].values())}
     s, i, u, a = n["named_sourced"], n["named_inferred"], n["named_unlisted"], named(n)
+    d = n.get("documented", {"functions": 0, "bytes": 0})
     return (f"Names, whole binary (`tools/progress.py --quality`), a second figure beside the headline, not a cut to "
             f"it: named **{pct(a)}** ({a['functions']:,} functions) = own name from a source {pct(s)} "
             f"({s['functions']:,}) + own name inferred {pct(i)} ({i['functions']:,}); a real name in the source only, "
             f"not counted, {pct(u)} ({u['functions']:,}). Of byte-matching, hand-written, no steering form: names loose "
-            f"{pct(n['loose'])} ({n['loose']['functions']:,} functions), names strict {pct(n['strict'])} "
+            f"{pct(n['loose'])} ({n['loose']['functions']:,} functions; touching a documented unknown {pct(d)}, "
+            f"{d['functions']:,}), names strict {pct(n['strict'])} "
             f"({n['strict']['functions']:,}), per function ({n['by_file']['functions']:,} by file); generated, clean, "
             f"not yet read {pct(clean)} ({clean['functions']:,}); "
             + "".join(f"generated, read and failed ({f}, {v['date']}) {pct(v)} ({v['functions']:,}); "

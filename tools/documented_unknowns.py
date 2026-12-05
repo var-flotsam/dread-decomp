@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""The documented-unknown table, data/documented_unknowns.csv: list it, or check it against the source.
+
+A documented unknown (owner, 2026-12-05: "yes to the documented unknown tier") is a member or virtual slot the
+binary gives no meaning for: it keeps its neutral placeholder name with a comment directly above it recording the
+search, it does not make a function placeholder-bearing (tools/progress.py --quality, tools/refl_families.py), and
+it is reported as its own figure. The table's columns, the rule that ties a listed name to its class, and the
+helper every tool uses are in tools/dread/documented_unknowns.py.
+
+`--check` (CI's policy job) fails when a row is malformed (a column missing, a member that is not a neutral
+member or slot placeholder: never a function's own name, a type, a global or a `pad_` array; an empty
+evidence sentence; a row listed twice), or when the source no longer agrees: the header is gone, does not declare
+the class in its namespace, the class declares no member of that name (renamed, or removed), or the comment
+directly above the member does not say "Documented unknown". A row is added by a pull request that records a
+whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
+(CLAUDE.md, "Names").
+
+Usage: python tools/documented_unknowns.py            # the rows
+       python tools/documented_unknowns.py --check    # the table against the source (CI)
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dread import documented_unknowns as du  # noqa: E402
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true", help="fail on a malformed row or one the source contradicts")
+    args = ap.parse_args(argv)
+    rows = du.read()
+    if args.check:
+        found = du.problems(rows)
+        for p in found:
+            print(p)
+        if found:
+            print(f"{len(found)} problem(s) in data/documented_unknowns.csv")
+            return 1
+        print(f"data/documented_unknowns.csv: {len(rows)} row(s), each agreeing with the source")
+        return 0
+    for r in rows:
+        print(f"{r['class']}::{r['member']}  ({r['header']}, {r['date']})\n    {r['evidence']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
