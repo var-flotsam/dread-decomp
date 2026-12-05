@@ -108,6 +108,16 @@ KNOWN_EFFECTS: frozenset = frozenset()
 # argument in, which its ABI facts (a liveness over-approximation) or their absence let in (2026-12-03, the
 # triage's 0x710010e470).
 SELF_ARGS: dict = {}
+# The C++ runtime's guard calls, modelled (tools/equiv_test.py's strict rules set it, 2026-12-05): canonical call
+# target (("import", name), or an address) -> "acquire", "release", "abort" or "atexit". Each is still a call event,
+# its target and arguments compared and numbered among the calls as before (its out-parameters and, under CLOBBER,
+# its clobber as any call's); only what it gives back and the guard byte are defined (Machine.runtime_call), the same
+# in every run: __cxa_guard_acquire(g) returns 0 when the guard is set (bit 0 of its first byte, which the inline
+# check tests) and 1 when it is clear, unless the
+# input's ("c", n) is 0 for it (another thread finished the initialisation first: the byte is set and it returns 0);
+# __cxa_guard_release(g) sets the byte; __cxa_guard_abort leaves it; __cxa_atexit returns 0. Empty: every call is an
+# unknown callee whose x0 is an input (the port's oracle).
+RUNTIME_CALLS: dict = {}
 # The input key that makes callees change memory (Machine.clobber): tools/equiv_test.py's rounds
 CLOBBER = ("k", "callees write")
 # A stack pointer argument's object reaches to the next save slot or the frame record (or the entry sp), not
@@ -818,6 +828,9 @@ class Machine:
         self.count_uses: set = set()
         self.count_deref: set = set()
         self.results: list = []  # each call's x0, the first MAX_RESULTS_KEPT (a crash on one: Oracle.originals)
+        self.guard_log: list = []  # (call, guard, its first byte) of each modelled __cxa_guard_acquire (runtime_call)
+        self.release_log: list = []  # (call, guard) of each modelled __cxa_guard_release
+        self.acquire_loads: dict = {}  # the addresses the run read with a load-acquire (ldarb), when tracked
         self.events: list = []
         self.snapshot_bytes = 0  # written bytes copied into events so far (checkpoint)
         self.calls = 0
@@ -1497,8 +1510,11 @@ class Machine:
             self.clobber_memory(n)
             if kept is not None:  # (rule H: a callee the result object is hidden from leaves it alone)
                 self.restore_result(kept)
-        # (a mutation may set it)
-        ret = self.overrides.get(("c", n), rec.x[0] if rec is not None else self.word(mix(n, 11, self.seed)))
+        # (a mutation may set it; a modelled runtime call defines it: RUNTIME_CALLS)
+        runtime = RUNTIME_CALLS.get(t) if RUNTIME_CALLS and rec is None else None
+        ret = self.runtime_call(runtime, n, raw[0]) if runtime is not None else None
+        if ret is None:
+            ret = self.overrides.get(("c", n), rec.x[0] if rec is not None else self.word(mix(n, 11, self.seed)))
         self.regs[X0:X0 + 8] = (ret & 0xFFFFFFFFFFFFFFFF).to_bytes(8, "little")
         if len(self.results) < MAX_RESULTS_KEPT:
             self.results.append(ret & 0xFFFFFFFFFFFFFFFF)
@@ -1544,6 +1560,47 @@ class Machine:
         # is chosen when it points at a local, which may be Clang's scratch for a frame address
         # before an ordinary call, and its x0 result must still be compared)
         self.res_sret = f is not None and 8 in f.args and 8 in chosen
+
+    def runtime_call(self, kind: str, n: int, g: int) -> int | None:
+        """What the n-th call, a modelled runtime call (RUNTIME_CALLS) given `g` in x0, gives back in x0 (None: what
+        any call gives), with its effect on the guard byte at g: acquire returns 0 when the byte's low bit is set and 1 when it
+        is clear, except that ("c", n) == 0 in the input makes another thread finish first (the byte set, 0
+        returned); release sets the byte (an ("w", (n, word)) input still overrides it, as any callee's write); abort
+        leaves it. Every acquire goes into `guard_log` as (n, g, the byte it found) and every release into
+        `release_log` as (n, g), for the inputs that set a guard (tools/equiv_test.py, race_inputs). An x0 in the
+        first page or the stack (not a guard) leaves the result to the input, as an unknown callee's."""
+        if kind == "atexit":
+            return 0
+        g &= 0xFFFFFFFFFFFFFFFF
+        if g < NULL_PAGE or STACK_LO <= g < STACK_TOP:
+            return None
+        byte = self.page(g // PAGE)[g % PAGE]
+        if kind == "acquire":
+            log = self.__dict__.setdefault("guard_log", [])
+            if len(log) < MAX_RESULTS_KEPT:
+                log.append((n, g, byte))
+            if byte & 1:   # (set: its low bit, as the inline check tests it, `ldarb` then `tbz #0`)
+                return 0
+            if self.overrides.get(("c", n), 1) == 0:
+                self.callee_byte(g, 1)
+                return 0
+            return 1
+        if kind == "release":
+            self.callee_byte(g, 1)
+            log = self.__dict__.setdefault("release_log", [])
+            if len(log) < MAX_RESULTS_KEPT:
+                log.append((n, g))
+        return None
+
+    def callee_byte(self, x: int, b: int) -> None:
+        """A callee writes byte x (as a recorded call's or an ("w", ...) input's write: not the function's own,
+        though it replaces what the function wrote there)."""
+        self.page(x // PAGE)[x % PAGE] = b
+        self.before.pop(x, None)
+        self.putback.pop(x, None)
+        if x in self.dirty:
+            self.dirty[x] = b
+            self._touched.add(x)
 
     def recorded(self, target: int, t, modeled: bool):
         """The snapshot's next recorded call when it went to this target (and is taken), else None.
@@ -1815,6 +1872,10 @@ class Machine:
                         n, m, size = f
                         self.fcompares.append((pc, self.reg(Q0 + QSTRIDE * n, size),
                                                0 if m is None else self.reg(Q0 + QSTRIDE * m, size), size))
+                elif (w & 0x3FFFFC00) == 0x08DFFC00 and self.track and len(self.acquire_loads) < MAX_RESULTS_KEPT:
+                    # ldarb/ldarh/ldar (a load-acquire): the address it reads, a guard variable's check
+                    # (tools/equiv_test.py, guard_addresses)
+                    self.acquire_loads.setdefault(self.x((w >> 5) & 31), None)
                 if w == TRAP_WORD or (w & 0xFFE0001F) == 0xD4200000:  # LLVM's trap word, brk (__builtin_trap)
                     self.finish("trap")  # (an end both runs must reach after the same events)
                     return

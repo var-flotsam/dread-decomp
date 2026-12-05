@@ -630,7 +630,7 @@ def stale_verdicts(table: dict[int, dict], statuses: dict[str, str], where: dict
         if verdict == equiv_test.BEHAVES and addr not in functional:
             out.append((addr, "a `behaves` verdict, but the function is not marked NON_MATCHING(functional)"))
             continue
-        if row["rules"] != str(equiv_test.RULES):
+        if not equiv_test.rules_current(row):
             sink.append((addr, f"judged under rules {row['rules']}, the test is at {equiv_test.RULES}"))
             continue
         digests = [digest_of(obj, symbol) for obj, symbol in where.get(addr, [])]
