@@ -4,6 +4,7 @@
 // object through vf_0x138 (set) or vf_0x140 (cleared) unless a flag at +0x1b0 is set with nothing
 // at +0x1a8, and always through vf_0x110; fn_710023e9e4 passes it to vf_0xe8 of every object in
 // the array at +0xa0. Both answer the empty status {0, 0, 2, 1}. Names are placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -46,9 +47,9 @@ static inline UnkReflValue EmptyStatus_b60() {
     return r;
 }
 
-UnkReflValue fn_710023e8f0(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkActorFlags_b60**>(obj + 8);
+UnkReflValue fn_710023e8f0(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* self = *reinterpret_cast<UnkActorFlags_b60**>(static_cast<char*>(object) + 8);
     bool value = *BoolArg_b60(a);
     if (self->field_0x1b4 != value) {
         self->field_0x1b4 = value;
@@ -63,9 +64,9 @@ UnkReflValue fn_710023e8f0(void*, char* obj, UnkReflValue* const* args) {
     return EmptyStatus_b60();
 }
 
-UnkReflValue fn_710023e9e4(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkActorFlags_b60**>(obj + 8);
+UnkReflValue fn_710023e9e4(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* self = *reinterpret_cast<UnkActorFlags_b60**>(static_cast<char*>(object) + 8);
     bool value = *BoolArg_b60(a);
     if (self->field_0x1b3 != value) {
         self->field_0x1b3 = value;

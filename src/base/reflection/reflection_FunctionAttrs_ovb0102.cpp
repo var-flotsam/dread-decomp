@@ -164,7 +164,7 @@ UnkReflValue fn_710009ad50(UnkReflCallable_ovb0102* self, void* object, UnkReflC
     for (u64 i = 0; i < self->params.count; ++i) {
         UnkReflValue* arg = &args->data[i];
         const CType* type = self->params.data[i];
-        if (fn_710009d50c(reinterpret_cast<const CType*>(arg->type), type))
+        if (fn_710009d50c(arg->type, type))
             continue;
         {
             UnkReflValue converted;

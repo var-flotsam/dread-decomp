@@ -192,10 +192,10 @@ static inline void ReadNodeMap(CBlackboard::CSection* section, const CStrId& id,
     UnkReflValue* v = properties->Find(id);
     if (v == &properties->values[properties->count])
         return;
-    const char* type = v->type;
+    const CType* type = v->type;
     if (!type)
         return;
-    void* p = v->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->data : v;
+    void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
     if (!p)
         return;
     const CType* t = NodeMapType();

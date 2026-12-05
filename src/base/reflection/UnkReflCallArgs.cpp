@@ -63,7 +63,7 @@ u64 fn_71000f01d0(void* call, UnkReflCallOwner* owner, void*, const UnkEnumType*
     if (params.count != 0) {
         const CStrId& first = owner->mode == 1 ? s_index : s_key;
         const base::reflection::CType* type = params.data[0].type;
-        if (params.data[0].name.data == first.data && type == reinterpret_cast<const base::reflection::CType*>(key->type)) {
+        if (params.data[0].name.data == first.data && type == key->type) {
             const void* value = nullptr;
             if (type)
                 value = (key->by_reference == 1 || *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(type) + 0x18) > 8)

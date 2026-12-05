@@ -76,7 +76,7 @@ void fn_7101198978(UnkCutsceneManager* self) {
     // Newest first; the oldest property is never visited.
     for (CStrId* key = end - 1; key != properties->ids; --key) {
         UnkReflValue* value = FindValue(properties, *key);
-        fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(value->type), base::reflection::ValueType<u32>());
+        fn_710009d50c(value->type, base::reflection::ValueType<u32>());
         if (*base::reflection::refl_ArgValue<u32>(value) != 0) {
             if (listed)
                 return;

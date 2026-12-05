@@ -72,7 +72,7 @@ static inline UnkWriterContext_f21bc* ContextAt(UnkTypedRefWriter_l0f21bc* self,
 static inline void* ValueAddress(UnkReflValue& value) {
     if (!value.type)
         return nullptr;
-    if (value.by_reference == 1 || reinterpret_cast<const CType*>(value.type)->m_size > 8)
+    if (value.by_reference == 1 || value.type->m_size > 8)
         return value.data;
     return &value;
 }
@@ -80,12 +80,12 @@ static inline void* ValueAddress(UnkReflValue& value) {
 bool fn_71000f21bc(UnkTypedRefWriter_l0f21bc* self) {
     UnkWriterContext_f21bc* parent = ContextAt(self, self->count - 2);
     if (!parent->field_0xb8 && !parent->field_0x98) {
-        const CType* type = reinterpret_cast<const CType*>(parent->value.type);
+        const CType* type = parent->value.type;
         void* collection = ValueAddress(parent->value);
         auto* top = static_cast<UnkWriterContext_f21bc*>(self->entries()[self->count - 1].context);
         UnkReflValueArg key;
         fn_71000a1710(&key, &parent->key);
-        const CType* value_type = reinterpret_cast<const CType*>(top->value.type);
+        const CType* value_type = top->value.type;
         void* value = ValueAddress(top->value);
         const CCollectionType* coll = nullptr;
         if (type && fn_710009d50c(reinterpret_cast<const base::reflection::ReflectedObject*>(type)->refl_GetDynamicClass(), fn_71000986d0()))

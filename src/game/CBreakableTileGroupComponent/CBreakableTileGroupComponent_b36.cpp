@@ -1,5 +1,6 @@
 // Functions in the CBreakableTileGroupComponent unit (tools/tu_map.py). Names and layouts are
 // placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "types.h"
 
@@ -15,9 +16,9 @@ static inline f32 WholeNonNegative(f32 v) {
 
 // A property setter: writes both components of the vector argument at +0x4 and +0x8, each cut to
 // a whole number and raised to at least 0.
-UnkReflValue fn_710075db78(void*, char* obj, UnkReflValue* const* args) {
-    char* target = *reinterpret_cast<char**>(obj + 8);
-    const f32* v = refl_ArgValue<f32>(args[0]);
+UnkReflValue fn_710075db78(void* data, void* object, base::reflection::FunctionArguments* args) {
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
+    const f32* v = refl_ArgValue<f32>(args->values);
     *reinterpret_cast<f32*>(target + 0x4) = WholeNonNegative(v[0]);
     *reinterpret_cast<f32*>(target + 0x8) = WholeNonNegative(v[1]);
     return refl_EmptyValue();

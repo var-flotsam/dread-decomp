@@ -59,12 +59,12 @@ void fn_7100aeba74(UnkGameBlackboard_ovb0064* self, const CStrId& key, CBlackboa
     while (!it.AtEnd()) {
         const CStrId& name = it.current.Index();
         UnkReflValue* value = it.Find(name);
-        const char* type = nullptr;
+        const base::reflection::CType* type = nullptr;
         void* object = nullptr;
         if (value != it.End()) {
             type = value->type;
             if (type)
-                object = value->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8
+                object = value->by_reference == 1 || type->m_size > 8
                              ? value->data
                              : value;
         }

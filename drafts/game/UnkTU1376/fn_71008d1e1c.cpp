@@ -98,10 +98,10 @@ static inline void ReadState(CBlackboard::CSection* section, const base::UnkStrI
     UnkReflValue* v = a->Find(*key);
     if (v == a->End())
         return;
-    const char* type = v->type;
+    const CType* type = v->type;
     if (!type)
         return;
-    void* p = v->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->data : v;
+    void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
     if (!p)
         return;
     const CType* t = UnkFieldTraits<UnkStateTag_l8d1e1c>::type();

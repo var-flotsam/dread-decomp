@@ -3,6 +3,7 @@
 // object is flagged at +0x2d, and the stored entry (fn_7100118950) is answered by reference, described
 // by the type at g_unk_7108b6da30. Names are placeholders.
 #include "base/math/CVector.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/UnkTU108.h"
 #include "types.h"
@@ -37,9 +38,9 @@ static inline void* OptArgPtr_b61(UnkReflValue* arg) {
     return ArgPtr_b61(arg);
 }
 
-UnkReflValue fn_710011df5c(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* self = *reinterpret_cast<UnkPointSet_b61**>(obj + 8);
+UnkReflValue fn_710011df5c(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* self = *reinterpret_cast<UnkPointSet_b61**>(static_cast<char*>(object) + 8);
     u32 index = *static_cast<const u32*>(ArgPtr_b61(&a[0]));
     const auto* v = static_cast<const CVector3D*>(OptArgPtr_b61(&a[1]));
     UnkProjected_b61 p(v);

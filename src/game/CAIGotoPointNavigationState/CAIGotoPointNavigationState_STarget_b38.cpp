@@ -25,7 +25,7 @@ struct UnkTargetHolder_b38 {
 };
 
 static inline bool IsTarget(UnkReflValue* v) {
-    const CType* type = reinterpret_cast<const CType*>(v->type);
+    const CType* type = v->type;
     if (!type)
         return false;
     fn_71007019f0();

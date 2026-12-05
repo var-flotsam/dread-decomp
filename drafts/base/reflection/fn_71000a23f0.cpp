@@ -134,9 +134,8 @@ static inline void VisitValue(UnkObjectVisitor_l0a23f0* self, UnkVisitedField_l0
                               UnkTunableReflValue* value) {
     if (!value->type)
         return;
-    void* ptr = value->by_reference == 1 || reinterpret_cast<const CType*>(value->type)->m_size > 8 ? value->data
-                                                                                                   : value;
-    VisitAt(self, field, const_cast<char*>(value->type), ptr);
+    void* ptr = value->by_reference == 1 || value->type->m_size > 8 ? value->data : value;
+    VisitAt(self, field, const_cast<char*>(reinterpret_cast<const char*>(value->type)), ptr);
 }
 
 bool fn_71000a23f0(UnkObjectVisitor_l0a23f0* self, const UnkReflTypedPtr* obj) {

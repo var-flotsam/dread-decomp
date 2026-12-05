@@ -14,25 +14,25 @@ using base::reflection::UnkTypedRef;
 
 // Converts the object into the value's storage (as fn_71000a1cc8 does).
 static inline void AssignInPlace(UnkReflValue* value, const CType* type, void* object) {
-    const char* vt = value->type;
+    const CType* vt = value->type;
     UnkTypedRef dst;
-    dst.type = reinterpret_cast<const CType*>(vt);
+    dst.type = vt;
     void* p;
     if (!vt)
         p = nullptr;
-    else if (value->by_reference == 1 || reinterpret_cast<const CType*>(vt)->m_size > 8)
+    else if (value->by_reference == 1 || vt->m_size > 8)
         p = value->data;
     else
         p = value;
     dst.ptr = p;
     UnkTypedRef src;
-    fn_71000a16e0(&src, reinterpret_cast<const char*>(type), object);
-    fn_710009d7a8(reinterpret_cast<const CType*>(vt), &dst, &src);
+    fn_71000a16e0(&src, type, object);
+    fn_710009d7a8(vt, &dst, &src);
 }
 
 // Destroys the value's object if it owns one and leaves the value empty.
 static inline void Reset(UnkReflValue* value) {
-    if (auto* old = reinterpret_cast<const CType*>(value->type)) {
+    if (const CType* old = value->type) {
         if (value->by_reference == 0) {
             if (old->m_size > 8) {
                 old->m_destroy(value->data);
@@ -68,7 +68,7 @@ static inline void InitCopy(UnkReflValue* out, const CType* type, const void* ob
 
 // Whether the value holds, by copy, a type the object can be assigned to in place.
 static inline bool CanAssignInPlace(const UnkReflValue* value, const UnkTypedRef* ref) {
-    auto* cur = reinterpret_cast<const CType*>(value->type);
+    const CType* cur = value->type;
     return cur && ref->ptr && value->by_reference == 0 &&
            (cur == ref->type ? cur->m_copyAssign != nullptr : fn_710009d52c(ref->type, cur));
 }
