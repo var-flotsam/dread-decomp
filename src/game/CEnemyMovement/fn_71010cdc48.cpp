@@ -6,8 +6,13 @@ struct UnkEnemyMovement_l0cdc48 {
     void** vtable;
 };
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_71010cdc48(UnkEnemyMovement_l0cdc48* self) {
-    typedef void (*Fn)(UnkEnemyMovement_l0cdc48*);
-    reinterpret_cast<Fn>(self->vtable[0x370 / 8])(self);
+// The virtual returns a structure in memory (through x8), which this passes straight back. Its size is
+// not known: anything over 16 bytes is returned this way.
+struct UnkResult_l0cdc48 {
+    u8 data[0x18];
+};
+
+UnkResult_l0cdc48 fn_71010cdc48(UnkEnemyMovement_l0cdc48* self) {
+    typedef UnkResult_l0cdc48 (*Fn)(UnkEnemyMovement_l0cdc48*);
+    return reinterpret_cast<Fn>(self->vtable[0x370 / 8])(self);
 }

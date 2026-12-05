@@ -5,10 +5,9 @@
 #include "game/CProjectileMovement.h"
 #include "game_s2/UnkChargeComponent.h"
 
-// NON_MATCHING(minor): the two rate addresses are computed in the other order (the select picks the same one).
 void fn_71005028e4(UnkChargeComponent* self, f32 time) {
-    const f32* rate = self->field_0x579 == 0 ? &g_unk_71726e0aa8.field_0xa8 : &g_unk_71726e0aa8.field_0xac;
-    self->field_0x7c = *rate * self->field_0x5f8 / self->field_0x5d0->field_0xd4;
+    f32 rate = self->field_0x579 ? g_unk_71726e0aa8.field_0xac : g_unk_71726e0aa8.field_0xa8;
+    self->field_0x7c = rate * self->field_0x5f8 / self->field_0x5d0->field_0xd4;
     fn_7100ac38fc(self);
     fn_7100ac40fc(self, time);
     f32 current = self->field_0x5dc;

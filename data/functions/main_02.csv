@@ -3843,7 +3843,7 @@ address,size,name,name_source,subsystem,status
 0x71002b2558,224,fn_71002b2558,unknown,unknown,O
 0x71002b2638,196,fn_71002b2638,unknown,unknown,O
 0x71002b26fc,216,fn_71002b26fc,unknown,unknown,O
-0x71002b27d4,184,fn_71002b27d4,unknown,unknown,m
+0x71002b27d4,184,fn_71002b27d4,unknown,unknown,O
 0x71002b288c,476,fn_71002b288c,unknown,unknown,O
 0x71002b2a70,140,fn_71002b2a70,unknown,unknown,O
 0x71002b2afc,116,fn_71002b2afc,unknown,game/components?,O

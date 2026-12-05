@@ -50,12 +50,12 @@ address,size,name,name_source,subsystem,status
 0x7100502594,44,fn_7100502594,unknown,game/components?,O
 0x71005025c0,100,fn_71005025c0,unknown,game/components?,O
 0x7100502624,4,fn_7100502624,unknown,game/components?,O
-0x7100502628,168,fn_7100502628,unknown,game/components?,m
+0x7100502628,168,fn_7100502628,unknown,game/components?,O
 0x71005026d0,408,CEmmyWaveMovementComponent_SetSizeAndRescaleShapeAndFX,inferred,game/components?,O
 0x7100502868,24,fn_7100502868,unknown,game/components?,O
 0x7100502880,92,fn_7100502880,unknown,game/components?,O
 0x71005028dc,8,fn_71005028dc,unknown,game/components?,O
-0x71005028e4,176,fn_71005028e4,unknown,game/components?,m
+0x71005028e4,176,fn_71005028e4,unknown,game/components?,O
 0x7100502994,4,fn_7100502994,unknown,game/components?,O
 0x7100502998,152,fn_7100502998,unknown,game/components?,O
 0x7100502a30,936,fn_7100502a30,unknown,game/components?,U
@@ -985,7 +985,7 @@ address,size,name,name_source,subsystem,status
 0x7100558838,272,fn_7100558838,unknown,game/components?,m
 0x7100558948,644,fn_7100558948,unknown,unknown,U
 0x7100558bcc,584,fn_7100558bcc,unknown,unknown,U
-0x7100558e14,196,fn_7100558e14,unknown,unknown,m
+0x7100558e14,196,fn_7100558e14,unknown,unknown,O
 0x7100558ed8,548,fn_7100558ed8,unknown,game?,U
 0x71005590fc,428,fn_71005590fc,unknown,game/ai?,O
 0x71005592a8,4,fn_71005592a8,unknown,game/ai?,O
@@ -2676,7 +2676,7 @@ address,size,name,name_source,subsystem,status
 0x710059aec4,508,fn_710059aec4,unknown,game/ai?,U
 0x710059b0c0,612,fn_710059b0c0,unknown,game/ai?,U
 0x710059b324,1224,fn_710059b324,unknown,game/ai?,U
-0x710059b7ec,232,fn_710059b7ec,unknown,game/ai?,m
+0x710059b7ec,232,fn_710059b7ec,unknown,game/ai?,O
 0x710059b8d4,580,fn_710059b8d4,unknown,game/ai?,M
 0x710059bb18,448,fn_710059bb18,unknown,game/ai?,O
 0x710059bcd8,16,fn_710059bcd8,unknown,game/ai?,O
