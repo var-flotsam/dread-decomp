@@ -463,7 +463,7 @@ f32 fn_71000fe1f8(UnkSoundSystemATK* self, const CFilePathStrId& path) {
 
 // ---- fn_71000f68bc: the sound system's constructor ----
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/global/CRntVector.h"
 
@@ -489,7 +489,7 @@ static inline void UnkInitWords(base::global::CRntVector<u64>* v, u32 step, u32 
 struct UnkSoundSub_0x388 {
     u64 field_0x0;
     u8 pad_0x8[8];
-    UnkBlockFreeList list;
+    BlockFreeList list;
     base::global::CRntVector<u64> field_0x38;
 };
 
@@ -581,7 +581,7 @@ void fn_71000f68bc(UnkSoundSystemATK* object) {
     self->field_0x380 = 1;
     UnkSoundSub_0x388* sub = &self->field_0x388;
     sub->field_0x0 = 0;
-    fn_710008377c(&sub->list);
+    BlockFreeList_Construct(&sub->list);
     new (&sub->field_0x38) base::global::CRntVector<u64>(0xf);
     UnkInitWords(&self->field_0x3f0, 0x10, 0x20);
     UnkInitWords(&self->field_0x418, 0x10, 0x20);
@@ -1459,7 +1459,7 @@ UnkSoundStartedVoice* fn_71000fce40(UnkSoundSystemStarts* self, const UnkSoundVo
     void* mem = nullptr;
     if (self->released != 0) {
         self->released--;
-        mem = fn_7100083804(reinterpret_cast<UnkVoicePool_b56*>(self->pool));
+        mem = BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(self->pool));
     }
     fn_7100104f08(mem);
     UnkSoundStartedVoice* voice = static_cast<UnkSoundStartedVoice*>(mem);

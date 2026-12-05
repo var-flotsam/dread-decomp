@@ -1,6 +1,6 @@
 // behaviortree::CBehaviorTree's unit (tools/tu_map.py unit 548): the tree's destructor (fn_71003aa538). Names and
 // layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -29,7 +29,7 @@ struct UnkBehaviorTreeList_b0058 {
     u8 pad_0x2c[4];
     char* pool_vtable;                  // +0x48
     base::IAllocator* pool_allocator; // +0x50
-    UnkBlockFreeList pool;              // +0x58
+    BlockFreeList pool;              // +0x58
     u8 pad_0x80[4];
     bool clearing;                      // +0x84
 
@@ -68,9 +68,9 @@ void fn_71003aa538(UnkBehaviorTree_b0058* self) {
     list.head = nullptr;
     list.tail = nullptr;
     list.allocator = nullptr;
-    list.pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    list.pool_vtable = g_block_pool_vtable + 0x10;
     if (void* buffer = list.pool.buffer) {
-        fn_71000837f4(&list.pool);
+        BlockFreeList_Reset(&list.pool);
         list.pool_allocator->Free(buffer);
         list.pool_allocator = nullptr;
     }

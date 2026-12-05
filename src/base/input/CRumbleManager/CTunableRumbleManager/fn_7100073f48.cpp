@@ -134,10 +134,10 @@ void fn_7100073f48(UnkRumbleManager* manager, bool stopAll, bool unloadAll) {
             }
             it = Erase(self->effects, it);
             if (effect) {
-                u32 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(self->effect_blocks),
+                u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(self->effect_blocks),
                                           reinterpret_cast<UnkSoundVoice2_b56*>(effect));
                 ++fn_7100075b9c(self->slots, index)->field_0x8;
-                fn_7100083834(reinterpret_cast<UnkVoicePool_b56*>(self->effect_blocks),
+                BlockFreeList_Push(reinterpret_cast<UnkVoicePool_b56*>(self->effect_blocks),
                               reinterpret_cast<UnkSoundVoice2_b56*>(effect));
                 ++self->field_0x21e0;
             }

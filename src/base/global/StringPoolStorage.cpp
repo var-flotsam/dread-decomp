@@ -47,11 +47,11 @@ StringPoolStorage::StringPoolStorage(u32 capacity, StringPool** published_in) {
     set.node_flags = 0x25;
     set.node_count = 0;
     set.version = 1;
-    set.nodes.vtable = g_unk_7101a1a4c8 + 0x10;
+    set.nodes.vtable = g_block_pool_vtable + 0x10;
     set.nodes.parent = nullptr;
-    fn_710008377c(&set.nodes.blocks);
-    set.nodes.field_0x38 = 0;
-    set.nodes.field_0x3c = false;
+    BlockFreeList_Construct(&set.nodes.blocks);
+    set.nodes.used_blocks = 0;
+    set.nodes.ignore_frees = false;
     StringPoolSet_Reserve(&set, capacity, capacity);
     pool->empty.ref_count = 1;
 
@@ -99,7 +99,7 @@ StringPoolStorage::~StringPoolStorage() {
         set.first_bucket = -1;
     }
     *pool->published_in = nullptr;
-    fn_71000800dc(&set);
+    StringPoolSet_Destroy(&set);
     CRntString_Destroy(&pool->empty.string);
 }
 
@@ -109,7 +109,7 @@ void StringPoolSet_Reserve(StringPoolSet* set, u32 buckets, u32 nodes) {
     IAllocator* node_allocator = set->node_allocator;
     void* old_memory = set->nodes.blocks.buffer;
     if (old_memory) {
-        fn_71000837f4(&set->nodes.blocks);
+        BlockFreeList_Reset(&set->nodes.blocks);
         set->nodes.parent->Free(old_memory);
         set->nodes.parent = nullptr;
     }
@@ -121,7 +121,7 @@ void StringPoolSet_Reserve(StringPoolSet* set, u32 buckets, u32 nodes) {
         // Forms the node pool's address afresh after the allocation, as the original does,
         // rather than keeping it in a register across the call.
         asm("" : "+r"(set));
-        fn_710008378c(&set->nodes.blocks, memory, (u64)nodes * sizeof(StringPoolNode), sizeof(StringPoolNode));
+        BlockFreeList_Init(&set->nodes.blocks, memory, (u64)nodes * sizeof(StringPoolNode), sizeof(StringPoolNode));
     }
     set->node_allocator = reinterpret_cast<IAllocator*>(&set->nodes);
     CRntVector<StringPoolNode*>& v = set->buckets;

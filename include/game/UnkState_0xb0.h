@@ -18,7 +18,7 @@ struct UnkState_0xb0 {
     void* field_0x40;
     void* vtable_0x48;
     void* field_0x50;
-    UnkBlockFreeList sub_0x58;
+    BlockFreeList sub_0x58;
     s32 field_0x80;
     u8 field_0x84;
     u8 pad_0x85[3];

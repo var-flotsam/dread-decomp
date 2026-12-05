@@ -142,9 +142,9 @@ void fn_71001a080c(UnkDecalResourceMgr* mgr_, UnkDecalResource* resource) {
 
     UnkVoicePool_b56* pool = reinterpret_cast<UnkVoicePool_b56*>(mgr->pool);
     UnkSoundVoice2_b56* item = reinterpret_cast<UnkSoundVoice2_b56*>(material);
-    u64 index = fn_7100083854(pool, item);
+    u64 index = BlockFreeList_IndexOf(pool, item);
     fn_71001a1020(reinterpret_cast<UnkDecalStats_l1a080c*>(mgr->stats), index).released++;
-    fn_7100083834(pool, item);
+    BlockFreeList_Push(pool, item);
     mgr->released++;
     mgr->in_use--;
 }

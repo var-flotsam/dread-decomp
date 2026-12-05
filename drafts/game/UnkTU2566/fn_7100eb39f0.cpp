@@ -3,7 +3,7 @@
 // placeholders.
 #include <new>
 
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPoolInternals.h"
@@ -97,8 +97,8 @@ struct UnkMinimapNode_leb39f0 {
 };
 static_assert(__builtin_offsetof(UnkMinimapNode_leb39f0, next) == 0x15f8, "UnkMinimapNode_leb39f0 layout");
 
-// The set (base/global/UnkBucketSet.h).
-using UnkMinimapSet_leb39f0 = base::global::UnkBucketSet<UnkMinimapNode_leb39f0>;
+// The set (base/global/ChainedHashSet.h).
+using UnkMinimapSet_leb39f0 = base::global::ChainedHashSet<UnkMinimapNode_leb39f0>;
 
 UnkPoolIter fn_7100eb39f0(UnkKeyBuckets_b0200* buckets, const CStrId* key) {
     UnkMinimapSet_leb39f0* set = reinterpret_cast<UnkMinimapSet_leb39f0*>(buckets);

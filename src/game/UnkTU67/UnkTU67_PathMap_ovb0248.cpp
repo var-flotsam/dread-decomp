@@ -3,7 +3,7 @@
 // clear that reset calls. Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
@@ -69,7 +69,7 @@ struct UnkPooledPathMap_b0248 {
     UnkPathNode_b0248* head;  // 0x40
     void* vtable;                         // 0x48
     base::IAllocator* pool_allocator;  // 0x50
-    UnkBlockFreeList free_list;          // 0x58
+    BlockFreeList free_list;          // 0x58
     u8 pad_0x80[0x4];
     bool field_0x84;
     u8 pad_0x85[0x3];
@@ -87,9 +87,9 @@ void fn_710008b924(UnkPooledPathMap_b0248* self) {
     self->field_0x84 = true;
     ClearStringKeyedListMapNodes(self);
     self->allocator = nullptr;
-    self->vtable = g_unk_7101a1a4c8 + 0x10;
+    self->vtable = g_block_pool_vtable + 0x10;
     if (void* buffer = self->free_list.buffer) {
-        fn_71000837f4(&self->free_list);
+        BlockFreeList_Reset(&self->free_list);
         self->pool_allocator->Free(buffer);
         self->pool_allocator = nullptr;
     }

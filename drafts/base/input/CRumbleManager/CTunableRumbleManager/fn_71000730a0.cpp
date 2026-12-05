@@ -25,7 +25,7 @@ inline void ReservePool(UnkSetupStrList* list, u32 count) {
     base::IAllocator* allocator = list->field_0x38 ? list->field_0x38 : list->field_0x20;
     u32 flags = NodeFlags(list);
     if (void* block = list->field_0x40.buffer) {
-        fn_71000837f4(&list->field_0x40);
+        BlockFreeList_Reset(&list->field_0x40);
         list->field_0x38->Free(block);
         list->field_0x38 = nullptr;
     }
@@ -35,7 +35,7 @@ inline void ReservePool(UnkSetupStrList* list, u32 count) {
         list->field_0x38 = allocator;
         u64 size = (u64)count * sizeof(UnkStrNode_l0730a0);
         void* buffer = allocator->Allocate(size, 8, flags);
-        fn_710008378c(&list->field_0x40, buffer, size, sizeof(UnkStrNode_l0730a0));
+        BlockFreeList_Init(&list->field_0x40, buffer, size, sizeof(UnkStrNode_l0730a0));
     }
     list->field_0x20 = reinterpret_cast<base::IAllocator*>(&list->field_0x30);
 }

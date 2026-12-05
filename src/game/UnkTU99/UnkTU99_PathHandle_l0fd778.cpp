@@ -70,7 +70,7 @@ UnkSoundHandle fn_71000fd778(UnkSoundSystemATK* self, const CFilePathStrId& path
     UnkSoundHandle result = {nullptr, -1};
     for (UnkPathVoice **it = system->list_0x418, **end = it + system->count_0x420; it != end; ++it) {
         if ((*it)->path->key == key) {
-            u32 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(system->pool),
+            u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(system->pool),
                                       reinterpret_cast<UnkSoundVoice2_b56*>(*it));
             UnkVoiceStat* stat = system->stats + index;
             result = {reinterpret_cast<UnkSoundRef*>(stat), stat->serial};

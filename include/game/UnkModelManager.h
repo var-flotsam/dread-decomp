@@ -6,7 +6,7 @@
 // system/fx/custommaterials/immune.bcmdl), two chained maps and two pooled containers. Names and
 // the layout of the parts are placeholders inferred from the code.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkChainedMap.h"
 #include "base/UnkCloneHelpers.h"
 #include "game/UnkRenderManager.h"
@@ -26,7 +26,7 @@ struct UnkModelManagerPool_0x70 {
 struct UnkModelManager {
     UnkOverlayModel* models[7];  // damage, damagehard, selected_hi, selected_lo, immune, sedisolve, sedisolver
     UnkChainedMap map_a;  // 0x38
-    base::UnkBlockPool pool;  // 0x80
+    base::BlockPool pool;  // 0x80
     UnkModelManagerPool_0x70 field_0xc0;
     UnkChainedMap map_b;  // 0x130
     UnkModelManagerPool_0x70 field_0x178;

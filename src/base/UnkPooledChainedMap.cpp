@@ -12,7 +12,7 @@
 void fn_710109d810(UnkPooledChainedMap* self) {
     new (&self->map) UnkChainedMap();
     self->pool.Init();
-    self->pool.field_0x38 = 0;
-    self->pool.field_0x3c = false;
+    self->pool.used_blocks = 0;
+    self->pool.ignore_frees = false;
     fn_710109e290(self, 0xb, 0x100);
 }

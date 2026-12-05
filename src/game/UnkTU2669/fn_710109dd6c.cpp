@@ -64,8 +64,8 @@ static inline UnkScriptManager_ovb0085* ScriptManager() {
         UnkPooledChainedMap* self = static_cast<UnkPooledChainedMap*>(AllocateObject(0x88, 0x3f));
         new (&self->map) UnkChainedMap();
         self->pool.Init();
-        self->pool.field_0x38 = 0;
-        self->pool.field_0x3c = false;
+        self->pool.used_blocks = 0;
+        self->pool.ignore_frees = false;
         fn_710109e290(self, 0xb, 0x100);
         manager = reinterpret_cast<UnkScriptManager_ovb0085*>(self);
         g_unk_71727bed90 = manager;

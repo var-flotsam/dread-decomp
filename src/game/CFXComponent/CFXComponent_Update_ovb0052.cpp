@@ -45,10 +45,10 @@ static inline void ClearIds(UnkParentPoolList* self) {
 // The destructor: the class's part, then the pool's, then the base's.
 void fn_7101157530(UnkParentPoolList* self) {
     self->vtable = unk_7101cb38c8 + 0x10;
-    self->pool.field_0x3c = true;
+    self->pool.ignore_frees = true;
     ClearIds(self);
     self->allocator = nullptr;
-    self->pool.~UnkBlockPool();
+    self->pool.~BlockPool();
     self->vtable = unk_7101cb38e8 + 0x10;
     ClearIds(self);
 }

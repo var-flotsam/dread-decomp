@@ -28,8 +28,8 @@ void fn_71011a870c(UnkModelManager* self) {
         m = nullptr;
     new (&self->map_a) UnkChainedMap();
     self->pool.Init();
-    self->pool.field_0x38 = 0;
-    self->pool.field_0x3c = false;
+    self->pool.used_blocks = 0;
+    self->pool.ignore_frees = false;
     fn_71011aad4c(&self->map_a, 0x400, 0x400);
     fn_71011a8d30(&self->field_0xc0, 0x400, 0, 0x13, 0);
     new (&self->map_b) UnkChainedMap();

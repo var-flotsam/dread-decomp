@@ -1,7 +1,7 @@
 // Unit 341 (no reliable name; hint 'CActor'): the actor's part and component lists, the callback sets
 // and their iterator values, the keyed arrays of reference-counted pointers, and the block-pool list's
 // copy constructor. Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCountedResource.h"
@@ -1184,8 +1184,8 @@ void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* o
     self->UnkPoolListBase<UnkTag_7100240594, 8>::Init(0x13, nullptr);
     self->vtable = g_unk_7101a20a30 + 0x10;
     self->pool.Init();
-    self->pool.field_0x38 = 0;
-    self->pool.field_0x3c = false;
+    self->pool.used_blocks = 0;
+    self->pool.ignore_frees = false;
     u32 flags = other->flags;
     self->flags = flags;
     base::IAllocator* parent = other->pool.parent;
@@ -1198,7 +1198,7 @@ void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* o
     u64 size = other_size & 0xffffffff0;
     if (size) {
         self->pool.parent = parent;
-        fn_710008378c(&self->pool.blocks, parent->Allocate(size, 8, flags), size, 0x10);
+        BlockFreeList_Init(&self->pool.blocks, parent->Allocate(size, 8, flags), size, 0x10);
     }
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<u64>(self) + 0x30);
     if (self == other)

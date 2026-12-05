@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkLinkedList.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -46,7 +46,7 @@ struct UnkTokens_l0fc570 {
     base::UnkLinkedList<UnkToken_l0fc570> body;  // 0x8
     char* pool_vtable;  // +0x30: the node pool
     base::IAllocator* pool_parent;
-    UnkBlockFreeList pool_blocks;
+    BlockFreeList pool_blocks;
 
     // base::UnkLinkedList::Clear, destroying each token first.
     void Clear() {
@@ -68,7 +68,7 @@ struct UnkTokens_l0fc570 {
         base::IAllocator* parent = pool_parent ? pool_parent : body.allocator;
         u32 pool_flags = body.flags;
         if (void* buffer = pool_blocks.buffer) {
-            fn_71000837f4(&pool_blocks);
+            BlockFreeList_Reset(&pool_blocks);
             pool_parent->Free(buffer);
             pool_parent = nullptr;
         }
@@ -77,7 +77,7 @@ struct UnkTokens_l0fc570 {
                 parent = GetDefaultAllocator();
             pool_parent = parent;
             u64 size = n * sizeof(UnkToken_l0fc570);
-            fn_710008378c(&pool_blocks, parent->Allocate(size, 8, pool_flags), size, sizeof(UnkToken_l0fc570));
+            BlockFreeList_Init(&pool_blocks, parent->Allocate(size, 8, pool_flags), size, sizeof(UnkToken_l0fc570));
         }
         body.allocator = reinterpret_cast<base::IAllocator*>(&pool_vtable);
     }

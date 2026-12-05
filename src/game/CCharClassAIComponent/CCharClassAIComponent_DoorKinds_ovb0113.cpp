@@ -33,9 +33,9 @@ static inline void InitStrList_ovb0113(UnkStrList30* list) {
     list->field_0x20 = GetDefaultAllocator();
     *reinterpret_cast<u32*>(list->pad_0x28) = 0x13;
     list->vtable = g_unk_7101a1a4a8 + 2;
-    list->field_0x30 = g_unk_7101a1a4c8 + 0x10;
+    list->field_0x30 = g_block_pool_vtable + 0x10;
     list->field_0x38 = nullptr;
-    fn_710008377c(&list->field_0x40);
+    BlockFreeList_Construct(&list->field_0x40);
     *reinterpret_cast<u32*>(list->pad_0x68) = 0;
     list->field_0x6c = 0;
 }

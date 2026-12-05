@@ -2,7 +2,7 @@
 // `delimiter`. Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -23,7 +23,7 @@ static_assert(sizeof(UnkStringNode_l7fcdf4) == 0xd0, "node size");
 struct UnkStringPool_l7fcdf4 {
     char* vtable;
     base::IAllocator* parent;
-    UnkBlockFreeList blocks;
+    BlockFreeList blocks;
 };
 
 struct UnkStringList_l7fcdf4 {
@@ -38,8 +38,8 @@ struct UnkStringList_l7fcdf4 {
 };
 
 // The block list's address is computed where it is used, from the raw bytes.
-static inline UnkBlockFreeList* BlocksOf(UnkStringList_l7fcdf4* list) {
-    return reinterpret_cast<UnkBlockFreeList*>(reinterpret_cast<char*>(list) + 0x40);
+static inline BlockFreeList* BlocksOf(UnkStringList_l7fcdf4* list) {
+    return reinterpret_cast<BlockFreeList*>(reinterpret_cast<char*>(list) + 0x40);
 }
 
 void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf4* list) {
@@ -72,7 +72,7 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
         void* buffer = list->pool.blocks.buffer;
         base::IAllocator* source = parent ? parent : current;
         if (buffer) {
-            fn_71000837f4(BlocksOf(list));
+            BlockFreeList_Reset(BlocksOf(list));
             list->pool.parent->Free(buffer);
             list->pool.parent = nullptr;
         }
@@ -82,7 +82,7 @@ void fn_71007fcdf4(const char* text, const char* delimiter, UnkStringList_l7fcdf
             list->pool.parent = source;
             u64 size = (u64)pieces * sizeof(UnkStringNode_l7fcdf4);
             void* mem = source->Allocate(size, 8, flags);
-            fn_710008378c(BlocksOf(list), mem, size, sizeof(UnkStringNode_l7fcdf4));
+            BlockFreeList_Init(BlocksOf(list), mem, size, sizeof(UnkStringNode_l7fcdf4));
         }
         list->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(list) +
                                                                 __builtin_offsetof(UnkStringList_l7fcdf4, pool));

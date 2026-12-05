@@ -12,7 +12,7 @@ struct UnkIdTokens_b0141 {
     u32 flags;
     char* pool_vtable;  // 0x30
     base::IAllocator* pool_parent;
-    UnkBlockFreeList pool_blocks;
+    BlockFreeList pool_blocks;
     u32 field_0x68;
     bool field_0x6c;
 };

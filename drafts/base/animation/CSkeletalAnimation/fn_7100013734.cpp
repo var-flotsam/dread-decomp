@@ -187,7 +187,7 @@ static inline UnkPlaybackPtr_l013734 NewPlayback() {
     void* mem = nullptr;
     if (pool->free_count != 0) {
         pool->free_count--;
-        mem = fn_7100083804(reinterpret_cast<UnkVoicePool_b56*>(pool->blocks));
+        mem = BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(pool->blocks));
     }
     return UnkPlaybackPtr_l013734(new (mem) UnkPlayback_l013734(), pool);
 }

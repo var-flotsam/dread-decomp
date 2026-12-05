@@ -212,7 +212,7 @@ UnkPlayingHandle_ovb0074 fn_71000fd43c(void* member, UnkSoundDesc_ovb0074* descr
                 if (self->level_mask & (1u << group))
                     fn_7100105ef4(voice, g_unk_71016479f8[self->levels[group]], 0.0f, true);
             }
-            u32 index = fn_7100083854(reinterpret_cast<UnkVoicePool_b56*>(self->pool),
+            u32 index = BlockFreeList_IndexOf(reinterpret_cast<UnkVoicePool_b56*>(self->pool),
                                       reinterpret_cast<UnkSoundVoice2_b56*>(voice));
             UnkVoiceStat_b56& stat = fn_7100103da0(reinterpret_cast<UnkVoiceStats_b56*>(self->stats), index);
             result = {reinterpret_cast<UnkPlayingRef_ovb0074*>(&stat), stat.released};
