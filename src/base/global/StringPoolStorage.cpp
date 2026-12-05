@@ -47,11 +47,7 @@ StringPoolStorage::StringPoolStorage(u32 capacity, StringPool** published_in) {
     set.node_flags = 0x25;
     set.node_count = 0;
     set.version = 1;
-    set.nodes.vtable = g_block_pool_vtable + 0x10;
-    set.nodes.parent = nullptr;
-    BlockFreeList_Construct(&set.nodes.blocks);
-    set.nodes.used_blocks = 0;
-    set.nodes.ignore_frees = false;
+    new (&set.nodes) base::BlockPool();
     StringPoolSet_Reserve(&set, capacity, capacity);
     pool->empty.ref_count = 1;
 
@@ -123,7 +119,7 @@ void StringPoolSet_Reserve(StringPoolSet* set, u32 buckets, u32 nodes) {
         asm("" : "+r"(set));
         BlockFreeList_Init(&set->nodes.blocks, memory, (u64)nodes * sizeof(StringPoolNode), sizeof(StringPoolNode));
     }
-    set->node_allocator = reinterpret_cast<IAllocator*>(&set->nodes);
+    set->node_allocator = &set->nodes;
     CRntVector<StringPoolNode*>& v = set->buckets;
     u32 count = v.count;
     if (count < buckets) {

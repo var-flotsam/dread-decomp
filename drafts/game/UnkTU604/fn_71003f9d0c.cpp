@@ -33,9 +33,7 @@ void fn_71003f9d0c(UnkValueList_l3f9d0c* self, const UnkValueList_l3f9d0c* other
     self->flags = 0x13;
     self->allocator = allocator;
     self->vtable = g_unk_7101a32660 + 2;
-    self->pool.Init();
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
+    new (&self->pool) base::BlockPool();
     u32 flags = other->flags;
     self->flags = flags;
 

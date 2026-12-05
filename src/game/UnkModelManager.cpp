@@ -27,9 +27,7 @@ void fn_71011a870c(UnkModelManager* self) {
     for (UnkOverlayModel*& m : self->models)
         m = nullptr;
     new (&self->map_a) UnkChainedMap();
-    self->pool.Init();
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
+    new (&self->pool) base::BlockPool();
     fn_71011aad4c(&self->map_a, 0x400, 0x400);
     fn_71011a8d30(&self->field_0xc0, 0x400, 0, 0x13, 0);
     new (&self->map_b) UnkChainedMap();

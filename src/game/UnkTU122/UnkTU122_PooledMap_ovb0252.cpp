@@ -21,9 +21,7 @@ void fn_7100142798(UnkPooledChainedMap_b0252* self, u32 buckets, u32 nodes);
 
 void fn_71001420d8(UnkPooledChainedMap_b0252* self) {
     new (&self->map) UnkChainedMap();
-    self->pool.Init();
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
+    new (&self->pool) base::BlockPool();
     fn_7100142798(self, 0x400, 0x4000);
     new (&self->entries) base::global::CRntVector<void*>(0xf);
     self->entries.Reserve(0x1000);

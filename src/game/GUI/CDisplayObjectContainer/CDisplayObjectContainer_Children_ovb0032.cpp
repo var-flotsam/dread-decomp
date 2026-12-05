@@ -142,7 +142,10 @@ struct UnkChildNode_ovb0032 {
 };
 
 // The list's copy constructor.
-void fn_7100b59c4c(UnkChildPoolList_ovb0032* self, const UnkChildPoolList_ovb0032* other);
+namespace base {
+template <> UnkPoolList<UnkChildPoolListTag_ovb0032, 0x8, 0x10>::UnkPoolList(
+    const UnkPoolList<UnkChildPoolListTag_ovb0032, 8u, 16u>& other);  // fn_7100b59c4c
+}  // namespace base
 
 struct UnkGuiDisplayBase;
 
@@ -153,8 +156,7 @@ struct UnkGuiContainer_ovb0032 {
 
 // Hands every child to the GUI root (fn_71011b57c4), working on a copy of the list.
 void fn_71011d90f4(UnkGuiDisplayBase* self) {
-    UnkChildPoolList_ovb0032 children;
-    fn_7100b59c4c(&children, &reinterpret_cast<UnkGuiContainer_ovb0032*>(self)->children);
+    UnkChildPoolList_ovb0032 children(reinterpret_cast<UnkGuiContainer_ovb0032*>(self)->children);
     while (children.count) {
         fn_71011b57c4(g_unk_717271e8f8, reinterpret_cast<UnkChildNode_ovb0032*>(children.head)->child);
         if (char* node = children.head) {

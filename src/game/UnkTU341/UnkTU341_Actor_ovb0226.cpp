@@ -1183,9 +1183,7 @@ struct UnkNode_7100240594 {
 void fn_7100240594(UnkPoolList_7100240594* self, const UnkPoolList_7100240594* other) {
     self->UnkPoolListBase<UnkTag_7100240594, 8>::Init(0x13, nullptr);
     self->vtable = g_unk_7101a20a30 + 0x10;
-    self->pool.Init();
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
+    new (&self->pool) base::BlockPool();
     u32 flags = other->flags;
     self->flags = flags;
     base::IAllocator* parent = other->pool.parent;

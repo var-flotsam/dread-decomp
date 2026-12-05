@@ -154,11 +154,7 @@ void fn_71000e9c78(UnkResRegistry* self) {
     set->node_flags = 0xe;
     set->node_count = 0;
     set->version = 1;
-    set->nodes.vtable = g_block_pool_vtable + 0x10;
-    set->nodes.parent = nullptr;
-    BlockFreeList_Construct(&set->nodes.blocks);
-    set->nodes.used_blocks = 0;
-    set->nodes.ignore_frees = false;
+    new (&set->nodes) base::BlockPool();
     fn_71000ec184(set, 5, 0x14);
     self->descs.values = nullptr;
     self->descs.keys = nullptr;
