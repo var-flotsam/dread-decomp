@@ -1766,7 +1766,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100f5d270,256,drafts/game/UnkTU2599/fn_7100f5d270.cpp,registers or order,95.3,3,overnight,proved by tools/equiv_test.py; held: no definition line found for fn_7100f5d270
 0x7100f85380,816,drafts/game/UnkTU2601/fn_7100f85380.cpp,calls,72.5,51,lean-r2kd,element ctor now inlined (out-of-class inline ctor); CStrId inline ctor adds a null check and reload: an uncon
 0x7100f89818,400,drafts/game/UnkTU2602/fn_7100f89818.cpp,operations,50.0,49,lean-ob3,second music-manager lookup: original reloads the table count (+0x1d8) after the manager check; ours reuses it
-0x7100f8e1ac,1244,drafts/game/UnkTU2604/fn_7100f8e1ac.cpp,registers or order,97.4,8,lean-w1t-20261204,bucket index load order (udiv/msub vs load of data pointer)
+0x7100f8e1ac,1244,drafts/game/UnkTU2604/fn_7100f8e1ac.cpp,match,100.0,0,recipe-sweep-20261205,bytes match with the index-first bucket; held: 12 unresolved guard-variable relocations (EnsureStringPool/EnsureFilePathPool statics) above the reloc ceiling
 0x7100f8e688,624,drafts/game/UnkTU2604/fn_7100f8e688.cpp,registers or order,62.8,58,lean-r2kd,registers only: the list-head link copy (mov to the head slot) placed in the loop-top block instead of before
 0x7100f8eb50,660,drafts/game/UnkTU2604/fn_7100f8eb50.cpp,control flow,27.8,118,lean-r2k,temp record zero stores placed after pool ensure; hash loads scheduled differently; own movable id type
 0x7100f90c50,164,drafts/game/UnkTU2604/fn_7100f90c50.cpp,registers or order,85.4,6,v2-rejudge,member copy order differs from the original's; differs when source and destination overlap (equiv_test rules 3: fail)
@@ -1816,7 +1816,6 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100fedc08,768,drafts/game/UnkTU2640/fn_7100fedc08.cpp,control flow,15.6,150,lean-r2k,find-or-add of an id map; last version inlines the empty record; offsets shift from register/scheduling and th
 0x7100fee244,788,drafts/game/UnkTU2640/fn_7100fee244.cpp,registers or order,77.2,45,lean-r2k,list-link phi copy (mov x8;x25) placed in a split edge; the head reload after node->prev needs the prev store
 0x7100fee558,772,drafts/game/UnkTU2640/fn_7100fee558.cpp,registers or order,76.7,45,lean-r2k,one instruction short (193 vs 192); list-link phi copy placed in the store block instead of before the bucket
-0x7100feeb84,648,drafts/game/UnkTU2640/fn_7100feeb84.cpp,operations,48.1,83,lean-r2kb,self/node registers swapped (x20/x21) and 2 instructions fewer; the bucket must be computed inside Insert or t
 0x7100ffd5e0,616,drafts/game/UnkTU2640/fn_7100ffd5e0.cpp,control flow,7.5,142,lean-r2kb,index spilled to stack for whole function (original keeps it in w22 on the append path); one extra branch
 0x7101002450,408,drafts/game/UnkTU2640/fn_7101002450.cpp,operations,25.2,76,lean-r2kd,out-of-line destructor: original calls the pair destructor fn_7100ff5b70 on &value (+0x10); ours calls the ele
 0x71010025e8,420,drafts/game/UnkTU2640/fn_71010025e8.cpp,operations,28.3,75,lean-r2kd,only the out-of-line destructor level differs: original calls the (index; record) pair destructor fn_7100ff5b7

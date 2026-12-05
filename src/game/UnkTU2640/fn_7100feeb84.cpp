@@ -4,17 +4,11 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkIdMap_b0213.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
 using base::global::CStrId;
-
-// The empty value's constructor and the value's copy constructor, as their definitions in this unit have them.
-template <class Node>
-struct UnkIdMapOf_b0213;
-struct UnkIdArrayNode_b0213;
-void fn_7100feee0c(UnkIdMapOf_b0213<UnkIdArrayNode_b0213>* self);
-void fn_7100fed9dc(void* dst, const void* src);
 
 // A string id and a hash map of Node nodes (chained in buckets and linked in insertion order).
 template <class Node>
@@ -31,7 +25,7 @@ struct UnkIdMap_lfeeb84 {
     Node** Slot(const CStrId& key) {
         Node** slot = nullptr;
         if (buckets.count)
-            slot = &buckets.data[key.Hash() % buckets.capacity];
+            slot = key.Hash() % buckets.capacity + buckets.data;
         return slot;
     }
 
@@ -92,7 +86,7 @@ struct UnkMap_lfeeb84 : UnkIdMap_lfeeb84<UnkNode_lfeeb84> {
     UnkNode_lfeeb84* Insert(const CStrId& key, const UnkIdMapValue_lfeeb84& value) {
         UnkNode_lfeeb84** slot = nullptr;
         if (buckets.count)
-            slot = &buckets.data[key.Hash() % buckets.capacity];
+            slot = key.Hash() % buckets.capacity + buckets.data;
         UnkNode_lfeeb84* chained = *slot;
         auto* n = static_cast<UnkNode_lfeeb84*>(allocator->Allocate(sizeof(UnkNode_lfeeb84), 8, flags));
         if (n) {
@@ -120,7 +114,7 @@ struct UnkMap_lfeeb84 : UnkIdMap_lfeeb84<UnkNode_lfeeb84> {
 struct UnkEmptyValue_lfeeb84 {
     alignas(UnkIdMapValue_lfeeb84) u8 storage[sizeof(UnkIdMapValue_lfeeb84)];
 
-    UnkEmptyValue_lfeeb84() { fn_7100feee0c(reinterpret_cast<UnkIdMapOf_b0213<UnkIdArrayNode_b0213>*>(storage)); }
+    UnkEmptyValue_lfeeb84() { fn_7100feee0c(reinterpret_cast<UnkIdMapValue_b0213*>(storage)); }
     ~UnkEmptyValue_lfeeb84() { Get().~UnkIdMapValue_lfeeb84(); }
     UnkIdMapValue_lfeeb84& Get() { return *reinterpret_cast<UnkIdMapValue_lfeeb84*>(storage); }
 };
@@ -128,11 +122,11 @@ struct UnkEmptyValue_lfeeb84 {
 UnkIdMapValue_lfeeb84* fn_7100feeb84(UnkMap_lfeeb84* self, const CStrId* key) {
     if (self->Find(*key))
         return &self->Find(*key)->value;
-    UnkNode_lfeeb84* node;
+    UnkIdMapValue_lfeeb84* value;
     {
         UnkEmptyValue_lfeeb84 empty;
-        node = self->Insert(*key, empty.Get());
+        value = &self->Insert(*key, empty.Get())->value;
     }
-    node->value.id = *key;
-    return &node->value;
+    value->id = *key;
+    return value;
 }
