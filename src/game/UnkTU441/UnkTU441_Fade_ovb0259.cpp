@@ -36,7 +36,7 @@ void fn_710035d7bc(UnkFadeQuads_ovb0259* self) {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(&g_unk_71726b21e8.guard), __ATOMIC_ACQUIRE) & 1), 0)) {
         if (__cxa_guard_acquire(&g_unk_71726b21e8.guard)) {
             new (&g_unk_71726b21e8.id) CFilePathStrId("gui/textures/white.bctex", true);
-            fn_7100000250(fn_7100000c7c, &g_unk_71726b21e8.id, &g_unk_7101a19000);
+            fn_7100000250(CFilePathStrId_Destroy, &g_unk_71726b21e8.id, &g_unk_7101a19000);
             __cxa_guard_release(&g_unk_71726b21e8.guard);
         }
     }

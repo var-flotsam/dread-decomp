@@ -45,7 +45,7 @@ void CMeleeComponent_InitStatics() {
     new (&tu.climb2) CStrId("climb2", true);
     fn_7100000250(CStrId_Destroy, &tu.climb2, &g_unk_7101a19000);
     new (&tu.block_fx) CFilePathStrId("system/fx/generic/block.bcptl", true);
-    fn_7100000250(fn_7100000c7c, &tu.block_fx, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &tu.block_fx, &g_unk_7101a19000);
     new (&tu.melee_run) CStrId("meleerun", true);
     fn_7100000250(CStrId_Destroy, &tu.melee_run, &g_unk_7101a19000);
     new (&tu.melee_mb_run) CStrId("meleembrun", true);

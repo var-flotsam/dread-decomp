@@ -231,7 +231,7 @@ static inline const CFilePathStrId* EmptyPath(UnkEmptyPathSlot_ovb0033* slot) {
     if (__builtin_expect(!(__atomic_load_n(reinterpret_cast<u8*>(guard), __ATOMIC_ACQUIRE) & 1), 0)) {
         if (__cxa_guard_acquire(guard)) {
             new (storage) CFilePathStrId(g_empty_text, true);
-            fn_7100000250(fn_7100000c7c, storage, g_unk_7101a19000);
+            fn_7100000250(CFilePathStrId_Destroy, storage, g_unk_7101a19000);
             __cxa_guard_release(guard);
         }
     }

@@ -80,9 +80,9 @@ void CAccessPointComponent_InitStatics() {
     InitTunable(&g_unk_717274ec40, fn_7100136ecc, g_unk_7101a90240, fn_7100075104);
 
     new (&tu.loop_high_sound) CFilePathStrId("props/emmydoor/emmydoor_loophigh.wav", true);
-    fn_7100000250(fn_7100000c7c, &tu.loop_high_sound, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &tu.loop_high_sound, &g_unk_7101a19000);
     new (&tu.fake_adam_sound) CFilePathStrId("props/fakeadam/FakeAdam_Loop.wav", true);
-    fn_7100000250(fn_7100000c7c, &tu.fake_adam_sound, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &tu.fake_adam_sound, &g_unk_7101a19000);
 
     fn_710009ec00(&g_unk_717274ec89, fn_7100a7128c());
     fn_710009ec00(&g_unk_717274ec8a, fn_7100a71368());

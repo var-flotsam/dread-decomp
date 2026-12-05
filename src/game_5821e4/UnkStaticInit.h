@@ -44,7 +44,7 @@ inline void InitClassId(StrIdBase* id, const char* name) {
 // A file path id built from a string.
 inline void InitPathId(UnkFilePathStrIdBase* id, const char* str) {
     new (id) base::global::CFilePathStrId(str, true);
-    fn_7100000250(fn_7100000c7c, id, g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, id, g_unk_7101a19000);
 }
 
 // A temporary string id (an element of an initializer list) whose release decrements and tests

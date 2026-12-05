@@ -34,7 +34,7 @@ void fn_7100fd2a50(UnkReflType* self, const CStrId& name, UnkReflType* base, voi
 
 static inline void InitFilePath(CFilePathStrId* path, const char* str) {
     new (path) CFilePathStrId(str, true);
-    fn_7100000250(fn_7100000c7c, path, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, path, &g_unk_7101a19000);
 }
 
 void fn_7100fde7f0() {

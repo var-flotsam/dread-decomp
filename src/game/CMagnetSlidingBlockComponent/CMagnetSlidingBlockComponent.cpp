@@ -45,5 +45,5 @@ void CMagnetSlidingBlockComponent_InitStatics() {
     new (&tu.finished) CStrId("finished", true);
     fn_7100000250(CStrId_Destroy, &tu.finished, &g_unk_7101a19000);
     new (&tu.loop_vibration) CFilePathStrId("props/magnetplatform/platformmagnetbig_loop.bnvib", true);
-    fn_7100000250(fn_7100000c7c, &tu.loop_vibration, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, &tu.loop_vibration, &g_unk_7101a19000);
 }

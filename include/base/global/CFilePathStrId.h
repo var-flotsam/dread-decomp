@@ -127,4 +127,4 @@ void fn_710001a270(base::global::FilePathStrIdBase* self, const base::global::CR
 extern base::global::CFilePathStrId g_empty_file_path_id;
 inline base::global::CFilePathStrId& base::global::CFilePathStrId::Empty() { return g_empty_file_path_id; }
 // A file-path id's destructor, as the static initialisers register it with __cxa_atexit.
-void fn_7100000c7c(void* id);
+void CFilePathStrId_Destroy(void* id);
