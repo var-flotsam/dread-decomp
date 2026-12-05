@@ -9,7 +9,6 @@
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 
-// NON_MATCHING(minor): the GOT load of the camera kind and the load of the key swap places (two instructions)
 void* fn_710115fe20(UnkLifeHolder* self) {
     WeakHandle* handle = self->handle;
     if (!handle || !handle->target) {
@@ -17,9 +16,9 @@ void* fn_710115fe20(UnkLifeHolder* self) {
         const base::global::CStrId* id = fn_7100d7ba84(self->owner);
         if (reinterpret_cast<const void* const&>(*id) != &g_string_pool->empty) {
             UnkGameManager* manager = g_unk_7101d47310;
-            const u32* kind_source = &g_unk_71727bebb8;
+            u32 kind_value = g_unk_71727bebb8;  // read before the key, stored after it
             u64 key = *reinterpret_cast<const u64*>(reinterpret_cast<const u8*>(reinterpret_cast<const void* const&>(*id)) + 0x30);
-            alignas(8) u32 kind = *kind_source;
+            alignas(8) u32 kind = kind_value;
             if (void* entry = fn_7100deba8c(manager, &key, &kind)) {
                 if (UnkSpawnRegistered_ovb0065* reg = fn_7100360044(entry))
                     handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(reg));

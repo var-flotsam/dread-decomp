@@ -2373,7 +2373,7 @@ address,size,name,name_source,subsystem,status
 0x7101066154,76,fn_7101066154,unknown,unknown,O
 0x71010661a0,336,fn_71010661a0,unknown,unknown,O
 0x71010662f0,328,fn_71010662f0,unknown,unknown,U
-0x7101066438,432,fn_7101066438,unknown,game/ai?,m
+0x7101066438,432,fn_7101066438,unknown,game/ai?,O
 0x71010665e8,656,fn_71010665e8,unknown,game/components?,U
 0x7101066878,276,fn_7101066878,unknown,unknown,O
 0x710106698c,228,fn_710106698c,unknown,game/components?,O

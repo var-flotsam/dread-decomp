@@ -558,7 +558,7 @@ address,size,name,name_source,subsystem,status
 0x710112bf20,160,CSpawnPointComponent_GetField0x60TargetId,inferred,game/ai?,O
 0x710112bfc0,1052,fn_710112bfc0,unknown,engine/reflection?,U
 0x710112c3dc,252,fn_710112c3dc,unknown,unknown,O
-0x710112c4d8,368,fn_710112c4d8,unknown,unknown,m
+0x710112c4d8,368,fn_710112c4d8,unknown,unknown,O
 0x710112c648,28,fn_710112c648,unknown,game/components?,O
 0x710112c664,132,fn_710112c664,unknown,unknown,O
 0x710112c6e8,128,fn_710112c6e8,unknown,unknown,O
@@ -1428,7 +1428,7 @@ address,size,name,name_source,subsystem,status
 0x710115fd10,264,fn_710115fd10,unknown,game/components?,O
 0x710115fe18,4,fn_710115fe18,unknown,game/components?,O
 0x710115fe1c,4,fn_710115fe1c,unknown,game/components?,O
-0x710115fe20,420,fn_710115fe20,unknown,game/components?,m
+0x710115fe20,420,fn_710115fe20,unknown,game/components?,O
 0x710115ffc4,148,fn_710115ffc4,unknown,game/components?,O
 0x7101160058,32,fn_7101160058,unknown,game/components?,O
 0x7101160078,320,fn_7101160078,unknown,game/components?,O

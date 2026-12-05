@@ -5436,7 +5436,7 @@ address,size,name,name_source,subsystem,status
 0x71002e5424,196,fn_71002e5424,unknown,animation?,O
 0x71002e54e8,124,fn_71002e54e8,unknown,animation?,O
 0x71002e5564,132,fn_71002e5564,unknown,animation?,O
-0x71002e55e8,232,fn_71002e55e8,unknown,animation?,m
+0x71002e55e8,232,fn_71002e55e8,unknown,animation?,O
 0x71002e56d0,28,fn_71002e56d0,unknown,animation?,O
 0x71002e56ec,8,animtree::CLookAtEntityControl::refl_Equals,reflection,animation,O
 0x71002e56f4,8,animtree::CLookAtEntityControl::refl_Hash,reflection,animation,O
