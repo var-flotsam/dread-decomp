@@ -13,7 +13,7 @@ void CStrId_Destroy(void* id) {
     static_cast<CStrId*>(id)->Reset();
 }
 
-void fn_7100000c7c(void* id) {
+void CFilePathStrId_Destroy(void* id) {
     base::global::StringPoolEntry*& data = *static_cast<base::global::StringPoolEntry**>(id);
     if (StringPool* pool = g_file_path_pool) {
         if (data && data != &pool->empty) {

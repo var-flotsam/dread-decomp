@@ -628,8 +628,6 @@ address,digest,verdict,rules,detail
 0x7100d54f28,a2:153e5a653504fb737a9ae9ee54f6f11d,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100d551c8,a2:9955c1beecda71990cb1d75f36864949,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100d55484,a2:0bf90884a03d8fd85b27c15b0a39a02d,inconclusive,11,rules D relaxed; behaves; but mutant 6 passes too (result = fn_7100d5337c(0; oa; ta; b; tb; sink; 4);); also a
-0x7100d55920,a2:162fde398dfa5d2f34e0cd91eb9873ed,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
-0x7100d55b80,a2:ea2eba2dff1891f755a55f36596f2bd7,proved,12,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
 0x7100d56604,a2:1a189da0ddebf1bb55743d3caa688e40,inconclusive,11,unresolved NoFlags_d56604()::s (no address in the original)
 0x7100d56b08,a2:b968acafb36e23f7558f3cac150253d0,behaves,12,8 of 8 mutants rejected; similarity 60.3%; operations; mutants 50 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x7100d570cc,a2:60d1993e855fb26c68a7900e40559b2f,behaves,12,8 of 8 mutants rejected; similarity 5.0%; operations; mutants 53 made; 8 tried; 8 rejected; 0 unjudged; 0 same

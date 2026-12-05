@@ -3,6 +3,7 @@ address,name,name_source,reason
 0x71000003d4,CStrId_Construct,inferred,"constructs a string id from a C string: hashes it, finds it in the pool or inserts it"
 0x710000051c,CStrId_Destroy,inferred,"a string id's destructor, registered with __cxa_atexit for global ids"
 0x7100000850,CStrId_ConstructFromRntString,inferred,constructs a string id from a CRntString's text and cached key
+0x7100000c7c,CFilePathStrId_Destroy,inferred,"its body is CFilePathStrId's inline destructor, statement for statement; the static initialisers register it with __cxa_atexit for each static file-path id (as CStrId_Destroy for CStrId)"
 0x7100001570,StringCrc64,inferred,the 64-bit string hash behind CStrId and CName: a table-driven reflected CRC-64 with an all-ones initial value and no final xor
 0x7100003878,CAnimationBlendSkeletonTransformer_DestroyAndDelete,inferred,"fn_7100003878 runs the complete destructor body (vtable reset to g_unk_7101a19018+0x10, releases shared_ptr at +0xd0, fn_7100014e88 on members at +0x98 and +0x60, base fn_7100005ab0) then frees the object with fn_7100083c00 (operator delete); sibling fn_7100003800 is the same without the delete."
 0x7100005070,base::reflection::attr::Version,inferred,"returns the attribute key built from the string ""Version"" (the key's own name)"

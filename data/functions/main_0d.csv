@@ -2687,8 +2687,8 @@ address,size,name,name_source,subsystem,status
 0x7100d551c8,700,fn_7100d551c8,unknown,unknown,m
 0x7100d55484,588,fn_7100d55484,unknown,engine/reflection?,M
 0x7100d556d0,592,fn_7100d556d0,unknown,unknown,O
-0x7100d55920,608,fn_7100d55920,unknown,unknown,m
-0x7100d55b80,628,fn_7100d55b80,unknown,unknown,m
+0x7100d55920,608,fn_7100d55920,unknown,unknown,O
+0x7100d55b80,628,fn_7100d55b80,unknown,unknown,O
 0x7100d55df4,712,fn_7100d55df4,unknown,engine/reflection?,O
 0x7100d560bc,672,fn_7100d560bc,unknown,unknown,O
 0x7100d5635c,680,fn_7100d5635c,unknown,unknown,O

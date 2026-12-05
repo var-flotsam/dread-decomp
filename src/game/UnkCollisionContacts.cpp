@@ -438,12 +438,18 @@ struct UnkBox2D {
     }
 };
 
-// A circle shape (type 2) keeps only its radius; placed, it is centred on (dx, dy).
+// Moves a circle by (dx, dy) in place.
+static inline void MoveBy(UnkCircle2D* c, f32 dx, f32 dy) {
+    c->x = dx + c->x;
+    c->y = dy + c->y;
+}
+
+// A circle shape (type 2) keeps only its radius; placed, it is centred on (dx, dy). Some callers
+// build the circle first and move it with MoveBy, so its offset is computed after the radius is read.
 struct UnkPlacedCircle : UnkCircle2D {
     static UnkCircle2D Placed(const UnkShape* s, f32 dx, f32 dy) {
         UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(s)));
-        local.x = dx + local.x;
-        local.y = dy + local.y;
+        MoveBy(&local, dx, dy);
         return local;
     }
 };
@@ -665,7 +671,6 @@ UnkColliderResult fn_7100d556d0(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
 }
 
 // The circle `a` against the circle `b`, as fn_7100d556d0 (b as a circle at the origin).
-// NON_MATCHING(minor): the placed circle's radius is stored after its centre instead of before.
 UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool flag) {
     const UnkXform* xa = static_cast<const UnkXform*>(ta);
     const UnkXform* xb = static_cast<const UnkXform*>(tb);
@@ -674,7 +679,8 @@ UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     UnkColliderResult result = NoContact();
     base::math::CVector2D pa = Position2D(xa);
     base::math::CVector2D pb = Position2D(xb);
-    UnkCircle2D local = UnkPlacedCircle::Placed(a, pa.x - pb.x, pa.y - pb.y);
+    UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(a)));
+    MoveBy(&local, pa.x - pb.x, pa.y - pb.y);
     CVector3D offset = Translation(xb);
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {
@@ -695,7 +701,6 @@ UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
 // The circle `a` against the box `b`: with `flag`, b's point set against the circle first, reported
 // the other way round (b first); then the single contact point along `x5`, tested the other way
 // round when the pair is swapped.
-// NON_MATCHING(minor): the placed circle's radius is stored after its centre instead of before.
 UnkColliderResult fn_7100d55b80(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool swapped,
                          bool flag) {
     const UnkXform* xa = static_cast<const UnkXform*>(ta);
@@ -704,7 +709,8 @@ UnkColliderResult fn_7100d55b80(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
     UnkColliderResult result = NoContact();
     base::math::CVector2D pa = Position2D(xa);
     base::math::CVector2D pb = Position2D(xb);
-    UnkCircle2D local = UnkPlacedCircle::Placed(a, pa.x - pb.x, pa.y - pb.y);
+    UnkCircle2D local = CircleAtOrigin(*static_cast<const f32*>(Geometry(a)));
+    MoveBy(&local, pa.x - pb.x, pa.y - pb.y);
     CVector3D offset = Translation(xb);
     offset.z = (xa->m[2][3] + xb->m[2][3]) * 0.5f;
     if (flag) {

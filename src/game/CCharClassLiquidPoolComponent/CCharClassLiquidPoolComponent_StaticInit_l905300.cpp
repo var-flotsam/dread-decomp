@@ -75,7 +75,7 @@ void fn_7100903854() __attribute__((visibility("hidden")));
 
 static inline void InitEffect(CFilePathStrId* id, const char* path) {
     new (id) CFilePathStrId(path, true);
-    fn_7100000250(fn_7100000c7c, id, &g_unk_7101a19000);
+    fn_7100000250(CFilePathStrId_Destroy, id, &g_unk_7101a19000);
 }
 
 void CCharClassLiquidPoolComponent_InitStatics() {

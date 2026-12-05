@@ -17,7 +17,7 @@ address,size,name,name_source,subsystem,status
 0x7100000790,192,fn_7100000790,unknown,runtime?,O
 0x7100000850,300,CStrId_ConstructFromRntString,inferred,runtime?,O
 0x7100000980,764,fn_7100000980,unknown,runtime?,O
-0x7100000c7c,104,fn_7100000c7c,unknown,runtime?,O
+0x7100000c7c,104,CFilePathStrId_Destroy,inferred,runtime?,O
 0x7100000cf0,76,fn_7100000cf0,unknown,runtime?,O
 0x7100000d40,1608,fn_7100000d40,unknown,runtime?,m
 0x7100001390,236,fn_7100001390,unknown,runtime?,O
