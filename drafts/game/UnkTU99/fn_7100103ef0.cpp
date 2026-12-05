@@ -33,8 +33,8 @@ extern base::reflection::CType g_unk_7101d682e0;
 void fn_71000f5500(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType
 void fn_71000f53b4(void* e);
 extern char g_unk_7101d683f8[];
-extern UnkConverter g_unk_7101d68400;
-extern UnkConverter g_unk_7101d68420;
+extern base::reflection::TypeConverter g_unk_7101d68400;
+extern base::reflection::TypeConverter g_unk_7101d68420;
 char* fn_7100103828(char* p0, char* p1) __attribute__((visibility("hidden")));
 char* fn_7100103834(char* p0, char* p1) __attribute__((visibility("hidden")));
 

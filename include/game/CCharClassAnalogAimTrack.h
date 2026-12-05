@@ -19,6 +19,6 @@ extern char g_unk_71727a0850;
 namespace CCharClassAnalogAimTrack { enum class EAbortAnalogAimInput : u32; }
 template <> UnkReflType base::reflection::TypeObject<CCharClassAnalogAimTrack::EAbortAnalogAimInput, UnkReflType>::object asm("g_unk_71727a0738");
 extern UnkTUHeaderAndClass g_unk_71727a0898 __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_71727a0858;
-extern UnkConverter g_unk_71727a0878;
+extern base::reflection::TypeConverter g_unk_71727a0858;
+extern base::reflection::TypeConverter g_unk_71727a0878;
 void fn_7100ceb308(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

@@ -25,20 +25,20 @@ namespace base::math { enum class ETransformSpace : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object asm("g_unk_7101d58900");
 namespace base::math { enum class EMaxAxis : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object asm("g_unk_7101d58a60");
-extern UnkConverter g_unk_7101d58a20;
-extern UnkConverter g_unk_7101d58a40;
-extern UnkConverter g_unk_7101d58b80;
-extern UnkConverter g_unk_7101d58ba0;
+extern base::reflection::TypeConverter g_unk_7101d58a20;
+extern base::reflection::TypeConverter g_unk_7101d58a40;
+extern base::reflection::TypeConverter g_unk_7101d58b80;
+extern base::reflection::TypeConverter g_unk_7101d58ba0;
 extern u8 g_unk_7101d58a18[];
 extern u8 g_unk_7101d58b78[];
 void fn_710007a91c();
 void fn_710007aac8(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 void fn_710007ac48();
 void fn_710007af74(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
-void fn_710007b0f4() HIDDEN;
-void fn_710007b100() HIDDEN;
-void fn_710007b10c() HIDDEN;
-void fn_710007b118() HIDDEN;
+void fn_710007b0f4(void* dst, const void* src) HIDDEN;
+void fn_710007b100(void* dst, const void* src) HIDDEN;
+void fn_710007b10c(void* dst, const void* src) HIDDEN;
+void fn_710007b118(void* dst, const void* src) HIDDEN;
 void ETransformSpaceAndEMaxAxis_InitStatics() {
     {
         CStrId name("base::math::ETransformSpace", true);

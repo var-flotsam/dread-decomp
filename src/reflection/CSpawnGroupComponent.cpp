@@ -71,9 +71,9 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_READ_ONLY_PROPERTY(s32, "iNumDeaths", (DefaultValue, 0), (Persistence, 0));
     CVariable* field27 = AddReflectedField(cls, CStrId("vectSpawnPoints", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CSpawnPointComponent>>>::object, 0x68, -1, -1);
     field27->attrs.Add<bool>(base::reflection::attr::DisableListAdd(), true);
-    field27->attrs_0x70.Add<bool>(base::reflection::attr::bWeakLink(), true);
-    field27->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
-    field27->attrs_0x70.Add<const char*>(base::reflection::attr::eActorLinkToComponentLinkTransform(), "SPAWNPOINT");
+    field27->element_attrs.Add<bool>(base::reflection::attr::bWeakLink(), true);
+    field27->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    field27->element_attrs.Add<const char*>(base::reflection::attr::eActorLinkToComponentLinkTransform(), "SPAWNPOINT");
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

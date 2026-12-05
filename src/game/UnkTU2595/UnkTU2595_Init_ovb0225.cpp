@@ -19,8 +19,8 @@ extern UnkTUHeaderEx_b0225 g_unk_71729dc218 __attribute__((visibility("hidden"))
 namespace CPrologueMode { enum class SState : u32; }
 template <> UnkReflType base::reflection::TypeObject<CPrologueMode::SState, UnkReflType>::object asm("g_unk_71729dc0b0");
 extern char g_unk_71729dc1c8;
-extern UnkConverter g_unk_71729dc1d0;
-extern UnkConverter g_unk_71729dc1f0;
+extern base::reflection::TypeConverter g_unk_71729dc1d0;
+extern base::reflection::TypeConverter g_unk_71729dc1f0;
 void fn_7100f12f8c(void* e);
 void fn_7100f13198(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_7100f1457c() __attribute__((visibility("hidden")));

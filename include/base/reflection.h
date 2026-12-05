@@ -133,8 +133,8 @@ void fn_71000a1828(base::reflection::UnkReflValue* out, const UnkTypedObject* ob
 void fn_71000a1ae4(base::reflection::UnkReflValue* out, const base::reflection::UnkTypedRef* ref, u32 a, u32 b);
 void fn_7100b7710c(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
 void fn_7100b7e6dc(UnkReflType* self, const base::global::CStrId& name, void* a, void* b);
-extern UnkConverter g_unk_7172758258;
-extern UnkConverter g_unk_7172758278;
+extern base::reflection::TypeConverter g_unk_7172758258;
+extern base::reflection::TypeConverter g_unk_7172758278;
 void fn_71000a1760(base::reflection::UnkTypedRef* out, const base::reflection::UnkTypedRef* in);
 void fn_7100b03f60(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_7100b7612c(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);

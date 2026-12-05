@@ -402,7 +402,7 @@ void refl_AddFields(CClass* cls) {
         fn_710078cd18(fn, "_m_bIgnoreInmune_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bIgnoreInmune", (DefaultValue, false), (Description, "Ignore Player Inmune [false]"));
     CVariable* field12 = AddReflectedField(cls, CStrId("dictDamageIDOverrides", true), &base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>>::object, 0xa0, -1, -1);
-    field12->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field12->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FUNCTION_OF("_sIgnoreBumpColliders_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710078e0d8);
     DREAD_REFLECTED_FUNCTION("_sIgnoreBumpColliders_SetterFunction")
         fn_710078ce94(fn, "_sIgnoreBumpColliders_SetterFunction");

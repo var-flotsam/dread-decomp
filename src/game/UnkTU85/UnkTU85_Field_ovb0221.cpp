@@ -2,9 +2,9 @@
 // reflected fields. A bool attribute test of a holder (fn_71000e6db0, over the attribute fn_710009ddd4 finds); the
 // pass over the attributes of a class entry that hands each one to the handler registered for its key
 // (fn_71000e7420); the typed pointer of a field of an object (fn_71000e7614) and its value (fn_71000e77dc), through
-// the field's accessor (+0x18) or from its storage at the offset (+0x8); a field's constructor, with the 8-byte index
-// words at +0x18 and +0x28 set to -1 and two empty attribute containers (fn_71000e6e4c). Names and layouts are
-// placeholders.
+// the field's accessor (+0x18) or from its storage at the offset (+0x8); a member field's constructor
+// (base::reflection::CVariable: no accessors, two empty attribute containers; fn_71000e6e4c). The other names and
+// layouts are placeholders.
 #include <new>
 
 #include "base/UnkAssignedRecord_a1ba4.h"
@@ -54,25 +54,17 @@ struct UnkAttrHandler85 {
     u8 pad_0x0[8];
     void (*handler)(void* key, void* value, void* field, void* owner);
 };
-UnkAttrHandler85* fn_71000a5350(UnkVersionRegistry* registry, const u64* key);
+UnkAttrHandler85* fn_71000a5350(UnkVersionRegistry* registry, const base::global::CStrId* key);
 
-struct UnkReflClassEntry;
-struct UnkAttrOwner85 {
-    u8 pad_0x0[0x38];
-    char* values;  // 0x38: 0x18 bytes each
-    u64* keys;     // 0x40
-    u32 count;     // 0x48
-};
-
-// Hands each attribute of the entry to the handler registered for its key.
-void fn_71000e7420(UnkReflClassEntry* self_, base::reflection::CClass* owner) {
-    UnkAttrOwner85* self = reinterpret_cast<UnkAttrOwner85*>(self_);
-    for (u64 i = 0; i < self->count; ++i) {
-        UnkAttrHandler85* h = fn_71000a5350(g_unk_7101d4c8d0, &self->keys[i]);
+// Hands each attribute of the field to the handler registered for its key.
+void fn_71000e7420(base::reflection::CVariable* self, base::reflection::CClass* owner) {
+    auto& attrs = self->attrs.values;
+    for (u64 i = 0; i < attrs.count; ++i) {
+        UnkAttrHandler85* h = fn_71000a5350(g_unk_7101d4c8d0, &attrs.keys[i]);
         if (h) {
             auto fn = h->handler;
-            char* value = self->values + i * 0x18;
-            fn(&self->keys[i], value, self, owner);
+            base::reflection::CTypedValue* value = &attrs.values[i];
+            fn(&attrs.keys[i], value, self, owner);
         }
     }
 }
@@ -141,14 +133,9 @@ UnkReflValue fn_71000e77dc(UnkReflField_ovb0221* field, const UnkReflTypedPtr* o
     return r;
 }
 
-struct UnkTypedWord85 {
-    u64 value;
-    const CType* type;
-};
-
-// Makes the slot hold -1 as the 8-byte type's value: the old value destroyed (type +0x40), the new one
-// constructed from a temporary (type +0x38).
-static inline void InitWord85(UnkTypedWord85* slot) {
+// Makes the accessor hold the index -1 (no function) as a u64: the old value destroyed, the new one
+// constructed from a temporary.
+static inline void InitNoAccessor(base::reflection::InlineValue* slot) {
     s64 index = -1;
     slot->type = nullptr;
     const CType* t = fn_7100010e58();
@@ -161,35 +148,20 @@ static inline void InitWord85(UnkTypedWord85* slot) {
         t->m_moveConstruct(slot, &index);
 }
 
-struct UnkAttrContainer85 {
-    base::global::CRntSmallDictionary<base::global::CStrId, base::reflection::CTypedValue> array;
-    void* owner;
-    u32 flag;
-    UnkAttrContainer85(void* o) : array(0x3e), owner(o), flag(1) {}
-};
-
-struct UnkFieldNew85 {
-    base::global::CStrId name;  // 0x0
-    u32 offset;                 // 0x8
-    u8 pad_0xc[4];
-    void* type;  // 0x10
-    UnkTypedWord85 word_0x18;
-    UnkTypedWord85 word_0x28;
-    UnkAttrContainer85 attrs_0x38;
-    UnkAttrContainer85 attrs_0x70;
-    u16 field_0xa8;
-};
-
-void fn_71000e6e4c(UnkFieldNew85* self, void* type) {
+// A member field's constructor: no name, no offset, no accessors and two empty attribute containers.
+void fn_71000e6e4c(base::reflection::CVariable* self, const CType* type) {
+    using base::reflection::Attributes;
+    using base::reflection::EAttributeTarget;
     self->name.data = nullptr;
     if (__builtin_expect(!g_string_pool, 1))
         base::global::EnsureStringPool();
     self->name.data = &g_string_pool->empty;
     self->offset = 0xffffffff;
     self->type = type;
-    InitWord85(&self->word_0x18);
-    InitWord85(&self->word_0x28);
-    new (&self->attrs_0x38) UnkAttrContainer85(type);
-    new (&self->attrs_0x70) UnkAttrContainer85(nullptr);
-    self->field_0xa8 = 0;
+    InitNoAccessor(&self->getter);
+    InitNoAccessor(&self->setter);
+    new (&self->attrs) Attributes(type, EAttributeTarget::Variable);
+    new (&self->element_attrs) Attributes(nullptr, EAttributeTarget::Variable);
+    self->field_0xa8 = false;
+    self->field_0xa9 = false;
 }

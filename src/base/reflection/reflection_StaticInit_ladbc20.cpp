@@ -52,8 +52,8 @@ void fn_7100ad6bcc(UnkReflType* self, const base::global::CStrId& name, void (*i
                    void* extra);  // base::reflection::refl_InitType<gameeditor::EPersistenceTarget>
 void fn_7100ad6720();
 extern char g_unk_71727570a8[];
-extern UnkConverter g_unk_71727570b0;
-extern UnkConverter g_unk_71727570d0;
+extern base::reflection::TypeConverter g_unk_71727570b0;
+extern base::reflection::TypeConverter g_unk_71727570d0;
 __attribute__((visibility("hidden"))) void fn_7100ad9ce8();
 __attribute__((visibility("hidden"))) void fn_7100ad9cf4();
 extern char g_unk_71727570f0[];
@@ -84,9 +84,9 @@ void fn_7100ad7acc(UnkReflType* self, const base::global::CStrId& name, void* a,
 extern char g_unk_71727574e8[];
 
 // The flag set's converters: from the enum and from an unsigned.
-extern UnkConverter g_unk_71727574f0;
-extern UnkConverter g_unk_7172757510;
-void fn_7100ad51e0();
+extern base::reflection::TypeConverter g_unk_71727574f0;
+extern base::reflection::TypeConverter g_unk_7172757510;
+void fn_7100ad51e0(void* dst, const void* src);
 void fn_7100ad5200();
 
 void fn_7100adbc20() {

@@ -35,10 +35,10 @@ void refl_AddFields(CClass* cls) {
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("vTargetsToActivate", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x40, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field1->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
+    field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
     CVariable* field2 = AddReflectedField(cls, CStrId("vTargetsToDeactivate", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x68, -1, -1);
     field2->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field2->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
+    field2->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 10);
     CVariable* field3 = AddReflectedField(cls, CStrId("wpPoolPlatform", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x138, -1, -1);
     field3->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }

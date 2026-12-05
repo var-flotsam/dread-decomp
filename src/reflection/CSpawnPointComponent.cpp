@@ -81,13 +81,13 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("CSpawnPointComponent::EDynamicSpawnPositionMode", "eDynamicSpawnPositionMode", 0x354, (DefaultValue, 1));
     CVariable* field22 = AddReflectedField(cls, CStrId("tDynamicSpawnPositions", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x358, -1, -1);
     field22->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field22->attrs_0x70.Add<bool>(base::reflection::attr::bWeakLink(), true);
+    field22->element_attrs.Add<bool>(base::reflection::attr::bWeakLink(), true);
     DREAD_REFLECTED_FUNCTION("SetDynamicSpawnPositionOverride")
         fn_71011255e4(fn, "SetDynamicSpawnPositionOverride");
     DREAD_REFLECTED_FUNCTION_OF("ResetDynamicSpawnPositionOverride", &base::reflection::TypeObject<void>::object, ByValue, fn_7101132780);
     CVariable* field23 = AddReflectedField(cls, CStrId("tXCellTransformTargets", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x2c8, -1, -1);
     field23->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field23->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    field23->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
     CVariable* field24 = AddReflectedField(cls, CStrId("wpXCellActivationAreaShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x2f0, -1, -1);
     field24->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
     DREAD_REFLECTED_FUNCTION_OF("_sCharClass_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71011327d8);

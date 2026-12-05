@@ -81,8 +81,8 @@ void fn_7100d29ec0();
 extern char g_unk_71727ae028;
 void fn_7100d2aa68() __attribute__((visibility("hidden")));
 void fn_7100d2aa74() __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_71727ae030;
-extern UnkConverter g_unk_71727ae050;
+extern base::reflection::TypeConverter g_unk_71727ae030;
+extern base::reflection::TypeConverter g_unk_71727ae050;
 extern char g_unk_71727ae070;
 extern UnkReflType g_unk_71727ae098 __attribute__((visibility("hidden")));
 

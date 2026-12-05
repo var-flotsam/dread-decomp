@@ -33,8 +33,8 @@ extern UnkPropertyEx<> g_unk_7172745bc0;
 enum class EThermalFreezeRoomType : u32;
 template <> UnkReflType base::reflection::TypeObject<EThermalFreezeRoomType, UnkReflType>::object asm("g_unk_7172745c00");
 extern char g_unk_7172745d18;
-extern UnkConverter g_unk_7172745d20;
-extern UnkConverter g_unk_7172745d40;
+extern base::reflection::TypeConverter g_unk_7172745d20;
+extern base::reflection::TypeConverter g_unk_7172745d40;
 extern UnkReflType g_unk_7172745d60;  // CFreezeRoomConfig
 extern char g_unk_7172745e98;
 extern UnkReflType g_unk_7172745ea0;  // CFreezeRoomCoolConfig

@@ -27,12 +27,12 @@ namespace base::curves { enum class ETimeType : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::curves::ETimeType, UnkEnumInfo>::object asm("g_unk_7101d4f070");
 namespace base::curves { enum class EInterpMode : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::curves::EInterpMode, UnkEnumInfo>::object asm("g_unk_7101d4f1d0");
-extern UnkConverter g_unk_7101d4f030;
-extern UnkConverter g_unk_7101d4f050;
-extern UnkConverter g_unk_7101d4f190;
-extern UnkConverter g_unk_7101d4f1b0;
-extern UnkConverter g_unk_7101d4f2f0;
-extern UnkConverter g_unk_7101d4f310;
+extern base::reflection::TypeConverter g_unk_7101d4f030;
+extern base::reflection::TypeConverter g_unk_7101d4f050;
+extern base::reflection::TypeConverter g_unk_7101d4f190;
+extern base::reflection::TypeConverter g_unk_7101d4f1b0;
+extern base::reflection::TypeConverter g_unk_7101d4f2f0;
+extern base::reflection::TypeConverter g_unk_7101d4f310;
 extern u8 g_unk_7101d4f028[];
 extern u8 g_unk_7101d4f188[];
 extern u8 g_unk_7101d4f2e8[];
@@ -42,12 +42,12 @@ void fn_7100028ed8();
 void fn_7100029084(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 void fn_7100029204();
 void fn_71000293b0(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
-void fn_7100029530() HIDDEN;
-void fn_710002953c() HIDDEN;
-void fn_7100029548() HIDDEN;
-void fn_7100029554() HIDDEN;
-void fn_7100029560() HIDDEN;
-void fn_710002956c() HIDDEN;
+void fn_7100029530(void* dst, const void* src) HIDDEN;
+void fn_710002953c(void* dst, const void* src) HIDDEN;
+void fn_7100029548(void* dst, const void* src) HIDDEN;
+void fn_7100029554(void* dst, const void* src) HIDDEN;
+void fn_7100029560(void* dst, const void* src) HIDDEN;
+void fn_710002956c(void* dst, const void* src) HIDDEN;
 void RegisterBaseCurvesEnumTypes() {
     {
         CStrId name("base::curves::EKeysType", true);

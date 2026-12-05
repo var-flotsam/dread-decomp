@@ -14,8 +14,8 @@ template <> base::reflection::CType base::reflection::TypeObject<ERotationDirect
 void fn_71009d7c0c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71009d7ac0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_71727408a0;
-extern UnkConverter g_unk_71727408a8;
-extern UnkConverter g_unk_71727408c8;
+extern base::reflection::TypeConverter g_unk_71727408a8;
+extern base::reflection::TypeConverter g_unk_71727408c8;
 void fn_71009d8fe4() __attribute__((visibility("hidden")));
 void fn_71009d8ff0() __attribute__((visibility("hidden")));
 extern CStrId g_unk_71727408e8;

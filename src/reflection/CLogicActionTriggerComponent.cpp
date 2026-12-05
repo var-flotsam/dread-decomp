@@ -27,7 +27,7 @@ namespace CLogicActionTriggerComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("vLogicActions", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>>::object, 0x40, -1, -1);
-    field0->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

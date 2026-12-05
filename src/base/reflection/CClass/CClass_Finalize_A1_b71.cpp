@@ -11,9 +11,9 @@ using base::reflection::CClass;
 using base::reflection::CType;
 
 struct UnkKeyedB0Array_b51;   // src/base/reflection/CClass/UnkKeyedB0_ShrinkToFit_b51.cpp
-struct UnkFunctionRefs_b52;   // src/base/reflection/UnkUnit85/UnkFunctionRefs_Resolve_b52.cpp
 void fn_7100096b54(UnkKeyedB0Array_b51* self);
-void fn_71000e7e54(UnkFunctionRefs_b52* self, CClass* cls);
+// Resolves a field's accessor indices (src/base/reflection/UnkUnit85/UnkFunctionRefs_Resolve_b52.cpp).
+void fn_71000e7e54(base::reflection::CVariable* self, CClass* cls);
 void fn_710009ce10(CClass* self);
 void fn_7100096884(CClass* self, const CType* parent);
 void fn_7100096c80(base::global::CRntSmallDictionary<base::global::CStrId, base::reflection::CFunction>* array);
@@ -30,5 +30,5 @@ void fn_71000967ec(CClass* self) {
     fn_7100096c80(&self->m_functions);
     base::reflection::CVariable* it = self->m_fields.values;
     for (base::reflection::CVariable* end = it + self->m_fields.count; it != end; ++it)
-        fn_71000e7e54(reinterpret_cast<UnkFunctionRefs_b52*>(it), self);
+        fn_71000e7e54(it, self);
 }
