@@ -91,7 +91,7 @@ inline UnkScriptNode_l09dd6c** Bucket(UnkChainedMap* map, const CRntString* key)
     if (!map->buckets.count)
         return nullptr;
     u32 hash = (u32)(key->key >> 32) ^ (u32)key->key;
-    return reinterpret_cast<UnkScriptNode_l09dd6c**>(&map->buckets.data[hash % map->buckets.capacity]);
+    return reinterpret_cast<UnkScriptNode_l09dd6c**>(hash % map->buckets.capacity + map->buckets.data);
 }
 
 inline UnkScriptNode_l09dd6c* Find(UnkChainedMap* map, const CRntString* key) {
@@ -123,7 +123,6 @@ inline void Insert(UnkChainedMap* map, const CRntString* key, UnkScript_l09dd6c*
     ++map->count;
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 u32 fn_710109dd6c(void* self, void* source, UnkUnit2669Str* name, bool a, bool b) {
     UnkChainedMap* map = static_cast<UnkChainedMap*>(self);
     char buffer[0x80];
