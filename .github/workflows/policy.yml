@@ -88,6 +88,10 @@ jobs:
       # code still spelling a named global's g_unk_<addr> placeholder or asm label.
       - name: Global name map
         run: python tools/rename_global.py --check
+      # Documented unknowns (data/documented_unknowns.csv; owner, 2026-12-05): each row a neutral member or
+      # slot name with evidence, its class and member still in its header, the comment above saying so.
+      - name: Documented unknowns
+        run: python tools/documented_unknowns.py --check
       - name: Command index current (docs/commands.md)
         run: python tools/gen_commands.py --check
       - name: Reflected class headers current (include/reflected/)
