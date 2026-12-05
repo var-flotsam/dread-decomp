@@ -5,6 +5,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CActorComponent.h"
+#include "game/CDoorEmmyFXComponent.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -75,7 +76,6 @@ struct UnkDoorEmmyFX_b583c {
 };
 
 bool fn_7100df5388(UnkGameManager* self, UnkPlayerPos_b583c* pos);
-void fn_71007b5c48(UnkDoorEmmyFX* self_, bool on);
 void fn_71001a883c(void* target, const u64* name, const f32* value);
 
 static inline bool IsPaused(UnkGameManager* manager) {
@@ -84,14 +84,6 @@ static inline bool IsPaused(UnkGameManager* manager) {
 
 static inline bool IsNotNearlyZero(f32 v) {
     return !(v + 0.001f >= 0.0f) || !(v - 0.001f <= 0.0f);
-}
-
-inline f32 DoorEmmyClamp(f32 v, f32 lo, f32 hi) {
-    if (v <= lo)
-        return lo;
-    if (v >= hi)
-        return hi;
-    return v;
 }
 
 inline f32 DoorEmmyLerp(f32 from, f32 to, f32 t) {
@@ -131,6 +123,7 @@ static inline void ResetOthers() {
     }
 }
 
+// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71007b583c(UnkDoorEmmyFX_b583c* self, f32 dt) {
     if (IsPaused(g_unk_7101d47310))
         return;
@@ -172,8 +165,15 @@ void fn_71007b583c(UnkDoorEmmyFX_b583c* self, f32 dt) {
         f32 ratio = self->field_0x4c / 1.6f;
         f32 phase = DoorEmmyLerp(self->field_0x54, self->field_0x50, ratio * ratio);
         f32 value = sinf(phase * 3.1415927f);
-        if (self->field_0x4c > 0.16000001f)
-            value = DoorEmmyLerp(value, self->field_0x48, DoorEmmyClamp(dt * 40.0f, 0.0f, 0.9f));
+        if (self->field_0x4c > 0.16000001f) {
+            f32 blend = dt * 40.0f;
+            f32 previous = self->field_0x48;
+            if (blend <= 0.0f)
+                blend = 0.0f;
+            else if (blend >= 0.9f)
+                blend = 0.9f;
+            value = DoorEmmyLerp(value, previous, blend);
+        }
         self->field_0x48 = value;
         UnkWorld* world = static_cast<UnkWorld*>(self->owner->field_0x280);
         UnkShakePart_b583c* part = reinterpret_cast<UnkShakePart_b583c*>(fn_7101152b90(world, 0x8d01301666cc92c7));
