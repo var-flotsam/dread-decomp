@@ -161,6 +161,13 @@ public:
     CStrId(const CRntString& str, bool flag);
     // The global empty string id (g_empty_str_id, below): default ids are copied from it.
     static CStrId& Empty();
+    // Built empty: the pool's empty string, made first if there is no pool yet (fn_7100e68f44).
+    CStrId() : StrIdBase(BuiltOutOfLine()) {
+        data = nullptr;
+        if (!g_string_pool)
+            EnsureStringPool();
+        data = &g_string_pool->empty;
+    }
 
     CStrId(const CStrId& other) : StrIdBase(other) {
         if (&g_string_pool->empty != data)

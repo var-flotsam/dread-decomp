@@ -3,6 +3,7 @@
 // Names and layouts are placeholders.
 
 #include "base/global/CStrId.h"
+#include "game/UnkTU2564.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -61,20 +62,9 @@ HIDDEN CStrId g_unk_71727c7220;
 
 extern CStrId g_unk_71727c8108;
 extern CStrId g_unk_71727c8110;
-extern CStrId g_unk_71727c8118;
-extern CStrId g_unk_71727c8120;
-extern CStrId g_unk_71727c8138;
-extern CStrId g_unk_71727c8140;
-extern CStrId g_unk_71727c8158;
-extern CStrId g_unk_71727c8160;
-extern CStrId g_unk_71727c8178;
-extern CStrId g_unk_71727c8180;
 extern CStrId g_unk_71727c8198;
 extern CStrId g_unk_71727c81a0;
 extern CStrId g_unk_71727c81a8;
-extern CStrId g_unk_71727c81b0;
-extern CStrId g_unk_71727c81c0;
-extern CStrId g_unk_71727c81d0;
 extern CStrId g_unk_71727c81e0;
 
 static inline const CStrId& TypeOf(UnkObject_le3d080* object) {

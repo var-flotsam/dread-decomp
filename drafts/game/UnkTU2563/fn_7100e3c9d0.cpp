@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU2564.h"
 #include "game/UnkTU55.h"
 #include "types.h"
 
@@ -19,9 +20,6 @@ struct UnkVec3 {
 
 const CStrId* fn_7100e68f20(u32 index);
 
-extern CStrId g_unk_71727c8238;
-extern CStrId g_unk_71727c8240;
-extern CStrId g_unk_71727c8248;
 extern CStrId g_unk_71727c8250;
 extern CStrId g_unk_71727c8258;
 extern CStrId g_unk_71727c8260;

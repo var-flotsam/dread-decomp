@@ -10,6 +10,8 @@
 // unit 252 (0x71001bdeac-0x71001c071c): fn_71001be020 and fn_71001be430 set its slots. Only the
 // members the callers touch are spelled out; the names and the layout are placeholders.
 
+#include "base/global/CRntVector.h"
+#include "base/math/CVector4D.h"
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
@@ -50,6 +52,10 @@ struct UnkSceneSpan {
     u64 count;
 };
 
+// Hands two draw lists (the shapes and their points) to layer `layer` of the object
+// (src/game/UnkTU2566/UnkTU2566_Minimap_ovb0201.cpp). Not defined by hand.
+void fn_7100148148(UnkSceneObject* self, u32 layer, const UnkSceneSpan& a, const UnkSceneSpan& b);
+
 // Hands a draw list to slot `slot` of the sub-object; false for a slot past the fifth
 // (src/game/UnkSceneObject.cpp).
 bool fn_7100148178(UnkSceneObject* self, u32 slot, const UnkSceneSpan& list, u32 flag);
@@ -58,3 +64,8 @@ bool fn_7100148178(UnkSceneObject* self, u32 slot, const UnkSceneSpan& list, u32
 // +0x20 gets the flag, and switching on also runs fn_7100025a88 on +0x138. Defined in src/clones/
 // (base::refl_SetFlagCall, base/UnkCloneCalls.h).
 void fn_7100149490(UnkSceneObject* self, bool enabled);
+
+// The colour at `index` of a colour array, growing the array first when the index is past its end:
+// the unit's out-of-line copy of CRntVector::GrowAt for an array of vectors
+// (src/game/UnkTU140/UnkTU140_GrowAt_ovb0243.cpp).
+base::math::UnkVector4D* fn_7100149230(base::global::CRntVector<base::math::UnkVector4D>* self, u32 index);

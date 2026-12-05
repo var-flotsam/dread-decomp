@@ -7,6 +7,7 @@
 // +0x190. Only the members the callers share are spelled out; the names and the layout are
 // placeholders.
 
+#include "base/global/CStrId.h"
 #include "game/UnkGuiAnchor.h"
 #include "game/UnkGuiFrames.h"
 #include "game/UnkGuiItemState.h"
@@ -54,7 +55,9 @@ struct UnkGuiDisplayObject {
     bool field_0xb4;  // the flag fn_71011cdce8 sets
     u8 pad_0xb5[0x6b];
     UnkGuiDisplayObject* field_0x120;  // the parent (the full name joins each ancestor's id, src/game/GUI/CDisplayObject)
-    u8 pad_0x128[0x1c];
+    u8 pad_0x128[0x8];
+    base::global::CStrId field_0x130;  // the object's id (the container's add functions skip a child whose id is listed)
+    u8 pad_0x138[0xc];
     u32 field_0x144;  // change bits (fn_71011cdce8 sets 0x40)
     u8 pad_0x148[0x39];
     bool field_0x181;  // the flag fn_71011cf2a4 sets

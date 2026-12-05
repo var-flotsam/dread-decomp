@@ -8,6 +8,9 @@
 struct UnkStruct_0x128;
 void fn_7100ef3494(UnkStruct_0x128* self);
 void fn_7100f01838(UnkStruct_0x128* self, u32 channel);
+// Appends `channel` to the manager's list at +0xb0 when it is known and not listed yet (loading it through
+// fn_7100f00af4 first if needed); returns false when it cannot. Not decompiled yet.
+bool fn_7100f014e8(UnkStruct_0x128* self, u32 channel);
 void fn_7100f00714(UnkStruct_0x128* self);
 bool fn_7100f00f4c(UnkStruct_0x128*, u32, bool);
 void fn_7100f003e8(UnkStruct_0x128* self, s32 value);
