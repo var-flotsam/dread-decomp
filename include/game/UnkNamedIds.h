@@ -8,3 +8,4 @@ struct UnkNamedIds {
 
     __attribute__((always_inline)) ~UnkNamedIds() {}
 };
+void fn_71009ba4ac(UnkNamedIds* self);

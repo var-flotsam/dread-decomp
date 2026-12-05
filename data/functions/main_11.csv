@@ -3289,7 +3289,7 @@ address,size,name,name_source,subsystem,status
 0x71011d93e4,240,fn_71011d93e4,unknown,gui?,M
 0x71011d94d4,52,fn_71011d94d4,unknown,gui?,M
 0x71011d9508,388,fn_71011d9508,unknown,gui?,O
-0x71011d968c,244,fn_71011d968c,unknown,gui?,U
+0x71011d968c,244,fn_71011d968c,unknown,gui?,M
 0x71011d9780,364,CDisplayObjectContainer_CreateIndexedChildOfClass,inferred,gui?,O
 0x71011d98ec,192,fn_71011d98ec,unknown,gui?,M
 0x71011d99ac,52,fn_71011d99ac,unknown,unknown,M
