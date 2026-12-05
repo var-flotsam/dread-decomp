@@ -774,7 +774,7 @@ address,size,name,name_source,subsystem,status
 0x710011ebfc,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<base::spatial::CPolygon2D>>::refl_CopyAssign,reflection,engine/reflection,O
 0x710011ec04,8,base::reflection::ConstKeyElementValue<base::global::CRntVector<base::spatial::CPolygon2D>>::refl_MoveAssign,reflection,engine/reflection,O
 0x710011ec0c,80,fn_710011ec0c,unknown,engine/reflection?,O
-0x710011ec5c,56,fn_710011ec5c,unknown,engine/reflection?,m
+0x710011ec5c,56,fn_710011ec5c,unknown,engine/reflection?,O
 0x710011ec94,8,base::reflection::CollectionTypeMapper<base::global::CRntVector<base::spatial::CPolygon2D>>::Count,reflection,engine/reflection,O
 0x710011ec9c,144,fn_710011ec9c,unknown,engine/reflection?,O
 0x710011ed2c,16,fn_710011ed2c,unknown,engine/reflection?,O
