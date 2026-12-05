@@ -103,7 +103,7 @@ struct UnkApMap_la6faf0 {
     UnkApMapNode_la6faf0* Find(const UnkApKey_la6faf0* key) {
         if (!buckets.count)
             return nullptr;
-        UnkApMapNode_la6faf0** bucket = &buckets.data[(key->id_lo ^ key->id_hi) % buckets.capacity];
+        UnkApMapNode_la6faf0** bucket = (key->id_lo ^ key->id_hi) % buckets.capacity + buckets.data;
         if (!bucket)
             return nullptr;
         for (UnkApMapNode_la6faf0* node = *bucket; node; node = node->next)
@@ -149,7 +149,6 @@ struct UnkAp_la6faf0 {
 };
 static_assert(__builtin_offsetof(UnkAp_la6faf0, waiting) == 0x91c, "layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_7100a6faf0(UnkAccessPointPair_A6_b62* pair) {
     UnkAp_la6faf0* self = reinterpret_cast<UnkAp_la6faf0*>(pair);
     if (self->waiting) {

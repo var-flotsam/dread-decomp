@@ -64,7 +64,7 @@ struct UnkIdMap_lf8e8f8 {
     void Insert(const CStrId& key, UnkIdValue_lf8e8f8& value) {
         UnkIdNode_lf8e8f8** bucket = nullptr;
         if (field_0x18)
-            bucket = &buckets[key.Hash() % bucket_count];
+            bucket = key.Hash() % bucket_count + buckets;
         UnkIdNode_lf8e8f8* chained = *bucket;
         UnkIdNode_lf8e8f8* n =
             static_cast<UnkIdNode_lf8e8f8*>(allocator->Allocate(sizeof(UnkIdNode_lf8e8f8), 8, flags));
@@ -92,7 +92,6 @@ struct UnkIdRecord_lf8e8f8 {
 };
 static_assert(__builtin_offsetof(UnkIdRecord_lf8e8f8, map) == 0x30, "UnkIdRecord_lf8e8f8 layout");
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 UnkIdRecord_lf8e8f8* fn_7100f8e8f8(UnkIdRecord_lf8e8f8* self, UnkIdRecord_lf8e8f8* other) {
     if (self != other) {
         self->field_0x0.ReleaseAndTake(other->field_0x0);
