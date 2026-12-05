@@ -288,10 +288,13 @@ struct CRntVector {
     // The element at `index`. When grow_on_access is set, an index past the end first grows the
     // array to the next multiple of the step and then to exactly index + 1 elements,
     // value-initialising the new ones (fn_71000305d8, fn_71002b9ed8 and their copies). The
-    // capacity stays in a register between the two steps. Clang 9 does not inline it on its own
-    // (inline cost 320 to 630, threshold 250); a function that has it inlined, or that is one of its
-    // out-of-line copies named by address, is marked `__attribute__((flatten))`.
-    T& GrowAt(u32 index) {
+    // capacity stays in a register between the two steps. Declared `inline`, which gives it the
+    // compiler's inline hint: a use whose inline cost is at or under the hint threshold (325 against
+    // the plain 250) is inlined, as with a constant index or a byte array (cost 320), and a costlier
+    // one stays a call to an out-of-line copy (cost 350 and up), as the original has both. Only the
+    // functions that are one of those out-of-line copies, named by address, are marked
+    // `__attribute__((flatten))`, to pull the body into the named wrapper.
+    inline T& GrowAt(u32 index) {
         if (grow_on_access && count <= index) {
             u32 cap = capacity;
             if (cap <= index && step != 0) {
