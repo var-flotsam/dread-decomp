@@ -463,6 +463,112 @@ class Declarations(unittest.TestCase):
         self.assertEqual(fam["CClean"], ("reflection-declared", []))
 
 
+class DocumentedUnknown(unittest.TestCase):
+    """A member data/documented_unknowns.csv lists for its class does not open a function (owner, 2026-12-05); the
+    same name on another class still does. The table is made up here."""
+
+    def test_a_documented_member_does_not_block(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "include" / "C.h").write_text(
+                "struct CFunc {\n    virtual bool vf_0x20() const;\n    bool inherited;\n"
+                "    // Documented unknown: set nowhere.\n    bool field_0xb1;\n};\n"
+                "struct COther { bool field_0xb1; };\n"
+                "struct CHolder { CFunc f; static void refl_A(); };\n"
+                "struct CMixed { CFunc f; COther o; static void refl_A(); };\n", encoding="utf-8")
+            src = root / "src" / "reflection" / "C.cpp"
+            text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CHolder, X)\n'
+                    "DREAD_REFLECTED_DECLARED_CLASS(CMixed, X)\n"
+                    "void CHolder::refl_A() { CHolder h; }\nvoid CMixed::refl_A() { CMixed m; }\n")
+            src.write_text(text, encoding="utf-8")
+            table = {"CFunc": frozenset({"field_0xb1", "vf_0x20"})}
+            with mock.patch.object(rf.du, "_DEFAULT", table):
+                docs = {"CHolder": [], "CMixed": []}
+                fam = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root), documented=docs[n])
+                       for n in docs}
+            without = {n: rf.classify(text, f"void {n}::refl_A()", src, rf.Headers(root))[0] for n in docs}
+        self.assertEqual(fam["CHolder"], ("reflection-declared", []))
+        self.assertEqual(sorted({t for _, t, _ in docs["CHolder"]}), ["CFunc::field_0xb1", "CFunc::vf_0x20"])
+        self.assertEqual(fam["CMixed"][0], "reflection-open")
+        self.assertEqual([t for _, t, _ in fam["CMixed"][1]], ["field_0xb1"])   # COther's, not CFunc's
+        self.assertEqual(without, {"CHolder": "reflection-open", "CMixed": "reflection-open"})   # no row, no tier
+
+    def test_the_block_is_judged_in_its_file(self):
+        """The rule runs on the whole header, so a block of the listed name in another namespace ties nothing,
+        though its own text is the same as the listed class's."""
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "include" / "C.h").write_text(
+                "namespace game {\nstruct CFunc {\n    bool field_0xb1;\n};\n}\n"
+                "struct CHolder { game::CFunc f; static void refl_A(); };\n", encoding="utf-8")
+            src = root / "src" / "reflection" / "C.cpp"
+            text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CHolder, X)\n'
+                    "void CHolder::refl_A() { CHolder h; }\n")
+            src.write_text(text, encoding="utf-8")
+            with mock.patch.object(rf.du, "_DEFAULT", {"base::CFunc": frozenset({"field_0xb1"})}):
+                fam = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root))
+            with mock.patch.object(rf.du, "_DEFAULT", {"game::CFunc": frozenset({"field_0xb1"})}):
+                ok = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root))
+        self.assertEqual(fam[0], "reflection-open")
+        self.assertEqual([t for _, t, _ in fam[1]], ["field_0xb1"])
+        self.assertEqual(ok, ("reflection-declared", []))
+
+    def test_a_piece_in_two_files_is_judged_the_same_whichever_comes_first(self):   # round 3, item D
+        from unittest import mock
+        block = "struct CFunc {\n    bool field_0xb1;\n};\n"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "include" / "a.h").write_text("namespace ns {\n" + block + "}\n", encoding="utf-8")
+            (root / "include" / "b.h").write_text("namespace game {\n" + block + "}\n", encoding="utf-8")
+            got = []
+            with mock.patch.object(rf.du, "_DEFAULT", {"ns::CFunc": frozenset({"field_0xb1"})}):
+                for order in (("a.h",), ("a.h", "b.h"), ("b.h", "a.h")):
+                    h = rf.Headers(root)
+                    facts = []
+                    for name in order:
+                        h.parsed(root / "include" / name)
+                        piece = next(p for _, is_type, p in h.decls["CFunc"] if is_type)
+                        facts.append(h.facts(piece))
+                    got.append(facts)
+                (root / "include" / "b.h").unlink()
+                alone = rf.Headers(root)
+                alone.parsed(root / "include" / "a.h")
+                tied = alone.facts(next(p for _, t, p in alone.decls["CFunc"] if t))
+        for facts in got:
+            for f in facts:
+                self.assertEqual((f[0], f[2]), (["field_0xb1"], []))   # the game:: copy refuses for both
+        self.assertEqual((tied[0], tied[2]), ([], ["ns::CFunc::field_0xb1"]))
+
+    def test_the_real_header_s_three_members(self):   # round 3, item E: a positive tie through the real path
+        h = rf.Headers()
+        path = (h.root / "include" / "base" / "reflection" / "ReflectedAttributes.h").resolve()
+        h.parsed(path)
+        documented = set()
+        for name in ("CVariable", "CFunction"):
+            for p, is_type, piece in h.decls.get(name, ()):
+                if is_type and p == path:
+                    documented.update(h.facts(piece)[2])
+        self.assertEqual(documented, {"base::reflection::CVariable::field_0xa9",
+                                      "base::reflection::CFunction::field_0xb1",
+                                      "base::reflection::CFunction::vf_0x20"})
+
+    def test_the_census_line(self):
+        rows = [(None, 1, "a", "reflection-declared", [], ["CFunc::vf_0x20"]),
+                (None, 2, "b", "reflection-open", [(1, "UnkX", "")], ["CFunc::field_0xb1"]),
+                (None, 3, "c", "reflection-declared", [], [])]
+        line = rf.census_documented(rows, {1: 8, 2: 16, 3: 4})
+        self.assertIn("2 functions, 1 reflection-declared (8 bytes) and 1 reflection-open (16 bytes)", line)
+        self.assertIn("Members: CFunc::field_0xb1, CFunc::vf_0x20.", line)
+        self.assertIn("No function", rf.census_documented(rows[2:], {}))
+
+
 CURRENT = lambda row: ("current", "")  # noqa: E731
 CHANGED = lambda row: ("changed", f"1 commit to tools/refl_families.py since {row['generator_commit']}")  # noqa: E731
 

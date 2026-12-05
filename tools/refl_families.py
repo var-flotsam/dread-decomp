@@ -57,6 +57,14 @@ headline's steering forms (tools/progress.py's STEERING, by tools/fakematch.py's
 `flatten`, a union that wraps a member or aliases one storage: `union { s32 ref_count; };`). Comments and the
 contents of strings do not count.
 
+A documented unknown is not a placeholder here (owner, 2026-12-05: "yes to the documented unknown tier"): a
+member or slot data/documented_unknowns.csv lists for its class, where the text plainly ties the name to that
+class (tools/dread/documented_unknowns.py, run on the whole file a declaration, block or body comes from, so its
+namespaces and using-declarations count; a piece found at several places keeps only what holds at all, worked out
+for every file up front, so no tie depends on which function is classified first). It does not block; --why
+lists it, the census counts the functions whose reach takes in one, and --sample marks them, so the reader expects the neutral name
+and its comment. The same name on another class stays a placeholder.
+
 Usage: python tools/refl_families.py [--version 2.1.0]                      # the sub-families: functions, bytes
        python tools/refl_families.py --census                               # placeholders in reach, by how far
        python tools/refl_families.py --why <file.cpp> <function name>       # one function's sub-family and why
@@ -77,6 +85,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import fakematch  # noqa: E402
 import progress  # noqa: E402
+from dread import documented_unknowns as du  # noqa: E402
 
 DIR = "reflection"
 SUBFAMILIES = {
@@ -135,10 +144,16 @@ def strip(text: str) -> str:
     return _COMMENT_OR_STRING.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text.replace("\r\n", "\n"))
 
 
-def open_tokens(code: str) -> list[str]:
+def open_tokens(code: str, documented: list[str] | None = None, skip: dict[int, str] | None = None) -> list[str]:
     """The placeholders (OPEN) in `code` (already stripped), and a `union` for each union that steers
-    (fakematch.steering_unions; a union is no pattern alone), in the order they come."""
-    found = [(m.start(), re.sub(r"\s+", "", m.group(0))) for m in OPEN.finditer(code)]
+    (fakematch.steering_unions; a union is no pattern alone), in the order they come. A documented unknown of
+    its class (tools/dread/documented_unknowns.py) is not one; `documented` receives each as `Class::member`.
+    `skip` is where they are, when the caller worked it out on the whole file the text comes from (by default,
+    on `code` alone)."""
+    skip = du.spans(code) if skip is None else skip
+    if documented is not None:
+        documented.extend(skip[k] for k in sorted(skip))
+    found = [(m.start(), re.sub(r"\s+", "", m.group(0))) for m in OPEN.finditer(code) if m.start() not in skip]
     if "union" in progress.STEERING and "union" in code:
         found += [(u[0], "union") for u in fakematch.steering_unions(code)]
     return [t for _, t in sorted(found, key=lambda f: f[0])]
@@ -309,9 +324,10 @@ class Headers:
         self.decls: dict[str, list[tuple[Path, bool, str]]] = {}   # name -> (file, is a type, declaration)
         self.macros: dict[str, list[tuple[Path, str]]] = {}
         self.defs: dict[str, list[tuple[Path, str, str]]] = {}   # name -> (file, owner, head and body)
-        self._facts: dict[str, tuple[list[str], frozenset[str]]] = {}
+        self._facts: dict[str, tuple[list[str], frozenset[str], list[str]]] = {}
         self._members: dict[str, list[tuple[str, str, str]]] = {}
         self._own: dict[str, frozenset[str]] = {}
+        self._doc_skip: dict[str, dict[int, str]] | None = None   # a piece of a file -> its documented unknowns
 
     def parsed(self, path: Path) -> tuple:
         if path not in self._parsed:
@@ -325,6 +341,47 @@ class Headers:
                 self.defs.setdefault(name, []).append((path, owner, body))
         return self._parsed[path]
 
+    def documented_pieces(self) -> dict[str, dict[int, str]]:
+        """Where the documented unknowns are in each piece (a declaration, a type's block, a definition) of every
+        source and header under include/ and src/ that spells a listed member, worked out once, up front, before
+        any function is classified, on each whole file, whose namespaces and declarations the rule needs
+        (tools/dread/documented_unknowns.py; the file's path for the pinned uses). A piece that comes from several
+        places keeps only what holds at every one of them, whichever file a function reaches first."""
+        if self._doc_skip is not None:
+            return self._doc_skip
+        self._doc_skip = {}
+        names = sorted({m for ms in du.default().values() for m in ms})
+        if not names:
+            return self._doc_skip
+        for d in ("include", "src"):
+            base = self.root / d
+            if not base.is_dir():
+                continue
+            for p in sorted(base.rglob("*")):
+                if p.suffix not in du.SOURCE_SUFFIXES or not p.is_file():
+                    continue
+                text = p.read_text(encoding="utf-8", errors="replace")
+                if not any(n in text for n in names):
+                    continue
+                pieces = ([piece for found in declarations(text)[0].values() for _, piece in found]
+                          + [body for _, _, body in definitions(text)])
+                code = _DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), strip(text))
+                found = du.spans(code, path=p.relative_to(self.root).as_posix())
+                for piece in set(pieces):
+                    if not any(n in piece for n in names):
+                        continue
+                    rel: dict[int, str] | None = None
+                    i = code.find(piece)
+                    while i != -1:
+                        here = {o - i: v for o, v in found.items() if i <= o < i + len(piece)}
+                        rel = here if rel is None else {k: v for k, v in rel.items() if here.get(k) == v}
+                        i = code.find(piece, i + 1)
+                    rel = rel or {}
+                    if piece in self._doc_skip:
+                        rel = {k: v for k, v in self._doc_skip[piece].items() if rel.get(k) == v}
+                    self._doc_skip[piece] = rel
+        return self._doc_skip
+
     def members(self, block: str) -> list[tuple[str, str, str]]:
         if block not in self._members:
             self._members[block] = members(block)
@@ -335,10 +392,12 @@ class Headers:
             self._own[definition] = own_names(definition)
         return self._own[definition]
 
-    def facts(self, text: str) -> tuple[list[str], frozenset[str]]:
-        """(its placeholders, its identifiers) of a declaration's text, worked out once."""
+    def facts(self, text: str) -> tuple[list[str], frozenset[str], list[str]]:
+        """(its placeholders, its identifiers, its documented unknowns) of a declaration's text, worked out once."""
         if text not in self._facts:
-            self._facts[text] = (open_tokens(text), frozenset(_IDENT.findall(text)) - _NOT_A_NAME)
+            documented: list[str] = []
+            self._facts[text] = (open_tokens(text, documented, self.documented_pieces().get(text)),
+                                 frozenset(_IDENT.findall(text)) - _NOT_A_NAME, documented)
         return self._facts[text]
 
     def source(self, src: Path, raw: str) -> tuple[str, str, list]:
@@ -382,17 +441,27 @@ class Headers:
 
 
 def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = DEPTH,
-          first: bool = False) -> list[tuple[int, str, str]]:
+          first: bool = False, documented: list | None = None) -> list[tuple[int, str, str]]:
     """The placeholders in reach of a function's own text (`text`, stripped; `raw`, the same span unstripped,
     for the type names DREAD_REFLECTED_FIELD_OF gives as strings): [(step, token, the name that led to it)],
     nearest first, then by token and name (a total order, so "the first" is a function of the tree), step 0 being
-    the text itself. `depth` bounds the steps (None, the rule: no bound; the census also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide."""
-    found = [(0, t, "") for t in open_tokens(text)]
+    the text itself. `depth` bounds the steps (None, the rule: no bound; the census also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide.
+    `documented` receives the documented unknowns met on the way, as (step, `Class::member`, name), in the
+    steps looked at (with `first`, up to the step that decides)."""
+    found: list[tuple[int, str, str]] = []
+
+    def take(step: int, facts: tuple, via: str) -> None:
+        found.extend((step, t, via) for t in facts[0])
+        if documented is not None:
+            documented.extend((step, d, via) for d in facts[2])
+
+    take(0, headers.facts(text), "")
     visible = headers.visible(src)
     own = src.resolve()
     limit = float("inf") if depth is None else depth
     extra = [(n, headers.type_named(n)) for n in _FIELD_OF.findall(raw)] if limit else []
-    found += [(1, t, n) for n, s in extra for t in open_tokens(s)]
+    for n, s in extra:
+        take(1, headers.facts(s), n)
     seen: set[tuple[str, str]] = set()
 
     def types_named(name: str):
@@ -417,7 +486,7 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
         for path, o, body in headers.defs.get(name, ()):
             if (owner is None or o == owner) and path in visible and path != own and ("def", body) not in seen:
                 seen.add(("def", body))
-                found.extend((step, t, via) for t in headers.facts(body)[0])
+                take(step, headers.facts(body), via)
                 nxt.append((body, "all", headers.own_names(body) | (fields_of(o) if o else set())))
                 for block in types_named(o) if o else ():
                     if ("type", block) not in seen:
@@ -431,7 +500,7 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
         todo = [(name, name, block)]
         while todo:
             via, tname, block = todo.pop()
-            found.extend((step, t, via) for t in headers.facts(block)[0])
+            take(step, headers.facts(block), via)
             nxt.extend((brings, "all", {mname}) for mname, _, brings in headers.members(block) if brings.strip())
             for key in (tname, "~" + tname):
                 bodies(key, tname, step, f"{via}::{key}", nxt)
@@ -457,7 +526,7 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                         seen.add(("macro", name))
                         for path, body in headers.macros[name]:
                             if path in visible:
-                                found.extend((step - 1, t, name) for t in headers.facts(body)[0])
+                                take(step - 1, headers.facts(body), name)
                                 todo.append((body, "all", ()))
                     continue
                 for path, is_type, d in headers.decls.get(name, ()):
@@ -468,12 +537,14 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                     if is_type:
                         code_of_type(step, name, d, nxt)
                     else:
-                        found.extend((step, t, name) for t in headers.facts(d)[0])
+                        take(step, headers.facts(d), name)
                         nxt.append((d, "types", {name}))   # a declaration goes on to its types, not its parameters' names
                 if mode == "all":   # code that names a function brings the function's body, when a header has it
                     bodies(name, None, step, name, nxt)
         layer = nxt
     found.sort()   # nearest step, then token, then the name that led to it: the first is the same on every run
+    if documented is not None:
+        documented.sort()
     return found
 
 
@@ -519,10 +590,11 @@ def own_text(code: str, cls: str, role: str, macro_line: tuple[int, int]) -> lis
 
 
 def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None = DEPTH,
-             first: bool = False) -> tuple[str, list]:
+             first: bool = False, documented: list | None = None) -> tuple[str, list]:
     """(sub-family, why) of the function `name` (as check.py's cache names it) of the source `src` whose text
     is `raw`. `why` is the placeholders in reach for reflection-open and reflection-declared (empty for the
-    latter; with `first`, those of the nearest step that has any), else a one-line reason."""
+    latter; with `first`, those of the nearest step that has any), else a one-line reason. `documented`
+    receives the documented unknowns in reach (reach()'s), for the two sub-families reach decides."""
     raw, code, macros = headers.source(src, raw)
     who = class_of(name)
     macro = None
@@ -540,7 +612,7 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
     m = _REGISTERS.search(text)
     if m:
         return "reflection-functions", [m.group(0)]
-    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first)
+    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first, documented)
     return ("reflection-open" if found else "reflection-declared"), found
 
 
@@ -560,13 +632,15 @@ def functions(version: str):
 
 
 def classified(version: str, depth: int = DEPTH):
-    """(source, address, name, sub-family, why) of each function of functions()."""
+    """(source, address, name, sub-family, why, documented) of each function of functions(); `documented` is the
+    documented unknowns in reach (`Class::member`, each once, sorted)."""
     headers, texts = Headers(), {}
     for src, a, name in functions(version):
         if src not in texts:
             texts[src] = src.read_text(encoding="utf-8", errors="replace") if src.is_file() else ""
-        fam, why = classify(texts[src], name, src, headers, depth, first=True)
-        yield src, a, name, fam, why
+        documented: list = []
+        fam, why = classify(texts[src], name, src, headers, depth, first=True, documented=documented)
+        yield src, a, name, fam, why, sorted({d for _, d, _ in documented})
 
 
 def main() -> int:
@@ -583,10 +657,14 @@ def main() -> int:
     args = ap.parse_args()
     if args.why:
         src = Path(args.why[0]).resolve()
-        fam, why = classify(src.read_text(encoding="utf-8", errors="replace"), args.why[1], src, Headers())
+        documented: list = []
+        fam, why = classify(src.read_text(encoding="utf-8", errors="replace"), args.why[1], src, Headers(),
+                            documented=documented)
         print(fam)
         for w in why[:40]:
             print("  ", w)
+        for d in sorted(set(documented))[:40]:
+            print("   documented unknown (not a placeholder):", d)
         return 0
     sizes = {int(r["address"], 16): int(r["size"]) for r in progress.load()}
     rows = list(classified(args.version))
@@ -597,14 +675,16 @@ def main() -> int:
         picked = random.Random(args.seed).sample(pool, min(args.count, len(pool)))
         print(f"{len(picked)} of the {len(pool):,} functions of {args.sample}, random.Random({args.seed}).sample over "
               "them sorted by address:")
-        for src, a, name, _, _ in picked:
-            print(f"{src.relative_to(ROOT).as_posix()}\t{a:#x}\t{name}")
+        for src, a, name, _, _, documented in picked:
+            mark = f"\tdocumented unknown in reach: {', '.join(documented)}" if documented else ""
+            print(f"{src.relative_to(ROOT).as_posix()}\t{a:#x}\t{name}{mark}")
         if args.json:
             args.json.parent.mkdir(parents=True, exist_ok=True)
             args.json.write_text(json.dumps([{"file": s.relative_to(ROOT).as_posix(), "address": f"{a:#x}",
-                                              "name": n} for s, a, n, _, _ in picked], indent=1), encoding="utf-8")
+                                              "name": n, "documented_unknowns": d} for s, a, n, _, _, d in picked],
+                                            indent=1), encoding="utf-8")
         return 0
-    total = sum(sizes.get(a, 0) for _, a, _, _, _ in rows)
+    total = sum(sizes.get(r[1], 0) for r in rows)
     print(f"| Sub-family of `src/{DIR}/` | Functions | Bytes | Share of the family's bytes |")
     print("|---|---|---|---|")
     for fam, what in SUBFAMILIES.items():
@@ -625,7 +705,7 @@ def main() -> int:
         for depth in (0, 1, 2, None):
             n = b = 0
             tokens: dict[tuple[str, str], list[int]] = {}
-            for src, a, name, _, _ in mine:
+            for src, a, name, *_ in mine:
                 texts.setdefault(src, src.read_text(encoding="utf-8", errors="replace"))
                 fam, why = classify(texts[src], name, src, headers, depth, first=True)
                 if fam == "reflection-open":
@@ -641,7 +721,7 @@ def main() -> int:
         print("\nThe first placeholder in reach (the rule), by where it is: the declaration or type it is in, all the "
               "functions it is first for:")
         where: dict[str, list] = {}
-        for src, a, name, _, _ in mine:
+        for src, a, name, *_ in mine:
             fam, why = classify(texts[src], name, src, headers, None, first=True)
             if fam == "reflection-open":
                 w = where.setdefault(why[0][2].split(" : ")[-1] or "its own text", [0, 0, set()])
@@ -650,7 +730,23 @@ def main() -> int:
                 w[2].add(why[0][1])
         for place, (c, cb, toks) in sorted(where.items(), key=lambda kv: (-kv[1][0], -kv[1][1]))[:10]:
             print(f"      {c:,} ({cb:,} bytes)  {place}: {', '.join(sorted(toks)[:6])}")
+        print(census_documented(mine, sizes))
     return 0
+
+
+def census_documented(mine: list, sizes: dict[int, int]) -> str:
+    """The census's line on documented unknowns: of `mine` (classified() rows), those whose reach takes one in
+    (with the rule's `first`: up to the step that decides), by sub-family, and which members."""
+    hit = [r for r in mine if r[5]]
+    if not hit:
+        return "\nNo function reaches a documented unknown (data/documented_unknowns.csv)."
+    parts = []
+    for fam in ("reflection-declared", "reflection-open"):
+        rs = [r for r in hit if r[3] == fam]
+        parts.append(f"{len(rs):,} {fam} ({sum(sizes.get(r[1], 0) for r in rs):,} bytes)")
+    members = sorted({d for r in hit for d in r[5]})
+    return (f"\nDocumented unknowns in reach (data/documented_unknowns.csv; not placeholders): {len(hit):,} functions, "
+            f"{' and '.join(parts)}; for reflection-open, up to the step that decides. Members: {', '.join(members)}.")
 
 
 if __name__ == "__main__":

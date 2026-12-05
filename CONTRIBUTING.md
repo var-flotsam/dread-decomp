@@ -27,6 +27,9 @@ to be purged from the history.
 6. Names you can't justify keep address-based placeholders (`fn_7100123456`, `field_0x18`).
    Real names come from RTTI, reflection data, strings or
    [mercury-engine-data-structures](https://github.com/randovania/mercury-engine-data-structures).
+   A member a whole-binary search shows has no meaning anywhere keeps its placeholder as a *documented
+   unknown*: a row in `data/documented_unknowns.csv` and a "Documented unknown" comment above it
+   (`CLAUDE.md`, "Names"; `tools/documented_unknowns.py --check`).
 7. **One declaration per shared symbol.** A function or global that more than one file uses is
    declared once, in a header under `include/`, with one signature. A `.cpp` may declare only
    what it alone uses. `tools/decl_check.py --strict --base origin/main` must not report growth
