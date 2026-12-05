@@ -2772,7 +2772,7 @@ address,size,name,name_source,subsystem,status
 0x7100a6ebc0,400,fn_7100a6ebc0,unknown,audio?,U
 0x7100a6ed50,508,fn_7100a6ed50,unknown,unknown,O
 0x7100a6ef4c,2980,fn_7100a6ef4c,unknown,unknown,U
-0x7100a6faf0,852,fn_7100a6faf0,unknown,unknown,m
+0x7100a6faf0,852,fn_7100a6faf0,unknown,unknown,O
 0x7100a6fe44,680,fn_7100a6fe44,unknown,unknown,U
 0x7100a700ec,196,fn_7100a700ec,unknown,game/components?,O
 0x7100a701b0,24,fn_7100a701b0,unknown,game/components?,O
