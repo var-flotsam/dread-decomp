@@ -36,4 +36,7 @@ const base::global::CStrId* fn_7100fed648(UnkIdObject_lfd9aa0* object);
 void fn_7101001694(UnkElemArray<UnkElem78>* self, const UnkElem78* value);
 // Clears the array.
 void fn_71010017f4(UnkElemArray<UnkElem78>* self);
+// Copy construction of the id maps (include/game/UnkIdMap_b0213.h): an empty map, the other's id, each of
+// its nodes inserted.
 void fn_7100fed7b0(void* dst, const void* src);
+void fn_7100fed9dc(void* dst, const void* src);

@@ -12,6 +12,7 @@
 #include "game/GUI/UnkMissionLogRecords.h"
 #include "game/UnkElem78.h"
 #include "game/UnkHashView_b0213.h"
+#include "game/UnkIdMap_b0213.h"
 #include "game/UnkTU2640.h"
 #include "types.h"
 
@@ -500,25 +501,7 @@ UnkIdArrayNode_b0213* fn_7101005e44(UnkIdArrayMap_b0213* self, const CStrId* key
     return n;
 }
 
-// ---- Id maps
-
-// A map with an id in front (an id and a map of Node nodes: a key, a value, then the links).
-template <class Node>
-struct UnkIdMapOf_b0213 {
-    CStrId id;
-    base::IAllocator* allocator;  // 0x8
-    u32 flags;
-    u32 count;
-    union {
-        base::global::CRntVector<Node*> buckets;  // 0x18
-    };
-    Node* tail;  // 0x40
-    Node* head;  // 0x48
-};
-
-// The value of an outer map's nodes (0x50 bytes), a map of UnkIdArrayNode_b0213 nodes.
-using UnkIdMapValue_b0213 = UnkIdMapOf_b0213<UnkIdArrayNode_b0213>;
-static_assert(sizeof(UnkIdMapValue_b0213) == 0x50, "UnkIdMapValue_b0213 layout");
+// ---- Id maps (include/game/UnkIdMap_b0213.h; UnkIdMapValue_b0213 is a map of UnkIdArrayNode_b0213 nodes)
 
 // The empty map: the empty id, an allocator, and eleven empty buckets.
 template <class Node>
