@@ -328,6 +328,31 @@ class OutDir(unittest.TestCase):
             self.assertIn(f"{Path(tmp).as_posix()}/7100000100.h", out.getvalue())
 
 
+class Closer(unittest.TestCase):
+    """A function the search brings closer without matching: its best text is kept, since nothing is written back."""
+
+    def test_the_best_text_is_left_beside_the_matches(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            (root / "drafts").mkdir()
+            (root / "drafts" / "fn_7100000100.cpp").write_text("\n".join(SRC), encoding="utf-8")
+            a, b = "    u32 a = self->a;", "    u32 b = self->b;"
+
+            def cost(lines, *args, **kw):   # b loaded first is closer (3), never a match; the start is 5
+                return (3 if lines.index(b) < lines.index(a) else 5, False) if a in lines and b in lines else (4, False)
+            with mock.patch.object(permute, "ROOT", root), mock.patch.object(permute, "OUT", root / "out"), \
+                    mock.patch.object(permute, "compiled_cost", cost), \
+                    mock.patch.dict(permute._state, {"orig": object(), "names": {}}):
+                row = permute._run(("2.1.0", "drafts/fn_7100000100.cpp", "7100000100", 40, 3, permute.KINDS))
+                self.assertEqual((row["matched"], row["start"], row["best"]), (False, 5, 3))
+                self.assertEqual(row["closer"], "out/7100000100.closer.cpp")
+                text = (root / "out" / "7100000100.closer.cpp").read_text(encoding="utf-8").split("\n")
+                self.assertEqual(cost(text)[0], 3)                  # the text the `best` figure is of
+                self.assertEqual((root / "drafts" / "fn_7100000100.cpp").read_text(encoding="utf-8"),
+                                 "\n".join(SRC))                   # nothing written back
+
+
 @unittest.skipUnless(HAVE_COMPILER, "needs the project compiler")
 class ReadBeforeSet(unittest.TestCase):
     """What the search may not accept however well it matches: a text that reads a variable before it is set."""

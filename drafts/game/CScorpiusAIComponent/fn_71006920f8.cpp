@@ -118,20 +118,24 @@ struct UnkScorpiusPhaseList_l6920f8 {
         if (!node)
             return;
         UnkScorpiusPhaseNode_l6920f8* prev = nullptr;
+        UnkScorpiusPhaseNode_l6920f8* next = node->next;
         for (; index != 0; --index) {
-            if (!node->next)
+            if (!next)
                 return;
             prev = node;
-            node = node->next;
+            node = next;
+            next = node->next;
         }
         if (!prev) {
-            head = node->next;
+            head = next;
+            --count;
         } else {
-            prev->next = node->next;
+            prev->next = next;
             if (node == tail)
                 tail = prev;
+            --count;
         }
-        if (--count == 0) {
+        if (count == 0) {
             head = nullptr;
             tail = nullptr;
         }

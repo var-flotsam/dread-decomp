@@ -1,7 +1,7 @@
 // CEmmyLabAIComponent's unit (787): switches the lab EMMI's active state (+0x2a70d), updating the owner's
 // audio and timeline, then while active tracks whether the target is out of range (+0x2a70e) and plays the
 // matching timeline id when that changes. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAudioComponent.h"
 #include "game/CEnemyMovement.h"
@@ -65,32 +65,40 @@ static_assert(__builtin_offsetof(UnkEmmyLabAI_l4f7570, field_0x2a710) == 0x2a710
 
 void fn_7100546738(UnkEmmyLabAI_l4f7570* self, f32* distance, bool flag);
 
-// The all-channels mask of the audio component.
-inline const u32& AllChannels_l4f7570() {
-    static u32 s_value = ~base::reflection::refl_GetEnumZero<0x71726dc4d8>() & 0x7ff;
+struct UnkAudioFlags_l4f7570 {
+    u32 value;
+    UnkAudioFlags_l4f7570() { value = 0; }
+};
+
+inline const UnkAudioFlags_l4f7570& NoAudioChannels_l4f7570() {
+    static UnkAudioFlags_l4f7570 s_value;
     return s_value;
 }
 
-// Sets the timeline value of `id` to the all-bits mask.
-inline void PlayTimeline(UnkTimelineComponent* timeline, const u64* id) {
-    base::reflection::UnkReflTypeIdArg value;
-    value.id = UnkAll_SpitSend().value;
-    fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
-}
-
-inline void SetOutOfRange(UnkEmmyLabAI_l4f7570* self, UnkTimelineComponent* timeline, bool out) {
-    if (self->out_of_range == out)
-        return;
-    self->out_of_range = out;
-    if (out)
-        PlayTimeline(timeline, &g_unk_7101649cf8);
-    else
-        PlayTimeline(timeline, &g_unk_7101649d00);
+// The all-channels mask of the audio component.
+inline const u32& AllChannels_l4f7570() {
+    static u32 s_value = ~NoAudioChannels_l4f7570().value & 0x7ff;
+    return s_value;
 }
 
 void fn_71004f7570(UnkEmmyLabAI_l4f7570* self, bool on) {
     UnkEmmyLabOwner_l4f7570* owner = self->owner;
     UnkTimelineComponent* timeline = owner->timeline;
+    base::reflection::UnkReflTypeIdArg value;
+    // Sets the timeline value of `id` to the all-bits mask.
+    auto playTimeline = [&](const u64* id) {
+        value.id = UnkAll_SpitSend().value;
+        fn_7100a2cb7c(timeline, id, &value.id, false, -1.0f);
+    };
+    auto setOutOfRange = [&](bool out) {
+        if (self->out_of_range == out)
+            return;
+        self->out_of_range = out;
+        if (out)
+            playTimeline(&g_unk_7101649cf8);
+        else
+            playTimeline(&g_unk_7101649d00);
+    };
     if (self->active != on) {
         self->active = on;
         self->field_0x2a710 = 0;
@@ -99,12 +107,12 @@ void fn_71004f7570(UnkEmmyLabAI_l4f7570* self, bool on) {
             fn_710071a398(audio, &mask, on ? g_unk_71726dbfa0.field_0x284 : 1.0f, 1.0f);
         }
         if (self->active)
-            PlayTimeline(timeline, &g_unk_7101649ce8);
+            playTimeline(&g_unk_7101649ce8);
         else
-            PlayTimeline(timeline, &g_unk_7101649cf0);
+            playTimeline(&g_unk_7101649cf0);
     }
     if (!self->active) {
-        SetOutOfRange(self, timeline, false);
+        setOutOfRange(false);
         return;
     }
     bool out;
@@ -122,5 +130,5 @@ void fn_71004f7570(UnkEmmyLabAI_l4f7570* self, bool on) {
         fn_7100546738(self, &distance, false);
         out = out & !(distance >= 0.0f && distance < 250.0f);
     }
-    SetOutOfRange(self, timeline, out);
+    setOutOfRange(out);
 }

@@ -71,6 +71,14 @@ static_assert(__builtin_offsetof(UnkRope_l98558c, speed) == 0x38, "layout");
 
 void* fn_710097f1c8(UnkGrapple_l98558c* self);
 
+static inline f32 Max(f32 a, f32 b) {
+    return a > b ? a : b;
+}
+
+static inline f32 Min(f32 a, f32 b) {
+    return a < b ? a : b;
+}
+
 static inline f32 Lerp(f32 a, f32 b, f32 t) {
     return a + (b - a) * t;
 }
@@ -82,7 +90,9 @@ void fn_710098558c(UnkGrapple_l98558c* self, const UnkRope_l98558c* rope, const 
     f32 pull = self->Owner()->field_0xb78 * 2.0f;
     f32 t = !(pull >= 1.0f) ? pull : 1.0f;
     f32 boosted = Lerp(0.0f, 0.1f, t) + 1.0f;
-    f32 scale = !(pull <= 0.0f) ? boosted : 1.0f;
+    f32 scale = boosted;
+    if (pull <= 0.0f)
+        scale = 1.0f;
     f32 dir = self->field_0x3c4;
 
     f32 swing = 0.0f;
@@ -106,14 +116,16 @@ void fn_710098558c(UnkGrapple_l98558c* self, const UnkRope_l98558c* rope, const 
     f32 r = self->field_0x3cc / tunable.field_0x58;
     r = !(r >= 1.0f) ? r : 1.0f;
     f32 limit = *dt * (tunable.field_0x54 * (1.0f - r * r));
-    f32 low = delta > -limit ? delta : -limit;
-    f32 high = delta < limit ? delta : limit;
-    f32 step = self->field_0x3c4 <= 0.0f ? low : high;
+    f32 step = Max(delta, -limit);
+    if (self->field_0x3c4 > 0.0f)
+        step = Min(delta, limit);
 
+    UnkVec3_l98558c dir3 = rope->dir;
+    UnkVec3_l98558c pos3 = rope->pos;
     UnkMovementVec_71010d08d4 target;
-    target.x = step * rope->dir.x + rope->pos.x;
-    target.y = step * rope->dir.y + rope->pos.y;
-    target.z = step * rope->dir.z + rope->pos.z;
+    target.x = dir3.x * step + pos3.x;
+    target.y = dir3.y * step + pos3.y;
+    target.z = dir3.z * step + pos3.z;
     fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self))),
                   &target, true);
 }

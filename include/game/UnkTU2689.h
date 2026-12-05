@@ -4,8 +4,10 @@
 // 0x71010d4ac0-0x71010def48). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkPlayerMovementD_b0204;
 struct UnkMoveCopy_b0204;
 struct UnkMoveSource_b0204;
 
@@ -34,3 +36,8 @@ extern base::global::CStrId g_unk_7172a03e18 __attribute__((visibility("hidden")
 extern base::global::CStrId g_unk_7172a03e40 __attribute__((visibility("hidden")));
 extern const u64 g_unk_710164cef8;  // reached through the GOT
 extern const u64 g_unk_710164cf00;  // reached through the GOT
+void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind);
+void fn_71010d80e8(UnkPlayerMovementD_b0204* self, u32 kind);
+void fn_71010d9f88(UnkPlayerMovementD_b0204* self);
+void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c);
+extern const base::reflection::CClass g_unk_7172a03fd0 __attribute__((visibility("hidden")));

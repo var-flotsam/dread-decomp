@@ -28,6 +28,10 @@ struct UnkBody_l97091c {
     UnkXform xform2;  // 0x338
 };
 
+struct UnkQuad_l97091c {
+    f32 v[4];
+};
+
 struct UnkMovement_l97091c {
     void** vtable;
     u8 pad_0x8[0x50];
@@ -36,8 +40,7 @@ struct UnkMovement_l97091c {
     UnkVec3f translation;  // 0x84
     UnkVec3f angle;        // 0x90
     u8 pad_0x9c[0x70];
-    UnkVec3f field_0x10c;
-    u32 field_0x118;
+    UnkQuad_l97091c field_0x10c;
     u8 pad_0x11c[0xbc];
     u8 field_0x1d8[0x30];
     u8 field_0x208[0x78];
@@ -157,8 +160,7 @@ void fn_710097091c(UnkState_l97091c* self, f32 dt) {
 
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation && fn_710117b348(animation, fn_7100d10148())) {
-        self->movement->field_0x10c = UnkVec3f(0.0f, 0.0f, 0.0f);
-        self->movement->field_0x118 = 0;
+        self->movement->field_0x10c = UnkQuad_l97091c();
         return;
     }
     self->movement->ClearVelocity(dt);
@@ -190,9 +192,12 @@ void fn_710097091c(UnkState_l97091c* self, f32 dt) {
     if (frozen && blocked)
         blocked = !fn_71007f9f20(frozen);
 
-    if (fn_71010ca5d8(self->movement) && !blocked && self->movement->CanMove(false)) {
-        UnkVec3f angle = body->xform.GetAngle();
-        body->xform2.SetAngle(angle);
+    if (fn_71010ca5d8(self->movement)) {
+        bool canMove = self->movement->CanMove(false);
+        if (!blocked && canMove) {
+            UnkVec3f angle = body->xform.GetAngle();
+            body->xform2.SetAngle(angle);
+        }
     }
     if (!self->movement->IsDone())
         self->movement->Advance(dt, body);

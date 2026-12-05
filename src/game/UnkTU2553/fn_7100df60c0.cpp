@@ -70,13 +70,35 @@ static inline void SetClassName_7100df60c0(UnkComponentDef_7100df60c0* def, CStr
     def->field_0x10 = name;
 }
 
-// Creates the def registered for the camera component's class, names it "CAMERA" with the class's
-// name, and appends it to the owner's defs.
-UnkComponentDef_7100df60c0* fn_7100df60c0(UnkOwner_7100df60c0* self) {
-    UnkRegClass_b0129* reg = fn_7100253834(reinterpret_cast<const UnkKeyId_b0129*>(&fn_71010df7a0()->sName));
+// The "SCRIPT" id, built on first use and released at exit.
+struct UnkScriptId_7100df63a4 {
+    base::global::StrIdBase field_0x0;  // 0x0
+    UnkScriptId_7100df63a4() : field_0x0("SCRIPT", true) { fn_7100000250(CStrId_Destroy, this, g_unk_7101a19000); }
+};
+
+inline const CStrId& ScriptId_7100df63a4() {
+    static UnkScriptId_7100df63a4 s_id;
+    return static_cast<const CStrId&>(s_id.field_0x0);
+}
+
+// Creates the def registered for a component class, names it with the given id and the class's name,
+// and appends it to the owner's defs.
+template <const base::reflection::CClass* (*GetClass)(), const CStrId& (*Id)()>
+static inline UnkComponentDef_7100df60c0* AddComponentDef(UnkOwner_7100df60c0* self) {
+    UnkRegClass_b0129* reg = fn_7100253834(reinterpret_cast<const UnkKeyId_b0129*>(&GetClass()->sName));
     UnkComponentDef_7100df60c0* def = CreateDef_7100df60c0(reg);
-    def->field_0x8 = CameraId_7100df60c0();
-    SetClassName_7100df60c0(def, fn_71010df7a0()->sName);
+    def->field_0x8 = Id();
+    SetClassName_7100df60c0(def, GetClass()->sName);
     self->field_0xa0.PushBack(def);
     return def;
+}
+
+// The camera component's def, "CAMERA".
+UnkComponentDef_7100df60c0* fn_7100df60c0(UnkOwner_7100df60c0* self) {
+    return AddComponentDef<fn_71010df7a0, CameraId_7100df60c0>(self);
+}
+
+// The script component's def, "SCRIPT".
+UnkComponentDef_7100df60c0* fn_7100df63a4(UnkOwner_7100df60c0* self) {
+    return AddComponentDef<fn_7101139a60, ScriptId_7100df63a4>(self);
 }

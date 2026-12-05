@@ -183,6 +183,78 @@ class Twice(unittest.TestCase):
         self.assertIn("0 can move to src/, 1 held", out.getvalue())
 
 
+class Names(unittest.TestCase):
+    """A worker's unit-named file keeps its name through drafts/ into src/ (CLAUDE.md, "Files by unit")."""
+
+    def setUp(self):
+        from unittest import mock
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        for p in (mock.patch.object(drafts, "ROOT", self.root),
+                  mock.patch.object(drafts, "unit_folder", lambda a: "game/CFoo"),
+                  mock.patch.object(drafts, "grade", lambda src, a: {"difference": "operations", "similarity": "80.0",
+                                                                     "differing_instructions": "3"}),
+                  mock.patch.dict(drafts._state, {"sizes": {0x71007b583c: 1036}})):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def source(self, name):
+        path = self.root / "build" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("void fn_71007b583c() {}\n", encoding="utf-8")
+        return path
+
+    def test_which_names_are_kept(self):
+        self.assertTrue(drafts.unit_named("CDoorEmmyFXComponent_Shake_l7b583c.cpp", 0x71007b583c))
+        for name in ("CDoorEmmyFXComponent_Shake_l7b583d.cpp", "fn_71007b583c.cpp", "71007b583c.cpp",
+                     "CFoo_<What>_l7b583c.cpp", "fn_71007b583c_l7b583c.cpp", "CFoo_Shake_l7b583c.h"):
+            self.assertFalse(drafts.unit_named(name, 0x71007b583c), name)
+
+    def test_add_keeps_a_unit_named_file_and_replaces_an_address_named_one(self):
+        rows = []
+        first = drafts.add(self.source("71007b583c.cpp"), 0x71007b583c, "w1", rows=rows)
+        self.assertEqual(first["file"], "drafts/game/CFoo/fn_71007b583c.cpp")
+        row = drafts.add(self.source("CDoorEmmyFXComponent_Shake_l7b583c.cpp"), 0x71007b583c, "w3", replace=True,
+                         rows=rows)
+        self.assertEqual(row["file"], "drafts/game/CFoo/CDoorEmmyFXComponent_Shake_l7b583c.cpp")
+        self.assertEqual([r["file"] for r in rows], [row["file"]])
+        self.assertFalse((self.root / first["file"]).exists())   # the old draft goes with its row
+        self.assertTrue((self.root / row["file"]).is_file())
+
+    def test_promote_lands_it_under_its_own_name(self):
+        named = "drafts/game/CFoo/CDoorEmmyFXComponent_Shake_l7b583c.cpp"
+        dst = self.root / "src" / "game" / "CFoo" / "CDoorEmmyFXComponent_Shake_l7b583c.cpp"
+        self.assertEqual(drafts.landing(named), dst)
+        self.assertEqual(drafts.landing("drafts/game/CFoo/fn_71007b583c.cpp"), dst.with_name("fn_71007b583c.cpp"))
+
+    def test_promote_holds_a_draft_whose_name_is_taken_and_lands_no_second_file(self):
+        import argparse
+        import contextlib
+        import io
+        from unittest import mock
+        named = "drafts/game/CFoo/CDoorEmmyFXComponent_Shake_l7b583c.cpp"
+        (self.root / named).parent.mkdir(parents=True)
+        (self.root / named).write_text("void fn_71007b583c() {}\n", encoding="utf-8")
+        taken = self.root / "src" / "game" / "CFoo" / "CDoorEmmyFXComponent_Shake_l7b583c.cpp"
+        taken.parent.mkdir(parents=True)
+        taken.write_text("void fn_71007b583c() {}\n", encoding="utf-8")
+        row = {"address": "0x71007b583c", "file": named, "difference": "match", "note": ""}
+        found = [{"address": 0x71007b583c, "name": "fn_71007b583c", "difference": "match"}]
+        out = io.StringIO()
+        with mock.patch.object(drafts, "read_index", lambda: [row]), \
+                mock.patch.object(drafts, "functions", lambda src: found), \
+                mock.patch.object(drafts, "write_index", lambda rows: None), \
+                mock.patch.dict(drafts._state, {"defined": set()}), contextlib.redirect_stdout(out):
+            args = argparse.Namespace(files=[self.root / named], jobs=1, functional=False, verdicts=None,
+                                      version="2.1.0", write=True)
+            self.assertEqual(drafts.cmd_promote(args), 0)
+        self.assertIn("held   0x71007b583c", out.getvalue())
+        self.assertIn("CDoorEmmyFXComponent_Shake_l7b583c.cpp exists", out.getvalue())
+        self.assertEqual(sorted(p.name for p in taken.parent.iterdir()), [taken.name])   # no fn_<addr>.cpp beside it
+        self.assertTrue((self.root / named).is_file())
+
+
 class FileVerdicts(unittest.TestCase):
     """promote --verdicts takes a verdict of a file by its address and its digest, never by the address alone."""
 
@@ -250,6 +322,25 @@ class Index(unittest.TestCase):
         self.assertNotIn("\r", text)
         self.assertEqual([r["address"] for r in back], ["0x7100000100", "0x7100000200"])
         self.assertEqual(back[0]["note"], "held: x")
+
+    def test_a_row_with_an_unquoted_comma_is_refused_naming_its_line(self):
+        head = ",".join(drafts.FIELDS)
+        good = "0x7100000100,12,drafts/a.cpp,match,100.0,0,t,held"
+        with tempfile.TemporaryDirectory() as tmp:
+            old, drafts.INDEX = drafts.INDEX, Path(tmp) / "INDEX.csv"
+            try:
+                for bad, n in (("0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,one, two", 9),
+                               ("0x7100000200,8,drafts/b.cpp", 3)):
+                    drafts.INDEX.write_text(f"{head}\n{good}\n{bad}\n", encoding="utf-8")
+                    with self.assertRaises(SystemExit) as e:
+                        drafts.read_index()
+                    self.assertIn("line 3:", str(e.exception))
+                    self.assertIn(f"{n} fields where the header has 8", str(e.exception))
+                drafts.INDEX.write_text(f'{head}\n{good}\n0x7100000200,8,drafts/b.cpp,operations,50.0,1,t,"one, two"\n',
+                                        encoding="utf-8")
+                self.assertEqual(drafts.read_index()[1]["note"], "one, two")   # quoted: fine
+            finally:
+                drafts.INDEX = old
 
     def test_the_kinds_are_the_table_s_words(self):
         self.assertEqual(drafts.KINDS["registers"], "registers or order")

@@ -11,7 +11,8 @@ and is graded is one attempt. try.py counts them in build/lean/attempts/<addr>.j
 with an ATTEMPT line: how many are graded, the best score, how many are left. When the budget is spent it
 does not build any more (BUDGET SPENT, exit status 3). What does not count: a build failure (as many as the
 budget are free, then each one counts), and CONFIRM runs after a match (declfile.py's fixes are graded again).
-Outside a running job (coord.py land, a hand run) nothing is counted.
+Outside a running job (coord.py land, a hand run) nothing is counted. The count also keeps the file last
+graded (`file`): coord.py rebuilds the result of a worker that ended without writing one from it.
 
 A text already graded. Within one run, a function's text that is the same as one try.py has graded for that
 function (comments and whitespace aside, with the same extra compiler flags) is not built again and costs no
@@ -112,6 +113,14 @@ def job_of(src, queue):
         found = [e for e in found or running
                  if re.search(rf"^[A-Za-z_][^;\n]*\bfn_{e['addr']}\s*\([^;]*$", text, re.M)]
     return found[0] if len(found) == 1 else None
+
+
+def repo_path(src):
+    """src as a path from the repository root with forward slashes, or as given when it is outside."""
+    try:
+        return Path(src).resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        return Path(src).as_posix()
 
 
 def load_state(entry, out=None):
@@ -226,6 +235,7 @@ def main():
     output = shown(lines, p.returncode, full)
     if entry:
         deadline = count(state, lines, p.returncode)
+        state["file"] = repo_path(src)   # what coord.py rebuilds a result from when a worker writes none
         state_path.parent.mkdir(parents=True, exist_ok=True)
         state_path.write_text(json.dumps(state), encoding="utf-8")
         if key:

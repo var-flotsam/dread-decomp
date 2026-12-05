@@ -94,7 +94,7 @@ static inline f32 Dot(const A& a, const B& b) {
 }
 
 static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+    return UnkVec3f(a.y * b.z - a.z * b.y, a.z * b.x - b.z * a.x, a.x * b.y - a.y * b.x);
 }
 
 static inline UnkVec3f Negated(const UnkVec3f& v) {
@@ -110,7 +110,8 @@ static inline f32 Lerp(f32 a, f32 b, f32 t) {
         return b;
     if (t < 0.0f)
         return a;
-    return t * b + (1.0f - t) * a;
+    f32 rest = (1.0f - t) * a;
+    return t * b + rest;
 }
 
 void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
@@ -164,9 +165,12 @@ void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
     f32 y = owner->transform.m[1][3];
     f32 z = owner->transform.m[2][3];
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(owner));
-    dir.x = x - target->field_0x44;
-    dir.y = y - target->field_0x54;
-    dir.z = z - target->field_0x64;
+    f32 dx = x - target->field_0x44;
+    f32 dy = y - target->field_0x54;
+    f32 dz = z - target->field_0x64;
+    dir.x = dx;
+    dir.y = dy;
+    dir.z = dz;
     Normalize(dir);
 
     f32 cos_angle = Dot(dir, *aim);

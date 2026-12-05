@@ -5,8 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkDoorEmmyFX;
 struct UnkDoorList_b0193;
 UnkDoorList_b0193* fn_71007b5d90();
 
 struct UnkDoorEmmyFX_b50;
 void CDoorEmmyFXComponent_SetEmmyChaseKey(UnkDoorEmmyFX_b50* self, bool add);
+void fn_71007b5c48(UnkDoorEmmyFX* self, bool on);

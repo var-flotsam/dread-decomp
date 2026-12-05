@@ -64,6 +64,10 @@ void fn_71011b5d94(UnkGuiRoot* root, UnkGuiDisplayObject* object);
 // Tells the root about an object (the render manager's menu path). Defined in the unit's generated code.
 void fn_71011b57c4(UnkGuiRoot* root, void* object);
 
+// Tells the root about a child a container has just added (fn_71011d93e4, fn_71011d968c). Not
+// decompiled yet.
+void fn_71011ba2bc(UnkGuiRoot* root, void* child);
+
 // Adds `key` to the root's list, or sets the value of the entry it already has to -1.0f
 // (fn_710002fd10; also notifies the list's callback set when the list was empty). Not decompiled yet.
 void fn_710002fd10(UnkGuiKeyList* list, base::global::CStrId* key);

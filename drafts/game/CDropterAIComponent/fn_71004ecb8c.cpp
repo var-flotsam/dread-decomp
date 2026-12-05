@@ -181,9 +181,8 @@ void fn_71004ecb8c(UnkDropterAI_l4ecb8c* self, f32 dt) {
         base::reflection::UnkReflTypeIdArg hit_mode;
         base::reflection::UnkReflTypeIdArg hit_mask;
         {
-        UnkDropterOwner_l4ecb8c* owner = self->owner;
+        UnkAnimationComponent* animation = self->owner->animation;
         if (block->dying_hit) {
-            UnkAnimationComponent* animation = owner->animation;
             UnkTrackQuery query;
             query.cls = CCharClassNoApplyPushActionTrack::refl_GetClass();
             query.result = nullptr;

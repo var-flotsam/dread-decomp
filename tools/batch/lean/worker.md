@@ -63,11 +63,14 @@ Keep your context small. It is the main cost of this run.
    - Anything else: outcome `differs` (or `skipped` if you could not start, with the reason as the blocker).
    For `order`, `registers`, `differs` and `skipped`: move your best version to `build/lean/drafts/<addr>.cpp`
    (overwrite) and delete the src file (not when the function was already in src/: "A target already in src/").
-   Write `build/lean/results/<addr>.json`:
+   Then, last of all for this function, write `build/lean/results/<addr>.json` with the Write tool:
    `{"addr": "<addr>", "outcome": "match"|"order"|"registers"|"differs"|"skipped", "best": <0-100>, "attempts": <n>,
      "file": "<the src path you used>", "blocker": "<few words on what still differs>"}`
-   (`attempts` is the n of try.py's last `ATTEMPT n of N` line.)
-6. When every function is done, reply with one line per function, in the brief's order: `<addr> <outcome> <best>%`.
+   (`attempts` is the n of try.py's last `ATTEMPT n of N` line.) A function is not done until this file is
+   written: a match too, and a function whose budget ran out. Make no edit to the function's files after it
+   (try.py would never grade the edit, so no one knows what it is). Then start the next function.
+6. When every function's result file is written, and not before, reply with one line per function, in the
+   brief's order: `<addr> <outcome> <best>%`.
 
 ## Reference matches
 

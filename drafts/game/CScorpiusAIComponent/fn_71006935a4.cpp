@@ -1,6 +1,6 @@
 // CScorpiusAIComponent's unit: finishes a phase of the boss. Sets a flag, tells the target's state machine,
 // resets the audio component mask, restores the music and registers the owner once. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "game/CAudioComponent.h"
 #include "game/CBossAIComponent.h"
@@ -31,9 +31,9 @@ struct UnkScorpiusTarget_l6935a4 {
     struct Inner {
         u8 pad_0x0[0x78];
         void* machine;  // 0x78
+        u8 pad_0x80[0x35c - 0x80];
+        bool field_0x35c;  // 0x35c
     }* inner;  // 0x138
-    u8 pad_0x140[0x35c - 0x140];
-    bool field_0x35c;  // 0x35c
 };
 
 struct UnkScorpiusLink_l6935a4 {
@@ -82,15 +82,13 @@ inline void SetMask(UnkTimelineComponent* timeline, const u64* id) {
 }
 
 void fn_71006935a4(UnkScorpiusAI_l6935a4* self, bool first, bool second) {
-    u64 on;
-    u64 off;
-    u32 maskA;
-    u32 maskB;
+    alignas(8) u32 maskA;
+    alignas(8) u32 maskB;
     if (first) {
         self->started = true;
         if (UnkScorpiusTarget_l6935a4* target = self->owner->link->target) {
-            on = 0x771d79f0dfb117cfull;
-            off = 0xbdf1cd4cf595f96bull;
+            u64 on = 0x771d79f0dfb117cfull;
+            u64 off = 0xbdf1cd4cf595f96bull;
             fn_7100199420(target->inner->machine, &on, true);
             fn_7100199420(target->inner->machine, &off, false);
         }
@@ -133,5 +131,5 @@ void fn_71006935a4(UnkScorpiusAI_l6935a4* self, bool first, bool second) {
         }
     }
     if (self->owner->link && self->owner->link->target)
-        self->owner->link->target->field_0x35c = false;
+        self->owner->link->target->inner->field_0x35c = false;
 }

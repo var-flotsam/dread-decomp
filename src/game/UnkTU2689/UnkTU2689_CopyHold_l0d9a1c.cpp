@@ -1,7 +1,7 @@
 // Unit 2689 (the player movement): fn_71010d9a1c copies the hold and held states of another actor's movement
 // into the owner's, then carries over the first of four timeline ids the other has. Names and layouts are
 // placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -11,11 +11,10 @@
 #include "game/UnkTU2689.h"
 #include "types.h"
 
-extern const base::reflection::CClass g_unk_7172a03fd0 __attribute__((visibility("hidden")));
-extern const u64 g_unk_710164ced8;
-extern const u64 g_unk_710164cee0;
-extern const u64 g_unk_710164cee8;
-extern const u64 g_unk_710164cef0;
+extern const u64 g_unk_710164ced8 __attribute__((visibility("hidden")));
+extern const u64 g_unk_710164cee0 __attribute__((visibility("hidden")));
+extern const u64 g_unk_710164cee8 __attribute__((visibility("hidden")));
+extern const u64 g_unk_710164cef0 __attribute__((visibility("hidden")));
 extern f32 g_unk_7101cb0c90;
 
 struct UnkTimelineOwner;
@@ -25,10 +24,9 @@ struct UnkMoveCopyFrom_l0d9a1c;
 void fn_7100976140(UnkMoveCopyFrom_l0d9a1c* self);
 
 struct UnkHoldMovement_l0d9a1c;
-void fn_71010d9f88(UnkHoldMovement_l0d9a1c* self);
-void fn_71010d80e8(UnkHoldMovement_l0d9a1c* self, u32 kind);
-void fn_71010d7d0c(UnkHoldMovement_l0d9a1c* self, u32 kind);
-void fn_71010da220(UnkHoldMovement_l0d9a1c* self, f32 a, f32 b, f32 c);
+struct UnkPlayerMovementD_b0204;
+struct UnkSamusMovement_e9390;
+struct UnkSamusMovementOwner_e9390;
 
 struct UnkHoldMovement_l0d9a1c {
     void** vtable;
@@ -75,27 +73,29 @@ static UnkHoldMovement_l0d9a1c* MovementOf(UnkHoldActor_l0d9a1c* actor) {
     return movement;
 }
 
-void fn_71010d9a1c(UnkMoveCopyFrom_l0d9a1c* self, UnkHoldActor_l0d9a1c* other) {
+void fn_71010d9a1c(UnkSamusMovement_e9390* movement, UnkSamusMovementOwner_e9390* owner) {
+    auto* self = reinterpret_cast<UnkMoveCopyFrom_l0d9a1c*>(movement);
+    auto* other = reinterpret_cast<UnkHoldActor_l0d9a1c*>(owner);
     fn_7100976140(self);
     if (!other)
         return;
     UnkHoldMovement_l0d9a1c* from = MovementOf(other);
-    UnkHoldMovement_l0d9a1c* to = MovementOf(reinterpret_cast<UnkHoldActor_l0d9a1c*>(self->owner));
+    UnkHoldMovement_l0d9a1c* to = MovementOf(self->owner);
     if (from->holding) {
-        fn_71010d9f88(to);
+        fn_71010d9f88(reinterpret_cast<UnkPlayerMovementD_b0204*>(to));
         to->field_0x18a8 = from->field_0x18a8;
         to->field_0x18ac = from->field_0x18ac;
     } else {
-        fn_71010d80e8(to, 1);
+        fn_71010d80e8(reinterpret_cast<UnkPlayerMovementD_b0204*>(to), 1);
     }
     if (from->held) {
         const f32* charge = g_unk_71726e0aa8.field_0xd8;
-        fn_71010da220(to, charge[0], charge[1],
+        fn_71010da220(reinterpret_cast<UnkPlayerMovementD_b0204*>(to), charge[0], charge[1],
                       *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(&g_unk_7172a03d80) + 0x60));
         to->field_0x18b4 = from->field_0x18b4;
         to->field_0x18b8 = from->field_0x18b8;
     } else {
-        fn_71010d7d0c(to, 1);
+        fn_71010d7d0c(reinterpret_cast<UnkPlayerMovementD_b0204*>(to), 1);
     }
     self->field_0x7bb = from->field_0x7bb;
     UnkTimelineComponent* toTimeline = self->owner->timeline;
@@ -104,13 +104,12 @@ void fn_71010d9a1c(UnkMoveCopyFrom_l0d9a1c* self, UnkHoldActor_l0d9a1c* other) {
     UnkTimelineComponent* fromTimeline = other->timeline;
     if (!fromTimeline)
         return;
-    bool done = false;
     // Moves the key from the other's timeline to the owner's when it is there, unless an earlier key already was.
-    auto carry = [&](const u64* id) {
+    auto carry = [&](const u64* id, bool done) {
         if (fn_7100a2be94(fromTimeline, id)) {
             fn_7100a2b7b8(fromTimeline, id);
             if (!done) {
-                if (!(fn_7100a2d4d8(reinterpret_cast<UnkTimelineOwner*>(fromTimeline), id) > g_unk_7101cb0c90)) {
+                if (fn_7100a2d4d8(reinterpret_cast<UnkTimelineOwner*>(fromTimeline), id) <= g_unk_7101cb0c90) {
                     base::reflection::UnkReflTypeIdArg value;
                     value.id = UnkAll_SpitSend().value;
                     fn_7100a2cb7c(toTimeline, id, &value.id, false, -1.0f);
@@ -118,9 +117,10 @@ void fn_71010d9a1c(UnkMoveCopyFrom_l0d9a1c* self, UnkHoldActor_l0d9a1c* other) {
                 }
             }
         }
+        return done;
     };
-    carry(&g_unk_710164ced8);
-    carry(&g_unk_710164cee0);
-    carry(&g_unk_710164cee8);
-    carry(&g_unk_710164cef0);
+    bool done = carry(&g_unk_710164ced8, false);
+    done = carry(&g_unk_710164cee0, done);
+    done = carry(&g_unk_710164cee8, done);
+    carry(&g_unk_710164cef0, done);
 }

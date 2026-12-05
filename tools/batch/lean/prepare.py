@@ -8,12 +8,13 @@
                                     `address` column, such as a ranking's top40.csv; still-U functions not
                                     defined in src/ only); the options go to build/lean/config.json, which
                                     coord.py follows for every job
-  --order size|nearest              the queue's order. size (the default): small functions first, then large,
+  --order size|nearest|given        the queue's order. size (the default): small functions first, then large,
                                     prior failures last within each tier, then by size. nearest: prior failures
                                     last, then by the best `lined` score against a matched hand-written function
                                     (similar.Index.search: the shortlist without the clean-file filter or the
                                     0.45 floor; 0 with no candidate), highest first, size breaking ties. Each
-                                    entry records its score as `nearest` {lined, ref} whenever the index is built
+                                    entry records its score as `nearest` {lined, ref} whenever the index is built.
+                                    given (with --addrs): the order the file lists them in, nothing moved
   prepare.py --drafts DIR [DIR...]  the still-U functions that have a draft DIR/<addr>.cpp or DIR/fn_<addr>.cpp;
                                     each draft is copied to build/lean/drafts/ and the worker starts from it
   --effort high                     the Agent effort for every job (config.json)
@@ -78,7 +79,7 @@ import vtables  # noqa: E402
 PRIOR_DRAFT_CHARS = 6000
 
 
-ORDERS = ("size", "nearest")
+ORDERS = ("size", "nearest", "given")
 
 
 def tier(size):
@@ -97,13 +98,19 @@ def read_addresses(text):
     return [int(t.strip().replace("fn_", ""), 16) for t in tokens]
 
 
-def sort_entries(entries, order="size"):
+def sort_entries(entries, order="size", given=None):
     """The queue's order. `size` (the default): small functions first, then large; a function a prior run did
     not match after the others of its tier; then by size. `nearest`: prior failures last as well, then by the
     best `lined` score against a matched hand-written function (the entry's `nearest`, similar.Index.search),
     highest first; size breaks ties. The score predicted a match better than size or tier in 10,063 recorded
-    attempts (AUC 0.71 against 0.50), so the tiers are not kept."""
-    if order == "nearest":
+    attempts (AUC 0.71 against 0.50), so the tiers are not kept. `given`: the order of `given`, the addresses
+    as the --addrs file lists them (its first place for one listed twice), prior failures and all."""
+    if order == "given":
+        place = {}
+        for i, x in enumerate(given or []):
+            place.setdefault(x, i)
+        entries.sort(key=lambda e: place.get(int(e["addr"], 16), len(place)))
+    elif order == "nearest":
         entries.sort(key=lambda e: (e["prior"] is not None, -(e.get("nearest") or {}).get("lined", 0.0), e["size"]))
     else:
         entries.sort(key=lambda e: (e["tier"] != "small", e["prior"] is not None, e["size"]))
@@ -205,8 +212,8 @@ def main():
     ap.add_argument("--prior", default="")
     ap.add_argument("--refs", type=int, default=3, help="reference matches per function (0: none)")
     ap.add_argument("--order", choices=ORDERS, default="size",
-                    help="queue order: size (small first, the default) or nearest (best match to a matched function "
-                         "first)")
+                    help="queue order: size (small first, the default), nearest (best match to a matched function "
+                         "first) or given (the order of the --addrs file)")
     ap.add_argument("--from-src", action="store_true",
                     help="with --addrs: functions already in src/ that do not match (M or m), edited in place")
     ap.add_argument("--no-prior-drafts", action="store_true",
@@ -226,6 +233,8 @@ def main():
     funcs = context.load_functions()
     if a.from_src and not a.addrs:
         sys.exit("prepare: --from-src takes the functions an --addrs file lists")
+    if a.order == "given" and not a.addrs:
+        sys.exit("prepare: --order given keeps the order of an --addrs file")
     defs = subprocess.run(["git", "grep", "-nE", r"^[A-Za-z].*\bfn_[0-9a-f]{10}\(.*\)\s*(const\s*)?\{?$", "--",
                            "src", ":!src/lifted"], cwd=ROOT, capture_output=True, text=True).stdout
     where = defining_files(defs)
@@ -245,8 +254,9 @@ def main():
                 draft_src[int(f.stem.replace("fn_", ""), 16)] = f
             except ValueError:
                 pass
+    listed = read_addresses(a.addrs.read_text(encoding="utf-8")) if a.addrs else []
     if a.addrs or a.drafts:
-        want = set(read_addresses(a.addrs.read_text(encoding="utf-8"))) if a.addrs else set(draft_src)
+        want = set(listed) if a.addrs else set(draft_src)
         if a.from_src:
             work = [x for x in want if funcs.get(x, (0, 0, ""))[2] in SRC_STATUSES and len(where.get(x, ())) == 1]
             for x in sorted(want - set(work)):
@@ -301,7 +311,7 @@ def main():
             refs, best = index.search(int(e["addr"], 16), e["size"], a.refs)
             found[e["addr"]] = refs
             e["nearest"] = {"lined": best["lined"], "ref": f"{best['ref']:x}" if best["ref"] else None}
-    sort_entries(entries, a.order)
+    sort_entries(entries, a.order, listed)
 
     (OUT / "ctx").mkdir(parents=True, exist_ok=True)
     hidx = context.header_index()
