@@ -85,7 +85,7 @@ template <class Tag>
 void refl_SetDynamicValue(char* self, ReflectedObject* obj) {
     UnkReflValue* v = reinterpret_cast<UnkReflValue*>(self + 0x18);
     const CType* t = obj->refl_GetDynamicClass();
-    const CType* cur = reinterpret_cast<const CType*>(v->type);
+    const CType* cur = v->type;
     if (cur && v->by_reference == 0 &&
         (cur == t ? *reinterpret_cast<void* const*>(reinterpret_cast<const char*>(t) + 0x48) != nullptr
                   : fn_710009d52c(t, cur))) {

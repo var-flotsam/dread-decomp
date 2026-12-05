@@ -15,7 +15,7 @@ using base::reflection::UnkTypedRef;
 UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CType* to);
 
 UnkReflValue ConvertReflValueToType(const UnkReflValue* self, const CType* to) {
-    const CType* type = reinterpret_cast<const CType*>(self->type);
+    const CType* type = self->type;
     UnkTypedRef ref;
     fn_71000a1710(reinterpret_cast<UnkReflValueArg*>(&ref), self);
     return fn_710009da40(type, &ref, to);

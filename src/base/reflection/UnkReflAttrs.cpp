@@ -99,7 +99,7 @@ static inline void SetValue(UnkReflValue* slot, const CType* type, const TypedVa
     const CType* from = value.type;
     if (type && from != type && type->m_copyConstruct) {
         UnkReflValue converted = fn_71000a1774(&value, type);
-        const CType* t = reinterpret_cast<const CType*>(converted.type);
+        const CType* t = converted.type;
         const void* p = nullptr;
         if (t)
             p = converted.by_reference == 1 || t->m_size >= 9 ? converted.data : &converted;

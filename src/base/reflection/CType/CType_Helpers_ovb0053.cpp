@@ -157,7 +157,7 @@ UnkReflValue CType_GetAttributeValue(const CType* type, const AttributeKey& key)
             r.data = nullptr;
             r.type = nullptr;
             r.kind = it->kind;
-            const CType* t = reinterpret_cast<const CType*>(it->type);
+            const CType* t = it->type;
             const void* value = nullptr;
             if (t)
                 value = it->by_reference == 1 || t->m_size > 8 ? it->data : static_cast<const void*>(it);
@@ -254,8 +254,7 @@ UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CTyp
         TypeConverter::Function convert = conversion->convert;
         void* dst = nullptr;
         if (r.type)
-            dst = r.by_reference == 1 || reinterpret_cast<const CType*>(r.type)->m_size > 8 ? r.data
-                                                                                           : static_cast<void*>(&r);
+            dst = r.by_reference == 1 || r.type->m_size > 8 ? r.data : static_cast<void*>(&r);
         convert(dst, from);
         return r;
     }

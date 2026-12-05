@@ -713,7 +713,7 @@ static inline u64 TypeSize(const CType* type) {
     return type->m_size;
 }
 static inline void* ValuePtr(UnkReflValue& v) {
-    const CType* type = reinterpret_cast<const CType*>(v.type);
+    const CType* type = v.type;
     return type ? ((v.by_reference == 1 || TypeSize(type) > 8) ? v.data : &v.data) : nullptr;
 }
 
@@ -729,7 +729,7 @@ s32 Deserialize(lua_State* L) {
             UnkLuaReadScratch_b49a6 scratch = {};
             fn_7100fc22a0(L, 2, &ref, 2, &scratch);
         }
-        ref.type = reinterpret_cast<const CType*>(value.type);
+        ref.type = value.type;
         ref.ptr = ValuePtr(value);
         UnkLuaReadScratch_b49a6 scratch = {};
         fn_7100fc22a0(L, 3, &ref, mode, &scratch);
