@@ -64,7 +64,6 @@ struct UnkFloorSlide_l992c0c {
 };
 
 s32 fn_7100995c28(UnkFloorSlide_l992c0c* self, s32 arg);
-bool fn_71010d15b4(UnkGroundPlayer_b52*);
 void fn_71003529d4(UnkAimHolder_l992c0c* self, f32 value);
 
 using base::reflection::UnkReflTypeIdArg;
@@ -131,7 +130,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
     } else {
         switch (kind) {
             // Declared before the first case label: no lifetime markers, so each keeps a slot of its own.
-            u32 aimMode;  // only the id word: a 4-byte slot of its own
+            alignas(8) u32 aimMode;  // only the id word, in a slot of its own
             UnkReflTypeIdArg aimMask;
             UnkReflTypeIdArg groundMode, groundMask;
             UnkReflTypeIdArg airMode, airMask;

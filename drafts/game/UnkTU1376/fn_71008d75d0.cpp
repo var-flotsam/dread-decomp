@@ -1,7 +1,7 @@
 // UnkTU1376 (CDoorLifeComponent's unit): the door's close handler. Plays the close animation unless it or its
 // partner plays already, resets the door's colours, and turns the player towards the door when the player is
 // inside its bounds. Names and layouts are placeholders.
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

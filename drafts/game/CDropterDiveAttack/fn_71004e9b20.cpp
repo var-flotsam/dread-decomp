@@ -5,8 +5,13 @@
 #include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game_s2/UnkParams.h"
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "types.h"
+
+struct UnkVec2_l4e9b20 {
+    f32 x;
+    f32 y;
+};
 
 struct UnkDiveAI_l4e9b20;
 struct UnkDiveAIVtbl_l4e9b20 {
@@ -25,8 +30,7 @@ struct UnkDiveAttack_l4e9b20 {
     f32 field_0x38;
     f32 field_0x3c;
     u8 pad_0x40[0xc];
-    f32 target_x;  // 0x4c
-    f32 target_y;  // 0x50
+    UnkVec2_l4e9b20 target_xy;  // 0x4c
     f32 target_z;  // 0x54
     u8 pad_0x58[0xc];
     u32 state;  // 0x64
@@ -36,13 +40,12 @@ struct UnkDiveAttack_l4e9b20 {
 // The kind-5 block with a direction vector.
 struct UnkDirParams_l4e9b20 {
     void** vtable;
-    f32 x;
-    f32 y;
+    UnkVec2_l4e9b20 xy;
     f32 z;
     u8 field_0x14;
     u32 field_0x18;
     u8 field_0x1c;
-    u8 field_0x20[16];
+    alignas(16) u8 field_0x20[16];
     u8 field_0x30;
     u32 field_0x34;
     u8 field_0x39;
@@ -82,8 +85,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
                                               &g_unk_710164b958, &g_unk_7172769740, &mask0);
         return;
     case 1:
-        params.x = self->target_x;
-        params.y = self->target_y;
+        params.xy = self->target_xy;
         params.z = self->target_z;
         SetupParams(params);
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
@@ -111,9 +113,9 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
             UnkDiveAI_l4e9b20* ai = static_cast<UnkDiveAI_l4e9b20*>(self->owner->field_0x240);
             ai->vtable->field_0x518(ai);
             f32 vz = (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->owner->field_0x38))).m[2];
-            params.x = (vz > 0.0f) - (vz < 0.0f);
+            params.xy.x = (vz > 0.0f) - (vz < 0.0f);
         }
-        params.y = 0.0f;
+        params.xy.y = 0.0f;
         params.z = 0.0f;
         SetupParams(params);
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);

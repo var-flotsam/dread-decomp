@@ -319,8 +319,6 @@ const CStrId& fn_710099674c(UnkSlideState_ovb0004* self) {
 
 // ---- fn_7100994a30: the morph ball check of the update ----
 
-void fn_71009b2170(UnkSlideState_ovb0004* self, const u32* state);
-
 void fn_7100994a30(UnkSlideState_ovb0004* self) {
     if (fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)))
         self->field_0x2a8 = g_unk_7172740de0.field_0x34;
@@ -341,7 +339,7 @@ void fn_7100994a30(UnkSlideState_ovb0004* self) {
     }
     if (!self->movement->field_0x51a4) {
         alignas(8) u32 next = 1;  // an 8-byte aligned slot, as in the original
-        fn_71009b2170(self, &next);
+        fn_71009b2170(reinterpret_cast<UnkSamusGroundState*>(self), &next);
     }
 }
 

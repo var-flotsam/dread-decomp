@@ -11,7 +11,7 @@
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU2744.h"
 #include "game/UnkTU2747.h"
-#include "../../game_s7/UnkGuiS7.h"
+#include "../../../src/game_s7/UnkGuiS7.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -86,11 +86,7 @@ void fn_7100f15530(u32 mode) {
             CStrId font(def.font, true);
             CLabel_SetFont(label, font);
         }
-        if (i != 0) {
-            UnkGuiDisplayObject* label = slot;
-            unk_gui::UnkText text = def.make_text(def.text_arg);
-            fn_71011ec468(label, text, false);
-        } else {
+        if (i == 0) {
             fn_71011cdce8(slot, true);
             switch (mode) {
             case 0: {
@@ -118,6 +114,10 @@ void fn_7100f15530(u32 mode) {
                 break;
             }
             }
+        } else {
+            UnkGuiDisplayObject* label = slot;
+            unk_gui::UnkText text = def.make_text(def.text_arg);
+            fn_71011ec468(label, text, false);
         }
         fn_71011cdc30(g_unk_71729dc270[i], false);
         unk_gui::fn_71011cfc24(g_unk_71729dc270[i], def.color, 1);
@@ -125,15 +125,9 @@ void fn_7100f15530(u32 mode) {
         View(slot)->field_0x2f8 = 3;
         fn_71011cd5a0(g_unk_71729dc270[i]);
         base::math::CVector2D pos;
-        if (def.align == 1) {
-            pos.y = def.y;
-            pos.x = def.x + View(g_unk_71729dc270[i])->width * -0.5f;
-            fn_71011cde64(g_unk_71729dc270[i], &pos, 3, 0);
-        } else {
-            pos.y = def.y;
-            pos.x = def.x + View(g_unk_71729dc270[i])->width * -0.5f;
-            fn_71011cde64(g_unk_71729dc270[i], &pos, 2, 0);
-        }
+        pos.y = def.y;
+        pos.x = def.x + View(g_unk_71729dc270[i])->width * -0.5f;
+        fn_71011cde64(g_unk_71729dc270[i], &pos, def.align == 1 ? 3 : 2, 0);
         fn_71011cd5a0(g_unk_71729dc270[i]);
     }
 }

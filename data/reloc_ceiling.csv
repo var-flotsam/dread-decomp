@@ -149,6 +149,7 @@ generated,unresolved,28089
 0x710031fcd0,unresolved,12
 0x7100323b60,unresolved,18
 0x7100328f58,unresolved,10
+0x7100329f74,unresolved,30
 0x710032b328,unresolved,14
 0x710032dfdc,unresolved,8
 0x710032f9b0,unresolved,13
@@ -246,6 +247,7 @@ generated,unresolved,28089
 0x71003ffb74,unresolved,18
 0x71003ffe6c,unresolved,25
 0x7100400818,unresolved,20
+0x7100403c5c,unresolved,31
 0x7100404c24,unresolved,8
 0x7100406880,unresolved,15
 0x7100406ab0,unresolved,2
@@ -367,6 +369,7 @@ generated,unresolved,28089
 0x71004e5c60,unresolved,10
 0x71004e7660,unresolved,17
 0x71004e7b2c,unresolved,10
+0x71004ec714,unresolved,25
 0x71004ee434,unresolved,10
 0x71004eeed0,unresolved,8
 0x71004f3614,unresolved,20
@@ -859,6 +862,7 @@ generated,unresolved,28089
 0x710098db28,unresolved,10
 0x710098f8a0,unresolved,11
 0x7100990e14,unresolved,10
+0x7100992c0c,unresolved,50
 0x71009947e0,unresolved,8
 0x7100994c08,unresolved,10
 0x710099674c,unresolved,8
@@ -877,6 +881,7 @@ generated,unresolved,28089
 0x71009ac4ac,unresolved,10
 0x71009ac5f8,unresolved,10
 0x71009b0d24,unresolved,10
+0x71009b2170,unresolved,28
 0x71009b7c9c,unresolved,4
 0x71009ba9f0,unresolved,6
 0x71009bafdc,unresolved,7
@@ -1313,6 +1318,7 @@ generated,unresolved,28089
 0x71010d7b88,unresolved,6
 0x71010d7d0c,unresolved,33
 0x71010d80e8,unresolved,48
+0x71010d9a1c,unresolved,38
 0x71010da7e8,unresolved,6
 0x71010dd1d0,unresolved,5
 0x71010de270,unresolved,1

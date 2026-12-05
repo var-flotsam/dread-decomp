@@ -249,10 +249,6 @@ bool fn_71010dbcc0(UnkPlayerMovementB_b0204* self) {
 }
 
 struct UnkPlayerMovementD_b0204;
-void fn_71010d80e8(UnkPlayerMovementD_b0204* self, u32 kind);
-void fn_71010d9f88(UnkPlayerMovementD_b0204* self);
-void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind);
-void fn_71010da220(UnkPlayerMovementD_b0204* self, f32 a, f32 b, f32 c);
 
 struct UnkRequest_b0204 {
     u8 pad_0x0[0xb8];
@@ -337,7 +333,6 @@ void fn_71010da7e8(UnkMoveHold_b0204* self, f32 dt) {
     }
 }
 
-extern const base::reflection::CClass g_unk_7172a03fd0 __attribute__((visibility("hidden")));
 struct UnkAssignedSlot;
 
 struct UnkMoveCopy_b0204 {
