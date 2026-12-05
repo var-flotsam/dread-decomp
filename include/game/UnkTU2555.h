@@ -13,8 +13,8 @@ struct UnkTUHeader;
 
 void fn_7100e06ce0();
 void fn_7100e0700c();
-void fn_7100e073d4() __attribute__((visibility("hidden")));
-void fn_7100e073e0() __attribute__((visibility("hidden")));
+void fn_7100e073d4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100e073e0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727bf810;
 extern char g_unk_71727bf990;
 enum class EEntryType : u32;

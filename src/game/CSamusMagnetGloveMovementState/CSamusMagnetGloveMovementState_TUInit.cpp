@@ -35,8 +35,8 @@ void fn_71009a49f0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_717273c600;
 extern base::reflection::TypeConverter g_unk_717273c608;
 extern base::reflection::TypeConverter g_unk_717273c628;
-void fn_71009af32c() __attribute__((visibility("hidden")));
-void fn_71009af338() __attribute__((visibility("hidden")));
+void fn_71009af32c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71009af338(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717273c648;
 extern char g_unk_7101a87688[];
 

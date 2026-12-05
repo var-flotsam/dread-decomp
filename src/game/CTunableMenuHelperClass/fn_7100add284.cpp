@@ -23,7 +23,7 @@ void fn_7100add284(CClass* cls) {
         fn->return_type = (fn_7100add190(), &g_unk_71727586d0);
         fn->returns_reference = true;
         fn->returns_const = false;
-        fn->field_0x40 = nullptr;
+        fn->invoker_data = nullptr;
         fn->invoker = reinterpret_cast<void*>(&fn_7100adeaf4);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetKey", true)))
@@ -33,7 +33,7 @@ void fn_7100add284(CClass* cls) {
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
-        fn->field_0x40 = nullptr;
+        fn->invoker_data = nullptr;
         fn->invoker = reinterpret_cast<void*>(&CTunableMenuHelperClass_InvokeSetInfo);
         fn_7100500260(fn);
     }

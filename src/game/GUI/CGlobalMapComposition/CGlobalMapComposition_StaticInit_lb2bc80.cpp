@@ -51,10 +51,10 @@ template <> UnkEnumType base::reflection::TypeObject<GUI::CGlobalMapComposition:
 void fn_7100b2390c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100b235e0();
 extern char g_unk_7172762cb8[];
-extern UnkConversion g_unk_7172762cc0;
-extern UnkConversion g_unk_7172762ce0;
-void fn_7100b2b1c8() __attribute__((visibility("hidden")));
-void fn_7100b2b1d4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172762cc0;
+extern TypeConverter g_unk_7172762ce0;
+void fn_7100b2b1c8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b2b1d4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CGlobalMapComposition_InitStatics() {
     InitHeaderIds(&g_unk_7172762d04.ids);

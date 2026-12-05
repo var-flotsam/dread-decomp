@@ -36,19 +36,19 @@ template <> UnkEnumType base::reflection::TypeObject<CShakernautPiercingLaserAtt
 void fn_71006a6938(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006a65ac();
 extern char g_unk_7172705aa8[];
-extern UnkConversion g_unk_7172705ab0;
-extern UnkConversion g_unk_7172705ad0;
-void fn_71006a93a0() __attribute__((visibility("hidden")));
-void fn_71006a93ac() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172705ab0;
+extern TypeConverter g_unk_7172705ad0;
+void fn_71006a93a0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006a93ac(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CShakernautPiercingLaserAttack { enum class ESide : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CShakernautPiercingLaserAttack::ESide, UnkEnumType>::object asm("g_unk_7172705af0");
 void fn_71006a6c64(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006a6ab8();
 extern char g_unk_7172705c08[];
-extern UnkConversion g_unk_7172705c10;
-extern UnkConversion g_unk_7172705c30;
-void fn_71006a93b8() __attribute__((visibility("hidden")));
-void fn_71006a93c4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172705c10;
+extern TypeConverter g_unk_7172705c30;
+void fn_71006a93b8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006a93c4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CShakernautPiercingLaserAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172705c50.ids);

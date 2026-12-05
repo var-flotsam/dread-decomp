@@ -19,7 +19,7 @@ void fn_7100a19530(CFunction* fn, const char* name) {
     fn->return_type = &base::reflection::TypeObject<void>::object;
     fn->returns_reference = false;
     fn->returns_const = false;
-    fn->field_0x40 = nullptr;
+    fn->invoker_data = nullptr;
     fn->invoker = reinterpret_cast<void*>(&fn_7100a199a0);
     fn->params.PushBack(base::reflection::ValueType<base::global::CStrId>());
 }

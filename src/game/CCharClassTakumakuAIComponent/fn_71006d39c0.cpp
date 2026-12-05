@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassTakumakuAICompone
 void fn_71006d3360(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006d31b4();
 extern char g_unk_7172709980[];
-extern UnkConversion g_unk_7172709988;
-extern UnkConversion g_unk_71727099a8;
-void fn_71006d3864() __attribute__((visibility("hidden")));
-void fn_71006d3870() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172709988;
+extern TypeConverter g_unk_71727099a8;
+void fn_71006d3864(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006d3870(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CCharClassTakumakuAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71727099c8.ids);

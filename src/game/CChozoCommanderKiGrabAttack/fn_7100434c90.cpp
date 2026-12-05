@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CChozoCommanderKiGrabAttack
 void fn_710042fd24(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710042f998();
 extern char g_unk_71726c7d88[];
-extern UnkConversion g_unk_71726c7d90;
-extern UnkConversion g_unk_71726c7db0;
-void fn_71004336d8() __attribute__((visibility("hidden")));
-void fn_71004336e4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726c7d90;
+extern TypeConverter g_unk_71726c7db0;
+void fn_71004336d8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71004336e4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726c7dd0[];
 
 void CChozoCommanderKiGrabAttack_InitStatics() {

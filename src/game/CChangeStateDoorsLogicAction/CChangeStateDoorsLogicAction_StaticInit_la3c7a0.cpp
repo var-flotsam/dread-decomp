@@ -24,10 +24,10 @@ template <> UnkEnumType base::reflection::TypeObject<eDoorStateLogicAction, UnkE
 void fn_7100a37aac(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100a378a0(void* e);
 extern char g_unk_7172748918[];
-extern UnkConversion g_unk_7172748920;
-extern UnkConversion g_unk_7172748940;
-void fn_7100a3975c() __attribute__((visibility("hidden")));
-void fn_7100a39768() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172748920;
+extern TypeConverter g_unk_7172748940;
+void fn_7100a3975c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a39768(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern UnkEnumType g_unk_7172748960;
 void fn_7100a37c2c(base::reflection::CClass* cls);
 void fn_7100a37dcc(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(base::reflection::CClass*), void*);

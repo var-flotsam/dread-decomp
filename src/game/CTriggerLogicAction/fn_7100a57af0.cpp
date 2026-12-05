@@ -34,8 +34,8 @@ extern char g_unk_717274ca99[];
 UnkEnumType* fn_71007099d0();
 void fn_7100709aac(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_717274cc10[];
-extern UnkConversion g_unk_717274cc18;
-void fn_7100a56d5c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717274cc18;
+void fn_7100a56d5c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 UnkEnumType* fn_7100a5498c();
 UnkEnumType* fn_7100a54a68();

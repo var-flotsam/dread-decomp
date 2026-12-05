@@ -36,9 +36,9 @@ extern char g_unk_71726e36c1[];
 UnkEnumType* fn_7100575f98();
 void fn_7100576074(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726e3838[];
-extern UnkConversion g_unk_71726e3840;
+extern TypeConverter g_unk_71726e3840;
 UnkEnumType* fn_7100575218();
-void fn_7100577e50() __attribute__((visibility("hidden")));
+void fn_7100577e50(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726e3860[];
 
 void CEnemyPreset_InitStatics() {

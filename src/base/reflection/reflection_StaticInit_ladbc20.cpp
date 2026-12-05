@@ -54,8 +54,8 @@ void fn_7100ad6720();
 extern char g_unk_71727570a8[];
 extern base::reflection::TypeConverter g_unk_71727570b0;
 extern base::reflection::TypeConverter g_unk_71727570d0;
-__attribute__((visibility("hidden"))) void fn_7100ad9ce8();
-__attribute__((visibility("hidden"))) void fn_7100ad9cf4();
+__attribute__((visibility("hidden"))) void fn_7100ad9ce8(void* dst, const void* src);
+__attribute__((visibility("hidden"))) void fn_7100ad9cf4(void* dst, const void* src);
 extern char g_unk_71727570f0[];
 extern char g_unk_71727570f1[];
 UnkReflType* fn_7100ad6d4c();  // its vector's TElementIterator type
@@ -87,7 +87,7 @@ extern char g_unk_71727574e8[];
 extern base::reflection::TypeConverter g_unk_71727574f0;
 extern base::reflection::TypeConverter g_unk_7172757510;
 void fn_7100ad51e0(void* dst, const void* src);
-void fn_7100ad5200();
+void fn_7100ad5200(void* dst, const void* src);
 
 void fn_7100adbc20() {
     UnkTU1634Data& tu = g_unk_7172758230;

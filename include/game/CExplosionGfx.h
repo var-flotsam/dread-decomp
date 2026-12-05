@@ -14,8 +14,8 @@ struct UnkReflType;
 struct UnkTUHeader;
 
 void fn_7100ddef54();
-void fn_7100de1b0c() __attribute__((visibility("hidden")));
-void fn_7100de1b18() __attribute__((visibility("hidden")));
+void fn_7100de1b0c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100de1b18(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727be380;
 extern char g_unk_71727be381;
 extern char g_unk_71727be4a0;

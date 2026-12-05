@@ -162,6 +162,6 @@ void fn_71000e6e4c(base::reflection::CVariable* self, const CType* type) {
     InitNoAccessor(&self->setter);
     new (&self->attrs) Attributes(type, EAttributeTarget::Variable);
     new (&self->element_attrs) Attributes(nullptr, EAttributeTarget::Variable);
-    self->field_0xa8 = false;
+    self->inherited = false;
     self->field_0xa9 = false;
 }

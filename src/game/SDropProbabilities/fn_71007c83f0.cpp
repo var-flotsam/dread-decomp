@@ -16,19 +16,19 @@ template <> UnkEnumType base::reflection::TypeObject<SDropProbabilities::SDir, U
 void fn_71007c62d4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007c5e88();
 extern char g_unk_717271ba88[];
-extern UnkConversion g_unk_717271ba90;
-extern UnkConversion g_unk_717271bab0;
-void fn_71007c7e70() __attribute__((visibility("hidden")));
-void fn_71007c7e7c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717271ba90;
+extern TypeConverter g_unk_717271bab0;
+void fn_71007c7e70(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71007c7e7c(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace SDropProbabilities { enum class SType : u32; }
 template <> UnkEnumType base::reflection::TypeObject<SDropProbabilities::SType, UnkEnumType>::object asm("g_unk_717271bad0");
 void fn_71007c6600(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007c6454();
 extern char g_unk_717271bbe8[];
-extern UnkConversion g_unk_717271bbf0;
-extern UnkConversion g_unk_717271bc10;
-void fn_71007c7e88() __attribute__((visibility("hidden")));
-void fn_71007c7e94() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717271bbf0;
+extern TypeConverter g_unk_717271bc10;
+void fn_71007c7e88(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71007c7e94(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717271bc30[];
 
 void fn_71007c83f0() {

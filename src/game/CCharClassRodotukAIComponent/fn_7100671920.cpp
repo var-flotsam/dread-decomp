@@ -26,10 +26,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassRodotukAIComponen
 void fn_710066e054(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710066de48();
 extern char g_unk_71726fef60[];
-extern UnkConversion g_unk_71726fef68;
-extern UnkConversion g_unk_71726fef88;
-void fn_710066fc5c() __attribute__((visibility("hidden")));
-void fn_710066fc68() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726fef68;
+extern TypeConverter g_unk_71726fef88;
+void fn_710066fc5c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710066fc68(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710066e1d4();
 extern UnkEnumType g_unk_71726fefa8;
 void fn_710066e9b0(UnkEnumType* type, const CStrId& name, void*, void*, void (*)(), void*);

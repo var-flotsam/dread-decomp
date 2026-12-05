@@ -22,8 +22,8 @@ void fn_7100108ea4(void* e);
 extern char g_unk_7108b6cae0[];
 extern base::reflection::TypeConverter g_unk_7108b6cae8;
 extern base::reflection::TypeConverter g_unk_7108b6cb08;
-void fn_710010b628() __attribute__((visibility("hidden")));
-void fn_710010b634() __attribute__((visibility("hidden")));
+void fn_710010b628(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b634(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 namespace base::snd { enum class EAttenuationCurve : u32; }
 template <> CType TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
@@ -32,8 +32,8 @@ void fn_71001093b0(void* e);
 extern char g_unk_7108b6cc40[];
 extern base::reflection::TypeConverter g_unk_7108b6cc48;
 extern base::reflection::TypeConverter g_unk_7108b6cc68;
-void fn_710010b640() __attribute__((visibility("hidden")));
-void fn_710010b64c() __attribute__((visibility("hidden")));
+void fn_710010b640(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b64c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 namespace base::snd { enum class EReverbIntensity : u32; }
 template <> CType TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");
@@ -42,8 +42,8 @@ void fn_710010967c(void* e);
 extern char g_unk_7108b6cda0[];
 extern base::reflection::TypeConverter g_unk_7108b6cda8;
 extern base::reflection::TypeConverter g_unk_7108b6cdc8;
-void fn_710010b658() __attribute__((visibility("hidden")));
-void fn_710010b664() __attribute__((visibility("hidden")));
+void fn_710010b658(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b664(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 namespace base::snd { enum class ELowPassFilter : u32; }
 template <> CType TypeObject<base::snd::ELowPassFilter>::object asm("g_unk_7108b6cde8");
@@ -52,8 +52,8 @@ void fn_7100109a68(void* e);
 extern char g_unk_7108b6cf00[];
 extern base::reflection::TypeConverter g_unk_7108b6cf08;
 extern base::reflection::TypeConverter g_unk_7108b6cf28;
-void fn_710010b670() __attribute__((visibility("hidden")));
-void fn_710010b67c() __attribute__((visibility("hidden")));
+void fn_710010b670(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b67c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 namespace base::snd { enum class EPositionalType : u32; }
 template <> CType TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108b6cf48");
@@ -62,8 +62,8 @@ void fn_710010a5d4(void* e);
 extern char g_unk_7108b6d060[];
 extern base::reflection::TypeConverter g_unk_7108b6d068;
 extern base::reflection::TypeConverter g_unk_7108b6d088;
-void fn_710010b688() __attribute__((visibility("hidden")));
-void fn_710010b694() __attribute__((visibility("hidden")));
+void fn_710010b688(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b694(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 namespace base::snd { enum class ESndPlayerId : u32; }
 template <> CType TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d110");
@@ -72,8 +72,8 @@ void fn_710010aaf0(void* e);
 extern char g_unk_7108b6d228[];
 extern base::reflection::TypeConverter g_unk_7108b6d230;
 extern base::reflection::TypeConverter g_unk_7108b6d250;
-void fn_710010b6a0() __attribute__((visibility("hidden")));
-void fn_710010b6ac() __attribute__((visibility("hidden")));
+void fn_710010b6a0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b6ac(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 namespace base::snd { enum class ESndLogicId : u32; }
 template <> CType TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d270");
@@ -82,8 +82,8 @@ void fn_710010affc(void* e);
 extern char g_unk_7108b6d388[];
 extern base::reflection::TypeConverter g_unk_7108b6d390;
 extern base::reflection::TypeConverter g_unk_7108b6d3b0;
-void fn_710010b6b8() __attribute__((visibility("hidden")));
-void fn_710010b6c4() __attribute__((visibility("hidden")));
+void fn_710010b6b8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710010b6c4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 // The low-pass filter cutoffs in hertz, one per ELowPassFilter value (none first).
 extern u32 g_unk_7108b6d0a8[25];

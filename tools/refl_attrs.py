@@ -65,7 +65,7 @@ ATEXIT = 0x7100000250          # __cxa_atexit
 # Value type getter -> its string-id type with an inline constructor (StrIdInline).
 INLINE_IDS = {0x7100009658: "CStrId", 0x710000AD9C: "base::global::CFilePathStrId"}
 # Virtual calls on a reflected function, as negative call targets: its attributes and a
-# parameter's attributes (UnkReflFunctionVtbl).
+# parameter's attributes (CFunction's virtual Attrs() and ParamAttrs(), slots 9 and 11).
 VCALL_ATTRS = -0x48
 VCALL_PARAM_ATTRS = -0x58
 # Calls that are never attribute keys; any other call in key position is one.
@@ -683,7 +683,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                        f"        fn->name.ReleaseAndTake(base::global::CStrId({name}, true));",
                        f"        fn->return_type = {ret_expr};",
                        *result,
-                       "        fn->field_0x40 = nullptr;",
+                       "        fn->invoker_data = nullptr;",
                        f"        fn->invoker = reinterpret_cast<void*>(&fn_{invoker[0]:x});",
                        *extra,
                        "    }"]
@@ -969,7 +969,7 @@ def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]
             "    fn->name.ReleaseAndTake(base::global::CStrId(name, true));",
             f"    fn->return_type = {ret_expr};",
             *result,
-            "    fn->field_0x40 = nullptr;",
+            "    fn->invoker_data = nullptr;",
             f"    fn->invoker = reinterpret_cast<void*>(&fn_{inv[1]:x});"]
     body += [f"    fn->params.PushBack({e});" for e in params]
     for t in tail:

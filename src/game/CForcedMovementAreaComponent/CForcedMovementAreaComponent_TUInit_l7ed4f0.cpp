@@ -27,10 +27,10 @@ template <> UnkEnumType base::reflection::TypeObject<CForcedMovementAreaComponen
 void fn_71007e8e2c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007e8c80();
 extern char g_unk_717271fd38[];
-extern UnkConversion g_unk_717271fd40;
-extern UnkConversion g_unk_717271fd60;
-void fn_71007ece64() __attribute__((visibility("hidden")));
-void fn_71007ece70() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717271fd40;
+extern TypeConverter g_unk_717271fd60;
+void fn_71007ece64(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71007ece70(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717271fd80[];
 
 // The component's name as an id, in an inline function: its guard and object are reached through

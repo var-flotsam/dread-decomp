@@ -21,10 +21,10 @@ template <> UnkEnumType base::reflection::TypeObject<CBigkranXSpitAttack::EState
 void fn_71003f127c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003f1070();
 extern char g_unk_71726c2810[];
-extern UnkConversion g_unk_71726c2818;
-extern UnkConversion g_unk_71726c2838;
-void fn_71003f3ae8() __attribute__((visibility("hidden")));
-void fn_71003f3af4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726c2818;
+extern TypeConverter g_unk_71726c2838;
+void fn_71003f3ae8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71003f3af4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern UnkWord12 g_unk_71726c2858;
 
 void CBigkranXSpitAttack_InitStatics() {

@@ -87,11 +87,7 @@ struct UnkEnumType {
 };
 
 // The conversion record and fn_71000a16c4 are declared in base/reflection/UnkReflConverter.h.
-using base::reflection::FromUntypedDecl;
 using base::reflection::TypeConverter;
-// The older spelling of TypeConverter, still used by the static initialisers of about 110 units; the next pass over
-// them replaces it.
-using UnkConversion = TypeConverter;
 
 // A reflected type's getter (base/reflection/ReflectedAttributes.h declares the plain types'), as
 // the helpers see the type object: through the placeholder layout above.
@@ -109,9 +105,9 @@ namespace unk_static_init {
 
 template <class Ctor, class Factory>
 inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
-                     Factory factory, char* list, UnkConversion* to_int,
-                     void (*to_int_fn)(), UnkConversion* from_int,
-                     void (*from_int_fn)()) {
+                     Factory factory, char* list, TypeConverter* to_int,
+                     TypeConverter::Function to_int_fn, TypeConverter* from_int,
+                     TypeConverter::Function from_int_fn) {
     {
         CStrId n(name, true);
         ctor(type, n, factory, nullptr);
@@ -119,11 +115,10 @@ inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
     fn_7100000250(CEnumType_Destroy, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
     void* from = type->field_0x8->field_0x30;
-    *to_int = {from, TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30, FromUntypedDecl(to_int_fn),
-               nullptr};
+    *to_int = {from, TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(to_int);
     void* i = TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30;
-    *from_int = {i, type->field_0x8->field_0x30, FromUntypedDecl(from_int_fn), nullptr};
+    *from_int = {i, type->field_0x8->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(from_int);
 }
 
@@ -132,8 +127,8 @@ inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
 template <class Ctor>
 inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
                         void (*dtor)(void*), char* list, UnkEnumType* (*int_type)(),
-                        UnkConversion* to_int, void (*to_int_fn)(),
-                        UnkConversion* from_int, void (*from_int_fn)()) {
+                        TypeConverter* to_int, TypeConverter::Function to_int_fn,
+                        TypeConverter* from_int, TypeConverter::Function from_int_fn) {
     {
         CStrId n(name, true);
         ctor(type, n, nullptr);
@@ -141,18 +136,18 @@ inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
     fn_7100000250(dtor, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
     void* from = type->field_0x8->field_0x30;
-    *to_int = {from, int_type()->field_0x8->field_0x30, FromUntypedDecl(to_int_fn), nullptr};
+    *to_int = {from, int_type()->field_0x8->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(to_int);
     void* i = int_type()->field_0x8->field_0x30;
-    *from_int = {i, type->field_0x8->field_0x30, FromUntypedDecl(from_int_fn), nullptr};
+    *from_int = {i, type->field_0x8->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(from_int);
 }
 
 // A conversion between two reflected types, registered on its own.
-inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
-                                  UnkEnumType* (*to_type)(), void (*fn)()) {
+inline void InitConversion(TypeConverter* c, UnkEnumType* (*from_type)(),
+                                  UnkEnumType* (*to_type)(), TypeConverter::Function fn) {
     void* from = from_type()->field_0x8->field_0x30;
-    *c = {from, to_type()->field_0x8->field_0x30, FromUntypedDecl(fn), nullptr};
+    *c = {from, to_type()->field_0x8->field_0x30, fn, nullptr};
     fn_71000a16c4(c);
 }
 

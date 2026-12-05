@@ -12,8 +12,8 @@ struct UnkReflType;
 struct UnkTUHeaderAndClass;
 
 void fn_7100ceb15c();
-void fn_7100ceb4cc() __attribute__((visibility("hidden")));
-void fn_7100ceb4d8() __attribute__((visibility("hidden")));
+void fn_7100ceb4cc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100ceb4d8(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727a0730;
 extern char g_unk_71727a0850;
 namespace CCharClassAnalogAimTrack { enum class EAbortAnalogAimInput : u32; }

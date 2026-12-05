@@ -20,10 +20,10 @@ template <> UnkEnumType base::reflection::TypeObject<CInfesterShootAttack::EStat
 void fn_71005c6204(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005c6058();
 extern char g_unk_71726ebb78[];
-extern UnkConversion g_unk_71726ebb80;
-extern UnkConversion g_unk_71726ebba0;
-void fn_71005c73a8() __attribute__((visibility("hidden")));
-void fn_71005c73b4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726ebb80;
+extern TypeConverter g_unk_71726ebba0;
+void fn_71005c73a8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005c73b4(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CInfesterShootAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726ebbc0.ids);

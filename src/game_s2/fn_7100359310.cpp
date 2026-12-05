@@ -31,10 +31,10 @@ template <> UnkEnumType base::reflection::TypeObject<EInputAimDir, UnkEnumType>:
 void fn_7100342d64(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100342a38();
 extern char g_unk_71726b1620[];
-extern UnkConversion g_unk_71726b1628;
-extern UnkConversion g_unk_71726b1648;
-void fn_7100353968() __attribute__((visibility("hidden")));
-void fn_7100353974() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726b1628;
+extern TypeConverter g_unk_71726b1648;
+void fn_7100353968(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100353974(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void EInputAimDir_InitStatics() {
     InitHeaderIds(&g_unk_71726b16a0.ids);

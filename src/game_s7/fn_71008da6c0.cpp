@@ -51,10 +51,10 @@ inline const CStrId& StaticName_71726a47a8() {
     static CStrId s("LIFE", true);
     return s;
 }
-extern UnkConversion g_unk_7172731320;
-extern UnkConversion g_unk_7172731340;
-void fn_71008dbb84() __attribute__((visibility("hidden")));
-void fn_71008dbb90() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172731320;
+extern TypeConverter g_unk_7172731340;
+void fn_71008dbb84(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71008dbb90(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172731318[];
 void fn_71008caef4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71008cace8();

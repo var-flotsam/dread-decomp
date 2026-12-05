@@ -14,18 +14,18 @@ template <> UnkEnumType base::reflection::TypeObject<EAnimationTag, UnkEnumType>
 void fn_710070ff68(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710070f99c();
 extern char g_unk_717270e300[];
-extern UnkConversion g_unk_717270e308;
-extern UnkConversion g_unk_717270e328;
-void fn_7100710238() __attribute__((visibility("hidden")));
-void fn_7100710244() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270e308;
+extern TypeConverter g_unk_717270e328;
+void fn_7100710238(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100710244(void* dst, const void* src) __attribute__((visibility("hidden")));
 struct TAnimationTagFlagSet;
 template <> UnkEnumType base::reflection::TypeObject<TAnimationTagFlagSet, UnkEnumType>::object asm("g_unk_717270e348");
 void fn_71007100e8(UnkEnumType* type, const CStrId& name, void* arg);
 extern char g_unk_717270e438[];
-extern UnkConversion g_unk_717270e440;
-extern UnkConversion g_unk_717270e460;
-void fn_7100710250() __attribute__((visibility("hidden")));
-void fn_710071025c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270e440;
+extern TypeConverter g_unk_717270e460;
+void fn_7100710250(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710071025c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void InitEAnimationTagStatics() {
     InitHeaderIds(&g_unk_717270e480.ids);

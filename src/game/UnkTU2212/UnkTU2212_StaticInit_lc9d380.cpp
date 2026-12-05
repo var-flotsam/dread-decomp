@@ -44,12 +44,12 @@ extern UnkTileEventSet g_unk_7172795e08;
 
 extern UnkEnumType g_unk_7172795ca8;
 extern char g_unk_7172795dc0[];
-extern UnkConversion g_unk_7172795dc8;
-extern UnkConversion g_unk_7172795de8;
+extern TypeConverter g_unk_7172795dc8;
+extern TypeConverter g_unk_7172795de8;
 void fn_7100c9c184(void* e);
 void fn_7100c9c5d0(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
-void fn_7100ca008c() __attribute__((visibility("hidden")));
-void fn_7100ca0098() __attribute__((visibility("hidden")));
+void fn_7100ca008c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100ca0098(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void fn_7100c9c750(void*) __attribute__((visibility("hidden")));
 void fn_7100c9c850(void*) __attribute__((visibility("hidden")));

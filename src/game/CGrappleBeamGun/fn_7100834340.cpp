@@ -22,19 +22,19 @@ template <> UnkEnumType base::reflection::TypeObject<CGrappleBeamGun::ESelection
 void fn_710083251c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71008322b0();
 extern char g_unk_7172725a18[];
-extern UnkConversion g_unk_7172725a20;
-extern UnkConversion g_unk_7172725a40;
-void fn_71008340b0() __attribute__((visibility("hidden")));
-void fn_71008340bc() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172725a20;
+extern TypeConverter g_unk_7172725a40;
+void fn_71008340b0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71008340bc(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace CGrappleBeamGun { enum class ESelectionInput : u32; }
 template <> UnkEnumType base::reflection::TypeObject<CGrappleBeamGun::ESelectionInput, UnkEnumType>::object asm("g_unk_7172725a60");
 void fn_7100832848(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710083269c();
 extern char g_unk_7172725b78[];
-extern UnkConversion g_unk_7172725b80;
-extern UnkConversion g_unk_7172725ba0;
-void fn_71008340c8() __attribute__((visibility("hidden")));
-void fn_71008340d4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172725b80;
+extern TypeConverter g_unk_7172725ba0;
+void fn_71008340c8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71008340d4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172725bc0[];
 extern void* g_unk_7101a77950[];
 

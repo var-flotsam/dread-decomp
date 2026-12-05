@@ -23,10 +23,10 @@ template <> UnkEnumType base::reflection::TypeObject<CChozoCommanderUltimateGrab
 void fn_710043d464(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710043cef8();
 extern char g_unk_71726c8780[];
-extern UnkConversion g_unk_71726c8788;
-extern UnkConversion g_unk_71726c87a8;
-void fn_7100441980() __attribute__((visibility("hidden")));
-void fn_710044198c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726c8788;
+extern TypeConverter g_unk_71726c87a8;
+void fn_7100441980(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710044198c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726c87c8[];
 extern char g_unk_71726c87c9[];
 extern UnkTunable g_unk_71726c87d0;

@@ -143,10 +143,10 @@ UnkEnumType* fn_7100d77b88();
 extern UnkEnumType g_unk_71727b6a28;
 void fn_7100d77c64(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727b6b98[];
-extern UnkConversion g_unk_71727b6ba0;
-void fn_7100d8a39c();
-extern UnkConversion g_unk_71727b6bc0;
-void fn_7100d8a538();
+extern TypeConverter g_unk_71727b6ba0;
+void fn_7100d8a39c(void* dst, const void* src);
+extern TypeConverter g_unk_71727b6bc0;
+void fn_7100d8a538(void* dst, const void* src);
 UnkEnumType* fn_7100231c1c();
 extern UnkNamedValue g_unk_71727b6be0;
 

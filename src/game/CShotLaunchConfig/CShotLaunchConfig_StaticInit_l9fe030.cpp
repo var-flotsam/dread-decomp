@@ -41,8 +41,8 @@ UnkEnumType* fn_71009fb864();
 extern UnkEnumType g_unk_7172741f48;
 void fn_71009fb940(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71727420b8[];
-extern UnkConversion g_unk_71727420c0;
-void fn_71009fd01c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727420c0;
+void fn_71009fd01c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CShotLaunchConfig_InitStatics() {
     InitHeaderIds(&g_unk_7172742850.ids);

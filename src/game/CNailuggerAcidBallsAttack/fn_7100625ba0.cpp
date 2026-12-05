@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CNailuggerAcidBallsAttack::
 void fn_71006247ac(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006245a0();
 extern char g_unk_71726f8508[];
-extern UnkConversion g_unk_71726f8510;
-extern UnkConversion g_unk_71726f8530;
-void fn_7100625710() __attribute__((visibility("hidden")));
-void fn_710062571c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f8510;
+extern TypeConverter g_unk_71726f8530;
+void fn_7100625710(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710062571c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CNailuggerAcidBallsAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726f8550.ids);

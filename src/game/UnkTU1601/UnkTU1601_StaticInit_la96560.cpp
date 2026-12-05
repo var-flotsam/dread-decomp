@@ -59,8 +59,8 @@ void fn_7100a919f4(void* e);
 extern char g_unk_7172752278[];
 extern base::reflection::TypeConverter g_unk_7172752280;
 extern base::reflection::TypeConverter g_unk_71727522a0;
-void fn_7100a9434c() __attribute__((visibility("hidden")));
-void fn_7100a94358() __attribute__((visibility("hidden")));
+void fn_7100a9434c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100a94358(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void InitThermalDeviceComponentStatics() {
     InitHeader(g_unk_7172752700);

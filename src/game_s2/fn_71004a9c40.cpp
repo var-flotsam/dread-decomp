@@ -38,10 +38,10 @@ template <> UnkEnumType base::reflection::TypeObject<ELavaCarpetState, UnkEnumTy
 void fn_71004a2404(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004a2138();
 extern char g_unk_71726d2090[];
-extern UnkConversion g_unk_71726d2098;
-extern UnkConversion g_unk_71726d20b8;
-void fn_71004a52c4() __attribute__((visibility("hidden")));
-void fn_71004a52d0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726d2098;
+extern TypeConverter g_unk_71726d20b8;
+void fn_71004a52c4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71004a52d0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726d20d8[];
 extern char g_unk_71726d20d9[];
 UnkEnumType* fn_71004a2b34();
@@ -85,9 +85,9 @@ UnkEnumType* fn_71004a48f0();
 extern UnkEnumType g_unk_71726d2758;
 void fn_71004a49cc(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726d28c8[];
-extern UnkConversion g_unk_71726d28d0;
+extern TypeConverter g_unk_71726d28d0;
 UnkEnumType* fn_71004a2c10();
-void fn_71004a7394() __attribute__((visibility("hidden")));
+void fn_71004a7394(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726d28f0[];
 
 void fn_71004a9c40() {

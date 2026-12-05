@@ -23,14 +23,6 @@ struct TypeConverter {
     TypeConverter* next;
 };
 
-// Most converter functions (about 480, the hidden `fn_<addr>` beside each static initialiser) are still declared
-// with no parameters, the placeholder form of a callee whose signature was unknown. The registration helpers take
-// them in that form and store them through this, which only restates the type; it goes once each declaration
-// carries the (dst, src) parameters above.
-inline TypeConverter::Function FromUntypedDecl(void (*convert)()) {
-    return reinterpret_cast<TypeConverter::Function>(convert);
-}
-
 }  // namespace base::reflection
 
 // The head of the global list of converters: the one registered last (reached through the GOT).

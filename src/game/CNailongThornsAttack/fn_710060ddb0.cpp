@@ -24,10 +24,10 @@ template <> UnkEnumType base::reflection::TypeObject<CNailongThornsAttack::EStat
 void fn_710060aeb0(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710060abe4();
 extern char g_unk_71726f4cc0[];
-extern UnkConversion g_unk_71726f4cc8;
-extern UnkConversion g_unk_71726f4ce8;
-void fn_710060d870() __attribute__((visibility("hidden")));
-void fn_710060d87c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f4cc8;
+extern TypeConverter g_unk_71726f4ce8;
+void fn_710060d870(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710060d87c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CNailongThornsAttack_InitStatics() {
     InitHeaderIds(&g_unk_71726f4d08.ids);

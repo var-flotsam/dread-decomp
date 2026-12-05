@@ -30,10 +30,10 @@ template <> UnkEnumType base::reflection::TypeObject<CChozoWarriorAIComponent::E
 void fn_7100498514(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100498308();
 extern char g_unk_71726d1200[];
-extern UnkConversion g_unk_71726d1208;
-extern UnkConversion g_unk_71726d1228;
-void fn_710049d3d4() __attribute__((visibility("hidden")));
-void fn_710049d3e0() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726d1208;
+extern TypeConverter g_unk_71726d1228;
+void fn_710049d3d4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710049d3e0(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CChozoWarriorAIComponent_InitStatics() {
     InitHeaderIds(&g_unk_71726d1248.ids);

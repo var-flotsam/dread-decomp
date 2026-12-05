@@ -129,7 +129,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415b48);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bUseElectricAreaAttackFX_SetterFunction", true)))
@@ -144,7 +144,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415bd8);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fElectricAreaAttackMaxDist_SetterFunction", true)))
@@ -159,7 +159,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415c68);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fShortDistance_SetterFunction", true)))
@@ -173,7 +173,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415cf8);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fLongDistance_SetterFunction", true)))
@@ -190,7 +190,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415d88);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bSuspendIfNotInFrustum_SetterFunction", true)))
@@ -205,7 +205,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = &base::reflection::TypeObject<EInFrustumMode>::object;
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&CCharClassAIComponent_GetInFrustumModeReflValue);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_eInFrustumMode_SetterFunction", true)))
@@ -220,7 +220,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415ea4);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bWantsAdjustHeightOnMelee_SetterFunction", true)))
@@ -235,7 +235,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415f34);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bWantsMeleeCamera_SetterFunction", true)))
@@ -249,7 +249,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100415fc4);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCameraMinExtraZDist_SetterFunction", true)))
@@ -263,7 +263,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416054);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCameraTime_SetterFunction", true)))
@@ -277,7 +277,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004160e4);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_fMeleeCounterCameraMinExtraZDist_SetterFunction", true)))
@@ -327,7 +327,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416174);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshNavigationModes_SetterFunction", true)))
@@ -341,7 +341,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_710041621c);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshEnvironmentTypes_SetterFunction", true)))
@@ -355,7 +355,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004162c4);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags_SetterFunction", true)))
@@ -369,7 +369,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_710041636c);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags_SetterFunction", true)))
@@ -386,7 +386,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416414);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_sNavMeshGlobalSmartLinkTypes_SetterFunction", true)))
@@ -400,7 +400,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<f32>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004164bc);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_fVisitedNavMeshEdgesDistance_SetterFunction", true)))
@@ -522,7 +522,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416554);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bMeleeBigAIReaction_SetterFunction", true)))
@@ -537,7 +537,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<bool>();
             fn->returns_reference = false;
             fn->returns_const = false;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004165e4);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_bAllowMultipleMeleeHits_SetterFunction", true)))
@@ -587,7 +587,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_7100416674);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sDefaultInvulnerableDamageMask_SetterFunction", true)))
@@ -602,7 +602,7 @@ void fn_7100408c20(CClass* cls) {
             fn->return_type = base::reflection::ValueType<CStrId>();
             fn->returns_reference = true;
             fn->returns_const = true;
-            fn->field_0x40 = nullptr;
+            fn->invoker_data = nullptr;
             fn->invoker = reinterpret_cast<void*>(&fn_71004167c0);
         }
         if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sArmoredInvulnerableDamageMask_SetterFunction", true)))

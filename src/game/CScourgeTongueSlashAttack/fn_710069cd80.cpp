@@ -23,10 +23,10 @@ template <> UnkEnumType base::reflection::TypeObject<CScourgeTongueSlashAttack::
 void fn_710069a57c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710069a250();
 extern char g_unk_71727048e0[];
-extern UnkConversion g_unk_71727048e8;
-extern UnkConversion g_unk_7172704908;
-void fn_710069c7cc() __attribute__((visibility("hidden")));
-void fn_710069c7d8() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727048e8;
+extern TypeConverter g_unk_7172704908;
+void fn_710069c7cc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710069c7d8(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void CScourgeTongueSlashAttack_InitStatics() {
     InitHeaderIds(&g_unk_7172704928.ids);

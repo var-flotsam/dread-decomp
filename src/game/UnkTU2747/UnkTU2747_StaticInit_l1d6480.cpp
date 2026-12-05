@@ -70,7 +70,7 @@ void fn_71011c367c(CType* self, const CStrId& name, void* a, void* b);
 extern char g_unk_7172a0dc98[];
 // The converter from CWeakPtr<CDisplayObject> to CDisplayObject*.
 extern base::reflection::TypeConverter g_unk_7172a0dca0;
-void fn_71011d3494();
+void fn_71011d3494(void* dst, const void* src);
 extern char g_unk_7172a0dcc0[];
 
 void fn_71011d6480() {

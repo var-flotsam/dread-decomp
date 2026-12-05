@@ -11,19 +11,19 @@ template <> UnkEnumType base::reflection::TypeObject<EEmmyAlertLevel, UnkEnumTyp
 void fn_7100571cc4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100571b18();
 extern char g_unk_71726e31e8[];
-extern UnkConversion g_unk_71726e31f0;
-extern UnkConversion g_unk_71726e3210;
-void fn_710057223c() __attribute__((visibility("hidden")));
-void fn_7100572248() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e31f0;
+extern TypeConverter g_unk_71726e3210;
+void fn_710057223c(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100572248(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class EGrabEmmySamusQTEMode : u32;
 template <> UnkEnumType base::reflection::TypeObject<EGrabEmmySamusQTEMode, UnkEnumType>::object asm("g_unk_71726e3230");
 void fn_7100571f90(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100571e44();
 extern char g_unk_71726e3348[];
-extern UnkConversion g_unk_71726e3350;
-extern UnkConversion g_unk_71726e3370;
-void fn_7100572254() __attribute__((visibility("hidden")));
-void fn_7100572260() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726e3350;
+extern TypeConverter g_unk_71726e3370;
+void fn_7100572254(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100572260(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void InitStatics_EEmmyAlertLevel_EGrabEmmySamusQTEMode() {
     InitHeaderIds(&g_unk_71726e3390.ids);

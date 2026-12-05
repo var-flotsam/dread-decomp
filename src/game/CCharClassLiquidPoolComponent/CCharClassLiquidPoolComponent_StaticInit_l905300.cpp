@@ -70,8 +70,8 @@ void fn_71008ffd30(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172733d00[];
 extern base::reflection::TypeConverter g_unk_7172733d08;
 extern base::reflection::TypeConverter g_unk_7172733d28;
-void fn_7100903848() __attribute__((visibility("hidden")));
-void fn_7100903854() __attribute__((visibility("hidden")));
+void fn_7100903848(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100903854(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 static inline void InitEffect(CFilePathStrId* id, const char* path) {
     new (id) CFilePathStrId(path, true);

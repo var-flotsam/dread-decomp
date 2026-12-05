@@ -18,10 +18,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassYamplotXAICompone
 void fn_71006ee52c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006ee3e0();
 extern char g_unk_717270c2b0[];
-extern UnkConversion g_unk_717270c2b8;
-extern UnkConversion g_unk_717270c2d8;
-void fn_71006eed30() __attribute__((visibility("hidden")));
-void fn_71006eed3c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_717270c2b8;
+extern TypeConverter g_unk_717270c2d8;
+void fn_71006eed30(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006eed3c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_717270c2f8[];
 
 void CCharClassYamplotXAIComponent_InitStatics() {

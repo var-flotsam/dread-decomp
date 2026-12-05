@@ -27,19 +27,19 @@ template <> UnkEnumType base::reflection::TypeObject<ESpinningNailsState, UnkEnu
 void fn_71005e7e04(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005e7b38();
 extern char g_unk_71726f0c58[];
-extern UnkConversion g_unk_71726f0c60;
-extern UnkConversion g_unk_71726f0c80;
-void fn_71005eae18() __attribute__((visibility("hidden")));
-void fn_71005eae24() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f0c60;
+extern TypeConverter g_unk_71726f0c80;
+void fn_71005eae18(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005eae24(void* dst, const void* src) __attribute__((visibility("hidden")));
 enum class ESpinningNailsSpeed : u32;
 template <> UnkEnumType base::reflection::TypeObject<ESpinningNailsSpeed, UnkEnumType>::object asm("g_unk_71726f0ca0");
 void fn_71005e8130(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005e7f84();
 extern char g_unk_71726f0db8[];
-extern UnkConversion g_unk_71726f0dc0;
-extern UnkConversion g_unk_71726f0de0;
-void fn_71005eae30() __attribute__((visibility("hidden")));
-void fn_71005eae3c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f0dc0;
+extern TypeConverter g_unk_71726f0de0;
+void fn_71005eae30(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71005eae3c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726f0e00[];
 extern char g_unk_71726f0e01[];
 UnkEnumType* fn_71005e871c();
@@ -83,8 +83,8 @@ UnkEnumType* fn_71005ea4d8();
 extern UnkEnumType g_unk_71726f1480;
 void fn_71005ea5b4(UnkEnumType* type, const CStrId& name, void*, void*);
 extern char g_unk_71726f15f0[];
-extern UnkConversion g_unk_71726f15f8;
-void fn_71005ecf00() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726f15f8;
+void fn_71005ecf00(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71726f1618[];
 
 void CKraidSpinningNailsDef_InitStatics() {

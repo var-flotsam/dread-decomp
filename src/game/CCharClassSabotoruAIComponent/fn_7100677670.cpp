@@ -20,10 +20,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassSabotoruAICompone
 void fn_710067664c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100676500();
 extern char g_unk_71727007d8[];
-extern UnkConversion g_unk_71727007e0;
-extern UnkConversion g_unk_7172700800;
-void fn_7100677498() __attribute__((visibility("hidden")));
-void fn_71006774a4() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727007e0;
+extern TypeConverter g_unk_7172700800;
+void fn_7100677498(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_71006774a4(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172700820[];
 extern char g_unk_7172700821[];
 extern UnkTunable g_unk_7172700828;

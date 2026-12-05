@@ -47,10 +47,10 @@ extern void* g_unk_7101a9caf0[];
 void fn_7100b481b8(UnkPropertyEx<>* p);
 void fn_7100b37360(void* p);
 extern char g_unk_7172763a10[];
-extern UnkConversion g_unk_7172763b38;
-extern UnkConversion g_unk_7172763b58;
-void fn_7100b47ea0() __attribute__((visibility("hidden")));
-void fn_7100b47eac() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_7172763b38;
+extern TypeConverter g_unk_7172763b58;
+void fn_7100b47ea0(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100b47eac(void* dst, const void* src) __attribute__((visibility("hidden")));
 namespace GUI::CMapMenuController { enum class SState : u32; }
 template <> UnkEnumType base::reflection::TypeObject<GUI::CMapMenuController::SState, UnkEnumType>::object asm("g_unk_7172763a18");
 extern char g_unk_7172763b30[];

@@ -28,10 +28,10 @@ void fn_7100da6e50(void*) __attribute__((visibility("hidden")));  // Destroys an
 void fn_7100da6f50(void*) __attribute__((visibility("hidden")));  // Destroys an array.
 void fn_7100da9194(UnkTimedRef* self);
 void fn_7100da9bd4(UnkAIManager_da92b0* self, UnkAITarget_da92b0* object);
-void fn_7100dab9bc() __attribute__((visibility("hidden")));
-void fn_7100dab9c8() __attribute__((visibility("hidden")));
-void fn_7100dab9d4() __attribute__((visibility("hidden")));
-void fn_7100dab9e0() __attribute__((visibility("hidden")));
+void fn_7100dab9bc(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100dab9c8(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100dab9d4(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100dab9e0(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727bc3a8;
 extern char g_unk_71727bc508;
 extern char g_unk_71727bc550;

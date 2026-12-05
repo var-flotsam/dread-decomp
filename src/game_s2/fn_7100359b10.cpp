@@ -11,10 +11,10 @@ template <> UnkEnumType base::reflection::TypeObject<EAimDirection, UnkEnumType>
 void fn_71003598f8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710035962c();
 extern char g_unk_71726b1bf0[];
-extern UnkConversion g_unk_71726b1bf8;
-extern UnkConversion g_unk_71726b1c18;
-void fn_7100359a78() __attribute__((visibility("hidden")));
-void fn_7100359a84() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71726b1bf8;
+extern TypeConverter g_unk_71726b1c18;
+void fn_7100359a78(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100359a84(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 void EAimDirection_InitStatics() {
     InitHeaderIds(&g_unk_71726b1c38.ids);

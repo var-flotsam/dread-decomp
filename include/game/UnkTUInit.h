@@ -91,15 +91,13 @@ __attribute__((always_inline)) static inline void InitEnum(UnkReflType* type, co
 // The enums' integer type is fn_7100014768 (int); the flag sets' is fn_7100005178 (unsigned).
 __attribute__((always_inline)) static inline void InitEnumConverters(UnkReflType* type,
                                                                      base::reflection::TypeConverter& to_int,
-                                                                     void (*to_int_fn)(),
+                                                                     base::reflection::TypeConverter::Function to_int_fn,
                                                                      base::reflection::TypeConverter& from_int,
-                                                                     void (*from_int_fn)(),
+                                                                     base::reflection::TypeConverter::Function from_int_fn,
                                                                      UnkReflType* (*int_type)() = refl_TypeOf<base::reflection::ValueType<s32>>) {
-    to_int = {type->info->field_0x30, int_type()->info->field_0x30, base::reflection::FromUntypedDecl(to_int_fn),
-              nullptr};
+    to_int = {type->info->field_0x30, int_type()->info->field_0x30, to_int_fn, nullptr};
     fn_71000a16c4(&to_int);
-    from_int = {int_type()->info->field_0x30, type->info->field_0x30, base::reflection::FromUntypedDecl(from_int_fn),
-                nullptr};
+    from_int = {int_type()->info->field_0x30, type->info->field_0x30, from_int_fn, nullptr};
     fn_71000a16c4(&from_int);
 }
 
@@ -201,8 +199,8 @@ struct UnkValue {
 // A converter from `type` to the type `to` returns.
 __attribute__((always_inline)) static inline void InitConverter(base::reflection::TypeConverter& c,
                                                                 UnkReflType* (*type)(), UnkReflType* (*to)(),
-                                                                void (*fn)()) {
-    c = {type()->info->field_0x30, to()->info->field_0x30, base::reflection::FromUntypedDecl(fn), nullptr};
+                                                                base::reflection::TypeConverter::Function fn) {
+    c = {type()->info->field_0x30, to()->info->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 
@@ -215,14 +213,14 @@ __attribute__((always_inline)) static inline UnkReflType* TUType(Header& h) {
 // A converter from `type` to the type `to` returns, and back.
 __attribute__((always_inline)) static inline void InitConverterTo(base::reflection::TypeConverter& c,
                                                                   UnkReflType* type, UnkReflType* (*to)(),
-                                                                  void (*fn)()) {
-    c = {type->info->field_0x30, to()->info->field_0x30, base::reflection::FromUntypedDecl(fn), nullptr};
+                                                                  base::reflection::TypeConverter::Function fn) {
+    c = {type->info->field_0x30, to()->info->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 __attribute__((always_inline)) static inline void InitConverterFrom(base::reflection::TypeConverter& c,
                                                                     UnkReflType* type, UnkReflType* (*from)(),
-                                                                    void (*fn)()) {
-    c = {from()->info->field_0x30, type->info->field_0x30, base::reflection::FromUntypedDecl(fn), nullptr};
+                                                                    base::reflection::TypeConverter::Function fn) {
+    c = {from()->info->field_0x30, type->info->field_0x30, fn, nullptr};
     fn_71000a16c4(&c);
 }
 

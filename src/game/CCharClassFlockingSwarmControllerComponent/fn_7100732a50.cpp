@@ -16,10 +16,10 @@ template <> UnkEnumType base::reflection::TypeObject<CCharClassFlockingSwarmCont
 void fn_71007314ec(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007313a0();
 extern char g_unk_71727104b0[];
-extern UnkConversion g_unk_71727104b8;
-extern UnkConversion g_unk_71727104d8;
-void fn_7100732900() __attribute__((visibility("hidden")));
-void fn_710073290c() __attribute__((visibility("hidden")));
+extern TypeConverter g_unk_71727104b8;
+extern TypeConverter g_unk_71727104d8;
+void fn_7100732900(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_710073290c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727104f8[];
 
 void CCharClassFlockingSwarmControllerComponent_InitStatics() {
