@@ -56,7 +56,7 @@ void fn_71000a1510() {
         type.m_attributes = nullptr;
         type.m_nextRegistered = nullptr;
         new (&type.m_derivedTypes) base::global::CRntVector<CType*>;
-        new (&type.m_conversions) base::reflection::UntypedSmallDictionary(10, 0x3e);
+        new (&type.m_conversions) base::global::CRntSmallDictionary<u64, UnkConverter*>(0x3e);
     }
     fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_710009cc04), &g_unk_7101d5af48, &g_unk_7101a19000);
     fn_710009ec00(nullptr, &g_unk_7101d5af48);

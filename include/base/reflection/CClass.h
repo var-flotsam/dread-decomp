@@ -8,8 +8,10 @@
 // reflected type), and CType's sName is the member reflection names. The other members' names are ours,
 // each for what the code that uses it does with it.
 
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/UnkReflConverter.h"
 #include "types.h"
 
 // Type-kind names are hashed with StringCrc64 (base/global/CStrId.h): "base::reflection::CClass",
@@ -54,23 +56,14 @@ struct ReflectedObjectDestructorFirst {
     virtual const CClass* refl_GetDynamicClass() const;
 };
 
-// A small dictionary whose key and value types aren't spelled: base::global::CRntSmallDictionary's
-// layout (base/global/CRntSmallDictionary.h: the values and the keys in two parallel arrays, the count,
-// the capacity, the growth step, the allocation flags and the allocator; 0x28 bytes). The descriptors
-// keep three: a class's member fields under their names' hashes (CClass+0xe8), its functions under
-// their names (CClass+0x110), and a type's conversions (CType+0xb8).
-struct UntypedSmallDictionary {
-    void* data = nullptr;
-    void* keys = nullptr;
-    u32 count = 0;
-    u32 capacity = 0;
-    u32 step;   // capacity grows by this many entries (AddReflectedFunction grows by it)
-    u32 flags;  // passed to the allocator
-    base::IAllocator* allocator = GetDefaultAllocator();
-
-    UntypedSmallDictionary(u32 step, u32 flags) : step(step), flags(flags) {}
-    u64 size() const { return count; }
-};
+// The descriptors keep three base::global::CRntSmallDictionary (base/global/CRntSmallDictionary.h: the
+// values and the keys in two parallel arrays, the count, the capacity, the growth step of 10, the allocation
+// flags and the allocator; 0x28 bytes): a class's member fields under their names' hashes (CClass+0xe8), its
+// functions under their names (CClass+0x110), and a type's conversions under the target type's name hash
+// (CType+0xb8). The element types are in base/reflection/ReflectedAttributes.h (CVariable, CFunction) and
+// base/reflection/UnkReflConverter.h (the conversion).
+struct CVariable;
+struct CFunction;
 
 class CType {
 public:
@@ -88,7 +81,7 @@ public:
           ClassSetupFn add_attributes, const CType* parent, const ValueFunctions& functions, bool abstract)
         : sName(name), m_kind(kind), m_size(size), m_flags(0), m_ownHash(-1), m_equals(equals),
           m_hash(hash), m_typeOf(type_of), m_addAttributes(add_attributes), m_parent(parent),
-          m_conversions(10, 0x3e) {
+          m_conversions(0x3e) {
         if (functions.construct)
             m_construct = functions.construct;
         if (functions.copy_construct)
@@ -129,9 +122,10 @@ public:
     // 0x90: the types derived from this one, as the drafts of the registry's start-up pass (fn_71000a4b60)
     // and of CPointerType's referred types (fn_710009c150) read it; no matching function fills it yet.
     base::global::CRntVector<CType*> m_derivedTypes;
-    // 0xb8: the conversions registered for the type, each under the hash of the other type's name; a null
-    // one says the type is not converted (fn_710009d52c, fn_710009d7a8).
-    UntypedSmallDictionary m_conversions;
+    // 0xb8: the conversions registered for the type (CType_AddConversion, from the static initialisers'
+    // converters), each under the hash of the other type's name; a null one says the type is not converted
+    // (fn_710009d52c, fn_710009d7a8).
+    base::global::CRntSmallDictionary<u64, UnkConverter*> m_conversions;
 };
 
 // Per-type facts for CClass's constructor: the type's size, whether it is abstract, and its value
@@ -163,9 +157,9 @@ public:
            ClassSetupFn add_fields, T* extra);
     ~CClass() override;
 
-    ClassSetupFn m_addFields;            // 0xe0: registers the class's member fields and functions
-    UntypedSmallDictionary m_fields;     // 0xe8: CVariable (0xb0 bytes each) under the name's hash
-    UntypedSmallDictionary m_functions;  // 0x110: CFunction (0xb8 bytes each) under the name (CStrId)
+    ClassSetupFn m_addFields;  // 0xe0: registers the class's member fields and functions
+    base::global::CRntSmallDictionary<u64, CVariable> m_fields;                  // 0xe8: under the name's hash
+    base::global::CRntSmallDictionary<base::global::CStrId, CFunction> m_functions;  // 0x110: under the name
 };
 
 template <class T>
@@ -178,7 +172,7 @@ CClass::CClass(const base::global::CStrId& name, const CClass* parent, ClassSetu
              ClassTraits<T>::move_construct, ClassTraits<T>::destroy, ClassTraits<T>::copy_assign,
              ClassTraits<T>::move_assign},
             ClassTraits<T>::abstract),
-      m_addFields(add_fields), m_fields(10, 0xe), m_functions(10, 0xe) {}
+      m_addFields(add_fields), m_fields(0xe), m_functions(0xe) {}
 
 static_assert(sizeof(CClass) == 0x138, "descriptor stride observed in .bss");
 

@@ -111,7 +111,7 @@ static inline int PushMethod(lua_State* L, const CStrId* name) {
 
 // The index of the field of a class with the given name hash, or the field count.
 static inline u64 FindField(const CClass* cls, u64 key) {
-    const u64* keys = static_cast<const u64*>(cls->m_fields.keys);
+    const u64* keys = cls->m_fields.keys;
     u64 count = cls->m_fields.count;
     for (u64 i = 0; i < count; ++i)
         if (keys[i] == key)
@@ -215,7 +215,7 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
         target.type = fn_710009dcd8(type, obj);
         target.ptr = obj;
         u64 index = FindField(cls, name->data->Key());
-        UnkClassField_lfbd670* fields = static_cast<UnkClassField_lfbd670*>(cls->m_fields.data);
+        UnkClassField_lfbd670* fields = reinterpret_cast<UnkClassField_lfbd670*>(cls->m_fields.values);
         UnkClassField_lfbd670* field = &fields[index];
         UnkClassField_lfbd670* end = &fields[cls->m_fields.count];
         if (field != end && field) {

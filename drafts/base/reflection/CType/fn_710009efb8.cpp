@@ -30,7 +30,7 @@ static inline bool IsKindOf(const CType* type, const CType* current) {
     }
     u64 key = *reinterpret_cast<const u64*>(reinterpret_cast<const char*>(current->sName.data) + 0x30);
     do {
-        auto* links = reinterpret_cast<UnkTypeLinks*>(const_cast<base::reflection::UntypedSmallDictionary*>(&type->m_conversions));
+        auto* links = reinterpret_cast<UnkTypeLinks*>(const_cast<base::global::CRntSmallDictionary<u64, UnkConverter*>*>(&type->m_conversions));
         void** slot = links->Find(key);
         if (slot != links->End())
             return *slot != nullptr;

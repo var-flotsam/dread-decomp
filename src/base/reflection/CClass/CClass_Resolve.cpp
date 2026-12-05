@@ -5,17 +5,16 @@
 #include "base/UnkVersionRegistry.h"
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU85.h"
 #include "types.h"
 
 using base::reflection::CClass;
+using base::reflection::CFunction;
+using base::reflection::CVariable;
 
-struct UnkReflClassEntry {
-    u8 unk_0x0[0xb0];
-};
-struct UnkReflClassFunction {
-    u8 unk_0x0[0xb8];
-};
+struct UnkReflClassEntry;
+struct UnkReflClassFunction;
 
 void fn_71000e7420(UnkReflClassEntry* self, CClass* owner);
 void fn_710009ad4c(UnkReflClassFunction* self, CClass* owner);
@@ -24,18 +23,18 @@ void fn_7100096f30(CClass* self) {
     void (*hook)(CClass*) = reinterpret_cast<void (*)(CClass*)>(g_unk_7101d4c8d0->field_0x178);
     if (hook)
         hook(self);
-    UnkReflClassEntry* entries = static_cast<UnkReflClassEntry*>(self->m_fields.data);
-    for (UnkReflClassEntry* it = entries, *end = entries + self->m_fields.count; it != end; ++it)
-        fn_71000e7420(it, self);
-    UnkReflClassFunction* functions = static_cast<UnkReflClassFunction*>(self->m_functions.data);
-    for (UnkReflClassFunction* it = functions, *end = functions + self->m_functions.count; it != end; ++it)
-        fn_710009ad4c(it, self);
+    CVariable* entries = self->m_fields.values;
+    for (CVariable* it = entries, *end = entries + self->m_fields.count; it != end; ++it)
+        fn_71000e7420(reinterpret_cast<UnkReflClassEntry*>(it), self);
+    CFunction* functions = self->m_functions.values;
+    for (CFunction* it = functions, *end = functions + self->m_functions.count; it != end; ++it)
+        fn_710009ad4c(reinterpret_cast<UnkReflClassFunction*>(it), self);
 }
 
 // Hands each entry of the array at +0xe8 to fn_71000e82a8 with a null second argument.
 struct UnkElem_0xb0;  // the entry, as src/engine/render/anim/CSkeletalAnimTree/fn_710014be78.cpp names it
 void fn_7100097c84(CClass* self) {
-    UnkReflClassEntry* entries = static_cast<UnkReflClassEntry*>(self->m_fields.data);
-    for (UnkReflClassEntry* it = entries, *end = entries + self->m_fields.count; it != end; ++it)
+    CVariable* entries = self->m_fields.values;
+    for (CVariable* it = entries, *end = entries + self->m_fields.count; it != end; ++it)
         fn_71000e82a8(reinterpret_cast<UnkElem_0xb0*>(it), nullptr);
 }
