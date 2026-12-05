@@ -9,7 +9,6 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
-#include "game/CUsableComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
@@ -88,10 +87,9 @@ struct UnkUsableStart_laa0b04 {
 };
 static_assert(__builtin_offsetof(UnkUsableStart_laa0b04, use) == 0x110, "UnkUsableStart_laa0b04 layout");
 
-bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 a, u64 b, const u8* c) {
-    auto* self = reinterpret_cast<UnkUsableStart_laa0b04*>(component);
-    const CStrId& user_anim = *reinterpret_cast<const CStrId*>(a);
-    const CStrId& own_anim = *reinterpret_cast<const CStrId*>(b);
+bool fn_7100aa0b04(UnkUsableStart_laa0b04* self, const CStrId* user_anim_ptr, const CStrId* own_anim_ptr, const u64* c) {
+    const CStrId& user_anim = *user_anim_ptr;
+    const CStrId& own_anim = *own_anim_ptr;
     auto* player = reinterpret_cast<UnkUsablePlayer_laa0b04*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;
@@ -126,16 +124,17 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 a, u64 b, const u8* c) {
     }
     if (!blocked) {
         if (UnkAnimationComponent* animation = player->animation) {
-            bool playing = fn_710117ae38(animation, user_anim.data->Key(), false);
+            u64 key = user_anim.data->Key();
+            user_mode.id = fn_710117ae38(animation, key, false) ? 0 : 2;
             const UnkDesc_SpitSend* desc =
                 fn_7101053a0c(g_unk_7101d47310->field_0x1040) ||
                         fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.0f)
                     ? &g_unk_710164b968
                     : &g_unk_710164b958;
-            user_mode.id = playing ? 0 : 2;
+            u64 variant = *c;
             user_mask.id = UnkAll_SpitSend().value;
-            fn_7101177258(animation, reinterpret_cast<void*>(user_anim.data->Key()), *reinterpret_cast<const u64*>(c),
-                          0xf4061ff25a2163d6, user_mode.id, *reinterpret_cast<const UnkS16*>(desc),
+            fn_7101177258(animation, reinterpret_cast<void*>(key), variant, 0xf4061ff25a2163d6, user_mode.id,
+                          *reinterpret_cast<const UnkS16*>(desc),
                           *reinterpret_cast<const UnkS12*>(&g_unk_7172769740), user_mask.id);
         }
     }
@@ -144,8 +143,9 @@ bool fn_7100aa0b04(UnkUsableVirt_A6_b62* component, u64 a, u64 b, const u8* c) {
         const CStrId& anim = own_anim.data == &g_string_pool->empty ? user_anim : own_anim;
         if (anim.data != &g_string_pool->empty) {
             own_mode.id = fn_710117ae38(animation, anim.data->Key(), false) ? 0 : 2;
+            u64 key = anim.data->Key();
             own_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, anim.data->Key(), 0xf4061ff25a2163d6, &own_mode, &g_unk_710164b958,
+            CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, &own_mode, &g_unk_710164b958,
                           &g_unk_7172769740, &own_mask);
         }
     }

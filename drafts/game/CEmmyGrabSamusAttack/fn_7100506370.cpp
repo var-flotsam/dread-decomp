@@ -151,6 +151,13 @@ static inline UnkUnit2547* Registry() {
     return reinterpret_cast<UnkUnit2547*>(reg);
 }
 
+// Whether the one-kind grab may start: the E.M.M.I. allows it and is moving like one, or is the proto one.
+static inline bool IsSingleKindGrab(UnkEmmyGrabAttack_l506370* self, s32 grab_kind) {
+    UnkEmmyAIState_l506370* state = EmmyState(self->field_0x8);
+    return grab_kind == 1 && state->field_0x29ef0 == 1 &&
+           (fn_71010cc3a4(self->field_0x8->field_0x218) == 1 || IsEmmyProto(EmmyAI(self->field_0x8)));
+}
+
 void fn_7100506370(UnkEmmyGrabAttack_l506370* self) {
     fn_71003608ac(self);
     if (fn_71010c0bb0(g_unk_7172a01d18, "CurrentScenario.OnEmmyGrabStart")) {
@@ -175,15 +182,13 @@ void fn_7100506370(UnkEmmyGrabAttack_l506370* self) {
     if (CBlackboard::CSection* section = fn_7101047270(&EmmyAI(self->field_0x8)->blackboard, g_unk_71726b7cb8))
         fn_7100395a30(section, g_unk_71726debe0, &kind);
 
+    s32 grab_kind = kind;
     UnkModeHolder_l506370* mode = static_cast<UnkModeHolder_l506370*>(g_unk_7101d47310->field_0x498);
     if (mode->vtable->vf_0x68(mode)) {
         self->state_machine.Request(2);
     } else if (IsGrabOnlyImpact(self->field_0x8)) {
         self->state_machine.Request(2);
-    } else if (EmmyState(self->field_0x8)->field_0x27720) {
-        self->state_machine.Request(2);
-    } else if (kind == 1 && EmmyState(self->field_0x8)->field_0x29ef0 == 1 &&
-               (fn_71010cc3a4(self->field_0x8->field_0x218) == 1 || IsEmmyProto(EmmyAI(self->field_0x8)))) {
+    } else if (!EmmyState(self->field_0x8)->field_0x27720 && IsSingleKindGrab(self, grab_kind)) {
         self->state_machine.Request(3);
     } else {
         self->state_machine.Request(2);

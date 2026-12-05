@@ -64,7 +64,7 @@ struct UnkUnit1444_l972fd8 {
     u8 pad_0x38[0xd0 - 0x38];
     UnkObject_0x100 stored;  // 0xd0
     bool has_stored;         // 0x1d0
-    bool field_0x1d1;
+    u8 field_0x1d1;
     bool field_0x1d2;
     u8 pad_0x1d3[0x1ff - 0x1d3];
     bool field_0x1ff;
@@ -77,10 +77,9 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (!animation)
         return false;
-    CStrId id(name);
-    if (id.data == &g_string_pool->empty)
+    if (name.data == &g_string_pool->empty)
         return false;
-    // The AI's answer: its storage lives as long as the function, built only when there is an AI.
+    CStrId id(name);
     alignas(8) u8 answer_raw[0x100];
     UnkObject_0x100* answer = reinterpret_cast<UnkObject_0x100*>(answer_raw);
     if (UnkAI_l972fd8* ai = self->owner->ai) {
@@ -97,50 +96,54 @@ bool fn_7100972fd8(UnkUnit1444_l972fd8* self, const CStrId& name, bool flag) {
         mode = 10;
     else
         mode = 8;
-    bool alternate = self->field_0x1d2 ? self->field_0x1d1 : false;
+    u8 alternate = self->field_0x1d2 ? self->field_0x1d1 : 0;
     UnkAction_l972fd8* action = static_cast<UnkAction_l972fd8*>(fn_7101176d34(
         reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation), reinterpret_cast<void*>(id.data->Key())));
-    base::reflection::UnkReflTypeIdArg mode1, mask1;
-    base::reflection::UnkReflTypeIdArg mode2, mask2;
-    base::reflection::UnkReflTypeIdArg mode3, mask3;
-    base::reflection::UnkReflTypeIdArg mode4, mask4;
-    UnkVariant_l972fd8* first = nullptr;
-    UnkVariant_l972fd8* second = nullptr;
-    UnkVariant_l972fd8* third = nullptr;
-    if (action) {
-        first = action->Get(0x4f403ef0516a1314);
-        second = action->Get(0x812f56e120664fcf);
-        third = action->Get(0xf3f8923042110a1e);
-    }
-    if (flag) {
-        if (alternate && first) {
-            mode1.id = mode;
-            mask1.id = UnkAll_SpitSend().value;
-            bool played = fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0x4f403ef0516a1314,
-                                        kTrack_l972fd8, mode1.id, reinterpret_cast<const UnkS16&>(g_unk_710164b968),
-                                        reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask1.id);
+    switch (0) {
+        // Declared before the label: no lifetime markers, so each pair keeps a slot of its own.
+        base::reflection::UnkReflTypeIdArg mode1, mask1;
+        base::reflection::UnkReflTypeIdArg mode2, mask2;
+        base::reflection::UnkReflTypeIdArg mode3, mask3;
+        base::reflection::UnkReflTypeIdArg mode4, mask4;
+    default:
+        UnkVariant_l972fd8* first = nullptr;
+        UnkVariant_l972fd8* second = nullptr;
+        UnkVariant_l972fd8* third = nullptr;
+        if (action) {
+            first = action->Get(0x4f403ef0516a1314);
+            second = action->Get(0x812f56e120664fcf);
+            third = action->Get(0xf3f8923042110a1e);
+        }
+        if (flag) {
+            if (alternate && first) {
+                mode1.id = mode;
+                mask1.id = UnkAll_SpitSend().value;
+                bool played = fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0x4f403ef0516a1314,
+                                            kTrack_l972fd8, mode1.id, reinterpret_cast<const UnkS16&>(g_unk_710164b968),
+                                            reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask1.id);
+                self->field_0x1ff = played;
+                return played;
+            }
+            if (second) {
+                mode2.id = mode;
+                mask2.id = UnkAll_SpitSend().value;
+                return fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0x812f56e120664fcf,
+                                     kTrack_l972fd8, mode2.id, reinterpret_cast<const UnkS16&>(g_unk_710164b968),
+                                     reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask2.id);
+            }
+        }
+        if (alternate && third) {
+            mode3.id = mode;
+            mask3.id = UnkAll_SpitSend().value;
+            bool played = fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0xf3f8923042110a1e,
+                                        kTrack_l972fd8, mode3.id, reinterpret_cast<const UnkS16&>(g_unk_710164b958),
+                                        reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask3.id);
             self->field_0x1ff = played;
             return played;
         }
-        if (second) {
-            mode2.id = mode;
-            mask2.id = UnkAll_SpitSend().value;
-            return fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0x812f56e120664fcf,
-                                 kTrack_l972fd8, mode2.id, reinterpret_cast<const UnkS16&>(g_unk_710164b968),
-                                 reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask2.id);
-        }
+        mode4.id = mode;
+        mask4.id = UnkAll_SpitSend().value;
+        return CAnimationComponent_SendActionToTrack(animation, id.data->Key(), kTrack_l972fd8, &mode4, &g_unk_710164b958,
+                                                     &g_unk_7172769740, &mask4);
     }
-    if (alternate && third) {
-        mode3.id = mode;
-        mask3.id = UnkAll_SpitSend().value;
-        bool played = fn_7101177258(animation, reinterpret_cast<void*>(id.data->Key()), 0xf3f8923042110a1e,
-                                    kTrack_l972fd8, mode3.id, reinterpret_cast<const UnkS16&>(g_unk_710164b958),
-                                    reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask3.id);
-        self->field_0x1ff = played;
-        return played;
-    }
-    mode4.id = mode;
-    mask4.id = UnkAll_SpitSend().value;
-    return CAnimationComponent_SendActionToTrack(animation, id.data->Key(), kTrack_l972fd8, &mode4, &g_unk_710164b958, &g_unk_7172769740,
-                         &mask4);
 }

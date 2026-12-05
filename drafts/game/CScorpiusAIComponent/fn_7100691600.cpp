@@ -147,5 +147,5 @@ void fn_7100691600(UnkScorpiusAI_l691600* self) {
     self->attack_c.~UnkAttack_l691600();
     self->attack_b.~UnkAttackWide_l691600();
     self->attack_a.~UnkAttack_l691600();
-    fn_71003ac388(self);
+    fn_71003ac388(reinterpret_cast<UnkBossAI_l3ac388*>(self));
 }

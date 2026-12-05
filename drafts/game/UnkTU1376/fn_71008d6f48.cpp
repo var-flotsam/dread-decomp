@@ -1,8 +1,6 @@
 // CDoorLifeComponent's unit (tools/tu_map.py unit 1376; the name is a hint): fn_71008d6f48 switches the door's cue
-// off, clears its seven flags when the cue asks for it, and plays the owner's animation for its state: the id
-// table's slot 0xb10 while the door is shut, else slot 0xb08 (or 0xb10 with the game manager's flag) followed by
-// the owner's key g_unk_710164b0b0 and fn_71008d07f8, unless one of them plays already. Then it registers the
-// owner in its list (+0x848) and notifies the unit's listeners (g_unk_7172731438 +0x100) with the door.
+// off, clears its seven flags when the cue asks for it, and plays the owner's animation for its state. Then it
+// registers the owner in its list (+0x848) and notifies the unit's listeners with the door.
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkCloneHelpers.h"
@@ -22,7 +20,6 @@ struct UnkClone_fn_710082d0ac;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(
     base::UnkDeferredSet<base::UnkDeferredCallback<u64>>*, const u64*);
 
-// The unit's static object: listeners told about each door at +0x100.
 struct UnkStruct_7172731438 {
     u8 pad_0x0[0x100];
     base::UnkDeferredSet<base::UnkDeferredCallback<u64>> field_0x100;
@@ -30,7 +27,6 @@ struct UnkStruct_7172731438 {
 extern UnkStruct_7172731438 g_unk_7172731438;
 extern const u64 g_unk_710164b0b0;
 
-// The game manager's flag at +0x2441 (inside the shared layout's padding).
 struct UnkGameManagerFlag_l8d6f48 {
     u8 pad_0x0[0x2441];
     bool field_0x2441;
@@ -74,24 +70,11 @@ static_assert(__builtin_offsetof(UnkDoorLife_l8d6f48, cue) == 0x9f8, "layout");
 
 void fn_71008d07f8(UnkDoorLife_l8d6f48* self);
 
-// Whether the animation plays the id.
 static inline bool IsPlaying(UnkAnimationComponent* animation, const base::global::CStrId& id) {
     return fn_710117ae38(animation, id.data->Key(), false);
 }
 
 using base::reflection::UnkReflTypeIdArg;
-
-// A type id argument holding `id`.
-static inline UnkReflTypeIdArg TypeIdArg(u32 id) {
-    UnkReflTypeIdArg arg;
-    arg.id = id;
-    return arg;
-}
-
-// Sends the animation request: the id's hash under mode `mode`, with the all-bits mask.
-static inline void Send(UnkAnimationComponent* animation, u64 hash, UnkReflTypeIdArg&& mode, UnkReflTypeIdArg&& mask) {
-    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
-}
 
 void fn_71008d6f48(UnkDoorLife_l8d6f48* self) {
     fn_71008d1944(reinterpret_cast<UnkDoor_b0251*>(self), false);
@@ -105,23 +88,41 @@ void fn_71008d6f48(UnkDoorLife_l8d6f48* self) {
         self->field_0x632 = false;
     }
     UnkDoorOwner_l8d6f48* owner = self->owner;
+    switch (0) {
+    // One request argument pair per send, each in a slot of its own.
+    UnkReflTypeIdArg shutMode, shutMask;
+    UnkReflTypeIdArg altMode, altMask;
+    UnkReflTypeIdArg openMode, openMask;
+    default:
     if (UnkAnimationComponent* animation = owner->animation) {
         if (!owner->field_0x1b4 || (owner->field_0x1b0 && !owner->field_0x1a8)) {
-            if (!IsPlaying(animation, GameManagerIdTable().field_0xb10))
-                Send(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(), TypeIdArg(0),
-                     TypeIdArg(UnkAll_SpitSend().value));
+            if (!IsPlaying(animation, GameManagerIdTable().field_0xb10)) {
+                shutMode.id = 0;
+                shutMask.id = UnkAll_SpitSend().value;
+                CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(),
+                                                      0xf4061ff25a2163d6, &shutMode, &g_unk_710164b958,
+                                                      &g_unk_7172769740, &shutMask);
+            }
         } else if (!IsPlaying(animation, GameManagerIdTable().field_0xb08) &&
                    !IsPlaying(self->owner->animation, GameManagerIdTable().field_0xb10)) {
             if (reinterpret_cast<UnkGameManagerFlag_l8d6f48*>(g_unk_7101d47310)->field_0x2441 &&
-                self->cue->field_0x12d)
-                Send(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(), TypeIdArg(0),
-                     TypeIdArg(UnkAll_SpitSend().value));
-            else
-                Send(self->owner->animation, GameManagerIdTable().field_0xb08.data->Key(), TypeIdArg(0),
-                     TypeIdArg(UnkAll_SpitSend().value));
+                self->cue->field_0x12d) {
+                altMode.id = 0;
+                altMask.id = UnkAll_SpitSend().value;
+                CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(),
+                                                      0xf4061ff25a2163d6, &altMode, &g_unk_710164b958,
+                                                      &g_unk_7172769740, &altMask);
+            } else {
+                openMode.id = 0;
+                openMask.id = UnkAll_SpitSend().value;
+                CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb08.data->Key(),
+                                                      0xf4061ff25a2163d6, &openMode, &g_unk_710164b958,
+                                                      &g_unk_7172769740, &openMask);
+            }
             fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b0b0, false);
             fn_71008d07f8(self);
         }
+    }
     }
     fn_7100874460(self->field_0x848, reinterpret_cast<UnkWeakTarget**>(&self->owner));
     u64 door = reinterpret_cast<u64>(self);

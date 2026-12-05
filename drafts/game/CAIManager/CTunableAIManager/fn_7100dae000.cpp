@@ -1,7 +1,7 @@
 // CTunableAIManager unit: switches a mode at +0x47 on or off while the object the weak handle at +0x48 points
 // to is alive. On, the player's input component gets a list of eight flags under a key and the current
 // camera controller is kept through the weak handle at +0x58: an autofocus aim controller is settled,
-// any other is replaced by the one the id table's +0x868 names. Off, an autofocus aim controller is told
+// any other is replaced by the camera the id table names. Off, an autofocus aim controller is told
 // (fn_7100723464) or else the cameras are dropped, and the flags are taken back. Names and layouts are
 // placeholders.
 #include "base/UnkAtExit.h"
@@ -13,7 +13,6 @@
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkFlagListS7.h"
 #include "game/UnkGameManager.h"
-#include "game/UnkGameManagerIdTable.h"
 #include "game/UnkTU2553.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -29,9 +28,14 @@ void fn_7100723120(void* holder);
 
 extern UnkFlagListKey g_unk_71727bc7d0 __attribute__((visibility("hidden")));
 
+struct UnkAimIdTable_ldae000 {
+    u8 pad_0x0[0x868];
+    CStrId field_0x868;
+    u8 pad_0x870[0x2578 - 0x870];
+};
+
 inline const CStrId& AutofocusCameraId_ldae000() {
-    static UnkGameManagerIdTable s_table asm("g_unk_7101d552d0");
-    // Needs UnkGameManagerIdTable::field_0x868 (a CStrId) in game/UnkGameManagerIdTable.h.
+    static UnkAimIdTable_ldae000 s_table asm("g_unk_7101d552d0");
     return s_table.field_0x868;
 }
 
@@ -42,7 +46,7 @@ struct UnkAimPlayer_ldae000 {
 
 struct UnkAimMode_ldae000 {
     u8 pad_0x0[0x47];
-    bool enabled;            // 0x47
+    bool enabled;         // 0x47
     WeakHandle* owner;    // 0x48
     u8 pad_0x50[0x8];
     WeakHandle* camera;   // 0x58
@@ -54,7 +58,6 @@ static inline UnkCameraCtrl* TargetOf(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkCameraCtrl*>(handle->target) : nullptr;
 }
 
-// The holder's current camera controller, or null without a holder.
 static inline UnkCameraCtrl* CurrentCamera(void* holder) { return holder ? fn_71010e2080(holder) : nullptr; }
 
 static inline bool IsAutofocus(UnkCameraCtrl* ctrl) {
@@ -94,16 +97,21 @@ void fn_7100dae000(UnkAimMode_ldae000* self, bool enable) {
             fn_71008724f8(input, &g_unk_71727bc7d0, &flags, false, false, false, true);
         }
         UnkCameraCtrl* ctrl = fn_71010e2080(holder);
-        AssignRef(&self->camera, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(ctrl)));
-        if (SameId(TargetOf(self->camera)->field_0x20, AutofocusCameraId_ldae000()))
+        WeakHandle* handle = GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(ctrl));
+        AssignRef(&self->camera, handle);
+        if (SameId(TargetOf(handle)->field_0x20, AutofocusCameraId_ldae000()))
             fn_7100723408(reinterpret_cast<UnkAutofocusCtrl_b54*>(AsAutofocus(fn_71010e2080(holder))));
         else
             fn_71010e4168(holder, &AutofocusCameraId_ldae000(), false);
     } else {
-        if (IsAutofocus(CurrentCamera(holder)))
-            fn_7100723464(AsAutofocus(CurrentCamera(holder)));
-        else
-            fn_7100723120(holder);
+        if (holder) {
+            if (IsAutofocus(CurrentCamera(holder)))
+                fn_7100723464(AsAutofocus(CurrentCamera(holder)));
+            else
+                fn_7100723120(holder);
+        } else {
+            fn_7100723120(nullptr);
+        }
         if (input)
             fn_7100872858(input, &g_unk_71727bc7d0);
     }
