@@ -16,12 +16,12 @@ extern UnkInterpolationTUData_l16ea80 g_unk_7172a0ab88 __attribute__((visibility
 extern char g_unk_7172a0a8c0;
 extern base::reflection::CType g_unk_7172a0a8c8;
 extern char g_unk_7172a0a9e0;
-extern UnkConverter g_unk_7172a0a9e8;
-extern UnkConverter g_unk_7172a0aa08;
+extern base::reflection::TypeConverter g_unk_7172a0a9e8;
+extern base::reflection::TypeConverter g_unk_7172a0aa08;
 extern base::reflection::CType g_unk_7172a0aa28;
 extern char g_unk_7172a0ab40;
-extern UnkConverter g_unk_7172a0ab48;
-extern UnkConverter g_unk_7172a0ab68;
+extern base::reflection::TypeConverter g_unk_7172a0ab48;
+extern base::reflection::TypeConverter g_unk_7172a0ab68;
 
 void fn_710116d760(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);
 void fn_710116daec(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

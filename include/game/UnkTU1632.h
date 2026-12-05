@@ -17,4 +17,4 @@ extern UnkValue g_unk_7172756978;
 extern UnkValue g_unk_7172756988;
 extern UnkTUHeader g_unk_7172756998 __attribute__((visibility("hidden")));
 base::global::CRntString JoinValueListIntoSeparatedString(void* source);
-extern UnkConverter g_unk_7172756948;
+extern base::reflection::TypeConverter g_unk_7172756948;

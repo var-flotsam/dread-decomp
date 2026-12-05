@@ -26,7 +26,7 @@ bool fn_710009d52c(const base::reflection::CType* type, const base::reflection::
     // The type is not checked for null again (the original reads a null type's array).
     do {
         auto* links = reinterpret_cast<UnkTypeLinks*>(
-            const_cast<base::global::CRntSmallDictionary<u64, UnkConverter*>*>(&type->m_conversions));
+            const_cast<base::global::CRntSmallDictionary<u64, base::reflection::TypeConverter*>*>(&type->m_conversions));
         void** slot = links->Find(key);
         if (slot != links->End())
             return *slot != nullptr;

@@ -18,6 +18,6 @@ extern char g_unk_71727bc988;
 enum class EAmiibo : u32;
 template <> UnkReflType base::reflection::TypeObject<EAmiibo, UnkReflType>::object asm("g_unk_71727bc870");
 extern UnkTUHeader g_unk_71727bc9d0 __attribute__((visibility("hidden")));
-extern UnkConverter g_unk_71727bc990;
-extern UnkConverter g_unk_71727bc9b0;
+extern base::reflection::TypeConverter g_unk_71727bc990;
+extern base::reflection::TypeConverter g_unk_71727bc9b0;
 void fn_7100daf558(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);

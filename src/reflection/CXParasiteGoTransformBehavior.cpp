@@ -34,7 +34,7 @@ void refl_AddFields(CClass* cls) {
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
     CVariable* field1 = AddReflectedField(cls, CStrId("tToSpawnPoints", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x60, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field1->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
+    field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

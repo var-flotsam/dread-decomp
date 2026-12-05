@@ -27,7 +27,7 @@ namespace CCharClassAttack {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("tPresets", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAttackPreset>>>::object, 0x8, -1, -1);
-    field0->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FIELD(CStrId, "sAttackAnim", 0x30, (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(CStrId, "sName", 0x38, (DefaultValue, ""));
     DREAD_REFLECTED_FIELD(bool, "bCheckInFrustum", 0x4c, (DefaultValue, true));

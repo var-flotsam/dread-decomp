@@ -25,12 +25,12 @@ static inline UnkEnumInfo* TypeOf() {
 }
 
 extern u8 g_unk_7101d55120[];
-extern UnkConverter g_unk_7101d55128;
-extern UnkConverter g_unk_7101d55148;
+extern base::reflection::TypeConverter g_unk_7101d55128;
+extern base::reflection::TypeConverter g_unk_7101d55148;
 
 void fn_710002d420();
-void fn_710002d7ac() HIDDEN;
-void fn_710002d7b8() HIDDEN;
+void fn_710002d7ac(void* dst, const void* src) HIDDEN;
+void fn_710002d7b8(void* dst, const void* src) HIDDEN;
 void fn_710002d62c(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 
 void RegisterEEditorModeDataFlowEnum() {

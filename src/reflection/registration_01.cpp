@@ -1132,7 +1132,7 @@ void fn_7100a59af0(CClass* cls) {
     CVariable* field8 = AddReflectedField(cls, CStrId("eEvent", true), &base::reflection::TypeObject<CTriggerComponent::EEvent>::object, 0x8, -1, -1);
     field8->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<CTriggerComponent::EEvent>::object, 2147483647);
     CVariable* field9 = AddReflectedField(cls, CStrId("vLogicActions", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>>::object, 0x30, -1, -1);
-    field9->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field9->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 
 void fn_7100a5a858(CClass* cls) {
@@ -1519,7 +1519,7 @@ void fn_7100b7d05c(CClass* cls) {
     CVariable* field2 = AddReflectedField(cls, CStrId("uTextureHeight", true), &base::reflection::PrimitiveType<unsigned int>::Get(), 0x14, -1, -1);
     CVariable* field3 = AddReflectedField(cls, CStrId("vecItems", true), &base::reflection::TypeObject<base::global::CRntVector<GUI::CSpriteSheetItem*>>::object, 0x18, -1, -1);
     field3->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewItem", true));
-    field3->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterItemDeserialization", true));
+    field3->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterItemDeserialization", true));
     DREAD_REFLECTED_FUNCTION_OF("AddNewItem", base::reflection::PointerType<GUI::CSpriteSheetItem*>::Get(), ByValue, fn_7100b80374);
     DREAD_REFLECTED_FUNCTION("AfterItemDeserialization") {
         fn_7100b7d704(fn, "AfterItemDeserialization");
@@ -2572,7 +2572,7 @@ void fn_7100ed0fb0(CClass* cls) {
 void fn_7100ed1940(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("arrWeaponStateAssets", true), &g_unk_71729ce950, 0x0, -1, -1);
     field0->attrs.Add<bool>(base::reflection::attr::FixedCollection(), true);
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::FileFilter(), "Audio Presets (*.bapd)");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::FileFilter(), "Audio Presets (*.bapd)");
 }
 
 void fn_7100ed1e60(CClass* cls) {

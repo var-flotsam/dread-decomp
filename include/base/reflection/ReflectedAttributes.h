@@ -79,35 +79,7 @@ struct UnkReflFunctionVtbl {
     void* unk_0x50;
     Attributes* (*vf_0x58)(CFunction* self, u32 index);  // a parameter's attributes
 };
-struct CFunction {
-    const UnkReflFunctionVtbl* vtbl;
-    base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
-    base::global::UnkStrId name;
-    const CType* return_type;
-    // Passed to the invoker as its first argument (matched src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp:
-    // `invoker(field_0x40, object, args)`). Every registration sets it null and every invoker ignores it, so
-    // what it is for is not shown.
-    void* field_0x40;
-    void* invoker;  // the function that calls the accessor
-    u8 unk_0x50[0x62];
-    // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Four functions of the binary read them: the
-    // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference
-    // (slot 7: the first and not the second), the move constructor, which copies both, and one unmatched
-    // function.
-    // returns_reference: of the 1,117 registrations that set it, 1,116 have an invoker that ends by wrapping a
-    // pointer to the result in place (the result constructor called with 1 as its last argument), and every
-    // registration of a non-void function that leaves it clear has one that wraps a copy (0 there).
-    // returns_const: a dictionary's TKeyElementIterator registers its element getter with the first flag
-    // alone and its TKeyElementConstIterator registers the same getter with both (matched
-    // src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp; 205 element getters each way across the binary).
-    bool returns_reference;
-    bool returns_const;
-    u8 unk_0xb4[0x4];
-
-    Attributes* Attrs() { return vtbl->vf_0x48(this); }
-    Attributes* ParamAttrs(u32 index) { return vtbl->vf_0x58(this, index); }
-};
-static_assert(sizeof(CFunction) == 0xb8, "function array stride");
+// (CFunction's definition follows Attributes', below: it holds them by value.)
 
 // The hand-written sources' older name for the object a CTunable* class registers with the tunable manager
 // (a base::tunable::CTunable; the manager is in base/tunable/CTunableManager.h), which they declare themselves.
@@ -372,6 +344,10 @@ struct Attributes {
     // field's two are Variable.
     EAttributeTarget target;
 
+    // Empty, its dictionary allocating with flags 0x3e (a field's two, fn_71000e6e4c).
+    Attributes(const CType* default_type, EAttributeTarget target)
+        : values(0x3e), default_type(default_type), target(target) {}
+
     template <class T>
     void Add(const AttributeKey& key, const T& value) {
         SetAttribute(this, key, TypedValueRef{ValueType<T>(), &value});
@@ -393,12 +369,41 @@ struct Attributes {
 };
 static_assert(sizeof(Attributes) == 0x38, "Attributes layout");
 
+// A value of at most 8 bytes held in place, with its type (16 bytes; the name is inferred). Set through the type's
+// functions: the old value destroyed (CType::m_destroy), the new one constructed in `storage` (m_moveConstruct or
+// m_copyConstruct) and `type` set (fn_71000e8118, fn_71000e8180, fn_71000e7e54).
+struct InlineValue {
+    u64 storage;
+    const CType* type;
+};
+static_assert(sizeof(InlineValue) == 0x10, "InlineValue layout");
+
+// A class's member field (CClass::m_fields; CVariable is the engine's name, its reflected description gives the
+// size). The layout is the field's constructor's (fn_71000e6e4c) and AddReflectedField's; the member names are
+// inferred from their use.
 struct CVariable {
-    u8 unk_0x0[0x38];
+    // The field's name (AddReflectedField stores it; the dictionary's key is its hash).
+    global::CStrId name;
+    // Where the field is in the object, or 0xffffffff for a property, which is reached through its accessors
+    // (the field walk and the value read and write, src/game/UnkTU85/, src/base/reflection/UnkUnit85/).
+    u32 offset;
+    const CType* type;
+    // The property's accessors: first the index of each among the class's functions (CClass::m_functions; a u64,
+    // set by fn_71000e8118 and fn_71000e8180 when AddReflectedField is given one), then, once the class is set
+    // up, a `const CFunction*` to it (fn_71000e7e54; null for index -1). Reading a property calls its getter's
+    // Invoke; a field is writable when it has a setter, an offset, or a getter that returns a mutable reference
+    // (fn_71000e7354).
+    InlineValue getter;
+    InlineValue setter;
+    // The field's attributes: their default type is the field's type.
     Attributes attrs;
-    Attributes attrs_0x70;  // a second container (e.g. "TypeSelectionEnabled" on vector fields)
-    // Two flags the field's constructor clears with one 16-bit store (fn_71000e6e4c); CDaivoAIComponent's
-    // fields set the second on the inherited field they show under another name (fn_71004ded68).
+    // The attributes of a collection field's elements (no default type): the keys registered here are
+    // element-level ones (AfterElementDeserialization, TypeSelectionEnabled on vectors of pointers, eLinkTarget
+    // and bWeakLink on vectors of links, FileFilter, AssetType).
+    Attributes element_attrs;
+    // Two flags the field's constructor clears with one 16-bit store (fn_71000e6e4c) and the copy copies
+    // (fn_71000e6fd8); CDaivoAIComponent's fields set the second on the inherited field they show under another
+    // name (fn_71004ded68). No function of the reflection reads either, so what they mean is not shown.
     bool field_0xa8;
     bool field_0xa9;
 
@@ -413,6 +418,44 @@ struct CVariable {
     struct refl_Description;
 };
 static_assert(sizeof(CVariable) == 0xb0, "CClass::m_fields stride; CVariable's description gives the size");
+
+// A reflected function (CFunction is the engine's name; 0xb8 bytes, CClass::m_functions). Its virtual table
+// (0x7101a1b460) has 14 slots, all matched as free functions; the member names are inferred from their use.
+struct CFunction {
+    const UnkReflFunctionVtbl* vtbl;
+    base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
+    base::global::UnkStrId name;
+    const CType* return_type;
+    // Passed to the invoker as its first argument (matched src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp:
+    // `invoker(field_0x40, object, args)`). Every registration sets it null and every invoker ignores it, so
+    // what it is for is not shown.
+    void* field_0x40;
+    void* invoker;  // the function that calls the accessor
+    // The function's attributes (slots 8 and 9 return them) and its parameters' (slots 10 and 11 return one,
+    // slot 12 the count; ResizeParameterAttributes sizes them).
+    Attributes attrs;
+    base::global::CRntVector<Attributes> param_attrs;
+    // Two flags slots 3 and 4 return; fn_710009b594 sets them to 1 and 0 after copying another function's
+    // attributes. No registration sets either, so what they mean is not shown.
+    bool field_0xb0;
+    bool field_0xb1;
+    // Two byte flags, at 0xb2 and 0xb3; the names are inferred. Four functions of the binary read them: the
+    // function's virtuals CFunction_ReturnsReference (slot 6: the first) and CFunction_ReturnsMutableReference
+    // (slot 7: the first and not the second), the move constructor, which copies both, and one unmatched
+    // function.
+    // returns_reference: of the 1,117 registrations that set it, 1,116 have an invoker that ends by wrapping a
+    // pointer to the result in place (the result constructor called with 1 as its last argument), and every
+    // registration of a non-void function that leaves it clear has one that wraps a copy (0 there).
+    // returns_const: a dictionary's TKeyElementIterator registers its element getter with the first flag
+    // alone and its TKeyElementConstIterator registers the same getter with both (matched
+    // src/game/animtree/CAnimTreeDef/fn_71002db4a0.cpp; 205 element getters each way across the binary).
+    bool returns_reference;
+    bool returns_const;
+
+    Attributes* Attrs() { return vtbl->vf_0x48(this); }
+    Attributes* ParamAttrs(u32 index) { return vtbl->vf_0x58(this, index); }
+};
+static_assert(sizeof(CFunction) == 0xb8, "function array stride");
 
 // A class's member field under the hash of its name (CClass::m_fields), or the end of the fields. The search
 // counts with a 64-bit index, unlike CRntSmallDictionary::Find's.

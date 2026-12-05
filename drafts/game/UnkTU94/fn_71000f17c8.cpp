@@ -210,7 +210,7 @@ bool fn_71000f17c8(UnkTypedRefWriter* self) {
 
     top->function = fn_71000979a0(cls, parent->field, base::reflection::attr::CreateElement());
 
-    const auto* attrs = reinterpret_cast<const UnkAttrSet_l0f17c8*>(&parent->field->attrs_0x70);
+    const auto* attrs = reinterpret_cast<const UnkAttrSet_l0f17c8*>(&parent->field->element_attrs);
     const UnkReflValue* found = attrs->Find(base::reflection::attr::AfterElementDeserialization());
     UnkOwnedValue_l0f17c8 names_value =
         found != attrs->End() ? UnkOwnedValue_l0f17c8(*found, false) : UnkOwnedValue_l0f17c8();

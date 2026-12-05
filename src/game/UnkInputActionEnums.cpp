@@ -15,8 +15,8 @@ void fn_71008748b8(void* e);  // src/clones/clones_02.cpp
 void fn_7100875364(void* e);  // src/clones/clones_02.cpp
 extern char g_unk_7172729cd8;
 extern char g_unk_7172729df8;
-extern UnkConverter g_unk_7172729e00;
-extern UnkConverter g_unk_7172729e20;
+extern base::reflection::TypeConverter g_unk_7172729e00;
+extern base::reflection::TypeConverter g_unk_7172729e20;
 void fn_71008756f0() __attribute__((visibility("hidden")));
 void fn_71008756fc() __attribute__((visibility("hidden")));
 

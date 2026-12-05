@@ -32,7 +32,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bShouldIgnoreSlopeSupport", 0xc8, (DefaultValue, false));
     DREAD_REFLECTED_FIELD(bool, "bForceSlopeDirectionOnFloorHit", 0xc9, (DefaultValue, false));
     CVariable* field4 = AddReflectedField(cls, CStrId("mExplicitCollisionMaterials", true), &base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, game::logic::collision::EColMat>>::object, 0xa0, -1, -1);
-    field4->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field4->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

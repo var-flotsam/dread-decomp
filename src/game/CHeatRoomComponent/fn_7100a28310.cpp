@@ -31,8 +31,8 @@ template <> UnkReflType base::reflection::TypeObject<EThermalHeatRoomType, UnkRe
 void fn_7100a24c3c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_7100a24af0();
 extern char g_unk_71727464a8;
-extern UnkConverter g_unk_71727464b0;
-extern UnkConverter g_unk_71727464d0;
+extern base::reflection::TypeConverter g_unk_71727464b0;
+extern base::reflection::TypeConverter g_unk_71727464d0;
 void fn_7100a280ec() __attribute__((visibility("hidden")));
 void fn_7100a280f8() __attribute__((visibility("hidden")));
 extern UnkReflType g_unk_71727464f0;

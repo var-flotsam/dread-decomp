@@ -66,7 +66,7 @@ void refl_AddFields(CClass* cls) {
         fn_7100a5cf78(fn, "_sSfxType_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSfxType", (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field11 = AddReflectedField(cls, CStrId("lstActivationConditions", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTriggerComponent::SActivationCondition>>>::object, 0x250, -1, -1);
-    field11->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterActivationConditionDeserialization", true));
+    field11->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterActivationConditionDeserialization", true));
     DREAD_REFLECTED_FUNCTION("AfterActivationConditionDeserialization")
         fn_7100a5d0f4(fn, "AfterActivationConditionDeserialization");
 }

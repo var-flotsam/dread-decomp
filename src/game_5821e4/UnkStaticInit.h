@@ -87,7 +87,11 @@ struct UnkEnumType {
 };
 
 // The conversion record and fn_71000a16c4 are declared in base/reflection/UnkReflConverter.h.
-using UnkConversion = ::UnkConverter;
+using base::reflection::FromUntypedDecl;
+using base::reflection::TypeConverter;
+// The older spelling of TypeConverter, still used by the static initialisers of about 110 units; the next pass over
+// them replaces it.
+using UnkConversion = TypeConverter;
 
 // A reflected type's getter (base/reflection/ReflectedAttributes.h declares the plain types'), as
 // the helpers see the type object: through the placeholder layout above.
@@ -115,10 +119,11 @@ inline void InitEnum(UnkEnumType* type, const char* name, Ctor ctor,
     fn_7100000250(CEnumType_Destroy, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
     void* from = type->field_0x8->field_0x30;
-    *to_int = {from, TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30, to_int_fn, 0};
+    *to_int = {from, TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30, FromUntypedDecl(to_int_fn),
+               nullptr};
     fn_71000a16c4(to_int);
     void* i = TypeOf<base::reflection::ValueType<s32>>()->field_0x8->field_0x30;
-    *from_int = {i, type->field_0x8->field_0x30, from_int_fn, 0};
+    *from_int = {i, type->field_0x8->field_0x30, FromUntypedDecl(from_int_fn), nullptr};
     fn_71000a16c4(from_int);
 }
 
@@ -136,10 +141,10 @@ inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
     fn_7100000250(dtor, type, g_unk_7101a19000);
     fn_710009ec00(list, type);
     void* from = type->field_0x8->field_0x30;
-    *to_int = {from, int_type()->field_0x8->field_0x30, to_int_fn, 0};
+    *to_int = {from, int_type()->field_0x8->field_0x30, FromUntypedDecl(to_int_fn), nullptr};
     fn_71000a16c4(to_int);
     void* i = int_type()->field_0x8->field_0x30;
-    *from_int = {i, type->field_0x8->field_0x30, from_int_fn, 0};
+    *from_int = {i, type->field_0x8->field_0x30, FromUntypedDecl(from_int_fn), nullptr};
     fn_71000a16c4(from_int);
 }
 
@@ -147,7 +152,7 @@ inline void InitFlagSet(UnkEnumType* type, const char* name, Ctor ctor,
 inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
                                   UnkEnumType* (*to_type)(), void (*fn)()) {
     void* from = from_type()->field_0x8->field_0x30;
-    *c = {from, to_type()->field_0x8->field_0x30, fn, 0};
+    *c = {from, to_type()->field_0x8->field_0x30, FromUntypedDecl(fn), nullptr};
     fn_71000a16c4(c);
 }
 

@@ -25,12 +25,12 @@ static inline UnkEnumInfo* TypeOf() {
 }
 
 extern u8 g_unk_7101d67b08[];
-extern UnkConverter g_unk_7101d67b10;
-extern UnkConverter g_unk_7101d67b30;
+extern base::reflection::TypeConverter g_unk_7101d67b10;
+extern base::reflection::TypeConverter g_unk_7101d67b30;
 
 void fn_71000ecda0();
-void fn_71000ed06c() HIDDEN;
-void fn_71000ed078() HIDDEN;
+void fn_71000ed06c(void* dst, const void* src) HIDDEN;
+void fn_71000ed078(void* dst, const void* src) HIDDEN;
 void fn_71000eceec(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 
 void RegisterEPersistenceEnumType() {

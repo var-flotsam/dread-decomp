@@ -30,7 +30,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sName", 0x8, (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FIELD(f32, "fExtraNodeLengthFactor", 0x38, (DefaultValue, -1.0f));
     CVariable* field2 = AddReflectedField(cls, CStrId("tTentacleNodes", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
-    field2->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field2->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     DREAD_REFLECTED_FIELD(bool, "bAllowTrail", 0x3c, (DefaultValue, false));
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }

@@ -3702,7 +3702,7 @@ address,size,name,name_source,subsystem,status
 0x7100f8da4c,312,fn_7100f8da4c,unknown,engine/reflection?,O
 0x7100f8db84,284,fn_7100f8db84,unknown,unknown,O
 0x7100f8dca0,1292,fn_7100f8dca0,unknown,engine/reflection?,O
-0x7100f8e1ac,1244,fn_7100f8e1ac,unknown,engine/reflection?,U
+0x7100f8e1ac,1244,fn_7100f8e1ac,unknown,engine/reflection?,O
 0x7100f8e688,624,fn_7100f8e688,unknown,unknown,U
 0x7100f8e8f8,600,fn_7100f8e8f8,unknown,unknown,O
 0x7100f8eb50,660,fn_7100f8eb50,unknown,unknown,U

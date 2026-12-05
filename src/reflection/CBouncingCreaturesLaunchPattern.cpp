@@ -97,7 +97,7 @@ void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sEndAttackAnim", 0xf0, (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field1 = AddReflectedField(cls, CStrId("tPatterns", true), &g_unk_71726ef250, 0xf8, -1, -1);
-    field1->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field1->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

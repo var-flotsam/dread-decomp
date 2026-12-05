@@ -39,13 +39,13 @@ base::reflection::UnkReflTypedPtr fn_710009d6d0(const base::reflection::CType* t
 
 namespace {
 // The conversions registered for a type (CType::m_conversions), searched with a 64-bit index.
-struct UnkConversionLookup {
-    UnkConverter** values;
+struct ConversionLookup {
+    base::reflection::TypeConverter** values;
     u64* keys;
     u32 count;
 
-    UnkConverter** End() { return &values[count]; }
-    UnkConverter** Find(u64 key) {
+    base::reflection::TypeConverter** End() { return &values[count]; }
+    base::reflection::TypeConverter** Find(u64 key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];
@@ -63,12 +63,12 @@ bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTyp
     if (t != type) {
         u64 key = type->sName.data->Key();
         do {
-            UnkConversionLookup a{t->m_conversions.values, t->m_conversions.keys, t->m_conversions.count};
-            UnkConverter** p = a.Find(key);
+            ConversionLookup a{t->m_conversions.values, t->m_conversions.keys, t->m_conversions.count};
+            TypeConverter** p = a.Find(key);
             if (p != a.End()) {
                 if (!*p)
                     return false;
-                reinterpret_cast<void (*)(void*, void*)>((*p)->convert)(dst->ptr, src->ptr);
+                (*p)->convert(dst->ptr, src->ptr);
                 return true;
             }
             t = t->m_parent;

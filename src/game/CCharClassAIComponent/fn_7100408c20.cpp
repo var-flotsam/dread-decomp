@@ -437,7 +437,7 @@ void fn_7100408c20(CClass* cls) {
     field57->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<ECutPathMode>::object, 0);
     field57->attrs.Add<const char*>(base::reflection::attr::Description(), "Mode to cut final navigable path");
     CVariable* field58 = AddReflectedField(cls, CStrId("tPresets", true), &g_unk_71726e36c8, 0x58, -1, -1);
-    field58->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field58->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
     CVariable* field59 = AddReflectedField(cls, CStrId("bAlwaysTargetDetected", true), base::reflection::ValueType<bool>(), 0x40b, -1, -1);
     field59->attrs.Add<bool>(base::reflection::attr::DefaultValue(), false);
     CVariable* field60 = AddReflectedField(cls, CStrId("bRequiresActivationPerception", true), base::reflection::ValueType<bool>(), 0x36a, -1, -1);

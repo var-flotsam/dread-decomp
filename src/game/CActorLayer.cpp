@@ -127,18 +127,18 @@ void fn_71002584a0(CClass* cls) {
     sublayers->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sName", true));
     sublayers->attrs.Add<bool>(base::reflection::attr::SetRenderItemSelectionIdCall(), true);
     sublayers->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    sublayers->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterSublayerDeserialization");
-    sublayers->attrs_0x70.Add<s32>(base::reflection::attr::ePersistenceTarget(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 2);
+    sublayers->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterSublayerDeserialization");
+    sublayers->element_attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 2);
 
     DREAD_REFLECTED_FUNCTION_OF("_m_dctActorGroups_GetterFunction", TypeOf(g_unk_717269c300), ByReference, fn_7100260950);
     CVariable* groups = AddReflectedField(cls, CStrId("dctActorGroups", true), TypeOf(g_unk_717269c300), 0xffffffff,
                                          cls->m_functions.size() - 1, -1);
     groups->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorGroupDeserialization");
     groups->attrs.Add<s32>(base::reflection::attr::ePersistenceTarget(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 2);
-    groups->attrs_0x70.Add<u32>(base::reflection::attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 0);
-    groups->attrs_0x70.Add<bool>(base::reflection::attr::bWeakLink(), true);
-    groups->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorGroupLinkDeserialization");
-    groups->attrs_0x70.Add<s32>(fn_710025dcc0(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 1);
+    groups->element_attrs.Add<u32>(base::reflection::attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 0);
+    groups->element_attrs.Add<bool>(base::reflection::attr::bWeakLink(), true);
+    groups->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterActorGroupLinkDeserialization");
+    groups->element_attrs.Add<s32>(fn_710025dcc0(), TypeOf(base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object), 1);
 
     AddHook(cls, "AfterActorGroupDeserialization", fn_710025915c);
     AddHook(cls, "AfterActorGroupLinkDeserialization", fn_71002592d0);
