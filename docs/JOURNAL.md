@@ -24,6 +24,8 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A move-assign re-reads the pool for the other's empty string; a file path id keeps the pool read: [batch 16](JOURNAL_through_2026-11-22.md#slice-1-near-copies-batch-16).
 - Lazy id check must be a pointer compare (`data == &pool->empty`): [Inventory string and projectile models](JOURNAL_through_2026-11-22.md#inventory-string-and-projectile-models).
 - Reading an id's text counts the read (`++data->reads` at +0x44, a union member so the id reloads): use `id.Text()` / `UnkStringData`, never a private view: [Pooled string data laid out once](#session-log-newest-first).
+- The string pool is `StringPool` (`include/base/global/StringPool.h`), held in `StringPoolStorage` as aligned storage, not a member: the original's constructor builds it member by member and its destructor tears the set down in one out-of-line call, which members with their own special members would not reproduce. Its constructor matched once the empty entry's node was built with `StringPoolEntry`'s implicit copy constructor (two memberwise copies around the string copy). Typing a blob can move functions from `reflection-declared` to `reflection-open` until the newly reachable types are named (session log, #948).
+- The pool's set is `ChainedHashSet` / `PooledChainedHashSet` over a `BlockPool` (`used_blocks`, `ignore_frees`) and a `BlockFreeList` (`first_free`), all inferred; reflection's `CRntPooledDictionary` is a different layout (0x88 bytes, count at +0xc), not this one (session log, #950).
 
 **Vectors, arrays, lists**
 - `UnkVector`: trivially copyable elements by `memcpy`, others moved one by one, 32-bit counter; `Insert`'s append path is `PushBack`'s shape: work log item 0.
@@ -64,6 +66,8 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - As a reflected member `base::global::CFilePathStrId` is 8 bytes with alignment 8: one line in `MEMBER_TYPES` declared 68 more classes (#648 had taken it for 0x10 and left its classes out) (session log, #706).
 - The tunable manager, `base::tunable::CTunableManager`, is 0x58 bytes: the reflected dictionary `hashTunables` at +0x00 (allocator at +0x20), +0x28 unset by the constructor, a second dictionary of groups by name at +0x30 (allocator at +0x50). `base::tunable::CTunable` is 0x28 bytes with a `CStrId` category at +0x8 and `sName` at +0x10. Its constructor stays a plain function because one source passes it as a function pointer. A parent declared under a namespace-form subclass needs `DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT` (session log, #711).
 - The reflection family's sampled reads (`data/family_reads.csv`): 12 of 20 failing, then 6 of 20 passing, then 14 of 20 after the shared pieces were named (the `CClass` constructor template and traits, `refl_TypeOf`, the attribute and field helpers); the allocator interface (`base::IAllocator`, inferred) and the tunable pair followed. Still failing: a pointer type getter under an `UnkRefl_fn_<addr>` tag, a reflected function registered through an `fn_<addr>` invoker with `CFunction`'s `field_0x..` members, and fields of a class not declared to its source, placed by bare offsets (session log, #684, #688, #695, #711).
+- The read of `reflection-declared` on 2026-12-05 passed 5 of 20; all 15 failures were one shared `void*` dictionary type. The descriptor dictionaries are now `base::global::CRntSmallDictionary<K, V>` (`CClass::m_fields` `<u64, CVariable>`, `m_functions` `<CStrId, CFunction>`, `CType::m_conversions`), so the rule follows their element types and the family shrank to the functions whose element types are clean; `refl_FindField` keeps its own 64-bit index, which `CRntSmallDictionary::Find` does not reproduce (session log, #945).
+- `CVariable` (0xb0), `TypeConverter` (0x20, `Function convert`) and `CFunction` (0xb8, a polymorphic class with 14 named virtual slots and `invoker_data`) have typed layouts; about 495 converters are declared `void(void* dst, const void* src)` and the registration helpers store them without a cast. Neither changed a byte. The census's first placeholder through `CFunction` is now `UnkStrId name` (2,943 functions), and a probe that retyped it to `CStrId` moved none of them out: `CVariable::field_0xa9` is next (session log, #951, #954).
 
 **Transform nodes and math**
 - `UnkXform` layout (4x4 matrix, angle 0x40, scale 0x4c, flags 0x58); the same memory viewed through two struct paths defeats alias analysis, so use one view per function: [hubs batch 2](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-2).
@@ -268,6 +272,8 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - `equiv_test.py` models `__cxa_guard_acquire`, `__cxa_guard_release`, `__cxa_guard_abort` and `__cxa_atexit` in the emulator, gives each guard both states and a lost race, and puts these inputs after each round's key sweep (before it they used up the budget: 95% coverage fell to 65%). A function with an unresolved static is `inconclusive` at once. Rules 12 apply only to the guarded rows; `data/equivalence_kept.csv` lists the addresses whose rules-11 rows stay current (session log, #930).
 - Permuter sweep over 554 registers-or-order candidates (98 minutes, 12 jobs): 17 matched, 4 readable enough to keep; starts of 10 or more differing instructions cost over half the wall time for no kept match, and match by adding temporaries. `permute.py --write` aborts with "no body found" on a batch holding a special-member definition (session log, #932).
 - `__attribute__((flatten))` is the documented way to inline `CRntVector::GrowAt` (Clang 9 will not on its own), as in 0x71007a7c40 (`src/game/CCutsceneComponent/CCutsceneComponent_UpdateActorFlags_l7a7c40.cpp`, #931); `fakematch.py --list` reports it.
+- Superseding the line above for GrowAt's inlining callers: Clang 9 gives a function its inline hint only when `inline` is written on it (a definition in the class body gets none); with the hint the threshold is 325 instead of 250. `CRntVector::GrowAt` now carries the keyword, and its cost separates the original's uses exactly: 320 (a constant index, byte and bool arrays) inlines, 350 and up stays a call (`extern template` at those callers). 10 functions in 7 files dropped `flatten`. A global `-inline-threshold` does not fit (650 broke 3 of 3 controls). Still on `flatten`: 32 files that are GrowAt's out-of-line copies written as a one-line wrapper named by address, and about 75 files for other helpers; the same cost-window test applies to them (session log, #955).
+- A byte match that brings a function-local static of its own (local binding) or a call to a generated `refl_FindTyped` specialization needs its relocation ceiling settled before promotion: 0x71005c3160 (4, its own static and guard) and 0x71005f5c3c (1, the specialization for 0x71005f5f1c, which `check.py` cannot tie to an address) are held in `drafts/` (session log, #957). Inline pool helpers' guards and statics are in the standing class: 0x7100f8e1ac landed on a ceiling of 12, all `EnsureStringPool()` and `EnsureFilePathPool()` statics and guards (session log, #952).
 - `check.py` resolves a reference to an inline special member (an inline destructor's weak `D2` copy, which a unit emits to register a static's destructor with `__cxa_atexit`) through `data/special_copies.csv`: only in an object that defines the copy, when the copy byte-matches the recorded function with its own relocations checked and that function is `O` under the recorded name. A declaration label or a `data/names.csv` name would make every unit's weak copy a definition (a `DUPLICATE` per object). Two rows: `CStrId`'s destructor (0x710000051c; 63 hand-written ceilings fell by 132 references, the generated total 28,089 to 27,372) and `CFilePathStrId`'s (0x7100000c7c, renamed `CFilePathStrId_Destroy`; 35 references in 19 functions). Before a row: the matched function's text equals the inline destructor's, every object's copy verifies, exactly one word of main (a GOT slot) holds the address, and functions with the same code elsewhere fail as `got` mismatches. A destructor declared out of line (D1 referenced, no copy defined) cannot take a row: `CClass`, `CPointerType`, `AttributeKey`, `UnkReflRegistry`, `CType`; three more share one unmatched target (0x71000407f0) (session log, #940, #942).
 - Held byte matches on raised ceilings (the coordinator, under the standing approval): 0x7100b23090, 4, the guard and holder of the inline `EnsureStringPool()` (#937); 0x7100d55920 and 0x7100d55b80, 4 each, `NoContact()`'s guard and static, and 0x710112a558, 5, `Kind_COLLISION()`'s (#941). Each unverified only for a shared address; each reference at the address `data/inline_statics.csv` records. trymatch does not report relocations, so a held match can carry more than the trymatch run shows (#936 found 0x710112a558's six only after landing it) (session log, #936, #937, #941).
 - A file-local class's vtable has no verifiable name: `data/vtable_addresses.csv` needs three files to agree, so 0x7100d54d78 stays a proved minor though its edit matches (session log, #941).
@@ -276,10 +282,876 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - The permuter's unnatural matches are clues: all 13 of #932's matched in natural form when read for the construct behind them. A temporary holding a load before an unrelated statement is a named local at that point; reordered reads of a struct's fields are locals declared in that read order; a negated pair or a temporary in an arithmetic row is the plainest textbook form (`x * m0 + y * m1 + z * m2 + t`) or a member copied into a local first; a value computed before an initialisation it does not need is declared first; a short-circuit operand hoisted out of `&&` was read unconditionally into a local; re-reads after a store need no union (the game is built without type-based alias analysis) (session log, #934).
 - Without a permuter text, from the diff alone, on minors of 1 to 4 differing instructions: 8 of 24 on the easiest (#935), then 8 of 104 at triage (2 of 52 in #938, 6 of 52 in #939). What worked: the plainest form (update through the pointer, add in place to a copied point, a select of values not of addresses); a comparison the other way round in a one-user inline; a type the diff points at (a parameter tested on bit 0 is a `bool`; a register the original avoids, such as x8, is in use: a returned structure in memory); the store order a pair store shows; a real virtual call where the original loads an argument before the function pointer (a call through a cast vtable entry evaluates the callee first); a byte passed straight on and loaded after the slot is a `bool`; right side first (C++17 evaluates an assignment's right side first: take the slot's address into a local when the original forms it before reading the value); build then move in place rather than a helper returning a moved copy; a sibling's documented field order (session log, #935, #938, #939).
 - Not worth trying from the diff: the operand order of a commutative integer or float op on register values (source order does nothing); the order of independent stores; loop-latch order; argument copies into callee-saved registers and callee-saved swaps; register choice with nothing to move; scheduling a committed barrier holds; differences inside a shared inline (the `CStrId` destructor's compare); struct-copy store order; `||`/`&&` order (canonicalised). Triage first, at most 3 graded attempts a function (nothing in #935 matched after its third failed attempt), stop after 15 tries in a row with nothing. Functions the permuter had brought closer did a little better (3 of 8) but not enough to order by (session log, #935, #938, #939).
+- The band of 5 to 9 differing instructions (#946: 8 of 47 triaged; #947: 6 of 55). What worked: a field and its parameter that are `bool`, not `u8`, with a real virtual call (the byte loads after the slot); assigning one vector built from three expressions instead of three member stores; post-increment in the subscript (`&a[n++]`); a pointer offset helper (`char*` base first) against an integer one (offset first); a chained map's bucket written index first (`hash % capacity + data`: the original loads the count and divides before loading the array; it did not move lookups inside a loop over keys); byte storage indexed by element offset (`&storage[i * sizeof(Entry)]`). The permuter's closer texts were the clue for three of #946's eight (session log, #946, #947).
+- The recipe sweep (#949: 2 landed of 28 tried): recipe 5 inverted, a call on `items[j]` whose increment the original schedules after the call is a plain counted `for`; take a member's address (`&Insert(...)->value`) inside a temporary's scope when the result is used after it dies (session log, #949).
+- Lookups through `fn_7100deba8c` / `fn_7100debbc8` with `&key, &kind` match when the kind global is read into a plain local before the key and the addressed `alignas(8)` kind is set from it after; a minor whose original leaves a value in x0 at the return may be non-void (0x7100ed6448 returns the picked shot, and its callers use it); a sum of squares where the original finishes x and y before z takes the z term as its own `+=` after them (#953: 5 matched; the 10-to-14 band is fully triaged, 18 of the 15-to-19 band untried). The three recipes gave 0 of 31 further minors and majors (#957), where x0 of one state-machine template proved scratch: that vein is spent. Two smaller ones from #957: an FP quotient's dividend written as its own local first; a pointer argument read into a local ahead of an unrelated global read (session log, #953, #957).
 
 ## Session log (newest first)
 
-<!-- journal_sync: through a5d9b0375892c99f075da3ad6cae6b722c7cb4e0 -->
+<!-- journal_sync: through 690051b68bfb94bc18de7d3735aadb80d190de5c -->
+
+**Byte-match drafts 0x71005c3160 and 0x71005f5c3c (held at the relocation ceiling) (#957, 2026-12-05).**
+
+Two drafts now byte-match under trymatch. Both stay in `drafts/`, graded `match` (100.0, from `recipes2`), because promoting either one raises an unchecked-relocation count above its ceiling. No ceiling was raised. No source under `src/` changes, and neither does `data/functions` or `data/equivalence.csv`.
+
+### Matched, held at the relocation ceiling
+- `0x71005c3160` (CHydrogigaAIComponent's unit, zipline rail): the lookup-order recipe from #953. The kind global is read into a plain local before the key, and the `alignas(8)` kind is set from that local after it. Score went from 7 to 0.
+  - Held because of 4 unresolved relocations, all to its own function-local static `s_rail` and that static's guard variable (an adrp/lo12 pair for each).
+  - When it is promoted, its two placeholder structs need file-local names. `UnkHydrogigaAI_b0166` and `UnkHydrogigaPart_b0166` clash with the different definitions in `UnkTU883_Hydrogiga_ovb0166.cpp`, and `struct_check` fails on them.
+- `0x71005f5c3c` (CKraidShockerSplashAttack spawn): two fixes took it from 5 to 0.
+  - The speed formula computes its dividend first (`numerator / (...)`).
+  - The definition name's text is read into a local before the definition type id is read.
+  - Held because of 1 unresolved relocation: the call to the generated `refl_FindTyped` specialization for `0x71005f5f1c`. That function is matched, but check.py cannot tie its template name to an address. Naming it may be a better fix than raising the ceiling.
+
+### Tried, not matched (sources restored)
+
+| Function | Recipe tried | Class |
+|---|---|---|
+| `0x7100acb14c`, `0x7100b2bb00`, `0x7100b486dc`, `0x7100dd1250`, `0x7100dd8f54` (one state-machine template) | not really void; split state-change helper; explicit found flag | the value left in x0 is scratch (the lifted callers discard it); the original keeps the "entered" flag in its own register (control flow) |
+| `0x71005bf13c` (draft) | lookup order | worse (9 to 12): across two lookups the original loads both GOT addresses once, ahead of the first key |
+| `0x71004d29dc` (draft) | lookup order, key first | 36 to 35; the rest is the order and pairing of a request block's stores |
+| `0x710038f50c` | sum of squares | FP scheduling of the horizontal-only selects |
+| `0x7100703fec` | sum of squares | 22 to 19; y/z register naming and select order remain |
+| `0x71004e22d8` | sum of squares, plus the index-first address | 18 to 10, permute 10 to 10; the goal's z load and a vtable slot load are scheduled differently |
+| `0x71010d1a90`, `0x710045b078` | sum of squares | scheduling of independent loads |
+| `0x7100216b00` | store order in the range helper | worse |
+| `0x71006314b4` | component-wise stores | worse |
+| `0x7100079fb0` | one result local | register choice for the identity constants |
+| `0x71009881b0` | index-first slot address | madd operand order |
+
+### Skipped (by class)
+- Lookup callers already in recipe form, or off the lookup's own code: `CSubAreaManager_Reset`, `0x71002b3828` (loop induction), `0x71006927ec`.
+- Recipe 2 rows where x0 is scratch or the function already returns a value: `0x7100000d40`, `0x7100c9cb50`, `0x7100015b6c`.
+- Drafts that are stack-slot or static-guard GlobalMerge cases (`0x710107f0a0`, `0x7101085540`, `0x710107e3f0`, `0x710108b820`, `0x710108bb10`, `0x710108bdd0`, `0x710108c4d0`, `0x710108da80`), a CStrId destructor inside a shared inline helper (`0x710077b638`), and drafts more than 50 instructions away.
+- Sum-of-squares minors whose remaining differences fall in skip classes: FP or store scheduling, argument copies, commutative operands, registers only, or far off (16 functions).
+
+Counts: (a) and (b) minors, majors and functional: 31 triaged, 0 matched. (c) drafts: 20 triaged, 2 matched (held).
+
+### Check
+`check.py --update` after merging main: 97315 functions in src/: O 96405, m 567, M 342, W 1; 567848 relocations checked, 0 mismatched; unchecked at the ceiling (hand-written 12268, generated 27372). No REGRESSION, DUPLICATE or RELOC line. `decl_check --strict`, `struct_check`, `fakematch --unset --strict` and `rename --check` pass.
+
+### Reusable findings
+1. **A sum of squares can still differ with the split-z recipe applied** when the remaining differences are load scheduling or register naming. The recipe paid only where those were the sole differences.
+2. **An FP quotient whose dividend the original computes first** matched when the dividend was written as its own local before the division.
+3. **A pointer argument computed from a field just before a call** (the name's text) can be read into a local ahead of an unrelated global read to fix their order.
+4. **A byte match that adds a function-local static, or a call to a generated `refl_FindTyped` specialization, needs the relocation ceiling settled first.** Check this before promoting a draft that has either.
+
+**Give CRntVector::GrowAt the inline hint; drop flatten from its 10 inlining callers (#955, 2026-12-05).**
+
+`CRntVector::GrowAt` is now declared with the `inline` keyword, and `__attribute__((flatten))` is gone from the 10 functions in 7 files that inline it. This answers follow-up item (v) of docs/reviews/2026-12-01/followups.md: should GrowAt's inlining be reproduced some other way than `flatten`?
+
+**Finding.** Clang 9 gives a function its inline hint only when `inline` is written on it; a definition in the class body without the keyword gets none. With the hint, the inlining threshold for that callee is 325 instead of the plain 250. GrowAt's inline cost separates the original's two kinds of use exactly:
+- **At or under 325, inlined in the original.** A constant index (`GrowAt(0)`, cost 320) and the byte and bool arrays inline unaided under the hint.
+- **350 and up, a call in the original.** Examples: CSelector's call (cost 350) and the out-of-line copies themselves (480 to 630). At least 14 matched callers use `extern template` for such calls: CSelector, CSequence, CParallel, CSceneManager, CGUIManager, CMenuEntryDataSet, CLegendMenu, CMainMenu, CDebugMenu, CKraidSpinningNails, CEnemyMovement, CBillboardCollision Move/Remove, CCharClassArachnus, UnkUnit241, CNavMesh.
+
+The element type does not decide it: CSelector and UnkUnit280 both have 8-byte trivial elements, and the original treats them differently. A global setting does not fit either: `-inline-threshold=650` matches an out-of-line copy without `flatten` but breaks 3 of 3 controls tried. GrowAt's body itself was already right: the clone `fn_710039657c`, a plain explicit instantiation, matches.
+
+**Cleaned (7 files, 10 functions):**
+- `UnkUnit280_FrontForward_A1_b76` (2)
+- `UnkTU280_Scene_ovb0254` (2)
+- `UnkTU2565_Records_ovb0238`
+- `CTunableMusicManager_SetActive_lfdcf2c`
+- `UnkTU83_reflection_ovb0173` (2)
+- `CCutsceneComponent_Actors_ovb0077`
+- `CCutsceneComponent_UpdateActorFlags_l7a7c40`
+
+**Left alone, and what each would need:**
+- **32 files, about 40 functions: GrowAt's out-of-line copies.** The function at the address *is* GrowAt for one element type. The source writes it as a one-line wrapper so the symbol carries the address, and `flatten` pulls the body into that wrapper. The original inlined nothing there.
+  - To drop the attribute, the address-mapping tool (`symbol_address` in `tools/asmdiff.py`) would need to accept an explicit instantiation of a real element type, for example from a data table.
+  - Or each copy would need its own element type. Several copies share `UnkOwnedList` today, so one instantiation could not name them all.
+  - Either way it is a tool change plus a sweep.
+- **`fn_71007253b8`.** It is one of these copies (cost 630). Its comment said GrowAt was inlined into a caller; it now says what it is. Its code is unchanged.
+- **About 75 other `flatten` files: not about GrowAt.** They cover copy constructors, destructor chains and reflection helpers. At least one, `CEmmyAIComponent_DefCopy`, is the same kind of out-of-line copy (copy constructor, cost 405). The same cost-window test could check those families and the `always_inline` helpers in `include/base/` for this cause.
+
+**Sample and controls** (direct trymatch, one file per call):
+- **The 7 cleaned files:** all their functions match without `flatten`. The only miss is `UnkTU280`'s `fn_71001fca5c`, already NON_MATCHING(minor) and unchanged.
+- **The tested out-of-line copies:** without `flatten`, GrowAt stays a call (cost 480 and 630 > 325), as expected. With `flatten` kept they all still match: 6 sampled files, plus UnkTU83_VectorIds 20/20 and SLogicPathNode_Paths 18/18.
+- **Controls without `flatten`:** CSelector, CSequence and CMenuEntryDataSet call GrowAt out of line; UnkTU2562 fn_7100e2308c and fn_7100e22a74 inline it on their own. All 6 control files match. Also unchanged: CParallel, UnkUnit241, CBillboardCollision Move/Remove, CCharClassArachnus, CEnemyMovement, CDebugMenu, CLegendMenu, CMainMenu, and clones_01 (1001/1001).
+
+**Check:** `97315 functions in src/: O 96405, m 567, M 342, W 1`. Results:
+- No REGRESSION, DUPLICATE or RELOC line.
+- 0 mismatched relocations.
+- Unchecked relocations at the ceiling: hand-written 12268, generated 27372.
+- Status files unchanged from main.
+
+**Gates:** decl_check `--strict --base origin/main`, struct_check `--base origin/main`, `fakematch --unset --strict` and `rename --check` all pass.
+
+**CFunction as a polymorphic class, invoker_data, typed reflection converters (#954, 2026-12-05).**
+
+CFunction (`include/base/reflection/ReflectedAttributes.h`) becomes a real polymorphic class with named virtual functions. Its invoker data gets a name and a type, and the generator now emits that name. The roughly 500 reflection converter functions now have a typed signature. No bytes change: the check line is identical before and after.
+
+### A. CFunction as a polymorphic class
+- The hand-written `UnkReflFunctionVtbl` struct and the inline `Attrs()`/`ParamAttrs()` helpers that called through it are gone.
+- CFunction now declares its 14 slots as virtual functions, in the order of its virtual table (`// vtable g_unk_7101a1b460`).
+- The destructor is mapped to fn_710009aae8 through its asm-label comment.
+- The slot names below are inferred from what each slot does.
+
+| Slot | Name | Evidence |
+|---|---|---|
+| 0, 1 | `~CFunction` | destructor and deleting destructor |
+| 2 | `Invoke(void* object, FunctionArguments* args)` | inferred; `FunctionArguments` (values, count) is also inferred |
+| 3 | `IsInherited` | inferred |
+| 4 | `vf_0x20` | its meaning is not shown, so the placeholder stays |
+| 5 | `GetReturnType` | inferred |
+| 6, 7 | `ReturnsReference`, `ReturnsMutableReference` | matching names already in `data/names.csv` |
+| 8 to 11 | `Attrs` and `ParamAttrs`, const and non-const | inferred; the registrations call the non-const overloads (slots 9 and 11) |
+| 12 | `ParamAttrCount` | inferred |
+| 13 | `GetName` | inferred |
+
+The two flag bytes:
+- **`inherited`** (0xb0, inferred). The class's finalization (fn_7100096884) sets the 16-bit word at 0xb0 to 1 on every function it takes from the parent class:
+  - on a copy of the parent's function, when the class has none by that name;
+  - through fn_710009b594 when it has one, which merges the parent's attributes into the class's own.
+
+  No registration sets it.
+- **`field_0xb1`** stays a placeholder. It is cleared by the same store, slot 4 returns it, and nothing sets it.
+
+CVariable's byte at 0xa8 is set the same way by that finalization, for each field taken from the parent. It is renamed to `inherited` (inferred). `field_0xa9` stays a placeholder.
+
+`UnkStrId name` is unchanged, as the owner decided.
+
+### B. `CFunction::field_0x40` becomes `void* invoker_data` (inferred)
+- Invoke passes this field as the invoker's first argument: `invoker(invoker_data, object, args)`.
+- Every registration sets it to null.
+- Every invoker in `base/reflection/UnkReflValue.h` ignores that first parameter.
+
+Changes:
+- **Generator:** `tools/refl_attrs.py` (both places it emits the assignment) and the patterns in `tools/gen_reflection.py`, with their tests.
+- **Shared macro:** `DREAD_REFLECTED_FUNCTION_DESCRIPTION`.
+- **Hand-written registrations:** six files.
+
+`verify.py --regen gen_reflection` passes, and `src/reflection` regenerates unchanged because it goes through the macro. No RELOC line appears.
+
+### C. Local views of CFunction: not done
+These need changes beyond what this pull request may make:
+- **The destructor view in `reflection_FunctionAttrs_ovb0102.cpp`** stores the vtable pointer by hand. Defining the real `~CFunction` there would need the members' destructors (CRntVector, Attributes) to produce the same sequence. Not attempted.
+- **The move-constructor views** (`CClass/fn_7100096c80.cpp` and five more, listed below) need a move constructor on CFunction. That in turn needs one on `UnkStrId`, which has none and is kept as it is.
+  - `fn_7100097550.cpp`
+  - `CClass_ReserveFunctions_l097f80.cpp`
+  - `UnkReflFunctionArrayInsert_b62a1.cpp`
+  - `UnkReflFunctionIterMove_A1_b75.cpp`
+  - `UnkTU83/fn_71000dded4.cpp`
+
+The local views stay as they are.
+
+### D. Converters typed as `void(void* dst, const void* src)`
+- Every function passed at a converter position of the registration helpers was rewritten mechanically: 495 functions, one declaration each, across 162 files.
+  - `include/game/UnkTUInit.h`: `InitEnumConverters`, `InitConverter`, `InitConverterTo`, `InitConverterFrom`.
+  - `src/game_5821e4/UnkStaticInit.h`: `InitEnum`, `InitFlagSet`, `InitConversion`.
+  - `src/game_s7/UnkStaticInitS7.h`: `InitConversion`.
+- The helpers now take `base::reflection::TypeConverter::Function` and store it directly.
+- `FromUntypedDecl` is deleted. The alias `using UnkConversion = TypeConverter;` is deleted, and its uses in 115 files now name `TypeConverter`.
+- 21 converters already have typed definitions under real names, for example `AssignStrIdFromRntString` and `AssignRntStringVectorFromCString`. Their call sites cast to `TypeConverter::Function` instead of `void (*)()`.
+- No definition disagreed: all 495 had exactly one `void fn_X()` declaration.
+
+### Measurements
+**Census (`refl_families.py --census`), before and after:**
+
+| Sub-family | Functions |
+|---|---|
+| reflection-declared | 2,060 |
+| reflection-open | 8,193 |
+| reflection-functions | 79 |
+| reflection-undeclared | 11,888 |
+| reflection-other | 3,870 |
+
+The counts do not change.
+
+**First placeholder in reach:**
+- CFunction was `UnkReflFunctionVtbl` (2,943 functions) and is now `UnkStrId`, the type of `name` (2,943).
+- CVariable was `field_0xa8` (239) and is now `field_0xa9` (239).
+
+**UnkStrId probe** (a temporary local change, reverted, not committed): `name` and `GetName()` were retyped to `CStrId`.
+- 0 functions leave `reflection-open`.
+- All 2,943 functions behind CFunction fall to the next placeholder, CVariable's `field_0xa9` (3,178 functions in all).
+
+### Check line
+- **Before:** 97314 functions in src/: O 96399, m 572, M 342, W 1. Relocations: 0 mismatched; unchecked hand-written 12256 and generated 27372, both at the ceiling.
+- **After:** identical before the merge of origin/main. After it: O 96405, m 567, M 342, W 1. Relocations: 0 mismatched; unchecked hand-written 12268 and generated 27372, both at main's ceiling. `--update` writes no status rows of its own, so this is main's state.
+- No status changes.
+
+**Gates:**
+- passed: `rename.py --check`, `rename_global.py --check`, `decl_check.py --strict --base origin/main`, `struct_check.py --base origin/main`, `fakematch.py --unset --strict`, `gen_commands.py --check`, `policy_check.py --base origin/main`
+- tests: test_gen_reflection, test_refl_attrs and test_refl_families (119 tests) pass
+
+**Match five minor functions: kind-before-key lookups and the shot pick (#953, 2026-12-05).**
+
+Five `NON_MATCHING(minor)` functions now match byte for byte (status m -> O). Their comments are gone, and their `data/functions` rows and `data/equivalence.csv` entries are updated.
+
+### Matches
+- `0x71002e55e8` (CLookAtEntityControl look-at target): the kind global is read into a local before the id, and the addressed kind is set from that local after it.
+- `0x710115fe20` (CLifeComponent): same lookup recipe; earlier tables had skipped it.
+- `0x7101066438` (UnkTU2661): same lookup recipe; earlier tables had skipped it.
+- `0x710112c4d8` (CSpawnPointComponent weak target): same lookup recipe; earlier tables had tried it without this order.
+- `0x7100ed6448` (CTunableShotManager shot pick), two fixes:
+  - It returns the picked shot. Its lifted callers use the return value, and the original leaves it in the return register.
+  - The squared distance adds the x and y terms first, then adds the z term in a second statement, with the start point read into locals first.
+
+### Tried, not matched (sources restored)
+
+| Function | Class |
+|---|---|
+| `0x710012436c` | vertex address order of the shared edge computation |
+| `0x7100d617d8` | FP scheduling, commutative operands |
+| `0x7100835a74` | vtable load hoisted; argument store order |
+| `0x7100e71858` | registers in a copy loop |
+| `0x7100b455b8` | GOT and select scheduling in a sound helper |
+| `0x710000cf10` | load order of loop-invariant keys |
+| `0x71010401e0` | PushBack helper registers (a by-value parameter was tried) |
+| `0x7100497b38` | loop latch; increment forms tried |
+| `0x7100fbaeb0` | one inline destructor needs opposite compare orders in two contexts (3 -> 2) |
+| `0x71006049a4` | matches only with a double-negation steering form, not kept |
+| `0x71001bab30` | and-reduction order of an unrolled loop |
+| `0x7100e3cee0` | FP registers and load order; reordering the stores did not help |
+| `0x710122cc20` | address-register scheduling of six pair stores |
+
+### Skipped, by class (25)
+- FP scheduling: 9 (one permute reached 14 -> 7, only with messy forms)
+- Register choice or argument copies: 4
+- Independent store order: 3 (one permute reached 11 -> 6, only by moving a global store)
+- Loop induction or latch: 3
+- Address or constant scheduling: 2
+- Registers inside a shared inline helper that matches in another caller: 2 (CRntDictionary::Insert, Enqueue)
+- Destructor vptr store scheduling: 1
+- Permute reached only 14 -> 12: 1
+
+### Bands
+- 10-14 differing instructions: all 32 untried functions triaged; 1 matched, 7 tried, 24 skipped. None left untried.
+- 15-19: 6 of 24 triaged; 1 matched, 4 tried, 1 skipped. 18 left untried.
+- Earlier-table retries under the new finding: 3 matched, 2 tried.
+
+### Reusable findings
+1. **Lookup through `fn_7100deba8c` / `fn_7100debbc8` with `&key, &kind`.** It matches when written in this order:
+   - read the manager;
+   - read the kind global into a plain local;
+   - read the key or id;
+   - declare the addressed `alignas(8) u32 kind` from that local.
+
+   The original loads the kind before the key and stores it after. Older files that held the kind global's address in a pointer local, or read it at the declaration, were the near-misses.
+2. **A minor whose original leaves a value in `x0` at its return may be a non-void function.** Check its callers (the lifted callers show it).
+3. **For a sum of squares where the original finishes x and y before loading z,** write the z term as a separate `+=` after the x/y sum, with the subtrahend point read into locals first.
+
+### Check
+`check.py --update` (before the merge of main): 97314 functions in src/: O 96404, m 567, M 342, W 1; 567812 relocations checked, 0 mismatched; unchecked at the ceiling (hand-written 12256, generated 27372). No REGRESSION, DUPLICATE or RELOC line. After merging main, all five still match under trymatch. decl_check --strict, struct_check, fakematch --unset --strict and rename --check all pass.
+
+**Land 0x7100f8e1ac on a raised ceiling (inline pool helpers' guards and statics) (#952, 2026-12-05).**
+
+Lands 0x7100f8e1ac (`src/game/UnkTU2604/fn_7100f8e1ac.cpp`, the sound map's insert, 1,244 bytes) as a byte match, `U` to `O`. The recipe sweep (#949) matched its bytes with the index-first bucket address and held it in `drafts/`, because `check.py` reported 12 unchecked relocations above a ceiling of 0.
+
+**The ceiling.** One row is added to `data/reloc_ceiling.csv`: `0x7100f8e1ac,unresolved,12`. The coordinator read all 12 targets from `check.py`'s own result for the object before raising (the worker raised nothing):
+
+| Count | Target | What it is |
+|---|---|---|
+| 6 | guard variable for `base::global::EnsureStringPool()::s_holder` | guard of an inline helper's static |
+| 2 | `base::global::EnsureStringPool()::s_holder` | static of an inline helper |
+| 3 | guard variable for `base::global::EnsureFilePathPool()::s_holder` | guard of an inline helper's static |
+| 1 | `base::global::EnsureFilePathPool()::s_holder` | static of an inline helper |
+
+All 12 are GOT references. Every one is a guard variable or a static of an inline helper defined in a header, which is the class the owner approved on 2026-12-04 for a coordinator-run raise (the same helper as #937). None is the function's own local static, a vtable or anything else. No other ceiling row changes.
+
+**How it was done.** `drafts.py promote --write` moved the draft to `src/` (its row leaves `drafts/INDEX.csv`); `check.py --version 2.1.0 --update` without a raise listed the 12; `check.py --version 2.1.0 --update --raise-reloc-ceiling 0x7100f8e1ac` then exited 0.
+
+**Check summary.** `97315 functions in src/: O 96400, m 572, M 342, W 1`; 0 mismatched relocations; no `REGRESSION`, `DUPLICATE`, `RELOC`, `REFS` or `UNCHECKED` line; unchecked hand-written 12,268 at a ceiling of 12,268 (12,256 before, plus these 12).
+
+**Reusable.** A byte-matching function that constructs string ids and file-path ids inline carries these guard and holder references until `check.py` can verify inline-helper statics at shared addresses (`docs/reviews/2026-12-01/followups.md`, item (p)).
+
+**Give CVariable, TypeConverter and CFunction typed layouts (#951, 2026-12-05).**
+
+A layout batch on the reflection core: the three record types the typed reflection dictionaries hold get real
+members, with no byte change (check line identical before and after, 0 relocation mismatches, ceiling unchanged).
+
+### Layouts
+
+**CVariable** (`include/base/reflection/ReflectedAttributes.h`, 0xb0; engine name from its reflection description)
+
+| Offset | Member | Evidence |
+|---|---|---|
+| 0x00 | `global::CStrId name` | AddReflectedField stores it (inferred name) |
+| 0x08 | `u32 offset` | 0xffffffff for a property; the field walk and value read/write use it (inferred) |
+| 0x10 | `const CType* type` | inferred |
+| 0x18, 0x28 | `InlineValue getter, setter` | new 16-byte `InlineValue {u64 storage; const CType* type;}` (inferred name): the accessor's index among the class's functions (fn_71000e8118 / fn_71000e8180), then a `const CFunction*` once fn_71000e7e54 resolves it |
+| 0x38 | `Attributes attrs` | default type is the field's type (fn_71000e6e4c) |
+| 0x70 | `Attributes element_attrs` | the keys registered there are element-level ones (inferred) |
+| 0xa8, 0xa9 | `bool field_0xa8, field_0xa9` | placeholders: cleared by the constructor, copied by the copy; no reflection function reads either |
+
+`Attributes` gains the constructor the field constructor uses (`values(0x3e)`, default type, target).
+The field constructor, the class resolve pass, the field walk (`UnkTU85_Field_ovb0221.cpp`, `CClass_Resolve.cpp`,
+`UnkFunctionRefs_Resolve_b52.cpp`, `CClass_Finalize_A1_b71.cpp`) now take `CVariable*` and use these members; the
+local views `UnkTypedWord85`, `UnkAttrContainer85`, `UnkFieldNew85` and `UnkReflClassEntry` are gone.
+`attrs_0x70` becomes `element_attrs` in the generator (`tools/refl_attrs.py`) and `src/reflection/` is regenerated.
+
+**TypeConverter** (was `UnkConverter`; `include/base/reflection/UnkReflConverter.h`, 0x20; name inferred: no
+RTTI, string or MEDS name exists)
+
+| Member | Evidence |
+|---|---|
+| `void* from, to` | the source and target types' name keys (CType_AddConversion, the conversion lookups) |
+| `Function convert`, `using Function = void (*)(void* dst, const void* src)` | called as convert(dst, src) by fn_710009d7a8, CType_AssignOrConvertValue, fn_710009da40; `CType.cpp` now calls it with no cast |
+| `TypeConverter* next` | the registry list (fn_71000a16c4) |
+
+The class rename touches every user (about 60 files). The game_s1 initialisers that assign `.convert` directly
+now declare their converters with the true `(void* dst, const void* src)` signature. About 480 other converter
+functions, in about 170 files, are still declared `void fn_X()` (the placeholder form) and pass through the
+registration helpers (`game/UnkTUInit.h`, `game_5821e4/UnkStaticInit.h`, `game_s7/UnkStaticInitS7.h`). Those
+helpers store them through `base::reflection::FromUntypedDecl`, which only restates the type and goes once those
+declarations are typed. `UnkConversion` stays as an alias of TypeConverter in about 110 static initialisers for
+the same follow-up.
+
+**CFunction** (0xb8; engine name): `u8 unk_0x50[0x62]` becomes `Attributes attrs` (0x50; slots 8 and 9 return it)
+and `CRntVector<Attributes> param_attrs` (0x88; slots 10 to 12). The two bytes slots 3 and 4 return are now
+`bool field_0xb0, field_0xb1` (placeholders: fn_710009b594 sets them 1 and 0; no registration sets them). The
+trailing padding `unk_0xb4[4]` is dropped. The definition moves below `Attributes`, which it now holds by value.
+
+### Remaining placeholders in reach
+
+- CFunction: `UnkReflFunctionVtbl vtbl` (the census's first placeholder through CFunction: 2,943 functions); the
+  owner-kept `UnkStrId name`; `field_0x40` (written by the generator, so a rename needs a generator change);
+  `field_0xb0/0xb1`.
+- CVariable: `field_0xa8/0xa9` (239 functions).
+- TypeConverter: none in the type; the `void()` converter declarations and the `UnkConversion` alias in the users.
+- `reflection_FunctionAttrs_ovb0102.cpp` and `CClass/fn_7100096c80.cpp` still keep their own views of CFunction.
+
+### Census (`refl_families.py --census`)
+
+| Sub-family | Before | After |
+|---|---|---|
+| reflection-declared | 1,528 | 1,528 |
+| reflection-open | 8,725 | 8,725 |
+| reflection-functions | 79 | 79 |
+| reflection-undeclared | 11,888 | 11,888 |
+| reflection-other | 3,870 | 3,870 |
+
+The first placeholder through CType (`UnkConverter`, 5,128 functions before) is gone. Those functions are still
+open: CType now reaches CFunction's `UnkReflFunctionVtbl` (2,943) and its kept `UnkStrId name`, so CFunction holds
+the reflection-open count.
+
+### Check
+
+Before: `97313 functions in src/: O 96391, m 579, M 342, W 1`, 0 relocation mismatches, unchecked hand-written
+12256 / generated 27372 (ceiling the same).
+After (this branch alone): the same line, the same relocation counts. After merging origin/main (six minors
+matched there): `O 96397, m 573, M 342, W 1`, 0 mismatched, unchecked counts unchanged. fn_710009d7a8 (minor, 16.4%) keeps its verdict.
+
+Gates: `check.py --update`, `rename.py --check`, `rename_global.py --check`, `decl_check.py --strict --base
+origin/main`, `struct_check.py --base origin/main`, `fakematch.py --unset --strict`, `gen_commands.py --check`,
+and the unit tests of `refl_attrs` and `gen_reflection` (100) all pass. `refresh.py --check` reports only the
+merging session's docs as behind (journal, handoff, status card, unit table).
+
+**Name the chained hash set, its block pool and the pool's free list (#950, 2026-12-05).**
+
+A layout batch for the engine's pooled hash set and its block allocator, which every `CStrId` user reaches
+through the string pool (`StringPoolSet`). No code changes: every edit is a name, and `check.py` counts are
+the same before and after.
+
+### The layout, in words
+
+- **`base::global::ChainedHashSet<Node>`** (was `UnkBucketSet`, 0x50; `include/base/global/ChainedHashSet.h`):
+  an intrusive chained hash set. A bucket array of node chains (a key's bucket is the key modulo the
+  array's capacity), the first non-empty bucket and its first node (where a walk starts), the node
+  allocator and its flags, the node count, and a version every insertion and removal bumps. Members were
+  already named; unchanged.
+- **`base::global::PooledChainedHashSet<Node>`** (was `UnkPooledBucketSet`, 0x90): the set followed by the
+  `BlockPool` its nodes come from; once set up, the node allocator points at the pool. One layout for
+  every instantiation (string pool, file cache set, resource registry, UnkTU83/88/2729, CBTObserverComponent
+  and others); the template only changes the node type.
+- **`base::BlockPool`** (was `UnkBlockPool`, 0x40; `include/base/BlockPool.h`): an allocator of fixed-size
+  blocks from one buffer taken from `parent`. `field_0x38` is now **`used_blocks`** (the allocate slot
+  counts a block out on success, the free slot counts it back, slots 15 and 17 return it, slot 16 clears
+  it, slot 20 returns `elem * used_blocks`). `field_0x3c` is now **`ignore_frees`** (when set, the free slot
+  only uncounts a block and leaves the free list alone; every owner sets it before freeing its nodes one by
+  one on destruction, since the whole buffer goes right after).
+- **`BlockFreeList`** (was `UnkBlockFreeList`, 0x28; `include/base/BlockFreeList.h`): `field_0x10` is now
+  **`first_free`**, the index of the first free block (equal to `count` when none is free); each free
+  block's first word holds the index of the next free one.
+
+### Names and their evidence
+
+All names are **inferred** from use (marked so in the comments at the declarations and in
+`data/names.csv` / `data/global_names.csv`):
+
+| Old | New | Evidence class |
+|---|---|---|
+| `UnkBucketSet`, `UnkPooledBucketSet` | `ChainedHashSet`, `PooledChainedHashSet` | inferred (insert, find, erase, walk) |
+| `UnkBlockPool` (`field_0x38`, `field_0x3c`) | `BlockPool` (`used_blocks`, `ignore_frees`) | inferred (the pool's vtable slots) |
+| `UnkBlockFreeList` (`field_0x10`) | `BlockFreeList` (`first_free`) | inferred (init, pop, push) |
+| `fn_710008377c`, `fn_71000837f4`, `fn_710008378c` | `BlockFreeList_Construct`, `_Reset`, `_Init` | inferred |
+| `fn_7100083804`, `fn_7100083834`, `fn_7100083854` | `BlockFreeList_Pop`, `_Push`, `_IndexOf` | inferred |
+| `fn_71000800dc` | `StringPoolSet_Destroy` | inferred (the set's destructor; defined only in `src/lifted`, which keeps the address) |
+| `g_unk_7101a1a4c8` | `g_block_pool_vtable` | inferred (precedent: `g_inline_string_*_allocator_vtable`) |
+
+No engine name was found. Reflection names `base::global::CRntPooledDictionary<K, V>`, but its one
+collection description (CBreakableTileManager's tile-group map) gives it 0x88 bytes, its count at +0xc and
+an ordered list walked from +0x40, where this set is 0x90 bytes with its count at +0x44: not this type. The
+pool's vtable has no RTTI and no string names it.
+
+Headers moved with `git mv`: `UnkBucketSet.h` -> `ChainedHashSet.h`, `UnkBlockPool.h` -> `BlockPool.h`,
+`UnkBlockFreeList.h` -> `BlockFreeList.h`; all includes and the ~90 users in `src/`, `include/` and
+`drafts/` follow. `CActionSet`'s constructor unit kept a private copy of the pool's layout
+(`UnkActionBlockPool_b0104`); it now uses `base::BlockPool` (the three functions still match).
+
+### Still placeholders, and why
+
+- The generated clones (`src/clones/`) still name the vtable `g_unk_7101a1a4c8` in their traits: generated
+  code, so it follows when `gen_clones.py` next runs with the global map (not run here: another worker owns
+  the generators tonight). `src/lifted/` keeps address names by design.
+- Other copies of the same layouts in other units are left to their own batches: `UnkVoicePool_b56`
+  (opaque, `game/operator_new.h`), `UnkMemoryBlock_7100075730` (the pool's owns slot, in CRumbleManager's
+  unit), `base::UnkChainMap` (UnkCloneHelpers.h, the set's fields under other names), and several
+  `BlockFreeList` members of owner structs that spell the pool out field by field.
+- The pool's own vtable slot functions (`fn_7100075684` allocate, `fn_71000756d4` free, `fn_7100075730`
+  owns, ...) are lifted or in another unit and keep their address names.
+- `UnkStrId` stays a placeholder (owner's decision).
+
+### Measurements
+
+- `check.py --version 2.1.0 --update`, before (branch base): `97313 functions in src/: O 96391, m 579,
+  M 342, W 1`, 0 mismatched relocations, hand-written unchecked 12256 (ceiling 12256). After (with main
+  merged, which brings #947's six matched minors): `97313 functions in src/: O 96397, m 573, M 342, W 1`,
+  0 mismatched, hand-written unchecked 12256. No REGRESSION, DUPLICATE or RELOC line; status rows
+  unchanged by this branch.
+- `refl_families.py --census`: `reflection-declared` 1,528 -> 1,975 functions (16,244 -> 21,012 bytes);
+  `reflection-open` 8,725 -> 8,278. The first-placeholder line `StringPoolSet: UnkPooledBucketSet`
+  (450 functions) is gone; nothing in reach of a `CStrId` user is now listed among the first placeholders.
+- Gates: `rename.py --check`, `rename_global.py --check`, `decl_check.py --strict --base origin/main`,
+  `struct_check.py --base origin/main`, `fakematch.py --unset --strict` (0 files not compiled),
+  `gen_commands.py --check`: all pass.
+
+**Recipe sweep: two matches from the index-first bucket and loop-increment recipes (#949, 2026-12-05).**
+
+A sweep of the recipes from #946 and #947 over the unmatched functions: the `NON_MATCHING(minor)` functions not already recorded by the earlier near-miss tables, drafts with similarity 95 or more or 12 or fewer differing instructions, and functional or major functions whose text shows recipe 1 or 2. About 50 hits were read; 28 were tried with an edit. Two functions now match and land; a third matches but is held.
+
+### Per recipe
+
+| Recipe | Hits | Tried | Matched |
+|---|---|---|---|
+| 1. Index-first bucket address | 22 | 18 | 2 (fn_7100feeb84 lands; fn_7100f8e1ac held) |
+| 2. Byte storage by element offset | 1 | 1 | 0 |
+| 3. `u8` to `bool`, real virtual call | 0 | 0 | 0 |
+| 4. Assign one built vector | 1 | 1 | 0 |
+| 5. Post-increment in the subscript | 2 | 2 | 1, inverted (fn_7100d4a418) |
+| 6. `char*` arithmetic | 1 | 1 | 0 |
+| 7. Read once, branch/sum order | 4 | 4 | part of fn_7100feeb84 |
+
+### Matched
+
+- **0x7100d4a418** (`NON_MATCHING(minor)`, was 19 differing instructions): the inner loop that drops each item's reference was written `while (j < n) DropRef(items[j++]);`, which puts the index increment before the call. The original increments after the call, so a plain counted `for` loop matches. This is recipe 5 inverted. The function loses its `NON_MATCHING` comment, and its `tested` row in `data/equivalence.csv` is pruned.
+- **0x7100feeb84** (draft, 83 differing instructions): both the slot lookup and the insert write the bucket index first (`hash % capacity + data`). That brought it to 72. The rest was the record's address: it is now taken (`&Insert(...)->value`) inside the scope of the temporary empty value, before that value's destructor runs, instead of keeping the node and taking the member after the scope. The draft's local forward declarations are replaced by `include/game/UnkIdMap_b0213.h`, which gains the declaration of `fn_7100feee0c` with its definition's signature (its definition in `UnkTU2640_Paths_ovb0213.cpp` still matches 18 of 18). Promoted with `drafts.py promote --write`.
+
+### Held
+
+- **0x7100f8e1ac** (draft, 8 differing instructions): the index-first bucket address makes its bytes match. But check reports 12 unresolved relocations above a ceiling of 0. They are the GOT references to the guard variables and holders of the inline statics in `EnsureStringPool()` and `EnsureFilePathPool()`. The ceiling was not raised, so the function stays in `drafts/`, with this note in `drafts/INDEX.csv` (difference `match`, 0 differing instructions).
+
+### Tried and not matched
+
+- **Recipe 1 did not apply where the count load was already in place.** In most hits the bucket arithmetic already matched, and the difference lay elsewhere:
+  - fn_71000d6c94: registers.
+  - fn_7100f02740: control flow, 251 to 239.
+  - fn_710119cb44: 45, unchanged.
+  - fn_7101005fcc: the move constructor's store order, 3.
+  - fn_7100088360: 4, unchanged.
+  - fn_7100f86fec: 5; its barrier is needed, without it the count is 82.
+  - fn_7100f00af4: 79, unchanged.
+  - fn_7100e1cbdc (functional): a count-down loop, 2.
+  - Drafts: fn_7100e13abc (3), fn_7100f8e688 (58), fn_71010fee24 (97 to 92), fn_7100eea7b0, fn_7100882cdc, fn_71011a7fcc, fn_710100375c, fn_7100f89818, fn_7100e0c0d4 and fn_7100103210, none of which changed meaningfully.
+- **Recipe 2:** fn_71002b2f68 stays at 10; its source and destination pointer registers are swapped.
+- **Recipe 4:** fn_71001b7eb4 stays at 42 with the up and right axes assigned as built vectors.
+- **Recipe 6:** fn_7100430830 went from 12 to 42 with `char*` arithmetic; the integer form is the original's.
+- **Recipe 7:**
+  - fn_71001c113c: 2 to 6, worse.
+  - fn_7100076acc: 14 to 60, worse.
+  - fn_71011b9a1c: 1, unchanged; the CStrId destructor's compare operand order.
+  - fn_7100004ef0 (functional): 21 with the increment moved out of the subscript.
+- **Skipped after reading:**
+  - The bucket is reached through a helper call: fn_7100e91018, fn_710119a610.
+  - The code is already index-first: the CSoundSystemATK functions, the UnkTU99 drafts.
+  - Very far off: fn_71001c9718 (1214 differing), and drafts under 15% similarity.
+
+### New recipes
+
+- **The inverse of recipe 5.** A loop whose call takes `items[j]` and whose increment the original schedules after the call is a plain `for (j = 0; j < n; j++)` loop, not `items[j++]`.
+- **Take a member's address inside the scope.** When an insert's result is used after a temporary dies, take the member's address (`&Insert(...)->value`) inside the temporary's scope, not the node pointer to dereference later.
+
+### Check
+
+`check.py --version 2.1.0 --update`, run after merging main: exit 0, with no REGRESSION, DUPLICATE or hand-written RELOC line. The summary line:
+
+`97314 functions in src/: O 96399, m 572, M 342, W 1`
+
+The one `W`, fn_71008d30e4, comes from main and is not touched here.
+
+Other gates:
+- `decl_check.py --strict --base origin/main`: PASS.
+- `struct_check.py --base origin/main`: PASS.
+- `fakematch.py --unset --strict`: exit 0, 0 files not compiled.
+- `rename.py --check`: 0 problems.
+
+**Give the string pool its layout: StringPool with typed members (#948, 2026-12-05).**
+
+The string pool behind `CStrId` gets one layout under one name. `StringPoolStorage` used to hold `u8 bytes[0xe8]`, described only by placeholder views in `include/base/global/UnkStringPoolBody.h`. It now holds aligned storage of a `StringPool` and reaches it through `Pool()`. Storage rather than a member is deliberate: the original's constructor builds the pool member by member, borrowing the empty entry's string, and its destructor tears the set down with one out-of-line call. Members with their own constructors and destructors would emit code the original does not have. A comment on the field says this.
+
+### Layout (`include/base/global/StringPool.h`, 0xe8 bytes; offsets static_asserted)
+
+- `StringPool`
+  - `published_in` (+0): the global the pool publishes itself in, last thing in the constructor, and clears in the destructor.
+  - `unused_flag` (+8): a byte set to false and never read.
+  - `empty` (+0x10): the empty string's `StringPoolEntry`.
+  - `set` (+0x58): a `StringPoolSet`.
+- `StringPoolSet` is `UnkPooledBucketSet<StringPoolNode>`: the chained hash set and its node block pool.
+- `StringPoolNode` (0x58 bytes): `key` (the CRC-64), `entry` (a `StringPoolEntry`) and `next`.
+- `StringPoolEntry` moves from `CStrId.h` to this header, unchanged.
+  - The duplicate view `UnkStringEntry` is folded into it, with `buffer` becoming `string` and `tail.field_0x44` becoming `reads`.
+  - Every user in `src/` and `drafts/` now names `StringPoolEntry` and its members directly.
+  - Two `CPowerBombBlockLifeComponent`/`CBigFistAttack` files are touched in comments only. That file keeps a local alias of the same name for its own type.
+
+### Names and evidence
+
+No string, RTTI or reflection names this pool. Every name is **inferred** from the code, and the header comment says so: `StringPool`, `StringPoolNode`, `StringPoolSet`, `published_in`, `unused_flag`, `empty`, `set`, `key`, `entry`, `next`. `StringPoolEntry` and its members were already inferred names.
+
+One function is renamed through `tools/rename.py`, also **inferred**: `0x7100080578` `fn_7100080578` → `StringPoolSet_Reserve`. It frees the set's node memory, gives the node pool room for the given node count, makes the pool the node allocator and sizes the bucket array.
+
+### Headers
+
+- `include/base/global/StringPoolInternals.h` (new) holds the helpers the pool's own functions use: the bucket reference and iterator, the string-buffer helpers and the string heap.
+  - They were in `StringPool.h` before.
+  - `CStrId.h` no longer reaches them.
+  - Their users include the new header.
+- `include/base/UnkBlockPool.h` (new): `base::UnkBlockPool` moves out of `UnkCloneHelpers.h`, unchanged.
+  - This breaks the include cycle `UnkBucketSet.h` → `UnkCloneHelpers.h` → `CStrId.h`.
+- `include/base/global/UnkStringPoolBody.h` is deleted.
+
+### Matches
+
+Three functions in the pool's unit went from minor to matching once they could use the typed layout. Their `data/equivalence.csv` rows were pruned with `equiv_test.py --prune --write`.
+
+- `fn_710007fe68`, the pool constructor. The empty entry's node is now built with `StringPoolEntry`'s implicit copy constructor from `pool->empty`, which reproduces the original's two memberwise copies around the string copy.
+- `StringPool_Release`.
+- `StringPoolSet_Reserve`. Its bucket copy is now a pointer-stepping loop that reloads the count after each copy, as the original does.
+  - Its one empty barrier stays. Removing it loses the match, because the original forms the node pool's address again after the allocation.
+  - A comment above the barrier says this.
+
+No union, offset cast or inlining attribute was added to hold bytes.
+
+### Still placeholders, and why
+
+- `UnkPooledBucketSet`/`UnkBucketSet` (`include/base/global/UnkBucketSet.h`), `base::UnkBlockPool` (`field_0x38`, `field_0x3c`) and `UnkBlockFreeList`.
+  - This is the shared hash-set template used by the file cache, the resource registry and others.
+  - Reflection's `CRntPooledDictionary` may be this form, but nothing ties the name to the layout yet.
+  - `field_0x3c` is set true before teardown, and its role is not established.
+- `fn_71000800dc`, the set's teardown. Its only definition is generated (`src/lifted/`), so it is not renamed here.
+- `g_unk_7101a1a4c8` (the block pool's vtable) and the free-list helpers `fn_710008377c`, `fn_71000837f4` and `fn_710008378c`.
+- The offset-cast helpers in `StringPoolInternals.h`, which `CStrId.h` does not reach.
+- `UnkStrId`, unchanged, per the owner's decision.
+
+### Census (`tools/refl_families.py --census`)
+
+| Sub-family | Before | After |
+|---|---|---|
+| reflection-declared | 1,978 (21,044 bytes) | 1,528 (16,244 bytes) |
+| reflection-open | 8,275 (1,183,504 bytes) | 8,725 (1,188,304 bytes) |
+
+The typed pool brings a placeholder into reach of `CStrId` users. The census counted the old `u8` blob as clean, but it now walks `CStrId` → `StringPoolStorage` → `StringPool` → `StringPoolSet` and stops at `UnkPooledBucketSet`. That placeholder is the first one for 450 functions (4,800 bytes), which move from declared to open. Naming the shared bucket-set template, block pool and free list would bring them back. That is a separate piece of work with more users than the string pool.
+
+### Check
+
+- Before: `97313 functions in src/: O 96380, m 590, M 342, W 1` (committed statuses).
+- After: `97313 functions in src/: O 96383, m 587, M 342, W 1`.
+- No REGRESSION and no DUPLICATE.
+- Unchecked relocations are unchanged: hand-written 12256 and generated 27372, at the ceiling.
+- `rename.py --check`, `rename_global.py --check`, `decl_check.py --strict --base origin/main`, `struct_check.py --base origin/main`, `fakematch.py --unset --strict` and `gen_commands.py --check` all pass.
+
+**Match six minors: bucket addresses index first, a stack top in its byte storage (#947, 2026-12-05).**
+
+The next pass over `NON_MATCHING(minor)` functions after #946: the minors that differed by 5 to 9 instructions and that none of the earlier tables (#934, #935, #938, #939, #946) had tried or skipped. All 55 of them were triaged; six functions now match (status m to O), one of them a function #946 had skipped, to which the new finding below clearly applied. Their rows in `data/equivalence.csv` are pruned. No header changes, no new barrier, `volatile`, offset cast, union, inlining attribute or `goto`.
+
+### Matches
+
+| Address | File | What did it |
+|---|---|---|
+| 0x71011bd7b8 | src/game/UnkTU2744/fn_71011bd7b8.cpp | The bucket address is written index first, `hash % capacity + buckets`, instead of `&buckets[hash % capacity]`: the original loads the bucket count, divides, and only then loads the bucket array. |
+| 0x7100a6faf0 | src/game/CAccessPointComponent/fn_7100a6faf0.cpp | The same, in the map's `Find`. |
+| 0x7100f8e8f8 | src/game/UnkTU2604/fn_7100f8e8f8.cpp | The same, in the map's `Insert`. |
+| 0x710109dd6c | src/game/UnkTU2669/fn_710109dd6c.cpp | The same, in the file's `Bucket` helper. |
+| 0x7100b8c61c | src/game/CActionSet.cpp | The same, in `FindNode` (#946 skipped it as scheduling inside the file's hash helper). |
+| 0x71000f07fc | src/game/UnkTU94/fn_71000f07fc.cpp | The context stack's `Top()` indexes its byte storage by the element offset (`&storage[(count - 1) * sizeof(Entry)]`) instead of casting the storage to an entry array and indexing that; the unused `entries()` helper is gone. |
+
+### Tried and not matched (15 in the band, and one retried)
+
+- Load scheduling in a hash lookup inside a loop, the index-first form having no effect: fn_7100100e74, fn_71001010e8 (a by-reference key made it worse). fn_7100087ddc (tried in #935) also stays at 3: its difference is the GOT load.
+- fn_7100015b6c: naming `values[0]` in the empty case fixes the returned select (5 to 3); the first word of the copied record is still loaded before the destination address.
+- fn_710023b424: the copy slot's function-pointer reload and the slot address; a copy constructor gives the same code.
+- fn_71007b583c: an FP store against a divide, and register choice; computing the ratio from the clamped local changes nothing.
+- fn_7100e906bc (a GOT load before field loads) and fn_7100ee4f84 (a mask and the order of two csels for call arguments): the natural forms made them worse.
+- fn_710012ed30: the order of `v - eps` and `v + eps`; four source forms, no change or worse.
+- fn_71003e8e28: which register carries the return value on a tail path; two return forms, no change.
+- fn_710043a4ac: six zeroing stores come out in reverse order; value-initialised members and a vector constructor give the same code (fn_710060c720 is its twin, skipped).
+- fn_7100700594: FP register choice of the two phis in a dot product; sum and product orders change registers only.
+- fn_71009518d8: the y component of a vector result is computed before x; a negated-direction form made it worse.
+- fn_7100b2eaac: argument scheduling of a virtual call; the file's `SendEvent` made it worse.
+- fn_71003f2710: the load order of an indexed entry; index first made it worse; one permute run, 9 to 8.
+- fn_7100b94bec: GOT load scheduling and a select's operands; the select written the other way changes nothing.
+
+All touched files of these were restored, so their `proved` or `tested` rows stay current.
+
+### Skipped by triage (35)
+
+- Loop-latch or induction updates: 10.
+- Register choice only (constants, callee-saved registers, struct copies, FP): 10.
+- Scheduling of independent loads, address computations or argument set-up: 8.
+- Argument copies into callee-saved registers: 3.
+- Order of independent stores or constant materialisation: 3 (one the twin of fn_710043a4ac).
+- Operand order of a 2D array row's address: 1.
+
+In all, 55 triaged in the 5-to-9 band: 5 matched, 15 tried, 35 skipped; outside it, fn_7100b8c61c matched and fn_7100087ddc was retried under the new finding. The stop rule (50 triaged) was reached at the end of the band, so the 34 untried minors of the 10-to-14 band are left for the next pass.
+
+### Reusable findings
+
+- **Bucket address index first.** A chained map's bucket written `hash % capacity + data` (the integer first, as the file `UnkTU99_SoundIds_ovb0185.cpp` already did) loads the count, divides and then loads the array, as the original does; `&data[hash % capacity]` loads the array first (C++17 sequences the array before the index). It matched every such lookup that had a null test of the bucket or ran once; the two inside a loop over keys (fn_7100100e74, fn_71001010e8) did not move.
+- **Index a byte storage by the element offset.** An array of entries stored as bytes (to sit at an unaligned offset) is read as `reinterpret_cast<Entry*>(&storage[i * sizeof(Entry)])`, not through a cast of the whole storage; the original multiplies before adding the base.
+
+### Checks
+
+`check.py --version 2.1.0 --update` after `equiv_test.py --prune --write`: 97313 functions in src/, O 96394, m 576, M 342, W 1; 0 mismatched relocations; unchecked relocations at the ceiling (hand-written 12256, generated 27372); no REGRESSION, DUPLICATE or RELOC line. Its one warning, 8 minors with no equivalence row, concerns functions this branch did not touch.
+
+These pass on this branch: decl_check `--strict --base origin/main`, struct_check `--base origin/main`, fakematch `--unset --strict`, rename `--check`.
+
+**Match eight near-miss minors (5 to 9 differing instructions) (#946, 2026-12-05).**
+
+A near-miss pass over `NON_MATCHING(minor)` functions: first the three left in `src/game/UnkEnvironmentFade.cpp` after #939, then the minors that differed by 5 to 9 instructions (the band above the one #934, #935, #938 and #939 covered). Eight functions now match (status m to O); their rows in `data/equivalence.csv` are pruned. No header changes, no new barrier, `volatile`, offset cast, union or `goto`.
+
+### Matches
+
+| Address | File | What did it |
+|---|---|---|
+| 0x7100f98370 | src/game/UnkEnvironmentFade.cpp | The channel is started by hand with the done flag cleared before the duration is set, as #939 did for fn_7100f97f64, instead of through `Start`. |
+| 0x7100f98410 | src/game/UnkEnvironmentFade.cpp | The same: done flag first, then the duration and the progress. |
+| 0x71009f194c | src/game/CSceneComponent/CSceneComponent_b35.cpp | The owner's flag at +0x1b3 is a `bool` and slot 45 takes a `bool`: with `u8` the compiler loaded the slot before the argument. The slot is now called as a real virtual (`vf_45`) instead of through a cast table entry. The old note said an empty barrier was needed; it is not. |
+| 0x710074566c | src/game_lo/fn_71007455dc.cpp | The offset is assigned as one vector built from the three differences (`UnkVec3Result(pos[0] - p.x, ...)`) instead of three member stores from six float locals; that fixes the order the parent's position and `pos` are loaded in. |
+| 0x7100f06034 | src/game/CPickable/fn_7100f06034.cpp | The part is read into a named local before the three output stores, and z is computed with them, after x and y. (The permuter found the second half; the text was then rewritten as a developer would write it.) |
+| 0x7101238c14 | src/game/UnkTU2772/UnkTU2772_voice_ovb0149.cpp | The ring's write index is post-incremented in the subscript (`&n->entries[n->write++]`) instead of being copied to two locals. |
+| 0x710104dc8c | src/game/CFXPool/CDefinition/fn_710104dc8c.cpp | The used mask is read once into a local, and the free-slot branch comes first (`used != 0xffffffff`); the loop tests the local. Same behaviour: the loop stops at the first store to the mask. (Permuter clue, rewritten.) |
+| 0x7100160260 | src/game/UnkTU182/fn_7100160260.cpp | Three small changes: the file's offset helper adds to a `char*` instead of to an integer (base first), the texture size is summed in the order its fields are read, and the level count is clamped after the data pointer is computed (it then gets the original's register). |
+
+### Tried and not matched (12)
+
+- fn_7100f990e0 (UnkEnvironmentFade, 5): the done-first order makes no difference here; what differs is which argument is saved first into a callee-saved register and one address computed early. Permuter 5 to 5. Left as it was.
+- Scheduling around a call or a constant, no source form found: fn_71007bb208 (a constant against an address), fn_7101080d50 (GOT load against an FP constant), fn_7101137bf8 (argument set-up), fn_71012133d8 (a clamp's constant), fn_7100e10aac (two colour locals: declaring them in the other order fixes the schedule but swaps their stack slots; permuter 7 to 4).
+- fn_7100835c1c: the optimizer puts the cheap `kind != 2` test before the flag load; an early return does not change it.
+- fn_71001604e0: the switch's case blocks are laid out in another order; reordering the cases in the source does not move them.
+- fn_71003a4774: register order of a select between two string addresses; the condition and the select written the other way round change nothing.
+- fn_710016d59c: the vtable-before-value store order comes out of the permuter's text, but the argument copies into callee-saved registers and one independent store stay (permuter 9 to 4).
+- fn_71004e2000: FP load order around a vector returned in memory; the vector-local recipe that matched fn_710074566c has no effect here.
+- fn_71012004ac: FP multiply order (permuter 8 to 4 with a named local for the count; no readable form closer).
+
+All touched files of these were restored, so their `proved` or `tested` rows stay current.
+
+### Skipped by triage (27)
+
+- Loop-latch or induction updates: 9.
+- Order of independent stores: 6.
+- Commutative operand order or register choice only: 6.
+- Code inside an inline helper (UnkParallelFindSlotByValue, a file's `SetFov`, a file's `SetLevel`): 3.
+- Scheduling of independent loads or argument set-up: 2.
+- Twin of a function tried and not matched (fn_710081cc58, as fn_71007bb208): 1.
+
+In all, 47 functions triaged: 8 matched, 12 tried, 27 skipped. The stop rule (ten skips in a row) was not reached.
+
+### Reusable findings
+
+- **A `bool` read as `u8` can reorder a call.** When a byte argument is loaded after the callee pointer, check whether the field and the parameter are `bool`; the load moved to the original's place once both were.
+- **Assign a built vector.** Three member stores from float locals let the compiler interleave the loads; assigning one value built from the three expressions gives the original's load order (fn_710074566c). It did not help fn_71004e2000, where the vector comes back in memory.
+- **Post-increment in the subscript.** `&array[count++]` reads, increments and addresses in the original's order where two locals did not.
+- **Integer versus pointer offset helpers.** `reinterpret_cast<u64>(base) + offset` puts the offset first in the add; `static_cast<char*>(base) + offset` puts the base first.
+- The permuter's closer texts (`*.closer.cpp`, new since 2026-12-05) were the clue for three of the eight; each was rewritten by hand before keeping it.
+
+### Checks
+
+`check.py --update` (after `equiv_test.py --prune --write` and a merge of main) exits 0 with no REGRESSION, DUPLICATE, RELOC, UNCHECKED, REFS or EQUIV line; it still prints main's 8 EQUIV-UNJUDGED warnings. Summary: "97313 functions in src/: O 96388, m 582, M 342, W 1".
+
+These pass on this branch: decl_check `--strict --base origin/main`, struct_check `--base origin/main`, fakematch `--unset --strict`, rename `--check`.
+
+**Type the reflection descriptors' dictionaries as CRntSmallDictionary; record the 2026-12-05 read (#945, 2026-12-05).**
+
+### The read of 2026-12-05 and its row
+
+An independent read of `reflection-declared` (seed 2026120501, 20 of 4,368 functions) failed: 5 of 20 passed. All 15
+failures were on one shared type, `base::reflection::UntypedSmallDictionary` (`void* data`, `void* keys`), a member of
+`CType` (`m_conversions`) and of `CClass` (`m_fields`, `m_functions`). The read's row is appended to
+`data/family_reads.csv` as the reader proposed it (verdict fail, generator commit 799d8eac10a0).
+
+### A: the three descriptor dictionaries are `base::global::CRntSmallDictionary`
+
+`UntypedSmallDictionary` is gone. The three are the same engine class, `base::global::CRntSmallDictionary<K, V>`
+(the name reflection gives it; the attribute containers already use it as `CRntSmallDictionary<CStrId, CTypedValue>`),
+with different parameters:
+
+- `CClass::m_fields`: `CRntSmallDictionary<u64, CVariable>`. Keys are the field name's hash (the lookup by name compares
+  the `CName` hash), values the 0xb0-byte field descriptors (CVariable's own reflected description gives size 0xb0;
+  the class walks in unit 72 and CBaseObject step by 0xb0).
+- `CClass::m_functions`: `CRntSmallDictionary<CStrId, CFunction>`. Keys are the names (AddReflectedFunction compares
+  and retains them as string ids), values the 0xb8-byte `CFunction`s (its existing static_assert).
+- `CType::m_conversions`: `CRntSmallDictionary<u64, UnkConverter*>`. CType_AddConversion stores each converter the
+  static initialisers register under the target's key (data/names.csv), and the conversion lookups compare the target
+  type's name hash and call the converter's function.
+
+Evidence that the layout and inline code are the same: both had the same seven members in the same order; the
+constructors differed only in passing the growth step 10 as an argument, which `CRntSmallDictionary` sets by its
+default member initializer. The full check after the change (below) shows no status change; the cache reports only
+two objects whose bytes changed (the two hand-written sources whose symbol or iteration type changed), both still
+matching.
+
+Supporting changes:
+- `CRntSmallDictionary` gains `size()` (the count widened to 64 bits, which the generated property registrations use
+  as `m_functions.size() - 1`).
+- `CVariable` gains its last two bytes, `field_0xa8` and `field_0xa9` (bools the field constructor clears with one
+  16-bit store; CDaivoAIComponent's field registration sets the second), so `sizeof(CVariable)` is the 0xb0 its
+  description gives, with a static_assert. CDaivoAIComponent's local subclass for that flag is dropped.
+- `refl_FindField` reads the typed dictionary (moved after `CVariable`'s definition; it keeps its 64-bit index, which
+  `CRntSmallDictionary::Find`'s 32-bit one does not reproduce: tried, one function lost its match, reverted).
+- Hand-written users (`CType.cpp`, `CType_Helpers_ovb0053.cpp`, `fn_710009d50c.cpp`, `CClass_Resolve.cpp`,
+  `CClass_Finalize_A1_b71.cpp`, `fn_7100096c80.cpp`, `UnkFunctionRefs_Resolve_b52.cpp`, `fn_7100097550.cpp`,
+  `CBaseObject_Ctor.cpp`, `fn_7100023854.cpp`, `UnkTU85_Field_ovb0221.cpp`, `fn_71000f07fc.cpp`) read `values`/`keys`
+  through the typed members; local placeholder element views in unit 72 are replaced by `CVariable`/`CFunction`.
+  Seven drafts are updated to keep building.
+
+No generator changed; no generated file changed.
+
+### What still stands for something else
+
+- `UnkConverter` (`include/base/reflection/UnkReflConverter.h`): the conversion's type name is a placeholder (its
+  members `from`, `to`, `convert`, `next` are named; `convert` is `void (*)()`, so `CType.cpp` casts it once at the
+  call). Renaming it touches 67 files; not done here.
+- `CVariable` (`include/base/reflection/ReflectedAttributes.h`): `unk_0x0[0x38]` (the name, offset, type and the two
+  typed getter/setter index words, laid out under placeholders in unit 85), `attrs_0x70`, `field_0xa8`, `field_0xa9`.
+- `CFunction` (same header): `UnkReflFunctionVtbl` (`unk_0x0`, `vf_0x48`, `vf_0x58`), `field_0x40`, `unk_0x50`,
+  `unk_0xb4`, and `UnkStrId name` (a placeholder kept by the owner's decision).
+- Hand-written users still view the element types through local placeholder structs in places (`UnkReflClassEntry`,
+  `UnkClassEntry`, `UnkReflFunctionData`, `UnkConversionLookup`), with a `reinterpret_cast` at the call.
+
+### B: `StringPoolStorage::bytes` is not changed
+
+The pool body it stands for is laid out only under placeholders (`UnkStringPoolBody`, `UnkStringPoolState`,
+`UnkStringEntry` duplicating `StringPoolEntry`, `UnkPoolNode`, `UnkBucketSet`, `UnkPoolNodes` with `field_0x38`,
+`field_0x3c`, `UnkBlockFreeList`, `fn_7100080578`, `fn_71000800dc`), and `UnkStringPoolBody.h` includes `CStrId.h`.
+Typing the storage as the pool body would put all of those in reach of every `CStrId`. That is a class-sized job of
+its own (name the set, its node pool and the block free list from the matched pool functions), left for a follow-up.
+
+### C
+
+The stale "Members keep offset-based names" note in `CStrId.h` is removed. `StrIdInline.h` not being included by any
+header is intended: its own comment says only the code that calls one of its always-inline constructors includes it
+(the steering is opt-in per source and counted by `fakematch.py`); left as it is.
+
+### Census (`tools/refl_families.py --census`)
+
+| | before | after |
+|---|---|---|
+| reflection-declared | 4,368 | 1,978 |
+| reflection-open | 5,885 | 8,275 |
+
+The family shrinks because the rule follows a member's statement: the typed dictionaries now name their element
+types, and those carry placeholders. 5,128 functions have `CType: UnkConverter` as their first placeholder (everything
+that reaches `CType`, which reaches `CClass` through `ClassSetupFn`). A probe with the converter given a clean name
+(not committed) brings back only 85 (2,063): the next placeholder for 2,943 functions is `CFunction`'s
+`UnkReflFunctionVtbl`, and behind it `CFunction::name`'s `UnkStrId`, which stays by the owner's decision. So the
+functions a strict reader failed on `void*` are now open by the rule, for the right reason: their element types are
+still placeholders. Getting them back means a clean `CFunction` (and `CVariable`, `UnkConverter`).
+
+### Check
+
+Before: `97313 functions in src/: O 96380, m 590, M 342, W 1`; relocations 0 mismatched; unchecked hand-written
+12256, generated 27372. After (merged with main): the same line, `97313 functions in src/: O 96380, m 590, M 342, W 1`, 0 mismatched
+relocations, unchecked hand-written 12256 and generated 27372; no `REGRESSION`, `DUPLICATE` or new `RELOC`; no status
+row changed.
+
+Gates: `rename.py --check`, `rename_global.py --check`, `decl_check.py --strict --base origin/main`,
+`struct_check.py --base origin/main`, `gen_commands.py --check` and `fakematch.py --unset --strict` (5 reads, all marked as the original's) pass. No tool or generator touched.
+
+**Name the default allocator's free functions and CRntString's globals (library headers of reflection-declared) (#943, 2026-12-05).**
+
+The sampled read of `reflection-declared` on 2026-11-30 failed 9 of 20 functions through two library headers,
+`include/base/global/CStrId.h` and `include/base/global/CRntVector.h`. A survey on this branch (cut from
+`main` at bb3deb0e3) found every item that reader named already gone, through #755, #756, #758, #759, #761
+and #768:
+
+- CStrId.h: `g_string_pool` has no `asm` label (data/global_names.csv); `CStrId::Empty` returns
+  `g_empty_str_id`; `StringPoolEntry` is heap_copy / ref_count / string / copy_text / reads; `StringPool` is
+  published_in / unused_flag / empty.
+- CRntVector.h: `field_0x14` is `grow_on_access`; IAllocator's slots are named (Initialize, Finalize,
+  SetAllocationDisabled, IsAllocationDisabled, SetOwnerThread, GetOwnerThread, Allocate, Free, GetAllocationSize).
+- Also from that reader's notes: CType's `m_attributes` / `m_nextRegistered` are typed (`Attributes*`,
+  `CType*`), and `UnkReflNames.h` is no longer used anywhere.
+
+This PR names what was still left in these headers and in `CRntString.h`, which they reach through
+`StringPoolEntry::string`. Every name is **inferred**: the game has no RTTI, and no string, reflection entry
+or mercury-engine-data-structures entry names these functions or globals. The renames changed no code.
+
+Functions, through `tools/rename.py` (data/names.csv):
+- `InitDefaultAllocator` (0x7100083870), inferred. It creates the default allocator once over the memory
+  range it is given and starts it under the name "Default". The start-up code passes it the first 0x4e700000
+  bytes of the heap. 4 uses.
+- `AllocateObject` (0x71000839a0), inferred. It allocates `size` bytes, 8-byte aligned, from the default
+  allocator with the given flags. It is the single-object allocation: singletons created on first use are
+  built in it. Next to it, 0x7100083a50 frees a block that is not null. 940 uses in 719 hand-written files and
+  drafts.
+- `AllocateArray` (0x7100083ba0), inferred. It allocates the same way but sits next to operator new[]. Its
+  callers store an element count in front of the block and free it with operator delete[]. 38 uses.
+- `AllocateFrom` (0x7100083bc0), inferred. It allocates from the allocator it is passed, or from the default
+  allocator when that is null. 6 uses, including `port/runtime/src/heap.cpp`.
+
+Globals, through `tools/rename_global.py` (data/global_names.csv):
+- `g_rnt_string_empty_text` (0x7101647847), inferred. It is the empty text a CRntString copy points at, and
+  it is never freed. 8 uses.
+- `g_inline_string_256_allocator_vtable` (0x7101a194b8), inferred. It is the virtual table stored in the
+  allocator object that follows a string with 0x100 bytes of inline storage. 94 uses.
+- `g_inline_string_64_allocator_vtable` (0x7101a1b678), inferred. It is the same table for 0x40 bytes of
+  inline storage. 18 uses.
+
+The comments in the headers now say these names are inferred and describe each function.
+
+### What stays a placeholder, and why
+- `CStrId.h`: `UnkStrId`, by the owner's decision. Through `CFunction::name` it blocks 612 reflection-open
+  functions.
+- `CRntVector.h`: `fn_7100083b60`, `fn_7100083b80`, `fn_7100083c00`, `fn_7100083c30`. These are operator new,
+  new[], delete and delete[]: their names come from the symbol, and their status is `L`. They are spelled by
+  address on purpose, because on the port the C++ operator names belong to the runtime. `rename.py` does not
+  rename `L` rows. CRntVector and the functions in `reflection-declared` do not use them, but a reader who reads
+  the whole header will still see them.
+- Comments in these headers still mention the class names `base::UnkDefaultAllocator` and
+  `base::UnkSubAllocator` and the header `UnkStringPoolBody.h`. Renaming classes is not part of this PR.
+- Generated sources keep the old spellings, as `rename.py` does for every rename: `src/clones`, `src/lifted`,
+  and the CTunable blocks that `tools/refl_attrs.py` emits into `src/reflection`. None of those functions is in
+  `reflection-declared`.
+- Placeholders the 11-30 reader noted but did not count are left as they are:
+  - In `CClass.h`, `ReflectedObjectDestructorFirst::vf_0x10`: no evidence for what the slot does.
+  - In `CClass.h`, `fn_710009ec00`, which adds a type to its unit's registration list: 483 hand-written and 199
+    generated files.
+  - In `CClass.h`, `fn_71000978e4`, a gen_clones clone of the keyed find over `CClass::m_functions`.
+  - In `CClass.h`, the `DREAD_REFL_TAG` / `fn_##ADDR` macros, which belong to the generators' design.
+  - `CEvent::props`, a `u32` that `gen_classes` emits.
+
+### Census (`tools/refl_families.py --census`)
+- `reflection-declared`: 4,368 functions (438,900 bytes) before and after. `reflection-open`: 5,885 before
+  and after.
+- The figures did not move, as expected. The tool follows the names a function uses, and no function in
+  `reflection-declared` uses any of the names given here. The first placeholders in reach did not change
+  either. Leading them: `CActorComponent::pad_0x10` (1,520), `CBehavior: UnkRefCounted` (1,282),
+  `CCharClassComponent: UnkCharClassEntry_ovb0127` (1,076) and `name: UnkStrId` (612).
+- By the tool's rule, nothing in `CStrId.h`, `CRntVector.h` or `CRntString.h` blocks a function except
+  `UnkStrId`.
+
+### Checks
+- `check.py --version 2.1.0 --update`, before and after each group of renames:
+  `97312 functions in src/: O 96377, m 592, M 342, W 1`, with 0 mismatched relocations and 39650 unchecked,
+  the same as the baseline. No REGRESSION, DUPLICATE or RELOC lines.
+- After merging `origin/main` (61fe4a5fa): `97313 functions in src/: O 96380, m 590, M 342, W 1`, with 0
+  mismatched relocations and 39628 unchecked. The changes in these figures come from main. No REGRESSION,
+  DUPLICATE or RELOC lines. The other gates below were run again: all pass.
+- `data/functions/` changed only in the renamed rows.
+- `rename.py --check`: 0 problems. `rename_global.py --check`: 0 problems.
+- `decl_check.py --strict --base origin/main`: PASS. `struct_check.py --base origin/main`: PASS.
+- `fakematch.py --unset --strict`: 0 new; the 5 reads it lists are all marked as the original's own.
+- `gen_commands.py --check`: current.
+- No tool or test was changed.
 
 **check.py resolves CFilePathStrId's destructor through its verified out-of-line copy (#942, 2026-12-05).**
 
