@@ -20,8 +20,15 @@ ADRP + lo12 pair: a string literal (`.rodata.str*` with one-byte characters) and
 entry (`.rodata.cst*`: floating-point constants, vector constants, the lookup table a switch
 compiles to). The bytes in our object must equal the bytes at the address the original's
 instructions encode, the string's terminator included, so a longer original string differs too.
-Conditional branches, other section-relative references (jump tables, wide strings, local
-data) and symbols that do not resolve are counted as unchecked by kind, never as a mismatch.
+A switch's jump table in the function's own `.rodata.<symbol>` section is checked the same way
+(jump_table, compare_jump_table): the dispatch after its adrp + add is decoded (an ldrb/ldrh of the
+entry, an adr anchor, an add scaling it by 4, a br), and the original's table, in its read-only data,
+must hold our table's bytes over our table's whole length, the compare before the dispatch must allow
+no more entries than that, and every entry must lead inside the function (kind `jumptable`).
+Conditional branches, other section-relative references (a table whose dispatch is not decoded, wide
+strings, local data) and symbols that do not resolve are counted as unchecked by kind, never as a
+mismatch; the references to guard variables and inline functions' statics among the unresolved ones
+are listed in RelocReport.statics, for check.py to verify across functions (tools/dread/inline_statics.py).
 
 Usage:
   python tools/asmdiff.py --version 2.1.0 build/obj/foo.o [-v] [--no-reloc]
@@ -149,6 +156,9 @@ class ObjReloc:
     # bytes it points at in our object (a string with its terminator; a constant up to the end of
     # its entry), which check_relocs compares with the original's. None for every other reference.
     data: bytes | None = None
+    # The binding of a named symbol in our object: "local", "global", "weak", or "undefined" when the object
+    # only refers to it; "" for a section-relative reference (and in hand-made test relocations).
+    bind: str = ""
 
 
 @dataclass(frozen=True)
@@ -168,6 +178,7 @@ class ObjFunction:
     code: bytes
     relocs: dict[int, ObjReloc]  # offset within the function -> relocation
     rodata: tuple[ObjData, ...] = ()  # the read-only data it refers to, in a fixed order (read_object)
+    section: str = ""  # the name of the section holding its code (.text.<symbol> with -ffunction-sections)
 
 
 @dataclass
@@ -178,6 +189,8 @@ class FunctionResult:
     our_size: int
     diff_insns: list[int] = field(default_factory=list)  # indices of differing instructions
     relocs: dict[int, ObjReloc] = field(default_factory=dict)
+    rodata: tuple[ObjData, ...] = ()  # ObjFunction.rodata: what check_relocs reads a jump table from
+    section: str = ""                 # ObjFunction.section: which read-only section is the function's own
     # Relocations naming a target other than the original's; filled by diff_functions(strict=True)
     # on functions whose bytes match (check_relocs), empty otherwise.
     reloc_mismatches: list[RelocMismatch] = field(default_factory=list)
@@ -218,12 +231,17 @@ class RelocReport:
     mismatches: list[RelocMismatch] = field(default_factory=list)
     # (symbol, use) of each relocation counted as unchecked "unresolved"; use is call, jump, got or address
     unresolved: list[tuple[str, str]] = field(default_factory=list)
+    # (symbol, use, original address) of each unresolved reference to a guard variable or a function-local static
+    # of an inline function (inline_static) whose address the original encodes: still counted as unresolved here;
+    # check.py verifies them across every function that names them (tools/dread/inline_statics.py)
+    statics: list[tuple[str, str, int]] = field(default_factory=list)
 
     def merge(self, other: RelocReport) -> None:
         self.checked.update(other.checked)
         self.unchecked.update(other.unchecked)
         self.mismatches.extend(other.mismatches)
         self.unresolved.extend(other.unresolved)
+        self.statics.extend(other.statics)
 
 
 class Original:
@@ -245,6 +263,17 @@ class Original:
         if off < 0 or off + size > len(self.img.data):
             return None
         return self.img.data[off:off + size]
+
+    def region(self, address: int, size: int = 1) -> str | None:
+        """Which part of the module `size` bytes at an absolute address lie in: "text", "rodata", "data" (the
+        writable segment's initialized part) or "bss" (its zero-filled rest); None outside them or across two."""
+        mod = self.img.mod
+        data_end = mod.data.mem_offset + mod.data.size
+        parts = (("text", mod.text.mem_offset, mod.text.mem_offset + mod.text.size),
+                 ("rodata", mod.rodata.mem_offset, mod.rodata.mem_offset + mod.rodata.size),
+                 ("data", mod.data.mem_offset, data_end), ("bss", data_end, mod.bss_end))
+        off = address - BASE
+        return next((name for name, lo, hi in parts if lo <= off and off + size <= hi), None)
 
     def got_slot(self, slot: int) -> tuple[int | None, str | None]:
         """(target address, import name) of the GOT slot at absolute address `slot`.
@@ -337,7 +366,9 @@ def read_object(path: Path) -> list[ObjFunction]:
             s = syms[r["r_info_sym"]]
             addend = r["r_addend"]
             if s["st_info"]["type"] != "STT_SECTION":
-                return ObjReloc(r["r_info_type"], s.name, addend)
+                bind = ("undefined" if s["st_shndx"] == "SHN_UNDEF" else
+                        {"STB_LOCAL": "local", "STB_GLOBAL": "global", "STB_WEAK": "weak"}.get(s["st_info"]["bind"], ""))
+                return ObjReloc(r["r_info_type"], s.name, addend, bind=bind)
             shndx = s["st_shndx"]
             for value, size, name in reversed(in_section.get(shndx, [])):
                 if value <= addend < value + max(size, 1):
@@ -425,7 +456,7 @@ def read_object(path: Path) -> list[ObjFunction]:
             code = sec.data()[start:start + size]
             rel = {o - start: r for o, r in relocs_by_section.get(sym["st_shndx"], {}).items()
                    if start <= o < start + size}
-            out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size)))
+            out.append(ObjFunction(sym.name, code, rel, rodata_of(sym["st_shndx"], start, size), sec.name))
     return out
 
 
@@ -521,7 +552,8 @@ def diff_functions(functions: list[ObjFunction], original: Original, resolve=Non
         if addr not in original.sizes:
             raise SystemExit(f"{fn.symbol}: {addr:#x} is not a known function start")
         orig = original.function(addr)
-        res = FunctionResult(fn.symbol, addr, len(orig), len(fn.code), relocs=fn.relocs)
+        res = FunctionResult(fn.symbol, addr, len(orig), len(fn.code), relocs=fn.relocs, rodata=fn.rodata,
+                             section=fn.section)
         for i in range(min(len(orig), len(fn.code)) // 4):
             a, = struct.unpack_from("<I", orig, 4 * i)
             b, = struct.unpack_from("<I", fn.code, 4 * i)
@@ -579,6 +611,181 @@ def default_resolve(symbol: str) -> int | None:
     return name_address(symbol)
 
 
+def inline_static(r: ObjReloc) -> bool:
+    """A reference to a guard variable (`_ZGV...`) or to a function-local static of an inline function (`_ZZ...`)
+    that our object defines weak or global, or only refers to: an object every unit that inlines the function
+    emits, whose name no declaration can bind to an address (a local-binding one belongs to this object alone,
+    most often the function's own static, and is not one)."""
+    return r.symbol.startswith(("_ZGV", "_ZZ")) and r.bind in ("weak", "global", "undefined")
+
+
+@dataclass(frozen=True)
+class JumpTable:
+    """A switch's jump table as the dispatch after its adrp + add decodes it (jump_table): `data` is our table's
+    bytes (ObjData.data: up to the next table or the end of the section), `width` the entry size the load reads,
+    `anchor` the function offset of the `adr` the entries count from, `extend` the add's extend option (0-7, the
+    AArch64 encoding) applied before the entry is scaled by 4, and `bound` the entry count the compare before
+    the dispatch allows (None when it was not found)."""
+    data: bytes
+    width: int
+    anchor: int
+    extend: int
+    bound: int | None
+
+    def entries(self) -> list[int]:
+        """The table's entries as the dispatch reads them (every whole entry in `data`)."""
+        n = len(self.data) // self.width
+        return [int.from_bytes(self.data[i * self.width:(i + 1) * self.width], "little") for i in range(n)]
+
+    def target(self, entry: int) -> int:
+        """The function offset an entry sends the dispatch to: anchor + extend(entry) * 4."""
+        bits = (8, 16, 32, 64)[self.extend & 3]
+        v = entry & ((1 << bits) - 1)
+        if self.extend & 4 and v >> (bits - 1):   # SXTB, SXTH, SXTW, SXTX
+            v -= 1 << bits
+        return self.anchor + v * 4
+
+
+_BRANCH_CLASS = (0x1C000000, 0x14000000)   # op0 = x101: every branch, call, return and exception
+
+
+def _fields(w: int) -> set[int]:
+    """Every register number an instruction's usual operand fields hold (Rd/Rt, Rn, Rt2/Ra, Rm): used to keep a
+    decoded dispatch's live registers away from the instructions the compiler scheduled among it."""
+    return {w & 31, (w >> 5) & 31, (w >> 10) & 31, (w >> 16) & 31}
+
+
+def jump_table(res: FunctionResult, code: bytes, page_off: int, lo_off: int, scan: int = 16) -> JumpTable | None:
+    """The function's own switch jump table that the adrp at `page_off` and the add at `lo_off` address, or None
+    when the reference is not one this decodes: it must point into the function's own read-only section (the
+    `.rodata.<symbol>` Clang puts a function's jump tables in under -ffunction-sections, beside its
+    `.text.<symbol>`), the table must carry no relocations of its own, and the add's result must feed this
+    dispatch within `scan` instructions:
+
+        ldrb wE, [xT, xI] | ldrh wE, [xT, xI, lsl #1]      (the entry)
+        adr  xA, <anchor>
+        add  xB, xA, wE, <extend> #2
+        br   xB
+
+    with nothing else scheduled among them that branches or names a register still to be used. `code` is the
+    original's (check_relocs runs on functions whose bytes match, so outside the relocated fields, which the
+    dispatch may not have, it is ours too)."""
+    if not res.section.startswith(".text.") or not res.bytes_match:
+        return None
+    page, lo = res.relocs[page_off], res.relocs[lo_off]
+    if page.symbol != ".rodata." + res.section[len(".text."):] or page.type != 275 or lo.type != 277:
+        return None
+    ours = next((d for d in res.rodata if d.via in ((page_off,), (lo_off,))), None)
+    if ours is None or ours.relocs or not ours.data:
+        return None
+    def at(o: int) -> int:
+        return struct.unpack_from("<I", code, o)[0]
+
+    add = at(lo_off)
+    if add & 0xFFC00000 != 0x91000000:   # add xD, xN, #imm (64-bit, unshifted)
+        return None
+    table_reg = add & 31
+    load = anchor = total = None   # (entry reg, width, index reg, offset) / (reg, target offset) / (reg, extend)
+
+    def live() -> set[int]:
+        """The registers the rest of the dispatch still reads."""
+        regs = {table_reg} if load is None else set()
+        if anchor and not total:
+            regs.add(anchor[0])
+        if load and not total:
+            regs.add(load[0])
+        if total:
+            regs.add(total[0])
+        return regs
+
+    for o in range(lo_off + 4, min(len(code), lo_off + 4 + 4 * scan), 4):
+        w = at(o)
+        rd, rn, rm = w & 31, (w >> 5) & 31, (w >> 16) & 31
+        if o in res.relocs:   # a relocated field: the original's bytes there are not ours
+            return None
+        if load is None and rn == table_reg and w & 0xBFE00C00 == 0x38600800:   # ldrb / ldrh (register)
+            width = 2 if w & 0x40000000 else 1
+            if width == 2 and not w & 0x1000 or rd in live() - {table_reg}:   # halfwords are indexed scaled by 2
+                return None
+            load = (rd, width, rm, o)
+            continue
+        if anchor is None and w & 0x9F000000 == 0x10000000:   # adr
+            if rd in live():
+                return None
+            imm = ((w >> 5) & 0x7FFFF) << 2 | (w >> 29) & 3
+            anchor = (rd, o + _sext(imm, 21))
+            continue
+        if load and anchor and total is None and rn == anchor[0] and rm == load[0]:
+            if w & 0xFFE01C00 == 0x8B200800:   # add xB, xA, wE, <extend> #2
+                total = (rd, (w >> 13) & 7)
+                continue
+            if w & 0xFFE0FC00 == 0x8B000800:   # add xB, xA, xE, lsl #2 (the load zero-extended the entry)
+                total = (rd, 3)
+                continue
+        if total and w & 0xFFFFFC1F == 0xD61F0000 and rn == total[0]:   # br xB
+            if not 0 <= anchor[1] < len(code):
+                return None
+            # The compare guards the index the load reads only if nothing between the adrp and the load sets it.
+            between = [at(p) for p in range(page_off + 4, load[3], 4)]
+            bound = None if any(b & 31 == load[2] for b in between) else _bound(code, page_off, load[2])
+            return JumpTable(ours.data, load[1], anchor[1], total[1], bound)
+        if w & _BRANCH_CLASS[0] == _BRANCH_CLASS[1] or _fields(w) & live():
+            return None
+    return None
+
+
+def _bound(code: bytes, page_off: int, index: int, scan: int = 8) -> int | None:
+    """The entry count the compare guarding a dispatch allows: `cmp wI, #n` then `b.hi` (n + 1 entries) or `b.hs`
+    (n) within `scan` instructions before the table's adrp, with nothing between them naming the index register
+    in its destination field. None when there is no such compare (the count is then the table's length)."""
+    cond = None
+    for o in range(page_off - 4, max(-4, page_off - 4 - 4 * scan), -4):
+        w = struct.unpack_from("<I", code, o)[0]
+        if cond is None and w & 0xFF000010 == 0x54000000 and w & 0xF in (8, 2):   # b.hi / b.hs
+            cond = w & 0xF
+            continue
+        if cond is not None and w & 0x7F80001F == 0x7100001F and (w >> 5) & 31 == index:   # cmp wI, #imm
+            n = (w >> 10) & 0xFFF
+            if w & 0x400000:
+                n <<= 12
+            return n + 1 if cond == 8 else n
+        if w == 0x2A0003E0 | index << 16 | index:   # mov wI, wI: zero-extends the compared value, keeps it
+            continue
+        if w & 31 == index or w & _BRANCH_CLASS[0] == _BRANCH_CLASS[1]:
+            return None
+    return None
+
+
+def compare_jump_table(table: JumpTable, res: FunctionResult, original: Original, page_off: int,
+                       lo_off: int) -> RelocMismatch | None:
+    """None when the original's table, at the address its adrp + add encode, agrees with ours: in the module's
+    read-only data, the same bytes over our table's whole length (so the same entry count and the same relative
+    targets), the compare before the dispatch allows no more entries than the table holds, and every entry
+    leads inside the function. Otherwise a mismatch of kind `jumptable` saying which."""
+    orig = original.function(res.address)
+    page, lo = (struct.unpack_from("<I", orig, o)[0] for o in (page_off, lo_off))
+    where = adrp_target(page, res.address + page_off) + lo12_field(lo, 277)
+    entries = table.entries()
+    count = table.bound if table.bound is not None else len(entries)
+
+    def fail(why: str) -> RelocMismatch:
+        r = res.relocs[page_off]
+        return RelocMismatch(page_off, "jumptable", r.symbol, r.addend, None, where,
+                             detail=f"jump table of {count} {table.width}-byte entries: {why}")
+    if table.bound is not None and table.bound > len(entries):
+        return fail(f"the compare allows {table.bound} entries, the table holds {len(entries)}")
+    if original.region(where, len(table.data)) != "rodata":
+        return fail("the original's table is not in the module's read-only data")
+    theirs = original.data_at(where, len(table.data))
+    if theirs != table.data:
+        i = next(i for i in range(len(table.data)) if theirs is None or theirs[i] != table.data[i]) // table.width
+        return fail(f"the original's entry {i} differs")
+    outside = [i for i, e in enumerate(entries) if not 0 <= table.target(e) < len(orig)]
+    if outside:
+        return fail(f"entry {outside[0]} leads outside the function")
+    return None
+
+
 def check_relocs(res: FunctionResult, original: Original, resolve=default_resolve) -> RelocReport:
     """Compare every relocation target in a *matching* function with what the original encodes.
 
@@ -626,6 +833,16 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         if off in paired and off not in partner:
             continue  # the lo12 half: handled with its page relocation
         pc = res.address + off
+        if r.section and r.data is None and off in partner and hasattr(original, "region") \
+                and hasattr(original, "data_at"):
+            table = jump_table(res, orig, off, partner[off])
+            if table is not None:
+                mismatch = compare_jump_table(table, res, original, off, partner[off])
+                if mismatch is None:
+                    rep.checked["jumptable"] += 1
+                else:
+                    rep.mismatches.append(mismatch)
+                continue
         if r.section:
             kind = "string" if r.symbol.startswith(".rodata.str") else "section"
             read = getattr(original, "data_at", None)
@@ -676,6 +893,8 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
             elif actual is not None:
                 rep.unchecked["unresolved"] += 1
                 rep.unresolved.append((r.symbol, "got"))
+                if inline_static(r) and not r.addend:
+                    rep.statics.append((r.symbol, "got", actual))
             else:
                 rep.unchecked["got-unknown"] += 1
         elif r.type == GOT_LO12:
@@ -683,6 +902,9 @@ def check_relocs(res: FunctionResult, original: Original, resolve=default_resolv
         elif expected is None:
             rep.unchecked["unresolved"] += 1
             rep.unresolved.append((r.symbol, "address"))
+            if inline_static(r) and r.type in ADRP_TYPES and off in partner:
+                where = adrp_target(insn(off), pc) + lo12_field(insn(partner[off]), res.relocs[partner[off]].type)
+                rep.statics.append((r.symbol, "address", where - r.addend))
         elif r.type in ADRP_TYPES:
             page = adrp_target(insn(off), pc)
             if off in partner:

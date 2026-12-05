@@ -41,7 +41,8 @@ struct UnkMorphBallMovement_b49a4;
 void fn_71010da750(UnkMove_b152* self);
 void fn_710034eaec(void* obj, bool flag);
 
-inline const UnkStaticZero_b152& StaticZero_b152() {
+// Not the StaticZero_b152() of UnkTU1501_Movement_ovb0152.cpp: the original has two such statics (and two guards).
+inline const UnkStaticZero_b152& StaticZero_ovo0310() {
     static UnkStaticZero_b152 s_value asm("g_unk_71726b5354");
     return s_value;
 }
@@ -54,7 +55,7 @@ void fn_71009e76f4(UnkMove_b152* self) {
     } else {
         ResetRef(&self->field_0x51d8);
         ResetRef(&self->field_0x51e0);
-        self->field_0x5214 = StaticZero_b152().value;
+        self->field_0x5214 = StaticZero_ovo0310().value;
         self->field_0x5398 = 0;
     }
     if (UnkMode_b152* mode = self->mode) {
