@@ -11,7 +11,7 @@ struct UnkChozoRobotSoldierAI_b66a2;
 bool fn_71005575c4(UnkChozoRobotSoldierAI_b66a2* self, u16 id, u8 side, void* a3, void* a4, void* a5, u32 a6, u32 a7) {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(sizeof(UnkNavMeshManager), 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(sizeof(UnkNavMeshManager), 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

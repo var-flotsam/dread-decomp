@@ -72,7 +72,7 @@ struct UnkUnit2669Str;
 static inline UnkScriptManager_ovb0085* ScriptManager() {
     UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
     if (!manager) {
-        manager = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+        manager = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
         fn_710109d810(manager);
         g_unk_71727bed90 = manager;
     }
@@ -82,7 +82,7 @@ static inline UnkScriptManager_ovb0085* ScriptManager() {
 void fn_71011b2f58(UnkGuiRoot* root_object) {
     UnkGuiManager_l1b2f58* self = reinterpret_cast<UnkGuiManager_l1b2f58*>(root_object);
     const CStrId& root_name = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x3c1];
-    UnkGuiDisplayObject* root = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x230, 0xc));
+    UnkGuiDisplayObject* root = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x230, 0xc));
     fn_71011d8d24(root);
     if (root)
         root->vf_0x18();
@@ -133,7 +133,7 @@ void fn_71011b2f58(UnkGuiRoot* root_object) {
     self->field_0x258 = false;
 
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        UnkSoundHolder* p = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(p);
         g_unk_7101d47340 = p;
     }
@@ -142,7 +142,7 @@ void fn_71011b2f58(UnkGuiRoot* root_object) {
     self->field_0xd60 = group->field_0x10;
 
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }

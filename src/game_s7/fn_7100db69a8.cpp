@@ -61,7 +61,7 @@ void fn_7100db69a8(CClass* cls) {
     field24->attrs.Add<s32>(base::reflection::attr::DefaultValue(), 0);
     UnkTunableRegistry* registry = g_unk_7101d47350;
     if (!registry) {
-        registry = static_cast<UnkTunableRegistry*>(fn_71000839a0(0x58, 0x3f));
+        registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
         g_unk_7101d47350 = registry;
     }

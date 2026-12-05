@@ -47,7 +47,7 @@ void fn_7100132af0(bool);
 static inline UnkStruct_0x128* MusicCold() {
     UnkStruct_0x128* m = g_unk_7101d47320;
     if (__builtin_expect(!m, 0)) {
-        m = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -57,7 +57,7 @@ static inline UnkStruct_0x128* MusicCold() {
 static inline UnkStruct_0x128* Music() {
     UnkStruct_0x128* m = g_unk_7101d47320;
     if (!m) {
-        m = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        m = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(m);
         g_unk_7101d47320 = m;
     }
@@ -67,7 +67,7 @@ static inline UnkStruct_0x128* Music() {
 static inline u8* Timer() {
     u8* t = g_unk_71726bc558;
     if (!t) {
-        t = static_cast<u8*>(fn_71000839a0(0x10, 0x3f));
+        t = static_cast<u8*>(AllocateObject(0x10, 0x3f));
         fn_7100ec65fc(t);
         g_unk_71726bc558 = t;
     }
@@ -176,7 +176,7 @@ void fn_7100f17218(UnkRewardsMode_b0242* self) {
     UnkGameManager* manager = g_unk_7101d47310;
     void* scene = g_unk_7172729910;
     if (!scene) {
-        scene = fn_71000839a0(0x2208, 0x3f);
+        scene = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(scene);
         g_unk_7172729910 = scene;
     }
@@ -210,7 +210,7 @@ void fn_7100f17218(UnkRewardsMode_b0242* self) {
 static inline void* MusicManagerCold() {
     void* manager = g_unk_71726bc560;
     if (__builtin_expect(!manager, 0)) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
@@ -220,7 +220,7 @@ static inline void* MusicManagerCold() {
 static inline void* MusicManager() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }

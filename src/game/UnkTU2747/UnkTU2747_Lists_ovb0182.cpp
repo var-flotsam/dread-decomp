@@ -304,7 +304,7 @@ template <u64 Off, void (*Ctor)(void*, void*)>
 static inline void* GetOrCreate(UnkNamedChildren_ovb0182* self) {
     UnkNamedChild_ovb0182* child = FindChild<Off>(self);
     if (!child) {
-        child = static_cast<UnkNamedChild_ovb0182*>(fn_71000839a0(0x40, 0xc));
+        child = static_cast<UnkNamedChild_ovb0182*>(AllocateObject(0x40, 0xc));
         Ctor(child, self);
         reinterpret_cast<UnkNamedChild_ovb0182**>(reinterpret_cast<char*>(self) + 0x104)[self->count] = child;
         self->count = self->count + 1;

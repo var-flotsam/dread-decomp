@@ -222,7 +222,7 @@ static inline UnkGfxHeap* BlockHeap() {
 // new T[count], with its count before the elements.
 template <class T>
 static inline T* NewArray(u32 count) {
-    u64* mem = static_cast<u64*>(fn_7100083ba0(count * sizeof(T) + 8, 0x2f));
+    u64* mem = static_cast<u64*>(AllocateArray(count * sizeof(T) + 8, 0x2f));
     *mem = count;
     T* items = reinterpret_cast<T*>(mem + 1);
     for (T* it = items; it != items + count; it++)

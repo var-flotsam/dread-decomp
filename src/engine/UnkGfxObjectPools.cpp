@@ -94,10 +94,10 @@ static inline void InitializeSync(void* sync, void* device) {
 void fn_710015c520() {
     GfxObjectPoolAllocator()->vf_0x90();
     for (u32 i = 0; i < 0x800; ++i)
-        g_unk_716e29d438[i] = new (fn_71000839a0(sizeof(UnkGfxRecord_0xc0), 0x47)) UnkGfxRecord_0xc0;
+        g_unk_716e29d438[i] = new (AllocateObject(sizeof(UnkGfxRecord_0xc0), 0x47)) UnkGfxRecord_0xc0;
     g_unk_716e2a1438 = 0;
     for (UnkGfxProgram*& p : g_unk_716e2a1440)
-        p = new (fn_71000839a0(sizeof(UnkGfxProgram), 0x47)) UnkGfxProgram;
+        p = new (AllocateObject(sizeof(UnkGfxProgram), 0x47)) UnkGfxProgram;
     g_unk_716e2a3440 = 0;
     g_unk_716e2a3448 = nullptr;
     GfxObjectPoolAllocator()->vf_0x90();

@@ -155,7 +155,7 @@ inline const u32& AllMusicLayers_ovb0118() {
 static inline void* MusicManager() {
     void* music = g_unk_71726bc560;
     if (!music) {
-        music = fn_71000839a0(0xf18, 0x3f);
+        music = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(music);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(music);
     }
@@ -182,7 +182,7 @@ void CSaveStationUsableComponent_TickStartLevelMusicWait(UnkSaveStation2_ovb0118
     }
     void* lua = g_unk_7101d47368;
     if (!lua) {
-        lua = fn_71000839a0(0x4c8, 0x3f);
+        lua = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(lua);
         g_unk_7101d47368 = lua;
     }

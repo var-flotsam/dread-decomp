@@ -184,7 +184,7 @@ struct UnkFlagOwner_A6_b64 {
 
 void fn_7100f1380c(UnkFlagOwner_A6_b64* self, f32 dt) {
     if (!g_unk_71727bc260)
-        g_unk_71727bc260 = new (fn_71000839a0(0x98, 0x3f)) UnkObj_71011a50cc();
+        g_unk_71727bc260 = new (AllocateObject(0x98, 0x3f)) UnkObj_71011a50cc();
     fn_71011a5798(g_unk_71727bc260, self->flag, dt);
     Update_A6_b64<3, 0x7fffffff>(&self->machine, dt);
 }
@@ -214,7 +214,7 @@ void fn_7100a9fad8(UnkUsableOwner_A6_b64* self, f32 dt) {
     if (!self->restart)
         return;
     if (!g_unk_7101d47360) {
-        void* mgr = fn_71000839a0(0xae8, 0x3f);
+        void* mgr = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(mgr);
         g_unk_7101d47360 = static_cast<UnkManager*>(mgr);
     }

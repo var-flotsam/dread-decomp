@@ -73,7 +73,7 @@ void fn_71001bb7cc(UnkDecalProjector* self) {
     self->field_0x80 = 0;
     self->field_0x88 = 1;
     auto* registry = static_cast<UnkProjectorRegistry*>(g_unk_716e34c2e0);
-    auto* decal = static_cast<UnkDecal*>(fn_71000839a0(sizeof(UnkDecal), 0x32));
+    auto* decal = static_cast<UnkDecal*>(AllocateObject(sizeof(UnkDecal), 0x32));
     fn_710019a2b8(decal);
     if (decal)
         registry->objects.InsertChecked((u64)decal, (u64)decal);

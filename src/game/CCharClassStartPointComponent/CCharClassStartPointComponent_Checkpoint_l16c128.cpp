@@ -32,7 +32,7 @@ using base::reflection::CType;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
-typedef UnkBufferString<0x100, g_unk_7101a194b8> UnkStartPointName_l16c128;
+typedef UnkBufferString<0x100, g_inline_string_256_allocator_vtable> UnkStartPointName_l16c128;
 
 // A name string built from another string.
 struct UnkStartPointNameCopy_l16c128 : UnkStartPointName_l16c128 {

@@ -48,7 +48,7 @@ void fn_71008720b4(UnkInputComponent_b44a2* self) {
     if (flags->f[0] || flags->f[4] || flags->f[3] || flags->f[1] || flags->f[2])
         *flags = {};
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }

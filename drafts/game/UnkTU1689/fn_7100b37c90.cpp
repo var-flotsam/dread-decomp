@@ -31,7 +31,7 @@ extern void* g_unk_7101a9c9e8[];
 extern void* g_unk_7101a9ca98[];
 
 using UnkString20_lb37c90 = UnkBufferString<0x20, g_unk_7101a1b5a0>;
-using UnkString100_lb37c90 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString100_lb37c90 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // The empty string id, set directly (the pool is created first if there is none yet).
 struct UnkEmptyStrId_lb37c90 {

@@ -33,7 +33,7 @@ extern UnkChainedMap g_unk_7172a0c400;
 // The 16 variant names.
 extern const char* const g_unk_7101cb5738[16] __attribute__((visibility("hidden")));
 
-using UnkString_l1a7fcc = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkString_l1a7fcc = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // A file path whose move leaves the source empty.
 struct UnkPath_l1a7fcc : FilePathStrIdBase {
@@ -191,7 +191,7 @@ UnkVariantList_l1a7fcc* fn_71011a7fcc(const UnkPath_l1a7fcc* key) {
                     // Kept when the file registry knows the file.
                     UnkRegistry_0x70* registry = g_unk_7101d4b5a0;
                     if (!registry) {
-                        registry = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+                        registry = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
                         fn_7100087388(registry);
                         g_unk_7101d4b5a0 = registry;
                     }

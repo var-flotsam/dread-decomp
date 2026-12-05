@@ -48,5 +48,5 @@ void fn_710019a2b8(UnkObject220_b68a1* self) {
     self->field_0x70 = 1.0f;
     self->block = nullptr;
     self->field_0x80 = 4;
-    self->block = new (fn_7100083ba0(sizeof(UnkBlock40_b68a1), 0x32)) UnkBlock40_b68a1();
+    self->block = new (AllocateArray(sizeof(UnkBlock40_b68a1), 0x32)) UnkBlock40_b68a1();
 }

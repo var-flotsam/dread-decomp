@@ -35,7 +35,7 @@ static inline void Assign_lb72b30(CRntString* self, const CRntString& other) { C
 
 static inline base::file::UnkFileDevice* FileDevice_lb72b30() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }

@@ -41,7 +41,7 @@ void fn_710016d854(UnkValueNode3* self, UnkNodeOwner_d854* owner, void* arg, u32
     self->owner = owner;
     if (!owner->entries) {
         u32 n = *reinterpret_cast<const u32*>(owner->scene + 0x38c);
-        UnkNodeEntry_d854* p = static_cast<UnkNodeEntry_d854*>(fn_7100083ba0((u64)n * sizeof(UnkNodeEntry_d854), 0x1a));
+        UnkNodeEntry_d854* p = static_cast<UnkNodeEntry_d854*>(AllocateArray((u64)n * sizeof(UnkNodeEntry_d854), 0x1a));
         if (n) {
             UnkNodeEntry_d854* e = p;
             do {

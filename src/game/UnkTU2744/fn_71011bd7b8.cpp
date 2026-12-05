@@ -50,7 +50,7 @@ struct UnkGuiObjectMap_71011bd7b8 {
 UnkTaggedWidgetObject* fn_71011bd7b8(UnkGuiObjectMap_71011bd7b8* self, const base::global::CFilePathStrId& path,
                                      UnkTaggedWidgetObject** out, UnkWidgetArg* arg) {
     UnkTaggedWidgetObject* result = nullptr;
-    UnkTaggedWidgetObject* obj = static_cast<UnkTaggedWidgetObject*>(fn_71000839a0(0x130, 0x38));
+    UnkTaggedWidgetObject* obj = static_cast<UnkTaggedWidgetObject*>(AllocateObject(0x130, 0x38));
     fn_7100147d9c(obj, arg);
     if (obj) {
         if (path.data != &g_file_path_pool->empty) {

@@ -143,7 +143,7 @@ static inline bool IsShownDef(UnkActor_lde70a8* actor) {
 static inline UnkSubAreaGuiCache* ActorTable_lde70a8() {
     UnkSubAreaGuiCache* table = g_unk_71727254f8;
     if (!table) {
-        table = static_cast<UnkSubAreaGuiCache*>(fn_71000839a0(0x48, 0x3f));
+        table = static_cast<UnkSubAreaGuiCache*>(AllocateObject(0x48, 0x3f));
         fn_710119d484(table);
         g_unk_71727254f8 = table;
     }

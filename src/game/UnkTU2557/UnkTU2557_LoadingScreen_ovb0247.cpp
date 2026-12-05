@@ -72,7 +72,7 @@ void fn_7100e0f77c(UnkLoadingScreen* self);
 
 void fn_7100e0f660() {
     if (!g_unk_7101d47380) {
-        UnkLoadingScreen_b0247* p = static_cast<UnkLoadingScreen_b0247*>(fn_71000839a0(0x220, 0x3f));
+        UnkLoadingScreen_b0247* p = static_cast<UnkLoadingScreen_b0247*>(AllocateObject(0x220, 0x3f));
         InitLoadingScreen(p);
         g_unk_7101d47380 = reinterpret_cast<UnkLoadingScreen*>(p);
     }

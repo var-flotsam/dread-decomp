@@ -23,7 +23,7 @@ struct UnkAabb;
 static inline UnkManager_71726af468* Manager_ovb0073() {
     UnkManager_71726af468* m = g_unk_71726af468;
     if (!m) {
-        m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

@@ -106,7 +106,7 @@ void fn_710030b448(UnkGhostAura_l3098b0* self, u32 id, bool on);
 static inline UnkAuraSubArea_l3098b0* SubAreaManager() {
     UnkAuraSubArea_l3098b0* manager = reinterpret_cast<UnkAuraSubArea_l3098b0*>(g_unk_7101d47360);
     if (!manager) {
-        manager = static_cast<UnkAuraSubArea_l3098b0*>(fn_71000839a0(0xae8, 0x3f));
+        manager = static_cast<UnkAuraSubArea_l3098b0*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = reinterpret_cast<UnkManager*>(manager);
     }

@@ -18,7 +18,7 @@ void fn_7100f17714(UnkUnit2596_A6_b72* self);
 static inline UnkStruct_0x128* SceneState_A6_b72() {
     UnkStruct_0x128* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }

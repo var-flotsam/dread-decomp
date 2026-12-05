@@ -79,7 +79,7 @@ struct UnkChildOwner {
 
 template <void (*Construct)(UnkChild_9b7ddc*, u32, void*, UnkChildOwner*)>
 static inline void AddChild(UnkChildOwner* self, void* arg) {
-    UnkChild_9b7ddc* child = static_cast<UnkChild_9b7ddc*>(fn_71000839a0(0x110, 5));
+    UnkChild_9b7ddc* child = static_cast<UnkChild_9b7ddc*>(AllocateObject(0x110, 5));
     Construct(child, self->children.count, arg, self);
     self->children.PushBack(child);
 }

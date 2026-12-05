@@ -41,7 +41,7 @@ static inline void* Playing(const UnkSoundHandle& handle) {
 // The environment manager, built on first use.
 static inline void* EnvironmentManager() {
     if (!g_unk_7101d47368) {
-        void* manager = fn_71000839a0(0x4c8, 0x3f);
+        void* manager = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
     }

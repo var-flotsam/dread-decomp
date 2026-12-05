@@ -144,7 +144,7 @@ struct UnkHudEnergy_l1e1558 {
     virtual bool vf_0x20();
 };
 UnkHudEnergy_l1e1558* fn_71011ce24c(UnkHudObj_l1e1558* object);
-void* fn_71000839a0(u64 size, u32 flags);
+void* AllocateObject(u64 size, u32 flags);
 void fn_71011a664c(char* instance);
 void* fn_710083cd30(void* component);
 bool fn_710002fb70(void* timer);
@@ -218,7 +218,7 @@ void fn_71011e1558(UnkHudSelf_l1e1558* self, f32 dt) {
                 } else {
                     hidden_by_camera = false;
                     if (!g_unk_71726b2398) {
-                        g_unk_71726b2398 = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+                        g_unk_71726b2398 = static_cast<char*>(AllocateObject(0x108, 0x3f));
                         fn_71011a664c(g_unk_71726b2398);
                     }
                     UnkHudBossInst_l1e1558* boss = reinterpret_cast<UnkHudBossInst_l1e1558*>(g_unk_71726b2398);

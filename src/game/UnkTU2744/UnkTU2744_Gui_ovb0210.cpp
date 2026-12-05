@@ -147,7 +147,7 @@ using UnkRecordMap_b0210 = base::global::CRntDictionary<CStrId, UnkRecord_b0210*
 using UnkRecordNode_b0210 = UnkRecordMap_b0210::TNode;
 
 UnkRecord_b0210* fn_71011b94ac(UnkRecordMap_b0210* self, const CStrId* key) {
-    auto* record = static_cast<UnkRecord_b0210*>(fn_71000839a0(0x40, 0xc));
+    auto* record = static_cast<UnkRecord_b0210*>(AllocateObject(0x40, 0xc));
     record->ref_count = 0;
     new (&record->path) CFilePathStrId(g_empty_text, true);
     record->field_0x10 = 0;
@@ -203,7 +203,7 @@ struct UnkUnit2669Str;
 static inline UnkScriptManager_ovb0085* ScriptManager() {
     UnkScriptManager_ovb0085* manager = g_unk_71727bed90;
     if (!manager) {
-        manager = static_cast<UnkScriptManager_ovb0085*>(fn_71000839a0(0x88, 0x3f));
+        manager = static_cast<UnkScriptManager_ovb0085*>(AllocateObject(0x88, 0x3f));
         fn_710109d810(manager);
         g_unk_71727bed90 = manager;
     }
@@ -217,7 +217,7 @@ UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntS
     s32 end = dot == -1 ? (s32)path.length : dot;
     u32 length = end - start;
     const char* text = path.data + start;
-    UnkBufferString<0x100, g_unk_7101a194b8> part;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> part;
     CRntString_AssignPrefix(part.Str(), text, length);
     UnkScriptManager_ovb0085* manager = ScriptManager();
     WeakHandle* handle = nullptr;

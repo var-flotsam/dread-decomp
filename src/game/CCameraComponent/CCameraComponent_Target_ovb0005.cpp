@@ -300,7 +300,7 @@ static_assert(__builtin_offsetof(UnkCamComp9_ovb5, field_0x280) == 0x280, "layou
 
 void fn_71010e1ef4(UnkCamComp9_ovb5* self) {
     if (!g_unk_7172729910) {
-        void* p = fn_71000839a0(0x2208, 0x3f);
+        void* p = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(p);
         g_unk_7172729910 = p;
     }

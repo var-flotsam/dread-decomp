@@ -63,7 +63,7 @@ void fn_7100fb7a1c(f32 a, f32 b, void* manager, const CRntVector<CStrId>* names,
 static inline void* NamesManager() {
     void* manager = g_unk_717274ea80;
     if (!manager) {
-        manager = fn_71000839a0(0xa0, 0x3f);
+        manager = AllocateObject(0xa0, 0x3f);
         fn_7100fb790c(manager);
         g_unk_717274ea80 = manager;
     }

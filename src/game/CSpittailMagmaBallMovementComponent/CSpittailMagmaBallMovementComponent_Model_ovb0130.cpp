@@ -42,7 +42,7 @@ struct UnkDeletable_ovb0130 {
 // src/game/CAreaFXComponent/CAreaFXComponent_Models_ovb0081.cpp.
 // Kept out of line: the original calls it.
 __attribute__((noinline)) void* fn_71006cae2c(UnkRenderPool* pool, const CFilePathStrId& path, UnkModel** out, CStrId* name) {
-    UnkModel* object = static_cast<UnkModel*>(fn_71000839a0(0x218, 0x38));
+    UnkModel* object = static_cast<UnkModel*>(AllocateObject(0x218, 0x38));
     fn_710014333c(reinterpret_cast<UnkTaggedSubObject127*>(object), reinterpret_cast<UnkTaggedSubArg*>(name));
     void* node = nullptr;
     if (object) {

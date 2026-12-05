@@ -35,7 +35,7 @@ void fn_71009da588(UnkRumbleComponent_l9da364* self);
 void fn_71009da234(UnkRumbleComponent_l9da364* self) {
     UnkRumbleManager* manager = g_unk_7101d47348;
     if (!manager) {
-        manager = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        manager = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(manager);
         g_unk_7101d47348 = manager;
     }

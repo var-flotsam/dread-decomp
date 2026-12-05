@@ -106,7 +106,7 @@ void CGrappleBeamComponent_LoadLightningModel(UnkGrappleBeamLightning_ovb0047* s
     fn_71001436a0(self->lightning_model, 0);
     fn_71001c0968(reinterpret_cast<UnkGrappleModel_ovb0047*>(self->lightning_model)->data, 1);
     u64 size = (u64)self->lightning_count * sizeof(void*);
-    void* data = fn_7100083ba0(size, 0x42);
+    void* data = AllocateArray(size, 0x42);
     __builtin_memset(data, 0, size);
     self->lightnings = static_cast<void**>(data);
 }
@@ -132,7 +132,7 @@ static inline UnkGrappleFxVtable_ovb0047* Vtable_ovb0047(UnkFxObject_ovb0041* fx
 
 static inline UnkModelManager* ModelManager_ovb0047() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

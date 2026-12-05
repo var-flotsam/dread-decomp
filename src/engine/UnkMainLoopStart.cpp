@@ -18,7 +18,7 @@ extern UnkRenderPassSlots* g_unk_710b3710a8;
 void fn_7100132d30(void (*main)()) {
     fn_71001325d0();
     g_unk_7101a1be20 = nn::os::GetCurrentThread();
-    g_unk_710b3710a8 = new (fn_71000839a0(0x48, 3)) UnkRenderPassSlots();
+    g_unk_710b3710a8 = new (AllocateObject(0x48, 3)) UnkRenderPassSlots();
     if (main)
         main();
 }

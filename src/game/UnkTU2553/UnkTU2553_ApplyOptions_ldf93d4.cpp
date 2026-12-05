@@ -39,7 +39,7 @@ static inline void ReadInt_ldf93d4(CBlackboard* blackboard, const CStrId& sectio
 static inline void* MusicManager_ldf93d4() {
     void* manager = g_unk_71726bc560;
     if (!manager) {
-        manager = fn_71000839a0(0xf18, 0x3f);
+        manager = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(manager);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(manager);
     }
@@ -55,7 +55,7 @@ struct UnkMusicVtable_ldf93d4 {
 static inline base::input::UnkRumbleManager* RumbleManager_ldf93d4() {
     base::input::UnkRumbleManager* manager = g_unk_7101d47348;
     if (!manager) {
-        manager = static_cast<base::input::UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        manager = static_cast<base::input::UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(manager);
         g_unk_7101d47348 = manager;
     }

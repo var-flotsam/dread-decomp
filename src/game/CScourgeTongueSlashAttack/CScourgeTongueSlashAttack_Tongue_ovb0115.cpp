@@ -49,7 +49,7 @@ bool fn_710069a8e8(UnkScourgeSlash_b0115* self, void* a, void* b);
 static inline UnkManager_71726af468* GetManager_b0115() {
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

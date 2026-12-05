@@ -113,7 +113,7 @@ static_assert(__builtin_offsetof(UnkLedgeOut_l10a164, target_pos) == 0x34, "layo
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

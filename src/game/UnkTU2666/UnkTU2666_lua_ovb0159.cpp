@@ -48,7 +48,7 @@ struct UnkMgr_0xf18;
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }

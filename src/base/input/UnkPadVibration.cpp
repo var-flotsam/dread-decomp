@@ -112,7 +112,7 @@ void fn_710006d55c(UnkPadSet* self);  // the frame's remaining input work
 
 static inline UnkStruct_0x128* PadSceneState() {
     if (!g_unk_7101d47320) {
-        auto* s = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        auto* s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -140,7 +140,7 @@ static inline void SetActivePad(UnkPadSet* self, s32 pad) {
     if ((u32)pad > 1)
         return;
     if (!g_unk_7101d47348) {
-        auto* m = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        auto* m = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(m);
         g_unk_7101d47348 = m;
     }

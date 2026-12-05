@@ -113,7 +113,7 @@ s32 fn_7101203620(UnkUserDataOwner* self) {
     UnkMutexLock lock(&self->mutex);
     UnkUserDataOwner* owner = g_unk_7101d47308;
     if (!owner) {
-        owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         Construct(owner);
         g_unk_7101d47308 = owner;
     }

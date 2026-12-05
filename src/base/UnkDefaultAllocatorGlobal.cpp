@@ -34,7 +34,7 @@ static UnkDefaultAllocator*& s_current = g_unk_7101d58ed0;
 #endif
 
 // Creates the default allocator over [mem, mem + size) the first time it is called.
-void fn_7100083870(void* mem, u64 size) {
+void InitDefaultAllocator(void* mem, u64 size) {
     if (s_initialized)
         return;
     char* end = (char*)mem + size;
@@ -86,7 +86,7 @@ void* fn_7100083a70(void* ptr, u64 size) {
 }
 
 // Allocates `size` bytes, 8-aligned, with the given allocation flags.
-void* fn_7100083ba0(u64 size, u32 flags) {
+void* AllocateArray(u64 size, u32 flags) {
     return s_current->vf_0x40(size, 8, flags);
 }
 
@@ -100,7 +100,7 @@ void* fn_7100083b80(u64 size) {
 }
 
 // Allocates from `allocator`, or from the default one without it.
-void* fn_7100083bc0(u64 size, u32 flags, u64 align, base::IAllocator* allocator) {
+void* AllocateFrom(u64 size, u32 flags, u64 align, base::IAllocator* allocator) {
     if (allocator)
         return allocator->Allocate(size, align, flags);
     return s_current->vf_0x40(size, align, flags);

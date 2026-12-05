@@ -2084,18 +2084,18 @@ address,size,name,name_source,subsystem,status
 0x7100083804,48,fn_7100083804,unknown,unknown,O
 0x7100083834,32,fn_7100083834,unknown,unknown,O
 0x7100083854,20,fn_7100083854,unknown,unknown,O
-0x7100083870,264,fn_7100083870,unknown,unknown,O
+0x7100083870,264,InitDefaultAllocator,inferred,unknown,O
 0x7100083980,4,fn_7100083980,unknown,unknown,O
 0x7100083990,12,GetDefaultAllocator,inferred,unknown,O
-0x71000839a0,32,fn_71000839a0,unknown,unknown,O
+0x71000839a0,32,AllocateObject,inferred,unknown,O
 0x71000839c0,80,fn_71000839c0,unknown,unknown,O
 0x7100083a10,56,fn_7100083a10,unknown,unknown,O
 0x7100083a50,32,fn_7100083a50,unknown,unknown,O
 0x7100083a70,232,fn_7100083a70,unknown,unknown,O
 0x7100083b60,32,operator new,symbol,runtime,L
 0x7100083b80,32,operator new[],symbol,runtime,L
-0x7100083ba0,32,fn_7100083ba0,unknown,runtime?,O
-0x7100083bc0,56,fn_7100083bc0,unknown,runtime?,O
+0x7100083ba0,32,AllocateArray,inferred,runtime?,O
+0x7100083bc0,56,AllocateFrom,inferred,runtime?,O
 0x7100083c00,36,operator delete,symbol,runtime,L
 0x7100083c30,24,operator delete[],symbol,runtime,L
 0x7100083c48,256,fn_7100083c48,unknown,unknown,O

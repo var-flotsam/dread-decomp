@@ -23,9 +23,9 @@ using base::global::CStrId;
 
 struct UnkKey_71011938bc;
 
-using UnkActorName_l25539c = UnkBufferString<0x40, g_unk_7101a1b678>;
+using UnkActorName_l25539c = UnkBufferString<0x40, g_inline_string_64_allocator_vtable>;
 using UnkActorFileName_l25539c = UnkBufferString<0x80, g_unk_7101a1b750>;
-using UnkActorPath_l25539c = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkActorPath_l25539c = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // A resource category as registered (game_s7/fn_7100d96670.cpp): its types, each starting with the
 // type's file extension id.
@@ -62,7 +62,7 @@ static inline UnkActorName_l25539c LowerCase(const char* text) {
 inline bool IsRegistered(const CRntString& path) {
     UnkRegistry_0x70* registry = g_unk_7101d4b5a0;
     if (!registry) {
-        registry = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        registry = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(registry);
         g_unk_7101d4b5a0 = registry;
     }

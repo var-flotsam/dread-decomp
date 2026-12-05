@@ -23,7 +23,7 @@ static inline void ClearInline(CRntString& s) {
     if (!s.borrowed) {
         if (!s.data)
             return;
-        if (s.data != g_unk_7101647847)
+        if (s.data != g_rnt_string_empty_text)
             s.GetAllocator()->Free(s.data);
     }
     s.data = nullptr;
@@ -45,7 +45,7 @@ void CRntString_AssignPrefix(CRntString* self, const char* str, u32 length) {
         return;
     if (length == 0) {
         if (self->data) {
-            if (self->data != g_unk_7101647847)
+            if (self->data != g_rnt_string_empty_text)
                 self->GetAllocator()->Free(self->data);
             self->data = nullptr;
             self->length = 0;
@@ -67,7 +67,7 @@ void CRntString_AssignPrefix(CRntString* self, const char* str, u32 length) {
             tmp.str.allocator = reinterpret_cast<IAllocator*>(&tmp.allocator_vtable);
             tmp.field_0x138 = 0;
             tmp.field_0x140 = 0;
-            tmp.allocator_vtable = reinterpret_cast<char*>(g_unk_7101a194b8 + 2);
+            tmp.allocator_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
             CRntString_AssignPrefix(&tmp.str, str, n);
             CRntString_SetText(self, tmp.str.data, tmp.str.length, tmp.str.key);
             ReleaseTemporary(tmp.str);

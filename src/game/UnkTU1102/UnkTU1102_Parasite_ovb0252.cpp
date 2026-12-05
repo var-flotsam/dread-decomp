@@ -169,7 +169,7 @@ void fn_71006e8208(UnkXParasiteAI* self, bool on) {
         return;
     if (on) {
         if (!g_unk_71726b0cd8) {
-            UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+            UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
             fn_71011a870c(m);
             g_unk_71726b0cd8 = m;
         }

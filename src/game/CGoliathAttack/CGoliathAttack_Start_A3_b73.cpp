@@ -77,7 +77,7 @@ void fn_710058e67c(UnkGoliathAttack_A3_b73* self) {
         fn_710117b3e8(self->handle.handle ? self->handle.handle->target : nullptr, link);
     }
     if (!g_unk_7101d47360) {
-        void* p = fn_71000839a0(0xae8, 0x3f);
+        void* p = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(p);
         g_unk_7101d47360 = static_cast<UnkManager*>(p);
     }

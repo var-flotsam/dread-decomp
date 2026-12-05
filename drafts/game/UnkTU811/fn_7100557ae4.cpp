@@ -155,7 +155,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
     fn_710117ab64(self->owner->animation, false, &g_unk_71726e1fa0);
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }
@@ -165,7 +165,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
     base::global::CFilePathStrId path("actors/weapons/specialrocket/fx/specialrocket_ex", true);
     UnkModelManager* models = g_unk_71726b0cd8;
     if (!models) {
-        models = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        models = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(models);
         g_unk_71726b0cd8 = models;
     }

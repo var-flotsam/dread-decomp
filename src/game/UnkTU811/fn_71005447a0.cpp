@@ -156,7 +156,7 @@ static_assert(__builtin_offsetof(UnkEmmyAI_l5447a0, field_0x2a6bc) == 0x2a6bc, "
 static inline UnkNavMeshManager* NavManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

@@ -40,7 +40,7 @@ UnkUnit1674List* fn_7100b1e1f4(void* a, void* b, bool create);
 
 UnkUnit1674Item* fn_7100b1e34c(void* a, void* b, void* p, void* q, u32 value) {
     UnkUnit1674List* list = fn_7100b1e1f4(a, b, true);
-    auto* item = static_cast<UnkUnit1674Item*>(fn_71000839a0(sizeof(UnkUnit1674Item), 0xc));
+    auto* item = static_cast<UnkUnit1674Item*>(AllocateObject(sizeof(UnkUnit1674Item), 0xc));
     item->field_0x0 = p;
     item->field_0x8 = value;
     item->field_0x10 = q;

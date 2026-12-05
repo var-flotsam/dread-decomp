@@ -41,7 +41,7 @@ struct UnkModeHolder_le033c0 {
 
 static inline UnkMusicMgr_b0019* MusicManager() {
     if (!g_unk_71726bc560) {
-        void* mem = fn_71000839a0(0xf18, 0x3f);
+        void* mem = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(mem);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(mem);
     }
@@ -50,7 +50,7 @@ static inline UnkMusicMgr_b0019* MusicManager() {
 
 static inline UnkTunableRumbleManager_b0068* RumbleManager() {
     if (!g_unk_7101d47348) {
-        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(fn_71000839a0(0x2210, 0x3f));
+        UnkRumbleManager* m = static_cast<UnkRumbleManager*>(AllocateObject(0x2210, 0x3f));
         fn_71000733e4(m);
         g_unk_7101d47348 = m;
     }

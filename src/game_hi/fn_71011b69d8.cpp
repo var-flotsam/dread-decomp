@@ -60,7 +60,7 @@ UnkGuiHandle fn_71011b69d8(UnkGuiRoot* registry, const base::global::CRntString&
     }
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }
@@ -85,7 +85,7 @@ UnkGuiHandle fn_71011b69d8(UnkGuiRoot* registry, const base::global::CRntString&
             if (UnkRefHandle_71011b69d8* slot = src->vf_0x28()) {
                 h = slot->ptr;
                 if (!h) {
-                    char* n = static_cast<char*>(fn_71000839a0(0x18, 0x3e));
+                    char* n = static_cast<char*>(AllocateObject(0x18, 0x3e));
                     *reinterpret_cast<s32*>(n + 8) = 0;
                     *reinterpret_cast<void***>(n) = &g_unk_7101a209e0[2];
                     *reinterpret_cast<UnkRefSource_71011b69d8**>(n + 0x10) = src;

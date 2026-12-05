@@ -22,7 +22,7 @@ void fn_7100150b70(UnkGfxSettings* settings, void* unused) {
     UnkGraphicsSystem*& slot = Graphics();
     UnkGraphicsSystem* system = slot;
     if (!system) {
-        system = static_cast<UnkGraphicsSystem*>(fn_71000839a0(0x3183718, 0x3f));
+        system = static_cast<UnkGraphicsSystem*>(AllocateObject(0x3183718, 0x3f));
         fn_71001c8294(system);
         slot = system;
     }
@@ -49,7 +49,7 @@ void fn_71001bdeac(void* self);
 
 template <class T, u64 Size, void (*Construct)(T*)>
 static inline UnkWidgetMember Create() {
-    T* object = static_cast<T*>(fn_71000839a0(Size, 8));
+    T* object = static_cast<T*>(AllocateObject(Size, 8));
     Construct(object);
     UnkWidgetMember result;
     *reinterpret_cast<T**>(result.data) = object;

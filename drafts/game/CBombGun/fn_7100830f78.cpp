@@ -171,7 +171,7 @@ static inline UnkTargets_l830f78 TargetsOf(UnkBombGunOwner_l830f78* owner) {
 static inline UnkBehaviorManager_l830f78* BehaviorManager() {
     char* manager = g_unk_71726b2398;
     if (!manager) {
-        manager = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        manager = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(manager);
         g_unk_71726b2398 = manager;
     }

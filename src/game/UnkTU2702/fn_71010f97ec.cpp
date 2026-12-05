@@ -67,7 +67,7 @@ static_assert(__builtin_offsetof(UnkAIComponent_l0f97ec, field_0x1810) == 0x1810
 
 static inline UnkNavMeshManager* NavMeshManager() {
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }
@@ -76,7 +76,7 @@ static inline UnkNavMeshManager* NavMeshManager() {
 
 static inline char* TeamManager() {
     if (!g_unk_71726b2398) {
-        char* m = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        char* m = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(m);
         g_unk_71726b2398 = m;
     }
@@ -85,7 +85,7 @@ static inline char* TeamManager() {
 
 static inline UnkManager_71726af468* AIManager() {
     if (!g_unk_71726af468) {
-        UnkManager_71726af468* m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        UnkManager_71726af468* m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }

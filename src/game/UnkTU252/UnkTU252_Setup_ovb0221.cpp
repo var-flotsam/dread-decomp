@@ -62,7 +62,7 @@ bool fn_71001bffc8(UnkSetupOwner252* self, u32 index, u32 a, u32 b, u32 c) {
     UnkPassSize252* pass = slot->pass;
     UnkHolder252* holder = slot->holder;
     if (!holder) {
-        holder = static_cast<UnkHolder252*>(fn_71000839a0(0x128, 0x1e));
+        holder = static_cast<UnkHolder252*>(AllocateObject(0x128, 0x1e));
         fn_710019a4e8(reinterpret_cast<UnkBillboardDrawable*>(holder), 1, 1);
         slot->holder = holder;
         fn_710019b184(reinterpret_cast<UnkBillboardDrawable*>(holder), 0, 0, &g_unk_7101a1a680);

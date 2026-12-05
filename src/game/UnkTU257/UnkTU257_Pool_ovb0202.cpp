@@ -23,7 +23,7 @@ struct UnkHolder_b0202 {
 
 void fn_71001c3d80(UnkHolder_b0202* self) {
     UnkPool_b0202* pool = static_cast<UnkPool_b0202*>(g_unk_716e34c2e0);
-    void* obj = fn_71000839a0(0x1c0, 0x3b);
+    void* obj = AllocateObject(0x1c0, 0x3b);
     fn_710019c6c0(static_cast<UnkObject224_b69a1*>(obj));
     if (obj)
         pool->objects.InsertChecked(reinterpret_cast<u64>(obj), reinterpret_cast<u64>(obj));

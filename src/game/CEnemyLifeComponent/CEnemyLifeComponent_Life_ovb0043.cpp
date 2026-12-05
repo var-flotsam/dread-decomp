@@ -172,7 +172,7 @@ struct UnkEnemyLifeComponent2_ovb0043 {
 static inline char* Instance_ovb0043() {
     char* instance = g_unk_71726b2398;
     if (!instance) {
-        instance = static_cast<char*>(fn_71000839a0(0x108, 0x3f));
+        instance = static_cast<char*>(AllocateObject(0x108, 0x3f));
         fn_71011a664c(instance);
         g_unk_71726b2398 = instance;
     }
@@ -260,7 +260,7 @@ void fn_710115ab50(UnkEnemyLifeComponent3_ovb0043* self) {
         fn_7101156fe8(obj);
     UnkManager_71726af468* manager = g_unk_71726af468;
     if (!manager) {
-        manager = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        manager = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(manager);
         g_unk_71726af468 = manager;
     }

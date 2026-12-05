@@ -35,7 +35,7 @@ void* fn_71011ba000(UnkGuiRoot* root, const CStrId* sheet, const CStrId* image);
 void fn_71011f8f80(UnkGuiSprite_l1f8bdc* self, void* image, CStrId id);
 
 // A counted prefix of a C string, on 0x100 bytes of inline storage.
-struct UnkSpriteText_l1f8bdc : UnkBufferString<0x100, g_unk_7101a194b8> {
+struct UnkSpriteText_l1f8bdc : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
     UnkSpriteText_l1f8bdc(const char* str, u32 length) { CRntString_AssignPrefix(Str(), str, length); }
 };
 

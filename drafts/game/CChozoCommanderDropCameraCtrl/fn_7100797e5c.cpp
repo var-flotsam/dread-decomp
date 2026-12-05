@@ -112,7 +112,7 @@ static_assert(__builtin_offsetof(UnkDropCameraCtrl_l797e5c, field_0x244) == 0x24
 static inline UnkDropItemManager_l797e5c* ItemManager() {
     void* instance = g_unk_71726eb3e8;
     if (!instance) {
-        instance = fn_71000839a0(0xa0f8, 0x3f);
+        instance = AllocateObject(0xa0f8, 0x3f);
         fn_7100e211cc(instance);
         g_unk_71726eb3e8 = instance;
     }

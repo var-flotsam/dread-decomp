@@ -16,7 +16,7 @@ using base::global::CStrId;
 // The ids of the two sides' names, picked by the side the attack faces.
 extern CStrId g_unk_7172705cd8[2] __attribute__((visibility("hidden")));
 
-using UnkLaserName_l6a7afc = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkLaserName_l6a7afc = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkShakernautLaserPlay_l6a7afc {
     u8 pad_0x0[0x58];

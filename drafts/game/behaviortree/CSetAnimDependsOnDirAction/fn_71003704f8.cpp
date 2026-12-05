@@ -19,7 +19,7 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 // A name built from a string id (fn_710007eb6c).
-struct UnkAnimName_l3704f8 : UnkBufferString<0x100, g_unk_7101a194b8> {
+struct UnkAnimName_l3704f8 : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
     explicit UnkAnimName_l3704f8(const CStrId* id) { CRntString_AssignStrId(Str(), id); }
 };
 

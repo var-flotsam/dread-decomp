@@ -16,7 +16,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::math::CVector3D;
 
-using UnkBlcValue_l375e84 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkBlcValue_l375e84 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // Signature as other files declare it (the original returns whether the value was found).
 struct UnkStringEqualsCondition_A2_b72;

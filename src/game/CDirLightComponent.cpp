@@ -28,7 +28,7 @@ using UnkDirLightMap = base::global::CRntDictionary<UnkDirLightBase*, UnkDirLigh
 // its base.
 UnkDirLightBase* fn_71008ebca8(UnkDirLightMap* map, UnkCountedResource* resource, UnkDirLightObject** out,
                                const void* arg) {
-    auto* obj = static_cast<UnkDirLightObject*>(fn_71000839a0(sizeof(UnkDirLightObject), 0x38));
+    auto* obj = static_cast<UnkDirLightObject*>(AllocateObject(sizeof(UnkDirLightObject), 0x38));
     fn_7100143b3c(obj, arg);
     UnkDirLightBase* base = nullptr;
     if (obj) {

@@ -294,7 +294,7 @@ UnkReflValue fn_7100fcbb3c(UnkSelectorHolder_ovb56* self) {
     UnkInlineString256_ovb56 s;
     CRntString* str = reinterpret_cast<CRntString*>(s.str);
     CRntString_InitWithAllocator(str, reinterpret_cast<base::IAllocator*>(&s.vtable));
-    s.vtable = g_unk_7101a194b8 + 2;
+    s.vtable = g_inline_string_256_allocator_vtable + 2;
     s.field_0x138 = 0;
     s.field_0x140 = 0;
     if (u32 count = selector->count) {

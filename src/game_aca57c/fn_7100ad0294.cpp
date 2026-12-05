@@ -33,7 +33,7 @@ bool fn_7100ad0294(UnkEntity_ad0294* self, bool force, u32 mode, UnkEntity_ad029
         return false;
     UnkNavMeshManager* registry = g_unk_71726a4510;
     if (!registry) {
-        registry = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        registry = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(registry);
         g_unk_71726a4510 = registry;
     }

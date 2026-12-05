@@ -17,7 +17,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-using UnkAttackName_ovb0128 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkAttackName_ovb0128 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkAttackAI_ovb0128 {
     u8 pad_0x0[0x1148];

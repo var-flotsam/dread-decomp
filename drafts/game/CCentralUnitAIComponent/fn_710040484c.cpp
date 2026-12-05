@@ -71,7 +71,7 @@ static_assert(__builtin_offsetof(UnkCentralUnitDamageAI_l40484c, damage) == 0x14
 
 static inline UnkMgr_0xf18* MusicManager_l40484c() {
     if (!g_unk_71726bc560) {
-        UnkMgr_0xf18* created = static_cast<UnkMgr_0xf18*>(fn_71000839a0(0xf18, 0x3f));
+        UnkMgr_0xf18* created = static_cast<UnkMgr_0xf18*>(AllocateObject(0xf18, 0x3f));
         fn_7100fd3804(created);
         g_unk_71726bc560 = created;
     }

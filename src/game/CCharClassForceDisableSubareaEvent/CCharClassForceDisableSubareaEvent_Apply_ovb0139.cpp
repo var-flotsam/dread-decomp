@@ -37,14 +37,14 @@ void CCharClassForceDisableSubareaEvent_ApplyDisableSubareaMask(UnkSubareaEvent_
     }
     void* manager = g_unk_7101d47360;
     if (!manager) {
-        manager = fn_71000839a0(0xae8, 0x3f);
+        manager = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(manager);
         g_unk_7101d47360 = static_cast<UnkManager*>(manager);
     }
     fn_7100eeeda4(manager, &self->setup, false, &mask);
     void* other = g_unk_7101d47368;
     if (!other) {
-        other = fn_71000839a0(0x4c8, 0x3f);
+        other = AllocateObject(0x4c8, 0x3f);
         fn_7100d8ced8(other);
         g_unk_7101d47368 = other;
     }

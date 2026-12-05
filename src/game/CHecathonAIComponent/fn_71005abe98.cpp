@@ -82,7 +82,7 @@ template <void** Instance, u64 Size, void (*Construct)(void*), const CType* (*Ge
 static inline UnkReflValue GetSingleton() {
     void* instance = *Instance;
     if (!instance) {
-        instance = fn_71000839a0(Size, Flags);
+        instance = AllocateObject(Size, Flags);
         Construct(instance);
         *Instance = instance;
     }

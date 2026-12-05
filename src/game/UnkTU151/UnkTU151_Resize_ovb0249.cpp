@@ -72,7 +72,7 @@ void fn_710014ce5c(UnkEntryHolder_b0249* self, u32 kind, const base::global::CSt
     self->entries.count = self->entries.count + 1;
     e->id = *reinterpret_cast<const base::UnkStrIdMember*>(id);
     e->kind = kind;
-    e->values = static_cast<f32*>(fn_7100083ba0((u64)n * 4, 8));
+    e->values = static_cast<f32*>(AllocateArray((u64)n * 4, 8));
     __builtin_memset(e->values, 0, (u64)n * 4);
     e->count = n;
     auto* state = static_cast<UnkUniformTables*>(fn_71001aa028(self->program));

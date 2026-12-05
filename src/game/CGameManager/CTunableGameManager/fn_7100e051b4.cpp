@@ -93,7 +93,7 @@ struct UnkNamedRequest_le051b4 : UnkNamedRequestHead_le051b4 {
 };
 
 UnkSpawnDefRef_b52 fn_7100e051b4(UnkActorDefFactory* factory, const CStrId* name) {
-    UnkCharClass_le051b4* object = static_cast<UnkCharClass_le051b4*>(fn_71000839a0(0x168, 5));
+    UnkCharClass_le051b4* object = static_cast<UnkCharClass_le051b4*>(AllocateObject(0x168, 5));
     CCharClass_Construct(reinterpret_cast<UnkCharClass_ovb0066*>(object));
     UnkSpawnDefRef_b52 ref;
     if (object) {

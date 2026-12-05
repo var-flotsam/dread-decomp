@@ -81,7 +81,7 @@ static inline const T* PickArg_eas(UnkValueSource_eas* src) {
 static inline UnkResult_0x18_eas ApplyAndReturn_eas() {
     void* manager = g_unk_7101d47368;
     if (!manager) {
-        manager = fn_71000839a0(0x4c8, 3);
+        manager = AllocateObject(0x4c8, 3);
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
     }

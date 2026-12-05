@@ -80,7 +80,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
     fn_7100df6c6c(g_unk_7101d47310);
     fn_71011867ec(self, mode);
     if (!g_unk_7101d47340) {
-        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(fn_71000839a0(0x48, 0x3f));
+        UnkSoundHolder* holder = static_cast<UnkSoundHolder*>(AllocateObject(0x48, 0x3f));
         fn_710006cd9c(holder);
         g_unk_7101d47340 = holder;
     }
@@ -111,7 +111,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
         UnkGuiRoot* root = g_unk_717271e8f8;
         {
             CStrId id("GameOverContinue", true);
-            auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+            auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
             fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
             if (label)
                 Setup_l187000(root, label, id);
@@ -146,7 +146,7 @@ void fn_7101187000(char* self, const CRntString* mode) {
         UnkGuiRoot* root = g_unk_717271e8f8;
         {
             CStrId id("GameOverQuit", true);
-            auto* label = static_cast<UnkGuiDisplayObject*>(fn_71000839a0(0x340, 0xc));
+            auto* label = static_cast<UnkGuiDisplayObject*>(AllocateObject(0x340, 0xc));
             fn_71011ebdb4(reinterpret_cast<UnkStruct_71011ebdb4*>(label));
             if (label)
                 Setup_l187000(root, label, id);

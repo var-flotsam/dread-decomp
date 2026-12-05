@@ -312,7 +312,7 @@ void fn_7101198348(UnkEventSource_b0188* self) {
             continue;
         void* mgr = g_unk_7172729910;
         if (!mgr) {
-            mgr = fn_71000839a0(0x2208, 0x3f);
+            mgr = AllocateObject(0x2208, 0x3f);
             fn_710119aee8(mgr);
             g_unk_7172729910 = mgr;
         }
@@ -555,7 +555,7 @@ void fn_7101197ae0(UnkScene_b0188* self, UnkRefObj_b0188* arg) {
     reinterpret_cast<UnkSubAreaDropTargetView*>(g_unk_7101d47318)->vf_0x38(0, 0);
     UnkRumbleManager* rumble = g_unk_7101d47348;
     if (!rumble) {
-        rumble = static_cast<UnkRumbleManager*>(fn_71000839a0(sizeof(UnkRumbleManager), 0x3f));
+        rumble = static_cast<UnkRumbleManager*>(AllocateObject(sizeof(UnkRumbleManager), 0x3f));
         fn_71000733e4(rumble);
         g_unk_7101d47348 = rumble;
     }
@@ -565,7 +565,7 @@ void fn_7101197ae0(UnkScene_b0188* self, UnkRefObj_b0188* arg) {
     if (self->pending) {
         void* mgr = g_unk_7172729910;
         if (!mgr) {
-            mgr = fn_71000839a0(0x2208, 0x3f);
+            mgr = AllocateObject(0x2208, 0x3f);
             fn_710119aee8(mgr);
             g_unk_7172729910 = mgr;
         }
@@ -574,7 +574,7 @@ void fn_7101197ae0(UnkScene_b0188* self, UnkRefObj_b0188* arg) {
     }
     void* queue = g_unk_7172758b20;
     if (!queue) {
-        queue = fn_71000839a0(0x40, 0x3f);
+        queue = AllocateObject(0x40, 0x3f);
         fn_7101192628(queue);
         g_unk_7172758b20 = queue;
     }

@@ -95,7 +95,7 @@ static inline UnkModel* AsModel(UnkLoadedModel_l171a08* model) { return reinterp
 
 static inline UnkResourceCache_ca4ec* ModelCache() {
     if (!g_unk_71727bed88) {
-        auto* cache = static_cast<UnkResourceCache_ca4ec*>(fn_71000839a0(0xd8, 0x3f));
+        auto* cache = static_cast<UnkResourceCache_ca4ec*>(AllocateObject(0xd8, 0x3f));
         fn_7100eca4ec(cache);
         g_unk_71727bed88 = cache;
     }

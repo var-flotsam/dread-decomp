@@ -226,7 +226,7 @@ void fn_7100e2f10c(void* manager, UnkShape* shape);
 static inline void* HitManager() {
     void* instance = g_unk_71726eb3e8;
     if (!instance) {
-        instance = fn_71000839a0(0xa0f8, 0x3f);
+        instance = AllocateObject(0xa0f8, 0x3f);
         fn_7100e211cc(instance);
         g_unk_71726eb3e8 = instance;
     }

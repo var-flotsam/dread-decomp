@@ -208,7 +208,7 @@ struct UnkDeletable_ovb0085 {
 template <class T, void (*Ctor)(T*, const CStrId*), u32 Size, bool (*Load)(UnkResHolder*, const CFilePathStrId&)>
 inline void* Create(UnkRenderPool* pool, const CFilePathStrId* path, T** out,
                     const CStrId* name, void (*prepare)(T*)) {
-    T* object = static_cast<T*>(fn_71000839a0(Size, 0x38));
+    T* object = static_cast<T*>(AllocateObject(Size, 0x38));
     Ctor(object, name);
     void* node = nullptr;
     if (object) {
@@ -241,7 +241,7 @@ void* fn_7100339d48(UnkRenderPool* pool, const CFilePathStrId* path, UnkSwitchOb
 static inline UnkModelManager* ModelManager() {
     UnkModelManager* m = g_unk_71726b0cd8;
     if (!m) {
-        m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }
@@ -252,7 +252,7 @@ static inline UnkModelManager* ModelManager() {
 // node on layer 0 and switches it off (vf_0x90, vf_0x40).
 UnkSonarModel_ovb0085* CAbilitySonar_CreateModelFromPath(UnkAbilitySonar_ovb0085* self, const CFilePathStrId* path) {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

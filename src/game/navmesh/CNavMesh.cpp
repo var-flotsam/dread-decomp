@@ -303,7 +303,7 @@ void fn_710027c298(UnkNavMeshVisitor* self, u16 cell, u8 side);
 
 static inline UnkNavMeshManager* GetManager() {
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }
@@ -1392,7 +1392,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
             for (s32 j = 0; j < nused; ++j) {
                 u32 cell = 0;
                 Read(f, &cell, 4);
-                auto* list = new (fn_71000839a0(0x28, 0x57)) base::global::CRntVector<UnkObject_0x100>(0xf);
+                auto* list = new (AllocateObject(0x28, 0x57)) base::global::CRntVector<UnkObject_0x100>(0xf);
                 SlotAt<base::global::CRntVector<UnkObject_0x100>>(cells, cell) = list;
                 s32 n = 0;
                 Read(f, &n, 4);
@@ -1436,7 +1436,7 @@ void fn_710027563c(UnkNavMesh* mesh, const char* path) {
                 Read(f, &cell, 4);
                 s32 n = 0;
                 Read(f, &n, 4);
-                auto* list = static_cast<base::global::CRntVector<UnkNavLoadPathRecord>*>(fn_71000839a0(0x28, 0x57));
+                auto* list = static_cast<base::global::CRntVector<UnkNavLoadPathRecord>*>(AllocateObject(0x28, 0x57));
                 fn_7100279bac(AsWordObjects(list), n, 0x57);
                 SlotAt<base::global::CRntVector<UnkNavLoadPathRecord>>(cells, cell) = list;
                 for (s32 k = 0; k < n; ++k) {

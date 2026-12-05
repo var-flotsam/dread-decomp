@@ -25,7 +25,7 @@ f32 fn_7100569f34(UnkOwner_7100569f34* self, void* unused, u32 key, f32 value) {
         return value;
     UnkNavMeshManager* global = g_unk_71726a4510;
     if (!global) {
-        global = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        global = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(global);
         g_unk_71726a4510 = global;
     }

@@ -84,7 +84,7 @@ static inline void SetFlag_laf0d38(CBlackboard* blackboard, const CStrId& sectio
 static inline UnkAmiiboSingleton_laf0d38* Singleton_laf0d38() {
     UnkAmiiboSingleton_laf0d38* p = g_unk_717275c378;
     if (!p) {
-        p = static_cast<UnkAmiiboSingleton_laf0d38*>(fn_71000839a0(0x18, 0x3f));
+        p = static_cast<UnkAmiiboSingleton_laf0d38*>(AllocateObject(0x18, 0x3f));
         fn_710002a028(p);
         g_unk_717275c378 = p;
     }
@@ -94,7 +94,7 @@ static inline UnkAmiiboSingleton_laf0d38* Singleton_laf0d38() {
 static inline UnkUserDataOwner* UserData_laf0d38() {
     UnkUserDataOwner* p = g_unk_7101d47308;
     if (!p) {
-        p = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+        p = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
         fn_710120320c(p);
         g_unk_7101d47308 = p;
     }

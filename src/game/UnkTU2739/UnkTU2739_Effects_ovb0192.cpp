@@ -115,7 +115,7 @@ struct UnkSwitchModel_ovb0192 {
 // the pool's chained hash set keyed by its scene node and returned as that node; `out` gets the object.
 UnkSceneNode* fn_71011ab2c0(UnkRenderPool* pool, CFilePathStrId* path, UnkSwitchModel_ovb0192** out, CStrId* id) {
     UnkModelSet_ovb0192* set = reinterpret_cast<UnkModelSet_ovb0192*>(pool);
-    auto* model = static_cast<UnkSwitchModel_ovb0192*>(fn_71000839a0(0x2a0, 0x38));
+    auto* model = static_cast<UnkSwitchModel_ovb0192*>(AllocateObject(0x2a0, 0x38));
     fn_7100140bbc(reinterpret_cast<UnkTaggedObject116_ovb0168*>(model), id);
     UnkSceneNode* result = nullptr;
     if (model) {
@@ -165,7 +165,7 @@ static inline void Preload(UnkFxCache* cache, const CFilePathStrId* path, u32 co
         pool = node->value;
         found = true;
     } else {
-        pool = static_cast<UnkFxObjectPool_ovb0192*>(fn_71000839a0(0x40, 0x1a));
+        pool = static_cast<UnkFxObjectPool_ovb0192*>(AllocateObject(0x40, 0x1a));
         fn_710104da24(reinterpret_cast<UnkFxObjectPool_ovb0135*>(pool));
         found = false;
     }
@@ -190,7 +190,7 @@ void fn_71011aa400(UnkFxCache* cache, const CFilePathStrId* path, u32 kind, bool
 
 static inline UnkFxCache* FxCache() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkShockWavePool_l9f6750, front_found) == 0x311
 
 static inline UnkNavMeshManager* NavManager_l9f6750() {
     if (!g_unk_71726a4510) {
-        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(fn_71000839a0(0x62ec8, 0x3f));
+        UnkNavMeshManager* m = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
         fn_7100ebf278(m);
         g_unk_71726a4510 = m;
     }

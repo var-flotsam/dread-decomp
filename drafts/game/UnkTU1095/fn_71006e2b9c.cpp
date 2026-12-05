@@ -77,7 +77,7 @@ struct UnkBuiltId_l6e2b9c {
 };
 
 bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
-    UnkBufferString<0x100, g_unk_7101a194b8> name;
+    UnkBufferString<0x100, g_inline_string_256_allocator_vtable> name;
     if (self->entity_key.data != &g_string_pool->empty &&
         CBehavior_ReadStringProperty(reinterpret_cast<UnkStringEqualsCondition_A2_b72*>(self), &self->entity_key,
                       reinterpret_cast<UnkInlineString_A2_b72*>(&name))) {

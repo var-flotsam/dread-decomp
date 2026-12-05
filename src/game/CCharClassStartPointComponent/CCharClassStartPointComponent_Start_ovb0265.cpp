@@ -122,7 +122,7 @@ void fn_710116c644(UnkStartPointSelf* self, UnkPlayer* player) {
         fn_7100e01fc8(g_unk_7101d47310);
     if (fn_7100dec788(g_unk_7101d47310) == player) {
         if (!g_unk_71726bee10) {
-            UnkDoorRegistry_b61* registry = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+            UnkDoorRegistry_b61* registry = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
             fn_7100ddb6dc(registry);
             g_unk_71726bee10 = registry;
         }

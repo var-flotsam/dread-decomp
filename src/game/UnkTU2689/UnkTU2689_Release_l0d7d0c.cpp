@@ -62,7 +62,7 @@ void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind) {
     self->field_0x18b4 = 0;
     self->field_0x18b8 = 0;
     if (!g_unk_7172729910) {
-        void* list = fn_71000839a0(0x2208, 0x3f);
+        void* list = AllocateObject(0x2208, 0x3f);
         fn_710119aee8(list);
         g_unk_7172729910 = list;
     }

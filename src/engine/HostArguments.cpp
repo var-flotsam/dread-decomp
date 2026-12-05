@@ -233,7 +233,7 @@ void fn_7100f00600(UnkStruct_0x128* self);
 static inline UnkStruct_0x128* SceneState() {
     UnkStruct_0x128* s = g_unk_7101d47320;
     if (!s) {
-        s = static_cast<UnkStruct_0x128*>(fn_71000839a0(0x150, 0x3f));
+        s = static_cast<UnkStruct_0x128*>(AllocateObject(0x150, 0x3f));
         fn_7100ef3494(s);
         g_unk_7101d47320 = s;
     }
@@ -265,7 +265,7 @@ using base::reflection::UnkTunableRegistry;
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }

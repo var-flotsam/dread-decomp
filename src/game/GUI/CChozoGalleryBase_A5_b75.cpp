@@ -298,7 +298,7 @@ void fn_7100af9108(UnkGallery_A5_b75* self) {
 // fn_7100af94e4: the same as fn_7100af9108 backwards (wrapping below 0 to `count`), except that the image's
 // texture name is cut to what follows its "__" (in a string with 0x100 bytes of inline storage) before the path
 // is built.
-using UnkName_A5_b75 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkName_A5_b75 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 struct UnkNameFromId_A5_b75 : UnkName_A5_b75 {
     explicit UnkNameFromId_A5_b75(const CStrId& id) {

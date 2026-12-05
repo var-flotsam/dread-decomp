@@ -25,7 +25,7 @@ struct IAllocator;
 }
 
 void* fn_7100083b60(u64 size) __attribute__((weak));                                             // operator new
-void* fn_7100083bc0(u64 size, u32 flags, u64 align, base::IAllocator* allocator) __attribute__((weak));
+void* AllocateFrom(u64 size, u32 flags, u64 align, base::IAllocator* allocator) __attribute__((weak));
 void fn_7100083c00(void* ptr) __attribute__((weak));                                              // operator delete
 base::IAllocator* GetDefaultAllocator() __attribute__((weak));                                        // the allocator
 
@@ -33,7 +33,7 @@ namespace {
 
 // The memory block first: before the image is mapped, the allocator's pointer cannot be read.
 bool GameAllocator() {
-    return fn_7100083b60 && fn_7100083bc0 && GetDefaultAllocator && dread_port_game_heap_ready() &&
+    return fn_7100083b60 && AllocateFrom && GetDefaultAllocator && dread_port_game_heap_ready() &&
            GetDefaultAllocator() != nullptr;
 }
 
@@ -47,7 +47,7 @@ void* Allocate(std::size_t size, std::size_t align, bool nothrow) {
         size = 1;
     void* p;
     if (GameAllocator())
-        p = align <= 8 ? fn_7100083b60(size) : fn_7100083bc0(size, 2, align, nullptr);
+        p = align <= 8 ? fn_7100083b60(size) : AllocateFrom(size, 2, align, nullptr);
     else
         p = align <= alignof(std::max_align_t) ? std::malloc(size)
                                               : std::aligned_alloc(align, (size + align - 1) & ~(align - 1));

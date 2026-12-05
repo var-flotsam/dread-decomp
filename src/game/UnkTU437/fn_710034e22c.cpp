@@ -59,7 +59,7 @@ static_assert(__builtin_offsetof(UnkAimLightSelf_l34e22c, light) == 0x950, "layo
 
 static inline char* LightManager() {
     if (!g_unk_71726b1688) {
-        void* p = fn_71000839a0(0x198, 0x3f);
+        void* p = AllocateObject(0x198, 0x3f);
         fn_7100359118(p);
         g_unk_71726b1688 = p;
     }

@@ -28,7 +28,7 @@ struct UnkInlineString_lde9c74 {
     UnkInlineString_lde9c74() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage_vtable));
         field_0x138 = 0;
-        storage_vtable = reinterpret_cast<char*>(g_unk_7101a194b8 + 2);
+        storage_vtable = reinterpret_cast<char*>(g_inline_string_256_allocator_vtable + 2);
         field_0x140 = 0;
     }
     ~UnkInlineString_lde9c74() {

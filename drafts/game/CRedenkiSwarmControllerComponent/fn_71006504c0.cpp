@@ -217,7 +217,7 @@ void fn_71006504c0(UnkRedenkiController_l6504c0* self, f32 dt) {
 
     UnkRedenkiManager_l6504c0* mgr = reinterpret_cast<UnkRedenkiManager_l6504c0*>(g_unk_7101d47360);
     if (!mgr) {
-        mgr = static_cast<UnkRedenkiManager_l6504c0*>(fn_71000839a0(0xae8, 0x3f));
+        mgr = static_cast<UnkRedenkiManager_l6504c0*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(mgr);
         g_unk_7101d47360 = reinterpret_cast<UnkManager*>(mgr);
     }
@@ -228,7 +228,7 @@ void fn_71006504c0(UnkRedenkiController_l6504c0* self, f32 dt) {
     base::global::CRntVector<void*> found(0xf, 10);
     mgr = reinterpret_cast<UnkRedenkiManager_l6504c0*>(g_unk_7101d47360);
     if (!mgr) {
-        mgr = static_cast<UnkRedenkiManager_l6504c0*>(fn_71000839a0(0xae8, 0x3f));
+        mgr = static_cast<UnkRedenkiManager_l6504c0*>(AllocateObject(0xae8, 0x3f));
         fn_7100ee1f34(mgr);
         g_unk_7101d47360 = reinterpret_cast<UnkManager*>(mgr);
     }

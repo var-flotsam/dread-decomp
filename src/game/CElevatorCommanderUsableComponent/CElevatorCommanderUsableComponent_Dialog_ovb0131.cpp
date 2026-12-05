@@ -131,7 +131,7 @@ void fn_7100a80ad8(UnkElevatorUsable_ovb0131* self, bool show) {
     if (fn_710117ae38(animation, (*self->vf_0x208())->id, false)) {
         void* manager = g_unk_7101d47368;
         if (!manager) {
-            manager = fn_71000839a0(0x4c8, 0x3f);
+            manager = AllocateObject(0x4c8, 0x3f);
             fn_7100d8ced8(manager);
             g_unk_7101d47368 = manager;
         }

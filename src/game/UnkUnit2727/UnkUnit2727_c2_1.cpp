@@ -15,7 +15,7 @@ void fn_7100dec1d8(UnkGameManager* self, f32 value, bool flag);
 
 void fn_7101190784(f32 value) {
     if (!g_unk_71727bc260)
-        g_unk_71727bc260 = new (fn_71000839a0(0x98, 0x3f)) UnkObj_71011a50cc();
+        g_unk_71727bc260 = new (AllocateObject(0x98, 0x3f)) UnkObj_71011a50cc();
     fn_71011a5798(g_unk_71727bc260, 0, value);
     if (fn_7101196fd8(g_unk_7101d47330))
         fn_7101197e2c(g_unk_7101d47330, value);

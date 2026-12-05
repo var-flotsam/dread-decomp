@@ -209,7 +209,7 @@ struct UnkGameManagerStr {
 
     UnkGameManagerStr() {
         CRntString_InitWithAllocator(Str(), reinterpret_cast<base::IAllocator*>(&storage));
-        storage.vtable = g_unk_7101a194b8 + 2;
+        storage.vtable = g_inline_string_256_allocator_vtable + 2;
         storage.field_0x108 = nullptr;
         storage.field_0x110 = 0;
     }
@@ -295,7 +295,7 @@ struct UnkFilePathList;
 
 static inline base::file::UnkFileDevice* FileDevice() {
     if (!g_unk_7101d4d828) {
-        auto* device = static_cast<base::file::UnkFileDevice*>(fn_71000839a0(0x1348, 0x3f));
+        auto* device = static_cast<base::file::UnkFileDevice*>(AllocateObject(0x1348, 0x3f));
         fn_71000893a8(device);
         g_unk_7101d4d828 = device;
     }
@@ -557,7 +557,7 @@ static inline void* RefObject(UnkGameManagerObjRef* ref) {
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }
@@ -1270,7 +1270,7 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
     }
     CStrId section = TableId(0x1bd0);
     if (StringBuffer_Differs(reinterpret_cast<char*>(const_cast<CRntString*>(name)), "[MANTAIN]")) {
-        UnkBufferString<0x100, g_unk_7101a194b8> current(g_empty_text);
+        UnkBufferString<0x100, g_inline_string_256_allocator_vtable> current(g_empty_text);
         const UnkQualifiedId& id = DefId(g_unk_7172759a90);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_7100395c38(s, &id, current.Str());

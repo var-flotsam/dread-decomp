@@ -25,7 +25,7 @@ void fn_7100413720(UnkStruct_7100416e80* self);
 
 static inline UnkPathRegistry* GetManager() {
     if (!g_unk_71726b3240) {
-        UnkPathRegistry* m = static_cast<UnkPathRegistry*>(fn_71000839a0(0x70, 0x3f));
+        UnkPathRegistry* m = static_cast<UnkPathRegistry*>(AllocateObject(0x70, 0x3f));
         fn_7100db37ec(m);
         g_unk_71726b3240 = m;
     }

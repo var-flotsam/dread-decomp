@@ -41,7 +41,7 @@ struct UnkOwner_ovb0167 {
 static inline void EnsureEntries(UnkOwner_ovb0167* owner) {
     if (!owner->entries) {
         u32 n = owner->scene->count;
-        UnkEntry_ovb0167* p = static_cast<UnkEntry_ovb0167*>(fn_7100083ba0((u64)n * sizeof(UnkEntry_ovb0167), 0x1a));
+        UnkEntry_ovb0167* p = static_cast<UnkEntry_ovb0167*>(AllocateArray((u64)n * sizeof(UnkEntry_ovb0167), 0x1a));
         if (n) {
             UnkEntry_ovb0167* e = p;
             do {
@@ -153,7 +153,7 @@ void fn_710016cea4(UnkGridEmitter_ovb0167* self, UnkOwner8_ovb0167* owner, void*
     self->owner = owner;
     if (!owner->entries) {
         u32 n = owner->scene->count;
-        UnkEntry8_ovb0167* p = static_cast<UnkEntry8_ovb0167*>(fn_7100083ba0((u64)n * sizeof(UnkEntry8_ovb0167), 0x1a));
+        UnkEntry8_ovb0167* p = static_cast<UnkEntry8_ovb0167*>(AllocateArray((u64)n * sizeof(UnkEntry8_ovb0167), 0x1a));
         if (n) {
             UnkEntry8_ovb0167* e = p;
             do {
@@ -214,7 +214,7 @@ void fn_710016d154(UnkCurveEmitter_ovb0167* self, UnkOwner4_ovb0167* owner, void
     self->vtable = g_unk_7101a1db78 + 0x10;
     self->owner = owner;
     if (!owner->entries)
-        owner->entries = static_cast<f32*>(fn_7100083ba0((u64)owner->scene->count * sizeof(f32), 0x1a));
+        owner->entries = static_cast<f32*>(AllocateArray((u64)owner->scene->count * sizeof(f32), 0x1a));
     self->field_0x10 = arg;
     self->field_0x18 = scale;
     self->vtable = g_unk_7101a1da88 + 0x10;

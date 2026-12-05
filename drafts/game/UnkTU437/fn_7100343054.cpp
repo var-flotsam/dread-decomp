@@ -298,7 +298,7 @@ void fn_7100343054(UnkAim_l343054* self) {
     CRntString_ConstructFromCString(&self->input.name, "AIM_INPUT");
     self->input.capacity = 20;
     // An array of 20 0x1c-byte entries, after its element count.
-    u64* block = static_cast<u64*>(fn_7100083ba0(0x238, 5));
+    u64* block = static_cast<u64*>(AllocateArray(0x238, 5));
     *block = 20;
     self->input.entries = block + 1;
     self->input.vtable = g_unk_7101a22858 + 2;

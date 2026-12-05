@@ -18,7 +18,7 @@ using base::global::StringPool;
 // The character that starts an extension.
 extern char g_unk_710164784c;
 
-typedef UnkBufferString<0x100, g_unk_7101a194b8> UnkFxPathText_l80fc90;
+typedef UnkBufferString<0x100, g_inline_string_256_allocator_vtable> UnkFxPathText_l80fc90;
 
 // A copy of another string.
 struct UnkFxPathCopy_l80fc90 : UnkFxPathText_l80fc90 {

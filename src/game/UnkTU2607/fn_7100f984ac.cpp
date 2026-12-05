@@ -56,7 +56,7 @@ void fn_7100f984ac(f32 time, UnkEnvironmentFade* self, const UnkVector4D* a, con
     s->progress[8] = hi_ok && lo_ok ? 1.0f : 0.0f;
     UnkEnvManager_f984ac* manager = static_cast<UnkEnvManager_f984ac*>(g_unk_7101d47368);
     if (!manager) {
-        manager = static_cast<UnkEnvManager_f984ac*>(fn_71000839a0(0x4c8, 0x3f));
+        manager = static_cast<UnkEnvManager_f984ac*>(AllocateObject(0x4c8, 0x3f));
         fn_7100d8ced8(manager);
         g_unk_7101d47368 = manager;
     }

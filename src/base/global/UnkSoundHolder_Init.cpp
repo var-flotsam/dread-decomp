@@ -23,7 +23,7 @@ void fn_710006daf0(UnkSoundGroup_710006cdb8* self);
 struct UnkSoundHolder;
 
 void fn_710006cdb8(UnkSoundHolder* holder) {
-    auto* group = static_cast<UnkSoundGroup_710006cdb8*>(fn_71000839a0(0x998, 0x51));
+    auto* group = static_cast<UnkSoundGroup_710006cdb8*>(AllocateObject(0x998, 0x51));
     memset(group, 0, 0x998);
     fn_710006daf0(group);
     group->vtable = g_unk_7101a1a180 + 2;

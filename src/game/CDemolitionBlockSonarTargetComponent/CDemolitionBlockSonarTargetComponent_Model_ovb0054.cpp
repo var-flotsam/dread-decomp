@@ -65,7 +65,7 @@ using UnkSonarSet_ovb0054 = base::global::CRntDictionary<u64, u64>;
 // Returns the node (src/game/UnkModelManager.cpp declares it with a void return; the mangled name is the same).
 UnkSceneNode* fn_7100a0feac(UnkRenderPool* pool, CFilePathStrId* path, UnkOverlayModel** out, base::global::CStrId* id) {
     UnkSonarSet_ovb0054* set = reinterpret_cast<UnkSonarSet_ovb0054*>(pool);
-    auto* model = static_cast<UnkOverlayModel*>(fn_71000839a0(0x160, 0x38));
+    auto* model = static_cast<UnkOverlayModel*>(AllocateObject(0x160, 0x38));
     fn_710014569c(model, id);
     UnkSceneNode* result = nullptr;
     if (model) {

@@ -18,7 +18,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CClass;
 
-using UnkDashName_l4496a8 = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkDashName_l4496a8 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // Signatures as other files declare them.
 struct UnkStruct_0x68;

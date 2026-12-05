@@ -43,7 +43,7 @@ void* fn_7100df1ff4(UnkGameManager* manager, const CStrId& id) {
             node->value->vf_0x10();
         fn_7100df2284(&self->field_0x2290, &node->key);
     }
-    auto* object = static_cast<UnkIdObject_df1ff4*>(fn_71000839a0(sizeof(UnkIdObject_df1ff4), 5));
+    auto* object = static_cast<UnkIdObject_df1ff4*>(AllocateObject(sizeof(UnkIdObject_df1ff4), 5));
     fn_7101051530(object);
     if (object) {
         object->vf_0x18();

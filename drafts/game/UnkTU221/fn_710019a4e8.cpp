@@ -46,7 +46,7 @@ void fn_710019a4e8(UnkBillboardDrawable* drawable, u32 a, u32 slotCount) {
     self->field_0x10 = 0;
     self->count = slotCount;
     UnkBillboardDrawableSlot* entries = static_cast<UnkBillboardDrawableSlot*>(
-        fn_7100083ba0(slotCount * sizeof(UnkBillboardDrawableSlot), 0x1e));
+        AllocateArray(slotCount * sizeof(UnkBillboardDrawableSlot), 0x1e));
     new (entries) UnkBillboardDrawableSlot[slotCount];
     self->entries = entries;
 
@@ -71,7 +71,7 @@ void fn_710019a4e8(UnkBillboardDrawable* drawable, u32 a, u32 slotCount) {
     for (u32 i = 0; i < self->count; i++) {
         self->entries[i].field_0x20 = 0;
         self->entries[i].count = 1;
-        self->entries[i].sources = static_cast<const UnkMatrix44**>(fn_7100083ba0(sizeof(UnkMatrix44*), 0x1e));
+        self->entries[i].sources = static_cast<const UnkMatrix44**>(AllocateArray(sizeof(UnkMatrix44*), 0x1e));
         self->entries[i].matrices = static_cast<f32*>(GetDefaultAllocator()->Allocate(12 * sizeof(f32), 8, 0x32));
         self->entries[i].sources[0] = nullptr;
     }

@@ -64,7 +64,7 @@ void fn_7100eeaa48(CSubAreaManager* self, const CStrId& prev_a, const CStrId& pr
     fn_7100000790("CurrentScenario.OnSubAreaChange", "ssssb", Text(prev_a), Text(prev_b), Text(cur_a), Text(cur_b), flag);
     UnkDoorRegistry_b61* reg = g_unk_71726bee10;
     if (!reg) {
-        reg = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+        reg = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
         fn_7100ddb6dc(reg);
         g_unk_71726bee10 = reg;
     }

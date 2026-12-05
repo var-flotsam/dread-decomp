@@ -31,7 +31,7 @@ using UnkSegmentLightMap = base::global::CRntDictionary<UnkSegmentLightBase*, Un
 // its base.
 UnkSegmentLightBase* fn_71008f5084(UnkSegmentLightMap* map, UnkCountedResource* resource,
                                    UnkSegmentLightObject** out, const void* arg) {
-    auto* obj = static_cast<UnkSegmentLightObject*>(fn_71000839a0(sizeof(UnkSegmentLightObject), 0x38));
+    auto* obj = static_cast<UnkSegmentLightObject*>(AllocateObject(sizeof(UnkSegmentLightObject), 0x38));
     fn_7100142b8c(obj, arg);
     UnkSegmentLightBase* base = nullptr;
     if (obj) {

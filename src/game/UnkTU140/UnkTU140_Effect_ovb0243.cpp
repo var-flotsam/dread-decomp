@@ -76,7 +76,7 @@ using UnkEffectSet_9930 = base::global::CRntDictionary<u64, u64>;
 void* fn_7100149930(UnkRenderPool* pool, void* a, UnkSceneObject** out, base::global::CStrId* name) {
     UnkEffectSet_9930* set = reinterpret_cast<UnkEffectSet_9930*>(pool);
     UnkCountedResource* resource = static_cast<UnkCountedResource*>(a);
-    UnkEffect_9930* effect = static_cast<UnkEffect_9930*>(fn_71000839a0(sizeof(UnkEffect_9930), 0x38));
+    UnkEffect_9930* effect = static_cast<UnkEffect_9930*>(AllocateObject(sizeof(UnkEffect_9930), 0x38));
     effect->flags = 0xff09f000;
     effect->tag = 0x600d600d;
     effect->resource = nullptr;

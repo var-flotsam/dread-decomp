@@ -21,7 +21,7 @@
 using base::global::CStrId;
 
 // An animation name built from a string id (fn_710007eb6c).
-struct UnkIdleAnimName_l38dffc : UnkBufferString<0x100, g_unk_7101a194b8> {
+struct UnkIdleAnimName_l38dffc : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
     explicit UnkIdleAnimName_l38dffc(const CStrId* id) { CRntString_AssignStrId(Str(), id); }
 };
 

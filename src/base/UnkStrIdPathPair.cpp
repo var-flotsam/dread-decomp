@@ -20,7 +20,7 @@
 using namespace base::global;
 
 // A counted prefix of a C string, on 0x100 bytes of inline storage.
-struct UnkPairText : UnkBufferString<0x100, g_unk_7101a194b8> {
+struct UnkPairText : UnkBufferString<0x100, g_inline_string_256_allocator_vtable> {
     UnkPairText(const char* str, u32 length) {
         CRntString_AssignPrefix(Str(), str, length);
     }

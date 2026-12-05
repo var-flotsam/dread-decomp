@@ -139,7 +139,7 @@ static_assert(__builtin_offsetof(UnkDropterScene, field_0x14738) == 0x14738, "sc
 static UnkSubAreaMgrView* GetSubAreaMgr() {
     UnkObjMgrB_b189*& slot = reinterpret_cast<UnkObjMgrB_b189*&>(g_unk_7101d47360);
     if (!slot) {
-        void* mem = fn_71000839a0(0xae8, 0x3f);
+        void* mem = AllocateObject(0xae8, 0x3f);
         fn_7100ee1f34(mem);
         slot = static_cast<UnkObjMgrB_b189*>(mem);
     }
@@ -189,7 +189,7 @@ static bool IsCharging(UnkAbility* ability) {
 void fn_71004eddc8(UnkDropterScene* self) {
     UnkManager_71726af468* mgr = g_unk_71726af468;
     if (!mgr) {
-        mgr = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        mgr = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(mgr);
         g_unk_71726af468 = mgr;
     }

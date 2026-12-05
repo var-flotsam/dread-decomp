@@ -227,7 +227,7 @@ static_assert(__builtin_offsetof(UnkNavMeshItemUpdate_ovb0100, links) == 0x188, 
 static inline UnkNavMeshManager* NavMeshManager() {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
-        manager = static_cast<UnkNavMeshManager*>(fn_71000839a0(sizeof(UnkNavMeshManager), 0x3f));
+        manager = static_cast<UnkNavMeshManager*>(AllocateObject(sizeof(UnkNavMeshManager), 0x3f));
         fn_7100ebf278(manager);
         g_unk_71726a4510 = manager;
     }

@@ -28,7 +28,7 @@ void fn_71008d0250(void* self);
 void fn_71008ca0b8(void* self, bool closed);
 bool fn_7100dae840(UnkEmmyRegistry_b55* registry);
 bool fn_7100ddb8cc(UnkDoorRegistry_b61* registry);
-void* fn_71000839a0(u64 size, u32 flags);
+void* AllocateObject(u64 size, u32 flags);
 
 struct UnkSmState_l8c9b8c {
     virtual void vf_0x0();
@@ -144,7 +144,7 @@ void fn_71008c9b8c(UnkDoorLife_l8c9b8c* self) {
     fn_71008ca0b8(self, true);
     if (fn_7100dae840(g_unk_71726af0a8)) {
         if (!g_unk_71726bee10) {
-            UnkDoorRegistry_b61* created = static_cast<UnkDoorRegistry_b61*>(fn_71000839a0(4, 0x3f));
+            UnkDoorRegistry_b61* created = static_cast<UnkDoorRegistry_b61*>(AllocateObject(4, 0x3f));
             fn_7100ddb6dc(created);
             g_unk_71726bee10 = created;
         }

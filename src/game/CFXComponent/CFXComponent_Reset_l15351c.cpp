@@ -57,7 +57,7 @@ static_assert(__builtin_offsetof(UnkFXResetComponent, scene) == 0x170, "UnkFXRes
 static inline UnkModelManager* Manager() {
     UnkModelManager* m = g_unk_71726b0cd8;
     if (!m) {
-        m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }

@@ -19,7 +19,7 @@ struct UnkSingleton2595_b49a6;
 static inline UnkSingleton2595_b0225* Singleton2595() {
     UnkSingleton2595_b0225*& slot = reinterpret_cast<UnkSingleton2595_b0225*&>(g_unk_71729dc210);
     if (!slot) {
-        void* mem = fn_71000839a0(sizeof(UnkSingleton2595_b0225), 0x3f);
+        void* mem = AllocateObject(sizeof(UnkSingleton2595_b0225), 0x3f);
         slot = new (mem) UnkSingleton2595_b0225();
     }
     return slot;
@@ -43,7 +43,7 @@ void fn_7100f1435c() {
     fn_7101053850(effects, reinterpret_cast<UnkVec_710048a194*>(&origin), 1, 0.3f, 1.0f);
     void* instance = g_unk_71726bc560;
     if (!instance) {
-        instance = fn_71000839a0(0xf18, 0x3f);
+        instance = AllocateObject(0xf18, 0x3f);
         fn_7100fd3804(instance);
         g_unk_71726bc560 = static_cast<UnkMgr_0xf18*>(instance);
     }

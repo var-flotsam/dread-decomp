@@ -113,7 +113,7 @@ bool fn_71006312bc(UnkPoisonFlyDive6_ovb0133* self, void* arg, u32 mode) {
     f32 reach = fn_7100977b20(self->owner->field_0x1f8);
     UnkManager_71726af468* m = g_unk_71726af468;
     if (!m) {
-        m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+        m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
         fn_7100da7e2c(m);
         g_unk_71726af468 = m;
     }
@@ -211,7 +211,7 @@ void fn_710063302c(UnkPoisonFlyDive_ovb0133* self) {
     case 2: {
         UnkManager_71726af468* m = g_unk_71726af468;
         if (!m) {
-            m = static_cast<UnkManager_71726af468*>(fn_71000839a0(0x2610, 0x3f));
+            m = static_cast<UnkManager_71726af468*>(AllocateObject(0x2610, 0x3f));
             fn_7100da7e2c(m);
             g_unk_71726af468 = m;
         }

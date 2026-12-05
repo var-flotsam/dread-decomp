@@ -397,7 +397,7 @@ extern const u8 g_unk_71727c1370[] __attribute__((visibility("hidden")));  // th
 
 static inline UnkModelManager* ModelManager() {
     if (!g_unk_71726b0cd8) {
-        UnkModelManager* m = static_cast<UnkModelManager*>(fn_71000839a0(0x1e8, 0x3f));
+        UnkModelManager* m = static_cast<UnkModelManager*>(AllocateObject(0x1e8, 0x3f));
         fn_71011a870c(m);
         g_unk_71726b0cd8 = m;
     }
@@ -457,7 +457,7 @@ struct UnkDropTarget_ovb0208;
 static inline void* Singleton() {
     void* p = g_unk_71726da048;
     if (!p) {
-        p = fn_71000839a0(0xe0, 0x3f);
+        p = AllocateObject(0xe0, 0x3f);
         fn_7100e1bca4(p);
         g_unk_71726da048 = p;
     }

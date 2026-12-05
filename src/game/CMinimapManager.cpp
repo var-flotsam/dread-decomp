@@ -1016,7 +1016,7 @@ void fn_7100e8c114(UnkMinimapManager* self) {
     table.vtable = g_unk_7101a22878 + 2;
     CRntString_ConstructFromCString(reinterpret_cast<base::UnkNamedEntry*>(&table.name), "MINIMAP");
     table.count = 20;
-    u64* block = static_cast<u64*>(fn_7100083ba0(8 + 20 * sizeof(UnkMinimapEntry_0x1c), 5));
+    u64* block = static_cast<u64*>(AllocateArray(8 + 20 * sizeof(UnkMinimapEntry_0x1c), 5));
     *block = 20;
     table.entries = reinterpret_cast<UnkMinimapEntry_0x1c*>(block + 1);
     table.vtable = g_unk_7101a22858 + 2;

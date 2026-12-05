@@ -22,7 +22,7 @@ using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
-using UnkPathString_l01b12c = UnkBufferString<0x100, g_unk_7101a194b8>;
+using UnkPathString_l01b12c = UnkBufferString<0x100, g_inline_string_256_allocator_vtable>;
 
 // The string of an id, counting the read (the id is read again after the count is written).
 template <class Id>
@@ -151,7 +151,7 @@ struct UnkTable_l01b12c {
 inline UnkRegistry_0x70* FileRegistry() {
     UnkRegistry_0x70* reg = g_unk_7101d4b5a0;
     if (!reg) {
-        reg = static_cast<UnkRegistry_0x70*>(fn_71000839a0(0x70, 0x3f));
+        reg = static_cast<UnkRegistry_0x70*>(AllocateObject(0x70, 0x3f));
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }

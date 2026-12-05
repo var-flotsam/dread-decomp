@@ -1105,17 +1105,17 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
 
     fn_710016a414();
     if (!g_unk_716e352450) {
-        UnkDecalResourceMgr* p = static_cast<UnkDecalResourceMgr*>(fn_71000839a0(0x40c8, 0x3f));
+        UnkDecalResourceMgr* p = static_cast<UnkDecalResourceMgr*>(AllocateObject(0x40c8, 0x3f));
         fn_71001d7548(p);
         g_unk_716e352450 = p;
     }
     if (!g_unk_716e34c2e0) {
-        UnkGfxSceneRegistry* p = static_cast<UnkGfxSceneRegistry*>(fn_71000839a0(0xb8, 0x3f));
+        UnkGfxSceneRegistry* p = static_cast<UnkGfxSceneRegistry*>(AllocateObject(0xb8, 0x3f));
         fn_710019dcac(p);
         g_unk_716e34c2e0 = p;
     }
     if (!unk_710b372d68) {
-        UnkRegistry_710014c790* p = static_cast<UnkRegistry_710014c790*>(fn_71000839a0(0x58, 0x3f));
+        UnkRegistry_710014c790* p = static_cast<UnkRegistry_710014c790*>(AllocateObject(0x58, 0x3f));
         fn_710016999c(p);
         unk_710b372d68 = p;
     }
@@ -1217,7 +1217,7 @@ void fn_71001c9718(UnkGraphicsSystem* self, UnkGfxSettings* settings, void* /*un
 
     // The main camera, added to the camera manager's map.
     base::input::UnkPooledChainedMap& cameras = static_cast<UnkGfxSceneRegistry*>(g_unk_716e34c2e0)->map;
-    void* camera = fn_71000839a0(0x188, 0x37);
+    void* camera = AllocateObject(0x188, 0x37);
     fn_710019bd2c(camera);
     if (camera) {
         void** bucket;

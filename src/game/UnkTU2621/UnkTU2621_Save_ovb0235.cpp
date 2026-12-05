@@ -46,7 +46,7 @@ struct UnkRegistryIface_b0235 {
 template <class T, u64 Size, void (*Ctor)(T*)>
 static inline T* Singleton(T*& instance) {
     if (!instance) {
-        T* p = static_cast<T*>(fn_71000839a0(Size, 0x3f));
+        T* p = static_cast<T*>(AllocateObject(Size, 0x3f));
         Ctor(p);
         instance = p;
     }
@@ -272,7 +272,7 @@ s32 fn_7100fc36d4(UnkSaveOperation_b0235* self, void (*callback)(s32, s32)) {
     s32 result;
     if (fn_7100132f60()) {
         if (!g_unk_7101d47308) {
-            auto* owner = static_cast<UnkUserDataOwner*>(fn_71000839a0(0x2b8, 0x3f));
+            auto* owner = static_cast<UnkUserDataOwner*>(AllocateObject(0x2b8, 0x3f));
             fn_710120320c(owner);
             g_unk_7101d47308 = owner;
         }

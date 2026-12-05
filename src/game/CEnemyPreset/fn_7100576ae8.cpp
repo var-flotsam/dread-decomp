@@ -32,7 +32,7 @@ f32 fn_7100576ae8(UnkSelf_576ae8* self) {
     f32 found = -1.0f;
     UnkTunableRegistry* registry = g_unk_7101d47350;
     if (!registry) {
-        registry = static_cast<UnkTunableRegistry*>(fn_71000839a0(0x58, 0x3f));
+        registry = static_cast<UnkTunableRegistry*>(AllocateObject(0x58, 0x3f));
         CTunableManager_Construct(registry);
         g_unk_7101d47350 = registry;
     }
