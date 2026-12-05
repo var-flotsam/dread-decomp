@@ -333,7 +333,7 @@ class Table(unittest.TestCase):
     def test_addresses_with_a_verdict_count_today_s_rules_only(self):
         rules = str(equiv_test.RULES)
         table = {1: {"verdict": "proved", "rules": rules}, 2: {"verdict": "tested", "rules": rules},
-                 3: {"verdict": "proved", "rules": str(equiv_test.RULES - 1)}, 4: {"verdict": "pass", "rules": rules},
+                 3: {"verdict": "proved", "rules": str(equiv_test.RULES - 2)}, 4: {"verdict": "pass", "rules": rules},
                  5: {"verdict": "behaves", "rules": rules}}
         self.assertEqual(equiv_test.addresses_with(equiv_test.PROVED, table), {1})
         self.assertEqual(equiv_test.addresses_with(equiv_test.TESTED, table), {2})
@@ -482,7 +482,7 @@ class Stale(unittest.TestCase):
         self.assertEqual(self.stale(table, {"0x7100000100": "m"}, tested=warned), [])
         self.assertEqual(warned, [])                                     # a current tested row: nothing to say
         self.assertEqual(self.stale(table, {"0x7100000100": "O"}), [])   # no sink given: not looked at
-        old = {0x7100000100: self.row(verdict="tested", rules=str(equiv_test.RULES - 1))}
+        old = {0x7100000100: self.row(verdict="tested", rules=str(equiv_test.RULES - 2))}
         self.assertEqual(self.stale(old, {"0x7100000100": "m"}, tested=warned), [])
         self.assertIn("judged under rules", warned[0][1])
 
@@ -492,8 +492,18 @@ class Stale(unittest.TestCase):
                          [("0x7100000100", "its code, or what it refers to, changed since it was judged")])
         self.assertIn("its status is O", self.stale(table, {"0x7100000100": "O"})[0][1])
         self.assertIn("no function of src/", self.stale(table, {})[0][1])
-        old = {0x7100000100: self.row(rules=str(equiv_test.RULES - 1))}
+        old = {0x7100000100: self.row(rules=str(equiv_test.RULES - 2))}
         self.assertIn("judged under rules", self.stale(old, {"0x7100000100": "m"})[0][1])
+
+    def test_older_rules_kept_for_the_functions_a_raise_did_not_change(self):
+        # (RULES_KEPT: 11 -> 12 changed only functions that use the guard runtime; a row under 11 stays current
+        # at any other address, and is stale at one it names)
+        kept, gone = "0x7100000100", f"{min(equiv_test.RULES_KEPT['11']):#x}"
+        self.assertTrue(equiv_test.rules_current({"address": kept, "rules": "11"}))
+        self.assertFalse(equiv_test.rules_current({"address": gone, "rules": "11"}))
+        self.assertTrue(equiv_test.rules_current({"address": gone, "rules": str(equiv_test.RULES)}))
+        self.assertFalse(equiv_test.rules_current({"address": kept, "rules": "10"}))
+        self.assertFalse(equiv_test.rules_current({"rules": "11"}))   # (no address: not kept)
 
     def test_a_behaves_row_needs_a_functional_mark_and_current_code(self):
         table = {0x7100000100: self.row(verdict="behaves")}

@@ -268,7 +268,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 TABLE = ROOT / "data" / "equivalence.csv"
 FIELDS = ["address", "digest", "verdict", "rules", "detail"]
-RULES = 11  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
+RULES = 12  # (a change of the digest's format alone raises DIGEST instead, since 2026-12-03: see there)
 #            raise when a rule above, or the logic of either proof (tools/dread/renaming.py,
 #            tools/dread/symbolic.py, or what this module feeds them) changes: rows of an older version are not
 #            current. (A proof fix did not raise it before 2026-12-01, while the proofs granted nothing; since
@@ -310,11 +310,40 @@ RULES = 11  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            paired through their guards resolve only names that were unresolved before; for every function of
 #            data/equivalence.csv and of the --any-kind dry run whose names all resolved, load() and the paired
 #            statics came out identical, so no verdict a function could already reach changes.)
-#            (Not raised, 2026-12-05: the guard runtime modelled (RUNTIME_CALLS) and the guard inputs change runs only
-#            where the original or ours calls __cxa_guard_acquire/release/abort or __cxa_atexit, or makes a
-#            load-acquire; an unresolved name is reported before the search with the comparison's own verdict and
-#            detail. The rows those calls can change (88 of 946 on 2026-12-05: their originals call acquire) are to
-#            be judged again, not every row: the proofs are untouched.)
+#            (12, 2026-12-05: the guard runtime modelled (RUNTIME_CALLS: __cxa_guard_acquire's result given by the
+#            guard, release sets it, __cxa_atexit returns 0) and the guard inputs (guard_inputs, race_inputs and
+#            more_inputs' flips); an unresolved name reported before the search, with the comparison's own verdict
+#            and detail. These change runs only where the original calls the guard runtime or __cxa_atexit, or
+#            makes a load-acquire, so a row judged under 11 at any other address stays current (RULES_KEPT,
+#            rules_current()); the proofs are untouched.)
+# A raise that changes only some functions' runs keeps the rows of the others current: {older rules: the
+# addresses whose rows under it are NOT current}. 11 -> 12: every row of data/equivalence.csv on 2026-12-05 whose
+# original calls __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort or __cxa_atexit, or makes a load-acquire
+# (96 of 946; a row judged after that is under 12). Addresses only, the binary's metadata.
+RULES_KEPT: dict[str, frozenset[int]] = {"11": frozenset({
+    0x7100001760, 0x710009b050, 0x71000e7b5c, 0x71000f7800, 0x710014d9e8, 0x71001587f0, 0x7100161b90, 0x710016e75c,
+    0x71001b4aac, 0x71001e0820, 0x710021cf18, 0x71002d2aa0, 0x71002fc970, 0x710038ce9c, 0x710038dffc, 0x71003e3ab4,
+    0x71003e438c, 0x71004819c8, 0x7100497b38, 0x7100569e58, 0x710058a070, 0x710059b8d4, 0x71005a3b98, 0x71005bfe64,
+    0x7100621adc, 0x710062ae30, 0x710063f6e8, 0x71006927ec, 0x71006b1228, 0x71007b1094, 0x710081bb50, 0x71008449ec,
+    0x7100846ec0, 0x710084b078, 0x7100887074, 0x71008da6c0, 0x71008fd5b0, 0x710092f204, 0x71009881b0, 0x710098cb6c,
+    0x710099bf20, 0x710099d420, 0x71009a0984, 0x71009f35b0, 0x71009f5730, 0x7100a064c4, 0x7100a8a1ec, 0x7100a9e244,
+    0x7100ac6704, 0x7100aca09c, 0x7100ad8550, 0x7100ae39e0, 0x7100afa6ec, 0x7100c99be8, 0x7100c9b784, 0x7100cfca0c,
+    0x7100d1f764, 0x7100d51368, 0x7100d53d24, 0x7100d54d78, 0x7100d54f28, 0x7100d551c8, 0x7100d55484, 0x7100d55920,
+    0x7100d55b80, 0x7100d56604, 0x7100d56b08, 0x7100d570cc, 0x7100d644d0, 0x7100d64f70, 0x7100d65410, 0x7100d658e0,
+    0x7100de03e4, 0x7100dfc638, 0x7100e10aac, 0x7100e19f84, 0x7100e3c6a0, 0x7100e50c98, 0x7100e91d68, 0x7100ec32c0,
+    0x7100ee34f0, 0x7100ee4f84, 0x7100f00780, 0x7100f00af4, 0x7100f02740, 0x7100f44fd8, 0x7100fb1c80, 0x7100fc1cd8,
+    0x7101065450, 0x71010d9f88, 0x71010fa290, 0x71011258e4, 0x710113cb74, 0x7101180224, 0x71011f48dc, 0x7101238c14})}
+
+
+def rules_current(row: dict) -> bool:
+    """Whether a row of data/equivalence.csv was judged under rules that still hold for its function: today's
+    RULES, or an older one RULES_KEPT keeps for every address but those it names."""
+    if row["rules"] == str(RULES):
+        return True
+    gone = RULES_KEPT.get(row["rules"])
+    return gone is not None and bool(row.get("address")) and int(row["address"], 16) not in gone
+
+
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
 PROOFS = {"walk": "the same instructions under a consistent register renaming (tools/dread/renaming.py)",
           "symbolic": "every effect in an equivalent order and every value the same (tools/dread/symbolic.py)"}
@@ -1559,7 +1588,7 @@ def current(row: dict | None, code_digest: str | tuple[str, ...], verdict: str =
     under today's rules, of exactly this code. `code_digest` is digest(), or digests() (a tuple of the digests
     accepted: today's format only, so a row of an older format is not current until --restamp rewrites it)."""
     known = {code_digest} if isinstance(code_digest, str) else set(code_digest)
-    return bool(row) and row["verdict"] == verdict and row["digest"] in known and row["rules"] == str(RULES)
+    return bool(row) and row["verdict"] == verdict and row["digest"] in known and rules_current(row)
 
 
 def prunable(table: dict[int, dict], statuses: dict[str, str | None]) -> list[tuple[int, str]]:
@@ -1605,7 +1634,7 @@ def addresses_with(verdict: str, table: dict[int, dict] | None = None) -> frozen
     """The addresses whose row has this verdict under today's rules (tools/progress.py and tools/tu_status.py
     count from these; tools/check.py keeps the digests true to the tree)."""
     table = read_table() if table is None else table
-    return frozenset(a for a, r in table.items() if r["verdict"] == verdict and r["rules"] == str(RULES))
+    return frozenset(a for a, r in table.items() if r["verdict"] == verdict and rules_current(r))
 
 
 def settle(kind: str, proof: str | None, v: str, d: str) -> tuple[str, str]:
@@ -3026,16 +3055,6 @@ def more_inputs(oracle, a: int) -> int:
                 # things the function loaded, and only one of them is the input's to choose
                 read = [v for v in dict.fromkeys(port_lift.held(base, w) for w in base.read_words[:SYS_READ])
                         if v > 2]
-                # the guards this run checked, in their other states (flips): a guard read past the first words
-                for o in flips(base, ovr):
-                    if done() or oracle.out_of_time("systematic inputs"):
-                        return False
-                    try:
-                        m = oracle.run_original(a, seed, o)
-                    except pcode_emu.Inconclusive:
-                        continue
-                    if keep(seed, o, m):
-                        found.append((seed, o, m))
                 for key in keys:
                     if key in ovr:
                         continue
@@ -3050,6 +3069,20 @@ def more_inputs(oracle, a: int) -> int:
                             continue
                         if keep(seed, o, m):
                             found.append((seed, o, m))
+            # then the guards each run checked, in their other states (flips): a guard read past the first words.
+            # (After the whole round's sweep, not before each run's: a search that ends at its budget gets the same
+            # sweep as before first. Run before each, they made 0x7100ee4f84's coverage at the default budget
+            # fall from 95% to 65% on three runs of five; after, 94% on four of four. 2026-12-05.)
+            for seed, ovr, base in frontier:
+                for o in flips(base, ovr):
+                    if done() or oracle.out_of_time("systematic inputs"):
+                        return False
+                    try:
+                        m = oracle.run_original(a, seed, o)
+                    except pcode_emu.Inconclusive:
+                        continue
+                    if keep(seed, o, m):
+                        found.append((seed, o, m))
             frontier = found[:frontier_n]
             if not frontier:
                 break
@@ -3181,6 +3214,27 @@ def more_inputs(oracle, a: int) -> int:
                 if more is None or not sweep(SYS_WORDS, 1, SYS_FRONTIER, (kept + more)[-SYS_FRONTIER:]) or done():
                     break
                 frontier = newest(TARGET_RUNS)
+    # last, every run kept that checked a guard or called the guard runtime, newest first, in its guards' other
+    # states, each of its acquires losing the race and each guard clear again after its release (flips), until
+    # nothing more is kept, out of time or done (2026-12-05: a guard's second check, or the result of an acquire,
+    # reached only in a run no phase above started from, went one way; of five `behaves` rows that lost their
+    # verdict so, this pass gives one back and takes another from 75% to 99% coverage)
+    tried: set = set()
+    while not done():
+        todo = [r for r in reversed(runs) if not isinstance(r[2], str) and id(r[2]) not in tried
+                and (getattr(r[2], "acquire_loads", None) or getattr(r[2], "guard_log", None))]
+        if not todo:
+            break
+        for seed, ovr, base in todo:
+            tried.add(id(base))
+            for o in flips(base, ovr):
+                if done() or oracle.out_of_time("guard inputs"):
+                    return state["added"]
+                try:
+                    m = oracle.run_original(a, seed, o)
+                except pcode_emu.Inconclusive:
+                    continue
+                keep(seed, o, m)
     return state["added"]
 
 

@@ -43,7 +43,7 @@ class Quality(unittest.TestCase):
         rules = str(equiv_test.RULES)
         text = ("address,digest,verdict,rules,detail\n"
                 f"0x7100000100,aa,proved,{rules},walk: ...\n0x7100000200,bb,tested,{rules},tested\n"
-                f"0x7100000300,cc,pass,{rules},\n0x7100000400,dd,proved,{int(rules) - 1},\n")
+                f"0x7100000300,cc,pass,{rules},\n0x7100000400,dd,proved,{int(rules) - 2},\n")
         self.assertEqual(tu_status.verified_in(text), {0x7100000100})
 
     def test_what_is_not_written_is_missing(self):
