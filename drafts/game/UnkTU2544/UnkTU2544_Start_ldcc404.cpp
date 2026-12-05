@@ -11,7 +11,6 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
-#include "game/UnkTU2544.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2566.h"
 #include "types.h"
@@ -20,6 +19,7 @@ using base::global::CRntString;
 using base::global::CRntVector;
 using base::global::CStrId;
 
+struct UnkRush_b0195;
 extern CStrId g_unk_71727bdb88 __attribute__((visibility("hidden")));
 void fn_7100dffe04(UnkGameManager* manager, s32 value);
 
@@ -30,6 +30,7 @@ struct UnkRushTunables_dcc404 {
     s32 life;      // 0x2c
     s32 missiles;  // 0x30
 };
+extern UnkRushTunables_dcc404 g_unk_71727bd078;
 
 // The run's state machine (the template of src/game/UnkStateMachineSetA5_b61.cpp).
 struct UnkSmState_dcc404 {
@@ -64,8 +65,8 @@ static const u32 kNoState = 4;
 
 // The state with the given id, or false when the machine has none.
 static inline bool FindState(UnkSmMachine_dcc404* machine, u32 id, UnkSmState_dcc404*& out) {
-    UnkSmStatePtr_dcc404* end = machine->states + machine->count;
-    for (UnkSmStatePtr_dcc404* p = machine->states; p != end; ++p) {
+    UnkSmStatePtr_dcc404* p = machine->states;
+    for (u64 bytes = (u64)machine->count * sizeof(*p); bytes != 0; bytes -= sizeof(*p), ++p) {
         if ((*p)->id == id) {
             out = *p;
             return out != nullptr;
@@ -180,7 +181,7 @@ struct UnkRushStart_dcc404 {
     s32 field_0xc0;
     f32 field_0xc4;
     f32 field_0xc8;
-    f32 field_0xcc;
+    s32 field_0xcc;
     s32 field_0xd0;
     u8 pad_0xd4[4];
     CRntVector<UnkRushItem_dcc404> items;  // 0xd8
@@ -211,7 +212,7 @@ static_assert(__builtin_offsetof(UnkRushStart_dcc404, level) == 0x100, "layout")
 static_assert(__builtin_offsetof(UnkRushStart_dcc404, survival_record) == 0xc60, "layout");
 static_assert(__builtin_offsetof(UnkRushStart_dcc404, field_0x13e8) == 0x13e8, "layout");
 
-void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, bool flag) {
+void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, u32 level) {
     UnkRushStart_dcc404* self = reinterpret_cast<UnkRushStart_dcc404*>(rush);
     fn_7100e8f9a0(static_cast<char*>(g_unk_7101d47310->field_0x2228), false, &g_unk_71727bdb88);
     if (self->started)
@@ -221,12 +222,12 @@ void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, bool fla
     self->field_0x13ec = -1.0f;
     self->survival = survival;
     if (survival) {
-        const UnkRushTunables_dcc404* tunables = reinterpret_cast<const UnkRushTunables_dcc404*>(&g_unk_71727bd078);
+        const UnkRushTunables_dcc404* tunables = &g_unk_71727bd078;
         self->best = self->survival_record;
         self->best_time = self->survival_time;
         self->field_0xc0 = 0;
+        self->field_0xcc = 0;
         self->field_0xd0 = 0;
-        self->field_0xcc = 0.0f;
         self->field_0xbc = tunables->field_0x28;
         self->field_0xc4 = 0.0f;
         self->field_0xc8 = 0.0f;
@@ -244,7 +245,7 @@ void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, bool fla
     board->active = false;
     self->dread_rush = dread_rush;
     fn_7100dffe04(g_unk_7101d47310, dread_rush ? 2 : 0);
-    self->flag_0xba = flag;
+    self->flag_0xba = level != 0;
     self->started = true;
     UnkRushRecord_dcc404* record = self->dread_rush ? &self->dread_rush_record : &self->boss_rush_record;
     self->new_record = false;
@@ -256,7 +257,7 @@ void fn_7100dcc404(UnkRush_b0195* rush, bool dread_rush, bool survival, bool fla
     }
     self->time = 0.0;
     self->runs = 0;
-    self->level = flag;
+    self->level = level;
     UnkGameManager* manager = g_unk_7101d47310;
     if (!manager->field_0x498 || StringBuffer_Differs(static_cast<char*>(manager->field_0x498) + 8, "INGAME"))
         fn_7100deac9c(g_unk_7101d47310, CRntString("INGAME"));

@@ -83,6 +83,14 @@ static inline void Set_l06afd4(UnkTrackField_l06afd4* field, UnkReflTypedPtr* ob
                   reinterpret_cast<UnkReflValueArg*>(value));
 }
 
+// Reads one value of type T from the file and sets the field from it.
+template <class T>
+static inline void ReadSet_l06afd4(CRntFile* file, UnkTrackField_l06afd4* field, UnkReflTypedPtr* obj, const CType* type, T value) {
+    CRntFile_Read(file, &value, sizeof(T), 1);
+    UnkTrackValue_l06afd4 arg = {type, &value};
+    Set_l06afd4(field, obj, &arg);
+}
+
 // A type id as the switch compares it.
 static constexpr s64 TypeId(u64 hash) {
     return static_cast<s64>(hash);
@@ -115,17 +123,11 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
         case TypeId(0x3b98086a3ed2623d):
         case TypeId(0xf6d656c06a983519):
         case TypeId(0xb97cd894d76cacd6): {
-            u32 value;
-            CRntFile_Read(file, &value, 4, 1);
-            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<u32>(), &value};
-            Set_l06afd4(field, &obj, &arg);
+            ReadSet_l06afd4<u32>(file, field, &obj, base::reflection::ValueType<u32>(), 0);
             break;
         }
         case TypeId(0x28230a7fdbf66651): {
-            u64 value = -1;
-            CRntFile_Read(file, &value, 8, 1);
-            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<base::global::CName>(), &value};
-            Set_l06afd4(field, &obj, &arg);
+            ReadSet_l06afd4<u64>(file, field, &obj, base::reflection::ValueType<base::global::CName>(), -1);
             break;
         }
         case TypeId(0xbf34f79bba0deaf6):
@@ -157,17 +159,11 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
             break;
         }
         case TypeId(0x937459ba5ed68a51): {
-            f32 value;
-            CRntFile_Read(file, &value, 4, 1);
-            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<f32>(), &value};
-            Set_l06afd4(field, &obj, &arg);
+            ReadSet_l06afd4<f32>(file, field, &obj, base::reflection::ValueType<f32>(), 0.0f);
             break;
         }
         case TypeId(0x291e3f130f064f1d): {
-            s32 value;
-            CRntFile_Read(file, &value, 4, 1);
-            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<s32>(), &value};
-            Set_l06afd4(field, &obj, &arg);
+            ReadSet_l06afd4<s32>(file, field, &obj, base::reflection::ValueType<s32>(), 0);
             break;
         }
         case TypeId(0x313df0831835525f): {
@@ -183,7 +179,8 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
             CRntFile_Read(file, &value, 4, 1);
             UnkReflTypedPtr member = GetReflectedFieldTypedPtr(reinterpret_cast<const UnkReflFieldInfo*>(field),
                                                    reinterpret_cast<UnkFieldOwner*>(&obj));
-            *static_cast<u32*>(Typed_l06afd4(member.type, member.ptr).ptr) = value;
+            fn_710009dcd8(member.type, member.ptr);
+            *static_cast<u32*>(member.ptr) = value;
             break;
         }
         case TypeId(0x7c0e083af861f5a8): {
@@ -194,10 +191,7 @@ void fn_710006afd4(UnkTrack* track, CRntFile* file) {
             break;
         }
         case TypeId(0x6a0c7bde338b1a2b): {
-            bool value;
-            CRntFile_Read(file, &value, 1, 1);
-            UnkTrackValue_l06afd4 arg = {base::reflection::ValueType<bool>(), &value};
-            Set_l06afd4(field, &obj, &arg);
+            ReadSet_l06afd4<bool>(file, field, &obj, base::reflection::ValueType<bool>(), false);
             break;
         }
         case TypeId(0x0d7b335721099bf9): {
