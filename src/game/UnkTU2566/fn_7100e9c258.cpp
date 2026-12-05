@@ -39,11 +39,11 @@ bool fn_7100e9c258(UnkMinimapOwnerView_7100e9c258* self, UnkLifeComponent_7100e9
             fn_7100e9565c(&self->field_0xd642c8, &g_unk_71727c81f8);
             fn_7100e9565c(&self->field_0xd642c8, &g_unk_71727c8200);
             break;
-        case 2:
+        case 3:
             fn_7100e9565c(&self->field_0xd642c8, &g_unk_71727c8208);
             fn_7100e9565c(&self->field_0xd642c8, &g_unk_71727c8210);
             break;
-        case 3:
+        case 4:
             fn_7100e9565c(&self->field_0xd642c8, &g_unk_71727c8218);
             fn_7100e9565c(&self->field_0xd642c8, &g_unk_71727c8220);
             break;

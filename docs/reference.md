@@ -184,7 +184,7 @@ Clang 9.0.1 has no arm64 macOS build; the x86_64 build runs under Rosetta 2. Bef
 | **No Claude API batch tools for the rest of December** (owner, 2026-12-04: "If we are out of api credits for the month let's go back to using subscription bandwidth") | The API credit for the month is spent, so `match_batch.py`, `name_batch.py`, `member_batch.py` and other API-billed runs (no Message Batches jobs) stay unused until January 2027; matching and draft work runs on subscription agents (the lean kit's workers are subscription agents; its dollar figures are API-equivalent, not a bill) |
 | **The lean line is reopened in similarity-ordered Sonnet form; its stop line stays** (owner, 2026-12-04: "Reopening the lean line with similarity-ordered Sonnet form is a good start. Pervious testing suggested that we were nearly out of lean matches.") | The 1-4 KB pilot (#902, #903) found its matches among the functions most similar to a matched hand-written function and almost none among the random ones, and the small-tier run had already stopped at its line (#897). The reopened line queues by similarity (`prepare.py --order nearest`) and runs Sonnet workers on the subscription. The stop line of 2026-12-03 ($5.00 per matched KB, API-equivalent) is unchanged |
 | **The coordinator session moves to Opus from the next thread** (2026-12-04) | Which model coordinates changes; the model of a batch's workers is chosen per batch as before |
-| **Relocation ceilings: a standing, narrow approval for two classes** (owner, 2026-12-04: "Yes to pilot and narrow ceiling"; for jump tables, "Yes, make it a standing class with that condition") | The coordinator, never a worker, may run `check.py --update --raise-reloc-ceiling <addr>` for a matched function when every unchecked relocation in it targets (i) a guard variable or a function-local static of an inline helper, or (ii) the function's own switch jump table, on the condition that each such table has been compared with the original's and agrees: the same entry count, the same relative targets, every entry inside the function. The worker lists the relocations with their evidence; anything else goes to the owner. Used in #915 (0x7100a870ec, 0x7100ee8838: inline-helper statics and guards) and #916 (0x71001922b0, 0x7100594d5c: own jump tables, with statics and guards in the second). Queued so that ceilings become unnecessary: `check.py` verifies own-jump-table and guard relocations itself |
+| **Relocation ceilings: a standing, narrow approval for two classes** (owner, 2026-12-04: "Yes to pilot and narrow ceiling"; for jump tables, "Yes, make it a standing class with that condition") | The coordinator, never a worker, may run `check.py --update --raise-reloc-ceiling <addr>` for a matched function when every unchecked relocation in it targets (i) a guard variable or a function-local static of an inline helper, or (ii) the function's own switch jump table, on the condition that each such table has been compared with the original's and agrees: the same entry count, the same relative targets, every entry inside the function. The worker lists the relocations with their evidence; anything else goes to the owner. Used in #915 (0x7100a870ec, 0x7100ee8838: inline-helper statics and guards) and #916 (0x71001922b0, 0x7100594d5c: own jump tables, with statics and guards in the second). Since 2026-12-05 `check.py` verifies own jump tables whose dispatch it decodes (kind `jumptable`) and, of the inline-function statics and guards, those that two or more matching functions name at one address that no other symbol and no named global has (kind `static`; "Relocation check limits" below). The rest (a table it does not decode; a static or guard at a shared address, at a named global's address or with one user) stay under the ceiling, and this approval still covers them |
 | **The M last-mile line is parked** (2026-12-04, by the pilot's own stop rule) | The pilot (#911 the tool, `prepare.py --from-src`; #913 the landing) ran Sonnet jobs from `NON_MATCHING(functional)` texts already in `src/`. It stopped at the stop line after 24 of 40 jobs: 1 model match, $8.22 API-equivalent per matched KB against the $5.00 line (the permuter matched one more `order` result). Recurring causes: stack slots merged that the original keeps apart, an index loop where the original walks a pointer, a member's address kept in a register, compare-chain order, the store order of adjacent fields |
 | **The first similarity-ordered Sonnet wave, and what the kit owes before the next** (2026-12-04) | Wave 1 (#914, 40 jobs on 1-2.5 KB functions by `prepare.py --order nearest`): 1 match and 3 verified equivalent landed, 5,528 bytes; 4 more byte matches were held for ceilings and landed in #915 and #916. Showing workers the prior draft made no measurable difference (treatment 3 matches of 25 jobs at $1.11 per matched KB, control 2 of 15 at $1.30). Kit fixes owed before the next wave: `coord.py file` grades drafts where the workers' relative includes do not resolve; `build/lean/registers.txt` is written with CRLF ends, so `permute.py` skips its entries; `coord.py land` leaves the matched function's old draft in `drafts/`; `worker.md` must say to read the target file before the first Edit |
 | **A large-function probe is queued** (owner, 2026-12-04: "Queue a large-function probe for after this round of runs.") | After the current round: a $50 probe of functions of 4 KB and larger, their unmatched helpers first |
@@ -274,10 +274,34 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   `equiv_test.py`. A matching function's call to a constructor or destructor that the object does not
   define and nothing names fails as `RELOC ... special`; a wrong address fails as any RELOC does.
 - **Relocation check limits:** the content of string literals and constant-pool entries is compared
-  with the original's since 2026-11-11 (a `RELOC ... string` or `const` line). Still not checked,
-  58,565 relocations on 2026-12-01: unresolved symbols (function-local statics and their guards, vtables
-  by class name, destructors referred to through the GOT, other names that are not address-based), jump
-  tables and lookup tables outside the constant pool, wide strings, and conditional branches. So a callee
+  with the original's since 2026-11-11 (a `RELOC ... string` or `const` line). Since 2026-12-05 two kinds
+  of reference that cannot carry a name are verified too. A switch's jump table in the function's own
+  `.rodata.<symbol>` section (kind `jumptable`, `asmdiff.jump_table`): the dispatch after the table's
+  adrp + add is decoded (an `ldrb`/`ldrh` of the entry, an `adr` anchor, an add scaling it by 4, a `br`,
+  with nothing scheduled among them that branches or names a register still in use), and the original's
+  table, in its read-only data at the address its adrp + add encode, must hold our table's bytes over our
+  table's whole length, the compare before the dispatch must allow no more entries than that, and every
+  entry must lead inside the function; a disagreement is a `RELOC ... jumptable` line (the first run found
+  one, cases permuted in a function that was `O`). A guard variable or function-local static of an inline
+  function, weak in every unit that inlines it (kind `static`, `tools/dread/inline_statics.py`), is verified
+  only when every matching function naming the symbol encodes the same address, the address agrees with
+  `data/inline_statics.csv`, lies in writable data (a guard in .bss), is named by at least two matching
+  functions, and is the address of no other symbol of the tree (no other guard or static is referenced at
+  it; no `g_unk_`/`unk_`/`fn_<addr>` in `src/` or `include/` and no row of `data/global_names.csv` or
+  `data/functions/` has it), and a guard lies after its variable. Two addresses for one symbol, an address
+  other than the recorded one, or (without `--update`) an address the file does not record yet print
+  `STATIC <name> <why>` and fail the run; `--update` adds rows (a single user's too, so a second user is
+  checked against it), never changes one, and drops only rows no matching function names any more. A
+  symbol that is consistent but shares its address with another symbol or a named global, has a single
+  user, lies outside writable data or is out of order stays unchecked under the ceiling, as before, with a
+  `STATIC-UNVERIFIED <name> <reason>` note (the first ten per reason, then counts). Neither check covers a
+  jump table whose address is computed away from its dispatch (hoisted out of a loop: following the
+  register across branches is not attempted), or a function's own local static (local binding: no other
+  unit names the object, so nothing can agree with it). Still not checked,
+  40,236 relocations on 2026-12-05 (58,565 on 2026-12-01): other unresolved symbols (local statics and
+  their guards, vtables by class name, destructors referred to through the GOT, other names that are not
+  address-based), lookup tables outside the constant pool and other local data, wide strings, and
+  conditional branches. So a callee
   declared under a made-up name is not verified. `__cxa_atexit` and `__dso_handle` resolve to main's own
   (`tools/dread/runtime_symbols.py`), and a member whose last name component is a function name unique in
   `data/functions/` resolves to that function. A class's vtable resolves when `data/vtable_addresses.csv`
@@ -287,8 +311,8 @@ paths in `tools/hostenv.py`), flags `-O3 -mcpu=cortex-a57 -fPIC -fasynchronous-u
   (`data/reloc_ceiling.csv`, per hand-written function and kind, generated sources as one total): a rise
   prints `UNCHECKED <addr> <name> <kind> <n> > ceiling <c>: <use> <target>, ...` and fails `check.py`;
   give each named target a name that resolves to its address. `check.py --update` only lowers the ceiling;
-  `--raise-reloc-ceiling <addr>` raises it, for a target that cannot carry an address (a function-local
-  static), with the reason in the pull request. Every generator verifies targets itself
+  `--raise-reloc-ceiling <addr>` raises it, for a target that cannot carry an address and that `check.py`
+  does not verify (a function's own local static), with the reason in the pull request. Every generator verifies targets itself
   (`asmdiff.diff_object(strict=True)`), so a `RELOC` line in a generated file means a generator
   regression: fix the generator, never the output.
 - **`decl_check.py` is a brace-structure heuristic**, not a parser: a brace-init default argument
