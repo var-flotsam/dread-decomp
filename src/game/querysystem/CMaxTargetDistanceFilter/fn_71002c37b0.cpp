@@ -5,7 +5,7 @@
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a21438[];
 
@@ -13,5 +13,5 @@ void fn_71002c37b0(UnkQueryParam* self) {
     CFilter_Construct(self);
     self->vtable = &g_unk_7101a21438[2];
     self->field_0x14 = 0;
-    self->field_0x8 = UnkStrId("MAX_TARGET_DIST", true);
+    self->field_0x8.ReleaseAndTake(CStrId("MAX_TARGET_DIST", true));
 }

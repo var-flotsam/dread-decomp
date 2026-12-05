@@ -4,7 +4,7 @@
 #include "game/UnkQueryParam.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern void* g_unk_7101a395c8[];
 void CMinTargetDistanceFilter_Construct(UnkQueryParam* self);
@@ -12,5 +12,5 @@ void CMinTargetDistanceFilter_Construct(UnkQueryParam* self);
 void fn_710047865c(UnkQueryParam* self) {
     CMinTargetDistanceFilter_Construct(self);
     self->vtable = &g_unk_7101a395c8[2];
-    self->field_0x8 = UnkStrId("CRS_MIN_TARGET_DIST", true);
+    self->field_0x8.ReleaseAndTake(CStrId("CRS_MIN_TARGET_DIST", true));
 }

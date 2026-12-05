@@ -10,7 +10,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkSelf;
 struct UnkStruct_0x68;
@@ -19,7 +19,7 @@ struct UnkSetTimelineAction_b60a2 {
     u8 pad_0x0[0x18];
     UnkActor* owner;
     u8 pad_0x20[0x10];
-    UnkStrId name;
+    CStrId name;
     bool enable;
 };
 

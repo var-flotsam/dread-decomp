@@ -57,7 +57,7 @@ void fn_71007ae40c(CFunction* fn);
 
 void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_sCutsceneName_GetterFunction", true))) {
-        fn->name = base::global::UnkStrId("_m_sCutsceneName_GetterFunction", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("_m_sCutsceneName_GetterFunction", true));
         fn->return_type = base::reflection::ValueType<CStrId>();
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -71,7 +71,7 @@ void fn_71007a2fb4(CClass* cls) {
     CVariable* field1 = AddReflectedField(cls, CStrId("bDisableScenarioEntitiesOnPlay", true), base::reflection::ValueType<bool>(), 0x20e, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::DefaultValue(), true);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vOriginalPos_GetterFunction", true))) {
-        fn->name = base::global::UnkStrId("_m_vOriginalPos_GetterFunction", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("_m_vOriginalPos_GetterFunction", true));
         fn->return_type = base::reflection::ValueType<base::math::CVector3D>();
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -83,7 +83,7 @@ void fn_71007a2fb4(CClass* cls) {
     field2->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlowKey(), &base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object, 1);
     field2->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("_m_vctCutscenesOffsets_GetterFunction", true))) {
-        fn->name = base::global::UnkStrId("_m_vctCutscenesOffsets_GetterFunction", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("_m_vctCutscenesOffsets_GetterFunction", true));
         fn->return_type = &g_unk_7101d5c078;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -103,7 +103,7 @@ void fn_71007a2fb4(CClass* cls) {
     CVariable* field8 = AddReflectedField(cls, CStrId("bHasSamusAsExtraActor", true), base::reflection::ValueType<bool>(), 0x210, -1, -1);
     field8->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetupCutsceneForEditor", true))) {
-        fn->name = base::global::UnkStrId("SetupCutsceneForEditor", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("SetupCutsceneForEditor", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -113,7 +113,7 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ChangeToTake", true)))
         fn_71007a544c(fn, "ChangeToTake");
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetupCurrentTakePositions", true))) {
-        fn->name = base::global::UnkStrId("SetupCurrentTakePositions", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("SetupCurrentTakePositions", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -121,7 +121,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeSetupCurrentTakePositions);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetGlobalfreeCamera", true))) {
-        fn->name = base::global::UnkStrId("SetGlobalfreeCamera", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("SetGlobalfreeCamera", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -129,7 +129,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad8d4);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("LoadExtraInvolvedSubareas", true))) {
-        fn->name = base::global::UnkStrId("LoadExtraInvolvedSubareas", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("LoadExtraInvolvedSubareas", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -137,7 +137,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad8e8);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ShowAllExtraActors", true))) {
-        fn->name = base::global::UnkStrId("ShowAllExtraActors", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("ShowAllExtraActors", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -145,7 +145,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad91c);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("HideAllExtraActors", true))) {
-        fn->name = base::global::UnkStrId("HideAllExtraActors", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("HideAllExtraActors", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -153,7 +153,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad950);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("RetrieveExtraActorsVisibleStatus", true))) {
-        fn->name = base::global::UnkStrId("RetrieveExtraActorsVisibleStatus", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("RetrieveExtraActorsVisibleStatus", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -161,7 +161,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad984);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("LaunchCutscene", true))) {
-        fn->name = base::global::UnkStrId("LaunchCutscene", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("LaunchCutscene", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -169,7 +169,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad9b8);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("LaunchCutsceneImmediate", true))) {
-        fn->name = base::global::UnkStrId("LaunchCutsceneImmediate", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("LaunchCutsceneImmediate", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -177,7 +177,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ad9ec);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("HasCutsceneBeenPlayed", true))) {
-        fn->name = base::global::UnkStrId("HasCutsceneBeenPlayed", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("HasCutsceneBeenPlayed", true));
         fn->return_type = base::reflection::ValueType<bool>();
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -185,7 +185,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&CCutsceneComponent_InvokeHasCutsceneBeenPlayed);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("OnTakeChanged", true))) {
-        fn->name = base::global::UnkStrId("OnTakeChanged", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("OnTakeChanged", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -193,7 +193,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007adb08);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ResetOffsets", true))) {
-        fn->name = base::global::UnkStrId("ResetOffsets", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("ResetOffsets", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -201,7 +201,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007adb3c);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("CreateExtraActor", true))) {
-        fn->name = base::global::UnkStrId("CreateExtraActor", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("CreateExtraActor", true));
         fn->return_type = (fn_71007a225c(), &g_unk_71727199c0);
         fn->returns_reference = true;
         fn->returns_const = false;
@@ -209,7 +209,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007adb50);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("ContinueCutsceneIfTakeLooped", true))) {
-        fn->name = base::global::UnkStrId("ContinueCutsceneIfTakeLooped", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("ContinueCutsceneIfTakeLooped", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -217,7 +217,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007adba0);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("TryLaunchCutscene", true))) {
-        fn->name = base::global::UnkStrId("TryLaunchCutscene", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("TryLaunchCutscene", true));
         fn->return_type = base::reflection::ValueType<bool>();
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -227,7 +227,7 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("QueueCutscenePlayer", true)))
         fn_71007a55c8(fn, "QueueCutscenePlayer");
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetTakePlayMode", true))) {
-        fn->name = base::global::UnkStrId("SetTakePlayMode", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("SetTakePlayMode", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -238,7 +238,7 @@ void fn_71007a2fb4(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SkipCutscene", true)))
         fn_71007a5744(fn, "SkipCutscene");
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("GetCutscene", true))) {
-        fn->name = base::global::UnkStrId("GetCutscene", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("GetCutscene", true));
         fn->return_type = fn_71007adf30();
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -246,7 +246,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->invoker = reinterpret_cast<void*>(&fn_71007ae270);
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetExtraActorStatus", true))) {
-        fn->name = base::global::UnkStrId("SetExtraActorStatus", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("SetExtraActorStatus", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;
@@ -259,7 +259,7 @@ void fn_71007a2fb4(CClass* cls) {
         fn->ParamAttrs(2)->Add<CStrId>(base::reflection::attr::Name(), CStrId("_bRestoreVisibility", true));
     }
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("OnExtraActorVisibilityPerTakeChanged", true))) {
-        fn->name = base::global::UnkStrId("OnExtraActorVisibilityPerTakeChanged", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("OnExtraActorVisibilityPerTakeChanged", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;

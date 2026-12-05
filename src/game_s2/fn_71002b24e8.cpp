@@ -5,8 +5,6 @@
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
 
-using base::global::UnkStrId;
-
 struct UnkNode_2b24e8 {
     UnkStrIdTwoStep field_0x0;
     u8 pad_0x8[0x10];

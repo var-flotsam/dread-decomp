@@ -80,8 +80,7 @@ RUSH_STRID_RELEASE = 0x71000803a4
 RUSH_STAGES = 0x1b8  # offset of the first stage in the owner
 RUSH_STAGE_SIZE = 0xa8
 RUSH_STAGE_COUNT = 12
-# Stage fields by offset: (C++ type, name). Ids are UnkStrId: its destructor lets the moved-from
-# temporaries fold away exactly as in the original.
+# Stage fields by offset: (C++ type, name). Ids are CStrId, each taking a temporary's string with ReleaseAndTake.
 RUSH_FIELDS = {0x0: "id", 0x8: "id", 0x10: "id", 0x18: "id", 0x20: "u32", 0x28: "id", 0x30: "id",
                0x38: "id", 0x40: "f32", 0x48: "hash", 0x50: "f32", 0x58: "vec", 0x80: "vec"}
 
@@ -739,14 +738,14 @@ struct UnkItemAmount {{
 }};
 
 struct UnkBossRushStage {{
-    UnkStrId unk_0x0;
-    UnkStrId unk_0x8;
-    UnkStrId unk_0x10;
-    UnkStrId unk_0x18;
+    CStrId unk_0x0;
+    CStrId unk_0x8;
+    CStrId unk_0x10;
+    CStrId unk_0x18;
     u32 unk_0x20;
-    UnkStrId unk_0x28;
-    UnkStrId unk_0x30;
-    UnkStrId unk_0x38;
+    CStrId unk_0x28;
+    CStrId unk_0x30;
+    CStrId unk_0x38;
     f32 unk_0x40;
     u64 unk_0x48;  // a CRC64
     f32 unk_0x50;
@@ -803,7 +802,7 @@ def generate_boss_rush(original: asmdiff.Original) -> str:
 
     for op in ops:
         if op[0] == "strid":
-            lines.append(f"    {field(op[1], 'id')} = UnkStrId({literal(op[2])}, true);\n")
+            lines.append(f"    {field(op[1], 'id')}.ReleaseAndTake(CStrId({literal(op[2])}, true));\n")
         elif op[0] == "hash":
             lines.append(f"    {field(op[1], 'hash')} = UNK_HASH({literal(op[2])});\n")
         elif op[0] == "push":

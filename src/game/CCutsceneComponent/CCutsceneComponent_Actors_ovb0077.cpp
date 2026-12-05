@@ -26,7 +26,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStrId;
 using base::reflection::UnkReflValue;
 
 // A reflected getter: a copy of the CStrId at +0x148 of the object at 8, as a reflected value.
@@ -43,7 +42,7 @@ UnkReflValue CCutsceneComponent_InvokeCutsceneNameGetter(void*, char* obj) {
 }
 
 // Releases the id, then takes the other's string (the other gets the empty id).
-static inline void Take(CStrId* self, UnkStrId&& other) {
+static inline void Take(CStrId* self, CStrId&& other) {
     self->Reset();
     self->data = other.data;
     other.data = &g_string_pool->empty;
@@ -52,7 +51,7 @@ static inline void Take(CStrId* self, UnkStrId&& other) {
 // The id set from an unsigned number's decimal text.
 CStrId* fn_71007ab7d8(CStrId* self, const u32* value) {
     self->Reset();
-    Take(self, UnkStrId(std::to_string(*value).c_str(), true));
+    Take(self, CStrId(std::to_string(*value).c_str(), true));
     return self;
 }
 

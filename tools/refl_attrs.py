@@ -680,7 +680,7 @@ def parse(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[l
                 return None
             k, extra = r
             return k, [head + " {",
-                       f"        fn->name = base::global::UnkStrId({name}, true);",
+                       f"        fn->name.ReleaseAndTake(base::global::CStrId({name}, true));",
                        f"        fn->return_type = {ret_expr};",
                        *result,
                        "        fn->field_0x40 = nullptr;",
@@ -869,7 +869,7 @@ MEMCPY = 0x7101238E00
 def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]) -> tuple[list[str], str] | None:
     """(declarations, definition) of an out-of-line reflected-function initialiser, or None.
 
-    fn_X(fn, name): name (move-assigned UnkStrId), return type (a global descriptor or a getter
+    fn_X(fn, name): name (a CStrId taken with ReleaseAndTake), return type (a global descriptor or a getter
     call), invoker, the two flags at +0xb2 (one 16-bit store), then zero or more parameter types pushed onto
     fn->params.
     """
@@ -966,7 +966,7 @@ def parse_initialiser(orig: asmdiff.Original, addr: int, class_getters: set[int]
         return None
     decls.append(f"void fn_{inv[1]:x}();")
     body = [f"void fn_{addr:x}(CFunction* fn, const char* name) {{",
-            "    fn->name = base::global::UnkStrId(name, true);",
+            "    fn->name.ReleaseAndTake(base::global::CStrId(name, true));",
             f"    fn->return_type = {ret_expr};",
             *result,
             "    fn->field_0x40 = nullptr;",

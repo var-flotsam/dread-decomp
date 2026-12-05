@@ -8,12 +8,12 @@
 #include "game/querysystem/CFilter.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern char g_unk_7101a21348[];  // CFilter's vtable
 
 void CFilter_Construct(UnkQueryParam* self) {
     self->vtable = reinterpret_cast<void**>(g_unk_7101a21348 + 0x10);
-    new (&self->field_0x8) UnkStrId("XXXX", true);
+    new (&self->field_0x8) CStrId("XXXX", true);
     self->field_0x10 = false;
 }

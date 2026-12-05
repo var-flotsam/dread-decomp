@@ -19,7 +19,7 @@ void fn_7100500260(CFunction* fn);
 
 void fn_7100add284(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("AddElement", true))) {
-        fn->name = base::global::UnkStrId("AddElement", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("AddElement", true));
         fn->return_type = (fn_7100add190(), &g_unk_71727586d0);
         fn->returns_reference = true;
         fn->returns_const = false;
@@ -29,7 +29,7 @@ void fn_7100add284(CClass* cls) {
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetKey", true)))
         fn_7100add688(fn, "SetKey");
     if (CFunction* fn = AddReflectedFunction(cls, CStrId("SetInfo", true))) {
-        fn->name = base::global::UnkStrId("SetInfo", true);
+        fn->name.ReleaseAndTake(base::global::CStrId("SetInfo", true));
         fn->return_type = &base::reflection::TypeObject<void>::object;
         fn->returns_reference = false;
         fn->returns_const = false;

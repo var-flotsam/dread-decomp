@@ -424,7 +424,7 @@ static_assert(sizeof(CVariable) == 0xb0, "CClass::m_fields stride; CVariable's d
 struct CFunction {
     const UnkReflFunctionVtbl* vtbl;
     base::global::CRntVector<const CType*> params;  // parameter types (fn_7100a19530 adds one)
-    base::global::UnkStrId name;
+    base::global::CStrId name;
     const CType* return_type;
     // Passed to the invoker as its first argument (matched src/base/reflection/reflection_FunctionAttrs_ovb0102.cpp:
     // `invoker(field_0x40, object, args)`). Every registration sets it null and every invoker ignores it, so

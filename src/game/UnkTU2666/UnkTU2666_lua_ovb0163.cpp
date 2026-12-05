@@ -60,7 +60,6 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 struct lua_State;
 struct UnkPlayer;
@@ -81,7 +80,7 @@ struct UnkImpactRequest_b0163 {
     u8 id_raw[8];  // 0xb8: a CStrId
     u8 pad_0xc0[0x40];
 
-    UnkStrId& effect() { return *reinterpret_cast<UnkStrId*>(effect_raw); }
+    CStrId& effect() { return *reinterpret_cast<CStrId*>(effect_raw); }
     CStrId& id() { return *reinterpret_cast<CStrId*>(id_raw); }
 
     UnkImpactRequest_b0163() { fn_71008c0c74(reinterpret_cast<UnkStruct_71008c0c74*>(this)); }
@@ -111,7 +110,7 @@ struct UnkPlayerImpact_b0163 {
         request.dir_x = DX;                                                                      \
         request.dir_y = DY;                                                                      \
         request.id() = ID;                                                                         \
-        request.effect() = UnkStrId(NAME, true);                                                     \
+        request.effect().ReleaseAndTake(CStrId(NAME, true));                                         \
         player->target->vf_0x188(&request);                                                      \
     }                                                                                            \
     return 0;

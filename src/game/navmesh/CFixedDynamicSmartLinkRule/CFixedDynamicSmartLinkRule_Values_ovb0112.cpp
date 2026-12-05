@@ -80,7 +80,7 @@ struct UnkSmartLinkRuleData_ovb0112 {
     u8 field_0x80;
     u8 field_0x81;
     u8 pad_0x82[0x6];
-    base::global::UnkStrId field_0x88;
+    base::global::CStrId field_0x88;
     u8 field_0x90;
     u8 field_0x91;
     u8 field_0x92;
@@ -120,8 +120,8 @@ void CFixedDynamicSmartLinkRule_ReadFromRntFile(UnkSmartLinkRuleData_ovb0112* se
     CRntFile_Read(file, &self->field_0x92, 1, 1);
     CRntFile_Read(file, &self->field_0x94, 4, 1);
     {
-        base::global::UnkStrId id(name, true);
-        self->field_0x88 = static_cast<base::global::UnkStrId&&>(id);
+        base::global::CStrId id(name, true);
+        self->field_0x88.ReleaseAndTake(id);
     }
     self->field_0x74 = fn_710026d2e4(from);
     self->field_0x7c = fn_710026d2e4(to);

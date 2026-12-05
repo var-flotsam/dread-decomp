@@ -521,7 +521,7 @@ class TypeObjectsByType(unittest.TestCase):
 
 class FunctionsInOneLine(unittest.TestCase):
     HEAD = ['    DREAD_REFLECTED_FUNCTION("_x_GetterFunction") {',
-            '        fn->name = base::global::UnkStrId("_x_GetterFunction", true);',
+            '        fn->name.ReleaseAndTake(base::global::CStrId("_x_GetterFunction", true));',
             "        fn->return_type = &base::reflection::PointerType<A<B, C>>::Get();",
             "        fn->returns_reference = true;",
             "        fn->returns_const = true;",
@@ -542,7 +542,8 @@ class FunctionsInOneLine(unittest.TestCase):
 
     def initialiser(self, reference: str, const: str) -> str:
         return "\n".join(["void fn_7100026684(CFunction* fn, const char* name) {",
-                          "    fn->name = base::global::UnkStrId(name, true);", "    fn->return_type = &g_unk_7101d5af48;",
+                          "    fn->name.ReleaseAndTake(base::global::CStrId(name, true));",
+                          "    fn->return_type = &g_unk_7101d5af48;",
                           f"    fn->returns_reference = {reference};", f"    fn->returns_const = {const};",
                           "    fn->field_0x40 = nullptr;",
                           "    fn->invoker = reinterpret_cast<void*>(&fn_7100027268);", "}", ""])

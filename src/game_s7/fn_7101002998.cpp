@@ -7,8 +7,6 @@
 #include "game/UnkTU2640.h"
 #include "types.h"
 
-using base::global::UnkStrId;
-
 struct UnkNode_01002998 {
     UnkStrIdTwoStep field_0x0;
     u8 field_0x8[1];

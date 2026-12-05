@@ -14,7 +14,7 @@
 #include "game/UnkChozoWarriorCharClass.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 // The Chozo Warrior X's char class: the Chozo Warrior's, with its own attack definitions after it.
 struct UnkChozoWarriorXCharClass_48da20 : UnkChozoWarriorCharClass {};

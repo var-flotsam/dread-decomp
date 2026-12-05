@@ -32,7 +32,7 @@ UnkReflValue fn_7100c07c58(void*, char* obj, UnkReflValue* const* args);
 // type, its invoker fn_7100c07c58 (src/game/SCameraRailNode/SCameraRailNode_b40.cpp), then its
 // parameters (fn_710011ddc0).
 void fn_7100bfff5c(CFunction* fn, const char* name) {
-    fn->name = base::global::UnkStrId(name, true);
+    fn->name.ReleaseAndTake(base::global::CStrId(name, true));
     fn_7100bfe80c();
     fn->return_type = reinterpret_cast<const CType*>(g_unk_717277cb68);
     fn->returns_reference = true;

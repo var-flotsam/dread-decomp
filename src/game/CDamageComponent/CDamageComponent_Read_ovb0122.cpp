@@ -8,11 +8,11 @@
 #include "types.h"
 
 using base::global::CRntString;
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 struct UnkDamageEntry_ovb0122 {
     u8 pad_0x0[0x40];
-    UnkStrId name;  // 0x40
+    CStrId name;  // 0x40
     u32 kind_a;     // 0x48
     u32 kind_b;     // 0x4c
 };
@@ -32,6 +32,6 @@ bool fn_71007aed6c(char* obj, const void* arg) {
         self->kind_b = fn_7100d4bc00(&text);
     }
     if (c[0])
-        self->name = UnkStrId(c, true);
+        self->name.ReleaseAndTake(CStrId(c, true));
     return true;
 }

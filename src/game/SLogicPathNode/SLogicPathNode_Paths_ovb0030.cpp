@@ -235,7 +235,7 @@ ReflectedObject* fn_71010590dc(char* self, u32 index, void* arg) {
 UnkReflValue fn_710105d0d0(void*, char* obj, UnkReflValue* const* args);
 
 void fn_7101055b34(CFunction* fn, const char* name) {
-    fn->name = base::global::UnkStrId(name, true);
+    fn->name.ReleaseAndTake(base::global::CStrId(name, true));
     fn_7101054330();
     fn->return_type = reinterpret_cast<const CType*>(g_unk_71729ffb90);
     fn->returns_reference = true;

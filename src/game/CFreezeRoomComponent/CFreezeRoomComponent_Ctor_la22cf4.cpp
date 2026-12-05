@@ -9,7 +9,6 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 struct UnkBaseDamageTrigger3;
 
@@ -28,14 +27,14 @@ struct UnkFreezeRoom_la22cf4 {
     bool field_0xb75;
     bool field_0xb76;
     bool field_0xb77;
-    UnkStrId name;  // 0xb78
+    CStrId name;  // 0xb78
     u8 pad_0xb80[0xbe0 - 0xb80];
     bool field_0xbe0;
     u8 pad_0xbe1[0xc1c - 0xbe1];
     s32 field_0xc1c;
     CFilePathStrId enter_path;  // 0xc20
     UnkSoundHandle enter_sound;  // 0xc28
-    UnkStrId environment;        // 0xc38
+    CStrId environment;        // 0xc38
     CStrId field_0xc40;
     bool field_0xc48;
 };
@@ -64,7 +63,7 @@ void fn_7100a22cf4(UnkFreezeRoom_la22cf4* self) {
     self->enter_sound.serial = -1;
     InitEmpty(&self->environment);
     InitEmpty(&self->field_0xc40);
-    self->name = UnkStrId("Freeze Zone", true);
+    self->name.ReleaseAndTake(CStrId("Freeze Zone", true));
     self->field_0xb74 = false;
     self->field_0xb75 = false;
     self->field_0xb76 = false;
@@ -74,6 +73,6 @@ void fn_7100a22cf4(UnkFreezeRoom_la22cf4* self) {
     self->field_0xbe0 = true;
     self->field_0xae9 = true;
     self->field_0xc40 = base::global::CStrId::Empty();
-    self->environment = UnkStrId("ICEZONE", true);
+    self->environment.ReleaseAndTake(CStrId("ICEZONE", true));
     self->field_0xc48 = true;
 }

@@ -8,14 +8,14 @@
 #include "game/CGameObject.h"
 #include "types.h"
 
-using base::global::UnkStrId;
+using base::global::CStrId;
 
 extern char g_unk_7101cb1b78[];
 
 struct UnkCameraFXBase {
     void** vtable;
     u8 pad_0x8[0x8];
-    UnkStrId field_0x10;
+    CStrId field_0x10;
     u64 field_0x18;
     u64 field_0x20;
     u64 field_0x28;
@@ -26,7 +26,7 @@ void fn_71010f0e04(char* self_) {
     UnkCameraFXBase* self = reinterpret_cast<UnkCameraFXBase*>(self_);
     fn_7101043904(self);
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb1b78 + 0x10);
-    new (&self->field_0x10) UnkStrId("", true);
+    new (&self->field_0x10) CStrId("", true);
     self->field_0x18 = 0;
     self->field_0x20 = 0;
     self->field_0x28 = 0;
@@ -36,7 +36,7 @@ void fn_71010f0e04(char* self_) {
 void fn_71010f0fa8(UnkCameraFXBase* self) {
     fn_7101043904(self);
     self->vtable = reinterpret_cast<void**>(g_unk_7101cb1b78 + 0x10);
-    new (&self->field_0x10) UnkStrId("", true);
+    new (&self->field_0x10) CStrId("", true);
     self->field_0x18 = 0;
     self->field_0x20 = 0;
     self->field_0x28 = 0;

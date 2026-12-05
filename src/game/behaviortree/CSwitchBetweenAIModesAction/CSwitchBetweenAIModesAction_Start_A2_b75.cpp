@@ -19,7 +19,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStrId;
 
 struct UnkSelf;
 struct UnkStruct_0x68;
@@ -44,8 +43,8 @@ struct UnkSwitchModesAction_A2_b75 {
     u32 ePrefixToAdd;
     u32 ePrefixToRemove;
     u8 pad_0x50[0x8];
-    UnkStrId enter;  // 0x58
-    UnkStrId exit;   // 0x60
+    CStrId enter;  // 0x58
+    CStrId exit;   // 0x60
     u16 field_0x68;
     u8 field_0x6a;
     u8 pad_0x6b;

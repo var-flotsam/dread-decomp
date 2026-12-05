@@ -1077,7 +1077,7 @@ def functions_by_macro(text: str) -> str:
 # A reflected function described in place (tools/refl_attrs.py): its name, return type, the two flags that say
 # how it gives its result (one word of the macro: refl_attrs.RESULT_WORDS) and invoker.
 DESCRIPTION_RE = re.compile(r'^(\s*)DREAD_REFLECTED_FUNCTION\(("(?:[^"\\]|\\.)*")\) \{\n'
-                            r'\s*fn->name = base::global::UnkStrId\(\2, true\);\n'
+                            r'\s*fn->name\.ReleaseAndTake\(base::global::CStrId\(\2, true\)\);\n'
                             r'\s*fn->return_type = ?([^;\n]+);\n'
                             r'\s*fn->returns_reference = (true|false);\n'
                             r'\s*fn->returns_const = (true|false);\n'
@@ -1118,7 +1118,7 @@ def functions_in_one_line(text: str) -> str:
 
 
 # The same description in an out-of-line initialiser, `void fn_<addr>(CFunction* fn, const char* name)`.
-INIT_DESCRIPTION_RE = re.compile(r'^(\s*)fn->name = base::global::UnkStrId\(name, true\);\n'
+INIT_DESCRIPTION_RE = re.compile(r'^(\s*)fn->name\.ReleaseAndTake\(base::global::CStrId\(name, true\)\);\n'
                                  r'\s*fn->return_type = ?([^;\n]+);\n'
                                  r'\s*fn->returns_reference = (true|false);\n'
                                  r'\s*fn->returns_const = (true|false);\n'
