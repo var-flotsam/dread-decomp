@@ -128,6 +128,9 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # yet, and a component's header needs no more of its definition's class than the name.
     "CActor*": ("CActor*", 8, 8, "class CActor;"),
     "CActorComponentDef*": ("CActorComponentDef*", 8, 8, "class CActorComponentDef;"),
+    # The tree a behaviour node belongs to (behaviortree::CBehavior's `tree`); a node's header needs only the name.
+    "behaviortree::CBehaviorTree*": (
+        "behaviortree::CBehaviorTree*", 8, 8, "namespace behaviortree { class CBehaviorTree; }"),
     # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
     "void*": ("void*", 8, 8, None),
     # CCharClassComponent's functions (game/ComponentFunction.h defines the element).
