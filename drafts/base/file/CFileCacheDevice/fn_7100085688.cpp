@@ -37,7 +37,7 @@ struct UnkSizeNode_l085688 {
 
 struct UnkSizeCache_l085688 {
     bool loaded;
-    base::global::UnkPooledBucketSet<UnkSizeNode_l085688> set;  // +0x8
+    base::global::PooledChainedHashSet<UnkSizeNode_l085688> set;  // +0x8
 
     char* SetBytes() { return reinterpret_cast<char*>(&set); }
 

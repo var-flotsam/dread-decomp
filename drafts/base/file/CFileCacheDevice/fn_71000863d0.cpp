@@ -1,6 +1,6 @@
 // Unit CFileCacheDevice: walks a chained hash map from its iterator position to the end, stopping if the
 // map's version changes; the work the walk fed is compiled out. Names and layouts are placeholders.
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "types.h"
 
 struct UnkHashNode_l0863d0 {
@@ -8,7 +8,7 @@ struct UnkHashNode_l0863d0 {
     UnkHashNode_l0863d0* next;
 };
 
-using UnkHashMap_l0863d0 = base::global::UnkBucketSet<UnkHashNode_l0863d0>;
+using UnkHashMap_l0863d0 = base::global::ChainedHashSet<UnkHashNode_l0863d0>;
 
 struct UnkHashCursor_l0863d0 {
     UnkHashMap_l0863d0* map;

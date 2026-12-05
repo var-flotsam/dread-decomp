@@ -7,7 +7,7 @@
 
 #include "base/UnkRegistry.h"
 #include "base/global/CRntVector.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "base/animation/CAnimationResource.h"
 #include "base/file/CFileCacheDevice.h"
 #include "base/global/StringPoolInternals.h"
@@ -28,8 +28,8 @@ struct UnkCacheNode_ovb0034 {
     UnkCacheNode_ovb0034* next;
 };
 
-// The set (base/global/UnkBucketSet.h; the layout of base/file/UnkFileCacheSet.h).
-using UnkCacheSet_ovb0034 = base::global::UnkBucketSet<UnkCacheNode_ovb0034>;
+// The set (base/global/ChainedHashSet.h; the layout of base/file/UnkFileCacheSet.h).
+using UnkCacheSet_ovb0034 = base::global::ChainedHashSet<UnkCacheNode_ovb0034>;
 
 void fn_71000866dc(char* set, UnkPoolIter* it);
 

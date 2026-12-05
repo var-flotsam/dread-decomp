@@ -5,7 +5,7 @@
 // files by path. Names and layouts are placeholders.
 #include <string.h>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CRntVector.h"
 #include "game/operator_new.h"
@@ -28,7 +28,7 @@ struct UnkTunableRumbleManager_b0068 {
     u8 pad_0x0[0x2158];
     base::global::CRntVector<UnkRumbleEffect_b0068*> effects;  // 0x2158
     u8 pad_0x2180[0x10];
-    UnkBlockFreeList effect_blocks;  // 0x2190
+    BlockFreeList effect_blocks;  // 0x2190
     u8 pad_0x21b8[0x28];
     u64 free_effects;  // 0x21e0
     u8 pad_0x21e8[0x18];
@@ -57,7 +57,7 @@ UnkRumbleEffect_b0068* fn_7100074b38(UnkTunableRumbleManager_b0068* self) {
         return nullptr;
     --self->free_effects;
     auto* effect = static_cast<UnkRumbleEffect_b0068*>(
-        fn_7100083804(reinterpret_cast<UnkVoicePool_b56*>(&self->effect_blocks)));
+        BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(&self->effect_blocks)));
     if (effect) {
         fn_7100071dac(reinterpret_cast<UnkUnit50Object_b49a1*>(effect), self->next_id++);
         self->effects.PushBack(effect);
@@ -88,6 +88,6 @@ void fn_71000736c0(char* self) {
         *reinterpret_cast<char**>(self + 0x40) = nullptr;
     }
     *reinterpret_cast<char**>(self) = nullptr;
-    reinterpret_cast<base::UnkBlockPool*>(self + 0x48)->~UnkBlockPool();
+    reinterpret_cast<base::BlockPool*>(self + 0x48)->~BlockPool();
     fn_7100075aac(self);
 }

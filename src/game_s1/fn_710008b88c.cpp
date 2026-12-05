@@ -21,9 +21,9 @@ void fn_710008b88c(UnkState_0xb0* self) {
     self->alloc_0x30 = GetDefaultAllocator();
     self->field_0x38 = nullptr;
     self->field_0x40 = nullptr;
-    self->vtable_0x48 = g_unk_7101a1a4c8 + 0x10;
+    self->vtable_0x48 = g_block_pool_vtable + 0x10;
     self->field_0x50 = nullptr;
-    fn_710008377c(&self->sub_0x58);
+    BlockFreeList_Construct(&self->sub_0x58);
     self->field_0x80 = 0;
     self->field_0x84 = 0;
     self->field_0x88 = nullptr;

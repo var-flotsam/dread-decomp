@@ -2,7 +2,7 @@
 // in the chained hash set; returns the entry. Names and layouts are placeholders.
 #include "base/file/CFileCacheDevice.h"
 #include "base/global/CRntVector.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "types.h"
 
 extern char g_unk_7101a1ae78[];
@@ -26,7 +26,7 @@ struct UnkCacheNode_l0862c4 {
     UnkCacheNode_l0862c4* next;
 };
 
-using UnkCacheSet_l0862c4 = base::global::UnkBucketSet<UnkCacheNode_l0862c4>;
+using UnkCacheSet_l0862c4 = base::global::ChainedHashSet<UnkCacheNode_l0862c4>;
 
 UnkCacheEntry_l0862c4* fn_71000862c4(UnkCacheSet_l0862c4* set, const UnkCacheKey_l0862c4* key, void* owner, u32 flags) {
     auto* entry = static_cast<UnkCacheEntry_l0862c4*>(AllocateObject(0x20, 3));

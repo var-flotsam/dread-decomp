@@ -2,7 +2,7 @@
 // +0xd0 from the comma-separated pieces of the new id's text (the tokenizer fn_71000fc570), unless the id is
 // the empty one; the bump tracks' fn_7100c1dc78 does the same for theirs at +0x18. Names and layouts are
 // placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -52,9 +52,9 @@ void fn_710078d524(UnkAttackIds_l78d524* self, const CStrId* src) {
     tokens.allocator = GetDefaultAllocator();
     tokens.flags = 0x13;
     tokens.vtable = reinterpret_cast<char*>(g_unk_7101a1bcd0 + 2);
-    tokens.pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    tokens.pool_vtable = g_block_pool_vtable + 0x10;
     tokens.pool_parent = nullptr;
-    fn_710008377c(&tokens.pool_blocks);
+    BlockFreeList_Construct(&tokens.pool_blocks);
     tokens.field_0x68 = 0;
     tokens.field_0x6c = false;
     // The id's text is read with its read count, as StrIdBase::Text does, but with no empty-text fallback.

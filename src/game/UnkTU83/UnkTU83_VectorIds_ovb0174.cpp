@@ -6,7 +6,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneRecords.h"
 #include "base/UnkNamedRegistry.h"
@@ -612,8 +612,8 @@ static inline void InitSet(UnkFileCacheSet* s) {
     s->node_count = 0;
     s->version = 1;
     s->nodes.Init();
-    s->nodes.field_0x38 = 0;
-    s->nodes.field_0x3c = false;
+    s->nodes.used_blocks = 0;
+    s->nodes.ignore_frees = false;
 }
 
 void fn_71000a4598(UnkVersionRegistry* self_) {

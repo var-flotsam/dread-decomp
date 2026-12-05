@@ -6,7 +6,7 @@
 // (fn_71007fcdf4 splits, fn_71007fd1dc destroys the list), then turned into ids. Names and layouts
 // are placeholders.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -33,7 +33,7 @@ struct UnkStrPieceList {
     u32 flags;
     char* pool_vtable;  // 0x30
     base::IAllocator* pool_parent;
-    UnkBlockFreeList blocks;  // 0x40
+    BlockFreeList blocks;  // 0x40
     u32 field_0x68;
     bool field_0x6c;
 
@@ -69,9 +69,9 @@ __attribute__((always_inline)) inline void UnkSplitStrIds(const base::global::CS
     list.allocator = GetDefaultAllocator();
     list.flags = 0x13;
     list.vtable = g_unk_7101a74458 + 0x10;
-    list.pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    list.pool_vtable = g_block_pool_vtable + 0x10;
     list.pool_parent = nullptr;
-    fn_710008377c(&list.blocks);
+    BlockFreeList_Construct(&list.blocks);
     list.field_0x68 = 0;
     list.field_0x6c = false;
     if (name->data != &g_string_pool->empty)

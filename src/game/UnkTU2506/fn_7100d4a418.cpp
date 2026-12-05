@@ -27,7 +27,6 @@ static inline void DropRef(UnkRefCounted_ld4a418* p) {
         p->vtable->release(p);
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_7100d4a418(UnkRefContainer* self) {
     if (self->flat && self->count != 0) {
         for (u64 i = 0; i < self->count; i++)
@@ -36,9 +35,8 @@ void fn_7100d4a418(UnkRefContainer* self) {
     if (self->buckets != nullptr && self->count != 0) {
         for (u64 i = 0; i < self->count; i++) {
             UnkRefBucket* b = self->buckets + i;
-            u64 j = 0;
-            while (j < b->count)
-                DropRef(b->items[j++]);
+            for (u64 j = 0; j < b->count; j++)
+                DropRef(b->items[j]);
             b->count = 0;
         }
     }

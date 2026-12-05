@@ -115,10 +115,10 @@ bool fn_7100073da0(Unk7_7100073da0* self, UnkRumbleEffect_7100073da0* effect) {
     self->field_0x2158.Remove(effect);
     UnkVoicePool_b56* pool = reinterpret_cast<UnkVoicePool_b56*>(&self->field_0x2190);
     UnkSoundVoice2_b56* voice = reinterpret_cast<UnkSoundVoice2_b56*>(effect);
-    u64 index = fn_7100083854(pool, voice);
+    u64 index = BlockFreeList_IndexOf(pool, voice);
     Unk5_7100073da0* slot = reinterpret_cast<Unk5_7100073da0*>(fn_7100075b9c(&self->field_0x21b8, index));
     ++slot->field_0x8;
-    fn_7100083834(pool, voice);
+    BlockFreeList_Push(pool, voice);
     ++self->field_0x21e0;
     return true;
 }

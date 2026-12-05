@@ -8,7 +8,7 @@
 // two hash maps. Only what the constructor fn_71000733e4 initialises is spelled out; names and
 // layout are placeholders.
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/input/UnkHidVibration.h"
 #include "types.h"
@@ -31,7 +31,7 @@ struct UnkPooledChainedMap {
     void* first;  // +0x40, its first node
     void* pool_vtable;  // +0x48
     u64 field_0x50;
-    UnkBlockFreeList pool;  // +0x58
+    BlockFreeList pool;  // +0x58
     u32 field_0x80;
     bool field_0x84;
     u8 pad_0x85[3];
@@ -66,7 +66,7 @@ struct UnkRumbleManager {
     base::IAllocator* alloc_0x2178;
     u64 field_0x2180;
     u8 pad_0x2188[8];
-    UnkBlockFreeList pool_0x2190;
+    BlockFreeList pool_0x2190;
     u64 field_0x21b8;
     u64 field_0x21c0;
     u32 field_0x21c8;  // 10

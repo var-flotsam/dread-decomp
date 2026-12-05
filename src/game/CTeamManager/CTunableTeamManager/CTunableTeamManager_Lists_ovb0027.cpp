@@ -7,7 +7,7 @@
 #include <math.h>
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -101,12 +101,12 @@ struct UnkTeamCompare {
 struct UnkTeamPool {
     char* vtable;
     base::IAllocator* parent;
-    UnkBlockFreeList blocks;
+    BlockFreeList blocks;
 
     void Destroy() {
-        vtable = g_unk_7101a1a4c8 + 0x10;
+        vtable = g_block_pool_vtable + 0x10;
         if (void* buffer = blocks.buffer) {
-            fn_71000837f4(&blocks);
+            BlockFreeList_Reset(&blocks);
             parent->Free(buffer);
             parent = nullptr;
         }
@@ -218,15 +218,15 @@ void fn_71011a67b8(UnkTeamSortedList* self, u32 capacity, u32 flags, base::IAllo
     self->allocator = allocator ? allocator : GetDefaultAllocator();
     self->pool_source = nullptr;
     self->vtable = &g_unk_7101cb5648[2];
-    self->pool.vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool.vtable = g_block_pool_vtable + 0x10;
     self->pool.parent = nullptr;
-    fn_710008377c(&self->pool.blocks);
+    BlockFreeList_Construct(&self->pool.blocks);
     self->field_0x70 = 0;
     self->field_0x74 = false;
     base::IAllocator* source = self->pool_source ? self->pool_source : self->allocator;
     u32 pool_flags = self->flags;
     if (void* buffer = self->pool.blocks.buffer) {
-        fn_71000837f4(&self->pool.blocks);
+        BlockFreeList_Reset(&self->pool.blocks);
         self->pool.parent->Free(buffer);
         self->pool.parent = nullptr;
     }
@@ -236,7 +236,7 @@ void fn_71011a67b8(UnkTeamSortedList* self, u32 capacity, u32 flags, base::IAllo
         self->pool.parent = source;
         u64 size = (u64)capacity * sizeof(UnkTeamSortedNode);
         void* buffer = source->Allocate(size, 8, pool_flags);
-        fn_710008378c(&self->pool.blocks, buffer, size, sizeof(UnkTeamSortedNode));
+        BlockFreeList_Init(&self->pool.blocks, buffer, size, sizeof(UnkTeamSortedNode));
     }
     // The nodes come from the pool from now on.
     self->allocator = reinterpret_cast<base::IAllocator*>(reinterpret_cast<char*>(self) +
@@ -412,7 +412,7 @@ void fn_71011a7a18(UnkTeamSortedList* self) {
     self->count = 0;
     self->head = nullptr;
     self->tail = nullptr;
-    self->pool.vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool.vtable = g_block_pool_vtable + 0x10;
     self->allocator = nullptr;
     self->pool.Destroy();
     self->vtable = &g_unk_7101cb5668[2];

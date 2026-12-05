@@ -2,7 +2,7 @@
 // blackboard (0x10) and a behavior tree (0x100) inside, linked through +0x1a0 and freed one by one:
 // the deleting destructor (fn_7100db4434), the complete one (fn_7100db4360) and the one of the registry
 // that owns its block pool (fn_7100db3918). Names and layouts are placeholders.
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CBlackboard.h"
@@ -55,7 +55,7 @@ struct UnkPathRegistry {
     u8 pad_0x2c[4];
     char* pool_vtable;
     base::IAllocator* pool_allocator;
-    UnkBlockFreeList pool;
+    BlockFreeList pool;
     u32 field_0x68;
     bool clearing;
 
@@ -91,9 +91,9 @@ void fn_7100db3918(UnkPathRegistry* self) {
     self->head = nullptr;
     self->tail = nullptr;
     self->allocator = nullptr;
-    self->pool_vtable = g_unk_7101a1a4c8 + 0x10;
+    self->pool_vtable = g_block_pool_vtable + 0x10;
     if (void* buffer = self->pool.buffer) {
-        fn_71000837f4(&self->pool);
+        BlockFreeList_Reset(&self->pool);
         self->pool_allocator->Free(buffer);
         self->pool_allocator = nullptr;
     }

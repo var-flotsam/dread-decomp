@@ -6,7 +6,7 @@
 // from the code.
 #include <new>
 
-#include "base/UnkBlockFreeList.h"
+#include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkResDesc.h"
 #include "base/UnkResKey.h"
@@ -16,7 +16,7 @@
 #include "base/file/UnkFileCacheSet.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkTU27.h"
 #include "game/UnkTU88.h"
 #include "types.h"
@@ -115,10 +115,10 @@ void fn_71000ec708(UnkResDescArrays* self, u32 new_capacity) {
     }
 }
 
-// The registry's hash set of entries (base/global/UnkBucketSet.h) with its node pool; fn_71000ec184
+// The registry's hash set of entries (base/global/ChainedHashSet.h) with its node pool; fn_71000ec184
 // sets it up.
 struct UnkResSetNode;
-using UnkResSet = base::global::UnkPooledBucketSet<UnkResSetNode>;
+using UnkResSet = base::global::PooledChainedHashSet<UnkResSetNode>;
 
 // Sets the set up with `nodes` pooled nodes of 0x60 bytes and `buckets` buckets (the file cache set's
 // set-up, base/file/UnkFileCacheSet.h, with the same layout).
@@ -154,11 +154,11 @@ void fn_71000e9c78(UnkResRegistry* self) {
     set->node_flags = 0xe;
     set->node_count = 0;
     set->version = 1;
-    set->nodes.vtable = g_unk_7101a1a4c8 + 0x10;
+    set->nodes.vtable = g_block_pool_vtable + 0x10;
     set->nodes.parent = nullptr;
-    fn_710008377c(&set->nodes.blocks);
-    set->nodes.field_0x38 = 0;
-    set->nodes.field_0x3c = false;
+    BlockFreeList_Construct(&set->nodes.blocks);
+    set->nodes.used_blocks = 0;
+    set->nodes.ignore_frees = false;
     fn_71000ec184(set, 5, 0x14);
     self->descs.values = nullptr;
     self->descs.keys = nullptr;

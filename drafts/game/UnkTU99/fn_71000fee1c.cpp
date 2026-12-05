@@ -7,7 +7,7 @@
 
 extern u8 g_unk_7108b6ab60 __attribute__((visibility("hidden")));
 bool fn_7100132cd0();
-u64 fn_7100083854(void* pool, void* voice);
+u64 BlockFreeList_IndexOf(void* pool, void* voice);
 
 struct UnkVoiceInfo {
     u8 pad_0x0[0xb0];
@@ -50,7 +50,7 @@ void fn_71000fee1c(UnkVoiceSystem* self, s32 id, UnkVoiceResult* out) {
         UnkVoiceInfo* voice = *it;
         if (voice->id != id || !voice->active)
             continue;
-        u32 index = fn_7100083854(self->pool, voice);
+        u32 index = BlockFreeList_IndexOf(self->pool, voice);
         UnkVoiceSlot* slot = &self->slots[index];
         UnkVoiceSlot* dst = &base[out->count];
         dst->field_0x0 = slot;

@@ -11,7 +11,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkTU88.h"
 #include "types.h"
 
@@ -27,7 +27,7 @@ struct UnkSetNode_b257j {
 };
 static_assert(sizeof(UnkSetNode_b257j) == 0x60, "node layout");
 
-using UnkNamedSet_b257j = base::global::UnkBucketSet<UnkSetNode_b257j>;
+using UnkNamedSet_b257j = base::global::ChainedHashSet<UnkSetNode_b257j>;
 
 UnkSetNode_b257j** fn_71000ec52c(UnkNamedSet_b257j* set, u32 index);
 

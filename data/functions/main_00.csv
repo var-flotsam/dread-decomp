@@ -1976,7 +1976,7 @@ address,size,name,name_source,subsystem,status
 0x710007fdb4,180,StringPool_InitHeap,inferred,unknown,O
 0x710007fe68,412,fn_710007fe68,unknown,unknown,O
 0x7100080004,216,fn_7100080004,unknown,unknown,O
-0x71000800dc,264,fn_71000800dc,unknown,unknown,O
+0x71000800dc,264,StringPoolSet_Destroy,inferred,unknown,O
 0x71000801e4,448,StringPool_Insert,inferred,unknown,m
 0x71000803a4,340,StringPool_Release,inferred,unknown,O
 0x71000804f8,112,StringPool_Find,inferred,unknown,O
@@ -2078,12 +2078,12 @@ address,size,name,name_source,subsystem,status
 0x7100083718,4,fn_7100083718,unknown,unknown,O
 0x710008371c,8,fn_710008371c,unknown,unknown,O
 0x7100083724,88,fn_7100083724,unknown,engine/base?,O
-0x710008377c,16,fn_710008377c,unknown,unknown,O
-0x710008378c,104,fn_710008378c,unknown,unknown,m
-0x71000837f4,16,fn_71000837f4,unknown,unknown,O
-0x7100083804,48,fn_7100083804,unknown,unknown,O
-0x7100083834,32,fn_7100083834,unknown,unknown,O
-0x7100083854,20,fn_7100083854,unknown,unknown,O
+0x710008377c,16,BlockFreeList_Construct,inferred,unknown,O
+0x710008378c,104,BlockFreeList_Init,inferred,unknown,m
+0x71000837f4,16,BlockFreeList_Reset,inferred,unknown,O
+0x7100083804,48,BlockFreeList_Pop,inferred,unknown,O
+0x7100083834,32,BlockFreeList_Push,inferred,unknown,O
+0x7100083854,20,BlockFreeList_IndexOf,inferred,unknown,O
 0x7100083870,264,InitDefaultAllocator,inferred,unknown,O
 0x7100083980,4,fn_7100083980,unknown,unknown,O
 0x7100083990,12,GetDefaultAllocator,inferred,unknown,O

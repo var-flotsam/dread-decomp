@@ -3,6 +3,7 @@ address,name,name_source,reason
 0x71016477a8,g_vector3d_one,inferred,"three floats (1, 1, 1) in .rodata just after the zero vectors; the default scale several units copy"
 0x7101647847,g_rnt_string_empty_text,inferred,the empty text a CRntString copy points at when there is none; never freed (the destructor and assignments test for it)
 0x7101a194b8,g_inline_string_256_allocator_vtable,inferred,"the virtual table stored (at its address point, +2 words) into the allocator object that follows a string with 0x100 bytes of inline storage, after CRntString_InitWithAllocator; the game has no RTTI"
+0x7101a1a4c8,g_block_pool_vtable,inferred,the block pool's virtual table (address point +0x10): stored by BlockPool's constructor and destructor; its slots allocate and free blocks of the pool's free list and count the blocks in use; the game has no RTTI
 0x7101a1b678,g_inline_string_64_allocator_vtable,inferred,"the virtual table stored (at its address point, +2 words) into the allocator object that follows a string with 0x40 bytes of inline storage, after CRntString_InitWithAllocator; the game has no RTTI"
 0x7101d470e0,g_empty_str_id,inferred,the guarded global CStrId built from no string by unit 0's initializer (fn_7100001390); default ids are copied from it (CStrId::Empty)
 0x7101d470e8,g_empty_file_path_id,inferred,"the global empty CFilePathStrId (CFilePathStrId::Empty): default paths are copied from it, as default ids are from g_empty_str_id"

@@ -6,7 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkBucketSet.h"
+#include "base/global/ChainedHashSet.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkStruct_71003327a4_Value.h"
 #include "game/UnkSubId_7100fc4b34.h"
@@ -71,8 +71,8 @@ struct UnkSubIdNode_l19a610 {
     UnkSubIdNode_l19a610* next;  // 0x18
 };
 
-// The chained map (base/global/UnkBucketSet.h).
-struct UnkSubIdMap_l19a610 : base::global::UnkBucketSet<UnkSubIdNode_l19a610> {
+// The chained map (base/global/ChainedHashSet.h).
+struct UnkSubIdMap_l19a610 : base::global::ChainedHashSet<UnkSubIdNode_l19a610> {
     UnkSubIdNode_l19a610** Bucket(u32 index) {
         return reinterpret_cast<UnkSubIdNode_l19a610**>(
             fn_7100332978(reinterpret_cast<UnkMap_71003327a4*>(&buckets), index));

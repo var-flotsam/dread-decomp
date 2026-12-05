@@ -65,9 +65,9 @@ static_assert(__builtin_offsetof(UnkSoundSystemVoices_b56, plain) == 0x418, "");
 
 static inline void ReturnVoice_b56(UnkSoundSystemVoices_b56* self, UnkSoundVoice2_b56* voice) {
     UnkVoicePool_b56* pool = reinterpret_cast<UnkVoicePool_b56*>(self->pool);
-    u64 index = fn_7100083854(pool, voice);
+    u64 index = BlockFreeList_IndexOf(pool, voice);
     fn_7100103da0(reinterpret_cast<UnkVoiceStats_b56*>(self->stats), index).released++;
-    fn_7100083834(pool, voice);
+    BlockFreeList_Push(pool, voice);
     self->released++;
 }
 
@@ -112,7 +112,7 @@ UnkSoundVoice2_b56* fn_71000fd89c(UnkSoundSystemVoices_b56* self) {
     void* mem = nullptr;
     if (self->released != 0) {
         self->released--;
-        mem = fn_7100083804(reinterpret_cast<UnkVoicePool_b56*>(self->pool));
+        mem = BlockFreeList_Pop(reinterpret_cast<UnkVoicePool_b56*>(self->pool));
     }
     fn_7100104f08(mem);
     UnkSoundVoice2_b56* voice = static_cast<UnkSoundVoice2_b56*>(mem);
