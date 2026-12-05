@@ -15,12 +15,6 @@ using base::reflection::CVariable;
 struct UnkEnumType;
 extern UnkEnumType g_unk_717269bb48;
 
-// A field descriptor with the flag after its two attribute containers.
-struct UnkDaivoField_l4ded68 : CVariable {
-    u8 field_0xa8;
-    bool field_0xa9;
-};
-
 static inline const base::reflection::CType* TypeOf(UnkReflType& t) {
     return reinterpret_cast<const base::reflection::CType*>(&t);
 }
@@ -37,8 +31,7 @@ void fn_71004ded68(CClass* cls) {
     CVariable* end = AddReflectedField(cls, CStrId("wpSwarmAOIEnd", true), TypeOf(g_unk_717269bb48), 0x14800, -1, -1);
     end->attrs.Add<s32>(attr::eLinkTarget(), TypeOf(base::reflection::TypeObject<SLinkType::ELinkType, UnkReflType>::object), 0);
 
-    auto* path = static_cast<UnkDaivoField_l4ded68*>(
-        base::reflection::refl_FindField(cls, base::global::CName("wpPathToFollow")));
+    CVariable* path = base::reflection::refl_FindField(cls, base::global::CName("wpPathToFollow"));
     path->field_0xa9 = true;
     path->attrs.Add<CStrId>(attr::DisplayName(), CStrId("Swarm path", true));
 

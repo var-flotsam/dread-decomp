@@ -166,29 +166,6 @@ inline const base::global::CRntString& refl_RntStringOf(const base::global::CStr
     return *reinterpret_cast<const base::global::CRntString*>(reinterpret_cast<u8*>(id.data) + 0x10);
 }
 
-// A class's member field by name (CClass+0xe8: fields of 0xb0 bytes, keyed by the name's
-// hash), or null.
-inline CVariable* refl_FindField(CClass* cls, const base::global::CName& name) {
-    struct Fields {
-        struct Slot {
-            u8 bytes[0xb0];
-        };
-        Slot* data;
-        const u64* keys;
-        u32 count;
-
-        Slot* Find(u64 key) {
-            for (u64 i = 0; i < count; ++i)
-                if (keys[i] == key)
-                    return &data[i];
-            return &data[count];
-        }
-    };
-    Fields& fields = *reinterpret_cast<Fields*>(&cls->m_fields);
-    auto* it = fields.Find(name.hash);
-    return it == &fields.data[fields.count] ? nullptr : reinterpret_cast<CVariable*>(it);
-}
-
 // A list value (base::global::CRntVector's layout) built from an initializer list, moved into a
 // reflected value and destroyed like CRntVector::Free.
 template <class T>
@@ -420,6 +397,10 @@ struct CVariable {
     u8 unk_0x0[0x38];
     Attributes attrs;
     Attributes attrs_0x70;  // a second container (e.g. "TypeSelectionEnabled" on vector fields)
+    // Two flags the field's constructor clears with one 16-bit store (fn_71000e6e4c); CDaivoAIComponent's
+    // fields set the second on the inherited field they show under another name (fn_71004ded68).
+    bool field_0xa8;
+    bool field_0xa9;
 
     // Its own reflection: the functions its descriptor points to and the description naming them
     // (src/reflection/, tools/gen_reflection.py).
@@ -431,5 +412,22 @@ struct CVariable {
     static void refl_Destroy(void* obj);
     struct refl_Description;
 };
+static_assert(sizeof(CVariable) == 0xb0, "CClass::m_fields stride; CVariable's description gives the size");
+
+// A class's member field under the hash of its name (CClass::m_fields), or the end of the fields. The search
+// counts with a 64-bit index, unlike CRntSmallDictionary::Find's.
+inline CVariable* refl_FindFieldOrEnd(CClass* cls, u64 key) {
+    auto& fields = cls->m_fields;
+    for (u64 i = 0; i < fields.count; ++i)
+        if (fields.keys[i] == key)
+            return &fields.values[i];
+    return fields.End();
+}
+
+// A class's member field by name, or null.
+inline CVariable* refl_FindField(CClass* cls, const base::global::CName& name) {
+    CVariable* it = refl_FindFieldOrEnd(cls, name.hash);
+    return it == cls->m_fields.End() ? nullptr : it;
+}
 
 }  // namespace base::reflection

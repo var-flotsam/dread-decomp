@@ -79,8 +79,8 @@ static inline const CCollectionType* AsCollection(char* type) {
 
 // The field of a class with the given name hash, or the end of its fields.
 static inline UnkClassField_lfc0a80* FindField(const CClass* cls, u64 key) {
-    UnkClassField_lfc0a80* fields = static_cast<UnkClassField_lfc0a80*>(cls->m_fields.data);
-    const u64* keys = static_cast<const u64*>(cls->m_fields.keys);
+    UnkClassField_lfc0a80* fields = reinterpret_cast<UnkClassField_lfc0a80*>(cls->m_fields.values);
+    const u64* keys = cls->m_fields.keys;
     for (u32 i = 0; i < cls->m_fields.count; ++i)
         if (keys[i] == key)
             return &fields[i];
@@ -117,7 +117,7 @@ void fn_7100fc0a80(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
     if (IsKindOf(type, fn_7100096100())) {
         const CClass* cls = reinterpret_cast<const CClass*>(type);
         UnkClassField_lfc0a80* field = FindField(cls, name->data->Key());
-        UnkClassField_lfc0a80* end = &static_cast<UnkClassField_lfc0a80*>(cls->m_fields.data)[cls->m_fields.count];
+        UnkClassField_lfc0a80* end = &reinterpret_cast<UnkClassField_lfc0a80*>(cls->m_fields.values)[cls->m_fields.count];
         if (field == end || !field)
             return;
         UnkReflValue v;
