@@ -916,6 +916,7 @@ address,digest,verdict,rules,detail
 0x71011cee40,a2:e1a9d2df2f55128b72886a94dbcd4863,inconclusive,11,only 95% of the original's instructions ran on inputs that were compared
 0x71011d93e4,a2:255aaa2a986cf9bd5b422412a2838cd3,behaves,11,8 of 8 mutants rejected; similarity 91.7%; control; mutants 20 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x71011d94d4,a2:4c777b33516f7a6b11eb754a9fab10c5,behaves,11,8 of 10 mutants rejected; similarity 76.9%; conditions; mutants 12 made; 10 tried; 8 rejected; 2 unjudged; 0 s
+0x71011d968c,a2:5ba9438e5ca5aae4c8ad4ac802ad687b,behaves,11,8 of 8 mutants rejected; similarity 15.9%; control; mutants 20 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x71011d98ec,a2:f1daf8781b65b97d6c84d81f7ab3bd80,behaves,11,8 of 8 mutants rejected; similarity 10.0%; control; mutants 22 made; 8 tried; 8 rejected; 0 unjudged; 0 same c
 0x71011d99ac,a2:18fdbbb5baa1fb1ed3dc46d829ed5bc2,behaves,11,8 of 8 mutants rejected; similarity 76.9%; conditions; mutants 13 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x71011e1404,a2:f756d661ab4bb11d4d888e5cefd5183b,behaves,11,8 of 8 mutants rejected; similarity 23.5%; operations; mutants 39 made; 8 tried; 8 rejected; 0 unjudged; 0 sam

@@ -5,6 +5,7 @@
 #include <math.h>
 
 #include "base/math/CVector.h"
+#include "base/math/IsNear.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
 
@@ -22,10 +23,6 @@ static inline UnkVec2Result SegmentNormal(const UnkSegment2D* seg) {
         return UnkVec2Result(-ny, nx);
     }
     return UnkVec2Result(0.0f, 0.0f);
-}
-
-static inline bool IsNear(f32 a, f32 b) {
-    return a - 0.001f <= b && a + 0.001f >= b;
 }
 
 bool fn_7100125c64(const UnkSegment2D* seg, const CVector2D* p, bool extended, f32 tolerance) {
