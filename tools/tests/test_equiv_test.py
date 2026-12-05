@@ -495,15 +495,29 @@ class Stale(unittest.TestCase):
         old = {0x7100000100: self.row(rules=str(equiv_test.RULES - 2))}
         self.assertIn("judged under rules", self.stale(old, {"0x7100000100": "m"})[0][1])
 
-    def test_older_rules_kept_for_the_functions_a_raise_did_not_change(self):
-        # (RULES_KEPT: 11 -> 12 changed only functions that use the guard runtime; a row under 11 stays current
-        # at any other address, and is stale at one it names)
-        kept, gone = "0x7100000100", f"{min(equiv_test.RULES_KEPT['11']):#x}"
-        self.assertTrue(equiv_test.rules_current({"address": kept, "rules": "11"}))
-        self.assertFalse(equiv_test.rules_current({"address": gone, "rules": "11"}))
-        self.assertTrue(equiv_test.rules_current({"address": gone, "rules": str(equiv_test.RULES)}))
-        self.assertFalse(equiv_test.rules_current({"address": kept, "rules": "10"}))
-        self.assertFalse(equiv_test.rules_current({"rules": "11"}))   # (no address: not kept)
+    def test_older_rules_kept_only_at_the_addresses_the_allowlist_names(self):
+        # (data/equivalence_kept.csv: 11 -> 12 changed only functions that use the guard runtime; a row under 11
+        # stays current at an address the list names with 11, and is stale anywhere else: it fails closed)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "kept.csv"
+            path.write_text("rules,address\n11,0x7100000100\n10,0x7100000300\n", encoding="utf-8")
+            kept = equiv_test.read_kept(path)
+        self.assertEqual(kept, {"11": frozenset({0x7100000100}), "10": frozenset({0x7100000300})})
+        listed, unknown = "0x7100000100", "0x7100000200"
+        self.assertTrue(equiv_test.rules_current({"address": listed, "rules": "11"}, kept))
+        self.assertFalse(equiv_test.rules_current({"address": unknown, "rules": "11"}, kept))   # a new row
+        self.assertTrue(equiv_test.rules_current({"address": unknown, "rules": str(equiv_test.RULES)}, kept))
+        self.assertFalse(equiv_test.rules_current({"address": listed, "rules": "10"}, kept))   # listed under 11 only
+        self.assertFalse(equiv_test.rules_current({"rules": "11"}, kept))   # (no address: not kept)
+        self.assertEqual(equiv_test.read_kept(Path(d) / "missing.csv"), {})
+
+    def test_the_tracked_allowlist_leaves_out_every_function_that_uses_the_guard_runtime(self):
+        # (0x7100001760 calls __cxa_guard_acquire; 0x7100000d40 uses no guard: both had rows under 11 on 2026-12-05)
+        kept = equiv_test.rules_kept()
+        self.assertNotIn(0x7100001760, kept["11"])
+        self.assertIn(0x7100000d40, kept["11"])
+        self.assertFalse(equiv_test.rules_current({"address": "0x7100001760", "rules": "11"}))
+        self.assertTrue(equiv_test.rules_current({"address": "0x7100000d40", "rules": "11"}))
 
     def test_a_behaves_row_needs_a_functional_mark_and_current_code(self):
         table = {0x7100000100: self.row(verdict="behaves")}

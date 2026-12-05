@@ -6,7 +6,8 @@ static set, __cxa_guard_release, then the static read. The guard lies where .bss
 and its state falls as the seed's bytes do: from seeds on which it reads as set (as a guard checked late in a large
 function does, past the words the sweep sets), the static's construction never ran before the guard inputs.
 These tests hold that both of the guard's states are generated, that the runtime calls are modelled the same way in
-every run, that a difference on the construction path is a `fail` and not hidden, and that a static with no
+every run, that a difference on the construction path is a `fail` and not hidden (as are drafts that ignore acquire's
+result, skip the release or the __cxa_atexit call, or call another function in acquire's place), and that a static with no
 address in the original is reported before any input runs (the stall of 0x7100e68f44's draft).
 """
 
@@ -27,6 +28,7 @@ OPCODES = {"COPY": 1, "LOAD": 2, "STORE": 3, "BRANCH": 4, "CBRANCH": 5, "BRANCHI
 A = 0x7100000000          # the function (pcode_emu.BASE)
 G = A + 0x1800            # its guard (writable data past the image's bytes: the seed's words, as .bss)
 ACQUIRE, RELEASE = 0x100, 0x140   # the two runtime calls, as offsets from the function (imports)
+ATEXIT, OTHER = 0x180, 0x1C0      # __cxa_atexit, and a function that is no part of the runtime
 FLAG = (1, 0x400, 1)
 
 
@@ -42,8 +44,12 @@ def _cbranch(test, reg, off):
 MOV_X21_LR, MOV_LR_X21, RET, MOV_X0_X19 = 0xAA1E03F5, 0xAA1503FE, 0xD65F03C0, 0xAA1303E0
 ADRP_X19, ADD_X19_800, LDARB_W8_X19 = 0xB0000013, 0x91200273, 0x08DFFE68   # x19 = G; w8 = the guard's byte
 CBNZ_W8_32, CBZ_W0_20 = 0x35000108, 0x340000A0                             # (both to the static's read)
+CBNZ_W8_36, CBZ_W0_24 = 0x35000128, 0x340000C0                             # (the same, one instruction later)
 MOVZ_X2_5, MOVZ_X2_6, STR_X2_X19_8, LDR_X0_X19_8 = 0xD28000A2, 0xD28000C2, 0xF9000662, 0xF9400660
+NOP = 0xD503201F                                   # (a word that changes nothing the comparison sees: x9 = x9)
 OPS = {MOV_X21_LR: [(1, _x(21), (_x(30),))], MOV_LR_X21: [(1, _x(30), (_x(21),))], MOV_X0_X19: [(1, _x(0), (_x(19),))],
+       NOP: [(1, _x(9), (_x(9),))],
+       CBNZ_W8_36: _cbranch("INT_NOTEQUAL", 8, 36), CBZ_W0_24: _cbranch("INT_EQUAL", 0, 24),
        ADD_X19_800: [(OPCODES["INT_ADD"], _x(19), (_x(19), (0, 0x800, 8)))],
        LDARB_W8_X19: [(OPCODES["LOAD"], (1, 0x200, 1), ((0, 3, 8), _x(19))),
                       (OPCODES["INT_ZEXT"], _x(8), ((1, 0x200, 1),))],
@@ -59,20 +65,28 @@ def bl(at: int, to: int) -> int:
     return 0x94000000 | ((to - at) // 4)
 
 
-def guarded(value_word: int = MOVZ_X2_5) -> list[int]:
+def guarded(value_word: int = MOVZ_X2_5, acquire: int = ACQUIRE, check: bool = True, release: bool = True,
+            atexit: bool | None = None) -> list[int]:
     """`static long s = 5; return s;` as Clang lays out a guarded static: the fast path's check, then acquire,
-    the construction and release, then the read both paths share."""
-    return [MOV_X21_LR, ADRP_X19, ADD_X19_800, LDARB_W8_X19, CBNZ_W8_32,          # 0..16: the guard's check
-            MOV_X0_X19, bl(24, ACQUIRE), CBZ_W0_20,                               # 20..28: acquire
-            value_word, STR_X2_X19_8, MOV_X0_X19, bl(44, RELEASE),                # 32..44: construct, release
-            LDR_X0_X19_8, MOV_LR_X21, RET]                                        # 48..56: the read
+    the construction and release, then the read both paths share. The drafts the tests reject: `acquire` another
+    callee in its place, `check` False (acquire's result ignored), `release` False (no release); `atexit` True puts a
+    __cxa_atexit call after the construction (a static with a destructor), False leaves the same slot empty."""
+    late = [] if atexit is None else [bl(40, ATEXIT) if atexit else NOP]
+    return [MOV_X21_LR, ADRP_X19, ADD_X19_800, LDARB_W8_X19,                      # 0..12: the guard's check
+            CBNZ_W8_36 if late else CBNZ_W8_32,                                   # 16
+            MOV_X0_X19, bl(24, acquire),                                          # 20..24: acquire
+            (CBZ_W0_24 if late else CBZ_W0_20) if check else NOP,                 # 28
+            value_word, STR_X2_X19_8, *late, MOV_X0_X19,                          # 32..: construct
+            bl(44 + 4 * len(late), RELEASE) if release else NOP,                  # release
+            LDR_X0_X19_8, MOV_LR_X21, RET]                                        # the read
 
 
 SLOW = {A + 32, A + 36, A + 40, A + 44}   # the construction path
 
 
 def imports(t):
-    return {A + ACQUIRE: "__cxa_guard_acquire", A + RELEASE: "__cxa_guard_release"}.get(t)
+    return {A + ACQUIRE: "__cxa_guard_acquire", A + RELEASE: "__cxa_guard_release", A + ATEXIT: "__cxa_atexit",
+            A + OTHER: "fn_other"}.get(t)
 
 
 def machine(code: bytes, seed, ovr, track=True):
@@ -248,6 +262,30 @@ class Guards(unittest.TestCase):
             v, d = judge(guarded(), guarded(MOVZ_X2_6), set_only=set_only)
             self.assertEqual(v, "fail", d)
             self.assertIn("__cxa_guard_release", d)   # (the construction's store, compared at the release)
+
+    def test_a_draft_that_ignores_acquires_result_fails_on_the_lost_race(self):
+        # (only the input where another thread finished first, ("c", 1) == 0, tells them apart: the original reads
+        # the static at once, the draft constructs it again and releases a guard it does not hold)
+        v, d = judge(guarded(), guarded(check=False))
+        self.assertEqual(v, "fail", d)
+        self.assertIn("('c', 1)", d)
+
+    def test_a_draft_that_skips_the_release_fails(self):
+        v, d = judge(guarded(), guarded(release=False))
+        self.assertEqual(v, "fail", d)
+
+    def test_a_draft_that_calls_another_function_in_place_of_acquire_fails(self):
+        v, d = judge(guarded(), guarded(acquire=OTHER))
+        self.assertEqual(v, "fail", d)
+        self.assertIn("__cxa_guard_acquire", d)
+
+    def test_a_draft_that_skips_the_atexit_registration_fails(self):
+        # (the test's __cxa_atexit is an import; the binary's is a stub at RUNTIME["__cxa_atexit"], the key
+        # RUNTIME_CALLS gives it: the same model under either key)
+        pcode_emu.RUNTIME_CALLS = {**equiv_test.RUNTIME_CALLS, ("import", "__cxa_atexit"): "atexit"}
+        self.assertEqual(judge(guarded(atexit=True), guarded(atexit=True)), ("pass", ""))
+        v, d = judge(guarded(atexit=True), guarded(atexit=False))
+        self.assertEqual(v, "fail", d)
 
     def test_an_unresolved_static_is_judged_before_any_input_runs(self):
         # (the stall of 2026-12-05: a static with no address in the original was reported only by the comparison,

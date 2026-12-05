@@ -314,34 +314,44 @@ RULES = 12  # (a change of the digest's format alone raises DIGEST instead, sinc
 #            guard, release sets it, __cxa_atexit returns 0) and the guard inputs (guard_inputs, race_inputs and
 #            more_inputs' flips); an unresolved name reported before the search, with the comparison's own verdict
 #            and detail. These change runs only where the original calls the guard runtime or __cxa_atexit, or
-#            makes a load-acquire, so a row judged under 11 at any other address stays current (RULES_KEPT,
-#            rules_current()); the proofs are untouched.)
-# A raise that changes only some functions' runs keeps the rows of the others current: {older rules: the
-# addresses whose rows under it are NOT current}. 11 -> 12: every row of data/equivalence.csv on 2026-12-05 whose
-# original calls __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort or __cxa_atexit, or makes a load-acquire
-# (96 of 946; a row judged after that is under 12). Addresses only, the binary's metadata.
-RULES_KEPT: dict[str, frozenset[int]] = {"11": frozenset({
-    0x7100001760, 0x710009b050, 0x71000e7b5c, 0x71000f7800, 0x710014d9e8, 0x71001587f0, 0x7100161b90, 0x710016e75c,
-    0x71001b4aac, 0x71001e0820, 0x710021cf18, 0x71002d2aa0, 0x71002fc970, 0x710038ce9c, 0x710038dffc, 0x71003e3ab4,
-    0x71003e438c, 0x71004819c8, 0x7100497b38, 0x7100569e58, 0x710058a070, 0x710059b8d4, 0x71005a3b98, 0x71005bfe64,
-    0x7100621adc, 0x710062ae30, 0x710063f6e8, 0x71006927ec, 0x71006b1228, 0x71007b1094, 0x710081bb50, 0x71008449ec,
-    0x7100846ec0, 0x710084b078, 0x7100887074, 0x71008da6c0, 0x71008fd5b0, 0x710092f204, 0x71009881b0, 0x710098cb6c,
-    0x710099bf20, 0x710099d420, 0x71009a0984, 0x71009f35b0, 0x71009f5730, 0x7100a064c4, 0x7100a8a1ec, 0x7100a9e244,
-    0x7100ac6704, 0x7100aca09c, 0x7100ad8550, 0x7100ae39e0, 0x7100afa6ec, 0x7100c99be8, 0x7100c9b784, 0x7100cfca0c,
-    0x7100d1f764, 0x7100d51368, 0x7100d53d24, 0x7100d54d78, 0x7100d54f28, 0x7100d551c8, 0x7100d55484, 0x7100d55920,
-    0x7100d55b80, 0x7100d56604, 0x7100d56b08, 0x7100d570cc, 0x7100d644d0, 0x7100d64f70, 0x7100d65410, 0x7100d658e0,
-    0x7100de03e4, 0x7100dfc638, 0x7100e10aac, 0x7100e19f84, 0x7100e3c6a0, 0x7100e50c98, 0x7100e91d68, 0x7100ec32c0,
-    0x7100ee34f0, 0x7100ee4f84, 0x7100f00780, 0x7100f00af4, 0x7100f02740, 0x7100f44fd8, 0x7100fb1c80, 0x7100fc1cd8,
-    0x7101065450, 0x71010d9f88, 0x71010fa290, 0x71011258e4, 0x710113cb74, 0x7101180224, 0x71011f48dc, 0x7101238c14})}
+#            makes a load-acquire, so the rows judged under 11 at the other addresses stay current
+#            (data/equivalence_kept.csv, rules_current()); the proofs are untouched.)
+# A raise that changes only some functions' runs keeps the rows of the others current through an allowlist,
+# data/equivalence_kept.csv (rules,address): a row judged under an older rules number is current only at an address
+# listed with that number. It fails closed: a row the list does not name (one judged later by an older copy of this
+# tool, say) is stale. 11 -> 12: every row under 11 in data/equivalence.csv on 2026-12-05 whose original calls none
+# of __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort and __cxa_atexit and makes no load-acquire (852 of
+# 948). Addresses only, the binary's metadata; a raise that changes every function's runs empties the file.
+KEPT_TABLE = ROOT / "data" / "equivalence_kept.csv"
+_kept: dict[str, frozenset[int]] | None = None
 
 
-def rules_current(row: dict) -> bool:
+def read_kept(path: Path) -> dict[str, frozenset[int]]:
+    """{older rules: the addresses whose rows judged under it are still current}, from an allowlist like
+    data/equivalence_kept.csv (none when the file is missing)."""
+    kept: dict[str, set[int]] = {}
+    if path.exists():
+        with path.open(encoding="utf-8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                kept.setdefault(r["rules"], set()).add(int(r["address"], 16))
+    return {k: frozenset(v) for k, v in kept.items()}
+
+
+def rules_kept() -> dict[str, frozenset[int]]:
+    """read_kept(KEPT_TABLE), read once."""
+    global _kept
+    if _kept is None:
+        _kept = read_kept(KEPT_TABLE)
+    return _kept
+
+
+def rules_current(row: dict, kept: dict[str, frozenset[int]] | None = None) -> bool:
     """Whether a row of data/equivalence.csv was judged under rules that still hold for its function: today's
-    RULES, or an older one RULES_KEPT keeps for every address but those it names."""
+    RULES, or an older one whose allowlist (rules_kept()) names the row's address."""
     if row["rules"] == str(RULES):
         return True
-    gone = RULES_KEPT.get(row["rules"])
-    return gone is not None and bool(row.get("address")) and int(row["address"], 16) not in gone
+    ok = (rules_kept() if kept is None else kept).get(row["rules"])
+    return ok is not None and bool(row.get("address")) and int(row["address"], 16) in ok
 
 
 PROVED, TESTED, BEHAVES = "proved", "tested", "behaves"  # the verdicts of tier 2, of the tested and functional figures
