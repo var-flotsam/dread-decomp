@@ -1,8 +1,8 @@
 #include "../base/reflection/UnkTempIterValue_b44.h"
+#include "game/UnkNamedIds.h"
 #include "types.h"
 
 struct UnkNamedIds;
-void fn_71009ba4ac(UnkNamedIds* self);
 struct UnkIdWordList;
 void fn_7100b480a0(UnkIdWordList* self);
 struct UnkIdsArraysRecord;

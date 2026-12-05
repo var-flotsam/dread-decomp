@@ -5,6 +5,7 @@
 // Layouts and names are placeholders inferred from the code.
 
 #include <functional>
+#include <initializer_list>
 #include <new>
 
 #include "UnkClone.h"
@@ -18,6 +19,10 @@
 void fn_7100067ebc(char* self, const char* other);
 namespace base { struct UnkStrIdVec; }
 void fn_710000542c(base::UnkStrIdVec* self, u32 capacity);
+// Builds a string-id vector from an array of ids, a growth step, an allocator (the default one when null) and
+// the allocation flags (defined in src/game/UnkTU1449/UnkTU1449_EventSource_ovb0197.cpp).
+void ConstructStrIdVectorFromIdArray(base::UnkStrIdVec* self, const base::global::CStrId* ids, u64 size, u32 step,
+                                     base::IAllocator* allocator, u32 flags);
 void fn_71011cf394(void* a0, void* a1, void* holder, void* a3, u32 a4);
 
 namespace base {
@@ -91,6 +96,10 @@ struct UnkStrIdVec {
         if (&g_string_pool->empty != d)
             ++d->ref_count;
         ++count;
+    }
+    // From a list of ids, out of line (ConstructStrIdVectorFromIdArray).
+    UnkStrIdVec(std::initializer_list<global::CStrId> ids, u32 step, IAllocator* allocator, u32 flags) {
+        ConstructStrIdVectorFromIdArray(this, ids.begin(), ids.size(), step, allocator, flags);
     }
     UnkStrIdVec(const UnkStrIdVec& other)
         : data(nullptr), count(0), capacity(0), step(other.step), field_0x14(other.field_0x14),
