@@ -30,7 +30,6 @@ public:
     base::math::CVector3D vInitPosWorldOffset;  // 0x58
     base::math::CVector3D vInitAngWorldOffset;  // 0x64
     base::math::CVector3D vInitScale;  // 0x70
-    u8 pad_0x7c[0x4];
 };
 static_assert(sizeof(CCharClassModelUpdaterComponent) == 0x80, "CCharClassModelUpdaterComponent size");
 #pragma GCC diagnostic push

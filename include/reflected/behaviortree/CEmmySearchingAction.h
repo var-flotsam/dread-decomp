@@ -25,7 +25,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CEmmySearchingAction() override;
-    u8 pad_0x30[0x12b20];
+    alignas(8) u8 pad_0x30[0x12b20];
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CEmmySearchingAction) == 0x12b50, "behaviortree::CEmmySearchingAction size");
