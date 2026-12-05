@@ -26,8 +26,10 @@ data/global_names.csv (tools/rename_global.py), when it is a constructor or
 destructor whose declaration names its address (Clang 9 ignores an asm label on one;
 tools/dread/asm_labels.py reads the declaration), when that name is unique in data/functions/, when it is a
 C runtime symbol the compiler names (__cxa_atexit, __dso_handle: tools/dread/runtime_symbols.py), when it is a
-class's vtable that data/vtable_addresses.csv records (derived by agreement: tools/gen_vtable_addresses.py), or
-when the last component of a qualified name is by itself a name unique in data/functions/;
+class's vtable that data/vtable_addresses.csv records (derived by agreement: tools/gen_vtable_addresses.py), when
+it is an inline constructor's or destructor's out-of-line copy that data/special_copies.csv records and the
+object's own copy matches the recorded function, relocations included (tools/dread/special_copies.py,
+verified_copies), or when the last component of a qualified name is by itself a name unique in data/functions/;
 the address plus the addend must equal what the original encodes
 (BL/B offset, ADRP+lo12 address, or the GOT slot's RELATIVE relocation). Imports are
 compared by name through the original's PLT stub or GOT slot. The content of a string
@@ -130,7 +132,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import asmdiff  # noqa: E402
 from dread import (asm_labels, check_orphans, functions, inline_statics, reloc_ceiling, runlock,  # noqa: E402
-                   runtime_symbols, vtable_addresses)
+                   runtime_symbols, special_copies, vtable_addresses)
 import buildcfg  # noqa: E402
 import equiv_test  # noqa: E402
 import hostenv  # noqa: E402
@@ -427,9 +429,35 @@ def diff_with_targets(functions: list[asmdiff.ObjFunction], original: asmdiff.Or
             claimed.add(hit)
         return hit
     diffs = asmdiff.diff_functions(functions, original, define)
-    targets = with_labels(target_resolver(by_name, full_names, {res.symbol: res.address for res in diffs}),
-                          full_names, source)
+    defined = {res.symbol: res.address for res in diffs}
+    targets = with_labels(target_resolver(by_name, full_names, defined), full_names, source)
+    copies = verified_copies(functions, original, special_copies.eligible(by_name), targets, set(defined))
+    if copies:
+        targets = with_labels(target_resolver(by_name, full_names, {**copies, **defined}), full_names, source)
     return diffs, names, full_names, targets
+
+
+def verified_copies(functions: list[asmdiff.ObjFunction], original: asmdiff.Original, eligible: dict[str, int],
+                    targets, mapped: set[str] = frozenset()) -> dict[str, int]:
+    """symbol -> original address of each inline constructor's or destructor's out-of-line copy this object defines
+    that may stand for a function of main (tools/dread/special_copies.py): `eligible` (special_copies.eligible:
+    recorded, and the recorded function is matched under the recorded name) maps the symbol to the address; the
+    object's own copy must match the original there byte for byte, and every relocation of the copy must be checked
+    by `targets` (none unchecked, none wrong). A symbol the object maps already (`mapped`), one it does not define,
+    and one whose copy fails any of these is left out, so its references stay unresolved."""
+    out = {}
+    for fn in functions:
+        addr = eligible.get(fn.symbol)
+        if addr is None or fn.symbol in mapped or addr not in original.sizes:
+            continue
+        res, = asmdiff.diff_functions([fn], original, lambda _sym, a=addr: a)
+        if res.address != addr or not res.bytes_match:
+            continue
+        rep = asmdiff.check_relocs(res, original, targets)
+        if rep.mismatches or sum(rep.unchecked.values()):
+            continue
+        out[fn.symbol] = addr
+    return out
 
 
 def special_mismatches(res: asmdiff.FunctionResult, original: asmdiff.Original, targets, full_names: dict[str, str],
@@ -511,7 +539,10 @@ def diff_inputs(version: str, rows: dict[str, dict], no_reloc: bool) -> str:
              names, asmdiff.cxxfilt(), no_reloc, digest(Path(asm_labels.__file__)), labels().digest(),
              # the resolver's other tables (target_resolver): a change to one of them changes what is compared
              digest(Path(runtime_symbols.__file__)), digest(Path(vtable_addresses.__file__)),
-             digest(vtable_addresses.PATH), digest(ROOT / "data" / "global_names.csv")]
+             digest(vtable_addresses.PATH), digest(ROOT / "data" / "global_names.csv"),
+             # recorded inline special members' copies, with their functions' statuses (verified_copies)
+             digest(Path(special_copies.__file__)),
+             special_copies.digest_rows(status_of=lambda a: rows.get(f"{a:#x}", {}).get("status"))]
     return hashlib.sha256(json.dumps(parts).encode()).hexdigest()
 
 
