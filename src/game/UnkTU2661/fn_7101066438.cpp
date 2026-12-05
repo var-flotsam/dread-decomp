@@ -38,7 +38,6 @@ void fn_71010661a0(UnkSlotOwner_b0181* self, u8* a, u8* b);
 // Typed as its caller (src/game/UnkTU2661/UnkTU2661_Cutscene_ovb0181.cpp) declares it.
 struct UnkCutsceneEntry_b0181;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void* fn_7101066438(UnkCutsceneEntry_b0181* entry) {
     UnkSlotOwner_b0181* self = reinterpret_cast<UnkSlotOwner_b0181*>(entry);
     u64 key;
@@ -52,10 +51,11 @@ void* fn_7101066438(UnkCutsceneEntry_b0181* entry) {
     } else if (second) {
         fn_7100df3418(g_unk_7101d47310, true, true, nullptr);
     }
+    UnkGameManager* manager = g_unk_7101d47310;
     u32 kind_value = g_unk_71727bebb8;
     key = self->node->name->hash;
     kind = kind_value;
-    UnkWeakTarget* target = fn_7100debbc8(g_unk_7101d47310, &key, &kind);
+    UnkWeakTarget* target = fn_7100debbc8(manager, &key, &kind);
     if (!target)
         return nullptr;
     if (second | changed) {

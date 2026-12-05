@@ -48,12 +48,12 @@ static inline UnkVec3f PositionOf(UnkLookAtTarget_b2e55e8* target) {
 // The entity the definition names, looked up by its id (null when there is none).
 inline UnkLookAtTarget_b2e55e8* LookAtTarget(UnkLookAtEntityControl_b2e55e8* self) {
     UnkGameManager* manager = g_unk_7101d47310;
+    u32 kind_value = g_unk_71727bebb8;  // read before the id, stored after it
     u64 id = self->def->field_0x40->id;
-    alignas(8) u32 kind = g_unk_71727bebb8;
+    alignas(8) u32 kind = kind_value;
     return static_cast<UnkLookAtTarget_b2e55e8*>(fn_7100deba8c(manager, &id, &kind));
 }
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71002e55e8(UnkLookAtEntityControl_b2e55e8* self, f32 dt) {
     UnkLookAtTarget_b2e55e8* target = LookAtTarget(self);
     UnkVec3f pos = target ? PositionOf(target) : UnkVec3f(0.0f, 0.0f, 0.0f);
