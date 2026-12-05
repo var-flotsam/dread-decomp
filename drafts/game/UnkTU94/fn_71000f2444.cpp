@@ -74,9 +74,9 @@ struct UnkSlotStack {
 
 UnkSlot* fn_71000f0f38(UnkSlotStack* stack, const CType* type);
 
-static void* ValueData(UnkSlot* slot, const char* type) {
+static void* ValueData(UnkSlot* slot, const CType* type) {
     void* data = &slot->value.data;
-    if (slot->value.by_reference == 1 || *(u64*)(type + 0x18) >= 9)
+    if (slot->value.by_reference == 1 || type->m_size >= 9)
         data = slot->value.data;
     return data;
 }
@@ -116,7 +116,7 @@ int fn_71000f2444(UnkSlotStack* stack, const UnkTypeHolder* holder, const CType*
         return 1;
     }
 
-    const char* vtype = top->value.type;
+    const CType* vtype = top->value.type;
     if (vtype) {
         char* data = (char*)ValueData(top, vtype);
         char* cur_type = (char*)vtype;

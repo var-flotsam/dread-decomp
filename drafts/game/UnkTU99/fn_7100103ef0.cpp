@@ -35,8 +35,8 @@ void fn_71000f53b4(void* e);
 extern char g_unk_7101d683f8[];
 extern base::reflection::TypeConverter g_unk_7101d68400;
 extern base::reflection::TypeConverter g_unk_7101d68420;
-char* fn_7100103828(char* p0, char* p1) __attribute__((visibility("hidden")));
-char* fn_7100103834(char* p0, char* p1) __attribute__((visibility("hidden")));
+void fn_7100103828(void* dst, const void* src) __attribute__((visibility("hidden")));
+void fn_7100103834(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 // base::snd::CSoundSystemATK's class descriptor.
 DREAD_REFL_TAG(71000f56d4);
@@ -101,9 +101,8 @@ void fn_7100103ef0() {
     }
     fn_7100000250(CEnumType_Destroy, &g_unk_7101d682e0, &g_unk_7101a19000);
     fn_710009ec00(g_unk_7101d683f8, &g_unk_7101d682e0);
-    InitEnumConverters(reinterpret_cast<UnkReflType*>(&g_unk_7101d682e0), g_unk_7101d68400,
-                       reinterpret_cast<void (*)()>(fn_7100103828), g_unk_7101d68420,
-                       reinterpret_cast<void (*)()>(fn_7100103834));
+    InitEnumConverters(reinterpret_cast<UnkReflType*>(&g_unk_7101d682e0), g_unk_7101d68400, fn_7100103828,
+                       g_unk_7101d68420, fn_7100103834);
 
     {
         CStrId name("base::snd::CSoundSystemATK", true);

@@ -32,15 +32,15 @@ typedef UnkReflTypedPtr (*UnkPointeeFn_l052a30)(void* pointer);
 
 // Where a reflected value's data is: inline when it fits in 8 bytes, else through field_0x0.
 inline void* ValueData(UnkReflValue& value) {
-    const char* type = value.type;
+    const CType* type = value.type;
     if (!type)
         return nullptr;
-    if (value.by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) >= 9)
+    if (value.by_reference == 1 || type->m_size >= 9)
         return value.data;
     return &value;
 }
 
-inline bool IsPointerType(const char* type) {
+inline bool IsPointerType(const CType* type) {
     return fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_710009bedc());
 }
 
@@ -60,11 +60,12 @@ UnkRefPtr fn_7101052a30(void* member) {
     if (value.type) {
         UnkWeakTarget* camera;
         bool is_pointer = IsPointerType(value.type);
-        char* type = const_cast<char*>(value.type);
+        const CType* type = value.type;
         if (is_pointer) {
             void* data = ValueData(value);
-            char* pointer_type = type && IsPointerType(type) ? type : nullptr;
-            UnkPointeeFn_l052a30 pointee_of = *reinterpret_cast<UnkPointeeFn_l052a30*>(pointer_type + 0xf0);
+            const CType* pointer_type = type && IsPointerType(type) ? type : nullptr;
+            UnkPointeeFn_l052a30 pointee_of =
+                *reinterpret_cast<const UnkPointeeFn_l052a30*>(reinterpret_cast<const char*>(pointer_type) + 0xf0);
             UnkReflTypedPtr pointee;
             if (pointee_of && type == pointer_type) {
                 pointee = pointee_of(data);
@@ -75,8 +76,7 @@ UnkRefPtr fn_7101052a30(void* member) {
             camera = AsLogicCamera(fn_710009dcd8(pointee.type, pointee.ptr), pointee.ptr);
         } else {
             fn_7101050878();
-            bool is = fn_710009d50c(reinterpret_cast<const CType*>(type),
-                                    reinterpret_cast<const CType*>(g_unk_71729fe020));
+            bool is = fn_710009d50c(type, reinterpret_cast<const CType*>(g_unk_71729fe020));
             camera = is ? static_cast<UnkWeakTarget*>(ValueData(value)) : nullptr;
         }
         handle = GetWeakHandle(camera);

@@ -229,7 +229,7 @@ int fn_7100fbd670(lua_State* L, UnkTypedPair_ovb0016* value, CStrId* name) {
             UnkTunableReflValue v = fn_71000e76dc(reinterpret_cast<UnkTunableFieldHandle*>(field), &target);
             if (!v.type)
                 return 0;
-            UnkTypedPair_ovb0016 pair = {const_cast<char*>(v.type), ValuePtr(&v)};
+            UnkTypedPair_ovb0016 pair = {const_cast<char*>(reinterpret_cast<const char*>(v.type)), ValuePtr(&v)};
             return PushValue(L, &pair, v.by_reference, 0);
         }
 

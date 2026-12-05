@@ -51,10 +51,10 @@ inline bool IsEnd(UnkSectionData* data, const CTypedValue* v) {
 
 // Where a value's data is: the pointer it holds, or the value itself when that is small enough.
 inline void* ValueData(CTypedValue* v) {
-    const char* type = v->type;
+    const CType* type = v->type;
     if (!type)
         return nullptr;
-    return v->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->data : v;
+    return v->by_reference == 1 || type->m_size > 8 ? v->data : v;
 }
 
 // An iterator over a section's properties that keeps the current (id, value) pair.
@@ -79,11 +79,11 @@ struct UnkPropertyIter_laeb1e4 {
 
     const CType* ValueType() {
         CTypedValue* v = FindProperty(data, Key());
-        return IsEnd(data, v) ? nullptr : reinterpret_cast<const CType*>(v->type);
+        return IsEnd(data, v) ? nullptr : v->type;
     }
     void ValueRef(UnkTypedRef* out, const CStrId& key) {
         CTypedValue* v = FindProperty(data, key);
-        const char* type = nullptr;
+        const CType* type = nullptr;
         void* p = nullptr;
         if (!IsEnd(data, v)) {
             type = v->type;
@@ -118,10 +118,10 @@ void fn_7100aeb1e4(UnkGameBlackboard_laeb1e4* self) {
                 prop.ValueRef(&src, prop.Key());
                 fn_71000a1d34(&converted, &src);
                 CTypedValue* slot = FindProperty(&section->data, prop.Key());
-                const char* type = converted.type;
+                const CType* type = converted.type;
                 void* p = ValueData(&converted);
                 fn_71000a1c60(slot);
-                fn_71000a18d4(slot, reinterpret_cast<const CType*>(type), p, false);
+                fn_71000a18d4(slot, type, p, false);
             } else {
                 fn_71000a2014(FindProperty(&section->data, prop.Key()), (*decl)->vf_0x30());
             }

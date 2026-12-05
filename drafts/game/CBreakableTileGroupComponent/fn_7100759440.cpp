@@ -142,10 +142,10 @@ inline void ReadStates(CBlackboard::CSection* section, const CStrId& name, UnkAc
     UnkReflValue* v = &values[i];
     if (v == &values[properties.count])
         return;
-    const char* type = v->type;
+    const CType* type = v->type;
     if (!type)
         return;
-    void* p = v->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->data : v;
+    void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
     if (!p)
         return;
     const CType* map_type = reinterpret_cast<const CType*>(&g_unk_71727122c0);

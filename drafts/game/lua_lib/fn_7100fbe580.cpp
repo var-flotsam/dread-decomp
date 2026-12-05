@@ -55,7 +55,7 @@ struct UnkLuaArgReader_lfbe580 {
 static inline void* ValuePtr(UnkReflValue* v) {
     if (!v->type)
         return nullptr;
-    if (v->by_reference == 1 || reinterpret_cast<const CType*>(v->type)->m_size > 8)
+    if (v->by_reference == 1 || v->type->m_size > 8)
         return v->data;
     return v;
 }
@@ -69,7 +69,7 @@ CRntVector<UnkLuaArgValue_lfbe580> fn_7100fbe580(lua_State* L, const UnkTypeList
         UnkLuaArgReader_lfbe580 reader;
         UnkLuaArgValue_lfbe580 arg;
         fn_71000a2014(&arg.value, *it);
-        UnkTypedPair_lfbe580 pair = {arg.value.type, ValuePtr(&arg.value)};
+        UnkTypedPair_lfbe580 pair = {reinterpret_cast<const char*>(arg.value.type), ValuePtr(&arg.value)};
         reader.kind = 0;
         reader.vtable = g_unk_7101cab7c0;
         reader.L = L;

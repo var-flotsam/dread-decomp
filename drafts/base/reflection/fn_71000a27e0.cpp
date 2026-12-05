@@ -96,7 +96,7 @@ static inline const CPointerType* AsPointer(const char* type) {
 static inline void* Storage(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    if (value->by_reference == 1 || reinterpret_cast<const CType*>(value->type)->m_size > 8)
+    if (value->by_reference == 1 || value->type->m_size > 8)
         return value->data;
     return value;
 }
@@ -135,7 +135,7 @@ static inline void VisitElements(UnkCollectionVisitor_l0a27e0* self, const UnkRe
         fn_71000a2014(&begin, collection->m_iterator);
         reinterpret_cast<IteratorFn>(collection->m_begin)(obj.ptr, Storage(&begin));
     }
-    const char* it_type = begin.type;
+    const char* it_type = reinterpret_cast<const char*>(begin.type);
     void* it = Storage(&begin);
     UnkTunableReflValue end(base::reflection::refl_EmptyValue());
     if (collection->m_iterator && collection->m_end && obj.type == reinterpret_cast<const char*>(collection)) {
