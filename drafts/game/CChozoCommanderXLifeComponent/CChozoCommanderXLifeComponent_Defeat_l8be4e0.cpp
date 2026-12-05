@@ -160,7 +160,12 @@ static inline void Send(void* target, u64 hash, UnkReflTypeIdArg* request, u32 m
 }
 
 void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
+  switch (0) {
     UnkReflTypeIdArg owner_request, owner_mask;
+    UnkReflTypeIdArg defeat_request, defeat_mask;
+    UnkReflTypeIdArg idle_request, idle_mask;
+    UnkReflTypeIdArg rock_request, rock_mask;
+  default:
     if (self->field_0x26c >= self->ai->field_0xa4 && self->field_0x268) {
         self->defeated = true;
         if (void* animation = self->owner->animation)
@@ -185,8 +190,6 @@ void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
             fn_7100846e7c(beam, false);
     }
 
-    UnkReflTypeIdArg idle_request, idle_mask;
-    UnkReflTypeIdArg defeat_request, defeat_mask;
     if (void* animation = player->animation) {
         if (!self->defeated)
             Send(animation, 0x054287c91177295f, &idle_request, 0, &idle_mask);
@@ -199,7 +202,6 @@ void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
     }
 
     u32 type = g_unk_7172a0ba48;
-    UnkReflTypeIdArg rock_request, rock_mask;
     auto* rock = reinterpret_cast<UnkActor*>(
         fn_710119438c(g_unk_71726a0220, reinterpret_cast<const char*>(&Str(g_unk_71727302b0)), &g_unk_71727302b0,
                       reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
@@ -214,4 +216,5 @@ void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
     Send(animation, 0x8b433509a5380892, &rock_request, 2, &rock_mask, &g_unk_710164b968);
     UnkVec3f position(player->x, player->y, player->z);
     rock->vf_0xd0(&position, false);
+  }
 }

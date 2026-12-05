@@ -22,6 +22,48 @@ using base::reflection::UnkTypedRef;
 
 extern UnkPropertyEx<> g_unk_71727ca150;
 
+// A list of string ids whose growth moves the ids over, releasing the moved-from ones.
+struct UnkAreaList_lae8eb0 : CRntVector<CStrId> {
+    explicit UnkAreaList_lae8eb0(u32 flags) : CRntVector<CStrId>(flags) {}
+
+    void MoveReserve(u32 n) {
+        if (capacity < n) {
+            CStrId* p = static_cast<CStrId*>(allocator->Allocate((u64)n * sizeof(CStrId), 8, flags));
+            if (CStrId* old = data) {
+                u64 j = 0;
+                for (u32 i = 0; i < count; ++i, ++j, ++old) {
+                    CStrId::MoveConstruct(&p[j], *old);
+                    old->Reset();
+                }
+                allocator->Free(data);
+            }
+            data = p;
+            capacity = n;
+        }
+    }
+    void Append(const CStrId& id) {
+        u32 new_capacity = capacity;
+        u32 n = count;
+        if (new_capacity <= n && step != 0)
+            new_capacity = (n / step + 1) * step;
+        if ((s32)n >= (s32)new_capacity)
+            for (;;) {
+            }
+        MoveReserve(new_capacity);
+        new (&data[count]) CStrId(id);
+        ++count;
+    }
+    void Release() {
+        if (data) {
+            for (u64 i = 0; i < count; ++i)
+                data[i].Reset();
+            count = 0;
+            allocator->Free(data);
+            capacity = 0;
+        }
+    }
+};
+
 static inline const UnkQualifiedId& DefId_lae8eb0(UnkPropertyEx<>& def) {
     UnkQualifiedId& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
@@ -87,12 +129,12 @@ bool fn_7100ae8eb0(CBlackboard* blackboard) {
     if (fn_7101047208(blackboard, static_cast<const CStrId&>(g_unk_71727c8018)))
         return true;
 
-    CRntVector<CStrId> areas(0xf);
+    UnkAreaList_lae8eb0 areas(0xf);
     bool ok = ReadIds_lae8eb0(blackboard, CStrId("MINIMAP", true), g_unk_71727ca150, &areas);
     if (ok) {
-        areas.PushBackCopy(g_unk_71727c83c0);
+        areas.Append(g_unk_71727c83c0);
         SetIds_lae8eb0(blackboard, CStrId("MINIMAP", true), DefId_lae8eb0(g_unk_71727ca150), &areas);
     }
-    areas.Free();
+    areas.Release();
     return ok;
 }

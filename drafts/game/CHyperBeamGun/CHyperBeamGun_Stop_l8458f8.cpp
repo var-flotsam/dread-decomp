@@ -89,17 +89,35 @@ static inline void SetUnlessSet(UnkTimelineComponent* timeline, const u64* id) {
         SetAll(timeline, id);
 }
 
+// Sends the stop request on the owner's animation, through the caller's slots.
+static inline void SendStop(void* animation, u64 hash, base::reflection::UnkReflTypeIdArg* mode,
+                            base::reflection::UnkReflTypeIdArg* mask) {
+    mode->id = 0;
+    mask->id = UnkAll_SpitSend().value;
+    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958,
+                                          &g_unk_7172769740, mask);
+}
+
 void fn_71008458f8(CHyperBeamGunState_ovb0127* state, bool released) {
     UnkBeamStopGun_l8458f8* self = reinterpret_cast<UnkBeamStopGun_l8458f8*>(state);
-    if (self->charging &&
-        !fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x8b433509a5380892ull, false)) {
-        if (fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x33963557fd146e7aull,
-                          false) ||
-            fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xc5ab5dad085632f3ull,
-                          false))
-            UnkSpitSend(self->owner->field_0x220, 0xe0a181c51453ea91ull, 0xf4061ff25a2163d6ull);
-        else
-            UnkSpitSend(self->owner->field_0x220, 0x2b58fe4f8b7b9dfdull, 0xf4061ff25a2163d6ull);
+    switch (self->charging) {
+        // Declared before the case labels: no lifetime markers, so each keeps a slot of its own.
+        base::reflection::UnkReflTypeIdArg firstMode, firstMask, secondMode, secondMask;
+    case true:
+        if (!fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x8b433509a5380892ull,
+                           false)) {
+            if (fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0x33963557fd146e7aull,
+                              false) ||
+                fn_710117ae38(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), 0xc5ab5dad085632f3ull,
+                              false)) {
+                SendStop(self->owner->field_0x220, 0xe0a181c51453ea91ull, &firstMode, &firstMask);
+            } else {
+                SendStop(self->owner->field_0x220, 0x2b58fe4f8b7b9dfdull, &secondMode, &secondMask);
+            }
+        }
+        break;
+    case false:
+        break;
     }
     self->field_0x18f9 = false;
     if (self->field_0x1890)

@@ -3209,7 +3209,7 @@ address,size,name,name_source,subsystem,status
 0x71007a6d6c,172,fn_71007a6d6c,unknown,unknown,O
 0x71007a6e18,720,fn_71007a6e18,unknown,game/components?,U
 0x71007a70e8,2904,fn_71007a70e8,unknown,unknown,U
-0x71007a7c40,1036,fn_71007a7c40,unknown,game/components?,U
+0x71007a7c40,1036,fn_71007a7c40,unknown,game/components?,O
 0x71007a804c,564,fn_71007a804c,unknown,game/components?,O
 0x71007a8280,1188,fn_71007a8280,unknown,unknown,U
 0x71007a8724,716,CCutsceneComponent_SetEntryFlagAtCurrentListIndex,inferred,game/components?,O
