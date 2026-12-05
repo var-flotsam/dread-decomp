@@ -144,6 +144,7 @@ their files still existing.
 | The fall in "clean in form" on 2026-12-01 (22.63% to 18.18%) | Expected (owner, 2026-12-03: it "is expected based on tooling and definition changes") |
 | Relocation ceilings for 0x7100e01164 and 0x71011b2f58 | Raised with the owner's approval (2026-12-04; #903): their unresolved targets are local statics of inline helpers |
 | API batch tools in December | Unused for the rest of the month (owner, 2026-12-04); work runs on subscription agents |
+| `UnkStrId` and the documented-unknown tier | Owner, 2026-12-05: "Merge #956, and yes to the documented unknown tier". #956 merged one `CStrId` in place of `UnkStrId`, replacing the 2026-12-01 decision to keep the placeholder (item (aa)); the tier landed in #960. Its reach into the name figures is the coordinator's reading, not confirmed (item (al)) |
 
 ## Order of work
 
@@ -170,15 +171,15 @@ their files still existing.
 
 - **Every matching pull request must commit its status rows.** Run `check.py --version 2.1.0 --update` and
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise.
-- **Needs the owner (as of 2026-12-05, after #957):** #956, open, "FOR THE OWNER: one string-id class
-  (removes UnkStrId)" (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
+- **Needs the owner (as of 2026-12-05, after #964):** whether the documented-unknown tier reaches the name
+  figures (item (al)); #956 is merged (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
   relocations since #940: 9 to its own local statics and their guards, outside the standing class, and 5 to an
   inline helper's guard; item (p)) and 0x71005c3160 (4, its own static and guard; item (ad)); whether
   `equiv_test.py` may ignore the return register of a function declared void (item (s); the coordinator
   recommends no). Also for the owner's notice: what is left of `flatten` (item (v)); 0x7100d54d78, a proved
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
   #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
-- **Reflection blockers:** as of 2026-12-05 after #957, item (ac).
+- **Reflection blockers:** as of 2026-12-05 after #964, item (ac).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
@@ -350,7 +351,10 @@ their files still existing.
     share `UnkOwnedList`); a tool change plus a sweep. And about 75 other `flatten` files for other helpers
     (copy constructors, destructor chains, reflection helpers; `CEmmyAIComponent_DefCopy` is the same kind of
     out-of-line copy at cost 405) that nobody has examined: the same cost-window test could be run on them and
-    on the `always_inline` helpers under `include/base/`.
+    on the `always_inline` helpers under `include/base/`. **Still open on 2026-12-05 after #964** (no pull
+    request since #955 touched it): 108 sources under `src/` and `include/base/global/CRntVector.h` still
+    write `__attribute__((flatten))` (counted by search); the 32 `GrowAt` wrapper files first need
+    `tools/asmdiff.py` to map an explicit template instantiation to its address.
   - (w) **For the owner's notice, a tool change, from #941:** 0x7100d54d78 (`src/game/UnkCollisionContacts.cpp`)
     stays a proved minor although the `MoveBy` edit matches it: it references the vtable of the file-local
     class `UnkLocalQuery` through the GOT, and `data/vtable_addresses.csv` records a vtable only when three
@@ -384,11 +388,15 @@ their files still existing.
     `UnkStrIdTable<...>` and `UnkReflSingleton` (153, 86, 81) share one slot and one unmatched target,
     0x71000407f0, listed at 95,944 bytes (a bound to fix first), and the table rightly refuses three classes at
     one address. Also unresolved: `lift_static::StrId::~StrId` (6) and a few local record destructors.
-  - (aa) **For the owner, #956 (open):** "FOR THE OWNER: one string-id class (removes UnkStrId)". One
+  - (aa) **Resolved, #956 (merged 2026-12-05):** "FOR THE OWNER: one string-id class (removes UnkStrId)". One
     `CStrId` with two move forms (`operator=` as on main, and `ReleaseAndTake`, which empties the id between
     release and take, at the 91 former `UnkStrId` sites and in the generators) reproduces every match on the
-    whole tree: its check line is main's, with no status change. The decision of 2026-12-01 to keep
-    `UnkStrId` as a placeholder stands until the owner merges or closes it; no session merges it.
+    whole tree: its check line was main's, with no status change. The owner answered on 2026-12-05 ("Merge
+    #956, and yes to the documented unknown tier"), which replaces the decision of 2026-12-01 to keep
+    `UnkStrId` as a placeholder (`docs/reference.md`, "Decisions made", and "Decided" below); #956 was merged
+    at that direction. No `UnkStrId` class is left under `include/`, `src/` or `tools/`; the only name left is
+    a local view of that name in `src/game_s7/UnkPropBagS7.h` (a bare pool-entry pointer, the element of the
+    property bag's name list), which goes with the bag's own layout (item (ah)).
     **Corrected history** (the coordinator's account; no pull request body records it): an earlier probe's claim that "190 files still match" without `UnkStrId` was void:
     its script, saved under `build/`, took its repository root from its own path, which the junction resolves
     to the main checkout, so it measured the main checkout and not the probe's tree (item (ab)). #954's probe
@@ -412,6 +420,28 @@ their files still existing.
     none of the 2,943 out; they fall to `CVariable::field_0xa9` next (3,178 functions in all), so that member
     is the one to settle with `UnkStrId`. Not done in #954: the destructor view and the move-constructor views
     of `CFunction` (item (af)). A new read is due only once those placeholders are clean.
+    **Since (#956, #959 to #964):** `UnkStrId` is gone (item (aa)), the documented-unknown tier took
+    `CVariable::field_0xa9`, `CFunction::field_0xb1` and `CFunction::vf_0x20` out of the placeholders (#960),
+    and `CActorComponent`'s pad (#959), `CBehavior`'s three members (#961, #963) and `CCharClassComponent`'s
+    table (#962) were described. **The second read of 2026-12-05** (seed 2026120502, generator commit
+    56176909bf24, row in `data/family_reads.csv`, #964) **failed, 3 of 20**, on four shared members whose types
+    their headers state but do not give: `base::BlockPool::vtable` (17 of the 20), `base::reflection::
+    TypeConverter::from`/`to` (17; header still `UnkReflConverter.h`), `base::reflection::CTypedValue::type`
+    (16) and `base::reflection::CFunction::invoker` (16). Under the reading that counts a member's type only
+    where the code touches the member, or with those four not counted, all 20 pass. The reader's judgement call,
+    not counted: `CPointerType`'s `SlotFn` accessor slots, which a stricter reader could count. A worker is on
+    the four (in progress). Any pass must be read again after a commit that touches `tools/gen_reflection.py`,
+    `tools/gen_classes.py` or `tools/refl_families.py`. **Census** (`tools/refl_families.py --version 2.1.0
+    --census`, docs round after #964): `reflection-declared` 5,832 functions (736,904 bytes),
+    `reflection-open` 4,421 (467,644), `reflection-functions` 79 (187,412), `reflection-undeclared` 11,888
+    (1,979,464), `reflection-other` 3,870 (1,192,472); 26,090 in all. First placeholder in reach:
+    `CActorComponentDef: pad_0x8` 688, `CWeaponMovement: pad_0x230` 218, `CAnimTreeElement: pad_0x10` 133,
+    `CGrapplePointComponent: pad_0x3d` 132, `CParams: pad_0x48, pad_0x8` 128, `CCharClassMovementComponent:
+    pad_0x59` 106, `CSceneComponent: pad_0x3d` 99, `CCharClassAIComponent: pad_0x58` 94. Documented unknowns in
+    reach: 3,425 functions (3,260 `reflection-declared`, 165 `reflection-open`). None of the four members the read
+    failed on is in the census's list (they have real names and an untyped `void*` or `char*` type, which the
+    census, looking for placeholder names, does not flag), so `reflection-declared` grows while its read fails; `CActorComponentDef`'s +0x8 and +0x10
+    are the component's name and type (#962, "Reusable").
   - (ad) **Held byte matches in `drafts/`, from #957** (the table is in the untracked
     `build/recipes2/reloc_held.md`): 0x71005c3160 (CHydrogigaAIComponent's unit) has 4 unchecked relocations,
     all to its own local static `s_rail` and that static's guard: the same class as 0x710049a664, outside the
@@ -419,7 +449,11 @@ their files still existing.
     names (`struct_check` fails on a clash with `UnkTU883_Hydrogiga_ovb0166.cpp`). 0x71005f5c3c
     (CKraidShockerSplashAttack) has 1: the call to the generated `refl_FindTyped` specialization for
     0x71005f5f1c, which is `O`; the fix is for `check.py` to resolve that generated template name to its
-    address, not a ceiling.
+    address, not a ceiling. **Still open on 2026-12-05 after #964:** `check.py` cannot tie the generated
+    specialization `refl_FindTyped<UnkRefl_fn_71005f5f1c>` (the name the draft calls,
+    `drafts/game/CKraidShockerSplashAttack/fn_71005f5c3c.cpp`) to 0x71005f5f1c; both drafts are still graded
+    `match` and held in `drafts/INDEX.csv`. A tool change (in `check.py`'s target resolver or `asmdiff.py`'s
+    symbol mapping), then the promotion.
   - (ae) **CI, two transient failures on 2026-12-05.** The optional "tool tests (Windows)" job on the hosted
     runner failed once on #951 with no failing test named and passed on a rerun (the full suite, 2,448 tests,
     passed locally on the same commit): a flaky test to find. One `check` run on #954 died when the
@@ -434,7 +468,54 @@ their files still existing.
     `reflection_FunctionAttrs_ovb0102.cpp` (it stores the vtable pointer by hand) and the move-constructor views
     (`CClass/fn_7100096c80.cpp`, `fn_7100097550.cpp`, `CClass_ReserveFunctions_l097f80.cpp`,
     `UnkReflFunctionArrayInsert_b62a1.cpp`, `UnkReflFunctionIterMove_A1_b75.cpp`, `UnkTU83/fn_71000dded4.cpp`),
-    which need a move constructor on `CFunction` and so on its `name`'s type (item (aa)).
+    which need a move constructor on `CFunction` and so on its `name`'s type (item (aa)). **Since (#956):**
+    `name` is a `CStrId`, so that blocker is gone. **Still blocking the destructor view:** `fn_710009aae8`
+    (defined in `reflection_FunctionAttrs_ovb0102.cpp`, declared in `include/base/reflection.h`) cannot become
+    `~CFunction` (the header already declares `virtual ~CFunction();` with that address in a comment) until
+    `CRntVector` has a destructor of its own (none in `include/base/global/CRntVector.h`; a hub change, every
+    user of the vector is affected) and `Attributes` has one (`include/base/reflection/ReflectedAttributes.h`
+    declares none; its destructor is `fn_710009abf8`, still called by address from the same file's local
+    views).
+  - (ag) **Open, from #961 (a hub migration):** the ref-counted object behind weak handles has four
+    declarations: `base::UnkRefCounted` (`include/base/UnkDestructors.h`), `::UnkRefCounted`
+    (`include/game/UnkCallbackBase.h`), `UnkRefObject` (`include/game_s2/UnkRefObject.h`, the base of
+    `WeakHandle`) and the local `UnkRefCounted` in `src/game_s7/UnkHandleS7.h`. Each has a vtable, a count at +8
+    and release through slot 2 at zero, so they are one class; about 140 files name one of them. They differ in
+    ways that change code (a virtual destructor through `delete` against a `Delete()` or `vf_0x10` slot; a
+    count read through a union against a plain `s32`), so merging them is `tools/hub_migrate.py` verified with
+    `tools/baseline.py`. Many more file-local views of the same shape (`UnkRefCounted_<addr>`,
+    `UnkRefObject_<addr>`) exist under `src/`. No source names the class.
+  - (ah) **Open, from #962 (`ComponentFunction`):** placeholders left: the property bag's type,
+    `unk_prop_bag::UnkPropBag` (`src/game_s7/UnkPropBagS7.h`, with its own string-id view, item (aa)); the
+    message's class name `UnkCommand_b0163` and its `field_0x78` (no reader known;
+    `include/game/UnkCommand_b0163.h`). Two views not switched to the shared layouts: `UnkValueSet_b0225`
+    (`src/game/UnkTU2685/UnkTU2685_ValueSet_ovb0225.cpp`, which wraps the two ids in unions to match) and
+    `UnkEntry_0x98` (`src/game/CCharClassComponent/fn_71011ace00.cpp`, the destructor's view). The functions
+    the old entry type gated now stop first at `CActorComponentDef: pad_0x8` (688 in the census after #964)
+    and at each character-class component's own pads (`CCharClassMovementComponent: pad_0x59` 106,
+    `CCharClassAIComponent: pad_0x58` 94, `CCharClassGrapplePointComponent: pad_0x58` 83); naming
+    `CActorComponentDef`'s +0x8 and +0x10 (name and type) is the next step.
+  - (ai) **Open, from #959:** `fn_710024f918` (`src/game/CActorComponent/CActorComponent_KeyedMap_ovb0062.cpp`)
+    stays on its local view `UnkToggle_ovb0062`: its active test reads the owner's +0x1a8, +0x1b0 and +0x1b4,
+    and `CActor` has no layout to name them (no `CActor.h` under `include/`). Other units' views of a
+    component's start (`UnkBaseComponent` in `include/game/UnkComponent.h`, `UnkDamageTriggerComponent_dtc`)
+    are left for a sweep.
+  - (aj) **Open, from #963:** `behaviortree::CBehaviorTree`'s own members are still one `u8 pad_0x10[0x90]`
+    (`include/reflected/behaviortree/CBehaviorTree.h`; #963 found the entity at +0x10 and the root at +0x88).
+    `tools/gen_classes.py`'s `"void*"` spelling is now unused and its comment, which still names
+    `CBehavior`'s two members, is stale: remove both (a generator change; regenerate and check nothing moves).
+  - (ak) **`tools/progress.py --version 2.1.0 --quality`, recorded for the first time since the
+    documented-unknown tier (#960; run in the docs round after #964):** matching and clean in form **18.56%**
+    (10,236 functions; hand-written, no steering form 18.56%, generated read and passed 0.00%); hand-written with
+    a steering form 5.49% (3,060); generated, not yet read 48.81% (83,093). Names: loose 78 functions (0.07%),
+    strict 56 (0.05%), touching a documented unknown 0; named 0.07% (76 = 25 from a source + 51 inferred).
+    Generated `reflection-declared`, read and failed, not counted: 5,832 functions, 3.93% of code (2,060 and
+    0.17% at the round after #957). Unchanged from that round but the last line.
+  - (al) **For the owner to confirm:** the documented-unknown tier is applied to the strict and loose name
+    figures of `--quality` as well as to the generated family's read. That is the coordinator's reading of the
+    option's words "the way inferred names are", labelled so in `docs/reference.md`, "Decisions made"; the
+    owner approved the tier ("yes to the documented unknown tier") but has not said whether it reaches the name
+    figures. Today it moves nothing there (0 functions touch one).
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
