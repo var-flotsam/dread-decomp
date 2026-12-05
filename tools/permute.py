@@ -803,6 +803,9 @@ def targets(args, index: list[dict] | None = None) -> list[tuple[str, str | None
     out: list[tuple[str, str | None]] = []
     named: list[tuple[str, str | None]] = []
     for t in args.files:
+        t = t.strip()   # a list read through a shell may carry a trailing carriage return
+        if not t:
+            continue
         m = re.fullmatch(r"(.+\.cpp):(?:0x)?([0-9a-fA-F]{10})", t)
         path = Path(m.group(1) if m else t).resolve()
         named.append((path.relative_to(ROOT).as_posix(), m.group(2).lower() if m else None))
