@@ -6,57 +6,13 @@
 //
 // Every other name in this header is inferred from what matched code does with the thing, with no
 // source for it (no RTTI, no reflection, no string, nothing in mercury-engine-data-structures):
-// StringPoolEntry, StringPool, StringPoolStorage, EnsureStringPool, StrIdInline, StrIdBase, and the
-// globals g_string_pool, g_file_path_pool, g_empty_text and g_empty_str_id. None is the engine's name.
+// StringPoolStorage, EnsureStringPool, StrIdInline, StrIdBase, and the globals g_string_pool,
+// g_file_path_pool, g_empty_text and g_empty_str_id. None is the engine's name. The pool an id's
+// entry lives in, base::global::StringPool, and the entry, StringPoolEntry, are base/global/StringPool.h.
 
 #include "base/global/CRntString.h"
+#include "base/global/StringPool.h"
 #include "types.h"
-
-namespace base::global {
-
-// A pooled string (0x48 bytes), what an id points at. The pool builds it (StringPool_Insert; its own empty
-// one in its constructor, src/base/global/StringPoolStorage.cpp) as base/global/UnkStringPoolBody.h lays it
-// out: the pool's copy of the text, the count, the string, whether the copy is the pool's, the read count.
-struct StringPoolEntry {
-    // The pool's own copy of the text, when it keeps one (null in the empty entry).
-    char* heap_copy;
-    // How many ids hold the entry.
-    s32 ref_count;  // 0x8
-    // The string itself (0x10 to 0x40), of which only the text and the key are read through an id.
-    CRntString string;
-    // The flag the entry was created with (StringPool_Insert's last argument, the string-id constructors'
-    // `flag`): when set and there is text, the pool copies the text into heap_copy and the string refers to
-    // the copy. The pool's empty entry has it set.
-    bool copy_text;  // 0x40
-    // How often the text was read (StrIdBase::Text).
-    s32 reads;  // 0x44
-
-    // The key, the string's 64-bit hash (the timeline and parasite lookups).
-    u64 Key() const { return string.key; }
-    // The bucket hash: the key folded to one word.
-    u32 Hash() const { return static_cast<u32>(Key() ^ (Key() >> 32)); }
-    // The whole string, for the calls that take the CRntString by reference.
-    const CRntString& String() const { return string; }
-};
-static_assert(__builtin_offsetof(StringPoolEntry, string) == 0x10, "StringPoolEntry layout");
-static_assert(__builtin_offsetof(StringPoolEntry, reads) == 0x44, "StringPoolEntry layout");
-static_assert(__builtin_offsetof(StringPoolEntry, copy_text) == 0x40, "StringPoolEntry layout");
-static_assert(sizeof(StringPoolEntry) == 0x48, "StringPoolEntry layout");
-
-// The pool as an id sees it (its whole layout, 0xe8 bytes, is base/global/UnkStringPoolBody.h): the global it
-// is published in, a byte, then (from 0x10) the empty string every default id points at.
-struct StringPool {
-    StringPool** published_in;
-    // A byte the constructor clears and nothing reads; the name says just that (inferred). Its one access in
-    // the binary is the constructor's store (fn_710007fe68, at 0x710007fe94): the pool's own functions (insert,
-    // find, release, the destructor) do not touch it, and no load through either pool pointer's GOT slot
-    // (8,868 of them) is followed by a byte read at +8.
-    bool unused_flag;
-    StringPoolEntry empty;  // 0x10
-};
-static_assert(__builtin_offsetof(StringPool, empty) == 0x10, "StringPool layout");
-
-}  // namespace base::global
 
 // The empty text an id with no string reads as (also what the CRntString constructors pass to the
 // pool for a string with no text; fn_7100000850, src/base/global/fn_71000003d4.cpp).
@@ -83,12 +39,17 @@ namespace base::global {
 
 // The pool's own storage (0xe8 bytes), a weak function-local static (guard and object reached
 // through the GOT): what the string-id constructor builds when there's no pool yet. The
-// constructor builds the pool in place (base/global/UnkStringPoolBody.h lays it out), with
-// `capacity` buckets and as many nodes, and publishes `this` as the StringPool* in `published_in`;
-// the destructor frees the nodes and clears that global. The name is inferred.
+// constructor builds the pool in place, with `capacity` buckets and as many nodes, and publishes it
+// in `published_in`; the destructor frees the nodes and clears that global. The name is inferred.
 struct StringPoolStorage {
-    // The pool, as base/global/UnkStringPoolBody.h lays it out; nothing reads it through this type.
-    u8 bytes[0xe8];
+    // The pool. The original builds it member by member in the constructor below and tears it down
+    // in the destructor, with calls StringPool's own members' constructors and destructors would not
+    // make (the empty entry's string is built borrowed, the set's teardown is one out-of-line call), so
+    // it is storage the size of a StringPool rather than a StringPool member constructed implicitly.
+    alignas(StringPool) u8 storage[sizeof(StringPool)];
+
+    StringPool* Pool() { return reinterpret_cast<StringPool*>(storage); }
+
     // Defined in src/base/global/StringPoolStorage.cpp; the comments name the originals for
     // tools/check.py (tools/dread/asm_labels.py).
     StringPoolStorage(u32 capacity, StringPool** published_in);  // fn_710007fe68

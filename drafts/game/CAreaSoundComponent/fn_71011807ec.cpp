@@ -5,7 +5,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
 #include "game/UnkSoundRef.h"
@@ -16,7 +16,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 using UnkPathMember_l1807ec = base::UnkStrIdMemberOf<g_file_path_pool>;
 
@@ -24,9 +24,9 @@ struct UnkStreamPath_l1807ec {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l1807ec(const CStrId& id) {
-        UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-        ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
+        StringPoolEntry* entry = id.data;
+        ++entry->reads;
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
     }
     ~UnkStreamPath_l1807ec() { reinterpret_cast<UnkPathMember_l1807ec*>(this)->~UnkPathMember_l1807ec(); }
     void operator=(const base::global::CFilePathStrId& other) { *reinterpret_cast<UnkPathMember_l1807ec*>(this) = *reinterpret_cast<const UnkPathMember_l1807ec*>(&other); }
@@ -126,8 +126,8 @@ static inline UnkSoundHandle PlayStream_l1807ec(UnkStreamDesc_l1807ec* desc) {
 }
 
 static inline bool IsStream_l1807ec(const base::global::CFilePathStrId& path) {
-    ++reinterpret_cast<UnkStringEntry*>(path.data)->tail.field_0x44;
-    return CRntString_Contains(&reinterpret_cast<UnkStringEntry*>(path.data)->buffer, "streams/");
+    ++reinterpret_cast<StringPoolEntry*>(path.data)->reads;
+    return CRntString_Contains(&reinterpret_cast<StringPoolEntry*>(path.data)->string, "streams/");
 }
 
 void fn_71011807ec(UnkAreaSound_l1807ec* self) {

@@ -3,14 +3,13 @@
 // the game's table), or else the owner's position, and its sound is moved there (fn_7100105ebc).
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 using base::global::CStrId;
-using base::global::UnkStringEntry;
 
 void fn_7100105ebc(char* p0, char* p1);
 
@@ -82,7 +81,7 @@ void fn_710071ddac(UnkAudioPlaceComponent_l71ddac* self) {
         // The name gives a point of its own when it is set and is neither of two ids of the table.
         if (target && !SameId(it->name, g_empty_str_id) && !SameId(it->name, GameManagerIdTable().field_0xd40) &&
             !SameId(it->name, IdTableSlot2128())) {
-            u64 hash = reinterpret_cast<const UnkStringEntry*>(it->name.data)->buffer.key;
+            u64 hash = it->name.data->string.key;
             found = fn_710117364c(target, &hash, reinterpret_cast<UnkGrappleAnswer_b50*>(&point));
         }
         if (found) {

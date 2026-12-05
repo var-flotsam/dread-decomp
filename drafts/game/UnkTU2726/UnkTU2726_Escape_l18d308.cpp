@@ -6,7 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/input/CRumbleManager/CTunableRumbleManager.h"
 #include "base/input/UnkRumbleManager.h"
 #include "base/snd/CSoundSystem.h"
@@ -25,7 +25,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 void fn_7100219e7c(UnkRenderManager* self, u32 index, u32 value);
@@ -67,9 +67,9 @@ struct UnkStreamPath_l18d308 {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l18d308(const CStrId& id) {
-        UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-        ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
+        StringPoolEntry* entry = id.data;
+        ++entry->reads;
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
     }
     ~UnkStreamPath_l18d308() { reinterpret_cast<UnkPathMember_l18d308*>(this)->~UnkPathMember_l18d308(); }
     void operator=(const CFilePathStrId& other) { *reinterpret_cast<CFilePathStrId*>(this) = other; }

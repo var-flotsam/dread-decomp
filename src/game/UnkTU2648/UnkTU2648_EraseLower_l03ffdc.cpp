@@ -2,7 +2,7 @@
 // whether there was one (fn_710103ffdc). Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "types.h"
 
 using base::global::CRntString;

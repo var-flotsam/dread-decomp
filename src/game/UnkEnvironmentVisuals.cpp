@@ -9,7 +9,7 @@
 
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/math/CVector.h"
 #include "base/math/CVector4D.h"
 #include "base/global/CRntVector.h"
@@ -19,7 +19,6 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::UnkStringEntry;
 using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::CVector4D;
@@ -38,7 +37,7 @@ struct UnkTransition_UnkEnvironmentVisuals {
 
 // The preset's hash: the CRC-64 its string id keeps.
 static inline s64 PresetKey(const StringPoolEntry* id) {
-    return reinterpret_cast<const UnkStringEntry*>(id)->buffer.key;
+    return id->string.key;
 }
 
 // A transition with one time (most kinds; 0x18 bytes) or two.

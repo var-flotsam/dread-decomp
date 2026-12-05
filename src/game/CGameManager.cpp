@@ -1158,7 +1158,7 @@ void fn_7100dee46c(UnkGameManager* self) {
 
 // The profile values written to the blackboard (fn_7100dfc638) and what it reads.
 #include "../game_aca57c/UnkBufferString.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "game/UnkSubId_7100fc4b34.h"
 
 extern u32 g_unk_7101a20300;  // the build number (fn_7100000980's first store)

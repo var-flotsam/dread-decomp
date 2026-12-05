@@ -5,7 +5,7 @@
 // item to its parent. Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/UnkSound.h"
@@ -28,7 +28,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::UnkStringEntry;
 
 struct UnkCompared_0x30;
 struct UnkPropBag;
@@ -157,11 +156,10 @@ inline UnkGameManagerIdTable* IdTable_ovb0186() {
 #define NAME_OF(slot)                                                           \
     ({                                                                          \
         UnkGameManagerIdTable* table = IdTable_ovb0186();                       \
-        UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(table->slot.data); \
-        u32 count = entry->tail.field_0x44 + 1;                                 \
-        entry->tail.field_0x44 = count;                   \
-        reinterpret_cast<const UnkCompared_0x30*>(                              \
-            &reinterpret_cast<UnkStringEntry*>(table->slot.data)->buffer);      \
+        StringPoolEntry* entry = table->slot.data;                              \
+        u32 count = entry->reads + 1;                                           \
+        entry->reads = count;                                                   \
+        reinterpret_cast<const UnkCompared_0x30*>(&table->slot.data->string);   \
     })
 
 struct UnkMenuEntries_ovb0186 {

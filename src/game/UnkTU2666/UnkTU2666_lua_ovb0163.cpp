@@ -45,7 +45,7 @@
 #include "game/lua_lib.h"
 #include "game/msapi/res/CRenderRes.h"
 #include "game/sound/CMusicManager.h"
-#include "base/global/StringPool.h"
+#include "base/global/StringPoolInternals.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/ReflectedAttributes.h"

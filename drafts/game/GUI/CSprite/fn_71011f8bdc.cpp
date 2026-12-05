@@ -6,7 +6,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiRoot.h"
@@ -17,7 +17,6 @@
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-using base::global::UnkStringEntry;
 using base::global::StringPool;
 
 struct UnkGuiSprite_l1f8bdc : UnkGuiDisplayObject {
@@ -62,9 +61,9 @@ struct UnkSpriteStrId_l1f8bdc {
 
 // An id's text, counting the use.
 static inline const CRntString& TextOf(const UnkSpriteStrId_l1f8bdc& id) {
-    UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-    ++entry->tail.field_0x44;
-    return entry->buffer;
+    StringPoolEntry* entry = id.data;
+    ++entry->reads;
+    return entry->string;
 }
 
 void fn_71011f8bdc(UnkGuiDisplayObject* self, CStrId id) {

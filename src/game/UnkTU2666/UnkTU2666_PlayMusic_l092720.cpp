@@ -6,7 +6,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
-#include "base/global/UnkStringPoolBody.h"
+#include "base/global/StringPool.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkPlayingHandle_ovb0074.h"
@@ -18,7 +18,7 @@
 
 using base::global::CFilePathStrId;
 using base::global::CStrId;
-using base::global::UnkStringEntry;
+using base::global::StringPoolEntry;
 
 struct lua_State;
 
@@ -32,9 +32,9 @@ struct UnkStreamPath_l092720 {
     base::global::StringPoolEntry* data;
 
     explicit UnkStreamPath_l092720(const CStrId& id) {
-        UnkStringEntry* entry = reinterpret_cast<UnkStringEntry*>(id.data);
-        ++entry->tail.field_0x44;
-        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->buffer, true);
+        StringPoolEntry* entry = id.data;
+        ++entry->reads;
+        fn_710001a270(reinterpret_cast<base::global::FilePathStrIdBase*>(this), entry->string, true);
     }
     ~UnkStreamPath_l092720() { reinterpret_cast<UnkPathMember_l092720*>(this)->~UnkPathMember_l092720(); }
     void operator=(const CFilePathStrId& other) { *reinterpret_cast<CFilePathStrId*>(this) = other; }

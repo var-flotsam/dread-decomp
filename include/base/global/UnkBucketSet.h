@@ -1,6 +1,6 @@
 #pragma once
 
-// The chained hash set (0x50 bytes) of the string pool (base/global/UnkStringPoolBody.h), the file
+// The chained hash set (0x50 bytes) of the string pool (base/global/StringPool.h), the file
 // cache (base/file/UnkFileCacheSet.h), the resource registry (src/base/UnkResRegistry.cpp) and others:
 // a bucket array, the first non-empty bucket and its first node, the nodes' allocator, the node count
 // and a version that every change bumps (iterators keep a copy and stop once it moves). Most users
@@ -8,7 +8,7 @@
 // base::global::CRntPooledDictionary<K, V> may be this form; nothing ties the name to the layout yet,
 // so the names are placeholders inferred from the code.
 
-#include "base/UnkCloneHelpers.h"
+#include "base/UnkBlockPool.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
