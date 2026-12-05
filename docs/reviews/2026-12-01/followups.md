@@ -240,7 +240,7 @@ their files still existing.
   - (n) **Open, from #907:** the twin re-harvest's remainder, 61 rows at or above 0.95 and 4,104 below it. Of the
     top band, 60 targets are left; about 9 wait on a twin's steering form (a barrier, an offset cast,
     `disable_tail_calls`, an inlining attribute, unions), and 3 on the reloc ceiling (0x7100df63a4, 0x710103693c,
-    0x710109f610). Machine transplants of 180 twins between 0.80 and 0.95 matched none, so the lower bands need a
+    0x710109f610; **those three landed in #926, 2026-12-05**, the first two with ceilings of 7 and 3). Machine transplants of 180 twins between 0.80 and 0.95 matched none, so the lower bands need a
     hand rewrite.
   - (o) **Ideas from xc2-decomp, to weigh (2026-12-04; none adopted):** structured blocker records with a leads
     ranking (a fixed category per function given up on, ranked by functions and bytes held); judge scripts run
@@ -248,22 +248,84 @@ their files still existing.
     cheap start for `policy_check.py`, `fakematch.py`, `lost_matches.py`); a data-compare baseline in which each
     accepted problem has a written reason and a fixed one is announced; `clang-tidy` on added lines only,
     annotating and not blocking. The rest of the report's ideas are lower value or need an owner decision.
-  - (p) **Open, from #914 to #916 (relocation ceilings):** the owner's standing approval of 2026-12-04 covers
-    inline-helper statics and guards, and a function's own jump tables once compared with the original's
-    (`docs/reference.md`, "Decisions made"); #915 and #916 landed four matches under it. Next: teach `check.py`
-    to verify own-jump-table and guard relocations itself, so such ceilings become unnecessary; meanwhile the
-    three twins of (n) held on the ceiling (0x7100df63a4, 0x710103693c, 0x710109f610) can land under the
-    standing classes if their relocations fall in them.
-  - (q) **Open, from #918:** 13 functions marked minor failed with a difference in a value and are now major:
-    real bugs to fix (listed by address in #918's entry); 18 more differ only before a point where the original
-    faults. Sweep A's 4 held drafts that behave are held on `decl_check` (their notes say why). The band swept
-    (unjudged drafts and minors) yielded 10 `behaves` of 569 and is not worth sweeping again.
-  - (r) **Open, from #913 and #914 (lean kit):** before the next similarity-ordered Sonnet wave, fix `coord.py
-    file` (it grades a draft where the worker's relative includes do not resolve), the CRLF ends of
-    `build/lean/registers.txt` (`permute.py` skips each entry), `coord.py land` (it leaves the matched
-    function's old draft) and `worker.md` (read the target file before the first Edit). The M last-mile line is
-    parked. 0x7100fee9f0's text that removes both barriers waits on one layout for `UnkIdMapNode_b0213` and
-    `UnkIdMapValue_b0213` (a small layout job).
+  - (p) **Partly done, from #914 to #916 and #922 (relocation ceilings):** the owner's standing approval of
+    2026-12-04 covers inline-helper statics and guards, and a function's own jump tables once compared with the
+    original's (`docs/reference.md`, "Decisions made"); #915 and #916 landed four matches under it, and #925,
+    #926 and #928 more (the ceilings are listed there). **Done 2026-12-05 (#922):** `check.py` verifies own jump
+    tables and a sound subset of inline statics itself; a branch must record its statics (`data/inline_statics.csv`)
+    or CI fails with `STATIC`. **Open from #922:** (1) 345 original addresses are named by several distinct guard
+    or static symbols (25 by hand-written code only, 212 by generated code only, 108 by both); the worst four have
+    91 symbols each (the id static and guard of the MOVEMENT and AI reflection kinds, named by a hand-written
+    `Kind_...()` helper and by many `refl_GetStaticStrId<...>` instantiations), two more 49 (the LIFE kind). Most
+    are one object written as several helpers or instantiations; one helper each would let them verify.
+    (2) 28 addresses are both a static's and a named global's (string and file-path pool holders, id tables,
+    action and bit masks, rumble channel guards, `StaticZero` guards, music-layer, camera and subarea masks).
+    (3) About 7 of the 16 remaining `section` references are own-section tables whose address is hoisted out of a
+    loop; following a register across branches is not attempted. (4) A function's own local statics (local
+    binding) have no class: see 0x710049a664 in "Decisions made", held for the owner. The first version of #922
+    counted a shared or named address as verified; an independent review caught it and the counts above are the
+    revised ones.
+  - (q) **Partly done, from #918 and #923:** 13 functions marked minor failed with a difference in a value and
+    were relabelled major. #923 fixed six (0x71011cf2a4 and 0x7100e01680 now O; 0x7100d54f28, 0x7100d551c8 and
+    0x7100d53d24 proved minor; 0x7100ec32c0 still major, no longer failing, with 75% coverage). **Seven left**,
+    each with its blocker in #923's entry: 0x710007e7f8 (an out-of-line string destructor where the original
+    inlines it), 0x7100129ff0 and 0x710012a9a0 (the original's frame is 0x10 larger), 0x710023b580 (frame 0x10
+    larger, one more saved register), 0x7100b8b3bc (register allocation of a float argument), 0x7100d54020 (the
+    `MakeHit` statement order), 0x7100d668d4 (a stack slot shared with the hit). 18 more differ only before a
+    point where the original faults. Sweep A's 4 held drafts that behave are held on `decl_check` (their notes say
+    why). The band swept (unjudged drafts and minors) yielded 10 `behaves` of 569 and is not worth sweeping again.
+  - (r) **Mostly done (#920, #929), from #913 and #914 (lean kit):** `coord.py file` rehomes the worker's includes,
+    `registers.txt` has LF ends, `land` retires the old draft, `worker.md` says to read the target first (#920);
+    `--ended` recovery, unit-named drafts, `--order given`, filed-grade lines, the coordinator's transcript
+    (#929); 0x7100fee9f0's layout landed in #921. **Wave 5 (#931) reports:** `--order given` and unit-named
+    filing held in a real run; `--ended` recovery and the filed-grade lines were not exercised (every worker
+    wrote its result); `usage.py`'s coordinator line did not appear (the coordinating session was a subagent,
+    so its transcript is not tied to the queue, and the stop line's figure is the workers' only, as in wave 4).
+    **Kit problems wave 5 met, open:** `worktree_setup.py --oracle` does not link `build/ghidra` (only
+    `build/ghidra_export`), so `prepare.py --ghidra` fails until it is added by hand (wave 4 too); try.py
+    crashed on `FileNotFoundError` for one worker, on a file another worker had deleted, and counted the run
+    against the budget; two workers wrote estimates as `best`; try.py's diff output is cut at about 30 to 35
+    lines, so two workers stopped with attempts left; three drafts read id-table slots that
+    `include/game/UnkGameManagerIdTable.h` does not name (0x948 and 0x968 for 0x710092a3ac, 0x1d80 for
+    0x71009b3f40, the blackboard at +0xab0 for 0x71003b0300), and workers may not edit headers (a header batch
+    could name them). From earlier waves, still open: `decl_plan` could not plan `fn_7100ec4454`;
+    `fakematch.py --base` sees only committed changes; landed files come out with CRLF ends; filing grades a
+    final text the worker had not (0x7100506370 filed at 81.6% against the worker's 68.7%); a count written by
+    the older try.py is always `differs` on recovery; `drafts/README.md` still says every draft is
+    `fn_<address>.cpp` (a `drafts/` change, which `policy_check.py` refuses together with a verifier file).
+    `coord.py` and `try.py` are verifier files: a run prepared before a change must finish with the old ones.
+    The lean line is parked below `lined` 0.4871 for the 1 to 4 KB band ("Decisions made").
+  - (s) **Open, from #930 (a question for the owner):** may `equiv_test.py` ignore the return register of a
+    function the IR declares void? Today 0x710080d4a0's draft stays inconclusive on "x0 differs at the return" of
+    a function that returns nothing (#924 asked for the same). The design note (untracked scratch, outside git)
+    says when ignoring x0 there would be sound and what the evidence costs: it would need whole-binary
+    evidence that no caller reads the register. No code changed. Also from #930, not fixed: 0x710092f204 (inconclusive
+    at 95%, behaved once under load; no functional mark to land on); the search is budgeted by wall clock (60 s
+    by default), so coverage near a budget varies with machine load; `hardened_rounds()` and the oracle check
+    have no time check of their own; 25 inconclusive and 6 fail rows among the 96 guarded functions stay under
+    rules 11 and are not held to the rules; the four functions that lost `behaves` need inputs the search does
+    not make.
+  - (t) **Open, from #932 (permuter):** `permute.py --write` aborted its write-back with "no body found" on a
+    batch holding a special-member definition (0x710007cee4, 0x710007f050), so those matches were only in the
+    batch's output directory; fix the write-back for special members. 13 matches were not kept for needing
+    unnatural forms (drafts 0x7100e911c8, 0x71007af5cc, 0x710035d5c4, 0x710112a558, 0x71009da234, 0x7100b23090;
+    `src/` functions 0x7100216568, 0x7100077c70, 0x710012b7f0, 0x710007cee4, 0x7100100088, 0x710007f050,
+    0x71001d0638, the last also needing a shared helper changed, which the tool will not write into `src/`);
+    their texts are untracked scratch. A follow-up job is using them as clues (branch
+    `claude/permuter-clues-20261205`, in progress, not merged). A sweep of the same list should start at 9
+    differing instructions or fewer: the tail cost over half the wall time for no kept match.
+  - (u) **Open, from #924 (large-function probe):** `build/bigprobe/scratch/bp4a0/opdiff.py` (SHAPE, an aligned
+    opcode diff) could become a tool, since trymatch's percentage misleads at this size; `equiv_test.py --any-kind`
+    needs reach into guarded-static slow paths (done in part by #930); drafts that still carry old local types
+    rather than the headers settled there: fn_710080d024, fn_710080ca2c (unit 1271), UnkTU811/fn_7100543148,
+    UnkTU818/fn_7100573f30, and fn_710098558c and fn_7100984e54 (unit 1454); fn_7100e68844 stays unplaceable
+    until fn_7100e68f44 and the unit initialiser share a file with the statics struct split.
+  - (v) **For the owner's notice, from #931:** 0x71007a7c40
+    (`src/game/CCutsceneComponent/CCutsceneComponent_UpdateActorFlags_l7a7c40.cpp`) landed with
+    `__attribute__((flatten))` so that `CRntVector::GrowAt` inlines. It is the documented precedent
+    (`include/base/global/CRntVector.h` says Clang 9 will not inline `GrowAt` on its own; 122 sources follow it,
+    and the function carries the one-line comment); `fakematch.py --list` reports it. Say if it should instead
+    be reproduced some other way.
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
