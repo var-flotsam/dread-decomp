@@ -496,6 +496,29 @@ class DocumentedUnknown(unittest.TestCase):
         self.assertEqual([t for _, t, _ in fam["CMixed"][1]], ["field_0xb1"])   # COther's, not CFunc's
         self.assertEqual(without, {"CHolder": "reflection-open", "CMixed": "reflection-open"})   # no row, no tier
 
+    def test_the_block_is_judged_in_its_file(self):
+        """The rule runs on the whole header, so a block of the listed name in another namespace ties nothing,
+        though its own text is the same as the listed class's."""
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "include" / "C.h").write_text(
+                "namespace game {\nstruct CFunc {\n    bool field_0xb1;\n};\n}\n"
+                "struct CHolder { game::CFunc f; static void refl_A(); };\n", encoding="utf-8")
+            src = root / "src" / "reflection" / "C.cpp"
+            text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CHolder, X)\n'
+                    "void CHolder::refl_A() { CHolder h; }\n")
+            src.write_text(text, encoding="utf-8")
+            with mock.patch.object(rf.du, "_DEFAULT", {"base::CFunc": frozenset({"field_0xb1"})}):
+                fam = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root))
+            with mock.patch.object(rf.du, "_DEFAULT", {"game::CFunc": frozenset({"field_0xb1"})}):
+                ok = rf.classify(text, "void CHolder::refl_A()", src, rf.Headers(root))
+        self.assertEqual(fam[0], "reflection-open")
+        self.assertEqual([t for _, t, _ in fam[1]], ["field_0xb1"])
+        self.assertEqual(ok, ("reflection-declared", []))
+
     def test_the_census_line(self):
         rows = [(None, 1, "a", "reflection-declared", [], ["CFunc::vf_0x20"]),
                 (None, 2, "b", "reflection-open", [(1, "UnkX", "")], ["CFunc::field_0xb1"]),

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """The documented-unknown table, data/documented_unknowns.csv: list it, or check it against the source.
 
-A documented unknown (owner, 2026-12-05: "yes to the documented unknown tier") is a member or virtual slot the
+A documented unknown (owner, 2026-12-05: "yes to the documented unknown tier") is a data member or virtual slot the
 binary gives no meaning for: it keeps its neutral placeholder name with a comment directly above it recording the
 search, it does not make a function placeholder-bearing (tools/progress.py --quality, tools/refl_families.py), and
 it is reported as its own figure. The table's columns, the rule that ties a listed name to its class, and the
 helper every tool uses are in tools/dread/documented_unknowns.py.
 
-`--check` (CI's policy job) fails when a row is malformed (a column missing, a member that is not a neutral
-member or slot placeholder: never a function's own name, a type, a global or a `pad_` array; an empty
-evidence sentence; a row listed twice), or when the source no longer agrees: the header is gone, does not declare
-the class in its namespace, the class declares no member of that name (renamed, or removed), or the comment
-directly above the member does not say "Documented unknown". A row is added by a pull request that records a
+`--check` (CI's policy job) fails when a row is malformed (a column missing; a member that is not a neutral data
+member or slot placeholder, `field_0x..`, `unk_0x..`, `vf_0x..` or `vf_<n>`: never a function's own name in the
+function list, a type, a global or a `pad_` array; an empty evidence sentence; a row listed twice), or when the
+source no longer agrees: the header is gone, does not define the class's block inside its namespaces, the block
+does not declare a member of that name directly (renamed, or removed), or the comment directly above the member
+does not say "Documented unknown". It also fails when any source under src/, include/ or drafts/ defines
+another type with a listed class's short name, defines the class outside its listed header, aliases the name or
+uses it as a template parameter, or declares it ahead in another namespace: the rule ties names by what a text
+shows, so the tree must hold one type of that name. A row is added by a pull request that records a
 whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
 (CLAUDE.md, "Names").
 

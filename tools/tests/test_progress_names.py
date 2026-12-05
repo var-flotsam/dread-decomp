@@ -281,10 +281,11 @@ class Report(unittest.TestCase):
         the loose functions that touch one are their own figure; the same name elsewhere still fails. Made-up
         table."""
         from unittest import mock
-        code = ("void CThing::Set(ns::CVar* v) {\n    v->field_0xa9 = true;\n}\n"
+        code = ("using ns::CVar;\n"
+                "void CThing::Set(CVar* v) {\n    v->field_0xa9 = true;\n}\n"
                 "void CThing::Other(COther* o) {\n    o->field_0xa9 = true;\n}\n"
                 "void CThing::Plain(int x) {\n    x = 1;\n}\n")
-        table = {"CVar": frozenset({"field_0xa9"})}
+        table = {"ns::CVar": frozenset({"field_0xa9"})}
         with tempfile.TemporaryDirectory() as d, mock.patch.object(progress.documented_unknowns, "_DEFAULT", table):
             root = Path(d)
             (root / "src" / "game").mkdir(parents=True)
@@ -303,8 +304,11 @@ class Report(unittest.TestCase):
                 self.assertEqual(progress.names_of(s, "CThing::Set"), (True, True, False))
                 self.assertEqual(progress.names_of(s, "CThing::Other"), (False, False, False))
                 self.assertEqual(progress.loose_reason(s, "CThing::Other"), "member")
-                self.assertEqual(progress.documented_of(s, "CThing::Set"), ["CVar::field_0xa9"])
+                # the file's using-declaration ties it: the rule runs on the whole file, not the definition alone
+                self.assertEqual(progress.documented_of(s, "CThing::Set"), ["ns::CVar::field_0xa9"])
                 self.assertEqual(progress.documented_of(s, "CThing::Plain"), [])
+                # not found: nothing counted, rather than the whole file's
+                self.assertEqual(progress.documented_of(s, "CThing::Missing"), [])
             finally:
                 progress.ROOT = old
                 del progress._CACHE_OBJECTS["doc"]

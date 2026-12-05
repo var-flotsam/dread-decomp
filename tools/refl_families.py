@@ -58,9 +58,10 @@ headline's steering forms (tools/progress.py's STEERING, by tools/fakematch.py's
 contents of strings do not count.
 
 A documented unknown is not a placeholder here (owner, 2026-12-05: "yes to the documented unknown tier"): a
-member or slot data/documented_unknowns.csv lists for its class, where the text ties the name to that class
-(tools/dread/documented_unknowns.py: in the class's block, qualified by it, in a body of the class's own
-function, or on a variable the text declares with that type). It does not block; --why lists it, the census
+member or slot data/documented_unknowns.csv lists for its class, where the text plainly ties the name to that
+class (tools/dread/documented_unknowns.py, run on the whole file a declaration, block or body comes from, so its
+namespaces and using-declarations count; a piece found at several places keeps only what holds at all). It does
+not block; --why lists it, the census
 counts the functions whose reach takes in one, and --sample marks them, so the reader expects the neutral name
 and its comment. The same name on another class stays a placeholder.
 
@@ -143,11 +144,13 @@ def strip(text: str) -> str:
     return _COMMENT_OR_STRING.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text.replace("\r\n", "\n"))
 
 
-def open_tokens(code: str, documented: list[str] | None = None) -> list[str]:
+def open_tokens(code: str, documented: list[str] | None = None, skip: dict[int, str] | None = None) -> list[str]:
     """The placeholders (OPEN) in `code` (already stripped), and a `union` for each union that steers
     (fakematch.steering_unions; a union is no pattern alone), in the order they come. A documented unknown of
-    its class (tools/dread/documented_unknowns.py) is not one; `documented` receives each as `Class::member`."""
-    skip = du.spans(code)
+    its class (tools/dread/documented_unknowns.py) is not one; `documented` receives each as `Class::member`.
+    `skip` is where they are, when the caller worked it out on the whole file the text comes from (by default,
+    on `code` alone)."""
+    skip = du.spans(code) if skip is None else skip
     if documented is not None:
         documented.extend(skip[k] for k in sorted(skip))
     found = [(m.start(), re.sub(r"\s+", "", m.group(0))) for m in OPEN.finditer(code) if m.start() not in skip]
@@ -324,6 +327,7 @@ class Headers:
         self._facts: dict[str, tuple[list[str], frozenset[str], list[str]]] = {}
         self._members: dict[str, list[tuple[str, str, str]]] = {}
         self._own: dict[str, frozenset[str]] = {}
+        self._doc_skip: dict[str, dict[int, str]] = {}   # a piece of a file -> its documented unknowns
 
     def parsed(self, path: Path) -> tuple:
         if path not in self._parsed:
@@ -333,9 +337,38 @@ class Headers:
                 self.decls.setdefault(name, []).extend((path, kind, d) for kind, d in found)
             for name, body in self._parsed[path][1].items():
                 self.macros.setdefault(name, []).append((path, body))
-            for name, owner, body in definitions(text):
+            bodies = definitions(text)
+            for name, owner, body in bodies:
                 self.defs.setdefault(name, []).append((path, owner, body))
+            self._documented(text, [d for found in self._parsed[path][0].values() for _, d in found]
+                             + [body for _, _, body in bodies])
         return self._parsed[path]
+
+    def _documented(self, text: str, pieces: list[str]) -> None:
+        """Where the documented unknowns are in each piece (a declaration, a type's block, a definition) of a file,
+        worked out on the whole file, whose namespaces and declarations the rule needs
+        (tools/dread/documented_unknowns.py). A piece that comes from several places keeps only what holds at
+        every one of them."""
+        names = [m for ms in du.default().values() for m in ms]
+        if not any(n in text for n in names):
+            return
+        code = _DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), strip(text))
+        found = du.spans(code)
+        for piece in set(pieces):
+            if not any(n in piece for n in names):
+                continue
+            rel: dict[int, str] | None = None
+            i = code.find(piece)
+            while i != -1:
+                here = {o - i: v for o, v in found.items() if i <= o < i + len(piece)}
+                rel = here if rel is None else {k: v for k, v in rel.items() if here.get(k) == v}
+                i = code.find(piece, i + 1)
+            rel = rel or {}
+            if piece in self._doc_skip:
+                rel = {k: v for k, v in self._doc_skip[piece].items() if rel.get(k) == v}
+            if self._doc_skip.get(piece) != rel:
+                self._facts.pop(piece, None)   # worked out before this file was read
+            self._doc_skip[piece] = rel
 
     def members(self, block: str) -> list[tuple[str, str, str]]:
         if block not in self._members:
@@ -351,8 +384,8 @@ class Headers:
         """(its placeholders, its identifiers, its documented unknowns) of a declaration's text, worked out once."""
         if text not in self._facts:
             documented: list[str] = []
-            self._facts[text] = (open_tokens(text, documented), frozenset(_IDENT.findall(text)) - _NOT_A_NAME,
-                                 documented)
+            self._facts[text] = (open_tokens(text, documented, self._doc_skip.get(text)),
+                                 frozenset(_IDENT.findall(text)) - _NOT_A_NAME, documented)
         return self._facts[text]
 
     def source(self, src: Path, raw: str) -> tuple[str, str, list]:

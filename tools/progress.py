@@ -494,21 +494,29 @@ def code_only(text: str) -> str:
     return _NOT_CODE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text.replace("\r\n", "\n"))
 
 
-def placeholders(code: str, loose: bool = False, start: int = 0, end: int | None = None) -> list[str]:
+def placeholders(code: str, loose: bool = False, start: int = 0, end: int | None = None,
+                 skip: dict[int, str] | None = None) -> list[str]:
     """The placeholder names in `code` (already code_only), in `code[start:end]` when given; loose skips those
     that refer to another function. A documented unknown (owner, 2026-12-05: a member data/documented_unknowns.csv
-    lists, where the whole of `code` ties it to its class: tools/dread/documented_unknowns.py) is not one."""
-    skip = documented_unknowns.spans(code)
+    lists, where the text ties it to its class: tools/dread/documented_unknowns.py) is not one: `skip` is where
+    they are in `code`, as the caller worked them out on the whole file (by default, on `code` alone)."""
+    skip = documented_unknowns.spans(code) if skip is None else skip
     return [m.group(0) for m in PLACEHOLDER.finditer(code, start, len(code) if end is None else end)
             if m.start() not in skip
             and not (loose and (_LOOSE_OK.match(m.group(0))
                                 or (m.group(0).startswith("Unk") and _QUALIFIES_CALL.match(code, m.end()))))]
 
 
-def documented_in(code: str) -> list[str]:
-    """The documented unknowns (`Class::member`) `code` (already code_only) ties to their class."""
-    found = documented_unknowns.spans(code)
-    return [found[k] for k in sorted(found)]
+def _in_file(code: str, piece: str, found: dict[int, str]) -> dict[int, str]:
+    """`found` (offsets in the file `code`) as offsets in `piece`, a definition taken from it; what holds at every
+    place the piece is."""
+    rel: dict[int, str] | None = None
+    i = code.find(piece)
+    while i != -1:
+        here = {o - i: v for o, v in found.items() if i <= o < i + len(piece)}
+        rel = here if rel is None else {k: v for k, v in rel.items() if here.get(k) == v}
+        i = code.find(piece, i + 1)
+    return rel or {}
 
 
 def short_name(name: str) -> str:
@@ -579,20 +587,24 @@ def names_of(code: str, name: str) -> tuple[bool, bool, bool]:
     definitions() finds them, else by the whole file. Its signature is its own name, class and parameter types,
     so every placeholder there counts in both figures."""
     defs = definitions(code, short_name(name))
+    found = documented_unknowns.spans(code)   # on the whole file: its namespaces and using-declarations count
     if not defs:
-        return not placeholders(code, loose=True), not placeholders(code), True
-    # each definition whole, so that a parameter's type ties a member its body names to the class
-    loose = all(not placeholders(sig + body, end=len(sig)) and not placeholders(sig + body, True, len(sig))
-                for sig, body in defs)
-    strict = all(not placeholders(sig + body) for sig, body in defs)
+        return not placeholders(code, True, skip=found), not placeholders(code, skip=found), True
+    loose = strict = True
+    for sig, body in defs:
+        whole = sig + body
+        skip = _in_file(code, whole, found)
+        loose = loose and not placeholders(whole, end=len(sig), skip=skip) \
+            and not placeholders(whole, True, len(sig), skip=skip)
+        strict = strict and not placeholders(whole, skip=skip)
     return loose, strict, False
 
 
 def documented_of(code: str, name: str) -> list[str]:
-    """The documented unknowns (`Class::member`) in the function `name`'s own text (code_only), by file where
-    definitions() does not find it, as names_of."""
-    defs = definitions(code, short_name(name))
-    return sorted({d for text in ([s + b for s, b in defs] or [code]) for d in documented_in(text)})
+    """The documented unknowns (`Class::member`) in the function `name`'s own definitions (code_only). None when
+    definitions() does not find it: the whole file would over-count the figure."""
+    found = documented_unknowns.spans(code)
+    return sorted({d for s, b in definitions(code, short_name(name)) for d in _in_file(code, s + b, found).values()})
 
 
 LOOSE_REASONS = {"own_name": "its own name is a placeholder",
@@ -629,10 +641,12 @@ def loose_reason(code: str, name: str) -> str | None:
             quals.append(m.group(1))
     if any(placeholders(q) for q in quals):
         return "own_class"
-    if any(placeholders(sig + body, end=len(sig)) for sig, body in defs):
+    doc = documented_unknowns.spans(code)
+    skips = [_in_file(code, sig + body, doc) for sig, body in defs]
+    if any(placeholders(sig + body, end=len(sig), skip=k) for (sig, body), k in zip(defs, skips)):
         return "signature_type"
-    found = ([t for sig, body in defs for t in placeholders(sig + body, True, len(sig))] if defs
-             else [t for b in bodies for t in placeholders(b, loose=True)])
+    found = ([t for (sig, body), k in zip(defs, skips) for t in placeholders(sig + body, True, len(sig), skip=k)]
+             if defs else [t for b in bodies for t in placeholders(b, loose=True, skip=doc)])
     if any(t.startswith("field_") or t.startswith("unk_0x") for t in found):
         return "member"
     if any(t.startswith("g_unk_") or t.startswith("unk_") for t in found):
