@@ -1493,7 +1493,7 @@ address,size,name,name_source,subsystem,status
 0x7100b40d00,556,fn_7100b40d00,unknown,unknown,O
 0x7100b40f2c,1468,fn_7100b40f2c,unknown,unknown,U
 0x7100b414e8,16,fn_7100b414e8,unknown,unknown,O
-0x7100b414f8,1044,fn_7100b414f8,unknown,unknown,m
+0x7100b414f8,1044,fn_7100b414f8,unknown,unknown,M
 0x7100b4190c,1360,fn_7100b4190c,unknown,gui?,U
 0x7100b41e5c,40,fn_7100b41e5c,unknown,gui?,O
 0x7100b41e84,296,fn_7100b41e84,unknown,unknown,M
@@ -2836,7 +2836,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8af0c,228,fn_7100b8af0c,unknown,game/ai?,U
 0x7100b8aff0,236,fn_7100b8aff0,unknown,game/ai?,M
 0x7100b8b0dc,736,fn_7100b8b0dc,unknown,game/ai?,U
-0x7100b8b3bc,1068,fn_7100b8b3bc,unknown,game/ai?,m
+0x7100b8b3bc,1068,fn_7100b8b3bc,unknown,game/ai?,M
 0x7100b8b7e8,340,fn_7100b8b7e8,unknown,game/ai?,O
 0x7100b8b93c,12,CAction::refl_Equals,reflection,game/ai,O
 0x7100b8b948,8,CAction::refl_Hash,reflection,game/ai,O

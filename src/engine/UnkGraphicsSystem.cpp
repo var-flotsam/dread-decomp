@@ -1093,7 +1093,7 @@ extern __attribute__((visibility("hidden"))) u8 g_unk_716e595cd8[];  // its thre
 // The set-up after construction (fn_7100150b70): the singletons, the device at the configured or
 // best display size, the engine's default textures, the loading screen thread, the main camera,
 // the overlay mode, the quad index buffer, the light proxy models and the resolution scale.
-// NON_MATCHING(minor): the same calls with the same arguments in the same order and the same
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same calls with the same arguments in the same order and the same
 // stores; the blocks are laid out differently (the original puts the singletons' creation out of
 // line and shares the destructor tails), the loading-thread statics are addressed one by one
 // rather than off one base, the camera map's remainder is guarded against a zero modulus (where
@@ -1332,7 +1332,7 @@ struct UnkGfxLight {
 
 // Sets the draw mode: the program, render states and uniforms of each mode. `a`, `b`, `c` and `d`
 // are uniform values some modes take (5 and 8: `a` and `b`; 8: the first float of `c` and `d`).
-// NON_MATCHING(minor): each mode makes the same calls with the same arguments in the same order and
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: each mode makes the same calls with the same arguments in the same order and
 // the same stores; the blocks are laid out and shared differently (the original tail-merges the
 // modes' endings and keeps modes 9 and 10 apart, which share one block here).
 void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b, const f32* c, const f32* d) {

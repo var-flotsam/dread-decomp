@@ -100,7 +100,7 @@ static inline f32 FrameAt(UnkTimeline* self, f32 t) {
 
 // Applies the motion of the tracks between times `from` and `to` (the motions `*flags` asks for
 // and the timeline has) to `target`.
-// NON_MATCHING(minor): in a track's time mapping the original multiplies length * ratio where ours
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: in a track's time mapping the original multiplies length * ratio where ours
 // has ratio * length (commuted, same result) and schedules and allocates the subtractions and
 // clamps differently; the key search runs on the count itself with branches where the original
 // divides the keys' byte size by 12 and selects with csel (the same search: advance while the key's

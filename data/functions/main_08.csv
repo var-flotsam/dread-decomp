@@ -2163,7 +2163,7 @@ address,size,name,name_source,subsystem,status
 0x71008668ec,8,CCollisionComponent::refl_CopyAssign,reflection,game/components,O
 0x71008668f4,8,CCollisionComponent::refl_MoveAssign,reflection,game/components,O
 0x71008668fc,128,fn_71008668fc,unknown,game/components?,O
-0x710086697c,720,fn_710086697c,unknown,game/components?,m
+0x710086697c,720,fn_710086697c,unknown,game/components?,M
 0x7100866c4c,28,fn_7100866c4c,unknown,game/components?,O
 0x7100866c68,12,fn_7100866c68,unknown,game/components?,O
 0x7100866c74,292,fn_7100866c74,unknown,game/components?,O

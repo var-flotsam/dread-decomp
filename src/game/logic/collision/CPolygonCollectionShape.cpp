@@ -317,7 +317,7 @@ struct UnkStruct_0x48;
 
 // The type-8 shape against a leaf's edge: every point found is reported to the query's sink (with
 // no sink, the first stops the walk). False when the walk is to stop.
-// NON_MATCHING(minor): the frame is 0x10 bytes larger (the original keeps the edge and the hit in
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the frame is 0x10 bytes larger (the original keeps the edge and the hit in
 // one slot), the result stays in a register through the loop and the loop is rotated. The contact
 // point (0x2c bytes) is copied into the hit with a call of memmove where the original copies it in
 // line: the same bytes, and the two cannot overlap (the hit is a local, the point is in the buffer).
@@ -501,7 +501,7 @@ static inline UnkColliderResult SweepEdges(UnkPolygonCollection2D* self, const S
 bool fn_710012f750(const UnkShape8Geometry* shape, const UnkVec2Result& step, const UnkSegment2D* seg,
                    UnkContactPoint* out);
 
-// NON_MATCHING(minor): register allocation and layout only: the polygon loop's latch is placed
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
 // before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
 // start, and the hit's contact is copied through a base register hoisted out of the loops (more
 // spills).
@@ -514,7 +514,7 @@ UnkColliderResult fn_7100d64f70(UnkPolygonCollection2D* self, const UnkCircle2D*
         });
 }
 
-// NON_MATCHING(minor): register allocation and layout only: the polygon loop's latch is placed
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
 // before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
 // start, and the hit's contact is copied through a base register hoisted out of the loops (more
 // spills).
@@ -523,7 +523,7 @@ UnkColliderResult fn_7100d65410(UnkPolygonCollection2D* self, const UnkBox2D* bo
     return SweepEdges<UnkBox2D, UnkContact2D>(self, box, dir, query, fn_710012ce70);
 }
 
-// NON_MATCHING(minor): register allocation and layout only: the polygon loop's latch is placed
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: register allocation and layout only: the polygon loop's latch is placed
 // before its body, the edge loop counts the byte offset of the edge's end vertex instead of its
 // start, and the hit's contact is copied through a base register hoisted out of the loops (more
 // spills).

@@ -121,7 +121,7 @@ static inline void FormatUuid(char* buffer, const nn::util::Uuid& u) {
 
 // Appends the report's header records; false (nothing appended) when there is no profile id.
 // `fixed_mode` replaces the mode the game manager gives with 0x1b.
-// NON_MATCHING(minor): after each append the original reloads the moved-from record's two ids from
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: after each append the original reloads the moved-from record's two ids from
 // the stack before destroying it (it keeps them without type-based alias information); here the
 // stored values are reused, so the string id's release test (its value is the pool's empty id) is
 // folded away and the key's test compares the stored value: 504 bytes shorter, 7 fewer (never

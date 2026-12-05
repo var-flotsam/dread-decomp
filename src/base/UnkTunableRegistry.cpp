@@ -216,7 +216,7 @@ static inline u64 HashOf(const UnkTunableLine& s) {
 
 // Reads the tunables file into the tunables (see above); false when it can't be opened or a header
 // isn't closed.
-// NON_MATCHING(minor): written for the behaviour, block by block from the original's code (the same
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: written for the behaviour, block by block from the original's code (the same
 // calls with the same arguments in the same order); the stack slots, register allocation, block order
 // and the temporaries' placement differ.
 bool fn_710013b0e0(UnkTunableRegistry* self, bool generate) {

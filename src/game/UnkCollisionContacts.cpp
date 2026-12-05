@@ -379,7 +379,7 @@ UnkColliderResult fn_7100d53d24(const UnkContactSpan* points, const CVector3D* o
     return result;
 }
 
-// NON_MATCHING(minor): the filters' result temporary sits at sp+0x38 instead of sharing the hit's
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the filters' result temporary sits at sp+0x38 instead of sharing the hit's
 // slot at sp+8; the hit's loads, selects (csel on the inverse condition) and stores are scheduled in
 // another order, and the offset is added to the position with the fadd operands the other way round.
 UnkColliderResult fn_7100d54020(UnkNoContext, UnkContactPoint point, UnkShape* a, void* ta, UnkShape* b, void* tb,
@@ -564,7 +564,7 @@ static inline UnkColliderResult TestSingle(UnkShape* a, void* ta, UnkShape* b, v
 }
 
 // The circle `a` against the type-1 shape `b`; the flag pass places the circle at b's own position.
-// NON_MATCHING(minor): the single point's hit is built in another order (the same loads and stores,
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor:the single point's hit is built in another order (the same loads and stores,
 // paired differently).
 UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
@@ -580,7 +580,7 @@ UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 }
 
 // The box `a` against the type-1 shape `b`.
-// NON_MATCHING(minor): the single point's hit is built in another order (the same loads and stores,
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor:the single point's hit is built in another order (the same loads and stores,
 // paired differently).
 UnkColliderResult fn_7100d551c8(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
@@ -605,7 +605,7 @@ bool fn_710012d960(const UnkSegment2D* segment, const base::math::CVector2D* del
 
 // The oriented shape `a` (type 0x40) against the type-1 shape `b`. The single contact point is
 // reported to the sink, but its result is dropped: only the flag pass's result is returned.
-// NON_MATCHING(minor): the angles temporary shares the point's stack slot instead of the hit's, and
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the angles temporary shares the point's stack slot instead of the hit's, and
 // the hit is built in another order (the same loads and stores, paired differently).
 UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {

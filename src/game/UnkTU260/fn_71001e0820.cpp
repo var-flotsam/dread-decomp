@@ -1,7 +1,7 @@
 // Unit 260 (render passes): its static initialiser, which sets the unit's header ids, the render profile and
 // pass names as string ids (each destructor registered with __cxa_atexit), and the default screen settings.
 // Names and layouts are placeholders.
-#include "../../../src/game_5821e4/UnkStaticInit.h"
+#include "../../game_5821e4/UnkStaticInit.h"
 #include "types.h"
 
 using namespace unk_static_init;
@@ -32,6 +32,7 @@ struct __attribute__((packed, aligned(4))) UnkStatics_71001e0820 {
 static_assert(__builtin_offsetof(UnkStatics_71001e0820, field_0x504) == 0x504, "layout");
 extern UnkStatics_71001e0820 g_unk_716e59603c __attribute__((visibility("hidden")));
 
+// NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71001e0820() {
     g_unk_716e59603c.field_0x0 = 6;
     InitId(&g_unk_716e59603c.field_0x1c, "binaries");

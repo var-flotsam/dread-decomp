@@ -11,7 +11,7 @@ address,size,name,name_source,subsystem,status
 0x7100e010a0,196,fn_7100e010a0,unknown,game/ai?,O
 0x7100e01164,1108,fn_7100e01164,unknown,unknown,O
 0x7100e015b8,200,fn_7100e015b8,unknown,game/components?,O
-0x7100e01680,540,fn_7100e01680,unknown,unknown,m
+0x7100e01680,540,fn_7100e01680,unknown,unknown,M
 0x7100e0189c,220,fn_7100e0189c,unknown,unknown,O
 0x7100e01978,1020,fn_7100e01978,unknown,unknown,O
 0x7100e01d74,36,fn_7100e01d74,unknown,game/ai?,O
@@ -546,7 +546,7 @@ address,size,name,name_source,subsystem,status
 0x7100e2c3f4,240,fn_7100e2c3f4,unknown,game?,O
 0x7100e2c4e4,204,fn_7100e2c4e4,unknown,game?,O
 0x7100e2c5b0,3564,fn_7100e2c5b0,unknown,game?,U
-0x7100e2d39c,336,fn_7100e2d39c,unknown,game?,m
+0x7100e2d39c,336,fn_7100e2d39c,unknown,game?,M
 0x7100e2d4ec,284,fn_7100e2d4ec,unknown,game?,U
 0x7100e2d608,48,CLogicDroppedItemManager_CountActiveSlots,inferred,game?,O
 0x7100e2d638,68,CLogicDroppedItemManager_FlagActiveSlotsAboveLimit,inferred,game?,O
@@ -2548,7 +2548,7 @@ address,size,name,name_source,subsystem,status
 0x7100ea53f0,24,fn_7100ea53f0,unknown,gui?,O
 0x7100ea5408,380,fn_7100ea5408,unknown,gui?,U
 0x7100ea5584,364,fn_7100ea5584,unknown,engine/reflection?,U
-0x7100ea56f0,364,fn_7100ea56f0,unknown,game/world?,m
+0x7100ea56f0,364,fn_7100ea56f0,unknown,game/world?,M
 0x7100ea585c,260,fn_7100ea585c,unknown,game/core?,O
 0x7100ea5960,192,fn_7100ea5960,unknown,gui?,O
 0x7100ea5a20,24,fn_7100ea5a20,unknown,gui?,O
@@ -3259,7 +3259,7 @@ address,size,name,name_source,subsystem,status
 0x7100ec2fe4,132,fn_7100ec2fe4,unknown,unknown,O
 0x7100ec3068,372,fn_7100ec3068,unknown,unknown,O
 0x7100ec31e0,224,fn_7100ec31e0,unknown,unknown,O
-0x7100ec32c0,3968,fn_7100ec32c0,unknown,unknown,m
+0x7100ec32c0,3968,fn_7100ec32c0,unknown,unknown,M
 0x7100ec4240,532,fn_7100ec4240,unknown,game/components?,O
 0x7100ec4454,1096,fn_7100ec4454,unknown,unknown,O
 0x7100ec489c,572,fn_7100ec489c,unknown,unknown,O

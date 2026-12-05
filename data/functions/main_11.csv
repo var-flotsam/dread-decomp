@@ -2905,7 +2905,7 @@ address,size,name,name_source,subsystem,status
 0x71011cf288,4,fn_71011cf288,unknown,unknown,O
 0x71011cf28c,4,fn_71011cf28c,unknown,unknown,O
 0x71011cf290,20,fn_71011cf290,unknown,gui?,O
-0x71011cf2a4,192,fn_71011cf2a4,unknown,gui?,m
+0x71011cf2a4,192,fn_71011cf2a4,unknown,gui?,M
 0x71011cf364,44,fn_71011cf364,unknown,gui?,O
 0x71011cf390,4,fn_71011cf390,unknown,unknown,O
 0x71011cf394,8,fn_71011cf394,unknown,gui?,O
@@ -3765,7 +3765,7 @@ address,size,name,name_source,subsystem,status
 0x71011ed084,108,fn_71011ed084,unknown,gui?,O
 0x71011ed0f0,96,fn_71011ed0f0,unknown,gui?,O
 0x71011ed150,152,CLabel_SetFont,inferred,gui?,O
-0x71011ed1e8,4556,fn_71011ed1e8,unknown,gui?,m
+0x71011ed1e8,4556,fn_71011ed1e8,unknown,gui?,M
 0x71011ee3b4,500,fn_71011ee3b4,unknown,gui?,O
 0x71011ee5a8,608,fn_71011ee5a8,unknown,gui?,O
 0x71011ee808,56,fn_71011ee808,unknown,gui?,O

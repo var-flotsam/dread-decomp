@@ -5312,7 +5312,7 @@ address,size,name,name_source,subsystem,status
 0x71007f9910,620,fn_71007f9910,unknown,game/components?,O
 0x71007f9b7c,512,fn_71007f9b7c,unknown,game/components?,O
 0x71007f9d7c,420,CFrozenComponent_TickLayerWeightLerp,inferred,game/components?,O
-0x71007f9f20,144,fn_71007f9f20,unknown,game/components?,m
+0x71007f9f20,144,fn_71007f9f20,unknown,game/components?,M
 0x71007f9fb0,32,fn_71007f9fb0,unknown,game/components?,O
 0x71007f9fd0,32,fn_71007f9fd0,unknown,game/components?,O
 0x71007f9ff0,8,fn_71007f9ff0,unknown,game/components?,O

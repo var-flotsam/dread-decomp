@@ -47,7 +47,7 @@ struct UnkHashedName {
     u64 hash;
 };
 
-// NON_MATCHING(minor): the id's stack slot (8 bytes higher in the original) and the order of the
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the id's stack slot (8 bytes higher in the original) and the order of the
 // final hash load against the start-point lookup's argument setup.
 void* fn_7100e01680(UnkObj_7100e01680* self) {
     UnkBuiltId_e01680 built(self->field_0x518);

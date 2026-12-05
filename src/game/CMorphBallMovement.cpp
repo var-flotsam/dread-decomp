@@ -63,7 +63,7 @@ static inline UnkMorphBounds Bounds(UnkMorphComponent* component) {
     return shape->vf_0x28(shape->transform);
 }
 
-// NON_MATCHING(minor): the same arithmetic and results, compiled differently: the original keeps
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same arithmetic and results, compiled differently: the original keeps
 // the flag's two cases as branches (x - dx or x + dx stored in each, the height difference times
 // -0.5 or 0.5 added at the join) and keeps the first box's values in d8-d14 (a 0xa0 frame); ours
 // selects between both cases with fcsel, stores x and y once more before the final pair, and uses

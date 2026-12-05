@@ -867,7 +867,7 @@ __attribute__((always_inline)) static inline void UnkMergeAll(UnkContactList2D* 
 // no contact and `flag` set, a capsule whose centre lies in the box, or that holds the box's centre,
 // gives one contact at that centre. Returns whether any test hit (or the list's count after the
 // centre test).
-// NON_MATCHING(minor): the same calls, tests and stores in the same order; the frame is 0x20 bytes
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same calls, tests and stores in the same order; the frame is 0x20 bytes
 // smaller (the original keeps the two lists, the shapes and the segment ends at other offsets),
 // registers and the blocks of the merge loops are allocated and laid out differently, and the copy
 // of a merged contact reads three of its words through the first access's address.
@@ -946,7 +946,7 @@ bool fn_71001271d0(const void* b, const UnkCircle2D* a, UnkContactBuffer<2>* out
 // A circle against a capsule, as fn_7100129ff0 (the list is not checked for four contacts after the
 // upper circle). With no contact and `flag` set, a circle inside the capsule gives a contact at the
 // capsule's centre, else a capsule holding the circle's centre one at that centre.
-// NON_MATCHING(minor): as fn_7100129ff0: the same calls, tests and stores in the same order; the
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: as fn_7100129ff0: the same calls, tests and stores in the same order; the
 // frame is 0x20 bytes smaller (the list, the circles and the segments sit at other offsets), and
 // registers and the merge loops' blocks are allocated and laid out differently.
 bool fn_710012a9a0(const UnkCircle2D* circle, const UnkShape8Geometry* shape, UnkContactBuffer<4>* buffer,

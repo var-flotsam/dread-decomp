@@ -447,7 +447,7 @@ __attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVe
 // distances at +0x88 and +0x8c and the half-size factors at +0x78/+0x7c; orthographic when the cull
 // object's flag at +0xb0 is set, from the size at +0x15c), the six planes and their quantised copies,
 // then the nine boxes, each bounding a ninth of the frustum along its depth.
-// NON_MATCHING(minor): the same blocks, calls, arithmetic, compares, constants and stores (compared
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same blocks, calls, arithmetic, compares, constants and stores (compared
 // block by block), 6980 bytes against 7024: the original reloads more of the stored corners and
 // plane terms instead of keeping them in registers (and multiplies one reloaded plane distance by
 // 10000 where we fold its negation into -10000), so the scheduling and registers differ.

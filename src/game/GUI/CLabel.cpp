@@ -415,7 +415,7 @@ static inline void AddGlyph(UnkGlyphVector* glyphs, const UnkLabelGlyph& glyph) 
     ++glyphs->count;
 }
 
-// NON_MATCHING(minor): written from the original's control flow; the registers, the stack slots and
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: written from the original's control flow; the registers, the stack slots and
 // the block order differ throughout, and one call site of fn_710119c9f4 replaces the original's two
 // (the same calls in the same order). As in the original, a font glyph tag without hex digits leaves
 // its code uninitialised.

@@ -60,7 +60,7 @@ struct UnkCollisionComponentOwner {
     void* owner;
 };
 
-// NON_MATCHING(minor): the same calls in the same order; the locals sit in other stack slots (the
+// NON_MATCHING(major): fails tools/equiv_test.py --any-kind (2026-12-04). Was minor: the same calls in the same order; the locals sit in other stack slots (the
 // frame is 0x10 bytes smaller) and the loops are scheduled differently.
 void fn_710086697c(UnkCollisionComponentOwner* self, base::global::CRntFile* stream,
                    base::global::CRntVector<UnkCollisionRecord>* records, base::global::CRntVector<UnkColliderNode*>* groups) {
