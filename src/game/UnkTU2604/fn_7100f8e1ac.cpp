@@ -48,7 +48,7 @@ struct UnkTU2604SoundMap {
     void Insert(const CStrId& key, UnkTU2604Sound&& sound) {
         UnkTU2604SoundNode** bucket = nullptr;
         if (buckets.count != 0)
-            bucket = &buckets.data[key.Hash() % buckets.capacity];
+            bucket = key.Hash() % buckets.capacity + buckets.data;
         UnkTU2604SoundNode* old = *bucket;
         auto* node = static_cast<UnkTU2604SoundNode*>(allocator->Allocate(sizeof(UnkTU2604SoundNode), 8, flags));
         if (node)

@@ -79,6 +79,9 @@ using UnkNamedMapValue_b0213 = UnkIdMapOf_b0213<UnkMapNode_ovb0214>;
 using UnkNamedMapNode_b0213 = UnkIdMapNodeOf_b0213<UnkNamedMapValue_b0213>;
 using UnkNamedMap_b0213 = UnkIdMapOf_b0213<UnkNamedMapNode_b0213>;
 
+// Constructs an empty id map of id-array records (src/game/UnkTU2640/UnkTU2640_Paths_ovb0213.cpp).
+void fn_7100feee0c(UnkIdMapValue_b0213* self);
+
 static_assert(sizeof(UnkIdMapValue_b0213) == 0x50, "UnkIdMapValue_b0213 layout");
 static_assert(sizeof(UnkIdMapNode_b0213) == 0x70, "UnkIdMapNode_b0213 layout");
 static_assert(__builtin_offsetof(UnkIdMapNode_b0213, next) == 0x58, "UnkIdMapNode_b0213 layout");
