@@ -46,8 +46,6 @@ static_assert(__builtin_offsetof(UnkDisplayObject_l1d93e4, name) == 0x130, "layo
 static_assert(__builtin_offsetof(UnkDisplayObject_l1d93e4, field_0x184) == 0x184, "layout");
 static_assert(__builtin_offsetof(UnkDisplayObject_l1d93e4, children) == 0x1c0, "layout");
 
-void fn_71011ba2bc(UnkGuiRoot* root, UnkDisplayObject_l1d93e4* child);
-
 static inline UnkDisplayObject_l1d93e4* FindChild(UnkDisplayObject_l1d93e4* self, const CStrId& name) {
     for (UnkChildList_l1d93e4::Node* n = self->children.head; n; n = n->next) {
         UnkDisplayObject_l1d93e4* child = reinterpret_cast<UnkDisplayObject_l1d93e4*>(n->value);
