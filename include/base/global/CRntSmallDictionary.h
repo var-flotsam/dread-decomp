@@ -33,6 +33,10 @@ struct CRntSmallDictionary {
         other.keys = nullptr;
     }
 
+    // The number of entries, widened (a property's getter and setter are the last functions registered:
+    // base/reflection/ReflectedFields.h counts back from it).
+    u64 size() const { return count; }
+
     V* End() { return &values[count]; }
     const V* End() const { return &values[count]; }
 

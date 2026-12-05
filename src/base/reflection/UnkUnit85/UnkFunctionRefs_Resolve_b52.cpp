@@ -5,6 +5,7 @@
 // +0x30). Names are placeholders.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -27,7 +28,7 @@ static inline void Resolve(UnkTypedWord_b52* slot, CClass* cls) {
     if (slot->type != fn_7100010e58())
         return;
     s64 index = slot->value;
-    void* fn = index != -1 ? static_cast<u8*>(cls->m_functions.data) + (u64)(u32)index * 0xb8 : nullptr;
+    base::reflection::CFunction* fn = index != -1 ? &cls->m_functions.values[(u32)index] : nullptr;
     const CType* type = fn_710009ba1c();
     if (slot->type) {
         slot->type->m_destroy(slot);

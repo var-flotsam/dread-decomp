@@ -21,7 +21,6 @@ using base::global::StringPoolEntry;
 using base::global::StrIdBase;
 using base::reflection::CClass;
 using base::reflection::CType;
-using base::reflection::UntypedSmallDictionary;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
@@ -133,14 +132,14 @@ static inline UnkReader_f07fc* FindClassReader(const CType* type) {
                 type && fn_710009d50c(reinterpret_cast<const ReflectedObject*>(type)->refl_GetDynamicClass(), fn_7100096100())
                     ? static_cast<const CClass*>(type)
                     : nullptr;
-            const UntypedSmallDictionary& readers = cls->m_functions;
-            const CStrId* keys = static_cast<const CStrId*>(readers.keys);
+            const auto& readers = cls->m_functions;
+            const CStrId* keys = readers.keys;
             u64 i = 0;
             for (; i < readers.count; ++i) {
                 if (keys[i].data == id.data)
                     break;
             }
-            reader = &static_cast<UnkClassReader_f07fc*>(readers.data)[i];
+            reader = reinterpret_cast<UnkClassReader_f07fc*>(&readers.values[i]);
         }
     }
     fn_71000a1c60(&attr);

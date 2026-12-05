@@ -1,9 +1,9 @@
-// Adding a reflected function to a class (fn_7100097550): the keyed array at CClass+0x110
-// (UntypedSmallDictionary: functions, 0xb8 bytes each, and a parallel array of their names), a
+// Adding a reflected function to a class (fn_7100097550): the dictionary at CClass+0x110
+// (CClass::m_functions: functions, 0xb8 bytes each, and a parallel array of their names), a
 // reflected function's move constructor, and a class attribute read with a default.
 //
 // The types here are local views of layouts the rest of the code only declares
-// (UntypedSmallDictionary in CClass.h, CFunction and Attributes in ReflectedAttributes.h); the
+// (CRntSmallDictionary in CRntSmallDictionary.h, CFunction and Attributes in ReflectedAttributes.h); the
 // static_asserts tie them together. Names are placeholders.
 #include <new>
 
@@ -25,7 +25,7 @@ using base::reflection::CFunction;
 
 namespace refl_add_function {
 
-// UntypedSmallDictionary (CClass.h) with typed elements: values and their names, side by side.
+// CRntSmallDictionary (CClass::m_functions) as this unit sees it: values and their names, side by side.
 template <class T>
 struct UnkKeyedArray {
     T* data;
@@ -49,7 +49,8 @@ struct UnkKeyedArray {
     }
     T* End() { return &data[count]; }
 };
-static_assert(sizeof(UnkKeyedArray<int>) == sizeof(base::reflection::UntypedSmallDictionary), "UntypedSmallDictionary layout");
+static_assert(sizeof(UnkKeyedArray<int>) == sizeof(base::global::CRntSmallDictionary<CStrId, CFunction>),
+              "CRntSmallDictionary layout");
 
 // base::global::CRntVector's layout, with the move constructor CFunction's uses.
 template <class T>

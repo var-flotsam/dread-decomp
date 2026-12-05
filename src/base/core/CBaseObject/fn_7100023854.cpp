@@ -8,6 +8,7 @@
 #include "base/UnkClassEntryContext.h"
 #include "base/core/CBaseObject.h"
 #include "base/reflection/CClass.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU85.h"
 #include "reflected/base/core/CBaseObject.h"
 #include "types.h"
@@ -22,10 +23,10 @@ void CBaseObject_ApplyDefaultValues(UnkNode* node) {
     UnkClassEntryContext context;
     context.cls = self->refl_GetDynamicClass();
     context.object = node;
-    const base::reflection::UntypedSmallDictionary& entries = cls->m_fields;
+    const auto& entries = cls->m_fields;
     if (entries.count != 0) {
-        UnkClassEntry* entry = static_cast<UnkClassEntry*>(entries.data);
-        for (UnkClassEntry* end = entry + entries.count; entry != end; ++entry)
-            fn_71000e7b5c(entry, &context);
+        base::reflection::CVariable* entry = entries.values;
+        for (base::reflection::CVariable* end = entry + entries.count; entry != end; ++entry)
+            fn_71000e7b5c(reinterpret_cast<UnkClassEntry*>(entry), &context);
     }
 }

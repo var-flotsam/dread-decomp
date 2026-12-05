@@ -162,10 +162,10 @@ static inline void InitWord85(UnkTypedWord85* slot) {
 }
 
 struct UnkAttrContainer85 {
-    base::reflection::UntypedSmallDictionary array;
+    base::global::CRntSmallDictionary<base::global::CStrId, base::reflection::CTypedValue> array;
     void* owner;
     u32 flag;
-    UnkAttrContainer85(void* o) : array(10, 0x3e), owner(o), flag(1) {}
+    UnkAttrContainer85(void* o) : array(0x3e), owner(o), flag(1) {}
 };
 
 struct UnkFieldNew85 {
