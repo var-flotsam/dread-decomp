@@ -17,9 +17,9 @@ static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7101115b5c(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+UnkReflValue fn_7101115b5c(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     void* p0 = ArgPtr_b40a3(&a[0]);
     void* p1 = ArgPtr_b40a3(&a[1]);
     fn_710110a82c(target, p0, p1);

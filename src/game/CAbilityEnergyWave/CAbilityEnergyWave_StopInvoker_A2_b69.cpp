@@ -1,6 +1,7 @@
 // CAbilityEnergyWave's unit (the name from reflection): the reflected invoker of fn_71002fda50 (two bool
 // arguments, read from the argument values; the first parameter is unused); returns the empty value.
 // Names and layouts are placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityLayout.h"
@@ -10,9 +11,9 @@ using base::reflection::refl_ArgValue;
 using base::reflection::UnkReflValue;
 
 
-UnkReflValue fn_7100302eb0(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* values = args[0];
-    CAbilityComponent* target = *reinterpret_cast<CAbilityComponent**>(obj + 8);
+UnkReflValue fn_7100302eb0(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* values = args->values;
+    CAbilityComponent* target = *reinterpret_cast<CAbilityComponent**>(static_cast<char*>(object) + 8);
     bool all = *refl_ArgValue<u8>(&values[0]);
     bool force_off = *refl_ArgValue<bool>(&values[1]);
     fn_71002fda50(target, all, force_off);

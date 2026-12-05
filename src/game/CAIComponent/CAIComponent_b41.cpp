@@ -8,6 +8,7 @@
 #include <new>
 
 #include "base/global/CStrId.h"
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCharClassAIComponent.h"
 #include "types.h"
@@ -38,9 +39,9 @@ static inline void Append_b41a3(UnkIdList_b41a3* list, const CStrId* id) {
     ++list->count;
 }
 
-UnkReflValue fn_7101115758(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkAIIdLists_b41a3**>(obj + 8);
+UnkReflValue fn_7101115758(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* target = *reinterpret_cast<UnkAIIdLists_b41a3**>(static_cast<char*>(object) + 8);
     u32 index = *base::reflection::refl_ArgValue<u32>(&a[0]);
     const CStrId* id;
     if (!a[1].type)
@@ -62,9 +63,9 @@ UnkReflValue fn_7101115758(void*, char* obj, UnkReflValue* const* args) {
     return base::reflection::refl_EmptyValue();
 }
 
-UnkReflValue fn_71011158f8(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    auto* target = *reinterpret_cast<UnkAIIdLists_b41a3**>(obj + 8);
+UnkReflValue fn_71011158f8(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    auto* target = *reinterpret_cast<UnkAIIdLists_b41a3**>(static_cast<char*>(object) + 8);
     const CStrId* id;
     if (!a->type)
         id = nullptr;

@@ -62,9 +62,9 @@ static inline void* ArgPtr_b60(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_7100260a40(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    char* target = *reinterpret_cast<char**>(obj + 8);
+UnkReflValue fn_7100260a40(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    char* target = *reinterpret_cast<char**>(static_cast<char*>(object) + 8);
     const u64* id = static_cast<const u64*>(ArgPtr_b60(a));
     auto* records = reinterpret_cast<UnkKeyedRecords_b60*>(target + 8);
     UnkRecord60_b60* it = records->Find(*id);

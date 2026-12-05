@@ -1,6 +1,7 @@
 // Unit 109 (tools/tu_map.py, no name hint): reflected functions' invokers. fn_710012580c passes its
 // two arguments (a u32 and a bool) with the object at +8 to fn_7100124170 and returns the value
 // it answers by reference, described by the type at g_unk_7108b6d8f0. Names are placeholders.
+#include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/reflection/UnkReflTypeGlobals.h"
 #include "types.h"
@@ -17,9 +18,9 @@ static inline void* ArgPtr_b61(UnkReflValue* arg) {
     return arg;
 }
 
-UnkReflValue fn_710012580c(void*, char* obj, UnkReflValue* const* args) {
-    UnkReflValue* a = args[0];
-    void* self = *reinterpret_cast<void**>(obj + 8);
+UnkReflValue fn_710012580c(void* data, void* object, base::reflection::FunctionArguments* args) {
+    UnkReflValue* a = args->values;
+    void* self = *reinterpret_cast<void**>(static_cast<char*>(object) + 8);
     u32 value = *static_cast<const u32*>(ArgPtr_b61(&a[0]));
     bool flag = *static_cast<const bool*>(ArgPtr_b61(&a[1]));
     void* result = fn_7100124170(self, value, flag);
