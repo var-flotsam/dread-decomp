@@ -115,6 +115,9 @@ A context that opens with `ALREADY IN src/` is the last mile of a function that 
 not match (usually `// NON_MATCHING(functional)`: it behaves as the original does). Its target file is that
 file, and the context gives the file's text and its difference from the original now, graded when the batch
 was prepared (that grade is not one of your attempts: don't grade the file before you change it). Rules:
+- Read the target file with Read before your first Edit (it is not one of your 2 extra files; Edit fails on a
+  file you have not read). If an Edit fails, the file is unchanged: never run try.py after it, since it would
+  grade the same text and cost an attempt. Read the file again and redo the Edit.
 - Edit that file in place with the Edit tool, the target function only (and declarations only it uses). Keep
   every other function in the file as it is: try.py grades them all, and they match now.
 - Start from the text, which behaves as the original does: change how it is written, never what it does. Fix
