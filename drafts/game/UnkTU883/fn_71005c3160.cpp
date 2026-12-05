@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
+#include "game/UnkTU2553.h"
 
 using base::global::CStrId;
 
@@ -12,8 +13,6 @@ struct UnkWeakTarget;
 struct UnkZiplineRail_A5_b65;
 struct UnkHidrogigaActivator_ovb0036;
 struct UnkShootActivatorHidrogiga_b47;
-extern u32 g_unk_71727bebb8;
-UnkWeakTarget* fn_7100debbc8(UnkGameManager* manager, const u64* key, const u32* kind);
 UnkZiplineRail_A5_b65* fn_71005c32d4(UnkWeakTarget* entity);
 void CHydrogigaZiplineRailComponent_SetHydrogigaDead(UnkZiplineRail_A5_b65* self, bool dead);
 void fn_7100898434(UnkHidrogigaActivator_ovb0036* self, bool enabled);
@@ -40,11 +39,10 @@ static inline void* ObjectOf(UnkHydrogigaPart_b0166* part) { return part ? part-
 
 void fn_71005c3160(UnkHydrogigaAI_b0166* self, bool flag) {
     static CStrId s_rail("zipline_rail_hydrogiga_000", true);
-    u64 key;
-    alignas(8) u32 kind;
     UnkGameManager* manager = g_unk_7101d47310;
-    key = reinterpret_cast<UnkStrIdHashed_b0166*>(s_rail.data)->hash;
-    kind = g_unk_71727bebb8;
+    u32 kind_value = g_unk_71727bebb8;  // read before the key, stored after it
+    u64 key = reinterpret_cast<UnkStrIdHashed_b0166*>(s_rail.data)->hash;
+    alignas(8) u32 kind = kind_value;
     UnkWeakTarget* entity = fn_7100debbc8(manager, &key, &kind);
     CHydrogigaZiplineRailComponent_SetHydrogigaDead(fn_71005c32d4(entity), flag);
     fn_7100898434(static_cast<UnkHidrogigaActivator_ovb0036*>(ObjectOf(self->parts[0])), flag);
