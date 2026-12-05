@@ -539,7 +539,7 @@ address,size,name,name_source,subsystem,status
 0x7101129b08,2072,fn_7101129b08,unknown,unknown,U
 0x710112a320,156,fn_710112a320,unknown,game/components?,O
 0x710112a3bc,412,fn_710112a3bc,unknown,game/ai?,U
-0x710112a558,1456,fn_710112a558,unknown,unknown,U
+0x710112a558,1456,fn_710112a558,unknown,unknown,O
 0x710112ab08,1464,fn_710112ab08,unknown,engine/reflection?,O
 0x710112b0c0,1476,fn_710112b0c0,unknown,unknown,U
 0x710112b684,320,fn_710112b684,unknown,unknown,O
