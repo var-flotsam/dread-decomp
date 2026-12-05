@@ -60,7 +60,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bFilterSpecificActors", 0xaf5, (DefaultValue, false));
     CVariable* field5 = AddReflectedField(cls, CStrId("vActorsToIgnore", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0xac0, -1, -1);
     field5->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
-    field5->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 13);
+    field5->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 13);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

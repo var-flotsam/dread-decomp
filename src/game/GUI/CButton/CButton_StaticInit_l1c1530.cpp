@@ -20,8 +20,8 @@ extern UnkButtonTUData_l1c1530 g_unk_7172a0d320 __attribute__((visibility("hidde
 namespace GUI::CButton { enum class TextAlign : u32; }
 template <> UnkReflType base::reflection::TypeObject<GUI::CButton::TextAlign, UnkReflType>::object asm("g_unk_7172a0d1b8");
 extern char g_unk_7172a0d2d0;
-extern UnkConverter g_unk_7172a0d2d8;
-extern UnkConverter g_unk_7172a0d2f8;
+extern base::reflection::TypeConverter g_unk_7172a0d2d8;
+extern base::reflection::TypeConverter g_unk_7172a0d2f8;
 extern char g_unk_7172a0d318;
 void fn_71011be0d0(void* e);
 void fn_71011be27c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);

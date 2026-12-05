@@ -33,7 +33,7 @@ void refl_AddFields(CClass* cls) {
     CVariable* field1 = AddReflectedField(cls, CStrId("wpCentralUnit", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x60, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     CVariable* field2 = AddReflectedField(cls, CStrId("oSPRTuto.m_vAfterTutoLogicActions", true), &g_unk_717274caa0, 0x130, -1, -1);
-    field2->attrs_0x70.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
+    field2->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
 }
 bool refl_Equals(const void* a, const void* b) { return a == b; }
 s32 refl_Hash() { return -1; }

@@ -68,8 +68,8 @@ extern char g_unk_7172733be0[];
 void fn_71008fff3c(CType* self, const CStrId& name, void (*init)(void*), void* extra);
 void fn_71008ffd30(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172733d00[];
-extern UnkConverter g_unk_7172733d08;
-extern UnkConverter g_unk_7172733d28;
+extern base::reflection::TypeConverter g_unk_7172733d08;
+extern base::reflection::TypeConverter g_unk_7172733d28;
 void fn_7100903848() __attribute__((visibility("hidden")));
 void fn_7100903854() __attribute__((visibility("hidden")));
 

@@ -35,7 +35,7 @@ void refl_AddFields(CClass* cls) {
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     CVariable* field2 = AddReflectedField(cls, CStrId("tShootingPositions", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x14b28, -1, -1);
     field2->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Shooting positions"));
-    field2->attrs_0x70.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
+    field2->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
 }
 bool refl_Equals(const void*, const void*) { return false; }
 s32 refl_Hash() { return -1; }

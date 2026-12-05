@@ -902,7 +902,7 @@ void fn_7100f87e50(CClass* cls) {
     field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeletePresetByName", true));
     field0->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sID", true));
     field0->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewPreset") {
         fn_7100f88d84(fn, "CreateNewPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Preset");
@@ -925,7 +925,7 @@ void fn_7100f87e50(CClass* cls) {
     field1->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteBossMusicPresetByName", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sBoss", true));
     field1->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field1->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterBossMusicPresetDeserialization");
+    field1->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterBossMusicPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewBossMusicPreset") {
         fn_7100f8907c(fn, "CreateNewBossMusicPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Boss Preset");
@@ -969,7 +969,7 @@ void fn_7100f8b514(CClass* cls) {
     field3->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateTransition", true));
     field3->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteTransitionByName", true));
     field3->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sToPreset", true));
-    field3->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterTransitionDeserialization");
+    field3->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterTransitionDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateTransition") {
         fn_7100f8c56c(fn, "CreateTransition");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Transition");
@@ -1014,7 +1014,7 @@ void fn_7100f92a44(CClass* cls) {
     field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeletePresetByName", true));
     field0->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sID", true));
     field0->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewPreset") {
         fn_7100f932d0(fn, "CreateNewPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Preset");
@@ -1059,7 +1059,7 @@ void fn_7100f9b32c(CClass* cls) {
     field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeletePresetByName", true));
     field0->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sID", true));
     field0->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewPreset") {
         fn_7100f9bbb8(fn, "CreateNewPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Preset");
@@ -1086,11 +1086,11 @@ void fn_7100f9cde8(CClass* cls) {
     field0->attrs.Add<bool>(base::reflection::attr::EditorVisible(), false);
     CVariable* field1 = AddReflectedField(cls, CStrId("vsCharClassesIds", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x8, -1, -1);
     field1->attrs.Add<const char*>(base::reflection::attr::Description(), "Charclasses");
-    field1->attrs_0x70.Add<CStrId>(base::reflection::attr::AssetType(), CStrId("actordef", true));
-    field1->attrs_0x70.Add<CStrId>(base::reflection::attr::BasePath(), CStrId("actors", true));
-    field1->attrs_0x70.Add<CStrId>(base::reflection::attr::FolderFilter(), CStrId("characters", true));
-    field1->attrs_0x70.Add<CStrId>(base::reflection::attr::FileFilter(), CStrId("morphball|samus|samusrewards|samusshipcredits|samuszerolow|samuszerorewards", true));
-    field1->attrs_0x70.Add<bool>(base::reflection::attr::FileNameOnly(), true);
+    field1->element_attrs.Add<CStrId>(base::reflection::attr::AssetType(), CStrId("actordef", true));
+    field1->element_attrs.Add<CStrId>(base::reflection::attr::BasePath(), CStrId("actors", true));
+    field1->element_attrs.Add<CStrId>(base::reflection::attr::FolderFilter(), CStrId("characters", true));
+    field1->element_attrs.Add<CStrId>(base::reflection::attr::FileFilter(), CStrId("morphball|samus|samusrewards|samusshipcredits|samuszerolow|samuszerorewards", true));
+    field1->element_attrs.Add<bool>(base::reflection::attr::FileNameOnly(), true);
 }
 
 void fn_7100f9d978(CClass* cls) {
@@ -1144,15 +1144,15 @@ void fn_7100fa1254(CClass* cls) {
     CVariable* field8 = AddReflectedField(cls, CStrId("vsCameraCollisionsIds", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field8->attrs.Add<bool>(base::reflection::attr::AddNewItemButtonEnabled(), true);
     field8->attrs.Add<bool>(base::reflection::attr::DeleteItemButtonEnabled(), true);
-    field8->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterCollisionCameraDeserialization", true));
+    field8->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterCollisionCameraDeserialization", true));
     DREAD_REFLECTED_FUNCTION_OF("_m_vsCutscenesIds_GetterFunction", &base::reflection::TypeObject<base::global::CRntVector<base::global::CFilePathStrId>>::object, ByReference, fn_7100fa8658);
     CVariable* field9 = AddReflectedField(cls, CStrId("vsCutscenesIds", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CFilePathStrId>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field9->attrs.Add<const char*>(base::reflection::attr::Description(), "CutScenes");
-    field9->attrs_0x70.Add<CStrId>(base::reflection::attr::AssetType(), CStrId("cut_take", true));
-    field9->attrs_0x70.Add<CStrId>(base::reflection::attr::BasePath(), CStrId("", true));
-    field9->attrs_0x70.Add<CStrId>(base::reflection::attr::FolderFilter(), CStrId("", true));
-    field9->attrs_0x70.Add<CStrId>(base::reflection::attr::FileFilter(), CStrId("CutScenes (*.bmscu)", true));
-    field9->attrs_0x70.Add<bool>(base::reflection::attr::FileNameOnly(), false);
+    field9->element_attrs.Add<CStrId>(base::reflection::attr::AssetType(), CStrId("cut_take", true));
+    field9->element_attrs.Add<CStrId>(base::reflection::attr::BasePath(), CStrId("", true));
+    field9->element_attrs.Add<CStrId>(base::reflection::attr::FolderFilter(), CStrId("", true));
+    field9->element_attrs.Add<CStrId>(base::reflection::attr::FileFilter(), CStrId("CutScenes (*.bmscu)", true));
+    field9->element_attrs.Add<bool>(base::reflection::attr::FileNameOnly(), false);
     DREAD_REFLECTED_FUNCTION("AfterCollisionCameraDeserialization")
         fn_7100fa310c(fn, "AfterCollisionCameraDeserialization");
 }
@@ -1203,7 +1203,7 @@ void fn_7100fb2988(CClass* cls) {
     CVariable* field1 = AddReflectedField(cls, CStrId("vSubareaConfigs", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CSubareaInfo>>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateElement", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteElement", true));
-    field1->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterSubareaInfoDeserialization", true));
+    field1->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterSubareaInfoDeserialization", true));
     DREAD_REFLECTED_FUNCTION("CreateElement") {
         fn_7100fb3564(fn, "CreateElement");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Subarea");
@@ -1248,7 +1248,7 @@ void fn_7100fd1c7c(CClass* cls) {
     field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeletePresetByName", true));
     field0->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sID", true));
     field0->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewPreset") {
         fn_7100fd2b98(fn, "CreateNewPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Preset");
@@ -1271,7 +1271,7 @@ void fn_7100fd1c7c(CClass* cls) {
     field1->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteBossMusicPresetByName", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sBoss", true));
     field1->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field1->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterBossMusicPresetDeserialization");
+    field1->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterBossMusicPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewBossMusicPreset") {
         fn_7100fd2e90(fn, "CreateNewBossMusicPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Boss Preset");
@@ -1448,7 +1448,7 @@ void fn_7100fe9960(CClass* cls) {
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateConfig", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteConfigByName", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("eState", true));
-    field1->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field1->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateConfig") {
         fn_7100fea218(fn, "CreateConfig");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create SubState Preset");
@@ -1492,7 +1492,7 @@ void fn_7100feb7d4(CClass* cls) {
     field1->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("CreateConfig", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteConfigByName", true));
     field1->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sSpawnGroup", true));
-    field1->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field1->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateConfig") {
         fn_7100fec08c(fn, "CreateConfig");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create SpawnGroup Preset");
@@ -1575,7 +1575,7 @@ void fn_710102cba4(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("vFiles", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CFilePathStrId>>::object, 0xffffffff, cls->m_functions.size() - 1, -1);
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "Sources");
     field0->attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterDeserialization");
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterFileDeserialization");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterFileDeserialization");
     DREAD_REFLECTED_FUNCTION("AfterDeserialization")
         fn_710102d0d0(fn, "AfterDeserialization");
     DREAD_REFLECTED_FUNCTION("AfterFileDeserialization") {
@@ -1627,7 +1627,7 @@ void fn_710103d05c(CClass* cls) {
     field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeletePresetByName", true));
     field0->attrs.Add<CStrId>(base::reflection::attr::ElementKeyVariable(), CStrId("sUniqueId", true));
     field0->attrs.Add<bool>(base::reflection::attr::DisableListAddRemove(), true);
-    field0->attrs_0x70.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
+    field0->element_attrs.Add<const char*>(base::reflection::attr::AfterElementDeserialization(), "AfterPresetDeserialization");
     DREAD_REFLECTED_FUNCTION("CreateNewPreset") {
         fn_710103d8e8(fn, "CreateNewPreset");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Preset");
@@ -1893,7 +1893,7 @@ void fn_71011b0ce4(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("mapShapes", true), &base::reflection::TypeObject<base::global::CRntDictionary<base::global::CStrId, base::spatial::CPolygon2D*>>::object, 0x0, -1, -1);
     field0->attrs.Add<CStrId>(base::reflection::attr::CreateElement(), CStrId("AddNewShape", true));
     field0->attrs.Add<CStrId>(base::reflection::attr::DeleteElement(), CStrId("DeleteShape", true));
-    field0->attrs_0x70.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterShapeDeserialization", true));
+    field0->element_attrs.Add<CStrId>(base::reflection::attr::AfterElementDeserialization(), CStrId("AfterShapeDeserialization", true));
     DREAD_REFLECTED_FUNCTION("AddNewShape") {
         fn_71011b14b4(fn, "AddNewShape");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Create Shape With ID");

@@ -69,14 +69,14 @@ namespace unk_static_init {
 inline void InitConversion(UnkConversion* c, UnkEnumType* from_type,
                                   UnkEnumType* (*to_type)(), void (*fn)()) {
     void* from = from_type->field_0x8->field_0x30;
-    *c = {from, to_type()->field_0x8->field_0x30, fn, 0};
+    *c = {from, to_type()->field_0x8->field_0x30, base::reflection::FromUntypedDecl(fn), nullptr};
     fn_71000a16c4(c);
 }
 
 inline void InitConversion(UnkConversion* c, UnkEnumType* (*from_type)(),
                                   UnkEnumType* to_type, void (*fn)()) {
     void* from = from_type()->field_0x8->field_0x30;
-    *c = {from, to_type->field_0x8->field_0x30, fn, 0};
+    *c = {from, to_type->field_0x8->field_0x30, base::reflection::FromUntypedDecl(fn), nullptr};
     fn_71000a16c4(c);
 }
 

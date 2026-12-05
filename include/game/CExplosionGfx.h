@@ -25,8 +25,8 @@ UnkReflType* fn_7100ddee78();
 extern UnkTUHeader g_unk_71727be710 __attribute__((visibility("hidden")));
 extern UnkReflType g_unk_71727be730 __attribute__((visibility("hidden")));
 template <> UnkReflType base::reflection::TypeObject<CExplosionGfx::ETransitionOperationMode, UnkReflType>::object asm("g_unk_71727be388");
-extern UnkConverter g_unk_71727be4a8;
-extern UnkConverter g_unk_71727be4c8;
+extern base::reflection::TypeConverter g_unk_71727be4a8;
+extern base::reflection::TypeConverter g_unk_71727be4c8;
 void fn_7100ddf1c0(UnkReflType* self, const base::global::CStrId& name, void (*init)(), void* extra);
 // Spawns the explosion at a target (a shot effect slot, game/CShotManager/UnkShotEffect_b0011.h): the main burst,
 // then uAmount - 1 more (src/game/CExplosionGfx.cpp).

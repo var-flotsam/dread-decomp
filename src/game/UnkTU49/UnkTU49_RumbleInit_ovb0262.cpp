@@ -17,8 +17,8 @@ struct UnkRumbleHeader_ovb0262w {
 
 extern UnkRumbleHeader_ovb0262w g_unk_7101d586b0 __attribute__((visibility("hidden")));
 extern char g_unk_7101d58528;
-extern UnkConverter g_unk_7101d58530;
-extern UnkConverter g_unk_7101d58550;
+extern base::reflection::TypeConverter g_unk_7101d58530;
+extern base::reflection::TypeConverter g_unk_7101d58550;
 extern UnkReflType g_unk_7101d58570;
 extern char g_unk_7101d586a8;
 void fn_710007131c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);

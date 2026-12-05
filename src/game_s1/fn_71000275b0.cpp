@@ -21,9 +21,9 @@ static inline void InitIdsRev(UnkTUIdsRev& h) {
 
 extern UnkTUIdsRev g_unk_7101d4ee10 __attribute__((visibility("hidden")));
 extern char g_unk_7101d4ed88;
-extern UnkConverter g_unk_7101d4ed90;
-extern UnkConverter g_unk_7101d4edb0;
-extern UnkConverter g_unk_7101d4edd0;
+extern base::reflection::TypeConverter g_unk_7101d4ed90;
+extern base::reflection::TypeConverter g_unk_7101d4edb0;
+extern base::reflection::TypeConverter g_unk_7101d4edd0;
 void fn_7100026500(UnkReflType* self, const CStrId& name, UnkReflType* base, void* a, void (*init)(), void* b);
 void fn_71000262b8();
 void* AssignAssetLinkFromPathText(void*, void*);

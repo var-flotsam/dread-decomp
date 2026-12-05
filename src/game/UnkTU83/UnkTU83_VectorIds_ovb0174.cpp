@@ -709,7 +709,7 @@ void SetUpTypeRegistry(UnkVersionRegistry* self_) {
     for (UnkStartHook_b0174* hook = g_unk_7101d5bdd0; hook; hook = hook->next)
         hook->function(self_);
     fn_71000a4b60(self_);
-    for (UnkConverter* c = g_unk_7101d5bdc8; c; c = c->next) {
+    for (base::reflection::TypeConverter* c = g_unk_7101d5bdc8; c; c = c->next) {
         if (self->set_a.buckets.count == 0)
             continue;
         const u32* halves = reinterpret_cast<const u32*>(&c->from);

@@ -1,8 +1,7 @@
-// Unit 85 of tools/tu_map.py: resolves two typed values of an object (+0x18 and +0x28: an inline word
-// and its type) that still hold a function's index (the 8-byte type, fn_7100010e58) into a pointer to
-// that function of the class (CClass+0x110, 0xb8 bytes each; null for index -1), re-typed as the
-// pointer type fn_710009ba1c: the old value destroyed (type +0x40), the new one copy-constructed (type
-// +0x30). Names are placeholders.
+// Unit 85 of tools/tu_map.py: resolves a member field's two accessors (CVariable::getter and ::setter) that still
+// hold a function's index (the u64 type, fn_7100010e58) into a pointer to that function of the class
+// (CClass::m_functions; null for index -1), re-typed as `const CFunction*` (fn_710009ba1c): the old value
+// destroyed, the new one copy-constructed.
 #include "base/animation/CBlendSpaceResource.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -10,24 +9,15 @@
 
 using base::reflection::CClass;
 using base::reflection::CType;
+using base::reflection::CVariable;
+using base::reflection::InlineValue;
 
-const CType* fn_710009ba1c();  // a pointer type's getter
+const CType* fn_710009ba1c();  // the type getter of `const CFunction*`
 
-struct UnkTypedWord_b52 {
-    u64 value;
-    const CType* type;
-};
-
-struct UnkFunctionRefs_b52 {
-    u8 pad_0x0[0x18];
-    UnkTypedWord_b52 field_0x18;
-    UnkTypedWord_b52 field_0x28;
-};
-
-static inline void Resolve(UnkTypedWord_b52* slot, CClass* cls) {
+static inline void Resolve(InlineValue* slot, CClass* cls) {
     if (slot->type != fn_7100010e58())
         return;
-    s64 index = slot->value;
+    s64 index = slot->storage;
     base::reflection::CFunction* fn = index != -1 ? &cls->m_functions.values[(u32)index] : nullptr;
     const CType* type = fn_710009ba1c();
     if (slot->type) {
@@ -41,7 +31,7 @@ static inline void Resolve(UnkTypedWord_b52* slot, CClass* cls) {
     }
 }
 
-void fn_71000e7e54(UnkFunctionRefs_b52* self, CClass* cls) {
-    Resolve(&self->field_0x18, cls);
-    Resolve(&self->field_0x28, cls);
+void fn_71000e7e54(CVariable* self, CClass* cls) {
+    Resolve(&self->getter, cls);
+    Resolve(&self->setter, cls);
 }

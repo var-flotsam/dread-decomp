@@ -10,8 +10,8 @@ extern UnkTUHeader g_unk_716e597e78 __attribute__((visibility("hidden")));
 namespace engine::scene::sceneItems { enum class EItemType : u32; }
 template <> UnkReflType base::reflection::TypeObject<engine::scene::sceneItems::EItemType, UnkReflType>::object asm("g_unk_716e597878");
 extern char g_unk_716e597990;
-extern UnkConverter g_unk_716e597998;
-extern UnkConverter g_unk_716e5979b8;
+extern base::reflection::TypeConverter g_unk_716e597998;
+extern base::reflection::TypeConverter g_unk_716e5979b8;
 extern UnkReflType g_unk_716e5979d8;
 extern char g_unk_716e597b10;
 extern UnkReflType g_unk_716e597b18;

@@ -61,7 +61,7 @@ struct ReflectedObjectDestructorFirst {
 // flags and the allocator; 0x28 bytes): a class's member fields under their names' hashes (CClass+0xe8), its
 // functions under their names (CClass+0x110), and a type's conversions under the target type's name hash
 // (CType+0xb8). The element types are in base/reflection/ReflectedAttributes.h (CVariable, CFunction) and
-// base/reflection/UnkReflConverter.h (the conversion).
+// base/reflection/UnkReflConverter.h (TypeConverter).
 struct CVariable;
 struct CFunction;
 
@@ -125,7 +125,7 @@ public:
     // 0xb8: the conversions registered for the type (CType_AddConversion, from the static initialisers'
     // converters), each under the hash of the other type's name; a null one says the type is not converted
     // (fn_710009d52c, fn_710009d7a8).
-    base::global::CRntSmallDictionary<u64, UnkConverter*> m_conversions;
+    base::global::CRntSmallDictionary<u64, TypeConverter*> m_conversions;
 };
 
 // Per-type facts for CClass's constructor: the type's size, whether it is abstract, and its value

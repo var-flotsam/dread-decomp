@@ -22,6 +22,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::AttributeKey;
 using base::reflection::Attributes;
+using base::reflection::TypeConverter;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
@@ -43,20 +44,14 @@ struct UnkTypeVirtuals_ovb0053 {
     virtual s32 vf_0x38();
 };
 
-// A conversion registered for a type (the container at CType+0xb8: values at +0xb8, keys at +0xc0,
-// count at +0xc8), keyed by the hash of the target type's name.
-struct UnkTypeConversion_ovb0053 {
-    u64 field_0x0;
-    u64 field_0x8;
-    void (*convert)(void* dst, void* src);
-};
-
+// The conversions registered for a type (CType::m_conversions), keyed by the hash of the target type's name and
+// searched with a 64-bit index.
 struct UnkConversionTable_ovb0053 {
-    UnkTypeConversion_ovb0053** values;
+    TypeConverter** values;
     const u64* keys;
     u32 count;
 
-    UnkTypeConversion_ovb0053** Find(u64 key) {
+    TypeConverter** Find(u64 key) {
         for (u64 i = 0; i < count; ++i)
             if (keys[i] == key)
                 return &values[i];
@@ -76,7 +71,7 @@ static inline bool IsKindOf_ovb0053(const CType* t, const CType* base) {
 
 static inline UnkConversionTable_ovb0053* ConversionsOf_ovb0053(const CType* t) {
     return reinterpret_cast<UnkConversionTable_ovb0053*>(
-        const_cast<base::global::CRntSmallDictionary<u64, UnkConverter*>*>(&t->m_conversions));
+        const_cast<base::global::CRntSmallDictionary<u64, TypeConverter*>*>(&t->m_conversions));
 }
 
 static inline u64 NameKey_ovb0053(const CType* t) {
@@ -189,7 +184,7 @@ bool CType_AssignOrConvertValue(const CType* type, UnkTypedRef* src, UnkTypedRef
     } else {
         u64 key = NameKey_ovb0053(dst->type);
         const CType* t = type;
-        UnkTypeConversion_ovb0053** p;
+        TypeConverter** p;
         for (;;) {
             UnkConversionTable_ovb0053* table = ConversionsOf_ovb0053(t);
             p = table->Find(key);
@@ -239,10 +234,10 @@ UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CTyp
     }
     u64 key = NameKey_ovb0053(to);
     const CType* t = type;
-    UnkTypeConversion_ovb0053* conversion = nullptr;
+    TypeConverter* conversion = nullptr;
     do {
         UnkConversionTable_ovb0053* table = ConversionsOf_ovb0053(t);
-        UnkTypeConversion_ovb0053** p = table->Find(key);
+        TypeConverter** p = table->Find(key);
         if (p != &table->values[table->count]) {
             conversion = *p;
             break;
@@ -256,7 +251,7 @@ UnkReflValue fn_710009da40(const CType* type, const UnkTypedRef* src, const CTyp
         r.kind = 2;
         r.by_reference = 1;
         fn_71000a2014(&r, to);
-        void (*convert)(void*, void*) = conversion->convert;
+        TypeConverter::Function convert = conversion->convert;
         void* dst = nullptr;
         if (r.type)
             dst = r.by_reference == 1 || reinterpret_cast<const CType*>(r.type)->m_size > 8 ? r.data

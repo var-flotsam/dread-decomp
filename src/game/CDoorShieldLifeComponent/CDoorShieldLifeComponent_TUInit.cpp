@@ -21,8 +21,8 @@ template <> base::reflection::CType base::reflection::TypeObject<CDoorShieldLife
 void fn_71008dd720(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71008dd514(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172731e80;
-extern UnkConverter g_unk_7172731e88;
-extern UnkConverter g_unk_7172731ea8;
+extern base::reflection::TypeConverter g_unk_7172731e88;
+extern base::reflection::TypeConverter g_unk_7172731ea8;
 void fn_71008df380() __attribute__((visibility("hidden")));
 void fn_71008df38c() __attribute__((visibility("hidden")));
 namespace CDoorShieldLifeComponent { enum class EDoorsShieldType : u32; }
@@ -30,8 +30,8 @@ template <> base::reflection::CType base::reflection::TypeObject<CDoorShieldLife
 void fn_71008ddb6c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71008dd8a0(void* e);  // src/clones/clones_03.cpp
 extern char g_unk_7172731fe0;
-extern UnkConverter g_unk_7172731fe8;
-extern UnkConverter g_unk_7172732008;
+extern base::reflection::TypeConverter g_unk_7172731fe8;
+extern base::reflection::TypeConverter g_unk_7172732008;
 void fn_71008df398() __attribute__((visibility("hidden")));
 void fn_71008df3a4() __attribute__((visibility("hidden")));
 extern char g_unk_7172732028;

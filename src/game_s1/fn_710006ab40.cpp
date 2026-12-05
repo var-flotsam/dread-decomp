@@ -25,19 +25,19 @@ namespace base::global::timeline { enum class ELayer : u32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object asm("g_unk_7101d57f90");
 namespace base::global::timeline { struct TLayers; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object asm("g_unk_7101d580f0");
-extern UnkConverter g_unk_7101d580b0;
-extern UnkConverter g_unk_7101d580d0;
-extern UnkConverter g_unk_7101d581e8;
-extern UnkConverter g_unk_7101d58208;
+extern base::reflection::TypeConverter g_unk_7101d580b0;
+extern base::reflection::TypeConverter g_unk_7101d580d0;
+extern base::reflection::TypeConverter g_unk_7101d581e8;
+extern base::reflection::TypeConverter g_unk_7101d58208;
 extern u8 g_unk_7101d580a8[];
 extern u8 g_unk_7101d581e0[];
 void fn_710006a428();
 void fn_710006a754(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 void fn_710006a8d4(UnkEnumInfo* obj, CStrId* name, void (*fn)());
-void fn_710006aa24() HIDDEN;
-void fn_710006aa30() HIDDEN;
-void fn_710006aa3c() HIDDEN;
-void fn_710006aa48() HIDDEN;
+void fn_710006aa24(void* dst, const void* src) HIDDEN;
+void fn_710006aa30(void* dst, const void* src) HIDDEN;
+void fn_710006aa3c(void* dst, const void* src) HIDDEN;
+void fn_710006aa48(void* dst, const void* src) HIDDEN;
 void InitStatics_TimelineLayerEnums() {
     {
         CStrId name("base::global::timeline::ELayer", true);

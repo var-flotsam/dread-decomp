@@ -25,19 +25,19 @@ enum class EEventProps : u32;
 template <> UnkEnumInfo base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object asm("g_unk_7101d57cf8");
 struct TEventPropsFlags;
 template <> UnkEnumInfo base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object asm("g_unk_7101d57e58");
-extern UnkConverter g_unk_7101d57e18;
-extern UnkConverter g_unk_7101d57e38;
-extern UnkConverter g_unk_7101d57f50;
-extern UnkConverter g_unk_7101d57f70;
+extern base::reflection::TypeConverter g_unk_7101d57e18;
+extern base::reflection::TypeConverter g_unk_7101d57e38;
+extern base::reflection::TypeConverter g_unk_7101d57f50;
+extern base::reflection::TypeConverter g_unk_7101d57f70;
 extern u8 g_unk_7101d57e10[];
 extern u8 g_unk_7101d57f48[];
 void fn_7100069a34();
 void fn_7100069e20(UnkEnumInfo* obj, CStrId* name, void (*fn)(), void* a);
 void fn_7100069fa0(UnkEnumInfo* obj, CStrId* name, void (*fn)());
-void fn_710006a0f0() HIDDEN;
-void fn_710006a0fc() HIDDEN;
-void fn_710006a108() HIDDEN;
-void fn_710006a114() HIDDEN;
+void fn_710006a0f0(void* dst, const void* src) HIDDEN;
+void fn_710006a0fc(void* dst, const void* src) HIDDEN;
+void fn_710006a108(void* dst, const void* src) HIDDEN;
+void fn_710006a114(void* dst, const void* src) HIDDEN;
 void RegisterEEventPropsAndTEventPropsFlagsTypes() {
     {
         CStrId name("EEventProps", true);
