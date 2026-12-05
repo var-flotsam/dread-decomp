@@ -15,7 +15,6 @@ struct UnkTargetAI_b0193 {
 
 using base::math::CVector3D;
 
-// NON_MATCHING(minor): the same instructions in another order or with other registers.
 void fn_7100558e14(UnkEmmyRelaxAI_b59* self, UnkTargetAI_b0193* other) {
     UnkActor* player = reinterpret_cast<UnkActor*>(fn_7100dec788(g_unk_7101d47310));
     UnkActor* actor = other->field_0x30;
@@ -24,12 +23,12 @@ void fn_7100558e14(UnkEmmyRelaxAI_b59* self, UnkTargetAI_b0193* other) {
     f32 dz = player->field_0x64 - actor->field_0x64;
     f32 along = dx * 1.0f + dy * 0.0f + dz * 0.0f;
     CVector3D point;
-    f32 offset = along > 0.0f ? -200.0f : 200.0f;
-    f32 px = actor->field_0x44;
-    px += offset;
-    point.x = px;
-    point.y = actor->field_0x54 + 150.0f;
-    point.z = actor->field_0x64 + 0.0f;
+    point.x = actor->field_0x44;
+    point.y = actor->field_0x54;
+    point.z = actor->field_0x64;
+    point.x += along > 0.0f ? -200.0f : 200.0f;
+    point.y += 150.0f;
+    point.z += 0.0f;
     fn_7100546a30(self, 1, player, &point);
     fn_71005479a0(self);
 }

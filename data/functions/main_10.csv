@@ -4178,7 +4178,7 @@ address,size,name,name_source,subsystem,status
 0x71010cd6f4,236,fn_71010cd6f4,unknown,game?,O
 0x71010cd7e0,12,fn_71010cd7e0,unknown,game?,O
 0x71010cd7ec,1116,fn_71010cd7ec,unknown,game?,U
-0x71010cdc48,12,fn_71010cdc48,unknown,game?,m
+0x71010cdc48,12,fn_71010cdc48,unknown,game?,O
 0x71010cdc54,212,fn_71010cdc54,unknown,game?,O
 0x71010cdd28,4,fn_71010cdd28,unknown,game?,O
 0x71010cdd2c,72,fn_71010cdd2c,unknown,game?,O

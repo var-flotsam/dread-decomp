@@ -24,7 +24,7 @@ struct UnkGooplotPointList : base::UnkLinkedList<UnkGooplotPoint> {
             if (i == index) {
                 if (prev) {
                     prev->next = next;
-                    if (tail == node)
+                    if (node == tail)
                         tail = prev;
                 } else {
                     head = next;
