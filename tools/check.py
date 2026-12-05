@@ -37,9 +37,11 @@ switch's jump table in the function's own read-only section, with every entry in
 (kind `jumptable`; asmdiff.jump_table). A reference to a guard variable or a function-local static of an
 inline function (weak in every unit that inlines it, so no name can carry its address) is verified across
 the tree instead (tools/dread/inline_statics.py, kind `static`): the original's address is in writable data
-(a guard in .bss), every matching function naming the symbol encodes the same address, and it agrees with
-data/inline_statics.csv, which --update keeps; a disagreement prints `STATIC  <name>  <why>` and fails the
-run. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
+(a guard in .bss), every matching function naming the symbol encodes the same address, it agrees with
+data/inline_statics.csv (which --update keeps, and a run without it requires), at least two functions name
+it, and no other symbol or named global of the tree stands for that address. A disagreement or an unrecorded
+address prints `STATIC  <name>  <why>` and fails the run; a symbol failing the other conditions prints
+`STATIC-UNVERIFIED` (the first few per reason) and stays unchecked. Other section-relative references (wide strings, local data, a jump table whose dispatch is not decoded),
 conditional branches and symbols that do not resolve are counted as unchecked, never as a mismatch, except a
 call to a constructor or destructor that the object does not define and whose address nothing names (kind
 `special`).
@@ -748,24 +750,40 @@ def with_statics(e: dict, verified: dict[str, int]) -> tuple[Counter, Counter, l
     return checked, +unchecked, unresolved
 
 
-def report_statics(problems: list[inline_statics.Problem], verified: dict[str, int], uses: list[inline_statics.Use],
-                   recorded: dict[str, int], entries, args: argparse.Namespace, failed: bool) -> int:
+STATIC_UNVERIFIED_SHOWN = 10   # STATIC-UNVERIFIED lines printed per reason before the count
+
+
+def report_statics(problems: list[inline_statics.Problem], verified: dict[str, int], recordable: dict[str, int],
+                   uses: list[inline_statics.Use], recorded: dict[str, int], entries, args: argparse.Namespace,
+                   failed: bool) -> int:
     """Print the guards' and inline-function statics' verification (dread/inline_statics.py): a `STATIC` line per
-    disagreement (they fail the run), a `STATIC-UNVERIFIED` note per symbol left unverified otherwise, and a count.
-    With --update (and every source compiled) write data/inline_statics.csv. Returns the number of disagreements."""
+    disagreement or unrecorded address (they fail the run), `STATIC-UNVERIFIED` notes for the symbols left
+    unverified otherwise (the first few of each reason, then counts), and a count of what was verified. With
+    --update (and every source compiled) write data/inline_statics.csv. Returns the number of failing problems."""
     names = {sym: name for e in entries for sym, _use, _where, name in e.get("statics", [])}
+    refs = Counter(u.symbol for u in uses)
     failing = [p for p in problems if p.fails]
+    for p in failing:
+        print(f"STATIC  {names.get(p.symbol, p.symbol)}  {p.reason}: {p.why}")
+    by_reason: dict[str, list[inline_statics.Problem]] = {}
     for p in problems:
-        print(f"{'STATIC' if p.fails else 'STATIC-UNVERIFIED'}  {names.get(p.symbol, p.symbol)}  {p.why}")
-    n = sum(1 for u in uses if u.symbol in verified)
-    print(f"guards and inline-function statics: {n} references to {len(verified)} objects verified, "
-          f"{len(uses) - n} not; data/inline_statics.csv records {len(recorded)}")
+        if not p.fails:
+            by_reason.setdefault(p.reason, []).append(p)
+    for reason, ps in sorted(by_reason.items()):
+        for p in ps[:STATIC_UNVERIFIED_SHOWN]:
+            print(f"STATIC-UNVERIFIED  {names.get(p.symbol, p.symbol)}  {reason}: {p.why}")
+    n = sum(refs[s] for s in verified)
+    print(f"guards and inline-function statics: {n} references to {len(verified)} objects verified; not verified: "
+          + (", ".join(f"{reason} {sum(refs[p.symbol] for p in ps)} references to {len(ps)} objects"
+                       for reason, ps in sorted(by_reason.items())) or "none")
+          + f"; data/inline_statics.csv records {len(recorded)}")
     if failing:
-        print(f"{len(failing)} guards or inline-function statics are named with more than one address: the source "
-              "names one object where the original has two (give the helpers distinct names), or names the wrong "
-              "one")
+        print(f"{len(failing)} guards or inline-function statics failed: one named with two addresses (the source "
+              "names one object where the original has two: give the helpers distinct names) or with an address "
+              "other than data/inline_statics.csv's, or an address the file does not record yet (check.py --update "
+              "records it; commit the file)")
     if args.update and not failed:
-        after = inline_statics.recorded_after(verified, {u.symbol for u in uses}, recorded)
+        after = inline_statics.recorded_after(recordable, {u.symbol for u in uses}, recorded)
         if after != recorded:
             inline_statics.write(after)
             print("data/inline_statics.csv written")
@@ -855,7 +873,9 @@ def run(args: argparse.Namespace) -> int:
     # Guards and inline-function statics: verified across every matching function at once (dread/inline_statics.py).
     statics_recorded = inline_statics.read()
     statics_uses = [] if args.no_reloc else static_uses(e for src, _ in pairs for e in entries[src])
-    statics_ok, statics_problems = inline_statics.verify(statics_uses, statics_recorded, original.region)
+    statics_ok, statics_recordable, statics_problems = inline_statics.verify(
+        statics_uses, statics_recorded, original.region,
+        inline_statics.named_addresses() if statics_uses else frozenset(), update=args.update and not failed)
     where: dict[str, list[tuple[Path, str]]] = {}  # address -> (object, symbol) of every definition
     note_of: dict[str, str] = {}  # address of a NON_MATCHING(minor) function -> its note
     functional: set[str] = set()  # addresses of NON_MATCHING(functional) functions
@@ -927,7 +947,7 @@ def run(args: argparse.Namespace) -> int:
               f" ({len(report_only_addrs - demoted)} in generated or sample files, reported only), "
               f"{sum(report.unchecked.values())} unchecked ({kinds(report.unchecked)})")
     static_failures = 0 if args.no_reloc else report_statics(
-        statics_problems, statics_ok, statics_uses, statics_recorded,
+        statics_problems, statics_ok, statics_recordable, statics_uses, statics_recorded,
         [e for src, _ in pairs for e in entries[src]], args, failed)
     rises = [] if args.no_reloc else unchecked_ratchet(unchecked, unresolved_of, results, args, failed)
     # Parallel workstreams can each define the same function (e.g. a clone and a lifted copy).
