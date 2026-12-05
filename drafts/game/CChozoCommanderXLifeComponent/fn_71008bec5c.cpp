@@ -6,7 +6,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
-#include "../../game_s2/UnkSpitSend.h"
+#include "../../../src/game_s2/UnkSpitSend.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
 #include "game/CBossAIComponent.h"
@@ -72,9 +72,9 @@ struct UnkPlayerInput_l8bec5c {
 };
 
 struct UnkPlayerBody_l8bec5c {
-    u8 pad_0x0[0x519];
-    bool field_0x519;
     virtual void vf_0x0();
+    u8 pad_0x8[0x511];
+    bool field_0x519;
 };
 
 struct UnkPlayerView_l8bec5c {
@@ -121,20 +121,13 @@ struct UnkReportBoard_l8bec5c {
     bool flag_0x28 = true;
 };
 
-static inline void SendMode(void* target, u64 hash, u32 m) {
-    base::reflection::UnkReflTypeIdArg mode;
-    mode.id = m;
-    base::reflection::UnkReflTypeIdArg mask;
-    mask.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                                          &g_unk_7172769740, &mask);
-}
-
 u32 fn_71008bec5c(UnkCommanderLife_l8bec5c* self, UnkEvent_l8bec5c* event) {
     if (!event->sender || event->type->hash != 0xf4061ff25a2163d6 || !event->sender->target ||
         event->kind != 1)
         return 1;
     u64 what = event->sender->target->kind->hash;
+    base::reflection::UnkReflTypeIdArg mode;
+    base::reflection::UnkReflTypeIdArg mask;
     switch (what) {
     case 0x87987b4938241bde:
         fn_71008bdd84(self, true);
@@ -181,14 +174,20 @@ u32 fn_71008bec5c(UnkCommanderLife_l8bec5c* self, UnkEvent_l8bec5c* event) {
         if (player->input)
             fn_7100872460(static_cast<UnkInputComponent*>(player->input), false, false, g_unk_71727302a0);
         if (player->animation)
-            SendMode(player->animation, 0xa2a1952d1a83a040, 2);
+            {
+                mode.id = 2;
+                mask.id = UnkAll_SpitSend().value;
+                CAnimationComponent_SendActionToTrack(player->animation, 0xa2a1952d1a83a040, 0xf4061ff25a2163d6, &mode,
+                                                      &g_unk_710164b958, &g_unk_7172769740, &mask);
+            }
     }
     fn_7100e8f9a0(static_cast<char*>(g_unk_7101d47310->field_0x2228), true, reinterpret_cast<CStrId*>(g_unk_71727302a0));
 
     if (UnkPlayerView_l8bec5c* player = reinterpret_cast<UnkPlayerView_l8bec5c*>(fn_7100dec788(g_unk_7101d47310))) {
         UnkInventory_7101147868* inventory = player->inventory;
         CRntVector<UnkRecord_7101147868> records(0xf);
-        fn_71003af880(&records, UnkRecord_7101147868(g_unk_71727302c8, 0x10));
+        UnkRecord_7101147868 record(g_unk_71727302c8, 0x10);
+        fn_71003af880(&records, static_cast<UnkRecord_7101147868&&>(record));
         fn_7101148b6c(inventory, &records);
         CInventoryComponent_AppendSamusInventoryRecord(inventory, &records);
         UnkSettings_b0158* board = g_unk_71726bc568;

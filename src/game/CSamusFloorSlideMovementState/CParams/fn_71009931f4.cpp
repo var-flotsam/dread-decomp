@@ -110,7 +110,6 @@ static_assert(__builtin_offsetof(UnkFloorSlide_l9931f4, timer) == 0x2a8, "layout
 
 void fn_71009933dc(UnkFloorSlide_l9931f4* self);
 void fn_710099295c(UnkFloorSlide_l9931f4* self, f32 dt);
-void fn_7100992c0c(UnkFloorSlide_l9931f4* self);
 void fn_7100994150(UnkFloorSlide_l9931f4* self);
 void fn_7100994394(UnkFloorSlide_l9931f4* self);
 void fn_710099d738(void* object, void* arg);
@@ -154,7 +153,7 @@ void fn_71009931f4(void* object, void* arg) {
             self->last_position = Position(self->owner);
         }
     }
-    fn_7100992c0c(self);
+    fn_7100992c0c(reinterpret_cast<UnkFloorSlide_l992c0c*>(self));
     fn_7100994150(self);
     fn_7100994394(self);
     fn_7100992724(reinterpret_cast<UnkSlideState_ovb0004*>(self));

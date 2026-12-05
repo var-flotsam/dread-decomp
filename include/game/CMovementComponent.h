@@ -25,3 +25,4 @@ bool fn_71010d1598(UnkGroundPlayer_b52*);
 void fn_71010d0b78(CMovementComponent* self);
 void fn_71010d1b60(UnkSteeringMovement_ovb0023* self, f32 dt);
 f32 fn_71010d0c64(UnkMovement_l6fe9d4* movement);
+bool fn_71010d15b4(UnkGroundPlayer_b52*);

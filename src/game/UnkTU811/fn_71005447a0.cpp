@@ -4,6 +4,7 @@
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
+#include "game/CBehaviorTreeAIComponent.h"
 #include "game/UnkMeshListener.h"
 #include "game/UnkNavMeshManager.h"
 #include "game/UnkTU1176.h"
@@ -13,7 +14,6 @@
 #include "types.h"
 
 struct UnkEmmyAI_l544fb8;
-void fn_71003696d4(void* self);
 
 struct UnkMeshListeners_l5447a0;
 struct UnkMeshListener_l5447a0;
