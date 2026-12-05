@@ -22,7 +22,7 @@ UnkReflValue fn_7100e7c8cc(void*, char* obj, UnkReflValue* const* args) {
     const UnkU32Array_b41a3* src;
     if (!a->type)
         src = nullptr;
-    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+    else if (a->by_reference == 1 || a->type->m_size > 8)
         src = static_cast<const UnkU32Array_b41a3*>(a->data);
     else
         src = reinterpret_cast<const UnkU32Array_b41a3*>(a);

@@ -18,7 +18,7 @@ struct UnkCutsceneTarget2_A5_b65 {
 };
 
 static inline void* ArgPtr2_A5_b65(UnkReflValue* arg) {
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

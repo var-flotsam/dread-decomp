@@ -61,7 +61,7 @@ static inline void* ArgPtr_A5_b67(UnkReflValue* arg) {
         asm("" : "+r"(null));
         return null;
     }
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

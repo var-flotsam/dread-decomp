@@ -83,7 +83,7 @@ template <class Tag, u32 Offset>
 UnkReflValue refl_SetFieldStrId(void*, char* obj, UnkReflValue* const* args) {
     UnkReflValue* arg = args[0];
     char* target = *reinterpret_cast<char**>(obj + 8);
-    const global::CStrId* value = arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
+    const global::CStrId* value = arg->by_reference == 1 || arg->type->m_size > 8
                                       ? static_cast<const global::CStrId*>(arg->data)
                                       : reinterpret_cast<const global::CStrId*>(arg);
     *reinterpret_cast<global::CStrId*>(target + Offset) = *value;
@@ -100,7 +100,7 @@ template <class Tag, class T, u32 Offset>
 UnkReflValue refl_SetFieldValue(void*, char* obj, UnkReflValue* const* args) {
     char* target = *reinterpret_cast<char**>(obj + 8);
     UnkReflValue* arg = args[0];
-    const T* value = arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
+    const T* value = arg->by_reference == 1 || arg->type->m_size > 8
                          ? static_cast<const T*>(arg->data)
                          : reinterpret_cast<const T*>(arg);
     *reinterpret_cast<T*>(target + Offset) = *value;
@@ -115,7 +115,7 @@ UnkReflValue refl_SetFieldValue(void*, char* obj, UnkReflValue* const* args) {
 // The value of a setter's argument: inline when it fits in 8 bytes, else through field_0x0.
 template <class T>
 inline const T* refl_ArgValue(UnkReflValue* arg) {
-    return arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8
+    return arg->by_reference == 1 || arg->type->m_size > 8
                ? static_cast<const T*>(arg->data)
                : reinterpret_cast<const T*>(arg);
 }

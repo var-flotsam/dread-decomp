@@ -25,7 +25,7 @@ struct UnkReleased_b61 {
 void fn_7100dea774(UnkGameManager* self, void* object);
 
 static inline void* ArgPtr_b61(UnkReflValue* arg) {
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

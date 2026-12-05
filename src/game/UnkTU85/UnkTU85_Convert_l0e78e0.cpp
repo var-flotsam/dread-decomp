@@ -49,6 +49,6 @@ bool ReadReflectedFieldIntoTypedRef(::UnkReflField* field, const UnkReflFieldObj
     }
     const CType* type = field->type;
     UnkTypedRef src;
-    fn_71000a16e0(&src, reinterpret_cast<const char*>(type), static_cast<u8*>(obj->ptr) + field->offset);
+    fn_71000a16e0(&src, type, static_cast<u8*>(obj->ptr) + field->offset);
     return CType_AssignOrConvertValue(type, &src, reinterpret_cast<UnkTypedRef*>(dst));
 }

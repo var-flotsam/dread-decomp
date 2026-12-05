@@ -11,7 +11,7 @@ using base::reflection::UnkReflValue;
 void CCutsceneComponent_SetEntryFlagAtCurrentListIndex(void* self, u32 a, u32 b, bool flag);
 
 static inline void* ArgPtr_A5_b69(UnkReflValue* arg) {
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }
@@ -45,7 +45,7 @@ void fn_71007a95f8(UnkCutsceneOwner_A5_b69* self, u32 index, bool a, bool b, boo
 static inline void* ArgPtrOrNull_A5_b69(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

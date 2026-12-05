@@ -45,11 +45,11 @@ UnkTunableReflValue fn_71000e76dc(UnkTunableFieldHandle* field, const UnkReflTyp
     } ref = {fn_710009dcd8(const_cast<char*>(reinterpret_cast<const char*>(type)), ptr), ptr};
     fn_71000a174c(&src, &ref);
     UnkTypedRef dst;
-    dst.type = reinterpret_cast<const CType*>(result.type);
+    dst.type = result.type;
     void* value_ptr;
     if (!result.type)
         value_ptr = nullptr;
-    else if (result.by_reference == 1 || *reinterpret_cast<const u64*>(result.type + 0x18) > 8)
+    else if (result.by_reference == 1 || result.type->m_size > 8)
         value_ptr = result.data;
     else
         value_ptr = &result;

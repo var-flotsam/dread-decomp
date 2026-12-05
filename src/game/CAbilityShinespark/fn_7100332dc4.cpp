@@ -46,9 +46,9 @@ void fn_7100332dc4(UnkValueMap_7100332c80* map, const u64* key_, const UnkTypedR
     UnkReflValue* it = Find(props, key);
     if (it != &Values(props)[props.count]) {
         UnkTypedRef dst;
-        dst.type = reinterpret_cast<const CType*>(it->type);
-        if (const char* type = it->type)
-            dst.ptr = it->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? it->data : it;
+        dst.type = it->type;
+        if (const CType* type = it->type)
+            dst.ptr = it->by_reference == 1 || type->m_size > 8 ? it->data : it;
         else
             dst.ptr = nullptr;
         fn_710009d7a8(dst.type, &dst, const_cast<UnkTypedRef*>(value));

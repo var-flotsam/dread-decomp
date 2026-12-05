@@ -171,7 +171,7 @@ static inline s32 ReturningZero(void* self, const void* value) {
     const void* value;                                                                           \
     if (!arg->type)                                                                              \
         value = nullptr;                                                                         \
-    else if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)      \
+    else if (arg->by_reference == 1 || arg->type->m_size > 8)                                    \
         value = arg->data;                                                                       \
     else                                                                                         \
         value = arg;                                                                             \

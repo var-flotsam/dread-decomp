@@ -45,7 +45,7 @@ void fn_710112fb38(base::global::CRntVector<UnkReflValue>* self, const u32* inde
         void* payload;
         if (!slot->type)
             payload = nullptr;
-        else if (slot->by_reference == 1 || *reinterpret_cast<const u64*>(slot->type + 0x18) > 8)
+        else if (slot->by_reference == 1 || slot->type->m_size > 8)
             payload = slot->data;
         else
             payload = slot;

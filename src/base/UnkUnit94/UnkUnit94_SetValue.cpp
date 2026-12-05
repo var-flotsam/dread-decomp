@@ -21,21 +21,21 @@ struct UnkUnit94Holder {
     bool field_0x5468;
 };
 
-UnkUnit94Entry* fn_71000f0f38(UnkUnit94Holder* self, const char* type);
+UnkUnit94Entry* fn_71000f0f38(UnkUnit94Holder* self, const CType* type);
 
 void fn_71000f0568(UnkUnit94Holder* self, UnkReflValue* value, u32 id) {
     self->id = id;
     self->field_0x4 = 0;
     self->field_0x5468 = true;
     UnkReflValue* slot = &fn_71000f0f38(self, value->type)->value;
-    const char* type = value->type;
+    const CType* type = value->type;
     const void* data;
     if (!type)
         data = nullptr;
-    else if (value->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
+    else if (value->by_reference == 1 || type->m_size > 8)
         data = value->data;
     else
         data = value;
     fn_71000a1c60(slot);
-    fn_71000a18d4(slot, reinterpret_cast<const CType*>(type), data, true);
+    fn_71000a18d4(slot, type, data, true);
 }

@@ -36,7 +36,7 @@ void fn_7100066c00(void* self, const void* source);
 static inline void* ArgPtr_b40a3(UnkReflValue* arg) {
     if (!arg->type)
         return nullptr;
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(arg->type + 0x18) > 8)
+    if (arg->by_reference == 1 || arg->type->m_size > 8)
         return arg->data;
     return arg;
 }

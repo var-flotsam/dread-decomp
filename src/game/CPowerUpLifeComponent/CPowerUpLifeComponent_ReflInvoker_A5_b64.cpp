@@ -7,10 +7,10 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-static inline void* ArgPtr_A5p_b64(UnkReflValue* arg, const char* type) {
+static inline void* ArgPtr_A5p_b64(UnkReflValue* arg, const CType* type) {
     if (!type)
         return nullptr;
-    if (arg->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8)
+    if (arg->by_reference == 1 || type->m_size > 8)
         return arg->data;
     return arg;
 }
@@ -22,7 +22,7 @@ static inline UnkReflValue InvokeInt2_A5p_b64(char* obj, UnkReflValue* const* ar
     void** vtable = *reinterpret_cast<void***>(self);
     asm("" ::: "memory");  // the object and its vtable are read before the arguments
     UnkReflValue* a = args[0];
-    const char* first_type = a[0].type;
+    const CType* first_type = a[0].type;
     // the function pointer is loaded from the vtable after the first argument's type, not before
     asm("" ::: "memory");
     Fn fn = reinterpret_cast<Fn>(vtable[Slot / 8]);

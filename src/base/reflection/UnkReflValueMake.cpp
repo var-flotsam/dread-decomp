@@ -20,12 +20,12 @@ static inline void SetValue(UnkReflValue* out, const CType* type, const void* va
     out->by_reference = by_ref;
     if (by_ref == 1) {
         out->data = const_cast<void*>(value);
-        out->type = reinterpret_cast<const char*>(type);
+        out->type = type;
         return;
     }
     if (!type->m_copyConstruct)
         return;
-    *reinterpret_cast<const CType**>(&out->type) = type;
+    out->type = type;
     u64 size = type->m_size;
     if (size > 8) {
         void* block = GetDefaultAllocator()->Allocate(size, 8, out->kind);
@@ -88,6 +88,6 @@ void fn_71000a1ae4(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind
     if (!value)
         return;
     UnkTypedRef ref;
-    fn_71000a16e0(&ref, reinterpret_cast<const char*>(type), value);
+    fn_71000a16e0(&ref, type, value);
     SetValue(out, type, ref.ptr, by_ref);
 }

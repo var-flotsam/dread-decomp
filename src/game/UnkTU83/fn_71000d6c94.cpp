@@ -32,11 +32,11 @@ struct UnkEntry83 {
         const void* data;
         if (!arg.type)
             data = nullptr;
-        else if (arg.by_reference == 1 || *reinterpret_cast<const u64*>(arg.type + 0x18) >= 9)
+        else if (arg.by_reference == 1 || arg.type->m_size >= 9)
             data = arg.data;
         else
             data = &arg;
-        fn_71000a18d4(&value, reinterpret_cast<const CType*>(arg.type), data, false);
+        fn_71000a18d4(&value, arg.type, data, false);
         prev = nullptr;
         chain = nullptr;
         next = nullptr;

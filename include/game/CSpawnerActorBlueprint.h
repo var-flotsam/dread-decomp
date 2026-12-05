@@ -26,7 +26,7 @@ struct CSpawnerActorBlueprint {
             bool released = fn_7100deabe4(g_unk_7101d47310);
             void* payload = nullptr;
             if (value.type)
-                payload = (value.by_reference == 1 || *reinterpret_cast<const u64*>(value.type + 0x18) > 8)
+                payload = (value.by_reference == 1 || value.type->m_size > 8)
                               ? value.data
                               : &value;
             if (released) {

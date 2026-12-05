@@ -16,7 +16,7 @@ UnkReflValue fn_71011e68e8(void*, char*, UnkReflValue* const* args) {
     char* const* object;
     if (!a->type)
         object = nullptr;
-    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+    else if (a->by_reference == 1 || a->type->m_size > 8)
         object = static_cast<char* const*>(a->data);
     else
         object = reinterpret_cast<char* const*>(a);

@@ -30,7 +30,7 @@ template <class T>
 static inline T* ValueData(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    if (value->by_reference == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8)
+    if (value->by_reference == 1 || value->type->m_size > 8)
         return static_cast<T*>(value->data);
     return reinterpret_cast<T*>(value);
 }
@@ -62,16 +62,16 @@ bool fn_710110a82c(char* self, void* a, void* b) {
     UnkAIBlackboardOwner_l10a82c* owner = reinterpret_cast<UnkAIBlackboardOwner_l10a82c*>(self);
     UnkPropertyName* name = static_cast<UnkPropertyName*>(a);
     UnkReflValue* value = static_cast<UnkReflValue*>(b);
-    const CType* type = reinterpret_cast<const CType*>(value->type);
+    const CType* type = value->type;
     if (type == base::reflection::ValueType<f32>()) {
         SetValue<base::reflection::ValueType<f32>>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (reinterpret_cast<const CType*>(value->type) == base::reflection::ValueType<bool>()) {
+    } else if (value->type == base::reflection::ValueType<bool>()) {
         SetValue<base::reflection::ValueType<bool>>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (reinterpret_cast<const CType*>(value->type) == base::reflection::ValueType<s32>()) {
+    } else if (value->type == base::reflection::ValueType<s32>()) {
         SetValue<base::reflection::ValueType<s32>>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (reinterpret_cast<const CType*>(value->type) == base::reflection::ValueType<base::math::CVector3D>()) {
+    } else if (value->type == base::reflection::ValueType<base::math::CVector3D>()) {
         SetValue<base::reflection::ValueType<base::math::CVector3D>>(&owner->blackboard, name, ValueData<void>(value));
-    } else if (fn_710009d52c(reinterpret_cast<const CType*>(value->type), base::reflection::ValueType<const char*>())) {
+    } else if (fn_710009d52c(value->type, base::reflection::ValueType<const char*>())) {
         CBlackboard* blackboard = &owner->blackboard;
         UnkReflValue text = ConvertReflValueToType(value, base::reflection::ValueType<const char*>());
         SetString(blackboard, name, ValueData<const char*>(&text));

@@ -27,7 +27,7 @@ UnkReflValue fn_71000e8044(UnkValueMap_l0e8044* self, const u64* key) {
         r.type = nullptr;
         r.kind = it->kind;
         const void* value = it->type == nullptr ? nullptr
-                            : (it->by_reference == 1 || *reinterpret_cast<const u64*>(it->type + 0x18) > 8)
+                            : (it->by_reference == 1 || it->type->m_size > 8)
                                 ? it->data
                                 : it;
         fn_71000a18d4(&r, reinterpret_cast<const base::reflection::CType*>(it->type), value, false);

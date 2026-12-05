@@ -1759,7 +1759,7 @@ struct UnkTypedRef {
 };
 }  // namespace base::reflection
 
-void fn_71000a16e0(base::reflection::UnkTypedRef* out, const char* type, void* data);
+void fn_71000a16e0(base::reflection::UnkTypedRef* out, const base::reflection::CType* type, void* data);
 bool fn_710009d7a8(const base::reflection::CType* type, base::reflection::UnkTypedRef* dst,
                    base::reflection::UnkTypedRef* src);
 
@@ -1782,10 +1782,10 @@ bool refl_GetKeyedValue(char* self, const UnkStrIdMember* key, void* out) {
     UnkReflValue* v = a->Find(*key);
     if (v == a->End())
         return false;
-    const char* type = v->type;
+    const CType* type = v->type;
     if (!type)
         return false;
-    void* p = v->by_reference == 1 || *reinterpret_cast<const u64*>(type + 0x18) > 8 ? v->data : v;
+    void* p = v->by_reference == 1 || type->m_size > 8 ? v->data : v;
     if (!p)
         return false;
     const CType* t = UnkFieldTraits<Tag>::type();

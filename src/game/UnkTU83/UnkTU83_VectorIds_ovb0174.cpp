@@ -227,12 +227,12 @@ struct UnkReflValueElem_b0174 {
         value.kind = other.value.kind;
         const void* src = nullptr;
         if (other.value.type) {
-            if (other.value.by_reference == 1 || *reinterpret_cast<const u64*>(other.value.type + 0x18) >= 9)
+            if (other.value.by_reference == 1 || other.value.type->m_size >= 9)
                 src = other.value.data;
             else
                 src = &other.value;
         }
-        fn_71000a18d4(&value, reinterpret_cast<const base::reflection::CType*>(other.value.type), src, false);
+        fn_71000a18d4(&value, other.value.type, src, false);
     }
     ~UnkReflValueElem_b0174() { fn_71000a1c60(&value); }
 };
@@ -317,12 +317,12 @@ UnkPropertyArrays* fn_71000d8088(UnkPropertyArrays* self, const UnkPropertyArray
             dst->kind = src->kind;
             const void* p = nullptr;
             if (src->type) {
-                if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) >= 9)
+                if (src->by_reference == 1 || src->type->m_size >= 9)
                     p = src->data;
                 else
                     p = src;
             }
-            fn_71000a18d4(dst, reinterpret_cast<const base::reflection::CType*>(src->type), p, false);
+            fn_71000a18d4(dst, src->type, p, false);
         }
         self->count = other->count;
         for (u64 i = 0; i < self->count; ++i) {

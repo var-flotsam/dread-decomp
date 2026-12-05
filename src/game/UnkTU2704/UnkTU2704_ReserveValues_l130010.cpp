@@ -31,7 +31,7 @@ void fn_7101130010(base::global::CRntVector<UnkReflValue>* self, u32 capacity) {
                     void* payload = nullptr;
                     if (src->type) {
                         payload = src;
-                        if (src->by_reference == 1 || *reinterpret_cast<const u64*>(src->type + 0x18) > 8)
+                        if (src->by_reference == 1 || src->type->m_size > 8)
                             payload = src->data;
                     }
                     if (released) {

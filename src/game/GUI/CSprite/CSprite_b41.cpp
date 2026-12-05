@@ -50,7 +50,7 @@ static inline UnkReflValue SetEnumByName_b41a3(char* obj, UnkReflValue* const* a
     const CStrId* id;
     if (!a->type)
         id = nullptr;
-    else if (a->by_reference == 1 || *reinterpret_cast<const u64*>(a->type + 0x18) > 8)
+    else if (a->by_reference == 1 || a->type->m_size > 8)
         id = static_cast<const CStrId*>(a->data);
     else
         id = reinterpret_cast<const CStrId*>(a);

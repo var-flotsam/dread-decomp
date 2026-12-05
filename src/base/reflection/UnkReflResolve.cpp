@@ -50,8 +50,7 @@ static inline bool IsKindOf(const CType* type, const base::reflection::CClass* (
 static inline void* ValueAddress(UnkReflValue* value) {
     if (!value->type)
         return nullptr;
-    return value->by_reference == 1 || *reinterpret_cast<const u64*>(value->type + 0x18) > 8 ? value->data
-                                                                                           : value;
+    return value->by_reference == 1 || value->type->m_size > 8 ? value->data : value;
 }
 
 static inline UnkReflTypedPtr NoPointee() {
@@ -63,7 +62,7 @@ static inline UnkReflTypedPtr NoPointee() {
 
 static inline UnkReflTypedPtr TypedAddress(UnkReflValue* value) {
     UnkReflTypedPtr r;
-    r.type = const_cast<char*>(value->type);
+    r.type = const_cast<char*>(reinterpret_cast<const char*>(value->type));
     r.ptr = ValueAddress(value);
     return r;
 }
@@ -100,7 +99,7 @@ UnkResolvedValue fn_7100ad7db8(const UnkTypedRef* ref, void* a, u32 b) {
         UnkTypedRef p;
         {
             UnkTypedRef src;
-            fn_71000a16e0(&src, reinterpret_cast<const char*>(ref->type), ref->ptr);
+            fn_71000a16e0(&src, ref->type, ref->ptr);
             fn_71000a1760(&p, &src);
         }
         target = ToRef(Pointee(p));
@@ -109,7 +108,7 @@ UnkResolvedValue fn_7100ad7db8(const UnkTypedRef* ref, void* a, u32 b) {
         UnkTypedRef p;
         {
             UnkTypedRef src;
-            fn_71000a16e0(&src, reinterpret_cast<const char*>(ref->type), ref->ptr);
+            fn_71000a16e0(&src, ref->type, ref->ptr);
             fn_71000a1760(&p, &src);
         }
         result = fn_7100ad8120(&p, a, b);
@@ -126,7 +125,7 @@ UnkResolvedValue fn_7100ad7db8(const UnkTypedRef* ref, void* a, u32 b) {
         result = fn_7100ad8238(&object, a, b);
         fn_71000a1c60(&v);
     }
-    if (result.value.type && IsKindOf(reinterpret_cast<const CType*>(result.value.type), fn_710009bedc)) {
+    if (result.value.type && IsKindOf(result.value.type, fn_710009bedc)) {
         UnkReflTypedPtr target = fn_710009c460(TypedAddress(&result.value));
         SetRef(&result.value, reinterpret_cast<const CType*>(target.type), target.ptr);
     }

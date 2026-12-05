@@ -33,7 +33,7 @@ static inline void DestroyPayload(UnkReflValue* dst) {
         void* payload = nullptr;
         if (dst->type) {
             payload = dst;
-            if (dst->by_reference == 1 || *reinterpret_cast<const u64*>(dst->type + 0x18) > 8)
+            if (dst->by_reference == 1 || dst->type->m_size > 8)
                 payload = dst->data;
         }
         if (released) {

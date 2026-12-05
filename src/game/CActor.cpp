@@ -51,17 +51,18 @@ UnkRefPtr fn_710023b580(void* member) {
         bool is_pointer = fn_710009d50c(type->refl_GetDynamicClass(), fn_710009bedc());
         if (!is_pointer) {
             fn_7100227448();
-            fn_710009d50c(reinterpret_cast<const CType*>(value.type), reinterpret_cast<const CType*>(g_unk_717269f450));
-            char* t = const_cast<char*>(value.type);
+            fn_710009d50c(value.type, reinterpret_cast<const CType*>(g_unk_717269f450));
+            const CType* t = value.type;
             void* addr = !t ? nullptr
-                            : (value.by_reference != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
-                                                                                                  : value.data;
+                            : (value.by_reference != 1 && t->m_size < 9) ? static_cast<void*>(&value)
+                                                                         : value.data;
             object = static_cast<UnkWeakTarget*>(addr);
         } else {
-            char* t = const_cast<char*>(value.type);
+            char* t = const_cast<char*>(reinterpret_cast<const char*>(value.type));
             void* addr = !t ? nullptr
-                            : (value.by_reference != 1 && *reinterpret_cast<u64*>(t + 0x18) < 9) ? static_cast<void*>(&value)
-                                                                                                  : value.data;
+                            : (value.by_reference != 1 && reinterpret_cast<const CType*>(t)->m_size < 9)
+                                  ? static_cast<void*>(&value)
+                                  : value.data;
             char* pointer_type = nullptr;
             if (fn_710009d50c(reinterpret_cast<const ReflectedObject*>(t)->refl_GetDynamicClass(), fn_710009bedc()))
                 pointer_type = t;
