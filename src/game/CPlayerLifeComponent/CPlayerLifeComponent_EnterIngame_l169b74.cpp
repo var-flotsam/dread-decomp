@@ -11,6 +11,7 @@
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkRecord_7101147868.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2569.h"
 #include "game/UnkTU2571.h"
 #include "types.h"
 
@@ -24,13 +25,9 @@ extern CStrId g_unk_7172a0a1d0 __attribute__((visibility("hidden")));
 extern CStrId g_unk_7172a0a1d8 __attribute__((visibility("hidden")));
 
 struct UnkCounters2571;
-struct UnkReporter_lec4454;
-struct UnkReportEntry_lec4454;
 struct UnkIdHolder_ovb0245;
 void fn_710118d308(void* gui);
 s64 fn_7100ec4ef8(void* self, UnkIdHolder_ovb0245* key);
-bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,
-                   CRntVector<UnkReportEntry_lec4454>* extra);
 void fn_7100ec6a24(UnkCounters2571* self, u32 index, u32 amount);
 
 struct UnkPlayerLifeSelf_l169b74 {

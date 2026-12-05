@@ -16,6 +16,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkRecord_7101147868.h"
 #include "game/UnkTU2553.h"
+#include "game/UnkTU2569.h"
 #include "game/UnkTU2571.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU437.h"
@@ -127,12 +128,8 @@ struct UnkReportBoard_l404c24 {
     CRntVector<UnkRecord_7101147868> records{0xf};
     bool flag_0x28 = true;
 };
-// Declared with the definition's exact types (src/game/UnkTU2569/fn_7100ec4454.cpp); the board and the
-// records are passed as those.
-struct UnkReporter_lec4454;
-struct UnkReportEntry_lec4454;
-bool fn_7100ec4454(UnkReporter_lec4454* self, u32 kind, CStrId a, CStrId b,
-                   CRntVector<UnkReportEntry_lec4454>* extra);
+// fn_7100ec4454 (game/UnkTU2569.h) takes the definition's own types; the board and the records are passed
+// as those.
 
 void fn_71004053b8(UnkCentralUnitAI_l404c24* self);
 
