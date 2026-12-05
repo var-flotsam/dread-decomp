@@ -1,6 +1,6 @@
 // CSamusMovementState::CParams' unit: while no state change is pending, sends the state machine a request that
 // the track fills in, or else picks its id from the movement's speed and flags. Names and layouts are placeholders.
-#include "../../../../src/game_s2/UnkSpitSend.h"
+#include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilitySpeedBooster.h"

@@ -1,7 +1,7 @@
 // CCentralUnitAIComponent's unit: after the base step, sends the owner's animation component two actions
 // (one unless an animation already plays), switches the game manager's music id and fades music, then stops
 // channel 7. Names and layouts are placeholders.
-#include "../../../src/game_s2/UnkSpitSend.h"
+#include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

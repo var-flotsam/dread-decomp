@@ -147,7 +147,7 @@ address,size,name,name_source,subsystem,status
 0x7100403a18,236,fn_7100403a18,unknown,game/ai?,O
 0x7100403b04,44,fn_7100403b04,unknown,game/ai?,O
 0x7100403b30,300,CCentralUnitAIComponent_CopyOwnerPositionAndForceOwnerAngle,inferred,game/ai?,O
-0x7100403c5c,1068,fn_7100403c5c,unknown,game/ai?,U
+0x7100403c5c,1068,fn_7100403c5c,unknown,game/ai?,O
 0x7100404088,52,fn_7100404088,unknown,game/ai?,O
 0x71004040bc,808,fn_71004040bc,unknown,game/ai?,U
 0x71004043e4,980,fn_71004043e4,unknown,game/ai?,U
@@ -5735,7 +5735,7 @@ address,size,name,name_source,subsystem,status
 0x71004ec294,416,CDropterAIComponent_InitDiveAttackAndCreateEffects,inferred,game/ai?,O
 0x71004ec434,448,fn_71004ec434,unknown,game/ai?,O
 0x71004ec5f4,288,fn_71004ec5f4,unknown,game/ai?,O
-0x71004ec714,1040,fn_71004ec714,unknown,game/ai?,U
+0x71004ec714,1040,fn_71004ec714,unknown,game/ai?,O
 0x71004ecb24,104,fn_71004ecb24,unknown,game/ai?,O
 0x71004ecb8c,1708,fn_71004ecb8c,unknown,game/ai?,U
 0x71004ed238,2960,fn_71004ed238,unknown,game/ai?,U
