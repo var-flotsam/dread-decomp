@@ -44,8 +44,6 @@ struct UnkPlace {
     UnkCmAttach* field_0x3c0;
 };
 
-// NON_MATCHING(minor): registers only: the x and y copied into the result go through w9/w8 where the
-// original uses w10/w9; passes tools/equiv_test.py.
 UnkVec3Bits fn_7100979a60(UnkPlace* self) {
     CVector2D xy;
     {
@@ -70,9 +68,10 @@ UnkVec3Bits fn_7100979a60(UnkPlace* self) {
             xy.y = off.y + xy.y;
         }
     }
+    f32 z = self->field_0x30->field_0x64;
     UnkVec3Bits r;
-    r.z = self->field_0x30->field_0x64;
     r.x = xy.x;
     r.y = xy.y;
+    r.z = z;
     return r;
 }
