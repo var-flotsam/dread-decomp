@@ -2,7 +2,7 @@
 // owner's animation the matching tracks and laying out or clearing the carpet segments.
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -173,7 +173,7 @@ void fn_71004c4194(UnkCarpetSelf_l4c4194* self) {
         PushSegment(self, false);
         UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(animation);
         self->field_0x77c = fn_7101177ea0(anim, kind);
-        unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(anim->field_0x80), g_unk_71726d7b60, 0.0f);
+        fn_710033187c(reinterpret_cast<PropertyBag*>(anim->field_0x80), g_unk_71726d7b60, 0.0f);
         mode4.id = 0;
         u64 hash = self->flip ? g_unk_7101649ab0 : g_unk_7101649aa8;
         mask4.id = UnkAll_SpitSend().value;

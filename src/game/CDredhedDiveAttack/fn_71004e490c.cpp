@@ -9,7 +9,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkShakernautId.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 using base::global::CStrId;
 
@@ -102,7 +102,7 @@ void fn_71004e490c(UnkDredhedDiveAttackStart* self) {
         fn_71011785a8(animation, &id, true, false);
         reinterpret_cast<UnkDredhedDiveCollider*>(fn_7100864194(collision, &g_unk_71726da328))->vf_0x60(0x100000);
     }
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(self->owner->animation->field_0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation->field_0x80),
                                 g_unk_71726da330, self->field_0x44);
     fn_71004e4a38(self, 0);
 }

@@ -3,7 +3,7 @@
 // into the owner's property bag. Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -41,7 +41,7 @@ struct UnkDredhedSource_l4e5448 {
 
 struct UnkDredhedBagHolder_l4e5448 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag field_0x80;
+    PropertyBag field_0x80;
 };
 
 struct UnkDredhedDiveDef_l4e5448 {
@@ -192,7 +192,7 @@ void fn_71004e5448(UnkDredhedDive_l4e5448* self, f32 dt) {
                     blend = from * (1.0f - ratio) + to * ratio;
             }
             self->field_0x44 = blend;
-            unk_prop_bag::fn_710033187c(&static_cast<UnkDredhedBagHolder_l4e5448*>(bag)->field_0x80,
+            fn_710033187c(&static_cast<UnkDredhedBagHolder_l4e5448*>(bag)->field_0x80,
                                         g_unk_71726da330, self->field_0x44);
         }
     }

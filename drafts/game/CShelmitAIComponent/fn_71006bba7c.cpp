@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
@@ -42,7 +42,7 @@ static inline UnkVec3f Position(UnkActor* actor, UnkMatrix44& m) {
     UnkVec3f pos = Xform(actor)->GetTranslation();
     UnkCopyMatrix(&m, g_unk_7101a1a680);
     if (UnkEntity* entity = static_cast<UnkEntity*>(actor->field_0x228)) {
-        u64 key = unk_prop_bag::Key(0xd58).data->Key();
+        u64 key = BagKey(0xd58).data->Key();
         if (fn_71011735e8(entity, &key, &m, 0))
             pos = UnkVec3f(m.m[3], m.m[7], m.m[11]);
     }
@@ -81,6 +81,6 @@ void fn_71006bba7c(UnkShelmitTurnAI_l6bba7c* self, UnkWeakTarget* target) {
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
     CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(animation->field_0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80),
                                 g_unk_71727071a0, angle * 180.0f / 3.141592653589793);
 }

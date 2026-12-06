@@ -1,7 +1,7 @@
 #include "types.h"
 #include "game/UnkTU1501.h"
 #include "game/UnkSamusSettings.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 extern "C" float powf(float, float);
 
@@ -9,7 +9,7 @@ extern base::global::CStrId g_unk_7172740fe8 __attribute__((visibility("hidden")
 
 struct UnkAnim_71009e801c {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag field_0x80;  // 0x80
+    PropertyBag field_0x80;  // 0x80
 };
 
 struct Unk0_71009e801c {
@@ -52,5 +52,5 @@ void fn_71009e801c(UnkMove_71009e801c* self, f32 dt) {
         self->field_0x2344 = 0.0f;
         self->field_0x2348 = false;
     }
-    unk_prop_bag::fn_710033187c(&self->field_0x30->field_0x220->field_0x80, g_unk_7172740fe8, value);
+    fn_710033187c(&self->field_0x30->field_0x220->field_0x80, g_unk_7172740fe8, value);
 }

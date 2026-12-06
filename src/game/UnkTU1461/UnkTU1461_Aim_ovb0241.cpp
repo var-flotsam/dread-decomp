@@ -7,7 +7,7 @@
 #include "base/math/CVector.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 extern char g_unk_717273bb60[] __attribute__((visibility("hidden")));
 
@@ -54,7 +54,7 @@ void fn_710099b9e0(UnkGrappleState_b9e0* self) {
     base::math::CVector2D flat;
     fn_710007b430(&flat, &delta);
     f32 angle = atan2f(flat.y, fabsf(flat.x));
-    unk_prop_bag::UnkPropBag* bag = reinterpret_cast<unk_prop_bag::UnkPropBag*>(self->owner->props + 0x80);
+    PropertyBag* bag = reinterpret_cast<PropertyBag*>(self->owner->props + 0x80);
     f32 degrees = static_cast<f32>(static_cast<f64>(angle * 180.0f) / 3.14159265358979323846);
-    unk_prop_bag::fn_710033187c(bag, *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_717273bb60), degrees);
+    fn_710033187c(bag, *reinterpret_cast<const base::global::CStrId*>(g_unk_717273bb60), degrees);
 }

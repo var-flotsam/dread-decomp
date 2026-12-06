@@ -2,7 +2,7 @@
 // up-down factors (+0x14ad0) toward the owner's velocity, scaled and in the owner's facing, and reports
 // them to the owner's value bag as "FrontBackFactor" and "UpDownFactor". Names and layouts are placeholders.
 #include <math.h>
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -14,7 +14,7 @@ void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
 
 struct UnkQuetzoaBagOwner_l64a8cc {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkQuetzoaMoveState_l64a8cc {
@@ -123,6 +123,6 @@ void fn_710064a8cc(UnkQuetzoaAI_l64a8cc* self, f32 dt) {
     fb.speed = moved + settle * Sign(moved);
     self->up_down = next_up_down;
 
-    unk_prop_bag::fn_710033187c(&bag_owner->bag, CStrId("FrontBackFactor", true), fb.value);
-    unk_prop_bag::fn_710033187c(&bag_owner->bag, CStrId("UpDownFactor", true), self->up_down);
+    fn_710033187c(&bag_owner->bag, CStrId("FrontBackFactor", true), fb.value);
+    fn_710033187c(&bag_owner->bag, CStrId("UpDownFactor", true), self->up_down);
 }

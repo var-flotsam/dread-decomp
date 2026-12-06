@@ -5,7 +5,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -126,8 +126,8 @@ static inline UnkHecathonFX_l5aa4b4* FindFx_l5aa4b4(UnkHecathonAI_l5aa4b4* self)
 }
 
 static inline void SetBag_l5aa4b4(UnkAnimationComponent* anim, const char* key, f32 value) {
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(anim->field_0x80),
-                                *reinterpret_cast<const unk_prop_bag::CStrId*>(key), value);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(anim->field_0x80),
+                  *reinterpret_cast<const base::global::CStrId*>(key), value);
 }
 
 static inline void SetBagFour_l5aa4b4(UnkAnimationComponent* anim, f32 value) {

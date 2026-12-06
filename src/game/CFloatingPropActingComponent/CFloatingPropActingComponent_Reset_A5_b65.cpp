@@ -4,7 +4,7 @@
 #include "game/CFloatingPropActingComponent.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 struct UnkFloatingProp_A5_b65 {
     u8 pad_0x0[0x40];
@@ -13,6 +13,6 @@ struct UnkFloatingProp_A5_b65 {
 
 void fn_71007e662c(UnkFloatingProp_A5_b65* self) {
     char* target = reinterpret_cast<char*>(self->handle ? self->handle->target : nullptr);
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(target + 0x80),
-                                *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_717271f800), 0.0f);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(target + 0x80),
+                  *reinterpret_cast<const base::global::CStrId*>(g_unk_717271f800), 0.0f);
 }

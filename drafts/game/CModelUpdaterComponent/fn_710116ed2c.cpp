@@ -4,14 +4,13 @@
 #include <algorithm>
 
 #include "../../../src/game_s7/UnkIter.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkModelEvent_ovb0032;
 
@@ -33,32 +32,32 @@ struct UnkBagValue_l16ed2c {
     s32 type;  // 'f' float, 'i' int, 's' string
 };
 
-static inline UnkBagValue_l16ed2c* Values_l16ed2c(UnkPropBag& bag) {
-    return reinterpret_cast<UnkBagValue_l16ed2c*>(bag.values.data);
+static inline UnkBagValue_l16ed2c* Values_l16ed2c(PropertyBag& bag) {
+    return reinterpret_cast<UnkBagValue_l16ed2c*>(bag.records.data);
 }
 
 // The value named `id`, or the end of the values when there is none.
-static inline UnkBagValue_l16ed2c* FindValue_l16ed2c(UnkPropBag& bag, const CStrId& id) {
+static inline UnkBagValue_l16ed2c* FindValue_l16ed2c(PropertyBag& bag, const CStrId& id) {
     UnkBagValue_l16ed2c* values = Values_l16ed2c(bag);
     u64 key = id.data->Key();
     UnkIter<UnkBagValue_l16ed2c> first{values};
-    UnkIter<UnkBagValue_l16ed2c> last{&values[bag.values.count]};
+    UnkIter<UnkBagValue_l16ed2c> last{&values[bag.records.count]};
     return std::find_if(first, last, [key](const UnkBagValue_l16ed2c& v) { return v.key == key; }).p;
 }
 
-static inline UnkBagValue_l16ed2c* End_l16ed2c(UnkPropBag& bag) {
-    return &Values_l16ed2c(bag)[bag.values.count];
+static inline UnkBagValue_l16ed2c* End_l16ed2c(PropertyBag& bag) {
+    return &Values_l16ed2c(bag)[bag.records.count];
 }
 
 // Reads `size` bytes of the value `it` into `dest`.
-static inline void Read_l16ed2c(UnkPropBag& bag, const UnkBagValue_l16ed2c* it, void* dest, u64 size) {
-    CRntFile_Seek(&bag.lock, it->offset, 0);
-    fn_710007c70c(&bag.lock, dest, size);
+static inline void Read_l16ed2c(PropertyBag& bag, const UnkBagValue_l16ed2c* it, void* dest, u64 size) {
+    CRntFile_Seek(&bag.stream, it->offset, 0);
+    fn_710007c70c(&bag.stream, dest, size);
 }
 
 void fn_710116ed2c(UnkModelEvent_ovb0032* out, void* source) {
     UnkModelEventView_l16ed2c* event = reinterpret_cast<UnkModelEventView_l16ed2c*>(out);
-    UnkPropBag& bag = *static_cast<UnkPropBag*>(source);
+    PropertyBag& bag = *static_cast<PropertyBag*>(source);
     {
         s32 value;
         CStrId id("PosX", true);
@@ -142,7 +141,7 @@ void fn_710116ed2c(UnkModelEvent_ovb0032* out, void* source) {
         CStrId id("Node", true);
         UnkBagValue_l16ed2c* it = FindValue_l16ed2c(bag, id);
         if (it != End_l16ed2c(bag) && it->type == 's')
-            node = reinterpret_cast<const char*>(bag.lock.data) + it->offset;
+            node = reinterpret_cast<const char*>(bag.stream.data) + it->offset;
     }
     if (node)
         event->node = CStrId(node, true);

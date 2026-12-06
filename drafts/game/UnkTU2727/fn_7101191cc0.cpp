@@ -16,21 +16,20 @@
 #include "game/CBossAIComponent.h"
 #include "game/UnkModeFlags.h"
 #include "game_s2/WeakHandle.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "types.h"
 
 using base::global::CName;
 using base::global::CRntString;
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkMenuItem_ovb0186;
 void fn_7100b34488(UnkMenuItem_ovb0186* self);
-void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, UnkPropBag* bag);
+void fn_7101192420(UnkGuiRoot* root, UnkMenuItem_ovb0186* item, const CStrId* id, PropertyBag* bag);
 void fn_7100e02988(UnkGameManager* manager);
 
 // Loads the composition `name` from the script `path` with the properties in `bag`.
-UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntString& path, UnkPropBag* bag);
+UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntString& path, PropertyBag* bag);
 // The direct child of the container whose name's hash is `id`, or null.
 UnkGuiDisplayObject* fn_71011d99ac(UnkGuiDisplayObject* container, u64 id);
 
@@ -104,7 +103,7 @@ static inline void HideBackgrounds(UnkGuiDisplayObject* menu) {
     }
 }
 
-static inline UnkWeakTarget* CreateMainMenu(UnkGuiRoot* root, const CStrId& name, UnkPropBag* bag) {
+static inline UnkWeakTarget* CreateMainMenu(UnkGuiRoot* root, const CStrId& name, PropertyBag* bag) {
     UnkWeakTarget* object = static_cast<UnkWeakTarget*>(AllocateObject(0x558, 0xc));
     fn_7100b34488(reinterpret_cast<UnkMenuItem_ovb0186*>(object));
     if (object)
@@ -114,7 +113,7 @@ static inline UnkWeakTarget* CreateMainMenu(UnkGuiRoot* root, const CStrId& name
 }
 
 bool fn_7101191cc0(UnkMenuOwner* self, const char** args) {
-    UnkPropBag bag;
+    PropertyBag bag;
     fn_710050f4ac(&bag, CStrId("Enabled", true), true);
     fn_710050f4ac(&bag, CStrId("Focusable", true), true);
 

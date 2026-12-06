@@ -1,13 +1,13 @@
 // Looks up the start point to use: the object's own start point id, unless the current scenario
 // overrides it (the script call fills a property bag with the result, read back as a string),
 // then the start point registered under the id's hash. Layouts are placeholders.
-#include "../game_s7/UnkPropBagS7.h"
+#include "../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2553.h"
 
-using namespace unk_prop_bag;
+using base::global::CStrId;
 
 // A string with 0x80 bytes of inline storage (as in fn_7100ae9a10).
 struct UnkInlineString_e01680 {
@@ -19,8 +19,8 @@ struct UnkInlineString_e01680 {
     u32 field_0xc0;
 };
 
-bool fn_7100e03d78(UnkPropBag* bag, const char* function, const char* args, ...);  // runs a script call
-bool fn_7100e03f50(UnkPropBag* bag, const u64* key, UnkInlineString_e01680* out, bool flag);  // reads a string
+bool fn_7100e03d78(PropertyBag* bag, const char* function, const char* args, ...);  // runs a script call
+bool fn_7100e03f50(PropertyBag* bag, const u64* key, UnkInlineString_e01680* out, bool flag);  // reads a string
 
 
 struct UnkObj_7100e01680 {
@@ -50,7 +50,7 @@ struct UnkHashedName {
 void* fn_7100e01680(UnkObj_7100e01680* self) {
     UnkBuiltId_e01680 built(self->field_0x518);
     CStrId& id = built.id;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (fn_7100e03d78(&bag, "CurrentScenario.GetStartPointOverride", "")) {
         UnkInlineString_e01680 s;
         auto* str = reinterpret_cast<base::global::CRntString*>(&s);

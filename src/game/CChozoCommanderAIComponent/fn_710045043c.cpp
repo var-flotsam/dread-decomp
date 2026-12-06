@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 #include "../../game_s2/UnkSpitSend.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -88,7 +88,7 @@ struct UnkCamHolder_l45043c {
 
 struct UnkAnimBag_l45043c {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkCommanderAI_l45043c {
@@ -176,9 +176,9 @@ void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {
         f32 lo = self->aim_y - step;
         self->aim_y = dir.y > lo ? dir.y : lo;
     }
-    unk_prop_bag::UnkPropBag* bag = &static_cast<UnkAnimBag_l45043c*>(anim)->bag;
-    unk_prop_bag::fn_710033187c(bag, g_unk_71726c9510[1], self->aim_x);
-    unk_prop_bag::fn_710033187c(bag, g_unk_71726c9510[0], self->aim_y);
+    PropertyBag* bag = &static_cast<UnkAnimBag_l45043c*>(anim)->bag;
+    fn_710033187c(bag, g_unk_71726c9510[1], self->aim_x);
+    fn_710033187c(bag, g_unk_71726c9510[0], self->aim_y);
 
     if (fn_710117ae38(static_cast<UnkAnimationComponent*>(anim), 0x1926dfc8432a8bb9, false)) {
         UnkActor* target = fn_7100d7c990(self->owner);

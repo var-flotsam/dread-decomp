@@ -8,7 +8,7 @@
 // attack-fail track on the animation resets the facing to 90 and stops the attack at +0x146c8.
 // Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -89,7 +89,7 @@ struct UnkObsyMover_b0129b {
 
 struct UnkObsyCtrl_b0129b {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
 };
 
 struct UnkObsyOwner_b0129b {
@@ -158,7 +158,7 @@ void fn_710062cd74(UnkObsydomithonAI_b0129b* self, f32 angle) {
     else
         facing->target_angle = facing->facing;
     if (UnkObsyCtrl_b0129b* ctrl = self->owner->ctrl)
-        unk_prop_bag::fn_710033187c(&ctrl->bag, g_unk_71726f9428, facing->facing);
+        fn_710033187c(&ctrl->bag, g_unk_71726f9428, facing->facing);
 }
 
 extern CStrId g_unk_71726f9428 __attribute__((visibility("hidden")));
@@ -168,7 +168,7 @@ bool fn_7100c978dc(void* track, const base::reflection::CClass* cls);
 
 struct UnkObsyCtrl_b0129c {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
 };
 
 struct UnkObsyOwner_b0129c {
@@ -236,7 +236,7 @@ bool fn_710062f490(UnkObsydomithonAI_b0129c* self, UnkTrackEvent_b0129c* event) 
         if (fn_710117b348(animation, fn_7100c0d1d8())) {
             facing->facing = 90.0f;
             if (auto* ctrl = reinterpret_cast<UnkObsyCtrl_b0129c*>(self->owner->animation))
-                unk_prop_bag::fn_710033187c(&ctrl->bag, g_unk_71726f9428, 90.0f);
+                fn_710033187c(&ctrl->bag, g_unk_71726f9428, 90.0f);
             fn_710062a268(self->attack, false);
         }
     }

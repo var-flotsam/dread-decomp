@@ -1,7 +1,7 @@
 // GUI::CList unit: an entry of the list was pressed. Unless the event is already handled, selects the
 // entry the event comes from (by name), sends the list's handlers a kind-0x11 event naming the entry and
 // "ActivationButton", and marks the event handled. Names and layouts are placeholders.
-#include "../../../game_s7/UnkPropBagS7.h"
+#include "../../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -84,14 +84,14 @@ void CList_SelectEventSourceItemAndSendActivation(UnkList_l1ffe00* self, UnkList
         return;
     UnkListItem_l1ffe00* item = event->source->item;
     self->SelectByName(item->name);
-    unk_prop_bag::UnkPropBag bag;
-    unk_prop_bag::fn_710050e4dc(&bag, TableId(0x3ec), Text(item->name));
+    PropertyBag bag;
+    fn_710050e4dc(&bag, TableId(0x3ec), Text(item->name));
     {
         const CStrId& key = TableId(0xcb);
         base::UnkNamedEntry button;
         CRntString_ConstructFromCString(&button, "ActivationButton");
         const char* text = reinterpret_cast<base::global::CRntString*>(&button)->data;
-        unk_prop_bag::fn_710050e4dc(&bag, key, text ? text : g_empty_text);
+        fn_710050e4dc(&bag, key, text ? text : g_empty_text);
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&button));
     }
     s32 kind = 0x11;

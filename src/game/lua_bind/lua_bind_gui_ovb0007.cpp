@@ -5,7 +5,7 @@
 // forwards them to the GUI root (g_unk_717271e8f8), the game manager (g_unk_7101d47310) or the
 // display object itself, and returns no results. Names and layouts are placeholders.
 #include "../../../lib/lua/lua.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkCloneRecords.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CBaseObject.h"
@@ -48,8 +48,6 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using unk_prop_bag::Key;
-using unk_prop_bag::UnkPropBag;
 
 // The display object at argument `index` (not decompiled yet).
 UnkGuiDisplayObject* fn_710109b870(lua_State* L, int index);
@@ -281,7 +279,7 @@ int CreateMSCPInstanceEx(lua_State* L) {
 int DispatchEvent(lua_State* L) {
     const char* name = g_empty_text;
     s32 kind;
-    UnkPropBag* bag = new (AllocateObject(sizeof(UnkPropBag), 0xc)) UnkPropBag;
+    PropertyBag* bag = new (AllocateObject(sizeof(PropertyBag), 0xc)) PropertyBag;
     if (UnkGuiDisplayObject* object = fn_710109b870(L, 1)) {
         if (fn_71010c0270(L, "_st", &name, bag)) {
             s32 result;
@@ -349,13 +347,13 @@ int AddFont(lua_State* L) {
 }
 }  // namespace lua_bind
 
-UnkGuiHandle fn_71011b685c(UnkGuiRoot* root, const CRntString& name, const CRntString& path, UnkPropBag* bag);
+UnkGuiHandle fn_71011b685c(UnkGuiRoot* root, const CRntString& name, const CRntString& path, PropertyBag* bag);
 
 namespace lua_bind {
 int CreateCompInstanceEx(lua_State* L) {
     const char* name = g_empty_text;
     const char* path = g_empty_text;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (fn_71010c0270(L, "sst", &name, &path, &bag)) {
         UnkGuiDisplayObject* object =
             fn_71011b685c(g_unk_717271e8f8, CRntString(name), CRntString(path), &bag).Get();
@@ -366,13 +364,13 @@ int CreateCompInstanceEx(lua_State* L) {
 }
 }  // namespace lua_bind
 
-UnkGuiDisplayObject* fn_71011b5aa4(UnkGuiRoot* root, const CStrId& name, const CRntString& path, UnkPropBag* bag);
+UnkGuiDisplayObject* fn_71011b5aa4(UnkGuiRoot* root, const CStrId& name, const CRntString& path, PropertyBag* bag);
 
 namespace lua_bind {
 int CreateDisplayObjectEx(lua_State* L) {
     const char* name = g_empty_text;
     const char* path = g_empty_text;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (fn_71010c0270(L, "sst", &name, &path, &bag)) {
         UnkGuiDisplayObject* object = fn_71011b5aa4(g_unk_717271e8f8, CStrId(name, true), CRntString(path), &bag);
         if (object)
@@ -382,10 +380,10 @@ int CreateDisplayObjectEx(lua_State* L) {
 }
 
 int CreateHUDRoot(lua_State* L) {
-    UnkPropBag bag;
-    unk_prop_bag::fn_710050f4ac(&bag, CStrId("Enabled", true), false);
-    unk_prop_bag::fn_710050f4ac(&bag, CStrId("Focusable", true), true);
-    unk_prop_bag::fn_7100aa3b9c(&bag, CStrId("FocusIdx", true), -1);
+    PropertyBag bag;
+    fn_710050f4ac(&bag, CStrId("Enabled", true), false);
+    fn_710050f4ac(&bag, CStrId("Focusable", true), true);
+    fn_7100aa3b9c(&bag, CStrId("FocusIdx", true), -1);
     UnkGuiDisplayObject* menu = fn_71011b685c(g_unk_717271e8f8, CRntString("IngameMenuComposition"),
                                               CRntString("IngameMenuComposition"), &bag)
                                     .Get();
@@ -400,7 +398,7 @@ namespace lua_bind {
 int CreateDisplayObject(lua_State* L) {
     const char* name = g_empty_text;
     const char* path = g_empty_text;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (UnkGuiDisplayObject* parent = fn_710109b870(L, 1)) {
         if (fn_71010c0270(L, "_sst", &name, &path, &bag)) {
             UnkGuiDisplayObject* child =
@@ -449,14 +447,14 @@ int WriteEmmyDeathToBlackboard(lua_State* L) {
     s32 count = 0;
     CBlackboard* data = &reinterpret_cast<UnkGameManagerData_b0007*>(g_unk_7101d47310)->blackboard;
     {
-        const CStrId& section = Key(0x1150);
+        const CStrId& section = BagKey(0x1150);
         UnkQualifiedId& name = Qid(g_unk_71727593f8);
         if (CBlackboard::CSection* s = fn_7101047270(data, section))
             fn_7100395a30(s, &name, &count);
     }
     ++count;
     {
-        const CStrId& section = Key(0x1150);
+        const CStrId& section = BagKey(0x1150);
         UnkQualifiedId& name = Qid(g_unk_71727593f8);
         SetSectionInt(data, section, name, &count);
     }

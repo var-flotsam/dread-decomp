@@ -5,29 +5,21 @@
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"
-#include "../../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/PropertyBag.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkActionInstance_ovb0073;
 void fn_7100c95f74(UnkActionInstance_ovb0073* self, u32 a, bool b, f32 t);
 
-// A property: where it is in the bag's stream, the hash of its name and its type.
-struct UnkPropValue_lb90594 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'f' for a float
-};
-
 struct UnkPropOwner_lb90594 {
     u8 pad_0x0[0x80];
-    UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkAimRange_lb90594 {
@@ -59,26 +51,22 @@ struct UnkAimAngToFrame_lb90594 {
     UnkAimOwner_lb90594* owner;  // 0x18
 };
 
-static inline UnkPropValue_lb90594* Values_lb90594(UnkPropBag& bag) {
-    return reinterpret_cast<UnkPropValue_lb90594*>(bag.values.data);
-}
-
-// The property whose name hashes to `key`, or the end of the values when there is none.
-static inline UnkPropValue_lb90594* FindValue_lb90594(UnkPropBag& bag, u64 key) {
-    UnkPropValue_lb90594* values = Values_lb90594(bag);
-    UnkIter<UnkPropValue_lb90594> first{values};
-    UnkIter<UnkPropValue_lb90594> last{&values[bag.values.count]};
-    return std::find_if(first, last, [key](const UnkPropValue_lb90594& v) { return v.key == key; }).p;
+// The record of the value whose name hashes to `key`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_lb90594(PropertyBag& bag, u64 key) {
+    PropertyRecord* records = bag.records.data;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[bag.records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 void CAIAimAngToFrameAction_ApplyAnglePropertyAsFrame(UnkAimAngToFrame_lb90594* self) {
     static CStrId s_angle("Angle", true);
     f32 angle = 0.0f;
-    UnkPropBag& bag = self->owner->props->bag;
-    UnkPropValue_lb90594* it = FindValue_lb90594(bag, s_angle.data->Key());
-    if (it != &Values_lb90594(bag)[bag.values.count] && it->type == 'f') {
-        CRntFile_Seek(&bag.lock, it->offset, 0);
-        fn_710007c70c(&bag.lock, &angle, 4);
+    PropertyBag& bag = self->owner->props->bag;
+    PropertyRecord* it = FindRecord_lb90594(bag, s_angle.data->Key());
+    if (it != &bag.records.data[bag.records.count] && it->kind == 'f') {
+        CRntFile_Seek(&bag.stream, it->position, 0);
+        fn_710007c70c(&bag.stream, &angle, 4);
         if (__builtin_isnan(angle))
             angle = 0.0f;
     }

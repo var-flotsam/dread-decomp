@@ -3,7 +3,7 @@
 // and a string each), an empty sound handle and the name "MAINMENU". Names and layouts are placeholders.
 #include <new>
 
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2725.h"
@@ -23,7 +23,7 @@ struct UnkMenuText_l1902d4 {
 };
 
 struct UnkMenuEntry_l1902d4 {
-    unk_prop_bag::UnkPropBag bag;  // 0x0
+    PropertyBag bag;  // 0x0
     bool field_0x88 = false;
     u8 pad_0x89[3];
     u8 field_0x8c[0x25] = {};

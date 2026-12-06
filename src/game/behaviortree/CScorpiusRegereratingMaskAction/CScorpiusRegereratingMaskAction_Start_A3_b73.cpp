@@ -4,7 +4,7 @@
 // to whether the class's track 0xf4061ff25a2163d6 (fn_7101177d2c) has the kind 0x9f3eb4d219b29df9, clears +0x30,
 // puts 1.0 into the class's bag (+0x80) under the key g_unk_7172703bd8 and sets +0xac of the tunable
 // g_unk_7172790a08 to 1. Names and layouts are placeholders.
-#include "../../../game_s7/UnkPropBagS7.h"
+#include "../../../game_s7/PropertyBagS7.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
@@ -85,7 +85,7 @@ void fn_710068ce30(UnkMaskStart_A3_b73* self) {
     bool kind = t->kind->kind == 0x9f3eb4d219b29df9;
     self->field_0x30 = 0;
     self->field_0x2c = kind;
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(self->owner->field_0x220 + 0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->field_0x220 + 0x80),
                                 *reinterpret_cast<const base::global::CStrId*>(g_unk_7172703bd8), 1.0f);
     reinterpret_cast<UnkMaskTunable_A3_b73*>(&g_unk_7172790a08)->field_0xac = 1.0f;
 }

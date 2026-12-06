@@ -6,7 +6,7 @@
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -195,8 +195,8 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                             UnkGrappleTrackRecord_l4990ac* track =
                                 reinterpret_cast<UnkGrappleTrackRecord_l4990ac*>(query.result);
                             f32 factor = track->kind == 1 ? query.value / (track->end - track->start) : 0.0f;
-                            unk_prop_bag::fn_710033187c(
-                                reinterpret_cast<unk_prop_bag::UnkPropBag*>(animation->field_0x80),
+                            fn_710033187c(
+                                reinterpret_cast<PropertyBag*>(animation->field_0x80),
                                 CStrId("Factor", true), factor);
                         }
                     }

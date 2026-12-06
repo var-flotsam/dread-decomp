@@ -3,11 +3,10 @@
 // one), then moves the value towards zero by twice `dt`, without crossing it. Names and layouts
 // are placeholders.
 #include "base/global/CStrId.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkHydrogigaOwner_A3_b66 {
     u8 pad_0x0[0x220];
@@ -23,7 +22,7 @@ struct UnkHydrogigaAI_A3_b66 {
 
 void CHydrogigaAIComponent_PublishAndDecayValue(UnkHydrogigaAI_A3_b66* self, f32 dt) {
     if (char* component = self->owner->field_0x220) {
-        UnkPropBag* bag = reinterpret_cast<UnkPropBag*>(component + 0x80);
+        PropertyBag* bag = reinterpret_cast<PropertyBag*>(component + 0x80);
         CStrId key("Value", true);
         fn_710033187c(bag, key, self->value);
     }

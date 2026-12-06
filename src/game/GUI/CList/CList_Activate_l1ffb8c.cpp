@@ -2,7 +2,7 @@
 // entry (playing the selection sound when the list is not quiet) and, if the entry leaves it unhandled,
 // sends the list's handlers a kind-0x11 event naming the entry and "ActivationButton"; then marks the
 // event handled. Names and layouts are placeholders.
-#include "../../../game_s7/UnkPropBagS7.h"
+#include "../../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -95,14 +95,14 @@ void CList_ActivateSelectedItem(UnkList_l1ffb8c* self, UnkListEvent_l1ffb8c* eve
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172a10df0);
         item->vf_0xf0(event);
         if (!event->handled) {
-            unk_prop_bag::UnkPropBag bag;
-            unk_prop_bag::fn_710050e4dc(&bag, TableId(0x3ec), Text(item->name));
+            PropertyBag bag;
+            fn_710050e4dc(&bag, TableId(0x3ec), Text(item->name));
             {
                 const CStrId& key = TableId(0xcb);
                 base::UnkNamedEntry button;
                 CRntString_ConstructFromCString(&button, "ActivationButton");
                 const char* text = reinterpret_cast<base::global::CRntString*>(&button)->data;
-                unk_prop_bag::fn_710050e4dc(&bag, key, text ? text : g_empty_text);
+                fn_710050e4dc(&bag, key, text ? text : g_empty_text);
                 CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&button));
             }
             s32 kind = 0x11;

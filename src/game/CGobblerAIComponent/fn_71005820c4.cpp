@@ -6,7 +6,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkBehaviorTree.h"
 
 using UnkGobblerAnim = UnkAnimationComponent;
@@ -57,8 +57,8 @@ void fn_71005820c4(UnkGobblerComponent* self, f32 dt) {
     f32 c = (__builtin_isgreater(d, lo) || __builtin_isunordered(d, lo)) ? m : lo;
     // fn_710033187c takes one float; the original leaves 1, hi and m in s1-s3 at the call, which only
     // these three unused extra arguments reproduce (the port's callee ignores them).
-    using Set = void (*)(unk_prop_bag::UnkPropBag*, const unk_prop_bag::CStrId&, f32, f32, f32, f32);
-    reinterpret_cast<Set>(&unk_prop_bag::fn_710033187c)(
-        reinterpret_cast<unk_prop_bag::UnkPropBag*>(target2->field_0x80),
-        *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_71726e5148), 1.0f - (c - lo) / (hi - lo), 1.0f, hi, m);
+    using Set = void (*)(PropertyBag*, const base::global::CStrId&, f32, f32, f32, f32);
+    reinterpret_cast<Set>(&fn_710033187c)(
+        reinterpret_cast<PropertyBag*>(target2->field_0x80),
+        *reinterpret_cast<const base::global::CStrId*>(g_unk_71726e5148), 1.0f - (c - lo) / (hi - lo), 1.0f, hi, m);
 }

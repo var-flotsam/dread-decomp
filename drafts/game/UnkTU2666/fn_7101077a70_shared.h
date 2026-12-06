@@ -2,12 +2,11 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkGameManager.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "types.h"
 #include "base/UnkVtableList.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct lua_State;
 s32 fn_71010c0270(lua_State* L, const char* fmt, ...);

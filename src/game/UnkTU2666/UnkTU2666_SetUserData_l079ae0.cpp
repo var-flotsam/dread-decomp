@@ -4,12 +4,12 @@
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"
-#include "../../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
 #include "game/CBlackboard.h"
+#include "game/PropertyBag.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2666.h"
 #include "game/UnkTU2677.h"
@@ -19,36 +19,24 @@
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkUserDataOwner;
 
-// A value in the bag: where it is in the bag's stream, the hash of its name and its type.
-struct UnkBagValue_l079ae0 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'b' for a bool
-};
-
-static inline UnkBagValue_l079ae0* Values_l079ae0(UnkPropBag& bag) {
-    return reinterpret_cast<UnkBagValue_l079ae0*>(bag.values.data);
-}
-
-// The value named `id`, or the end of the values when there is none.
-static inline UnkBagValue_l079ae0* FindValue_l079ae0(UnkPropBag& bag, const CStrId& id) {
-    UnkBagValue_l079ae0* values = Values_l079ae0(bag);
+// The record of the value named `id`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_l079ae0(PropertyBag& bag, const CStrId& id) {
+    PropertyRecord* records = bag.records.data;
     u64 key = id.data->Key();
-    UnkIter<UnkBagValue_l079ae0> first{values};
-    UnkIter<UnkBagValue_l079ae0> last{&values[bag.values.count]};
-    return std::find_if(first, last, [key](const UnkBagValue_l079ae0& v) { return v.key == key; }).p;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[bag.records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 // Reads the bool named `id` from the bag into `out`, when the bag has one.
-static inline void ReadBool_l079ae0(UnkPropBag& bag, const CStrId& id, bool* out) {
-    UnkBagValue_l079ae0* it = FindValue_l079ae0(bag, id);
-    if (it != &Values_l079ae0(bag)[bag.values.count] && it->type == 'b') {
-        CRntFile_Seek(&bag.lock, it->offset, 0);
-        fn_710007c70c(&bag.lock, out, 1);
+static inline void ReadBool_l079ae0(PropertyBag& bag, const CStrId& id, bool* out) {
+    PropertyRecord* it = FindRecord_l079ae0(bag, id);
+    if (it != &bag.records.data[bag.records.count] && it->kind == 'b') {
+        CRntFile_Seek(&bag.stream, it->position, 0);
+        fn_710007c70c(&bag.stream, out, 1);
     }
 }
 
@@ -67,7 +55,7 @@ namespace lua_bind {
 s32 SetDifficultyModesUnlocked(lua_State* L) {
     bool first;
     bool second;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (!fn_71010c0270(L, "t", &bag))
         return 0;
     first = false;

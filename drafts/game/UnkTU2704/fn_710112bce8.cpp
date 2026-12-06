@@ -2,6 +2,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "game/PropertyBag.h"
 #include "types.h"
 
 using base::global::CRntFile;
@@ -18,26 +19,11 @@ struct UnkPropKeyRef {
     UnkPropKey* target;
 };
 
-struct UnkPropEntry {
-    u64 offset;
-    u64 key;
-    u32 type;
-    u32 pad_0x14;
-};
-
-struct UnkPropBag {
-    UnkPropEntry* entries;
-    u32 count;
-    u32 pad_0xc;
-    u8 pad_0x10[0x18];
-    CRntFile file;
-};
-
-bool fn_710112bce8(UnkPropBag* bag, UnkPropKeyRef* ref, CStrId* out) {
-    UnkPropEntry* end = bag->entries + bag->count;
-    UnkPropEntry* it = bag->entries;
+bool fn_710112bce8(PropertyBag* bag, UnkPropKeyRef* ref, CStrId* out) {
+    PropertyRecord* end = bag->records.data + bag->records.count;
+    PropertyRecord* it = bag->records.data;
     u64 key = ref->target->key;
-    if (bag->count != 0 && it->key != key) {
+    if (bag->records.count != 0 && it->key != key) {
         for (;;) {
             if (++it == end)
                 return false;
@@ -45,11 +31,11 @@ bool fn_710112bce8(UnkPropBag* bag, UnkPropKeyRef* ref, CStrId* out) {
                 break;
         }
     }
-    if (it == end || it->type != 0x73)
+    if (it == end || it->kind != 's')
         return false;
-    CRntFile_Seek(&bag->file, it->offset, 0);
+    CRntFile_Seek(&bag->stream, it->position, 0);
     char buf[0x100];
-    fn_710007ca94(&bag->file, buf);
+    fn_710007ca94(&bag->stream, buf);
     CStrId id(buf, true);
     out->ReleaseAndTake(id);
     return true;

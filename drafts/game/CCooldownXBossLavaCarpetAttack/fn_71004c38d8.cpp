@@ -1,7 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit (tools/tu_map.py): the attack's update. After the base update, steps the
 // carpet's phase (+0x1c8) on the owner's animation, writes the result into the animation's values, runs down the
 // timers of the active carpet segments and hands on to fn_71004c493c. Names and layouts are placeholders.
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "UnkClone.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -102,7 +102,7 @@ static_assert(__builtin_offsetof(UnkCarpetSelf_l4c38d8, segments) == 0x1d8, "lay
 static_assert(__builtin_offsetof(UnkCarpetSelf_l4c38d8, field_0x77c) == 0x77c, "layout");
 
 static inline void SetValue(UnkAnimationComponent* anim, const CStrId& key, f32 value) {
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(anim->field_0x80), key, value);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(anim->field_0x80), key, value);
 }
 
 static inline bool InLavaTrack(UnkAnimationComponent* anim) { return fn_710117b348(anim, fn_7100bf9a78()); }

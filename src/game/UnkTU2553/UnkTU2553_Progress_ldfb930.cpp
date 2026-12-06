@@ -4,12 +4,12 @@
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"
-#include "../../game_s7/UnkPropBagS7.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"
+#include "game/PropertyBag.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkItemProperties.h"
@@ -19,34 +19,22 @@
 
 using base::global::CRntFile;
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 // Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
-
-// A value a script call returned: where it is in the bag's stream, the hash of its name and its type.
-struct UnkScriptValue_ldfb930 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'i' for an integer
-};
+bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 
 struct UnkIdHash_ldfb930 {
     u8 pad_0x0[0x30];
     u64 hash;
 };
 
-static inline UnkScriptValue_ldfb930* Values_ldfb930(UnkPropBag& results) {
-    return reinterpret_cast<UnkScriptValue_ldfb930*>(results.values.data);
-}
-
-// The value named `id`, or the end of the values when there is none.
-static inline UnkScriptValue_ldfb930* FindValue_ldfb930(UnkPropBag& results, const CStrId& id) {
-    UnkScriptValue_ldfb930* values = Values_ldfb930(results);
+// The record of the value named `id`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_ldfb930(PropertyBag& results, const CStrId& id) {
+    PropertyRecord* records = results.records.data;
     u64 key = reinterpret_cast<UnkIdHash_ldfb930*>(id.data)->hash;
-    UnkIter<UnkScriptValue_ldfb930> first{values};
-    UnkIter<UnkScriptValue_ldfb930> last{&values[results.values.count]};
-    return std::find_if(first, last, [key](const UnkScriptValue_ldfb930& v) { return v.key == key; }).p;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[results.records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 static inline const UnkQualifiedId& DefId_ldfb930(UnkPropertyEx<>& def) {
@@ -59,14 +47,14 @@ static inline const UnkQualifiedId& DefId_ldfb930(UnkPropertyEx<>& def) {
 s32 fn_7100dfb930() {
     UnkGameManager* manager = g_unk_7101d47310;
     f32 ratio = 0.0f;
-    UnkPropBag results;
+    PropertyBag results;
     if (CallScriptFunctionByName(&results, "Init.GetMaxGameProgressStats", g_empty_text)) {
         const UnkQualifiedId& name = DefId_ldfb930(g_unk_71727590f8);
         s32 total = 0;
-        UnkScriptValue_ldfb930* it = FindValue_ldfb930(results, name.id);
-        if (it != &Values_ldfb930(results)[results.values.count] && it->type == 'i') {
-            CRntFile_Seek(&results.lock, it->offset, 0);
-            fn_710007c70c(&results.lock, &total, 4);
+        PropertyRecord* it = FindRecord_ldfb930(results, name.id);
+        if (it != &results.records.data[results.records.count] && it->kind == 'i') {
+            CRntFile_Seek(&results.stream, it->position, 0);
+            fn_710007c70c(&results.stream, &total, 4);
         }
         s32 progress = 0;
         if (total > 0) {
