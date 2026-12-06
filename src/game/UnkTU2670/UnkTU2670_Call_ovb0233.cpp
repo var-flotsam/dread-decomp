@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct lua_State;
-struct UnkPropBag;
+struct PropertyBag;  // game/PropertyBag.h
 
 struct UnkScriptSinkVtable_b0233 {
     u8 pad_0x0[0x10];
@@ -23,7 +23,7 @@ bool fn_710109e620(UnkScriptSink_b0233* self, void* out, const char* format, ...
     va_start(args, format);
     s32 nargs = fn_71010bf400(self->state, format, args);
     char buffer[256];
-    bool failed = fn_71010c0cd0(self->state, nargs, buffer, sizeof(buffer), static_cast<UnkPropBag*>(out)) != 0;
+    bool failed = fn_71010c0cd0(self->state, nargs, buffer, sizeof(buffer), static_cast<PropertyBag*>(out)) != 0;
     va_end(args);
     return failed;
 }

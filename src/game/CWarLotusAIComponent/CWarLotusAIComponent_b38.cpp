@@ -8,7 +8,7 @@
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 using base::global::CStrId;
 
@@ -37,8 +37,8 @@ static inline UnkBumpState* BumpOf(UnkWarLotusAI* self) {
     return &self->field_0x146d0;
 }
 
-static inline unk_prop_bag::UnkPropBag* BagOf(UnkAnimationComponent* track) {
-    return reinterpret_cast<unk_prop_bag::UnkPropBag*>(track->field_0x80);
+static inline PropertyBag* BagOf(UnkAnimationComponent* track) {
+    return reinterpret_cast<PropertyBag*>(track->field_0x80);
 }
 
 void CWarLotusAIComponent_ResetBumpFactor(UnkWarLotusAI* self) {
@@ -50,13 +50,13 @@ void CWarLotusAIComponent_ResetBumpFactor(UnkWarLotusAI* self) {
     UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (!track)
         return;
-    unk_prop_bag::fn_710033187c(BagOf(track), CStrId("BumpToRelaxToImpactFactor", true), bump->factor);
+    fn_710033187c(BagOf(track), CStrId("BumpToRelaxToImpactFactor", true), bump->factor);
 }
 
 static inline void WriteFactor(UnkWarLotusAI* self, UnkBumpState* bump) {
     UnkAnimationComponent* track = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (track)
-        unk_prop_bag::fn_710033187c(BagOf(track), CStrId("BumpToRelaxToImpactFactor", true), bump->factor);
+        fn_710033187c(BagOf(track), CStrId("BumpToRelaxToImpactFactor", true), bump->factor);
 }
 
 struct UnkSluggerAI;

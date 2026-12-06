@@ -2,7 +2,7 @@
 // steps its timer, follows its prey, reports its motion to the animation, runs its state and the base
 // update. Names and layouts are placeholders.
 #include <math.h>
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
@@ -162,8 +162,8 @@ static inline void SetPosition(UnkXParasiteOwner_l6e83dc* owner, const UnkVec3f&
     owner->field_0x3b0 = true;
 }
 
-static inline unk_prop_bag::UnkPropBag* AnimationBag(UnkActor* owner) {
-    return reinterpret_cast<unk_prop_bag::UnkPropBag*>(static_cast<UnkAnimationComponent*>(owner->field_0x220)->field_0x80);
+static inline PropertyBag* AnimationBag(UnkActor* owner) {
+    return reinterpret_cast<PropertyBag*>(static_cast<UnkAnimationComponent*>(owner->field_0x220)->field_0x80);
 }
 
 void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
@@ -248,8 +248,8 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
         f32 ratio = length / (scale * self->speed->Speed(self->owner));
         f32 amount = !(ratio <= 0.0f) ? (!(ratio >= 1.0f) ? ratio : 1.0f) : 0.0f;
         f32 angle = atan2f(y, x) * 180.0f / 3.14159265358979323846;
-        unk_prop_bag::fn_710033187c(AnimationBag(self->owner), g_unk_717270b8f8[0], amount);
-        unk_prop_bag::fn_710033187c(AnimationBag(self->owner), g_unk_717270b8f8[1], angle);
+        fn_710033187c(AnimationBag(self->owner), g_unk_717270b8f8[0], amount);
+        fn_710033187c(AnimationBag(self->owner), g_unk_717270b8f8[1], angle);
     }
 
     switch (self->state) {

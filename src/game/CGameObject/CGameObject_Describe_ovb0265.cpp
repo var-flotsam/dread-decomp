@@ -1,7 +1,7 @@
-// CGameObject's unit (tools/tu_map.py): describes an object in a property bag (game_s7/UnkPropBagS7.h): every
+// CGameObject's unit (tools/tu_map.py): describes an object in a property bag (game_s7/PropertyBagS7.h): every
 // reflected field of its class (0xb0 bytes each, the name id first) of the types b, f, i and s is read through
 // reflection and stored under the field's name. Names and layouts are placeholders.
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/core/CBaseObject.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -14,7 +14,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflTypedPtr;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkReflField;
 struct UnkReflFieldObject;
@@ -44,7 +43,7 @@ struct UnkObjValue {
     void* value;
 };
 
-void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
+void fn_7101043f74(UnkObj_ovb0265* self, PropertyBag* bag) {
     UnkReflTypedPtr typed;
     typed.type = reinterpret_cast<char*>(self->GetClass());
     typed.ptr = self;
@@ -59,7 +58,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
             UnkObjValue value = {base::reflection::ValueType<bool>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
-            unk_prop_bag::fn_710050f4ac(bag, name, v);
+            fn_710050f4ac(bag, name, v);
             break;
         }
         case 'f': {
@@ -67,7 +66,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
             UnkObjValue value = {base::reflection::ValueType<f32>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
-            unk_prop_bag::fn_710033187c(bag, name, v);
+            fn_710033187c(bag, name, v);
             break;
         }
         case 'i': {
@@ -75,7 +74,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
             UnkObjValue value = {base::reflection::ValueType<s32>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
-            unk_prop_bag::fn_7100aa3b9c(bag, name, v);
+            fn_7100aa3b9c(bag, name, v);
             break;
         }
         case 's': {
@@ -83,7 +82,7 @@ void fn_7101043f74(UnkObj_ovb0265* self, UnkPropBag* bag) {
             UnkObjValue value = {base::reflection::ValueType<CRntString>(), &v};
             ReadReflectedFieldIntoTypedRef(reinterpret_cast<UnkReflField*>(it), reinterpret_cast<const UnkReflFieldObject*>(&typed),
                           reinterpret_cast<UnkReflValueArg*>(&value));
-            unk_prop_bag::fn_710050e4dc(bag, name, v.data ? v.data : g_empty_text);
+            fn_710050e4dc(bag, name, v.data ? v.data : g_empty_text);
             break;
         }
         default:

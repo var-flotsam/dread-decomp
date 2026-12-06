@@ -5,7 +5,7 @@
 
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -595,18 +595,18 @@ struct UnkRegisteredNode_b0161 {
     UnkRegisteredNode_b0161* next;  // 0x10
 };
 struct UnkNameHolder_b0161 {
-    unk_prop_bag::UnkName* name;
+    UnkBagName* name;
 };
 
 namespace lua_bind {
 s32 GetEntities(lua_State* L) {
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
     UnkRegisteredNode_b0161* node = *reinterpret_cast<UnkRegisteredNode_b0161**>(
         reinterpret_cast<char*>(g_unk_7101d47310) + 0x2638);
     for (; node; node = node->next) {
         char* object = node->object;
-        unk_prop_bag::fn_710050e4dc(&bag, *reinterpret_cast<const CStrId*>(object + 0x30),
-                                    unk_prop_bag::UseName(fn_7100232fcc(object)->name));
+        fn_710050e4dc(&bag, *reinterpret_cast<const CStrId*>(object + 0x30),
+                      UseBagName(fn_7100232fcc(object)->name));
     }
     return fn_71010c0b40(L, "t", &bag);
 }

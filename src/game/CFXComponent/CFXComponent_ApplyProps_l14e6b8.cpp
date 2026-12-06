@@ -4,44 +4,32 @@
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"
-#include "../../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
+#include "game/PropertyBag.h"
 #include "game/UnkTU56.h"
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172a098b0;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_7172a098b8;
 
-// A value in the bag: where it is in the bag's stream, the hash of its name and its type.
-struct UnkBagValue_l14e6b8 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'b' for a bool
-};
-
-static inline UnkBagValue_l14e6b8* Values_l14e6b8(UnkPropBag& bag) {
-    return reinterpret_cast<UnkBagValue_l14e6b8*>(bag.values.data);
-}
-
-// The value named `id`, or the end of the values when there is none.
-static inline UnkBagValue_l14e6b8* FindValue_l14e6b8(UnkPropBag& bag, const CStrId& id) {
-    UnkBagValue_l14e6b8* values = Values_l14e6b8(bag);
+// The record of the value named `id`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_l14e6b8(PropertyBag& bag, const CStrId& id) {
+    PropertyRecord* records = bag.records.data;
     u64 key = id.data->Key();
-    UnkIter<UnkBagValue_l14e6b8> first{values};
-    UnkIter<UnkBagValue_l14e6b8> last{&values[bag.values.count]};
-    return std::find_if(first, last, [key](const UnkBagValue_l14e6b8& v) { return v.key == key; }).p;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[bag.records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 // Reads the bool named `id` from the bag into `out`, when the bag has one.
-static inline void ReadBool_l14e6b8(UnkPropBag& bag, const CStrId& id, bool* out) {
-    UnkBagValue_l14e6b8* it = FindValue_l14e6b8(bag, id);
-    if (it != &Values_l14e6b8(bag)[bag.values.count] && it->type == 'b') {
-        CRntFile_Seek(&bag.lock, it->offset, 0);
-        fn_710007c70c(&bag.lock, out, 1);
+static inline void ReadBool_l14e6b8(PropertyBag& bag, const CStrId& id, bool* out) {
+    PropertyRecord* it = FindRecord_l14e6b8(bag, id);
+    if (it != &bag.records.data[bag.records.count] && it->kind == 'b') {
+        CRntFile_Seek(&bag.stream, it->position, 0);
+        fn_710007c70c(&bag.stream, out, 1);
     }
 }
 
@@ -51,7 +39,7 @@ struct UnkFXPropEffect {
 
 struct UnkFXPropSource {
     u8 pad_0x0[0x8];
-    UnkPropBag* bag;  // 0x8
+    PropertyBag* bag;  // 0x8
 };
 
 struct UnkFXPropEntry {
@@ -88,7 +76,7 @@ void fn_710114e6b8(UnkFXComponent_b0052* component) {
         bool visible = false;
         bool enabled = true;
         if (entry->props) {
-            UnkPropBag& bag = *entry->props->bag;
+            PropertyBag& bag = *entry->props->bag;
             ReadBool_l14e6b8(bag, g_unk_7172a098b0, &visible);
             ReadBool_l14e6b8(bag, g_unk_7172a098b8, &enabled);
         }

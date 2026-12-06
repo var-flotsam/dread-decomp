@@ -11,16 +11,14 @@
 #include "game/ComponentMessage.h"
 #include "types.h"
 
-namespace unk_prop_bag {
-struct UnkPropBag;  // src/game_s7/UnkPropBagS7.h
-}
+struct PropertyBag;  // game/PropertyBag.h
 
 struct ComponentFunction {
     // The function's name, read from the file; the message's function.
     base::global::CStrId name;  // 0x0
     // Its parameters by name, read into a bag the function owns (fn_71011adbb8); the destructor destroys
     // and frees it.
-    unk_prop_bag::UnkPropBag* params;  // 0x8
+    PropertyBag* params;  // 0x8
     // Read from the file. When clear, an entity's reset sends the message (fn_7100d7ac18, in CEntity's unit:
     // it clears the entity's state, copies its character class's values again and counts the resets).
     bool not_on_reset;  // 0x10

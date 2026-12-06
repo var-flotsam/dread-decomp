@@ -3,7 +3,7 @@
 #include <string.h>
 
 #include "../../../lib/lua/lua.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -56,7 +56,6 @@
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 inline void* FindByName_b0162(UnkGameManager* manager, const char* name) {
     u32 kind_value = g_unk_71727bebb8;
@@ -72,7 +71,7 @@ void CModelUpdaterComponent_QueueProceduralNodeMove(UnkModelUpdaterEvents_ovb003
 namespace lua_bind {
 s32 ProceduralNodeMove(lua_State* L) {
     const char* name;
-    UnkPropBag bag;
+    PropertyBag bag;
     s32 result = 0;
     if (fn_71010c0270(L, "st", &name, &bag)) {
         result = 1;
@@ -88,12 +87,12 @@ s32 ProceduralNodeMove(lua_State* L) {
 }  // namespace lua_bind
 
 void* fn_7100df1ff4(UnkGameManager* self, const CStrId& id);
-void fn_7101051784(void* self, UnkPropBag* bag);
+void fn_7101051784(void* self, PropertyBag* bag);
 
 namespace lua_bind {
 s32 CreateLogicCamera(lua_State* L) {
     const char* name;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (fn_71010c0270(L, "st", &name, &bag) == 1) {
         UnkGameManager* manager = g_unk_7101d47310;
         void* object;
@@ -109,12 +108,12 @@ s32 CreateLogicCamera(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkCameraCtrl;
-void fn_7101043f74(UnkCameraCtrl* self, UnkPropBag* bag);
-void fn_710104418c(UnkCameraCtrl* self, UnkPropBag* bag);
+void fn_7101043f74(UnkCameraCtrl* self, PropertyBag* bag);
+void fn_710104418c(UnkCameraCtrl* self, PropertyBag* bag);
 
 namespace lua_bind {
 s32 GetCameraCtrlValues(lua_State* L) {
-    UnkPropBag bag;
+    PropertyBag bag;
     const char* name;
     if (void* holder = fn_7100defcec(g_unk_7101d47310)) {
         if (fn_71010c0270(L, "s", &name)) {
@@ -135,7 +134,7 @@ s32 SetCameraCtrlValues(lua_State* L) {
     void* holder = fn_7100defcec(g_unk_7101d47310);
     if (!holder)
         return 0;
-    UnkPropBag bag;
+    PropertyBag bag;
     if (fn_71010c0270(L, "st", &name, &bag)) {
         UnkCameraCtrl* ctrl;
         {
@@ -686,8 +685,8 @@ s32 SaveGame(lua_State* L) {
             CRntString name_key(name);
             CRntString tag_key(tag);
             auto save = reinterpret_cast<s32 (*)(UnkGameManager*, CRntString*, CRntString*, bool, u32,
-                                                 const unk_prop_bag::UnkPair&)>(fn_7100dfd174);
-            result = save(manager, &name_key, &tag_key, flag, 1, unk_prop_bag::UnkPair()) == 0;
+                                                 const UnkBagPair&)>(fn_7100dfd174);
+            result = save(manager, &name_key, &tag_key, flag, 1, UnkBagPair()) == 0;
         }
     }
     return fn_71010c0b40(L, "b", result);

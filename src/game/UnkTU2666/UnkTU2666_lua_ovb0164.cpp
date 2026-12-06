@@ -17,7 +17,7 @@
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkLuaVec3_b0164.h"
 #include "game/UnkStrIdHash_b0164.h"
@@ -33,7 +33,6 @@
 #include "base/UnkVtableList.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct lua_State;
 
@@ -164,7 +163,7 @@ s32 fn_710107d680(lua_State* L) {
             owner = static_cast<UnkCompOwner_b0164*>(FindByName(g_unk_7101d47310, name));
     }
     if (owner) {
-        UnkPropBag bag;
+        PropertyBag bag;
         if (owner->count) {
             UnkCompEntry_b0164** it = owner->entries;
             UnkCompEntry_b0164** end = it + owner->count;
@@ -179,7 +178,7 @@ s32 fn_710107d680(lua_State* L) {
                     continue;
                 CStrId* key = reinterpret_cast<CStrId*>(reinterpret_cast<u8*>(object) + 8);
                 bool flag = fn_710024fbc8(entry);
-                unk_prop_bag::fn_710050f4ac(&bag, *key, flag);
+                fn_710050f4ac(&bag, *key, flag);
             }
         }
         return fn_71010c0b40(L, "t", &bag);
@@ -200,10 +199,10 @@ UnkEnergy_b0164* fn_7100df55c8(UnkGameManager* self);
 namespace lua_bind {
 s32 GetPlayerSpecialEnergyStatus(lua_State* L) {
     if (fn_7100dec788(g_unk_7101d47310)) {
-        UnkPropBag bag;
+        PropertyBag bag;
         if (UnkEnergy_b0164* energy = fn_7100df55c8(g_unk_7101d47310)) {
-            unk_prop_bag::fn_710033187c(&bag, CStrId("CurrentEnergy", true), energy->current_energy);
-            unk_prop_bag::fn_710033187c(&bag, CStrId("MaxEnergy", true), energy->max_energy);
+            fn_710033187c(&bag, CStrId("CurrentEnergy", true), energy->current_energy);
+            fn_710033187c(&bag, CStrId("MaxEnergy", true), energy->max_energy);
         }
         return fn_71010c0b40(L, "t", &bag);
     }
@@ -311,7 +310,7 @@ s32 IsDebugPadButtonPressed(lua_State* L) {
 using base::reflection::ReflectedObject;
 
 struct UnkCameraCtrl;
-void fn_7101043f74(UnkCameraCtrl* component, UnkPropBag* bag);
+void fn_7101043f74(UnkCameraCtrl* component, PropertyBag* bag);
 
 namespace lua_bind {
 s32 GetActorComponentVariables(lua_State* L) {
@@ -329,7 +328,7 @@ s32 GetActorComponentVariables(lua_State* L) {
         }
     }
     if (component) {
-        UnkPropBag bag;
+        PropertyBag bag;
         fn_7101043f74(reinterpret_cast<UnkCameraCtrl*>(component), &bag);
         return fn_71010c0b40(L, "t", &bag);
     }
@@ -383,10 +382,10 @@ s32 EnableSpawnGroup(lua_State* L) {
     fn_710111b230(static_cast<UnkComponent_71011199cc*>(component), reinterpret_cast<UnkList_71011199cc*>(&list));
     s32 result;
     {
-        UnkPropBag bag;
+        PropertyBag bag;
         for (UnkList_b0164::Node* node = list.head; node; node = node->next) {
             CStrId* key = reinterpret_cast<CStrId*>(static_cast<u8*>(node->value) + 0x30);
-            unk_prop_bag::fn_710050e4dc(&bag, *key, unk_prop_bag::UseName(reinterpret_cast<unk_prop_bag::UnkName* const&>(key->data)));
+            fn_710050e4dc(&bag, *key, UseBagName(reinterpret_cast<UnkBagName* const&>(key->data)));
         }
         result = fn_71010c0b40(L, "t", &bag);
     }
@@ -418,9 +417,9 @@ s32 GetDifficultyModesUnlocked(lua_State* L) {
                 fn_710006d11c(section, &g_unk_7172a01968[1], &second);
         }
     }
-    UnkPropBag bag;
-    unk_prop_bag::fn_710050f4ac(&bag, g_unk_7172a01968[0], first);
-    unk_prop_bag::fn_710050f4ac(&bag, g_unk_7172a01968[1], second);
+    PropertyBag bag;
+    fn_710050f4ac(&bag, g_unk_7172a01968[0], first);
+    fn_710050f4ac(&bag, g_unk_7172a01968[1], second);
     return fn_71010c0b40(L, "t", &bag);
 }
 }  // namespace lua_bind

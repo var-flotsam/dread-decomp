@@ -4,17 +4,15 @@
 #include <algorithm>
 
 #include "../../../game_s7/UnkIter.h"
-#include "../../../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CIngameMenu.h"
+#include "game/PropertyBag.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkTU56.h"
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "types.h"
-
-using unk_prop_bag::UnkPropBag;
 
 // The event as the handler reads it.
 struct UnkMenuEvent_lb30198 {
@@ -26,13 +24,6 @@ struct UnkMenuEvent_lb30198 {
     u64 field_0x20;
 };
 static_assert(sizeof(UnkMenuEvent_lb30198) == 0x28, "UnkMenuEvent_lb30198");
-
-// A value in the bag: where it is in the bag's stream, the hash of its name and its type.
-struct UnkBagValue_lb30198 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'i' for an integer
-};
 
 struct UnkIngameMenu_lb30198 {
     struct VTable {
@@ -54,16 +45,12 @@ struct UnkIngameMenu_lb30198 {
 };
 static_assert(__builtin_offsetof(UnkIngameMenu_lb30198, field_0x2e4) == 0x2e4, "UnkIngameMenu_lb30198");
 
-static inline UnkBagValue_lb30198* Values_lb30198(UnkPropBag* bag) {
-    return reinterpret_cast<UnkBagValue_lb30198*>(bag->values.data);
-}
-
-// The value whose name hashes to `key`, or the end of the values when there is none.
-static inline UnkBagValue_lb30198* FindValue_lb30198(UnkPropBag* bag, u64 key) {
-    UnkBagValue_lb30198* values = Values_lb30198(bag);
-    UnkIter<UnkBagValue_lb30198> first{values};
-    UnkIter<UnkBagValue_lb30198> last{&values[bag->values.count]};
-    return std::find_if(first, last, [key](const UnkBagValue_lb30198& v) { return v.key == key; }).p;
+// The record of the value whose name hashes to `key`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_lb30198(PropertyBag* bag, u64 key) {
+    PropertyRecord* records = bag->records.data;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[bag->records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 static inline UnkStateOwner* Owner(UnkIngameMenu_lb30198* self) {
@@ -77,11 +64,11 @@ void CIngameMenu_DispatchGuiEvent(UnkIngameMenu_lb30198* self, UnkMenuEvent_lb30
     switch (ev->kind) {
     case 4: {
         s32 index = 0;
-        UnkPropBag* bag = fn_71012024f4(reinterpret_cast<UnkGuiEvent*>(ev));
-        UnkBagValue_lb30198* it = FindValue_lb30198(bag, StringCrc64("StateIdx", 8));
-        if (it != &Values_lb30198(bag)[bag->values.count] && it->type == 'i') {
-            CRntFile_Seek(&bag->lock, it->offset, 0);
-            fn_710007c70c(&bag->lock, &index, 4);
+        PropertyBag* bag = fn_71012024f4(reinterpret_cast<UnkGuiEvent*>(ev));
+        PropertyRecord* it = FindRecord_lb30198(bag, StringCrc64("StateIdx", 8));
+        if (it != &bag->records.data[bag->records.count] && it->kind == 'i') {
+            CRntFile_Seek(&bag->stream, it->position, 0);
+            fn_710007c70c(&bag->stream, &index, 4);
         }
         fn_7100b2eaac(Owner(self), index, self->state == 1, true);
         ev->handled = true;

@@ -3,7 +3,7 @@
 // reads the chase id from the AI's blackboard, turns on every door's EMMY effect (when the tunable says so),
 // listens to the owner's animation component and its enemy movement, and refreshes the AI's ids. Names and
 // layouts are placeholders.
-#include "../../../game_s7/UnkPropBagS7.h"
+#include "../../../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -171,7 +171,7 @@ void fn_7100511be4(UnkEmmyChaseAction_l511be4* self) {
     self->field_0x54 = 0.0f;
     self->field_0x58 = 0.0f;
     UnkAnimationComponent* animation = reinterpret_cast<UnkAnimationComponent*>(owner->animation);
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(animation->field_0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80),
                                 g_unk_71726dec08, self->speed);
 
     UnkInlineString_l511be4 chase_id;

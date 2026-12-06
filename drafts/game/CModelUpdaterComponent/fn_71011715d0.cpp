@@ -5,7 +5,7 @@
 
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "../../../src/game_s7/UnkIter.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -19,7 +19,6 @@
 using base::global::CRntFile;
 using base::global::CRntString;
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkModelUpdater_ovb0032;
 u32 fn_7101171a08(UnkModelUpdater_ovb0032* self, const void* path, const base::global::CRntString* extra);
@@ -43,7 +42,7 @@ struct UnkIdHash_l1715d0 {
 
 struct UnkModelEntry_l1715d0 {
     CStrId kind;
-    UnkPropBag* values;
+    PropertyBag* values;
     u8 pad_0x10[0x88];
 };
 
@@ -63,31 +62,31 @@ static inline const CStrId& Id_l1715d0(u32 index) {
     return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
 }
 
-static inline UnkBagValue_l1715d0* Values_l1715d0(UnkPropBag* bag) {
-    return reinterpret_cast<UnkBagValue_l1715d0*>(bag->values.data);
+static inline UnkBagValue_l1715d0* Values_l1715d0(PropertyBag* bag) {
+    return reinterpret_cast<UnkBagValue_l1715d0*>(bag->records.data);
 }
 
 // The value named `id`, or the end of the values when there is none.
-static inline UnkBagValue_l1715d0* FindValue_l1715d0(UnkPropBag* bag, const CStrId& id) {
+static inline UnkBagValue_l1715d0* FindValue_l1715d0(PropertyBag* bag, const CStrId& id) {
     UnkBagValue_l1715d0* values = Values_l1715d0(bag);
     u64 key = reinterpret_cast<UnkIdHash_l1715d0*>(id.data)->hash;
     UnkIter<UnkBagValue_l1715d0> first{values};
-    UnkIter<UnkBagValue_l1715d0> last{&values[bag->values.count]};
+    UnkIter<UnkBagValue_l1715d0> last{&values[bag->records.count]};
     return std::find_if(first, last, [key](const UnkBagValue_l1715d0& v) { return v.key == key; }).p;
 }
 
-static inline bool HasValue_l1715d0(UnkPropBag* bag, const CStrId& id) {
-    UnkBagValue_l1715d0* end = &Values_l1715d0(bag)[bag->values.count];
+static inline bool HasValue_l1715d0(PropertyBag* bag, const CStrId& id) {
+    UnkBagValue_l1715d0* end = &Values_l1715d0(bag)[bag->records.count];
     return FindValue_l1715d0(bag, id) != end;
 }
 
 // Reads the string value named `id` into `out`, when the bag has one.
-static inline void ReadString_l1715d0(UnkPropBag* bag, const CStrId& id, UnkModelString_l1715d0& out) {
+static inline void ReadString_l1715d0(PropertyBag* bag, const CStrId& id, UnkModelString_l1715d0& out) {
     UnkBagValue_l1715d0* value = FindValue_l1715d0(bag, id);
-    if (value != &Values_l1715d0(bag)[bag->values.count] && value->type == 's') {
+    if (value != &Values_l1715d0(bag)[bag->records.count] && value->type == 's') {
         char text[0x100];
-        CRntFile_Seek(&bag->lock, value->offset, 0);
-        fn_710007ca94(&bag->lock, text);
+        CRntFile_Seek(&bag->stream, value->offset, 0);
+        fn_710007ca94(&bag->stream, text);
         CRntString_AssignCString(out.Str(), text);
     }
 }
@@ -105,7 +104,7 @@ bool fn_71011715d0(UnkModelUpdater_l1715d0* self) {
             continue;
         UnkModelString_l1715d0 path;
         UnkModelString_l1715d0 extra;
-        UnkPropBag* values = entry.values;
+        PropertyBag* values = entry.values;
         ReadString_l1715d0(values, Id_l1715d0(0x36c), path);
         if (HasValue_l1715d0(values, Id_l1715d0(0x36d)))
             ReadString_l1715d0(values, Id_l1715d0(0x36d), extra);

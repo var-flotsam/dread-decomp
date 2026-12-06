@@ -4,7 +4,7 @@
 #include <algorithm>
 
 #include "../../game_s7/UnkIter.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/snd/CSoundSystem.h"
 #include "game/UnkMask.h"
 #include "base/global/CRntFile.h"
@@ -25,11 +25,9 @@
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::Key;
-using unk_prop_bag::UnkPropBag;
 
 // Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
+bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 
 struct UnkIngameMenu_l18cdfc {
@@ -46,13 +44,6 @@ struct UnkPlayer_l18cdfc {
 struct UnkGameManagerView_l18cdfc {
     u8 pad_0x0[0x29a0];
     WeakHandle* player;  // 0x29a0
-};
-
-// A value a script call returned: where it is in the bag's stream, the hash of its name and its type.
-struct UnkScriptValue_l18cdfc {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'b' for a bool
 };
 
 struct UnkZero_l18cdfc {
@@ -75,17 +66,13 @@ inline u32 RumbleChannelsAll_l18cdfc() {
     return s_mask;
 }
 
-static inline UnkScriptValue_l18cdfc* Values_l18cdfc(UnkPropBag& results) {
-    return reinterpret_cast<UnkScriptValue_l18cdfc*>(results.values.data);
-}
-
-// The value named `id`, or the end of the values when there is none.
-static inline UnkScriptValue_l18cdfc* FindValue_l18cdfc(UnkPropBag& results, const CStrId& id) {
-    UnkScriptValue_l18cdfc* values = Values_l18cdfc(results);
+// The record of the value named `id`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_l18cdfc(PropertyBag& results, const CStrId& id) {
+    PropertyRecord* records = results.records.data;
     u64 key = id.data->Key();
-    UnkIter<UnkScriptValue_l18cdfc> first{values};
-    UnkIter<UnkScriptValue_l18cdfc> last{&values[results.values.count]};
-    return std::find_if(first, last, [key](const UnkScriptValue_l18cdfc& v) { return v.key == key; }).p;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[results.records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 void fn_710118cdfc(UnkIngameMenu_l18cdfc* self) {
@@ -114,19 +101,19 @@ void fn_710118cdfc(UnkIngameMenu_l18cdfc* self) {
     fn_7100074f94(rumble, &channels);
 
     bool overrides = true;
-    UnkPropBag results;
+    PropertyBag results;
     if (CallScriptFunctionByName(&results, "CurrentScenario.GetOnDeathOverrides", g_empty_text)) {
-        UnkScriptValue_l18cdfc* it = FindValue_l18cdfc(results, Key(0x1218));
-        if (it != &Values_l18cdfc(results)[results.values.count] && it->type == 'b') {
-            CRntFile_Seek(&results.lock, it->offset, 0);
-            fn_710007c70c(&results.lock, &overrides, 1);
+        PropertyRecord* it = FindRecord_l18cdfc(results, BagKey(0x1218));
+        if (it != &results.records.data[results.records.count] && it->kind == 'b') {
+            CRntFile_Seek(&results.stream, it->position, 0);
+            fn_710007c70c(&results.stream, &overrides, 1);
         }
     }
 
     UnkGameManagerView_l18cdfc* manager = reinterpret_cast<UnkGameManagerView_l18cdfc*>(g_unk_7101d47310);
     UnkPlayer_l18cdfc* player = reinterpret_cast<UnkPlayer_l18cdfc*>(manager->player->target);
     void* animation = player->animation;
-    u64 hash = Key(0x1d78).data->Key();
+    u64 hash = BagKey(0x1d78).data->Key();
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 2;
     base::reflection::UnkReflTypeIdArg type;

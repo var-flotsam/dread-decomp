@@ -2,7 +2,7 @@
 // the owner's angles, turns the angle at +0xd4 toward +0xd0 by at most 15 degrees, hands it to the owner's
 // property bag, recomputes the aim when not turning and with no live track, then applies it (vtable 0xe8).
 // Names and layouts are placeholders.
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkXformNode.h"
@@ -12,7 +12,7 @@ extern const base::global::CStrId g_unk_7172707bc0 __attribute__((visibility("hi
 
 struct UnkSluggerBagHolder_l6c3628 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
 };
 
 struct UnkSluggerAI_l6c3628 {
@@ -100,7 +100,7 @@ void fn_71006c3628(UnkSluggerSpitAttack_l6c3628* self) {
         self->angle = target > angle ? up : down;
     }
     if (owner && owner->holder) {
-        unk_prop_bag::fn_710033187c(&owner->holder->bag, g_unk_7172707bc0,
+        fn_710033187c(&owner->holder->bag, g_unk_7172707bc0,
                                     (f32)((f64)(self->angle * 180.0f) / 3.141592653589793));
     }
     if (!self->turning && !(self->track && self->track->target)) {

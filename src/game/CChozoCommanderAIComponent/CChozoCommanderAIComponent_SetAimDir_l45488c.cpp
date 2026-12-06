@@ -2,7 +2,7 @@
 // +0x15ed4, then, when the owner has a value bag, reports the direction's angle in the owner's local
 // frame, in degrees, under "Angle". Names and layouts are placeholders.
 #include <math.h>
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
@@ -14,7 +14,7 @@ using base::global::CStrId;
 
 struct UnkCommanderBagOwner_l45488c {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkCommanderOwner_l45488c {
@@ -59,5 +59,5 @@ void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c
             AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(&owner->transform)))))))),
         aim);
     f32 angle = atan2f(local.y, local.z) * 180.0f / 3.14159265358979323846;
-    unk_prop_bag::fn_710033187c(&bag_owner->bag, CStrId("Angle", true), angle);
+    fn_710033187c(&bag_owner->bag, CStrId("Angle", true), angle);
 }

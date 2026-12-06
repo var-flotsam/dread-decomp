@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/snd/UnkSound.h"
+#include "game/PropertyBag.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -30,8 +31,6 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkCompared_0x30;
-struct UnkPropBag;
-void fn_710050e8e4(UnkPropBag*);
 struct UnkHandleOwner_0x2280;
 void fn_7100e02fdc(UnkHandleOwner_0x2280* self, UnkWeakTarget* target);
 bool fn_7101191cc0(void* self, void* arg);
@@ -47,7 +46,7 @@ struct UnkCompRef_ovb0186 {
 
 struct UnkMenuEntryBase_ovb0186 {
     u8 pad_0x0[0x108];
-    ~UnkMenuEntryBase_ovb0186() { fn_710050e8e4(reinterpret_cast<UnkPropBag*>(this)); }
+    ~UnkMenuEntryBase_ovb0186() { fn_710050e8e4(reinterpret_cast<PropertyBag*>(this)); }
 };
 
 struct UnkMenuEntry_ovb0186 : UnkMenuEntryBase_ovb0186 {
