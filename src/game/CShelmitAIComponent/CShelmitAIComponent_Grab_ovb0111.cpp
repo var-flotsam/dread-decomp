@@ -10,7 +10,7 @@
 // written to slot 0 of the shape's slot table. The parameter copy (fn_71006bc2a0): the tuning's parameter
 // set at +0x648 while the owner's state (+0x1d0) has both low flag bits and the mode is not 1. Names and
 // layouts are placeholders.
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
@@ -147,8 +147,8 @@ void CShelmitAIComponent_UpdateGrappledTimeAndCooldown(UnkShelmitGrabAI_ovb0111*
                 fn_710117b08c(other_animation, &query);
                 if (auto* record = reinterpret_cast<UnkShelmitTrackRecord_ovb0111*>(query.result)) {
                     f32 v = record->kind == 1 ? query.value / (record->end - record->start) : 0.0f;
-                    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(animation->field_0x80),
-                                                *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_71727071a8), v);
+                    fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80),
+                                  *reinterpret_cast<const base::global::CStrId*>(g_unk_71727071a8), v);
                 }
             }
         }

@@ -1,7 +1,7 @@
 // CEmmyGrabSamusAttack's unit: when the tutorial flag is set and the game manager has a tutorial
 // composition, shows the grab tutorial, logs its message, starts two animation actions and sends a
 // property bag to the camera holder. Names and layouts are placeholders.
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -17,13 +17,12 @@
 #include "types.h"
 
 using base::global::CStrId;
-using namespace unk_prop_bag;
 
 struct UnkTutorialComposition;
 struct UnkMlogMessage_b42a1;
 struct UnkReceiver;
-void fn_71010e560c(UnkReceiver* receiver, UnkPropBag* bag, void* target, void* info, const UnkPair& a,
-                   const UnkPair& b);
+void fn_71010e560c(UnkReceiver* receiver, PropertyBag* bag, void* target, void* info, const UnkBagPair& a,
+                   const UnkBagPair& b);
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726de600;
 __attribute__((visibility("hidden"))) extern u8 g_unk_71726de5a8[];
@@ -75,19 +74,19 @@ void fn_710050dbec(UnkEmmyGrab_l50dbec* self) {
     UnkReceiver* receiver = static_cast<UnkReceiver*>(fn_7100defcec(g_unk_7101d47310));
     if (receiver) {
         {
-        UnkPropBag bag;
-        fn_710033187c(&bag, Key(0xf60), 0.0f);
-        fn_710033187c(&bag, Key(0x1490), 0.0f);
-        fn_710050f4ac(&bag, Key(0x14e8), false);
-        fn_710050f4ac(&bag, Key(0x14f0), true);
-        fn_710050f4ac(&bag, Key(0x1d40), true);
-        fn_710050f4ac(&bag, Key(0x1dd0), true);
-        fn_710050f4ac(&bag, Key(0x1680), true);
-        fn_710050f4ac(&bag, Key(0x508), false);
-        fn_710050e4dc(&bag, Key(0x7d8), g_empty_text);
-        fn_71010e560c(receiver, &bag, reinterpret_cast<void*>(self->owner), g_unk_71726de5d8, UnkPair(), UnkPair());
+        PropertyBag bag;
+        fn_710033187c(&bag, BagKey(0xf60), 0.0f);
+        fn_710033187c(&bag, BagKey(0x1490), 0.0f);
+        fn_710050f4ac(&bag, BagKey(0x14e8), false);
+        fn_710050f4ac(&bag, BagKey(0x14f0), true);
+        fn_710050f4ac(&bag, BagKey(0x1d40), true);
+        fn_710050f4ac(&bag, BagKey(0x1dd0), true);
+        fn_710050f4ac(&bag, BagKey(0x1680), true);
+        fn_710050f4ac(&bag, BagKey(0x508), false);
+        fn_710050e4dc(&bag, BagKey(0x7d8), g_empty_text);
+        fn_71010e560c(receiver, &bag, reinterpret_cast<void*>(self->owner), g_unk_71726de5d8, UnkBagPair(), UnkBagPair());
         }
-        UnkCameraCtrl* ctrl = fn_71010e389c(receiver, const_cast<CStrId*>(&Key(0x7c8)));
+        UnkCameraCtrl* ctrl = fn_71010e389c(receiver, const_cast<CStrId*>(&BagKey(0x7c8)));
         if (ctrl && ctrl->vf_0x0() == fn_71010e7f90())
             fn_710002fd10(reinterpret_cast<UnkGuiKeyList*>(reinterpret_cast<u8*>(ctrl) + 0x5a8),
                           reinterpret_cast<CStrId*>(g_unk_71726de5a8));

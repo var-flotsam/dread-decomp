@@ -944,11 +944,9 @@ void fn_7100deac9c(UnkGameManager* manager, const CRntString& mode) {
 // The end of an asynchronous profile operation (fn_7100dee46c) and what it reads.
 #include <string.h>
 
-#include "../game_s7/UnkPropBagS7.h"
+#include "../game_s7/PropertyBagS7.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkRegistry.h"
-
-using unk_prop_bag::UnkPropBag;
 
 // The registry the operation reports an I/O error to (created on first use) and the empty id it
 // compares the current entry's name with (a static of the registry's unit, built from "").
@@ -1007,7 +1005,7 @@ struct UnkWordsValue;
 struct UnkStruct_0x28;
 void fn_7100e0552c(void* self, const void* other);
 struct UnkMainMenuSlot {
-    UnkPropBag bag;
+    PropertyBag bag;
     u8 field_0x88[0xb8];
 };
 struct UnkMainMenu {
@@ -1020,24 +1018,24 @@ struct UnkMainMenu {
 };
 
 // The property bag's copy-assignment.
-static inline void AssignBag(UnkPropBag* self, const UnkPropBag* other) {
-    fn_7100e05764(reinterpret_cast<UnkCopiedVector<UnkWordsValue>*>(&self->values),
-                  reinterpret_cast<const UnkCopiedVector<UnkWordsValue>*>(&other->values));
+static inline void AssignBag(PropertyBag* self, const PropertyBag* other) {
+    fn_7100e05764(reinterpret_cast<UnkCopiedVector<UnkWordsValue>*>(&self->records),
+                  reinterpret_cast<const UnkCopiedVector<UnkWordsValue>*>(&other->records));
     if (self != other) {
-        fn_710007c144(&self->lock);
-        CRntFile_Allocate(&self->lock, other->lock.size);
-        memcpy(self->lock.data, other->lock.data, other->lock.size);
-        self->lock.size = other->lock.size;
-        CRntFile_Seek(&self->lock, 0, 0);
+        fn_710007c144(&self->stream);
+        CRntFile_Allocate(&self->stream, other->stream.size);
+        memcpy(self->stream.data, other->stream.data, other->stream.size);
+        self->stream.size = other->stream.size;
+        CRntFile_Seek(&self->stream, 0, 0);
     }
     fn_71000ce19c(reinterpret_cast<UnkStruct_0x28*>(&self->names), reinterpret_cast<const UnkStruct_0x28*>(&other->names));
 }
-static inline void AssignSlot(UnkMainMenuSlot* slot, const UnkPropBag* bag, const u8* data) {
+static inline void AssignSlot(UnkMainMenuSlot* slot, const PropertyBag* bag, const u8* data) {
     AssignBag(&slot->bag, bag);
     fn_7100e0552c(slot->field_0x88, data);
 }
 // Copies a slot's bag and data into the main menu's slot `index`.
-static inline void SetMenuSlot(UnkMainMenu* menu, u32 index, const UnkPropBag* bag, const u8* data) {
+static inline void SetMenuSlot(UnkMainMenu* menu, u32 index, const PropertyBag* bag, const u8* data) {
     switch (index) {
     case 0:
         AssignSlot(&menu->slot0, bag, data);
@@ -1126,7 +1124,7 @@ void fn_7100dee46c(UnkGameManager* self) {
             fn_7100000790("slots.SetDirtyByProfileID", "s", CStr(op->entries->id));
             break;
         case 5: {
-            UnkPropBag bags[4];
+            PropertyBag bags[4];
             u32 n = op->count;
             for (u64 i = 0; i < n; ++i) {
                 UnkProfileEntry* e = &op->entries[i];
@@ -1139,10 +1137,10 @@ void fn_7100dee46c(UnkGameManager* self) {
                     slot = 2;
                 else
                     continue;
-                UnkPropBag* bag = &bags[slot];
-                unk_prop_bag::fn_710050e4dc(bag, CStrId("ProfileID", true), CStr(e->id));
-                unk_prop_bag::fn_710050e4dc(bag, CStrId("Description", true), CStr(e->description));
-                unk_prop_bag::fn_710050f4ac(bag, CStrId("ValidData", true), e->valid);
+                PropertyBag* bag = &bags[slot];
+                fn_710050e4dc(bag, CStrId("ProfileID", true), CStr(e->id));
+                fn_710050e4dc(bag, CStrId("Description", true), CStr(e->description));
+                fn_710050f4ac(bag, CStrId("ValidData", true), e->valid);
                 UnkMainMenu* menu = FindNamed<UnkMainMenu>(g_unk_7101d47310, CRntString("MAINMENU"));
                 if (menu)
                     SetMenuSlot(menu, slot, bag, e->field_0x158);

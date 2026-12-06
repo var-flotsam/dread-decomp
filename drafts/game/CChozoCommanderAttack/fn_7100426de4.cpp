@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -13,7 +13,7 @@ using base::global::CStrId;
 
 struct UnkCommanderAnimation_l426de4 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag params;  // 0x80
+    PropertyBag params;  // 0x80
 };
 
 struct UnkCommanderOwner_l426de4 {
@@ -93,5 +93,5 @@ void fn_7100426de4(UnkCommanderAttack_l426de4* self, bool flag, f32 speed, f32 m
         self->angle = angle + 6.2831855f;
     angle = self->angle;
     f32 degrees = (f32)((angle * 180.0f) / 3.141592653589793);
-    unk_prop_bag::fn_710033187c(&self->owner->animation->params, CStrId("Angle", true), degrees);
+    fn_710033187c(&self->owner->animation->params, CStrId("Angle", true), degrees);
 }

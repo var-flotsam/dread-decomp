@@ -6,7 +6,7 @@
 
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "../../../src/game_s7/UnkIter.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CRntFile.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -15,7 +15,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726b09c0;  // the launch angle's name
 
@@ -28,7 +27,7 @@ struct UnkBagValue_l3308b0 {
 
 struct UnkAnimation_l3308b0 {
     u8 pad_0x0[0x80];
-    UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkMovement_l3308b0 {
@@ -59,20 +58,20 @@ struct UnkShinespark_l3308b0 {
 };
 
 // The value named `id`, or the end of the values when there is none.
-static inline UnkBagValue_l3308b0* FindValue_l3308b0(UnkPropBag& bag, const CStrId& id) {
-    UnkBagValue_l3308b0* values = reinterpret_cast<UnkBagValue_l3308b0*>(bag.values.data);
+static inline UnkBagValue_l3308b0* FindValue_l3308b0(PropertyBag& bag, const CStrId& id) {
+    UnkBagValue_l3308b0* values = reinterpret_cast<UnkBagValue_l3308b0*>(bag.records.data);
     UnkIter<UnkBagValue_l3308b0> first{values};
-    UnkIter<UnkBagValue_l3308b0> last{&values[bag.values.count]};
+    UnkIter<UnkBagValue_l3308b0> last{&values[bag.records.count]};
     return std::find_if(first, last, [&id](const UnkBagValue_l3308b0& v) { return v.key == id.data->Key(); }).p;
 }
 
 // The float named `id`, or 0 when the bag has none.
-static inline f32 ReadFloat_l3308b0(UnkPropBag& bag, const CStrId& id) {
+static inline f32 ReadFloat_l3308b0(PropertyBag& bag, const CStrId& id) {
     f32 value = 0.0f;
     UnkBagValue_l3308b0* it = FindValue_l3308b0(bag, id);
-    if (it != &reinterpret_cast<UnkBagValue_l3308b0*>(bag.values.data)[bag.values.count] && it->type == 'f') {
-        CRntFile_Seek(&bag.lock, it->offset, 0);
-        fn_710007c70c(&bag.lock, &value, 4);
+    if (it != &reinterpret_cast<UnkBagValue_l3308b0*>(bag.records.data)[bag.records.count] && it->type == 'f') {
+        CRntFile_Seek(&bag.stream, it->offset, 0);
+        fn_710007c70c(&bag.stream, &value, 4);
     }
     return value;
 }

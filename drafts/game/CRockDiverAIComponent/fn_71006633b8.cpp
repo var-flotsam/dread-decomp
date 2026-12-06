@@ -4,7 +4,7 @@
 // [-45, 45] degrees to [0, 1]; both values go into the owner's property bag. Names are placeholders.
 #include <math.h>
 
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -15,7 +15,7 @@
 #include "types.h"
 
 // The two value keys the track fills: the aim and the dive ratio.
-extern const unk_prop_bag::CStrId g_unk_71726fd810[2] __attribute__((visibility("hidden")));
+extern const base::global::CStrId g_unk_71726fd810[2] __attribute__((visibility("hidden")));
 
 struct UnkRockDiverTunable_l6633b8 {
     u8 pad_0x0[0x50c];
@@ -135,12 +135,12 @@ void fn_71006633b8(UnkRockDiverAI_l6633b8* self) {
         track->aim = ((across < 0.0f ? -angle : angle) + 45.0f) / 90.0f;
     }
 
-    unk_prop_bag::fn_710033187c(
-        reinterpret_cast<unk_prop_bag::UnkPropBag*>(
+    fn_710033187c(
+        reinterpret_cast<PropertyBag*>(
             static_cast<UnkAnimationComponent*>(self->owner->field_0x220)->field_0x80),
         g_unk_71726fd810[0], track->aim);
-    unk_prop_bag::fn_710033187c(
-        reinterpret_cast<unk_prop_bag::UnkPropBag*>(
+    fn_710033187c(
+        reinterpret_cast<PropertyBag*>(
             static_cast<UnkAnimationComponent*>(self->owner->field_0x220)->field_0x80),
         g_unk_71726fd810[1], track->ratio);
 }

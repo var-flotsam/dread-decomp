@@ -6,7 +6,7 @@
 #include <math.h>
 
 #include "../../game_s2/UnkSpitSend.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CAutclastChargeAttack.h"
@@ -19,7 +19,7 @@
 #include "types.h"
 
 // The two value keys the dive track fills: the aim and the dive ratio.
-extern const unk_prop_bag::CStrId g_unk_71726fd810[2] __attribute__((visibility("hidden")));
+extern const base::global::CStrId g_unk_71726fd810[2] __attribute__((visibility("hidden")));
 extern const u8 g_unk_71726fd7e0[];  // the dive effect's path id
 
 // The effect object the model manager hands out.
@@ -98,7 +98,7 @@ void fn_7100663780(UnkRockDiverAI_l663780* self, UnkRockDiverHit_l663780* hit) {
     f32 across = sx * nx + sy * ny + sz * nz;
     f32 aim = ((across < 0.0f ? -angle : angle) + 45.0f) / 90.0f;
     self->aim = aim;
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(animation->field_0x80),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(animation->field_0x80),
                                 g_unk_71726fd810[0], aim);
 
     f32 px = hit->point.x + hit->normal.x;

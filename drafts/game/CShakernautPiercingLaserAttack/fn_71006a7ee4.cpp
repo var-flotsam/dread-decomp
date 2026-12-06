@@ -15,7 +15,7 @@
 #include "game/logic/collision/CCircleShape2D.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
@@ -232,8 +232,8 @@ void fn_71006a7ee4(UnkShakernautLaser_l6a7ee4* self, f32 dt) {
         self->fade_timer += dt;
         self->blend = Lerp(self->blend, 0.0f, self->fade_timer / self->timing->fade_time);
         for (s32 i = 0; i < 4; ++i)
-            unk_prop_bag::fn_710033187c(
-                reinterpret_cast<unk_prop_bag::UnkPropBag*>(
+            fn_710033187c(
+                reinterpret_cast<PropertyBag*>(
                     static_cast<UnkAnimationComponent*>(self->owner->field_0x220)->field_0x80),
                 g_unk_7172705cb0[i], self->blend);
         if (self->fade_timer >= self->timing->fade_time) {

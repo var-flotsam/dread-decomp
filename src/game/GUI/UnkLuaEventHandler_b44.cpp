@@ -12,7 +12,7 @@
 using base::global::CRntString;
 
 struct lua_State;
-struct UnkPropBag;
+struct PropertyBag;  // game/PropertyBag.h
 extern char g_unk_7101caf6e8[];  // the handler's vtable
 
 struct UnkLuaEventHandler {
@@ -27,7 +27,7 @@ void fn_710109e8dc(UnkLuaEventHandler* self, lua_State* state, const CRntString*
     new (&self->name) CRntString(*name);
 }
 
-bool fn_710109e978(UnkLuaEventHandler* self, UnkPropBag* results, const char* fmt, ...) {
+bool fn_710109e978(UnkLuaEventHandler* self, PropertyBag* results, const char* fmt, ...) {
     if (!fn_71010c0bb0(self->state, self->name.data))
         return false;
     va_list args;

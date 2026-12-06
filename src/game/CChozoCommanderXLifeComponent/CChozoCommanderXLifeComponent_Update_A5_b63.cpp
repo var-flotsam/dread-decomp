@@ -5,7 +5,7 @@
 // otherwise it moves that value towards 1.3 at twice the time step. Then counts +0x274 down at twice the time
 // step and reports the owner's +0x220 bag value (fn_710033187c). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CLifeComponent.h"
 #include "game/UnkActor.h"
@@ -52,7 +52,7 @@ static inline f32& Rate_A5_b63() {
 
 struct UnkCommanderBagHolder_A5_b63 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag field_0x80;  // 0x80
+    PropertyBag field_0x80;  // 0x80
 };
 
 void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
@@ -88,7 +88,7 @@ void fn_71008be25c(UnkCommanderLife_A5_b63* self, f32 dt) {
     }
     self->field_0x274 -= dt + dt;
     if (char* bag = self->owner->field_0x220)
-        unk_prop_bag::fn_710033187c(&reinterpret_cast<UnkCommanderBagHolder_A5_b63*>(bag)->field_0x80,
+        fn_710033187c(&reinterpret_cast<UnkCommanderBagHolder_A5_b63*>(bag)->field_0x80,
                                     *reinterpret_cast<const base::global::CStrId*>(g_unk_71727302a8),
                                     self->field_0x274);
 }

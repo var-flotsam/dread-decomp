@@ -3,7 +3,7 @@
 // any other name raises a Lua error and gives nil. Names and layouts are placeholders.
 #include "../../../lib/lua/lauxlib.h"
 #include "../../../lib/lua/lua.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -54,7 +54,7 @@ int fn_71010767a0(lua_State* L) {
     if (!object)
         return 0;
     CStrId key(luaL_checkstring(L, 2), true);
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
     if (HasMethod(fn_710009dcd8(object->GetClass(), object), key)) {
         lua_pushstring(L, key.Text());
         lua_pushcclosure(L, fn_7101075c30, 1);

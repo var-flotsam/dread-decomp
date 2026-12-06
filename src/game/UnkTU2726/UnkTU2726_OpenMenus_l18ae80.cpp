@@ -10,21 +10,20 @@
 #include "game/UnkGuiHandle.h"
 #include "game/UnkGuiRoot.h"
 #include "game_s2/WeakHandle.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "types.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkMenuStates;
 struct UnkStateOwner;
 void fn_7100b2e54c(UnkMenuStates* self);
 
 // Loads the composition `name` from the script `path` with the properties in `bag`.
-UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntString& path, UnkPropBag* bag);
+UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntString& path, PropertyBag* bag);
 // Registers `object` with the root under `name`.
-void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* object, const CStrId& name, UnkPropBag* bag);
+void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* object, const CStrId& name, PropertyBag* bag);
 void fn_7100e02acc(UnkGameManager* manager, UnkGuiDisplayObject* object);
 
 struct UnkMenuOwner {
@@ -39,7 +38,7 @@ static inline UnkGuiDisplayObject* Target(WeakHandle* handle) {
     return handle ? reinterpret_cast<UnkGuiDisplayObject*>(handle->target) : nullptr;
 }
 
-static inline UnkWeakTarget* CreateIngameMenuRoot(UnkGuiRoot* root, const CStrId& name, UnkPropBag* bag) {
+static inline UnkWeakTarget* CreateIngameMenuRoot(UnkGuiRoot* root, const CStrId& name, PropertyBag* bag) {
     UnkWeakTarget* object = static_cast<UnkWeakTarget*>(AllocateObject(0x498, 0xc));
     fn_7100b2e54c(reinterpret_cast<UnkMenuStates*>(object));
     if (object)
@@ -49,7 +48,7 @@ static inline UnkWeakTarget* CreateIngameMenuRoot(UnkGuiRoot* root, const CStrId
 }
 
 void fn_710118ae80(UnkMenuOwner* self) {
-    UnkPropBag bag;
+    PropertyBag bag;
     fn_710050f4ac(&bag, CStrId("Enabled", true), true);
     fn_710050f4ac(&bag, CStrId("Focusable", true), true);
 

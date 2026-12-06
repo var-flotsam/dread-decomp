@@ -10,7 +10,7 @@
 #include <new>
 
 #include "../../game_aca57c/UnkBufferString.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -40,7 +40,6 @@ using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
-using unk_prop_bag::UnkPropBag;
 
 // ---- fn_71011b5d94 ----
 
@@ -210,7 +209,7 @@ static inline UnkScriptManager_ovb0085* ScriptManager() {
     return manager;
 }
 
-UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntString& path, UnkPropBag* bag) {
+UnkGuiHandle fn_71011b6030(UnkGuiRoot* root, const CRntString& name, const CRntString& path, PropertyBag* bag) {
     s32 slash = CRntString_FindLastChar(&path, '/', -1);
     u32 start = slash + 1;
     s32 dot = CRntString_FindLastChar(&path, '.', -1);

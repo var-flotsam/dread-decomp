@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "game/UnkXformNode.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
 
@@ -14,7 +14,7 @@ extern const base::global::CStrId g_unk_7172707bc0 __attribute__((visibility("hi
 
 struct UnkSluggerBagHolder_b46a2 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
 };
 
 struct UnkSluggerOwner_b46a2 {
@@ -57,7 +57,7 @@ void CSluggerSpitAttack_Update(UnkSluggerSpitAttack_b46a2* self, f32 dt) {
         }
     }
     if (self->owner && self->owner->holder) {
-        unk_prop_bag::fn_710033187c(&self->owner->holder->bag, g_unk_7172707bc0,
-                                    (f32)((f64)(self->angle * 180.0f) / 3.141592653589793));
+        fn_710033187c(&self->owner->holder->bag, g_unk_7172707bc0,
+                      (f32)((f64)(self->angle * 180.0f) / 3.141592653589793));
     }
 }

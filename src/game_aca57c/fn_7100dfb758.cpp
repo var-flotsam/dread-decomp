@@ -3,13 +3,13 @@
 // results in a property bag. The result is whether the call returned 1. Two identical copies.
 #include <stdarg.h>
 
-#include "../game_s7/UnkPropBagS7.h"
+#include "../game_s7/PropertyBagS7.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU2668.h"
 #include "game/UnkTU2677.h"
 #include "types.h"
 
-using namespace unk_prop_bag;
+using base::global::CStrId;
 
 struct UnkStrStorage {
     void* vtable;
@@ -73,10 +73,10 @@ struct lua_State;
     }                                                                                \
     return result;
 
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...) {
+bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...) {
     UNK_CALL_SCRIPT(results, name, fmt)
 }
 
-bool fn_7100e03d78(UnkPropBag* results, const char* name, const char* fmt, ...) {
+bool fn_7100e03d78(PropertyBag* results, const char* name, const char* fmt, ...) {
     UNK_CALL_SCRIPT(results, name, fmt)
 }

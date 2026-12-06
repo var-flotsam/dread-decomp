@@ -7,13 +7,13 @@
 
 #include "../../game_aca57c/UnkBufferString.h"
 #include "../../game_s7/UnkIter.h"
-#include "../../game_s7/UnkPropBagS7.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CBlackboard.h"
+#include "game/PropertyBag.h"
 #include "game/UnkBufferStringPool.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
@@ -29,10 +29,9 @@
 
 using base::global::CRntString;
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 // Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
+bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 
 // The text the language gives (as src/game/CScenario.cpp declares it).
 struct UnkDialogText : UnkGuiText {
@@ -40,29 +39,18 @@ struct UnkDialogText : UnkGuiText {
     const u32* Chars() const { return *reinterpret_cast<const u32* const*>(unk_0x0 + 8); }
 };
 
-// A value a script call returned: where it is in the bag's stream, the hash of its name and its type.
-struct UnkScriptValue_ldfb330 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'i' for an integer, 'f' for a float
-};
-
 struct UnkIdHash_ldfb330 {
     u8 pad_0x0[0x30];
     u64 hash;
 };
 
-static inline UnkScriptValue_ldfb330* Values_ldfb330(UnkPropBag& results) {
-    return reinterpret_cast<UnkScriptValue_ldfb330*>(results.values.data);
-}
-
-// The value named `id`, or the end of the values when there is none.
-static inline UnkScriptValue_ldfb330* FindValue_ldfb330(UnkPropBag& results, const CStrId& id) {
-    UnkScriptValue_ldfb330* values = Values_ldfb330(results);
+// The record of the value named `id`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_ldfb330(PropertyBag& results, const CStrId& id) {
+    PropertyRecord* records = results.records.data;
     u64 key = reinterpret_cast<UnkIdHash_ldfb330*>(id.data)->hash;
-    UnkIter<UnkScriptValue_ldfb330> first{values};
-    UnkIter<UnkScriptValue_ldfb330> last{&values[results.values.count]};
-    return std::find_if(first, last, [key](const UnkScriptValue_ldfb330& v) { return v.key == key; }).p;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[results.records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 static inline const UnkQualifiedId& DefId_ldfb330(UnkPropertyEx<>& def) {
@@ -96,20 +84,20 @@ CRntString fn_7100dfb330(UnkGameManager* self) {
                       g_unk_7172758cf0, &play_time);
 
     f32 progress = 0.0f;
-    UnkPropBag results;
+    PropertyBag results;
     if (CallScriptFunctionByName(&results, "Scenario.GetGameProgressPctInTable", g_empty_text)) {
         CStrId id("GameProgressPct", true);
-        UnkScriptValue_ldfb330* it = FindValue_ldfb330(results, id);
-        if (it != &Values_ldfb330(results)[results.values.count]) {
-            switch (it->type) {
+        PropertyRecord* it = FindRecord_ldfb330(results, id);
+        if (it != &results.records.data[results.records.count]) {
+            switch (it->kind) {
             case 'f':
-                CRntFile_Seek(&results.lock, it->offset, 0);
-                fn_710007c70c(&results.lock, &progress, 4);
+                CRntFile_Seek(&results.stream, it->position, 0);
+                fn_710007c70c(&results.stream, &progress, 4);
                 break;
             case 'i': {
                 s32 value;
-                CRntFile_Seek(&results.lock, it->offset, 0);
-                fn_710007c70c(&results.lock, &value, 4);
+                CRntFile_Seek(&results.stream, it->position, 0);
+                fn_710007c70c(&results.stream, &value, 4);
                 progress = value;
                 break;
             }

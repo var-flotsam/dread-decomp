@@ -29,12 +29,11 @@
 #include "types.h"
 #include "UnkClone.h"
 
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
 
-using unk_prop_bag::UnkPropBag;
 
 // The event's property bag (+0x10), created on first use and then owned by the event.
 bool fn_71011cffe4(UnkGuiDisplayObject* object, UnkGuiDisplayObject* container);

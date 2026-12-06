@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): sets the E.M.M.I.'s AI up after the base step: resets its members
 // and switches, names the current area "default", sets a model flag, watches the owner's life part, takes
 // its ranges from the tunables and puts 200 into the animation's bag. Names and layouts are placeholders.
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/CModelUpdaterComponent.h"
@@ -234,7 +234,7 @@ void fn_7100540430(UnkEmmyAI_l540430* self) {
 
     if (self->owner->animation) {
         self->field_0x2a370 = 200.0f;
-        unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(self->owner->animation + 0x80),
+        fn_710033187c(reinterpret_cast<PropertyBag*>(self->owner->animation + 0x80),
                                     *reinterpret_cast<const CStrId*>(g_unk_71726e2008), 200.0f);
         reinterpret_cast<UnkEmmyTweak_l540430*>(&g_unk_7172790a08)->field_0x94 = 1.54f;
     }

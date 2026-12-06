@@ -2,7 +2,7 @@
 // +0x146d0 towards the vertical part of the owner's normalized velocity, at most 2*dt per call, and reports
 // it to the owner's value bag as "UpDownFactor". Names and layouts are placeholders.
 #include <math.h>
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -19,7 +19,7 @@ struct UnkShineonMovement_l6bef78 {
 
 struct UnkShineonBagOwner_l6bef78 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkShineonOwner_l6bef78 {
@@ -58,5 +58,5 @@ void fn_71006bef78(UnkShineonAI_l6bef78* self, f32 dt) {
     f32 up = target < high ? target : high;
     factor = !(target > current) ? down : up;
 
-    unk_prop_bag::fn_710033187c(&self->owner->bag_owner->bag, CStrId("UpDownFactor", true), factor);
+    fn_710033187c(&self->owner->bag_owner->bag, CStrId("UpDownFactor", true), factor);
 }

@@ -7,7 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StringPool.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/math/CVector.h"
 #include "base/snd/CSoundSystem.h"
 #include "base/snd/UnkSound.h"
@@ -46,9 +46,9 @@ static inline const CRntString* Text(base::global::StringPoolEntry* data) {
     return &entry->string;
 }
 
-// The text of a file path; its use count goes up first (as a shared name's, game_s7/UnkPropBagS7.h).
+// The text of a file path; its use count goes up first (as a shared name's, game_s7/PropertyBagS7.h).
 static inline const CRntString* PathText(const CFilePathStrId& path) {
-    ++reinterpret_cast<unk_prop_bag::UnkName*>(path.data)->use_count;
+    ++reinterpret_cast<UnkBagName*>(path.data)->use_count;
     return &reinterpret_cast<StringPoolEntry*>(path.data)->string;
 }
 

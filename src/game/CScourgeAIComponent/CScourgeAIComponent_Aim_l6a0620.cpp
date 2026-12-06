@@ -3,7 +3,7 @@
 // offset to the target into the animation component's values. Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -54,7 +54,7 @@ void CScourgeAIComponent_StoreBiteAngle(UnkScourgeAI_l6a0620* self, UnkActor* ta
     if (!anim)
         return;
     f32 across = dx * side.m[1] + dy * side.m[5] + dz * side.m[9];
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(anim->field_0x80),
-                                *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_7172704f30),
+    fn_710033187c(reinterpret_cast<PropertyBag*>(anim->field_0x80),
+                  *reinterpret_cast<const base::global::CStrId*>(g_unk_7172704f30),
                                 across < 0.0f ? -angle : angle);
 }

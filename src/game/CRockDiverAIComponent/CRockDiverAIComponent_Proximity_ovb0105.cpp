@@ -4,7 +4,7 @@
 // Names are placeholders.
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 extern char g_unk_71726fd818[] __attribute__((visibility("hidden")));
 
@@ -63,6 +63,6 @@ void CRockDiverAIComponent_UpdateCloseWingsRatio(UnkRockDiverAI_b0105* self, f32
     else
         ratio = t + (1.0f - t) * 0.0f;
     track->ratio = ratio;
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(owner->bag + 0x80),
-                                *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_71726fd818), ratio);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(owner->bag + 0x80),
+                  *reinterpret_cast<const base::global::CStrId*>(g_unk_71726fd818), ratio);
 }

@@ -3,17 +3,14 @@
 // destroyed and freed, then the message, then the name is released.
 #include "base/global/CRntVector.h"
 #include "game/ComponentFunction.h"
+#include "game/PropertyBag.h"
 #include "game/UnkTU2685.h"
 #include "types.h"
 
-namespace unk_prop_bag {
-void fn_710050e8e4(UnkPropBag* bag);  // the bag's destructor
-}
-
 void fn_71011ad580(ComponentFunction* self) {
-    unk_prop_bag::UnkPropBag* params = self->params;
+    PropertyBag* params = self->params;
     if (params) {
-        unk_prop_bag::fn_710050e8e4(params);
+        fn_710050e8e4(params);
         fn_7100083c00(params);
         self->params = nullptr;
     }

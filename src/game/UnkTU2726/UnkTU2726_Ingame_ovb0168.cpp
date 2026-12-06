@@ -5,7 +5,7 @@
 // fn_710118a4c0 shows the quit prompt; fn_7101187e2c mounts the in-game and GUI packs;
 // fn_710118a8d0 says whether the menu may open; fn_7101187c30 applies the saved rumble setting.
 // Names and layouts are placeholders.
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkAtExit.h"
 #include "base/global/CRntVector.h"
 #include "base/file/CPackManagerDevice.h"
@@ -89,7 +89,6 @@ void fn_71011897c4(UnkIngameMenu_ovb0168* self) {
 }
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkNamedObject_ovb0168 {
     UnkGuiDisplayObject* Object() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
@@ -102,7 +101,7 @@ struct UnkNamedObject_ovb0168 {
     bool field_0x188;
 };
 
-void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* object, const CStrId& name, UnkPropBag* bag) {
+void fn_710118fd30(UnkGuiRoot* root, UnkWeakTarget* object, const CStrId& name, PropertyBag* bag) {
     UnkNamedObject_ovb0168* item = reinterpret_cast<UnkNamedObject_ovb0168*>(object);
     if (!item)
         return;

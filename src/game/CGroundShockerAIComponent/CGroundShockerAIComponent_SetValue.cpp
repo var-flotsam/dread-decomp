@@ -4,7 +4,7 @@
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 
 struct UnkGroundShockerComponent {
     u8 pad_0x0[0x30];
@@ -18,6 +18,6 @@ void fn_71005a5110(UnkGroundShockerComponent* self, f32 value) {
     if (!target)
         return;
     f32 mapped = (value + -184.168f) / 200.0f;
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(target->field_0x80),
-                                *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_71726e88c8), mapped);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(target->field_0x80),
+                  *reinterpret_cast<const base::global::CStrId*>(g_unk_71726e88c8), mapped);
 }
