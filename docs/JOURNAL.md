@@ -74,6 +74,14 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - Members passed down a tree through virtual slots: `CBehavior`'s +0x10 (the tree) and +0x18 (the entity) are set by composite slots that recurse through the children, and +0x20 is the parent's weak handle (`WeakHandle*`), assigned when a composite or decorator adopts a child. The four ref-counted declarations behind weak handles are one class (session log, #961, #963).
 - `CCharClassComponent`'s table holds `ComponentFunction`s (name, property bag, two "not on reset/create" flags, a stream start, a 0x80-byte message); the message's three local views are one layout, `include/game/UnkCommand_b0163.h`. `CActorComponentDef`'s +0x8 and +0x10 are the component's name and type, the next placeholder for about 660 functions (session log, #962).
 - The second read of `reflection-declared` on 2026-12-05 (seed 2026120502) failed 3 of 20 on four shared members, each a type its header states but does not give: `BlockPool::vtable`, `TypeConverter::from`/`to`, `CTypedValue::type`, `CFunction::invoker`. A member's type counts wherever the tool's reach finds it, not only where the code touches it (session log, #964).
+- The four are typed: `CTypedValue::type` is `const CType*`, `CFunction::invoker` a `FunctionInvoker` (`CTypedValue (*)(void* data, void* object, FunctionArguments* args)`), `TypeConverter::from`/`to` the `u64` keys of type names. An old-style hand-written invoker converts with no byte change: the object through `static_cast<char*>(object)`, the arguments through `args->values` (34 converted, about 123 left) (session log, #966, #967).
+- `CActorComponentDef`'s +0x8 to +0x28: `name`, `type` (MEDS), `priority`, `updates_per_second`, `bStartEnabled`, the documented unknown `field_0x21`, `owner`. An actor's components are sorted by the definition's `priority`, largest first. A whole-binary scan for one member's readers follows the pointer that leads to it and the other members a function uses on the same value; that keeps the candidates to a few dozen, each read by hand (session log, #968; the same method for `CCharClassBaseTriggerComponent::field_0x58`, #991).
+- Slot 0xc8 of the component vtable family (74 implementations) is the property handler and takes a `ComponentMessage` (0x80 bytes; `set` at +0x78 chooses between setting the property from the stream and writing it out); the handlers' views (`UnkProp`, `UnkComponentProp`) are that type. fn_7100233a38 dispatches a message: a reflected function of its name first, the handler otherwise (session log, #970). The function's `params` is a `PropertyBag` (records, a `CRntFile` stream, names) (#973).
+- A derived class's `override` of a documented-unknown slot (`vf_0x..`) is tied to the base's row when the class derives from the listed one through single bases the tool can read, and only with a "Documented unknown (C::member)" comment directly above it; a use through a variable, a non-override or a second base stays a placeholder. `offsetof(C, m)` is not tied yet, so `gen_classes.py` leaves a documented-unknown member's offset assert out (session log, #968, #974).
+- Member type spellings live in `data/class_member_types.csv`: a new row is data and does not make a passed read stale; editing `gen_classes.py`'s loader still does (session log, #979). A reflected flag set kept as its `u32` fails the strict read once the engine names the type; give it a header and a `FLAGSET_HEADERS` entry in `tools/gen_types.py` (`TEventPropsFlags`, `TLayers`, `TActionInsertFlagset`), and the classes holding it get headers (35 from the last two) (session log, #980, #983, #989).
+- The fourth read of `reflection-declared` passed, 20 of 20 (2026-12-06, seed 2026120601, population 6,706, generator commit 0f47c30aa299); the close calls it did not count: `StringPoolStorage`'s aligned storage, `CPointerType`'s `SlotFn` accessors, the usual erasures, and the animtree `void*` pointees outside the sample (session log, #985).
+- The census does not count an untyped `void*` or the pointee of a pointer member as a placeholder: typing either improves the text without moving the figure (session log, #971, #997). A string in the binary that names a reflected type, with that type's reflected copy and destroy showing its layout, is a sourced name (`CGameBBPropID`, 183 files renamed) (session log, #993).
+- The animtree's `blend_node` and `blend_control` are engine objects a derived class's slot 8 allocates and registers (fn_71002dba54 for nodes, fn_71002dbb50 for controls) in the 0x118-byte `CSkeletalAnimTree` at the tree's +0x70; the classes behind them (units 141 to 145) share no evidenced base. The tree itself is `animtree::AnimTreeInstance` (unit 399, inferred), a root `CAnimTreeNode` (session log, #981, #997).
 
 **Transform nodes and math**
 - `UnkXform` layout (4x4 matrix, angle 0x40, scale 0x4c, flags 0x58); the same memory viewed through two struct paths defeats alias analysis, so use one view per function: [hubs batch 2](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-2).
@@ -148,6 +156,9 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - The function-local statics and guards of an inline helper (`UnkMaskOf<...>::All()`, `refl_GetStrIdTable`, `EnsureFilePathPool()`) cannot carry an address: a matched function that uses one needs its relocation ceiling raised, with the owner's approval, as its siblings already have (session log, #898, #902, #903).
 - Since 2026-12-04 that approval is standing for two classes, run by the coordinator only: inline-helper statics and their guards (each symbol through one GOT slot, each slot at its own .bss address in the original, so the references name that many variables and no more), and the function's own switch jump tables once each is compared with the original's (entry count from the bound compare equals the emitted table, the original's bytes over that length identical, every target inside the function); no table bytes are tracked (session log, #915, #916; `docs/reference.md`, "Decisions made").
 - Retyping a definition's parameter can change its code even with a `reinterpret_cast` straight back to the local layout (0x71001c9550 fell from 93% to 17.6%): re-grade after every draft-side retype, and where it changes the code copy the definition's signature into the caller instead. A held draft's conflict is settled from an `O` definer's prototype, `abi_facts` (argument count, result used) and the other callers; 48 landed that way (session log, #917).
+- A hand-built pool becomes a real class: `base::BlockPool final : IAllocator`, the compiler writing its vptr; `IAllocator`'s destructor inline and empty (the originals call no base destructor); `final` keeps `p->~BlockPool()` a direct call (two effect-list destructors lost their match without it); a constructor-as-function becomes `new (&member) T();` when T's constructor stores the same things in the same order. A class template's out-of-line constructor is bound per instantiation with `template <> X<args>::X(params);  // fn_ADDR`, template arguments spelled as the demangler does (`8u, 16u`) (session log, #969).
+- `IAllocator` has 25 slots (the default allocator's table has exactly 25); slot 25 is each class's own. A whole-binary scan of calls through `[vtable, #off]`, with each object's provenance (a `GetDefaultAllocator` result, the global, or an object also called at Allocate/Free) found the callers of every slot; five slots with no caller and empty or zero bodies everywhere are documented unknowns (session log, #969, #972). The owner thread is `nn::os::ThreadType*`, all bits set spelled `base::AnyThread()` (#982).
+- One record declared once in place of 37 local copies (`ActionInsertRequest`, 0x30 bytes): constructors take their parts by value (by reference changed one frame), a file whose default used its own expression keeps a file-local `DefaultRequest_<suffix>()`, and a function that fills one unset record across two branches keeps its own view (session log, #999).
 
 **Names and batch runs**
 - Inferred function names through the Message Batches API (`tools/name_batch.py`): one request proposes a name with one line of evidence or declines, a separate request that sees only the code, the name and that line judges it right, vague or wrong, and `apply` renames through `rename.py` only what was judged right on true evidence. Fixed role verbs (`_Destroy`, `_DestroyAndDelete`, `_InitStatics`); units without a class name take no prefix; a behavioural name for a function nothing under `src/` calls, with no string or reflected member in its evidence, is held. About 1,700 names at 2 to 7 cents a landed name (session log, #665, #678, #679, #683 to #707).
@@ -294,7 +305,1354 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through c928fafe0132b7b46cf716ded992bfdffe722c24 -->
+<!-- journal_sync: through f0bca46e09bdf0aff70f7e0f7d44b5e24dd89421 -->
+
+**Lay out behaviortree::CComposite's children (#1001, 2026-12-06).**
+
+Lays out `behaviortree::CComposite::pad_0x2c`, the first placeholder in reach for 46 functions. The class has no padding left: the 4 bytes from 0x2c (the end of `CBehavior`) to 0x30 are the alignment of the array, which gen_classes leaves to the compiler.
+
+| Offset | Type | Name | Name source | Evidence |
+|---|---|---|---|---|
+| 0x30 | `base::global::CRntVector<behaviortree::CBehavior*>` | `children` | inferred, like `animtree::CAnimTreeNode::children` and `behaviortree::CDecorator::child` | The constructor fn_710039618c builds the empty array (growth 10, owned flag set, heap 0xf, the default allocator) and sets the base's status to 6. The destructor fn_71003961e8 deletes each child through its slot 0x10, then empties and frees the array. fn_7100396290 adds a child: it points the child's `parent` (+0x20) at the composite's weak handle, then appends it. fn_710039646c (slot 0x98, on a tree's copy) sizes the copy's array to this one's count and clones each child into it. fn_71003966cc and fn_710039672c (slots 0x48 and 0x50) store the tree and the entity, then pass them on to each child. |
+
+`data/class_member_types.csv` gains `base::global::CRntVector<behaviortree::CBehavior*>` (base/global/CRntVector.h).
+
+**Census** (`refl_families --census`, on top of #1000): reflection-declared 7,301 -> 7,311 (+10), reflection-open 3,235 -> 3,225. CComposite leaves the list of first placeholders (it was 46 functions, 2,848 bytes); 10 of them become declared, and the rest stop at placeholders further out.
+
+**Stayed a placeholder:** nothing in this class.
+
+**Local views left:** `src/game/behaviortree/CComposite/CComposite_Dtor_ovb0069.cpp` (`UnkBtComposite_ovb0069`) and `CComposite_SetContext_b48.cpp` (`UnkBtComposite`). Both call the children's virtual slots 0x10, 0x48 and 0x50, which the generated `CBehavior` does not declare, and the destructor stores the vtable by hand. They keep their views until those slots are declared.
+
+**Gates:** `verify.py --regen gen_classes` PASS (O 96405 -> 96405, +0; O 96405, m 567, M 342, W 1); `equiv_test.py --prune --write` took out 0 of 895 rows; `documented_unknowns.py --check`: 10 rows agree; `struct_check.py --base origin/main` PASS (0 names with more different definitions).
+
+**Lay out CMovablePlatformComponent's definition and moves (#1000, 2026-12-06).**
+
+Lays out `CMovablePlatformComponent::pad_0x230`, the first placeholder in reach for 48 functions. The class has no padding left.
+
+| Offset | Type | Name | Name source | Evidence |
+|---|---|---|---|---|
+| 0x230 | `CCharClassMovablePlatformComponent*` | `movable_platform_def` | inferred, like `CGrapplePointComponent::grapple_point_def` | The constructor fn_71009516a0 and `refl_Construct` (0x7100952788) zero it. fn_7100951708 (vtable family 0, slot 7, the component's set-up from its definition) runs the base slot, then stores the definition at +0x10 here when it is a CCharClassMovablePlatformComponent (fn_710009d50c against the class getter 0x71009506b4), else null. fn_71009518d8, fn_7100951bf4, fn_7100951f20 and fn_7100951f40 look up the collider named by its `sMovableColliderId` (+0x68, reflected) in the owner's collision container (fn_71008640a4). |
+| 0x238 | `base::math::CVector3D` | `held_back_move` | inferred | Zeroed by both constructors. The update fn_7100951f40 adds it to the move it computes for this frame and clears it; when the move sweep against the player (fn_71009518d8) stops the platform short, it stores here the part of the move not made, and may lower it by a further step it then makes (fn_7100951bf4). When it is not near zero at the end, fn_7100951f40 calls fn_710117ab64 on the owner's +0x220 object with 1; fn_71009517dc, when it is not near zero, sweeps it again (fn_71009518d8 with it as the move) and returns if that is blocked, else calls fn_710117ab64 with 0. |
+| 0x244 | `base::math::CVector3D` | `last_move` | inferred | Zeroed by both constructors. At the end of fn_7100951f40 it is the owner's position after the move (slot 0xd0) minus its position before. |
+
+`data/class_member_types.csv` gains `CCharClassMovablePlatformComponent*` (a forward declaration).
+
+**Census** (`refl_families --census`, on top of #998): reflection-declared 7,301 -> 7,301 (+0), reflection-open 3,235 -> 3,235. CMovablePlatformComponent leaves the list of first placeholders (it was 48 functions, 3,188 bytes); those functions now stop at placeholders further out (outside the top ten), so none becomes declared yet.
+
+**Stayed a placeholder:** nothing in this class.
+
+**Local views left:** `src/game/CMovablePlatformComponent/fn_71009518d8.cpp` (`UnkMovablePlatform_l9518d8`, with `desc` at 0x230): it calls vtable slot 0x298 and reads the owner's collision container at +0x2a0, which the generated classes do not declare, so it keeps its view.
+
+**Gates:** `verify.py --regen gen_classes` PASS (O 96405 -> 96405, +0; O 96405, m 567, M 342, W 1); `equiv_test.py --prune --write` took out 0 of 895 rows; `documented_unknowns.py --check`: 10 rows agree; `struct_check.py --base origin/main` PASS (0 names with more different definitions).
+
+**Declare the 0x30-byte action insert request once as ActionInsertRequest (#999, 2026-12-06).**
+
+One type, `ActionInsertRequest` (`include/game/ActionInsertRequest.h`), for the 0x30-byte record that 38 hand-written sources each declared locally under placeholder names (`UnkMoveTransition_*`, `UnkTransition_*`, `UnkTrackParams_*`, `UnkGroundTrackParams_*`, `UnkAnimRequest_*`, `UnkTrackTransition`, `*Request_*`, or flat fields inside a larger message). Its 12-byte part `UnkTrackBlend`, defined identically in 13 sources, is now declared once in the same header; the 16-byte part reuses `UnkS16` (`include/game/UnkS16.h`).
+
+**Layout and evidence** (every copy agreed on it; they differed only in how they split the 16- and 12-byte parts into words):
+
+| off | member | evidence |
+|---|---|---|
+| 0x0 | `s64 action`, -1 for none | 0x710098db28 sets -1; 0x7100d2c654 stores the track's `sAction` id; 0x7101176ea8 returns early on -1 |
+| 0x8 | `UnkS16 time` (key, then `{f32 value, s32 unit}`) | default copied from 0x710164b958; 0x7100d2c654 writes key -1 and `{fBlendTime, unit 1}` |
+| 0x18 | `UnkTrackBlend start` (u64 kind word, f32 value; packed, align 4) | default copied from 0x7172769740, which InitActionEnumStatics (0x7100b8e430) writes; 0x7100d2c654 writes kind 0 and `fToFrame` |
+| 0x24 | `TActionInsertFlagset insertFlags` | 0x7100d2c654 ORs `CCharClassTweakActionBaseTrack::oAditionalActionInsertFlags` in; 0x7101176ea8 passes it as the request's flags |
+| 0x28 | `TActionInsertFlagset mask`, all flags by default | every constructor; 0x7101177044 takes it beside the flags, as the same type |
+
+The record is what `CCharClassTweakActionBaseTrack`'s request filler (0x7100d2c654, the tracks' slot 0x18) fills and `CAnimationComponent_SendActionRequestRecordToTrack` (0x7101176ea8) sends. **The name is inferred**: no RTTI, reflection type, string in the binary or mercury-engine-data-structures type names it. `UnkTrackBlend` keeps its placeholder (no evidence for a name).
+
+Two constructors (by value; the by-reference form changed the frame in 0x710098db28): `(time, start, mask)` with no action and no flags, and `(action, time, start, insertFlags, mask)` for the files whose original stores the action together with the time's key. `DefaultTime()` / `DefaultStart()` name the two globals, so most files lose their casts. Where a file's default used its own mask expression, it keeps that expression in a file-local `DefaultRequest_<suffix>()`.
+
+**Moved: 37 sources** that held a copy of the record, plus 3 that only defined `UnkTrackBlend` (`CFireComponent_Send_b57.cpp`, `CGrabComponent_Grab_ovb0057.cpp`, `UnkTU1730_StaticInit_lb8e430.cpp`); every function reporting what it did before (all MATCH, and `fn_710099d420` / `fn_71009a0984` keep their earlier non-matching result), verified file by file with `trymatch.py`, no steering forms. `include/game/UnkTrackRecord_ovb0082.h`'s slot 0x18 now takes `ActionInsertRequest*`. A few local message types gained typed parts (`CAlternativeActionPlayerComponent_Actions_ovb0115.cpp`'s named request keeps its own struct, its members typed `UnkS16`/`UnkTrackBlend`, because its constructor is an out-of-line call).
+
+**Left as is:**
+- `src/game/CSamusFloorSlideMovementState/CParams/CParams_EndSlide_l992c0c.cpp`: the original keeps one unset request at function scope filled by two branches; built per branch with the shared constructor it differs (KIND operations). A default constructor might allow it; not added without a second user.
+- The 47 draft files holding copies (they are not built for bytes; a later pass can move them).
+
+**Follow-ups:** `UnkTU1730.h` declares the 16-byte globals 0x710164b958/0x710164b968 with `UnkDesc_SpitSend` (never one definition; the old local one was 12 bytes in one file, 16 in another): they are `UnkS16`. `UnkS12` is the same 12 bytes as `UnkTrackBlend`; `UnkRequest_7101176ea8` (the consumer's view, in `fn_7101176ea8.cpp`) is `ActionInsertRequest` without the mask, and `CAnimationComponent_SendActionRequestRecordToTrack` could take `const ActionInsertRequest*`, which would drop a cast in every caller. `include/game/UnkTrackTiming.h` lost its src users.
+
+**For the layout worker:** `CSamusMovementState::CParams` can now declare `ActionInsertRequest` at +0x8 (header `game/ActionInsertRequest.h`).
+
+**Checks:** `check.py --update`: `97315 functions in src/: O 96405, m 567, M 342, W 1` (unchanged), no REGRESSION, DUPLICATE or RELOC line, no `data/functions` rows changed; `equiv_test.py --prune` took out 0 rows; `decl_check.py --strict` and `struct_check.py` pass against origin/main (struct_check: multiply-defined names 241 -> 237); `drafts.py build-check` 2,065 of 2,104 (unchanged); `documented_unknowns.py --check` passes.
+
+**Name CTunable's category and lay out its key (#998, 2026-12-06).**
+
+Names `base::tunable::CTunable::field_0x8`, the first placeholder in reach for 53 functions, and lays out the id at 0x18 beside it.
+
+| Offset | Type | Name | Name source | Evidence |
+|---|---|---|---|---|
+| 0x8 | `base::global::CStrId` | `category` (was `field_0x8`) | inferred | fn_7100072940 (`base::refl_RegisterNamed`, include/base/UnkNamedRegistry.h) stores here the prefix it files the tunable under, and the short class name in `sName`; the manager's table is keyed `"<prefix>|<name>"`. Every tunable's `refl_AddFields` passes a group as that prefix, e.g. "Rumble" for CRumbleManager's tunable (`src/reflection/base_input_CRumbleManager_CTunableRumbleManager.cpp`); data/names.csv records "Life\|CTunableCharClassLifeComponent" as one such key. |
+| 0x18 | `base::global::CStrId` | `key` | inferred | `refl_Construct` (0x7100138090) builds it empty like the ids at 0x8 and 0x10. fn_7100136f38, which `refl_RegisterNamed` calls once it has set the category and `sName`, sets it to the category, "\|" and `sName` joined when the category is not empty, else to `sName` alone. |
+
+**Census** (`refl_families --census`, on top of #997): reflection-declared 7,301 -> 7,301 (+0), reflection-open 3,235 -> 3,235. The functions that stopped at `field_0x8` now stop at the next placeholder in the same class, `pad_0x20` (55 functions, 5,728 bytes): CTunable has one byte left undescribed, and it is what is between these functions and declared.
+
+**Stayed a placeholder:** `pad_0x20[0x1]`: `refl_Construct` clears the byte at 0x20 before calling slot 3 (ApplyDefaultValues); no reader of it was looked for.
+
+**Local views left:** `include/base/UnkNamedRegistry.h`'s `UnkNamedObject` (its `field_0x8` and `field_0x10`): it is the view of all 182 copies of the registering template, of which CTunable's is one; it stays a placeholder until the other instantiations' classes are known. No hand-written source reached CTunable's `field_0x8` by name, so no source changed.
+
+**Gates:** `verify.py --regen gen_classes` PASS (O 96405 -> 96405, +0; O 96405, m 567, M 342, W 1); `equiv_test.py --prune --write` took out 0 of 895 rows; `documented_unknowns.py --check`: 10 rows agree. No hand-written type added or renamed.
+
+**Lay out the animation tree instance of unit 399 and type CAnimTreeElement::owner (#997, 2026-12-06).**
+
+Gives the pointee of `animtree::CAnimTreeElement::owner` a type: `animtree::AnimTreeInstance`, the running animation tree of tools/tu_map.py unit 399 (0x71002d4920-0x71002d5cec), laid out by hand in `include/game/animtree/AnimTreeInstance.h`.
+
+**The name is inferred.** The class has no reflection descriptor, RTTI name or string, so it has no engine name; it is named, without the engine's `C` prefix, for what its constructor (fn_71002d4920) does: it takes a counted reference to an `animtree::CAnimTreeRes`, points the element's definition at the resource's tree definition (+0x58), creates every node and control the definition lists and owns them, connects the nodes, and adds the definition's root node as its own child. It is itself the root node: it derives from `animtree::CAnimTreeNode` (the constructor builds that base inline; the destructor fn_71002d52f0 writes the class's vtable and ends in CAnimTreeNode's destructor fn_71002df74c). The header comment says so.
+
+| Offset | Type | Name | Name source | Evidence |
+|---|---|---|---|---|
+| 0x68 | `UnkNodeOwner_ovb0138*` | `skeleton` | inferred | Zeroed by the constructor; fn_71002d589c sets it and, when the object at its +0x228 has one at +0x50, hands that to the skeletal tree at +0x70 (fn_7100143644). fn_71002dbb7c returns it through an element's `owner`, and CAnimatedNode's set-up (fn_71002d24cc) gives it to its bone filter (fn_710070d7f0) and reads its +0x220. The pointee type stays the existing placeholder. |
+| 0x70 | `engine::render::anim::CSkeletalAnimTree*` | `skeletal_anim_tree` | type from reflection (0x118 bytes), name inferred | The constructor allocates 0x118 bytes and runs CSkeletalAnimTree's constructor (fn_710014b810) there, deleting any previous one through slot 0x10; the destructor deletes it. |
+| 0x78 | `UnkKeyedStrIds` | `nodes` | inferred | fn_71002d4f58 creates each node the definition lists, checks it against CAnimTreeNode's class (fn_71002df4ec), calls its slot 7 with the definition and the tree, and appends the node at 0x78 with the definition's CStrId name at 0x80; fn_71002d51d8 looks a node up by name there. The destructor deletes the nodes and releases the names. |
+| 0xa0 | `base::global::CRntVector<animtree::CAnimTreeControl*>` | `controls` | inferred | fn_71002d5070 creates each control (checked against CAnimTreeControl's class, fn_71002d5cf0), calls its slot 7 the same way and appends it; the destructor deletes them. |
+| 0xc8 | `base::UnkPairArrays` | `animated_nodes` | inferred | The constructor adds each node that passes CAnimatedNode's class check (fn_71002d2250) as a key, its definition's +0x30 as the value; fn_71002d596c, fn_71002d56e4, fn_71002d5748 and fn_71002d5a88 walk the keys. |
+| 0xf0 | `base::UnkPairArrays` | `field_0xf0` | placeholder name | Built like 0xc8 with the same capacity; fn_71002d5698 empties it. What fills it was not found. |
+| 0x118 | `animtree::CAnimTreeRes*` | `res` | type from reflection, name inferred | The constructor increments the resource's count (+0x54) and stores it; the destructor drops it through fn_710001737c. |
+
+`CAnimTreeElement::owner` is now `animtree::AnimTreeInstance*` (a `data/class_member_types.csv` row with a forward declaration); the evidence: slot 7 (fn_71002dbb88) stores its second argument there, and the tree's constructor calls that slot on every node and control with itself.
+
+**Census** (`refl_families --census`, on top of #996): reflection-declared 7,301 -> 7,301 (+0), reflection-open 3,235 -> 3,235. The census does not count an untyped `void*` as a placeholder, and the new class is hand-written (not a reflected class), so the change shows in readability, not in the figure: an element's `owner` now names what it points at.
+
+**Moved onto the type:** fn_71002d5070 (`src/game/UnkTU399/UnkTU399_Create_ovb0249.cpp`) now takes the tree and appends to `controls`; its `UnkNodeOwner_b0249` view is gone. trymatch: both functions of the file match.
+
+**Local views left** (each needs more than this type, so the bytes could not be kept by a plain retype):
+- `src/game/UnkTU399/UnkTU399_Dtor_ovo0305.cpp` (`UnkTreeOwner_b0249`): drops the resource's count, and `animtree::CAnimTreeRes` has no layout for it yet (`base::core::CAsset` keeps its count at +0x54 in `pad_0x8`); it also calls slot 2 on the nodes and controls.
+- `src/game_s2/fn_71002d5658.cpp`, `fn_71002d5698.cpp`, `fn_71002d58e4.cpp`, `src/game/animtree/UnkUnit399/UnkUnit399_Forward_b66a2.cpp`: call virtual slots of `animtree::CAnimTreeControl` and `animtree::CAnimTreeNode` that `data/class_methods.csv` does not declare yet.
+- `src/game_s2/fn_71002d56e4.cpp`, `fn_71002d5748.cpp`, `fn_71002d5a88.cpp`, `fn_71002d596c` in `UnkTU399_Create_ovb0249.cpp`: walk `animated_nodes`, whose keys `base::UnkPairArrays` spells as `u64`.
+- `src/game/animtree/UnkUnit399/UnkUnit399_SelectEntry_b55.cpp` (fn_71002d51d8): reads the skeletal tree's listener at +0x8, which `CSkeletalAnimTree` (no header of its own) does not describe.
+
+**`blend_node` and `blend_control` stay `void*`.** The engine graph objects behind them are the nodes fn_7100149bec (0xb0 bytes), fn_710014a7ac (0x70), fn_710014abcc (0x40) and a game-side 0x48 class (vtable GOT 0x7101ccf710), and the controls fn_710014a32c (0x68) and fn_710014aaec (0x28), all in unreflected units 141 to 145. No shared base was evidenced among them in this work, so nothing is named.
+
+**Gates:** `verify.py --regen gen_classes` PASS (O 96405 -> 96405, +0; O 96405, m 567, M 342, W 1); `struct_check.py --base origin/main` PASS; `decl_check.py --strict --base origin/main` PASS (no new conflicts or copies); `equiv_test.py --prune --write` took out 0 of 895 rows; `documented_unknowns.py --check`: 10 rows agree.
+
+**Lay out CPullableGrapplePointComponent's used state (#996, 2026-12-06).**
+
+Lays out `CPullableGrapplePointComponent::pad_0x88`, the first placeholder in reach for 84 functions after #995.
+
+| Offset | Type | Name | Name source | Evidence |
+|---|---|---|---|---|
+| 0x88 | `s32` | `used` | inferred, from the blackboard property | `refl_Construct` (0x710082d050) and the constructor fn_710082ca34 zero it. fn_710082cacc (vtable family 0, slot 45, 0x168) stores its argument here after calling the base slot; `CGrapplePointComponent_LoadFromBlackboard` (fn_7100822888) calls that slot with the flag it reads under the unit's "Used" property (registered with "Position" in fn_71008232c0). fn_710082caf4 overrides fn_7100822a30, which saves whether its value is nonzero to the blackboard under "Used"; the override stores the value here after calling the base. fn_710082cdb0 compares it with the side of the owner a position is on (1 when the position's x is greater than the owner's, -1 otherwise) before switching an effect of the owner's FX component on. |
+
+The member is a signed word, not a bool: fn_710082cdb0 compares it with 1 and -1, so the name says only what the blackboard calls it.
+
+**Census** (`refl_families --census`, on top of #995): reflection-declared 7,277 -> 7,301 (+24), reflection-open 3,259 -> 3,235. The rest of the 84 now stop at other placeholders further along (`CCharClassAIComponent::pad_0x58`, `CBaseTriggerComponent::pad_0x80` and others).
+
+**Stayed a placeholder:** no `pad_` member is left in this class. Bytes 0x8c to 0x90 are now the class's tail padding; the constructor's zeroing of +0x88 is a word store, and no reader of +0x8c was looked for.
+
+**Local views left:** none reach +0x88; the three functions that use it (fn_710082cacc, fn_710082caf4, fn_710082cdb0) are not hand-written yet.
+
+**Gates:** `verify.py --regen gen_classes` PASS (O 96405 -> 96405, +0; O 96405, m 567, M 342, W 1); `equiv_test.py --prune --write` took out 0 of 895 rows; `documented_unknowns.py --check`: 10 rows agree. No hand-written type added.
+
+**Lay out CGrapplePointComponent's attached handle and grapple point definition (#995, 2026-12-06).**
+
+Lays out the two words of `CGrapplePointComponent` that #990 left as pads (`pad_0x3d`, covering the word at +0x40, and `pad_0x80`). The class was the first placeholder in reach of 132 `src/reflection/` functions (82 of them through `CPullableGrapplePointComponent`). Both members have readers, so neither needs a documented unknown.
+
+Members added (`data/class_members.csv`; `include/reflected/CGrapplePointComponent.h` regenerated by `gen_classes`):
+
+- `0x40 WeakHandle* attached` (inferred). `refl_Construct` (0x7100823250) and the constructor fn_7100822238 zero it. fn_71008226d0 runs when a grapple beam attaches (`src/game/CGrapplePointComponent/CGrapplePointComponent_b52.cpp`). It points the member at its argument's weak handle (the argument's slot 0x28, which creates the handle on first use; `GetWeakHandle` and `AssignRef`) and then calls the script's `OnGrappleBeamAttached`. fn_710082280c, the detach, calls `OnGrappleBeamDetached`, drops the handle's count (releasing it through its slot 0x10 at zero) and clears the member. The destructor fn_7100822278 drops its count. `CDoorGrapplePointComponent`'s fn_71008296b0 reads the handle's target (+0x10) and that object's actor (+0x30) to place the grapple. `WeakHandle*` was already in `data/class_member_types.csv` (`CGameObject::weak_handle`).
+- `0x80 CCharClassGrapplePointComponent* grapple_point_def` (inferred). `refl_Construct` and fn_7100822238 zero it. fn_7100822388 sets the component up from its definition: it first calls `CActorComponent`'s fn_710024f8ac, then stores the definition (`CActorComponent::definition`, +0x10) here when the definition's class (its slot 0) is `CCharClassGrapplePointComponent`'s or derives from it (fn_710009d50c against `CCharClassGrapplePointComponent::refl_GetClass`, fn_71008163f4), and null otherwise. fn_7100822654 reads the definition's reflected `bAutoEnableGlow` (+0x58) to decide whether to switch on the glow effect (fn_710114fe8c on the owner's +0x280). There is a new `data/class_member_types.csv` row for the pointer type (a forward declaration).
+
+The bytes from +0x3d to +0x3f are alignment padding after `CComponent::draw_debug`, which the generator leaves implicit.
+
+Census (`refl_families.py --census`): `reflection-declared` went from 7,241 to 7,277 functions (+36) and `reflection-open` from 3,295 to 3,259, measured on top of #994. `CGrapplePointComponent` is off the list of first placeholders. 84 functions now stop at the derived class's own pad, `CPullableGrapplePointComponent::pad_0x88`, which is the next target for that family.
+
+Local views left as they are:
+- `src/game/CGrapplePointComponent/CGrapplePointComponent_b52.cpp` (fn_71008226d0) and `src/game/CGrapplePointComponent/CGrapplePointComponent_Dtor_b49a3.cpp` (fn_7100822278). Both reach the owner through +0x30 as an actor with a script at +0x1e0, or build on `UnkBaseComponent`. `CComponent::entity` is a `CEntity*`, and `CEntity` has no definition in a header yet, so moving these views onto the reflected class would need a cast in place of a member.
+- `src/game/CDoorGrapplePointComponent/CDoorGrapplePointComponent_b44.cpp` (fn_71008296b0), for the same reason: it reads the owner as an actor.
+
+The other readers and writers (fn_7100822238, fn_7100822388, fn_7100822654, fn_710082280c) are defined only in lifted or cloned, generated sources.
+
+Checks: verify (`gen_classes`) PASS: O 96405 -> 96405, 0 regressions. `equiv_test.py --prune --write` took out 0 of 895 rows. `documented_unknowns.py --check`: 10 rows agree. `struct_check.py --base origin/main` PASS.
+
+Stacked on #994.
+
+**Lay out CCharClassTweakActionBaseTrack: bMaintainFrame and maintain_frame_mode (#994, 2026-12-06).**
+
+Lays out `CCharClassTweakActionBaseTrack`'s `pad_0x20` (the base of the 34 tweak-action track classes), the first placeholder in reach of 271 `src/reflection/` functions.
+
+Members added (`data/class_members.csv`; `include/reflected/CCharClassTweakActionBaseTrack.h` regenerated by `gen_classes`):
+
+- `0x20 bool bMaintainFrame` (name source: the reflected property). The class reflects `bMaintainFrame` as a property with a getter and a setter rather than a field at an offset; their invokers, fn_7100d2c7f0 and fn_7100d2c83c (registered by `refl_AddFields`), read and write this byte. The constructor every derived track calls, fn_7100d2c4e0, clears it. fn_7100d2c654, which fills an action insert request from the track, uses `fToFrame` when it is clear and a preset frame when it is set. The sibling tracks `CCharClassMeleeFailActionTrack`, `CCharClassMeleeSuccessActionTrack` and `CCharClassToStateTrack` reflect a field of the same name at the same offset.
+- `0x24 u32 maintain_frame_mode` (inferred). The reflected property `bMaintainFrameUsePercentage` is stored here: its getter's invoker fn_7100d2c880 returns whether the word is 2, and its setter's invoker fn_7100d2c8d4 stores the new value times two, 0 or 2. fn_7100d2c654 picks the preset frame behind GOT slot 0x7101cd1048 when it is 2 and the one behind 0x7101cd1748 otherwise. The constructor zeroes it. No enum is reflected for it, so it stays a `u32`.
+
+Census (`refl_families.py --census`): `reflection-declared` 6,970 -> 7,241 functions (+271), `reflection-open` 3,566 -> 3,295: the 271 functions this pad was first for moved, and `CCharClassTweakActionBaseTrack` leaves the list of first placeholders. Stacked on #993 (it appends to `data/class_members.csv`).
+
+Local views: `src/game/CCharClassTweakActionBaseTrack/CCharClassTweakActionBaseTrack_Set.cpp` (fn_7100d2c8d4) now stores through the typed member (`CCharClassTweakActionBaseTrack*`, `maintain_frame_mode`) and still matches; its argument and result views stay placeholders. No other hand-written source reaches either member (`CCharClassFireActionBaseTrack_Ctor_ovb0076.cpp` calls the constructor and touches only its own members); the remaining readers are lifted or cloned, generated sources.
+
+Checks: verify (`gen_classes`): PASS, O 96405 -> 96405, 0 regressions; `equiv_test.py --prune --write`: 0 of 895 rows taken out; `documented_unknowns.py --check`: 10 rows agree.
+
+**Name the blackboard property id CGameBBPropID (#993, 2026-12-06).**
+
+Names the blackboard property id `CGameBBPropID`, after the reflected type it is. It was `UnkQualifiedId`, a 16-byte pair in `include/game/UnkGameBlackboard.h`: a `CStrId` id ("prefix:group:own") and the property object it names. Name source: string.
+
+Stacked on #992.
+
+The evidence, now in the header comment:
+- The string "CGameBBPropID" at 0x71015dcedb names the type that refl_InitClass (fn_7100ae96e8) describes.
+- That type's reflected copy (fn_7100aecef8) copies a `CStrId`, taking a reference, then the pointer after it.
+- Its destroy (fn_7100aecf68) releases the `CStrId`.
+- CCharClassPersistenceComponent's sBoolProperty, sIntProperty and sFloatProperty are reflected with it.
+
+The type is declared `class` with a public section, as the generated sources forward-declare it (`class CGameBBPropID;`). The forward declaration in `include/game/CInventoryComponent.h` follows.
+
+The rename is text only: 183 files across `src/`, `include/` and `drafts/`. No function changes name, so `data/names.csv` is untouched.
+
+`UnkIdSource` (the property object, with its group id at vf_0x20 and its own id at vf_0x28) keeps its placeholder:
+- No string, RTTI or reflection entry names it.
+- Naming it needs one of these: a type name for the property objects' vtables (those the heat-room initialiser fn_7100a28310 installs through the GOT slots 0x7101cfe688 and 0x7101d00e70), a reflected field typed with it, or a name in mercury-engine-data-structures.
+
+Census (`refl_families.py --census`), against #992:
+- before: reflection-declared 6,942, reflection-open 3,594.
+- after: reflection-declared 6,970 (+28), reflection-open 3,566 (-28).
+- The other functions that reach the type still stop at `UnkIdSource`, the pointer's type.
+
+Checks:
+- `verify.py --regen gen_statics`: O 96405 -> 96405 (+0); 0 regressions; policy 0 problems.
+- `drafts.py build-check`: 2,065 of 2,104 build before and after, with the same 39 failures.
+- `rename.py --check`: 0 problems.
+- `decl_check.py --strict --base origin/main`: PASS, none new.
+- `struct_check.py --base origin/main`: PASS.
+- `documented_unknowns.py --check`: 10 rows agree.
+- `equiv_test.py --prune`: 0 of 895 rows taken out.
+
+**Lay out CCameraFX: direction, origin and has_origin (#992, 2026-12-06).**
+
+Lays out `CCameraFX` past its reflected `sID`, replacing `pad_0x18`, the first placeholder for 84 functions. The new members are rows in `data/class_members.csv`, and `include/reflected/CCameraFX.h` is regenerated from them. All three names are inferred. Stacked on the documented-unknown PR for `CCharClassBaseTriggerComponent`.
+
+| Offset | Type | Name | Evidence |
+|---|---|---|---|
+| +0x18 | `base::math::CVector3D` | `direction` | The constructors fn_71010f0e04 and fn_71010f0fa8 zero it. fn_7100e038b0, which plays a camera FX preset by name, copies its vector argument in. The Lua binding `PlayDirectionalCameraFXPreset` passes the script's vector there, and `PlayCameraFXPreset` a zero vector. CCameraFX_MotionShake's step (fn_71010f1e24) moves the camera sideways, up and forward by its x, y and z. |
+| +0x24 | `base::math::CVector3D` | `origin` | Zeroed by the constructors. fn_7100e038b0 copies its optional fourth argument in. The shake falloff (fn_71010f3f20) measures the distance in x and y from it to the camera position. |
+| +0x30 | `bool` | `has_origin` | Cleared by the constructors. fn_7100e038b0 sets it when the fourth argument is given and clears it otherwise. The falloff applies the attenuation range only while it is set. |
+
+`CCameraFX` now has no placeholder: +0x31..0x34 is alignment, and `CCameraFX_Shake` starts at +0x34.
+
+Local views of the same members still in place:
+- `src/game/CCameraFX/CCameraFX_Ctor.cpp` (`UnkCameraFXBase`, three words and a flag);
+- `src/game/CCameraFX_Shake/CCameraFX_Shake_Falloff_ovb0108.cpp` (`UnkCameraShake_ovb0108`);
+- `src/game/CCameraFX_MotionShake/fn_71010f1e24.cpp` (`UnkMotionShake_l0f1e24`: `side`, `up`, `forward`).
+
+Census (`refl_families.py --census`), against #991:
+- reflection-declared: 6,870 -> 6,942 (+72).
+- reflection-open: 3,666 -> 3,594 (-72).
+- `CCameraFX: pad_0x18` was the first placeholder for 84 functions. No CCameraFX class appears in the census's list of first placeholders any more. 72 of the 84 functions became declared; the other 12 stay open behind some other placeholder, which this PR does not identify.
+
+Checks:
+- `verify.py --regen gen_classes`: O 96405 -> 96405 (+0); 0 regressions; policy 0 problems.
+- A full `check.py`: 0 relocations mismatched; unchecked relocations at the ceiling (hand-written 12268, generated 27372); no REGRESSION or DUPLICATE line.
+- `equiv_test.py --prune`: 0 of 895 rows taken out. `documented_unknowns.py --check`: 10 rows, each agreeing.
+
+**Record CCharClassBaseTriggerComponent::field_0x58 as a documented unknown (#991, 2026-12-06).**
+
+Records `CCharClassBaseTriggerComponent::field_0x58` as a documented unknown, the tier #968 introduced with `CActorComponentDef::field_0x21`. It adds:
+- the row in `data/documented_unknowns.csv`;
+- the member row in `data/class_members.csv`, whose note starts "Documented unknown" and becomes the comment directly above the member in `include/reflected/CCharClassBaseTriggerComponent.h`.
+
+Stacked on #990.
+
+The member is the class's only member past `CCharClassActivatableComponent` (+0x58 of 0x60 bytes), a byte the constructors set to true:
+- refl_Construct, fn_7100a49234;
+- the derived definitions' constructors, fn_7100a4b100 and fn_710087f474.
+
+Nothing that reads it turned up. The search:
+- **mercury-engine-data-structures:** no field for the class or for its subclasses that add none.
+- **The runtime components built from the definition:** every non-reflection function of these units was decompiled and read. It looked for a read of +0x58 on the definition, reached any of three ways:
+  - through `CActorComponent::definition` (+0x10);
+  - through CBaseTriggerComponent's cast copy at +0xa0 (stored by fn_7100a46e00);
+  - through a derived class's own cast, such as CFanComponent's +0xb00 or CDamageTriggerComponent's +0xbf8.
+- **The units searched:**
+  - CBaseTriggerComponent (0x7100a461c0-0x7100a4983c)
+  - CBaseDamageTriggerComponent
+  - CDamageTriggerComponent
+  - CColliderTriggerComponent
+  - CFanComponent
+  - CSoundTrigger
+  - CProtoEmmyChaseMusicTriggerComponent
+  - CSoundProofTriggerComponent
+  - CFreezeRoomComponent and CHeatRoomComponent (both derive from CBaseDamageTriggerComponent)
+- **The +0x58 hits,** none of them on the definition:
+  - a vtable slot of the shape at component +0x88;
+  - CColliderTriggerComponent's own collider pointer;
+  - the constructors' writes.
+- **The hand-written sources of these units** only write it.
+
+**The whole-binary search,** by the method the `CActorComponentDef,field_0x21` row rests on (#968). A capstone pass over all 102,993 functions of main (the script stays outside the repository) found:
+- **(a) loads and stores at +0x58 through a definition pointer.** The pointer is a register loaded from +0x10, +0xa0 or a derived class's own cast slot, followed through movs and, across calls, in callee-saved registers. The cast slots: CFanComponent +0xb00, CDamageTriggerComponent +0xbf8, CSteamJetComponent +0xc78, CLiquidPoolBaseComponent +0xc48, CLavaPoolComponent +0xca8, CWaterPoolComponent +0xcb8.
+  - The one byte access is CCharClassAudioComponent's own +0x58 and +0x59, in fn_7100719364 after a cast to that class.
+  - The rest are 32- and 64-bit loads and stores of other classes.
+- **(b) co-access candidates:** one base register used for a byte at +0x58 and at +0x18, +0x1c, +0x20, +0x28 or +0x30. That gave 103 functions, each read by hand:
+  - other classes' reflected copies and constructors;
+  - navmesh, behaviour-tree, AI, GUI and nn::atk units;
+  - runtime objects that write the byte themselves (fn_71005735b8, fn_7100573d54, fn_7100d59994, fn_7100d5a304);
+  - an input record (fn_7100ebff90).
+- **(e) every cast to the class or its eleven descendants:** the 41 callers of their refl_GetClass, all read. The SteamJet (fn_710089e340), LiquidPool (fn_7100900610), LavaPool (fn_71008fbdcc) and WaterPool (fn_7100908cbc) initialisers read their own members only. SteamJet's fDefaultDamage at +0x5c lies in this class's tail padding.
+- **CCutsceneTriggerComponent's unit** casts to none of these classes and has no hit.
+- **(c) and (d):**
+  - the class's virtual slots (vtable 0x7101a8edc0) and the derived ones (0x7101a8f020, 0x7101a7b560) do not use +0x58;
+  - the callers of the derived constructors (fn_7100a4b084, fn_710087f408) only store;
+  - the reflected copy and move functions are empty.
+- **The gaps the first search left:** the static initialisers fn_7100a4b640, fn_7100a24610 and fn_7100a28310, CDamageTriggerConfig's fields (fn_7100a4a5c4) and the destructor fn_7100a24a50 were read and do not touch it.
+
+The row and the member's note now say a whole-binary search found no reader.
+
+Census (`refl_families.py --census`), against #990:
+- reflection-declared: 6,819 -> 6,870 (+51).
+- reflection-open: 3,717 -> 3,666 (-51).
+- `CCharClassBaseTriggerComponent: pad_0x58` was the first placeholder for 71 functions. The other 20 now stop at a placeholder further on.
+
+Checks:
+- `verify.py --regen gen_classes`: O 96405 -> 96405 (+0); 0 regressions; policy 0 problems.
+- `documented_unknowns.py --check`: 10 rows, each agreeing. Its tests pass (51).
+- `equiv_test.py --prune`: 0 of 895 rows taken out.
+
+**Lay out the property blackboard id table (PropertyBlackboardIds) and declare it in three components (#990, 2026-12-06).**
+
+Replaces the placeholder `base::reflection::UnkReflRegistryMap` with `base::reflection::PropertyBlackboardIds` and lays it out completely, in a header of its own. It also declares the table as a member of the three components that hold one. Stacked on #989.
+
+The name is inferred. Before choosing it I searched mercury-engine-data-structures and the binary's strings for a sourced name and found none. The strings do name the value type: `CGameBBPropID`.
+
+**What the type is.** A component's table of blackboard ids for the properties its unit registers. These are the polymorphic property objects of `game/UnkTUProperty.h`, which add themselves to a registry through `refl_Register`. Each entry binds:
+- a key: the property's own name (its vtable slot 0x28);
+- a value: the property's id in the game blackboard, `owner:group:name`, which fn_71004f1748 builds from the property and the owner's name.
+
+Readers look a property's name up among the keys and use the value at the same index.
+
+**`include/base/reflection/PropertyBlackboardIds.h`**, 0x38 bytes:
+- `initialized`, `name`, `values`, `keys`, `count`, `capacity` and `step`, as before.
+- New: `flags` (+0x2c) and `allocator` (+0x30). The evidence:
+  - The constructors fn_71007b1528 and fn_7100822ffc write the step 10 and the flags 0xe in one store, then the default allocator.
+  - The grow step (fn_71004f1558) allocates and frees both arrays through the allocator's slots 0x40 and 0x48, passing `flags`.
+  - CActivatableComponent's destructor (fn_71007b00cc) frees both arrays through `allocator`.
+- `Value` is `UnkQualifiedId` (`game/UnkGameBlackboard.h`). That type is the id plus the property, 16 bytes, laid out as `CGameBBPropID`'s reflected copy and destroy functions (0x7100aecef8, 0x7100aecf68) use it. Renaming `UnkQualifiedId` to `CGameBBPropID` is a follow-up; this PR does not do it.
+
+**Renamed and updated:**
+- The template `refl_RegistryMapInit` becomes `refl_InitPropertyBlackboardIds` (`base/reflection/UnkReflStatics.h`). `tools/gen_statics.py` emits the new names, and `src/reflection_statics/` is regenerated.
+- Through `tools/rename.py`:
+  - fn_7100878570 becomes `CActivatableComponent_LoadEnabledFromBlackboard`.
+  - fn_7100878680 becomes `CActivatableComponent_StoreEnabledToBlackboard`.
+- Every use of the placeholder is replaced: 13 hand-written sources, `include/game/UnkTU782.h` and two drafts.
+- The type is now 8 bytes longer, so three local views drop or shorten the pad after the table: `CAccessPointComponent_Ctor_la6c9f4`, `CMapAcquisitionComponent_Ctor_la84d78` and `CWeightActivatedPlatformSmartObjectComponent_InitStates_la09348`, plus the two drafts. Their offsets were already 0x38 apart, which agrees with the new size.
+
+**Members** (`data/class_members.csv`; all names inferred):
+- `CActivatableComponent`:
+  - `blackboard_ids` (+0x40).
+  - `loaded` (+0x78, set by the load).
+  - `activation` (+0x7c, f32): 1.0 when fully activated. The store and load write it. CHeatRoomComponent reads it (0x7100a26e50 compares it with 1.0 and hands it to the room's parts as their strength; fn_7100a270f4 tests it).
+  - The class header now has no placeholder.
+- `CGrapplePointComponent`: `blackboard_ids` at **+0x48**, not +0x40. refl_Construct (0x7100823250) zeroes a word at +0x40, constructs the table at +0x48 and zeroes a word at +0x80. Those two words have a constructor write and no reader found, so they stay `pad_0x40` and `pad_0x80`.
+- `CLogicActionTriggerComponent`: `blackboard_ids` (+0x68), constructed by fn_710090fee8 after the reflected `vLogicActions`. The class still gets no header, because `vLogicActions` (a `CRntVector<std::unique_ptr<CTriggerLogicAction>>`) has no spelling in `data/class_member_types.csv` yet.
+
+Local views still in place: `CCharClassActivatableComponent_b48.cpp` (`UnkActivatable_b48`, the two renamed functions) and `CCharClassActivatableComponent.cpp` (the constructor view).
+
+Census (`refl_families.py --census`): unchanged against #989's tip. reflection-declared stays at 6,819 and reflection-open at 3,717.
+- CActivatableComponent leaves the list of first placeholders, where it was first for 76 functions, because its header now has none. Those 76 functions still stop at reflection-open one step further on: the table's value type is still the placeholder `UnkQualifiedId`, whose source pointer is a `UnkIdSource` with `vf_` slots.
+- CGrapplePointComponent's 132 functions still stop at `pad_0x3d`. That pad now covers +0x3d..0x48, which includes the unread word at +0x40.
+- The next step for these families is to name `UnkQualifiedId` (the strings give `CGameBBPropID`) and `UnkIdSource`.
+
+Checks:
+- `verify.py --regen gen_statics,gen_classes`: O 96405 -> 96405 (+0); O 96405, m 567, M 342, W 1; 0 regressions; policy 0 problems.
+- A full `check.py`: 0 relocations mismatched; unchecked relocations at the ceiling (hand-written 12268, generated 27372); no REGRESSION or DUPLICATE line.
+- `rename.py --check`: 0 problems. `decl_check.py --strict --base origin/main`: PASS. `struct_check.py --base origin/main`: PASS. `test_gen_statics`: 20 tests pass.
+- `equiv_test.py --prune`: 0 of 895 rows taken out. `documented_unknowns.py --check`: 9 rows, each agreeing.
+
+**Give TLayers and TActionInsertFlagset headers; spell the members that hold them (#989, 2026-12-06).**
+
+Gives two more reflected flag sets a header of their own, following #983's `TEventPropsFlags`, so the class members that hold them can be spelled. This PR is stacked on #988 and has `main` (with #983) merged in.
+
+- `include/base/global/timeline/TLayers.h`: `base::global::timeline::TLayers`, a u32 with a bit per value of the reflected enum `base::global::timeline::ELayer`. InitStatics_TimelineLayerEnums (fn_710006ab40) registers both.
+- `include/game/TActionInsertFlagset.h`: `TActionInsertFlagset`, with no namespace, as the engine names it. It is a u32 with a bit per value of the reflected enum `EActionInsertFlags`. InitActionEnumStatics (0x7100b8e430) registers both.
+- `tools/gen_types.py`: both added to `FLAGSET_HEADERS`. `src/reflection_types/flagset_types_00.cpp` now includes the two headers instead of defining the types.
+  - `tools/tests/test_gen_types.py`: the header test now also accepts a namespaced flag set and checks its namespace.
+- `data/class_member_types.csv`: a row for each type, pointing at its header.
+
+With the types spelled, `gen_classes` writes 35 new class headers:
+
+- `CCharClassGrabComponent` (`oAnimationLayers`, +0x90).
+- `CCharClassTweakActionBaseTrack` (`oAditionalActionInsertFlags`, +0x30).
+- The 33 classes derived from `CCharClassTweakActionBaseTrack` (the Tweak*, Fire* and AllowChaseTransition tracks).
+
+Every member keeps its reflected name and type.
+
+Not done: `CCharClassTimelineComponent`'s `eLayerInFrustumToLaunchInRandomDelayPolicy` is now spellable, but the class still gets no header. Its `eNextPolicy` (+0x58) is a `CTimelineComponent::ENextPolicy`, a nested enum of a class with no header yet.
+
+A second commit regenerates the 35 classes' `src/reflection/` sources (`verify.py --regen gen_reflection`), which writes them in the declared-class form. That changes 35 files (389 insertions, 644 deletions). It changes no status and no `data/functions` row.
+
+Census (`refl_families.py --census`), against this branch's base (#988 with `main` merged):
+
+| Sub-family | Before | After |
+|---|---|---|
+| reflection-declared | 6,819 | 6,819 |
+| reflection-open | 3,434 | 3,717 (+283) |
+| reflection-undeclared | 11,887 | 11,604 (-283) |
+
+The 283 functions leave reflection-undeclared but stop at reflection-open. Their first placeholder is `CCharClassTweakActionBaseTrack::pad_0x20` (+0x20..0x30, before `oAditionalActionInsertFlags`), which is now first for 271 functions. That gap is the next blocker for this family.
+
+`check.py --update`:
+- Through `verify.py --regen gen_types,gen_classes`; gen_types brings gen_functions_csv, gen_types again and gen_clones. O 96405 -> 96405 (+0); O 96405, m 567, M 342, W 1; 0 regressions.
+- Through `verify.py --regen gen_reflection`. O 96405 -> 96405 (+0); 0 regressions; policy 0 problems.
+
+A full `check.py` afterwards: 0 relocations mismatched (0 in generated files). The unchecked-relocation counts equal the ceiling (hand-written 12268, generated 27372). No REGRESSION or DUPLICATE line.
+
+`equiv_test.py --prune`: 0 of 895 rows taken out. `documented_unknowns.py --check`: 9 rows, each agreeing.
+
+No hand-written source uses a local view or an offset for these classes' flag-set members. `src/game_s1/fn_710006ab40.cpp` and two generated reflection sources forward-declare `struct TLayers`, which agrees with the new header.
+
+**Name CCameraFX_Shake's elapsed time and stopped flag (#988, 2026-12-06).**
+
+Names `CCameraFX_Shake`'s two placeholder members, the base state of every camera shake. Both names are inferred. This PR is stacked on #987.
+
+- `+0x50 f32 elapsed` (was `field_0x50`): the time the shake has run.
+  - fn_71010f3e94, the base reset, zeroes it.
+  - fn_71010f3eb0, the base step, adds the frame's time to it, capped at the step fn_7100080e30 returns.
+  - The random shake (fn_71010f27c0, fn_71010f2918) divides it by `fTime` to read `sFunction`'s curve.
+- `+0x54 bool stopped` (was `field_0x54`): set once the shake has run its time.
+  - The base reset clears it.
+  - The base step sets it once `elapsed` passes a non-negative `fTime`.
+  - fn_71010f2918 adds no offset while it is set.
+
+Updated the hand-written users of the class: `src/game/CCameraFX_RandShake/CCameraFX_RandShake_Offset_ovb0131.cpp` and `src/game/CCameraFX_RandShake/fn_71010f2918.cpp`. Only names change, so no code changes. fn_71010f2918's `proved` verdict is keyed on the object's bytes and stays current.
+
+Census (`refl_families.py --census`): unchanged. reflection-declared stays at 6,819 and reflection-open at 3,434, the same as this branch's base, #987.
+
+- The 72 functions that had `field_0x50` as their first placeholder now stop one step earlier, at the base `CCameraFX::pad_0x18`. That is now the first placeholder for 84 functions.
+- What is known of `CCameraFX` past `sID`:
+  - `refl_Construct` (fn_71010f0fa8) zeroes three words at +0x18, +0x20 and +0x28 and a flag at +0x30.
+  - The shake falloff (fn_71010f3f20) reads a centre (x, y) at +0x24 and the flag at +0x30 as "falloff enabled".
+  - No writer of these turned up in the class's unit. Laying it out is left for a follow-up.
+
+`check.py --update` (through `verify.py --regen gen_classes`): O 96405 -> 96405 (+0); O 96405, m 567, M 342, W 1; 0 regressions. `equiv_test.py --prune`: 0 of 895 rows taken out. `documented_unknowns.py --check`: 9 rows, each agreeing.
+
+Hand-written sources that still use a local view of the shake's +0x50/+0x54, to move onto the class:
+
+- `src/game/CCameraFX_Shake/CCameraFX_Shake_Ctor.cpp` (`field_0x50` as `u32`, `field_0x54`)
+- `src/game/CCameraFX_MotionShake/fn_71010f1e24.cpp` (`time`, `paused`)
+- `src/game/CCameraFX_OscillationShake/fn_7100767ba0.cpp` (`time`, `stopped`)
+- `src/game/CCameraFX_Shake/CCameraFX_Shake_Falloff_ovb0108.cpp` (its own view of the shake)
+
+**Lay out behaviortree::CDecorator's child (#987, 2026-12-06).**
+
+Lays out `behaviortree::CDecorator`'s one member. The class is the base of CInverter, CRepeat, CRepeatIfFailed, CRepeatIfSuccess and CSuppressDecorator. This PR is stacked on #984.
+
+- `+0x30 behaviortree::CBehavior* child`: the node the decorator wraps, which it owns. The name is inferred. Evidence:
+  - fn_71003a4c38, the constructor, zeroes it and sets the base's `status` to 2.
+  - fn_71003a4c74, the destructor, deletes it through its slot 0x10 and clears it.
+  - fn_71003a4cc0 sets it, after pointing the child's `parent` (+0x20) at the decorator's weak handle. `CBehavior::parent`'s row already cites this.
+  - fn_71003a4e6c and fn_71003a4e80 store the tree and the entity, then forward them to the child's slots 0x48 and 0x50, as CComposite does for its children.
+  - fn_71003a4de8 calls the child's slot 0x98 for the copy.
+- The 4 bytes at 0x2c are the alignment gap before the pointer. The generator leaves them to the compiler, so no pad remains.
+- New member type `behaviortree::CBehavior*` in `data/class_member_types.csv`, declared ahead of the class.
+
+Census (`refl_families.py --census`): reflection-declared 6,773 -> 6,819, reflection-open 3,480 -> 3,434 (before: this branch's base, #984).
+
+`check.py --update` (through `verify.py --regen gen_classes`): O 96405 -> 96405 (+0); O 96405, m 567, M 342, W 1; 0 regressions. `equiv_test.py --prune`: 0 of 895 rows taken out. `documented_unknowns.py --check`: 9 rows, each agreeing.
+
+No hand-written source uses a local view or an offset for the class; only `src/reflection/behaviortree_CDecorator.cpp` (generated) includes its header.
+
+### Skipped from this batch
+
+`CCameraCtrl` (`pad_0x11`, 68 functions) was skipped. Its constructor (fn_71010ed044) lays out about 35 members over 0x11..0x1d8, including six CRntVectors of element types not yet known. Only three of those members are reflected. Removing `pad_0x11` alone would leave `pad_0xd8` as the first placeholder for the same functions, so the whole class has to be laid out at once. That is well over the hour this batch allows per item.
+
+**Lay out CTriggerLogicAction's entity (#984, 2026-12-06).**
+
+Lays out `CTriggerLogicAction`'s one member, the base of every `C*LogicAction` (`data/class_members.csv`, regenerated with `gen_classes`):
+
+- `+0x8 CEntity* entity`: the entity of the trigger that runs the action. The name is inferred and matches `CComponent::entity`. Evidence:
+  - `refl_Construct` (fn_7100a56d98) and the base constructor (fn_7100a55aa4) zero it.
+  - Virtual slot 3 (fn_7100a55ac0, the same slot in every logic action's table) stores its argument there.
+  - fn_710090f828 (CLogicActionTriggerComponent) calls that slot on each of its actions, passing the component's `entity` (+0x30).
+  - CLuaCallsLogicAction's step reads the entity's script and passes the entity to Lua.
+
+The type is the existing `CEntity*` spelling, so no new member type was needed.
+
+Census (`refl_families.py --census`): reflection-declared 6,706 -> 6,773, reflection-open 3,547 -> 3,480.
+
+`check.py --update` (through `verify.py --regen gen_classes`): O 96405 -> 96405 (+0); O 96405, m 567, M 342, W 1; 0 regressions. `equiv_test.py --prune`: 0 of 895 rows taken out. `documented_unknowns.py --check`: 9 rows, each agreeing.
+
+Hand-written sources that still use a local view of the action at +0x8, to move onto the class:
+
+- `src/game/CLuaCallsLogicAction/CLuaCallsLogicAction_Step_b53.cpp` (`UnkLuaCallsAction_b53::entity`)
+- `src/game/CCameraToRailLogicAction/CCameraToRailLogicAction_Step_b53.cpp` (`entity`, `void*`)
+- `src/game/CForceMovementLogicAction/CForceMovementLogicAction_Apply_ovb0115.cpp` (`actor`)
+
+No hand-written source includes `reflected/CTriggerLogicAction.h` yet.
+
+### Found on the way, not done here
+
+- **Item 1, the 0x38-byte member at +0x40 of `CActivatableComponent` and `CGrapplePointComponent`.** The type is already in the tree, unnamed, as `base::reflection::UnkReflRegistryMap` (`include/base/reflection/UnkReflStatics.h`).
+  - The 0x38-byte type is laid out as follows:
+    - `+0x0`: a bool, set once the table is filled.
+    - `+0x8`: the owner's name.
+    - `+0x10..0x38`: a keyed table. It holds 16-byte values and CStrId keys, with step 10, flags 0xe and an allocator.
+  - The header's struct is incomplete. It stops at `step` and lacks the flags and allocator at +0x2c/+0x30.
+  - It is built by fn_71008783a8 (`refl_RegistryMapInit`): one blackboard property name per registered reflected property, keyed by the property's name.
+  - The same type sits at +0x68 of CLogicActionTriggerComponent (fn_710090f53c).
+  - No name for it has a source, so it was not renamed or laid out.
+- **Item 2, `CCharClassBaseTriggerComponent` +0x58.** It is a bool that the constructor (fn_7100a49234) sets to true.
+  - It is not reflected.
+  - No reader turned up in the unit (0x7100a461c0..0x7100a4983c), where the component keeps its char class at +0xa0 (fn_7100a46e00).
+  - With no name, it stays a pad.
+
+**Correct three stale header comments the reflection read noted (#986, 2026-12-06).**
+
+Three stale header comments the 2026-12-06 read of `reflection-declared` noted (its close call J6), comments only:
+
+- `include/base/global/CRntFile.h`: the opening comment still said only the members hand-written functions touch are spelled out and that names and layout are placeholders. Every member is declared and typed since the layout work on the type; the names are inferred from the code, which is what the comment now says.
+- `include/base/global/CRntString.h`: "Member names are placeholders inferred from the code" becomes "Member names are inferred from the code".
+- `include/game/ComponentFunction.h`: the comment named the vector `CCharClassComponent::entries`; the member is `functions`.
+
+No code changes; nothing that matches changes.
+
+**Record the 2026-12-06 sampled read of reflection-declared: pass, 20 of 20 (#985, 2026-12-06).**
+
+Records the 2026-12-06 sampled read of the reflection-declared sub-family as one row of `data/family_reads.csv`.
+No other file changes.
+
+**Verdict: pass, 20 of 20 on the strict reading** (seed 2026120601, population 6,706, generator commit
+0f47c30aa299). The independent reader followed `tools/refl_families.py`'s reach, as the two previous readers did:
+the class and its whole base chain, the types a declaration names (template arguments included), members held by
+value transitively, and the inline code the text names or implies.
+
+- The previous read's failure is fixed: `CEvent::props` is now a `TEventPropsFlags`, defined once in
+  `include/base/global/timeline/TEventPropsFlags.h` (#983). Its close call is fixed too: IAllocator's owner thread
+  is an `nn::os::ThreadType*`, with `base::AnyThread()` for the all-bits value (#982).
+- The 20: 5 refl_Destroy, 3 refl_GetClass, 3 `CClass::CClass<T::refl_Description>`, 3 refl_AddFields (one
+  registers three fields), 2 refl_Equals, 1 refl_Hash, 1 refl_TypeOf, 1 refl_AddAttributes, 1 refl_CopyAssign and
+  1 refl_MoveAssign. The classes are timeline tracks and events, a query filter, a behaviour-tree action,
+  `GUI::IDisplayObjectTrack`, and three character-class components. The components are the first ones sampled:
+  `CCharClassComponent` -> `CActorComponentDef` -> `CBaseObject`, with `CRntVector<ComponentFunction>` ->
+  `ComponentMessage` -> `CRntFile`. All of them read clean.
+- 13 of the 20 reach documented unknowns, each with its comment: IAllocator's five slots, CVariable's and
+  CFunction's rows, and `CActorComponentDef::field_0x21`. None of them fails a function.
+
+**Close calls, not counted.** Counting all of them gives 7 of 20.
+- `StringPoolStorage`'s aligned byte storage. The comment explains it. Reached by 13.
+- `CPointerType`'s SlotFn accessors. Reached by 2.
+- Stale comments in reached headers. `include/base/global/CRntFile.h:7-8` and `CRntString.h:7-8` still call their
+  member names placeholders, though every member is named and typed. `include/game/ComponentFunction.h:3` calls
+  the type an element of `CCharClassComponent::entries`, but the member is `functions`. They are reached by 3
+  (through CRntFile and ComponentFunction) and by 13 (through CRntString). Fixing these comments is cheap
+  follow-up work.
+- The SlotFn construct slot, `InlineValue`'s u64 storage, `CFunction::invoker_data` and `TypedValueRef::value`.
+  These were judged erasures, as in every earlier read.
+
+**Worth a look before the next read (outside this sample).** The animtree headers merged in #981 keep
+`void* owner`, `void* blend_node` and `void* blend_control`, with comments saying their pointee types are not
+known. That is an unknown kept as void* rather than a documented unknown. The placeholders listed in earlier reads
+(`fn_710009ec00`, `UnkRefl_fn_` and the address-form macros in CClass.h, `UnkReflList`/`UnkStrIdTable` in
+ReflectedAttributes.h, and others) are still there and still outside what any sampled function reaches.
+
+**Type CEvent::props as TEventPropsFlags, declared once in a header (#983, 2026-12-06).**
+
+`base::global::timeline::CEvent::props` is now typed `TEventPropsFlags`, the engine's reflected flag set, instead of `u32`. The third 2026-12-05 sampled read of `reflection-declared` (#980) failed 18 of 20 on this one member, through `CCharClassStopDarknessEvent` and `CCharClassSetActionEvent`.
+
+**The type.** `TEventPropsFlags` is reflected under that name, with no namespace, by RegisterEEventPropsAndTEventPropsFlagsTypes (fn_710006a210). It is a flag set over a u32: its two converters pair it with the reflected u32 type, and its value is 32 bits compared whole. It holds one bit per value of the reflected enum `EEventProps`. fn_7100069a34 registers that enum's value names:
+
+- `Layer_0` to `Layer_7`: values 0 to 7, the low byte.
+- `Discardable`: value 8, bit 0x100.
+- `DiscardableOnSync`: value 9, bit 0x200.
+
+The new header documents these names. It declares no constants, because no code in the tree tests the bits by name yet.
+
+**One declaration.** Before this change, the type was defined only inside the generated `src/reflection_types/flagset_types_00.cpp`, so no header could name it. Now:
+
+- `include/base/global/timeline/TEventPropsFlags.h` defines it, with the same definition the generator wrote: `u32 bits = 0` and a whole-value `operator==`.
+- `tools/gen_types.py` has a `FLAGSET_HEADERS` map (flag set name -> header). It follows the pattern of the existing `CLASS_ELEMENT_HEADERS`. `flagset_definition` writes that header's `#include` instead of defining the type. A new test, in `tools/tests/test_gen_types.py`, checks that each mapped header defines the type as the generator would.
+- `src/reflection_types/flagset_types_00.cpp` is regenerated through `verify.py --regen gen_classes,gen_types`, and now includes the header.
+- `data/class_member_types.csv` has a new `TEventPropsFlags` row (4 bytes, align 4, the header). `data/class_members.csv` types `props` with it. `include/reflected/base/global/timeline/CEvent.h` is regenerated.
+
+`gen_classes.py`, `gen_reflection.py` and `refl_families.py` are unchanged.
+
+**The same pattern elsewhere.** No other row in `data/class_members.csv` keeps a flag set or enum as its underlying integer. Three reflected fields have a flag set type that the generator cannot spell yet:
+
+- `CCharClassGrabComponent::oAnimationLayers` (`base::global::timeline::TLayers`)
+- `CCharClassTimelineComponent::eLayerInFrustumToLaunchInRandomDelayPolicy` (`TLayers`)
+- `CCharClassTweakActionBaseTrack::oAditionalActionInsertFlags` (`TActionInsertFlagset`)
+
+Those three classes have no generated header for that reason. Giving `TLayers` and `TActionInsertFlagset` the same treatment (a header, a `FLAGSET_HEADERS` entry and a `class_member_types.csv` row each) would bring three new classes into `include/reflected/`. That is left for a pull request of its own.
+
+**Type the allocator owner thread as nn::os::ThreadType* (#982, 2026-12-06).**
+
+Gives the allocator interface's owner-thread value its real type, `nn::os::ThreadType*`, in place of `void*` (and `u64` in the sub-allocator's helper). Type change only; no function's status changes.
+
+- `base::IAllocator::SetOwnerThread` and `GetOwnerThread` (`include/base/global/CRntVector.h`) take and return `nn::os::ThreadType*`, with a forward declaration `namespace nn::os { struct ThreadType; }` beside them. `base::BlockPool`'s overrides follow.
+- The "any thread" value (all bits set) has one spelling, `base::AnyThread()`, an inline function declared once beside the interface. The comments there use it. It replaces the `(u64)-1` that `fn_71000839c0` and `fn_7100083a10` wrote, and the sub-allocator's `-1` initial value.
+- `base::UnkSubAllocator` and `base::UnkDefaultAllocator` (`include/base/UnkDefaultAllocator.h`): slots 0x30 and 0x38 (the interface's set and get) are typed `nn::os::ThreadType*`; the sub-allocator's member at +0x28, which starts as "any thread", is `nn::os::ThreadType*` (name unchanged: a rename goes through `rename.py`); `fn_710008314c` takes `nn::os::ThreadType*` instead of `u64`.
+- `fn_71000839c0` passes `nn::os::GetCurrentThread()` or `base::AnyThread()` with no cast.
+
+Evidence: `nn::os::GetCurrentThread()` returns `nn::os::ThreadType*`, and `fn_71000813a4` compares the stored value with it (already stated in the interface's comment).
+
+Sites left alone: none in `src/`, `include/` or `drafts/`. The lifted sources under `src/lifted/` are generated and untouched. The other `nn::os::GetCurrentThread()` calls in `src/` and `drafts/` discard the result and do not hold this value. `data/class_members*.csv`, `include/reflected/` and the generators are untouched.
+
+check.py summary: "97315 functions in src/: O 96405, m 567, M 342, W 1" (unchanged from main); no REGRESSION, DUPLICATE or RELOC line. `equiv_test.py --prune` took out 0 of 895 rows; `documented_unknowns.py --check` passes; no `data/functions` rows changed.
+
+**Declare animtree::CAnimTreeNode's and animtree::CAnimTreeControl's members (#981, 2026-12-06).**
+
+Declares every member behind `animtree::CAnimTreeNode`'s `pad_0x28[0x40]` (0x28..0x68) and `animtree::CAnimTreeControl`'s `pad_0x28[0x28]` (0x28..0x50), the two classes derived from `animtree::CAnimTreeElement` (#978). Neither class reflects a field (`refl_AddFields` is empty in both), so every name is inferred and says so. The evidence is by address; the full text is in each row of `data/class_members.csv`.
+
+### `animtree::CAnimTreeNode`
+
+| Offset | Type | Name | Evidence |
+|---|---|---|---|
+| 0x28 | `void*` | `blend_node` | refl_Construct (fn_71002dfc34) zeroes it. Slot 8 of the derived node tables (fn_71002e0740, fn_71002e21d0, fn_71002e4620, fn_71002e8310, run by the set-up slot 7) allocates an engine animation object, registers it with fn_71002dba54 in the tree's graph and stores the result here. The update, slot 17 (fn_71002dfbec), calls the pointee's slot 0x30 with the context's first float. The tree's constructor connects two linked nodes' objects through slot 0x40, and CLayerNode's update (fn_71002e465c) sets the pointee's +0x38. The pointee's type is not known yet. |
+| 0x30 | `animtree::CAnimTreeNode*` | `parent` | Zeroed by refl_Construct. fn_71002dfa18 (adding a child) stores the node in the child's +0x30, then appends the child at 0x38. fn_71002df91c and fn_71002df844 multiply the weight by the parent's global weight, or by 1.0 when it is null. |
+| 0x38 | `base::global::CRntVector<animtree::CAnimTreeNode*>` | `children` | refl_Construct builds it with growth step 10, grow on access, flags 0x40 and the default allocator. The destructor fn_71002df74c clears it and frees the array. fn_71002dfa18 appends to it with PushBack's growth. fn_71002df7f4, fn_71002df844, fn_71002df91c, fn_71002dfb0c and fn_71002dfb6c walk it. fn_71002dfaf0 sets a child's weight by index. |
+| 0x60 | `f32` | `weight` | Zeroed by refl_Construct. fn_71002dfaf0 stores a child's weight here. The two recompute functions multiply it by the parent's global weight. The tree's constructor sets the root's to 1.0. |
+| 0x64 | `f32` | `global_weight` | Zeroed by refl_Construct and by slot 10 (fn_71002df9f4). The recompute functions store the product here when it changes, and toggle `active` with slots 0x58/0x60. CAnimatedNode's update (fn_71002d2aa0) reads it. |
+
+These are the leads from `data/names.csv`'s note on CAnimTreeNode_RecomputeGlobalWeightOptionallyRecursive, now checked against the code. One correction: the children are a whole `CRntVector`, not just a data pointer and count.
+
+### `animtree::CAnimTreeControl`
+
+| Offset | Type | Name | Evidence |
+|---|---|---|---|
+| 0x28 | `void*` | `blend_control` | Zeroed by refl_Construct (fn_71002d6344) and the constructor fn_71002d5f6c. Slot 8 of derived control tables (fn_71002e2804, fn_71002e3b80) allocates an engine object, registers it with fn_71002dbb50 and stores the result here. Slot 18 (fn_71002d6310) returns it. The update (fn_71002d61c0) writes the blend weight to the pointee's +0x8, and fn_71002d603c, fn_71002d60dc, fn_71002d60c4, fn_71002d6004 and fn_71002d6050 read or write that weight. A positive weight means "on". |
+| 0x30 | `f32` | `blend_in_time` | CBoneControl's slot 10 (fn_71002e289c) copies `CBoneControlDef`'s reflected `fBlendInTime` (+0x20) into it. fn_71002d6074 sets it and the next member together. fn_71002d60e8 (switching on) blends in over it, or sets the weight to 1.0 at once. |
+| 0x34 | `f32` | `blend_out_time` | The same function copies `fBlendOutTime` (+0x24) into it. fn_71002d6150 (switching off) blends out over it, or zeroes the weight at once. |
+| 0x38 | `u32` | `blend_direction` | fn_71002d60e8 stores 0 and fn_71002d6150 stores 1. The update reverses the weight (one minus) when it is nonzero. No constructor sets it: it is unset in the original until the first blend, and the comment says so. |
+| 0x3c | `f32` | `blend_elapsed` | Zeroed by both constructors and restarted by each blend. The update advances it by the frame time, up to the duration. |
+| 0x40 | `f32` | `blend_duration` | Set to the blend-in or blend-out time when a blend starts. The update divides by it, using 1.0 when it is within 0.001 of zero. |
+| 0x44 | `bool` | `blending` | Set when a blend of nonzero length starts. Cleared when it ends, by fn_71002d60c4 (setting the weight directly), and by an immediate switch-off. |
+| 0x48 | `f32` | `time_left` | Set to -1.0 by the constructors, slot 10 (fn_71002d5fdc) and slot 15 (fn_71002d6004, switch on). While the control is on, the update switches it off (slot 0x80) at 0, and otherwise counts a positive value down to 0. No writer of a positive value was found in this unit. |
+| 0x4c | `bool` | `stopping` | Set by fn_71002d6150 when a blend out starts. Cleared by the constructors and fn_71002d60e8. fn_71002d6004 and fn_71002d6074 treat the control as on only while the weight is positive and this flag is clear. |
+
+New member types are two rows in `data/class_member_types.csv`, with no generator change: `animtree::CAnimTreeNode*` (forward-declared) and `base::global::CRntVector<animtree::CAnimTreeNode*>` (includes `base/global/CRntVector.h`).
+
+**Sources not moved to the typed members.** The hand-written views in `src/game/animtree/CAnimTreeNode/` and `src/game/animtree/CAnimTreeControl/`, and the ones in `CLayerNode_Update.cpp` and `fn_71002dfb0c.cpp`, call virtual slots 0x50 to 0x90. The generated classes do not declare those slots yet, and `CAnimTreeNode_RecomputeGlobalWeightOptionallyRecursive` and `fn_71002dfaf0` keep their symbols' parameter types through declarations shared with other units. Moving them needs `data/class_methods.csv` virtual rows for the animtree slots first, which is a follow-up of its own.
+
+**Reusable:** both pointees at +0x28 come from the same pattern. A derived class's slot 8 allocates an engine object and registers it through fn_71002dba54 (nodes) or fn_71002dbb50 (controls) in the 0x118-byte graph object at the tree's +0x70. Typing that engine graph (0x710014xxxx, `src/game_s1/fn_710014a86c.cpp`) would type both members.
+
+**Sampled read of reflection-declared (third, 2026-12-05): fail, 18 of 20 (#980, 2026-12-06).**
+
+One row in `data/family_reads.csv`: a sampled read of the reflection-declared sub-family at generator commit
+0f47c30aa299, by an independent subagent that wrote none of the code. Sample:
+`tools/refl_families.py --version 2.1.0 --sample reflection-declared --seed 2026120503`, 20 of the 6,649 functions
+(up from 5,310 at the previous read).
+
+**Verdict: fail, 18 of 20 on the strict reading.** 20 of 20 if a flags word kept as a `u32` is not counted (how
+the three earlier readers who saw it judged it); 8 of 20 if the close calls below are counted too.
+
+What the previous read failed on is fixed, all four pieces: `CTypedValue::type` is a `const CType*`,
+`CFunction::invoker` a typed `FunctionInvoker`, `TypeConverter`'s `from`/`to` are `u64` name keys (header renamed
+`base/reflection/TypeConverter.h`), and `BlockPool` is a final class deriving from `IAllocator` with its slots
+declared as overrides, no hand-held vtable pointer.
+
+What fails, both on one shared piece: `base::global::timeline::CEvent::props`
+(`include/reflected/base/global/timeline/CEvent.h:29`, generated from `data/class_members.csv`) is a `u32` whose own
+comment says it is a `TEventPropsFlags`. The engine reflects that type, and this tree defines it, but only locally
+in `src/reflection_types/flagset_types_00.cpp`, so no header can name it. It fails
+`CCharClassStopDarknessEvent::refl_TypeOf` and `CCharClassSetActionEvent::refl_Destroy` through their base class.
+This is a close call: a flagset is represented as a `u32`, and earlier reads noted it without counting it. But the
+header names a type the engine has, which is the case the strict rule describes.
+
+What would fix it: declare `TEventPropsFlags` in a header under `include/` (moving the struct out of
+`flagset_types_00.cpp`, or a flagset template over `EEventProps`) and give `CEvent::props` that type in
+`data/class_members.csv`, then regenerate.
+
+The 18 passes: 5 `refl_Equals`, 3 `refl_Hash`, 3 `refl_TypeOf`, 3 empty `refl_AddFields`, 2 `refl_GetClass`,
+1 `refl_AddAttributes` and 1 `refl_Destroy`, of timeline tracks, one query filter and one behaviour-tree action.
+12 of the 20 reach documented unknowns (IAllocator's five slots and BlockPool's overrides of them; 10 of the 12 also
+reach `CVariable::field_0xa9` and `CFunction::field_0xb1`/`vf_0x20`). Each has its comment, and none fails a
+function.
+
+Close calls not counted:
+- `IAllocator::SetOwnerThread(void*)` and `GetOwnerThread()` use `void*` for a thread that the comment says is
+  compared with `nn::os::GetCurrentThread()`, with -1 meaning any thread. The header names no type for it. 12
+  functions reach it.
+- `StringPoolStorage` keeps the pool as aligned bytes, and its comment explains why. 12 functions reach it.
+- `CPointerType`'s `SlotFn` accessors. 1 function reaches them.
+- Erasures, as earlier reads judged them: `CType`'s `SlotFn` construct slot, `InlineValue`'s `u64` storage,
+  `CFunction::invoker_data` and `TypedValueRef::value`.
+
+Placeholders seen outside every sampled function's reach:
+- In `CClass.h`: `fn_710009ec00`, `UnkRefl_fn_`, the address-form getter macros and
+  `ReflectedObjectDestructorFirst::vf_0x10`.
+- `TypeConverter.h`'s `g_unk_7101d5bdc8` and `fn_71000a16c4`.
+- In `ReflectedAttributes.h`: `UnkTunable`, `UnkReflList`, `UnkReflStringList`, `UnkStrIdTable` and the
+  offset-cast string helpers.
+- `ReflectedFields.h` includes `game/UnkTU36.h` and `UnkTU89.h`.
+- `BlockFreeList.h`'s `g_block_pool_vtable`, which nothing uses now.
+- `CRntVector.h`'s `fn_7100083b60` to `fn_7100083c30`.
+- `CRntString.h` still has a comment saying its member names are placeholders, which is no longer true.
+
+**Declare CCharClassGrapplePointComponent's bAutoEnableGlow (#977, 2026-12-05).**
+
+Declares the member behind `CCharClassGrapplePointComponent`'s `pad_0x58`: `bool bAutoEnableGlow` at 0x58, so the class has no pad left. The bytes 0x59..0x60 are only padding before `sGrappleDragWide`, a CStrId at 0x60 that needs 8-byte alignment, so the generator leaves them out.
+
+- **Name:** the reflected property's name, so the name has a source.
+- **Evidence (by address):**
+  - refl_Construct (fn_7100816cb8) sets the byte to true, the property's default.
+  - fn_7100816d34 reads the same byte. It is the `_m_bAutoEnableGlow_GetterFunction` invoker that refl_AddFields registers for the property.
+- **Files:** one row in `data/class_members.csv`, and the regenerated `include/reflected/CCharClassGrapplePointComponent.h`.
+
+**Keep gen_classes' member type spellings in a data file (#979, 2026-12-05).**
+
+`tools/gen_classes.py` kept the spellings of member types in a table in its code. Every layout pull request that needed a new type (`CActor*`, `behaviortree::CBehaviorTree*`, `base::global::CRntVector<ComponentFunction>`, ...) edited that table, which counts as a change to the generator. That made every recorded sampled read of the reflection family stale (`tools/progress.py`: `GENERATORS`, `family_states`) although the generator's logic had not changed.
+
+- New `data/class_member_types.csv` (`spelling,size,align,declaration,note`, 10 rows, in the order the table had them; sizes and alignments in hex like `data/class_members.csv`). It holds the ten hand-added spellings; the `note` column carries the comments that sat above each entry. `declaration` is empty, a header under `include/` (ends in `.h`) or a forward declaration.
+- `gen_classes.py` reads it (`spellings_from_rows`) and checks each row: all columns present, non-empty spelling, size and alignment lowercase hex, size positive, alignment a power of two, no duplicate spelling, no spelling that is a built-in one. An error names the file and line. The built-in part (the `MEMBER_TYPES` types and the integer spellings) stays in code. `SPELLINGS` has the same entries as before.
+- The usage text of `gen_classes.py` describes the file (`docs/commands.md` regenerated) and `docs/reference.md` says a new member type is a row there.
+- Tests in `tools/tests/test_gen_classes.py`: good rows, each validation failure, and that the file's entries are loaded.
+- `data/class_member_types.csv` is added to `DECOMP_PATHS` in `.github/workflows/check-local.yml` (beside `class_members`), as `tools/tests/test_decomp_paths.py` requires: it is an input of the check.
+- #978's `animtree::CAnimTreeElementDef*` spelling, merged from `origin/main`, is now a row of the file (10 rows), so no hand-added entry is left in code; #978's test needed no change.
+
+Generated output is identical: `gen_classes.py --check` is clean, nothing under `include/reflected/` changed, and the "Generated by" line of the headers is untouched (it does not list its inputs exhaustively either, so it was left alone).
+
+What it means for the sampled reads: the reflection family's generators (`tools/gen_reflection.py`, `tools/gen_classes.py`, `tools/refl_families.py`) are unchanged in rule by a new type, but a new row in `data/class_member_types.csv` touches none of them, so it does not make a read stale. This is how `data/class_members.csv` is already treated: its rows change the output as well, and are data, not generator changes. Editing the loader or the validation in `gen_classes.py` still counts as a generator change, as it should. `tools/progress.py` is not changed.
+
+Checks run: `unittest tools.tests.test_gen_classes tools.tests.test_progress_names` (49 tests), `gen_classes.py --check`, `gen_commands.py --check`, `policy_check.py`, `decl_check.py --strict --base origin/main`.
+
+**Declare animtree::CAnimTreeElement's definition, owner and active flag (#978, 2026-12-05).**
+
+Declares the three members behind `animtree::CAnimTreeElement`'s `pad_0x10` (0x10..0x28). Each name is inferred, so it is its own tier. The evidence is by address.
+
+| Offset | Type | Name | Evidence |
+|---|---|---|---|
+| 0x10 | `animtree::CAnimTreeElementDef*` | `def` | The constructor fn_71002dba08 and refl_Construct fn_71002dbc04 zero it. Slot 7 (fn_71002dbb88) stores its first argument here, stores its second at 0x18, then calls slot 0x40. fn_71002dba48 returns the address of the pointee's +0x8, which is where `animtree::CAnimTreeElementDef` keeps its reflected `sName`; its callers read it as a CStrId (fn_71002d57ac, CAnimationComponent's action-started handler). CAnimatedNode's set-up (fn_71002d24cc) reads its CAnimatedNodeDef members through this pointer. |
+| 0x18 | `void*` | `owner` | Zeroed by the same two functions. Slot 7 stores its second argument here, beside the definition. fn_71002dbb7c returns the pointee's +0x68; fn_71002d24cc gives that to its bone filter as the skeleton and reads its +0x220. The pointee's type is not known yet. |
+| 0x20 | `bool` | `active` | Cleared by the same two functions and by slot 10 (fn_71002dba40). CAnimTreeNode_RecomputeGlobalWeightOptionallyRecursive (fn_71002df91c) sets it and calls slot 0x58 when the node's global weight becomes positive; when the weight falls to zero, it clears it and calls slot 0x60. |
+
+The generator can now spell `animtree::CAnimTreeElementDef*`. Like `behaviortree::CBehaviorTree*`, it is forward-declared in its namespace ahead of the class. The change is one entry in `tools/gen_classes.py`'s SPELLINGS, plus a test in `tools/tests/test_gen_classes.py`. The test checks the member line and that the forward declaration comes before the class's namespace.
+
+Regenerated headers: `CAnimTreeElement.h` now has its members and offset static_asserts. `CAnimTreeNode.h` and `CAnimTreeControl.h` now begin their own pads with `alignas(8)`, because the base's declared bytes end at 0x21.
+
+**Declare CSceneComponent's render layer and visibility flag (#975, 2026-12-05).**
+
+`CSceneComponent` (0x48 bytes, on `CComponent`) gets its two members. Before, the generator covered 0x3d..0x48 with `pad_0x3d[0xb]`. The pad was not just the alignment gap after `CComponent::draw_debug` (0x3c); it held real bytes. The generator rule is unchanged: 0x3d..0x40 is the alignment gap before the first member, and the generator already leaves it out.
+
+Rows in `data/class_members.csv`, then `tools/verify.py --regen gen_classes`:
+
+| Offset | Member | Type | Tier | Evidence |
+|---|---|---|---|---|
+| 0x40 | `layer` | u32 | inferred | The constructor fn_71009f1910 zeroes it. CFXComponent's fn_710114fa60 passes it as the layer argument to fn_7100219ae0, which puts a scene node on a render layer (game/UnkRenderManager.h), once for each of the component's two scene nodes. |
+| 0x44 | `visible` | bool | inferred | The constructor sets it. fn_71009f194c (slot 8 of the component tables) sets it after CComponent's fn_71010c4228. fn_71009f19b0 stores a new value and, while the owner is visible, passes it to slot 0x168. fn_71009f1988 returns it together with the owner's visibility, CActor's +0x1b3, which CActor's reflected `SetVisible` invoker (fn_710023e9e4) sets. fn_71009f19e4 passes the owner's visibility to slot 0x168 while it is set. |
+
+There are no documented-unknown rows and no placeholder left in the class.
+
+Ten generated headers change: `CSceneComponent.h` itself and nine derived classes. The derived classes' leading pads are now `alignas(4)`, because the base's declared bytes end at 0x45.
+
+### Census (`refl_families.py --census`)
+
+| | reflection-open | reflection-declared |
+|---|---|---|
+| Before (origin/main with #973) | 3,800 | 6,453 |
+| After | 3,790 | 6,463 |
+
+10 functions move: CSceneComponent's own. The other 89 that `CSceneComponent: pad_0x3d` was first for are now gated by their own classes' pads: CFXComponent, CModelUpdaterComponent, CAreaFXComponent and the other derived classes. Each of those needs its own layout.
+
+### Gates
+
+- check: 97315 functions in src/: O 96405, m 567, M 342, W 1. There is no REGRESSION, DUPLICATE or RELOC.
+- verify --regen gen_classes: PASS.
+- The other gates all pass: equiv prune (0 of 895), decl_check --strict --base origin/main, struct_check --base origin/main, fakematch --unset --strict, rename --check, gen_commands --check, gen_classes --check, documented_unknowns --check and policy_check.
+- No drafts or tools changed.
+
+**Declare CCharClassMovementComponent's fPhysicsVelocityFriction (#976, 2026-12-05).**
+
+Declares the one member behind `CCharClassMovementComponent`'s `pad_0x59`: `f32 fPhysicsVelocityFriction` at 0x5c. The bytes 0x59..0x5c are only the float's alignment, so the generator now leaves them out.
+
+- **Name:** the reflected property's own name, so it is a name with a source, not an inferred one.
+- **Evidence by address:**
+  - refl_Construct (fn_710097b304) zeroes the word at 0x5c, which is the property's default (0.0f).
+  - fn_710097b370 reads the same word. It is the `_m_fPhysicsVelocityFriction_GetterFunction` invoker that refl_AddFields registers for the property.
+- **Changed files:** one row in `data/class_members.csv`, and the regenerated `include/reflected/CCharClassMovementComponent.h`, which gains an offset static_assert for the member.
+
+**Tie overrides of documented-unknown slots to the base's row; declare the pool's five (#974, 2026-12-05).**
+
+A derived class's override of a documented-unknown virtual slot is now covered by the base class's row in `data/documented_unknowns.csv`. With that in place, `base::BlockPool` declares again the five overrides that #972 could only list in a comment by address.
+
+**The rule** (`tools/dread/documented_unknowns.py`, module docstring; `spans()` and the new `override_problems()`). A declaration in a class D of a function named like a listed slot (`vf_0x..` / `vf_<n>`) of a row `C,vf_...` is tied to that row when all of the following hold:
+- it is declared directly in D's own block (not in a nested type, not as a use), and followed by a parameter list;
+- it is marked `override` (after optional `const`, `volatile`, ref-qualifier or `noexcept`), and is not `static`, `friend`, `typedef` or `using`;
+- D derives from C:
+  - D's block names exactly one base;
+  - that base resolves to C from where it stands, or to exactly one class of the tree (by its full name), every definition of which derives from C by the same rule, step by step (at most eight steps);
+  - every class on the way has exactly one base, so the override cannot belong to a second base's slot of the same name;
+  - a base the pattern cannot read (a template argument list, a call, a macro) refuses;
+  - a direct base also refuses when the text gives C's short name to another type;
+- exactly one listed class qualifies for that name.
+
+The tree is read from the repository's own declarations (`Hierarchy`, built once, on first need).
+
+The comment is required. `tools/documented_unknowns.py --check` fails a tied override unless the comment directly above it says "Documented unknown" and names the row as `Class::member`, for example `// Documented unknown (base::IAllocator::vf_0x60): slot 12, empty here (0x7100075758).` That way a reader of the derived class is told what the slot is.
+
+These stay placeholders:
+- a same-named function without `override`;
+- a data member, or a static function;
+- an override in a class that does not derive from C;
+- an override in a class with two bases;
+- a qualified use `D::vf_..`;
+- a use through a variable of D's type.
+
+The tree guard (one type per listed class's short name) and the pinned `uses` are unchanged.
+
+**Tests** (`tools/tests/test_documented_unknowns.py`, class `Overrides`). The existing tests are unchanged and pass. The new cases:
+- accepted: an override in a direct derived class, `final` and `public` included;
+- accepted: an override through a two-step base chain read from a temporary tree;
+- not accepted:
+  - an override in an unrelated class, in a class with no base, or in a class whose base of the same name is in another namespace;
+  - a class named like C in another namespace;
+  - a declaration without `override`, a non-virtual function, a data member, a static function, or a nested type's member;
+  - two bases, a template base, or a base the tree defines twice with one definition not deriving;
+- not tied: a use through a variable of the derived type;
+- the check fails when the comment is missing, does not name the row, lacks the mark, or is separated by a blank line;
+- an untied same-named function is left to the placeholder figures.
+
+**Source.** `include/base/BlockPool.h` declares `vf_0x60`, `vf_0x68`, `vf_0x70`, `vf_0xb0` and `vf_0xb8` as overrides, in table order. Each has its comment and its implementation's address (0x7100075758, 0x710007575c, 0x7100075760, 0x71000757e0, 0x71000757e8). The comment that called them undeclared is gone.
+
+**Rule text.**
+- `docs/reference.md`, the documented-unknown decision row: one sentence, labelled as the coordinator's reading of the owner's 2026-12-05 decision, not the owner's words.
+- `CLAUDE.md` ("Names") and `CONTRIBUTING.md` (step 6): one sentence each, where they state the rule's scope.
+
+**Not changed: the offset asserts.** The tool still ties no name inside a header's `static_assert(offsetof(C, m) == ...)`. That is why #968 made `gen_classes.py` leave out the offset assert of a documented-unknown member. The change for that would be one more tie in `spans()`: `offsetof(C, m)` (and `&C::m` already counts), where `C` resolves to the listed class. It is not made here. It does not fall out of this change, and `gen_classes.py` is left alone.
+
+**Give the property bag its own header and typed members (#973, 2026-12-05).**
+
+The property bag that `ComponentFunction::params` points to now has its own header, `include/game/PropertyBag.h`, and typed members. Before, it was `unk_prop_bag::UnkPropBag` in `src/game_s7/UnkPropBagS7.h`. That placeholder was the first one in reach for 618 reflection functions. With it gone, 562 of them move from `reflection-open` to `reflection-declared`. The other 56 now stop at a later placeholder, for example the billboard component's own pads.
+
+The name is inferred. mercury-engine-data-structures calls the field `params` and gives it no type name, and the header says so. There is no namespace.
+
+### Layout (0x88 bytes; destroyed by fn_710050e8e4)
+
+| Offset | Member | Type | Evidence |
+|---|---|---|---|
+| 0x0 | `records` | `CRntVector<PropertyRecord>` | The writers (fn_710033187c f32, fn_710050f4ac bool, fn_710050e4dc string, fn_7100aa3b9c u32, fn_7101076a90 vector) append one record per value. The readers search it by key. |
+| 0x28 | `stream` | `base::global::CRntFile` | The writers write each value into it. The readers seek to the record's position and read back. This replaces `UnkLock`. |
+| 0x60 | `names` | `CRntVector<base::global::CStrId>` | The destructor frees it as a vector of CStrId and matches byte for byte. |
+
+`PropertyRecord` (0x18 bytes):
+- `position`: the value's offset in the stream.
+- `key`: the 64-bit key of the name's CStrId.
+- `kind`: the kind letter. The readers compare it with 'f', 'i', 'b' and 's'.
+
+The member names are inferred from use.
+
+### Views merged
+
+- **The writer's parallel view** (`UnkRecordWriter`/`UnkRecordEntry` in the writer header) is gone. `src/game_s7/PropertyBagWriterS7.h` writes through `records`, `stream` and `names`.
+- **The draft's redefinition** in `drafts/game/UnkTU2704/fn_710112bce8.cpp` (`UnkPropBag`/`UnkPropEntry`) now uses `PropertyBag`/`PropertyRecord`.
+- **The record views in src** (`FindRecord_*` and friends in about ten units) now use `PropertyRecord` and `kind`/`position`.
+
+One old view is kept, with a one-line comment. `WriteValue` (in `src/game_s7/PropertyBagWriterS7.h`) treats `names` as `base::UnkStrIdVec`, because the original grows it through the out-of-line Reserve (fn_710000542c). That covers fn_710033187c, fn_710050f4ac, fn_7100aa3b9c, fn_7101076a90 and fn_710050e4dc.
+
+### Renames
+
+There is no alias. Every user was renamed mechanically:
+- `unk_prop_bag::UnkPropBag` → `PropertyBag`, and the namespace is gone.
+- `src/game_s7/UnkPropBagS7.h` → `PropertyBagS7.h`, and `UnkPropBagWriterS7.h` → `PropertyBagWriterS7.h`.
+- The helpers: `Key` → `BagKey`, `UnkName` → `UnkBagName`, `UseName` → `UseBagName`, `UnkPair` → `UnkBagPair`. The old names collided with other headers once the namespace went.
+
+`baseline.py compare` over every changed source and every includer of the touched headers: 957 files. 4 changed, and only their qualified names: the four writers lose their `unk_prop_bag::` prefix, with 0 differing instructions. fn_710050e4dc (99.2%) and fn_7100c9b784 (86.8%) are as before, and their `proved` verdicts still hold.
+
+### Not done
+
+- Five drafts still read `records.data` through their own local record structs (`UnkBagValue_*`/`UnkPropValue_*`): fn_71011715d0, fn_710116ed2c, fn_71003308b0, fn_7100b90740 and fn_7100b8f764. Their member uses are renamed.
+- The note for 0x7100dfb758 in `data/names.csv` still says "UnkPropBag" in prose. It was not edited by hand.
+
+### Gates
+
+- check: 97315 functions in src/: O 96405, m 567, M 342, W 1. There is no REGRESSION, DUPLICATE or RELOC.
+- The other gates all pass: equiv prune (0 of 895), decl_check, struct_check, fakematch --unset --strict, rename --check, gen_commands --check, gen_classes --check, documented_unknowns --check and policy_check.
+- drafts build-check: 2065 of 2104, up from 2064.
+- Census (`refl_families.py --census`):
+
+  | | reflection-open | reflection-declared |
+  |---|---|---|
+  | Before | 4,362 | 5,891 |
+  | After | 3,800 | 6,453 |
+
+**Declare the allocator interface's slots 12 to 24 and the block pool's slot 25 (#972, 2026-12-05).**
+
+The allocator interface (`base::IAllocator`, `include/base/global/CRntVector.h`) now declares all 25 of its slots in table order, and `base::BlockPool` declares its own slot 25. The header comments describe only declared members. Nothing a strict reader might take for "described in a comment but not declared" is left.
+
+- 8 interface slots get inferred names. Each has a real signature and a one-line comment giving the slot offset and what each of the three implementations does.
+- 5 interface slots keep neutral `vf_0x..` names as documented unknowns. Each has a row in `data/documented_unknowns.csv` and a "Documented unknown" comment directly above it.
+- The block pool overrides the named slots, the same way it already overrides slots 2 to 11, and declares its own slot 25 as `GetParent`.
+  - It does not redeclare the five documented unknowns. A `vf_0x..` override in `BlockPool` is a placeholder of its own: in a first try it turned 4,102 reflection functions from declared to open in the census.
+  - The pool's empty / return-0 implementations of those five are listed by address in the interface's comments.
+- Four local views of the default allocator in `src/engine/` existed only to reach slot 0x90 or 0xa0 through `reinterpret_cast`: `UnkSizedAllocator`, `UnkGfxPoolAllocator`, `UnkGfxObjectPoolAllocator` and `UnkGfxTextureAllocator`. They are removed, and their callers now call `GetDefaultAllocator()->GetFreeSize()` / `->GetUsedSize()`.
+- No `fn_<addr>` definition is renamed.
+
+Bytes: `tools/baseline.py` saved every hand-written source before the change and compared all 7835 after it, with 0 changed. `check.py` result is below.
+
+### The slots
+
+The three implementations, each named by its vtable:
+- the block pool (0x7101a1a4c8)
+- the sub-allocator (0x7101a1ab48), whose slot functions a second table at 0x7101a1bbb8 also uses for everything but its destructors, Initialize, Finalize, Allocate and Free
+- the default allocator (0x7101a1ac38)
+
+The tier is an inferred name unless it says documented unknown.
+
+| Slot | Offset | Name | Tier | Evidence |
+|---|---|---|---|---|
+| 12 | 0x60 | `vf_0x60` | documented unknown | Empty in the pool (0x7100075758) and the sub-allocator (0x71000814c0). The default allocator (0x7100083634) calls it on its four subs under its mutex. No caller on an allocator. |
+| 13 | 0x68 | `vf_0x68` | documented unknown | Same shape: pool 0x710007575c, sub 0x71000814bc, default 0x71000836a0. No caller. |
+| 14 | 0x70 | `vf_0x70` | documented unknown | Empty in the pool (0x7100075760) and the sub (0x71000814fc). The default (0x7100082f5c) forwards it to its first sub. No caller. |
+| 15 | 0x78 | `u32 GetUsedBlockCount()` | inferred | The pool returns `used_blocks` (0x7100075764). The sub (0x710008158c) and the default (0x7100083368) return 0. |
+| 16 | 0x80 | `void ResetUsedBlockCount()` | inferred | The pool clears `used_blocks` (0x710007576c). Empty in the sub (0x7100081594) and the default (0x7100083370). |
+| 17 | 0x88 | `u32 GetAllocationCount()` | inferred | The pool returns `used_blocks` (0x7100075774). The default sums its four (0x7100083374). The sub returns 0. Caller: fn_710029958c, on `GetDefaultAllocator()`. |
+| 18 | 0x90 | `u64 GetFreeSize()` | inferred | The pool returns total minus used bytes (0x710007577c). The default sums its four (0x71000834b8). The sub returns 0. Callers on `GetDefaultAllocator()`: fn_7100153f40, fn_710015c140, fn_710015c520, fn_710015f100, fn_7100161520, fn_710029668c, fn_7100297cd8, fn_710029958c and fn_710029a3c0. |
+| 19 | 0x98 | `u64 GetPeakUsedSize()` | inferred (the weakest name) | The pool returns its used size again (0x71000757bc tail-calls slot 20). The default sums its four separately from slot 20 (0x710008344c). The sub returns 0. "Peak" is inferred from a second used-size slot sitting beside slot 20. |
+| 20 | 0xa0 | `u64 GetUsedSize()` | inferred | The pool returns `blocks.elem * used_blocks` (0x71000757c8). The default sums its four (0x71000833e0). The sub returns 0. Caller: fn_7100000d40, which reports the default allocator's value in KiB as "DEVICE_SIZE". |
+| 21 | 0xa8 | `u64 GetTotalSize()` | inferred | The pool returns `blocks.size` (0x71000757d8). The sub returns its range size (0x71000814c4). The default sums its four (0x7100083524). |
+| 22 | 0xb0 | `vf_0xb0` | documented unknown | Returns 0 in all three (0x71000757e0, 0x71000814ac, 0x7100083624). No caller. |
+| 23 | 0xb8 | `vf_0xb8` | documented unknown | Returns 0 in all three (0x71000757e8, 0x71000814b4, 0x710008362c). No caller. |
+| 24 | 0xc0 | `u64 GetMaxAllocationSize()` | inferred | The pool returns `blocks.elem` (0x71000757f0). The sub binary-searches for the largest block its heap still hands out (0x7100081504). The default forwards to its first sub (0x7100083590). |
+| pool 25 | 0xc8 | `IAllocator* GetParent()` | inferred | The pool returns `parent` (0x71000757f8). No direct branch reaches it, and no call through a table at 0xc8 is on a block pool. The only 0xc8 calls on allocators are the default allocator's Allocate (0x71000831a8) calling the sub-allocator's own slot 25 (0x7100081500, empty), which is a different class's slot. |
+
+### How the callers were searched
+
+This was a one-off script, not committed. It used `asmdiff.Original` and capstone over every function of main, and tracked where each register's value came from: a call's result, a field load, a global (through adrp/ldr and the GOT), a vtable load, or a table-entry load. For every `blr`/`br` through `[vtable, #off]` with an offset from 0x58 to 0xd8, it counted all such calls. It flagged a call as being on an allocator when the object was:
+- the result of `GetDefaultAllocator` (fn_7100083990);
+- the default allocator's global (0x7101d58ed0, or its object at 0x7101d58ed8); or
+- an object that the same function also calls at Allocate, Free or GetAllocationSize (0x40, 0x48 or 0x50). This criterion is wide on purpose.
+
+The script also listed every direct branch to the implementations, and every data relocation to them outside their tables.
+
+Hits per offset (all calls / flagged):
+
+| Offset | All | Flagged |
+|---|---|---|
+| 0x60 | 172 | 9 |
+| 0x68 | 116 | 4 |
+| 0x70 | 119 | 2 |
+| 0x78 | 137 | 2 |
+| 0x80 | 141 | 5 |
+| 0x88 | 110 | 3 |
+| 0x90 | 238 | 49 |
+| 0x98 | 277 | 8 |
+| 0xa0 | 274 | 7 |
+| 0xa8 | 74 | 3 |
+| 0xb0 | 66 | 0 |
+| 0xb8 | 21 | 0 |
+| 0xc0 | 16 | 0 |
+| 0xc8 | 10 | 0 |
+
+The only flags on a `GetDefaultAllocator` result were at 0x88, 0x90 and 0xa0 (the callers in the table above). No flag was on the global.
+
+The other flags came from the co-call criterion. Each was read, and each turned out to be another class:
+- fn_71008e5e24 calls 0x38 with a byte argument, which is not the allocator interface;
+- fn_710021b8e0 and fn_710021b944: a mutex-guarded state object;
+- fn_71002df844: a tree of scalable nodes;
+- fn_7100811f28, fn_7101153d78, fn_710115439c and fn_7101154738: objects made by fn_71011a9c2c;
+- fn_71011cd158, fn_7101224e5c, fn_71002084f8 and fn_7100d35a98: other classes.
+
+fn_71002004f4 calls the slots on a block that fn_71000839a0 allocated, not on the allocator itself.
+
+All 21 calls at 0xb8 and all 16 at 0xc0 were also listed. The ones read (fn_7100b5cec0, fn_710037a680, and the default allocator's own forward at 0x7100083590) are not on an allocator.
+
+Direct branches reach only the sub-allocator's slots 0, 2 to 5, 8, 9, 11 and 25, from the default allocator and the sound code. None reaches slots 12 to 24 of any implementation.
+
+### Documented-unknown rows (data/documented_unknowns.csv)
+
+`base::IAllocator::vf_0x60`, `vf_0x68`, `vf_0x70`, `vf_0xb0`, `vf_0xb8`. Each row records the implementations by address and the search above.
+
+### The two other allocators
+
+`base::UnkDefaultAllocator` and `base::UnkSubAllocator` (`include/base/UnkDefaultAllocator.h`) still do not derive from `IAllocator`. Deriving them is not a small change:
+- Their placeholder slots `vf_0x0` to `vf_0xd8` would become overrides. That means renaming every call in `src/base/UnkDefaultAllocator.cpp`, `UnkSubAllocator.cpp` and `UnkDefaultAllocatorGlobal.cpp`.
+- Three of their signatures disagree with the interface's, and each must be reconciled against matched functions:
+  - `vf_0x30(u64)` against `SetOwnerThread(void*)`;
+  - `vf_0x58(void*)` against `Contains(const void*)`;
+  - the default allocator's argument-less `vf_0x20` against `SetAllocationDisabled(bool)`.
+- Their destructor slots are declared as plain `vf_0x0` / `vf_0x8`, and the sub-allocator's constructor and destructor are bound by asm labels. Both need the same treatment `BlockPool` got in #969.
+- The sub-allocator's own slots 25 to 27 need names: 0xc8, which the default allocator's Allocate calls; 0xd0, the chunk size; and 0xd8, called before a free.
+- `GetDefaultAllocator`'s `reinterpret_cast` would go.
+
+That is a class batch of its own, with a baseline over the header's includers.
+
+**Give CRntFile's padded bytes their members; name HeapBuffer (#971, 2026-12-05).**
+
+`base::global::CRntFile` (`include/base/global/CRntFile.h`) had two padded runs, `pad_0x28[8]` and `pad_0x32[6]`. After #970 they were the first placeholders in reach, through `ComponentMessage::stream`, for the 618 character class components' reflection functions (after the property bag). They are now four members and an alignment gap. The heap buffer type at +0x28, `base::UnkBuffer`, is named `base::HeapBuffer`, and its virtual slots are declared.
+
+### CRntFile's members (all names inferred)
+
+| Offset | Member | Type | Evidence |
+|---|---|---|---|
+| 0x28 | `buffer` | `base::HeapBuffer*` | See the list below. |
+| 0x32 | `in_place` | `bool` | fn_710007c1ac sets it when the mode string has neither "w" nor "a", and then points `data`/`size` at the buffer's contents instead of copying them. It clears it after a copy. fn_710007c080 sets it; the copy constructor fn_710007beac copies it. |
+| 0x33 | `binary` | `bool` | fn_710007c1ac sets it when the mode has "b" and passes it to the registry's open (the third argument of its slot +0x28). fn_710007c080 sets it; fn_710007beac copies it. |
+| 0x34 | `borrowed` | `bool` | Only fn_710007c080 (a file over a buffer the caller keeps) sets it. The destructor fn_710007c0e4 (and fn_710007c144) and the copy assignment fn_710007e258 release nothing while it is set. fn_710007c1ac refuses to open such a file. The constructors clear it. |
+| 0x35..0x38 | (none) | alignment | Nothing in the unit reads or writes these bytes. The constructor fn_710007be8c stores one byte at +0x30 and one word over +0x31..+0x34; the copy constructor stores single bytes. The struct's 8-byte alignment rounds 0x35 up to 0x38. |
+
+Evidence for `buffer` (+0x28):
+- fn_710007c1ac (unit 56, matched) opens a path through the 0x70-byte file registry. The registry's slot +0x28 stores the opened buffer here.
+- fn_710007c080 stores the caller's buffer here: the save device's read result in fn_7100fc6c14, a resource's data in fn_71001a65b8.
+- The file calls three of the buffer's slots: +0x28 (its contents), +0x30 (their size) and +0x8 (its deleting destructor).
+- The destructor fn_710007c0e4 (and fn_710007c144) and the copy assignment fn_710007e258 delete it when it is set, instead of freeing `data` through the allocator. The constructors fn_710007be8c and fn_710007beac clear it.
+- The objects are `HeapBuffer`s: the device's read (fn_710002ed98) builds the same 0x28-byte object with fn_71000810cc. Its vtable (GOT 0x7101cbc2b8) is the only table of its slot family (`tools/vtables.py --family 2708`), and its slots 5 and 6 (fn_7100081294, fn_710008129c) return +0x10 (the block) and +0x18 (its size).
+
+No member needed a documented-unknown row.
+
+### HeapBuffer (was `UnkBuffer`; name inferred)
+
+`include/base/UnkBuffer.h` and `src/base/UnkBuffer.cpp` are renamed with `git mv` to `include/base/HeapBuffer.h` and `src/base/HeapBuffer.cpp`. The data members are unchanged. Its virtual slots are now declared, each from its one implementation:
+
+| Slot | Method | Implementation | What it does |
+|---|---|---|---|
+| 0, 1 | `~HeapBuffer` | fn_7100081150, fn_7100081198 | frees the block through the allocator |
+| 2 | `IsAllocated` | fn_7100081278 | whether a block is held |
+| 3 | `Free` | fn_71000811e0 | frees and empties |
+| 4 | `vf_0x20` | fn_7100081288 | stores 3 through its argument; role unknown, so the placeholder stays |
+| 5 | `Contents` | fn_7100081294 | the contents |
+| 6 | `Size` | fn_710008129c | their size |
+| 7 | `MutableContents` | fn_71000812a4 | the contents, to write |
+| 8 | `Resize` | fn_7100081214 | reallocates, keeping what fits |
+
+`CRntFile.h` only forward-declares it. A pointer member does not bring its pointee into the census's reach, so `vf_0x20` does not gate the functions above.
+
+### Sources switched from views to the members (all still match)
+
+- `src/game/UnkTU56/UnkTU56_File_ovb0231.cpp`, fn_710007beac: the offset cast and the `pad_0x32[n]` stores become `buffer`, `in_place`, `binary`, `borrowed`.
+- `src/base/global/CRntFile_CopyAssign_b49.cpp`, fn_710007e258: the `UnkRntFileView_b49a1` / `UnkBlockOwner_b49a1` view is gone; it uses `borrowed`, `buffer` and `delete buffer`.
+- `src/game/UnkTU56/UnkTU56_Open_l07c1ac.cpp`, fn_710007c1ac: the `UnkFile_l07c1ac` / `UnkOpenedFile_l07c1ac` views are gone; it uses the reader's `file` with `borrowed`, `in_place`, `binary`, `buffer->Contents()`, `buffer->Size()` and `delete buffer`. The registry's own view (`UnkFileOpener_l07c1ac`) stays.
+- `src/base/file/nx/CDeviceNX/CDeviceNX_Paths_ovb0066.cpp` (fn_710002ed98) and `CDeviceNX_Copy_ovb0066.cpp` (fn_710002ecdc): the buffer views `UnkFileBuffer_ovb0066` and `UnkSaveBuffer_ovb0066` become `HeapBuffer` (`MutableContents`, `Contents`, `Size`, `delete`).
+- `src/base/HeapBuffer.cpp`, fn_71000810cc: the type rename only.
+
+### Left as they are
+
+- `fn_710007c080`'s declaration in `include/game/UnkTU56.h` still says `(CRntFile*, void* data, u32 flags, u64 size)`. Its second argument is the buffer and its fourth is the allocator. Changing it touches its callers' views (`UnkSaveBuffer_7100fc6c14`, the save unit's local), so it is listed, not done.
+- The registry's view `UnkFileOpener_l07c1ac` and the registry's own placeholder layout (`UnkRegistry_0x70`).
+
+### Census (`tools/refl_families.py --census`)
+
+The totals do not change: 4,362 reflection-open, 5,891 reflection-declared, before and after (before: origin/main at 60d998631; after: this branch merged with #970). The first placeholder in reach for the 618 functions is still the property bag (`ComponentFunction: UnkPropBag`; `UnkCommand_b0163` before #970). It is the next pull request.
+
+What changes is what lies behind the bag. `--why` on CCharClassAudioComponent::refl_Hash, CCharClassComponent::refl_Destroy and CCharClassBillboardComponent::refl_CopyAssign listed CRntFile's `pad_0x28` and `pad_0x32` at step 4 before. After, the lists hold only `UnkPropBag` / `unk_prop_bag` at step 2 (and, for the billboard component, its own five pads at step 1). Once the bag is typed, CRntFile no longer gates them.
+
+### Checks
+
+- `tools/baseline.py compare` against origin/main: 7,835 files, 2 changed. These are `src/base/UnkBuffer.cpp` (renamed; `src/base/HeapBuffer.cpp` matches 1/1) and `CRntFile_CopyAssign_b49.cpp` (its `-Wundefined-internal` warning for the removed view is gone). Every source switched matches by direct trymatch.
+- `check.py --update`: 97315 functions in src/: O 96405, m 567, M 342, W 1; no REGRESSION, DUPLICATE or RELOC line.
+- `equiv_test.py --prune --write`: 0 of 895 rows taken out.
+- `decl_check.py --strict --base origin/main`: PASS, none new.
+- `struct_check.py --base origin/main`: PASS.
+- `fakematch.py --unset --strict`: 5 reads, all marked as the original's own.
+- `rename.py --check`: 0 problems.
+- `gen_commands.py --check`: current.
+- `gen_classes.py --check`: current.
+- `documented_unknowns.py --check`: 4 rows agree.
+- `policy_check.py`: 0 problems.
+- Drafts and tools are untouched.
+
+**Name the component message (ComponentMessage) and its set flag (#970, 2026-12-05).**
+
+The 0x80-byte message that `ComponentFunction` holds at +0x18 (#962) had a placeholder name, `UnkCommand_b0163`, and one placeholder member, `field_0x78`. It was the first placeholder in reach for 618 generated reflection functions (every character class component's). The type is now `ComponentMessage` (`include/game/ComponentMessage.h`, moved with `git mv`) and the member is `set`.
+
+### The name: `ComponentMessage` (inferred)
+
+No RTTI, reflection entry or string names the class. The name is inferred from what the code does and from the Lua binding that sends one, `lua_bind::SendMsgToEntity` (its name is a string in the binary):
+
+- **fn_7100233a38** (CActor's unit, a draft) takes an entity and one of these. With an empty component name it hands it to every component; otherwise it finds the named component, calls the component's reflected function of the message's name when there is one, and otherwise hands it to the component's virtual at +0xc8.
+- **The +0xc8 slot of the component vtable family** (`tools/vtables.py --family 0 --slot 25`, 74 implementations) is the components' property handlers: CComponent's fn_71010c4250, CLifeComponent's fn_71011608b4, CMovementComponent's fn_71010d3508, CCameraComponent's fn_71010e4ab8 and others. Each compares the message's +0x8 name with property keys and reads or writes the value through the stream at +0x38.
+- **lua_bind::SendMsgToEntity** builds one (fn_71010c7284), writes the script's arguments into its stream and sends it with fn_7100233a38. **fn_7101193f88** and **fn_7100d7ac18** send a character class component's functions' messages on creation and reset.
+
+### The member: `set` at +0x78 (inferred)
+
+`field_0x78` had "no reader known". It has many: every property handler of that slot tests the byte at +0x78 to choose between setting the named property from the stream (set) and writing its current value to the stream (clear). The matched handlers already read it through their own view (`unk_prop::UnkProp::set`, `src/game_s7/UnkPropS7.h`), for example fn_71010c4250 (CComponent), fn_71011608b4 (CLifeComponent) and fn_71010d3508 (CMovementComponent). The constructor fn_71010c7284 stores its fourth argument there; SendMsgToEntity passes the script's fourth argument (a bool), and the component function's reader fn_71011ad60c passes one, so a character class's functions set properties. No documented-unknown row is needed.
+
+| Offset | Member | Type | Name tier | Evidence |
+|---|---|---|---|---|
+| 0x78 | `set` | `bool` | inferred | tested by the slot-0xc8 property handlers (fn_71010c4250, fn_71011608b4, fn_71010d3508); stored by fn_71010c7284 from its fourth argument |
+
+The other members (`component`, `function`, `args`, `stream`, `source`) are unchanged; their comments now say that `function` also names a property and that the handlers read or write the stream.
+
+### Sources switched (all still match)
+
+- `include/game/ComponentFunction.h`: includes the new header; `message` is a `ComponentMessage`.
+- `include/game/UnkTU2685.h`: fn_71010c7328 takes a `ComponentMessage*`.
+- `src/game/CCharClassComponent/CCharClassComponent_Read_ovb0127.cpp`: fn_71011ad358 takes a `ComponentMessage*`.
+- `src/game/UnkTU2666/UnkTU2666_lua_ovb0163.cpp`: SendMsgToEntity uses `ComponentMessage`; its flag local and fn_71010c7284's parameter are named `set`.
+- `drafts/game/UnkTU341/fn_7100233a38.cpp`: the forward declaration and the parameter type.
+
+No alias is left. Generated sources do not name the type.
+
+### Placeholders left
+
+- **The other views of the same object.** `unk_prop::UnkProp` (`src/game_s7/UnkPropS7.h`, the property handlers' view, with unions that steer the matches), `UnkValueSet_b0225` (unit 2685's own view, unions around the ids) and `UnkScriptCall_l233a38` (the draft's view) are not switched here. Switching the property handlers to `ComponentMessage` would retire `UnkProp`, but its unions exist for the matches and need their own work.
+- **`ComponentFunction::params`** (`unk_prop_bag::UnkPropBag*`): now the first placeholder in reach for these functions (below).
+
+### Census (`tools/refl_families.py --census`)
+
+The sub-family sizes are unchanged (reflection-declared 5,891; reflection-open 4,362; reflection-functions 79; reflection-undeclared 11,888; reflection-other 3,870): these functions have a second placeholder in reach.
+
+First placeholder in reach, top ten:
+
+| Before | Functions | After | Functions |
+|---|---|---|---|
+| `ComponentFunction: UnkCommand_b0163` | 618 | `ComponentFunction: UnkPropBag` | 618 |
+| `CWeaponMovement: pad_0x230` | 218 | `CWeaponMovement: pad_0x230` | 218 |
+| `CAnimTreeElement: pad_0x10` | 133 | `CAnimTreeElement: pad_0x10` | 133 |
+| `CGrapplePointComponent: pad_0x3d` | 132 | `CGrapplePointComponent: pad_0x3d` | 132 |
+| `CParams: pad_0x48, pad_0x8` | 128 | `CParams: pad_0x48, pad_0x8` | 128 |
+| `CCharClassMovementComponent: pad_0x59` | 106 | `CCharClassMovementComponent: pad_0x59` | 106 |
+| `CSceneComponent: pad_0x3d` | 99 | `CSceneComponent: pad_0x3d` | 99 |
+| `CCharClassAIComponent: pad_0x58` | 94 | `CCharClassAIComponent: pad_0x58` | 94 |
+| `CCharClassGrapplePointComponent: pad_0x58` | 83 | `CCharClassGrapplePointComponent: pad_0x58` | 83 |
+| `CCameraFX_Shake: field_0x50` | 72 | `CCameraFX_Shake: field_0x50` | 72 |
+
+`--why` on three of the 618 (CCharClassAudioComponent::refl_Hash, CCharClassComponent::refl_Destroy, CCharClassBillboardComponent::refl_CopyAssign) now lists, after the class's own padding where it has any: `UnkPropBag` and `unk_prop_bag` at step 2 (through `ComponentFunction`), then `pad_0x28` and `pad_0x32` at step 4 (through `CRntFile`), and the documented unknown `CActorComponentDef::field_0x21`.
+
+### Checks
+
+- **trymatch.py** (direct runs, `--obj-dir build/command/obj`), all match:
+  - the four hand-written files (`UnkTU2666_lua_ovb0163.cpp` 23 functions, `CCharClassComponent_Read_ovb0127.cpp` 2, `UnkTU2742_CharEntry_ovb0216.cpp` 1, `UnkTU2685_ValueSet_ovb0225.cpp` 2);
+  - the reflection sources of CCharClassComponent, CCharClassAIComponent, CCharClassActivatableComponent, CCharClassBillboardComponent, CCharClassAudioComponent, CCharClassAnimationComponent, CCharClassCollisionComponent, CCharClassDropComponent, CCharClassEmmyAIComponent, CCharClassDoorLifeComponent, CCharClassBossAIComponent and CCharClassAimComponent.
+- **check.py --update:** "97315 functions in src/: O 96405, m 567, M 342, W 1". No REGRESSION, DUPLICATE or RELOC line; 0 mismatched relocations; hand-written unchecked relocations 12,268, at the ceiling. No `data/functions` change.
+- **equiv_test.py --prune --write:** 0 of 895 rows taken out.
+- **drafts.py build-check:** 2064 of 2104 build; the draft touched here (fn_7100233a38) builds; the 40 that do not are unrelated to this change.
+- **Other gates, all pass:** `decl_check --strict --base origin/main`, `struct_check --base origin/main`, `fakematch --unset --strict`, `rename --check`, `gen_commands --check`, `gen_classes --check`, `documented_unknowns --check`, `policy_check --base origin/main`.
+
+### Reusable
+
+- **Slot 0xc8 of the component family is the property handler, and it takes a `ComponentMessage`.** The 74 implementations' views (`UnkProp`, `UnkComponentProp`) are this type.
+- **fn_7100233a38** dispatches a message to a component: a reflected function of that name first, the property handler otherwise.
+
+**Make base::BlockPool a polymorphic allocator derived from IAllocator (#969, 2026-12-05).**
+
+`base::BlockPool` (`include/base/BlockPool.h`) is now a real polymorphic class: `struct BlockPool final : IAllocator  // vtable g_unk_7101a1a4c8`. The compiler writes its vtable pointer. The hand-set `char* vtable` member is gone, and so are `Init()` and every hand store of `g_block_pool_vtable + 0x10` on a `BlockPool`. No bytes change: the check line is main's, there are 0 mismatched relocations, and the unchecked relocations stay at the ceiling.
+
+### The class shape, and the evidence for it (read from the binary)
+- **The pool's table, 0x7101a1a4c8 (address point +0x10).** It has 26 slots:
+  - Slots 0 to 10 are `IAllocator`'s.
+  - Slot 11 (0x7100075730) tests whether a pointer is in the buffer. The pool's Free (0x71000756d4) calls it.
+  - Slots 12 to 24 count blocks or bytes, or do nothing.
+  - Slot 25 (0x71000757f8) returns `parent`.
+- **The interface has 25 slots, not 11.** The default allocator's table (0x7101a1ac38) has exactly 25. It forwards slots 11 to 14, 17 to 21 and 24 to its sub-allocators at the same offsets. The sub-allocator's table (0x7101a1ab48) has 28.
+  - So slots 0 to 24 belong to the shared interface.
+  - Slot 25 is each class's own: the pool returns `parent` there, and the sub-allocator's slot 25 does nothing.
+- **`IAllocator` gains slot 11**, `bool Contains(const void* ptr)` (an inferred name). It means the same in all three implementations:
+  - the sub-allocator tests its range;
+  - the pool tests its buffer;
+  - the default allocator asks each of its four sub-allocators.
+- **Slots 12 to 24 are not declared.** The header comment says so, and why:
+  - nothing in `src/` calls them;
+  - several of them do nothing or return 0 in all three implementations, so no honest name exists;
+  - a neutral `vf_0x..` here would be a placeholder in reach of every `CStrId`, which is the read this change is meant to fix.
+
+  The same goes for the pool's own slot 25.
+- **`IAllocator`'s destructor is now inline and empty.** The pool's destructor (0x71000755bc) and the sub-allocator's (0x7100081328, a bare return) call no base destructor. An out-of-line `~IAllocator` would have added a call.
+- **`BlockPool` is `final`.** No other table derives from it, and `final` keeps `p->~BlockPool()` a direct call rather than a call through the table. Without it, the rumble manager's and UnkTU2739's effect-list destructors (0x71000736c0, 0x71011a96d4) lost their match.
+- **The constructor** is `parent(nullptr)`, then `BlockFreeList_Construct`, then `used_blocks = 0` and `ignore_frees = false`. Every hand-built pool in the tree stored these five things in this order:
+  - the string pool and the resource registry;
+  - CActionSet;
+  - the pooled maps and lists.
+- **The destructor** is `Release()`. The compiler's vptr store takes the place of the hand store.
+
+### The sources
+- Constructors written as functions, which built the pool field by field, now say `new (&x.pool) base::BlockPool();`:
+  - `StringPoolStorage`, `UnkResRegistry`, `CActionSet_Load`, `UnkPooledChainedMap`;
+  - `CBTObserverComponent`, `UnkModelManager`, UnkTU122, UnkTU2669, UnkTU341, UnkTU83;
+  - `UnkPoolList::Init` and `refl_ParentPoolListCtor`.
+- `UnkActorDefMap`'s real constructor loses its body: the member is constructed for it.
+- UnkTU2729's map release calls `nodes.~BlockPool()` instead of spelling out the vptr store and `Release`.
+- `StringPoolSet_Reserve` makes the pool its node allocator with `&set->nodes`, with no cast.
+- **Two functions default-constructed a pooled list and then called its constructor by address.** With a constructor on the pool, that default construction would have built the pool twice. `UnkPoolList` now declares its out-of-line constructor and copy constructor. Each caller names the address of its own instantiation in a `template <>` declaration (`tools/dread/asm_labels.py` reads it), and constructs the list directly:
+  - fn_7100deb914 uses the constructor at 0x7100de5f98;
+  - fn_71011d90f4 uses the copy constructor at 0x7100b59c4c.
+
+  Both match, with the relocations resolved.
+- Two drafts follow the new API.
+
+### Not done, and why
+- **Local copies of the pool's layout** that keep their own `char* vtable` are left to their units' batches. They are not `base::BlockPool`, so this pull request leaves their bytes alone:
+  - `UnkTeamPool` (CTunableTeamManager);
+  - `UnkRefPool_l1b2cf0` (UnkTU2744);
+  - `UnkCountedPool_b260` (UnkTU1036);
+  - `UnkMissionLogPool_ovb0079`;
+  - `UnkNodeOwner`, `UnkStrIdSplit`, `UnkTunableRegistry`'s token list;
+  - and about 20 more that store `g_block_pool_vtable + 0x10` into a member of their own.
+
+  Each can become `base::BlockPool` the way this pull request does it. `g_block_pool_vtable` stays declared for them.
+- `UnkDefaultAllocator` and `UnkSubAllocator` (`include/base/UnkDefaultAllocator.h`) still declare their own tables slot by slot instead of deriving from `IAllocator`.
+- The pooled lists' own `char* vtable` members (`UnkPoolListBase`, `UnkParentPoolList`) are other classes' tables and are unchanged.
+- The `reinterpret_cast<IAllocator*>(integer)` forms in `UnkPoolList::Init` and its siblings are kept: their comments say the original forms the address afresh.
+
+### Reusable
+- A pooled object's constructor-as-function becomes `new (&member) T();` when T's real constructor stores what the hand code did, in the same order.
+- A polymorphic class that its owners destroy through a pointer should be `final` if no table derives from it.
+- A class template's out-of-line constructor can be bound per instantiation with `namespace base { template <> X<args>::X(params);  // fn_ADDR }`. For a parameter of the class's own type, spell the template arguments as the demangler does (`8u, 16u`), so that `asm_labels` matches it.
+
+### Checks
+- `check.py --version 2.1.0 --update`: 97315 functions in src/: O 96405, m 567, M 342, W 1 (main's). 0 mismatched relocations. Unchecked relocations are at the ceiling: hand-written 12268, generated 27372. No status file changed.
+- `equiv_test.py --prune --write`: 0 rows taken out.
+- These pass: `decl_check --strict --base origin/main`, `struct_check --base origin/main`, `fakematch --unset --strict`, `rename --check`, `gen_commands --check`, `documented_unknowns --check`, `policy_check --base origin/main`, and the asm-label unit tests.
+- `refl_families.py --census` gives the same figures before and after: reflection-declared 5,832, reflection-open 4,421. The census's mechanical rule never counted the `vtable` member as a placeholder. What this change fixes is the sampled read's failure on that member.
+- `baseline.py` over every hand-written source: 4 of 7835 changed after the first step. All 4 were fixed as described above and match again.
+
+**Describe CActorComponentDef's members at 0x8 to 0x28 (#968, 2026-12-05).**
+
+`CActorComponentDef`'s bytes 0x8 to 0x2f were one `u8 pad_0x8[0x28]`, the first placeholder in reach for 688 generated reflection functions (every character class component's, through `CCharClassComponent : CActorComponentDef`). They are now seven members in `data/class_members.csv`, regenerated into `include/reflected/CActorComponentDef.h`:
+
+| Offset | Member | Type | Name tier | Evidence |
+|---|---|---|---|---|
+| 0x8 | `name` | `base::global::CStrId` | inferred | The constructor (fn_71002536b0) copies the empty id in and the destructor (fn_710025373c) releases it. `CActorComponentDef_CreateByTypeId` (fn_7100253988) stores the name `CActorDef_ReadComponents` reads for the component, and `CActorDef_ReadComponents` finds an already loaded definition by it. fn_7100df60c0 and fn_7100df63a4 name the camera and script definitions "CAMERA" and "SCRIPT". mercury-engine-data-structures (bmsad) keys an actor's components by this name. |
+| 0x10 | `type` | `base::global::CStrId` | mercury-engine-data-structures | Same constructor and destructor. `CActorComponentDef_CreateByTypeId` stores the type id it creates the definition by (fn_7100253834 finds the registered class by it); fn_7100df60c0 and fn_7100df63a4 store the component class's own `sName`. MEDS calls each component's class name `type`. |
+| 0x18 | `priority` | `s32` | inferred | The constructor zeroes it (with +0x1c, one 64-bit store). `CActorComponentDef_ReadFromFile` (fn_7100253af0) reads it and keeps it unless it is -1. fn_7100256810 (the sort `CActorDef_ReadComponents` runs) orders an actor definition's components by it, largest first; fn_710024fb58 (CActorComponent's, returns its definition's) is the key of fn_7100248e50, the sort fn_71002323e0 runs on an actor's components. MEDS: `unk_1`. |
+| 0x1c | `updates_per_second` | `s32` | inferred | Zeroed by the constructor. `CActorComponentDef_ReadFromFile` reads it and keeps it unless it is -2. fn_7100253ad4 turns it into the component's update period: one over it when it is at least one, the value itself otherwise (zero: every frame); fn_710024f8ac and fn_710024f918 store that in `CActorComponent::update_period`. MEDS: `unk_2`. |
+| 0x20 | `bStartEnabled` | `bool` | reflection | The constructor sets it. fn_7100254640 and fn_710025468c, the `_m_bStartEnabled_GetterFunction` and `_SetterFunction` invokers of the reflected property `bStartEnabled`, read and write this byte (their clones take 0x20 as the template argument). fn_710024fb4c, CActorComponent's slot 0x120 (by default the component's `bWantsEnabled`), reads it. |
+| 0x21 | `field_0x21` | `bool` | documented unknown | See below. |
+| 0x28 | `owner` | `CActorDef*` | inferred | The constructor zeroes it. fn_7100253824 (slot 4) stores its argument here and returns whether it is set. `CActorDef_InitFromContext` (fn_7100254fdc, CActorDef's slot 4) calls slot 4 of each of its component definitions with itself; CCharClassComponent's slot 4 (fn_71011ace94) calls fn_7100253824 and then tests the argument against `CCharClass::refl_GetClass`. |
+
+0x22 to 0x27 are alignment before the pointer (the constructor writes nothing there) and 0x30 is the class's size: neither is a member. `CActorDef` has no header yet, so `owner` is a forward declaration (`tools/gen_classes.py`'s spelling table gains `CActorDef*`).
+
+### The documented unknown at 0x21
+
+`field_0x21` is set to true by the constructor (fn_71002536b0, with `bStartEnabled`) and by its inlined copy in `refl_Construct` (fn_7100254584). Nothing reads it, as far as this search could find. The search, over every function of main:
+
+- **Through a component's definition pointer.** No byte load or store at +0x21 through a pointer loaded from +0x10 (`CActorComponent::definition`), callee-saved registers followed across calls. The one hit, fn_7101066a70, is another class: its +0x10 object has members at +0x24, +0x50 and +0x58.
+- **On a value used as a definition elsewhere.** Every function where one value of a base register takes a byte access at +0x21 and also a 32-bit access at +0x18 or +0x1c, a byte access at +0x20 or a 64-bit access at +0x28: 23 functions. The library ones (nn::time, Lua, nn::atk) aside, each was read: none is a component definition. Their objects have members where a definition has its padding (+0x22 to +0x27) or its name, or byte members at +0x18.
+- **Callers.** Every caller of the constructor, destructor, reader and period function (fn_71002536b0, fn_710025373c, fn_7100253af0, fn_7100253ad4): 13 functions; none touches +0x21.
+- **The class itself.** None of its eight virtual slots touches +0x21. Its four reflected properties' invokers read +0x20 (`bStartEnabled`) or return constants (`bDisabledInEditor`, `bPrePhysicsUpdateInEditor`, `bPostPhysicsUpdateInEditor`; all three default to true). The byte may be the release build's leftover storage of one of those; nothing ties it to one.
+
+It has a row in `data/documented_unknowns.csv`; `documented_unknowns.py --check` passes.
+
+### Generator change: documented unknowns in generated headers
+
+`documented_unknowns.py --check` wants the "Documented unknown" comment directly above the member. A generated header put a member's note after it, so `tools/gen_classes.py` now writes a note that starts "Documented unknown" as a comment line above the member. It also leaves out that member's `offsetof` static_assert: `refl_families.py` read the name in the assert, outside the class's block, as a placeholder for 46 functions whose `refl_AddFields` use `offsetof`. The neighbours' asserts and the size assert still fix its place. `tools/tests/test_gen_classes.py` covers both.
+
+### Hand-written sources
+
+- **fn_7100df60c0 and fn_7100df63a4** (`src/game/UnkTU2553/fn_7100df60c0.cpp`): they create the camera and script definitions. They now use `CActorComponentDef` and its `name` and `type` instead of the local view `UnkComponentDef_7100df60c0`. Both still match.
+- **Left on their views:**
+  - The constructor and its `refl_Construct` copy (`src/game/CActorComponentDef/CActorComponentDef_Ctor.cpp`, `_ReflCtor_b59.cpp`) store the vtable by hand.
+  - `CActorComponentDef_ReadFromFile` calls a slot the class does not declare (`class_methods.csv` has none for it yet).
+  - `CActorComponentDef_CreateByTypeId` and `CActorDef_ReadComponents` (`UnkComponentDef_b0129`) keep their ids as `base::UnkStrIdMember`, whose assignment differs from `CStrId`'s.
+  - fn_7100253ad4 and fn_710024fb58 are lifted code.
+
+### What now gates these functions
+
+`CActorComponentDef` has no placeholder left. The 688 functions now stop at the next placeholder down their own chains. For most that is `ComponentFunction`'s message type, `UnkCommand_b0163`, reached through `CCharClassComponent::functions`. The rest stop at their own class's padding: `CCharClassMovementComponent: pad_0x59`, `CCharClassAIComponent: pad_0x58`, `CCharClassGrapplePointComponent: pad_0x58` and others. 59 functions (3,680 bytes) had nothing else in reach and are now reflection-declared.
+
+### Census (`tools/refl_families.py --census`)
+
+| Sub-family | Before | After |
+|---|---|---|
+| reflection-declared | 5,832 functions (736,904 bytes) | 5,891 (740,584) |
+| reflection-open | 4,421 (467,644) | 4,362 (463,964) |
+| reflection-functions | 79 (187,412) | 79 (187,412) |
+| reflection-undeclared | 11,888 (1,979,464) | 11,888 (1,979,464) |
+| reflection-other | 3,870 (1,192,472) | 3,870 (1,192,472) |
+
+First placeholder in reach, top ten, before:
+
+| Placeholder | Functions |
+|---|---|
+| `CActorComponentDef: pad_0x8` | 688 |
+| `CWeaponMovement: pad_0x230` | 218 |
+| `CAnimTreeElement: pad_0x10` | 133 |
+| `CGrapplePointComponent: pad_0x3d` | 132 |
+| `CParams: pad_0x48, pad_0x8` | 128 |
+| `CCharClassMovementComponent: pad_0x59` | 106 |
+| `CSceneComponent: pad_0x3d` | 99 |
+| `CCharClassAIComponent: pad_0x58` | 94 |
+| `CCharClassGrapplePointComponent: pad_0x58` | 83 |
+| `CCameraFX_Shake: field_0x50` | 72 |
+
+After:
+
+| Placeholder | Functions |
+|---|---|
+| `ComponentFunction: UnkCommand_b0163` | 618 |
+| `CWeaponMovement: pad_0x230` | 218 |
+| `CAnimTreeElement: pad_0x10` | 133 |
+| `CGrapplePointComponent: pad_0x3d` | 132 |
+| `CParams: pad_0x48, pad_0x8` | 128 |
+| `CCharClassMovementComponent: pad_0x59` | 106 |
+| `CSceneComponent: pad_0x3d` | 99 |
+| `CCharClassAIComponent: pad_0x58` | 94 |
+| `CCharClassGrapplePointComponent: pad_0x58` | 83 |
+| `CCameraFX_Shake: field_0x50` | 72 |
+
+`ComponentFunction` was below the top ten before (72 or fewer), because `CActorComponentDef` came first on those chains. The census counts documented unknowns apart, not as placeholders: 4,513 functions have one in reach, from `CActorComponentDef::field_0x21` and the three `base::reflection` rows already in the file.
+
+### Checks
+
+- `tools/verify.py --version 2.1.0 --regen gen_classes`: PASS. It regenerates 1 header.
+- `tools/check.py --version 2.1.0 --update`: 97315 functions in src/: O 96405, m 567, M 342, W 1, the same as main. No REGRESSION, DUPLICATE or hand-written RELOC line; no status changed.
+- `tools/equiv_test.py --version 2.1.0 --prune --write`: 0 of 895 rows pruned.
+- trymatch MATCH:
+  - `src/game/UnkTU2553/fn_7100df60c0.cpp`
+  - the generated reflection sources of `CActorComponentDef`, `CCharClassComponent`, `CCentralUnitComponentDef` and its Cave, Magma and Proto subclasses, and `CCharClassAIComponent`, `CCharClassMovementComponent`, `CCharClassUsableComponent`, `CCharClassFXComponent`, `CCharClassScriptComponent`, `CCharClassGrapplePointComponent` and `CCharClassBillboardComponent`
+- `decl_check.py --strict --base origin/main`, `struct_check.py --base origin/main`, `fakematch.py --unset --strict`, `rename.py --check`, `gen_commands.py --check`, `gen_classes.py --check`, `documented_unknowns.py --check`, `policy_check.py --base origin/main`: all pass.
+- `python -m unittest tools.tests.test_gen_classes`: 26 tests, OK.
+
+### Reusable
+
+- **An actor's component order.** Both an actor definition's component list and an actor's component dictionary are sorted by the definition's `priority`, largest first.
+- **A scan for one member.** A whole-binary scan for a member's readers can follow the pointer that leads to it (here `CActorComponent::definition`) and the other members a function uses on the same value. Doing both kept the candidates to a few dozen functions, each read by hand.
+
+**Clean up the leftovers of #966: broken drafts, identity casts, old-style invokers (#967, 2026-12-05).**
+
+Cleanup of the mechanical leftovers of #966 (typed `CTypedValue::type`, `CFunction::invoker`, `TypeConverter::from`/`to`). No function changes status; every function that matched still matches.
+
+**A. Drafts that no longer compiled: 16 fixed.** `tools/drafts.py build-check` listed 56 drafts that do not build; 16 of them were broken by #966 or the commits right around it and now build again, leaving 40 (2064 of 2104 build). The 40 left fail for older, unrelated reasons (missing headers, a renamed type, a missing member of the game-manager id table, a redeclared global); none reads `CTypedValue::type`, `CFunction` or `TypeConverter`. The nine named in the brief (`fn_7100759440`, `fn_7100a232d4`, `fn_7100aeb1e4`, `fn_7100aeba74`, `fn_7101052a30`, `fn_71009bffdc`, `fn_71008d1e1c`, `fn_7100e78d08`, `fn_71000f2444`) read the size through `CType::m_size` and keep the typed pointer instead of a `char*`. Seven more had the same break: `fn_71000a1d34`, `fn_71000a27e0`, `fn_71000a23f0`, `fn_7100fbd670`, `fn_7100fbe580` (typed member), `fn_710008ef70` (calls `CFunction::ParamAttrs` instead of reading the vtable by hand) and `fn_7100103ef0` (converters declared with the `(dst, src)` signature). Each was re-run through `trymatch.py`: closeness and differing-instruction count equal the grade in `drafts/INDEX.csv` for all of them. No draft became a byte match and none was promoted. `fn_7100103ef0` was already a 100% match held for another reason (a second signature of a declared symbol); it compiles again and stays held.
+
+**B. Identity casts removed: 27 sites in 20 files** (`include/base/reflection/UnkReflCast.h` plus sources under `src/base/reflection` and `src/game`), each a `reinterpret_cast<const CType*>` of a `CTypedValue::type` (or of the `UnkReflValue` alias). The operand type was checked at each site by compiling. Every edited file was run through `trymatch.py`: all matching functions still match; two files hold only `NON_MATCHING(major)` functions (`UnkReflAttrs.cpp`, `UnkReflCallArgs.cpp`), where an identity cast cannot change the code. Left on purpose: sites whose operand is `UnkReflTypedPtr::type` (still `char*`: `UnkReflResolve.cpp` x2, `CTypedRefWriter.cpp`, `UnkTU92_ReadValue_l0ee9fc.cpp`, tried and put back), a view struct's own member (`SAlpha_Material_ovb0098.cpp`, `fn_71000cd580.cpp`, `UnkTU85_Field_ovb0221.cpp` line 127) and casts of a `fn_710009dcd8` result. Generated sources carry none of these casts.
+
+**C. Old-style invokers: 23 of about 146 hand-written definitions converted** to the `FunctionInvoker` parameters (`void* data, void* object, FunctionArguments* args`), the same way #966 did the 11 it touched; each file was run through `trymatch.py` and still matches. The generated registrations already declare these invokers with the new signature, so each conversion makes the definition agree with its declaration. Left: about 123 hand-written definitions of the same shape (list: Grep `UnkReflValue\* const\* args` in `src/`), the four templates in `include/base/reflection/UnkReflValue.h` (`refl_SetFieldStrId`, `refl_SetFieldValue`, `refl_SetFieldMinNotify`, `refl_SetFieldApply`), and the explicit instantiations of those templates in `src/clones/` (about 470, generated). Converting the templates needs `tools/gen_clones.py`'s output regenerated, so they were not touched.
+
+**Type the reflection core members: CTypedValue::type, CFunction::invoker, TypeConverter's keys (#966, 2026-12-05).**
+
+The second sampled read of the `reflection-declared` sub-family failed because four shared reflection members described their type in a comment but did not state it in code. This pull request gives three of them their real types. No function changes status: the whole-tree check reports 97315 functions in src/: O 96405, m 567, M 342, W 1, the same counts as main, with no REGRESSION, DUPLICATE or RELOC lines.
+
+### `CTypedValue::type` is `const CType*` (was `const char*`)
+
+- **Evidence.** Each reader takes the member as a type descriptor:
+  - fn_71000a18d4 and fn_71000a2014 copy and construct the value. Both read the type's size at its `m_size` offset to decide whether the value sits inline or in an allocated block.
+  - fn_71000a1c60 destroys the value through the type.
+  - The setters store the descriptor they are given.
+- **Matched sources.** The matched sources that used to cast to and from `const char*` now read `type->m_size` and assign the descriptor directly. They still match byte for byte. The files are:
+  - fn_71000a18d4.
+  - UnkReflValueMake.
+  - The field walk.
+  - UnkFieldPointee.
+  - CActor.
+  - CGameObject's SetField.
+  - The typed lua library.
+  - AddMinimapArea.
+  - UnkTU85's Convert.
+  - Two UnkTU94 functions.
+- **Drafts.** Nine drafts that read the size through an offset cast now read `type->m_size`.
+- **The `kind` member.** Its comment now says what the binary shows. It holds the allocation flags that fn_71000a18d4 and fn_71000a2014 pass as the default allocator's third argument.
+- **Boundary.** `UnkReflTypedPtr::type` stays `char*`. Where it meets the typed member, the cast is written once at that point.
+
+### `CFunction::invoker` is a `FunctionInvoker`
+
+- **The alias.** `using FunctionInvoker = CTypedValue (*)(void* data, void* object, FunctionArguments* args);`
+  - The first argument is the function's `invoker_data`. CFunction's Invoke (fn_710009ad50) passes the data, the object and the converted arguments, and returns the invoker's result.
+  - `FunctionArguments` is the values pointer followed by the count. The old `UnkReflValue* const*` reading of `args[0]` is the same load.
+- **Registrations.** The field-registration macro in ReflectedFields.h and the generator (`tools/refl_attrs.py`) now write `fn->invoker = &fn_X;` against a typed declaration. The `reinterpret_cast<void*>` is gone, and `gen_reflection.py`'s patterns follow.
+- **Regeneration.** `src/reflection/` was regenerated through `tools/verify.py --regen gen_reflection`. The result was PASS, with O unchanged.
+- **Hand-written sites.** Seven hand-written registration sites declare their invokers with the typed signature.
+- **Hand-written invokers.** The eleven hand-written invoker definitions they register now take `(void* data, void* object, FunctionArguments* args)`. All of them still match.
+
+### `TypeConverter::from` and `to` are `u64` (were `void*`), and the header is renamed `TypeConverter.h` (was `UnkReflConverter.h`)
+
+- **Evidence.** Both members hold the 64-bit key of a type name's string-pool entry:
+  - The static initialisers read the key from the type's name entry (the descriptor field at +0x30).
+  - SetUpTypeRegistry (0x71000a497c) compares `from` with each type's key. It also hashes the key's two 32-bit halves into its bucket index.
+  - CType's conversion table is keyed by `to`.
+- **Related fields.** The descriptor fields the keys are read from are `u64` now too (`UnkEnumInfo`, `UnkReflTypeInfo`, `UnkTypeInfo`), as are the static initialisers' locals.
+- **Includes.** Every include was updated.
+- **Match.** SetUpTypeRegistry's unit matches 20 of 20 with the key typed `u64`.
+
+### Not done
+
+- **`base::BlockPool::vtable` (left as is).** The member is still `char*`, and the class did not become polymorphic. Making it real is larger than the hour allowed:
+  1. **More slots than IAllocator declares.** The table at 0x7101a1a4c8 has 26 slots. The first eleven are IAllocator's: the destructor pair, Initialize, Finalize, the disable and owner-thread pairs, Allocate, Free and GetAllocationSize. Free (0x71000756d4) calls slot 11, the contains test. Slots 11 to 25 are fifteen more allocator slots that IAllocator does not declare. The other allocators' tables have 25 (0x7101a1ac38) and 28 (0x7101a1ab48) slots, so that wider interface is not yet settled.
+  2. **IAllocator's destructor.** It is declared out of line. A derived BlockPool's inlined destructor would then call it, and the original does not. Declaring it inline changes a shared header.
+  3. **Sites that store the pointer by hand.** Nine sources store the vtable pointer themselves, mixed in with unrelated stores. Examples are the destructors in the UnkTU2729 map and UnkTU2744's ref list, and the constructors in StringPoolStorage and UnkResRegistry. Each would have to become a constructor or destructor without changing the store order.
+  4. **Embedding classes.** A polymorphic member gives every class that embeds one (ChainedHashSet and the pooled lists) a non-trivial default constructor, so any static instance would gain an initialiser.
+- **CPointerType's SlotFn members (optional).** Not attempted.
+
+### Reusable
+
+- **Converting an invoker.** A hand-written invoker now has the FunctionInvoker shape:
+  - It takes `void* object` and uses it through `static_cast<char*>(object)`.
+  - It reads its arguments through `args->values`.
+- **The census.** `refl_families.py --census` counts after this change and the merge of main:
+  - reflection-declared went from 5,310 functions (694,420 bytes) to 5,832 (736,904).
+  - reflection-open went from 4,943 to 4,421.
 
 **Independent read of reflection-declared, 2026-12-05 (second): fail (#964, 2026-12-05).**
 
