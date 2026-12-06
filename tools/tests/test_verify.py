@@ -51,6 +51,8 @@ class Parsing(unittest.TestCase):
         self.assertEqual(verify.GENERATORS[-1], "gen_lift")
         # gen_reflection reads the headers gen_classes writes
         self.assertLess(verify.GENERATORS.index("gen_classes"), verify.GENERATORS.index("gen_reflection"))
+        # gen_classes reads the members gen_fields writes
+        self.assertLess(verify.GENERATORS.index("gen_fields"), verify.GENERATORS.index("gen_classes"))
 
     def test_check_parses_output(self):
         lines = [*status("0x7100000100", "0x7100000200"), *status("0x7100000300", code="m"),
@@ -133,6 +135,20 @@ class Main(unittest.TestCase):
         self.assertEqual(gens[:2], [("tools/gen_classes.py", "--version", "9.9.9"),
                                     ("tools/gen_reflection.py", "--version", "9.9.9")])
         self.assertNotIn(("tools/gen_classes.py", "--check"), gens)
+
+    def test_regen_gen_fields_runs_before_gen_classes(self):
+        self.run_main("--regen", "gen_reflection,gen_classes,gen_fields")
+        gens = [c for c in self.calls if c[0].startswith("tools/gen_")]
+        self.assertEqual(gens[:3], [("tools/gen_fields.py", "--version", "9.9.9"),
+                                    ("tools/gen_classes.py", "--version", "9.9.9"),
+                                    ("tools/gen_reflection.py", "--version", "9.9.9")])
+
+    def test_regen_gen_fields_alone_checks_the_headers_after_it(self):
+        self.run_main("--regen", "gen_fields,gen_class_getters")
+        gens = [c for c in self.calls if c[0].startswith("tools/gen_")]
+        self.assertEqual(gens[:3], [("tools/gen_class_getters.py", "--version", "9.9.9"),
+                                    ("tools/gen_fields.py", "--version", "9.9.9"),
+                                    ("tools/gen_classes.py", "--check")])
 
     def test_gen_types_runs_its_chain(self):
         self.run_main("--regen", "gen_types")
