@@ -252,6 +252,50 @@ class TableErrors(unittest.TestCase):
         self.assertIn("    bool bOn = true;  // 0x1c", gc.class_lines("CLeaf", TYPES, FIELDS, ok)[0])
 
 
+def spelling(name="Foo*", size="0x8", align="0x8", declaration="class Foo;", note="a note"):
+    return {"spelling": name, "size": size, "align": align, "declaration": declaration, "note": note}
+
+
+class MemberTypeSpellings(unittest.TestCase):
+    def assertSpellingError(self, rows, where):
+        with self.assertRaises(gc.LayoutError) as e:
+            gc.spellings_from_rows(rows)
+        self.assertIn(where, str(e.exception))
+
+    def test_good_rows(self):
+        out = gc.spellings_from_rows([spelling(), spelling("Bar", "0x28", "0x8", "game/Bar.h"),
+                                      spelling("void*", "0x8", "0x1", "")])
+        self.assertEqual(list(out), ["Foo*", "Bar", "void*"])
+        self.assertEqual(out["Foo*"], ("Foo*", 8, 8, "class Foo;"))
+        self.assertEqual(out["Bar"], ("Bar", 0x28, 8, "game/Bar.h"))
+        self.assertEqual(out["void*"], ("void*", 8, 1, None))
+
+    def test_file_is_loaded(self):
+        for typ in ("CActor*", "behaviortree::CBehaviorTree*", "base::global::CRntVector<ComponentFunction>"):
+            self.assertIn(typ, gc.SPELLINGS)
+            self.assertEqual(gc.member_type(typ)[1:3], (8, 8) if typ.endswith("*") else (0x28, 8))
+        self.assertEqual(gc.SPELLINGS["WeakHandle*"][3], "struct WeakHandle;")
+        self.assertIsNone(gc.SPELLINGS["void*"][3])
+        self.assertEqual(gc.SPELLINGS["u16"], ("u16", 2, 2, None))  # a built-in one stays in code
+        self.assertEqual(gc.SPELLINGS["base::math::CVector3D"][1], 0xC)
+
+    def test_bad_rows(self):
+        where = "data/class_member_types.csv:3"
+        self.assertSpellingError([spelling(), spelling("")], f"{where}: no spelling")
+        self.assertSpellingError([spelling(), spelling(size="8")], f"{where}: Foo*: size '8' is not lowercase hex")
+        self.assertSpellingError([spelling(), spelling(size="0x0")], f"{where}: Foo*: size must be positive")
+        self.assertSpellingError([spelling(), spelling(align="0x0")], f"{where}: Foo*: align 0x0 is not a power")
+        self.assertSpellingError([spelling(), spelling(align="0x6")], f"{where}: Foo*: align 0x6 is not a power")
+        self.assertSpellingError([spelling(), spelling("Foo*")], f"{where}: Foo* already has a row "
+                                                              "(data/class_member_types.csv:2)")
+        self.assertSpellingError([spelling(), spelling("f32")], f"{where}: f32 is a built-in spelling")
+        self.assertSpellingError([spelling(), spelling("u8")], f"{where}: u8 is a built-in spelling")
+        short = spelling()
+        short["note"] = None  # what csv.DictReader gives a short row
+        self.assertSpellingError([spelling(), short], f"{where}: missing note")
+        self.assertSpellingError([spelling(), {**spelling(), None: ["surplus"]}], f"{where}: extra")
+
+
 class TrackedFilesOnly(unittest.TestCase):
     def test_check_runs_without_capstone(self):
         # CI's policy job runs `gen_classes.py --check` with no capstone and no game data.
