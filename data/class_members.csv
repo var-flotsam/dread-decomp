@@ -98,3 +98,118 @@ CCharClassGrapplePointComponent,0x58,bool,bAutoEnableGlow,,"refl_Construct (fn_7
 CCharClassTweakActionBaseTrack,0x20,bool,bMaintainFrame,,"fn_7100d2c4e0 (the constructor every derived track's refl_Construct calls) clears it; fn_7100d2c7f0 and fn_7100d2c83c (the _bMaintainFrame_GetterFunction and _bMaintainFrame_SetterFunction invokers of the reflected property bMaintainFrame, registered by refl_AddFields) read and write this byte; fn_7100d2c654 (fills the action insert request from the track) uses fToFrame when it is clear and one of two preset frames, chosen by maintain_frame_mode, when it is set","whether the action keeps the current frame instead of starting at fToFrame (the name is the reflected property's; the sibling tracks CCharClassMeleeFailActionTrack and CCharClassToStateTrack reflect a field of that name at the same offset)"
 CCharClassTweakActionBaseTrack,0x24,u32,maintain_frame_mode,,"fn_7100d2c4e0 (the constructor) zeroes it; fn_7100d2c880 (the _bMaintainFrameUsePercentage_GetterFunction invoker of the reflected property bMaintainFrameUsePercentage) returns whether it is 2, and fn_7100d2c8d4 (the setter, src/game/CCharClassTweakActionBaseTrack/CCharClassTweakActionBaseTrack_Set.cpp) stores the new value times two, 0 or 2; fn_7100d2c654 (fills the action insert request) picks the preset frame behind GOT slot 0x7101cd1048 when it is 2 and the one behind 0x7101cd1748 otherwise","how bMaintainFrame keeps the frame: 2 by percentage of the animation (bMaintainFrameUsePercentage), 0 by frame number (the name is inferred; no enum is reflected for it)"
 CCharClassMovementComponent,0x5c,f32,fPhysicsVelocityFriction,,"refl_Construct (fn_710097b304) zeroes it, the reflected property's default (0.0f); fn_710097b370 (the _m_fPhysicsVelocityFriction_GetterFunction invoker of the reflected property fPhysicsVelocityFriction, registered by refl_AddFields) reads this word","the friction applied to the physics velocity (the name is the reflected property's)"
+CCharClassAIComponent,0x80,base::global::CRntString,field_0x80,,"refl_Construct (fn_7100413084) builds it from the empty text (CRntString's constructor) and the destructor (fn_7100413720) destroys it; no reflected field or property names it",
+CCharClassAIComponent,0xb0,bool,field_0xb0,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xb4,u32,field_0xb4,0,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xb8,bool,field_0xb8,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xbc,f32,fShortDistance,-1.0f,"refl_Construct (fn_7100413084) sets it to -1; fn_7100415c68 (the getter invoker of the reflected property fShortDistance, registered by refl_AddFields, fn_7100408c20) reads this word","the reflected property fShortDistance's storage (the name is the property's)"
+CCharClassAIComponent,0xc0,f32,fLongDistance,-1.0f,"refl_Construct (fn_7100413084) sets it to -1; fn_7100415cf8 (the getter invoker of the reflected property fLongDistance) reads this word","the reflected property fLongDistance's storage (the name is the property's)"
+CCharClassAIComponent,0xc4,bool,field_0xc4,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xc6,bool,bSuspendIfNotInFrustum,true,"refl_Construct (fn_7100413084) sets it; fn_7100415d88 (the getter invoker of the reflected property bSuspendIfNotInFrustum) reads this byte","the reflected property bSuspendIfNotInFrustum's storage (the name is the property's)"
+CCharClassAIComponent,0xc8,EInFrustumMode,eInFrustumMode,{},"refl_Construct (fn_7100413084) zeroes it, with the word after it, in one 8-byte store; fn_7100415e18 (the getter invoker of the reflected property eInFrustumMode) reads this word","the reflected property eInFrustumMode's storage (the name is the property's)"
+CCharClassAIComponent,0xcc,u32,field_0xcc,0,"refl_Construct (fn_7100413084) zeroes it with eInFrustumMode, in one 8-byte store",
+CCharClassAIComponent,0xd0,bool,field_0xd0,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xd4,f32,field_0xd4,0.16f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xd8,bool,field_0xd8,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xe8,bool,field_0xe8,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xec,ENavigablePathType,eNavigablePathType,{},refl_Construct (fn_7100413084),
+CCharClassAIComponent,0xf4,f32,fNavigablePathCutDistance,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x104,bool,bNavigablePathCanStitchEdges,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x108,f32,fNavigablePathCutDistanceInPathLimits,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x10c,f32,fNavigablePathCutDistanceWithWalls,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x110,ECutPathMode,eCutPathMode,{},refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x114,bool,bGeneratePathInOpenDoors,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x118,f32,fChaseMinDistance,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x11c,f32,fChaseMaxDistance,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x120,f32,fChaseCenterDistance,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x124,f32,fChaseReachedDistance,50.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x128,f32,fChaseMaxLaunchAngleDegs,70.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x12c,f32,fChaseProjectileRadius,15.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x130,f32,fChaseDistanceToFreePoint,50.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x134,f32,fMinSeparationFromPreviousRandomChaseCenter,0.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x138,bool,bUseElectricAreaAttackFX,false,"refl_Construct (fn_7100413084) clears it; fn_7100415b48 (the getter invoker of the reflected property bUseElectricAreaAttackFX) reads this byte","the reflected property bUseElectricAreaAttackFX's storage (the name is the property's)"
+CCharClassAIComponent,0x13c,f32,fElectricAreaAttackMaxDist,-1.0f,"refl_Construct (fn_7100413084) sets it to -1; fn_7100415bd8 (the getter invoker of the reflected property fElectricAreaAttackMaxDist) reads this word","the reflected property fElectricAreaAttackMaxDist's storage (the name is the property's)"
+CCharClassAIComponent,0x141,bool,bWantsAdjustHeightOnMelee,false,"refl_Construct (fn_7100413084) clears it; fn_7100415ea4 (the getter invoker of the reflected property bWantsAdjustHeightOnMelee) reads this byte","the reflected property bWantsAdjustHeightOnMelee's storage (the name is the property's)"
+CCharClassAIComponent,0x142,bool,bWantsMeleeCamera,true,"refl_Construct (fn_7100413084) sets it; fn_7100415f34 (the getter invoker of the reflected property bWantsMeleeCamera) reads this byte","the reflected property bWantsMeleeCamera's storage (the name is the property's)"
+CCharClassAIComponent,0x144,f32,fMeleeCameraMinExtraZDist,1400.0f,"refl_Construct (fn_7100413084) sets it to 1400; fn_7100415fc4 (the getter invoker of the reflected property fMeleeCameraMinExtraZDist) reads this word","the reflected property fMeleeCameraMinExtraZDist's storage (the name is the property's)"
+CCharClassAIComponent,0x148,f32,fMeleeCameraTime,-1.0f,"refl_Construct (fn_7100413084) sets it to -1; fn_7100416054 (the getter invoker of the reflected property fMeleeCameraTime) reads this word","the reflected property fMeleeCameraTime's storage (the name is the property's)"
+CCharClassAIComponent,0x14c,f32,fMeleeCounterCameraMinExtraZDist,1300.0f,"refl_Construct (fn_7100413084) sets it to 1300; fn_71004160e4 (the getter invoker of the reflected property fMeleeCounterCameraMinExtraZDist) reads this word","the reflected property fMeleeCounterCameraMinExtraZDist's storage (the name is the property's)"
+CCharClassAIComponent,0x158,bool,bAutoLockOnColliderMissilesPredictEndPos,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x15c,u32,field_0x15c,3,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x160,u32,field_0x160,0,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x164,u32,field_0x164,0,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x168,base::global::CStrId,sCrazyEndAnim,"{""crazyend"", true}",refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x170,u8,field_0x170,0,"refl_Construct (fn_7100413084) clears it with bWantsCoordinateAttacks, in one 16-bit store",
+CCharClassAIComponent,0x171,bool,bWantsCoordinateAttacks,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x180,base::math::CVector3D,vCrazyFXPositionOffset,{},refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x18c,base::math::CVector3D,vCrazyFXRotationOffset,{},refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x198,bool,bWantsRotateOnMeleeCrazy,true,"refl_Construct (fn_7100413084), one 32-bit store of 1 that also clears the three bytes after it",
+CCharClassAIComponent,0x199,u8,field_0x199,0,"refl_Construct (fn_7100413084), in the 32-bit store at 0x198",
+CCharClassAIComponent,0x19a,u8,field_0x19a,0,"refl_Construct (fn_7100413084), in the 32-bit store at 0x198",
+CCharClassAIComponent,0x19b,bool,bMeleeBigAIReaction,false,"refl_Construct (fn_7100413084) clears it in the 32-bit store at 0x198; fn_7100416554 (the getter invoker of the reflected property bMeleeBigAIReaction) reads this byte","the reflected property bMeleeBigAIReaction's storage (the name is the property's)"
+CCharClassAIComponent,0x19c,bool,bAllowMultipleMeleeHits,,"fn_71004165e4 (the getter invoker of the reflected property bAllowMultipleMeleeHits) reads this byte; refl_Construct (fn_7100413084) does not set it","the reflected property bAllowMultipleMeleeHits's storage (the name is the property's)"
+CCharClassAIComponent,0x1a0,f32,field_0x1a0,0.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1a4,f32,fTargetReachableWidth,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1a8,f32,fTargetReachableHeight,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1ac,bool,bReachableUseRadius,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1b0,f32,fTargetReachableRadius,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1b8,f32,fReachableMaxSegmentDotToCut,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1bc,f32,fReachableSegmentCutDistance,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1c0,u32,field_0x1c0,0,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x1d0,void*,dynamic_smart_link_rules,nullptr,"refl_Construct (fn_7100413084) clears it; fn_7100413ef8 (the component's initialisation step) sets it to what the navmesh manager's registry (fn_7100ec0d20) holds for sDynamicSmartLinkRulesFile (+0x1d8)","the dynamic smart-link rules loaded for sDynamicSmartLinkRulesFile (the name is inferred; the pointee's type is not known yet)"
+CCharClassAIComponent,0x1e0,void*,dynamic_navigation_rules,nullptr,"refl_Construct (fn_7100413084) clears it; fn_7100413ef8 sets it to what the navmesh manager's registry (fn_7100ec0d20) holds for sDynamicNavigationRulesFile (+0x1e8)","the dynamic navigation rules loaded for sDynamicNavigationRulesFile (the name is inferred; the pointee's type is not known yet)"
+CCharClassAIComponent,0x1f0,base::global::CStrId,sNavMeshNavigationModes,,"refl_Construct (fn_7100413084) builds it empty; fn_7100416174 (the getter invoker of the reflected property sNavMeshNavigationModes) reads it and fn_71004145a8 (its setter) assigns it","the reflected property sNavMeshNavigationModes's storage (the name is the property's)"
+CCharClassAIComponent,0x1f8,u32,navigation_modes,0,"refl_Construct (fn_7100413084) zeroes it; fn_71004145a8, which assigns sNavMeshNavigationModes, stores here the bits its text names: 0 when empty, the '|'-separated parts or-ed together (fn_7100415050), else the one name (fn_710041518c): Poly 1, Edge 2, All every bit","the navigation modes sNavMeshNavigationModes names, as bits (the name is inferred)"
+CCharClassAIComponent,0x200,base::global::CStrId,sNavMeshEnvironmentTypes,,"refl_Construct (fn_7100413084) builds it empty; fn_710041621c (the getter invoker of the reflected property sNavMeshEnvironmentTypes) reads it and fn_71004146b4 assigns it","the reflected property sNavMeshEnvironmentTypes's storage (the name is the property's)"
+CCharClassAIComponent,0x208,u32,environment_types,0,"refl_Construct (fn_7100413084) zeroes it; fn_71004146b4, which assigns sNavMeshEnvironmentTypes, stores here the bits its text names (fn_710026d2e4 for a '|'-separated list, else fn_710041527c): Tunnel 1, Water 2, All every bit","the environment types sNavMeshEnvironmentTypes names, as bits (the name is inferred)"
+CCharClassAIComponent,0x210,base::global::CStrId,sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags,,"refl_Construct (fn_7100413084) builds it empty; fn_71004162c4 (the getter invoker of the reflected property) reads it and fn_71004147c0 assigns it","the reflected property sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags's storage (the name is the property's)"
+CCharClassAIComponent,0x218,u32,forbidden_navigate_over_types,0,"refl_Construct (fn_7100413084) zeroes it; fn_71004147c0, which assigns sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags, stores here the bits its text names (fn_710041536c for a '|'-separated list, else fn_710041545c): StaticItems 1, DynamicItems 2, the breakable tile kinds 4 to 0x400, DestructibleItems 0x800, All every bit","the polygon logic types the AI may not navigate over, as bits (the name is inferred)"
+CCharClassAIComponent,0x220,base::global::CStrId,sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags,,"refl_Construct (fn_7100413084) builds it empty; fn_710041636c (the getter invoker of the reflected property) reads it and fn_71004148cc assigns it","the reflected property sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags's storage (the name is the property's)"
+CCharClassAIComponent,0x228,u32,forbidden_navigate_inside_types,0,"refl_Construct (fn_7100413084) zeroes it; fn_71004148cc, which assigns sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags, stores here the bits its text names, as for forbidden_navigate_over_types (fn_710041536c, fn_710041545c)","the polygon logic types the AI may not navigate inside, as bits (the name is inferred)"
+CCharClassAIComponent,0x22c,bool,bAwaitOnTargetTunnelEntrances,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x230,base::global::CStrId,sNavMeshGlobalSmartLinkTypes,,"refl_Construct (fn_7100413084) builds it empty; fn_7100416414 (the getter invoker of the reflected property sNavMeshGlobalSmartLinkTypes) reads it","the reflected property sNavMeshGlobalSmartLinkTypes's storage (the name is the property's)"
+CCharClassAIComponent,0x238,u32,field_0x238,0,"refl_Construct (fn_7100413084) zeroes it with fVisitedNavMeshEdgesDistance, in one 8-byte store; it lies 8 bytes after sNavMeshGlobalSmartLinkTypes as each kind word does after its id, but no setter storing it was read",
+CCharClassAIComponent,0x23c,f32,fVisitedNavMeshEdgesDistance,0.0f,"refl_Construct (fn_7100413084) zeroes it in the 8-byte store at 0x238; fn_71004164bc (the getter invoker of the reflected property fVisitedNavMeshEdgesDistance) reads this word","the reflected property fVisitedNavMeshEdgesDistance's storage (the name is the property's)"
+CCharClassAIComponent,0x240,bool,bCanApplyMeleeReactionKinematicMovementModifier,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x378,f32,start_max_dist_for_target_detection_sq,,"fn_7100413ef8 (the component's initialisation step) sets it to the square of fStartMaxDistForTargetDetection (+0x380); refl_Construct (fn_7100413084) does not set it","fStartMaxDistForTargetDetection squared (the name is inferred)"
+CCharClassAIComponent,0x37c,f32,end_max_dist_for_target_detection_sq,,"fn_7100413ef8 sets it to the square of fEndMaxDistForTargetDetection (+0x384); refl_Construct (fn_7100413084) does not set it","fEndMaxDistForTargetDetection squared (the name is inferred)"
+CCharClassAIComponent,0x399,bool,bStartCanSeeThroughOpticCamo,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x39a,bool,bEndCanSeeThroughOpticCamo,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x39c,f32,field_0x39c,2.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x3a0,bool,field_0x3a0,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x3a1,bool,field_0x3a1,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x3a4,base::math::CVector2D,vNavMeshAStarExtraSize,{},refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x3ac,f32,field_0x3ac,6.2831855f,"refl_Construct (fn_7100413084) sets it to 2 pi",
+CCharClassAIComponent,0x409,bool,field_0x409,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x40a,bool,bUsingDCCenter,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x40b,bool,bAlwaysTargetDetected,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x40c,f32,fTargetOnGroundDist,420.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x410,f32,fMinFlyngDistToFloor,500.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x41a,bool,bTweakWalkCyclesBeforeSmartLink,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x41c,f32,fMinNumWalkCyclesToTweak,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x420,f32,fMaxNumWalkCyclesToTweak,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x42c,bool,bPlayerCanJump,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x42d,bool,bMeleeCameraFinishIfNotForcedCharge,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x430,f32,fBlockableAttackWarningNoticeTime,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x434,f32,fBlockableAttackWarningRadius,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x440,base::global::CStrId,sDefaultInvulnerableDamageMask,,"refl_Construct (fn_7100413084) builds it empty; fn_7100416674 (the getter invoker of the reflected property sDefaultInvulnerableDamageMask) reads it and fn_71004166b8 (its setter invoker) assigns it","the reflected property sDefaultInvulnerableDamageMask's storage (the name is the property's)"
+CCharClassAIComponent,0x448,base::global::CStrId,sArmoredInvulnerableDamageMask,,"refl_Construct (fn_7100413084) builds it empty; fn_71004167c0 (the getter invoker of the reflected property sArmoredInvulnerableDamageMask) reads it and fn_7100416804 (its setter invoker) assigns it","the reflected property sArmoredInvulnerableDamageMask's storage (the name is the property's)"
+CCharClassAIComponent,0x450,u32,default_invulnerable_damage_mask,,"fn_71004166b8 (the setter invoker of sDefaultInvulnerableDamageMask) stores here the bits fn_7100414070 parses from its text ('|'-separated damage names, fn_7100414bec; ALL every bit); fn_7100414010 tests a damage's flags (+0xb4) against it, or against armored_invulnerable_damage_mask when the component's slot 0xc0 says so","the damage kinds the AI is invulnerable to, as bits, parsed from sDefaultInvulnerableDamageMask (the name is inferred)"
+CCharClassAIComponent,0x454,u32,armored_invulnerable_damage_mask,,"fn_7100416804 (the setter invoker of sArmoredInvulnerableDamageMask) stores here the bits fn_7100414070 parses from its text; fn_7100414010 tests a damage's flags against it when the component's slot 0xc0 says so","the damage kinds the AI is invulnerable to while armored, as bits, parsed from sArmoredInvulnerableDamageMask (the name is inferred)"
+CCharClassAIComponent,0x460,base::math::CVector3D,v3MorphingOffset,{},refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x488,bool,bIgnoreRotateOnPush,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x489,bool,bInvertRotateOnPush,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x48a,bool,field_0x48a,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4b0,f32,fDashMeleeLimitToAdd,0.0f,"refl_Construct (fn_7100413084), which clears 0x4b0 to 0x4d6 in one block",
+CCharClassAIComponent,0x4b4,SDeathImpactDisplacement,oDeathImpactDisplacementDefault,{},"refl_Construct (fn_7100413084), in the block it clears",
+CCharClassAIComponent,0x4c4,SDeathImpactDisplacement,oDeathImpactDisplacementStrong,{},"refl_Construct (fn_7100413084), in the block it clears",
+CCharClassAIComponent,0x4d4,bool,bWantsForceBarelyFrozenDeath,false,"refl_Construct (fn_7100413084), in the block it clears",
+CCharClassAIComponent,0x4d5,bool,bWantsForceScrewBounceOnDead,false,"refl_Construct (fn_7100413084), in the block it clears",
+CCharClassAIComponent,0x4d6,bool,bWantsCauseBumpFXByDefault,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4dc,bool,field_0x4dc,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4e0,f32,field_0x4e0,0.8f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4e4,bool,bAllowBlindAttackOnPush,false,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4f0,bool,field_0x4f0,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4f1,bool,bComputeSupportOnPath,true,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4f4,f32,fMinBackSpaceToOverrideMeleeAction,-1.0f,refl_Construct (fn_7100413084),
+CCharClassAIComponent,0x4f8,f32,fMinDist2TargetToOverrideMeleeAction,-1.0f,refl_Construct (fn_7100413084),

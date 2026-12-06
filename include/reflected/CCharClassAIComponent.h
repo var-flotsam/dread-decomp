@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CCharClassComponent.h"
+#include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdVector.h"
 #include "base/math/CVector.h"
@@ -16,6 +17,7 @@
 #include "types.h"
 
 enum class ECutPathMode : u32;
+enum class EInFrustumMode : u32;
 enum class ELOSMode : u32;
 enum class ENavigablePathType : u32;
 enum class EXpawnAngPolicy : u32;
@@ -34,60 +36,91 @@ public:
     struct refl_Description;
     ~CCharClassAIComponent() override;
     base::global::CRntVector<std::unique_ptr<CEnemyPreset>> tPresets;  // 0x58
-    u8 pad_0x80[0x45];
+    base::global::CRntString field_0x80;  // 0x80
+    bool field_0xb0 = true;  // 0xb0
+    u32 field_0xb4 = 0;  // 0xb4
+    bool field_0xb8 = false;  // 0xb8
+    f32 fShortDistance = -1.0f;  // 0xbc: the reflected property fShortDistance's storage (the name is the property's)
+    f32 fLongDistance = -1.0f;  // 0xc0: the reflected property fLongDistance's storage (the name is the property's)
+    bool field_0xc4 = false;  // 0xc4
     bool bUseNavmeshPath;  // 0xc5
-    u8 pad_0xc6[0x1a];
+    bool bSuspendIfNotInFrustum = true;  // 0xc6: the reflected property bSuspendIfNotInFrustum's storage (the name is the property's)
+    EInFrustumMode eInFrustumMode = {};  // 0xc8: the reflected property eInFrustumMode's storage (the name is the property's)
+    u32 field_0xcc = 0;  // 0xcc
+    bool field_0xd0 = false;  // 0xd0
+    f32 field_0xd4 = 0.16f;  // 0xd4
+    bool field_0xd8 = false;  // 0xd8
     base::global::CStrId sDefeatedEnemyClass;  // 0xe0
-    u8 pad_0xe8[0x4];
-    ENavigablePathType eNavigablePathType;  // 0xec
+    bool field_0xe8 = true;  // 0xe8
+    ENavigablePathType eNavigablePathType = {};  // 0xec
     f32 fMinYNormalInPath;  // 0xf0
-    f32 fNavigablePathCutDistance;  // 0xf4
+    f32 fNavigablePathCutDistance = -1.0f;  // 0xf4
     base::math::CVector3D vNavigablePathCharacterSize;  // 0xf8
-    bool bNavigablePathCanStitchEdges;  // 0x104
-    f32 fNavigablePathCutDistanceInPathLimits;  // 0x108
-    f32 fNavigablePathCutDistanceWithWalls;  // 0x10c
-    ECutPathMode eCutPathMode;  // 0x110
-    bool bGeneratePathInOpenDoors;  // 0x114
-    f32 fChaseMinDistance;  // 0x118
-    f32 fChaseMaxDistance;  // 0x11c
-    f32 fChaseCenterDistance;  // 0x120
-    f32 fChaseReachedDistance;  // 0x124
-    f32 fChaseMaxLaunchAngleDegs;  // 0x128
-    f32 fChaseProjectileRadius;  // 0x12c
-    f32 fChaseDistanceToFreePoint;  // 0x130
-    f32 fMinSeparationFromPreviousRandomChaseCenter;  // 0x134
-    u8 pad_0x138[0x8];
+    bool bNavigablePathCanStitchEdges = true;  // 0x104
+    f32 fNavigablePathCutDistanceInPathLimits = -1.0f;  // 0x108
+    f32 fNavigablePathCutDistanceWithWalls = -1.0f;  // 0x10c
+    ECutPathMode eCutPathMode = {};  // 0x110
+    bool bGeneratePathInOpenDoors = true;  // 0x114
+    f32 fChaseMinDistance = -1.0f;  // 0x118
+    f32 fChaseMaxDistance = -1.0f;  // 0x11c
+    f32 fChaseCenterDistance = -1.0f;  // 0x120
+    f32 fChaseReachedDistance = 50.0f;  // 0x124
+    f32 fChaseMaxLaunchAngleDegs = 70.0f;  // 0x128
+    f32 fChaseProjectileRadius = 15.0f;  // 0x12c
+    f32 fChaseDistanceToFreePoint = 50.0f;  // 0x130
+    f32 fMinSeparationFromPreviousRandomChaseCenter = 0.0f;  // 0x134
+    bool bUseElectricAreaAttackFX = false;  // 0x138: the reflected property bUseElectricAreaAttackFX's storage (the name is the property's)
+    f32 fElectricAreaAttackMaxDist = -1.0f;  // 0x13c: the reflected property fElectricAreaAttackMaxDist's storage (the name is the property's)
     bool bUseTargetPos;  // 0x140
-    u8 pad_0x141[0xf];
+    bool bWantsAdjustHeightOnMelee = false;  // 0x141: the reflected property bWantsAdjustHeightOnMelee's storage (the name is the property's)
+    bool bWantsMeleeCamera = true;  // 0x142: the reflected property bWantsMeleeCamera's storage (the name is the property's)
+    f32 fMeleeCameraMinExtraZDist = 1400.0f;  // 0x144: the reflected property fMeleeCameraMinExtraZDist's storage (the name is the property's)
+    f32 fMeleeCameraTime = -1.0f;  // 0x148: the reflected property fMeleeCameraTime's storage (the name is the property's)
+    f32 fMeleeCounterCameraMinExtraZDist = 1300.0f;  // 0x14c: the reflected property fMeleeCounterCameraMinExtraZDist's storage (the name is the property's)
     base::global::CStrId sAutoLockOnColliderID;  // 0x150
-    bool bAutoLockOnColliderMissilesPredictEndPos;  // 0x158
-    u8 pad_0x159[0xf];
-    base::global::CStrId sCrazyEndAnim;  // 0x168
-    u8 pad_0x170[0x1];
-    bool bWantsCoordinateAttacks;  // 0x171
+    bool bAutoLockOnColliderMissilesPredictEndPos = false;  // 0x158
+    u32 field_0x15c = 3;  // 0x15c
+    u32 field_0x160 = 0;  // 0x160
+    u32 field_0x164 = 0;  // 0x164
+    base::global::CStrId sCrazyEndAnim = {"crazyend", true};  // 0x168
+    u8 field_0x170 = 0;  // 0x170
+    bool bWantsCoordinateAttacks = false;  // 0x171
     base::global::CStrId sCrazyFXNode;  // 0x178
-    base::math::CVector3D vCrazyFXPositionOffset;  // 0x180
-    base::math::CVector3D vCrazyFXRotationOffset;  // 0x18c
-    bool bWantsRotateOnMeleeCrazy;  // 0x198
-    u8 pad_0x199[0xb];
-    f32 fTargetReachableWidth;  // 0x1a4
-    f32 fTargetReachableHeight;  // 0x1a8
-    bool bReachableUseRadius;  // 0x1ac
-    f32 fTargetReachableRadius;  // 0x1b0
+    base::math::CVector3D vCrazyFXPositionOffset = {};  // 0x180
+    base::math::CVector3D vCrazyFXRotationOffset = {};  // 0x18c
+    bool bWantsRotateOnMeleeCrazy = true;  // 0x198
+    u8 field_0x199 = 0;  // 0x199
+    u8 field_0x19a = 0;  // 0x19a
+    bool bMeleeBigAIReaction = false;  // 0x19b: the reflected property bMeleeBigAIReaction's storage (the name is the property's)
+    bool bAllowMultipleMeleeHits;  // 0x19c: the reflected property bAllowMultipleMeleeHits's storage (the name is the property's)
+    f32 field_0x1a0 = 0.0f;  // 0x1a0
+    f32 fTargetReachableWidth = -1.0f;  // 0x1a4
+    f32 fTargetReachableHeight = -1.0f;  // 0x1a8
+    bool bReachableUseRadius = false;  // 0x1ac
+    f32 fTargetReachableRadius = -1.0f;  // 0x1b0
     bool bCheckWeaponReachable;  // 0x1b4
     bool bTargetReachableRadiusIgnoreSegmentNormal;  // 0x1b5
-    f32 fReachableMaxSegmentDotToCut;  // 0x1b8
-    f32 fReachableSegmentCutDistance;  // 0x1bc
-    u8 pad_0x1c0[0x8];
+    f32 fReachableMaxSegmentDotToCut = -1.0f;  // 0x1b8
+    f32 fReachableSegmentCutDistance = -1.0f;  // 0x1bc
+    u32 field_0x1c0 = 0;  // 0x1c0
     base::global::CStrId sNavMeshSmartLinksGroup;  // 0x1c8
-    u8 pad_0x1d0[0x8];
+    void* dynamic_smart_link_rules = nullptr;  // 0x1d0: the dynamic smart-link rules loaded for sDynamicSmartLinkRulesFile (the name is inferred; the pointee's type is not known yet)
     base::global::CStrId sDynamicSmartLinkRulesFile;  // 0x1d8
-    u8 pad_0x1e0[0x8];
+    void* dynamic_navigation_rules = nullptr;  // 0x1e0: the dynamic navigation rules loaded for sDynamicNavigationRulesFile (the name is inferred; the pointee's type is not known yet)
     base::global::CStrId sDynamicNavigationRulesFile;  // 0x1e8
-    u8 pad_0x1f0[0x3c];
-    bool bAwaitOnTargetTunnelEntrances;  // 0x22c
-    u8 pad_0x22d[0x13];
-    bool bCanApplyMeleeReactionKinematicMovementModifier;  // 0x240
+    base::global::CStrId sNavMeshNavigationModes;  // 0x1f0: the reflected property sNavMeshNavigationModes's storage (the name is the property's)
+    u32 navigation_modes = 0;  // 0x1f8: the navigation modes sNavMeshNavigationModes names, as bits (the name is inferred)
+    base::global::CStrId sNavMeshEnvironmentTypes;  // 0x200: the reflected property sNavMeshEnvironmentTypes's storage (the name is the property's)
+    u32 environment_types = 0;  // 0x208: the environment types sNavMeshEnvironmentTypes names, as bits (the name is inferred)
+    base::global::CStrId sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags;  // 0x210: the reflected property sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags's storage (the name is the property's)
+    u32 forbidden_navigate_over_types = 0;  // 0x218: the polygon logic types the AI may not navigate over, as bits (the name is inferred)
+    base::global::CStrId sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags;  // 0x220: the reflected property sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags's storage (the name is the property's)
+    u32 forbidden_navigate_inside_types = 0;  // 0x228: the polygon logic types the AI may not navigate inside, as bits (the name is inferred)
+    bool bAwaitOnTargetTunnelEntrances = false;  // 0x22c
+    base::global::CStrId sNavMeshGlobalSmartLinkTypes;  // 0x230: the reflected property sNavMeshGlobalSmartLinkTypes's storage (the name is the property's)
+    u32 field_0x238 = 0;  // 0x238
+    f32 fVisitedNavMeshEdgesDistance = 0.0f;  // 0x23c: the reflected property fVisitedNavMeshEdgesDistance's storage (the name is the property's)
+    bool bCanApplyMeleeReactionKinematicMovementModifier = true;  // 0x240
     CActivationPerceptionRuleSet oActivationPerceptionRuleSet;  // 0x248
     CStartDetectionPerceptionRuleSet oStartDetectionPerceptionRuleSet;  // 0x2a8
     CExtendDetectionPerceptionRuleSet oExtendDetectionPerceptionRuleSet;  // 0x308
@@ -99,7 +132,8 @@ public:
     ELOSMode eDetectionLOSMode;  // 0x370
     bool bStartDetectionRequiresTargetInFront;  // 0x374
     bool bEndDetectionRequiresTargetInFront;  // 0x375
-    u8 pad_0x376[0xa];
+    f32 start_max_dist_for_target_detection_sq;  // 0x378: fStartMaxDistForTargetDetection squared (the name is inferred)
+    f32 end_max_dist_for_target_detection_sq;  // 0x37c: fEndMaxDistForTargetDetection squared (the name is inferred)
     f32 fStartMaxDistForTargetDetection;  // 0x380
     f32 fEndMaxDistForTargetDetection;  // 0x384
     f32 fTimeForTargetDetection;  // 0x388
@@ -113,42 +147,48 @@ public:
     bool bIsAreaOfInterestOptional;  // 0x396
     bool bStartShouldTargetBeReachableForDetection;  // 0x397
     bool bEndShouldTargetBeReachableForDetection;  // 0x398
-    bool bStartCanSeeThroughOpticCamo;  // 0x399
-    bool bEndCanSeeThroughOpticCamo;  // 0x39a
-    u8 pad_0x39b[0x9];
-    base::math::CVector2D vNavMeshAStarExtraSize;  // 0x3a4
-    u8 pad_0x3ac[0x4];
+    bool bStartCanSeeThroughOpticCamo = false;  // 0x399
+    bool bEndCanSeeThroughOpticCamo = false;  // 0x39a
+    f32 field_0x39c = 2.0f;  // 0x39c
+    bool field_0x3a0 = true;  // 0x3a0
+    bool field_0x3a1 = false;  // 0x3a1
+    base::math::CVector2D vNavMeshAStarExtraSize = {};  // 0x3a4
+    f32 field_0x3ac = 6.2831855f;  // 0x3ac
     bool bAllowsTrespass;  // 0x3b0
     base::global::CRntVector<base::global::CStrId> tTrespassCollidersIds;  // 0x3b8
     base::global::CRntVector<base::global::CStrId> tTrespassCollidersTags;  // 0x3e0
     bool bForceOnCollisionStayProcess;  // 0x408
-    u8 pad_0x409[0x1];
-    bool bUsingDCCenter;  // 0x40a
-    bool bAlwaysTargetDetected;  // 0x40b
-    f32 fTargetOnGroundDist;  // 0x40c
-    f32 fMinFlyngDistToFloor;  // 0x410
+    bool field_0x409 = true;  // 0x409
+    bool bUsingDCCenter = false;  // 0x40a
+    bool bAlwaysTargetDetected = false;  // 0x40b
+    f32 fTargetOnGroundDist = 420.0f;  // 0x40c
+    f32 fMinFlyngDistToFloor = 500.0f;  // 0x410
     f32 fMotionSpeed;  // 0x414
     bool bIsReskin;  // 0x418
     bool bUpdatePathToTarget;  // 0x419
-    bool bTweakWalkCyclesBeforeSmartLink;  // 0x41a
-    f32 fMinNumWalkCyclesToTweak;  // 0x41c
-    f32 fMaxNumWalkCyclesToTweak;  // 0x420
+    bool bTweakWalkCyclesBeforeSmartLink = false;  // 0x41a
+    f32 fMinNumWalkCyclesToTweak = -1.0f;  // 0x41c
+    f32 fMaxNumWalkCyclesToTweak = -1.0f;  // 0x420
     f32 fMinWalkKinematicDeltaFactor;  // 0x424
     f32 fMaxWalkKinematicDeltaFactor;  // 0x428
-    bool bPlayerCanJump;  // 0x42c
-    bool bMeleeCameraFinishIfNotForcedCharge;  // 0x42d
-    f32 fBlockableAttackWarningNoticeTime;  // 0x430
-    f32 fBlockableAttackWarningRadius;  // 0x434
+    bool bPlayerCanJump = true;  // 0x42c
+    bool bMeleeCameraFinishIfNotForcedCharge = true;  // 0x42d
+    f32 fBlockableAttackWarningNoticeTime = -1.0f;  // 0x430
+    f32 fBlockableAttackWarningRadius = -1.0f;  // 0x434
     f32 fBlockableAttackWarningVolume;  // 0x438
-    u8 pad_0x43c[0x1c];
+    base::global::CStrId sDefaultInvulnerableDamageMask;  // 0x440: the reflected property sDefaultInvulnerableDamageMask's storage (the name is the property's)
+    base::global::CStrId sArmoredInvulnerableDamageMask;  // 0x448: the reflected property sArmoredInvulnerableDamageMask's storage (the name is the property's)
+    u32 default_invulnerable_damage_mask;  // 0x450: the damage kinds the AI is invulnerable to, as bits, parsed from sDefaultInvulnerableDamageMask (the name is inferred)
+    u32 armored_invulnerable_damage_mask;  // 0x454: the damage kinds the AI is invulnerable to while armored, as bits, parsed from sArmoredInvulnerableDamageMask (the name is inferred)
     base::global::CStrId sMorphingNode;  // 0x458
-    base::math::CVector3D v3MorphingOffset;  // 0x460
+    base::math::CVector3D v3MorphingOffset = {};  // 0x460
     EXpawnAngPolicy eXpawnAngPolicy;  // 0x46c
     f32 fXCellMorphingEffectScale;  // 0x470
     base::global::CStrId sPushAnim;  // 0x478
     base::global::CStrId sPushBackAnim;  // 0x480
-    bool bIgnoreRotateOnPush;  // 0x488
-    bool bInvertRotateOnPush;  // 0x489
+    bool bIgnoreRotateOnPush = false;  // 0x488
+    bool bInvertRotateOnPush = false;  // 0x489
+    bool field_0x48a = true;  // 0x48a
     f32 fBackToNormalityTime;  // 0x48c
     f32 fBackToNormalityInMoreShootsTime;  // 0x490
     f32 fIgnoreShootsTime;  // 0x494
@@ -159,28 +199,43 @@ public:
     f32 fFleeAcceleration;  // 0x4a4
     f32 fPatrolSpeed;  // 0x4a8
     f32 fPatrolAcceleration;  // 0x4ac
-    f32 fDashMeleeLimitToAdd;  // 0x4b0
-    SDeathImpactDisplacement oDeathImpactDisplacementDefault;  // 0x4b4
-    SDeathImpactDisplacement oDeathImpactDisplacementStrong;  // 0x4c4
-    bool bWantsForceBarelyFrozenDeath;  // 0x4d4
-    bool bWantsForceScrewBounceOnDead;  // 0x4d5
-    bool bWantsCauseBumpFXByDefault;  // 0x4d6
+    f32 fDashMeleeLimitToAdd = 0.0f;  // 0x4b0
+    SDeathImpactDisplacement oDeathImpactDisplacementDefault = {};  // 0x4b4
+    SDeathImpactDisplacement oDeathImpactDisplacementStrong = {};  // 0x4c4
+    bool bWantsForceBarelyFrozenDeath = false;  // 0x4d4
+    bool bWantsForceScrewBounceOnDead = false;  // 0x4d5
+    bool bWantsCauseBumpFXByDefault = true;  // 0x4d6
     bool bCheckSLWhenAttackEnds;  // 0x4d7
     f32 fDistToDestroyProjectile;  // 0x4d8
-    u8 pad_0x4dc[0x8];
-    bool bAllowBlindAttackOnPush;  // 0x4e4
+    bool field_0x4dc = false;  // 0x4dc
+    f32 field_0x4e0 = 0.8f;  // 0x4e0
+    bool bAllowBlindAttackOnPush = false;  // 0x4e4
     base::global::CStrId sBlindAttackName;  // 0x4e8
-    u8 pad_0x4f0[0x1];
-    bool bComputeSupportOnPath;  // 0x4f1
-    f32 fMinBackSpaceToOverrideMeleeAction;  // 0x4f4
-    f32 fMinDist2TargetToOverrideMeleeAction;  // 0x4f8
+    bool field_0x4f0 = true;  // 0x4f0
+    bool bComputeSupportOnPath = true;  // 0x4f1
+    f32 fMinBackSpaceToOverrideMeleeAction = -1.0f;  // 0x4f4
+    f32 fMinDist2TargetToOverrideMeleeAction = -1.0f;  // 0x4f8
 };
 static_assert(sizeof(CCharClassAIComponent) == 0x500, "CCharClassAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassAIComponent, tPresets) == 0x58, "CCharClassAIComponent::tPresets");
+static_assert(offsetof(CCharClassAIComponent, field_0x80) == 0x80, "CCharClassAIComponent::field_0x80");
+static_assert(offsetof(CCharClassAIComponent, field_0xb0) == 0xb0, "CCharClassAIComponent::field_0xb0");
+static_assert(offsetof(CCharClassAIComponent, field_0xb4) == 0xb4, "CCharClassAIComponent::field_0xb4");
+static_assert(offsetof(CCharClassAIComponent, field_0xb8) == 0xb8, "CCharClassAIComponent::field_0xb8");
+static_assert(offsetof(CCharClassAIComponent, fShortDistance) == 0xbc, "CCharClassAIComponent::fShortDistance");
+static_assert(offsetof(CCharClassAIComponent, fLongDistance) == 0xc0, "CCharClassAIComponent::fLongDistance");
+static_assert(offsetof(CCharClassAIComponent, field_0xc4) == 0xc4, "CCharClassAIComponent::field_0xc4");
 static_assert(offsetof(CCharClassAIComponent, bUseNavmeshPath) == 0xc5, "CCharClassAIComponent::bUseNavmeshPath");
+static_assert(offsetof(CCharClassAIComponent, bSuspendIfNotInFrustum) == 0xc6, "CCharClassAIComponent::bSuspendIfNotInFrustum");
+static_assert(offsetof(CCharClassAIComponent, eInFrustumMode) == 0xc8, "CCharClassAIComponent::eInFrustumMode");
+static_assert(offsetof(CCharClassAIComponent, field_0xcc) == 0xcc, "CCharClassAIComponent::field_0xcc");
+static_assert(offsetof(CCharClassAIComponent, field_0xd0) == 0xd0, "CCharClassAIComponent::field_0xd0");
+static_assert(offsetof(CCharClassAIComponent, field_0xd4) == 0xd4, "CCharClassAIComponent::field_0xd4");
+static_assert(offsetof(CCharClassAIComponent, field_0xd8) == 0xd8, "CCharClassAIComponent::field_0xd8");
 static_assert(offsetof(CCharClassAIComponent, sDefeatedEnemyClass) == 0xe0, "CCharClassAIComponent::sDefeatedEnemyClass");
+static_assert(offsetof(CCharClassAIComponent, field_0xe8) == 0xe8, "CCharClassAIComponent::field_0xe8");
 static_assert(offsetof(CCharClassAIComponent, eNavigablePathType) == 0xec, "CCharClassAIComponent::eNavigablePathType");
 static_assert(offsetof(CCharClassAIComponent, fMinYNormalInPath) == 0xf0, "CCharClassAIComponent::fMinYNormalInPath");
 static_assert(offsetof(CCharClassAIComponent, fNavigablePathCutDistance) == 0xf4, "CCharClassAIComponent::fNavigablePathCutDistance");
@@ -198,15 +253,31 @@ static_assert(offsetof(CCharClassAIComponent, fChaseMaxLaunchAngleDegs) == 0x128
 static_assert(offsetof(CCharClassAIComponent, fChaseProjectileRadius) == 0x12c, "CCharClassAIComponent::fChaseProjectileRadius");
 static_assert(offsetof(CCharClassAIComponent, fChaseDistanceToFreePoint) == 0x130, "CCharClassAIComponent::fChaseDistanceToFreePoint");
 static_assert(offsetof(CCharClassAIComponent, fMinSeparationFromPreviousRandomChaseCenter) == 0x134, "CCharClassAIComponent::fMinSeparationFromPreviousRandomChaseCenter");
+static_assert(offsetof(CCharClassAIComponent, bUseElectricAreaAttackFX) == 0x138, "CCharClassAIComponent::bUseElectricAreaAttackFX");
+static_assert(offsetof(CCharClassAIComponent, fElectricAreaAttackMaxDist) == 0x13c, "CCharClassAIComponent::fElectricAreaAttackMaxDist");
 static_assert(offsetof(CCharClassAIComponent, bUseTargetPos) == 0x140, "CCharClassAIComponent::bUseTargetPos");
+static_assert(offsetof(CCharClassAIComponent, bWantsAdjustHeightOnMelee) == 0x141, "CCharClassAIComponent::bWantsAdjustHeightOnMelee");
+static_assert(offsetof(CCharClassAIComponent, bWantsMeleeCamera) == 0x142, "CCharClassAIComponent::bWantsMeleeCamera");
+static_assert(offsetof(CCharClassAIComponent, fMeleeCameraMinExtraZDist) == 0x144, "CCharClassAIComponent::fMeleeCameraMinExtraZDist");
+static_assert(offsetof(CCharClassAIComponent, fMeleeCameraTime) == 0x148, "CCharClassAIComponent::fMeleeCameraTime");
+static_assert(offsetof(CCharClassAIComponent, fMeleeCounterCameraMinExtraZDist) == 0x14c, "CCharClassAIComponent::fMeleeCounterCameraMinExtraZDist");
 static_assert(offsetof(CCharClassAIComponent, sAutoLockOnColliderID) == 0x150, "CCharClassAIComponent::sAutoLockOnColliderID");
 static_assert(offsetof(CCharClassAIComponent, bAutoLockOnColliderMissilesPredictEndPos) == 0x158, "CCharClassAIComponent::bAutoLockOnColliderMissilesPredictEndPos");
+static_assert(offsetof(CCharClassAIComponent, field_0x15c) == 0x15c, "CCharClassAIComponent::field_0x15c");
+static_assert(offsetof(CCharClassAIComponent, field_0x160) == 0x160, "CCharClassAIComponent::field_0x160");
+static_assert(offsetof(CCharClassAIComponent, field_0x164) == 0x164, "CCharClassAIComponent::field_0x164");
 static_assert(offsetof(CCharClassAIComponent, sCrazyEndAnim) == 0x168, "CCharClassAIComponent::sCrazyEndAnim");
+static_assert(offsetof(CCharClassAIComponent, field_0x170) == 0x170, "CCharClassAIComponent::field_0x170");
 static_assert(offsetof(CCharClassAIComponent, bWantsCoordinateAttacks) == 0x171, "CCharClassAIComponent::bWantsCoordinateAttacks");
 static_assert(offsetof(CCharClassAIComponent, sCrazyFXNode) == 0x178, "CCharClassAIComponent::sCrazyFXNode");
 static_assert(offsetof(CCharClassAIComponent, vCrazyFXPositionOffset) == 0x180, "CCharClassAIComponent::vCrazyFXPositionOffset");
 static_assert(offsetof(CCharClassAIComponent, vCrazyFXRotationOffset) == 0x18c, "CCharClassAIComponent::vCrazyFXRotationOffset");
 static_assert(offsetof(CCharClassAIComponent, bWantsRotateOnMeleeCrazy) == 0x198, "CCharClassAIComponent::bWantsRotateOnMeleeCrazy");
+static_assert(offsetof(CCharClassAIComponent, field_0x199) == 0x199, "CCharClassAIComponent::field_0x199");
+static_assert(offsetof(CCharClassAIComponent, field_0x19a) == 0x19a, "CCharClassAIComponent::field_0x19a");
+static_assert(offsetof(CCharClassAIComponent, bMeleeBigAIReaction) == 0x19b, "CCharClassAIComponent::bMeleeBigAIReaction");
+static_assert(offsetof(CCharClassAIComponent, bAllowMultipleMeleeHits) == 0x19c, "CCharClassAIComponent::bAllowMultipleMeleeHits");
+static_assert(offsetof(CCharClassAIComponent, field_0x1a0) == 0x1a0, "CCharClassAIComponent::field_0x1a0");
 static_assert(offsetof(CCharClassAIComponent, fTargetReachableWidth) == 0x1a4, "CCharClassAIComponent::fTargetReachableWidth");
 static_assert(offsetof(CCharClassAIComponent, fTargetReachableHeight) == 0x1a8, "CCharClassAIComponent::fTargetReachableHeight");
 static_assert(offsetof(CCharClassAIComponent, bReachableUseRadius) == 0x1ac, "CCharClassAIComponent::bReachableUseRadius");
@@ -215,10 +286,24 @@ static_assert(offsetof(CCharClassAIComponent, bCheckWeaponReachable) == 0x1b4, "
 static_assert(offsetof(CCharClassAIComponent, bTargetReachableRadiusIgnoreSegmentNormal) == 0x1b5, "CCharClassAIComponent::bTargetReachableRadiusIgnoreSegmentNormal");
 static_assert(offsetof(CCharClassAIComponent, fReachableMaxSegmentDotToCut) == 0x1b8, "CCharClassAIComponent::fReachableMaxSegmentDotToCut");
 static_assert(offsetof(CCharClassAIComponent, fReachableSegmentCutDistance) == 0x1bc, "CCharClassAIComponent::fReachableSegmentCutDistance");
+static_assert(offsetof(CCharClassAIComponent, field_0x1c0) == 0x1c0, "CCharClassAIComponent::field_0x1c0");
 static_assert(offsetof(CCharClassAIComponent, sNavMeshSmartLinksGroup) == 0x1c8, "CCharClassAIComponent::sNavMeshSmartLinksGroup");
+static_assert(offsetof(CCharClassAIComponent, dynamic_smart_link_rules) == 0x1d0, "CCharClassAIComponent::dynamic_smart_link_rules");
 static_assert(offsetof(CCharClassAIComponent, sDynamicSmartLinkRulesFile) == 0x1d8, "CCharClassAIComponent::sDynamicSmartLinkRulesFile");
+static_assert(offsetof(CCharClassAIComponent, dynamic_navigation_rules) == 0x1e0, "CCharClassAIComponent::dynamic_navigation_rules");
 static_assert(offsetof(CCharClassAIComponent, sDynamicNavigationRulesFile) == 0x1e8, "CCharClassAIComponent::sDynamicNavigationRulesFile");
+static_assert(offsetof(CCharClassAIComponent, sNavMeshNavigationModes) == 0x1f0, "CCharClassAIComponent::sNavMeshNavigationModes");
+static_assert(offsetof(CCharClassAIComponent, navigation_modes) == 0x1f8, "CCharClassAIComponent::navigation_modes");
+static_assert(offsetof(CCharClassAIComponent, sNavMeshEnvironmentTypes) == 0x200, "CCharClassAIComponent::sNavMeshEnvironmentTypes");
+static_assert(offsetof(CCharClassAIComponent, environment_types) == 0x208, "CCharClassAIComponent::environment_types");
+static_assert(offsetof(CCharClassAIComponent, sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags) == 0x210, "CCharClassAIComponent::sForbiddenNavigateOverNavMeshPolygonLogicTypeFlags");
+static_assert(offsetof(CCharClassAIComponent, forbidden_navigate_over_types) == 0x218, "CCharClassAIComponent::forbidden_navigate_over_types");
+static_assert(offsetof(CCharClassAIComponent, sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags) == 0x220, "CCharClassAIComponent::sForbiddenNavigateInsideNavMeshPolygonLogicTypeFlags");
+static_assert(offsetof(CCharClassAIComponent, forbidden_navigate_inside_types) == 0x228, "CCharClassAIComponent::forbidden_navigate_inside_types");
 static_assert(offsetof(CCharClassAIComponent, bAwaitOnTargetTunnelEntrances) == 0x22c, "CCharClassAIComponent::bAwaitOnTargetTunnelEntrances");
+static_assert(offsetof(CCharClassAIComponent, sNavMeshGlobalSmartLinkTypes) == 0x230, "CCharClassAIComponent::sNavMeshGlobalSmartLinkTypes");
+static_assert(offsetof(CCharClassAIComponent, field_0x238) == 0x238, "CCharClassAIComponent::field_0x238");
+static_assert(offsetof(CCharClassAIComponent, fVisitedNavMeshEdgesDistance) == 0x23c, "CCharClassAIComponent::fVisitedNavMeshEdgesDistance");
 static_assert(offsetof(CCharClassAIComponent, bCanApplyMeleeReactionKinematicMovementModifier) == 0x240, "CCharClassAIComponent::bCanApplyMeleeReactionKinematicMovementModifier");
 static_assert(offsetof(CCharClassAIComponent, oActivationPerceptionRuleSet) == 0x248, "CCharClassAIComponent::oActivationPerceptionRuleSet");
 static_assert(offsetof(CCharClassAIComponent, oStartDetectionPerceptionRuleSet) == 0x2a8, "CCharClassAIComponent::oStartDetectionPerceptionRuleSet");
@@ -231,6 +316,8 @@ static_assert(offsetof(CCharClassAIComponent, bEndDetectionRequiresLOS) == 0x36c
 static_assert(offsetof(CCharClassAIComponent, eDetectionLOSMode) == 0x370, "CCharClassAIComponent::eDetectionLOSMode");
 static_assert(offsetof(CCharClassAIComponent, bStartDetectionRequiresTargetInFront) == 0x374, "CCharClassAIComponent::bStartDetectionRequiresTargetInFront");
 static_assert(offsetof(CCharClassAIComponent, bEndDetectionRequiresTargetInFront) == 0x375, "CCharClassAIComponent::bEndDetectionRequiresTargetInFront");
+static_assert(offsetof(CCharClassAIComponent, start_max_dist_for_target_detection_sq) == 0x378, "CCharClassAIComponent::start_max_dist_for_target_detection_sq");
+static_assert(offsetof(CCharClassAIComponent, end_max_dist_for_target_detection_sq) == 0x37c, "CCharClassAIComponent::end_max_dist_for_target_detection_sq");
 static_assert(offsetof(CCharClassAIComponent, fStartMaxDistForTargetDetection) == 0x380, "CCharClassAIComponent::fStartMaxDistForTargetDetection");
 static_assert(offsetof(CCharClassAIComponent, fEndMaxDistForTargetDetection) == 0x384, "CCharClassAIComponent::fEndMaxDistForTargetDetection");
 static_assert(offsetof(CCharClassAIComponent, fTimeForTargetDetection) == 0x388, "CCharClassAIComponent::fTimeForTargetDetection");
@@ -246,11 +333,16 @@ static_assert(offsetof(CCharClassAIComponent, bStartShouldTargetBeReachableForDe
 static_assert(offsetof(CCharClassAIComponent, bEndShouldTargetBeReachableForDetection) == 0x398, "CCharClassAIComponent::bEndShouldTargetBeReachableForDetection");
 static_assert(offsetof(CCharClassAIComponent, bStartCanSeeThroughOpticCamo) == 0x399, "CCharClassAIComponent::bStartCanSeeThroughOpticCamo");
 static_assert(offsetof(CCharClassAIComponent, bEndCanSeeThroughOpticCamo) == 0x39a, "CCharClassAIComponent::bEndCanSeeThroughOpticCamo");
+static_assert(offsetof(CCharClassAIComponent, field_0x39c) == 0x39c, "CCharClassAIComponent::field_0x39c");
+static_assert(offsetof(CCharClassAIComponent, field_0x3a0) == 0x3a0, "CCharClassAIComponent::field_0x3a0");
+static_assert(offsetof(CCharClassAIComponent, field_0x3a1) == 0x3a1, "CCharClassAIComponent::field_0x3a1");
 static_assert(offsetof(CCharClassAIComponent, vNavMeshAStarExtraSize) == 0x3a4, "CCharClassAIComponent::vNavMeshAStarExtraSize");
+static_assert(offsetof(CCharClassAIComponent, field_0x3ac) == 0x3ac, "CCharClassAIComponent::field_0x3ac");
 static_assert(offsetof(CCharClassAIComponent, bAllowsTrespass) == 0x3b0, "CCharClassAIComponent::bAllowsTrespass");
 static_assert(offsetof(CCharClassAIComponent, tTrespassCollidersIds) == 0x3b8, "CCharClassAIComponent::tTrespassCollidersIds");
 static_assert(offsetof(CCharClassAIComponent, tTrespassCollidersTags) == 0x3e0, "CCharClassAIComponent::tTrespassCollidersTags");
 static_assert(offsetof(CCharClassAIComponent, bForceOnCollisionStayProcess) == 0x408, "CCharClassAIComponent::bForceOnCollisionStayProcess");
+static_assert(offsetof(CCharClassAIComponent, field_0x409) == 0x409, "CCharClassAIComponent::field_0x409");
 static_assert(offsetof(CCharClassAIComponent, bUsingDCCenter) == 0x40a, "CCharClassAIComponent::bUsingDCCenter");
 static_assert(offsetof(CCharClassAIComponent, bAlwaysTargetDetected) == 0x40b, "CCharClassAIComponent::bAlwaysTargetDetected");
 static_assert(offsetof(CCharClassAIComponent, fTargetOnGroundDist) == 0x40c, "CCharClassAIComponent::fTargetOnGroundDist");
@@ -268,6 +360,10 @@ static_assert(offsetof(CCharClassAIComponent, bMeleeCameraFinishIfNotForcedCharg
 static_assert(offsetof(CCharClassAIComponent, fBlockableAttackWarningNoticeTime) == 0x430, "CCharClassAIComponent::fBlockableAttackWarningNoticeTime");
 static_assert(offsetof(CCharClassAIComponent, fBlockableAttackWarningRadius) == 0x434, "CCharClassAIComponent::fBlockableAttackWarningRadius");
 static_assert(offsetof(CCharClassAIComponent, fBlockableAttackWarningVolume) == 0x438, "CCharClassAIComponent::fBlockableAttackWarningVolume");
+static_assert(offsetof(CCharClassAIComponent, sDefaultInvulnerableDamageMask) == 0x440, "CCharClassAIComponent::sDefaultInvulnerableDamageMask");
+static_assert(offsetof(CCharClassAIComponent, sArmoredInvulnerableDamageMask) == 0x448, "CCharClassAIComponent::sArmoredInvulnerableDamageMask");
+static_assert(offsetof(CCharClassAIComponent, default_invulnerable_damage_mask) == 0x450, "CCharClassAIComponent::default_invulnerable_damage_mask");
+static_assert(offsetof(CCharClassAIComponent, armored_invulnerable_damage_mask) == 0x454, "CCharClassAIComponent::armored_invulnerable_damage_mask");
 static_assert(offsetof(CCharClassAIComponent, sMorphingNode) == 0x458, "CCharClassAIComponent::sMorphingNode");
 static_assert(offsetof(CCharClassAIComponent, v3MorphingOffset) == 0x460, "CCharClassAIComponent::v3MorphingOffset");
 static_assert(offsetof(CCharClassAIComponent, eXpawnAngPolicy) == 0x46c, "CCharClassAIComponent::eXpawnAngPolicy");
@@ -276,6 +372,7 @@ static_assert(offsetof(CCharClassAIComponent, sPushAnim) == 0x478, "CCharClassAI
 static_assert(offsetof(CCharClassAIComponent, sPushBackAnim) == 0x480, "CCharClassAIComponent::sPushBackAnim");
 static_assert(offsetof(CCharClassAIComponent, bIgnoreRotateOnPush) == 0x488, "CCharClassAIComponent::bIgnoreRotateOnPush");
 static_assert(offsetof(CCharClassAIComponent, bInvertRotateOnPush) == 0x489, "CCharClassAIComponent::bInvertRotateOnPush");
+static_assert(offsetof(CCharClassAIComponent, field_0x48a) == 0x48a, "CCharClassAIComponent::field_0x48a");
 static_assert(offsetof(CCharClassAIComponent, fBackToNormalityTime) == 0x48c, "CCharClassAIComponent::fBackToNormalityTime");
 static_assert(offsetof(CCharClassAIComponent, fBackToNormalityInMoreShootsTime) == 0x490, "CCharClassAIComponent::fBackToNormalityInMoreShootsTime");
 static_assert(offsetof(CCharClassAIComponent, fIgnoreShootsTime) == 0x494, "CCharClassAIComponent::fIgnoreShootsTime");
@@ -294,8 +391,11 @@ static_assert(offsetof(CCharClassAIComponent, bWantsForceScrewBounceOnDead) == 0
 static_assert(offsetof(CCharClassAIComponent, bWantsCauseBumpFXByDefault) == 0x4d6, "CCharClassAIComponent::bWantsCauseBumpFXByDefault");
 static_assert(offsetof(CCharClassAIComponent, bCheckSLWhenAttackEnds) == 0x4d7, "CCharClassAIComponent::bCheckSLWhenAttackEnds");
 static_assert(offsetof(CCharClassAIComponent, fDistToDestroyProjectile) == 0x4d8, "CCharClassAIComponent::fDistToDestroyProjectile");
+static_assert(offsetof(CCharClassAIComponent, field_0x4dc) == 0x4dc, "CCharClassAIComponent::field_0x4dc");
+static_assert(offsetof(CCharClassAIComponent, field_0x4e0) == 0x4e0, "CCharClassAIComponent::field_0x4e0");
 static_assert(offsetof(CCharClassAIComponent, bAllowBlindAttackOnPush) == 0x4e4, "CCharClassAIComponent::bAllowBlindAttackOnPush");
 static_assert(offsetof(CCharClassAIComponent, sBlindAttackName) == 0x4e8, "CCharClassAIComponent::sBlindAttackName");
+static_assert(offsetof(CCharClassAIComponent, field_0x4f0) == 0x4f0, "CCharClassAIComponent::field_0x4f0");
 static_assert(offsetof(CCharClassAIComponent, bComputeSupportOnPath) == 0x4f1, "CCharClassAIComponent::bComputeSupportOnPath");
 static_assert(offsetof(CCharClassAIComponent, fMinBackSpaceToOverrideMeleeAction) == 0x4f4, "CCharClassAIComponent::fMinBackSpaceToOverrideMeleeAction");
 static_assert(offsetof(CCharClassAIComponent, fMinDist2TargetToOverrideMeleeAction) == 0x4f8, "CCharClassAIComponent::fMinDist2TargetToOverrideMeleeAction");
