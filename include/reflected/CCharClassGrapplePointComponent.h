@@ -27,11 +27,12 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassGrapplePointComponent() override;
-    u8 pad_0x58[0x8];
+    bool bAutoEnableGlow;  // 0x58: whether the grapple point's glow effect is enabled automatically (the name is the reflected property's)
     base::global::CStrId sGrappleDragWide;  // 0x60
 };
 static_assert(sizeof(CCharClassGrapplePointComponent) == 0x68, "CCharClassGrapplePointComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassGrapplePointComponent, bAutoEnableGlow) == 0x58, "CCharClassGrapplePointComponent::bAutoEnableGlow");
 static_assert(offsetof(CCharClassGrapplePointComponent, sGrappleDragWide) == 0x60, "CCharClassGrapplePointComponent::sGrappleDragWide");
 #pragma GCC diagnostic pop
