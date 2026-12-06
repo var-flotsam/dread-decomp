@@ -10,7 +10,7 @@
 
 using base::global::CStrId;
 
-struct UnkNamedDef_le9b7d4 : UnkIdSource {
+struct UnkNamedDef_le9b7d4 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };

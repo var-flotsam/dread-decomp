@@ -175,14 +175,14 @@ static inline bool OwnerLifeIs(UnkNavMeshItem_l9bffdc* self) {
 static inline const CGameBBPropID& NodesQualifiedId() {
     CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(g_unk_717273e210.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&g_unk_717273e210), g_empty_str_id);
+        fn_7100ae9a10(&qid, reinterpret_cast<GameBBPropDef*>(&g_unk_717273e210), g_empty_str_id);
     return qid;
 }
 
 static inline UnkSubId_7100fc4b34 PositionKey(const CStrId& name) {
     UnkQualifiedName* qualified = reinterpret_cast<UnkQualifiedName*>(g_unk_717273e258.field_0x10);
     if (!qualified->str || !qualified->str[0])
-        fn_7100ae9d7c(qualified, reinterpret_cast<UnkIdSource*>(&g_unk_717273e258), g_empty_str_id);
+        fn_7100ae9d7c(qualified, reinterpret_cast<GameBBPropDef*>(&g_unk_717273e258), g_empty_str_id);
     return fn_71003327a4(qualified, &name);
 }
 

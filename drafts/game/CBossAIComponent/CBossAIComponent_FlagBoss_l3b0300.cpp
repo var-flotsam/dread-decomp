@@ -70,7 +70,7 @@ static_assert(__builtin_offsetof(UnkManagerBlackboards_l3b0300, second) == 0xab0
 static inline UnkSubId_7100fc4b34 SubId(const CStrId& name) {
     UnkQualifiedName* qualified = reinterpret_cast<UnkQualifiedName*>(g_unk_7172759848.field_0x10);
     if (!qualified->str || !qualified->str[0])
-        fn_7100ae9d7c(qualified, reinterpret_cast<UnkIdSource*>(&g_unk_7172759848), base::global::CStrId::Empty());
+        fn_7100ae9d7c(qualified, reinterpret_cast<GameBBPropDef*>(&g_unk_7172759848), base::global::CStrId::Empty());
     return fn_71003327a4(qualified, &name);
 }
 

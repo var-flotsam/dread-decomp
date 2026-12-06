@@ -42,16 +42,20 @@ struct AnimTimeRef {
 };
 static_assert(sizeof(AnimTimeRef) == 0xc && alignof(AnimTimeRef) == 0x4, "AnimTimeRef layout");
 
-// The blend time of an ActionInsertRequest: a word whose role is not known, and a time. The request fillers
-// above store fBlendTime here when it is not negative; the defaults (0x710164b958, 0x710164b968) have no unit
-// and -1.0 or 0.0. The track's request handler (fn_710070dffc) uses the time when it is not negative, else the
-// action's own blend time, and never reads the request's field_0x0: it builds the track's own record of the
-// same shape with -1 there. fn_7100c9619c passes that record's word, beside the time's value and unit, to
-// slot 0x40 of the object at the track's +0x18; what that slot does with it has not been read. Every writer
-// found, of requests and of the four callers' track records, stores -1, so nothing yet gives the word a
-// meaning.
+// The blend time of an ActionInsertRequest and of a track's playing action: the bone mask the blend is limited
+// to, and a time. The request fillers above store fBlendTime here when it is not negative; the defaults
+// (0x710164b958, 0x710164b968) have no unit and -1.0 or 0.0. The track's request handler (fn_710070dffc) uses
+// the time when it is not negative, else the action's own blend time, and does not read the request's mask: it
+// builds the track's own record with kNoBoneMask. fn_7100c9619c passes a track record's mask, time value and
+// unit to the skeleton transformer's slot 0x40. The name rests on that slot (it is inferred): the blend
+// transformer's override (fn_71000038f8, the only caller of fn_7100199ef4) looks a mask other than -1 up by
+// this key in its skeleton's table of masks (fn_7100199ef4) and keeps the per-bone bytes found, which its blend step
+// (fn_7100003afc) uses to blend only the bones marked 1; the base transformer ignores it. Every writer found
+// stores -1, so the game blends every bone.
 struct ActionBlendTime {
-    u64 field_0x0;
+    u64 bone_mask_id;
     AnimTime time;
 };
+// No bone mask: the blend applies to every bone.
+constexpr u64 kNoBoneMask = static_cast<u64>(-1);
 static_assert(sizeof(ActionBlendTime) == 0x10, "ActionBlendTime layout");

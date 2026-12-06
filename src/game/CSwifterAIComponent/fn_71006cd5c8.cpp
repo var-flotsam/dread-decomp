@@ -110,7 +110,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     {
         mode.id = 0;
         ActionBlendTime blend;
-        blend.field_0x0 = -1;
+        blend.bone_mask_id = kNoBoneMask;
         AnimTimeRef start;
         start.origin = kAnimTimeAbsolute;
         start.unit = kAnimTimeFrames;
