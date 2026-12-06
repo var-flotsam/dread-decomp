@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -22,6 +23,12 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CBaseLightComponent() override;
-    u8 pad_0x3d[0x1b];
+    base::math::CVector3D last_position;  // 0x40: the entity position the light was last moved to (the name is inferred)
+    base::math::CVector3D last_rotation;  // 0x4c: the entity rotation the light's direction was last set from (the name is inferred)
 };
 static_assert(sizeof(CBaseLightComponent) == 0x58, "CBaseLightComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CBaseLightComponent, last_position) == 0x40, "CBaseLightComponent::last_position");
+static_assert(offsetof(CBaseLightComponent, last_rotation) == 0x4c, "CBaseLightComponent::last_rotation");
+#pragma GCC diagnostic pop
