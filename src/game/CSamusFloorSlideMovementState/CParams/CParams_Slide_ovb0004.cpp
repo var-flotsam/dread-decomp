@@ -12,6 +12,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CActorComponent.h"
 #include "game/CCharacterMovement.h"
@@ -24,7 +25,6 @@
 #include "game/CSamusMovementState/CParams.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
-#include "game/UnkDesc16_ovb0004.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "game/UnkItemProperties.h"
@@ -40,7 +40,6 @@
 #include "game/UnkTU39.h"
 #include "game/UnkTimeline.h"
 #include "game/UnkTrackOptional.h"
-#include "game/UnkTrackTiming.h"
 #include "game/UnkXformNode.h"
 #include "reflected/CCharClassFloorSlideAirMorphBallTransitionTrack.h"
 #include "types.h"
@@ -460,19 +459,6 @@ void fn_7100992724(UnkSlideState_ovb0004* self) {
 
 // ---- fn_71009954ec: the transition the state reports ----
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
-struct UnkTrackTransition {
-    u64 state;
-    UnkTrackTiming timing;
-    UnkTrackBlend blend;
-    u32 flags;
-};
-
 // A string id's data: its hash at +0x30.
 struct UnkStrIdHash_ovb0004 {
     u8 pad_0x0[0x30];
@@ -492,7 +478,7 @@ static inline UnkTrackQuery Query_ovb0004(const base::reflection::CClass* cls) {
     return query;
 }
 
-bool fn_71009954ec(UnkSlideState_ovb0004* self, UnkTrackTransition* out) {
+bool fn_71009954ec(UnkSlideState_ovb0004* self, ActionInsertRequest* out) {
     UnkTrackQuery air = Query_ovb0004(fn_7100cf75b8());
     UnkTrackQuery converting = Query_ovb0004(fn_7100cf2ae8());
     UnkTrackQuery fall = Query_ovb0004(fn_7100c1b388());
@@ -503,23 +489,23 @@ bool fn_71009954ec(UnkSlideState_ovb0004* self, UnkTrackTransition* out) {
         if (converting.result) {
             if (!IsMorphing_ovb0004(self))
                 return false;
-            out->state = 0x48dddc8e555ed5fe;
-            out->blend = g_unk_7172769758;
+            out->action = 0x48dddc8e555ed5fe;
+            out->start = g_unk_7172769758;
             return true;
         }
     }
     if (self->movement->field_0xf9 && air.result) {
         s64 hash = reinterpret_cast<UnkStrIdHash_ovb0004*>(
                        static_cast<CCharClassFloorSlideAirMorphBallTransitionTrack*>(air.result)->sAction.data)->hash;
-        out->state = hash == -1 ? 0xc3bac003d160a7f4 : hash;
+        out->action = hash == -1 ? 0xc3bac003d160a7f4 : hash;
     } else if (IsMorphing_ovb0004(self)) {
-        out->state = 0x48dddc8e555ed5fe;
+        out->action = 0x48dddc8e555ed5fe;
     } else {
         auto* player = reinterpret_cast<UnkGroundPlayer_b52*>(self->movement);
         if (fall.result && !fn_71010d1598(player))
-            out->state = 0x84b38bc15c2c4d9e;
+            out->action = 0x84b38bc15c2c4d9e;
         else
-            out->state = fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)) ? 0x69e003f99cedcb05
+            out->action = fn_71010d1598(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)) ? 0x69e003f99cedcb05
                                                                                               : 0x0f14d5402f02345f;
     }
     return true;
@@ -527,22 +513,11 @@ bool fn_71009954ec(UnkSlideState_ovb0004* self, UnkTrackTransition* out) {
 
 // ---- fn_7100994c08: an event while sliding ----
 
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
-struct UnkMoveTransition_ovb0004 {
-    s64 id;
-    UnkDesc16_ovb0004 desc;
-    UnkTrackBlend blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, UnkTrackBlend b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_ovb0004()
-        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
-static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_ovb0004() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 // A 64-bit word at a 4-byte aligned offset.
 typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
@@ -550,12 +525,13 @@ typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the floor slide's vtable.
 struct UnkSlideParams_ovb0004 {
     void* vtable;
-    UnkMoveTransition_ovb0004 transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_ovb0004 field_0x3c;
     u32 field_0x44;
 
-    UnkSlideParams_ovb0004() : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
+    UnkSlideParams_ovb0004()
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_ovb0004()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;

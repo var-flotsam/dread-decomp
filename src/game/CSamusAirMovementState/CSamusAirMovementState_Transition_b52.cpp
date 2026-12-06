@@ -6,15 +6,10 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/ActionInsertRequest.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
-
-// As src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp declares it.
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
 
 struct UnkAirOwner_b52 {
     u8 pad_0x0[0x220];
@@ -26,13 +21,12 @@ struct UnkAirState_b52 {
     UnkAirOwner_b52* owner;
 };
 
+// The request and a flag after it.
 struct UnkAirTransition_b52 {
-    u64 state;
-    u8 unk_0x8[0x10];
-    UnkTrackBlend blend;
-    u8 unk_0x24[0xc];
+    ActionInsertRequest request;
     bool flag_0x30;
 };
+static_assert(__builtin_offsetof(UnkAirTransition_b52, flag_0x30) == 0x30, "layout");
 
 struct UnkAirStateName_b52 {
     u8 unk_0x0[0x30];
@@ -42,12 +36,12 @@ struct UnkAirStateName_b52 {
 bool fn_710098d790(UnkAirState_b52* self, UnkAirTransition_b52* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation && fn_710117b348(animation, fn_7100d14d38())) {
-        out->blend = g_unk_7172769770;
-        out->state = 0x75960bf29f3f6c1dull;
+        out->request.start = g_unk_7172769770;
+        out->request.action = 0x75960bf29f3f6c1dull;
         out->flag_0x30 = true;
         return true;
     }
-    out->state = (*reinterpret_cast<UnkAirStateName_b52**>(
+    out->request.action =(*reinterpret_cast<UnkAirStateName_b52**>(
                       reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xfd8))
                      ->hash;
     return true;

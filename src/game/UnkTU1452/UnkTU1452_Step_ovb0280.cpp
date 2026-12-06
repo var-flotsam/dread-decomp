@@ -13,6 +13,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkSmMachine_b60.h"
 #include "game/UnkSmOther_b60.h"
@@ -28,29 +29,11 @@ using base::reflection::UnkReflValue;
 
 struct UnkDesc_SpitSend;
 
-struct UnkStandTrackTime_ovb0280 {
-    u64 key;
-    u64 time;
-};
-struct UnkStandTrackBlend_ovb0280 {
-    u32 a, b, c;
-};
-
-struct UnkStandTrackParams_ovb0280 {
-    s64 id;
-    UnkStandTrackTime_ovb0280 time;
-    UnkStandTrackBlend_ovb0280 blend;
-    u32 flags;
-    u32 mask;
-
-    UnkStandTrackParams_ovb0280(UnkStandTrackTime_ovb0280 time_,
-                                                               UnkStandTrackBlend_ovb0280 blend_, u32 mask_)
-        : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    UnkStandTrackParams_ovb0280()
-        : UnkStandTrackParams_ovb0280(reinterpret_cast<const UnkStandTrackTime_ovb0280&>(g_unk_710164b958),
-                                      reinterpret_cast<const UnkStandTrackBlend_ovb0280&>(g_unk_7172769740),
-                                      base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_ovb0280() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+}
 
 struct UnkStandParamsVtable_ovb0280 {
     void* vtable;
@@ -58,7 +41,7 @@ struct UnkStandParamsVtable_ovb0280 {
 };
 
 struct UnkStandRequest_ovb0280 : UnkStandParamsVtable_ovb0280 {
-    UnkStandTrackParams_ovb0280 params;  // 0x8
+    ActionInsertRequest params = DefaultRequest_ovb0280();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;
     u32 field_0x40;

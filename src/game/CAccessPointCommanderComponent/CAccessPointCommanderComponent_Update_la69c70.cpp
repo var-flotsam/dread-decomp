@@ -7,6 +7,7 @@
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/UnkRefHandle.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -89,40 +90,25 @@ struct UnkMoveTarget_la69c70 {
 };
 static_assert(__builtin_offsetof(UnkMoveTarget_la69c70, machine) == 0x2cf8, "layout");
 
-struct UnkAccessDesc_la69c70 {
-    u64 a, b;
-};
-struct __attribute__((packed, aligned(4))) UnkTrackBlend_la69c70 {
-    u64 kind;
-    f32 value;
-};
 typedef u64 UnkU64Align4_la69c70 __attribute__((aligned(4)));
 
-struct UnkMoveTransition_la69c70 {
-    s64 id;
-    UnkAccessDesc_la69c70 desc;
-    UnkTrackBlend_la69c70 blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_la69c70(UnkAccessDesc_la69c70 d, UnkTrackBlend_la69c70 b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_la69c70()
-        : UnkMoveTransition_la69c70(*reinterpret_cast<const UnkAccessDesc_la69c70*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend_la69c70*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_la69c70() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 // CSamusMovementState::CParams with the access vtable.
 struct UnkAccessParams_la69c70 {
     void** vtable;
-    UnkMoveTransition_la69c70 transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_la69c70 field_0x3c;
     u32 field_0x44;
 
     UnkAccessParams_la69c70()
-        : vtable(reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10)), transition() {
+        : vtable(reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10)),
+          request(DefaultRequest_la69c70()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;

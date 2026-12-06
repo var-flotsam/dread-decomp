@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkReflTypeDtors.h"
+#include "game/ActionInsertRequest.h"
 #include "game/UnkTU1730.h"
 
 using namespace unk_static_init;
@@ -63,12 +64,6 @@ extern TypeConverter g_unk_7172769710;
 void fn_7100b8e154(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100b8e160(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-// A transition's blend setting: its kind and mode in one word, and a value (unset for some kinds).
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
 struct __attribute__((packed, aligned(4))) UnkDesc_SpitSend {
     u64 kind;
     f32 value;
