@@ -6,8 +6,11 @@
 #include <cstddef>
 
 #include "reflected/animtree/CAnimTreeElement.h"
+#include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
+
+namespace animtree { class CAnimTreeNode; }
 
 namespace animtree {
 class CAnimTreeNode : public animtree::CAnimTreeElement {
@@ -24,7 +27,19 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAnimTreeNode() override;
-    alignas(8) u8 pad_0x28[0x40];
+    void* blend_node;  // 0x28: the engine animation object the node drives; its pointee's type is not known yet (the name is inferred)
+    animtree::CAnimTreeNode* parent;  // 0x30: the node whose children this node is among (the name is inferred)
+    base::global::CRntVector<animtree::CAnimTreeNode*> children;  // 0x38: the node's children (the name is inferred)
+    f32 weight;  // 0x60: the node's own weight, relative to its parent (the name is inferred)
+    f32 global_weight;  // 0x64: the node's weight in the whole tree, its own times its parent's (the name is inferred)
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CAnimTreeNode) == 0x68, "animtree::CAnimTreeNode size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(animtree::CAnimTreeNode, blend_node) == 0x28, "animtree::CAnimTreeNode::blend_node");
+static_assert(offsetof(animtree::CAnimTreeNode, parent) == 0x30, "animtree::CAnimTreeNode::parent");
+static_assert(offsetof(animtree::CAnimTreeNode, children) == 0x38, "animtree::CAnimTreeNode::children");
+static_assert(offsetof(animtree::CAnimTreeNode, weight) == 0x60, "animtree::CAnimTreeNode::weight");
+static_assert(offsetof(animtree::CAnimTreeNode, global_weight) == 0x64, "animtree::CAnimTreeNode::global_weight");
+#pragma GCC diagnostic pop

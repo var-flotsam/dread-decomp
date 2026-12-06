@@ -24,7 +24,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCallbackBoneControl() override;
-    u8 pad_0x50[0x10];
+    alignas(4) u8 pad_0x50[0x10];
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CCallbackBoneControl) == 0x60, "animtree::CCallbackBoneControl size");
