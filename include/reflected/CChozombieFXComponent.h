@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CChozombieFXComponent() override;
-    u8 pad_0x48[0x298];
+    alignas(4) u8 pad_0x48[0x298];
 };
 static_assert(sizeof(CChozombieFXComponent) == 0x2e0, "CChozombieFXComponent size");

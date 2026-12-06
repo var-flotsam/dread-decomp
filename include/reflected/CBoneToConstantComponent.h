@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CBoneToConstantComponent() override;
-    u8 pad_0x48[0x18];
+    alignas(4) u8 pad_0x48[0x18];
 };
 static_assert(sizeof(CBoneToConstantComponent) == 0x60, "CBoneToConstantComponent size");
