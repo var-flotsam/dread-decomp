@@ -1134,14 +1134,18 @@ template <class Tag, u32 Next, u32 Elem>
 struct UnkPoolList : UnkPoolListBase<Tag, Next> {
     BlockPool pool;
 
+    // The constructor (`n` nodes; the second argument is unused) and the copy constructor, called out of
+    // line: a source that calls one names its address for its instantiation in a `template <>`
+    // declaration.
+    UnkPoolList(u32 n, u32 unused, u32 flags, IAllocator* a);
+    UnkPoolList(const UnkPoolList& other);
+
     // The constructor, as a function: the class's vtable is stored before the pool is set up.
     __attribute__((always_inline)) void Init(u32 n, u32 flags, IAllocator* a) {
         UnkPoolListBase<Tag, Next>::Init(flags, a);
         this->vtable = UnkPoolListTraits<Tag>::vtable() + 0x10;
-        pool.Init();
+        new (&pool) BlockPool();
         IAllocator* parent = this->allocator;
-        pool.used_blocks = 0;
-        pool.ignore_frees = false;
         u32 f = this->flags;
         pool.Release();
         if (n) {

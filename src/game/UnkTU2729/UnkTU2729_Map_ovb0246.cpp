@@ -67,13 +67,7 @@ static inline void Release_b0246(UnkPooledMap_b0246* map, void (*clear)(void*)) 
     map->nodes.ignore_frees = true;
     clear(map);
     map->node_allocator = nullptr;
-    void* buffer = map->nodes.blocks.buffer;
-    map->nodes.vtable = g_block_pool_vtable + 0x10;
-    if (buffer) {
-        BlockFreeList_Reset(&map->nodes.blocks);
-        map->nodes.parent->Free(buffer);
-        map->nodes.parent = nullptr;
-    }
+    map->nodes.~BlockPool();
     clear(map);
     if (map->buckets.data) {
         map->buckets.count = 0;

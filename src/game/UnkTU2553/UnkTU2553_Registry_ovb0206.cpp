@@ -276,7 +276,9 @@ struct UnkEnvView_deb914 {
     UnkObjectNode_deb914* objects;  // 0x2b0
 };
 
-void fn_7100de5f98(UnkPoolList_deb914* self, u32 n, u32 a, u32 flags, base::IAllocator* allocator);
+namespace base {
+template <> UnkPoolList<UnkPoolListTag_deb914, 0x8, 0x10>::UnkPoolList(u32 n, u32 unused, u32 flags, IAllocator* a);  // fn_7100de5f98
+}  // namespace base
 
 struct UnkSecond_deb914 {
     u8 pad_0x0[0x70];
@@ -285,8 +287,7 @@ struct UnkSecond_deb914 {
 
 void* fn_7100deb914(UnkGameManager* self, const CStrId* id) {
     UnkEnvView_deb914* env = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608);
-    UnkPoolList_deb914 list;
-    fn_7100de5f98(&list, env->field_0x2a8, 0, 5, nullptr);
+    UnkPoolList_deb914 list(env->field_0x2a8, 0, 5, nullptr);
     for (UnkObjectNode_deb914* node = reinterpret_cast<UnkEnvView_deb914*>(self->field_0x608)->objects; node;
          node = node->next) {
         void* object = node->object;

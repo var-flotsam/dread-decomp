@@ -41,9 +41,7 @@ bool fn_7100caadb0(void*, void*);
 void fn_7100ca6844(UnkBTObserver* self) {
     self->vtable = g_unk_7101aa52b0 + 0x10;
     new (&self->map) UnkChainedMap();
-    self->nodes.Init();
-    self->nodes.used_blocks = 0;
-    self->nodes.ignore_frees = false;
+    new (&self->nodes) base::BlockPool();
     fn_7100caab7c(&self->map, 0xb, 100);
     self->field_0x90.keys = nullptr;
     self->field_0x90.values = nullptr;
