@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+namespace animtree { class CAnimTreeElementDef; }
+
 namespace animtree {
 class CAnimTreeElement : public CGameObject {
 public:
@@ -24,7 +26,15 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAnimTreeElement() override;
-    u8 pad_0x10[0x18];
+    animtree::CAnimTreeElementDef* def;  // 0x10: the definition the element was made from (the name is inferred)
+    void* owner;  // 0x18: the object the element was set up for, beside its definition; its pointee's type is not known yet (the name is inferred)
+    bool active;  // 0x20: whether the element has a positive global weight in the tree (the name is inferred)
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CAnimTreeElement) == 0x28, "animtree::CAnimTreeElement size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(animtree::CAnimTreeElement, def) == 0x10, "animtree::CAnimTreeElement::def");
+static_assert(offsetof(animtree::CAnimTreeElement, owner) == 0x18, "animtree::CAnimTreeElement::owner");
+static_assert(offsetof(animtree::CAnimTreeElement, active) == 0x20, "animtree::CAnimTreeElement::active");
+#pragma GCC diagnostic pop

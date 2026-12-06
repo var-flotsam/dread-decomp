@@ -27,7 +27,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAnimTreeControl() override;
-    u8 pad_0x28[0x28];
+    alignas(8) u8 pad_0x28[0x28];
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CAnimTreeControl) == 0x50, "animtree::CAnimTreeControl size");
