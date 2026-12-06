@@ -9,43 +9,41 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoWarriorXGlaiveSpinAttack.h"
+#include "reflected/CCharClassChozoWarriorXGlaiveSpinAttack/CTunableCharClassChozoWarriorXGlaiveSpinAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack
-namespace CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack { extern bool refl_fields_added asm("g_unk_71726cdf58"); }
-namespace CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726cdf28"); }
-namespace CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047c1a0"); }
-namespace CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726cdf58");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726cdf28");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047c1a0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 1200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorXGlaiveSpinAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorXGlaiveSpinAttack, fMaxAttackDistance), (DefaultValue, 1200.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorXGlaiveSpinAttack");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoWarriorXGlaiveSpinAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoWarriorXGlaiveSpinAttack*>(obj)->~CTunableCharClassChozoWarriorXGlaiveSpinAttack(); }
+void* CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoWarriorXGlaiveSpinAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,25 +54,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXGlaiveSpinAttack::CTunableCharClassChozoWarriorXGlaiveSpinAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorXGlaiveSpinAttack
-namespace CCharClassChozoWarriorXGlaiveSpinAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassChozoWarriorXGlaiveSpinAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXGlaiveSpinAttack::refl_AddFields(CClass*) {}
+bool CCharClassChozoWarriorXGlaiveSpinAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoWarriorXGlaiveSpinAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXGlaiveSpinAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoWarriorXGlaiveSpinAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXGlaiveSpinAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoWarriorXGlaiveSpinAttack*>(obj)->~CCharClassChozoWarriorXGlaiveSpinAttack(); }
+struct CCharClassChozoWarriorXGlaiveSpinAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoWarriorXGlaiveSpinAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoWarriorXGlaiveSpinAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoWarriorXGlaiveSpinAttack, CCharClassChozoWarriorGlaiveSpinAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXGlaiveSpinAttack, CCharClassChozoWarriorGlaiveSpinAttack);

@@ -7,34 +7,31 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CRandomCondition.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CRandomCondition
-namespace behaviortree::CRandomCondition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fValue", 0x38, (DefaultValue, 0.0f), (Description, "Value"));
-    DREAD_REFLECTED_FIELD(CStrId, "sValue", 0x40, (DefaultValue, ""), (Description, "Value (blackboard)"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CRandomCondition::refl_AddAttributes(CClass*) {}
+void behaviortree::CRandomCondition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fValue", offsetof(CRandomCondition, fValue), (DefaultValue, 0.0f), (Description, "Value"));
+    DREAD_REFLECTED_FIELD(CStrId, "sValue", offsetof(CRandomCondition, sValue), (DefaultValue, ""), (Description, "Value (blackboard)"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool behaviortree::CRandomCondition::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CRandomCondition::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CRandomCondition::refl_TypeOf(const void* obj) { return *static_cast<const CRandomCondition*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CRandomCondition::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CRandomCondition::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CRandomCondition::refl_Destroy(void* obj) { static_cast<CRandomCondition*>(obj)->~CRandomCondition(); }
+void* behaviortree::CRandomCondition::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CRandomCondition::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CRandomCondition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CRandomCondition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,5 +42,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CRandomCondition
-DREAD_REFLECTED_CLASS(behaviortree::CRandomCondition, behaviortree::CBaseCondition);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CRandomCondition, behaviortree::CBaseCondition);
+#pragma GCC diagnostic pop

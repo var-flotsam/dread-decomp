@@ -7,49 +7,46 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassAutsniperShootAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassAutsniperShootAttack
-namespace CCharClassAutsniperShootAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fTimeToReload", 0xec, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToChargeRay", 0xf0, (DefaultValue, 4.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToUnchargeRay", 0xf4, (DefaultValue, 4.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRelocateCannon", 0xf8, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBeforeShoot", 0xfc, (DefaultValue, 0.3f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeAfterShoot", 0x100, (DefaultValue, 0.3f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxPitch", 0x104, (DefaultValue, 1.4f));
-    DREAD_REFLECTED_FIELD(f32, "fMinPitch", 0x108, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxVolume", 0x10c, (DefaultValue, 0.6f));
-    DREAD_REFLECTED_FIELD(f32, "fMinVolume", 0x110, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeCannonLocked", 0x114, (DefaultValue, 0.25f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToGoPatrol", 0x118, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToLoseTarget", 0x11c, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fDistToStopCloseToTarget", 0x120, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBeforeBlockeableWarning", 0x124, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeAfterBlockeableWarning", 0x128, (DefaultValue, 0.8f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAutsniperShootAttack::refl_AddAttributes(CClass*) {}
+void CCharClassAutsniperShootAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fTimeToReload", offsetof(CCharClassAutsniperShootAttack, fTimeToReload), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToChargeRay", offsetof(CCharClassAutsniperShootAttack, fTimeToChargeRay), (DefaultValue, 4.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToUnchargeRay", offsetof(CCharClassAutsniperShootAttack, fTimeToUnchargeRay), (DefaultValue, 4.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRelocateCannon", offsetof(CCharClassAutsniperShootAttack, fTimeToRelocateCannon), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBeforeShoot", offsetof(CCharClassAutsniperShootAttack, fTimeBeforeShoot), (DefaultValue, 0.3f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAfterShoot", offsetof(CCharClassAutsniperShootAttack, fTimeAfterShoot), (DefaultValue, 0.3f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxPitch", offsetof(CCharClassAutsniperShootAttack, fMaxPitch), (DefaultValue, 1.4f));
+    DREAD_REFLECTED_FIELD(f32, "fMinPitch", offsetof(CCharClassAutsniperShootAttack, fMinPitch), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxVolume", offsetof(CCharClassAutsniperShootAttack, fMaxVolume), (DefaultValue, 0.6f));
+    DREAD_REFLECTED_FIELD(f32, "fMinVolume", offsetof(CCharClassAutsniperShootAttack, fMinVolume), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeCannonLocked", offsetof(CCharClassAutsniperShootAttack, fTimeCannonLocked), (DefaultValue, 0.25f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToGoPatrol", offsetof(CCharClassAutsniperShootAttack, fTimeToGoPatrol), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToLoseTarget", offsetof(CCharClassAutsniperShootAttack, fTimeToLoseTarget), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fDistToStopCloseToTarget", offsetof(CCharClassAutsniperShootAttack, fDistToStopCloseToTarget), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBeforeBlockeableWarning", offsetof(CCharClassAutsniperShootAttack, fTimeBeforeBlockeableWarning), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAfterBlockeableWarning", offsetof(CCharClassAutsniperShootAttack, fTimeAfterBlockeableWarning), (DefaultValue, 0.8f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x130;
+bool CCharClassAutsniperShootAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassAutsniperShootAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutsniperShootAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAutsniperShootAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutsniperShootAttack::refl_Destroy(void* obj) { static_cast<CCharClassAutsniperShootAttack*>(obj)->~CCharClassAutsniperShootAttack(); }
+struct CCharClassAutsniperShootAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAutsniperShootAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassAutsniperShootAttack
-DREAD_REFLECTED_CLASS(CCharClassAutsniperShootAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutsniperShootAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

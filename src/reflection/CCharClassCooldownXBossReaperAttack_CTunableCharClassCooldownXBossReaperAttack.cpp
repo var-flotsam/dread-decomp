@@ -9,42 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCooldownXBossReaperAttack.h"
+#include "reflected/CCharClassCooldownXBossReaperAttack/CTunableCharClassCooldownXBossReaperAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack
-namespace CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack { extern bool refl_fields_added asm("g_unk_71726d52b0"); }
-namespace CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d5288"); }
-namespace CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004b3da4"); }
-namespace CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726d52b0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726d5288");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004b3da4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossReaperAttack, bEnabled), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCooldownXBossReaperAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassCooldownXBossReaperAttack*>(obj)->~CTunableCharClassCooldownXBossReaperAttack(); }
+void* CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCooldownXBossReaperAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,25 +53,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossReaperAttack::CTunableCharClassCooldownXBossReaperAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossReaperAttack
-namespace CCharClassCooldownXBossReaperAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x100;
+void CCharClassCooldownXBossReaperAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossReaperAttack::refl_AddFields(CClass*) {}
+bool CCharClassCooldownXBossReaperAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCooldownXBossReaperAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossReaperAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossReaperAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossReaperAttack::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossReaperAttack*>(obj)->~CCharClassCooldownXBossReaperAttack(); }
+struct CCharClassCooldownXBossReaperAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossReaperAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCooldownXBossReaperAttack
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossReaperAttack, CCharClassCooldownXBossAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossReaperAttack, CCharClassCooldownXBossAttack);

@@ -7,36 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassGoliathXBurstProjectionBombsAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassGoliathXBurstProjectionBombsAttack
-namespace CCharClassGoliathXBurstProjectionBombsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fChargingTime", 0xec, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenWaves", 0xf0, (DefaultValue, 2.5f));
-    DREAD_REFLECTED_FIELD(u32, "uNumWaves", 0xf4, (DefaultValue, u32(0x3u)));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGoliathXBurstProjectionBombsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGoliathXBurstProjectionBombsAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fChargingTime", offsetof(CCharClassGoliathXBurstProjectionBombsAttack, fChargingTime), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenWaves", offsetof(CCharClassGoliathXBurstProjectionBombsAttack, fTimeBetweenWaves), (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(u32, "uNumWaves", offsetof(CCharClassGoliathXBurstProjectionBombsAttack, uNumWaves), (DefaultValue, u32(0x3u)));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+bool CCharClassGoliathXBurstProjectionBombsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassGoliathXBurstProjectionBombsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGoliathXBurstProjectionBombsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassGoliathXBurstProjectionBombsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGoliathXBurstProjectionBombsAttack::refl_Destroy(void* obj) { static_cast<CCharClassGoliathXBurstProjectionBombsAttack*>(obj)->~CCharClassGoliathXBurstProjectionBombsAttack(); }
+struct CCharClassGoliathXBurstProjectionBombsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassGoliathXBurstProjectionBombsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassGoliathXBurstProjectionBombsAttack
-DREAD_REFLECTED_CLASS(CCharClassGoliathXBurstProjectionBombsAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathXBurstProjectionBombsAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

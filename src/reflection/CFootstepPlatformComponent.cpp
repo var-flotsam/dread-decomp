@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CFootstepPlatformComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 template <class T> struct CGameLink;
 class CEntity;
@@ -26,28 +23,28 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 
 // CFootstepPlatformComponent
 base::reflection::CTypedValue fn_71007e8b58(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CFootstepPlatformComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CFootstepPlatformComponent::refl_AddAttributes(CClass*) {}
+void CFootstepPlatformComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpActivableEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x48, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpPartnerFootStepPlatformEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x88, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    DREAD_REFLECTED_FIELD(CStrId, "sCallbackOnOpened", 0xe0, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sCallbackOnClosed", 0xe8, (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sCallbackOnOpened", offsetof(CFootstepPlatformComponent, sCallbackOnOpened), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sCallbackOnClosed", offsetof(CFootstepPlatformComponent, sCallbackOnClosed), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FUNCTION_OF("CloseDoor", &base::reflection::TypeObject<void>::object, ByValue, fn_71007e8b58);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+bool CFootstepPlatformComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CFootstepPlatformComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CFootstepPlatformComponent::refl_TypeOf(const void* obj) { return *static_cast<const CFootstepPlatformComponent*>(obj)->refl_GetDynamicClass(); }
+void CFootstepPlatformComponent::refl_CopyConstruct(void*, const void*) {}
+void CFootstepPlatformComponent::refl_MoveConstruct(void*, const void*) {}
+void CFootstepPlatformComponent::refl_Destroy(void* obj) { static_cast<CFootstepPlatformComponent*>(obj)->~CFootstepPlatformComponent(); }
+void* CFootstepPlatformComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CFootstepPlatformComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CFootstepPlatformComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CFootstepPlatformComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -58,8 +55,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CFootstepPlatformComponent
-DREAD_REFLECTED_CLASS(CFootstepPlatformComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CFootstepPlatformComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

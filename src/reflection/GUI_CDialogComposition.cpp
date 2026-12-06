@@ -5,32 +5,26 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/GUI/CDialogComposition.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CDialogComposition
-namespace GUI::CDialogComposition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x320;
+void GUI::CDialogComposition::refl_AddAttributes(CClass*) {}
+void GUI::CDialogComposition::refl_AddFields(CClass*) {}
+bool GUI::CDialogComposition::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CDialogComposition::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CDialogComposition::refl_TypeOf(const void* obj) { return *static_cast<const CDialogComposition*>(obj)->refl_GetDynamicClass(); }
+void GUI::CDialogComposition::refl_Destroy(void* obj) { static_cast<CDialogComposition*>(obj)->~CDialogComposition(); }
+struct GUI::CDialogComposition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDialogComposition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CDialogComposition
-DREAD_REFLECTED_CLASS(GUI::CDialogComposition, GUI::CDisplayObjectContainer);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CDialogComposition, GUI::CDisplayObjectContainer);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

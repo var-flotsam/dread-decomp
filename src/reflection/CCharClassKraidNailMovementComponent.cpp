@@ -7,39 +7,36 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassKraidNailMovementComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassKraidNailMovementComponent
-namespace CCharClassKraidNailMovementComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fRotationFactor", 0x134, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPhase1LeftHandCloseSpeed", 0x138, (DefaultValue, 300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPhase1LeftHandFarSpeed", 0x13c, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPhase1RightHandCloseSpeed", 0x140, (DefaultValue, 300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPhase1RightHandFarSpeed", 0x144, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPhase2LeftHandSpeed", 0x148, (DefaultValue, 1800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPhase2RightHandSpeed", 0x14c, (DefaultValue, 1800.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidNailMovementComponent::refl_AddAttributes(CClass*) {}
+void CCharClassKraidNailMovementComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fRotationFactor", offsetof(CCharClassKraidNailMovementComponent, fRotationFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPhase1LeftHandCloseSpeed", offsetof(CCharClassKraidNailMovementComponent, fPhase1LeftHandCloseSpeed), (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPhase1LeftHandFarSpeed", offsetof(CCharClassKraidNailMovementComponent, fPhase1LeftHandFarSpeed), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPhase1RightHandCloseSpeed", offsetof(CCharClassKraidNailMovementComponent, fPhase1RightHandCloseSpeed), (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPhase1RightHandFarSpeed", offsetof(CCharClassKraidNailMovementComponent, fPhase1RightHandFarSpeed), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPhase2LeftHandSpeed", offsetof(CCharClassKraidNailMovementComponent, fPhase2LeftHandSpeed), (DefaultValue, 1800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPhase2RightHandSpeed", offsetof(CCharClassKraidNailMovementComponent, fPhase2RightHandSpeed), (DefaultValue, 1800.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x150;
+bool CCharClassKraidNailMovementComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassKraidNailMovementComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidNailMovementComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassKraidNailMovementComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidNailMovementComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassKraidNailMovementComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassKraidNailMovementComponent::refl_Destroy(void* obj) { static_cast<CCharClassKraidNailMovementComponent*>(obj)->~CCharClassKraidNailMovementComponent(); }
+void* CCharClassKraidNailMovementComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassKraidNailMovementComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassKraidNailMovementComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassKraidNailMovementComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -50,5 +47,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassKraidNailMovementComponent
-DREAD_REFLECTED_CLASS(CCharClassKraidNailMovementComponent, CCharClassProjectileMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidNailMovementComponent, CCharClassProjectileMovement);
+#pragma GCC diagnostic pop

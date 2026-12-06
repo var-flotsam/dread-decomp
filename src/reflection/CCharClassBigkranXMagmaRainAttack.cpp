@@ -7,39 +7,36 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassBigkranXMagmaRainAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBigkranXMagmaRainAttack
-namespace CCharClassBigkranXMagmaRainAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fTimeAttacking", 0xec, (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTargetBehindMaxTime", 0xf0, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fTargetAheadMaxDistance", 0xf4, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTargetBehindMaxDistance", 0xf8, (DefaultValue, 300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChargeLoopFarDistance", 0xfc, (DefaultValue, 550.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChargeLoopFarDistance2", 0x100, (DefaultValue, 750.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBigkranXMagmaRainAttack::refl_AddAttributes(CClass*) {}
+void CCharClassBigkranXMagmaRainAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fTimeAttacking", offsetof(CCharClassBigkranXMagmaRainAttack, fTimeAttacking), (DefaultValue, 3.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTargetBehindMaxTime", offsetof(CCharClassBigkranXMagmaRainAttack, fTargetBehindMaxTime), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTargetAheadMaxDistance", offsetof(CCharClassBigkranXMagmaRainAttack, fTargetAheadMaxDistance), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTargetBehindMaxDistance", offsetof(CCharClassBigkranXMagmaRainAttack, fTargetBehindMaxDistance), (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChargeLoopFarDistance", offsetof(CCharClassBigkranXMagmaRainAttack, fChargeLoopFarDistance), (DefaultValue, 550.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChargeLoopFarDistance2", offsetof(CCharClassBigkranXMagmaRainAttack, fChargeLoopFarDistance2), (DefaultValue, 750.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassBigkranXMagmaRainAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassBigkranXMagmaRainAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBigkranXMagmaRainAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBigkranXMagmaRainAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBigkranXMagmaRainAttack::refl_Destroy(void* obj) { static_cast<CCharClassBigkranXMagmaRainAttack*>(obj)->~CCharClassBigkranXMagmaRainAttack(); }
+struct CCharClassBigkranXMagmaRainAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBigkranXMagmaRainAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassBigkranXMagmaRainAttack
-DREAD_REFLECTED_CLASS(CCharClassBigkranXMagmaRainAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBigkranXMagmaRainAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

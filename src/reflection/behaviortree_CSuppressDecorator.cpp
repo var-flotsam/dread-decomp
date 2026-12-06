@@ -8,33 +8,30 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CSuppressDecorator.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CSuppressDecorator
-namespace behaviortree::CSuppressDecorator {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("behaviortree::SStatus::Enum", "eReturnStatus", 0x38, (DefaultValue, 5), (Description, "Status to return"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CSuppressDecorator::refl_AddAttributes(CClass*) {}
+void behaviortree::CSuppressDecorator::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("behaviortree::SStatus::Enum", "eReturnStatus", offsetof(CSuppressDecorator, eReturnStatus), (DefaultValue, 5), (Description, "Status to return"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool behaviortree::CSuppressDecorator::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CSuppressDecorator::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CSuppressDecorator::refl_TypeOf(const void* obj) { return *static_cast<const CSuppressDecorator*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CSuppressDecorator::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CSuppressDecorator::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CSuppressDecorator::refl_Destroy(void* obj) { static_cast<CSuppressDecorator*>(obj)->~CSuppressDecorator(); }
+void* behaviortree::CSuppressDecorator::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CSuppressDecorator::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CSuppressDecorator::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSuppressDecorator);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,5 +42,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CSuppressDecorator
-DREAD_REFLECTED_CLASS(behaviortree::CSuppressDecorator, behaviortree::CDecorator);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CSuppressDecorator, behaviortree::CDecorator);
+#pragma GCC diagnostic pop

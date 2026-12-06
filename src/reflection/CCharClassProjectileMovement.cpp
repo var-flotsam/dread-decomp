@@ -8,48 +8,45 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassProjectileMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassProjectileMovement
-namespace CCharClassProjectileMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetOnImpact", 0xf0, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(bool, "bUseCheckBeforeCast", 0xf8, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fGravity", 0xfc, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(bool, "bApplyGravityOnInitialSpeed", 0x100, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(CStrId, "sColliderToCheckCollisions", 0x108, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sColliderToCheckDamage", 0x110, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(bool, "bDeleteAfterCollisionProcessed", 0x118, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bAddOwnerVelocityOnBeginPlay", 0x11a, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fOwnerVelocityFactor", 0x11c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fVelocityHorizontalFriction", 0x120, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fVelocityVerticalFriction", 0x124, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(bool, "bDestroyOnImpactSpeedBooster", 0x119, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreInvulnerableEntities", 0x128, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD_OF("CCharClassProjectileMovement::EProjectileMeleeHitReaction", "eDefaultProjectileMeleeHitReaction", 0x12c, (DefaultValue, 2));
-    DREAD_REFLECTED_FIELD(bool, "bAutoCalculateSpeedForParabola", 0x130, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreMovementOnCollision", 0x131, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassProjectileMovement::refl_AddAttributes(CClass*) {}
+void CCharClassProjectileMovement::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetOnImpact", offsetof(CCharClassProjectileMovement, sCameraFXPresetOnImpact), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(bool, "bUseCheckBeforeCast", offsetof(CCharClassProjectileMovement, bUseCheckBeforeCast), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fGravity", offsetof(CCharClassProjectileMovement, fGravity), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bApplyGravityOnInitialSpeed", offsetof(CCharClassProjectileMovement, bApplyGravityOnInitialSpeed), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(CStrId, "sColliderToCheckCollisions", offsetof(CCharClassProjectileMovement, sColliderToCheckCollisions), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sColliderToCheckDamage", offsetof(CCharClassProjectileMovement, sColliderToCheckDamage), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(bool, "bDeleteAfterCollisionProcessed", offsetof(CCharClassProjectileMovement, bDeleteAfterCollisionProcessed), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bAddOwnerVelocityOnBeginPlay", offsetof(CCharClassProjectileMovement, bAddOwnerVelocityOnBeginPlay), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fOwnerVelocityFactor", offsetof(CCharClassProjectileMovement, fOwnerVelocityFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fVelocityHorizontalFriction", offsetof(CCharClassProjectileMovement, fVelocityHorizontalFriction), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fVelocityVerticalFriction", offsetof(CCharClassProjectileMovement, fVelocityVerticalFriction), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bDestroyOnImpactSpeedBooster", offsetof(CCharClassProjectileMovement, bDestroyOnImpactSpeedBooster), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreInvulnerableEntities", offsetof(CCharClassProjectileMovement, bIgnoreInvulnerableEntities), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD_OF("CCharClassProjectileMovement::EProjectileMeleeHitReaction", "eDefaultProjectileMeleeHitReaction", offsetof(CCharClassProjectileMovement, eDefaultProjectileMeleeHitReaction), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD(bool, "bAutoCalculateSpeedForParabola", offsetof(CCharClassProjectileMovement, bAutoCalculateSpeedForParabola), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreMovementOnCollision", offsetof(CCharClassProjectileMovement, bIgnoreMovementOnCollision), (DefaultValue, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x138;
+bool CCharClassProjectileMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassProjectileMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassProjectileMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassProjectileMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharClassProjectileMovement::refl_CopyConstruct(void*, const void*) {}
+void CCharClassProjectileMovement::refl_MoveConstruct(void*, const void*) {}
+void CCharClassProjectileMovement::refl_Destroy(void* obj) { static_cast<CCharClassProjectileMovement*>(obj)->~CCharClassProjectileMovement(); }
+void* CCharClassProjectileMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassProjectileMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassProjectileMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassProjectileMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -60,5 +57,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassProjectileMovement
-DREAD_REFLECTED_CLASS(CCharClassProjectileMovement, CCharClassWeaponMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassProjectileMovement, CCharClassWeaponMovement);
+#pragma GCC diagnostic pop

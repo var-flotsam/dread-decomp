@@ -7,34 +7,31 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassCooldownXBossFireBallMovementComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCooldownXBossFireBallMovementComponent
-namespace CCharClassCooldownXBossFireBallMovementComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fPreparationTime", 0x134, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMovingSpeed", 0x138, (DefaultValue, 1500.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossFireBallMovementComponent::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossFireBallMovementComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fPreparationTime", offsetof(CCharClassCooldownXBossFireBallMovementComponent, fPreparationTime), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMovingSpeed", offsetof(CCharClassCooldownXBossFireBallMovementComponent, fMovingSpeed), (DefaultValue, 1500.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x140;
+bool CCharClassCooldownXBossFireBallMovementComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossFireBallMovementComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossFireBallMovementComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossFireBallMovementComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossFireBallMovementComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossFireBallMovementComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossFireBallMovementComponent::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossFireBallMovementComponent*>(obj)->~CCharClassCooldownXBossFireBallMovementComponent(); }
+void* CCharClassCooldownXBossFireBallMovementComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossFireBallMovementComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossFireBallMovementComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossFireBallMovementComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,5 +42,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossFireBallMovementComponent
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossFireBallMovementComponent, CCharClassProjectileMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossFireBallMovementComponent, CCharClassProjectileMovement);
+#pragma GCC diagnostic pop

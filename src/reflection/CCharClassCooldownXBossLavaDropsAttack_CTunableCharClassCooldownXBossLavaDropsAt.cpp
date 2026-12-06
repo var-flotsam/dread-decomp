@@ -17,43 +17,47 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCooldownXBossLavaDropsAttack.h"
+#include "reflected/CCooldownXBossLavaDropsMovementDef.h"
+#include "reflected/CCharClassCooldownXBossLavaDropsAttack/CTunableCharClassCooldownXBossLavaDropsAttack.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace base::serialization { enum class EPersistence : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack { extern bool refl_fields_added asm("g_unk_71726d37e0"); }
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d37b8"); }
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004aa7fc"); }
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726d37e0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726d37b8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004aa7fc");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iForcedPattern", 0x24, (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLavaDropsAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iForcedPattern", offsetof(CTunableCharClassCooldownXBossLavaDropsAttack, iForcedPattern), (DefaultValue, -1));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCooldownXBossLavaDropsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassCooldownXBossLavaDropsAttack*>(obj)->~CTunableCharClassCooldownXBossLavaDropsAttack(); }
+void* CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCooldownXBossLavaDropsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -64,28 +68,24 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCooldownXBossLavaDropsMovementDef
-namespace CCooldownXBossLavaDropsMovementDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ELavaDropArm", "eArmToChange", 0x8, (DefaultValue, 1));
-    DREAD_REFLECTED_FIELD(f32, "fDelay", 0xc, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAnimSpeed", 0x10, (DefaultValue, 1.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCooldownXBossLavaDropsMovementDef::refl_AddAttributes(CClass*) {}
+void CCooldownXBossLavaDropsMovementDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("ELavaDropArm", "eArmToChange", offsetof(CCooldownXBossLavaDropsMovementDef, eArmToChange), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD(f32, "fDelay", offsetof(CCooldownXBossLavaDropsMovementDef, fDelay), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAnimSpeed", offsetof(CCooldownXBossLavaDropsMovementDef, fAnimSpeed), (DefaultValue, 1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CCooldownXBossLavaDropsMovementDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCooldownXBossLavaDropsMovementDef::refl_Hash() { return -1; }
+const base::reflection::CType& CCooldownXBossLavaDropsMovementDef::refl_TypeOf(const void* obj) { return *static_cast<const CCooldownXBossLavaDropsMovementDef*>(obj)->refl_GetDynamicClass(); }
+void CCooldownXBossLavaDropsMovementDef::refl_Destroy(void* obj) { static_cast<CCooldownXBossLavaDropsMovementDef*>(obj)->~CCooldownXBossLavaDropsMovementDef(); }
+struct CCooldownXBossLavaDropsMovementDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCooldownXBossLavaDropsMovementDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -96,8 +96,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCooldownXBossLavaDropsMovementDef
-DREAD_REFLECTED_ROOT_CLASS(CCooldownXBossLavaDropsMovementDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCooldownXBossLavaDropsMovementDef);
+#pragma GCC diagnostic pop
 
 // CCooldownXBossLavaDropsDef
 namespace CCooldownXBossLavaDropsDef {
@@ -134,24 +134,20 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_ROOT_CLASS(CCooldownXBossLavaDropsDef);
 
 // CCharClassCooldownXBossLavaDropsAttack
-namespace CCharClassCooldownXBossLavaDropsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls);
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x190;
+void CCharClassCooldownXBossLavaDropsAttack::refl_AddAttributes(CClass*) {}
+bool CCharClassCooldownXBossLavaDropsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCooldownXBossLavaDropsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLavaDropsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossLavaDropsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLavaDropsAttack::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossLavaDropsAttack*>(obj)->~CCharClassCooldownXBossLavaDropsAttack(); }
+struct CCharClassCooldownXBossLavaDropsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossLavaDropsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCooldownXBossLavaDropsAttack
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossLavaDropsAttack, CCharClassCooldownXBossAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaDropsAttack, CCharClassCooldownXBossAttack);
 
 const base::reflection::CType* fn_71004acd8c();
 const base::reflection::CType* fn_71004ad458();
@@ -180,27 +176,9 @@ void fn_71004aeec4();
 void fn_71004afde8();
 void fn_71004afe50();
 void fn_71004afe5c();
-void fn_71004afe6c();
-void fn_71004afe80();
-void fn_71004afe88();
-void fn_71004afe9c();
-void fn_71004afea4();
-void fn_71004afeb0();
-void fn_71004afebc();
-void fn_71004afec0();
-void fn_71004afed4();
 void fn_71004b0058();
 void fn_71004b00c0();
 void fn_71004b00cc();
-void fn_71004b00dc();
-void fn_71004b00f0();
-void fn_71004b00f8();
-void fn_71004b010c();
-void fn_71004b0114();
-void fn_71004b0120();
-void fn_71004b012c();
-void fn_71004b0130();
-void fn_71004b0144();
 void fn_71004b23e0();
 void fn_71004b23e8();
 void fn_71004b2448();
@@ -223,60 +201,34 @@ void fn_71004b2f74();
 void fn_71004b2f80();
 void fn_71004b2f98();
 void fn_71004b3040();
-struct UnkRefl_fn_71004afc78;
-struct UnkRefl_fn_71004acd8c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71004afc78> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71004afe9c;
-    static constexpr SlotFn copy_construct = &fn_71004afea4;
-    static constexpr SlotFn move_construct = &fn_71004afeb0;
-    static constexpr SlotFn destroy = &fn_71004afebc;
-    static constexpr SlotFn copy_assign = &fn_71004afec0;
-    static constexpr SlotFn move_assign = &fn_71004afed4;
-    static constexpr SlotFn equals = &fn_71004afe6c;
-    static constexpr SlotFn hash = &fn_71004afe80;
-    static constexpr SlotFn type_of = &fn_71004afe88;
     static constexpr SlotFn get = &fn_71004afde8;
     static constexpr SlotFn set = &fn_71004afe50;
     static constexpr SlotFn increment = &fn_71004afe5c;
     static const CType* pointee() { return CCooldownXBossLavaDropsMovementDef::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71004acd8c> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementIterator";
-    using Init = UnkRefl_fn_71004afc78;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71004afc78*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71004acd8c>();
-struct UnkRefl_fn_71004afee8;
-struct UnkRefl_fn_71004ace68;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71004afee8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71004b010c;
-    static constexpr SlotFn copy_construct = &fn_71004b0114;
-    static constexpr SlotFn move_construct = &fn_71004b0120;
-    static constexpr SlotFn destroy = &fn_71004b012c;
-    static constexpr SlotFn copy_assign = &fn_71004b0130;
-    static constexpr SlotFn move_assign = &fn_71004b0144;
-    static constexpr SlotFn equals = &fn_71004b00dc;
-    static constexpr SlotFn hash = &fn_71004b00f0;
-    static constexpr SlotFn type_of = &fn_71004b00f8;
     static constexpr SlotFn get = &fn_71004b0058;
     static constexpr SlotFn set = &fn_71004b00c0;
     static constexpr SlotFn increment = &fn_71004b00cc;
     static const CType* pointee() { return CCooldownXBossLavaDropsMovementDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71004ace68> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator";
-    using Init = UnkRefl_fn_71004afee8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71004afee8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71004ace68>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<CCooldownXBossLavaDropsMovementDef>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_71004adb24;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_71004adb24> {

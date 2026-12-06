@@ -9,13 +9,12 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "reflected/CCharClassEventScenarioComponent.h"
+#include "reflected/CEventScenarioComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CCharClassEventScenarioComponent
 void CCharClassEventScenarioComponent::refl_AddAttributes(CClass*) {}
@@ -43,39 +42,39 @@ struct CCharClassEventScenarioComponent::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEventScenarioComponent, CCharClassComponent);
 
 // CEventScenarioComponent
-namespace CEventScenarioComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vEventActors", 0x108);
-    DREAD_REFLECTED_FIELD(CStrId, "sIdleAction", 0xd8);
-    DREAD_REFLECTED_FIELD(CStrId, "sReactionAction", 0xe0);
-    DREAD_REFLECTED_FIELD(CStrId, "sFinishedAction", 0xe8);
-    DREAD_REFLECTED_FIELD(CStrId, "sRecoveryAction", 0xf0);
-    DREAD_REFLECTED_FIELD(bool, "bPersistent", 0x1e4);
-    DREAD_REFLECTED_FIELD(bool, "bDisableOnXParasite", 0x1e5);
-    DREAD_REFLECTED_FIELD(bool, "bDisableOnCoolDown", 0x1e6);
-    DREAD_REFLECTED_FIELD(bool, "bReactOnFireOnly", 0x1e9);
-    DREAD_REFLECTED_FIELD(bool, "bReactOnEnemies", 0x1ea);
-    DREAD_REFLECTED_FIELD(bool, "bReactToSamus", 0x1e7, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreSamusWithOC", 0x1e8, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bReactToSamusFiring", 0x1eb, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bReactToFireImpact", 0x1ec, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fTimeForRecoveryOnStay", 0x1d0, (MinValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeForRecoveryOnExit", 0x1d4, (MinValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fInitRelaxFrame", 0x1e0, (MinValue, 0.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEventScenarioComponent::refl_AddAttributes(CClass*) {}
+void CEventScenarioComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "vEventActors", offsetof(CEventScenarioComponent, vEventActors));
+    DREAD_REFLECTED_FIELD(CStrId, "sIdleAction", offsetof(CEventScenarioComponent, sIdleAction));
+    DREAD_REFLECTED_FIELD(CStrId, "sReactionAction", offsetof(CEventScenarioComponent, sReactionAction));
+    DREAD_REFLECTED_FIELD(CStrId, "sFinishedAction", offsetof(CEventScenarioComponent, sFinishedAction));
+    DREAD_REFLECTED_FIELD(CStrId, "sRecoveryAction", offsetof(CEventScenarioComponent, sRecoveryAction));
+    DREAD_REFLECTED_FIELD(bool, "bPersistent", offsetof(CEventScenarioComponent, bPersistent));
+    DREAD_REFLECTED_FIELD(bool, "bDisableOnXParasite", offsetof(CEventScenarioComponent, bDisableOnXParasite));
+    DREAD_REFLECTED_FIELD(bool, "bDisableOnCoolDown", offsetof(CEventScenarioComponent, bDisableOnCoolDown));
+    DREAD_REFLECTED_FIELD(bool, "bReactOnFireOnly", offsetof(CEventScenarioComponent, bReactOnFireOnly));
+    DREAD_REFLECTED_FIELD(bool, "bReactOnEnemies", offsetof(CEventScenarioComponent, bReactOnEnemies));
+    DREAD_REFLECTED_FIELD(bool, "bReactToSamus", offsetof(CEventScenarioComponent, bReactToSamus), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreSamusWithOC", offsetof(CEventScenarioComponent, bIgnoreSamusWithOC), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bReactToSamusFiring", offsetof(CEventScenarioComponent, bReactToSamusFiring), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bReactToFireImpact", offsetof(CEventScenarioComponent, bReactToFireImpact), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fTimeForRecoveryOnStay", offsetof(CEventScenarioComponent, fTimeForRecoveryOnStay), (MinValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeForRecoveryOnExit", offsetof(CEventScenarioComponent, fTimeForRecoveryOnExit), (MinValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fInitRelaxFrame", offsetof(CEventScenarioComponent, fInitRelaxFrame), (MinValue, 0.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1f0;
+bool CEventScenarioComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CEventScenarioComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CEventScenarioComponent::refl_TypeOf(const void* obj) { return *static_cast<const CEventScenarioComponent*>(obj)->refl_GetDynamicClass(); }
+void CEventScenarioComponent::refl_Destroy(void* obj) { static_cast<CEventScenarioComponent*>(obj)->~CEventScenarioComponent(); }
+struct CEventScenarioComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEventScenarioComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CEventScenarioComponent
-DREAD_REFLECTED_CLASS(CEventScenarioComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CEventScenarioComponent, CComponent);
+#pragma GCC diagnostic pop

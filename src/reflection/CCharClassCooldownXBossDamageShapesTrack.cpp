@@ -13,39 +13,34 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassCooldownXBossDamageShapesTrack.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CCharClassCooldownXBossDamageShapesTrack
 base::reflection::CTypedValue fn_7100c13308(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100c12908(CFunction* fn, const char* name);
-namespace CCharClassCooldownXBossDamageShapesTrack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossDamageShapesTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Activate Damage Logic Shapes");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("AI", true));
 }
-void refl_AddFields(CClass* cls) {
+void CCharClassCooldownXBossDamageShapesTrack::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_sLogicShapesEnabled_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100c13308);
     DREAD_REFLECTED_FUNCTION("_m_sLogicShapesEnabled_SetterFunction")
         fn_7100c12908(fn, "_m_sLogicShapesEnabled_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLogicShapesEnabled", (DefaultValue, CStrId(CStrId::Empty())), (Description, "Logic Shapes Enabled"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDamageID", 0x48, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", 0x50, (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(CStrId, "sDamageID", offsetof(CCharClassCooldownXBossDamageShapesTrack, sDamageID), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassCooldownXBossDamageShapesTrack, eDamageStrength), (DefaultValue, 0));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x58;
+bool CCharClassCooldownXBossDamageShapesTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCooldownXBossDamageShapesTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossDamageShapesTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossDamageShapesTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossDamageShapesTrack::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossDamageShapesTrack*>(obj)->~CCharClassCooldownXBossDamageShapesTrack(); }
+struct CCharClassCooldownXBossDamageShapesTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossDamageShapesTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -54,5 +49,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCooldownXBossDamageShapesTrack
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossDamageShapesTrack, base::global::timeline::CTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossDamageShapesTrack, base::global::timeline::CTrack);
+#pragma GCC diagnostic pop

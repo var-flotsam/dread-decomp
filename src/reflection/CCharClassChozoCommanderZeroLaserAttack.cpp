@@ -7,42 +7,39 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderZeroLaserAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderZeroLaserAttack
-namespace CCharClassChozoCommanderZeroLaserAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fHeight", 0xf0, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAimingAngle", 0xf4, (DefaultValue, -10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinTrackingTime", 0xf8, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTrackingTime", 0xfc, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChargingTime", 0x100, (DefaultValue, 0.3f));
-    DREAD_REFLECTED_FIELD(f32, "fShootingTime", 0x104, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinXDistToAttack", 0x108, (DefaultValue, 250.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinYDistToAttack", 0x10c, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinXDistToShot", 0x110, (DefaultValue, 200.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderZeroLaserAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderZeroLaserAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fHeight", offsetof(CCharClassChozoCommanderZeroLaserAttack, fHeight), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAimingAngle", offsetof(CCharClassChozoCommanderZeroLaserAttack, fAimingAngle), (DefaultValue, -10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinTrackingTime", offsetof(CCharClassChozoCommanderZeroLaserAttack, fMinTrackingTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTrackingTime", offsetof(CCharClassChozoCommanderZeroLaserAttack, fMaxTrackingTime), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChargingTime", offsetof(CCharClassChozoCommanderZeroLaserAttack, fChargingTime), (DefaultValue, 0.3f));
+    DREAD_REFLECTED_FIELD(f32, "fShootingTime", offsetof(CCharClassChozoCommanderZeroLaserAttack, fShootingTime), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinXDistToAttack", offsetof(CCharClassChozoCommanderZeroLaserAttack, fMinXDistToAttack), (DefaultValue, 250.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinYDistToAttack", offsetof(CCharClassChozoCommanderZeroLaserAttack, fMinYDistToAttack), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinXDistToShot", offsetof(CCharClassChozoCommanderZeroLaserAttack, fMinXDistToShot), (DefaultValue, 200.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x118;
+bool CCharClassChozoCommanderZeroLaserAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderZeroLaserAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderZeroLaserAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderZeroLaserAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderZeroLaserAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderZeroLaserAttack*>(obj)->~CCharClassChozoCommanderZeroLaserAttack(); }
+struct CCharClassChozoCommanderZeroLaserAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderZeroLaserAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderZeroLaserAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderZeroLaserAttack, CCharClassChozoCommanderAirAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderZeroLaserAttack, CCharClassChozoCommanderAirAttack);
+#pragma GCC diagnostic pop

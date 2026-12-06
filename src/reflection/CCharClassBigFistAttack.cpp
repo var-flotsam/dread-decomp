@@ -9,65 +9,60 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassBigFistAttack.h"
+#include "reflected/CCharClassBigFistAttack/CTunableCharClassBigFistAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBigFistAttack
-namespace CCharClassBigFistAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassBigFistAttack::refl_AddAttributes(CClass*) {}
+void CCharClassBigFistAttack::refl_AddFields(CClass*) {}
+bool CCharClassBigFistAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassBigFistAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBigFistAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBigFistAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBigFistAttack::refl_Destroy(void* obj) { static_cast<CCharClassBigFistAttack*>(obj)->~CCharClassBigFistAttack(); }
+struct CCharClassBigFistAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBigFistAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassBigFistAttack
-DREAD_REFLECTED_CLASS(CCharClassBigFistAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBigFistAttack, CCharClassAttack);
 
 // CCharClassBigFistAttack::CTunableCharClassBigFistAttack
-namespace CCharClassBigFistAttack::CTunableCharClassBigFistAttack { extern bool refl_fields_added asm("g_unk_71726c06e0"); }
-namespace CCharClassBigFistAttack::CTunableCharClassBigFistAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c06a8"); }
-namespace CCharClassBigFistAttack::CTunableCharClassBigFistAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003e25c0"); }
-namespace CCharClassBigFistAttack::CTunableCharClassBigFistAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726c06e0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726c06a8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003e25c0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_AddAttributes(CClass*) {}
+void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f), (ShowInDevConfig, true), (Description, "Min attack distance"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|BigFist"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 300.0f), (ShowInDevConfig, true), (Description, "Max attack distance"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|BigFist"));
-    DREAD_REFLECTED_FIELD(f32, "fPostAttackLoopDuration", 0x2c, (DefaultValue, 0.8f), (ShowInDevConfig, true), (Description, "Post attack loop duration"), (MinValue, 0.0f), (MaxValue, 30.0f), (ControlFloatStep, 0.2f), (InternalDevTag, "RegularEnemies|BigFist"));
-    DREAD_REFLECTED_FIELD(f32, "fFrontSpaceToForbidAttack", 0x30, (DefaultValue, 250.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassBigFistAttack, fMinAttackDistance), (DefaultValue, -1.0f), (ShowInDevConfig, true), (Description, "Min attack distance"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|BigFist"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassBigFistAttack, fMaxAttackDistance), (DefaultValue, 300.0f), (ShowInDevConfig, true), (Description, "Max attack distance"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|BigFist"));
+    DREAD_REFLECTED_FIELD(f32, "fPostAttackLoopDuration", offsetof(CTunableCharClassBigFistAttack, fPostAttackLoopDuration), (DefaultValue, 0.8f), (ShowInDevConfig, true), (Description, "Post attack loop duration"), (MinValue, 0.0f), (MaxValue, 30.0f), (ControlFloatStep, 0.2f), (InternalDevTag, "RegularEnemies|BigFist"));
+    DREAD_REFLECTED_FIELD(f32, "fFrontSpaceToForbidAttack", offsetof(CTunableCharClassBigFistAttack, fFrontSpaceToForbidAttack), (DefaultValue, 250.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "BigFist");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassBigFistAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassBigFistAttack*>(obj)->~CTunableCharClassBigFistAttack(); }
+void* CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassBigFistAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -78,5 +73,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassBigFistAttack::CTunableCharClassBigFistAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassBigFistAttack::CTunableCharClassBigFistAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBigFistAttack::CTunableCharClassBigFistAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

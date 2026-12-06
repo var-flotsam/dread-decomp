@@ -7,35 +7,32 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CBoolTunableButton.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CBoolTunableButton
-namespace GUI::CBoolTunableButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bTunableValue", 0x2b0, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableCallback", 0x2c8, (DefaultValue, ""));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CBoolTunableButton::refl_AddAttributes(CClass*) {}
+void GUI::CBoolTunableButton::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bTunableValue", offsetof(CBoolTunableButton, bTunableValue), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableCallback", offsetof(CBoolTunableButton, sTunableCallback), (DefaultValue, ""));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2d0;
+bool GUI::CBoolTunableButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CBoolTunableButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CBoolTunableButton::refl_TypeOf(const void* obj) { return *static_cast<const CBoolTunableButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CBoolTunableButton::refl_Destroy(void* obj) { static_cast<CBoolTunableButton*>(obj)->~CBoolTunableButton(); }
+struct GUI::CBoolTunableButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CBoolTunableButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CBoolTunableButton
-DREAD_REFLECTED_CLASS(GUI::CBoolTunableButton, GUI::CButton);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CBoolTunableButton, GUI::CButton);
+#pragma GCC diagnostic pop

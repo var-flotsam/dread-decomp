@@ -13,11 +13,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassWeaponMovement.h"
 namespace base::global { class CRntString; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CRntString>::Get();
 namespace base::global { class CStrId; }
@@ -30,9 +27,10 @@ base::reflection::CTypedValue fn_7100ab3af0(void* data, void* object, base::refl
 void fn_7100ab35a8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100ab3bb4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100ab3724(CFunction* fn, const char* name);
-namespace CCharClassWeaponMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassWeaponMovement::refl_AddAttributes(CClass*) {}
+void CCharClassWeaponMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_sDamageID_GetterFunction", &base::reflection::PrimitiveType<base::global::CRntString>::Get(), ByConstReference, fn_7100ab3a44);
     DREAD_REFLECTED_FUNCTION("_m_sDamageID_SetterFunction")
         fn_7100ab342c(fn, "_m_sDamageID_SetterFunction");
@@ -41,30 +39,29 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_sDamageSource_SetterFunction")
         fn_7100ab35a8(fn, "_m_sDamageSource_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::global::CRntString, "sDamageSource");
-    DREAD_REFLECTED_FIELD_OF("EDamageType", "eDamageType", 0xcc, (DefaultValue, 0), (Description, base::global::CRntString("")));
-    DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", 0xd0, (DefaultValue, 0), (Description, base::global::CRntString("")));
-    DREAD_REFLECTED_FIELD(f32, "fSpeed", 0xd4, (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD_OF("EDamageType", "eDamageType", offsetof(CCharClassWeaponMovement, eDamageType), (DefaultValue, 0), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD_OF("EDamageStrength", "eDamageStrength", offsetof(CCharClassWeaponMovement, eDamageStrength), (DefaultValue, 0), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD(f32, "fSpeed", offsetof(CCharClassWeaponMovement, fSpeed), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FUNCTION_OF("_sCollisionMask_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_7100ab3bb4);
     DREAD_REFLECTED_FUNCTION("_sCollisionMask_SetterFunction")
         fn_7100ab3724(fn, "_sCollisionMask_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sCollisionMask", (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(bool, "bWantsProcessBreakableTileHit", 0xe4, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD_OF("EForcedDamageMode", "eForcedDamageMode", 0xe8, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(bool, "bSetHitPosOnCollisionProcessed", 0xec, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bAllowMultipleHitsToSameEntity", 0xed, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreSamusCannonImpactDuringMelee", 0xee, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bWantsProcessBreakableTileHit", offsetof(CCharClassWeaponMovement, bWantsProcessBreakableTileHit), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD_OF("EForcedDamageMode", "eForcedDamageMode", offsetof(CCharClassWeaponMovement, eForcedDamageMode), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(bool, "bSetHitPosOnCollisionProcessed", offsetof(CCharClassWeaponMovement, bSetHitPosOnCollisionProcessed), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bAllowMultipleHitsToSameEntity", offsetof(CCharClassWeaponMovement, bAllowMultipleHitsToSameEntity), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreSamusCannonImpactDuringMelee", offsetof(CCharClassWeaponMovement, bIgnoreSamusCannonImpactDuringMelee), (DefaultValue, true));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+bool CCharClassWeaponMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassWeaponMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassWeaponMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassWeaponMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharClassWeaponMovement::refl_CopyConstruct(void*, const void*) {}
+void CCharClassWeaponMovement::refl_MoveConstruct(void*, const void*) {}
+void CCharClassWeaponMovement::refl_Destroy(void* obj) { static_cast<CCharClassWeaponMovement*>(obj)->~CCharClassWeaponMovement(); }
+void* CCharClassWeaponMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassWeaponMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassWeaponMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassWeaponMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -75,5 +72,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassWeaponMovement
-DREAD_REFLECTED_CLASS(CCharClassWeaponMovement, CCharClassMovementComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassWeaponMovement, CCharClassMovementComponent);
+#pragma GCC diagnostic pop

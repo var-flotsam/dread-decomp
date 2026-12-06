@@ -14,11 +14,9 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CCentralUnitWeightedEdges.h"
+#include "base/reflection/ValueOps.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -26,30 +24,30 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCentralUnitWeightedEdges
-namespace CCentralUnitWeightedEdges {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sId", 0x8, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCentralUnitWeightedEdges::refl_AddAttributes(CClass*) {}
+void CCentralUnitWeightedEdges::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(CCentralUnitWeightedEdges, sId), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field1 = AddReflectedField(cls, CStrId("pLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x10, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
-    DREAD_REFLECTED_FIELD(f32, "fFactorToAdd", 0x50, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFactorToMultiply", 0x54, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFactorToAdd", offsetof(CCentralUnitWeightedEdges, fFactorToAdd), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFactorToMultiply", offsetof(CCentralUnitWeightedEdges, fFactorToMultiply), (DefaultValue, 1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xc0;
+bool CCentralUnitWeightedEdges::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCentralUnitWeightedEdges::refl_Hash() { return -1; }
+const base::reflection::CType& CCentralUnitWeightedEdges::refl_TypeOf(const void* obj) { return *static_cast<const CCentralUnitWeightedEdges*>(obj)->refl_GetDynamicClass(); }
+void CCentralUnitWeightedEdges::refl_Destroy(void* obj) { static_cast<CCentralUnitWeightedEdges*>(obj)->~CCentralUnitWeightedEdges(); }
+struct CCentralUnitWeightedEdges::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCentralUnitWeightedEdges);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCentralUnitWeightedEdges
-DREAD_REFLECTED_ROOT_CLASS(CCentralUnitWeightedEdges);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCentralUnitWeightedEdges);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -65,15 +63,6 @@ void refl_UnkStaticsUse_710076a0f8(void** out) {
 void fn_710077658c();
 void fn_71007765f4();
 void fn_7100776600();
-void fn_7100776610();
-void fn_7100776624();
-void fn_710077662c();
-void fn_7100776640();
-void fn_7100776648();
-void fn_7100776654();
-void fn_7100776660();
-void fn_7100776664();
-void fn_7100776678();
 void fn_71007767ec();
 void fn_7100776854();
 void fn_7100776878();
@@ -84,33 +73,20 @@ void fn_71007768ac();
 void fn_71007768b4();
 void fn_71007768c4();
 void fn_71007768e4();
-struct UnkRefl_fn_710077641c;
-struct UnkRefl_fn_710076a7d0;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710077641c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CCentralUnitWeightedEdges*>::TypeOf(const void*) { return *base::reflection::PointerType<CCentralUnitWeightedEdges*>::Get(); }
+template struct base::reflection::ValueOps<CCentralUnitWeightedEdges*>;
+template <>
+struct base::reflection::PointerTypeDescription<CCentralUnitWeightedEdges*> : base::reflection::ValueOpsDescription<CCentralUnitWeightedEdges*> {
+    static constexpr const char* name = "CCentralUnitWeightedEdges*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100776640;
-    static constexpr SlotFn copy_construct = &fn_7100776648;
-    static constexpr SlotFn move_construct = &fn_7100776654;
-    static constexpr SlotFn destroy = &fn_7100776660;
-    static constexpr SlotFn copy_assign = &fn_7100776664;
-    static constexpr SlotFn move_assign = &fn_7100776678;
-    static constexpr SlotFn equals = &fn_7100776610;
-    static constexpr SlotFn hash = &fn_7100776624;
-    static constexpr SlotFn type_of = &fn_710077662c;
     static constexpr SlotFn get = &fn_710077658c;
     static constexpr SlotFn set = &fn_71007765f4;
     static constexpr SlotFn increment = &fn_7100776600;
     static const CType* pointee() { return CCentralUnitWeightedEdges::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_710076a7d0> {
-    static constexpr const char* name = "CCentralUnitWeightedEdges*";
-    using Init = UnkRefl_fn_710077641c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710077641c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_710076a7d0>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CCentralUnitWeightedEdges**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CCentralUnitWeightedEdges*>::Get();
 struct UnkRefl_fn_710077668c;
 struct UnkRefl_fn_710076a8ac;
 template <>

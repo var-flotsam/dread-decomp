@@ -12,43 +12,40 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/GUI/CPowerDescriptionButton.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // GUI::CPowerDescriptionButton
 base::reflection::CTypedValue fn_7100b631e8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100b62574(CFunction* fn, const char* name);
-namespace GUI::CPowerDescriptionButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CPowerDescriptionButton::refl_AddAttributes(CClass*) {}
+void GUI::CPowerDescriptionButton::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_sLabelName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByValue, fn_7100b631e8);
     DREAD_REFLECTED_FUNCTION("_m_sLabelName_SetterFunction")
         fn_7100b62574(fn, "_m_sLabelName_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sLabelName");
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPowerName", 0x2a8);
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPowerDescription", 0x2d8);
-    DREAD_REFLECTED_FIELD(CStrId, "sPowerImage", 0x310);
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPowerName", offsetof(CPowerDescriptionButton, sPowerName));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sPowerDescription", offsetof(CPowerDescriptionButton, sPowerDescription));
+    DREAD_REFLECTED_FIELD(CStrId, "sPowerImage", offsetof(CPowerDescriptionButton, sPowerImage));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x330;
+bool GUI::CPowerDescriptionButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CPowerDescriptionButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CPowerDescriptionButton::refl_TypeOf(const void* obj) { return *static_cast<const CPowerDescriptionButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CPowerDescriptionButton::refl_Destroy(void* obj) { static_cast<CPowerDescriptionButton*>(obj)->~CPowerDescriptionButton(); }
+struct GUI::CPowerDescriptionButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPowerDescriptionButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CPowerDescriptionButton
-DREAD_REFLECTED_CLASS(GUI::CPowerDescriptionButton, GUI::CButton);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CPowerDescriptionButton, GUI::CButton);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

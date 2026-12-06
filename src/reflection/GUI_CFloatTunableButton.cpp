@@ -7,38 +7,35 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CFloatTunableButton.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CFloatTunableButton
-namespace GUI::CFloatTunableButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fTunableValue", 0x2b0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTunableIncrement", 0x2b4, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fTunableMin", 0x2b8, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTunableMax", 0x2bc, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableCallback", 0x2d0, (DefaultValue, ""));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CFloatTunableButton::refl_AddAttributes(CClass*) {}
+void GUI::CFloatTunableButton::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fTunableValue", offsetof(CFloatTunableButton, fTunableValue), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTunableIncrement", offsetof(CFloatTunableButton, fTunableIncrement), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fTunableMin", offsetof(CFloatTunableButton, fTunableMin), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTunableMax", offsetof(CFloatTunableButton, fTunableMax), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableCallback", offsetof(CFloatTunableButton, sTunableCallback), (DefaultValue, ""));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2d8;
+bool GUI::CFloatTunableButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CFloatTunableButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CFloatTunableButton::refl_TypeOf(const void* obj) { return *static_cast<const CFloatTunableButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CFloatTunableButton::refl_Destroy(void* obj) { static_cast<CFloatTunableButton*>(obj)->~CFloatTunableButton(); }
+struct GUI::CFloatTunableButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CFloatTunableButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CFloatTunableButton
-DREAD_REFLECTED_CLASS(GUI::CFloatTunableButton, GUI::CButton);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CFloatTunableButton, GUI::CButton);
+#pragma GCC diagnostic pop

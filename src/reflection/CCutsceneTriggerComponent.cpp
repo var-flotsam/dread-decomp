@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CCutsceneTriggerComponent.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -24,22 +21,22 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCutsceneTriggerComponent
-namespace CCutsceneTriggerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCutsceneTriggerComponent::refl_AddAttributes(CClass*) {}
+void CCutsceneTriggerComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("lnkTargetCutsceneActor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0xac0, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 5);
-    DREAD_REFLECTED_FIELD(bool, "bOneShot", 0xb00, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bOneShot", offsetof(CCutsceneTriggerComponent, bOneShot), (DefaultValue, true));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb08;
+bool CCutsceneTriggerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCutsceneTriggerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCutsceneTriggerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCutsceneTriggerComponent*>(obj)->refl_GetDynamicClass(); }
+void CCutsceneTriggerComponent::refl_Destroy(void* obj) { static_cast<CCutsceneTriggerComponent*>(obj)->~CCutsceneTriggerComponent(); }
+void* CCutsceneTriggerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCutsceneTriggerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCutsceneTriggerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCutsceneTriggerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,5 +45,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCutsceneTriggerComponent
-DREAD_REFLECTED_CLASS(CCutsceneTriggerComponent, CBaseTriggerComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCutsceneTriggerComponent, CBaseTriggerComponent);
+#pragma GCC diagnostic pop

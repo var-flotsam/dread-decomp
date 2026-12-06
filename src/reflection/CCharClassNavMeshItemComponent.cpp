@@ -8,35 +8,32 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassNavMeshItemComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassNavMeshItemComponent
-namespace CCharClassNavMeshItemComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sInitialStage", 0x58, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("ENavMeshItemType", "eType", 0x60, (DefaultValue, 0), (Description, "Type (Static, Dynamic or Destructible)"));
-    DREAD_REFLECTED_FIELD(bool, "bConnectSubareas", 0x64, (DefaultValue, false), (Description, "Connect subareas?"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassNavMeshItemComponent::refl_AddAttributes(CClass*) {}
+void CCharClassNavMeshItemComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sInitialStage", offsetof(CCharClassNavMeshItemComponent, sInitialStage), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("ENavMeshItemType", "eType", offsetof(CCharClassNavMeshItemComponent, eType), (DefaultValue, 0), (Description, "Type (Static, Dynamic or Destructible)"));
+    DREAD_REFLECTED_FIELD(bool, "bConnectSubareas", offsetof(CCharClassNavMeshItemComponent, bConnectSubareas), (DefaultValue, false), (Description, "Connect subareas?"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CCharClassNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassNavMeshItemComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassNavMeshItemComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassNavMeshItemComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassNavMeshItemComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassNavMeshItemComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassNavMeshItemComponent::refl_Destroy(void* obj) { static_cast<CCharClassNavMeshItemComponent*>(obj)->~CCharClassNavMeshItemComponent(); }
+void* CCharClassNavMeshItemComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassNavMeshItemComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassNavMeshItemComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassNavMeshItemComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -47,5 +44,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassNavMeshItemComponent
-DREAD_REFLECTED_CLASS(CCharClassNavMeshItemComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassNavMeshItemComponent, CCharClassComponent);
+#pragma GCC diagnostic pop

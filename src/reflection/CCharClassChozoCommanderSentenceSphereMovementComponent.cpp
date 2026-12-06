@@ -12,40 +12,37 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassChozoCommanderSentenceSphereMovementComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassChozoCommanderSentenceSphereMovementComponent
 base::reflection::CTypedValue fn_7100459370(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71004590e4(CFunction* fn, const char* name);
-namespace CCharClassChozoCommanderSentenceSphereMovementComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_fRotationSpeedDeg_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100459370);
     DREAD_REFLECTED_FUNCTION("_m_fRotationSpeedDeg_SetterFunction")
         fn_71004590e4(fn, "_m_fRotationSpeedDeg_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fRotationSpeedDeg", (DefaultValue, 90.0f));
-    DREAD_REFLECTED_FIELD(f32, "fInitialRadius", 0x13c, (DefaultValue, 30.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinRadius", 0x140, (DefaultValue, 90.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxRadius", 0x144, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToReachMinRadius", 0x148, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToReachMaxRadius", 0x14c, (DefaultValue, 4.0f));
+    DREAD_REFLECTED_FIELD(f32, "fInitialRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fInitialRadius), (DefaultValue, 30.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fMinRadius), (DefaultValue, 90.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fMaxRadius), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToReachMinRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fTimeToReachMinRadius), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToReachMaxRadius", offsetof(CCharClassChozoCommanderSentenceSphereMovementComponent, fTimeToReachMaxRadius), (DefaultValue, 4.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x150;
+bool CCharClassChozoCommanderSentenceSphereMovementComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoCommanderSentenceSphereMovementComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderSentenceSphereMovementComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderSentenceSphereMovementComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoCommanderSentenceSphereMovementComponent::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderSentenceSphereMovementComponent*>(obj)->~CCharClassChozoCommanderSentenceSphereMovementComponent(); }
+void* CCharClassChozoCommanderSentenceSphereMovementComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoCommanderSentenceSphereMovementComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoCommanderSentenceSphereMovementComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderSentenceSphereMovementComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,5 +53,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoCommanderSentenceSphereMovementComponent
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderSentenceSphereMovementComponent, CCharClassProjectileMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderSentenceSphereMovementComponent, CCharClassProjectileMovement);
+#pragma GCC diagnostic pop

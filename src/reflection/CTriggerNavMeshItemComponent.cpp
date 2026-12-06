@@ -7,32 +7,27 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CTriggerNavMeshItemComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CTriggerNavMeshItemComponent
 void fn_71009c6d90(CFunction* fn, const char* name);
-namespace CTriggerNavMeshItemComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CTriggerNavMeshItemComponent::refl_AddAttributes(CClass*) {}
+void CTriggerNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateTriggerStage")
         fn_71009c6d90(fn, "CreateTriggerStage");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1c8;
+bool CTriggerNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CTriggerNavMeshItemComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CTriggerNavMeshItemComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTriggerNavMeshItemComponent*>(obj)->refl_GetDynamicClass(); }
+void CTriggerNavMeshItemComponent::refl_MoveConstruct(void*, const void*) {}
+void CTriggerNavMeshItemComponent::refl_Destroy(void* obj) { static_cast<CTriggerNavMeshItemComponent*>(obj)->~CTriggerNavMeshItemComponent(); }
+struct CTriggerNavMeshItemComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTriggerNavMeshItemComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -40,8 +35,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CTriggerNavMeshItemComponent
-DREAD_REFLECTED_CLASS(CTriggerNavMeshItemComponent, CNavMeshItemComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CTriggerNavMeshItemComponent, CNavMeshItemComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

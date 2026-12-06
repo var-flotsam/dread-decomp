@@ -13,9 +13,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CBreakableScenarioComponent.h"
 #include "reflected/CCharClassBreakableScenarioComponent.h"
 namespace gameeditor { enum class EEditorModeDataFlow : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
@@ -57,26 +56,26 @@ struct CCharClassBreakableScenarioComponent::refl_Description : ClassDescription
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBreakableScenarioComponent, CCharClassComponent);
 
 // CBreakableScenarioComponent
-namespace CBreakableScenarioComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", 0x48);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CBreakableScenarioComponent::refl_AddAttributes(CClass*) {}
+void CBreakableScenarioComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", offsetof(CBreakableScenarioComponent, aVignettes));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x88;
+bool CBreakableScenarioComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CBreakableScenarioComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CBreakableScenarioComponent::refl_TypeOf(const void* obj) { return *static_cast<const CBreakableScenarioComponent*>(obj)->refl_GetDynamicClass(); }
+void CBreakableScenarioComponent::refl_Destroy(void* obj) { static_cast<CBreakableScenarioComponent*>(obj)->~CBreakableScenarioComponent(); }
+struct CBreakableScenarioComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CBreakableScenarioComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CBreakableScenarioComponent
-DREAD_REFLECTED_CLASS(CBreakableScenarioComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CBreakableScenarioComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

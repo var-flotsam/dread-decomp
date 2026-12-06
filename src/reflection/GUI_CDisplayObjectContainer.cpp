@@ -16,11 +16,9 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/GUI/CDisplayObjectContainer.h"
+#include "base/reflection/ValueOps.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // GUI::CDisplayObjectContainer
@@ -30,19 +28,20 @@ void fn_71011d8980(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011dc5bc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011d8af8(CFunction* fn, const char* name);
 void fn_71011d8bac(CFunction* fn, const char* name);
-namespace GUI::CDisplayObjectContainer {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CDisplayObjectContainer::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x10202u);
 }
-void refl_AddFields(CClass* cls) {
+void GUI::CDisplayObjectContainer::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddChild")
         fn_71011d8690(fn, "AddChild");
     DREAD_REFLECTED_FUNCTION("FindChild")
         fn_71011d8808(fn, "FindChild");
     DREAD_REFLECTED_FUNCTION("FindDescendant")
         fn_71011d8980(fn, "FindDescendant");
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sChildToFocus", 0x190, (DefaultValue, base::global::CRntString("ListComposition")));
-    DREAD_REFLECTED_FIELD_OF("base::global::CPooledList<GUI::CDisplayObject*>", "lstChildren", 0x1c0, (CreateElement, CStrId("AddDisplayObj", true)), (DeleteElement, CStrId("DeleteDO", true)), (AfterElementDeserialization, CStrId("AfterChildrenListDeserialization", true)));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sChildToFocus", offsetof(CDisplayObjectContainer, sChildToFocus), (DefaultValue, base::global::CRntString("ListComposition")));
+    DREAD_REFLECTED_FIELD_OF("base::global::CPooledList<GUI::CDisplayObject*>", "lstChildren", offsetof(CDisplayObjectContainer, lstChildren), (CreateElement, CStrId("AddDisplayObj", true)), (DeleteElement, CStrId("DeleteDO", true)), (AfterElementDeserialization, CStrId("AfterChildrenListDeserialization", true)));
     DREAD_REFLECTED_FUNCTION_OF("AfterChildrenListDeserialization", &base::reflection::TypeObject<void>::object, ByValue, fn_71011dc5bc);
     DREAD_REFLECTED_FUNCTION("AddDisplayObj") {
         fn_71011d8af8(fn, "AddDisplayObj");
@@ -60,34 +59,24 @@ void refl_AddFields(CClass* cls) {
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("uIdx", true));
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x230;
+bool GUI::CDisplayObjectContainer::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CDisplayObjectContainer::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CDisplayObjectContainer::refl_TypeOf(const void* obj) { return *static_cast<const CDisplayObjectContainer*>(obj)->refl_GetDynamicClass(); }
+void GUI::CDisplayObjectContainer::refl_Destroy(void* obj) { static_cast<CDisplayObjectContainer*>(obj)->~CDisplayObjectContainer(); }
+struct GUI::CDisplayObjectContainer::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDisplayObjectContainer);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CDisplayObjectContainer
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(GUI::CDisplayObjectContainer, GUI::CDisplayObject);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CDisplayObjectContainer, GUI::CDisplayObject);
+#pragma GCC diagnostic pop
 
 void fn_71011da3d0();
 void fn_71011da438();
 void fn_71011da444();
-void fn_71011da454();
-void fn_71011da468();
-void fn_71011da470();
-void fn_71011da484();
-void fn_71011da48c();
-void fn_71011da498();
-void fn_71011da4a4();
-void fn_71011da4a8();
-void fn_71011da4bc();
 void fn_71011da640();
 void fn_71011da6a8();
 void fn_71011da7c8();
@@ -100,33 +89,20 @@ void fn_71011da870();
 void fn_71011da8cc();
 void fn_71011da8f4();
 void fn_71011da924();
-struct UnkRefl_fn_71011da260;
-struct UnkRefl_fn_71011d6a04;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71011da260> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<GUI::CDisplayObjectContainer*>::TypeOf(const void*) { return *base::reflection::PointerType<GUI::CDisplayObjectContainer*>::Get(); }
+template struct base::reflection::ValueOps<GUI::CDisplayObjectContainer*>;
+template <>
+struct base::reflection::PointerTypeDescription<GUI::CDisplayObjectContainer*> : base::reflection::ValueOpsDescription<GUI::CDisplayObjectContainer*> {
+    static constexpr const char* name = "GUI::CDisplayObjectContainer*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71011da484;
-    static constexpr SlotFn copy_construct = &fn_71011da48c;
-    static constexpr SlotFn move_construct = &fn_71011da498;
-    static constexpr SlotFn destroy = &fn_71011da4a4;
-    static constexpr SlotFn copy_assign = &fn_71011da4a8;
-    static constexpr SlotFn move_assign = &fn_71011da4bc;
-    static constexpr SlotFn equals = &fn_71011da454;
-    static constexpr SlotFn hash = &fn_71011da468;
-    static constexpr SlotFn type_of = &fn_71011da470;
     static constexpr SlotFn get = &fn_71011da3d0;
     static constexpr SlotFn set = &fn_71011da438;
     static constexpr SlotFn increment = &fn_71011da444;
     static const CType* pointee() { return GUI::CDisplayObjectContainer::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71011d6a04> {
-    static constexpr const char* name = "GUI::CDisplayObjectContainer*";
-    using Init = UnkRefl_fn_71011da260;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71011da260*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71011d6a04>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, GUI::CDisplayObjectContainer**, void*);
+template const base::reflection::CType* base::reflection::PointerType<GUI::CDisplayObjectContainer*>::Get();
 struct UnkRefl_fn_71011da4d0;
 struct UnkRefl_fn_71011d6ae0;
 template <>

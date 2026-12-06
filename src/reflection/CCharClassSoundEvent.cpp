@@ -8,59 +8,52 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassSoundEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassSoundEvent
-namespace CCharClassSoundEvent {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSoundEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Sound");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Sound", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sSoundID", 0x10, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID1", 0x18, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID2", 0x20, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID3", 0x28, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID4", 0x30, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID5", 0x38, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID6", 0x40, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID7", 0x48, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD(f32, "fVolume", 0x58, (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRadiusMinAttenuation", 0x5c, (DefaultValue, 500.0f), (MinValue, 100.0f), (MaxValue, 50000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRadiusMaxAttenuation", 0x60, (DefaultValue, 3000.0f), (MinValue, 500.0f), (MaxValue, 50000.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sNode", 0x50, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(f32, "fPitch", 0x64, (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPitchMax", 0x68, (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 2.0f));
-    DREAD_REFLECTED_FIELD(bool, "bStopOnChangeAnim", 0x6c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fFadeInTime", 0x70, (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", 0x74, (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fStopInTime", 0x78, (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 30.0f));
-    DREAD_REFLECTED_FIELD(bool, "bStopOnEntityDead", 0x80, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sSoundGroupId", 0x88, (DefaultValue, CStrId("DEFAULT", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sType", 0x90, (DefaultValue, CStrId("N", true)));
-    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eSoundType", 0x98, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(bool, "bRumbleSync", 0x81, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fRumbleGainOverride", 0x7c, (DefaultValue, -1.0f));
+void CCharClassSoundEvent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sSoundID", offsetof(CCharClassSoundEvent, sSoundID), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID1", offsetof(CCharClassSoundEvent, sAlternativeSoundID1), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID2", offsetof(CCharClassSoundEvent, sAlternativeSoundID2), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID3", offsetof(CCharClassSoundEvent, sAlternativeSoundID3), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID4", offsetof(CCharClassSoundEvent, sAlternativeSoundID4), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID5", offsetof(CCharClassSoundEvent, sAlternativeSoundID5), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID6", offsetof(CCharClassSoundEvent, sAlternativeSoundID6), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAlternativeSoundID7", offsetof(CCharClassSoundEvent, sAlternativeSoundID7), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fVolume", offsetof(CCharClassSoundEvent, fVolume), (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRadiusMinAttenuation", offsetof(CCharClassSoundEvent, fRadiusMinAttenuation), (DefaultValue, 500.0f), (MinValue, 100.0f), (MaxValue, 50000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRadiusMaxAttenuation", offsetof(CCharClassSoundEvent, fRadiusMaxAttenuation), (DefaultValue, 3000.0f), (MinValue, 500.0f), (MaxValue, 50000.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sNode", offsetof(CCharClassSoundEvent, sNode), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fPitch", offsetof(CCharClassSoundEvent, fPitch), (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPitchMax", offsetof(CCharClassSoundEvent, fPitchMax), (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 2.0f));
+    DREAD_REFLECTED_FIELD(bool, "bStopOnChangeAnim", offsetof(CCharClassSoundEvent, bStopOnChangeAnim), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fFadeInTime", offsetof(CCharClassSoundEvent, fFadeInTime), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", offsetof(CCharClassSoundEvent, fFadeOutTime), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fStopInTime", offsetof(CCharClassSoundEvent, fStopInTime), (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 30.0f));
+    DREAD_REFLECTED_FIELD(bool, "bStopOnEntityDead", offsetof(CCharClassSoundEvent, bStopOnEntityDead), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sSoundGroupId", offsetof(CCharClassSoundEvent, sSoundGroupId), (DefaultValue, CStrId("DEFAULT", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sType", offsetof(CCharClassSoundEvent, sType), (DefaultValue, CStrId("N", true)));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eSoundType", offsetof(CCharClassSoundEvent, eSoundType), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(bool, "bRumbleSync", offsetof(CCharClassSoundEvent, bRumbleSync), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fRumbleGainOverride", offsetof(CCharClassSoundEvent, fRumbleGainOverride), (DefaultValue, -1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xa0;
+bool CCharClassSoundEvent::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassSoundEvent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSoundEvent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSoundEvent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSoundEvent::refl_Destroy(void* obj) { static_cast<CCharClassSoundEvent*>(obj)->~CCharClassSoundEvent(); }
+struct CCharClassSoundEvent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSoundEvent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -71,5 +64,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassSoundEvent
-DREAD_REFLECTED_CLASS(CCharClassSoundEvent, CCharClassSoundBaseEvent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSoundEvent, CCharClassSoundBaseEvent);
+#pragma GCC diagnostic pop

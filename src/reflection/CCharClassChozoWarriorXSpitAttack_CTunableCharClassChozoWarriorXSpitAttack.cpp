@@ -9,44 +9,42 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoWarriorXSpitAttack.h"
+#include "reflected/CCharClassChozoWarriorXSpitAttack/CTunableCharClassChozoWarriorXSpitAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack
-namespace CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack { extern bool refl_fields_added asm("g_unk_71726ce528"); }
-namespace CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726ce4f8"); }
-namespace CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047e184"); }
-namespace CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726ce528");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726ce4f8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047e184");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSplashRadius", 0x2c, (DefaultValue, 70.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorXSpitAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorXSpitAttack, fMaxAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSplashRadius", offsetof(CTunableCharClassChozoWarriorXSpitAttack, fSplashRadius), (DefaultValue, 70.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorXSpitAttack");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoWarriorXSpitAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoWarriorXSpitAttack*>(obj)->~CTunableCharClassChozoWarriorXSpitAttack(); }
+void* CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoWarriorXSpitAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -57,25 +55,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXSpitAttack::CTunableCharClassChozoWarriorXSpitAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorXSpitAttack
-namespace CCharClassChozoWarriorXSpitAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassChozoWarriorXSpitAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXSpitAttack::refl_AddFields(CClass*) {}
+bool CCharClassChozoWarriorXSpitAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoWarriorXSpitAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXSpitAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoWarriorXSpitAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXSpitAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoWarriorXSpitAttack*>(obj)->~CCharClassChozoWarriorXSpitAttack(); }
+struct CCharClassChozoWarriorXSpitAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoWarriorXSpitAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoWarriorXSpitAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoWarriorXSpitAttack, CCharClassChozoWarriorAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXSpitAttack, CCharClassChozoWarriorAttack);

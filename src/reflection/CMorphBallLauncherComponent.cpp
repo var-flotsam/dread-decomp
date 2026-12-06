@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CMorphBallLauncherComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,25 +21,25 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CMorphBallLauncherComponent
-namespace CMorphBallLauncherComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMorphBallLauncherComponent::refl_AddAttributes(CClass*) {}
+void CMorphBallLauncherComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpLauncherExit", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2b8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 11);
-    DREAD_REFLECTED_FIELD(CStrId, "sTravellingAction", 0x2f8, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Action to play on the morphball to travel towards the exit"));
-    DREAD_REFLECTED_FIELD(bool, "bManualActivation", 0x300, (DefaultValue, true), (Description, "Whether we require a bomb to start launch sequence"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTravellingAction", offsetof(CMorphBallLauncherComponent, sTravellingAction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Action to play on the morphball to travel towards the exit"));
+    DREAD_REFLECTED_FIELD(bool, "bManualActivation", offsetof(CMorphBallLauncherComponent, bManualActivation), (DefaultValue, true), (Description, "Whether we require a bomb to start launch sequence"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x388;
+bool CMorphBallLauncherComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CMorphBallLauncherComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CMorphBallLauncherComponent::refl_TypeOf(const void* obj) { return *static_cast<const CMorphBallLauncherComponent*>(obj)->refl_GetDynamicClass(); }
+void CMorphBallLauncherComponent::refl_CopyConstruct(void*, const void*) {}
+void CMorphBallLauncherComponent::refl_MoveConstruct(void*, const void*) {}
+void CMorphBallLauncherComponent::refl_Destroy(void* obj) { static_cast<CMorphBallLauncherComponent*>(obj)->~CMorphBallLauncherComponent(); }
+void* CMorphBallLauncherComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CMorphBallLauncherComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CMorphBallLauncherComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMorphBallLauncherComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -53,8 +50,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CMorphBallLauncherComponent
-DREAD_REFLECTED_CLASS(CMorphBallLauncherComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CMorphBallLauncherComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

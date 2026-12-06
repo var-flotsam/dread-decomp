@@ -7,35 +7,32 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassAutomperAutomaticIrradiationAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassAutomperAutomaticIrradiationAttack
-namespace CCharClassAutomperAutomaticIrradiationAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fAttackDuration", 0xec, (DefaultValue, 4.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChargeDuration", 0xf0, (DefaultValue, 2.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAutomperAutomaticIrradiationAttack::refl_AddAttributes(CClass*) {}
+void CCharClassAutomperAutomaticIrradiationAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fAttackDuration", offsetof(CCharClassAutomperAutomaticIrradiationAttack, fAttackDuration), (DefaultValue, 4.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChargeDuration", offsetof(CCharClassAutomperAutomaticIrradiationAttack, fChargeDuration), (DefaultValue, 2.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+bool CCharClassAutomperAutomaticIrradiationAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassAutomperAutomaticIrradiationAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutomperAutomaticIrradiationAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAutomperAutomaticIrradiationAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutomperAutomaticIrradiationAttack::refl_Destroy(void* obj) { static_cast<CCharClassAutomperAutomaticIrradiationAttack*>(obj)->~CCharClassAutomperAutomaticIrradiationAttack(); }
+struct CCharClassAutomperAutomaticIrradiationAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAutomperAutomaticIrradiationAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassAutomperAutomaticIrradiationAttack
-DREAD_REFLECTED_CLASS(CCharClassAutomperAutomaticIrradiationAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutomperAutomaticIrradiationAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

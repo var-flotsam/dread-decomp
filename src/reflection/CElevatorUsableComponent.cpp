@@ -8,39 +8,36 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CElevatorUsableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CElevatorUsableComponent
-namespace CElevatorUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("EElevatorDirection", "eDirection", 0x54c, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", 0x550, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(CStrId, "sLevelName", 0x558, (DefaultValue, CStrId("c10_samus", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sScenarioName", 0x560, (DefaultValue, CStrId("", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sTargetSpawnPoint", 0x568, (DefaultValue, CStrId("", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sMapConnectionId", 0x540);
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeLoad", 0x570, (DefaultValue, 0.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CElevatorUsableComponent::refl_AddAttributes(CClass*) {}
+void CElevatorUsableComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("EElevatorDirection", "eDirection", offsetof(CElevatorUsableComponent, eDirection), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", offsetof(CElevatorUsableComponent, eLoadingScreen), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(CStrId, "sLevelName", offsetof(CElevatorUsableComponent, sLevelName), (DefaultValue, CStrId("c10_samus", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sScenarioName", offsetof(CElevatorUsableComponent, sScenarioName), (DefaultValue, CStrId("", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sTargetSpawnPoint", offsetof(CElevatorUsableComponent, sTargetSpawnPoint), (DefaultValue, CStrId("", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sMapConnectionId", offsetof(CElevatorUsableComponent, sMapConnectionId));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeLoad", offsetof(CElevatorUsableComponent, fMinTimeLoad), (DefaultValue, 0.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x578;
+bool CElevatorUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CElevatorUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CElevatorUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CElevatorUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CElevatorUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CElevatorUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CElevatorUsableComponent::refl_Destroy(void* obj) { static_cast<CElevatorUsableComponent*>(obj)->~CElevatorUsableComponent(); }
+void* CElevatorUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CElevatorUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CElevatorUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CElevatorUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +48,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CElevatorUsableComponent
-DREAD_REFLECTED_CLASS(CElevatorUsableComponent, CUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CElevatorUsableComponent, CUsableComponent);
+#pragma GCC diagnostic pop

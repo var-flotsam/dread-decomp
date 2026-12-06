@@ -7,40 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassSetDoorStateEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassSetDoorStateEvent
-namespace CCharClassSetDoorStateEvent {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSetDoorStateEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Set Door State (open|close)");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Door", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sEntityName", 0x38, (DefaultValue, base::global::CName("")));
-    DREAD_REFLECTED_FIELD(bool, "bState", 0x44, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bUseTransitionAnims", 0x45, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bPlaySFX", 0x46, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fSpeed", 0x40, (DefaultValue, 1.0f));
+void CCharClassSetDoorStateEvent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CName, "sEntityName", offsetof(CCharClassSetDoorStateEvent, sEntityName), (DefaultValue, base::global::CName("")));
+    DREAD_REFLECTED_FIELD(bool, "bState", offsetof(CCharClassSetDoorStateEvent, bState), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bUseTransitionAnims", offsetof(CCharClassSetDoorStateEvent, bUseTransitionAnims), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bPlaySFX", offsetof(CCharClassSetDoorStateEvent, bPlaySFX), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fSpeed", offsetof(CCharClassSetDoorStateEvent, fSpeed), (DefaultValue, 1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CCharClassSetDoorStateEvent::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassSetDoorStateEvent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSetDoorStateEvent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSetDoorStateEvent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSetDoorStateEvent::refl_Destroy(void* obj) { static_cast<CCharClassSetDoorStateEvent*>(obj)->~CCharClassSetDoorStateEvent(); }
+struct CCharClassSetDoorStateEvent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSetDoorStateEvent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,8 +44,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassSetDoorStateEvent
-DREAD_REFLECTED_CLASS(CCharClassSetDoorStateEvent, base::global::timeline::CEvent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetDoorStateEvent, base::global::timeline::CEvent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

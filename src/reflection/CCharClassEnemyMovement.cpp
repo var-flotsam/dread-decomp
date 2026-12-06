@@ -13,11 +13,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassEnemyMovement.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -139,16 +136,17 @@ base::reflection::CTypedValue fn_7100967d9c(void* data, void* object, base::refl
 void fn_7100964378(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100967e2c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009644f4(CFunction* fn, const char* name);
-namespace CCharClassEnemyMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassEnemyMovement::refl_AddAttributes(CClass*) {}
+void CCharClassEnemyMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bCanFall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100965124);
     DREAD_REFLECTED_FUNCTION("_m_bCanFall_SetterFunction")
         fn_710095f1d4(fn, "_m_bCanFall_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bCanFall", (DefaultValue, true), (Description, "Can fall? (set fall animation is IsOnAir change)"));
-    DREAD_REFLECTED_FIELD(bool, "bShouldMakeExtraMove", 0x1b9, (DefaultValue, false), (Description, "Should make an extra movement tick after collision?"));
-    DREAD_REFLECTED_FIELD_OF("EAIAnimationStates", "eInitialState", 0x70, (DefaultValue, 1), (Description, "Walking or Flying"));
-    DREAD_REFLECTED_FIELD_OF("CCharClassEnemyMovement::ETurn180Mode", "eTurn180Mode", 0x74, (DefaultValue, 1), (Description, "AxisX, AxisY or Dot"));
+    DREAD_REFLECTED_FIELD(bool, "bShouldMakeExtraMove", offsetof(CCharClassEnemyMovement, bShouldMakeExtraMove), (DefaultValue, false), (Description, "Should make an extra movement tick after collision?"));
+    DREAD_REFLECTED_FIELD_OF("EAIAnimationStates", "eInitialState", offsetof(CCharClassEnemyMovement, eInitialState), (DefaultValue, 1), (Description, "Walking or Flying"));
+    DREAD_REFLECTED_FIELD_OF("CCharClassEnemyMovement::ETurn180Mode", "eTurn180Mode", offsetof(CCharClassEnemyMovement, eTurn180Mode), (DefaultValue, 1), (Description, "AxisX, AxisY or Dot"));
     DREAD_REFLECTED_FUNCTION_OF("_m_sIdleAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71009651b4);
     DREAD_REFLECTED_FUNCTION("_m_sIdleAnim_SetterFunction")
         fn_710095f350(fn, "_m_sIdleAnim_SetterFunction");
@@ -257,8 +255,8 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_sSideWalkInitAnim_SetterFunction")
         fn_71009619e8(fn, "_m_sSideWalkInitAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sSideWalkInitAnim", (DefaultValue, CStrId("walkinit", true)), (Description, "Side walk init animation"));
-    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideLeftTag", 0x160, (DefaultValue, 2), (Description, "Side left prefix (left,right,water,charge...)"));
-    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideRightTag", 0x164, (DefaultValue, 3), (Description, "Side right prefix (left,right,water,charge...)"));
+    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideLeftTag", offsetof(CCharClassEnemyMovement, eSideLeftTag), (DefaultValue, 2), (Description, "Side left prefix (left,right,water,charge...)"));
+    DREAD_REFLECTED_FIELD_OF("EAnimationTag", "eSideRightTag", offsetof(CCharClassEnemyMovement, eSideRightTag), (DefaultValue, 3), (Description, "Side right prefix (left,right,water,charge...)"));
     DREAD_REFLECTED_FUNCTION_OF("_m_iNumScenarioCollisionSteps_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_7100966c1c);
     DREAD_REFLECTED_FUNCTION("_m_iNumScenarioCollisionSteps_SetterFunction")
         fn_7100961b64(fn, "_m_iNumScenarioCollisionSteps_SetterFunction");
@@ -367,7 +365,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_bBipedMode_SetterFunction")
         fn_71009641fc(fn, "_m_bBipedMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bBipedMode", (DefaultValue, false), (Description, "Whether it should be always stand"));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreOpenCorner", 0x1b2, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreOpenCorner", offsetof(CCharClassEnemyMovement, bIgnoreOpenCorner), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION_OF("_m_bRelocateOnFrozen_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100967d9c);
     DREAD_REFLECTED_FUNCTION("_m_bRelocateOnFrozen_SetterFunction")
         fn_7100964378(fn, "_m_bRelocateOnFrozen_SetterFunction");
@@ -376,23 +374,22 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_bForceNextTransformCharClassScale_SetterFunction")
         fn_71009644f4(fn, "_m_bForceNextTransformCharClassScale_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bForceNextTransformCharClassScale", (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fAngularSpeed", 0x6c, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSteeringAcceleration", 0x13c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTargetDistanceToAccelerateCloseToTarget", 0x140, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCloseToTargetAcceleration", 0x144, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(bool, "bLookAtHorizontalDir", 0x1c9, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fAngularSpeed", offsetof(CCharClassEnemyMovement, fAngularSpeed), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSteeringAcceleration", offsetof(CCharClassEnemyMovement, fSteeringAcceleration), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTargetDistanceToAccelerateCloseToTarget", offsetof(CCharClassEnemyMovement, fMaxTargetDistanceToAccelerateCloseToTarget), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCloseToTargetAcceleration", offsetof(CCharClassEnemyMovement, fCloseToTargetAcceleration), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(bool, "bLookAtHorizontalDir", offsetof(CCharClassEnemyMovement, bLookAtHorizontalDir), (DefaultValue, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1d0;
+bool CCharClassEnemyMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEnemyMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEnemyMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassEnemyMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEnemyMovement::refl_CopyConstruct(void*, const void*) {}
+void CCharClassEnemyMovement::refl_MoveConstruct(void*, const void*) {}
+void CCharClassEnemyMovement::refl_Destroy(void* obj) { static_cast<CCharClassEnemyMovement*>(obj)->~CCharClassEnemyMovement(); }
+void* CCharClassEnemyMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassEnemyMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassEnemyMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassEnemyMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -403,5 +400,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassEnemyMovement
-DREAD_REFLECTED_CLASS(CCharClassEnemyMovement, CCharClassCharacterMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEnemyMovement, CCharClassCharacterMovement);
+#pragma GCC diagnostic pop

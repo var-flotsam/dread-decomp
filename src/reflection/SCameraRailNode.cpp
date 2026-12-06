@@ -16,11 +16,13 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/SCameraRailNode.h"
+#include "base/reflection/ValueOps.h"
+#include "base/global/CRntVector.h"
+#include "base/reflection/CollectionTypeMapper.h"
 namespace gameeditor { enum class EEditorModeDataFlow : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
@@ -35,9 +37,10 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<u
 // SCameraRailNode
 base::reflection::CTypedValue fn_7100c079cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100bfef1c(CFunction* fn, const char* name);
-namespace SCameraRailNode {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void SCameraRailNode::refl_AddAttributes(CClass*) {}
+void SCameraRailNode::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_vPos_GetterFunction", &base::reflection::PrimitiveType<base::math::CVector3D>::Get(), ByConstReference, fn_7100c079cc);
     DREAD_REFLECTED_FUNCTION("_vPos_SetterFunction")
         fn_7100bfef1c(fn, "_vPos_SetterFunction");
@@ -46,19 +49,14 @@ void refl_AddFields(CClass* cls) {
     field0->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Position"));
     field0->attrs.Add<s32>(base::reflection::attr::EditorModeDataFlow(), 3);
     field0->attrs.Add<bool>(base::reflection::attr::bEditorModeDataFlowInit(), true);
-    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpLogicCamera", 0x18);
+    DREAD_REFLECTED_FIELD_OF("CGameLink<CActor>", "wpLogicCamera", offsetof(SCameraRailNode, wpLogicCamera));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x58;
+bool SCameraRailNode::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 SCameraRailNode::refl_Hash() { return -1; }
+const base::reflection::CType& SCameraRailNode::refl_TypeOf(const void* obj) { return *static_cast<const SCameraRailNode*>(obj)->refl_GetDynamicClass(); }
+void SCameraRailNode::refl_Destroy(void* obj) { static_cast<SCameraRailNode*>(obj)->~SCameraRailNode(); }
+struct SCameraRailNode::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SCameraRailNode);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -69,8 +67,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace SCameraRailNode
-DREAD_REFLECTED_CLASS(SCameraRailNode, IPathNode);
+DREAD_REFLECTED_DECLARED_CLASS(SCameraRailNode, IPathNode);
+#pragma GCC diagnostic pop
 
 // SCameraSubRail
 base::reflection::CTypedValue fn_7100c07c30(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -167,27 +165,9 @@ const base::reflection::CType* fn_7100c02038();
 void fn_7100c04ab8();
 void fn_7100c04b20();
 void fn_7100c04b2c();
-void fn_7100c04b3c();
-void fn_7100c04b50();
-void fn_7100c04b58();
-void fn_7100c04b6c();
-void fn_7100c04b74();
-void fn_7100c04b80();
-void fn_7100c04b8c();
-void fn_7100c04b90();
-void fn_7100c04ba4();
 void fn_7100c04d28();
 void fn_7100c04d90();
 void fn_7100c04d9c();
-void fn_7100c04dac();
-void fn_7100c04dc0();
-void fn_7100c04dc8();
-void fn_7100c04ddc();
-void fn_7100c04de4();
-void fn_7100c04df0();
-void fn_7100c04dfc();
-void fn_7100c04e00();
-void fn_7100c04e14();
 void fn_7100c05b30();
 void fn_7100c05b98();
 void fn_7100c05ba4();
@@ -254,60 +234,34 @@ void fn_7100c0ab04();
 void fn_7100c0ab10();
 void fn_7100c0ab28();
 void fn_7100c0ac28();
-struct UnkRefl_fn_7100c04948;
-struct UnkRefl_fn_7100c009dc;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100c04948> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator>;
+template <>
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100c04b6c;
-    static constexpr SlotFn copy_construct = &fn_7100c04b74;
-    static constexpr SlotFn move_construct = &fn_7100c04b80;
-    static constexpr SlotFn destroy = &fn_7100c04b8c;
-    static constexpr SlotFn copy_assign = &fn_7100c04b90;
-    static constexpr SlotFn move_assign = &fn_7100c04ba4;
-    static constexpr SlotFn equals = &fn_7100c04b3c;
-    static constexpr SlotFn hash = &fn_7100c04b50;
-    static constexpr SlotFn type_of = &fn_7100c04b58;
     static constexpr SlotFn get = &fn_7100c04ab8;
     static constexpr SlotFn set = &fn_7100c04b20;
     static constexpr SlotFn increment = &fn_7100c04b2c;
     static const CType* pointee() { return SCameraRailNode::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100c009dc> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementIterator";
-    using Init = UnkRefl_fn_7100c04948;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100c04948*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100c009dc>();
-struct UnkRefl_fn_7100c04bb8;
-struct UnkRefl_fn_7100c00ab8;
+const base::reflection::CType& base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator>::TypeOf(const void*) { return *base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator>::Get(); }
+template struct base::reflection::ValueOps<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100c04bb8> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator> : base::reflection::ValueOpsDescription<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator> {
+    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100c04ddc;
-    static constexpr SlotFn copy_construct = &fn_7100c04de4;
-    static constexpr SlotFn move_construct = &fn_7100c04df0;
-    static constexpr SlotFn destroy = &fn_7100c04dfc;
-    static constexpr SlotFn copy_assign = &fn_7100c04e00;
-    static constexpr SlotFn move_assign = &fn_7100c04e14;
-    static constexpr SlotFn equals = &fn_7100c04dac;
-    static constexpr SlotFn hash = &fn_7100c04dc0;
-    static constexpr SlotFn type_of = &fn_7100c04dc8;
     static constexpr SlotFn get = &fn_7100c04d28;
     static constexpr SlotFn set = &fn_7100c04d90;
     static constexpr SlotFn increment = &fn_7100c04d9c;
     static const CType* pointee() { return SCameraRailNode::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100c00ab8> {
-    static constexpr const char* name = "base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator";
-    using Init = UnkRefl_fn_7100c04bb8;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100c04bb8*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100c00ab8>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator*, void*);
+template const base::reflection::CType* base::reflection::PointerType<base::reflection::CollectionTypeMapper<base::global::CRntVector<SCameraRailNode>>::TElementConstIterator>::Get();
 struct UnkRefl_fn_7100c01774;
 template <>
 struct base::reflection::CollectionTypeDescription<UnkRefl_fn_7100c01774> {

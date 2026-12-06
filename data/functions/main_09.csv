@@ -4619,8 +4619,8 @@ address,size,name,name_source,subsystem,status
 0x71009fa098,204,CShotLaunchConfig_SetUpLaunch,inferred,game?,O
 0x71009fa164,1944,fn_71009fa164,unknown,game?,U
 0x71009fa8fc,48,fn_71009fa8fc,unknown,game?,O
-0x71009fa92c,220,fn_71009fa92c,unknown,engine/reflection?,O
-0x71009faa08,220,fn_71009faa08,unknown,engine/reflection?,O
+0x71009fa92c,220,base::reflection::refl_GetType<CShotLaunchConfig*>,reflection,engine/reflection,O
+0x71009faa08,220,base::reflection::refl_GetType<CShotLaunchConfig const*>,reflection,engine/reflection,O
 0x71009faae4,220,base::reflection::refl_GetType<std::unique_ptr<CShotLaunchConfig>>,reflection,engine/reflection,O
 0x71009fabc0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CShotLaunchConfig, std::__1::default_delete<CShotLaunchConfig>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71009fac9c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CShotLaunchConfig, std::__1::default_delete<CShotLaunchConfig>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4632,32 +4632,32 @@ address,size,name,name_source,subsystem,status
 0x71009fb864,220,fn_71009fb864,unknown,engine/reflection?,O
 0x71009fb940,480,"base::reflection::refl_InitType<base::global::CRntVector<std::__1::unique_ptr<CShotLaunchConfig, std::__1::default_delete<CShotLaunchConfig>>>>",reflection,engine/reflection,O
 0x71009fbb20,28,fn_71009fbb20,unknown,engine/reflection?,O
-0x71009fbb3c,368,fn_71009fbb3c,unknown,engine/reflection?,O
+0x71009fbb3c,368,base::reflection::refl_InitType<CShotLaunchConfig*>,reflection,engine/reflection,O
 0x71009fbcac,104,fn_71009fbcac,unknown,engine/reflection?,O
 0x71009fbd14,12,fn_71009fbd14,unknown,engine/reflection?,O
 0x71009fbd20,16,fn_71009fbd20,unknown,engine/reflection?,O
-0x71009fbd30,20,fn_71009fbd30,unknown,engine/reflection?,O
-0x71009fbd44,8,fn_71009fbd44,unknown,engine/reflection?,O
-0x71009fbd4c,20,fn_71009fbd4c,unknown,engine/reflection?,O
-0x71009fbd60,8,fn_71009fbd60,unknown,engine/reflection?,O
-0x71009fbd68,12,fn_71009fbd68,unknown,engine/reflection?,O
-0x71009fbd74,12,fn_71009fbd74,unknown,engine/reflection?,O
-0x71009fbd80,4,fn_71009fbd80,unknown,engine/reflection?,O
-0x71009fbd84,20,fn_71009fbd84,unknown,engine/reflection?,O
-0x71009fbd98,20,fn_71009fbd98,unknown,engine/reflection?,O
-0x71009fbdac,368,fn_71009fbdac,unknown,engine/reflection?,O
+0x71009fbd30,20,base::reflection::ValueOps<CShotLaunchConfig*>::Equals,reflection,engine/reflection,O
+0x71009fbd44,8,base::reflection::ValueOps<CShotLaunchConfig*>::Hash,reflection,engine/reflection,O
+0x71009fbd4c,20,base::reflection::ValueOps<CShotLaunchConfig*>::TypeOf,reflection,engine/reflection,O
+0x71009fbd60,8,base::reflection::ValueOps<CShotLaunchConfig*>::Construct,reflection,engine/reflection,O
+0x71009fbd68,12,base::reflection::ValueOps<CShotLaunchConfig*>::CopyConstruct,reflection,engine/reflection,O
+0x71009fbd74,12,base::reflection::ValueOps<CShotLaunchConfig*>::MoveConstruct,reflection,engine/reflection,O
+0x71009fbd80,4,base::reflection::ValueOps<CShotLaunchConfig*>::Destroy,reflection,engine/reflection,O
+0x71009fbd84,20,base::reflection::ValueOps<CShotLaunchConfig*>::CopyAssign,reflection,engine/reflection,O
+0x71009fbd98,20,base::reflection::ValueOps<CShotLaunchConfig*>::MoveAssign,reflection,engine/reflection,O
+0x71009fbdac,368,base::reflection::refl_InitType<CShotLaunchConfig const*>,reflection,engine/reflection,O
 0x71009fbf1c,104,fn_71009fbf1c,unknown,engine/reflection?,O
 0x71009fbf84,12,fn_71009fbf84,unknown,engine/reflection?,O
 0x71009fbf90,16,fn_71009fbf90,unknown,engine/reflection?,O
-0x71009fbfa0,20,fn_71009fbfa0,unknown,engine/reflection?,O
-0x71009fbfb4,8,fn_71009fbfb4,unknown,engine/reflection?,O
-0x71009fbfbc,20,fn_71009fbfbc,unknown,engine/reflection?,O
-0x71009fbfd0,8,fn_71009fbfd0,unknown,engine/reflection?,O
-0x71009fbfd8,12,fn_71009fbfd8,unknown,engine/reflection?,O
-0x71009fbfe4,12,fn_71009fbfe4,unknown,engine/reflection?,O
-0x71009fbff0,4,fn_71009fbff0,unknown,engine/reflection?,O
-0x71009fbff4,20,fn_71009fbff4,unknown,engine/reflection?,O
-0x71009fc008,20,fn_71009fc008,unknown,engine/reflection?,O
+0x71009fbfa0,20,base::reflection::ValueOps<CShotLaunchConfig const*>::Equals,reflection,engine/reflection,O
+0x71009fbfb4,8,base::reflection::ValueOps<CShotLaunchConfig const*>::Hash,reflection,engine/reflection,O
+0x71009fbfbc,20,base::reflection::ValueOps<CShotLaunchConfig const*>::TypeOf,reflection,engine/reflection,O
+0x71009fbfd0,8,base::reflection::ValueOps<CShotLaunchConfig const*>::Construct,reflection,engine/reflection,O
+0x71009fbfd8,12,base::reflection::ValueOps<CShotLaunchConfig const*>::CopyConstruct,reflection,engine/reflection,O
+0x71009fbfe4,12,base::reflection::ValueOps<CShotLaunchConfig const*>::MoveConstruct,reflection,engine/reflection,O
+0x71009fbff0,4,base::reflection::ValueOps<CShotLaunchConfig const*>::Destroy,reflection,engine/reflection,O
+0x71009fbff4,20,base::reflection::ValueOps<CShotLaunchConfig const*>::CopyAssign,reflection,engine/reflection,O
+0x71009fc008,20,base::reflection::ValueOps<CShotLaunchConfig const*>::MoveAssign,reflection,engine/reflection,O
 0x71009fc01c,352,base::reflection::refl_InitType<std::unique_ptr<CShotLaunchConfig>>,reflection,engine/reflection,O
 0x71009fc17c,104,fn_71009fc17c,unknown,unknown,O
 0x71009fc1e4,36,fn_71009fc1e4,unknown,unknown,O

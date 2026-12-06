@@ -12,20 +12,16 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CLogicPathNavMeshItemComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CLogicPathNavMeshItemComponent
 void fn_71009bcc50(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71009bd120(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
-namespace CLogicPathNavMeshItemComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CLogicPathNavMeshItemComponent::refl_AddAttributes(CClass*) {}
+void CLogicPathNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateLogicPathStage")
         fn_71009bcc50(fn, "CreateLogicPathStage");
     DREAD_REFLECTED_FUNCTION("AddStageColliderWithOffSet") {
@@ -33,18 +29,16 @@ void refl_AddFields(CClass* cls) {
         fn_7100500260(fn);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1c8;
+bool CLogicPathNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CLogicPathNavMeshItemComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CLogicPathNavMeshItemComponent::refl_TypeOf(const void* obj) { return *static_cast<const CLogicPathNavMeshItemComponent*>(obj)->refl_GetDynamicClass(); }
+void CLogicPathNavMeshItemComponent::refl_Destroy(void* obj) { static_cast<CLogicPathNavMeshItemComponent*>(obj)->~CLogicPathNavMeshItemComponent(); }
+struct CLogicPathNavMeshItemComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CLogicPathNavMeshItemComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CLogicPathNavMeshItemComponent
-DREAD_REFLECTED_CLASS(CLogicPathNavMeshItemComponent, CNavMeshItemComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CLogicPathNavMeshItemComponent, CNavMeshItemComponent);

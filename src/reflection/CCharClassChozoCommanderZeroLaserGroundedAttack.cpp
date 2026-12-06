@@ -7,38 +7,35 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderZeroLaserGroundedAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderZeroLaserGroundedAttack
-namespace CCharClassChozoCommanderZeroLaserGroundedAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fAimingTime", 0xfc, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChargingTime", 0x100, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFiringTime", 0x104, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpSpeedMin", 0x108, (DefaultValue, 1.5707964f));
-    DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpSpeedMax", 0x10c, (DefaultValue, 1.5707964f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderZeroLaserGroundedAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderZeroLaserGroundedAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fAimingTime", offsetof(CCharClassChozoCommanderZeroLaserGroundedAttack, fAimingTime), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChargingTime", offsetof(CCharClassChozoCommanderZeroLaserGroundedAttack, fChargingTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFiringTime", offsetof(CCharClassChozoCommanderZeroLaserGroundedAttack, fFiringTime), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpSpeedMin", offsetof(CCharClassChozoCommanderZeroLaserGroundedAttack, fAimAngleInterpSpeedMin), (DefaultValue, 1.5707964f));
+    DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpSpeedMax", offsetof(CCharClassChozoCommanderZeroLaserGroundedAttack, fAimAngleInterpSpeedMax), (DefaultValue, 1.5707964f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x110;
+bool CCharClassChozoCommanderZeroLaserGroundedAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderZeroLaserGroundedAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderZeroLaserGroundedAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderZeroLaserGroundedAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderZeroLaserGroundedAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderZeroLaserGroundedAttack*>(obj)->~CCharClassChozoCommanderZeroLaserGroundedAttack(); }
+struct CCharClassChozoCommanderZeroLaserGroundedAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderZeroLaserGroundedAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderZeroLaserGroundedAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderZeroLaserGroundedAttack, CCharClassChozoCommanderGroundAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderZeroLaserGroundedAttack, CCharClassChozoCommanderGroundAttack);
+#pragma GCC diagnostic pop

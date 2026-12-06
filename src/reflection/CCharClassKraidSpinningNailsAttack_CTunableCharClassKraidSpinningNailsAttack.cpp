@@ -12,15 +12,15 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CKraidSpinningNailsDef.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack
 namespace CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack { extern bool refl_fields_added asm("g_unk_71726f0b38"); }
@@ -63,24 +63,20 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidSpinningNailsAttack::CTunableCharClassKraidSpinningNailsAttack, base::tunable::CTunable);
 
 // CKraidSpinningNailsDef
-namespace CKraidSpinningNailsDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ESpinningNailsState", "eState", 0x8);
-    DREAD_REFLECTED_FIELD_OF("ESpinningNailsSpeed", "eSpeed", 0xc, (DefaultValue, 1));
-    DREAD_REFLECTED_FIELD(f32, "fAngle", 0x10, (DefaultValue, 45.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CKraidSpinningNailsDef::refl_AddAttributes(CClass*) {}
+void CKraidSpinningNailsDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("ESpinningNailsState", "eState", offsetof(CKraidSpinningNailsDef, eState));
+    DREAD_REFLECTED_FIELD_OF("ESpinningNailsSpeed", "eSpeed", offsetof(CKraidSpinningNailsDef, eSpeed), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD(f32, "fAngle", offsetof(CKraidSpinningNailsDef, fAngle), (DefaultValue, 45.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CKraidSpinningNailsDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CKraidSpinningNailsDef::refl_Hash() { return -1; }
+const base::reflection::CType& CKraidSpinningNailsDef::refl_TypeOf(const void* obj) { return *static_cast<const CKraidSpinningNailsDef*>(obj)->refl_GetDynamicClass(); }
+void CKraidSpinningNailsDef::refl_Destroy(void* obj) { static_cast<CKraidSpinningNailsDef*>(obj)->~CKraidSpinningNailsDef(); }
+struct CKraidSpinningNailsDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CKraidSpinningNailsDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -91,8 +87,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CKraidSpinningNailsDef
-DREAD_REFLECTED_ROOT_CLASS(CKraidSpinningNailsDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CKraidSpinningNailsDef);
+#pragma GCC diagnostic pop
 
 // CCharClassKraidSpinningNailsAttack
 namespace CCharClassKraidSpinningNailsAttack {
@@ -120,15 +116,6 @@ DREAD_REFLECTED_CLASS(CCharClassKraidSpinningNailsAttack, CCharClassKraidAttack)
 void fn_71005eafb8();
 void fn_71005eb020();
 void fn_71005eb02c();
-void fn_71005eb03c();
-void fn_71005eb050();
-void fn_71005eb058();
-void fn_71005eb06c();
-void fn_71005eb074();
-void fn_71005eb080();
-void fn_71005eb08c();
-void fn_71005eb090();
-void fn_71005eb0a4();
 void fn_71005eb218();
 void fn_71005eb280();
 void fn_71005eb2a4();
@@ -139,33 +126,20 @@ void fn_71005eb2d8();
 void fn_71005eb2e0();
 void fn_71005eb2f0();
 void fn_71005eb310();
-struct UnkRefl_fn_71005eae48;
-struct UnkRefl_fn_71005e871c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71005eae48> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CKraidSpinningNailsDef*>::TypeOf(const void*) { return *base::reflection::PointerType<CKraidSpinningNailsDef*>::Get(); }
+template struct base::reflection::ValueOps<CKraidSpinningNailsDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<CKraidSpinningNailsDef*> : base::reflection::ValueOpsDescription<CKraidSpinningNailsDef*> {
+    static constexpr const char* name = "CKraidSpinningNailsDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71005eb06c;
-    static constexpr SlotFn copy_construct = &fn_71005eb074;
-    static constexpr SlotFn move_construct = &fn_71005eb080;
-    static constexpr SlotFn destroy = &fn_71005eb08c;
-    static constexpr SlotFn copy_assign = &fn_71005eb090;
-    static constexpr SlotFn move_assign = &fn_71005eb0a4;
-    static constexpr SlotFn equals = &fn_71005eb03c;
-    static constexpr SlotFn hash = &fn_71005eb050;
-    static constexpr SlotFn type_of = &fn_71005eb058;
     static constexpr SlotFn get = &fn_71005eafb8;
     static constexpr SlotFn set = &fn_71005eb020;
     static constexpr SlotFn increment = &fn_71005eb02c;
     static const CType* pointee() { return CKraidSpinningNailsDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71005e871c> {
-    static constexpr const char* name = "CKraidSpinningNailsDef*";
-    using Init = UnkRefl_fn_71005eae48;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71005eae48*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71005e871c>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CKraidSpinningNailsDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CKraidSpinningNailsDef*>::Get();
 struct UnkRefl_fn_71005eb0b8;
 struct UnkRefl_fn_71005e87f8;
 template <>

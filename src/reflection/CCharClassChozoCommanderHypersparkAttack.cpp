@@ -7,36 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderHypersparkAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderHypersparkAttack
-namespace CCharClassChozoCommanderHypersparkAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fPreparationTime", 0xfc, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fVerticalPreparationTime", 0x100, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fChangeDirProb", 0x104, (DefaultValue, 0.5f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderHypersparkAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderHypersparkAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fPreparationTime", offsetof(CCharClassChozoCommanderHypersparkAttack, fPreparationTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fVerticalPreparationTime", offsetof(CCharClassChozoCommanderHypersparkAttack, fVerticalPreparationTime), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fChangeDirProb", offsetof(CCharClassChozoCommanderHypersparkAttack, fChangeDirProb), (DefaultValue, 0.5f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassChozoCommanderHypersparkAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderHypersparkAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderHypersparkAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderHypersparkAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderHypersparkAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderHypersparkAttack*>(obj)->~CCharClassChozoCommanderHypersparkAttack(); }
+struct CCharClassChozoCommanderHypersparkAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderHypersparkAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderHypersparkAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderHypersparkAttack, CCharClassChozoCommanderGroundAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderHypersparkAttack, CCharClassChozoCommanderGroundAttack);
+#pragma GCC diagnostic pop

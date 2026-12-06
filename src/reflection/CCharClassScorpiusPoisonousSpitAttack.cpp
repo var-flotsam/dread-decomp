@@ -9,70 +9,65 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassScorpiusPoisonousSpitAttack.h"
+#include "reflected/CCharClassScorpiusPoisonousSpitAttack/CTunableCharClassScorpiusPoisonousSpitAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassScorpiusPoisonousSpitAttack
-namespace CCharClassScorpiusPoisonousSpitAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+void CCharClassScorpiusPoisonousSpitAttack::refl_AddAttributes(CClass*) {}
+void CCharClassScorpiusPoisonousSpitAttack::refl_AddFields(CClass*) {}
+bool CCharClassScorpiusPoisonousSpitAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassScorpiusPoisonousSpitAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassScorpiusPoisonousSpitAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassScorpiusPoisonousSpitAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassScorpiusPoisonousSpitAttack::refl_Destroy(void* obj) { static_cast<CCharClassScorpiusPoisonousSpitAttack*>(obj)->~CCharClassScorpiusPoisonousSpitAttack(); }
+struct CCharClassScorpiusPoisonousSpitAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassScorpiusPoisonousSpitAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassScorpiusPoisonousSpitAttack
-DREAD_REFLECTED_CLASS(CCharClassScorpiusPoisonousSpitAttack, CCharClassScorpiusAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusPoisonousSpitAttack, CCharClassScorpiusAttack);
 
 // CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack
-namespace CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack { extern bool refl_fields_added asm("g_unk_7172702360"); }
-namespace CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_7172702318"); }
-namespace CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100682d18"); }
-namespace CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172702360");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172702318");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100682d18");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_AddAttributes(CClass*) {}
+void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true), (ShowInDevConfig, true), (Description, "Enabled"), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f), (ShowInDevConfig, true), (Description, "Min distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 1200.0f), (ShowInDevConfig, true), (Description, "Max distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0x2c, (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToReachExplosionRadius", 0x30, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToMaintainExplosionRadius", 0x34, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToDisapear", 0x38, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fPoisonDamagePerSecond", 0x3c, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPoisonDamage", 0x40, (DefaultValue, 20.0f));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, bEnabled), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Enabled"), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fMinAttackDistance), (DefaultValue, -1.0f), (ShowInDevConfig, true), (Description, "Min distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fMaxAttackDistance), (DefaultValue, 1200.0f), (ShowInDevConfig, true), (Description, "Max distance"), (MinValue, -1.0f), (MaxValue, 2000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "Bosses|Scorpius|PoisonSpit"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fExplosionRadius), (DefaultValue, 150.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToReachExplosionRadius", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fTimeToReachExplosionRadius), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToMaintainExplosionRadius", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fTimeToMaintainExplosionRadius), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToDisapear", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fTimeToDisapear), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fPoisonDamagePerSecond", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fPoisonDamagePerSecond), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPoisonDamage", offsetof(CTunableCharClassScorpiusPoisonousSpitAttack, fPoisonDamage), (DefaultValue, 20.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassScorpiusPoisonousSpitAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassScorpiusPoisonousSpitAttack*>(obj)->~CTunableCharClassScorpiusPoisonousSpitAttack(); }
+void* CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassScorpiusPoisonousSpitAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -83,5 +78,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusPoisonousSpitAttack::CTunableCharClassScorpiusPoisonousSpitAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

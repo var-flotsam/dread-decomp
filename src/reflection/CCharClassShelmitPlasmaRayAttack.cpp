@@ -7,39 +7,36 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassShelmitPlasmaRayAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassShelmitPlasmaRayAttack
-namespace CCharClassShelmitPlasmaRayAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToInitShooting", 0xec, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToInitShootingWithGrapple", 0xf0, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinYAimForGrappleShootDistance", 0xf4, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeShooting", 0xf8, (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTrackedDistance2ReleaseTurn", 0xfc, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxLaunchedTime2ReleaseTurn", 0x100, (DefaultValue, 1.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassShelmitPlasmaRayAttack::refl_AddAttributes(CClass*) {}
+void CCharClassShelmitPlasmaRayAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToInitShooting", offsetof(CCharClassShelmitPlasmaRayAttack, fDistanceToInitShooting), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToInitShootingWithGrapple", offsetof(CCharClassShelmitPlasmaRayAttack, fDistanceToInitShootingWithGrapple), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinYAimForGrappleShootDistance", offsetof(CCharClassShelmitPlasmaRayAttack, fMinYAimForGrappleShootDistance), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeShooting", offsetof(CCharClassShelmitPlasmaRayAttack, fMaxTimeShooting), (DefaultValue, 3.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTrackedDistance2ReleaseTurn", offsetof(CCharClassShelmitPlasmaRayAttack, fMaxTrackedDistance2ReleaseTurn), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxLaunchedTime2ReleaseTurn", offsetof(CCharClassShelmitPlasmaRayAttack, fMaxLaunchedTime2ReleaseTurn), (DefaultValue, 1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassShelmitPlasmaRayAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassShelmitPlasmaRayAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassShelmitPlasmaRayAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassShelmitPlasmaRayAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassShelmitPlasmaRayAttack::refl_Destroy(void* obj) { static_cast<CCharClassShelmitPlasmaRayAttack*>(obj)->~CCharClassShelmitPlasmaRayAttack(); }
+struct CCharClassShelmitPlasmaRayAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassShelmitPlasmaRayAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassShelmitPlasmaRayAttack
-DREAD_REFLECTED_CLASS(CCharClassShelmitPlasmaRayAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassShelmitPlasmaRayAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

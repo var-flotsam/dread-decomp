@@ -9,66 +9,64 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassPoisonFlyDiveAttack.h"
+#include "reflected/CCharClassPoisonFlyDiveAttack/CTunableCharClassPoisonFlyDiveAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassPoisonFlyDiveAttack
-namespace CCharClassPoisonFlyDiveAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fAttackDiveDistance", 0xec, (DefaultValue, 600.0f), (Description, "Attack dive distance"));
-    DREAD_REFLECTED_FIELD(f32, "fAttackPreparationTime", 0xf0, (DefaultValue, 0.1f), (Description, "Attack preparation time"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassPoisonFlyDiveAttack::refl_AddAttributes(CClass*) {}
+void CCharClassPoisonFlyDiveAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fAttackDiveDistance", offsetof(CCharClassPoisonFlyDiveAttack, fAttackDiveDistance), (DefaultValue, 600.0f), (Description, "Attack dive distance"));
+    DREAD_REFLECTED_FIELD(f32, "fAttackPreparationTime", offsetof(CCharClassPoisonFlyDiveAttack, fAttackPreparationTime), (DefaultValue, 0.1f), (Description, "Attack preparation time"));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+bool CCharClassPoisonFlyDiveAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassPoisonFlyDiveAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassPoisonFlyDiveAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassPoisonFlyDiveAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassPoisonFlyDiveAttack::refl_Destroy(void* obj) { static_cast<CCharClassPoisonFlyDiveAttack*>(obj)->~CCharClassPoisonFlyDiveAttack(); }
+struct CCharClassPoisonFlyDiveAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassPoisonFlyDiveAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassPoisonFlyDiveAttack
-DREAD_REFLECTED_CLASS(CCharClassPoisonFlyDiveAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassPoisonFlyDiveAttack, CCharClassAttack);
+#pragma GCC diagnostic pop
 
 // CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack
-namespace CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack { extern bool refl_fields_added asm("g_unk_71726f95d8"); }
-namespace CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726f95a8"); }
-namespace CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006309d4"); }
-namespace CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726f95d8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726f95a8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006309d4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_AddAttributes(CClass*) {}
+void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 550.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassPoisonFlyDiveAttack, fMinAttackDistance), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassPoisonFlyDiveAttack, fMaxAttackDistance), (DefaultValue, 550.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "PoisonFly");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassPoisonFlyDiveAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassPoisonFlyDiveAttack*>(obj)->~CTunableCharClassPoisonFlyDiveAttack(); }
+void* CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassPoisonFlyDiveAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -79,5 +77,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassPoisonFlyDiveAttack::CTunableCharClassPoisonFlyDiveAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

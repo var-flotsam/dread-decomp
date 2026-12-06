@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CTutoExitLogicAction.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,25 +21,22 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CTutoExitLogicAction
-namespace CTutoExitLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CTutoExitLogicAction::refl_AddAttributes(CClass*) {}
+void CTutoExitLogicAction::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sMissionLogTutoId", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     CVariable* field1 = AddReflectedField(cls, CStrId("wpTriggerToDisable", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x10, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x50;
+bool CTutoExitLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CTutoExitLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CTutoExitLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CTutoExitLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CTutoExitLogicAction::refl_Destroy(void* obj) { static_cast<CTutoExitLogicAction*>(obj)->~CTutoExitLogicAction(); }
+struct CTutoExitLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTutoExitLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CTutoExitLogicAction
-DREAD_REFLECTED_CLASS(CTutoExitLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CTutoExitLogicAction, CTriggerLogicAction);

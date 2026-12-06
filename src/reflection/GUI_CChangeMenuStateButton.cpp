@@ -7,34 +7,31 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CChangeMenuStateButton.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CChangeMenuStateButton
-namespace GUI::CChangeMenuStateButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(s32, "iNewStateIdx", 0x2a4, (DefaultValue, -1));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CChangeMenuStateButton::refl_AddAttributes(CClass*) {}
+void GUI::CChangeMenuStateButton::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(s32, "iNewStateIdx", offsetof(CChangeMenuStateButton, iNewStateIdx), (DefaultValue, -1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2a8;
+bool GUI::CChangeMenuStateButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CChangeMenuStateButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CChangeMenuStateButton::refl_TypeOf(const void* obj) { return *static_cast<const CChangeMenuStateButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CChangeMenuStateButton::refl_Destroy(void* obj) { static_cast<CChangeMenuStateButton*>(obj)->~CChangeMenuStateButton(); }
+struct GUI::CChangeMenuStateButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CChangeMenuStateButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CChangeMenuStateButton
-DREAD_REFLECTED_CLASS(GUI::CChangeMenuStateButton, GUI::CButton);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CChangeMenuStateButton, GUI::CButton);
+#pragma GCC diagnostic pop

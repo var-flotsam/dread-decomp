@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CTrainWithPortalUsableComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,23 +21,21 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CTrainWithPortalUsableComponent
-namespace CTrainWithPortalUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CTrainWithPortalUsableComponent::refl_AddAttributes(CClass*) {}
+void CTrainWithPortalUsableComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpPortal", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x570, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x5b0;
+bool CTrainWithPortalUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CTrainWithPortalUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CTrainWithPortalUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTrainWithPortalUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CTrainWithPortalUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CTrainWithPortalUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CTrainWithPortalUsableComponent::refl_Destroy(void* obj) { static_cast<CTrainWithPortalUsableComponent*>(obj)->~CTrainWithPortalUsableComponent(); }
+void* CTrainWithPortalUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CTrainWithPortalUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CTrainWithPortalUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTrainWithPortalUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +46,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CTrainWithPortalUsableComponent
-DREAD_REFLECTED_CLASS(CTrainWithPortalUsableComponent, CTrainUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CTrainWithPortalUsableComponent, CTrainUsableComponent);

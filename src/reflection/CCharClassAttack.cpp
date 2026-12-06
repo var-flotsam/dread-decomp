@@ -12,59 +12,56 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
 class CAttackPreset;
 namespace base::global { template <class> class CRntVector; }
 #include <memory>
+#include "reflected/CCharClassAttack.h"
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAttackPreset>>>::object asm("g_unk_71726b28e0");
 
 // CCharClassAttack
-namespace CCharClassAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAttack::refl_AddAttributes(CClass*) {}
+void CCharClassAttack::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("tPresets", true), &base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CAttackPreset>>>::object, 0x8, -1, -1);
     field0->element_attrs.Add<bool>(base::reflection::attr::TypeSelectionEnabled(), true);
-    DREAD_REFLECTED_FIELD(CStrId, "sAttackAnim", 0x30, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(CStrId, "sName", 0x38, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(bool, "bCheckInFrustum", 0x4c, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fMinDistance", 0x40, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxDistance", 0x44, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(bool, "bCheckTargetReachable", 0x79, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bCheckTargetDetected", 0x7b, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bCheckTargetNotInvulnerable", 0x7c, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bCheckViewDirection", 0xac, (DefaultValue, true), (Description, "Check enemy in view direction"));
-    DREAD_REFLECTED_FIELD(bool, "bCheckNotViewDirection", 0xad, (DefaultValue, false), (Description, "Check enemy in NOT view direction"));
-    DREAD_REFLECTED_FIELD(bool, "bUpdateAttackWhileFrozen", 0x7e, (DefaultValue, false), (Description, "When frozen, if true, update attack"));
-    DREAD_REFLECTED_FIELD(bool, "bFreezeEndsAttack", 0x7f, (DefaultValue, false), (Description, "When frozen, if true, it cancels the current attack"));
-    DREAD_REFLECTED_FIELD(CStrId, "sCancelAttackAnim", 0x80, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Action to set if m_bFreezeEndsAttack is true and entity is frozen"));
-    DREAD_REFLECTED_FIELD(CStrId, "sAttackOnEndTimeline", 0x88, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Timeline called when attack finishes"));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeBossInCombatToAttack", 0xa0, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(s32, "iMaxToRepeat", 0xa4, (DefaultValue, -1));
-    DREAD_REFLECTED_FIELD(s32, "iMaxWithoutLaunch", 0xa8, (DefaultValue, -1));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeToReachDesiredAttackPos", 0xd0, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChaseCenterDistance", 0xd4, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeSinceLastGrab", 0xe8, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(bool, "bCheckTargetOnFloor", 0x7a, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bCheckNotTurning", 0x7d, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fTimeSinceLastFrozen", 0xdc, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(bool, "bCheckInSubarea", 0xe0, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(CStrId, "sAttackAnim", offsetof(CCharClassAttack, sAttackAnim), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CCharClassAttack, sName), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(bool, "bCheckInFrustum", offsetof(CCharClassAttack, bCheckInFrustum), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fMinDistance", offsetof(CCharClassAttack, fMinDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxDistance", offsetof(CCharClassAttack, fMaxDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(bool, "bCheckTargetReachable", offsetof(CCharClassAttack, bCheckTargetReachable), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bCheckTargetDetected", offsetof(CCharClassAttack, bCheckTargetDetected), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bCheckTargetNotInvulnerable", offsetof(CCharClassAttack, bCheckTargetNotInvulnerable), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bCheckViewDirection", offsetof(CCharClassAttack, bCheckViewDirection), (DefaultValue, true), (Description, "Check enemy in view direction"));
+    DREAD_REFLECTED_FIELD(bool, "bCheckNotViewDirection", offsetof(CCharClassAttack, bCheckNotViewDirection), (DefaultValue, false), (Description, "Check enemy in NOT view direction"));
+    DREAD_REFLECTED_FIELD(bool, "bUpdateAttackWhileFrozen", offsetof(CCharClassAttack, bUpdateAttackWhileFrozen), (DefaultValue, false), (Description, "When frozen, if true, update attack"));
+    DREAD_REFLECTED_FIELD(bool, "bFreezeEndsAttack", offsetof(CCharClassAttack, bFreezeEndsAttack), (DefaultValue, false), (Description, "When frozen, if true, it cancels the current attack"));
+    DREAD_REFLECTED_FIELD(CStrId, "sCancelAttackAnim", offsetof(CCharClassAttack, sCancelAttackAnim), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Action to set if m_bFreezeEndsAttack is true and entity is frozen"));
+    DREAD_REFLECTED_FIELD(CStrId, "sAttackOnEndTimeline", offsetof(CCharClassAttack, sAttackOnEndTimeline), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Timeline called when attack finishes"));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeBossInCombatToAttack", offsetof(CCharClassAttack, fMinTimeBossInCombatToAttack), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(s32, "iMaxToRepeat", offsetof(CCharClassAttack, iMaxToRepeat), (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(s32, "iMaxWithoutLaunch", offsetof(CCharClassAttack, iMaxWithoutLaunch), (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeToReachDesiredAttackPos", offsetof(CCharClassAttack, fMinTimeToReachDesiredAttackPos), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChaseCenterDistance", offsetof(CCharClassAttack, fChaseCenterDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeSinceLastGrab", offsetof(CCharClassAttack, fMinTimeSinceLastGrab), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bCheckTargetOnFloor", offsetof(CCharClassAttack, bCheckTargetOnFloor), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bCheckNotTurning", offsetof(CCharClassAttack, bCheckNotTurning), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fTimeSinceLastFrozen", offsetof(CCharClassAttack, fTimeSinceLastFrozen), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bCheckInSubarea", offsetof(CCharClassAttack, bCheckInSubarea), (DefaultValue, true));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+bool CCharClassAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAttack::refl_Destroy(void* obj) { static_cast<CCharClassAttack*>(obj)->~CCharClassAttack(); }
+struct CCharClassAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassAttack
-DREAD_REFLECTED_ROOT_CLASS(CCharClassAttack);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCharClassAttack);
+#pragma GCC diagnostic pop

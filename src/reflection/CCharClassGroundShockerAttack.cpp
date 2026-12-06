@@ -9,67 +9,62 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassGroundShockerAttack.h"
+#include "reflected/CCharClassGroundShockerAttack/CTunableCharClassGroundShockerAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassGroundShockerAttack
-namespace CCharClassGroundShockerAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassGroundShockerAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGroundShockerAttack::refl_AddFields(CClass*) {}
+bool CCharClassGroundShockerAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassGroundShockerAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGroundShockerAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassGroundShockerAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGroundShockerAttack::refl_Destroy(void* obj) { static_cast<CCharClassGroundShockerAttack*>(obj)->~CCharClassGroundShockerAttack(); }
+struct CCharClassGroundShockerAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassGroundShockerAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassGroundShockerAttack
-DREAD_REFLECTED_CLASS(CCharClassGroundShockerAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGroundShockerAttack, CCharClassAttack);
 
 // CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack
-namespace CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack { extern bool refl_fields_added asm("g_unk_71726e7c20"); }
-namespace CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e7be0"); }
-namespace CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710059fc94"); }
-namespace CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726e7c20");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726e7be0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710059fc94");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fInitLoopDuration", 0x2c, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fHitLoopDuration", 0x30, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fVulnerableAfterHitDuration", 0x34, (DefaultValue, 2.5f));
-    DREAD_REFLECTED_FIELD(f32, "fVulnerableOnPushDuration", 0x38, (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassGroundShockerAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassGroundShockerAttack, fMaxAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fInitLoopDuration", offsetof(CTunableCharClassGroundShockerAttack, fInitLoopDuration), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fHitLoopDuration", offsetof(CTunableCharClassGroundShockerAttack, fHitLoopDuration), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fVulnerableAfterHitDuration", offsetof(CTunableCharClassGroundShockerAttack, fVulnerableAfterHitDuration), (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(f32, "fVulnerableOnPushDuration", offsetof(CTunableCharClassGroundShockerAttack, fVulnerableOnPushDuration), (DefaultValue, 2.5f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "GroundShocker");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassGroundShockerAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassGroundShockerAttack*>(obj)->~CTunableCharClassGroundShockerAttack(); }
+void* CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassGroundShockerAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -80,5 +75,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGroundShockerAttack::CTunableCharClassGroundShockerAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

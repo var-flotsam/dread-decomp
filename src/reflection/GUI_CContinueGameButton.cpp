@@ -7,37 +7,34 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CContinueGameButton.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CContinueGameButton
-namespace GUI::CContinueGameButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bShowConfirmation", 0x2a1, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CContinueGameButton::refl_AddAttributes(CClass*) {}
+void GUI::CContinueGameButton::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bShowConfirmation", offsetof(CContinueGameButton, bShowConfirmation), (DefaultValue, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2a8;
+bool GUI::CContinueGameButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CContinueGameButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CContinueGameButton::refl_TypeOf(const void* obj) { return *static_cast<const CContinueGameButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CContinueGameButton::refl_Destroy(void* obj) { static_cast<CContinueGameButton*>(obj)->~CContinueGameButton(); }
+struct GUI::CContinueGameButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CContinueGameButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CContinueGameButton
-DREAD_REFLECTED_CLASS(GUI::CContinueGameButton, GUI::CButton);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CContinueGameButton, GUI::CButton);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -9,42 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassKraidTripleFlyingSpikesAttack.h"
+#include "reflected/CCharClassKraidTripleFlyingSpikesAttack/CTunableCharClassKraidTripleFlyingSpikesAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack
-namespace CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack { extern bool refl_fields_added asm("g_unk_71726f24c8"); }
-namespace CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726f24a0"); }
-namespace CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005f03ac"); }
-namespace CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726f24c8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726f24a0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005f03ac");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidTripleFlyingSpikesAttack, bEnabled), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassKraidTripleFlyingSpikesAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassKraidTripleFlyingSpikesAttack*>(obj)->~CTunableCharClassKraidTripleFlyingSpikesAttack(); }
+void* CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassKraidTripleFlyingSpikesAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,32 +53,32 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidTripleFlyingSpikesAttack::CTunableCharClassKraidTripleFlyingSpikesAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassKraidTripleFlyingSpikesAttack
-namespace CCharClassKraidTripleFlyingSpikesAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fSpike1VerticalOffset", 0xec, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpike1HorizontalOffset", 0xf0, (DefaultValue, -1050.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpike2VerticalOffset", 0xf4, (DefaultValue, 410.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpike2HorizontalOffset", 0xf8, (DefaultValue, -990.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpike3VerticalOffset", 0xfc, (DefaultValue, 720.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpike3HorizontalOffset", 0x100, (DefaultValue, -850.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidTripleFlyingSpikesAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidTripleFlyingSpikesAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fSpike1VerticalOffset", offsetof(CCharClassKraidTripleFlyingSpikesAttack, fSpike1VerticalOffset), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpike1HorizontalOffset", offsetof(CCharClassKraidTripleFlyingSpikesAttack, fSpike1HorizontalOffset), (DefaultValue, -1050.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpike2VerticalOffset", offsetof(CCharClassKraidTripleFlyingSpikesAttack, fSpike2VerticalOffset), (DefaultValue, 410.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpike2HorizontalOffset", offsetof(CCharClassKraidTripleFlyingSpikesAttack, fSpike2HorizontalOffset), (DefaultValue, -990.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpike3VerticalOffset", offsetof(CCharClassKraidTripleFlyingSpikesAttack, fSpike3VerticalOffset), (DefaultValue, 720.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpike3HorizontalOffset", offsetof(CCharClassKraidTripleFlyingSpikesAttack, fSpike3HorizontalOffset), (DefaultValue, -850.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassKraidTripleFlyingSpikesAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassKraidTripleFlyingSpikesAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidTripleFlyingSpikesAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassKraidTripleFlyingSpikesAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidTripleFlyingSpikesAttack::refl_Destroy(void* obj) { static_cast<CCharClassKraidTripleFlyingSpikesAttack*>(obj)->~CCharClassKraidTripleFlyingSpikesAttack(); }
+struct CCharClassKraidTripleFlyingSpikesAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassKraidTripleFlyingSpikesAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassKraidTripleFlyingSpikesAttack
-DREAD_REFLECTED_CLASS(CCharClassKraidTripleFlyingSpikesAttack, CCharClassKraidAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidTripleFlyingSpikesAttack, CCharClassKraidAttack);
+#pragma GCC diagnostic pop

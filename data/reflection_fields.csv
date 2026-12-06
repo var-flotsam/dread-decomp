@@ -3740,6 +3740,13 @@ CCharClassYamplotXAIComponent,0x6fc,eSubspecies,CCharClassYamplotXAIComponent::E
 CCharacterLifeComponent,0xffffffff,sDeadAnim,base::global::CStrId
 CCharacterLifeComponent,0xffffffff,sImpactAnim,base::global::CStrId
 CCharacterMovement::CTunableCharacterMovement,0x24,fFixPositionDefaultTolerance,float
+CChozoCommanderAIComponent,0x15d30,wpUltimateGrabLandmark,CGameLink<CActor>
+CChozoCommanderAIComponent,0x15d70,bUltimateGrabTestMode,bool
+CChozoCommanderAIComponent,0x15d78,wpDeadCutScenePlayer,CGameLink<CEntity>
+CChozoCommanderAIComponent,0x15db8,wpPhase2CutscenePlayer,CGameLink<CEntity>
+CChozoCommanderAIComponent,0x15df8,wpPhase3CutscenePlayer,CGameLink<CEntity>
+CChozoCommanderAIComponent,0x15e38,wpPhase3EndLeftCutscenePlayer,CGameLink<CEntity>
+CChozoCommanderAIComponent,0x15e78,wpPhase3EndRightCutscenePlayer,CGameLink<CEntity>
 CChozoCommanderXLifeComponent,0x2b0,wpIntroductionCutScenePlayer,CGameLink<CEntity>
 CChozoCommanderXLifeComponent,0x2f0,wpDeathCutScenePlayer,CGameLink<CEntity>
 CChozoRobotSoldierAIComponent,0x14ad8,wpPatrolPath,CGameLink<CActor>
@@ -3843,6 +3850,10 @@ CCutsceneComponent::SActorInfo,0x82,bReceiveLogicUpdate,bool
 CCutsceneComponent::SActorInfo,0xffffffff,lnkActor,CGameLink<CActor>
 CCutsceneTriggerComponent,0xac0,lnkTargetCutsceneActor,CGameLink<CActor>
 CCutsceneTriggerComponent,0xb00,bOneShot,bool
+CDaivoAIComponent,0x147c0,wpSwarmAOIBegin,CGameLink<CActor>
+CDaivoAIComponent,0x14800,wpSwarmAOIEnd,CGameLink<CActor>
+CDaivoAIComponent,0x14840,wpSwarmActor,CGameLink<CActor>
+CDaivoAIComponent,0x14888,fChaseForcedDistanceToWall,float
 CDamageSourceFactor,0x8,fPowerBeamFactor,float
 CDamageSourceFactor,0xc,fWideBeamFactor,float
 CDamageSourceFactor,0x10,fPlasmaBeamFactor,float

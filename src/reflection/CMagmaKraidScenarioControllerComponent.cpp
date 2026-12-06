@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CMagmaKraidScenarioControllerComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,25 +21,23 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CMagmaKraidScenarioControllerComponent
-namespace CMagmaKraidScenarioControllerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CMagmaKraidScenarioControllerComponent::refl_AddAttributes(CClass*) {}
+void CMagmaKraidScenarioControllerComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpBackGorundPipesEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x40, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpPistonEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x80, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xc0;
+bool CMagmaKraidScenarioControllerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CMagmaKraidScenarioControllerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CMagmaKraidScenarioControllerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CMagmaKraidScenarioControllerComponent*>(obj)->refl_GetDynamicClass(); }
+void CMagmaKraidScenarioControllerComponent::refl_CopyConstruct(void*, const void*) {}
+void CMagmaKraidScenarioControllerComponent::refl_MoveConstruct(void*, const void*) {}
+void CMagmaKraidScenarioControllerComponent::refl_Destroy(void* obj) { static_cast<CMagmaKraidScenarioControllerComponent*>(obj)->~CMagmaKraidScenarioControllerComponent(); }
+void* CMagmaKraidScenarioControllerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CMagmaKraidScenarioControllerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CMagmaKraidScenarioControllerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMagmaKraidScenarioControllerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -53,5 +48,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CMagmaKraidScenarioControllerComponent
-DREAD_REFLECTED_CLASS(CMagmaKraidScenarioControllerComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CMagmaKraidScenarioControllerComponent, CComponent);

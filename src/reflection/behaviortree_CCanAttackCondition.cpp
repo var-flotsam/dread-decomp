@@ -7,36 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CCanAttackCondition.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CCanAttackCondition
-namespace behaviortree::CCanAttackCondition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sAttack", 0x38, (DefaultValue, base::global::CRntString(base::global::CRntString::Empty())), (Description, base::global::CRntString("Attack")));
-    DREAD_REFLECTED_FIELD(bool, "bCheckRotation", 0x68, (DefaultValue, true), (Description, "Check rotation?"));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreDistance", 0x69, (DefaultValue, false), (Description, "Ignore distance?"));
-    DREAD_REFLECTED_FIELD(bool, "bUseSuitableAttack", 0x6a, (DefaultValue, false), (Description, "Use suitable attack if attack order is NULL?"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CCanAttackCondition::refl_AddAttributes(CClass*) {}
+void behaviortree::CCanAttackCondition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sAttack", offsetof(CCanAttackCondition, sAttack), (DefaultValue, base::global::CRntString(base::global::CRntString::Empty())), (Description, base::global::CRntString("Attack")));
+    DREAD_REFLECTED_FIELD(bool, "bCheckRotation", offsetof(CCanAttackCondition, bCheckRotation), (DefaultValue, true), (Description, "Check rotation?"));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreDistance", offsetof(CCanAttackCondition, bIgnoreDistance), (DefaultValue, false), (Description, "Ignore distance?"));
+    DREAD_REFLECTED_FIELD(bool, "bUseSuitableAttack", offsetof(CCanAttackCondition, bUseSuitableAttack), (DefaultValue, false), (Description, "Use suitable attack if attack order is NULL?"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool behaviortree::CCanAttackCondition::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CCanAttackCondition::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CCanAttackCondition::refl_TypeOf(const void* obj) { return *static_cast<const CCanAttackCondition*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CCanAttackCondition::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CCanAttackCondition::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CCanAttackCondition::refl_Destroy(void* obj) { static_cast<CCanAttackCondition*>(obj)->~CCanAttackCondition(); }
+void* behaviortree::CCanAttackCondition::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CCanAttackCondition::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CCanAttackCondition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCanAttackCondition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -47,5 +44,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CCanAttackCondition
-DREAD_REFLECTED_CLASS(behaviortree::CCanAttackCondition, behaviortree::CBaseCondition);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CCanAttackCondition, behaviortree::CBaseCondition);
+#pragma GCC diagnostic pop

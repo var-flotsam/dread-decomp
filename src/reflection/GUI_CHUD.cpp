@@ -9,52 +9,48 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/GUI/CHUD.h"
+#include "reflected/GUI/CHUD/CBombAnimation.h"
+#include "reflected/GUI/CHUD/CEnergyAnimation.h"
+#include "reflected/GUI/CHUD/CMissileAnimation.h"
+#include "reflected/GUI/CHUD/SResourceAnimation.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CHUD
 void fn_71011dd184(CFunction* fn, const char* name);
-namespace GUI::CHUD {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void GUI::CHUD::refl_AddAttributes(CClass*) {}
+void GUI::CHUD::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("OnItemCreation")
         fn_71011dd184(fn, "OnItemCreation");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x4c0;
+bool GUI::CHUD::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CHUD::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CHUD::refl_TypeOf(const void* obj) { return *static_cast<const CHUD*>(obj)->refl_GetDynamicClass(); }
+void GUI::CHUD::refl_Destroy(void* obj) { static_cast<CHUD*>(obj)->~CHUD(); }
+struct GUI::CHUD::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CHUD);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CHUD
-DREAD_REFLECTED_CLASS(GUI::CHUD, GUI::CDisplayObjectContainer);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD, GUI::CDisplayObjectContainer);
 
 // GUI::CHUD::SResourceAnimation
-namespace GUI::CHUD::SResourceAnimation {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x20;
+void GUI::CHUD::SResourceAnimation::refl_AddAttributes(CClass*) {}
+void GUI::CHUD::SResourceAnimation::refl_AddFields(CClass*) {}
+bool GUI::CHUD::SResourceAnimation::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 GUI::CHUD::SResourceAnimation::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CHUD::SResourceAnimation::refl_TypeOf(const void* obj) { return *static_cast<const SResourceAnimation*>(obj)->refl_GetDynamicClass(); }
+void GUI::CHUD::SResourceAnimation::refl_Destroy(void* obj) { static_cast<SResourceAnimation*>(obj)->~SResourceAnimation(); }
+struct GUI::CHUD::SResourceAnimation::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SResourceAnimation);
     static constexpr bool abstract = true;
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
@@ -63,23 +59,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace GUI::CHUD::SResourceAnimation
-DREAD_REFLECTED_ROOT_CLASS(GUI::CHUD::SResourceAnimation);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(GUI::CHUD::SResourceAnimation);
 
 // GUI::CHUD::CMissileAnimation
-namespace GUI::CHUD::CMissileAnimation {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+void GUI::CHUD::CMissileAnimation::refl_AddAttributes(CClass*) {}
+void GUI::CHUD::CMissileAnimation::refl_AddFields(CClass*) {}
+bool GUI::CHUD::CMissileAnimation::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 GUI::CHUD::CMissileAnimation::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CHUD::CMissileAnimation::refl_TypeOf(const void* obj) { return *static_cast<const CMissileAnimation*>(obj)->refl_GetDynamicClass(); }
+void GUI::CHUD::CMissileAnimation::refl_Destroy(void* obj) { static_cast<CMissileAnimation*>(obj)->~CMissileAnimation(); }
+struct GUI::CHUD::CMissileAnimation::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMissileAnimation);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -89,23 +79,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace GUI::CHUD::CMissileAnimation
-DREAD_REFLECTED_CLASS(GUI::CHUD::CMissileAnimation, GUI::CHUD::SResourceAnimation);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD::CMissileAnimation, GUI::CHUD::SResourceAnimation);
 
 // GUI::CHUD::CBombAnimation
-namespace GUI::CHUD::CBombAnimation {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+void GUI::CHUD::CBombAnimation::refl_AddAttributes(CClass*) {}
+void GUI::CHUD::CBombAnimation::refl_AddFields(CClass*) {}
+bool GUI::CHUD::CBombAnimation::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 GUI::CHUD::CBombAnimation::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CHUD::CBombAnimation::refl_TypeOf(const void* obj) { return *static_cast<const CBombAnimation*>(obj)->refl_GetDynamicClass(); }
+void GUI::CHUD::CBombAnimation::refl_Destroy(void* obj) { static_cast<CBombAnimation*>(obj)->~CBombAnimation(); }
+struct GUI::CHUD::CBombAnimation::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CBombAnimation);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -115,23 +99,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace GUI::CHUD::CBombAnimation
-DREAD_REFLECTED_CLASS(GUI::CHUD::CBombAnimation, GUI::CHUD::SResourceAnimation);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD::CBombAnimation, GUI::CHUD::SResourceAnimation);
 
 // GUI::CHUD::CEnergyAnimation
-namespace GUI::CHUD::CEnergyAnimation {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+void GUI::CHUD::CEnergyAnimation::refl_AddAttributes(CClass*) {}
+void GUI::CHUD::CEnergyAnimation::refl_AddFields(CClass*) {}
+bool GUI::CHUD::CEnergyAnimation::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 GUI::CHUD::CEnergyAnimation::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CHUD::CEnergyAnimation::refl_TypeOf(const void* obj) { return *static_cast<const CEnergyAnimation*>(obj)->refl_GetDynamicClass(); }
+void GUI::CHUD::CEnergyAnimation::refl_Destroy(void* obj) { static_cast<CEnergyAnimation*>(obj)->~CEnergyAnimation(); }
+struct GUI::CHUD::CEnergyAnimation::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEnergyAnimation);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -141,8 +119,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace GUI::CHUD::CEnergyAnimation
-DREAD_REFLECTED_CLASS(GUI::CHUD::CEnergyAnimation, GUI::CHUD::SResourceAnimation);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CHUD::CEnergyAnimation, GUI::CHUD::SResourceAnimation);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -158,15 +135,6 @@ void refl_UnkStaticsUse_71011dce90(void** out) {
 void fn_71011e5764();
 void fn_71011e57cc();
 void fn_71011e57d8();
-void fn_71011e57e8();
-void fn_71011e57fc();
-void fn_71011e5804();
-void fn_71011e5818();
-void fn_71011e5820();
-void fn_71011e582c();
-void fn_71011e5838();
-void fn_71011e583c();
-void fn_71011e5850();
 void fn_71011e59c4();
 void fn_71011e5a2c();
 void fn_71011e5a50();
@@ -177,33 +145,20 @@ void fn_71011e5a84();
 void fn_71011e5a8c();
 void fn_71011e5a9c();
 void fn_71011e5abc();
-struct UnkRefl_fn_71011e55f4;
-struct UnkRefl_fn_71011ddccc;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71011e55f4> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<GUI::CHUD::SResourceAnimation*>::TypeOf(const void*) { return *base::reflection::PointerType<GUI::CHUD::SResourceAnimation*>::Get(); }
+template struct base::reflection::ValueOps<GUI::CHUD::SResourceAnimation*>;
+template <>
+struct base::reflection::PointerTypeDescription<GUI::CHUD::SResourceAnimation*> : base::reflection::ValueOpsDescription<GUI::CHUD::SResourceAnimation*> {
+    static constexpr const char* name = "GUI::CHUD::SResourceAnimation*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71011e5818;
-    static constexpr SlotFn copy_construct = &fn_71011e5820;
-    static constexpr SlotFn move_construct = &fn_71011e582c;
-    static constexpr SlotFn destroy = &fn_71011e5838;
-    static constexpr SlotFn copy_assign = &fn_71011e583c;
-    static constexpr SlotFn move_assign = &fn_71011e5850;
-    static constexpr SlotFn equals = &fn_71011e57e8;
-    static constexpr SlotFn hash = &fn_71011e57fc;
-    static constexpr SlotFn type_of = &fn_71011e5804;
     static constexpr SlotFn get = &fn_71011e5764;
     static constexpr SlotFn set = &fn_71011e57cc;
     static constexpr SlotFn increment = &fn_71011e57d8;
     static const CType* pointee() { return GUI::CHUD::SResourceAnimation::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71011ddccc> {
-    static constexpr const char* name = "GUI::CHUD::SResourceAnimation*";
-    using Init = UnkRefl_fn_71011e55f4;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71011e55f4*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71011ddccc>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, GUI::CHUD::SResourceAnimation**, void*);
+template const base::reflection::CType* base::reflection::PointerType<GUI::CHUD::SResourceAnimation*>::Get();
 struct UnkRefl_fn_71011e5864;
 struct UnkRefl_fn_71011ddda8;
 template <>

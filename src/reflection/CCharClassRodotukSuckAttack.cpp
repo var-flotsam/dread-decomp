@@ -5,48 +5,40 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/CCharClassRodotukSuckAttack.h"
+#include "reflected/CCharClassRodotukSuckAttack/CTunableCharClassRodotukSuckAttack.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassRodotukSuckAttack
-namespace CCharClassRodotukSuckAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassRodotukSuckAttack::refl_AddAttributes(CClass*) {}
+void CCharClassRodotukSuckAttack::refl_AddFields(CClass*) {}
+bool CCharClassRodotukSuckAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassRodotukSuckAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRodotukSuckAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassRodotukSuckAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRodotukSuckAttack::refl_Destroy(void* obj) { static_cast<CCharClassRodotukSuckAttack*>(obj)->~CCharClassRodotukSuckAttack(); }
+struct CCharClassRodotukSuckAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassRodotukSuckAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassRodotukSuckAttack
-DREAD_REFLECTED_CLASS(CCharClassRodotukSuckAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRodotukSuckAttack, CCharClassAttack);
 
 // CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack
-namespace CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls);
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+void CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_AddAttributes(CClass*) {}
+bool CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassRodotukSuckAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassRodotukSuckAttack*>(obj)->~CTunableCharClassRodotukSuckAttack(); }
+void* CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassRodotukSuckAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -57,5 +49,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack
-DREAD_REFLECTED_CLASS(CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRodotukSuckAttack::CTunableCharClassRodotukSuckAttack, base::tunable::CTunable);

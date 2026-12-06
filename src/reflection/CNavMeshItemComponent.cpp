@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CNavMeshItemComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 class CEntity;
 template <class> class CGameLink;
@@ -34,9 +31,8 @@ base::reflection::CTypedValue fn_71009c2b04(void* data, void* object, base::refl
 void fn_71009be404(CFunction* fn, const char* name);
 void fn_71009be580(CFunction* fn, const char* name);
 void fn_71009be6fc(CFunction* fn, const char* name);
-namespace CNavMeshItemComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CNavMeshItemComponent::refl_AddAttributes(CClass*) {}
+void CNavMeshItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDefaultCollider")
         fn_71009be10c(fn, "AddDefaultCollider");
     DREAD_REFLECTED_FUNCTION("CreateStage")
@@ -59,14 +55,13 @@ void refl_AddFields(CClass* cls) {
     field0->attrs.Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Spawn points to set forbidden edges"));
     field0->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1c0;
+bool CNavMeshItemComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CNavMeshItemComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CNavMeshItemComponent::refl_TypeOf(const void* obj) { return *static_cast<const CNavMeshItemComponent*>(obj)->refl_GetDynamicClass(); }
+void CNavMeshItemComponent::refl_MoveConstruct(void*, const void*) {}
+void CNavMeshItemComponent::refl_Destroy(void* obj) { static_cast<CNavMeshItemComponent*>(obj)->~CNavMeshItemComponent(); }
+struct CNavMeshItemComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CNavMeshItemComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -74,8 +69,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CNavMeshItemComponent
-DREAD_REFLECTED_CLASS(CNavMeshItemComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CNavMeshItemComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

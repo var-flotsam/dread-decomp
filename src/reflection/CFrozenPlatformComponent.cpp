@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CFrozenPlatformComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,24 +21,21 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CFrozenPlatformComponent
-namespace CFrozenPlatformComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CFrozenPlatformComponent::refl_AddAttributes(CClass*) {}
+void CFrozenPlatformComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpWeightPlatform", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x58, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xa0;
+bool CFrozenPlatformComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CFrozenPlatformComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CFrozenPlatformComponent::refl_TypeOf(const void* obj) { return *static_cast<const CFrozenPlatformComponent*>(obj)->refl_GetDynamicClass(); }
+void CFrozenPlatformComponent::refl_Destroy(void* obj) { static_cast<CFrozenPlatformComponent*>(obj)->~CFrozenPlatformComponent(); }
+struct CFrozenPlatformComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CFrozenPlatformComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CFrozenPlatformComponent
-DREAD_REFLECTED_CLASS(CFrozenPlatformComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CFrozenPlatformComponent, CComponent);

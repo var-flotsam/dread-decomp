@@ -7,39 +7,36 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassGoliathXBurstProjectionBombMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassGoliathXBurstProjectionBombMovement
-namespace CCharClassGoliathXBurstProjectionBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0xf0, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionGrowthTime", 0xf4, (DefaultValue, 0.35f));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", 0xf8, (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSubExplosionLifeTime", 0xfc, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fSubExplosionStepTime", 0x100, (DefaultValue, 0.05f));
-    DREAD_REFLECTED_FIELD(f32, "fClosestAxisSpeedMultiplier", 0x104, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDetonationTime", 0x108, (DefaultValue, 2.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGoliathXBurstProjectionBombMovement::refl_AddAttributes(CClass*) {}
+void CCharClassGoliathXBurstProjectionBombMovement::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fExplosionRadius), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionGrowthTime", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fExplosionGrowthTime), (DefaultValue, 0.35f));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fExplosionLifeTime), (DefaultValue, 3.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSubExplosionLifeTime", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fSubExplosionLifeTime), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fSubExplosionStepTime", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fSubExplosionStepTime), (DefaultValue, 0.05f));
+    DREAD_REFLECTED_FIELD(f32, "fClosestAxisSpeedMultiplier", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fClosestAxisSpeedMultiplier), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDetonationTime", offsetof(CCharClassGoliathXBurstProjectionBombMovement, fDetonationTime), (DefaultValue, 2.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x110;
+bool CCharClassGoliathXBurstProjectionBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassGoliathXBurstProjectionBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGoliathXBurstProjectionBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassGoliathXBurstProjectionBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGoliathXBurstProjectionBombMovement::refl_CopyConstruct(void*, const void*) {}
+void CCharClassGoliathXBurstProjectionBombMovement::refl_MoveConstruct(void*, const void*) {}
+void CCharClassGoliathXBurstProjectionBombMovement::refl_Destroy(void* obj) { static_cast<CCharClassGoliathXBurstProjectionBombMovement*>(obj)->~CCharClassGoliathXBurstProjectionBombMovement(); }
+void* CCharClassGoliathXBurstProjectionBombMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassGoliathXBurstProjectionBombMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassGoliathXBurstProjectionBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassGoliathXBurstProjectionBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -50,5 +47,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassGoliathXBurstProjectionBombMovement
-DREAD_REFLECTED_CLASS(CCharClassGoliathXBurstProjectionBombMovement, CCharClassWeaponMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathXBurstProjectionBombMovement, CCharClassWeaponMovement);
+#pragma GCC diagnostic pop

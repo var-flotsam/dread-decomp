@@ -7,39 +7,36 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CDifficultyButton.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CDifficultyButton
-namespace GUI::CDifficultyButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(s32, "iDifficulty", 0x2ac);
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDescription", 0x2b0);
-    DREAD_REFLECTED_FIELD(CStrId, "sImage", 0x2e0);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CDifficultyButton::refl_AddAttributes(CClass*) {}
+void GUI::CDifficultyButton::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(s32, "iDifficulty", offsetof(CDifficultyButton, iDifficulty));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDescription", offsetof(CDifficultyButton, sDescription));
+    DREAD_REFLECTED_FIELD(CStrId, "sImage", offsetof(CDifficultyButton, sImage));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2e8;
+bool GUI::CDifficultyButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CDifficultyButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CDifficultyButton::refl_TypeOf(const void* obj) { return *static_cast<const CDifficultyButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CDifficultyButton::refl_Destroy(void* obj) { static_cast<CDifficultyButton*>(obj)->~CDifficultyButton(); }
+struct GUI::CDifficultyButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDifficultyButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CDifficultyButton
-DREAD_REFLECTED_CLASS(GUI::CDifficultyButton, GUI::CChangeMenuStateButton);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CDifficultyButton, GUI::CChangeMenuStateButton);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -8,39 +8,36 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CStopWatchAction.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CStopWatchAction
-namespace behaviortree::CStopWatchAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sElapsedTime", 0x30, (DefaultValue, ""), (Description, "Elapsed time to store in blackboard"));
-    DREAD_REFLECTED_FIELD(f32, "fMinTime", 0x3c, (DefaultValue, 1.0f), (Description, "Min time to wait"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTime", 0x40, (DefaultValue, 1.0f), (Description, "Max time to wait"));
-    DREAD_REFLECTED_FIELD(CStrId, "sMinTime", 0x48, (DefaultValue, ""), (Description, "Min time to wait (property)"));
-    DREAD_REFLECTED_FIELD(CStrId, "sMaxTime", 0x50, (DefaultValue, ""), (Description, "Max time to wait (property)"));
-    DREAD_REFLECTED_FIELD(bool, "bResetElapsedTimeOnSuccess", 0x38, (DefaultValue, true), (Description, "Reset elapsed time on success"));
-    DREAD_REFLECTED_FIELD_OF("behaviortree::SStatus::Enum", "eReturnStatusFailed", 0x58, (DefaultValue, 2), (Description, "Status to return on condition true"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CStopWatchAction::refl_AddAttributes(CClass*) {}
+void behaviortree::CStopWatchAction::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sElapsedTime", offsetof(CStopWatchAction, sElapsedTime), (DefaultValue, ""), (Description, "Elapsed time to store in blackboard"));
+    DREAD_REFLECTED_FIELD(f32, "fMinTime", offsetof(CStopWatchAction, fMinTime), (DefaultValue, 1.0f), (Description, "Min time to wait"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTime", offsetof(CStopWatchAction, fMaxTime), (DefaultValue, 1.0f), (Description, "Max time to wait"));
+    DREAD_REFLECTED_FIELD(CStrId, "sMinTime", offsetof(CStopWatchAction, sMinTime), (DefaultValue, ""), (Description, "Min time to wait (property)"));
+    DREAD_REFLECTED_FIELD(CStrId, "sMaxTime", offsetof(CStopWatchAction, sMaxTime), (DefaultValue, ""), (Description, "Max time to wait (property)"));
+    DREAD_REFLECTED_FIELD(bool, "bResetElapsedTimeOnSuccess", offsetof(CStopWatchAction, bResetElapsedTimeOnSuccess), (DefaultValue, true), (Description, "Reset elapsed time on success"));
+    DREAD_REFLECTED_FIELD_OF("behaviortree::SStatus::Enum", "eReturnStatusFailed", offsetof(CStopWatchAction, eReturnStatusFailed), (DefaultValue, 2), (Description, "Status to return on condition true"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool behaviortree::CStopWatchAction::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CStopWatchAction::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CStopWatchAction::refl_TypeOf(const void* obj) { return *static_cast<const CStopWatchAction*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CStopWatchAction::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CStopWatchAction::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CStopWatchAction::refl_Destroy(void* obj) { static_cast<CStopWatchAction*>(obj)->~CStopWatchAction(); }
+void* behaviortree::CStopWatchAction::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CStopWatchAction::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CStopWatchAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CStopWatchAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +48,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CStopWatchAction
-DREAD_REFLECTED_CLASS(behaviortree::CStopWatchAction, behaviortree::CBaseAction);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CStopWatchAction, behaviortree::CBaseAction);
+#pragma GCC diagnostic pop

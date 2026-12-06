@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CWaterTriggerChangeComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,33 +21,33 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CWaterTriggerChangeComponent
-namespace CWaterTriggerChangeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CWaterTriggerChangeComponent::refl_AddAttributes(CClass*) {}
+void CWaterTriggerChangeComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpOriginWaterTrigger", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0xa8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpTargetWaterTrigger", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0xe8, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    DREAD_REFLECTED_FIELD(f32, "fChangeTime", 0x168, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDelay", 0x16c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(bool, "bDeactivateOnFinished", 0x1a0, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fChangeTime", offsetof(CWaterTriggerChangeComponent, fChangeTime), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDelay", offsetof(CWaterTriggerChangeComponent, fDelay), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bDeactivateOnFinished", offsetof(CWaterTriggerChangeComponent, bDeactivateOnFinished), (DefaultValue, true));
     CVariable* field5 = AddReflectedField(cls, CStrId("wpOtherWaterTriggerChange", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x128, -1, -1);
     field5->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     DREAD_REFLECTED_FIELD(f32, "fOriginChange", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fTargetChange", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sOnActivatedLuaCallback", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1b8;
+bool CWaterTriggerChangeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CWaterTriggerChangeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CWaterTriggerChangeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CWaterTriggerChangeComponent*>(obj)->refl_GetDynamicClass(); }
+void CWaterTriggerChangeComponent::refl_CopyConstruct(void*, const void*) {}
+void CWaterTriggerChangeComponent::refl_MoveConstruct(void*, const void*) {}
+void CWaterTriggerChangeComponent::refl_Destroy(void* obj) { static_cast<CWaterTriggerChangeComponent*>(obj)->~CWaterTriggerChangeComponent(); }
+void* CWaterTriggerChangeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CWaterTriggerChangeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CWaterTriggerChangeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CWaterTriggerChangeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -61,8 +58,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CWaterTriggerChangeComponent
-DREAD_REFLECTED_CLASS(CWaterTriggerChangeComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CWaterTriggerChangeComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

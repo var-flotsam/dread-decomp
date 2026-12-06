@@ -14,36 +14,43 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/msapi/material/CMaterial.h"
+#include "reflected/msapi/material/SAlpha.h"
+#include "reflected/msapi/material/SBlend.h"
+#include "reflected/msapi/material/SCull.h"
+#include "reflected/msapi/material/SDepth.h"
+#include "reflected/msapi/material/SFill.h"
+#include "reflected/msapi/material/SStage.h"
+#include "reflected/msapi/material/SStencil.h"
+#include "reflected/msapi/material/STexture.h"
 namespace base::serialization { enum class EPersistence : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<char>::Get();
 
 // msapi::material::SAlpha
-namespace msapi::material::SAlpha {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SAlpha::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Alpha Test");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x8, (DefaultValue, false), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eFunction", 0xc, (DefaultValue, 6), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(f32, "fRef", 0x10, (DefaultValue, 0.5f), (Persistence, 1));
+void msapi::material::SAlpha::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(SAlpha, bEnabled), (DefaultValue, false), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eFunction", offsetof(SAlpha, eFunction), (DefaultValue, 6), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(f32, "fRef", offsetof(SAlpha, fRef), (DefaultValue, 0.5f), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool msapi::material::SAlpha::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SAlpha::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SAlpha::refl_TypeOf(const void* obj) { return *static_cast<const SAlpha*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SAlpha::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SAlpha::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SAlpha::refl_Destroy(void* obj) { static_cast<SAlpha*>(obj)->~SAlpha(); }
+void* msapi::material::SAlpha::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SAlpha::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SAlpha::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SAlpha);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -54,31 +61,31 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SAlpha
-DREAD_REFLECTED_CLASS(msapi::material::SAlpha, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SAlpha, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::SBlend
-namespace msapi::material::SBlend {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SBlend::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Alpha Blend");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x8, (DefaultValue, false), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendOp::EBlendOp", "eOp", 0xc, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eSrc", 0x10, (DefaultValue, 1), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eDst", 0x14, (DefaultValue, 0), (Persistence, 1));
+void msapi::material::SBlend::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(SBlend, bEnabled), (DefaultValue, false), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendOp::EBlendOp", "eOp", offsetof(SBlend, eOp), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eSrc", offsetof(SBlend, eSrc), (DefaultValue, 1), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::blendFactor::EBlendFactor", "eDst", offsetof(SBlend, eDst), (DefaultValue, 0), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool msapi::material::SBlend::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SBlend::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SBlend::refl_TypeOf(const void* obj) { return *static_cast<const SBlend*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SBlend::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SBlend::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SBlend::refl_Destroy(void* obj) { static_cast<SBlend*>(obj)->~SBlend(); }
+void* msapi::material::SBlend::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SBlend::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SBlend::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SBlend);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -89,28 +96,28 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SBlend
-DREAD_REFLECTED_CLASS(msapi::material::SBlend, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SBlend, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::SCull
-namespace msapi::material::SCull {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SCull::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Backface Culling");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cullMode::ECullMode", "eMode", 0x8, (DefaultValue, 2), (Persistence, 1));
+void msapi::material::SCull::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cullMode::ECullMode", "eMode", offsetof(SCull, eMode), (DefaultValue, 2), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x10;
+bool msapi::material::SCull::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SCull::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SCull::refl_TypeOf(const void* obj) { return *static_cast<const SCull*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SCull::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SCull::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SCull::refl_Destroy(void* obj) { static_cast<SCull*>(obj)->~SCull(); }
+void* msapi::material::SCull::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SCull::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SCull::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SCull);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -121,35 +128,35 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SCull
-DREAD_REFLECTED_CLASS(msapi::material::SCull, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SCull, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::SStencil
-namespace msapi::material::SStencil {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SStencil::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Stencil Operation");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x8, (DefaultValue, false), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(u32, "uMask", 0xc, (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(u32, "uRef", 0x10, (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilFail", 0x14, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilPass", 0x18, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthFail", 0x1c, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthPass", 0x20, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eStencilCmpMode", 0x24, (DefaultValue, 4), (Persistence, 1));
+void msapi::material::SStencil::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(SStencil, bEnabled), (DefaultValue, false), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(u32, "uMask", offsetof(SStencil, uMask), (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(u32, "uRef", offsetof(SStencil, uRef), (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilFail", offsetof(SStencil, eStencilFail), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilPass", offsetof(SStencil, eStencilPass), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthFail", offsetof(SStencil, eStencilDepthFail), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::stencilOp::EStencilOp", "eStencilDepthPass", offsetof(SStencil, eStencilDepthPass), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eStencilCmpMode", offsetof(SStencil, eStencilCmpMode), (DefaultValue, 4), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool msapi::material::SStencil::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SStencil::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SStencil::refl_TypeOf(const void* obj) { return *static_cast<const SStencil*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SStencil::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SStencil::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SStencil::refl_Destroy(void* obj) { static_cast<SStencil*>(obj)->~SStencil(); }
+void* msapi::material::SStencil::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SStencil::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SStencil::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SStencil);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -160,31 +167,31 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SStencil
-DREAD_REFLECTED_CLASS(msapi::material::SStencil, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SStencil, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::SDepth
-namespace msapi::material::SDepth {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SDepth::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Depth Test Mode");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bTest", 0x8, (DefaultValue, true), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(bool, "bWrite", 0x9, (DefaultValue, true), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eTestMode", 0xc, (DefaultValue, 4), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(bool, "bZPrepass", 0x10, (DefaultValue, true), (Persistence, 1));
+void msapi::material::SDepth::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bTest", offsetof(SDepth, bTest), (DefaultValue, true), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(bool, "bWrite", offsetof(SDepth, bWrite), (DefaultValue, true), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eTestMode", offsetof(SDepth, eTestMode), (DefaultValue, 4), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(bool, "bZPrepass", offsetof(SDepth, bZPrepass), (DefaultValue, true), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool msapi::material::SDepth::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SDepth::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SDepth::refl_TypeOf(const void* obj) { return *static_cast<const SDepth*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SDepth::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SDepth::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SDepth::refl_Destroy(void* obj) { static_cast<SDepth*>(obj)->~SDepth(); }
+void* msapi::material::SDepth::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SDepth::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SDepth::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SDepth);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -195,28 +202,28 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SDepth
-DREAD_REFLECTED_CLASS(msapi::material::SDepth, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SDepth, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::SFill
-namespace msapi::material::SFill {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SFill::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Fill Mode");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::fillMode::EFillMode", "eFillMode", 0x8, (DefaultValue, 0), (Persistence, 1));
+void msapi::material::SFill::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::fillMode::EFillMode", "eFillMode", offsetof(SFill, eFillMode), (DefaultValue, 0), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x10;
+bool msapi::material::SFill::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SFill::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SFill::refl_TypeOf(const void* obj) { return *static_cast<const SFill*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SFill::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SFill::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SFill::refl_Destroy(void* obj) { static_cast<SFill*>(obj)->~SFill(); }
+void* msapi::material::SFill::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SFill::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SFill::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SFill);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -227,8 +234,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SFill
-DREAD_REFLECTED_CLASS(msapi::material::SFill, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SFill, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::SConstant
 const base::reflection::CType* fn_7100008500();
@@ -264,27 +271,27 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 }  // namespace msapi::material::SConstant
-DREAD_REFLECTED_CLASS(msapi::material::SConstant, base::core::CBaseObject);
+DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(msapi::material::SConstant, base::core::CBaseObject);
 
 // msapi::material::SStage
-namespace msapi::material::SStage {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::SStage::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Surface Material Stage");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eType", 0x8, (DefaultValue, 2147483647), (Persistence, 1));
+void msapi::material::SStage::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eType", offsetof(SStage, eType), (DefaultValue, 2147483647), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool msapi::material::SStage::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::SStage::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::SStage::refl_TypeOf(const void* obj) { return *static_cast<const SStage*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::SStage::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::SStage::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::SStage::refl_Destroy(void* obj) { static_cast<SStage*>(obj)->~SStage(); }
+void* msapi::material::SStage::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::SStage::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::SStage::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(SStage);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -295,44 +302,44 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::SStage
-DREAD_REFLECTED_CLASS(msapi::material::SStage, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::SStage, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::STexture
-namespace msapi::material::STexture {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::STexture::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Texture");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sId", 0x8, (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(CStrId, "sSampler", 0x10, (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(CStrId, "sType", 0x18, (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(s32, "iSlot", 0x20, (DefaultValue, -1), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAddress", 0x28, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMinFilter", 0x30, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMagFilter", 0x34, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMipFilter", 0x38, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eCompMode", 0x3c, (DefaultValue, 1), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeU", 0x40, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeV", 0x44, (DefaultValue, 0), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(u32, "uBorderColor", 0x48, (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(f32, "fMinLod", 0x4c, (DefaultValue, 0.0f), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(f32, "fLodBias", 0x50, (DefaultValue, 0.0f), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(f32, "fAnisotropic", 0x54, (DefaultValue, 0.0f), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(f32, "fMaxMipLevel", 0x58, (DefaultValue, 16.0f), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAnisotropy", 0x5c, (DefaultValue, 0.0f), (Persistence, 1));
+void msapi::material::STexture::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(STexture, sId), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(CStrId, "sSampler", offsetof(STexture, sSampler), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(CStrId, "sType", offsetof(STexture, sType), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(s32, "iSlot", offsetof(STexture, iSlot), (DefaultValue, -1), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAddress", offsetof(STexture, sAddress), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMinFilter", offsetof(STexture, eMinFilter), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMagFilter", offsetof(STexture, eMagFilter), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureFilter::ETextureFilter", "eMipFilter", offsetof(STexture, eMipFilter), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::cmpMode::ECmpMode", "eCompMode", offsetof(STexture, eCompMode), (DefaultValue, 1), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeU", offsetof(STexture, eWrapModeU), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::types::textureAddress::ETextureAddress", "eWrapModeV", offsetof(STexture, eWrapModeV), (DefaultValue, 0), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(u32, "uBorderColor", offsetof(STexture, uBorderColor), (DefaultValue, u32(0xffffffffu)), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(f32, "fMinLod", offsetof(STexture, fMinLod), (DefaultValue, 0.0f), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(f32, "fLodBias", offsetof(STexture, fLodBias), (DefaultValue, 0.0f), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(f32, "fAnisotropic", offsetof(STexture, fAnisotropic), (DefaultValue, 0.0f), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(f32, "fMaxMipLevel", offsetof(STexture, fMaxMipLevel), (DefaultValue, 16.0f), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAnisotropy", offsetof(STexture, fMaxAnisotropy), (DefaultValue, 0.0f), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x88;
+bool msapi::material::STexture::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::STexture::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::STexture::refl_TypeOf(const void* obj) { return *static_cast<const STexture*>(obj)->refl_GetDynamicClass(); }
+void msapi::material::STexture::refl_CopyConstruct(void*, const void*) {}
+void msapi::material::STexture::refl_MoveConstruct(void*, const void*) {}
+void msapi::material::STexture::refl_Destroy(void* obj) { static_cast<STexture*>(obj)->~STexture(); }
+void* msapi::material::STexture::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::STexture::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::STexture::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(STexture);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -343,29 +350,29 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::STexture
-DREAD_REFLECTED_CLASS(msapi::material::STexture, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::STexture, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // msapi::material::CMaterial
-namespace msapi::material::CMaterial {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void msapi::material::CMaterial::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Surface Material");
     TypeAttributes(cls)->Add<u32>(base::reflection::attr::Version(), 0x20011u);
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sId", 0x10, (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
-    DREAD_REFLECTED_FIELD_OF("msapi::material::ETranslucencyType", "eType", 0x18, (DefaultValue, 1), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(u32, "uRenderLayer", 0x1c, (DefaultValue, 31), (Persistence, 1));
-    DREAD_REFLECTED_FIELD(CStrId, "sProgramName", 0x20, (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
+void msapi::material::CMaterial::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sId", offsetof(CMaterial, sId), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
+    DREAD_REFLECTED_FIELD_OF("msapi::material::ETranslucencyType", "eType", offsetof(CMaterial, eType), (DefaultValue, 1), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(u32, "uRenderLayer", offsetof(CMaterial, uRenderLayer), (DefaultValue, 31), (Persistence, 1));
+    DREAD_REFLECTED_FIELD(CStrId, "sProgramName", offsetof(CMaterial, sProgramName), (DefaultValue, CStrId(CStrId::Empty())), (Persistence, 1));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x3d0;
+bool msapi::material::CMaterial::refl_Equals(const void*, const void*) { return false; }
+s32 msapi::material::CMaterial::refl_Hash() { return -1; }
+const base::reflection::CType& msapi::material::CMaterial::refl_TypeOf(const void* obj) { return *static_cast<const CMaterial*>(obj)->refl_GetDynamicClass(); }
+void* msapi::material::CMaterial::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* msapi::material::CMaterial::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct msapi::material::CMaterial::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMaterial);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -373,8 +380,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace msapi::material::CMaterial
-DREAD_REFLECTED_CLASS(msapi::material::CMaterial, base::core::CBaseObject);
+DREAD_REFLECTED_DECLARED_CLASS(msapi::material::CMaterial, base::core::CBaseObject);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

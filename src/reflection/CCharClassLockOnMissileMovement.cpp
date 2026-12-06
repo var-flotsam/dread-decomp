@@ -9,6 +9,7 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassLockOnMissileMovement.h"
 #include "reflected/CLockOnMissileMovement.h"
 #include "reflected/CLockOnMissileMovement/CTunableLockOnMissileMovement.h"
 using base::global::CStrId;
@@ -16,24 +17,20 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CCharClassLockOnMissileMovement
-namespace CCharClassLockOnMissileMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x140;
+void CCharClassLockOnMissileMovement::refl_AddAttributes(CClass*) {}
+void CCharClassLockOnMissileMovement::refl_AddFields(CClass*) {}
+bool CCharClassLockOnMissileMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassLockOnMissileMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassLockOnMissileMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassLockOnMissileMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharClassLockOnMissileMovement::refl_CopyConstruct(void*, const void*) {}
+void CCharClassLockOnMissileMovement::refl_MoveConstruct(void*, const void*) {}
+void CCharClassLockOnMissileMovement::refl_Destroy(void* obj) { static_cast<CCharClassLockOnMissileMovement*>(obj)->~CCharClassLockOnMissileMovement(); }
+void* CCharClassLockOnMissileMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassLockOnMissileMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassLockOnMissileMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassLockOnMissileMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -44,8 +41,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassLockOnMissileMovement
-DREAD_REFLECTED_CLASS(CCharClassLockOnMissileMovement, CCharClassMissileMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassLockOnMissileMovement, CCharClassMissileMovement);
 
 // CLockOnMissileMovement::CTunableLockOnMissileMovement
 extern bool refl_fields_added asm("g_unk_71727548d0");

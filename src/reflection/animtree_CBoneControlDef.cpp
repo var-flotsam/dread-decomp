@@ -8,40 +8,33 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/animtree/CBoneControlDef.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // animtree::CBoneControlDef
-namespace animtree::CBoneControlDef {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void animtree::CBoneControlDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Bone Control Definition");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sBone", 0x10, (Description, "Bone affected by control"));
-    DREAD_REFLECTED_FIELD_OF("base::math::ETransformSpace", "eSpace", 0x18, (DefaultValue, 0), (Description, "Bone transform space"));
-    DREAD_REFLECTED_FIELD(bool, "bAdditive", 0x1c, (DefaultValue, false), (Description, "Control is additive"));
-    DREAD_REFLECTED_FIELD(bool, "bApplyTranslation", 0x1d, (DefaultValue, true), (Description, "Control transforms translation"));
-    DREAD_REFLECTED_FIELD(f32, "fBlendInTime", 0x20, (DefaultValue, 0.0f), (Description, "Blendin Time"));
-    DREAD_REFLECTED_FIELD(f32, "fBlendOutTime", 0x24, (DefaultValue, 0.0f), (Description, "Blendout Time"));
+void animtree::CBoneControlDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sBone", offsetof(CBoneControlDef, sBone), (Description, "Bone affected by control"));
+    DREAD_REFLECTED_FIELD_OF("base::math::ETransformSpace", "eSpace", offsetof(CBoneControlDef, eSpace), (DefaultValue, 0), (Description, "Bone transform space"));
+    DREAD_REFLECTED_FIELD(bool, "bAdditive", offsetof(CBoneControlDef, bAdditive), (DefaultValue, false), (Description, "Control is additive"));
+    DREAD_REFLECTED_FIELD(bool, "bApplyTranslation", offsetof(CBoneControlDef, bApplyTranslation), (DefaultValue, true), (Description, "Control transforms translation"));
+    DREAD_REFLECTED_FIELD(f32, "fBlendInTime", offsetof(CBoneControlDef, fBlendInTime), (DefaultValue, 0.0f), (Description, "Blendin Time"));
+    DREAD_REFLECTED_FIELD(f32, "fBlendOutTime", offsetof(CBoneControlDef, fBlendOutTime), (DefaultValue, 0.0f), (Description, "Blendout Time"));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool animtree::CBoneControlDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 animtree::CBoneControlDef::refl_Hash() { return -1; }
+const base::reflection::CType& animtree::CBoneControlDef::refl_TypeOf(const void* obj) { return *static_cast<const CBoneControlDef*>(obj)->refl_GetDynamicClass(); }
+void animtree::CBoneControlDef::refl_Destroy(void* obj) { static_cast<CBoneControlDef*>(obj)->~CBoneControlDef(); }
+struct animtree::CBoneControlDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CBoneControlDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -52,5 +45,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace animtree::CBoneControlDef
-DREAD_REFLECTED_CLASS(animtree::CBoneControlDef, animtree::CAnimTreeElementDef);
+DREAD_REFLECTED_DECLARED_CLASS(animtree::CBoneControlDef, animtree::CAnimTreeElementDef);
+#pragma GCC diagnostic pop

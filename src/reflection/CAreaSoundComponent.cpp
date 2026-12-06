@@ -8,51 +8,48 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CAreaSoundComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CAreaSoundComponent
-namespace CAreaSoundComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sOnEnterSound", 0xb08);
-    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eOnEnterSoundType", 0xb20, (DefaultValue, 5));
-    DREAD_REFLECTED_FIELD(f32, "fEnterVol", 0xb34, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEnterPitch", 0xb38, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEnterFadeInTime", 0xb3c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEnterFadeOutTime", 0xb40, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD_OF("base::snd::EPositionalType", "eOnEnterPositional", 0xb2c, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sLoopSound", 0xb10);
-    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eLoopSoundType", 0xb24, (DefaultValue, 5));
-    DREAD_REFLECTED_FIELD(f32, "fLoopVol", 0xb44, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLoopPitch", 0xb48, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLoopPan", 0xb4c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLoopFadeInTime", 0xb50, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLoopFadeOutTime", 0xb54, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sOnExitSound", 0xb18);
-    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eOnExitSoundType", 0xb28, (DefaultValue, 5));
-    DREAD_REFLECTED_FIELD(f32, "fExitVol", 0xb58, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExitPitch", 0xb5c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExitFadeInTime", 0xb60, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExitFadeOutTime", 0xb64, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD_OF("base::snd::EPositionalType", "eOnExitPositional", 0xb30, (DefaultValue, 0));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CAreaSoundComponent::refl_AddAttributes(CClass*) {}
+void CAreaSoundComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sOnEnterSound", offsetof(CAreaSoundComponent, sOnEnterSound));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eOnEnterSoundType", offsetof(CAreaSoundComponent, eOnEnterSoundType), (DefaultValue, 5));
+    DREAD_REFLECTED_FIELD(f32, "fEnterVol", offsetof(CAreaSoundComponent, fEnterVol), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEnterPitch", offsetof(CAreaSoundComponent, fEnterPitch), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEnterFadeInTime", offsetof(CAreaSoundComponent, fEnterFadeInTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEnterFadeOutTime", offsetof(CAreaSoundComponent, fEnterFadeOutTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD_OF("base::snd::EPositionalType", "eOnEnterPositional", offsetof(CAreaSoundComponent, eOnEnterPositional), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sLoopSound", offsetof(CAreaSoundComponent, sLoopSound));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eLoopSoundType", offsetof(CAreaSoundComponent, eLoopSoundType), (DefaultValue, 5));
+    DREAD_REFLECTED_FIELD(f32, "fLoopVol", offsetof(CAreaSoundComponent, fLoopVol), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLoopPitch", offsetof(CAreaSoundComponent, fLoopPitch), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLoopPan", offsetof(CAreaSoundComponent, fLoopPan), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLoopFadeInTime", offsetof(CAreaSoundComponent, fLoopFadeInTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLoopFadeOutTime", offsetof(CAreaSoundComponent, fLoopFadeOutTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sOnExitSound", offsetof(CAreaSoundComponent, sOnExitSound));
+    DREAD_REFLECTED_FIELD_OF("base::snd::ESndType", "eOnExitSoundType", offsetof(CAreaSoundComponent, eOnExitSoundType), (DefaultValue, 5));
+    DREAD_REFLECTED_FIELD(f32, "fExitVol", offsetof(CAreaSoundComponent, fExitVol), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExitPitch", offsetof(CAreaSoundComponent, fExitPitch), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExitFadeInTime", offsetof(CAreaSoundComponent, fExitFadeInTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExitFadeOutTime", offsetof(CAreaSoundComponent, fExitFadeOutTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD_OF("base::snd::EPositionalType", "eOnExitPositional", offsetof(CAreaSoundComponent, eOnExitPositional), (DefaultValue, 0));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb68;
+bool CAreaSoundComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CAreaSoundComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CAreaSoundComponent::refl_TypeOf(const void* obj) { return *static_cast<const CAreaSoundComponent*>(obj)->refl_GetDynamicClass(); }
+void CAreaSoundComponent::refl_Destroy(void* obj) { static_cast<CAreaSoundComponent*>(obj)->~CAreaSoundComponent(); }
+void* CAreaSoundComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CAreaSoundComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CAreaSoundComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CAreaSoundComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -61,8 +58,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CAreaSoundComponent
-DREAD_REFLECTED_CLASS(CAreaSoundComponent, CSoundTrigger);
+DREAD_REFLECTED_DECLARED_CLASS(CAreaSoundComponent, CSoundTrigger);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

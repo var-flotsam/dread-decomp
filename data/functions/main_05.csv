@@ -742,7 +742,7 @@ address,size,name,name_source,subsystem,status
 0x7100531e78,388,CEmmyOverrideDeathPositionDef::refl_InitClass,reflection,game,O
 0x7100531ffc,440,fn_7100531ffc,unknown,unknown,O
 0x71005321b4,36,fn_71005321b4,unknown,unknown,O
-0x71005321d8,220,fn_71005321d8,unknown,unknown,O
+0x71005321d8,220,base::reflection::refl_GetType<CEmmyOverrideDeathPositionDef*>,reflection,engine/reflection,O
 0x71005322b4,220,base::reflection::refl_GetType<std::unique_ptr<CEmmyOverrideDeathPositionDef>>,reflection,engine/reflection,O
 0x7100532390,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEmmyOverrideDeathPositionDef, std::__1::default_delete<CEmmyOverrideDeathPositionDef>>>>::TElementIterator>",reflection,engine/reflection,O
 0x710053246c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEmmyOverrideDeathPositionDef, std::__1::default_delete<CEmmyOverrideDeathPositionDef>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -759,7 +759,7 @@ address,size,name,name_source,subsystem,status
 0x7100533660,388,CEmmyAutoForbiddenEdgesDef::refl_InitClass,reflection,game,O
 0x71005337e4,720,fn_71005337e4,unknown,unknown,O
 0x7100533ab4,36,fn_7100533ab4,unknown,unknown,O
-0x7100533ad8,220,fn_7100533ad8,unknown,unknown,O
+0x7100533ad8,220,base::reflection::refl_GetType<CEmmyAutoForbiddenEdgesDef*>,reflection,engine/reflection,O
 0x7100533bb4,220,base::reflection::refl_GetType<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>,reflection,engine/reflection,O
 0x7100533c90,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEmmyAutoForbiddenEdgesDef, std::__1::default_delete<CEmmyAutoForbiddenEdgesDef>>>>::TElementIterator>",reflection,engine/reflection,O
 0x7100533d6c,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEmmyAutoForbiddenEdgesDef, std::__1::default_delete<CEmmyAutoForbiddenEdgesDef>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -776,7 +776,7 @@ address,size,name,name_source,subsystem,status
 0x7100534ef4,388,CEmmyAutoGlobalSmartLinkDef::refl_InitClass,reflection,game,O
 0x7100535078,664,fn_7100535078,unknown,unknown,O
 0x7100535310,36,fn_7100535310,unknown,unknown,O
-0x7100535334,220,fn_7100535334,unknown,unknown,O
+0x7100535334,220,base::reflection::refl_GetType<CEmmyAutoGlobalSmartLinkDef*>,reflection,engine/reflection,O
 0x7100535410,220,base::reflection::refl_GetType<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>>,reflection,engine/reflection,O
 0x71005354ec,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEmmyAutoGlobalSmartLinkDef, std::__1::default_delete<CEmmyAutoGlobalSmartLinkDef>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71005355c8,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CEmmyAutoGlobalSmartLinkDef, std::__1::default_delete<CEmmyAutoGlobalSmartLinkDef>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -1025,19 +1025,19 @@ address,size,name,name_source,subsystem,status
 0x710055c3fc,12,fn_710055c3fc,unknown,unknown,O
 0x710055c408,12,fn_710055c408,unknown,unknown,O
 0x710055c414,12,fn_710055c414,unknown,unknown,O
-0x710055c420,368,fn_710055c420,unknown,game?,O
+0x710055c420,368,base::reflection::refl_InitType<CEmmyOverrideDeathPositionDef*>,reflection,engine/reflection,O
 0x710055c590,104,fn_710055c590,unknown,unknown,O
 0x710055c5f8,12,fn_710055c5f8,unknown,unknown,O
 0x710055c604,16,fn_710055c604,unknown,unknown,O
-0x710055c614,20,fn_710055c614,unknown,unknown,O
-0x710055c628,8,fn_710055c628,unknown,unknown,O
-0x710055c630,20,fn_710055c630,unknown,unknown,O
-0x710055c644,8,fn_710055c644,unknown,unknown,O
-0x710055c64c,12,fn_710055c64c,unknown,unknown,O
-0x710055c658,12,fn_710055c658,unknown,unknown,O
-0x710055c664,4,fn_710055c664,unknown,unknown,O
-0x710055c668,20,fn_710055c668,unknown,unknown,O
-0x710055c67c,20,fn_710055c67c,unknown,unknown,O
+0x710055c614,20,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::Equals,reflection,engine/reflection,O
+0x710055c628,8,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::Hash,reflection,engine/reflection,O
+0x710055c630,20,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::TypeOf,reflection,engine/reflection,O
+0x710055c644,8,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::Construct,reflection,engine/reflection,O
+0x710055c64c,12,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::CopyConstruct,reflection,engine/reflection,O
+0x710055c658,12,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::MoveConstruct,reflection,engine/reflection,O
+0x710055c664,4,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::Destroy,reflection,engine/reflection,O
+0x710055c668,20,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::CopyAssign,reflection,engine/reflection,O
+0x710055c67c,20,base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::MoveAssign,reflection,engine/reflection,O
 0x710055c690,352,base::reflection::refl_InitType<std::unique_ptr<CEmmyOverrideDeathPositionDef>>,reflection,engine/reflection,O
 0x710055c7f0,104,fn_710055c7f0,unknown,unknown,O
 0x710055c858,36,fn_710055c858,unknown,unknown,O
@@ -1102,19 +1102,19 @@ address,size,name,name_source,subsystem,status
 0x710055d530,176,fn_710055d530,unknown,unknown,O
 0x710055d5e0,176,fn_710055d5e0,unknown,unknown,O
 0x710055d690,12,fn_710055d690,unknown,unknown,O
-0x710055d69c,368,fn_710055d69c,unknown,game?,O
+0x710055d69c,368,base::reflection::refl_InitType<CEmmyAutoForbiddenEdgesDef*>,reflection,engine/reflection,O
 0x710055d80c,104,fn_710055d80c,unknown,unknown,O
 0x710055d874,12,fn_710055d874,unknown,unknown,O
 0x710055d880,16,fn_710055d880,unknown,unknown,O
-0x710055d890,20,fn_710055d890,unknown,unknown,O
-0x710055d8a4,8,fn_710055d8a4,unknown,unknown,O
-0x710055d8ac,20,fn_710055d8ac,unknown,unknown,O
-0x710055d8c0,8,fn_710055d8c0,unknown,unknown,O
-0x710055d8c8,12,fn_710055d8c8,unknown,unknown,O
-0x710055d8d4,12,fn_710055d8d4,unknown,unknown,O
-0x710055d8e0,4,fn_710055d8e0,unknown,unknown,O
-0x710055d8e4,20,fn_710055d8e4,unknown,unknown,O
-0x710055d8f8,20,fn_710055d8f8,unknown,unknown,O
+0x710055d890,20,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::Equals,reflection,engine/reflection,O
+0x710055d8a4,8,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::Hash,reflection,engine/reflection,O
+0x710055d8ac,20,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::TypeOf,reflection,engine/reflection,O
+0x710055d8c0,8,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::Construct,reflection,engine/reflection,O
+0x710055d8c8,12,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::CopyConstruct,reflection,engine/reflection,O
+0x710055d8d4,12,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::MoveConstruct,reflection,engine/reflection,O
+0x710055d8e0,4,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::Destroy,reflection,engine/reflection,O
+0x710055d8e4,20,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::CopyAssign,reflection,engine/reflection,O
+0x710055d8f8,20,base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::MoveAssign,reflection,engine/reflection,O
 0x710055d90c,352,base::reflection::refl_InitType<std::unique_ptr<CEmmyAutoForbiddenEdgesDef>>,reflection,engine/reflection,O
 0x710055da6c,104,fn_710055da6c,unknown,unknown,O
 0x710055dad4,36,fn_710055dad4,unknown,unknown,O
@@ -1179,19 +1179,19 @@ address,size,name,name_source,subsystem,status
 0x710055e7ac,176,fn_710055e7ac,unknown,unknown,O
 0x710055e85c,176,fn_710055e85c,unknown,unknown,O
 0x710055e90c,12,fn_710055e90c,unknown,unknown,O
-0x710055e918,368,fn_710055e918,unknown,game?,O
+0x710055e918,368,base::reflection::refl_InitType<CEmmyAutoGlobalSmartLinkDef*>,reflection,engine/reflection,O
 0x710055ea88,104,fn_710055ea88,unknown,unknown,O
 0x710055eaf0,12,fn_710055eaf0,unknown,unknown,O
 0x710055eafc,16,fn_710055eafc,unknown,unknown,O
-0x710055eb0c,20,fn_710055eb0c,unknown,unknown,O
-0x710055eb20,8,fn_710055eb20,unknown,unknown,O
-0x710055eb28,20,fn_710055eb28,unknown,unknown,O
-0x710055eb3c,8,fn_710055eb3c,unknown,unknown,O
-0x710055eb44,12,fn_710055eb44,unknown,unknown,O
-0x710055eb50,12,fn_710055eb50,unknown,unknown,O
-0x710055eb5c,4,fn_710055eb5c,unknown,unknown,O
-0x710055eb60,20,fn_710055eb60,unknown,unknown,O
-0x710055eb74,20,fn_710055eb74,unknown,unknown,O
+0x710055eb0c,20,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::Equals,reflection,engine/reflection,O
+0x710055eb20,8,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::Hash,reflection,engine/reflection,O
+0x710055eb28,20,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::TypeOf,reflection,engine/reflection,O
+0x710055eb3c,8,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::Construct,reflection,engine/reflection,O
+0x710055eb44,12,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::CopyConstruct,reflection,engine/reflection,O
+0x710055eb50,12,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::MoveConstruct,reflection,engine/reflection,O
+0x710055eb5c,4,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::Destroy,reflection,engine/reflection,O
+0x710055eb60,20,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::CopyAssign,reflection,engine/reflection,O
+0x710055eb74,20,base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::MoveAssign,reflection,engine/reflection,O
 0x710055eb88,352,base::reflection::refl_InitType<std::unique_ptr<CEmmyAutoGlobalSmartLinkDef>>,reflection,engine/reflection,O
 0x710055ece8,104,fn_710055ece8,unknown,unknown,O
 0x710055ed50,36,fn_710055ed50,unknown,unknown,O
@@ -4769,7 +4769,7 @@ address,size,name,name_source,subsystem,status
 0x71005e8590,388,CKraidSpinningNailsDef::refl_InitClass,reflection,game,O
 0x71005e8714,4,fn_71005e8714,unknown,unknown,O
 0x71005e8718,4,operator.delete,symbol,unknown,O
-0x71005e871c,220,fn_71005e871c,unknown,game/characters?,O
+0x71005e871c,220,base::reflection::refl_GetType<CKraidSpinningNailsDef*>,reflection,engine/reflection,O
 0x71005e87f8,220,base::reflection::refl_GetType<std::unique_ptr<CKraidSpinningNailsDef>>,reflection,engine/reflection,O
 0x71005e88d4,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CKraidSpinningNailsDef, std::__1::default_delete<CKraidSpinningNailsDef>>>>::TElementIterator>",reflection,engine/reflection,O
 0x71005e89b0,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CKraidSpinningNailsDef, std::__1::default_delete<CKraidSpinningNailsDef>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -4804,19 +4804,19 @@ address,size,name,name_source,subsystem,status
 0x71005eae24,12,fn_71005eae24,unknown,unknown,O
 0x71005eae30,12,fn_71005eae30,unknown,unknown,O
 0x71005eae3c,12,fn_71005eae3c,unknown,unknown,O
-0x71005eae48,368,fn_71005eae48,unknown,game?,O
+0x71005eae48,368,base::reflection::refl_InitType<CKraidSpinningNailsDef*>,reflection,engine/reflection,O
 0x71005eafb8,104,fn_71005eafb8,unknown,unknown,O
 0x71005eb020,12,fn_71005eb020,unknown,unknown,O
 0x71005eb02c,16,fn_71005eb02c,unknown,unknown,O
-0x71005eb03c,20,fn_71005eb03c,unknown,unknown,O
-0x71005eb050,8,fn_71005eb050,unknown,unknown,O
-0x71005eb058,20,fn_71005eb058,unknown,unknown,O
-0x71005eb06c,8,fn_71005eb06c,unknown,unknown,O
-0x71005eb074,12,fn_71005eb074,unknown,unknown,O
-0x71005eb080,12,fn_71005eb080,unknown,unknown,O
-0x71005eb08c,4,fn_71005eb08c,unknown,unknown,O
-0x71005eb090,20,fn_71005eb090,unknown,unknown,O
-0x71005eb0a4,20,fn_71005eb0a4,unknown,unknown,O
+0x71005eb03c,20,base::reflection::ValueOps<CKraidSpinningNailsDef*>::Equals,reflection,engine/reflection,O
+0x71005eb050,8,base::reflection::ValueOps<CKraidSpinningNailsDef*>::Hash,reflection,engine/reflection,O
+0x71005eb058,20,base::reflection::ValueOps<CKraidSpinningNailsDef*>::TypeOf,reflection,engine/reflection,O
+0x71005eb06c,8,base::reflection::ValueOps<CKraidSpinningNailsDef*>::Construct,reflection,engine/reflection,O
+0x71005eb074,12,base::reflection::ValueOps<CKraidSpinningNailsDef*>::CopyConstruct,reflection,engine/reflection,O
+0x71005eb080,12,base::reflection::ValueOps<CKraidSpinningNailsDef*>::MoveConstruct,reflection,engine/reflection,O
+0x71005eb08c,4,base::reflection::ValueOps<CKraidSpinningNailsDef*>::Destroy,reflection,engine/reflection,O
+0x71005eb090,20,base::reflection::ValueOps<CKraidSpinningNailsDef*>::CopyAssign,reflection,engine/reflection,O
+0x71005eb0a4,20,base::reflection::ValueOps<CKraidSpinningNailsDef*>::MoveAssign,reflection,engine/reflection,O
 0x71005eb0b8,352,base::reflection::refl_InitType<std::unique_ptr<CKraidSpinningNailsDef>>,reflection,engine/reflection,O
 0x71005eb218,104,fn_71005eb218,unknown,unknown,O
 0x71005eb280,36,fn_71005eb280,unknown,unknown,O

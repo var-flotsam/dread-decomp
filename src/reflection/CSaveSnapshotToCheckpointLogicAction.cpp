@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CSaveSnapshotToCheckpointLogicAction.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -24,27 +21,27 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSaveSnapshotToCheckpointLogicAction
-namespace CSaveSnapshotToCheckpointLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sSnapshotId", 0x10, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sCheckpointKey", 0x18, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSaveSnapshotToCheckpointLogicAction::refl_AddAttributes(CClass*) {}
+void CSaveSnapshotToCheckpointLogicAction::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sSnapshotId", offsetof(CSaveSnapshotToCheckpointLogicAction, sSnapshotId), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sCheckpointKey", offsetof(CSaveSnapshotToCheckpointLogicAction, sCheckpointKey), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field2 = AddReflectedField(cls, CStrId("wpStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x20, -1, -1);
     field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    DREAD_REFLECTED_FIELD(bool, "bForce", 0x60, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CSaveSnapshotToCheckpointLogicAction, bForce), (DefaultValue, false));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CSaveSnapshotToCheckpointLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CSaveSnapshotToCheckpointLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CSaveSnapshotToCheckpointLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CSaveSnapshotToCheckpointLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CSaveSnapshotToCheckpointLogicAction::refl_Destroy(void* obj) { static_cast<CSaveSnapshotToCheckpointLogicAction*>(obj)->~CSaveSnapshotToCheckpointLogicAction(); }
+struct CSaveSnapshotToCheckpointLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSaveSnapshotToCheckpointLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSaveSnapshotToCheckpointLogicAction
-DREAD_REFLECTED_CLASS(CSaveSnapshotToCheckpointLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CSaveSnapshotToCheckpointLogicAction, CTriggerLogicAction);
+#pragma GCC diagnostic pop

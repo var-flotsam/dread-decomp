@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CPowerGeneratorComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,25 +21,23 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CPowerGeneratorComponent
-namespace CPowerGeneratorComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CPowerGeneratorComponent::refl_AddAttributes(CClass*) {}
+void CPowerGeneratorComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpPowerGeneratorUsable", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0xb8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpPowerGeneratorUsablePlatform", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0xf8, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x160;
+bool CPowerGeneratorComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CPowerGeneratorComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CPowerGeneratorComponent::refl_TypeOf(const void* obj) { return *static_cast<const CPowerGeneratorComponent*>(obj)->refl_GetDynamicClass(); }
+void CPowerGeneratorComponent::refl_CopyConstruct(void*, const void*) {}
+void CPowerGeneratorComponent::refl_MoveConstruct(void*, const void*) {}
+void CPowerGeneratorComponent::refl_Destroy(void* obj) { static_cast<CPowerGeneratorComponent*>(obj)->~CPowerGeneratorComponent(); }
+void* CPowerGeneratorComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CPowerGeneratorComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CPowerGeneratorComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPowerGeneratorComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -53,5 +48,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CPowerGeneratorComponent
-DREAD_REFLECTED_CLASS(CPowerGeneratorComponent, CActivatableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CPowerGeneratorComponent, CActivatableComponent);
