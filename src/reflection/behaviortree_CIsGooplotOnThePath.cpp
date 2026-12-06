@@ -7,34 +7,31 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CIsGooplotOnThePath.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CIsGooplotOnThePath
-namespace behaviortree::CIsGooplotOnThePath {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bClockwise", 0x38, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fDist", 0x3c, (DefaultValue, 100.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CIsGooplotOnThePath::refl_AddAttributes(CClass*) {}
+void behaviortree::CIsGooplotOnThePath::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bClockwise", offsetof(CIsGooplotOnThePath, bClockwise), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fDist", offsetof(CIsGooplotOnThePath, fDist), (DefaultValue, 100.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool behaviortree::CIsGooplotOnThePath::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CIsGooplotOnThePath::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CIsGooplotOnThePath::refl_TypeOf(const void* obj) { return *static_cast<const CIsGooplotOnThePath*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CIsGooplotOnThePath::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CIsGooplotOnThePath::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CIsGooplotOnThePath::refl_Destroy(void* obj) { static_cast<CIsGooplotOnThePath*>(obj)->~CIsGooplotOnThePath(); }
+void* behaviortree::CIsGooplotOnThePath::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CIsGooplotOnThePath::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CIsGooplotOnThePath::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CIsGooplotOnThePath);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,5 +42,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CIsGooplotOnThePath
-DREAD_REFLECTED_CLASS(behaviortree::CIsGooplotOnThePath, behaviortree::CBaseCondition);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CIsGooplotOnThePath, behaviortree::CBaseCondition);
+#pragma GCC diagnostic pop

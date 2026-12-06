@@ -12,15 +12,15 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCooldownXBossLavaCarpetDef.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack
 namespace CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack { extern bool refl_fields_added asm("g_unk_71726d1f70"); }
@@ -63,26 +63,22 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossLavaCarpetAttack::CTunableCharClassCooldownXBossLavaCarpetAttack, base::tunable::CTunable);
 
 // CCooldownXBossLavaCarpetDef
-namespace CCooldownXBossLavaCarpetDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ELavaCarpetState", "eState", 0x8);
-    DREAD_REFLECTED_FIELD(f32, "fWidth", 0xc, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTime", 0x10, (DefaultValue, 3.5f));
-    DREAD_REFLECTED_FIELD(f32, "fPlayRateFactor", 0x14, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(bool, "bChangeDirection", 0x18, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCooldownXBossLavaCarpetDef::refl_AddAttributes(CClass*) {}
+void CCooldownXBossLavaCarpetDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("ELavaCarpetState", "eState", offsetof(CCooldownXBossLavaCarpetDef, eState));
+    DREAD_REFLECTED_FIELD(f32, "fWidth", offsetof(CCooldownXBossLavaCarpetDef, fWidth), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTime", offsetof(CCooldownXBossLavaCarpetDef, fTime), (DefaultValue, 3.5f));
+    DREAD_REFLECTED_FIELD(f32, "fPlayRateFactor", offsetof(CCooldownXBossLavaCarpetDef, fPlayRateFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(bool, "bChangeDirection", offsetof(CCooldownXBossLavaCarpetDef, bChangeDirection), (DefaultValue, false));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x20;
+bool CCooldownXBossLavaCarpetDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCooldownXBossLavaCarpetDef::refl_Hash() { return -1; }
+const base::reflection::CType& CCooldownXBossLavaCarpetDef::refl_TypeOf(const void* obj) { return *static_cast<const CCooldownXBossLavaCarpetDef*>(obj)->refl_GetDynamicClass(); }
+void CCooldownXBossLavaCarpetDef::refl_Destroy(void* obj) { static_cast<CCooldownXBossLavaCarpetDef*>(obj)->~CCooldownXBossLavaCarpetDef(); }
+struct CCooldownXBossLavaCarpetDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCooldownXBossLavaCarpetDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -93,8 +89,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCooldownXBossLavaCarpetDef
-DREAD_REFLECTED_ROOT_CLASS(CCooldownXBossLavaCarpetDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CCooldownXBossLavaCarpetDef);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -110,15 +106,6 @@ void refl_UnkStaticsUse_71004a1a2c(void** out) {
 void fn_71004a544c();
 void fn_71004a54b4();
 void fn_71004a54c0();
-void fn_71004a54d0();
-void fn_71004a54e4();
-void fn_71004a54ec();
-void fn_71004a5500();
-void fn_71004a5508();
-void fn_71004a5514();
-void fn_71004a5520();
-void fn_71004a5524();
-void fn_71004a5538();
 void fn_71004a56ac();
 void fn_71004a5714();
 void fn_71004a5738();
@@ -129,33 +116,20 @@ void fn_71004a576c();
 void fn_71004a5774();
 void fn_71004a5784();
 void fn_71004a57a4();
-struct UnkRefl_fn_71004a52dc;
-struct UnkRefl_fn_71004a2b34;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71004a52dc> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CCooldownXBossLavaCarpetDef*>::TypeOf(const void*) { return *base::reflection::PointerType<CCooldownXBossLavaCarpetDef*>::Get(); }
+template struct base::reflection::ValueOps<CCooldownXBossLavaCarpetDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<CCooldownXBossLavaCarpetDef*> : base::reflection::ValueOpsDescription<CCooldownXBossLavaCarpetDef*> {
+    static constexpr const char* name = "CCooldownXBossLavaCarpetDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71004a5500;
-    static constexpr SlotFn copy_construct = &fn_71004a5508;
-    static constexpr SlotFn move_construct = &fn_71004a5514;
-    static constexpr SlotFn destroy = &fn_71004a5520;
-    static constexpr SlotFn copy_assign = &fn_71004a5524;
-    static constexpr SlotFn move_assign = &fn_71004a5538;
-    static constexpr SlotFn equals = &fn_71004a54d0;
-    static constexpr SlotFn hash = &fn_71004a54e4;
-    static constexpr SlotFn type_of = &fn_71004a54ec;
     static constexpr SlotFn get = &fn_71004a544c;
     static constexpr SlotFn set = &fn_71004a54b4;
     static constexpr SlotFn increment = &fn_71004a54c0;
     static const CType* pointee() { return CCooldownXBossLavaCarpetDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71004a2b34> {
-    static constexpr const char* name = "CCooldownXBossLavaCarpetDef*";
-    using Init = UnkRefl_fn_71004a52dc;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71004a52dc*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71004a2b34>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CCooldownXBossLavaCarpetDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CCooldownXBossLavaCarpetDef*>::Get();
 struct UnkRefl_fn_71004a554c;
 struct UnkRefl_fn_71004a2c10;
 template <>

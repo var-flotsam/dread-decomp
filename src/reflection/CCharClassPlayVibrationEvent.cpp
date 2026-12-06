@@ -8,51 +8,44 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassPlayVibrationEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassPlayVibrationEvent
 extern CStrId* g_unk_7101d676d8[];
-namespace CCharClassPlayVibrationEvent {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassPlayVibrationEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Play Vibration");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Vibration", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", 0x10, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_7101d676d8[6])));
-    DREAD_REFLECTED_FIELD(CStrId, "sNode", 0x18, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("base::input::ERumbleType", "eType", 0x20, (DefaultValue, 2147483647));
-    DREAD_REFLECTED_FIELD(f32, "fAttMaxRange", 0x24, (DefaultValue, 2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAttMinRange", 0x28, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fGain", 0x2c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPitch", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPan", 0x34, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fFadeInTime", 0x38, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", 0x3c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpeed", 0x40, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(bool, "b3D", 0x44, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bLoop", 0x45, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bStopOnEntityDead", 0x46, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bStopOnChangeAnim", 0x47, (DefaultValue, true));
+void CCharClassPlayVibrationEvent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sPath", offsetof(CCharClassPlayVibrationEvent, sPath), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())), (Extension, CStrId(*g_unk_7101d676d8[6])));
+    DREAD_REFLECTED_FIELD(CStrId, "sNode", offsetof(CCharClassPlayVibrationEvent, sNode), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("base::input::ERumbleType", "eType", offsetof(CCharClassPlayVibrationEvent, eType), (DefaultValue, 2147483647));
+    DREAD_REFLECTED_FIELD(f32, "fAttMaxRange", offsetof(CCharClassPlayVibrationEvent, fAttMaxRange), (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAttMinRange", offsetof(CCharClassPlayVibrationEvent, fAttMinRange), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fGain", offsetof(CCharClassPlayVibrationEvent, fGain), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPitch", offsetof(CCharClassPlayVibrationEvent, fPitch), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPan", offsetof(CCharClassPlayVibrationEvent, fPan), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fFadeInTime", offsetof(CCharClassPlayVibrationEvent, fFadeInTime), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", offsetof(CCharClassPlayVibrationEvent, fFadeOutTime), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpeed", offsetof(CCharClassPlayVibrationEvent, fSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(bool, "b3D", offsetof(CCharClassPlayVibrationEvent, b3D), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bLoop", offsetof(CCharClassPlayVibrationEvent, bLoop), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bStopOnEntityDead", offsetof(CCharClassPlayVibrationEvent, bStopOnEntityDead), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bStopOnChangeAnim", offsetof(CCharClassPlayVibrationEvent, bStopOnChangeAnim), (DefaultValue, true));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CCharClassPlayVibrationEvent::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassPlayVibrationEvent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassPlayVibrationEvent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassPlayVibrationEvent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassPlayVibrationEvent::refl_Destroy(void* obj) { static_cast<CCharClassPlayVibrationEvent*>(obj)->~CCharClassPlayVibrationEvent(); }
+struct CCharClassPlayVibrationEvent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassPlayVibrationEvent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,5 +56,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassPlayVibrationEvent
-DREAD_REFLECTED_CLASS(CCharClassPlayVibrationEvent, base::global::timeline::CEvent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassPlayVibrationEvent, base::global::timeline::CEvent);
+#pragma GCC diagnostic pop

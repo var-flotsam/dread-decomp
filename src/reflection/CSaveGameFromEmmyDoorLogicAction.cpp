@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CSaveGameFromEmmyDoorLogicAction.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -24,26 +21,26 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSaveGameFromEmmyDoorLogicAction
-namespace CSaveGameFromEmmyDoorLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSaveGameFromEmmyDoorLogicAction::refl_AddAttributes(CClass*) {}
+void CSaveGameFromEmmyDoorLogicAction::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpEmmyDoorActor", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x10, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    DREAD_REFLECTED_FIELD(bool, "bForce", 0x50, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bRestoreOriginalValue", 0x51, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CSaveGameFromEmmyDoorLogicAction, bForce), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bRestoreOriginalValue", offsetof(CSaveGameFromEmmyDoorLogicAction, bRestoreOriginalValue), (DefaultValue, true));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x58;
+bool CSaveGameFromEmmyDoorLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CSaveGameFromEmmyDoorLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CSaveGameFromEmmyDoorLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CSaveGameFromEmmyDoorLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CSaveGameFromEmmyDoorLogicAction::refl_Destroy(void* obj) { static_cast<CSaveGameFromEmmyDoorLogicAction*>(obj)->~CSaveGameFromEmmyDoorLogicAction(); }
+struct CSaveGameFromEmmyDoorLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSaveGameFromEmmyDoorLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSaveGameFromEmmyDoorLogicAction
-DREAD_REFLECTED_CLASS(CSaveGameFromEmmyDoorLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CSaveGameFromEmmyDoorLogicAction, CTriggerLogicAction);
+#pragma GCC diagnostic pop

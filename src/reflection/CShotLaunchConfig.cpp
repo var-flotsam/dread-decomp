@@ -9,35 +9,29 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CShotLaunchConfig.h"
+#include "base/reflection/ValueOps.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CShotLaunchConfig
-namespace CShotLaunchConfig {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sID", 0x10, (DefaultValue, base::global::CName(base::global::UnkNameHash{}, 0xffffffffffffffffu)));
-    DREAD_REFLECTED_FIELD(f32, "fMaxHitVerticalSpeed", 0x8, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTrajectorySampleTimeInterval", 0xc, (DefaultValue, 0.1f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CShotLaunchConfig::refl_AddAttributes(CClass*) {}
+void CShotLaunchConfig::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CName, "sID", offsetof(CShotLaunchConfig, sID), (DefaultValue, base::global::CName(base::global::UnkNameHash{}, 0xffffffffffffffffu)));
+    DREAD_REFLECTED_FIELD(f32, "fMaxHitVerticalSpeed", offsetof(CShotLaunchConfig, fMaxHitVerticalSpeed), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTrajectorySampleTimeInterval", offsetof(CShotLaunchConfig, fTrajectorySampleTimeInterval), (DefaultValue, 0.1f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x18;
+bool CShotLaunchConfig::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CShotLaunchConfig::refl_Hash() { return -1; }
+const base::reflection::CType& CShotLaunchConfig::refl_TypeOf(const void* obj) { return *static_cast<const CShotLaunchConfig*>(obj)->refl_GetDynamicClass(); }
+void CShotLaunchConfig::refl_Destroy(void* obj) { static_cast<CShotLaunchConfig*>(obj)->~CShotLaunchConfig(); }
+struct CShotLaunchConfig::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CShotLaunchConfig);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,33 +42,15 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CShotLaunchConfig
-DREAD_REFLECTED_ROOT_CLASS(CShotLaunchConfig);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CShotLaunchConfig);
+#pragma GCC diagnostic pop
 
 void fn_71009fbcac();
 void fn_71009fbd14();
 void fn_71009fbd20();
-void fn_71009fbd30();
-void fn_71009fbd44();
-void fn_71009fbd4c();
-void fn_71009fbd60();
-void fn_71009fbd68();
-void fn_71009fbd74();
-void fn_71009fbd80();
-void fn_71009fbd84();
-void fn_71009fbd98();
 void fn_71009fbf1c();
 void fn_71009fbf84();
 void fn_71009fbf90();
-void fn_71009fbfa0();
-void fn_71009fbfb4();
-void fn_71009fbfbc();
-void fn_71009fbfd0();
-void fn_71009fbfd8();
-void fn_71009fbfe4();
-void fn_71009fbff0();
-void fn_71009fbff4();
-void fn_71009fc008();
 void fn_71009fc17c();
 void fn_71009fc1e4();
 void fn_71009fc208();
@@ -85,60 +61,34 @@ void fn_71009fc23c();
 void fn_71009fc244();
 void fn_71009fc254();
 void fn_71009fc274();
-struct UnkRefl_fn_71009fbb3c;
-struct UnkRefl_fn_71009fa92c;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71009fbb3c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CShotLaunchConfig*>::TypeOf(const void*) { return *base::reflection::PointerType<CShotLaunchConfig*>::Get(); }
+template struct base::reflection::ValueOps<CShotLaunchConfig*>;
+template <>
+struct base::reflection::PointerTypeDescription<CShotLaunchConfig*> : base::reflection::ValueOpsDescription<CShotLaunchConfig*> {
+    static constexpr const char* name = "CShotLaunchConfig*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71009fbd60;
-    static constexpr SlotFn copy_construct = &fn_71009fbd68;
-    static constexpr SlotFn move_construct = &fn_71009fbd74;
-    static constexpr SlotFn destroy = &fn_71009fbd80;
-    static constexpr SlotFn copy_assign = &fn_71009fbd84;
-    static constexpr SlotFn move_assign = &fn_71009fbd98;
-    static constexpr SlotFn equals = &fn_71009fbd30;
-    static constexpr SlotFn hash = &fn_71009fbd44;
-    static constexpr SlotFn type_of = &fn_71009fbd4c;
     static constexpr SlotFn get = &fn_71009fbcac;
     static constexpr SlotFn set = &fn_71009fbd14;
     static constexpr SlotFn increment = &fn_71009fbd20;
     static const CType* pointee() { return CShotLaunchConfig::refl_GetClass(); }
 };
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CShotLaunchConfig**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CShotLaunchConfig*>::Get();
 template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71009fa92c> {
-    static constexpr const char* name = "CShotLaunchConfig*";
-    using Init = UnkRefl_fn_71009fbb3c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71009fbb3c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71009fa92c>();
-struct UnkRefl_fn_71009fbdac;
-struct UnkRefl_fn_71009faa08;
+const base::reflection::CType& base::reflection::ValueOps<CShotLaunchConfig const*>::TypeOf(const void*) { return *base::reflection::PointerType<CShotLaunchConfig const*>::Get(); }
+template struct base::reflection::ValueOps<CShotLaunchConfig const*>;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_71009fbdac> {
-    static constexpr u64 size = 0x8;
+struct base::reflection::PointerTypeDescription<CShotLaunchConfig const*> : base::reflection::ValueOpsDescription<CShotLaunchConfig const*> {
+    static constexpr const char* name = "const CShotLaunchConfig*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_71009fbfd0;
-    static constexpr SlotFn copy_construct = &fn_71009fbfd8;
-    static constexpr SlotFn move_construct = &fn_71009fbfe4;
-    static constexpr SlotFn destroy = &fn_71009fbff0;
-    static constexpr SlotFn copy_assign = &fn_71009fbff4;
-    static constexpr SlotFn move_assign = &fn_71009fc008;
-    static constexpr SlotFn equals = &fn_71009fbfa0;
-    static constexpr SlotFn hash = &fn_71009fbfb4;
-    static constexpr SlotFn type_of = &fn_71009fbfbc;
     static constexpr SlotFn get = &fn_71009fbf1c;
     static constexpr SlotFn set = &fn_71009fbf84;
     static constexpr SlotFn increment = &fn_71009fbf90;
     static const CType* pointee() { return CShotLaunchConfig::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71009faa08> {
-    static constexpr const char* name = "const CShotLaunchConfig*";
-    using Init = UnkRefl_fn_71009fbdac;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_71009fbdac*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71009faa08>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CShotLaunchConfig const**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CShotLaunchConfig const*>::Get();
 struct UnkRefl_fn_71009fc01c;
 struct UnkRefl_fn_71009faae4;
 template <>

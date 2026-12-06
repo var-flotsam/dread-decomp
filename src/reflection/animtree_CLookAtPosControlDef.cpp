@@ -8,39 +8,32 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/animtree/CLookAtPosControlDef.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // animtree::CLookAtPosControlDef
-namespace animtree::CLookAtPosControlDef {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void animtree::CLookAtPosControlDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Look at Pos Control Definition");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::math::EMaxAxis", "eLookAxis", 0x34, (DefaultValue, 1), (Description, "Look Axis"));
-    DREAD_REFLECTED_FIELD_OF("base::math::EMaxAxis", "eUpAxis", 0x38, (DefaultValue, 2), (Description, "Up Axis"));
-    DREAD_REFLECTED_FIELD(f32, "fMinAttAngle", 0x28, (DefaultValue, 0.0f), (Description, "Min attenuation angle"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttAngle", 0x2c, (DefaultValue, 0.0f), (Description, "Max attenuation angle"));
-    DREAD_REFLECTED_FIELD(f32, "fWorldOffsetAngZ", 0x30, (DefaultValue, 0.0f), (Description, "World Offset Angle Z"));
+void animtree::CLookAtPosControlDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::math::EMaxAxis", "eLookAxis", offsetof(CLookAtPosControlDef, eLookAxis), (DefaultValue, 1), (Description, "Look Axis"));
+    DREAD_REFLECTED_FIELD_OF("base::math::EMaxAxis", "eUpAxis", offsetof(CLookAtPosControlDef, eUpAxis), (DefaultValue, 2), (Description, "Up Axis"));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttAngle", offsetof(CLookAtPosControlDef, fMinAttAngle), (DefaultValue, 0.0f), (Description, "Min attenuation angle"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttAngle", offsetof(CLookAtPosControlDef, fMaxAttAngle), (DefaultValue, 0.0f), (Description, "Max attenuation angle"));
+    DREAD_REFLECTED_FIELD(f32, "fWorldOffsetAngZ", offsetof(CLookAtPosControlDef, fWorldOffsetAngZ), (DefaultValue, 0.0f), (Description, "World Offset Angle Z"));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool animtree::CLookAtPosControlDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 animtree::CLookAtPosControlDef::refl_Hash() { return -1; }
+const base::reflection::CType& animtree::CLookAtPosControlDef::refl_TypeOf(const void* obj) { return *static_cast<const CLookAtPosControlDef*>(obj)->refl_GetDynamicClass(); }
+void animtree::CLookAtPosControlDef::refl_Destroy(void* obj) { static_cast<CLookAtPosControlDef*>(obj)->~CLookAtPosControlDef(); }
+struct animtree::CLookAtPosControlDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CLookAtPosControlDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +44,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace animtree::CLookAtPosControlDef
-DREAD_REFLECTED_CLASS(animtree::CLookAtPosControlDef, animtree::CBoneControlDef);
+DREAD_REFLECTED_DECLARED_CLASS(animtree::CLookAtPosControlDef, animtree::CBoneControlDef);
+#pragma GCC diagnostic pop

@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CItemDestructionLogicAction.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -26,26 +23,23 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CItemDestructionLogicAction
-namespace CItemDestructionLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CItemDestructionLogicAction::refl_AddAttributes(CClass*) {}
+void CItemDestructionLogicAction::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpItemToDestroy", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x10, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpObserver", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x50, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xa8;
+bool CItemDestructionLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CItemDestructionLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CItemDestructionLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CItemDestructionLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CItemDestructionLogicAction::refl_Destroy(void* obj) { static_cast<CItemDestructionLogicAction*>(obj)->~CItemDestructionLogicAction(); }
+struct CItemDestructionLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CItemDestructionLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CItemDestructionLogicAction
-DREAD_REFLECTED_CLASS(CItemDestructionLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CItemDestructionLogicAction, CTriggerLogicAction);

@@ -7,36 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassHeatableShieldEnhanceWeakSpotComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassHeatableShieldEnhanceWeakSpotComponent
-namespace CCharClassHeatableShieldEnhanceWeakSpotComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotAimedWithMask", 0x68, (DefaultValue, base::global::CName("protblueon")));
-    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotAimedWithoutMask", 0x70, (DefaultValue, base::global::CName("eyeblueon")));
-    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotNotAimedWithMask", 0x78, (DefaultValue, base::global::CName("protblueoff")));
-    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotNotAimedWithoutMask", 0x80, (DefaultValue, base::global::CName("eyeblueoff")));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_AddAttributes(CClass*) {}
+void CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotAimedWithMask", offsetof(CCharClassHeatableShieldEnhanceWeakSpotComponent, sOnWeakSpotAimedWithMask), (DefaultValue, base::global::CName("protblueon")));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotAimedWithoutMask", offsetof(CCharClassHeatableShieldEnhanceWeakSpotComponent, sOnWeakSpotAimedWithoutMask), (DefaultValue, base::global::CName("eyeblueon")));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotNotAimedWithMask", offsetof(CCharClassHeatableShieldEnhanceWeakSpotComponent, sOnWeakSpotNotAimedWithMask), (DefaultValue, base::global::CName("protblueoff")));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sOnWeakSpotNotAimedWithoutMask", offsetof(CCharClassHeatableShieldEnhanceWeakSpotComponent, sOnWeakSpotNotAimedWithoutMask), (DefaultValue, base::global::CName("eyeblueoff")));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x88;
+bool CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassHeatableShieldEnhanceWeakSpotComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Destroy(void* obj) { static_cast<CCharClassHeatableShieldEnhanceWeakSpotComponent*>(obj)->~CCharClassHeatableShieldEnhanceWeakSpotComponent(); }
+void* CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassHeatableShieldEnhanceWeakSpotComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -47,5 +44,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassHeatableShieldEnhanceWeakSpotComponent
-DREAD_REFLECTED_CLASS(CCharClassHeatableShieldEnhanceWeakSpotComponent, CCharClassEnhanceWeakSpotComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassHeatableShieldEnhanceWeakSpotComponent, CCharClassEnhanceWeakSpotComponent);
+#pragma GCC diagnostic pop

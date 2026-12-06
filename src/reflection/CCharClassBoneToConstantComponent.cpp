@@ -8,36 +8,33 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassBoneToConstantComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBoneToConstantComponent
-namespace CCharClassBoneToConstantComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sNode", 0x58, (DefaultValue, base::global::CName("")));
-    DREAD_REFLECTED_FIELD(base::global::CName, "sMaterialName", 0x60, (DefaultValue, base::global::CName("")));
-    DREAD_REFLECTED_FIELD_OF("engine::utils::EMaterialConstantColor", "ePropertyName", 0x68, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eStage", 0x6c, (DefaultValue, 0));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBoneToConstantComponent::refl_AddAttributes(CClass*) {}
+void CCharClassBoneToConstantComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CName, "sNode", offsetof(CCharClassBoneToConstantComponent, sNode), (DefaultValue, base::global::CName("")));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sMaterialName", offsetof(CCharClassBoneToConstantComponent, sMaterialName), (DefaultValue, base::global::CName("")));
+    DREAD_REFLECTED_FIELD_OF("engine::utils::EMaterialConstantColor", "ePropertyName", offsetof(CCharClassBoneToConstantComponent, ePropertyName), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eStage", offsetof(CCharClassBoneToConstantComponent, eStage), (DefaultValue, 0));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool CCharClassBoneToConstantComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBoneToConstantComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBoneToConstantComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBoneToConstantComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBoneToConstantComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassBoneToConstantComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassBoneToConstantComponent::refl_Destroy(void* obj) { static_cast<CCharClassBoneToConstantComponent*>(obj)->~CCharClassBoneToConstantComponent(); }
+void* CCharClassBoneToConstantComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassBoneToConstantComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassBoneToConstantComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBoneToConstantComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,5 +45,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassBoneToConstantComponent
-DREAD_REFLECTED_CLASS(CCharClassBoneToConstantComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBoneToConstantComponent, CCharClassComponent);
+#pragma GCC diagnostic pop

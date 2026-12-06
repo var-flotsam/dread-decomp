@@ -14,11 +14,11 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CEmmyAutoForbiddenEdgesDef.h"
+#include "reflected/CEmmyAutoGlobalSmartLinkDef.h"
+#include "reflected/CEmmyOverrideDeathPositionDef.h"
+#include "base/reflection/ValueOps.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
@@ -31,25 +31,19 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CEmmyOverrideDeathPositionDef
-namespace CEmmyOverrideDeathPositionDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CEmmyOverrideDeathPositionDef::refl_AddAttributes(CClass*) {}
+void CEmmyOverrideDeathPositionDef::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x48, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x88;
+bool CEmmyOverrideDeathPositionDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEmmyOverrideDeathPositionDef::refl_Hash() { return -1; }
+const base::reflection::CType& CEmmyOverrideDeathPositionDef::refl_TypeOf(const void* obj) { return *static_cast<const CEmmyOverrideDeathPositionDef*>(obj)->refl_GetDynamicClass(); }
+void CEmmyOverrideDeathPositionDef::refl_Destroy(void* obj) { static_cast<CEmmyOverrideDeathPositionDef*>(obj)->~CEmmyOverrideDeathPositionDef(); }
+struct CEmmyOverrideDeathPositionDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEmmyOverrideDeathPositionDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -60,13 +54,11 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEmmyOverrideDeathPositionDef
-DREAD_REFLECTED_ROOT_CLASS(CEmmyOverrideDeathPositionDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyOverrideDeathPositionDef);
 
 // CEmmyAutoForbiddenEdgesDef
-namespace CEmmyAutoForbiddenEdgesDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CEmmyAutoForbiddenEdgesDef::refl_AddAttributes(CClass*) {}
+void CEmmyAutoForbiddenEdgesDef::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckSamusLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpCheckEmmyLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x48, -1, -1);
@@ -75,17 +67,12 @@ void refl_AddFields(CClass* cls) {
     field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
     CVariable* field3 = AddReflectedField(cls, CStrId("tWeightedLogicShapeIDs", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0xb0, -1, -1);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xe0;
+bool CEmmyAutoForbiddenEdgesDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEmmyAutoForbiddenEdgesDef::refl_Hash() { return -1; }
+const base::reflection::CType& CEmmyAutoForbiddenEdgesDef::refl_TypeOf(const void* obj) { return *static_cast<const CEmmyAutoForbiddenEdgesDef*>(obj)->refl_GetDynamicClass(); }
+void CEmmyAutoForbiddenEdgesDef::refl_Destroy(void* obj) { static_cast<CEmmyAutoForbiddenEdgesDef*>(obj)->~CEmmyAutoForbiddenEdgesDef(); }
+struct CEmmyAutoForbiddenEdgesDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEmmyAutoForbiddenEdgesDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -96,13 +83,11 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEmmyAutoForbiddenEdgesDef
-DREAD_REFLECTED_ROOT_CLASS(CEmmyAutoForbiddenEdgesDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyAutoForbiddenEdgesDef);
 
 // CEmmyAutoGlobalSmartLinkDef
-namespace CEmmyAutoGlobalSmartLinkDef {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CEmmyAutoGlobalSmartLinkDef::refl_AddAttributes(CClass*) {}
+void CEmmyAutoGlobalSmartLinkDef::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpStartLandmark", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
     CVariable* field1 = AddReflectedField(cls, CStrId("tEndLandmarks", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x48, -1, -1);
@@ -110,17 +95,12 @@ void refl_AddFields(CClass* cls) {
     CVariable* field2 = AddReflectedField(cls, CStrId("wpActivateLogicShape", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x70, -1, -1);
     field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 4);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xe0;
+bool CEmmyAutoGlobalSmartLinkDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CEmmyAutoGlobalSmartLinkDef::refl_Hash() { return -1; }
+const base::reflection::CType& CEmmyAutoGlobalSmartLinkDef::refl_TypeOf(const void* obj) { return *static_cast<const CEmmyAutoGlobalSmartLinkDef*>(obj)->refl_GetDynamicClass(); }
+void CEmmyAutoGlobalSmartLinkDef::refl_Destroy(void* obj) { static_cast<CEmmyAutoGlobalSmartLinkDef*>(obj)->~CEmmyAutoGlobalSmartLinkDef(); }
+struct CEmmyAutoGlobalSmartLinkDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEmmyAutoGlobalSmartLinkDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -131,8 +111,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEmmyAutoGlobalSmartLinkDef
-DREAD_REFLECTED_ROOT_CLASS(CEmmyAutoGlobalSmartLinkDef);
+DREAD_REFLECTED_DECLARED_ROOT_CLASS(CEmmyAutoGlobalSmartLinkDef);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -156,15 +135,6 @@ void refl_UnkStaticsUse_7100531c10(void** out) {
 void fn_710055c590();
 void fn_710055c5f8();
 void fn_710055c604();
-void fn_710055c614();
-void fn_710055c628();
-void fn_710055c630();
-void fn_710055c644();
-void fn_710055c64c();
-void fn_710055c658();
-void fn_710055c664();
-void fn_710055c668();
-void fn_710055c67c();
 void fn_710055c7f0();
 void fn_710055c858();
 void fn_710055c87c();
@@ -178,15 +148,6 @@ void fn_710055c8e8();
 void fn_710055d80c();
 void fn_710055d874();
 void fn_710055d880();
-void fn_710055d890();
-void fn_710055d8a4();
-void fn_710055d8ac();
-void fn_710055d8c0();
-void fn_710055d8c8();
-void fn_710055d8d4();
-void fn_710055d8e0();
-void fn_710055d8e4();
-void fn_710055d8f8();
 void fn_710055da6c();
 void fn_710055dad4();
 void fn_710055daf8();
@@ -200,15 +161,6 @@ void fn_710055db64();
 void fn_710055ea88();
 void fn_710055eaf0();
 void fn_710055eafc();
-void fn_710055eb0c();
-void fn_710055eb20();
-void fn_710055eb28();
-void fn_710055eb3c();
-void fn_710055eb44();
-void fn_710055eb50();
-void fn_710055eb5c();
-void fn_710055eb60();
-void fn_710055eb74();
 void fn_710055ece8();
 void fn_710055ed50();
 void fn_710055ed74();
@@ -219,33 +171,20 @@ void fn_710055eda8();
 void fn_710055edb0();
 void fn_710055edc0();
 void fn_710055ede0();
-struct UnkRefl_fn_710055c420;
-struct UnkRefl_fn_71005321d8;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710055c420> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>::TypeOf(const void*) { return *base::reflection::PointerType<CEmmyOverrideDeathPositionDef*>::Get(); }
+template struct base::reflection::ValueOps<CEmmyOverrideDeathPositionDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<CEmmyOverrideDeathPositionDef*> : base::reflection::ValueOpsDescription<CEmmyOverrideDeathPositionDef*> {
+    static constexpr const char* name = "CEmmyOverrideDeathPositionDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710055c644;
-    static constexpr SlotFn copy_construct = &fn_710055c64c;
-    static constexpr SlotFn move_construct = &fn_710055c658;
-    static constexpr SlotFn destroy = &fn_710055c664;
-    static constexpr SlotFn copy_assign = &fn_710055c668;
-    static constexpr SlotFn move_assign = &fn_710055c67c;
-    static constexpr SlotFn equals = &fn_710055c614;
-    static constexpr SlotFn hash = &fn_710055c628;
-    static constexpr SlotFn type_of = &fn_710055c630;
     static constexpr SlotFn get = &fn_710055c590;
     static constexpr SlotFn set = &fn_710055c5f8;
     static constexpr SlotFn increment = &fn_710055c604;
     static const CType* pointee() { return CEmmyOverrideDeathPositionDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71005321d8> {
-    static constexpr const char* name = "CEmmyOverrideDeathPositionDef*";
-    using Init = UnkRefl_fn_710055c420;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710055c420*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71005321d8>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CEmmyOverrideDeathPositionDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CEmmyOverrideDeathPositionDef*>::Get();
 struct UnkRefl_fn_710055c690;
 struct UnkRefl_fn_71005322b4;
 template <>
@@ -273,33 +212,20 @@ struct base::reflection::PointerTypeGetter<UnkRefl_fn_71005322b4> {
 };
 template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710055c690*, void*);
 template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71005322b4>();
-struct UnkRefl_fn_710055d69c;
-struct UnkRefl_fn_7100533ad8;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710055d69c> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>::TypeOf(const void*) { return *base::reflection::PointerType<CEmmyAutoForbiddenEdgesDef*>::Get(); }
+template struct base::reflection::ValueOps<CEmmyAutoForbiddenEdgesDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<CEmmyAutoForbiddenEdgesDef*> : base::reflection::ValueOpsDescription<CEmmyAutoForbiddenEdgesDef*> {
+    static constexpr const char* name = "CEmmyAutoForbiddenEdgesDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710055d8c0;
-    static constexpr SlotFn copy_construct = &fn_710055d8c8;
-    static constexpr SlotFn move_construct = &fn_710055d8d4;
-    static constexpr SlotFn destroy = &fn_710055d8e0;
-    static constexpr SlotFn copy_assign = &fn_710055d8e4;
-    static constexpr SlotFn move_assign = &fn_710055d8f8;
-    static constexpr SlotFn equals = &fn_710055d890;
-    static constexpr SlotFn hash = &fn_710055d8a4;
-    static constexpr SlotFn type_of = &fn_710055d8ac;
     static constexpr SlotFn get = &fn_710055d80c;
     static constexpr SlotFn set = &fn_710055d874;
     static constexpr SlotFn increment = &fn_710055d880;
     static const CType* pointee() { return CEmmyAutoForbiddenEdgesDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100533ad8> {
-    static constexpr const char* name = "CEmmyAutoForbiddenEdgesDef*";
-    using Init = UnkRefl_fn_710055d69c;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710055d69c*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100533ad8>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CEmmyAutoForbiddenEdgesDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CEmmyAutoForbiddenEdgesDef*>::Get();
 struct UnkRefl_fn_710055d90c;
 struct UnkRefl_fn_7100533bb4;
 template <>
@@ -327,33 +253,20 @@ struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100533bb4> {
 };
 template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710055d90c*, void*);
 template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100533bb4>();
-struct UnkRefl_fn_710055e918;
-struct UnkRefl_fn_7100535334;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_710055e918> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>::TypeOf(const void*) { return *base::reflection::PointerType<CEmmyAutoGlobalSmartLinkDef*>::Get(); }
+template struct base::reflection::ValueOps<CEmmyAutoGlobalSmartLinkDef*>;
+template <>
+struct base::reflection::PointerTypeDescription<CEmmyAutoGlobalSmartLinkDef*> : base::reflection::ValueOpsDescription<CEmmyAutoGlobalSmartLinkDef*> {
+    static constexpr const char* name = "CEmmyAutoGlobalSmartLinkDef*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_710055eb3c;
-    static constexpr SlotFn copy_construct = &fn_710055eb44;
-    static constexpr SlotFn move_construct = &fn_710055eb50;
-    static constexpr SlotFn destroy = &fn_710055eb5c;
-    static constexpr SlotFn copy_assign = &fn_710055eb60;
-    static constexpr SlotFn move_assign = &fn_710055eb74;
-    static constexpr SlotFn equals = &fn_710055eb0c;
-    static constexpr SlotFn hash = &fn_710055eb20;
-    static constexpr SlotFn type_of = &fn_710055eb28;
     static constexpr SlotFn get = &fn_710055ea88;
     static constexpr SlotFn set = &fn_710055eaf0;
     static constexpr SlotFn increment = &fn_710055eafc;
     static const CType* pointee() { return CEmmyAutoGlobalSmartLinkDef::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_7100535334> {
-    static constexpr const char* name = "CEmmyAutoGlobalSmartLinkDef*";
-    using Init = UnkRefl_fn_710055e918;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_710055e918*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_7100535334>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CEmmyAutoGlobalSmartLinkDef**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CEmmyAutoGlobalSmartLinkDef*>::Get();
 struct UnkRefl_fn_710055eb88;
 struct UnkRefl_fn_7100535410;
 template <>

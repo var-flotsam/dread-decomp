@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CDemolitionBlockLifeComponent.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -25,9 +22,8 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 
 // CDemolitionBlockLifeComponent
 void fn_71008c4ac0(CFunction* fn, const char* name);
-namespace CDemolitionBlockLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CDemolitionBlockLifeComponent::refl_AddAttributes(CClass*) {}
+void CDemolitionBlockLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddDamageSource") {
         fn_71008c4ac0(fn, "AddDamageSource");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Damage source (POWER_BEAM, CHARGE_BEAM, ...)"));
@@ -36,21 +32,19 @@ void refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpOtherBlock", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x3a8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 12);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x468;
+bool CDemolitionBlockLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDemolitionBlockLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDemolitionBlockLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CDemolitionBlockLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CDemolitionBlockLifeComponent::refl_Destroy(void* obj) { static_cast<CDemolitionBlockLifeComponent*>(obj)->~CDemolitionBlockLifeComponent(); }
+struct CDemolitionBlockLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDemolitionBlockLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CDemolitionBlockLifeComponent
-DREAD_REFLECTED_CLASS(CDemolitionBlockLifeComponent, CLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CDemolitionBlockLifeComponent, CLifeComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

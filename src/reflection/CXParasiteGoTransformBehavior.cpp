@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CXParasiteGoTransformBehavior.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -27,26 +24,20 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CXParasiteGoTransformBehavior
-namespace CXParasiteGoTransformBehavior {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CXParasiteGoTransformBehavior::refl_AddAttributes(CClass*) {}
+void CXParasiteGoTransformBehavior::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpFromSpawnPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x20, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
     CVariable* field1 = AddReflectedField(cls, CStrId("tToSpawnPoints", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0x60, -1, -1);
     field1->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
     field1->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 3);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x88;
+bool CXParasiteGoTransformBehavior::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CXParasiteGoTransformBehavior::refl_Hash() { return -1; }
+const base::reflection::CType& CXParasiteGoTransformBehavior::refl_TypeOf(const void* obj) { return *static_cast<const CXParasiteGoTransformBehavior*>(obj)->refl_GetDynamicClass(); }
+void CXParasiteGoTransformBehavior::refl_Destroy(void* obj) { static_cast<CXParasiteGoTransformBehavior*>(obj)->~CXParasiteGoTransformBehavior(); }
+struct CXParasiteGoTransformBehavior::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CXParasiteGoTransformBehavior);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -57,5 +48,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CXParasiteGoTransformBehavior
-DREAD_REFLECTED_CLASS(CXParasiteGoTransformBehavior, CXParasiteBehavior);
+DREAD_REFLECTED_DECLARED_CLASS(CXParasiteGoTransformBehavior, CXParasiteBehavior);

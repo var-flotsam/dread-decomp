@@ -1986,7 +1986,7 @@ address,size,name,name_source,subsystem,status
 0x710076a50c,352,CCentralUnitWeightedEdges::refl_InitClass,reflection,game,O
 0x710076a66c,320,fn_710076a66c,unknown,unknown,O
 0x710076a7ac,36,fn_710076a7ac,unknown,unknown,O
-0x710076a7d0,220,fn_710076a7d0,unknown,unknown,O
+0x710076a7d0,220,base::reflection::refl_GetType<CCentralUnitWeightedEdges*>,reflection,engine/reflection,O
 0x710076a8ac,220,base::reflection::refl_GetType<std::unique_ptr<CCentralUnitWeightedEdges>>,reflection,engine/reflection,O
 0x710076a988,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CCentralUnitWeightedEdges, std::__1::default_delete<CCentralUnitWeightedEdges>>>>::TElementIterator>",reflection,engine/reflection,O
 0x710076aa64,220,"base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CCentralUnitWeightedEdges, std::__1::default_delete<CCentralUnitWeightedEdges>>>>::TElementConstIterator>",reflection,engine/reflection,O
@@ -2076,19 +2076,19 @@ address,size,name,name_source,subsystem,status
 0x7100776360,28,fn_7100776360,unknown,game?,O
 0x710077637c,28,fn_710077637c,unknown,game/components?,O
 0x7100776398,132,fn_7100776398,unknown,unknown,O
-0x710077641c,368,fn_710077641c,unknown,game?,O
+0x710077641c,368,base::reflection::refl_InitType<CCentralUnitWeightedEdges*>,reflection,engine/reflection,O
 0x710077658c,104,fn_710077658c,unknown,unknown,O
 0x71007765f4,12,fn_71007765f4,unknown,unknown,O
 0x7100776600,16,fn_7100776600,unknown,unknown,O
-0x7100776610,20,fn_7100776610,unknown,unknown,O
-0x7100776624,8,fn_7100776624,unknown,unknown,O
-0x710077662c,20,fn_710077662c,unknown,unknown,O
-0x7100776640,8,fn_7100776640,unknown,unknown,O
-0x7100776648,12,fn_7100776648,unknown,unknown,O
-0x7100776654,12,fn_7100776654,unknown,unknown,O
-0x7100776660,4,fn_7100776660,unknown,unknown,O
-0x7100776664,20,fn_7100776664,unknown,unknown,O
-0x7100776678,20,fn_7100776678,unknown,unknown,O
+0x7100776610,20,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::Equals,reflection,engine/reflection,O
+0x7100776624,8,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::Hash,reflection,engine/reflection,O
+0x710077662c,20,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::TypeOf,reflection,engine/reflection,O
+0x7100776640,8,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::Construct,reflection,engine/reflection,O
+0x7100776648,12,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::CopyConstruct,reflection,engine/reflection,O
+0x7100776654,12,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::MoveConstruct,reflection,engine/reflection,O
+0x7100776660,4,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::Destroy,reflection,engine/reflection,O
+0x7100776664,20,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::CopyAssign,reflection,engine/reflection,O
+0x7100776678,20,base::reflection::ValueOps<CCentralUnitWeightedEdges*>::MoveAssign,reflection,engine/reflection,O
 0x710077668c,352,base::reflection::refl_InitType<std::unique_ptr<CCentralUnitWeightedEdges>>,reflection,engine/reflection,O
 0x71007767ec,104,fn_71007767ec,unknown,unknown,O
 0x7100776854,36,fn_7100776854,unknown,unknown,O

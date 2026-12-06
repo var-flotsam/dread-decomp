@@ -7,40 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/animtree/CSamusLegsBoneControlDef.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // animtree::CSamusLegsBoneControlDef
-namespace animtree::CSamusLegsBoneControlDef {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void animtree::CSamusLegsBoneControlDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Samus Legs Control");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sThigh", 0x10, (Description, "Tight Bone"));
-    DREAD_REFLECTED_FIELD(base::global::CName, "sCalf", 0x18, (Description, "Calf Bone"));
-    DREAD_REFLECTED_FIELD(base::global::CName, "sFoot", 0x20, (Description, "Foot, Bone"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxRotationFootUp", 0x28, (DefaultValue, 0.45f), (Description, "Foot Max Up Rotation "));
-    DREAD_REFLECTED_FIELD(f32, "fMaxRotationFootDown", 0x2c, (DefaultValue, 0.45f), (Description, "Foot Max Down Rotation"));
-    DREAD_REFLECTED_FIELD(f32, "sMaxFootCorrectionDist", 0x30, (DefaultValue, 80.0f), (Description, "Foot Max Dist Correcion"));
+void animtree::CSamusLegsBoneControlDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CName, "sThigh", offsetof(CSamusLegsBoneControlDef, sThigh), (Description, "Tight Bone"));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sCalf", offsetof(CSamusLegsBoneControlDef, sCalf), (Description, "Calf Bone"));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sFoot", offsetof(CSamusLegsBoneControlDef, sFoot), (Description, "Foot, Bone"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxRotationFootUp", offsetof(CSamusLegsBoneControlDef, fMaxRotationFootUp), (DefaultValue, 0.45f), (Description, "Foot Max Up Rotation "));
+    DREAD_REFLECTED_FIELD(f32, "fMaxRotationFootDown", offsetof(CSamusLegsBoneControlDef, fMaxRotationFootDown), (DefaultValue, 0.45f), (Description, "Foot Max Down Rotation"));
+    DREAD_REFLECTED_FIELD(f32, "sMaxFootCorrectionDist", offsetof(CSamusLegsBoneControlDef, sMaxFootCorrectionDist), (DefaultValue, 80.0f), (Description, "Foot Max Dist Correcion"));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool animtree::CSamusLegsBoneControlDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 animtree::CSamusLegsBoneControlDef::refl_Hash() { return -1; }
+const base::reflection::CType& animtree::CSamusLegsBoneControlDef::refl_TypeOf(const void* obj) { return *static_cast<const CSamusLegsBoneControlDef*>(obj)->refl_GetDynamicClass(); }
+void animtree::CSamusLegsBoneControlDef::refl_Destroy(void* obj) { static_cast<CSamusLegsBoneControlDef*>(obj)->~CSamusLegsBoneControlDef(); }
+struct animtree::CSamusLegsBoneControlDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSamusLegsBoneControlDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +44,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace animtree::CSamusLegsBoneControlDef
-DREAD_REFLECTED_CLASS(animtree::CSamusLegsBoneControlDef, animtree::CCallbackBoneControlDef);
+DREAD_REFLECTED_DECLARED_CLASS(animtree::CSamusLegsBoneControlDef, animtree::CCallbackBoneControlDef);
+#pragma GCC diagnostic pop

@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CPowerUpLifeComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -25,30 +22,30 @@ template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELin
 
 // CPowerUpLifeComponent
 void fn_71008e4a70(CFunction* fn, const char* name);
-namespace CPowerUpLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPowerUpLifeComponent::refl_AddAttributes(CClass*) {}
+void CPowerUpLifeComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpCheckPointEntity", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x388, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
-    DREAD_REFLECTED_FIELD(CStrId, "sPowerupNameLabelID", 0x3d8);
+    DREAD_REFLECTED_FIELD(CStrId, "sPowerupNameLabelID", offsetof(CPowerUpLifeComponent, sPowerupNameLabelID));
     DREAD_REFLECTED_FUNCTION("SetCustomParams") {
         fn_71008e4a70(fn, "SetCustomParams");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set Custom Params"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x3e0;
+bool CPowerUpLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CPowerUpLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CPowerUpLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CPowerUpLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CPowerUpLifeComponent::refl_Destroy(void* obj) { static_cast<CPowerUpLifeComponent*>(obj)->~CPowerUpLifeComponent(); }
+struct CPowerUpLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPowerUpLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CPowerUpLifeComponent
-DREAD_REFLECTED_CLASS(CPowerUpLifeComponent, CItemLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CPowerUpLifeComponent, CItemLifeComponent);
+#pragma GCC diagnostic pop

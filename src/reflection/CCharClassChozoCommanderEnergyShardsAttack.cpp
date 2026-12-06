@@ -7,35 +7,32 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderEnergyShardsAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderEnergyShardsAttack
-namespace CCharClassChozoCommanderEnergyShardsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fMinDistanceToWall", 0xfc, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSphereHeight", 0x100, (DefaultValue, 1200.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderEnergyShardsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderEnergyShardsAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fMinDistanceToWall", offsetof(CCharClassChozoCommanderEnergyShardsAttack, fMinDistanceToWall), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSphereHeight", offsetof(CCharClassChozoCommanderEnergyShardsAttack, fSphereHeight), (DefaultValue, 1200.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassChozoCommanderEnergyShardsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderEnergyShardsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderEnergyShardsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderEnergyShardsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderEnergyShardsAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderEnergyShardsAttack*>(obj)->~CCharClassChozoCommanderEnergyShardsAttack(); }
+struct CCharClassChozoCommanderEnergyShardsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderEnergyShardsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderEnergyShardsAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderEnergyShardsAttack, CCharClassChozoCommanderGroundAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderEnergyShardsAttack, CCharClassChozoCommanderGroundAttack);
+#pragma GCC diagnostic pop

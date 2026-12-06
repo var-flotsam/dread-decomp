@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CChozoCommanderXLifeComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,29 +21,26 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CChozoCommanderXLifeComponent
-namespace CChozoCommanderXLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CChozoCommanderXLifeComponent::refl_AddAttributes(CClass*) {}
+void CChozoCommanderXLifeComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpIntroductionCutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2b0, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpDeathCutScenePlayer", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2f0, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x330;
+bool CChozoCommanderXLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CChozoCommanderXLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CChozoCommanderXLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CChozoCommanderXLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CChozoCommanderXLifeComponent::refl_Destroy(void* obj) { static_cast<CChozoCommanderXLifeComponent*>(obj)->~CChozoCommanderXLifeComponent(); }
+struct CChozoCommanderXLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CChozoCommanderXLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CChozoCommanderXLifeComponent
-DREAD_REFLECTED_CLASS(CChozoCommanderXLifeComponent, CLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CChozoCommanderXLifeComponent, CLifeComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

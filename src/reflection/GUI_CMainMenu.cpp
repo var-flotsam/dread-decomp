@@ -5,32 +5,26 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/GUI/CMainMenu.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CMainMenu
-namespace GUI::CMainMenu {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x558;
+void GUI::CMainMenu::refl_AddAttributes(CClass*) {}
+void GUI::CMainMenu::refl_AddFields(CClass*) {}
+bool GUI::CMainMenu::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CMainMenu::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CMainMenu::refl_TypeOf(const void* obj) { return *static_cast<const CMainMenu*>(obj)->refl_GetDynamicClass(); }
+void GUI::CMainMenu::refl_Destroy(void* obj) { static_cast<CMainMenu*>(obj)->~CMainMenu(); }
+struct GUI::CMainMenu::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMainMenu);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CMainMenu
-DREAD_REFLECTED_CLASS(GUI::CMainMenu, GUI::CDisplayObjectContainer);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CMainMenu, GUI::CDisplayObjectContainer);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

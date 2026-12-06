@@ -13,10 +13,9 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 #include "base/reflection/TypeObject.h"
 #include "reflected/CCharClassTunnelTrapMorphballComponent.h"
+#include "reflected/CTunnelTrapMorphballComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CCharClassTunnelTrapMorphballComponent
@@ -51,26 +50,26 @@ DREAD_REFLECTED_DECLARED_CLASS(CCharClassTunnelTrapMorphballComponent, CCharClas
 
 // CTunnelTrapMorphballComponent
 base::reflection::CTypedValue fn_7100a44fc0(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CTunnelTrapMorphballComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", 0xa8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CTunnelTrapMorphballComponent::refl_AddAttributes(CClass*) {}
+void CTunnelTrapMorphballComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CActor>>", "aVignettes", offsetof(CTunnelTrapMorphballComponent, aVignettes));
     [&] {
         DREAD_REFLECTED_FUNCTION_OF("SetOpenState", &base::reflection::TypeObject<void>::object, ByValue, fn_7100a44fc0);
     }();
-    DREAD_REFLECTED_FIELD(bool, "bDisableCloseTrapSensor", 0xd8);
+    DREAD_REFLECTED_FIELD(bool, "bDisableCloseTrapSensor", offsetof(CTunnelTrapMorphballComponent, bDisableCloseTrapSensor));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xe0;
+bool CTunnelTrapMorphballComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CTunnelTrapMorphballComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CTunnelTrapMorphballComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunnelTrapMorphballComponent*>(obj)->refl_GetDynamicClass(); }
+void CTunnelTrapMorphballComponent::refl_CopyConstruct(void*, const void*) {}
+void CTunnelTrapMorphballComponent::refl_MoveConstruct(void*, const void*) {}
+void CTunnelTrapMorphballComponent::refl_Destroy(void* obj) { static_cast<CTunnelTrapMorphballComponent*>(obj)->~CTunnelTrapMorphballComponent(); }
+void* CTunnelTrapMorphballComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CTunnelTrapMorphballComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CTunnelTrapMorphballComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunnelTrapMorphballComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -81,8 +80,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CTunnelTrapMorphballComponent
-DREAD_REFLECTED_CLASS(CTunnelTrapMorphballComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CTunnelTrapMorphballComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -13,40 +13,37 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CAreaMusicComponent.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CAreaMusicComponent
 base::reflection::CTypedValue fn_71007161c4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100715c7c(CFunction* fn, const char* name);
-namespace CAreaMusicComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fEnterFadeIn", 0xacc, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEnterFadeOut", 0xad0, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExitFadeIn", 0xad4, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExitFadeOut", 0xad8, (DefaultValue, 0.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CAreaMusicComponent::refl_AddAttributes(CClass*) {}
+void CAreaMusicComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fEnterFadeIn", offsetof(CAreaMusicComponent, fEnterFadeIn), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEnterFadeOut", offsetof(CAreaMusicComponent, fEnterFadeOut), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExitFadeIn", offsetof(CAreaMusicComponent, fExitFadeIn), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExitFadeOut", offsetof(CAreaMusicComponent, fExitFadeOut), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FUNCTION_OF("_sPreset_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007161c4);
     DREAD_REFLECTED_FUNCTION("_sPreset_SetterFunction")
         fn_7100715c7c(fn, "_sPreset_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sPreset");
-    DREAD_REFLECTED_FIELD_OF("EMusicFadeType", "eEnterFadeType", 0xadc, (DefaultValue, 1), (Description, base::global::CRntString("")));
-    DREAD_REFLECTED_FIELD_OF("EMusicFadeType", "eExitFadeType", 0xae0, (DefaultValue, 1), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD_OF("EMusicFadeType", "eEnterFadeType", offsetof(CAreaMusicComponent, eEnterFadeType), (DefaultValue, 1), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD_OF("EMusicFadeType", "eExitFadeType", offsetof(CAreaMusicComponent, eExitFadeType), (DefaultValue, 1), (Description, base::global::CRntString("")));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xaf0;
+bool CAreaMusicComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CAreaMusicComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CAreaMusicComponent::refl_TypeOf(const void* obj) { return *static_cast<const CAreaMusicComponent*>(obj)->refl_GetDynamicClass(); }
+void CAreaMusicComponent::refl_Destroy(void* obj) { static_cast<CAreaMusicComponent*>(obj)->~CAreaMusicComponent(); }
+void* CAreaMusicComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CAreaMusicComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CAreaMusicComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CAreaMusicComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,5 +52,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CAreaMusicComponent
-DREAD_REFLECTED_CLASS(CAreaMusicComponent, CSoundTrigger);
+DREAD_REFLECTED_DECLARED_CLASS(CAreaMusicComponent, CSoundTrigger);
+#pragma GCC diagnostic pop

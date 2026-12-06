@@ -8,44 +8,37 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassSetMaterialPropertyTransitionEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassSetMaterialPropertyTransitionEvent
-namespace CCharClassSetMaterialPropertyTransitionEvent {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSetMaterialPropertyTransitionEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Set Material Property Transition");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Material", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sMaterialName", 0x10, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("engine::utils::EMaterialConstantColor", "ePropertyName", 0x18, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eStage", 0x1c, (DefaultValue, 1));
-    DREAD_REFLECTED_FIELD(f32, "fColorR", 0x20, (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fColorG", 0x24, (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fColorB", 0x28, (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fColorA", 0x2c, (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHDR", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTime", 0x34, (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 100.0f));
+void CCharClassSetMaterialPropertyTransitionEvent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sMaterialName", offsetof(CCharClassSetMaterialPropertyTransitionEvent, sMaterialName), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("engine::utils::EMaterialConstantColor", "ePropertyName", offsetof(CCharClassSetMaterialPropertyTransitionEvent, ePropertyName), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("msapi::api::shdr::EShaderType", "eStage", offsetof(CCharClassSetMaterialPropertyTransitionEvent, eStage), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD(f32, "fColorR", offsetof(CCharClassSetMaterialPropertyTransitionEvent, fColorR), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fColorG", offsetof(CCharClassSetMaterialPropertyTransitionEvent, fColorG), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fColorB", offsetof(CCharClassSetMaterialPropertyTransitionEvent, fColorB), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fColorA", offsetof(CCharClassSetMaterialPropertyTransitionEvent, fColorA), (DefaultValue, 0.0f), (MinValue, 0.0f), (MaxValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHDR", offsetof(CCharClassSetMaterialPropertyTransitionEvent, fHDR), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTime", offsetof(CCharClassSetMaterialPropertyTransitionEvent, fTime), (DefaultValue, 1.0f), (MinValue, 0.0f), (MaxValue, 100.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassSetMaterialPropertyTransitionEvent::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassSetMaterialPropertyTransitionEvent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSetMaterialPropertyTransitionEvent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSetMaterialPropertyTransitionEvent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSetMaterialPropertyTransitionEvent::refl_Destroy(void* obj) { static_cast<CCharClassSetMaterialPropertyTransitionEvent*>(obj)->~CCharClassSetMaterialPropertyTransitionEvent(); }
+struct CCharClassSetMaterialPropertyTransitionEvent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSetMaterialPropertyTransitionEvent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,5 +49,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassSetMaterialPropertyTransitionEvent
-DREAD_REFLECTED_CLASS(CCharClassSetMaterialPropertyTransitionEvent, base::global::timeline::CEvent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetMaterialPropertyTransitionEvent, base::global::timeline::CEvent);
+#pragma GCC diagnostic pop

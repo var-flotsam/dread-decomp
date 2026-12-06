@@ -5,29 +5,23 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/GUI/CMainMenuComposition.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CMainMenuComposition
-namespace GUI::CMainMenuComposition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x288;
+void GUI::CMainMenuComposition::refl_AddAttributes(CClass*) {}
+void GUI::CMainMenuComposition::refl_AddFields(CClass*) {}
+bool GUI::CMainMenuComposition::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CMainMenuComposition::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CMainMenuComposition::refl_TypeOf(const void* obj) { return *static_cast<const CMainMenuComposition*>(obj)->refl_GetDynamicClass(); }
+void GUI::CMainMenuComposition::refl_Destroy(void* obj) { static_cast<CMainMenuComposition*>(obj)->~CMainMenuComposition(); }
+struct GUI::CMainMenuComposition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMainMenuComposition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CMainMenuComposition
-DREAD_REFLECTED_CLASS(GUI::CMainMenuComposition, GUI::CDisplayObjectContainer);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CMainMenuComposition, GUI::CDisplayObjectContainer);

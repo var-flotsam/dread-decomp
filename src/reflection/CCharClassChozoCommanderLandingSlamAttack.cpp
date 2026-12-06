@@ -7,38 +7,35 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderLandingSlamAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderLandingSlamAttack
-namespace CCharClassChozoCommanderLandingSlamAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fHeightToSamus", 0xf0, (DefaultValue, 900.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeTracking", 0xf4, (DefaultValue, 2.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMinSpeed", 0xf8, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxSpeed", 0xfc, (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistToClampMaxSpeed", 0x100, (DefaultValue, 1000.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderLandingSlamAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderLandingSlamAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fHeightToSamus", offsetof(CCharClassChozoCommanderLandingSlamAttack, fHeightToSamus), (DefaultValue, 900.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeTracking", offsetof(CCharClassChozoCommanderLandingSlamAttack, fTimeTracking), (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMinSpeed", offsetof(CCharClassChozoCommanderLandingSlamAttack, fMinSpeed), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxSpeed", offsetof(CCharClassChozoCommanderLandingSlamAttack, fMaxSpeed), (DefaultValue, 3.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistToClampMaxSpeed", offsetof(CCharClassChozoCommanderLandingSlamAttack, fDistToClampMaxSpeed), (DefaultValue, 1000.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassChozoCommanderLandingSlamAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderLandingSlamAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderLandingSlamAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderLandingSlamAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderLandingSlamAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderLandingSlamAttack*>(obj)->~CCharClassChozoCommanderLandingSlamAttack(); }
+struct CCharClassChozoCommanderLandingSlamAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderLandingSlamAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderLandingSlamAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderLandingSlamAttack, CCharClassChozoCommanderAirAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderLandingSlamAttack, CCharClassChozoCommanderAirAttack);
+#pragma GCC diagnostic pop

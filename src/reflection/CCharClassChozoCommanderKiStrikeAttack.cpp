@@ -7,40 +7,37 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderKiStrikeAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderKiStrikeAttack
-namespace CCharClassChozoCommanderKiStrikeAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fNoReactionTimeCharging", 0xfc, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeCharging", 0x100, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeCharging", 0x104, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSlomo", 0x108, (DefaultValue, 0.01f));
-    DREAD_REFLECTED_FIELD(f32, "fSlomotime", 0x10c, (DefaultValue, 0.7f));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sSlomoFunction", 0x110, (DefaultValue, base::global::CRntString("22si")));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToEndCharge", 0x140, (DefaultValue, 250.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderKiStrikeAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderKiStrikeAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fNoReactionTimeCharging", offsetof(CCharClassChozoCommanderKiStrikeAttack, fNoReactionTimeCharging), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeCharging", offsetof(CCharClassChozoCommanderKiStrikeAttack, fMinTimeCharging), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeCharging", offsetof(CCharClassChozoCommanderKiStrikeAttack, fMaxTimeCharging), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSlomo", offsetof(CCharClassChozoCommanderKiStrikeAttack, fSlomo), (DefaultValue, 0.01f));
+    DREAD_REFLECTED_FIELD(f32, "fSlomotime", offsetof(CCharClassChozoCommanderKiStrikeAttack, fSlomotime), (DefaultValue, 0.7f));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sSlomoFunction", offsetof(CCharClassChozoCommanderKiStrikeAttack, sSlomoFunction), (DefaultValue, base::global::CRntString("22si")));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToEndCharge", offsetof(CCharClassChozoCommanderKiStrikeAttack, fDistanceToEndCharge), (DefaultValue, 250.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x148;
+bool CCharClassChozoCommanderKiStrikeAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderKiStrikeAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderKiStrikeAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderKiStrikeAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderKiStrikeAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderKiStrikeAttack*>(obj)->~CCharClassChozoCommanderKiStrikeAttack(); }
+struct CCharClassChozoCommanderKiStrikeAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderKiStrikeAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderKiStrikeAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderKiStrikeAttack, CCharClassChozoCommanderGroundAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderKiStrikeAttack, CCharClassChozoCommanderGroundAttack);
+#pragma GCC diagnostic pop

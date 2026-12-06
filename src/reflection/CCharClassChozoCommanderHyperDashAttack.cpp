@@ -7,35 +7,32 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderHyperDashAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderHyperDashAttack
-namespace CCharClassChozoCommanderHyperDashAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fHeightOverSamus", 0xfc, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceBehindSamus", 0x100, (DefaultValue, 500.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderHyperDashAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderHyperDashAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fHeightOverSamus", offsetof(CCharClassChozoCommanderHyperDashAttack, fHeightOverSamus), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceBehindSamus", offsetof(CCharClassChozoCommanderHyperDashAttack, fDistanceBehindSamus), (DefaultValue, 500.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassChozoCommanderHyperDashAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderHyperDashAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderHyperDashAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderHyperDashAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderHyperDashAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderHyperDashAttack*>(obj)->~CCharClassChozoCommanderHyperDashAttack(); }
+struct CCharClassChozoCommanderHyperDashAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderHyperDashAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderHyperDashAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderHyperDashAttack, CCharClassChozoCommanderGroundAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderHyperDashAttack, CCharClassChozoCommanderGroundAttack);
+#pragma GCC diagnostic pop

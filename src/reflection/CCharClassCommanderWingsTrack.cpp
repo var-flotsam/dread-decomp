@@ -8,34 +8,29 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassCommanderWingsTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCommanderWingsTrack
-namespace CCharClassCommanderWingsTrack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCommanderWingsTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Commander Wings");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Commander", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("EWings", "eWings", 0x18, (DefaultValue, 0));
+void CCharClassCommanderWingsTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("EWings", "eWings", offsetof(CCharClassCommanderWingsTrack, eWings), (DefaultValue, 0));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x20;
+bool CCharClassCommanderWingsTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCommanderWingsTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCommanderWingsTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCommanderWingsTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCommanderWingsTrack::refl_Destroy(void* obj) { static_cast<CCharClassCommanderWingsTrack*>(obj)->~CCharClassCommanderWingsTrack(); }
+struct CCharClassCommanderWingsTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCommanderWingsTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -44,5 +39,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCommanderWingsTrack
-DREAD_REFLECTED_CLASS(CCharClassCommanderWingsTrack, base::global::timeline::CTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCommanderWingsTrack, base::global::timeline::CTrack);
+#pragma GCC diagnostic pop

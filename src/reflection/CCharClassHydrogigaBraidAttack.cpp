@@ -7,35 +7,32 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassHydrogigaBraidAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassHydrogigaBraidAttack
-namespace CCharClassHydrogigaBraidAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fPrepareTime", 0xec, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHitTime", 0xf0, (DefaultValue, 1.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassHydrogigaBraidAttack::refl_AddAttributes(CClass*) {}
+void CCharClassHydrogigaBraidAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fPrepareTime", offsetof(CCharClassHydrogigaBraidAttack, fPrepareTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHitTime", offsetof(CCharClassHydrogigaBraidAttack, fHitTime), (DefaultValue, 1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+bool CCharClassHydrogigaBraidAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassHydrogigaBraidAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassHydrogigaBraidAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassHydrogigaBraidAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassHydrogigaBraidAttack::refl_Destroy(void* obj) { static_cast<CCharClassHydrogigaBraidAttack*>(obj)->~CCharClassHydrogigaBraidAttack(); }
+struct CCharClassHydrogigaBraidAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassHydrogigaBraidAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassHydrogigaBraidAttack
-DREAD_REFLECTED_CLASS(CCharClassHydrogigaBraidAttack, CCharClassHydrogigaAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaBraidAttack, CCharClassHydrogigaAttack);
+#pragma GCC diagnostic pop

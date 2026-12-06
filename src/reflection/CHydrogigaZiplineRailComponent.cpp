@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CHydrogigaZiplineRailComponent.h"
 class CEntity;
 template <class> class CGameLink;
 namespace base::global { template <class> class CRntVector; }
@@ -25,23 +22,21 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CHydrogigaZiplineRailComponent
-namespace CHydrogigaZiplineRailComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CHydrogigaZiplineRailComponent::refl_AddAttributes(CClass*) {}
+void CHydrogigaZiplineRailComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("lstAttachedZiplines", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x40, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CHydrogigaZiplineRailComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CHydrogigaZiplineRailComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CHydrogigaZiplineRailComponent::refl_TypeOf(const void* obj) { return *static_cast<const CHydrogigaZiplineRailComponent*>(obj)->refl_GetDynamicClass(); }
+void CHydrogigaZiplineRailComponent::refl_CopyConstruct(void*, const void*) {}
+void CHydrogigaZiplineRailComponent::refl_MoveConstruct(void*, const void*) {}
+void CHydrogigaZiplineRailComponent::refl_Destroy(void* obj) { static_cast<CHydrogigaZiplineRailComponent*>(obj)->~CHydrogigaZiplineRailComponent(); }
+void* CHydrogigaZiplineRailComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CHydrogigaZiplineRailComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CHydrogigaZiplineRailComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CHydrogigaZiplineRailComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -52,5 +47,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CHydrogigaZiplineRailComponent
-DREAD_REFLECTED_CLASS(CHydrogigaZiplineRailComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CHydrogigaZiplineRailComponent, CComponent);

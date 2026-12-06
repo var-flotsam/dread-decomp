@@ -13,10 +13,9 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 #include "base/reflection/TypeObject.h"
 #include "reflected/CCharClassSoundProofTriggerComponent.h"
+#include "reflected/CSoundProofTriggerComponent.h"
 class CActor;
 template <class> class CGameLink;
 namespace base::global { template <class> class CRntVector; }
@@ -50,27 +49,27 @@ struct CCharClassSoundProofTriggerComponent::refl_Description : ClassDescription
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSoundProofTriggerComponent, CCharClassBaseTriggerComponent);
 
 // CSoundProofTriggerComponent
-namespace CSoundProofTriggerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eLowPassFilterToApply", 0xae8, (DefaultValue, 9));
-    DREAD_REFLECTED_FIELD(f32, "fFadeInTime", 0xaec, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", 0xaf0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(bool, "bMuteActors", 0xaf6, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bFilterSpecificActors", 0xaf5, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSoundProofTriggerComponent::refl_AddAttributes(CClass*) {}
+void CSoundProofTriggerComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::snd::ELowPassFilter", "eLowPassFilterToApply", offsetof(CSoundProofTriggerComponent, eLowPassFilterToApply), (DefaultValue, 9));
+    DREAD_REFLECTED_FIELD(f32, "fFadeInTime", offsetof(CSoundProofTriggerComponent, fFadeInTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFadeOutTime", offsetof(CSoundProofTriggerComponent, fFadeOutTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(bool, "bMuteActors", offsetof(CSoundProofTriggerComponent, bMuteActors), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bFilterSpecificActors", offsetof(CSoundProofTriggerComponent, bFilterSpecificActors), (DefaultValue, false));
     CVariable* field5 = AddReflectedField(cls, CStrId("vActorsToIgnore", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CActor>>>::object, 0xac0, -1, -1);
     field5->attrs.Add<bool>(base::reflection::attr::FixedCollection(), false);
     field5->element_attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 13);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xaf8;
+bool CSoundProofTriggerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSoundProofTriggerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSoundProofTriggerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CSoundProofTriggerComponent*>(obj)->refl_GetDynamicClass(); }
+void CSoundProofTriggerComponent::refl_Destroy(void* obj) { static_cast<CSoundProofTriggerComponent*>(obj)->~CSoundProofTriggerComponent(); }
+void* CSoundProofTriggerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSoundProofTriggerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSoundProofTriggerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSoundProofTriggerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -79,5 +78,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSoundProofTriggerComponent
-DREAD_REFLECTED_CLASS(CSoundProofTriggerComponent, CBaseTriggerComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CSoundProofTriggerComponent, CBaseTriggerComponent);
+#pragma GCC diagnostic pop

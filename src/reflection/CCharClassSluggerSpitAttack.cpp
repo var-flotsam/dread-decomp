@@ -7,50 +7,47 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassSluggerSpitAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassSluggerSpitAttack
-namespace CCharClassSluggerSpitAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fBallGravity", 0xfc, (DefaultValue, 2300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxHitVerticalSpeed", 0x100, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTrajectorySampleTimeInterval", 0x104, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeOutOfFrustumToAbortAttack", 0x12c, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fBallDefaultLaunchAngleDegs", 0xf0, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBallLaunchSpeed", 0xec, (DefaultValue, 1800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBallMinLaunchAngleDegs", 0xf4, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBallMaxLaunchAngleDegs", 0xf8, (DefaultValue, 70.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHighLaunchFixedAngleDegs", 0x108, (DefaultValue, 70.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHighLaunchMinSpeed", 0x10c, (DefaultValue, 1600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHighLaunchMaxSpeed", 0x110, (DefaultValue, 2700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMediumLaunchFixedAngleDegs", 0x114, (DefaultValue, 30.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMediumLaunchMinSpeed", 0x118, (DefaultValue, 1600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMediumLaunchMaxSpeed", 0x11c, (DefaultValue, 2700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLowLaunchFixedAngleDegs", 0x120, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLowLaunchMinSpeed", 0x124, (DefaultValue, 900.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLowLaunchMaxSpeed", 0x128, (DefaultValue, 1800.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSluggerSpitAttack::refl_AddAttributes(CClass*) {}
+void CCharClassSluggerSpitAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fBallGravity", offsetof(CCharClassSluggerSpitAttack, fBallGravity), (DefaultValue, 2300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxHitVerticalSpeed", offsetof(CCharClassSluggerSpitAttack, fMaxHitVerticalSpeed), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTrajectorySampleTimeInterval", offsetof(CCharClassSluggerSpitAttack, fTrajectorySampleTimeInterval), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeOutOfFrustumToAbortAttack", offsetof(CCharClassSluggerSpitAttack, fTimeOutOfFrustumToAbortAttack), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fBallDefaultLaunchAngleDegs", offsetof(CCharClassSluggerSpitAttack, fBallDefaultLaunchAngleDegs), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBallLaunchSpeed", offsetof(CCharClassSluggerSpitAttack, fBallLaunchSpeed), (DefaultValue, 1800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBallMinLaunchAngleDegs", offsetof(CCharClassSluggerSpitAttack, fBallMinLaunchAngleDegs), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBallMaxLaunchAngleDegs", offsetof(CCharClassSluggerSpitAttack, fBallMaxLaunchAngleDegs), (DefaultValue, 70.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHighLaunchFixedAngleDegs", offsetof(CCharClassSluggerSpitAttack, fHighLaunchFixedAngleDegs), (DefaultValue, 70.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHighLaunchMinSpeed", offsetof(CCharClassSluggerSpitAttack, fHighLaunchMinSpeed), (DefaultValue, 1600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHighLaunchMaxSpeed", offsetof(CCharClassSluggerSpitAttack, fHighLaunchMaxSpeed), (DefaultValue, 2700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMediumLaunchFixedAngleDegs", offsetof(CCharClassSluggerSpitAttack, fMediumLaunchFixedAngleDegs), (DefaultValue, 30.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMediumLaunchMinSpeed", offsetof(CCharClassSluggerSpitAttack, fMediumLaunchMinSpeed), (DefaultValue, 1600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMediumLaunchMaxSpeed", offsetof(CCharClassSluggerSpitAttack, fMediumLaunchMaxSpeed), (DefaultValue, 2700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLowLaunchFixedAngleDegs", offsetof(CCharClassSluggerSpitAttack, fLowLaunchFixedAngleDegs), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLowLaunchMinSpeed", offsetof(CCharClassSluggerSpitAttack, fLowLaunchMinSpeed), (DefaultValue, 900.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLowLaunchMaxSpeed", offsetof(CCharClassSluggerSpitAttack, fLowLaunchMaxSpeed), (DefaultValue, 1800.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x130;
+bool CCharClassSluggerSpitAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassSluggerSpitAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSluggerSpitAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSluggerSpitAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSluggerSpitAttack::refl_Destroy(void* obj) { static_cast<CCharClassSluggerSpitAttack*>(obj)->~CCharClassSluggerSpitAttack(); }
+struct CCharClassSluggerSpitAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSluggerSpitAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassSluggerSpitAttack
-DREAD_REFLECTED_CLASS(CCharClassSluggerSpitAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSluggerSpitAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

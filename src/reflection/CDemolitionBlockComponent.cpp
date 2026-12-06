@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CDemolitionBlockComponent.h"
 class CEntity;
 template <class> class CGameLink;
 namespace base::global { template <class> class CRntVector; }
@@ -25,25 +22,23 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CDemolitionBlockComponent
-namespace CDemolitionBlockComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CDemolitionBlockComponent::refl_AddAttributes(CClass*) {}
+void CDemolitionBlockComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("vObjsToEnable", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0xe0, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("vObjsToDisable", true), &base::reflection::TypeObject<base::global::CRntVector<CGameLink<CEntity>>>::object, 0x108, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x130;
+bool CDemolitionBlockComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDemolitionBlockComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDemolitionBlockComponent::refl_TypeOf(const void* obj) { return *static_cast<const CDemolitionBlockComponent*>(obj)->refl_GetDynamicClass(); }
+void CDemolitionBlockComponent::refl_CopyConstruct(void*, const void*) {}
+void CDemolitionBlockComponent::refl_MoveConstruct(void*, const void*) {}
+void CDemolitionBlockComponent::refl_Destroy(void* obj) { static_cast<CDemolitionBlockComponent*>(obj)->~CDemolitionBlockComponent(); }
+void* CDemolitionBlockComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CDemolitionBlockComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CDemolitionBlockComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDemolitionBlockComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -54,5 +49,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CDemolitionBlockComponent
-DREAD_REFLECTED_CLASS(CDemolitionBlockComponent, CActivatableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CDemolitionBlockComponent, CActivatableComponent);
