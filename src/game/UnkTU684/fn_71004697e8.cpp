@@ -118,9 +118,9 @@ void fn_71004697e8(CAttack* self) {
     f32 field_0x34 = field.field_0x34;
     f32 field_0x38 = field.field_0x38;
     UnkShockWaveDesc_l4697e8 desc;
-    AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->field_0x8)));
+    AssignRef(&desc.owner, GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(self->owner)));
     desc.Name() = g_unk_71726cbd28;
-    UnkActor* owner = self->field_0x8;
+    UnkActor* owner = OwnerActor(self);
     UnkPoint_l4697e8 position = {owner->field_0x44, owner->field_0x54, owner->field_0x64};
     desc.radius = radius;
     desc.position = position;
@@ -131,7 +131,7 @@ void fn_71004697e8(CAttack* self) {
     desc.kind = 1;
     desc.angle = angle;
 
-    ReflectedObject* object = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     auto* ai = static_cast<UnkChozoRobotSoldierAI_l4697e8*>(
         fn_710009d50c(object->refl_GetDynamicClass(), fn_710046ea2c()) ? object : nullptr);
     fn_71008c1538(reinterpret_cast<UnkRequest*>(&desc.damage), SetEffect(&desc, ai->boosted));
@@ -140,5 +140,5 @@ void fn_71004697e8(CAttack* self) {
     desc.field_0x1a8 = field_0x38;
     base::math::UnkVector4D color(0.0f, 1.0f, 1.0f, 0.5f);
     fn_710007b518(&desc.color, &color);
-    fn_71009f51f8(&desc, self->field_0x8);
+    fn_71009f51f8(&desc, OwnerActor(self));
 }

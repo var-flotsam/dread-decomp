@@ -1,10 +1,10 @@
 #pragma once
 
 // The part of an attack that the subclasses' destructors and resets share. UnkAttackBase is
-// CAttack's layout (game/CAttack.h, size 0x28) seen without its virtual destructor: the vtable
-// as a raw pointer, the actor the attack belongs to (+0x8) and the key the attack registers with
-// the actor's components (+0x18). The subclass views derive from it and pad from +0x20 (CAttack
-// itself has a field there), so they cannot derive from CAttack directly.
+// CAttack's layout (reflected/CAttack.h, size 0x28) seen without its virtual functions: the vtable
+// as a raw pointer, the owner (+0x8) and the key of the timeline the attack plays when it ends
+// (+0x18). The subclass views derive from it and pad from +0x20 (CAttack itself has a field there),
+// so they cannot derive from CAttack directly.
 // fn_71003609b8 is defined in src/game/CAttack/fn_71003609b8.cpp.
 
 #include "game/CAttack.h"
@@ -20,11 +20,14 @@ struct UnkAttackBase {
 
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
-static_assert(__builtin_offsetof(UnkAttackBase, field_0x8) == __builtin_offsetof(CAttack, field_0x8),
-              "UnkAttackBase.field_0x8 is CAttack.field_0x8");
-static_assert(__builtin_offsetof(UnkAttackBase, field_0x18) == __builtin_offsetof(CAttack, field_0x18),
-              "UnkAttackBase.field_0x18 is CAttack.field_0x18");
-static_assert(sizeof(UnkAttackBase) == __builtin_offsetof(CAttack, field_0x20),
+static_assert(__builtin_offsetof(UnkAttackBase, field_0x8) == __builtin_offsetof(CAttack, owner),
+              "UnkAttackBase.field_0x8 is CAttack.owner");
+static_assert(__builtin_offsetof(UnkAttackBase, pad_0x10) == __builtin_offsetof(CAttack, elapsed_time) &&
+                  __builtin_offsetof(CAttack, waiting_for_track) < __builtin_offsetof(UnkAttackBase, field_0x18),
+              "UnkAttackBase.pad_0x10 holds CAttack.elapsed_time and CAttack.waiting_for_track");
+static_assert(__builtin_offsetof(UnkAttackBase, field_0x18) == __builtin_offsetof(CAttack, end_timeline_hash),
+              "UnkAttackBase.field_0x18 is CAttack.end_timeline_hash");
+static_assert(sizeof(UnkAttackBase) == __builtin_offsetof(CAttack, char_class),
               "UnkAttackBase ends where CAttack's last field begins");
 #pragma clang diagnostic pop
 

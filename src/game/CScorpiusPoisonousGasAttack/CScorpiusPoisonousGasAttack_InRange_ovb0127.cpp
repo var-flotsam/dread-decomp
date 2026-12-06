@@ -35,7 +35,7 @@ static inline UnkScorpiusAI_ovb0127* ScorpiusAI(UnkActor* actor) {
 }
 
 bool fn_7100689c0c(CAttack* self) {
-    UnkScorpiusAI_ovb0127* ai = ScorpiusAI(self->field_0x8);
+    UnkScorpiusAI_ovb0127* ai = ScorpiusAI(OwnerActor(self));
     u32 last = ai->count;
     if (ai->looped == 0 && last != 0)
         --last;
@@ -43,10 +43,10 @@ bool fn_7100689c0c(CAttack* self) {
         return false;
     CVector2D first = {ai->points[0].x, ai->points[0].y};
     CVector2D end = {ai->points[last].x, ai->points[last].y};
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38)).m[2];
     CVector2D here;
     f32 radius = g_unk_7172702030.radius;
-    UnkActor* actor = self->field_0x8;
+    UnkActor* actor = OwnerActor(self);
     f32 x = actor->field_0x44;
     f32 y = actor->field_0x54;
     f32 z = actor->field_0x64;

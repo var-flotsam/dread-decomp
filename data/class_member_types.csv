@@ -111,3 +111,4 @@ ESpinningNailsSpeed,0x4,0x4,enum class ESpinningNailsSpeed : u32;,"A reflected e
 ERotationDirection,0x4,0x4,enum class ERotationDirection : u32;,"A reflected enum (CRotationalPlatformComponent's eRotationDirection): declared opaque as src/reflection_types/ declares it."
 EShieldAction,0x4,0x4,enum class EShieldAction : u32;,"A reflected enum (CharClassSakaiModifyShieldEvent's eAction): declared opaque as src/reflection_types/ declares it."
 cutscene::EDevelopmentState,0x4,0x4,namespace cutscene { enum class EDevelopmentState : u32; },"A reflected enum (CCutSceneDef's eDevelopmentState): declared opaque as src/reflection_types/ declares it."
+CCharClassAttack*,0x8,0x8,class CCharClassAttack;,"An attack's character class, the reflected class whose fields it reads (CAttack's char_class); the attack's header needs only the name."
