@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/GUI/CSprite.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
@@ -37,9 +34,8 @@ base::reflection::CTypedValue fn_71011fabe8(void* data, void* object, base::refl
 void fn_71011f8458(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011fadf8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011f85d4(CFunction* fn, const char* name);
-namespace GUI::CSprite {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void GUI::CSprite::refl_AddAttributes(CClass*) {}
+void GUI::CSprite::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(u32, "ProgramPreset", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(s32, "GenericConstID", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(base::math::CVector4D, "GenericConstValue", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -74,18 +70,16 @@ void refl_AddFields(CClass* cls) {
         fn_71011f85d4(fn, "_VSelMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "VSelMode");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1f0;
+bool GUI::CSprite::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CSprite::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CSprite::refl_TypeOf(const void* obj) { return *static_cast<const CSprite*>(obj)->refl_GetDynamicClass(); }
+void GUI::CSprite::refl_Destroy(void* obj) { static_cast<CSprite*>(obj)->~CSprite(); }
+struct GUI::CSprite::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSprite);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CSprite
-DREAD_REFLECTED_CLASS(GUI::CSprite, GUI::CDisplayObject);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CSprite, GUI::CDisplayObject);

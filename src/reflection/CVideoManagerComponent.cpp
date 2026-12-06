@@ -12,12 +12,9 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/CVideoManagerComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();
@@ -29,9 +26,8 @@ base::reflection::CTypedValue fn_7100aa8fa0(void* data, void* object, base::refl
 void fn_7100aa7d7c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100aa9048(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_7100aa9090(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CVideoManagerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CVideoManagerComponent::refl_AddAttributes(CClass*) {}
+void CVideoManagerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sVideo_1_Path", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sVideo_2_Path", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_sVideoAux_1_Path_GetterFunction", &base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get(), ByConstReference, fn_7100aa8ef8);
@@ -45,17 +41,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("PlayVideos", &base::reflection::TypeObject<void>::object, ByValue, fn_7100aa9048);
     DREAD_REFLECTED_FUNCTION_OF("StopVideos", &base::reflection::TypeObject<void>::object, ByValue, fn_7100aa9090);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool CVideoManagerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CVideoManagerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CVideoManagerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CVideoManagerComponent*>(obj)->refl_GetDynamicClass(); }
+void CVideoManagerComponent::refl_CopyConstruct(void*, const void*) {}
+void CVideoManagerComponent::refl_MoveConstruct(void*, const void*) {}
+void CVideoManagerComponent::refl_Destroy(void* obj) { static_cast<CVideoManagerComponent*>(obj)->~CVideoManagerComponent(); }
+void* CVideoManagerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CVideoManagerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CVideoManagerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CVideoManagerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -66,5 +61,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CVideoManagerComponent
-DREAD_REFLECTED_CLASS(CVideoManagerComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CVideoManagerComponent, CComponent);

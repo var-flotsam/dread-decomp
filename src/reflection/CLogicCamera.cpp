@@ -9,41 +9,38 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CLogicCamera.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CLogicCamera
-namespace CLogicCamera {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CLogicCamera::refl_AddAttributes(CClass*) {}
+void CLogicCamera::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sID", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sControllerID", 0x18);
-    DREAD_REFLECTED_FIELD(bool, "bStatic", 0x20);
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3Position", 0x24);
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3Dir", 0x30);
-    DREAD_REFLECTED_FIELD(f32, "fFovX", 0x3c);
-    DREAD_REFLECTED_FIELD(f32, "fMinExtraZDist", 0x40, (MaxValueProperty, CStrId("fMaxExtraZDist", true)));
-    DREAD_REFLECTED_FIELD(f32, "fMaxExtraZDist", 0x44, (MinValueProperty, CStrId("fMinExtraZDist", true)));
-    DREAD_REFLECTED_FIELD(f32, "fDefaultInterp", 0x48);
+    DREAD_REFLECTED_FIELD(CStrId, "sControllerID", offsetof(CLogicCamera, sControllerID));
+    DREAD_REFLECTED_FIELD(bool, "bStatic", offsetof(CLogicCamera, bStatic));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3Position", offsetof(CLogicCamera, v3Position));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3Dir", offsetof(CLogicCamera, v3Dir));
+    DREAD_REFLECTED_FIELD(f32, "fFovX", offsetof(CLogicCamera, fFovX));
+    DREAD_REFLECTED_FIELD(f32, "fMinExtraZDist", offsetof(CLogicCamera, fMinExtraZDist), (MaxValueProperty, CStrId("fMaxExtraZDist", true)));
+    DREAD_REFLECTED_FIELD(f32, "fMaxExtraZDist", offsetof(CLogicCamera, fMaxExtraZDist), (MinValueProperty, CStrId("fMinExtraZDist", true)));
+    DREAD_REFLECTED_FIELD(f32, "fDefaultInterp", offsetof(CLogicCamera, fDefaultInterp));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x50;
+bool CLogicCamera::refl_Equals(const void*, const void*) { return false; }
+s32 CLogicCamera::refl_Hash() { return -1; }
+const base::reflection::CType& CLogicCamera::refl_TypeOf(const void* obj) { return *static_cast<const CLogicCamera*>(obj)->refl_GetDynamicClass(); }
+void CLogicCamera::refl_CopyConstruct(void*, const void*) {}
+void CLogicCamera::refl_MoveConstruct(void*, const void*) {}
+void CLogicCamera::refl_Destroy(void* obj) { static_cast<CLogicCamera*>(obj)->~CLogicCamera(); }
+void* CLogicCamera::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CLogicCamera::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CLogicCamera::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CLogicCamera);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -54,8 +51,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CLogicCamera
-DREAD_REFLECTED_CLASS(CLogicCamera, CGameObject);
+DREAD_REFLECTED_DECLARED_CLASS(CLogicCamera, CGameObject);
+#pragma GCC diagnostic pop
 
 void fn_7101052000();
 void fn_7101052068();
