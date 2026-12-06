@@ -352,6 +352,17 @@ class TypeKeyed(unittest.TestCase):
         self.assertNotIn(body[1], out)
         self.assertTrue(out[-1].endswith("(const base::global::CStrId&, a::TFlags*);"))
 
+    def test_flagset_with_a_header_is_included(self):
+        for name, header in gt.FLAGSET_HEADERS.items():
+            with self.subTest(name=name):
+                self.assertEqual(gt.flagset_definition(name), f'#include "{header}"')
+                # the header defines the type as the generator would have
+                text = (gt.ROOT / "include" / header).read_text(encoding="utf-8")
+                scope, _, leaf = name.rpartition("::")
+                self.assertFalse(scope)  # a namespaced one would need its namespace checked too
+                self.assertIn(f"struct {leaf} {{\n    u32 bits = 0;\n    bool operator==(const {leaf}& other) const "
+                              f"{{ return bits == other.bits; }}\n}};", text)
+
 
 class TypeNames(unittest.TestCase):
     def test_canonical_as_cxxfilt_prints(self):
