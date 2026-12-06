@@ -13,28 +13,24 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCreditsMode/CTunableCredits.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 
 // CCreditsMode::CTunableCredits
-namespace CCreditsMode::CTunableCredits { extern bool refl_fields_added asm("g_unk_7172a0b678"); }
+extern bool refl_fields_added asm("g_unk_7172a0b678");
 base::reflection::CTypedValue fn_7101186130(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101183378(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011862f0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011834f4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011864b0(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101183670(CFunction* fn, const char* name);
-namespace CCreditsMode::CTunableCredits { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0b630"); }
-namespace CCreditsMode::CTunableCredits { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011837ec"); }
-namespace CCreditsMode::CTunableCredits {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0b630");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011837ec");
+void CCreditsMode::CTunableCredits::refl_AddAttributes(CClass*) {}
+void CCreditsMode::CTunableCredits::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
@@ -54,17 +50,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vColorEntry", (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}), (Description, base::global::CRntString("Entry color")));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CREDITS");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CCreditsMode::CTunableCredits::refl_Equals(const void*, const void*) { return false; }
+s32 CCreditsMode::CTunableCredits::refl_Hash() { return -1; }
+const base::reflection::CType& CCreditsMode::CTunableCredits::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCredits*>(obj)->refl_GetDynamicClass(); }
+void CCreditsMode::CTunableCredits::refl_CopyConstruct(void*, const void*) {}
+void CCreditsMode::CTunableCredits::refl_MoveConstruct(void*, const void*) {}
+void CCreditsMode::CTunableCredits::refl_Destroy(void* obj) { static_cast<CTunableCredits*>(obj)->~CTunableCredits(); }
+void* CCreditsMode::CTunableCredits::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCreditsMode::CTunableCredits::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCreditsMode::CTunableCredits::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCredits);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -75,8 +70,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCreditsMode::CTunableCredits
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCreditsMode::CTunableCredits, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCreditsMode::CTunableCredits, base::tunable::CTunable);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

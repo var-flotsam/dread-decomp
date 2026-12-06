@@ -13,21 +13,18 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CEnemyLifeComponent.h"
+#include "reflected/CEnemyLifeComponent/CTunableEnemyLifeComponent.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
 // CEnemyLifeComponent
 base::reflection::CTypedValue fn_710115dae8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101159e64(CFunction* fn, const char* name);
-namespace CEnemyLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CEnemyLifeComponent::refl_AddAttributes(CClass*) {}
+void CEnemyLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sImpactBackAnim_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710115dae8);
     DREAD_REFLECTED_FUNCTION("_sImpactBackAnim_SetterFunction")
         fn_7101159e64(fn, "_sImpactBackAnim_SetterFunction");
@@ -45,49 +42,47 @@ void refl_AddFields(CClass* cls) {
         fn_7101159e64(fn, "_sDeadAirBackAnim_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sDeadAirBackAnim", (Persistence, 0));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x278;
+bool CEnemyLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CEnemyLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CEnemyLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CEnemyLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CEnemyLifeComponent::refl_Destroy(void* obj) { static_cast<CEnemyLifeComponent*>(obj)->~CEnemyLifeComponent(); }
+struct CEnemyLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEnemyLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CEnemyLifeComponent
-DREAD_REFLECTED_CLASS(CEnemyLifeComponent, CCharacterLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CEnemyLifeComponent, CCharacterLifeComponent);
 
 // CEnemyLifeComponent::CTunableEnemyLifeComponent
-namespace CEnemyLifeComponent::CTunableEnemyLifeComponent { extern bool refl_fields_added asm("g_unk_7172a09b90"); }
-namespace CEnemyLifeComponent::CTunableEnemyLifeComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09b68"); }
-namespace CEnemyLifeComponent::CTunableEnemyLifeComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710115a430"); }
-namespace CEnemyLifeComponent::CTunableEnemyLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172a09b90");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09b68");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710115a430");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_AddAttributes(CClass*) {}
+void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnemiesLifeLocked", 0x21, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fOverrideDamage", 0x24, (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bEnemiesLifeLocked", offsetof(CTunableEnemyLifeComponent, bEnemiesLifeLocked), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fOverrideDamage", offsetof(CTunableEnemyLifeComponent, fOverrideDamage), (DefaultValue, 0.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "EnemyLife");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableEnemyLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Destroy(void* obj) { static_cast<CTunableEnemyLifeComponent*>(obj)->~CTunableEnemyLifeComponent(); }
+void* CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CEnemyLifeComponent::CTunableEnemyLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableEnemyLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -98,8 +93,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEnemyLifeComponent::CTunableEnemyLifeComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CEnemyLifeComponent::CTunableEnemyLifeComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CEnemyLifeComponent::CTunableEnemyLifeComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

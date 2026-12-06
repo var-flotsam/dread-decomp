@@ -9,31 +9,27 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CReserveTankInfo.h"
+#include "reflected/CReserveTankInfo/CTunableReserveTanks.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CReserveTankInfo
-namespace CReserveTankInfo {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+void CReserveTankInfo::refl_AddAttributes(CClass*) {}
+void CReserveTankInfo::refl_AddFields(CClass*) {}
+bool CReserveTankInfo::refl_Equals(const void*, const void*) { return false; }
+s32 CReserveTankInfo::refl_Hash() { return -1; }
+const base::reflection::CType& CReserveTankInfo::refl_TypeOf(const void* obj) { return *static_cast<const CReserveTankInfo*>(obj)->refl_GetDynamicClass(); }
+void CReserveTankInfo::refl_CopyConstruct(void*, const void*) {}
+void CReserveTankInfo::refl_MoveConstruct(void*, const void*) {}
+void CReserveTankInfo::refl_Destroy(void* obj) { static_cast<CReserveTankInfo*>(obj)->~CReserveTankInfo(); }
+void* CReserveTankInfo::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CReserveTankInfo::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CReserveTankInfo::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CReserveTankInfo);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -44,37 +40,36 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CReserveTankInfo
-DREAD_REFLECTED_CLASS(CReserveTankInfo, CGameObject);
+DREAD_REFLECTED_DECLARED_CLASS(CReserveTankInfo, CGameObject);
 
 // CReserveTankInfo::CTunableReserveTanks
-namespace CReserveTankInfo::CTunableReserveTanks { extern bool refl_fields_added asm("g_unk_71729dbbf0"); }
-namespace CReserveTankInfo::CTunableReserveTanks { extern base::tunable::CTunable refl_tunable asm("g_unk_71729dbbc0"); }
-namespace CReserveTankInfo::CTunableReserveTanks { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100f105b8"); }
-namespace CReserveTankInfo::CTunableReserveTanks {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71729dbbf0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71729dbbc0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100f105b8");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CReserveTankInfo::CTunableReserveTanks::refl_AddAttributes(CClass*) {}
+void CReserveTankInfo::CTunableReserveTanks::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fLifeTankSize", 0x24, (DefaultValue, 99.0f), (Description, "Size of the life tank"));
-    DREAD_REFLECTED_FIELD(f32, "fSETankSize", 0x28, (DefaultValue, 500.0f), (Description, "Size of the special energy tank"));
-    DREAD_REFLECTED_FIELD(f32, "fMissileTankSize", 0x2c, (DefaultValue, 30.0f), (Description, "Size of the missile tank"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeTankSize", offsetof(CTunableReserveTanks, fLifeTankSize), (DefaultValue, 99.0f), (Description, "Size of the life tank"));
+    DREAD_REFLECTED_FIELD(f32, "fSETankSize", offsetof(CTunableReserveTanks, fSETankSize), (DefaultValue, 500.0f), (Description, "Size of the special energy tank"));
+    DREAD_REFLECTED_FIELD(f32, "fMissileTankSize", offsetof(CTunableReserveTanks, fMissileTankSize), (DefaultValue, 30.0f), (Description, "Size of the missile tank"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Amiibo");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CReserveTankInfo::CTunableReserveTanks::refl_Equals(const void*, const void*) { return false; }
+s32 CReserveTankInfo::CTunableReserveTanks::refl_Hash() { return -1; }
+const base::reflection::CType& CReserveTankInfo::CTunableReserveTanks::refl_TypeOf(const void* obj) { return *static_cast<const CTunableReserveTanks*>(obj)->refl_GetDynamicClass(); }
+void CReserveTankInfo::CTunableReserveTanks::refl_CopyConstruct(void*, const void*) {}
+void CReserveTankInfo::CTunableReserveTanks::refl_MoveConstruct(void*, const void*) {}
+void CReserveTankInfo::CTunableReserveTanks::refl_Destroy(void* obj) { static_cast<CTunableReserveTanks*>(obj)->~CTunableReserveTanks(); }
+void* CReserveTankInfo::CTunableReserveTanks::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CReserveTankInfo::CTunableReserveTanks::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CReserveTankInfo::CTunableReserveTanks::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableReserveTanks);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -85,5 +80,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CReserveTankInfo::CTunableReserveTanks
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CReserveTankInfo::CTunableReserveTanks, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CReserveTankInfo::CTunableReserveTanks, base::tunable::CTunable);
+#pragma GCC diagnostic pop

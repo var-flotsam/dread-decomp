@@ -9,30 +9,29 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CDroppableComponent.h"
+#include "reflected/CDroppableComponent/CTunableDroppable.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CDroppableComponent
-namespace CDroppableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeAlive", 0x40, (DefaultValue, 10.0f), (Description, "Max time alive"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CDroppableComponent::refl_AddAttributes(CClass*) {}
+void CDroppableComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeAlive", offsetof(CDroppableComponent, fMaxTimeAlive), (DefaultValue, 10.0f), (Description, "Max time alive"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xa8;
+bool CDroppableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDroppableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDroppableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CDroppableComponent*>(obj)->refl_GetDynamicClass(); }
+void CDroppableComponent::refl_Destroy(void* obj) { static_cast<CDroppableComponent*>(obj)->~CDroppableComponent(); }
+void* CDroppableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CDroppableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CDroppableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDroppableComponent);
     static constexpr bool abstract = true;
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
@@ -41,36 +40,36 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CDroppableComponent
-DREAD_REFLECTED_CLASS(CDroppableComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CDroppableComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // CDroppableComponent::CTunableDroppable
-namespace CDroppableComponent::CTunableDroppable { extern bool refl_fields_added asm("g_unk_717271ab40"); }
-namespace CDroppableComponent::CTunableDroppable { extern base::tunable::CTunable refl_tunable asm("g_unk_717271ab10"); }
-namespace CDroppableComponent::CTunableDroppable { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007b9e20"); }
-namespace CDroppableComponent::CTunableDroppable {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717271ab40");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717271ab10");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007b9e20");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CDroppableComponent::CTunableDroppable::refl_AddAttributes(CClass*) {}
+void CDroppableComponent::CTunableDroppable::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fSpawnSpeedFactor", 0x24, (DefaultValue, 2.0f), (Description, "Speed factor related with the distance"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxSpawnVelocity", 0x28, (DefaultValue, 300.0f), (Description, "Max velocity in the dispersion"));
+    DREAD_REFLECTED_FIELD(f32, "fSpawnSpeedFactor", offsetof(CTunableDroppable, fSpawnSpeedFactor), (DefaultValue, 2.0f), (Description, "Speed factor related with the distance"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxSpawnVelocity", offsetof(CTunableDroppable, fMaxSpawnVelocity), (DefaultValue, 300.0f), (Description, "Max velocity in the dispersion"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CDroppableComponent::CTunableDroppable::refl_Equals(const void*, const void*) { return false; }
+s32 CDroppableComponent::CTunableDroppable::refl_Hash() { return -1; }
+const base::reflection::CType& CDroppableComponent::CTunableDroppable::refl_TypeOf(const void* obj) { return *static_cast<const CTunableDroppable*>(obj)->refl_GetDynamicClass(); }
+void CDroppableComponent::CTunableDroppable::refl_CopyConstruct(void*, const void*) {}
+void CDroppableComponent::CTunableDroppable::refl_MoveConstruct(void*, const void*) {}
+void CDroppableComponent::CTunableDroppable::refl_Destroy(void* obj) { static_cast<CTunableDroppable*>(obj)->~CTunableDroppable(); }
+void* CDroppableComponent::CTunableDroppable::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CDroppableComponent::CTunableDroppable::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CDroppableComponent::CTunableDroppable::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableDroppable);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -81,8 +80,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CDroppableComponent::CTunableDroppable
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CDroppableComponent::CTunableDroppable, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CDroppableComponent::CTunableDroppable, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

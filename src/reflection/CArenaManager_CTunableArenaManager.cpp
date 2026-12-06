@@ -9,42 +9,39 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CArenaManager/CTunableArenaManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CArenaManager::CTunableArenaManager
-namespace CArenaManager::CTunableArenaManager { extern bool refl_fields_added asm("g_unk_71727c09f0"); }
-namespace CArenaManager::CTunableArenaManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71727c09c8"); }
-namespace CArenaManager::CTunableArenaManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e14514"); }
-namespace CArenaManager::CTunableArenaManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71727c09f0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727c09c8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e14514");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CArenaManager::CTunableArenaManager::refl_AddAttributes(CClass*) {}
+void CArenaManager::CTunableArenaManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fSelectPreviousArenaProbability", 0x24, (DefaultValue, 0.25f), (Description, "Select previous arenam probability"));
+    DREAD_REFLECTED_FIELD(f32, "fSelectPreviousArenaProbability", offsetof(CTunableArenaManager, fSelectPreviousArenaProbability), (DefaultValue, 0.25f), (Description, "Select previous arenam probability"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ArenaManager");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CArenaManager::CTunableArenaManager::refl_Equals(const void*, const void*) { return false; }
+s32 CArenaManager::CTunableArenaManager::refl_Hash() { return -1; }
+const base::reflection::CType& CArenaManager::CTunableArenaManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableArenaManager*>(obj)->refl_GetDynamicClass(); }
+void CArenaManager::CTunableArenaManager::refl_CopyConstruct(void*, const void*) {}
+void CArenaManager::CTunableArenaManager::refl_MoveConstruct(void*, const void*) {}
+void CArenaManager::CTunableArenaManager::refl_Destroy(void* obj) { static_cast<CTunableArenaManager*>(obj)->~CTunableArenaManager(); }
+void* CArenaManager::CTunableArenaManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CArenaManager::CTunableArenaManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CArenaManager::CTunableArenaManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableArenaManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,8 +52,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CArenaManager::CTunableArenaManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CArenaManager::CTunableArenaManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CArenaManager::CTunableArenaManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

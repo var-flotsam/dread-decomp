@@ -7,39 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CEnemyMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CEnemyMovement
 void fn_71010c786c(CFunction* fn, const char* name);
-namespace CEnemyMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CEnemyMovement::refl_AddAttributes(CClass*) {}
+void CEnemyMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("SetAnimationState") {
         fn_71010c786c(fn, "SetAnimationState");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Set ai animation state"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1c20;
+bool CEnemyMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CEnemyMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CEnemyMovement::refl_TypeOf(const void* obj) { return *static_cast<const CEnemyMovement*>(obj)->refl_GetDynamicClass(); }
+void CEnemyMovement::refl_Destroy(void* obj) { static_cast<CEnemyMovement*>(obj)->~CEnemyMovement(); }
+struct CEnemyMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CEnemyMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CEnemyMovement
-DREAD_REFLECTED_CLASS(CEnemyMovement, CCharacterMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CEnemyMovement, CCharacterMovement);

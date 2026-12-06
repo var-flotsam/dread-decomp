@@ -7,36 +7,33 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CWaterPlatformUsableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CWaterPlatformUsableComponent
-namespace CWaterPlatformUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fTotalMetersToFill", 0x54c, (DefaultValue, 3.0f), (Description, "Water will push floating platform up to this height, in local coordinates"), (MinValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSnapToMeters", 0x554, (DefaultValue, 1.0f), (Description, "When player stops using the platform, it will continue filling up to the next snap"));
-    DREAD_REFLECTED_FIELD(f32, "fMetersToBreakValve", 0x550, (DefaultValue, 2.0f), (Description, "Valve will break when floating platform moves this high, causing water to fill tank automatically"), (MinValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToBreakValve", 0x558, (DefaultValue, 5.0f), (Description, "Time to stay on the weight platform to cover the meters before valve breaks"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToFillAfterValveBreaks", 0x55c, (DefaultValue, 0.5f), (Description, "Time to move floating platform from the position where valve breaks to the total height"));
-    DREAD_REFLECTED_FIELD(f32, "fPlatformMovementDelaySinceUseStart", 0x560, (DefaultValue, 0.65f), (Description, "Time to wait since water starts flowing until platform starts moving"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CWaterPlatformUsableComponent::refl_AddAttributes(CClass*) {}
+void CWaterPlatformUsableComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fTotalMetersToFill", offsetof(CWaterPlatformUsableComponent, fTotalMetersToFill), (DefaultValue, 3.0f), (Description, "Water will push floating platform up to this height, in local coordinates"), (MinValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSnapToMeters", offsetof(CWaterPlatformUsableComponent, fSnapToMeters), (DefaultValue, 1.0f), (Description, "When player stops using the platform, it will continue filling up to the next snap"));
+    DREAD_REFLECTED_FIELD(f32, "fMetersToBreakValve", offsetof(CWaterPlatformUsableComponent, fMetersToBreakValve), (DefaultValue, 2.0f), (Description, "Valve will break when floating platform moves this high, causing water to fill tank automatically"), (MinValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToBreakValve", offsetof(CWaterPlatformUsableComponent, fTimeToBreakValve), (DefaultValue, 5.0f), (Description, "Time to stay on the weight platform to cover the meters before valve breaks"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToFillAfterValveBreaks", offsetof(CWaterPlatformUsableComponent, fTimeToFillAfterValveBreaks), (DefaultValue, 0.5f), (Description, "Time to move floating platform from the position where valve breaks to the total height"));
+    DREAD_REFLECTED_FIELD(f32, "fPlatformMovementDelaySinceUseStart", offsetof(CWaterPlatformUsableComponent, fPlatformMovementDelaySinceUseStart), (DefaultValue, 0.65f), (Description, "Time to wait since water starts flowing until platform starts moving"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x618;
+bool CWaterPlatformUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CWaterPlatformUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CWaterPlatformUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CWaterPlatformUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CWaterPlatformUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CWaterPlatformUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CWaterPlatformUsableComponent::refl_Destroy(void* obj) { static_cast<CWaterPlatformUsableComponent*>(obj)->~CWaterPlatformUsableComponent(); }
+struct CWaterPlatformUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CWaterPlatformUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,8 +42,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CWaterPlatformUsableComponent
-DREAD_REFLECTED_CLASS(CWaterPlatformUsableComponent, CUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CWaterPlatformUsableComponent, CUsableComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

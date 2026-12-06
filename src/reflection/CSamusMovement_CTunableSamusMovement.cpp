@@ -13,64 +13,62 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSamusMovement.h"
+#include "reflected/CSamusMovement/CTunableSamusMovement.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CSamusMovement::CTunableSamusMovement
-namespace CSamusMovement::CTunableSamusMovement { extern bool refl_fields_added asm("g_unk_7172740e60"); }
-namespace CSamusMovement::CTunableSamusMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172740de0"); }
-namespace CSamusMovement::CTunableSamusMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71009dd760"); }
-namespace CSamusMovement::CTunableSamusMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172740e60");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172740de0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71009dd760");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusMovement::CTunableSamusMovement::refl_AddAttributes(CClass*) {}
+void CSamusMovement::CTunableSamusMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
     DREAD_REFLECTED_FIELD(f32, "fFallEndTransitionSpeedOut", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fFloorSlideDistance", 0x24, (DefaultValue, 900.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFloorSlideSpeedBoosterDistance", 0x28, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFloorSlideMinTunnelDistanceToExit", 0x2c, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFloorSlideSpeedBoosterMinTunnelDistanceToExit", 0x30, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFloorSlide45JumpForbiddenTimeOnEnterFromAir", 0x34, (DefaultValue, 0.15f));
-    DREAD_REFLECTED_FIELD(f32, "fFloorSlide45JumpForbiddenTimeOnEnterFromGround", 0x38, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToScheduleFloorSlide", 0x3c, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fImpulseOnPushOutOfCorner", 0x40, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fImpulseOnIgnoredSlopeSupport", 0x44, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpHorizontalImpulseFactor", 0x48, (DefaultValue, 1.2f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerDistanceCheckFromCapsule", 0x4c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerImpulseOnlyOneSideCollided", 0x50, (DefaultValue, 250.0f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerImpulseCenterCollided", 0x54, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerCenterCollisionThresholdDistance", 0x58, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(bool, "bClimbToMorphBallAutoConvertToSamusOnTunnelExit", 0x5c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fMorphBallAutoConvertToSamusOnTunnelExitFromFloorSlideMaxTime", 0x60, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMorphBallAutoConvertToSamusOnTunnelExitFromClimbMaxTime", 0x64, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFallEndTransitionSpeed", 0x68, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchRunEndBackward", 0x70, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchRunInitBackward", 0x74, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(bool, "bOverrideLegsNodes", 0x78, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bConvertToMorphBallOnWallNoLowerTunnel", 0x79, (DefaultValue, false), (Description, "When pushing a wall (runnearwall) without a lower tunnel to slide into, should we convert to MorphBall instead?"));
-    DREAD_REFLECTED_FIELD(bool, "bForceSnapRotationToSides", 0x7a, (DefaultValue, false), (Description, "After each ApplyDeltas, ensure Samus is facing a valid orientation?"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeIgnoringKickJumpAfterWeightBlock", 0x7c, (DefaultValue, 0.3f));
+    DREAD_REFLECTED_FIELD(f32, "fFloorSlideDistance", offsetof(CTunableSamusMovement, fFloorSlideDistance), (DefaultValue, 900.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFloorSlideSpeedBoosterDistance", offsetof(CTunableSamusMovement, fFloorSlideSpeedBoosterDistance), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFloorSlideMinTunnelDistanceToExit", offsetof(CTunableSamusMovement, fFloorSlideMinTunnelDistanceToExit), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFloorSlideSpeedBoosterMinTunnelDistanceToExit", offsetof(CTunableSamusMovement, fFloorSlideSpeedBoosterMinTunnelDistanceToExit), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFloorSlide45JumpForbiddenTimeOnEnterFromAir", offsetof(CTunableSamusMovement, fFloorSlide45JumpForbiddenTimeOnEnterFromAir), (DefaultValue, 0.15f));
+    DREAD_REFLECTED_FIELD(f32, "fFloorSlide45JumpForbiddenTimeOnEnterFromGround", offsetof(CTunableSamusMovement, fFloorSlide45JumpForbiddenTimeOnEnterFromGround), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToScheduleFloorSlide", offsetof(CTunableSamusMovement, fTimeToScheduleFloorSlide), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fImpulseOnPushOutOfCorner", offsetof(CTunableSamusMovement, fImpulseOnPushOutOfCorner), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fImpulseOnIgnoredSlopeSupport", offsetof(CTunableSamusMovement, fImpulseOnIgnoredSlopeSupport), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpHorizontalImpulseFactor", offsetof(CTunableSamusMovement, fJumpHorizontalImpulseFactor), (DefaultValue, 1.2f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerDistanceCheckFromCapsule", offsetof(CTunableSamusMovement, fJumpUnderCornerDistanceCheckFromCapsule), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerImpulseOnlyOneSideCollided", offsetof(CTunableSamusMovement, fJumpUnderCornerImpulseOnlyOneSideCollided), (DefaultValue, 250.0f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerImpulseCenterCollided", offsetof(CTunableSamusMovement, fJumpUnderCornerImpulseCenterCollided), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpUnderCornerCenterCollisionThresholdDistance", offsetof(CTunableSamusMovement, fJumpUnderCornerCenterCollisionThresholdDistance), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(bool, "bClimbToMorphBallAutoConvertToSamusOnTunnelExit", offsetof(CTunableSamusMovement, bClimbToMorphBallAutoConvertToSamusOnTunnelExit), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fMorphBallAutoConvertToSamusOnTunnelExitFromFloorSlideMaxTime", offsetof(CTunableSamusMovement, fMorphBallAutoConvertToSamusOnTunnelExitFromFloorSlideMaxTime), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMorphBallAutoConvertToSamusOnTunnelExitFromClimbMaxTime", offsetof(CTunableSamusMovement, fMorphBallAutoConvertToSamusOnTunnelExitFromClimbMaxTime), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFallEndTransitionSpeed", offsetof(CTunableSamusMovement, fFallEndTransitionSpeed), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchRunEndBackward", offsetof(CTunableSamusMovement, fDistanceToLaunchRunEndBackward), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchRunInitBackward", offsetof(CTunableSamusMovement, fDistanceToLaunchRunInitBackward), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(bool, "bOverrideLegsNodes", offsetof(CTunableSamusMovement, bOverrideLegsNodes), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bConvertToMorphBallOnWallNoLowerTunnel", offsetof(CTunableSamusMovement, bConvertToMorphBallOnWallNoLowerTunnel), (DefaultValue, false), (Description, "When pushing a wall (runnearwall) without a lower tunnel to slide into, should we convert to MorphBall instead?"));
+    DREAD_REFLECTED_FIELD(bool, "bForceSnapRotationToSides", offsetof(CTunableSamusMovement, bForceSnapRotationToSides), (DefaultValue, false), (Description, "After each ApplyDeltas, ensure Samus is facing a valid orientation?"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeIgnoringKickJumpAfterWeightBlock", offsetof(CTunableSamusMovement, fTimeIgnoringKickJumpAfterWeightBlock), (DefaultValue, 0.3f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Samus");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x80;
+bool CSamusMovement::CTunableSamusMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusMovement::CTunableSamusMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusMovement::CTunableSamusMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSamusMovement*>(obj)->refl_GetDynamicClass(); }
+void CSamusMovement::CTunableSamusMovement::refl_CopyConstruct(void*, const void*) {}
+void CSamusMovement::CTunableSamusMovement::refl_MoveConstruct(void*, const void*) {}
+void CSamusMovement::CTunableSamusMovement::refl_Destroy(void* obj) { static_cast<CTunableSamusMovement*>(obj)->~CTunableSamusMovement(); }
+void* CSamusMovement::CTunableSamusMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSamusMovement::CTunableSamusMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSamusMovement::CTunableSamusMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSamusMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -81,16 +79,17 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSamusMovement::CTunableSamusMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusMovement::CTunableSamusMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusMovement::CTunableSamusMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CSamusMovement
 base::reflection::CTypedValue fn_71009f0f38(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_71009f0f7c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71009df12c(CFunction* fn, const char* name);
-namespace CSamusMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusMovement::refl_AddAttributes(CClass*) {}
+void CSamusMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009f0f38);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, 0));
     DREAD_REFLECTED_FUNCTION_OF("_m_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71009f0f7c);
@@ -100,48 +99,47 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Force detach grapple"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FIELD(f32, "fFixedModelOffsetYGoingUp", 0x54f8, (DefaultValue, 30.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFixedModelOffsetYGoingDown", 0x54fc, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFixedRightLegSwivelAngleOffsetGoingUp", 0x54d8, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFixedLeftLegSwivelAngleOffsetGoingUp", 0x54dc, (DefaultValue, 0.523599f));
-    DREAD_REFLECTED_FIELD(f32, "fFixedRightLegSwivelAngleOffsetGoingDown", 0x54e0, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFixedLeftLegSwivelAngleOffsetGoingDown", 0x54e4, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedRightLegOffsetGoingUp", 0x5478, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedLeftLegOffsetGoingUp", 0x5484, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, -20.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedRightLegOffsetGoingDown", 0x5490, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedLeftLegOffsetGoingDown", 0x549c, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(f32, "fModelOffsetYGoingUp", 0x5500, (DefaultValue, 8.5f));
-    DREAD_REFLECTED_FIELD(f32, "fModelOffsetYGoingDown", 0x5504, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRightLegSwivelAngleOffsetGoingUp", 0x54e8, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLeftLegSwivelAngleOffsetGoingUp", 0x54ec, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRightLegSwivelAngleOffsetGoingDown", 0x54f0, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLeftLegSwivelAngleOffsetGoingDown", 0x54f4, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fRightLegOffsetGoingUp", 0x54a8, (DefaultValue, base::math::CVector3D{7.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fLeftLegOffsetGoingUp", 0x54b4, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fRightLegOffsetGoingDown", 0x54c0, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fLeftLegOffsetGoingDown", 0x54cc, (DefaultValue, base::math::CVector3D{-10.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYGoingUp", 0x5508, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYGoingDown", 0x550c, (DefaultValue, -25.0f));
-    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYOCGoingUp", 0x5510, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYOCGoingDown", 0x5514, (DefaultValue, -15.0f));
-    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYSlowDownGoingUp", 0x5518, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYSlowDownGoingDown", 0x551c, (DefaultValue, -15.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFixedModelOffsetYGoingUp", offsetof(CSamusMovement, fFixedModelOffsetYGoingUp), (DefaultValue, 30.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFixedModelOffsetYGoingDown", offsetof(CSamusMovement, fFixedModelOffsetYGoingDown), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFixedRightLegSwivelAngleOffsetGoingUp", offsetof(CSamusMovement, fFixedRightLegSwivelAngleOffsetGoingUp), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFixedLeftLegSwivelAngleOffsetGoingUp", offsetof(CSamusMovement, fFixedLeftLegSwivelAngleOffsetGoingUp), (DefaultValue, 0.523599f));
+    DREAD_REFLECTED_FIELD(f32, "fFixedRightLegSwivelAngleOffsetGoingDown", offsetof(CSamusMovement, fFixedRightLegSwivelAngleOffsetGoingDown), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFixedLeftLegSwivelAngleOffsetGoingDown", offsetof(CSamusMovement, fFixedLeftLegSwivelAngleOffsetGoingDown), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedRightLegOffsetGoingUp", offsetof(CSamusMovement, fFixedRightLegOffsetGoingUp), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedLeftLegOffsetGoingUp", offsetof(CSamusMovement, fFixedLeftLegOffsetGoingUp), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, -20.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedRightLegOffsetGoingDown", offsetof(CSamusMovement, fFixedRightLegOffsetGoingDown), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fFixedLeftLegOffsetGoingDown", offsetof(CSamusMovement, fFixedLeftLegOffsetGoingDown), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(f32, "fModelOffsetYGoingUp", offsetof(CSamusMovement, fModelOffsetYGoingUp), (DefaultValue, 8.5f));
+    DREAD_REFLECTED_FIELD(f32, "fModelOffsetYGoingDown", offsetof(CSamusMovement, fModelOffsetYGoingDown), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRightLegSwivelAngleOffsetGoingUp", offsetof(CSamusMovement, fRightLegSwivelAngleOffsetGoingUp), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLeftLegSwivelAngleOffsetGoingUp", offsetof(CSamusMovement, fLeftLegSwivelAngleOffsetGoingUp), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRightLegSwivelAngleOffsetGoingDown", offsetof(CSamusMovement, fRightLegSwivelAngleOffsetGoingDown), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLeftLegSwivelAngleOffsetGoingDown", offsetof(CSamusMovement, fLeftLegSwivelAngleOffsetGoingDown), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fRightLegOffsetGoingUp", offsetof(CSamusMovement, fRightLegOffsetGoingUp), (DefaultValue, base::math::CVector3D{7.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fLeftLegOffsetGoingUp", offsetof(CSamusMovement, fLeftLegOffsetGoingUp), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fRightLegOffsetGoingDown", offsetof(CSamusMovement, fRightLegOffsetGoingDown), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "fLeftLegOffsetGoingDown", offsetof(CSamusMovement, fLeftLegOffsetGoingDown), (DefaultValue, base::math::CVector3D{-10.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYGoingUp", offsetof(CSamusMovement, s_fModelOffsetRunningYGoingUp), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYGoingDown", offsetof(CSamusMovement, s_fModelOffsetRunningYGoingDown), (DefaultValue, -25.0f));
+    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYOCGoingUp", offsetof(CSamusMovement, s_fModelOffsetRunningYOCGoingUp), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYOCGoingDown", offsetof(CSamusMovement, s_fModelOffsetRunningYOCGoingDown), (DefaultValue, -15.0f));
+    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYSlowDownGoingUp", offsetof(CSamusMovement, s_fModelOffsetRunningYSlowDownGoingUp), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "s_fModelOffsetRunningYSlowDownGoingDown", offsetof(CSamusMovement, s_fModelOffsetRunningYSlowDownGoingDown), (DefaultValue, -15.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x5520;
+bool CSamusMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusMovement::refl_TypeOf(const void* obj) { return *static_cast<const CSamusMovement*>(obj)->refl_GetDynamicClass(); }
+void CSamusMovement::refl_Destroy(void* obj) { static_cast<CSamusMovement*>(obj)->~CSamusMovement(); }
+struct CSamusMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSamusMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSamusMovement
-DREAD_REFLECTED_CLASS(CSamusMovement, CPlayerMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusMovement, CPlayerMovement);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

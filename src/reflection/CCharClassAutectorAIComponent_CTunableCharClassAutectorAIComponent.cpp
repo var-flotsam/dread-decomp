@@ -9,45 +9,43 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassAutectorAIComponent.h"
+#include "reflected/CCharClassAutectorAIComponent/CTunableCharClassAutectorAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent
-namespace CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent { extern bool refl_fields_added asm("g_unk_71726bdbd0"); }
-namespace CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726bdb98"); }
-namespace CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003bcc38"); }
-namespace CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726bdbd0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726bdb98");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003bcc38");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0x24, (DefaultValue, 600.0f), (ShowInDevConfig, true), (Description, "Explosion radius"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 100.0f), (InternalDevTag, "RegularEnemies|Autector"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToExplosion", 0x28, (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Explosion time"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Autector"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxRadiusExplosion", 0x2c, (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Explosion time at max radius"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Autector"));
-    DREAD_REFLECTED_FIELD(bool, "bCanBeSpawned", 0x30, (DefaultValue, true), (ShowInDevConfig, true), (Description, "Can be spawned"), (InternalDevTag, "RegularEnemies|Autector"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableCharClassAutectorAIComponent, fExplosionRadius), (DefaultValue, 600.0f), (ShowInDevConfig, true), (Description, "Explosion radius"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 100.0f), (InternalDevTag, "RegularEnemies|Autector"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToExplosion", offsetof(CTunableCharClassAutectorAIComponent, fTimeToExplosion), (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Explosion time"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Autector"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxRadiusExplosion", offsetof(CTunableCharClassAutectorAIComponent, fTimeAtMaxRadiusExplosion), (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Explosion time at max radius"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "RegularEnemies|Autector"));
+    DREAD_REFLECTED_FIELD(bool, "bCanBeSpawned", offsetof(CTunableCharClassAutectorAIComponent, bCanBeSpawned), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Can be spawned"), (InternalDevTag, "RegularEnemies|Autector"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autector");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassAutectorAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassAutectorAIComponent*>(obj)->~CTunableCharClassAutectorAIComponent(); }
+void* CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassAutectorAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -58,25 +56,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutectorAIComponent::CTunableCharClassAutectorAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassAutectorAIComponent
-namespace CCharClassAutectorAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x520;
+void CCharClassAutectorAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAutectorAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassAutectorAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAutectorAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutectorAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAutectorAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutectorAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassAutectorAIComponent*>(obj)->~CCharClassAutectorAIComponent(); }
+struct CCharClassAutectorAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAutectorAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassAutectorAIComponent
-DREAD_REFLECTED_CLASS(CCharClassAutectorAIComponent, CCharClassRobotAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutectorAIComponent, CCharClassRobotAIComponent);

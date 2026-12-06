@@ -13,19 +13,16 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CMinimapManager/CTunableMinimapManager.h"
 namespace base::math { class CVector3D; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::math::CVector3D>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CMinimapManager::CTunableMinimapManager
-namespace CMinimapManager::CTunableMinimapManager { extern bool refl_fields_added asm("g_unk_71727ca6d0"); }
+extern bool refl_fields_added asm("g_unk_71727ca6d0");
 base::reflection::CTypedValue fn_7100eaa764(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e83c40(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100eaa8f8(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -62,11 +59,12 @@ base::reflection::CTypedValue fn_7100eac044(void* data, void* object, base::refl
 void fn_7100e85400(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100eac1cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e8557c(CFunction* fn, const char* name);
-namespace CMinimapManager::CTunableMinimapManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71727ca410"); }
-namespace CMinimapManager::CTunableMinimapManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e856f8"); }
-namespace CMinimapManager::CTunableMinimapManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727ca410");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e856f8");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMinimapManager::CTunableMinimapManager::refl_AddAttributes(CClass*) {}
+void CMinimapManager::CTunableMinimapManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
@@ -104,50 +102,50 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_vCooldownColor_SetterFunction")
         fn_7100e846a4(fn, "_vCooldownColor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(base::math::CVector3D, "vCooldownColor", (DefaultValue, base::math::CVector3D{0.10114516f, 0.21951972f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCameraLimitsColor", 0x84, (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHighlightColor", 0x90, (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHighlightUnlockedColor", 0x9c, (DefaultValue, base::math::CVector3D{0.3344578f, 0.3344578f, 0.12752979f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vEmmyColor", 0xa8, (DefaultValue, base::math::CVector3D{0.3111805f, 0.3111805f, 0.3111805f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vEmmyDeadColor", 0xb4, (DefaultValue, base::math::CVector3D{0.034230206f, 0.25084025f, 0.034230206f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vEmmyZoneClosedColor", 0xc0, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHeatColor", 0xcc, (DefaultValue, base::math::CVector3D{0.6523701f, 0.047775753f, 0.037028514f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCooldownHeatColor", 0xd8, (DefaultValue, base::math::CVector3D{0.6523701f, 0.047775753f, 0.037028514f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vWaterColor", 0xe4, (DefaultValue, base::math::CVector3D{0.032875918f, 0.43681276f, 0.6186857f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColdColor", 0xf0, (DefaultValue, base::math::CVector3D{0.038472746f, 0.07176145f, 0.6253447f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLavaColor", 0xfc, (DefaultValue, base::math::CVector3D{1.0f, 0.21951972f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vDoorColor", 0x108, (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vBossColor", 0x114, (DefaultValue, base::math::CVector3D{0.46474114f, 0.047775753f, 0.037028514f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMagnetSurfaceColor", 0x120, (DefaultValue, base::math::CVector3D{0.04145189f, 0.12752979f, 0.95736957f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorPowerbeam", 0x12c, (DefaultValue, base::math::CVector3D{0.58597296f, 0.58597296f, 0.02775528f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorBomb", 0x138, (DefaultValue, base::math::CVector3D{0.26735806f, 0.12752979f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorMissile", 0x144, (DefaultValue, base::math::CVector3D{1.0f, 0.07176145f, 0.07176145f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorSupermissile", 0x150, (DefaultValue, base::math::CVector3D{0.07176145f, 1.0f, 0.07176145f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorPowerbomb", 0x15c, (DefaultValue, base::math::CVector3D{0.58597296f, 0.19046287f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorScrewattack", 0x168, (DefaultValue, base::math::CVector3D{0.8355278f, 0.07176145f, 0.52344316f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorWeight", 0x174, (DefaultValue, base::math::CVector3D{0.40982574f, 0.22713652f, 0.07805659f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorSpeedboost", 0x180, (DefaultValue, base::math::CVector3D{0.8355278f, 0.3111805f, 0.07176145f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorA", 0x1ec, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorB", 0x1f8, (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorC", 0x204, (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorD", 0x210, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorE", 0x21c, (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorRED", 0x18c, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorPURPLE", 0x198, (DefaultValue, base::math::CVector3D{0.38891026f, 0.0f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorYELLOW", 0x1a4, (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorGREEN", 0x1b0, (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorDARKBLUE", 0x1bc, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.46474114f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorBLUE", 0x1c8, (DefaultValue, base::math::CVector3D{0.0f, 0.12752979f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorORANGE", 0x1d4, (DefaultValue, base::math::CVector3D{1.0f, 0.22713652f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorPINK", 0x1e0, (DefaultValue, base::math::CVector3D{1.0f, 0.12752979f, 0.58597296f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCaveColor", 0x228, (DefaultValue, base::math::CVector3D{0.40982574f, 0.22713652f, 0.07805659f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMagmaColor", 0x234, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLabColor", 0x240, (DefaultValue, base::math::CVector3D{1.0f, 0.12752979f, 0.58597296f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vAquaColor", 0x24c, (DefaultValue, base::math::CVector3D{0.032875918f, 0.43681276f, 0.6186857f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vForestColor", 0x258, (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vQuarantineColor", 0x264, (DefaultValue, base::math::CVector3D{0.38891026f, 0.0f, 1.0f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vSanctuaryColor", 0x270, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.46474114f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vShipyardColor", 0x27c, (DefaultValue, base::math::CVector3D{0.8355278f, 0.3111805f, 0.07176145f}));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vSkyColor", 0x288, (DefaultValue, base::math::CVector3D{0.0f, 0.12752979f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCameraLimitsColor", offsetof(CTunableMinimapManager, vCameraLimitsColor), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHighlightColor", offsetof(CTunableMinimapManager, vHighlightColor), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHighlightUnlockedColor", offsetof(CTunableMinimapManager, vHighlightUnlockedColor), (DefaultValue, base::math::CVector3D{0.3344578f, 0.3344578f, 0.12752979f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vEmmyColor", offsetof(CTunableMinimapManager, vEmmyColor), (DefaultValue, base::math::CVector3D{0.3111805f, 0.3111805f, 0.3111805f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vEmmyDeadColor", offsetof(CTunableMinimapManager, vEmmyDeadColor), (DefaultValue, base::math::CVector3D{0.034230206f, 0.25084025f, 0.034230206f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vEmmyZoneClosedColor", offsetof(CTunableMinimapManager, vEmmyZoneClosedColor), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vHeatColor", offsetof(CTunableMinimapManager, vHeatColor), (DefaultValue, base::math::CVector3D{0.6523701f, 0.047775753f, 0.037028514f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCooldownHeatColor", offsetof(CTunableMinimapManager, vCooldownHeatColor), (DefaultValue, base::math::CVector3D{0.6523701f, 0.047775753f, 0.037028514f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vWaterColor", offsetof(CTunableMinimapManager, vWaterColor), (DefaultValue, base::math::CVector3D{0.032875918f, 0.43681276f, 0.6186857f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColdColor", offsetof(CTunableMinimapManager, vColdColor), (DefaultValue, base::math::CVector3D{0.038472746f, 0.07176145f, 0.6253447f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLavaColor", offsetof(CTunableMinimapManager, vLavaColor), (DefaultValue, base::math::CVector3D{1.0f, 0.21951972f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vDoorColor", offsetof(CTunableMinimapManager, vDoorColor), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vBossColor", offsetof(CTunableMinimapManager, vBossColor), (DefaultValue, base::math::CVector3D{0.46474114f, 0.047775753f, 0.037028514f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMagnetSurfaceColor", offsetof(CTunableMinimapManager, vMagnetSurfaceColor), (DefaultValue, base::math::CVector3D{0.04145189f, 0.12752979f, 0.95736957f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorPowerbeam", offsetof(CTunableMinimapManager, vTileColorPowerbeam), (DefaultValue, base::math::CVector3D{0.58597296f, 0.58597296f, 0.02775528f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorBomb", offsetof(CTunableMinimapManager, vTileColorBomb), (DefaultValue, base::math::CVector3D{0.26735806f, 0.12752979f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorMissile", offsetof(CTunableMinimapManager, vTileColorMissile), (DefaultValue, base::math::CVector3D{1.0f, 0.07176145f, 0.07176145f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorSupermissile", offsetof(CTunableMinimapManager, vTileColorSupermissile), (DefaultValue, base::math::CVector3D{0.07176145f, 1.0f, 0.07176145f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorPowerbomb", offsetof(CTunableMinimapManager, vTileColorPowerbomb), (DefaultValue, base::math::CVector3D{0.58597296f, 0.19046287f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorScrewattack", offsetof(CTunableMinimapManager, vTileColorScrewattack), (DefaultValue, base::math::CVector3D{0.8355278f, 0.07176145f, 0.52344316f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorWeight", offsetof(CTunableMinimapManager, vTileColorWeight), (DefaultValue, base::math::CVector3D{0.40982574f, 0.22713652f, 0.07805659f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTileColorSpeedboost", offsetof(CTunableMinimapManager, vTileColorSpeedboost), (DefaultValue, base::math::CVector3D{0.8355278f, 0.3111805f, 0.07176145f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorA", offsetof(CTunableMinimapManager, vMarkerColorA), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorB", offsetof(CTunableMinimapManager, vMarkerColorB), (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorC", offsetof(CTunableMinimapManager, vMarkerColorC), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorD", offsetof(CTunableMinimapManager, vMarkerColorD), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMarkerColorE", offsetof(CTunableMinimapManager, vMarkerColorE), (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorRED", offsetof(CTunableMinimapManager, vColorRED), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorPURPLE", offsetof(CTunableMinimapManager, vColorPURPLE), (DefaultValue, base::math::CVector3D{0.38891026f, 0.0f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorYELLOW", offsetof(CTunableMinimapManager, vColorYELLOW), (DefaultValue, base::math::CVector3D{1.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorGREEN", offsetof(CTunableMinimapManager, vColorGREEN), (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorDARKBLUE", offsetof(CTunableMinimapManager, vColorDARKBLUE), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.46474114f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorBLUE", offsetof(CTunableMinimapManager, vColorBLUE), (DefaultValue, base::math::CVector3D{0.0f, 0.12752979f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorORANGE", offsetof(CTunableMinimapManager, vColorORANGE), (DefaultValue, base::math::CVector3D{1.0f, 0.22713652f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vColorPINK", offsetof(CTunableMinimapManager, vColorPINK), (DefaultValue, base::math::CVector3D{1.0f, 0.12752979f, 0.58597296f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vCaveColor", offsetof(CTunableMinimapManager, vCaveColor), (DefaultValue, base::math::CVector3D{0.40982574f, 0.22713652f, 0.07805659f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vMagmaColor", offsetof(CTunableMinimapManager, vMagmaColor), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLabColor", offsetof(CTunableMinimapManager, vLabColor), (DefaultValue, base::math::CVector3D{1.0f, 0.12752979f, 0.58597296f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vAquaColor", offsetof(CTunableMinimapManager, vAquaColor), (DefaultValue, base::math::CVector3D{0.032875918f, 0.43681276f, 0.6186857f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vForestColor", offsetof(CTunableMinimapManager, vForestColor), (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vQuarantineColor", offsetof(CTunableMinimapManager, vQuarantineColor), (DefaultValue, base::math::CVector3D{0.38891026f, 0.0f, 1.0f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vSanctuaryColor", offsetof(CTunableMinimapManager, vSanctuaryColor), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.46474114f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vShipyardColor", offsetof(CTunableMinimapManager, vShipyardColor), (DefaultValue, base::math::CVector3D{0.8355278f, 0.3111805f, 0.07176145f}));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vSkyColor", offsetof(CTunableMinimapManager, vSkyColor), (DefaultValue, base::math::CVector3D{0.0f, 0.12752979f, 1.0f}));
     DREAD_REFLECTED_FUNCTION_OF("_fMinimapViewAlpha_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByConstReference, fn_7100eab404);
     DREAD_REFLECTED_FUNCTION("_fMinimapViewAlpha_SetterFunction")
         fn_7100e84820(fn, "_fMinimapViewAlpha_SetterFunction");
@@ -190,17 +188,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_PROPERTY(bool, "bAutoFadeEnabled", (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MinimapManager");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2c0;
+bool CMinimapManager::CTunableMinimapManager::refl_Equals(const void*, const void*) { return false; }
+s32 CMinimapManager::CTunableMinimapManager::refl_Hash() { return -1; }
+const base::reflection::CType& CMinimapManager::CTunableMinimapManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableMinimapManager*>(obj)->refl_GetDynamicClass(); }
+void CMinimapManager::CTunableMinimapManager::refl_CopyConstruct(void*, const void*) {}
+void CMinimapManager::CTunableMinimapManager::refl_MoveConstruct(void*, const void*) {}
+void CMinimapManager::CTunableMinimapManager::refl_Destroy(void* obj) { static_cast<CTunableMinimapManager*>(obj)->~CTunableMinimapManager(); }
+void* CMinimapManager::CTunableMinimapManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CMinimapManager::CTunableMinimapManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CMinimapManager::CTunableMinimapManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableMinimapManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -211,8 +208,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CMinimapManager::CTunableMinimapManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CMinimapManager::CTunableMinimapManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CMinimapManager::CTunableMinimapManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

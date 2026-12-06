@@ -9,42 +9,39 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCutscene/CTunableCutscene.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCutscene::CTunableCutscene
-namespace CCutscene::CTunableCutscene { extern bool refl_fields_added asm("g_unk_7172a00988"); }
-namespace CCutscene::CTunableCutscene { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a00958"); }
-namespace CCutscene::CTunableCutscene { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010649b0"); }
-namespace CCutscene::CTunableCutscene {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172a00988");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a00958");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010649b0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCutscene::CTunableCutscene::refl_AddAttributes(CClass*) {}
+void CCutscene::CTunableCutscene::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fDistanceListenerToTarget", 0x24, (DefaultValue, 50.0f), (Description, "the distance at the listener target is set"));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceListenerToTarget", offsetof(CTunableCutscene, fDistanceListenerToTarget), (DefaultValue, 50.0f), (Description, "the distance at the listener target is set"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCutscene::CTunableCutscene::refl_Equals(const void*, const void*) { return false; }
+s32 CCutscene::CTunableCutscene::refl_Hash() { return -1; }
+const base::reflection::CType& CCutscene::CTunableCutscene::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCutscene*>(obj)->refl_GetDynamicClass(); }
+void CCutscene::CTunableCutscene::refl_CopyConstruct(void*, const void*) {}
+void CCutscene::CTunableCutscene::refl_MoveConstruct(void*, const void*) {}
+void CCutscene::CTunableCutscene::refl_Destroy(void* obj) { static_cast<CTunableCutscene*>(obj)->~CTunableCutscene(); }
+void* CCutscene::CTunableCutscene::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCutscene::CTunableCutscene::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCutscene::CTunableCutscene::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCutscene);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,8 +52,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCutscene::CTunableCutscene
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCutscene::CTunableCutscene, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCutscene::CTunableCutscene, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

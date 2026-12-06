@@ -10,13 +10,12 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CSamusMagnetGloveMovementState/CParams.h"
+#include "reflected/CSamusMagnetGloveMovementState/CTunableSamusMagnetGloveMovementState.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CSamusMagnetGloveMovementState::CParams
 void CSamusMagnetGloveMovementState::CParams::refl_AddAttributes(CClass*) {}
@@ -40,47 +39,47 @@ struct CSamusMagnetGloveMovementState::CParams::refl_Description : ClassDescript
 DREAD_REFLECTED_DECLARED_CLASS(CSamusMagnetGloveMovementState::CParams, CSamusMovementState::CParams);
 
 // CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState
-namespace CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState { extern bool refl_fields_added asm("g_unk_717273c6b0"); }
-namespace CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState { extern base::tunable::CTunable refl_tunable asm("g_unk_717273c650"); }
-namespace CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71009a5de4"); }
-namespace CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717273c6b0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717273c650");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71009a5de4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_AddAttributes(CClass*) {}
+void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bAnalogAimLimitAngles", 0x21, (DefaultValue, false), (Description, "Whether to apply limits to analog aim while in magnet"));
-    DREAD_REFLECTED_FIELD(bool, "bAnalogAimSnapToAxisHorizontal", 0x22, (DefaultValue, true), (Description, "Whether to snap to X axis when aiming too parallel (hanging from a ceiling)"));
-    DREAD_REFLECTED_FIELD(f32, "fAnalogAimSnapToAxisHorizontalAngleToleranceDegrees", 0x24, (DefaultValue, 5.0f), (Description, "Will snap when angle (in degrees) to X axis is smaller than this value"));
-    DREAD_REFLECTED_FIELD(bool, "bAnalogAimSnapToAxisVertical", 0x28, (DefaultValue, true), (Description, "Whether to snap to Y axis when aiming too parallel (hanging from a wall)"));
-    DREAD_REFLECTED_FIELD(f32, "fAnalogAimSnapToAxisVerticalAngleToleranceDegrees", 0x2c, (DefaultValue, 3.0f), (Description, "Will snap when angle (in degrees) to Y axis is smaller than this value"));
-    DREAD_REFLECTED_FIELD(f32, "fSurfaceHangMinInputMagnitude", 0x30, (DefaultValue, 0.2f), (Description, "When trying to hang from a surface, minimum input magnitude to perform calculations (requiring a higher magnitude forces player's intent)"));
-    DREAD_REFLECTED_FIELD(f32, "fMinInputTowardsSurfaceNormalToHang", 0x34, (DefaultValue, 0.76604444f), (Description, "When trying to hang, minimum input dot inverse surface normal (input towards the surface) to allow hang"));
-    DREAD_REFLECTED_FIELD(f32, "fMinInputTowardsDownToDrop", 0x44, (DefaultValue, 0.76604444f), (Description, "When trying to drop, minimum input dot down (input towards down) to allow hang"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToIgnoreHangToMagnetAfterExit", 0x38, (DefaultValue, 0.0f), (Description, "After we leave a magnet surface, we ignore magnet hangs to any surface for this time"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRequireStrictInputToHangLastSurface", 0x3c, (DefaultValue, 0.5f), (Description, "After we leave a magnet surface, time during which we use a more strict input check (so we don't hang back to the same surface accidentally)"));
-    DREAD_REFLECTED_FIELD(f32, "fMinInputTowardsSurfaceNormalToHangLastSurface", 0x40, (DefaultValue, 0.8660254f), (Description, "After we leave a magnet surface, minimum input towards the surface to allow hang (conceptually more strict than fMinInputTowardsSurfaceNormalToHang)"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAngleToKeepReferenceInputAfterTransition", 0x48, (DefaultValue, 0.70710677f), (Description, "When a surface transition takes place, initial input becomes invalid and player would be forced to change it. If input is kept within this angle, we'll continue moving instead"));
-    DREAD_REFLECTED_FIELD(f32, "fMinInputToMove", 0x4c, (DefaultValue, 0.0f), (Description, "Minimum required input size to move through a surface"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToEnableSpiderPose", 0x50, (DefaultValue, 0.5f), (Description, "When magnet ceiling starts and player keeps input upwards, this is the time it takes to start checking for the spider pose"));
-    DREAD_REFLECTED_FIELD(bool, "bSpiderPoseRequiresRetap", 0x54, (DefaultValue, false), (Description, "Whether player must retap input to allow spider pose or use configured time instead"));
-    DREAD_REFLECTED_FIELD(f32, "fMagnetWallJumpIgnoreMovementTime", 0x58, (DefaultValue, 0.2f), (Description, "After jumping from a magnet wall, time while movement input towards that wall is ignored"));
-    DREAD_REFLECTED_FIELD(f32, "fOpticalCamouflageMagnetWallJumpIgnoreMovementTime", 0x5c, (DefaultValue, 0.4f), (Description, "After jumping from a magnet wall with Optical Camouflage enabled, time while movement input towards that wall is ignored"));
+    DREAD_REFLECTED_FIELD(bool, "bAnalogAimLimitAngles", offsetof(CTunableSamusMagnetGloveMovementState, bAnalogAimLimitAngles), (DefaultValue, false), (Description, "Whether to apply limits to analog aim while in magnet"));
+    DREAD_REFLECTED_FIELD(bool, "bAnalogAimSnapToAxisHorizontal", offsetof(CTunableSamusMagnetGloveMovementState, bAnalogAimSnapToAxisHorizontal), (DefaultValue, true), (Description, "Whether to snap to X axis when aiming too parallel (hanging from a ceiling)"));
+    DREAD_REFLECTED_FIELD(f32, "fAnalogAimSnapToAxisHorizontalAngleToleranceDegrees", offsetof(CTunableSamusMagnetGloveMovementState, fAnalogAimSnapToAxisHorizontalAngleToleranceDegrees), (DefaultValue, 5.0f), (Description, "Will snap when angle (in degrees) to X axis is smaller than this value"));
+    DREAD_REFLECTED_FIELD(bool, "bAnalogAimSnapToAxisVertical", offsetof(CTunableSamusMagnetGloveMovementState, bAnalogAimSnapToAxisVertical), (DefaultValue, true), (Description, "Whether to snap to Y axis when aiming too parallel (hanging from a wall)"));
+    DREAD_REFLECTED_FIELD(f32, "fAnalogAimSnapToAxisVerticalAngleToleranceDegrees", offsetof(CTunableSamusMagnetGloveMovementState, fAnalogAimSnapToAxisVerticalAngleToleranceDegrees), (DefaultValue, 3.0f), (Description, "Will snap when angle (in degrees) to Y axis is smaller than this value"));
+    DREAD_REFLECTED_FIELD(f32, "fSurfaceHangMinInputMagnitude", offsetof(CTunableSamusMagnetGloveMovementState, fSurfaceHangMinInputMagnitude), (DefaultValue, 0.2f), (Description, "When trying to hang from a surface, minimum input magnitude to perform calculations (requiring a higher magnitude forces player's intent)"));
+    DREAD_REFLECTED_FIELD(f32, "fMinInputTowardsSurfaceNormalToHang", offsetof(CTunableSamusMagnetGloveMovementState, fMinInputTowardsSurfaceNormalToHang), (DefaultValue, 0.76604444f), (Description, "When trying to hang, minimum input dot inverse surface normal (input towards the surface) to allow hang"));
+    DREAD_REFLECTED_FIELD(f32, "fMinInputTowardsDownToDrop", offsetof(CTunableSamusMagnetGloveMovementState, fMinInputTowardsDownToDrop), (DefaultValue, 0.76604444f), (Description, "When trying to drop, minimum input dot down (input towards down) to allow hang"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToIgnoreHangToMagnetAfterExit", offsetof(CTunableSamusMagnetGloveMovementState, fTimeToIgnoreHangToMagnetAfterExit), (DefaultValue, 0.0f), (Description, "After we leave a magnet surface, we ignore magnet hangs to any surface for this time"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRequireStrictInputToHangLastSurface", offsetof(CTunableSamusMagnetGloveMovementState, fTimeToRequireStrictInputToHangLastSurface), (DefaultValue, 0.5f), (Description, "After we leave a magnet surface, time during which we use a more strict input check (so we don't hang back to the same surface accidentally)"));
+    DREAD_REFLECTED_FIELD(f32, "fMinInputTowardsSurfaceNormalToHangLastSurface", offsetof(CTunableSamusMagnetGloveMovementState, fMinInputTowardsSurfaceNormalToHangLastSurface), (DefaultValue, 0.8660254f), (Description, "After we leave a magnet surface, minimum input towards the surface to allow hang (conceptually more strict than fMinInputTowardsSurfaceNormalToHang)"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAngleToKeepReferenceInputAfterTransition", offsetof(CTunableSamusMagnetGloveMovementState, fMaxAngleToKeepReferenceInputAfterTransition), (DefaultValue, 0.70710677f), (Description, "When a surface transition takes place, initial input becomes invalid and player would be forced to change it. If input is kept within this angle, we'll continue moving instead"));
+    DREAD_REFLECTED_FIELD(f32, "fMinInputToMove", offsetof(CTunableSamusMagnetGloveMovementState, fMinInputToMove), (DefaultValue, 0.0f), (Description, "Minimum required input size to move through a surface"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToEnableSpiderPose", offsetof(CTunableSamusMagnetGloveMovementState, fTimeToEnableSpiderPose), (DefaultValue, 0.5f), (Description, "When magnet ceiling starts and player keeps input upwards, this is the time it takes to start checking for the spider pose"));
+    DREAD_REFLECTED_FIELD(bool, "bSpiderPoseRequiresRetap", offsetof(CTunableSamusMagnetGloveMovementState, bSpiderPoseRequiresRetap), (DefaultValue, false), (Description, "Whether player must retap input to allow spider pose or use configured time instead"));
+    DREAD_REFLECTED_FIELD(f32, "fMagnetWallJumpIgnoreMovementTime", offsetof(CTunableSamusMagnetGloveMovementState, fMagnetWallJumpIgnoreMovementTime), (DefaultValue, 0.2f), (Description, "After jumping from a magnet wall, time while movement input towards that wall is ignored"));
+    DREAD_REFLECTED_FIELD(f32, "fOpticalCamouflageMagnetWallJumpIgnoreMovementTime", offsetof(CTunableSamusMagnetGloveMovementState, fOpticalCamouflageMagnetWallJumpIgnoreMovementTime), (DefaultValue, 0.4f), (Description, "After jumping from a magnet wall with Optical Camouflage enabled, time while movement input towards that wall is ignored"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MagnetGlove");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSamusMagnetGloveMovementState*>(obj)->refl_GetDynamicClass(); }
+void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_CopyConstruct(void*, const void*) {}
+void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_MoveConstruct(void*, const void*) {}
+void CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_Destroy(void* obj) { static_cast<CTunableSamusMagnetGloveMovementState*>(obj)->~CTunableSamusMagnetGloveMovementState(); }
+void* CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSamusMagnetGloveMovementState);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -91,8 +90,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusMagnetGloveMovementState::CTunableSamusMagnetGloveMovementState, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

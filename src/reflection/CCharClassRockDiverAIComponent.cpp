@@ -9,64 +9,62 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassRockDiverAIComponent.h"
+#include "reflected/CCharClassRockDiverAIComponent/CTunableCharClassRockDiverAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassRockDiverAIComponent
-namespace CCharClassRockDiverAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fCloseWingsStartDistance", 0x50c, (DefaultValue, 150.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassRockDiverAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRockDiverAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fCloseWingsStartDistance", offsetof(CCharClassRockDiverAIComponent, fCloseWingsStartDistance), (DefaultValue, 150.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x510;
+bool CCharClassRockDiverAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRockDiverAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRockDiverAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassRockDiverAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRockDiverAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassRockDiverAIComponent*>(obj)->~CCharClassRockDiverAIComponent(); }
+struct CCharClassRockDiverAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassRockDiverAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassRockDiverAIComponent
-DREAD_REFLECTED_CLASS(CCharClassRockDiverAIComponent, CCharClassBehaviorTreeAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRockDiverAIComponent, CCharClassBehaviorTreeAIComponent);
+#pragma GCC diagnostic pop
 
 // CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent
-namespace CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent { extern bool refl_fields_added asm("g_unk_71726fd538"); }
-namespace CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726fd510"); }
-namespace CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100662b70"); }
-namespace CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726fd538");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726fd510");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100662b70");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", 0x24, (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassRockDiverAIComponent, fMotionSpeed), (DefaultValue, 0.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "RockDiver");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassRockDiverAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassRockDiverAIComponent*>(obj)->~CTunableCharClassRockDiverAIComponent(); }
+void* CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassRockDiverAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -77,5 +75,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRockDiverAIComponent::CTunableCharClassRockDiverAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

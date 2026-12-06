@@ -13,110 +13,108 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CMorphBallMovement.h"
+#include "reflected/CMorphBallMovement/CTunableMorphBallMovement.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CMorphBallMovement
 base::reflection::CTypedValue fn_710094fe70(void* data, void* object, base::reflection::FunctionArguments* args);
 base::reflection::CTypedValue fn_710094feb8(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CMorphBallMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMorphBallMovement::refl_AddAttributes(CClass*) {}
+void CMorphBallMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsMorphBall_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710094fe70);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsMorphBall", (Persistence, 0));
     DREAD_REFLECTED_FUNCTION_OF("_bIsSamus_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710094feb8);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsSamus", (Persistence, 0));
-    DREAD_REFLECTED_FIELD(f32, "fRunningSpeedX", 0x228c, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpiderRunningSpeedX", 0x2290, (DefaultValue, 350.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpiderImpulseSpeedX", 0x2294, (DefaultValue, 4000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAirRunningSpeedX", 0x2298, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedY", 0x229c, (DefaultValue, 1490.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHighJumpBootSpeedY", 0x22a0, (DefaultValue, 1720.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinSpeedY", 0x22a4, (DefaultValue, -2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxSpeedY", 0x22a8, (DefaultValue, 2085.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeOnAirAllowingJump", 0x22ac, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fNoJumpingGravityFactor", 0x22b0, (DefaultValue, 2.5f));
-    DREAD_REFLECTED_FIELD(f32, "fImpactIgnoreInputTime", 0x22b4, (DefaultValue, 0.23333333f));
-    DREAD_REFLECTED_FIELD(f32, "fImpactIgnoreFrictionTime", 0x22b8, (DefaultValue, 0.23333333f));
-    DREAD_REFLECTED_FIELD(CStrId, "sMovingFX", 0x2560, (DefaultValue, "rolldust"), (Description, "dust fx when morphball is rolling"));
-    DREAD_REFLECTED_FIELD(CStrId, "sMovingOilFX", 0x2568, (DefaultValue, "rolloil"), (Description, "oil fx when morphball is rolling"));
-    DREAD_REFLECTED_FIELD(CStrId, "sMovingOilSlidingFX", 0x2570, (DefaultValue, "rolloilsliding"), (Description, "oil fx when morphball is rolling"));
-    DREAD_REFLECTED_FIELD(CStrId, "sTransformationCustomMaterialFX", 0x2578, (DefaultValue, "transformation"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(CStrId, "sTransformationParticlesFX", 0x2580, (DefaultValue, "transformation_glow"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(CStrId, "sImpulseFX", 0x2588, (DefaultValue, "impulse"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sFallDustFX", 0x2590, (DefaultValue, "system/fx/generic/fall.bcptl"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sFallOilFX", 0x2598, (DefaultValue, "actors/characters/morphball/fx/oilimpact.bcptl"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeInOilState", 0x2548, (DefaultValue, 0.25f), (Description, "The time that samus stay in oil mode when she left an oil surface"));
-    DREAD_REFLECTED_FIELD(f32, "fTotalTimeIgnoringGoToSpider", 0x2524, (DefaultValue, 0.2f), (Description, "The time that samus cannot hook to a surface"));
-    DREAD_REFLECTED_FIELD(CStrId, "sSpiderImpulseEndShake", 0x25c8, (DefaultValue, ""), (Description, "Spider impulse end shake id"));
+    DREAD_REFLECTED_FIELD(f32, "fRunningSpeedX", offsetof(CMorphBallMovement, fRunningSpeedX), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpiderRunningSpeedX", offsetof(CMorphBallMovement, fSpiderRunningSpeedX), (DefaultValue, 350.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpiderImpulseSpeedX", offsetof(CMorphBallMovement, fSpiderImpulseSpeedX), (DefaultValue, 4000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAirRunningSpeedX", offsetof(CMorphBallMovement, fAirRunningSpeedX), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedY", offsetof(CMorphBallMovement, fSpeedY), (DefaultValue, 1490.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHighJumpBootSpeedY", offsetof(CMorphBallMovement, fHighJumpBootSpeedY), (DefaultValue, 1720.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinSpeedY", offsetof(CMorphBallMovement, fMinSpeedY), (DefaultValue, -2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxSpeedY", offsetof(CMorphBallMovement, fMaxSpeedY), (DefaultValue, 2085.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeOnAirAllowingJump", offsetof(CMorphBallMovement, fTimeOnAirAllowingJump), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fNoJumpingGravityFactor", offsetof(CMorphBallMovement, fNoJumpingGravityFactor), (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(f32, "fImpactIgnoreInputTime", offsetof(CMorphBallMovement, fImpactIgnoreInputTime), (DefaultValue, 0.23333333f));
+    DREAD_REFLECTED_FIELD(f32, "fImpactIgnoreFrictionTime", offsetof(CMorphBallMovement, fImpactIgnoreFrictionTime), (DefaultValue, 0.23333333f));
+    DREAD_REFLECTED_FIELD(CStrId, "sMovingFX", offsetof(CMorphBallMovement, sMovingFX), (DefaultValue, "rolldust"), (Description, "dust fx when morphball is rolling"));
+    DREAD_REFLECTED_FIELD(CStrId, "sMovingOilFX", offsetof(CMorphBallMovement, sMovingOilFX), (DefaultValue, "rolloil"), (Description, "oil fx when morphball is rolling"));
+    DREAD_REFLECTED_FIELD(CStrId, "sMovingOilSlidingFX", offsetof(CMorphBallMovement, sMovingOilSlidingFX), (DefaultValue, "rolloilsliding"), (Description, "oil fx when morphball is rolling"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTransformationCustomMaterialFX", offsetof(CMorphBallMovement, sTransformationCustomMaterialFX), (DefaultValue, "transformation"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTransformationParticlesFX", offsetof(CMorphBallMovement, sTransformationParticlesFX), (DefaultValue, "transformation_glow"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(CStrId, "sImpulseFX", offsetof(CMorphBallMovement, sImpulseFX), (DefaultValue, "impulse"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sFallDustFX", offsetof(CMorphBallMovement, sFallDustFX), (DefaultValue, "system/fx/generic/fall.bcptl"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sFallOilFX", offsetof(CMorphBallMovement, sFallOilFX), (DefaultValue, "actors/characters/morphball/fx/oilimpact.bcptl"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeInOilState", offsetof(CMorphBallMovement, fMinTimeInOilState), (DefaultValue, 0.25f), (Description, "The time that samus stay in oil mode when she left an oil surface"));
+    DREAD_REFLECTED_FIELD(f32, "fTotalTimeIgnoringGoToSpider", offsetof(CMorphBallMovement, fTotalTimeIgnoringGoToSpider), (DefaultValue, 0.2f), (Description, "The time that samus cannot hook to a surface"));
+    DREAD_REFLECTED_FIELD(CStrId, "sSpiderImpulseEndShake", offsetof(CMorphBallMovement, sSpiderImpulseEndShake), (DefaultValue, ""), (Description, "Spider impulse end shake id"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2660;
+bool CMorphBallMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CMorphBallMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CMorphBallMovement::refl_TypeOf(const void* obj) { return *static_cast<const CMorphBallMovement*>(obj)->refl_GetDynamicClass(); }
+void CMorphBallMovement::refl_Destroy(void* obj) { static_cast<CMorphBallMovement*>(obj)->~CMorphBallMovement(); }
+struct CMorphBallMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMorphBallMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CMorphBallMovement
-DREAD_REFLECTED_CLASS(CMorphBallMovement, CPlayerMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CMorphBallMovement, CPlayerMovement);
+#pragma GCC diagnostic pop
 
 // CMorphBallMovement::CTunableMorphBallMovement
-namespace CMorphBallMovement::CTunableMorphBallMovement { extern bool refl_fields_added asm("g_unk_7172739438"); }
+extern bool refl_fields_added asm("g_unk_7172739438");
 base::reflection::CTypedValue fn_710094ff98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710093d6cc(CFunction* fn, const char* name);
-namespace CMorphBallMovement::CTunableMorphBallMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_71727393d8"); }
-namespace CMorphBallMovement::CTunableMorphBallMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710093d848"); }
-namespace CMorphBallMovement::CTunableMorphBallMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727393d8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710093d848");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMorphBallMovement::CTunableMorphBallMovement::refl_AddAttributes(CClass*) {}
+void CMorphBallMovement::CTunableMorphBallMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fWaterBombFirstImpactFactor", 0x24, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaterBombSecondImpactFactor", 0x28, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaterBombThirdImpactFactor", 0x2c, (DefaultValue, 0.6f));
-    DREAD_REFLECTED_FIELD(f32, "fWaterBombFourthImpactFactor", 0x30, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fWaterBombFifthImpactFactor", 0x34, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fSqrDistanceToMakeSpiderJumpWithBomb", 0x38, (DefaultValue, 625.0f));
-    DREAD_REFLECTED_FIELD(s32, "iForceSpiderBallAvailableMode", 0x3c, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(bool, "bForceSpringBallAvailable", 0x40, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fWaterBombFirstImpactFactor", offsetof(CTunableMorphBallMovement, fWaterBombFirstImpactFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaterBombSecondImpactFactor", offsetof(CTunableMorphBallMovement, fWaterBombSecondImpactFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaterBombThirdImpactFactor", offsetof(CTunableMorphBallMovement, fWaterBombThirdImpactFactor), (DefaultValue, 0.6f));
+    DREAD_REFLECTED_FIELD(f32, "fWaterBombFourthImpactFactor", offsetof(CTunableMorphBallMovement, fWaterBombFourthImpactFactor), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fWaterBombFifthImpactFactor", offsetof(CTunableMorphBallMovement, fWaterBombFifthImpactFactor), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fSqrDistanceToMakeSpiderJumpWithBomb", offsetof(CTunableMorphBallMovement, fSqrDistanceToMakeSpiderJumpWithBomb), (DefaultValue, 625.0f));
+    DREAD_REFLECTED_FIELD(s32, "iForceSpiderBallAvailableMode", offsetof(CTunableMorphBallMovement, iForceSpiderBallAvailableMode), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(bool, "bForceSpringBallAvailable", offsetof(CTunableMorphBallMovement, bForceSpringBallAvailable), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION_OF("_fWalkingSpeedFactor_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710094ff98);
     DREAD_REFLECTED_FUNCTION("_fWalkingSpeedFactor_SetterFunction")
         fn_710093d6cc(fn, "_fWalkingSpeedFactor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fWalkingSpeedFactor", (DefaultValue, 0.6f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToIgnoreJumpAfterLandingOnSlope", 0x44, (DefaultValue, 0.15f));
-    DREAD_REFLECTED_FIELD(f32, "fCornerAssistStoppedMaxOverlapFactor", 0x48, (DefaultValue, 0.0f), (Description, "When stationary, multiplier to MorphBall's radius when checking distance to corner"));
-    DREAD_REFLECTED_FIELD(f32, "fCornerAssistMovingMaxOverlapFactor", 0x4c, (DefaultValue, 0.0f), (Description, "When moving, multiplier to MorphBall's radius when checking distance to corner"));
-    DREAD_REFLECTED_FIELD(f32, "fCornerAssistHorizontalVelocityToConsiderMoving", 0x50, (DefaultValue, 0.0f), (Description, "Minimum horizontal physics velocity to decide whether it's stationary or moving"));
-    DREAD_REFLECTED_FIELD(f32, "fCornerAssistMovingAwayFromCornerThresholdFactor", 0x54, (DefaultValue, 0.0f), (Description, "When jumping against a corner, but hitting past the corner, this is the multiplier to MorphBall's radius to consider we're still close enough to the corner to apply assistance"));
-    DREAD_REFLECTED_FIELD(f32, "fAirTimeBeforeSoundRelauch", 0x58, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToIgnoreJumpAfterLandingOnSlope", offsetof(CTunableMorphBallMovement, fTimeToIgnoreJumpAfterLandingOnSlope), (DefaultValue, 0.15f));
+    DREAD_REFLECTED_FIELD(f32, "fCornerAssistStoppedMaxOverlapFactor", offsetof(CTunableMorphBallMovement, fCornerAssistStoppedMaxOverlapFactor), (DefaultValue, 0.0f), (Description, "When stationary, multiplier to MorphBall's radius when checking distance to corner"));
+    DREAD_REFLECTED_FIELD(f32, "fCornerAssistMovingMaxOverlapFactor", offsetof(CTunableMorphBallMovement, fCornerAssistMovingMaxOverlapFactor), (DefaultValue, 0.0f), (Description, "When moving, multiplier to MorphBall's radius when checking distance to corner"));
+    DREAD_REFLECTED_FIELD(f32, "fCornerAssistHorizontalVelocityToConsiderMoving", offsetof(CTunableMorphBallMovement, fCornerAssistHorizontalVelocityToConsiderMoving), (DefaultValue, 0.0f), (Description, "Minimum horizontal physics velocity to decide whether it's stationary or moving"));
+    DREAD_REFLECTED_FIELD(f32, "fCornerAssistMovingAwayFromCornerThresholdFactor", offsetof(CTunableMorphBallMovement, fCornerAssistMovingAwayFromCornerThresholdFactor), (DefaultValue, 0.0f), (Description, "When jumping against a corner, but hitting past the corner, this is the multiplier to MorphBall's radius to consider we're still close enough to the corner to apply assistance"));
+    DREAD_REFLECTED_FIELD(f32, "fAirTimeBeforeSoundRelauch", offsetof(CTunableMorphBallMovement, fAirTimeBeforeSoundRelauch), (DefaultValue, 1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MorphBall");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool CMorphBallMovement::CTunableMorphBallMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CMorphBallMovement::CTunableMorphBallMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CMorphBallMovement::CTunableMorphBallMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunableMorphBallMovement*>(obj)->refl_GetDynamicClass(); }
+void CMorphBallMovement::CTunableMorphBallMovement::refl_CopyConstruct(void*, const void*) {}
+void CMorphBallMovement::CTunableMorphBallMovement::refl_MoveConstruct(void*, const void*) {}
+void CMorphBallMovement::CTunableMorphBallMovement::refl_Destroy(void* obj) { static_cast<CTunableMorphBallMovement*>(obj)->~CTunableMorphBallMovement(); }
+void* CMorphBallMovement::CTunableMorphBallMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CMorphBallMovement::CTunableMorphBallMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CMorphBallMovement::CTunableMorphBallMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableMorphBallMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -127,8 +125,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CMorphBallMovement::CTunableMorphBallMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CMorphBallMovement::CTunableMorphBallMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CMorphBallMovement::CTunableMorphBallMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

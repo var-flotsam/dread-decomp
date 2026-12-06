@@ -9,76 +9,73 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSamusGrappleMovementState/CTunableSamusGrappleMovementState.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CSamusGrappleMovementState::CTunableSamusGrappleMovementState
-namespace CSamusGrappleMovementState::CTunableSamusGrappleMovementState { extern bool refl_fields_added asm("g_unk_717273bb38"); }
-namespace CSamusGrappleMovementState::CTunableSamusGrappleMovementState { extern base::tunable::CTunable refl_tunable asm("g_unk_717273ba88"); }
-namespace CSamusGrappleMovementState::CTunableSamusGrappleMovementState { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100999924"); }
-namespace CSamusGrappleMovementState::CTunableSamusGrappleMovementState {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717273bb38");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717273ba88");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100999924");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_AddAttributes(CClass*) {}
+void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fGrappleInitHangDistance", 0x24, (DefaultValue, 250.0f), (Description, "grapple init hang distance"));
-    DREAD_REFLECTED_FIELD(f32, "fGrappleSwingShortDistance", 0x28, (DefaultValue, 225.0f), (Description, "grapple swing distance"));
-    DREAD_REFLECTED_FIELD(f32, "fGrappleSwingLongDistance", 0x2c, (DefaultValue, 425.0f), (Description, "grapple swing distance"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToGrappleMinSpeed", 0x30, (DefaultValue, 50.0f), (Description, "to grapple max speed"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToGrappleMaxSpeed", 0x34, (DefaultValue, 2500.0f), (Description, "to grapple max speed"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToSwingGrappleAccel", 0x38, (DefaultValue, 10000.0f), (Description, "to swing grapple accel"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToSwingGrapplePerpendicularFriction", 0x3c, (DefaultValue, 4.0f), (Description, "to grapple distance to accel factor"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToHangGrappleAccel", 0x40, (DefaultValue, 10000.0f), (Description, "to hang grapple accel"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToHangGrapplePerpendicularFriction", 0x44, (DefaultValue, -1.0f), (Description, "to grapple distance to accel factor"));
-    DREAD_REFLECTED_FIELD(f32, "fGoingToHangPushOutOfCollisionImpulse", 0x48, (DefaultValue, 10000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHangGoingToGrappleArriveDesiredTime", 0x4c, (DefaultValue, 0.01f), (Description, "hang going to grapple desired time delta"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingGoingToGrappleArriveDesiredTime", 0x50, (DefaultValue, 0.08f), (Description, "swing going to grapple desired time delta"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingProgressiveImpulseAccel", 0x54, (DefaultValue, 2300.0f), (Description, "swing impulse accel"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingProgressiveMaxTime", 0x58, (DefaultValue, 0.5f), (Description, "swing impulse max time"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingMaxAngCos", 0x5c, (DefaultValue, 0.7f), (Description, "swing max ang cos"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingShortPerpendicularFriction", 0x60, (DefaultValue, 3.0f), (Description, "swing perpendicular friction"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingLongPerpendicularFriction", 0x64, (DefaultValue, 2.0f), (Description, "swing perpendicular friction"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingLongPerpendicularFrictionInImpulse", 0x68, (DefaultValue, 1.0f), (Description, "swing perpendicular friction"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingLongPerpendicularFrictionInImpulseBraking", 0x6c, (DefaultValue, 1.5f), (Description, "swing perpendicular braking friction"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingGrappleDirMaxSpeed", 0x70, (DefaultValue, 10000.0f), (Description, "swing grapple dir max speed"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingGrappleDirAccel", 0x74, (DefaultValue, 100000.0f), (Description, "swing grapple dir forward accel"));
-    DREAD_REFLECTED_FIELD(f32, "fSwingYawSpeed", 0x78, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSwingInputDesiredDistanceTime", 0x7c, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(bool, "bSwingPlayAnimations", 0x80, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fSwingImpulsePreparationTime", 0x84, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fSwingKeepEnergyMaxAccel", 0x88, (DefaultValue, 10000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSwingMinSpeedToKeepDirection", 0x8c, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSwingExitImpulseMinSpeedX", 0x90, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSwingExitImpulseMaxSpeedX", 0x94, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSwingExitImpulseMinVelY", 0x98, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fToGrapplePerpFrictionInterpSpeed", 0x9c, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fToGrappleTargetDistanceInterpSpeed", 0xa0, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fGrappleDirMaxSpeedInterpSpeed", 0xa4, (DefaultValue, 5000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fGravityMultiplier", 0xa8, (DefaultValue, 1.25f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxHeightRatioToStartBreakImpulse", 0xac, (DefaultValue, 0.7f));
+    DREAD_REFLECTED_FIELD(f32, "fGrappleInitHangDistance", offsetof(CTunableSamusGrappleMovementState, fGrappleInitHangDistance), (DefaultValue, 250.0f), (Description, "grapple init hang distance"));
+    DREAD_REFLECTED_FIELD(f32, "fGrappleSwingShortDistance", offsetof(CTunableSamusGrappleMovementState, fGrappleSwingShortDistance), (DefaultValue, 225.0f), (Description, "grapple swing distance"));
+    DREAD_REFLECTED_FIELD(f32, "fGrappleSwingLongDistance", offsetof(CTunableSamusGrappleMovementState, fGrappleSwingLongDistance), (DefaultValue, 425.0f), (Description, "grapple swing distance"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToGrappleMinSpeed", offsetof(CTunableSamusGrappleMovementState, fGoingToGrappleMinSpeed), (DefaultValue, 50.0f), (Description, "to grapple max speed"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToGrappleMaxSpeed", offsetof(CTunableSamusGrappleMovementState, fGoingToGrappleMaxSpeed), (DefaultValue, 2500.0f), (Description, "to grapple max speed"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToSwingGrappleAccel", offsetof(CTunableSamusGrappleMovementState, fGoingToSwingGrappleAccel), (DefaultValue, 10000.0f), (Description, "to swing grapple accel"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToSwingGrapplePerpendicularFriction", offsetof(CTunableSamusGrappleMovementState, fGoingToSwingGrapplePerpendicularFriction), (DefaultValue, 4.0f), (Description, "to grapple distance to accel factor"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToHangGrappleAccel", offsetof(CTunableSamusGrappleMovementState, fGoingToHangGrappleAccel), (DefaultValue, 10000.0f), (Description, "to hang grapple accel"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToHangGrapplePerpendicularFriction", offsetof(CTunableSamusGrappleMovementState, fGoingToHangGrapplePerpendicularFriction), (DefaultValue, -1.0f), (Description, "to grapple distance to accel factor"));
+    DREAD_REFLECTED_FIELD(f32, "fGoingToHangPushOutOfCollisionImpulse", offsetof(CTunableSamusGrappleMovementState, fGoingToHangPushOutOfCollisionImpulse), (DefaultValue, 10000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHangGoingToGrappleArriveDesiredTime", offsetof(CTunableSamusGrappleMovementState, fHangGoingToGrappleArriveDesiredTime), (DefaultValue, 0.01f), (Description, "hang going to grapple desired time delta"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingGoingToGrappleArriveDesiredTime", offsetof(CTunableSamusGrappleMovementState, fSwingGoingToGrappleArriveDesiredTime), (DefaultValue, 0.08f), (Description, "swing going to grapple desired time delta"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingProgressiveImpulseAccel", offsetof(CTunableSamusGrappleMovementState, fSwingProgressiveImpulseAccel), (DefaultValue, 2300.0f), (Description, "swing impulse accel"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingProgressiveMaxTime", offsetof(CTunableSamusGrappleMovementState, fSwingProgressiveMaxTime), (DefaultValue, 0.5f), (Description, "swing impulse max time"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingMaxAngCos", offsetof(CTunableSamusGrappleMovementState, fSwingMaxAngCos), (DefaultValue, 0.7f), (Description, "swing max ang cos"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingShortPerpendicularFriction", offsetof(CTunableSamusGrappleMovementState, fSwingShortPerpendicularFriction), (DefaultValue, 3.0f), (Description, "swing perpendicular friction"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingLongPerpendicularFriction", offsetof(CTunableSamusGrappleMovementState, fSwingLongPerpendicularFriction), (DefaultValue, 2.0f), (Description, "swing perpendicular friction"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingLongPerpendicularFrictionInImpulse", offsetof(CTunableSamusGrappleMovementState, fSwingLongPerpendicularFrictionInImpulse), (DefaultValue, 1.0f), (Description, "swing perpendicular friction"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingLongPerpendicularFrictionInImpulseBraking", offsetof(CTunableSamusGrappleMovementState, fSwingLongPerpendicularFrictionInImpulseBraking), (DefaultValue, 1.5f), (Description, "swing perpendicular braking friction"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingGrappleDirMaxSpeed", offsetof(CTunableSamusGrappleMovementState, fSwingGrappleDirMaxSpeed), (DefaultValue, 10000.0f), (Description, "swing grapple dir max speed"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingGrappleDirAccel", offsetof(CTunableSamusGrappleMovementState, fSwingGrappleDirAccel), (DefaultValue, 100000.0f), (Description, "swing grapple dir forward accel"));
+    DREAD_REFLECTED_FIELD(f32, "fSwingYawSpeed", offsetof(CTunableSamusGrappleMovementState, fSwingYawSpeed), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSwingInputDesiredDistanceTime", offsetof(CTunableSamusGrappleMovementState, fSwingInputDesiredDistanceTime), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(bool, "bSwingPlayAnimations", offsetof(CTunableSamusGrappleMovementState, bSwingPlayAnimations), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fSwingImpulsePreparationTime", offsetof(CTunableSamusGrappleMovementState, fSwingImpulsePreparationTime), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fSwingKeepEnergyMaxAccel", offsetof(CTunableSamusGrappleMovementState, fSwingKeepEnergyMaxAccel), (DefaultValue, 10000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSwingMinSpeedToKeepDirection", offsetof(CTunableSamusGrappleMovementState, fSwingMinSpeedToKeepDirection), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSwingExitImpulseMinSpeedX", offsetof(CTunableSamusGrappleMovementState, fSwingExitImpulseMinSpeedX), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSwingExitImpulseMaxSpeedX", offsetof(CTunableSamusGrappleMovementState, fSwingExitImpulseMaxSpeedX), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSwingExitImpulseMinVelY", offsetof(CTunableSamusGrappleMovementState, fSwingExitImpulseMinVelY), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fToGrapplePerpFrictionInterpSpeed", offsetof(CTunableSamusGrappleMovementState, fToGrapplePerpFrictionInterpSpeed), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fToGrappleTargetDistanceInterpSpeed", offsetof(CTunableSamusGrappleMovementState, fToGrappleTargetDistanceInterpSpeed), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fGrappleDirMaxSpeedInterpSpeed", offsetof(CTunableSamusGrappleMovementState, fGrappleDirMaxSpeedInterpSpeed), (DefaultValue, 5000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fGravityMultiplier", offsetof(CTunableSamusGrappleMovementState, fGravityMultiplier), (DefaultValue, 1.25f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxHeightRatioToStartBreakImpulse", offsetof(CTunableSamusGrappleMovementState, fMaxHeightRatioToStartBreakImpulse), (DefaultValue, 0.7f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Grapple");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb0;
+bool CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSamusGrappleMovementState*>(obj)->refl_GetDynamicClass(); }
+void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_CopyConstruct(void*, const void*) {}
+void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_MoveConstruct(void*, const void*) {}
+void CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_Destroy(void* obj) { static_cast<CTunableSamusGrappleMovementState*>(obj)->~CTunableSamusGrappleMovementState(); }
+void* CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSamusGrappleMovementState::CTunableSamusGrappleMovementState::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSamusGrappleMovementState);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -89,8 +86,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSamusGrappleMovementState::CTunableSamusGrappleMovementState
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusGrappleMovementState::CTunableSamusGrappleMovementState, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusGrappleMovementState::CTunableSamusGrappleMovementState, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

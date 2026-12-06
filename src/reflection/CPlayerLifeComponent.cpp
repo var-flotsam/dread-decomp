@@ -13,13 +13,11 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CPlayerLifeComponent.h"
+#include "reflected/CPlayerLifeComponent/CTunablePlayerLifeComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
@@ -27,102 +25,102 @@ extern template const base::reflection::CType& base::reflection::PrimitiveType<f
 base::reflection::CTypedValue fn_710116a30c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011623bc(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710116a3b4(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CPlayerLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPlayerLifeComponent::refl_AddAttributes(CClass*) {}
+void CPlayerLifeComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sImpactHardAnim", 0x300, (DefaultValue, ""), (Description, "Impact hard animation"));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sHardImpactFX", 0x328, (DefaultValue, "system/fx/hits/hardimpact.bcptl"), (Description, "fx on hard impact"));
+    DREAD_REFLECTED_FIELD(CStrId, "sImpactHardAnim", offsetof(CPlayerLifeComponent, sImpactHardAnim), (DefaultValue, ""), (Description, "Impact hard animation"));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sHardImpactFX", offsetof(CPlayerLifeComponent, sHardImpactFX), (DefaultValue, "system/fx/hits/hardimpact.bcptl"), (Description, "fx on hard impact"));
     DREAD_REFLECTED_FUNCTION_OF("_m_fLifeShards_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_710116a30c);
     DREAD_REFLECTED_FUNCTION("_m_fLifeShards_SetterFunction")
         fn_71011623bc(fn, "_m_fLifeShards_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fLifeShards");
     DREAD_REFLECTED_FUNCTION_OF("StopLifeAlarmSFX", &base::reflection::TypeObject<void>::object, ByValue, fn_710116a3b4);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x520;
+bool CPlayerLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CPlayerLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CPlayerLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CPlayerLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CPlayerLifeComponent::refl_Destroy(void* obj) { static_cast<CPlayerLifeComponent*>(obj)->~CPlayerLifeComponent(); }
+struct CPlayerLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPlayerLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CPlayerLifeComponent
-DREAD_REFLECTED_CLASS(CPlayerLifeComponent, CCharacterLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CPlayerLifeComponent, CCharacterLifeComponent);
+#pragma GCC diagnostic pop
 
 // CPlayerLifeComponent::CTunablePlayerLifeComponent
-namespace CPlayerLifeComponent::CTunablePlayerLifeComponent { extern bool refl_fields_added asm("g_unk_7172a0a178"); }
-namespace CPlayerLifeComponent::CTunablePlayerLifeComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0a0a8"); }
-namespace CPlayerLifeComponent::CTunablePlayerLifeComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011644f8"); }
-namespace CPlayerLifeComponent::CTunablePlayerLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172a0a178");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0a0a8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011644f8");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_AddAttributes(CClass*) {}
+void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fVariaSuitDamageMult", 0x24, (DefaultValue, 0.75f), (Description, "Total damage factor when wearing the varia suit"));
-    DREAD_REFLECTED_FIELD(f32, "fGravitySuitDamageMult", 0x28, (DefaultValue, 0.5f), (Description, "Total damage factor when wearing the gravity suit"));
-    DREAD_REFLECTED_FIELD(f32, "fHyperSuitDamageMult", 0x2c, (DefaultValue, 0.25f), (Description, "Total damage factor when wearing the hyper suit"));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult", 0x4c, (DefaultValue, 0.8f), (Description, "Total damage factor in easy mode"));
-    DREAD_REFLECTED_FIELD(f32, "fHardModeDamageMult", 0x30, (DefaultValue, 1.5f), (Description, "Total damage factor in hard mode"));
-    DREAD_REFLECTED_FIELD(f32, "fMorphImplulseDefaultDamage", 0x34, (DefaultValue, 100.0f), (Description, "Morph impulse damage upon collision"));
-    DREAD_REFLECTED_FIELD(f32, "fOnDeathMusicsFade", 0x38, (DefaultValue, 0.0f), (Description, "fade to apply to all musics when closing"));
-    DREAD_REFLECTED_FIELD(f32, "fSlomoInterpTimeDead", 0x3c, (DefaultValue, 0.0f), (Description, "Time to reach the max slomotion on dead"));
-    DREAD_REFLECTED_FIELD(f32, "fSlomoInterpTimeRevive", 0x40, (DefaultValue, 0.0f), (Description, "Time to reach the max slomotion on player reapear"));
-    DREAD_REFLECTED_FIELD(f32, "fPlayerMaxLifeOverride", 0x44, (DefaultValue, -1.0f), (Description, "Player max life override"));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreImpact", 0x48, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Corpius", 0x50, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Kraid", 0x54, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Drogyga", 0x58, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Experiment57", 0x5c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_RavenBeak", 0x60, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_EliteChozoSoldier", 0x64, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierGhavoran", 0x68, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierElun", 0x6c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierArtaria", 0x70, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierHanubia", 0x74, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotGhavoran", 0x78, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotFerenia", 0x7c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotx2Ferenia", 0x80, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotx2Burenia", 0x84, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Escue", 0x88, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Golzuna", 0x8c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_Life", 0x90, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_LifeBig", 0x94, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_Missile", 0x98, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_MissileBig", 0x9c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_PowerBomb", 0xa0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_PowerBombBig", 0xa4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_MiniXLife", 0xa8, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_MiniXMissile", 0xac, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XYellowLife", 0xb0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XGreenMissile", 0xb4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XRedLife", 0xb8, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XRedMissile", 0xbc, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XRedPowerBomb", 0xc0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XOrangePowerBomb", 0xc4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(bool, "bEasyModeEnemyProjectileOneHit", 0xc8, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fEasyModeKraidBouncingCreatureLifeFactor", 0xcc, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fVariaSuitDamageMult", offsetof(CTunablePlayerLifeComponent, fVariaSuitDamageMult), (DefaultValue, 0.75f), (Description, "Total damage factor when wearing the varia suit"));
+    DREAD_REFLECTED_FIELD(f32, "fGravitySuitDamageMult", offsetof(CTunablePlayerLifeComponent, fGravitySuitDamageMult), (DefaultValue, 0.5f), (Description, "Total damage factor when wearing the gravity suit"));
+    DREAD_REFLECTED_FIELD(f32, "fHyperSuitDamageMult", offsetof(CTunablePlayerLifeComponent, fHyperSuitDamageMult), (DefaultValue, 0.25f), (Description, "Total damage factor when wearing the hyper suit"));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult), (DefaultValue, 0.8f), (Description, "Total damage factor in easy mode"));
+    DREAD_REFLECTED_FIELD(f32, "fHardModeDamageMult", offsetof(CTunablePlayerLifeComponent, fHardModeDamageMult), (DefaultValue, 1.5f), (Description, "Total damage factor in hard mode"));
+    DREAD_REFLECTED_FIELD(f32, "fMorphImplulseDefaultDamage", offsetof(CTunablePlayerLifeComponent, fMorphImplulseDefaultDamage), (DefaultValue, 100.0f), (Description, "Morph impulse damage upon collision"));
+    DREAD_REFLECTED_FIELD(f32, "fOnDeathMusicsFade", offsetof(CTunablePlayerLifeComponent, fOnDeathMusicsFade), (DefaultValue, 0.0f), (Description, "fade to apply to all musics when closing"));
+    DREAD_REFLECTED_FIELD(f32, "fSlomoInterpTimeDead", offsetof(CTunablePlayerLifeComponent, fSlomoInterpTimeDead), (DefaultValue, 0.0f), (Description, "Time to reach the max slomotion on dead"));
+    DREAD_REFLECTED_FIELD(f32, "fSlomoInterpTimeRevive", offsetof(CTunablePlayerLifeComponent, fSlomoInterpTimeRevive), (DefaultValue, 0.0f), (Description, "Time to reach the max slomotion on player reapear"));
+    DREAD_REFLECTED_FIELD(f32, "fPlayerMaxLifeOverride", offsetof(CTunablePlayerLifeComponent, fPlayerMaxLifeOverride), (DefaultValue, -1.0f), (Description, "Player max life override"));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreImpact", offsetof(CTunablePlayerLifeComponent, bIgnoreImpact), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Corpius", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_Corpius), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Kraid", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_Kraid), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Drogyga", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_Drogyga), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Experiment57", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_Experiment57), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_RavenBeak", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_RavenBeak), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_EliteChozoSoldier", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_EliteChozoSoldier), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierGhavoran", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoSoldierGhavoran), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierElun", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoSoldierElun), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierArtaria", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoSoldierArtaria), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoSoldierHanubia", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoSoldierHanubia), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotGhavoran", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoRobotGhavoran), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotFerenia", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoRobotFerenia), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotx2Ferenia", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoRobotx2Ferenia), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_ChozoRobotx2Burenia", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_ChozoRobotx2Burenia), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Escue", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_Escue), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDamageMult_Golzuna", offsetof(CTunablePlayerLifeComponent, fEasyModeDamageMult_Golzuna), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_Life", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_Life), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_LifeBig", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_LifeBig), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_Missile", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_Missile), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_MissileBig", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_MissileBig), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_PowerBomb", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_PowerBomb), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_PowerBombBig", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_PowerBombBig), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_MiniXLife", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_MiniXLife), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_MiniXMissile", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_MiniXMissile), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XYellowLife", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XYellowLife), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XGreenMissile", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XGreenMissile), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XRedLife", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XRedLife), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XRedMissile", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XRedMissile), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XRedPowerBomb", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XRedPowerBomb), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeDropAmountFactor_XOrangePowerBomb", offsetof(CTunablePlayerLifeComponent, fEasyModeDropAmountFactor_XOrangePowerBomb), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(bool, "bEasyModeEnemyProjectileOneHit", offsetof(CTunablePlayerLifeComponent, bEasyModeEnemyProjectileOneHit), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fEasyModeKraidBouncingCreatureLifeFactor", offsetof(CTunablePlayerLifeComponent, fEasyModeKraidBouncingCreatureLifeFactor), (DefaultValue, 1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xd0;
+bool CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunablePlayerLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Destroy(void* obj) { static_cast<CTunablePlayerLifeComponent*>(obj)->~CTunablePlayerLifeComponent(); }
+void* CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CPlayerLifeComponent::CTunablePlayerLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunablePlayerLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -133,8 +131,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CPlayerLifeComponent::CTunablePlayerLifeComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CPlayerLifeComponent::CTunablePlayerLifeComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CPlayerLifeComponent::CTunablePlayerLifeComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

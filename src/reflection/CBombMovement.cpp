@@ -9,33 +9,31 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CBombMovement.h"
+#include "reflected/CBombMovement/CTunableBombMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CBombMovement
-namespace CBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sCollisionFX", 0x480, (DefaultValue, ""), (Description, "FX to launch on collision"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CBombMovement::refl_AddAttributes(CClass*) {}
+void CBombMovement::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sCollisionFX", offsetof(CBombMovement, sCollisionFX), (DefaultValue, ""), (Description, "FX to launch on collision"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x4b8;
+bool CBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CBombMovement::refl_CopyConstruct(void*, const void*) {}
+void CBombMovement::refl_MoveConstruct(void*, const void*) {}
+void CBombMovement::refl_Destroy(void* obj) { static_cast<CBombMovement*>(obj)->~CBombMovement(); }
+void* CBombMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CBombMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -46,39 +44,39 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CBombMovement
-DREAD_REFLECTED_CLASS(CBombMovement, CWeaponMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CBombMovement, CWeaponMovement);
+#pragma GCC diagnostic pop
 
 // CBombMovement::CTunableBombMovement
-namespace CBombMovement::CTunableBombMovement { extern bool refl_fields_added asm("g_unk_7172753b08"); }
-namespace CBombMovement::CTunableBombMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172753ad0"); }
-namespace CBombMovement::CTunableBombMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100aa9c14"); }
-namespace CBombMovement::CTunableBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172753b08");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172753ad0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100aa9c14");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CBombMovement::CTunableBombMovement::refl_AddAttributes(CClass*) {}
+void CBombMovement::CTunableBombMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fTimeToExplode", 0x24, (DefaultValue, 0.81f), (Description, "Time it takes for the bomb to explode after it's been placed"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0x28, (DefaultValue, 100.0f), (Description, "Final explosion radius to hit entities other than the player"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadiusPlayer", 0x2c, (DefaultValue, 100.0f), (Description, "Final explosion radius to hit player"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionExpansionTime", 0x30, (DefaultValue, 0.35f), (Description, "Time it takes for the explosion radius to get to the final one"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", 0x34, (DefaultValue, 0.5f), (Description, "Time after bomb explodes until it can be deployed again (includes the time it takes for the bomb to expand)"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToExplode", offsetof(CTunableBombMovement, fTimeToExplode), (DefaultValue, 0.81f), (Description, "Time it takes for the bomb to explode after it's been placed"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableBombMovement, fExplosionRadius), (DefaultValue, 100.0f), (Description, "Final explosion radius to hit entities other than the player"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadiusPlayer", offsetof(CTunableBombMovement, fExplosionRadiusPlayer), (DefaultValue, 100.0f), (Description, "Final explosion radius to hit player"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionExpansionTime", offsetof(CTunableBombMovement, fExplosionExpansionTime), (DefaultValue, 0.35f), (Description, "Time it takes for the explosion radius to get to the final one"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", offsetof(CTunableBombMovement, fExplosionLifeTime), (DefaultValue, 0.5f), (Description, "Time after bomb explodes until it can be deployed again (includes the time it takes for the bomb to expand)"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CBombMovement::CTunableBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CBombMovement::CTunableBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CBombMovement::CTunableBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunableBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CBombMovement::CTunableBombMovement::refl_CopyConstruct(void*, const void*) {}
+void CBombMovement::CTunableBombMovement::refl_MoveConstruct(void*, const void*) {}
+void CBombMovement::CTunableBombMovement::refl_Destroy(void* obj) { static_cast<CTunableBombMovement*>(obj)->~CTunableBombMovement(); }
+void* CBombMovement::CTunableBombMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CBombMovement::CTunableBombMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CBombMovement::CTunableBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -89,8 +87,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CBombMovement::CTunableBombMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CBombMovement::CTunableBombMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CBombMovement::CTunableBombMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

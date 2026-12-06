@@ -9,34 +9,32 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassMagnetSurfaceHuskComponent.h"
+#include "reflected/CCharClassMagnetSurfaceHuskComponent/CTunableCharClassMagnetSurfaceHuskComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassMagnetSurfaceHuskComponent
-namespace CCharClassMagnetSurfaceHuskComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sHuskName", 0x58, (DefaultValue, CStrId("cover_magnet_cv_002_HUSK", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sBrokenHuskName", 0x60, (DefaultValue, CStrId("cover_magnet_cv_002", true)));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassMagnetSurfaceHuskComponent::refl_AddAttributes(CClass*) {}
+void CCharClassMagnetSurfaceHuskComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sHuskName", offsetof(CCharClassMagnetSurfaceHuskComponent, sHuskName), (DefaultValue, CStrId("cover_magnet_cv_002_HUSK", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sBrokenHuskName", offsetof(CCharClassMagnetSurfaceHuskComponent, sBrokenHuskName), (DefaultValue, CStrId("cover_magnet_cv_002", true)));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CCharClassMagnetSurfaceHuskComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassMagnetSurfaceHuskComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassMagnetSurfaceHuskComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassMagnetSurfaceHuskComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassMagnetSurfaceHuskComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassMagnetSurfaceHuskComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassMagnetSurfaceHuskComponent::refl_Destroy(void* obj) { static_cast<CCharClassMagnetSurfaceHuskComponent*>(obj)->~CCharClassMagnetSurfaceHuskComponent(); }
+void* CCharClassMagnetSurfaceHuskComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassMagnetSurfaceHuskComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassMagnetSurfaceHuskComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassMagnetSurfaceHuskComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -47,36 +45,36 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassMagnetSurfaceHuskComponent
-DREAD_REFLECTED_CLASS(CCharClassMagnetSurfaceHuskComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassMagnetSurfaceHuskComponent, CCharClassComponent);
+#pragma GCC diagnostic pop
 
 // CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent
-namespace CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent { extern bool refl_fields_added asm("g_unk_7172737a30"); }
-namespace CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172737a00"); }
-namespace CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100923aa8"); }
-namespace CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172737a30");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172737a00");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100923aa8");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_AddAttributes(CClass*) {}
+void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRespawn", 0x24, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRespawnAfterMagnet", 0x28, (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRespawn", offsetof(CTunableCharClassMagnetSurfaceHuskComponent, fTimeToRespawn), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRespawnAfterMagnet", offsetof(CTunableCharClassMagnetSurfaceHuskComponent, fTimeToRespawnAfterMagnet), (DefaultValue, 0.5f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MagnetSurfaceHusk");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassMagnetSurfaceHuskComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassMagnetSurfaceHuskComponent*>(obj)->~CTunableCharClassMagnetSurfaceHuskComponent(); }
+void* CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassMagnetSurfaceHuskComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -87,5 +85,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassMagnetSurfaceHuskComponent::CTunableCharClassMagnetSurfaceHuskComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

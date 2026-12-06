@@ -5,28 +5,20 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/CChozoWarriorXUltimateGrabAttack.h"
+#include "reflected/CChozoWarriorXUltimateGrabAttack/CTunableChozoWarriorXUltimateGrabAttack.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CChozoWarriorXUltimateGrabAttack
-namespace CChozoWarriorXUltimateGrabAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x718;
+void CChozoWarriorXUltimateGrabAttack::refl_AddAttributes(CClass*) {}
+void CChozoWarriorXUltimateGrabAttack::refl_AddFields(CClass*) {}
+bool CChozoWarriorXUltimateGrabAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CChozoWarriorXUltimateGrabAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CChozoWarriorXUltimateGrabAttack::refl_TypeOf(const void* obj) { return *static_cast<const CChozoWarriorXUltimateGrabAttack*>(obj)->refl_GetDynamicClass(); }
+void CChozoWarriorXUltimateGrabAttack::refl_Destroy(void* obj) { static_cast<CChozoWarriorXUltimateGrabAttack*>(obj)->~CChozoWarriorXUltimateGrabAttack(); }
+struct CChozoWarriorXUltimateGrabAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CChozoWarriorXUltimateGrabAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -37,24 +29,20 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CChozoWarriorXUltimateGrabAttack
-DREAD_REFLECTED_CLASS(CChozoWarriorXUltimateGrabAttack, CChozoWarriorAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CChozoWarriorXUltimateGrabAttack, CChozoWarriorAttack);
 
 // CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack
-namespace CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls);
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+void CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_AddAttributes(CClass*) {}
+bool CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableChozoWarriorXUltimateGrabAttack*>(obj)->refl_GetDynamicClass(); }
+void CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_CopyConstruct(void*, const void*) {}
+void CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_MoveConstruct(void*, const void*) {}
+void CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_Destroy(void* obj) { static_cast<CTunableChozoWarriorXUltimateGrabAttack*>(obj)->~CTunableChozoWarriorXUltimateGrabAttack(); }
+void* CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableChozoWarriorXUltimateGrabAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -65,5 +53,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack
-DREAD_REFLECTED_CLASS(CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CChozoWarriorXUltimateGrabAttack::CTunableChozoWarriorXUltimateGrabAttack, base::tunable::CTunable);
