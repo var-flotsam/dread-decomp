@@ -7,6 +7,7 @@
 
 #include "reflected/CGameObject.h"
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -28,10 +29,15 @@ public:
     struct refl_Description;
     ~CCameraFX() override;
     base::global::CStrId sID;  // 0x10
-    u8 pad_0x18[0x1c];
+    base::math::CVector3D direction;  // 0x18: the direction the effect is played in, in the camera's axes (the name is inferred, from PlayDirectionalCameraFXPreset)
+    base::math::CVector3D origin;  // 0x24: where the effect comes from, for the shakes' attenuation range (the name is inferred)
+    bool has_origin;  // 0x30: whether origin is set (the name is inferred)
 };
 static_assert(sizeof(CCameraFX) == 0x38, "CCameraFX size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCameraFX, sID) == 0x10, "CCameraFX::sID");
+static_assert(offsetof(CCameraFX, direction) == 0x18, "CCameraFX::direction");
+static_assert(offsetof(CCameraFX, origin) == 0x24, "CCameraFX::origin");
+static_assert(offsetof(CCameraFX, has_origin) == 0x30, "CCameraFX::has_origin");
 #pragma GCC diagnostic pop
