@@ -60,6 +60,64 @@ void refl_AddFields(CClass* cls) {
             ("game::CNode", 0xFFFFFFFF, "bOn", "fn_710000d228()"),
         ])
 
+    def test_members_of_a_handwritten_function(self):
+        source = '''void fn_7100000200(CClass* cls) {
+    CVariable* field0 = AddReflectedField(cls, CStrId("fSpeed", true), base::reflection::ValueType<f32>(), 0x124, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("bOn", true), fn_710000d228(), 0xffffffff, -1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("eKind", true), &base::reflection::TypeObject<EKind>::object, 0x20, -1, -1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("x", true), base::reflection::ValueType<Unknown>(), 0x28, -1, -1);
+}
+void fn_7100000300(CClass* cls) {
+    CVariable* field0 = AddReflectedField(cls, CStrId("sName", true), fn_7100000abc(), 0x10, -1, -1);
+}
+'''
+        self.assertEqual(gen_fields.handwritten_members(source, {0x7100000200: "game::CNode"}), [
+            ("game::CNode", 0x124, "fSpeed", "fn_710000abbc()"),
+            ("game::CNode", 0xFFFFFFFF, "bOn", "fn_710000d228()"),
+            ("game::CNode", 0x20, "eKind", "EKind"),
+            ("game::CNode", 0x28, "x", "base::reflection::ValueType<Unknown>()"),
+        ])
+
+    def test_handwritten_macros_casts_and_type_objects(self):
+        source = '''void fn_7100000200(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sName", 0x10, (DefaultValue, CStrId(base::global::CStrId::Empty())));
+    CVariable* type = AddReflectedField(cls, CStrId("eType", true), reinterpret_cast<CType*>(&base::reflection::TypeObject<EKind>::object), 0x18, -1, -1);
+    CVariable* path = AddReflectedField(cls, CStrId("sPath", true), base::reflection::ValueType<CFilePathStrId>(), 0x20, -1, -1);
+    CVariable* link = AddReflectedField(cls, CStrId("wpLink", true),
+                                        TypeOf(g_unk_7101d00010), 0x28, -1, -1);
+}
+'''
+        self.assertEqual(sorted(gen_fields.handwritten_members(source, {0x7100000200: "game::CNode"})), [
+            ("game::CNode", 0x10, "sName", "fn_7100009658()"),
+            ("game::CNode", 0x18, "eType", "EKind"),
+            ("game::CNode", 0x20, "sPath", "fn_710000ad9c()"),
+            ("game::CNode", 0x28, "wpLink", "&g_unk_7101d00010"),
+        ])
+
+    def test_a_class_with_an_unspelled_member_is_held(self):
+        rows = [("game::CNode", 0x10, "fSpeed", "f32"), ("game::CNode", 0xFFFFFFFF, "eMode", "EMode"),
+                ("game::COther", 0x10, "fSpeed", "f32"), ("game::COther", 0x14, "eKind", "EKind")]
+        # a property's type is not laid out; an unknown type at an offset holds the class back
+        self.assertEqual(gen_fields.unspelled(rows, lambda e: e), {"game::COther"})
+
+    def test_a_getter_then_object_type_is_the_getter(self):
+        text = ("void fn_7100000400(CClass* cls) {\n"
+                '    AddReflectedField(cls, CStrId("tConfig", true), (fn_7100db5c98(), &g_unk_7101e00010), 0x18, '
+                "nullptr);\n"
+                "}\n")
+        self.assertEqual(gen_fields.handwritten_members(text, {0x7100000400: "game::CTunable"}),
+                         [("game::CTunable", 0x18, "tConfig", "fn_7100db5c98()")])
+        self.assertEqual(gen_fields.unread(text, {0x7100000400: "game::CTunable"}), set())
+
+    def test_a_field_not_read_holds_the_class(self):
+        text = ("void fn_7100000400(CClass* cls) {\n"
+                '    AddReflectedField(cls, CStrId("fSpeed", true), fn_7100000abc(), 0x10, nullptr);\n'
+                '    AddReflectedField(cls, CStrId("tOdd", true), MakeType(a, b), 0x18, nullptr);\n'
+                "}\n")
+        add_fields = {0x7100000400: "game::CNode"}
+        self.assertEqual(len(gen_fields.handwritten_members(text, add_fields)), 1)
+        self.assertEqual(gen_fields.unread(text, add_fields), {"game::CNode"})
+
     def test_type_names(self):
         getters = gen_fields.getter_names([{"type": "int", "getter": "0x7100000111"}, {"type": "x", "getter": ""}],
                                           [TYPE_SOURCE])
