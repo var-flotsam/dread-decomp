@@ -268,7 +268,7 @@ void* fn_7100e944bc(UnkKeyOwner_b0200* self, const CStrId* key, void* arg) {
     return node->value;
 }
 
-struct UnkSetFlagDef_b0200 : UnkIdSource {
+struct UnkSetFlagDef_b0200 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };
@@ -296,7 +296,7 @@ void fn_7100e9cbac(void* world, const CStrId* current, CStrId* id, bool flag) {
     }
 }
 
-struct UnkNamedId_b0200 : UnkIdSource {
+struct UnkNamedId_b0200 : GameBBPropDef {
     u64 field_0x8;
     CGameBBPropID qid;
 };
@@ -422,7 +422,7 @@ UnkIdValuesVector_b0200* fn_7100eafb70(UnkIdValuesVector_b0200* self, const UnkI
 
 struct UnkDoorRegistry_b61;
 
-struct UnkNamedDef_b0200c : UnkIdSource {
+struct UnkNamedDef_b0200c : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };

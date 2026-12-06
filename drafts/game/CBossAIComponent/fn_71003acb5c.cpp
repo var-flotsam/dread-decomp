@@ -21,7 +21,7 @@ using base::global::CStrId;
 
 UnkVec3f fn_71008a32f8(UnkLuaNode_b0160* node);
 
-struct UnkBossNamedDef_l3acb5c : UnkIdSource {
+struct UnkBossNamedDef_l3acb5c : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };

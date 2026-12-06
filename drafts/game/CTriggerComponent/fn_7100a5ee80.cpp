@@ -140,7 +140,7 @@ static inline void WriteDone(UnkTriggerComponent_la5ee80* self, UnkTriggerCondit
     UnkQualifiedName* name = &self->qualified_name;
     if (!name->str || !name->str[0]) {
         CStrId prefix = self->prefix;
-        fn_7100ae9d7c(name, reinterpret_cast<UnkIdSource*>(&g_unk_717274d6f0), prefix);
+        fn_7100ae9d7c(name, reinterpret_cast<GameBBPropDef*>(&g_unk_717274d6f0), prefix);
     }
     const UnkSubId_7100fc4b34& id = fn_71003327a4(name, &condition->name);
     CBlackboard::CSection* section = fn_71010472e0(&manager->field_0x968, scenario);

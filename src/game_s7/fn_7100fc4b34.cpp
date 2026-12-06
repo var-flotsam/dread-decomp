@@ -20,7 +20,7 @@
 using namespace unk_prop;
 
 // A definition's qualified id (game/UnkGameBlackboard.h), built on first use (as in fn_710092f204).
-struct UnkDef_7100fc4b34 : UnkIdSource {
+struct UnkDef_7100fc4b34 : GameBBPropDef {
     u64 field_0x8;
     CGameBBPropID qid;
 };
@@ -41,7 +41,7 @@ static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
 
 // A definition whose qualified id is kept as a string (built by fn_7100ae9d7c), with named
 // sub-ids looked up in a map (fn_71003327a4).
-struct UnkNamedDef_7100fc4b34 : UnkIdSource {
+struct UnkNamedDef_7100fc4b34 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };

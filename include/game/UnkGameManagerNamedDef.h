@@ -4,7 +4,7 @@
 
 // A definition whose qualified id is kept as a string, with named sub-ids looked up in a map
 // (fn_71003327a4, game/UnkSubId_7100fc4b34.h).
-struct UnkGameManagerNamedDef : UnkIdSource {
+struct UnkGameManagerNamedDef : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };

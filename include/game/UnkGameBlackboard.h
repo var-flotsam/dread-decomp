@@ -7,23 +7,39 @@
 // prefix, the definition's group id (vtable slot 0x20) and its own id (slot 0x28), with the
 // definition itself after it. tools/tu_map.py puts the builder fn_7100ae9a10 in the
 // CGameBlackboard unit (1647). CGameBBPropID's name is reflection's and its layout is its reflected
-// functions' (below); UnkIdSource and UnkQualifiedName are placeholders, with only what the callers
-// share spelled out.
+// functions' (below); GameBBPropDef's name is inferred; UnkQualifiedName is a placeholder, with only
+// what the callers share spelled out.
 
 #include "base/global/CStrId.h"
 
-// The object a qualified id names: its group id (vf_0x20) and its own id (vf_0x28). A placeholder: the
-// game code has no RTTI, no reflected type is shown to be this one (gameeditor::TPropertyId is reflected
-// as a type, but nothing ties it to these objects: its getters are used only by reflection's own
-// descriptors), and no string names it. Its implementations are the registered property objects
-// (UnkPropertyEx<> in game/UnkTUProperty.h) and the definitions that derive from this in the sources.
-struct UnkIdSource {
+namespace base::reflection {
+class CType;
+}
+
+// A game blackboard property's definition: the object a CGameBBPropID names. The name is inferred (no
+// RTTI, reflected type or string names the class; gameeditor::TPropertyId is reflected, but nothing ties
+// it to these objects). It rests on what the objects are: the named property statics the units' static
+// initialisers build (UnkPropertyEx<> in game/UnkTUProperty.h, whose first two words, the vtable and the
+// link into the global list g_unk_71726db788, are UnkPropertyHead in game/UnkTUSymbols.h), each with a
+// property name ("ITEM_MAX_LIFE", "TotalPlayTime", ...), the reflected type of its value and a word,
+// grouped under a section id set just before them ("MISSION_LOG", "CHOZO_ARCHIVES", "GALLERY", ...: the
+// sections of the blackboard). The slots, read in the property classes' vtables (0x7101a45fa0 and the
+// item unit's 0x7101a97640 to 0x7101a977f8): vf_0x20 returns the section id (the empty id for properties
+// with none), vf_0x28 the name (+0x28), vf_0x30 the value's type (+0x30), vf_0x38 the word (+0x38) and
+// vf_0x40 a hash of the four; vf_0x10 and vf_0x18 answer the static initialisers' two checks
+// (InitPropertyEx), both false in the classes read. fn_7100ae9a10 and fn_7100ae9d7c join a prefix, the
+// section and the name into the property's qualified id. The derived definitions in the sources are the
+// same objects seen with their qualified id (+0x10).
+struct GameBBPropDef {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual const base::global::CStrId& vf_0x20();
-    virtual const base::global::CStrId& vf_0x28();
+    virtual const base::global::CStrId& vf_0x20();  // the section id
+    virtual const base::global::CStrId& vf_0x28();  // the property's name
+    virtual const base::reflection::CType* vf_0x30();  // the value's type
+    virtual u32 vf_0x38();
+    virtual u32 vf_0x40();  // a hash of the section, the name, the type and the word
 };
 
 // A blackboard property's id: an id of the form "prefix:group:own" (empty parts and their ':' left
@@ -36,13 +52,13 @@ struct UnkIdSource {
 class CGameBBPropID {
 public:
     base::global::CStrId id;
-    UnkIdSource* source;
+    GameBBPropDef* source;
 };
 
 // Builds `self` for `source`: joins `prefix`, the source's group id and its own id with ':'
 // (skipping empty parts) into a string, interns it as `self->id` and stores the source
 // (src/game/CGameBlackboard/fn_7100ae9a10.cpp).
-void fn_7100ae9a10(CGameBBPropID* self, UnkIdSource* source, const base::global::CStrId& prefix);
+void fn_7100ae9a10(CGameBBPropID* self, GameBBPropDef* source, const base::global::CStrId& prefix);
 
 // A qualified id kept as a string with inline storage (0xc8 bytes: the string, whose data pointer
 // is first, and the buffer after it) and the object it names. Built by fn_7100ae9d7c; callers
@@ -50,9 +66,9 @@ void fn_7100ae9a10(CGameBBPropID* self, UnkIdSource* source, const base::global:
 struct UnkQualifiedName {
     const char* str;
     u8 unk_0x8[0xc0];
-    UnkIdSource* source;
+    GameBBPropDef* source;
 };
 
 // Sets `self->source` and appends "prefix:group:own" to the string (empty prefix and group left
 // out, with their ':'), as fn_7100ae9a10 does for an id (src/game/CGameBlackboard.cpp).
-void fn_7100ae9d7c(UnkQualifiedName* self, UnkIdSource* source, const base::global::CStrId& prefix);
+void fn_7100ae9d7c(UnkQualifiedName* self, GameBBPropDef* source, const base::global::CStrId& prefix);

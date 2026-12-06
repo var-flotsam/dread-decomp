@@ -245,7 +245,7 @@ void fn_7100ea585c(UnkMmOwner_b0199* self) {
     CStrId section_id = fn_7100dfbda4(manager, self->field_0x110);
     CGameBBPropID* qualified = reinterpret_cast<CGameBBPropID*>(g_unk_71727ca190.field_0x10);
     if (qualified->id.data == &g_string_pool->empty)
-        fn_7100ae9a10(qualified, reinterpret_cast<UnkIdSource*>(&g_unk_71727ca190), base::global::CStrId::Empty());
+        fn_7100ae9a10(qualified, reinterpret_cast<GameBBPropDef*>(&g_unk_71727ca190), base::global::CStrId::Empty());
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {
         if (!manager->field_0x968.field_0xe8) {
             UnkTypedValue v;
@@ -258,7 +258,7 @@ void fn_7100ea585c(UnkMmOwner_b0199* self) {
 
 // ---- fn_7100e9b6ac ----
 // Stores true under the sub-id of the given name in the minimap section of the blackboard.
-struct UnkNamedDef_b0199 : UnkIdSource {
+struct UnkNamedDef_b0199 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };
