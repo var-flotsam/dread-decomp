@@ -37,3 +37,6 @@ base::global::CRntVector<std::unique_ptr<CEnemyPreset>>,0x28,0x8,game/EnemyPrese
 ELinkType,0x4,0x4,enum class ELinkType : u32;,"A reflected enum at namespace scope (the eLinkType of ICharClassFXCreateAndLinkEvent, CCharClassFXCreateTrailEvent and CCharClassFXLinkEvent), not SLinkType::ELinkType: declared opaque as src/reflection_types/ declares it (tools/gen_types.py, enum_declaration)."
 AnimTimeUnit,0x4,0x4,game/AnimTime.h,"The unit of a time on an animation's clock (frames 0, seconds 1, fraction 2), defined in game/AnimTime.h: CCharClassTweakActionBaseTrack's maintain_frame_mode."
 SamusMovementOffsetMode,0x4,0x4,game/SamusMovementOffsetMode.h,"How CSamusMovementState::CParams's offset is applied (its offset_mode), defined in game/SamusMovementOffsetMode.h."
+DamageRequest,0x100,0x8,game/DamageRequest.h,"The record of one hit's damage (CWeaponMovement's damage and hit_damage), laid out by hand in game/DamageRequest.h: not reflected, built in tools/tu_map.py unit 1370."
+base::global::CRntVector<WeaponHit>,0x28,0x8,game/WeaponHit.h,"The actors a weapon has hit (CWeaponMovement's hits); game/WeaponHit.h lays the element out and brings the array."
+CCharClassWeaponMovement*,0x8,0x8,class CCharClassWeaponMovement;,"A weapon movement's character class (CWeaponMovement's char_class); the movement's header needs only the name."
