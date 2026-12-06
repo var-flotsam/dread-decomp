@@ -33,8 +33,8 @@ public:
     f32 fAttMaxRange;  // 0x3c
     f32 fAttRange;  // 0x40
     base::global::CStrId sAttRangeFunction;  // 0x48
-    f32 field_0x50;  // 0x50: the time the shake has run; over fTime, where on its curve it is
-    bool field_0x54;  // 0x54: set once the shake has stopped
+    f32 elapsed;  // 0x50: the time the shake has run; over fTime, where on its curve it is (the name is inferred)
+    bool stopped;  // 0x54: set once the shake has run its time (the name is inferred)
 };
 static_assert(sizeof(CCameraFX_Shake) == 0x58, "CCameraFX_Shake size");
 #pragma GCC diagnostic push
@@ -44,6 +44,6 @@ static_assert(offsetof(CCameraFX_Shake, fAttMinRange) == 0x38, "CCameraFX_Shake:
 static_assert(offsetof(CCameraFX_Shake, fAttMaxRange) == 0x3c, "CCameraFX_Shake::fAttMaxRange");
 static_assert(offsetof(CCameraFX_Shake, fAttRange) == 0x40, "CCameraFX_Shake::fAttRange");
 static_assert(offsetof(CCameraFX_Shake, sAttRangeFunction) == 0x48, "CCameraFX_Shake::sAttRangeFunction");
-static_assert(offsetof(CCameraFX_Shake, field_0x50) == 0x50, "CCameraFX_Shake::field_0x50");
-static_assert(offsetof(CCameraFX_Shake, field_0x54) == 0x54, "CCameraFX_Shake::field_0x54");
+static_assert(offsetof(CCameraFX_Shake, elapsed) == 0x50, "CCameraFX_Shake::elapsed");
+static_assert(offsetof(CCameraFX_Shake, stopped) == 0x54, "CCameraFX_Shake::stopped");
 #pragma GCC diagnostic pop

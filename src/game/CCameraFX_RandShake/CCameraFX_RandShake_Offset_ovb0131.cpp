@@ -1,5 +1,5 @@
 // CCameraFX_RandShake's unit (tools/tu_map.py unit 2699): the random shake offset. Its strength is the
-// curve sFunction read at the share of the run that has passed (field_0x50 over fTime; fn_7100076020 as
+// curve sFunction read at the share of the run that has passed (elapsed over fTime; fn_7100076020 as
 // in src/game/CCameraFX_Shake/CCameraFX_Shake_Falloff_ovb0108.cpp), 1 without a curve; the offset
 // (field_0x68, field_0x74) is three random values in [-fDistance, fDistance] and one between fTwist and
 // its negation, each times the strength. fn_71010f27c0 resets and rolls it after the base reset
@@ -25,7 +25,7 @@ static inline f32 RandRange(f32 lo, f32 hi) {
 static inline f32 CurveStrength(CCameraFX_RandShake* self) {
     if (self->sFunction.data == &g_string_pool->empty)
         return 1.0f;
-    f32 t = self->field_0x50 / self->fTime;
+    f32 t = self->elapsed / self->fTime;
     return fn_7100076020(t, self->sFunction.Text());
 }
 
