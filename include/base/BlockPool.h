@@ -13,7 +13,7 @@ namespace base {
 
 // An allocator handing out blocks of a buffer taken from `parent`. Its virtual table (0x7101a1a4c8,
 // address point +0x10) has 26 slots: the 25 of the allocator interface (base/global/CRntVector.h) and
-// one of its own, GetParent. Each slot function with a role is declared below under its address. No
+// one of its own, GetParent. Each slot function is declared below, in table order, under its address. No
 // other table derives from it, so the class is final: its owners destroy it directly
 // (`pool->~BlockPool()`), never through the table.
 struct BlockPool final : IAllocator {  // vtable g_unk_7101a1a4c8
@@ -44,8 +44,12 @@ struct BlockPool final : IAllocator {  // vtable g_unk_7101a1a4c8
     u64 GetAllocationSize(void* ptr) override;
     // Slot 11 (0x7100075730): whether `ptr` is in the buffer.
     bool Contains(const void* ptr) override;
-    // Slots 12 to 14 (0x7100075758 to 0x7100075760) and 22 and 23 (0x71000757e0, 0x71000757e8) are the
-    // interface's documented unknowns: the pool's do nothing or return 0, and are not redeclared here.
+    // Documented unknown (base::IAllocator::vf_0x60): slot 12, empty here (0x7100075758).
+    void vf_0x60() override;
+    // Documented unknown (base::IAllocator::vf_0x68): slot 13, empty here (0x710007575c).
+    void vf_0x68() override;
+    // Documented unknown (base::IAllocator::vf_0x70): slot 14, empty here (0x7100075760).
+    void vf_0x70() override;
     // Slots 15 and 17 (0x7100075764, 0x7100075774): `used_blocks`; slot 16 (0x710007576c) clears it.
     u32 GetUsedBlockCount() override;
     void ResetUsedBlockCount() override;
@@ -57,6 +61,10 @@ struct BlockPool final : IAllocator {  // vtable g_unk_7101a1a4c8
     u64 GetUsedSize() override;
     // Slot 21 (0x71000757d8): `blocks.size`, the buffer size.
     u64 GetTotalSize() override;
+    // Documented unknown (base::IAllocator::vf_0xb0): slot 22, returns 0 here (0x71000757e0).
+    u64 vf_0xb0() override;
+    // Documented unknown (base::IAllocator::vf_0xb8): slot 23, returns 0 here (0x71000757e8).
+    u64 vf_0xb8() override;
     // Slot 24 (0x71000757f0): `blocks.elem`, the block size.
     u64 GetMaxAllocationSize() override;
     // Slot 25 (0x71000757f8), the pool's own: `parent`, the allocator its buffer came from. Nothing calls
