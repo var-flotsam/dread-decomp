@@ -4,7 +4,10 @@
 A reflected class registers each of its members with a name, a type and an offset
 (tools/refl_attrs.py reconstructs those functions; they are in src/reflection/). This reads them back
 out of the generated sources into one table, so a layout can be looked up instead of derived again in
-every file that touches the class: 6,087 members of 1,135 classes on 2.1.0.
+every file that touches the class: 6,087 members of 1,135 classes on 2.1.0. A class the generated sources
+register no field of, whose member-field function a hand-written source defines (`void fn_<addr>(CClass* cls)`,
+named `<class>::refl_AddFields` in data/functions/), is read from there, once every member type it lays out
+at an offset is one tools/gen_classes.py can spell; until then it is held back and named in the output.
 
 data/reflection_fields.csv columns: class,offset,name,type
   type: the member's reflected type by name, when its type expression is a getter that
@@ -33,7 +36,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "reflection_fields.csv"
 TYPES = ROOT / "data" / "reflection_types.csv"
-FIELD = re.compile(r'AddReflectedField\(cls, CStrId\("([^"]+)", true\), ([^,]+), (0x[0-9a-f]+|\d+), ')
+# The type is an expression without a comma, or (hand-written sources) a parenthesised comma expression that
+# calls the type's getter and then names its type object: `(fn_<getter>(), &g_unk_<object>)`.
+FIELD = re.compile(r'AddReflectedField\(cls, CStrId\("([^"]+)", true\),\s+(\([^()]*\(\), [^,()]+\)|[^,]+), '
+                   r'(0x[0-9a-f]+|\d+), ')
 FUNCTION = re.compile(r"^void fn_(71[0-9a-f]{8})\((?:base::reflection::)?CClass\* cls\) \{\n(.*?)^\}", re.M | re.S)
 GETTER = re.compile(r"DREAD_REFL_(?:ROOT_)?CLASS_GETTER(?:_INLINE_NAME)?\(([^)]*)\)")
 NAMED = re.compile(r'(?:PointerTypeGetter|PrimitiveTypeDescription)<UnkRefl_fn_(71[0-9a-f]{8})>(?: : [^{]*)? \{\s*static constexpr const char\* name = "([^"]*)";')
@@ -95,6 +101,86 @@ def members(text: str) -> list[tuple[str, int, str, str]]:
             body = OFFSETOF.sub(lambda o: hex(offsets[(cls, o.group(1))]), m.group(2))
             out += readable_members(cls, body)
     return out
+
+
+# Generated sources: a class's member-field function there is read above, never as hand-written.
+GENERATED = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")
+
+
+def add_fields_functions() -> dict[int, str]:
+    """{address: class} of the functions data/functions/ names `<class>::refl_AddFields`."""
+    out = {}
+    for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
+        with f.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                m = re.fullmatch(r"(.+)::refl_AddFields", r["name"])
+                if m:
+                    out[int(r["address"], 16)] = m.group(1)
+    return out
+
+
+VALUE_TYPE = re.compile(r"base::reflection::ValueType<(.+)>\(\)")
+TYPE_OBJECT = re.compile(r"(?:reinterpret_cast<(?:base::reflection::)?CType\*>\()?"
+                         r"&base::reflection::TypeObject<(\w+)>::object\)?")
+TYPE_OF = re.compile(r"TypeOf\((g_unk_71[0-9a-f]{8})\)")
+GETTER_THEN_OBJECT = re.compile(r"\((fn_71[0-9a-f]{8}\(\)), &g_unk_71[0-9a-f]{8}\)")
+
+
+def handwritten_type(expr: str) -> str:
+    """A hand-written field's type expression as the generated sources have it: `ValueType<T>()` as the
+    getter tools/refl_attrs.py spells T with (by its full name or its last part), `&TypeObject<E>::object`
+    (or a cast of it to CType*) as the enum's name, `TypeOf(g_unk_<addr>)` as `&g_unk_<addr>`,
+    `(fn_<getter>(), &g_unk_<object>)` as the getter's call; else unchanged."""
+    import refl_attrs
+
+    m = GETTER_THEN_OBJECT.fullmatch(expr)
+    if m:
+        return m.group(1)
+    m = VALUE_TYPE.fullmatch(expr)
+    if m:
+        by_name = {v: k for k, v in refl_attrs.FIELD_TYPES.items()}
+        by_short = {v.split("::")[-1]: k for k, v in refl_attrs.FIELD_TYPES.items()}
+        getter = by_name.get(m.group(1)) or by_short.get(m.group(1))
+        return f"fn_{getter:x}()" if getter else expr
+    m = TYPE_OBJECT.fullmatch(expr)
+    if m:
+        return m.group(1)
+    m = TYPE_OF.fullmatch(expr)
+    return f"&{m.group(1)}" if m else expr
+
+
+def handwritten_members(text: str, add_fields: dict[int, str]) -> list[tuple[str, int, str, str]]:
+    """(class, offset, member, type expression) for the member-field functions a hand-written source defines
+    by address (`void fn_<addr>(CClass* cls)`: the long form, the field macros of the readable form, or
+    both), when data/functions/ names the address a class's refl_AddFields."""
+    out = []
+    for m in FUNCTION.finditer(text):
+        cls = add_fields.get(int(m.group(1), 16))
+        if cls:
+            out += [(c, off, member, handwritten_type(expr))
+                    for c, off, member, expr in readable_members(cls, m.group(2))]
+    return out
+
+
+def unread(text: str, add_fields: dict[int, str]) -> set[str]:
+    """The classes of the hand-written member-field functions in `text` with a field call or field line
+    handwritten_members cannot read: a partial read would lay the class out without the member."""
+    out = set()
+    for m in FUNCTION.finditer(text):
+        cls = add_fields.get(int(m.group(1), 16))
+        if cls:
+            calls = m.group(2).count("AddReflectedField(cls,") + len(FIELD_LINE.findall(m.group(2)))
+            if calls > len(readable_members(cls, m.group(2))):
+                out.add(cls)
+    return out
+
+
+def unspelled(rows: list[tuple[str, int, str, str]], name_of) -> set[str]:
+    """The classes among `rows` (class, offset, member, type expression) with a member at an offset whose type
+    (named by `name_of`) tools/gen_classes.py cannot spell (data/class_member_types.csv has no row for it)."""
+    import gen_classes
+
+    return {c for c, off, _m, expr in rows if off != 0xFFFFFFFF and gen_classes.member_type(name_of(expr)) is None}
 
 
 def getter_names(type_rows: list[dict], type_sources: list[str]) -> dict[int, str]:
@@ -292,11 +378,35 @@ def main() -> int:
     found = []
     for p in sorted((ROOT / "src" / "reflection").glob("*.cpp")):
         found += members(p.read_text(encoding="utf-8"))
+    # A class whose member-field function is hand-written (outside the generated sources), for a class
+    # the generated ones register no field of.
+    generated_classes = {r[0] for r in found}
+    add_fields = {a: c for a, c in add_fields_functions().items() if c not in generated_classes}
+    handwritten, partial = [], set()
+    for p in sorted((ROOT / "src").rglob("*.cpp")):
+        if p.relative_to(ROOT / "src").parts[0] in GENERATED:
+            continue
+        text = p.read_text(encoding="utf-8")
+        if "AddReflectedField(cls, " in text:
+            handwritten += handwritten_members(text, add_fields)
+            partial |= unread(text, add_fields)
+    found += handwritten
     if args.version:
         unnamed = {int(m.group(1), 16) for _c, _o, _m, e in found
                    for m in [re.fullmatch(r"&g_unk_(71[0-9a-f]{8})", e)] if m} - set(objects)
         for obj, name in built_objects(args.version, unnamed).items():
             objects.setdefault(obj, name)
+    # Until every member type of a hand-written class is spelled (data/class_member_types.csv), its rows are
+    # left out: tools/gen_classes.py would otherwise drop the header it has (and its subclasses') today.
+    # A class with a field this tool cannot read is held the same way: its read would be partial.
+    held = unspelled(handwritten, lambda e: type_name(e, getters, objects))
+    if partial:
+        print(f"held back (a field this tool cannot read): {', '.join(sorted(partial))}")
+    held |= partial
+    if held - partial:
+        print(f"held back (a member type is not spelled yet): {', '.join(sorted(held - partial))}")
+    if held:
+        found = [r for r in found if r[0] not in held]  # a held class has no generated rows (add_fields above)
     found.sort(key=lambda r: (r[0], r[1], r[2]))
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
