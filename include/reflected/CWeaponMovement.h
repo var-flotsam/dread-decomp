@@ -6,8 +6,14 @@
 #include <cstddef>
 
 #include "reflected/CMovementComponent.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/DamageRequest.h"
+#include "game/WeaponHit.h"
 #include "types.h"
+
+class CCharClassWeaponMovement;
+struct WeakHandle;
 
 class CWeaponMovement : public CMovementComponent {
 public:
@@ -26,6 +32,22 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CWeaponMovement() override;
-    u8 pad_0x230[0x250];
+    WeakHandle* target;  // 0x230: the object the weapon is aimed at, through its weak handle (the name is inferred)
+    base::math::CVector3D drift = {};  // 0x238: a velocity added to the movement's own (the name is inferred)
+    DamageRequest damage;  // 0x248: the damage the weapon deals, as its class and subclass set it up (the name is inferred)
+    DamageRequest hit_damage;  // 0x348: the request a hit sends, copied from damage (the name is inferred)
+    u32 breakable_tile_types = 1;  // 0x448: the breakable tile types the weapon breaks, one bit per type (the name is inferred)
+    base::global::CRntVector<WeaponHit> hits;  // 0x450: the actors the weapon has hit (the name is inferred; game/WeaponHit.h)
+    CCharClassWeaponMovement* char_class;  // 0x478: the component's definition as its character class (the name is inferred)
 };
 static_assert(sizeof(CWeaponMovement) == 0x480, "CWeaponMovement size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CWeaponMovement, target) == 0x230, "CWeaponMovement::target");
+static_assert(offsetof(CWeaponMovement, drift) == 0x238, "CWeaponMovement::drift");
+static_assert(offsetof(CWeaponMovement, damage) == 0x248, "CWeaponMovement::damage");
+static_assert(offsetof(CWeaponMovement, hit_damage) == 0x348, "CWeaponMovement::hit_damage");
+static_assert(offsetof(CWeaponMovement, breakable_tile_types) == 0x448, "CWeaponMovement::breakable_tile_types");
+static_assert(offsetof(CWeaponMovement, hits) == 0x450, "CWeaponMovement::hits");
+static_assert(offsetof(CWeaponMovement, char_class) == 0x478, "CWeaponMovement::char_class");
+#pragma GCC diagnostic pop
