@@ -7,38 +7,35 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassBaseBigFistAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBaseBigFistAIComponent
-namespace CCharClassBaseBigFistAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fMaxHeightAttackBehindDist", 0x524, (DefaultValue, 0.0f), (Description, "Distance behind the enemy for which it stretchs to reach max height before describing the attack arc"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxHeightAttackFrontalDist", 0x528, (DefaultValue, 0.0f), (Description, "Distance in front of the enemy for which it stretchs to reach max height before describing the attack arc"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBaseBigFistAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassBaseBigFistAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fMaxHeightAttackBehindDist", offsetof(CCharClassBaseBigFistAIComponent, fMaxHeightAttackBehindDist), (DefaultValue, 0.0f), (Description, "Distance behind the enemy for which it stretchs to reach max height before describing the attack arc"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxHeightAttackFrontalDist", offsetof(CCharClassBaseBigFistAIComponent, fMaxHeightAttackFrontalDist), (DefaultValue, 0.0f), (Description, "Distance in front of the enemy for which it stretchs to reach max height before describing the attack arc"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x530;
+bool CCharClassBaseBigFistAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBaseBigFistAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBaseBigFistAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBaseBigFistAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBaseBigFistAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassBaseBigFistAIComponent*>(obj)->~CCharClassBaseBigFistAIComponent(); }
+struct CCharClassBaseBigFistAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBaseBigFistAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassBaseBigFistAIComponent
-DREAD_REFLECTED_CLASS(CCharClassBaseBigFistAIComponent, CCharClassBossAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBaseBigFistAIComponent, CCharClassBossAIComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

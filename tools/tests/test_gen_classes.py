@@ -401,6 +401,17 @@ class DeclaredClassPass(unittest.TestCase):
         self.assertTrue(out.endswith("DREAD_REFLECTED_DECLARED_CLASS(CLeaf, CMid);\n#pragma GCC diagnostic pop\n"))
         self.assertEqual(gr.unconverted_classes([out], self.INCLUDES), ["CMid"])
 
+    def test_a_deprecated_field_keeps_its_line(self):
+        # a (DeprecatedVar, true) field registers the offset 0xffffffff and has no member: its line stays as it is
+        line = '    DREAD_REFLECTED_FIELD(f32, "fOld", 0xffffffff, (DeprecatedVar, true), (EditorVisible, false));'
+        text = BLOCK.replace('(DefaultValue, 0));\n', '(DefaultValue, 0));\n' + line + "\n")
+        out = self.convert(text)
+        self.assertNotIn("namespace CLeaf", out)
+        self.assertIn(line + "\n", out)
+        self.assertIn('DREAD_REFLECTED_FIELD(s32, "iCount", offsetof(CLeaf, iCount), (DefaultValue, 0));', out)
+        # any other offset still has to be the member's
+        self.assertIn("namespace CLeaf", self.convert(text.replace("0xffffffff", "0x24")))
+
     def test_kept_when_an_offset_disagrees_or_the_parent_is_not_declared(self):
         text = '#include "base/reflection/ReflectedClass.h"\n' + BLOCK
         self.assertEqual(gr.with_declared_classes(text, {"CLeaf": "reflected/CLeaf.h"}, self.SIZES, self.OFFSETS),
@@ -460,6 +471,69 @@ class DeclaredClassPass(unittest.TestCase):
     def test_kept_for_destructor_first_tables(self):
         text = BLOCK.replace("ClassOf(obj)", "ClassOfDestructorFirst(obj)")
         self.assertIn("namespace CLeaf {", self.convert(text))
+
+
+class NestedEnums(unittest.TestCase):
+    """An enum nested in a reflected class (src/reflection_types/ describes it) is declared in the class's body."""
+    ENUMS = {"CLeaf::EMode": "u32", "CLeaf::EKind": "s32", "COther::EMode": "u32"}
+
+    def setUp(self):
+        self._saved = list(gc._ENUMS)
+        gc._ENUMS[:] = [self.ENUMS]
+
+    def tearDown(self):
+        gc._ENUMS[:] = self._saved
+
+    def test_enum_description_and_underlying_type(self):
+        text = ("struct base::reflection::EnumTypeDescription<CLeaf::EMode> : base::reflection::ValueOpsDescription"
+                "<CLeaf::EMode> {\n    static const CType* underlying() { return fn_7100005178(); }\n")
+        m = gc.ENUM_DESCRIPTION.search(text)
+        self.assertEqual(m.groups(), ("CLeaf::EMode", "7100005178"))
+        self.assertEqual(gc.UNDERLYING_GETTER.fullmatch("base::reflection::refl_GetType<unsigned int>").group(1),
+                         "unsigned int")
+
+    def test_declared_in_the_class(self):
+        fields = {**FIELDS, "CLeaf": [(0x1c, "bOn", "bool"), (0x20, "eKind", "CLeaf::EKind")]}
+        enums = gc.nested_enums("CLeaf", {"CLeaf": {"EMode"}}, fields)
+        self.assertEqual(enums, {"EKind": "s32", "EMode": "u32"})  # named by a source, or a field's type
+        self.assertEqual(gc.nested_enums("CLeaf", {"CLeaf": {"CInner"}}, FIELDS), {})  # not an enum
+        lines, _ = gc.class_lines("CLeaf", TYPES, fields, enums=enums)
+        self.assertEqual(lines[1:5], ["public:", lines[2], lines[3], "    enum class EKind : s32;"])
+        self.assertIn("    enum class EMode : u32;", lines)
+        self.assertIn("    EKind eKind;  // 0x20", lines)  # spelled by its own name in its class
+        # another class's nested enum is not spelled here
+        with self.assertRaises(gc.LayoutError):
+            gc.class_lines("CLeaf", TYPES, {**FIELDS, "CLeaf": [(0x20, "eMode", "COther::EMode")]})
+        self.assertNotIn("enum class", " ".join(gc.class_lines("CLeaf", TYPES, FIELDS)[0]))
+
+    def test_rule_and_clashes(self):
+        body = BLOCK.split("namespace CLeaf {\n", 1)[1].split("}  // namespace")[0]
+        # src/reflection/ names CLeaf::EMode (an enum) and CLeaf::CInner (not one): only the enum is declarable
+        refl = ({"base::core::CRoot", "CMid"}, {"CLeaf": body}, {"CLeaf": {"EMode"}}, [])
+        self.assertIn("CLeaf", gc.selected(TYPES, FIELDS, gc.NO_EXTRA, None, refl, destroys=set())[0])
+        why = {}
+        refl = ({"base::core::CRoot", "CMid"}, {"CLeaf": body}, {"CLeaf": {"EMode", "CInner"}}, [])
+        self.assertNotIn("CLeaf", gc.selected(TYPES, FIELDS, gc.NO_EXTRA, None, refl, why, destroys=set())[0])
+        self.assertIn("names a type nested in it (CLeaf::CInner)", why["CLeaf"])
+        # a unit that sees CLeaf may forward-declare an enum CLeaf's header declares (the line goes), no other
+        unit = gc.Unit("CLeaf.cpp", set(), {"CLeaf": "CMid"}, set(), enums={("CLeaf", "EMode")})
+        classes = {"base::core::CRoot", "CMid", "CLeaf"}
+        self.assertEqual(gc.clashes(classes, TYPES, [unit], {"CLeaf": {"EMode": "u32"}}), {})
+        self.assertEqual(gc.clashes(classes, TYPES, [unit], {}), {"CLeaf": "CLeaf.cpp"})
+
+    def test_forward_declarations_read_from_a_unit(self):
+        self.assertEqual(gc.ENUM_FORWARD.findall("namespace a::CFoo { enum class EBar : u32; }\nnamespace b { class C; }\n"),
+                         [("a::CFoo", "EBar")])
+
+    def test_forward_declarations_go_where_the_class_is_seen(self):
+        text = ('#include "reflected/CLeaf.h"\nnamespace CLeaf { enum class EMode : u32; }\n'
+                "namespace CLeaf { enum class EOther : u32; }\nnamespace COther { enum class EMode : u32; }\n")
+        out = gr.without_nested_declarations(text, {"CLeaf": "reflected/CLeaf.h"}, {"CLeaf": ["CLeaf", "CMid"]},
+                                             {"CLeaf": {"EMode"}, "COther": {"EMode"}})
+        self.assertEqual(out, text.replace("namespace CLeaf { enum class EMode : u32; }\n", ""))
+        # not seen: kept
+        self.assertEqual(gr.without_nested_declarations(text, {"CMid": "reflected/CMid.h"}, {},
+                                                        {"CLeaf": {"EMode"}}), text)
 
 
 if __name__ == "__main__":

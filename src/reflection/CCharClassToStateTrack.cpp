@@ -8,35 +8,31 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassToStateTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassToStateTrack
-namespace CCharClassToStateTrack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sAction", 0x18, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(bool, "bMaintainFrame", 0x20, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD_OF("CCharClassToStateTrack::EMaintainFrameMode", "eMaintainFrameMode", 0x24, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(s32, "iFrame", 0x28, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(bool, "bForce", 0x2c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fBlendTime", 0x30, (DefaultValue, -1.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassToStateTrack::refl_AddAttributes(CClass*) {}
+void CCharClassToStateTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sAction", offsetof(CCharClassToStateTrack, sAction), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(bool, "bMaintainFrame", offsetof(CCharClassToStateTrack, bMaintainFrame), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD_OF("CCharClassToStateTrack::EMaintainFrameMode", "eMaintainFrameMode", offsetof(CCharClassToStateTrack, eMaintainFrameMode), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(s32, "iFrame", offsetof(CCharClassToStateTrack, iFrame), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CCharClassToStateTrack, bForce), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fBlendTime", offsetof(CCharClassToStateTrack, fBlendTime), (DefaultValue, -1.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassToStateTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassToStateTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassToStateTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassToStateTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassToStateTrack::refl_Destroy(void* obj) { static_cast<CCharClassToStateTrack*>(obj)->~CCharClassToStateTrack(); }
+struct CCharClassToStateTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassToStateTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -44,5 +40,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassToStateTrack
-DREAD_REFLECTED_CLASS(CCharClassToStateTrack, base::global::timeline::CTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassToStateTrack, base::global::timeline::CTrack);
+#pragma GCC diagnostic pop

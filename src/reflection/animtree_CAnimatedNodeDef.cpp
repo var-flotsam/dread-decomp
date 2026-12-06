@@ -13,41 +13,34 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/animtree/CAnimatedNodeDef.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // animtree::CAnimatedNodeDef
-namespace animtree::CAnimatedNodeDef {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void animtree::CAnimatedNodeDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Animated Node Definition");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("animtree::CAnimatedNodeDef::EAnimNodeType", "eNodeType", 0x10, (DefaultValue, 0), (Description, "Animated Node Type"));
-    DREAD_REFLECTED_FIELD(f32, "fEventsWeightThreshold", 0x14, (DefaultValue, 0.0f), (Description, "Events Weight Threshold"));
-    DREAD_REFLECTED_FIELD(bool, "bLaunchEvents", 0x68, (DefaultValue, true), (Description, "Can Launch Events"));
-    DREAD_REFLECTED_FIELD(bool, "bAllowRootMotion", 0x69, (DefaultValue, true), (Description, "Allow Root Motion"));
+void animtree::CAnimatedNodeDef::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("animtree::CAnimatedNodeDef::EAnimNodeType", "eNodeType", offsetof(CAnimatedNodeDef, eNodeType), (DefaultValue, 0), (Description, "Animated Node Type"));
+    DREAD_REFLECTED_FIELD(f32, "fEventsWeightThreshold", offsetof(CAnimatedNodeDef, fEventsWeightThreshold), (DefaultValue, 0.0f), (Description, "Events Weight Threshold"));
+    DREAD_REFLECTED_FIELD(bool, "bLaunchEvents", offsetof(CAnimatedNodeDef, bLaunchEvents), (DefaultValue, true), (Description, "Can Launch Events"));
+    DREAD_REFLECTED_FIELD(bool, "bAllowRootMotion", offsetof(CAnimatedNodeDef, bAllowRootMotion), (DefaultValue, true), (Description, "Allow Root Motion"));
     CVariable* field4 = AddReflectedField(cls, CStrId("vBones", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x18, -1, -1);
     field4->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone filters");
     CVariable* field5 = AddReflectedField(cls, CStrId("vBoneHierarchies", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x40, -1, -1);
     field5->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone hierarchies filters");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool animtree::CAnimatedNodeDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 animtree::CAnimatedNodeDef::refl_Hash() { return -1; }
+const base::reflection::CType& animtree::CAnimatedNodeDef::refl_TypeOf(const void* obj) { return *static_cast<const CAnimatedNodeDef*>(obj)->refl_GetDynamicClass(); }
+void animtree::CAnimatedNodeDef::refl_Destroy(void* obj) { static_cast<CAnimatedNodeDef*>(obj)->~CAnimatedNodeDef(); }
+struct animtree::CAnimatedNodeDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CAnimatedNodeDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -58,5 +51,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace animtree::CAnimatedNodeDef
-DREAD_REFLECTED_CLASS(animtree::CAnimatedNodeDef, animtree::CAnimTreeElementDef);
+DREAD_REFLECTED_DECLARED_CLASS(animtree::CAnimatedNodeDef, animtree::CAnimTreeElementDef);
+#pragma GCC diagnostic pop
