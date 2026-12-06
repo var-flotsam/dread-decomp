@@ -63,15 +63,15 @@ static inline void* AllocateBlock(CRntFile* file, s64 size) {
 
 void fn_710007beac(CRntFile* self, const CRntFile* other, u32 flags, base::IAllocator* allocator) {
     self->alloc_flags = flags;
-    *reinterpret_cast<u64*>(self->pad_0x28) = 0;
+    self->buffer = nullptr;
     self->swap = false;
     if (!allocator)
         allocator = other->allocator;
     self->allocator = allocator;
     self->alloc_align = other->alloc_align;
-    self->pad_0x32[0] = other->pad_0x32[0];
-    self->pad_0x32[1] = other->pad_0x32[1];
-    self->pad_0x32[2] = 0;
+    self->in_place = other->in_place;
+    self->binary = other->binary;
+    self->borrowed = false;
     u64 size = other->size;
     u8* block = static_cast<u8*>(AllocateBlock(self, size));
     self->data = block;
