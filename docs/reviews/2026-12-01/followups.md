@@ -171,15 +171,15 @@ their files still existing.
 
 - **Every matching pull request must commit its status rows.** Run `check.py --version 2.1.0 --update` and
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise.
-- **Needs the owner (as of 2026-12-05, after #964):** whether the documented-unknown tier reaches the name
-  figures (item (al)); #956 is merged (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
+- **Needs the owner (as of 2026-12-06, after #1001):** whether the documented-unknown tier reaches the name
+  figures, and the coordinator's calls of 2026-12-06 (both item (al)); #956 is merged (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
   relocations since #940: 9 to its own local statics and their guards, outside the standing class, and 5 to an
   inline helper's guard; item (p)) and 0x71005c3160 (4, its own static and guard; item (ad)); whether
   `equiv_test.py` may ignore the return register of a function declared void (item (s); the coordinator
   recommends no). Also for the owner's notice: what is left of `flatten` (item (v)); 0x7100d54d78, a proved
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
   #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
-- **Reflection blockers:** as of 2026-12-05 after #964, item (ac).
+- **Reflection blockers:** as of 2026-12-06 after #1001, item (ac) (`reflection-declared` passed its read).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
@@ -442,6 +442,28 @@ their files still existing.
     failed on is in the census's list (they have real names and an untyped `void*` or `char*` type, which the
     census, looking for placeholder names, does not flag), so `reflection-declared` grows while its read fails; `CActorComponentDef`'s +0x8 and +0x10
     are the component's name and type (#962, "Reusable").
+    **Since (#966 to #999): passed.** The four members are typed (#966, #969; `BlockPool` is a `final` class on
+    `IAllocator`); the third read of 2026-12-05 (#980, seed 2026120503) failed 18 of 20 on one member,
+    `CEvent::props`, typed `TEventPropsFlags` in #983; **the read of 2026-12-06 (#985, seed 2026120601,
+    population 6,706, generator commit 0f47c30aa299) passed, 20 of 20**, and the sub-family counts toward the
+    headline. Its close calls, not counted: `StringPoolStorage`'s aligned byte storage, `CPointerType`'s three
+    `SlotFn` accessors, the erasures earlier readers accepted (`CType`'s construct slot, `InlineValue`'s `u64`
+    storage, `CFunction::invoker_data`, `TypedValueRef::value`), and outside the sample the animtree `void*`
+    pointees (one, `CAnimTreeElement::owner`, typed since in #997); the stale comments it noted were fixed in #986.
+    The pass holds until a commit touches `tools/gen_reflection.py`, `tools/gen_classes.py` or
+    `tools/refl_families.py` (none has since 0f47c30aa); rows of `data/class_members.csv` and
+    `data/class_member_types.csv` are data (#979). **Census** (`tools/refl_families.py --version 2.1.0 --census`,
+    docs round after #999): `reflection-declared` 7,301 functions (880,728 bytes), `reflection-open` 3,235
+    (357,004), `reflection-functions` 80 (189,236), `reflection-undeclared` 11,604 (1,944,456),
+    `reflection-other` 3,870 (1,192,472); 26,090 in all. First placeholder in reach: `CWeaponMovement:
+    pad_0x230` 218, `CParams: pad_0x48, pad_0x8` 128, `CCharClassAIComponent: pad_0x58` 94, `CCameraCtrl:
+    pad_0x11` 68, `CBaseTriggerComponent: pad_0x80` 56, `equals: fn_71002b85e4, ...` 55, `CTunable: pad_0x20`
+    55, `CBaseLightComponent: pad_0x3d` 52, `CMovablePlatformComponent: pad_0x230` 48, `CComposite: pad_0x2c`
+    46. Documented unknowns in reach: 5,851 functions (5,452 `reflection-declared`, 399 `reflection-open`), ten
+    rows. The big ones are item (au). After #1000 and #1001 `reflection-declared` is 7,311 (`progress.py
+    --quality`, docs round after #1001), and `CMovablePlatformComponent` and `CComposite` leave the list (their
+    descriptions; local views left: `fn_71009518d8.cpp`, and `CComposite`'s two, which wait for `CBehavior`'s
+    slots 0x10, 0x48 and 0x50 to be declared).
   - (ad) **Held byte matches in `drafts/`, from #957** (the table is in the untracked
     `build/recipes2/reloc_held.md`): 0x71005c3160 (CHydrogigaAIComponent's unit) has 4 unchecked relocations,
     all to its own local static `s_rail` and that static's guard: the same class as 0x710049a664, outside the
@@ -476,6 +498,13 @@ their files still existing.
     user of the vector is affected) and `Attributes` has one (`include/base/reflection/ReflectedAttributes.h`
     declares none; its destructor is `fn_710009abf8`, still called by address from the same file's local
     views).
+    **Since (#969):** `base::BlockPool` is a real class and no `BlockPool` stores its vtable by hand, but the
+    local copies of the pool layout still do: `g_block_pool_vtable` is named in 29 files besides its declaration
+    in `include/base/BlockFreeList.h` (counted by search on 2026-12-06), among them `UnkTeamPool`
+    (`CTunableTeamManager`), `UnkRefPool_l1b2cf0` (UnkTU2744), `UnkCountedPool_b260` (UnkTU1036),
+    `UnkMissionLogPool_ovb0079`, `UnkNodeOwner`, `UnkStrIdSplit` and `UnkTunableRegistry`'s token list. Each can
+    become `base::BlockPool` the way #969 did it (a constructor-as-function becomes `new (&member) T();`), unit by
+    unit.
   - (ag) **Open, from #961 (a hub migration):** the ref-counted object behind weak handles has four
     declarations: `base::UnkRefCounted` (`include/base/UnkDestructors.h`), `::UnkRefCounted`
     (`include/game/UnkCallbackBase.h`), `UnkRefObject` (`include/game_s2/UnkRefObject.h`, the base of
@@ -495,6 +524,14 @@ their files still existing.
     and at each character-class component's own pads (`CCharClassMovementComponent: pad_0x59` 106,
     `CCharClassAIComponent: pad_0x58` 94, `CCharClassGrapplePointComponent: pad_0x58` 83); naming
     `CActorComponentDef`'s +0x8 and +0x10 (name and type) is the next step.
+    **Mostly done (#968, #970, #971, #973):** `CActorComponentDef` has no placeholder left; the message is
+    `ComponentMessage` with `set` at +0x78; the bag is `PropertyBag` (`include/game/PropertyBag.h`) and the local
+    string-id view went with it. **Left:** the two views above (`UnkValueSet_b0225`, `UnkEntry_0x98`) and the
+    property handlers' view `unk_prop::UnkProp` (`src/game_s7/UnkPropS7.h`, unions that steer the matches), all
+    the same object as `ComponentMessage` or the entry; the bag's helpers keep placeholder names (`UnkBagName`,
+    `UnkBagPair`; `BagKey` is inferred) and five drafts read `records.data` through local record structs
+    (fn_71011715d0, fn_710116ed2c, fn_71003308b0, fn_7100b90740, fn_7100b8f764); the note for 0x7100dfb758 in
+    `data/names.csv` still says "UnkPropBag" in prose.
   - (ai) **Open, from #959:** `fn_710024f918` (`src/game/CActorComponent/CActorComponent_KeyedMap_ovb0062.cpp`)
     stays on its local view `UnkToggle_ovb0062`: its active test reads the owner's +0x1a8, +0x1b0 and +0x1b4,
     and `CActor` has no layout to name them (no `CActor.h` under `include/`). Other units' views of a
@@ -504,6 +541,10 @@ their files still existing.
     (`include/reflected/behaviortree/CBehaviorTree.h`; #963 found the entity at +0x10 and the root at +0x88).
     `tools/gen_classes.py`'s `"void*"` spelling is now unused and its comment, which still names
     `CBehavior`'s two members, is stale: remove both (a generator change; regenerate and check nothing moves).
+    **Changed (#979, #981):** the spelling is now a row of `data/class_member_types.csv` and is used again
+    (`CAnimTreeNode::blend_node`, `CAnimTreeControl::blend_control`); only its note, which still names
+    `CBehavior`'s two, is stale (a data edit, not a generator change). `CBehaviorTree` is still one
+    `pad_0x10[0x90]`.
   - (ak) **`tools/progress.py --version 2.1.0 --quality`, recorded for the first time since the
     documented-unknown tier (#960; run in the docs round after #964):** matching and clean in form **18.56%**
     (10,236 functions; hand-written, no steering form 18.56%, generated read and passed 0.00%); hand-written with
@@ -511,11 +552,98 @@ their files still existing.
     strict 56 (0.05%), touching a documented unknown 0; named 0.07% (76 = 25 from a source + 51 inferred).
     Generated `reflection-declared`, read and failed, not counted: 5,832 functions, 3.93% of code (2,060 and
     0.17% at the round after #957). Unchanged from that round but the last line.
+    **Docs round after #1001 (2026-12-06):** matching and clean in form **23.32%** (17,585 functions;
+    hand-written, no steering form 18.62%, 10,274; generated, read and passed 4.70%, the 7,311 of
+    `reflection-declared`); hand-written with a steering form 5.43% (3,022); generated 48.81% (83,093), of it
+    not yet read 44.11%; functional 0.62% (301); proved 0.62% (240). Names: loose 81 (0.08%), strict 58,
+    touching a documented unknown 0; named 0.07% (79 = 26 from a source + 53 inferred).
   - (al) **For the owner to confirm:** the documented-unknown tier is applied to the strict and loose name
     figures of `--quality` as well as to the generated family's read. That is the coordinator's reading of the
     option's words "the way inferred names are", labelled so in `docs/reference.md`, "Decisions made"; the
     owner approved the tier ("yes to the documented unknown tier") but has not said whether it reaches the name
     figures. Today it moves nothing there (0 functions touch one).
+    **Also for the owner to confirm, the coordinator's calls of 2026-12-06 (not decisions):**
+    (1) the tenth documented-unknown row, `CCharClassBaseTriggerComponent,field_0x58` (#991), was added on the
+    coordinator's direction after a whole-binary search by #968's method found no reader; an eleventh, for
+    `CTunable::field_0x20`, is open as #1003 on the same standard. (2) Inferred type names chosen without the
+    engine's `C` prefix, because no source names the type: `PropertyBlackboardIds` (#990), `ActionInsertRequest`
+    (#999), `animtree::AnimTreeInstance` (#997) (and earlier `PropertyBag`, `ComponentMessage`, `HeapBuffer`).
+    (3) Layout work after the pass grows `reflection-declared` through `data/class_members.csv` and
+    `data/class_member_types.csv` only (6,706 at the read, 7,311 in the census after #1001), which by the
+    staleness rule (#979) does not void the pass; the coordinator intends another independent read after the
+    current layout batches. (4) #986, #989, #993 to #997 and others were merged with `check` shown as skipped by
+    the workflow's cache rule after the earlier passing run on the branch was confirmed (`docs/maintaining.md`,
+    "Merging a pull request").
+  - (am) **Open, from #969, #972 and #982 (a class batch):** `base::UnkDefaultAllocator` and
+    `base::UnkSubAllocator` (`include/base/UnkDefaultAllocator.h`) still do not derive from `IAllocator`. The
+    batch: rename the `vf_0x..` calls in `src/base/UnkDefaultAllocator.cpp`, `UnkSubAllocator.cpp` and
+    `UnkDefaultAllocatorGlobal.cpp` to the interface's names; reconcile three signatures (`vf_0x58(void*)`
+    against `Contains(const void*)`, the default allocator's argument-less `vf_0x20` against
+    `SetAllocationDisabled(bool)`; `vf_0x30` is typed `nn::os::ThreadType*` since #982); the destructor slots
+    (plain `vf_0x0`/`vf_0x8`, the sub-allocator's constructor and destructor bound by asm labels), as
+    `BlockPool` got in #969; names for the sub-allocator's own slots 25 to 27 (0xc8, called by the default
+    allocator's Allocate; 0xd0, the chunk size; 0xd8, called before a free); then `GetDefaultAllocator`'s
+    `reinterpret_cast` goes. #982 typed the sub-allocator's owner thread but kept its name `field_0x28` (a rename
+    goes through `rename.py`). On the interface, `GetPeakUsedSize` (slot 19) is the weakest inferred name.
+  - (an) **Open, from #966 and #967 (old-style invokers):** hand-written invokers still take
+    `UnkReflValue* const* args`: 151 lines in 94 files under `src/` (none in `src/clones/`; a search on
+    2026-12-06 that counts declarations and uses too, against #967's estimate of about 123 definitions). The four
+    templates in `include/base/reflection/UnkReflValue.h` (`refl_SetFieldStrId`, `refl_SetFieldValue`,
+    `refl_SetFieldMinNotify`, `refl_SetFieldApply`) need `tools/gen_clones.py`'s output regenerated with them
+    (about 470 instantiations); `src/game_s1/fn_71001109c4.cpp`'s macro defines five. Converting one: the object
+    through `static_cast<char*>(object)`, the arguments through `args->values`.
+  - (ao) **Open, small leftovers of #966 to #973:** `base::HeapBuffer::vf_0x20` (slot 4, stores 3 through its
+    argument; `include/base/HeapBuffer.h`); `fn_710007c080`'s declaration in `include/game/UnkTU56.h` still reads
+    `(CRntFile*, void* data, u32 flags, u64 size)` where the second argument is the buffer and the fourth the
+    allocator (its callers' views change with it); the registry view `UnkFileOpener_l07c1ac` and
+    `UnkRegistry_0x70`; `CTypedValue::kind`'s name against what it holds (the allocation flags passed to the
+    default allocator); `UnkReflTypedPtr::type` still `char*`, cast once where it meets the typed member. The
+    property bag's leftovers are under (ah).
+  - (ap) **Open, the documented-unknown tool's limits (#968, #974):** `tools/dread/documented_unknowns.py`'s
+    `spans()` ties no name inside `offsetof(C, m)`, so `gen_classes.py` leaves a documented-unknown member's
+    offset assert out; the fix is one more tie in `spans()` and the assert restored. The override rule's two
+    documented limits: the preprocessor is not modelled, and `spans()` ties an override without reading its
+    comment (the `--check` step does). Touching `gen_classes.py` or `refl_families.py` makes the passed read of
+    `reflection-declared` stale by rule, so batch such changes and plan a re-read with them.
+  - (aq) **Open, drafts that do not build:** `drafts.py build-check` builds 2,065 of 2,104 (#993, #999); #967
+    fixed the 16 that #966 broke, and the 39 left fail for older reasons (missing headers, a renamed type, a
+    missing id-table member, a redeclared global).
+  - (ar) **Open, a one-function disagreement:** `refl_families.py --census` counts `reflection-undeclared` as
+    11,604 and `progress.py --quality` as 11,603 (both run in the docs round after #999; 11,888 against 11,887
+    when first seen). Find the function and which side is right.
+  - (as) **Open, from #978, #981 and #997 (the animtree):** the hand-written views in
+    `src/game/animtree/CAnimTreeNode/`, `CAnimTreeControl/`, `CLayerNode_Update.cpp` and `fn_71002dfb0c.cpp`
+    cannot move onto the typed members until `data/class_methods.csv` has virtual rows for the animtree slots
+    0x50 to 0x90; `AnimTreeInstance`'s local views listed in #997 (the destructor's `UnkTreeOwner_b0249`, which
+    needs a layout of `CAnimTreeRes`'s count; the slot callers; the walkers of `animated_nodes`, whose keys
+    `base::UnkPairArrays` spells `u64`; the reader of `CSkeletalAnimTree`'s listener). `blend_node` and
+    `blend_control` stay `void*`: the engine graph objects behind them (nodes of 0xb0, 0x70, 0x40 and a game-side
+    0x48 class; controls of 0x68 and 0x28; units 141 to 145) share no evidenced base. `AnimTreeInstance::field_0xf0`
+    has no known filler; `CAnimTreeControl::time_left` has no writer of a positive value found.
+  - (at) **Open, from #999 (`ActionInsertRequest`):** 47 draft files still hold copies;
+    `CParams_EndSlide_l992c0c.cpp` keeps a local view (one unset request filled by two branches);
+    `include/game/UnkTU1730.h` declares the 16-byte globals 0x710164b958 and 0x710164b968 as `UnkDesc_SpitSend`
+    where `UnkS16` is meant; `UnkS12` is the same 12 bytes as `UnkTrackBlend`; `UnkRequest_7101176ea8` is the
+    record without its mask, and `CAnimationComponent_SendActionRequestRecordToTrack` could take
+    `const ActionInsertRequest*`, dropping a cast in every caller; `include/game/UnkTrackTiming.h` has no user left
+    under `src/`, `include/` or `drafts/` (search, 2026-12-06). `CSamusMovementState::CParams` can now declare the
+    record at +0x8.
+  - (au) **Open, the census's large layouts and the header blockers (#984 to #998):** not started: `CWeaponMovement`
+    (`pad_0x230`, 218 functions; the damage-request class of unit 1370), `CCameraCtrl` (`pad_0x11`, 68; its
+    constructor lays out about 35 members over 0x11 to 0x1d8, six `CRntVector`s of unknown element types, so the
+    whole class at once), `CAIAttackComponent` (`pad_0x138`, 0x210 bytes), `CBaseTriggerComponent` (`pad_0x80`,
+    56; about 2.3 KB the constructor leaves unset); in progress: `CSamusMovementState::CParams` (128).
+    `CCharClassAIComponent` (`pad_0x58`, 94): its 142 reflected fields live in a hand-written source the field
+    tool does not read; a `gen_fields.py` change is parked on branch `claude/genfields-handwritten-20261206b` (no
+    pull request), and twelve field types need spellings first (four enums, three 0x60-byte rule-set classes,
+    `SDeathImpactDisplacement`, two collection globals), or the class and its 77 subclasses lose their headers.
+    No header yet: `CCharClassTimelineComponent` until `CTimelineComponent::ENextPolicy` can be spelled;
+    `CLogicActionTriggerComponent` until `CRntVector<std::unique_ptr<CTriggerLogicAction>>` can. `UnkIdSource`,
+    the other half of `CGameBBPropID`, has no sourced name (#993 lists what would give one). Local views left to
+    move onto their classes: `CTriggerLogicAction`'s three (#984), the camera shake's and `CCameraFX`'s (#988,
+    #992), the grapple point's (#995, which wait for a `CEntity` layout).
+  - (av) **Open, a tool bug:** `python tools/tu_map.py --version 2.1.0 --function <addr>` rewrites
+    `data/tu_map.csv` (356 lines changed when seen on 2026-12-06); a query must not write.
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
