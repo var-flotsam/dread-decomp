@@ -18,7 +18,7 @@ enum AnimTimeUnit : s32 {
 // (0x7100d2a9bc, 0x7100d2c654) store fBlendTime here with unit 1.
 struct AnimTime {
     f32 value;
-    s32 unit;
+    AnimTimeUnit unit;
 };
 static_assert(sizeof(AnimTime) == 0x8, "AnimTime layout");
 
@@ -36,18 +36,22 @@ enum AnimTimeOrigin : s32 {
 // value in frames and 0x7100d2a9bc iFrame, or the "from player" preset in frames or as a fraction for
 // CCharClassToStateTrack's eMaintainFrameMode Frame and Pct.
 struct AnimTimeRef {
-    s32 origin;
-    s32 unit;
+    AnimTimeOrigin origin;
+    AnimTimeUnit unit;
     f32 value;
 };
 static_assert(sizeof(AnimTimeRef) == 0xc && alignof(AnimTimeRef) == 0x4, "AnimTimeRef layout");
 
-// The blend time of an ActionInsertRequest: a key and a time. The request fillers above store fBlendTime here
-// when it is not negative, with the key -1; the defaults (0x710164b958, 0x710164b968) are key -1, no unit and
-// -1.0 or 0.0. The track's request handler (fn_710070dffc) uses the time when it is not negative, else the
-// action's own blend time, and does not read the key; every writer found stores -1 there.
+// The blend time of an ActionInsertRequest: a word whose role is not known, and a time. The request fillers
+// above store fBlendTime here when it is not negative; the defaults (0x710164b958, 0x710164b968) have no unit
+// and -1.0 or 0.0. The track's request handler (fn_710070dffc) uses the time when it is not negative, else the
+// action's own blend time, and never reads the request's field_0x0: it builds the track's own record of the
+// same shape with -1 there. fn_7100c9619c passes that record's word, beside the time's value and unit, to
+// slot 0x40 of the object at the track's +0x18; what that slot does with it has not been read. Every writer
+// found, of requests and of the four callers' track records, stores -1, so nothing yet gives the word a
+// meaning.
 struct ActionBlendTime {
-    u64 key;
+    u64 field_0x0;
     AnimTime time;
 };
 static_assert(sizeof(ActionBlendTime) == 0x10, "ActionBlendTime layout");

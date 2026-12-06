@@ -6,7 +6,7 @@
 #include "game/AnimTime.h"
 #include "types.h"
 
-// The default blend times: key -1, no unit, and -1.0 (0x710164b958) or 0.0 (0x710164b968).
+// The default blend times: field_0x0 -1, no unit, and -1.0 (0x710164b958) or 0.0 (0x710164b968).
 extern ActionBlendTime g_action_blend_time_default;
 extern ActionBlendTime g_action_blend_time_zero;
 
