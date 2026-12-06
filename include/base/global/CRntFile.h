@@ -4,8 +4,8 @@
 // unit tools/tu_map.py puts fn_710007bb30 in registers it (initialiser fn_710007e600; its class
 // function "DumpBinary" is fn_710007bdd8). The unit's constructor, reserve, write and buffer
 // functions are the ones the hash stream (include/base/UnkHashStream.h, an alias of this type) uses, the same
-// object under another name. Only the members the hand-written functions touch are spelled out;
-// names and layout are placeholders inferred from the code.
+// object under another name. The members' names are inferred from the code that reads and writes
+// them.
 //
 // The file is open once `data` is set: a block from the allocator at +0x0, of which the first
 // `size` bytes are the contents. `position` is the read/write offset into it. A file opened by path
