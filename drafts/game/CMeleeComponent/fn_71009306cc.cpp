@@ -93,10 +93,10 @@ bool fn_71009306cc(UnkMeleeFailComponent_l9306cc* self, UnkMeleeFailOther_l9306c
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation) {
         UnkMeleeFailRequest_l9306cc request;
-        const UnkMeleeFailDesc_l9306cc* desc = reinterpret_cast<const UnkMeleeFailDesc_l9306cc*>(&g_unk_710164b958);
+        const UnkMeleeFailDesc_l9306cc* desc = reinterpret_cast<const UnkMeleeFailDesc_l9306cc*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkMeleeFailBlend_l9306cc* blend = reinterpret_cast<const UnkMeleeFailBlend_l9306cc*>(&g_unk_7172769740);
+        const UnkMeleeFailBlend_l9306cc* blend = reinterpret_cast<const UnkMeleeFailBlend_l9306cc*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         f32 value = blend->value;
         u32 mask = UnkAll_SpitSend().value;
@@ -121,7 +121,7 @@ bool fn_71009306cc(UnkMeleeFailComponent_l9306cc* self, UnkMeleeFailOther_l9306c
             request.blend_kind = 0;
             if (track->use_blend) {
                 const UnkMeleeFailBlend_l9306cc* fixed =
-                    reinterpret_cast<const UnkMeleeFailBlend_l9306cc*>(&g_unk_7172769758);
+                    reinterpret_cast<const UnkMeleeFailBlend_l9306cc*>(&g_anim_time_ref_from_player_frames);
                 request.blend_value = fixed->value;
                 request.blend_kind = fixed->kind;
             }

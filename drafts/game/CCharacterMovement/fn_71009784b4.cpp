@@ -68,10 +68,10 @@ struct UnkCharacterMovement_l9784b4 {
 
 UnkFallEndRequest_l9784b4 fn_71009784b4(UnkCharacterMovement_l9784b4* self) {
     UnkFallEndRequest_l9784b4 request;
-    const UnkFallEndDesc_l9784b4* desc = reinterpret_cast<const UnkFallEndDesc_l9784b4*>(&g_unk_710164b958);
+    const UnkFallEndDesc_l9784b4* desc = reinterpret_cast<const UnkFallEndDesc_l9784b4*>(&g_action_blend_time_default);
     u64 desc0 = desc->words[0];
     u64 desc1 = desc->words[1];
-    const UnkFallEndBlend_l9784b4* blend = reinterpret_cast<const UnkFallEndBlend_l9784b4*>(&g_unk_7172769740);
+    const UnkFallEndBlend_l9784b4* blend = reinterpret_cast<const UnkFallEndBlend_l9784b4*>(&g_anim_time_ref_start);
     u64 kind = blend->kind;
     u32 value = blend->value;
     u32 mask = UnkAll_SpitSend().value;

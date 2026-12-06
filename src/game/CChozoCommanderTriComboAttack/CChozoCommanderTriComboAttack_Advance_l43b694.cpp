@@ -183,7 +183,7 @@ void fn_710043b694(UnkTriComboAttack_43b694* self) {
 
     mode.id = 1;
     mask.id = UnkAll_SpitSend().value;
-    if (CAnimationComponent_SendActionToTrack(anim, next, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968,
-                                              &g_unk_7172769740, &mask))
+    if (CAnimationComponent_SendActionToTrack(anim, next, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero,
+                                              &g_anim_time_ref_start, &mask))
         ai->field_0x15f00 = true;
 }

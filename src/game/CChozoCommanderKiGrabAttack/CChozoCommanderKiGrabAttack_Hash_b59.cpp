@@ -20,12 +20,12 @@ static inline bool KiGrabSend_b59(void* target, u64 hash, f32 value) {
         param.field_0x4 = 0;
         param.value = value;
     } else {
-        param = reinterpret_cast<const UnkKiGrabValue&>(g_unk_7172769740);
+        param = reinterpret_cast<const UnkKiGrabValue&>(g_anim_time_ref_start);
     }
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968, &param, &mask);
+    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param, &mask);
 }
 
 bool fn_710043272c(UnkKiGrabAttack* self, s32 kind, f32 value) {

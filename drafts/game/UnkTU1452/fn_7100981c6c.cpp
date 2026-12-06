@@ -148,8 +148,8 @@ void fn_7100981c6c(UnkUnit1452_b56* self, bool flag) {
         return;
     if (CStrId(point->name).data == &g_string_pool->empty) {
         u64 id = PartHash_l981c6c(0x1258);
-        UnkAnimTime_l981c6c time = reinterpret_cast<const UnkAnimTime_l981c6c&>(g_unk_710164b958);
-        UnkAnimBlend_l981c6c blend = reinterpret_cast<const UnkAnimBlend_l981c6c&>(g_unk_7172769740);
+        UnkAnimTime_l981c6c time = reinterpret_cast<const UnkAnimTime_l981c6c&>(g_action_blend_time_default);
+        UnkAnimBlend_l981c6c blend = reinterpret_cast<const UnkAnimBlend_l981c6c&>(g_anim_time_ref_start);
         u32 mask = UnkAll_SpitSend().value;
         UnkAnimRequest_l981c6c request(id, time, blend, 0, mask);
         UnkTrackQuery query = {fn_7100c596dc(), nullptr, -1.0f};
@@ -161,8 +161,8 @@ void fn_7100981c6c(UnkUnit1452_b56* self, bool flag) {
     } else {
         CStrId name = point->name;
         UnkNamedRequest_l981c6c request(name, UnkAltFlags_ovb0115(),
-                                        reinterpret_cast<const UnkAltDesc_ovb0115c&>(g_unk_710164b958),
-                                        reinterpret_cast<const UnkAltBlend_ovb0115c&>(g_unk_7172769740));
+                                        reinterpret_cast<const UnkAltDesc_ovb0115c&>(g_action_blend_time_default),
+                                        reinterpret_cast<const UnkAltBlend_ovb0115c&>(g_anim_time_ref_start));
         Play_l981c6c(self, request, flag);
     }
 }

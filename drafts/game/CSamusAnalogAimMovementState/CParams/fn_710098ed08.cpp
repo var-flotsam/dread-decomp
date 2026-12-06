@@ -31,8 +31,8 @@ struct UnkMoveTransition_ovb0004 {
     UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_ovb0004()
-        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                    g_unk_7172769740,
+        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
+                                    g_anim_time_ref_start,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
@@ -131,7 +131,7 @@ static inline void Send(void* animation, u64 hash, base::reflection::UnkReflType
                         base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = 0;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, &g_unk_7172769740, mask);
+    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 
 void fn_710098ed08(UnkAimState_l98ed08* self) {

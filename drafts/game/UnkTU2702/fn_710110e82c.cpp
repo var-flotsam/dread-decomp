@@ -143,8 +143,8 @@ void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
             value.id = 2;
             base::reflection::UnkReflTypeIdArg send_mask;
             send_mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-            if (CAnimationComponent_SendActionToTrack(animation, 0x3951592af38cb532ull, 0xf4061ff25a2163d6ull, &value, &g_unk_710164b968,
-                              &g_unk_7172769740, &send_mask)) {
+            if (CAnimationComponent_SendActionToTrack(animation, 0x3951592af38cb532ull, 0xf4061ff25a2163d6ull, &value, &g_action_blend_time_zero,
+                              &g_anim_time_ref_start, &send_mask)) {
                 UnkTrackLink_l10e82c* link = &self->link;
                 WeakHandle* handle = link->handle;
                 link->context = self;

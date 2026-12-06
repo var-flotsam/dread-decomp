@@ -96,8 +96,8 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
             CVector3D angles;
             value.id = 1;
             arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-            CAnimationComponent_SendActionToTrack(target, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &value, &g_unk_710164b958,
-                          &g_unk_7172769740, &arg);
+            CAnimationComponent_SendActionToTrack(target, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &arg);
             UnkRobotSoldierOwner_l471d48* o = self->owner;
             const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
             f32 y = m.m[2] >= 0.0f ? -1.5707964f : 1.5707964f;

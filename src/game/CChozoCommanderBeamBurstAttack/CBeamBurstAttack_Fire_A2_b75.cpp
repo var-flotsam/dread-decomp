@@ -133,7 +133,7 @@ void fn_7100429d10(UnkBeamBurstFire_A2_b75* self) {
     }
     mode.id = 0;
     mask.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+    CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     UnkBeamBurstLink_A2_b75* link = &self->link;
     link->context = self;
     link->callback = fn_710042a7e0;

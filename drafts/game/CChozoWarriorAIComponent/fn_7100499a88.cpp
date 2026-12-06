@@ -100,7 +100,7 @@ static inline u32 Hit(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage_l49
     const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
     if (m.m[2] * damage->direction.x + m.m[6] * damage->direction.y + m.m[10] * damage->direction.z < 0.0f) {
         if (base::reflection::refl_EmitU32(self->owner->animation, 0x972422f600dd3f97, 0xf4061ff25a2163d6, 0,
-                                           &g_unk_710164b958, &g_unk_7172769740))
+                                           &g_action_blend_time_default, &g_anim_time_ref_start))
             self->cooldown = g_unk_71726d0e00.field_0x38;
     }
     return 1;

@@ -79,8 +79,8 @@ void fn_71008e1cbc(UnkItemLife_l8e1cbc* self, u32 kind, UnkHitInfo_A5_b63* info)
         fn_7100316018(animation, reinterpret_cast<UnkWeakRef*>(&self->handle));
         fn_710117b3e8(self->handle ? self->handle->target : nullptr, &self->listener);
         self->info = info;
-        base::reflection::refl_EmitU32(animation, 0xc567047b7a4bf0cf, 0xf4061ff25a2163d6, 1, &g_unk_710164b958,
-                                       &g_unk_7172769740);
+        base::reflection::refl_EmitU32(animation, 0xc567047b7a4bf0cf, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start);
     } else {
         fn_71008e1ea4(reinterpret_cast<UnkItemLife_l8e1ea4*>(self));
     }

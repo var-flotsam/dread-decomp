@@ -29,7 +29,7 @@
 
 #include <new>
 
-extern ActionBlendTime g_unk_710164b958;  // reached through the GOT
+extern ActionBlendTime g_action_blend_time_default;  // reached through the GOT
 
 extern char g_unk_7101a795e0[];  // the contact list's vtable
 extern char g_unk_7101a6ba70[];  // its base's vtable
@@ -330,8 +330,8 @@ static inline void SendContacts_l858818(UnkSamusGun_l858818* self) {
 }
 
 static inline void SendAnimation_l858818(base::reflection::ReflectedObject* animation, u64 action) {
-    base::reflection::refl_EmitU32(animation, action, 0x5d523009b8f43e5f, 0x80, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(animation, action, 0x5d523009b8f43e5f, 0x80, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
 }
 
 static inline u64 StateAction_l858818(UnkSamusGun_l858818* self) {

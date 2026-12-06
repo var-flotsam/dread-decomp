@@ -63,6 +63,6 @@ void CCharClassSetActionEvent_ApplyActionToActorByProbability(UnkSetActionEvent_
         value.value = v;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &value, &mask);
+        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &value, &mask);
     }
 }

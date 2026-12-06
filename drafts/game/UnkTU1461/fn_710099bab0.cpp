@@ -28,10 +28,10 @@ struct UnkGrappleActionBlend_l99bab0 {
 };
 
 static inline const UnkGrappleActionTime_l99bab0& DefaultTime() {
-    return reinterpret_cast<const UnkGrappleActionTime_l99bab0&>(g_unk_710164b958);
+    return reinterpret_cast<const UnkGrappleActionTime_l99bab0&>(g_action_blend_time_default);
 }
 static inline const UnkGrappleActionBlend_l99bab0& DefaultBlend() {
-    return reinterpret_cast<const UnkGrappleActionBlend_l99bab0&>(g_unk_7172769740);
+    return reinterpret_cast<const UnkGrappleActionBlend_l99bab0&>(g_anim_time_ref_start);
 }
 
 struct UnkGrappleActionRequest_l99bab0 {

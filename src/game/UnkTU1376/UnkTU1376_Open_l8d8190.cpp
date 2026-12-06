@@ -214,11 +214,11 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
             base::reflection::UnkReflTypeIdArg mode;
             base::reflection::UnkReflTypeIdArg mask;
             mode.id = 0;
-            const AnimTimeRef* start = &g_unk_7172769740;
+            const AnimTimeRef* start = &g_anim_time_ref_start;
             if (fn_710117ae38(animation, GameManagerIdTable().field_0xb08.data->Key(), false))
-                start = &g_unk_7172769794;
+                start = &g_anim_time_ref_to_end_fraction;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
+            CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
                                                   start, &mask);
             fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b0c0, false);
             if (self->field_0xae8) {

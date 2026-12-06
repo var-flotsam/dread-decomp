@@ -15,7 +15,7 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 
 struct UnkGroundTrackTime_l99 {
     u64 key;
@@ -35,8 +35,8 @@ struct UnkGroundTrackParams_l99 {
     UnkGroundTrackParams_l99(UnkGroundTrackTime_l99 time_, UnkGroundTrackBlend_l99 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
     UnkGroundTrackParams_l99()
-        : UnkGroundTrackParams_l99(reinterpret_cast<const UnkGroundTrackTime_l99&>(g_unk_710164b958),
-                                   reinterpret_cast<const UnkGroundTrackBlend_l99&>(g_unk_7172769740),
+        : UnkGroundTrackParams_l99(reinterpret_cast<const UnkGroundTrackTime_l99&>(g_action_blend_time_default),
+                                   reinterpret_cast<const UnkGroundTrackBlend_l99&>(g_anim_time_ref_start),
                                    base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
 

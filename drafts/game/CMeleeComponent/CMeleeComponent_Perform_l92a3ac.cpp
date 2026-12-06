@@ -112,7 +112,7 @@ inline void SendMeleeAction(void* animation, u64 key, const AnimTimeRef* blend, 
                                    UnkReflTypeIdArg* mask) {
     mode->id = 1;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, mode, &g_unk_710164b958, blend, mask);
+    CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default, blend, mask);
 }
 
 bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
@@ -155,9 +155,9 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
         UnkMeleeTrack_l92a3ac* big = reinterpret_cast<UnkMeleeTrack_l92a3ac*>(bigQuery.result);
         UnkMeleeTrack_l92a3ac* track = (flag && big) ? big : melee;
         if (track && track->field_0x20)
-            blend = g_unk_7172769758;
+            blend = g_anim_time_ref_from_player_frames;
         else
-            blend = g_unk_7172769740;
+            blend = g_anim_time_ref_start;
         if (track) {
             SendMeleeAction(animation, track->action->key, &blend, &modeA, &maskA);
         } else {

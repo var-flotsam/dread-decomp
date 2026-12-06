@@ -131,8 +131,8 @@ void fn_710033cf48(UnkSpeedBooster_l33cf48* self, s32 kind) {
                 mode.id = 0;
                 base::reflection::UnkReflTypeIdArg mask;
                 mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, 0x4f23b5bdcddb4370, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                              &g_unk_7172769740, &mask);
+                CAnimationComponent_SendActionToTrack(animation, 0x4f23b5bdcddb4370, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                              &g_anim_time_ref_start, &mask);
             }
             fn_710117662c(static_cast<UnkActorTarget*>(animation), 2, 0, true, true, 0.0f);
         }

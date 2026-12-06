@@ -177,8 +177,8 @@ void fn_7100989278(void* object, void* arg) {
                 u64 track = record->sAction.data->Key();
                 mode.id = 0;
                 mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(target, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                                                      &g_unk_7172769740, &mask);
+                CAnimationComponent_SendActionToTrack(target, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                                                      &g_anim_time_ref_start, &mask);
             } else {
                 const base::global::CStrId& id =
                     *reinterpret_cast<const base::global::CStrId*>(GameManagerIdTable().pad_0x0 + 0x1568);
@@ -186,7 +186,7 @@ void fn_7100989278(void* object, void* arg) {
                 default_mode.id = 0;
                 default_mask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(target, track, 0xf4061ff25a2163d6, &default_mode,
-                                                      &g_unk_710164b958, &g_unk_7172769740, &default_mask);
+                                                      &g_action_blend_time_default, &g_anim_time_ref_start, &default_mask);
             }
         }
     }

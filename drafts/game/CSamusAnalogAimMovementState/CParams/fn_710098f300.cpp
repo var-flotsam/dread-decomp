@@ -28,8 +28,8 @@ struct UnkTrackParams_ovb0021 {
     __attribute__((always_inline)) UnkTrackParams_ovb0021(UnkTrackTime_ovb0021 time_, UnkTrackBlend_ovb0021 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
     __attribute__((always_inline)) UnkTrackParams_ovb0021()
-        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_unk_710164b958),
-                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_unk_7172769740),
+        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_action_blend_time_default),
+                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_anim_time_ref_start),
                                  base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
 
@@ -96,7 +96,7 @@ void fn_710098f300(UnkAimParams_l98f300* self) {
         animation = self->owner->animation;
         mode.id = 0;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     centered_done:;
     } else {
         fn_710002614c(&owner->transform);
@@ -110,7 +110,7 @@ void fn_710098f300(UnkAimParams_l98f300* self) {
         animation = self->owner->animation;
         mode.id = 0;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
     aimed_done:;
     }
 }

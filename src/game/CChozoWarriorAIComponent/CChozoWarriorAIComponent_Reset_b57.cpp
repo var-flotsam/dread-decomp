@@ -53,8 +53,8 @@ void fn_710049ad04(UnkCwAI_b57* self, void* context, bool reset) {
             }
             state->field_0x87 = nullptr;
         }
-        base::reflection::refl_EmitU32(target, 0x4b8786ae5226bd5f, 0xf4061ff25a2163d6, 2, &g_unk_710164b958,
-                                       &g_unk_7172769740);
+        base::reflection::refl_EmitU32(target, 0x4b8786ae5226bd5f, 0xf4061ff25a2163d6, 2, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start);
     } else if (state->field_0x7f) {
         CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(reinterpret_cast<UnkChozoWarriorAI733*>(self));
     }

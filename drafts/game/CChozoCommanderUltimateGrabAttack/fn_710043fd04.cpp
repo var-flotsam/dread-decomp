@@ -72,18 +72,18 @@ bool fn_710043fd04(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
         param.field_0x4 = 0;
         param.value = value;
     } else {
-        param = reinterpret_cast<const UnkUltimateGrabValue_ovb0130&>(g_unk_7172769740);
+        param = reinterpret_cast<const UnkUltimateGrabValue_ovb0130&>(g_anim_time_ref_start);
     }
 
     const u64 track = 0xf4061ff25a2163d6;
     mode.id = 10;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    if (!CAnimationComponent_SendActionToTrack(owner_target, owner_hash, track, &mode, &g_unk_710164b968, &param, &mask))
+    if (!CAnimationComponent_SendActionToTrack(owner_target, owner_hash, track, &mode, &g_action_blend_time_zero, &param, &mask))
         return false;
     base::reflection::UnkReflTypeIdArg mode2;
     mode2.id = 10;
     base::reflection::UnkReflTypeIdArg mask2;
     mask2.id = UnkAll_SpitSend().value;
-    return CAnimationComponent_SendActionToTrack(player_target, player_hash, track, &mode2, &g_unk_710164b968, &param, &mask2);
+    return CAnimationComponent_SendActionToTrack(player_target, player_hash, track, &mode2, &g_action_blend_time_zero, &param, &mask2);
 }

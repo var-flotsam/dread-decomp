@@ -113,8 +113,8 @@ start:
                 break;
             mode0.id = 1;
             mask0.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(anim, 0xf31f11c0a5e169be, 0xf4061ff25a2163d6, &mode0, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask0);
+            CAnimationComponent_SendActionToTrack(anim, 0xf31f11c0a5e169be, 0xf4061ff25a2163d6, &mode0, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask0);
             self->stage = 2;
             if (!self->field_0x68) {
                 f32 side = Sign_l42d044(actor->field_0x44 - self->owner->field_0x44);
@@ -138,7 +138,7 @@ start:
             mode2.id = 1;
                             mask2.id = UnkAll_SpitSend().value;
                             CAnimationComponent_SendActionToTrack(anim, 0xabe9306520d0ff6d, 0xf4061ff25a2163d6, &mode2,
-                                                                  &g_unk_710164b958, &g_unk_7172769740, &mask2);
+                                                                  &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
                             self->stage = 3;
                             self->timer = 0.0f;
                             self->field_0x6c = self->owner->field_0x54;
@@ -154,7 +154,7 @@ start:
             mode4b.id = 1;
                 mask4b.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(anim, 0xa6ff23059a36aeca, 0xf4061ff25a2163d6, &mode4b,
-                                                      &g_unk_710164b958, &g_unk_7172769740, &mask4b);
+                                                      &g_action_blend_time_default, &g_anim_time_ref_start, &mask4b);
                 self->stage = 5;
             }
             break;
@@ -182,12 +182,12 @@ start:
             mode4a.id = 1;
                     mask4a.id = UnkAll_SpitSend().value;
                     CAnimationComponent_SendActionToTrack(anim, 0xd27fd22c5ef48669, 0xf4061ff25a2163d6, &mode4a,
-                                                          &g_unk_710164b958, &g_unk_7172769740, &mask4a);
+                                                          &g_action_blend_time_default, &g_anim_time_ref_start, &mask4a);
                 } else {
             modeLand.id = 1;
                     maskLand.id = UnkAll_SpitSend().value;
                     CAnimationComponent_SendActionToTrack(anim, 0x5c5eb59ac66e2b8d, 0xf4061ff25a2163d6, &modeLand,
-                                                          &g_unk_710164b958, &g_unk_7172769740, &maskLand);
+                                                          &g_action_blend_time_default, &g_anim_time_ref_start, &maskLand);
                 }
             }
             break;

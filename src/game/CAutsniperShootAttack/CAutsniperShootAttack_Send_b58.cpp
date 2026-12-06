@@ -34,7 +34,7 @@ void CAutsniperShootAttack_AdvanceAfterShootTimer(UnkAutsniperSend_b58* self, f3
         return;
     self->timer = 0.0f;
     base::reflection::refl_EmitU32(self->entity->field_0x220, 0x46cb3337bfed7326, 0x71b15e29dc542a11, 0,
-                                   &g_unk_710164b958, &g_unk_7172769740);
+                                   &g_action_blend_time_default, &g_anim_time_ref_start);
     if (self->state != 1) {
         self->state = 1;
         fn_71003d3cf8(self);

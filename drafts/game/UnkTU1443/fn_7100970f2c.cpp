@@ -102,10 +102,10 @@ inline bool IsNear(const CVector3D& a, const CVector3D& b, f32 tolerance) {
 void fn_7100970f2c(UnkMover_970f2c* self, UnkMoveState_970f2c* state, void* out) {
     if (self->owner->animation) {
         UnkActionRequest_970f2c request;
-        const UnkActionDesc_970f2c* desc = reinterpret_cast<const UnkActionDesc_970f2c*>(&g_unk_710164b958);
+        const UnkActionDesc_970f2c* desc = reinterpret_cast<const UnkActionDesc_970f2c*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkActionBlend_970f2c* blend = reinterpret_cast<const UnkActionBlend_970f2c*>(&g_unk_7172769740);
+        const UnkActionBlend_970f2c* blend = reinterpret_cast<const UnkActionBlend_970f2c*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = blend->value;
         u32 mask = UnkAll_SpitSend().value;

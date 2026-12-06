@@ -86,7 +86,7 @@ void fn_710098f028(UnkAimLandState_l98f028* self) {
         return;
 
     UnkAimLandRequest_l98f028 request(0x182a3d12989fdcbfull,
-                                      g_unk_710164b958, g_unk_7172769770, 0, UnkAll_SpitSend().value);
+                                      g_action_blend_time_default, g_anim_time_ref_from_player_fraction, 0, UnkAll_SpitSend().value);
     UnkTrackQuery query = {fn_7100d2ffa8(), nullptr, -1.0f};
     if (UnkAnimationComponent* animation = self->owner->animation) {
         fn_710117b08c(animation, &query);

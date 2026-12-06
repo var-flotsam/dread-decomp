@@ -76,7 +76,7 @@ u32 fn_7100679e38(UnkSabotoruAI_l679e38* self, UnkSabotoruEvent_l679e38* event) 
         UnkAnimationComponent* animation = self->owner->animation;
         if (animation && !fn_710117b348(animation, fn_7100c4f408()) && !fn_7101136308(self->owner->attack))
             base::reflection::refl_EmitU32(animation, 0x380af14de32f217f, 0xf4061ff25a2163d6, 2,
-                                           &g_unk_710164b958, &g_unk_7172769740);
+                                           &g_action_blend_time_default, &g_anim_time_ref_start);
         return 0;
     }
     UnkFrostbiteComponent* frozen = self->owner->frozen;

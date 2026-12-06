@@ -135,7 +135,7 @@ static inline void StartWind(UnkWindTunnelAttack_l4cb680* self) {
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
         bool started = CAnimationComponent_SendActionToTrack(anim, hash, 0xf4061ff25a2163d6, &mode,
-                                                             &g_unk_710164b958, &g_unk_7172769740, &mask);
+                                                             &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         self->active = started;
         if (!started)
             return;

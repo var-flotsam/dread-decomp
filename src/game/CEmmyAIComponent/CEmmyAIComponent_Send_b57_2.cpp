@@ -36,8 +36,8 @@ void fn_71005590fc(UnkEmmyAI2_b57a3* self) {
             mode.id = 0;
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(target, 0xe27a4a9050c8ea64, 0x7c5476647f60cdaa, &mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask);
+            CAnimationComponent_SendActionToTrack(target, 0xe27a4a9050c8ea64, 0x7c5476647f60cdaa, &mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask);
         }
         if (part)
             fn_710086c7a8(part, g_unk_71726e1f90, true);

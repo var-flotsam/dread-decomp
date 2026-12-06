@@ -60,11 +60,11 @@ send:
     base::reflection::UnkReflTypeIdArg mask2;
     mode1.id = 1;
     mask1.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, 0x3bef2eb1f76bd18c, 0xf4061ff25a2163d6, &mode1, &g_unk_710164b958, &g_unk_7172769740,
+    CAnimationComponent_SendActionToTrack(target, 0x3bef2eb1f76bd18c, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask1);
     mode2.id = 1;
     mask2.id = UnkNone_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, 0x3bef2eb1f76bd18c, 0xbd794f4bf6d1d598, &mode2, &g_unk_710164b958, &g_unk_7172769740,
+    CAnimationComponent_SendActionToTrack(target, 0x3bef2eb1f76bd18c, 0xbd794f4bf6d1d598, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                   &mask2);
     self->field_0x149c4 = 0;
 timeline:

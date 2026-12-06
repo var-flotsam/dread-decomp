@@ -84,7 +84,7 @@ bool fn_7100687278(UnkPrickAttack_l687278* self, UnkPrickEvent_l687278* event) {
     }
     base::reflection::refl_EmitU32(track, g_unk_7172703018.track.data->Key(),
                                    g_unk_7172703018.event.data->Key(), 2,
-                                   &g_unk_710164b958, &g_unk_7172769740);
+                                   &g_action_blend_time_default, &g_anim_time_ref_start);
     if (UnkPrickTarget_l687278* target = static_cast<UnkPrickTarget_l687278*>(fn_7100d7c990(self->owner)->field_0x208)) {
         target->value = 0.0f;
         target->set = false;

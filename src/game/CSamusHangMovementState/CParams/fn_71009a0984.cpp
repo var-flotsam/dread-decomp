@@ -49,7 +49,7 @@ struct UnkHangParamsA_l9a0984 : UnkHangParams_l9a0984 {
 struct UnkHangParamsB_l9a0984 : UnkHangParams_l9a0984 {
     UnkHangParamsB_l9a0984() {
         vtable = g_unk_7101a22ce8 + 0x10;
-        request.time = g_unk_710164b968;
+        request.time = g_action_blend_time_zero;
     }
 };
 

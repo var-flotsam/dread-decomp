@@ -101,12 +101,12 @@ void fn_71005c14cc(UnkHydrogigaAI_l5c14cc* self) {
     {
         mode1.id = 0;
         mask1.id = base::reflection::refl_GetEnumZero<0x7101d57cc8>();
-        CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x853f6fad912026e1, &mode1, &g_unk_710164b958, &g_unk_7172769740,
+        CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x853f6fad912026e1, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start,
                                               &mask1);
         mode2.id = 0;
         mask2.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
-        if (CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x2b145cf4efb3d2c6, &mode2, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask2)) {
+        if (CAnimationComponent_SendActionToTrack(target, 0x455ffe40f48e5f6d, 0x2b145cf4efb3d2c6, &mode2, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask2)) {
             self->listener.owner = self;
             self->listener.callback = reinterpret_cast<void*>(&fn_71005c49b8);
             if (WeakHandle* old = self->listener.handle) {

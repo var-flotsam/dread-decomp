@@ -156,7 +156,7 @@ void fn_71008d1e1c(UnkDoorLife_l8d1e1c* self, CBlackboard* blackboard) {
                     mode.id = 0;
                     mask_arg.id = UnkAll_SpitSend().value;
                     CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode,
-                                                          &g_unk_710164b958, &g_unk_7172769740, &mask_arg);
+                                                          &g_action_blend_time_default, &g_anim_time_ref_start, &mask_arg);
                 }
                 RequestState_A5_b73<15, 0x7fffffff>(&self->machine, 1);
                 fn_71008d0c24(reinterpret_cast<UnkDoorLifeA5_b61*>(self), 0.0f, 0.0f);

@@ -91,7 +91,7 @@ bool fn_710069409c(UnkScorpiusAI_b59a4* self, const UnkScorpiusKey_b59a4* id, bo
     base::reflection::UnkReflTypeIdArg mode;
     UnkSendValue_l69409c desc;
     if (b == -1.0f) {
-        desc = reinterpret_cast<const UnkSendValue_l69409c&>(g_unk_7172769740);
+        desc = reinterpret_cast<const UnkSendValue_l69409c&>(g_anim_time_ref_start);
     } else {
         desc.field_0x0 = 0;
         desc.field_0x4 = 0;

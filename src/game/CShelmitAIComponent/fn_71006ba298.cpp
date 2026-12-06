@@ -77,7 +77,7 @@ void fn_71006ba298(UnkShelmitAI_l6ba298* self) {
         request.id = current;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(target, 0xfb70eec0a98665b3, 0xf4061ff25a2163d6, &request, &g_unk_710164b958, &g_unk_7172769740,
+        CAnimationComponent_SendActionToTrack(target, 0xfb70eec0a98665b3, 0xf4061ff25a2163d6, &request, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask);
     }
     current = mode->mode;

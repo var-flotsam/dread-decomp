@@ -58,8 +58,8 @@ struct UnkMoveTransition_laa122c {
     UnkMoveTransition_laa122c(UnkDesc16_laa122c d, UnkTrackBlend_laa122c b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_laa122c()
-        : UnkMoveTransition_laa122c(*reinterpret_cast<const UnkDesc16_laa122c*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend_laa122c*>(&g_unk_7172769740),
+        : UnkMoveTransition_laa122c(*reinterpret_cast<const UnkDesc16_laa122c*>(&g_action_blend_time_default),
+                                    *reinterpret_cast<const UnkTrackBlend_laa122c*>(&g_anim_time_ref_start),
                                     UnkAll_SpitSend().value) {}
 };
 

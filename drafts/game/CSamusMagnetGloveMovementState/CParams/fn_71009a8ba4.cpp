@@ -24,7 +24,7 @@
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "types.h"
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 extern char g_unk_710164b3c8[];
 extern void* g_unk_7101a22c88[];
 struct UnkAirTarget_B71a6;
@@ -58,8 +58,8 @@ struct UnkMagnetParams_l9a8ba4 {
 
     UnkMagnetParams_l9a8ba4()
         : id(-1),
-          time(reinterpret_cast<const UnkMagnetTime_l9a8ba4&>(g_unk_710164b958)),
-          blend(reinterpret_cast<const UnkTrackBlend_ovb0082&>(g_unk_7172769740)),
+          time(reinterpret_cast<const UnkMagnetTime_l9a8ba4&>(g_action_blend_time_default)),
+          blend(reinterpret_cast<const UnkTrackBlend_ovb0082&>(g_anim_time_ref_start)),
           flags(0),
           mask(base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };

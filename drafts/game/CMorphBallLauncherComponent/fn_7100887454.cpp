@@ -93,7 +93,7 @@ using base::reflection::UnkReflTypeIdArg;
 static inline void Send(void* animation, u64 hash, u64 kind, UnkReflTypeIdArg* mode, UnkReflTypeIdArg* mask) {
     mode->id = 0;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, hash, kind, mode, &g_unk_710164b958, &g_unk_7172769740, mask);
+    CAnimationComponent_SendActionToTrack(animation, hash, kind, mode, &g_action_blend_time_default, &g_anim_time_ref_start, mask);
 }
 
 static void Refresh(UnkLauncher_l887454* self) {

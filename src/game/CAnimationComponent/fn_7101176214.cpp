@@ -103,7 +103,7 @@ static_assert(__builtin_offsetof(UnkAnimComponent_l176214, list_0x4c0) == 0x4c0,
 // The name hash of the actor's main track.
 static const u64 kMainTrack = 0xf4061ff25a2163d6;
 
-static inline const ActionBlendTime& DefaultTime() { return g_unk_710164b968; }
+static inline const ActionBlendTime& DefaultTime() { return g_action_blend_time_zero; }
 
 static inline bool IsEmpty(const CStrId& id) {
     return id.data == reinterpret_cast<base::global::StringPoolEntry*>(reinterpret_cast<u8*>(g_string_pool) + 0x10);

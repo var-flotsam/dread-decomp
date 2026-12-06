@@ -114,13 +114,13 @@ u32 fn_710040484c(UnkCentralUnitDamageAI_l40484c* self, UnkCentralUnitHit_l40484
                 base::reflection::UnkReflTypeIdArg mode, mask, mode2, mask2;
                 mode.id = 0;
                 mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(target, 0xcf13234adbf96d1d, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                              &g_unk_7172769740, &mask);
+                CAnimationComponent_SendActionToTrack(target, 0xcf13234adbf96d1d, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                              &g_anim_time_ref_start, &mask);
                 void* target2 = self->owner->field_0x220;
                 mode2.id = 0;
                 mask2.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(target2, 0x01b8e151f1cf0ee5, 0xcf7107181622cb23, &mode2, &g_unk_710164b958,
-                              &g_unk_7172769740, &mask2);
+                CAnimationComponent_SendActionToTrack(target2, 0x01b8e151f1cf0ee5, 0xcf7107181622cb23, &mode2, &g_action_blend_time_default,
+                              &g_anim_time_ref_start, &mask2);
                 fn_710117662c(static_cast<UnkActorTarget*>(self->owner->field_0x220), 0xd, 0, false, false, -1.0f);
             }
         }

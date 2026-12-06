@@ -110,7 +110,7 @@ static inline bool InitAcidball(UnkSlugger_l6c5dfc* self) {
         mode.id = 2;
         UnkSlugBits desc(value);
         mask.id = UnkAll_SpitSend().value;
-        if (CAnimationComponent_SendActionToTrack(animation, notification, track, &mode, &g_unk_710164b968, &desc,
+        if (CAnimationComponent_SendActionToTrack(animation, notification, track, &mode, &g_action_blend_time_zero, &desc,
                                                   &mask)) {
             UnkTrackAction* action = fn_710070d500(CAnimationComponent_FindTrackByNameHash(animation, track));
             if (action && fn_710009d50c(action->vf_0x18(), fn_7100b8f4e8())) {
@@ -128,7 +128,7 @@ static inline bool InitAcidball(UnkSlugger_l6c5dfc* self) {
         mode2.id = 2;
         UnkSlugFloat desc(progress);
         mask2.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, hash, track, &mode2, &g_unk_710164b968, &desc, &mask2);
+        CAnimationComponent_SendActionToTrack(animation, hash, track, &mode2, &g_action_blend_time_zero, &desc, &mask2);
     }
     if (!aimed)
         return false;

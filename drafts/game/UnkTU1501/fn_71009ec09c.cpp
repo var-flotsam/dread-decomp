@@ -86,7 +86,7 @@ struct UnkSendArg_l9ec09c : base::reflection::UnkReflTypeIdArg {
 
 // Sends the animation an id with the given mode and mask.
 static inline void Send_l9ec09c(void* target, u64 hash, UnkSendArg_l9ec09c&& mode, UnkSendArg_l9ec09c&& mask) {
-    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 
 static inline bool SameId_l9ec09c(const CStrId& a, const CStrId& b) {
@@ -124,10 +124,10 @@ void fn_71009ec09c(UnkShotMovement_l9ec09c* self, UnkShotArgs_l9ec09c* args) {
 
     UnkTrackQuery end = {fn_7100d25908(), nullptr, -1.0f};
     fn_710117b08c(animation, &end);
-    const UnkShotDesc_l9ec09c* desc = reinterpret_cast<const UnkShotDesc_l9ec09c*>(&g_unk_710164b958);
+    const UnkShotDesc_l9ec09c* desc = reinterpret_cast<const UnkShotDesc_l9ec09c*>(&g_action_blend_time_default);
     u64 desc0 = desc->words[0];
     u64 desc1 = desc->words[1];
-    const UnkShotBlend_l9ec09c* blend = reinterpret_cast<const UnkShotBlend_l9ec09c*>(&g_unk_7172769740);
+    const UnkShotBlend_l9ec09c* blend = reinterpret_cast<const UnkShotBlend_l9ec09c*>(&g_anim_time_ref_start);
     u64 kind = blend->kind;
     u32 value = *reinterpret_cast<const u32*>(&blend->value);
     u32 mask = UnkAll_SpitSend().value;

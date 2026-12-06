@@ -81,10 +81,10 @@ bool fn_71009b13a8(UnkTurnState_l9b13a8* self, bool flag) {
     if (animation)
         fn_710117b08c(animation, &query);
     if (animation && query.result) {
-        const UnkTurnDesc_l9b13a8* desc = reinterpret_cast<const UnkTurnDesc_l9b13a8*>(&g_unk_710164b958);
+        const UnkTurnDesc_l9b13a8* desc = reinterpret_cast<const UnkTurnDesc_l9b13a8*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkTurnBlend_l9b13a8* blend = reinterpret_cast<const UnkTurnBlend_l9b13a8*>(&g_unk_7172769740);
+        const UnkTurnBlend_l9b13a8* blend = reinterpret_cast<const UnkTurnBlend_l9b13a8*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = blend->value;
         u32 mask = UnkAll_SpitSend().value;
@@ -115,7 +115,7 @@ bool fn_71009b13a8(UnkTurnState_l9b13a8* self, bool flag) {
         mode.id = flag ? 2 : 0;
         UnkAnimationComponent* target = self->owner->animation;
         mask.id = UnkAll_SpitSend().value;
-        if (!CAnimationComponent_SendActionToTrack(target, id, kTurnKind, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask))
+        if (!CAnimationComponent_SendActionToTrack(target, id, kTurnKind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask))
             return false;
         self->vf_0x150(&id);
     }

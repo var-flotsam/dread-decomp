@@ -65,12 +65,12 @@ void fn_7100a0b154(UnkWap_la0b154* self) {
         u64 kind = self->kind;
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
-        const AnimTimeRef* start = &g_unk_7172769740;
+        const AnimTimeRef* start = &g_anim_time_ref_start;
         if (fn_710117ae38(animation, GameManagerIdTable().field_0x1db8.data->Key(), false))
-            start = &g_unk_7172769794;
+            start = &g_anim_time_ref_to_end_fraction;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_unk_710164b958, start, &mask);
+        CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_action_blend_time_default, start, &mask);
 
         if (UnkWapLink_la0b154* link = self->link) {
             if (UnkSmartObjectActor* object = link->object) {

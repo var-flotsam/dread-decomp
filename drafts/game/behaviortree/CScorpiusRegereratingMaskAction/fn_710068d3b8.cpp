@@ -217,8 +217,8 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
         if (dx * m.m[2] + dy * m.m[6] + dz * m.m[10] < 0.0f) {
             mode.id = 1;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0xf9ddf18a72f51424ull, 0xf4061ff25a2163d6ull, &mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask);
+            CAnimationComponent_SendActionToTrack(animation, 0xf9ddf18a72f51424ull, 0xf4061ff25a2163d6ull, &mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask);
             self->stage = 1;
             self->timer0 = 0.0f;
             self->timer1 = 0.0f;

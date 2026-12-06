@@ -94,7 +94,7 @@ bool fn_710089aa8c(UnkSteamJetComponent_l89aa8c* self, const UnkSteamJetMessage_
     if (h && h->target) {
         if (UnkWeakTarget* animation = reinterpret_cast<UnkSteamJetActor_l89aa8c*>(h->target)->animation) {
             base::reflection::refl_EmitU32(animation, 0xf4f16aa254fe9ff2ull, 0xf4061ff25a2163d6ull, 0,
-                                           &g_unk_710164b958, &g_unk_7172769740);
+                                           &g_action_blend_time_default, &g_anim_time_ref_start);
             UnkSteamJetListener_l89aa8c* listener = &self->animation_listener;
             UnkWeakTarget* track = self->link.Animation();
             if (WeakHandle* old = self->animation_listener.ref.handle) {

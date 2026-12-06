@@ -16,7 +16,7 @@
 #include "reflected/CCharClassIgnoreClimbTrack.h"
 #include "types.h"
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 struct UnkSamusMovement_l9e13b4;
 struct UnkMoveState_l9788f4;
 struct UnkMoveSource_l9788f4;
@@ -257,8 +257,8 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
     if (linked) {
         f32 hold = self->movement->field_0x7c;
         if (!(z > 0.2f && fn_7100342ee4(6, x, y))) {
-            UnkHangRequest_l9a2060 req(reinterpret_cast<const UnkHangDesc_l9a2060&>(g_unk_710164b958),
-                                       reinterpret_cast<const UnkHangBlend_l9a2060&>(g_unk_7172769740));
+            UnkHangRequest_l9a2060 req(reinterpret_cast<const UnkHangDesc_l9a2060&>(g_action_blend_time_default),
+                                       reinterpret_cast<const UnkHangBlend_l9a2060&>(g_anim_time_ref_start));
             if (pushX == facing) {
                 bool held = hold != 0.0f;
                 if (!(held & canJump))
@@ -272,7 +272,7 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
                                         .data->Key();
                 } else {
                     req.params.id = GameManagerIdTable().field_0xff8.data->Key();
-                    req.params.desc = reinterpret_cast<const UnkHangDesc_l9a2060&>(g_unk_710164b968);
+                    req.params.desc = reinterpret_cast<const UnkHangDesc_l9a2060&>(g_action_blend_time_zero);
                 }
             } else {
                 UnkGameManager* gm = g_unk_7101d47310;

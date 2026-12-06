@@ -128,7 +128,7 @@ u32 fn_7100385fc8(UnkFleeInPathAction_l385fc8* self) {
                     if (UnkFleeOwner_l385fc8* owner = self->owner) {
                         if (void* animation = owner->animation)
                             base::reflection::refl_EmitU32(animation, self->name.data->Key(), 0xf4061ff25a2163d6, 1,
-                                                           &g_unk_710164b958, &g_unk_7172769740);
+                                                           &g_action_blend_time_default, &g_anim_time_ref_start);
                     }
                 }
             }

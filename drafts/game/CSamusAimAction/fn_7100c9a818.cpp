@@ -181,7 +181,7 @@ void fn_7100c9a818(UnkSamusAimAction_c9a818* self, UnkAimRequest_c9a818* request
         entry = self->animations->Get(DefaultAimId_c9a818().data->Key());
 
     if (aim && aim->holding) {
-        request->blend = reinterpret_cast<const UnkAimBlend_c9a818&>(g_unk_710164b968);
+        request->blend = reinterpret_cast<const UnkAimBlend_c9a818&>(g_action_blend_time_zero);
     } else if (entry) {
         u64 no_recoil_mask = 0x424D34332A067652;
         bool mask = animation && !fn_710117b348(reinterpret_cast<UnkAnimationComponent*>(animation),

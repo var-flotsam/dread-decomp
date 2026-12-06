@@ -73,8 +73,8 @@ void fn_71010d80e8(UnkPlayerMovementD_b0204* movement, u32 kind) {
         if (void* animation = self->owner->animation) {
             mode.id = 2;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0xde253bad2ff7f4ae, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask);
+            CAnimationComponent_SendActionToTrack(animation, 0xde253bad2ff7f4ae, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask);
         }
     } else if (kind == 2 || kind == 3) {
         if (UnkTimelineComponent* timeline = self->owner->timeline)

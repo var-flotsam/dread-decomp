@@ -25,14 +25,14 @@ void fn_71003f7034(UnkCaterzillaAI_l3f7034* self, bool first, bool second) {
         case 1:
             mode_a.id = 1;
             mask_a.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x8b248af7c8f3f4af, 0xf4061ff25a2163d6, &mode_a, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask_a);
+            CAnimationComponent_SendActionToTrack(animation, 0x8b248af7c8f3f4af, 0xf4061ff25a2163d6, &mode_a, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask_a);
             break;
         default:
             mode_b.id = 1;
             mask_b.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x01717b42bd010fe4, 0xf4061ff25a2163d6, &mode_b, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask_b);
+            CAnimationComponent_SendActionToTrack(animation, 0x01717b42bd010fe4, 0xf4061ff25a2163d6, &mode_b, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask_b);
             break;
         }
     } else {
@@ -42,14 +42,14 @@ void fn_71003f7034(UnkCaterzillaAI_l3f7034* self, bool first, bool second) {
         case 1:
             mode_c.id = 1;
             mask_c.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x15b54864b831a107, 0xf4061ff25a2163d6, &mode_c, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask_c);
+            CAnimationComponent_SendActionToTrack(animation, 0x15b54864b831a107, 0xf4061ff25a2163d6, &mode_c, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask_c);
             break;
         default:
             mode_d.id = 1;
             mask_d.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x3b608d17a9855d89, 0xf4061ff25a2163d6, &mode_d, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask_d);
+            CAnimationComponent_SendActionToTrack(animation, 0x3b608d17a9855d89, 0xf4061ff25a2163d6, &mode_d, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask_d);
             break;
         }
     }

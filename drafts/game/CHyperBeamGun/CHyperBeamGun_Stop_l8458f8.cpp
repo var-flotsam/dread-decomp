@@ -94,8 +94,8 @@ static inline void SendStop(void* animation, u64 hash, base::reflection::UnkRefl
                             base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = 0;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958,
-                                          &g_unk_7172769740, mask);
+    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default,
+                                          &g_anim_time_ref_start, mask);
 }
 
 void fn_71008458f8(CHyperBeamGunState_ovb0127* state, bool released) {

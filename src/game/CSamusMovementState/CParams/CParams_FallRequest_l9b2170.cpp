@@ -114,7 +114,7 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
                 request.params.action = 0xf646dbcca84b1693;
             else
                 request.params.action = MoveIds().field_0x2190.data->Key();
-            request.params.time = g_unk_710164b968;
+            request.params.time = g_action_blend_time_zero;
         }
     }
     u32 own = request.params.insertFlags.bits;

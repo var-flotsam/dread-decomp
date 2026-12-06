@@ -65,12 +65,12 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, void
             mode.id = 0;
             const AnimTimeRef* start;
             if (record->bBufferInputActionSynchronized)
-                start = &g_unk_7172769758;
+                start = &g_anim_time_ref_from_player_frames;
             else
-                start = &g_unk_7172769740;
+                start = &g_anim_time_ref_start;
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968, start, &mask);
+            CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, start, &mask);
         }
     }
     return applies;

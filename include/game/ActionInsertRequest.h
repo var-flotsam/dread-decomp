@@ -24,7 +24,7 @@ struct ActionInsertRequest {
         : action(action_), time(time_), start(start_), insertFlags{insertFlags_}, mask{mask_} {}
 
     // The default time and start (0x710164b958 and 0x7172769740).
-    static const ActionBlendTime& DefaultTime() { return g_unk_710164b958; }
-    static const AnimTimeRef& DefaultStart() { return g_unk_7172769740; }
+    static const ActionBlendTime& DefaultTime() { return g_action_blend_time_default; }
+    static const AnimTimeRef& DefaultStart() { return g_anim_time_ref_start; }
 };
 static_assert(sizeof(ActionInsertRequest) == 0x30, "ActionInsertRequest layout");

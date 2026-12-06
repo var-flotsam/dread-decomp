@@ -108,7 +108,7 @@ bool fn_71008d498c(UnkDoorLife_l8d498c* self, bool open, bool forced, bool alway
             u64 id = GameManagerIdTable().field_0xb10.data->Key();
             open_mode.id = 0;
             open_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, id, kind, &open_mode, &g_unk_710164b958, &g_unk_7172769740,
+            CAnimationComponent_SendActionToTrack(animation, id, kind, &open_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                                                   &open_mask);
             break;
         }
@@ -116,7 +116,7 @@ bool fn_71008d498c(UnkDoorLife_l8d498c* self, bool open, bool forced, bool alway
             u64 id = GameManagerIdTable().field_0xb08.data->Key();
             close_mode.id = 0;
             close_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, id, kind, &close_mode, &g_unk_710164b958, &g_unk_7172769740,
+            CAnimationComponent_SendActionToTrack(animation, id, kind, &close_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                                                   &close_mask);
             break;
         }

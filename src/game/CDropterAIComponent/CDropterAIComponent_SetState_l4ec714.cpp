@@ -84,7 +84,7 @@ void fn_71004ec714(UnkDropterSelf_l4ec714* self, u32 state) {
         mode.id = 2;
         mask.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0xedd258757f06a48dull, 0xf4061ff25a2163d6ull,
-                                              &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+                                              &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         UnkTimelineComponent* timeline = self->owner->timeline;
         tmask.id = UnkAll_SpitSend().value;
         fn_7100a2cb7c(timeline, &g_unk_7101649cc8, &tmask.id, false, -1.0f);

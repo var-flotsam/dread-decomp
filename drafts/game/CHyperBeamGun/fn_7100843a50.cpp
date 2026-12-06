@@ -169,7 +169,7 @@ static inline void SendMode(void* target, u64 hash, base::reflection::UnkReflTyp
                             const AnimTimeRef* desc, base::reflection::UnkReflTypeIdArg* type_id) {
     mode->id = value;
     type_id->id = UnkReflTypeId<UnkReflTypeIdTag>::id();
-    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, desc, type_id);
+    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, desc, type_id);
 }
 
 static inline void SendTimelineId(UnkTimelineComponent* timeline, const u64* id) {
@@ -202,18 +202,18 @@ void fn_7100843a50(char* raw, bool on) {
         if (UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220)) {
             if (self->field_0x18f8) {
                 if (fn_710117ae38(animation, 0x2b58fe4f8b7b9dfdull, false))
-                    SendMode(self->owner->field_0x220, 0x90b0b24b6a6a9e1dull, &armed_mode, 1, &g_unk_7172769794,
+                    SendMode(self->owner->field_0x220, 0x90b0b24b6a6a9e1dull, &armed_mode, 1, &g_anim_time_ref_to_end_fraction,
                              &armed_type);
                 else
-                    SendMode(self->owner->field_0x220, 0x90b0b24b6a6a9e1dull, &unarmed_mode, 0, &g_unk_7172769740,
+                    SendMode(self->owner->field_0x220, 0x90b0b24b6a6a9e1dull, &unarmed_mode, 0, &g_anim_time_ref_start,
                              &unarmed_type);
                 key = &g_unk_710164ac90;
             } else if (CAnimationComponent_IsPlayingActionNameContaining(reinterpret_cast<UnkStruct_710117af10*>(animation),
                                      reinterpret_cast<UnkCls_710117af10**>(&g_unk_71727265b8), false)) {
-                SendMode(self->owner->field_0x220, 0x1f116f3ab15940d6ull, &track_mode, 1, &g_unk_7172769740,
+                SendMode(self->owner->field_0x220, 0x1f116f3ab15940d6ull, &track_mode, 1, &g_anim_time_ref_start,
                          &track_type);
             } else if (fn_710117ae38(animation, 0x9d4fd5f36b87313aull, false)) {
-                SendMode(self->owner->field_0x220, 0x1f370da637b7fc4bull, &other_mode, 1, &g_unk_7172769740,
+                SendMode(self->owner->field_0x220, 0x1f370da637b7fc4bull, &other_mode, 1, &g_anim_time_ref_start,
                          &other_type);
             }
         }

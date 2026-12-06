@@ -15,7 +15,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 
 struct UnkTrackTime_ovb0021 {
     u64 key;
@@ -37,8 +37,8 @@ struct UnkTrackParams_ovb0021 {
     __attribute__((always_inline)) UnkTrackParams_ovb0021(UnkTrackTime_ovb0021 time_, UnkTrackBlend_ovb0021 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
     __attribute__((always_inline)) UnkTrackParams_ovb0021()
-        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_unk_710164b958),
-                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_unk_7172769740),
+        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_action_blend_time_default),
+                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_anim_time_ref_start),
                                  base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
 
@@ -113,7 +113,7 @@ struct UnkSlideState_l99506c {
 static inline void SendTrackAction_l99506c(UnkAnimationComponent* animation, u64 hash, u64 kind,
                                            base::reflection::UnkReflTypeIdArg mode,
                                            base::reflection::UnkReflTypeIdArg mask) {
-    CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+    CAnimationComponent_SendActionToTrack(animation, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 
 bool fn_710099d420(UnkSlideState_l99506c* self, const UnkSlideEvent_l99506c* event);

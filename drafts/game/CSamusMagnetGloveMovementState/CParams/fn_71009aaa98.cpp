@@ -35,8 +35,8 @@ struct UnkMoveTransition_l9aaa98 {
     UnkMoveTransition_l9aaa98(UnkDesc16_l9aaa98 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_l9aaa98()
-        : UnkMoveTransition_l9aaa98(*reinterpret_cast<const UnkDesc16_l9aaa98*>(&g_unk_710164b958),
-                                    g_unk_7172769740,
+        : UnkMoveTransition_l9aaa98(*reinterpret_cast<const UnkDesc16_l9aaa98*>(&g_action_blend_time_default),
+                                    g_anim_time_ref_start,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l9aaa98) == 0x30, "layout");

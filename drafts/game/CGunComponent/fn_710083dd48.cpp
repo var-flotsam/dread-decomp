@@ -144,8 +144,8 @@ void fn_710083dd48(UnkGunComponent_ovb0091* gun, void* value) {
     if (!self->actor || !self->actor->animation)
         return;
 
-    UnkAnimRequest_l83dd48 request(-1, reinterpret_cast<const UnkAnimTime_l83dd48&>(g_unk_710164b958),
-                                   reinterpret_cast<const UnkAnimBlend_l83dd48&>(g_unk_7172769740), 0,
+    UnkAnimRequest_l83dd48 request(-1, reinterpret_cast<const UnkAnimTime_l83dd48&>(g_action_blend_time_default),
+                                   reinterpret_cast<const UnkAnimBlend_l83dd48&>(g_anim_time_ref_start), 0,
                                    UnkAll_SpitSend().value);
     source->Fill(&request);
     request.flags |= 2;

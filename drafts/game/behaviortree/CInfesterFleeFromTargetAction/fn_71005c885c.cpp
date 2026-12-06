@@ -155,7 +155,7 @@ u32 fn_71005c885c(UnkInfesterFleeFromTargetAction_l5c885c* self, f32 dt) {
         InitKind5(&params);
         fn_71006f4b0c(self->reactor, &params, 1);
                 base::reflection::refl_EmitU32(self->actor->animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 2,
-                                               &g_unk_710164b958, &g_unk_7172769740);
+                                               &g_action_blend_time_default, &g_anim_time_ref_start);
                 return 2;
             }
             if (fn_71010cc3a4(Movement(self->actor)) != 4 && self->field_0x68)
@@ -192,7 +192,7 @@ u32 fn_71005c885c(UnkInfesterFleeFromTargetAction_l5c885c* self, f32 dt) {
         InitKind5(&params);
         fn_71006f4b0c(self->reactor, &params, 1);
         base::reflection::refl_EmitU32(self->actor->animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 2,
-                                       &g_unk_710164b958, &g_unk_7172769740);
+                                       &g_action_blend_time_default, &g_anim_time_ref_start);
     }
     if (self->field_0x5c && self->reached)
         return 5;

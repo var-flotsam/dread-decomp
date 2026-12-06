@@ -109,7 +109,7 @@ void fn_7100628720(UnkObsyAttack_l628720* self) {
     fn_7101178564(reinterpret_cast<UnkShakernautCtrl_b53*>(animation), reinterpret_cast<UnkShakernautId_b53*>(&layer_b), true, false);
     fn_7101178e08(target, 6, false, false, -1.0f);
     fn_710117662c(target, 11, 0, false, false, -1.0f);
-    base::reflection::refl_EmitU32(animation, 0x8d045f916fcc75ad, track, 2, &g_unk_710164b968, &g_unk_7172769740);
+    base::reflection::refl_EmitU32(animation, 0x8d045f916fcc75ad, track, 2, &g_action_blend_time_zero, &g_anim_time_ref_start);
     CAnimationComponent_FindTrackByNameHash(animation, track);
 
     UnkTrackAction* action = fn_710070d500(nullptr);
@@ -135,7 +135,7 @@ void fn_7100628720(UnkObsyAttack_l628720* self) {
         send = {0, progress};
         mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
         CAnimationComponent_SendActionToTrack(animation, found->info->hash ? reinterpret_cast<u64>(found->info->hash) : 0, track, &mode,
-                                              &g_unk_710164b968, &send, &mask);
+                                              &g_action_blend_time_zero, &send, &mask);
     }
 
     g_unk_7101a57428 = -1.0f;

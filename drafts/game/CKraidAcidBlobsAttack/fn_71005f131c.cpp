@@ -237,7 +237,7 @@ void fn_71005f131c(UnkAcidBlobsAttack_l5f131c* self, f32 dt) {
     }
     if (self->total >= self->def->duration) {
         base::reflection::refl_EmitU32(self->owner->field_0x220, self->def->end_anim->hash, 0xf4061ff25a2163d6, 0,
-                                       &g_unk_710164b958, &g_unk_7172769740);
+                                       &g_action_blend_time_default, &g_anim_time_ref_start);
         self->active = false;
         self->total = 0.0f;
     }

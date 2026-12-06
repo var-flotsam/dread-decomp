@@ -25,7 +25,7 @@ struct UnkSpeedBoosterAbility_ovb0088;
 void fn_710033c350(UnkSpeedBoosterAbility_ovb0088* self);
 extern const u8 g_unk_7101649064[] __attribute__((visibility("hidden")));  // the model colour of the end
 extern const u8 g_unk_7101649074[] __attribute__((visibility("hidden")));
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 
 struct UnkBoostState_l33d340 {
     virtual void vf_0x0();
@@ -162,7 +162,7 @@ void fn_710033d340(UnkSpeedBooster_l33d340* self, s32 reason) {
             u64 hash = track->hash;
             mode.id = 0;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         }
     }
     if (reason == 2) {

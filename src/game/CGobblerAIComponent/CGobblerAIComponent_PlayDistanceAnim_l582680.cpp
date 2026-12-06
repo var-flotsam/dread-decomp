@@ -33,7 +33,7 @@ static inline void Send_l582680(void* animation, u64 hash, const void* desc, bas
                                 base::reflection::UnkReflTypeIdArg* mask) {
     mode->id = 2;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, desc, mask);
+    CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_default, desc, mask);
 }
 
 void fn_7100582680(UnkGobblerAI_l582680* self, UnkActor* other) {

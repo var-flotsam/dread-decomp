@@ -22,12 +22,12 @@ void fn_710049e870(UnkPoisonClaws_l49e870* self, u64 hash, bool flag) {
     case 1:
         base::reflection::UnkReflTypeIdArg mode_a;
         base::reflection::UnkReflTypeIdArg mask_a;
-        Send(target, hash, &mode_a, &g_unk_710164b968, &g_unk_7172769770, &mask_a);
+        Send(target, hash, &mode_a, &g_action_blend_time_zero, &g_anim_time_ref_from_player_fraction, &mask_a);
         break;
     default:
         base::reflection::UnkReflTypeIdArg mode_b;
         base::reflection::UnkReflTypeIdArg mask_b;
-        Send(target, hash, &mode_b, &g_unk_710164b958, &g_unk_7172769740, &mask_b);
+        Send(target, hash, &mode_b, &g_action_blend_time_default, &g_anim_time_ref_start, &mask_b);
         break;
     }
 }

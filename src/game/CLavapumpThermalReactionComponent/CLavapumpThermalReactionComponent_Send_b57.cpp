@@ -41,8 +41,8 @@ void fn_7100a29890(UnkLavapumpSend_b57* self) {
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(target, 0x1432c55a4f99ab04, 0xf4061ff25a2163d6,
-                          reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode), &g_unk_710164b958,
-                          &g_unk_7172769740, &mask);
+                          reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode), &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask);
         }
     }
 }

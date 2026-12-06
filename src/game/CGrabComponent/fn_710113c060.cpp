@@ -109,7 +109,7 @@ void fn_710113c060(UnkGrabComponent_ovb0057* component) {
             mode.id = 10;
             mask.id = flags.bits;
             CAnimationComponent_SendActionToTrack(animation, self->field_0x108.data->Key(), 0xf4061ff25a2163d6ull, &mode,
-                          &g_unk_710164b958, &g_unk_7172769740, &mask);
+                          &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
         }
         fn_710117ab64(animation, true, &g_unk_7172a090e8.field_0x20);
     }
@@ -120,7 +120,7 @@ void fn_710113c060(UnkGrabComponent_ovb0057* component) {
             other_mode.id = 10;
             other_mask.id = other_class->link_flags;
             CAnimationComponent_SendActionToTrack(other_animation, id.data->Key(), 0xf4061ff25a2163d6ull, &other_mode,
-                          &g_unk_710164b958, &g_unk_7172769740, &other_mask);
+                          &g_action_blend_time_default, &g_anim_time_ref_start, &other_mask);
         }
         fn_710117ab64(other_animation, true, &g_unk_7172a090e8.field_0x20);
     }

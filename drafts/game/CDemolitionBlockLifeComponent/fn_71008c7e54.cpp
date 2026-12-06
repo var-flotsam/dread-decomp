@@ -249,8 +249,8 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, s32 state, void* info) {
             mode.id = 1;
             base::reflection::UnkReflTypeIdArg arg;
             arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-            CAnimationComponent_SendActionToTrack(animation, *id_a, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &arg);
+            CAnimationComponent_SendActionToTrack(animation, *id_a, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &arg);
         }
     } else {
         bool found = false;

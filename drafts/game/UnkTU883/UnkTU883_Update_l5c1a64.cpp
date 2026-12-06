@@ -166,12 +166,12 @@ void fn_71005c1a64(UnkUpdAI_l5c1a64* self) {
                 mode.id = 0;
                 base::reflection::UnkReflTypeIdArg mask;
                 mask.id = UnkNone_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, kind, track, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+                CAnimationComponent_SendActionToTrack(animation, kind, track, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
                 base::reflection::UnkReflTypeIdArg mode2;
                 mode2.id = 0;
                 base::reflection::UnkReflTypeIdArg mask2;
                 mask2.id = UnkNone_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, kind, name_hash, &mode2, &g_unk_710164b958, &g_unk_7172769740, &mask2);
+                CAnimationComponent_SendActionToTrack(animation, kind, name_hash, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
             }
         }
     }

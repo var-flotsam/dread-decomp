@@ -112,8 +112,8 @@ start:
                     id.Release();
                     mode.id = 2;
                     mask.id = UnkAll_SpitSend().value;
-                    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                                                          &g_unk_7172769740, &mask);
+                    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                                                          &g_anim_time_ref_start, &mask);
                     if (WeakHandle* handle = self->field_0x60) {
                         if (handle->target)
                             fn_710117b3f0(handle->target, self->link);
@@ -147,7 +147,7 @@ start:
                         base::reflection::UnkReflTypeIdArg end_mask;
                         end_mask.id = UnkAll_SpitSend().value;
                         CAnimationComponent_SendActionToTrack(target, 0x5608a6bc2d9bf7b1, 0xf4061ff25a2163d6, &end_mode,
-                                                              &g_unk_710164b958, &g_unk_7172769740, &end_mask);
+                                                              &g_action_blend_time_default, &g_anim_time_ref_start, &end_mask);
                         return false;
                     }
                 }

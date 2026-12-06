@@ -96,8 +96,8 @@ u32 fn_7100621e8c(UnkNailongAI_l621e8c* self, UnkNailongMessage_l621e8c* msg) {
                 mode.id = 10;
                 base::reflection::UnkReflTypeIdArg mask;
                 mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(target, 0x6a83a50c8f7f1ee6, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                              &g_unk_7172769740, &mask);
+                CAnimationComponent_SendActionToTrack(target, 0x6a83a50c8f7f1ee6, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                              &g_anim_time_ref_start, &mask);
             }
         }
         fn_710117abfc(animation, false, &g_unk_71726f7e58, 0xa8067db9aac6a143);

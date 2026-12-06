@@ -35,8 +35,8 @@ void fn_710048f8b0(UnkWarriorXSend_b58* self) {
         if (target) {
             UnkWarriorXHashed_b58* d = *reinterpret_cast<UnkWarriorXHashed_b58**>(
                 fn_710049b3cc(reinterpret_cast<UnkChecker*>(self)));
-            base::reflection::refl_EmitU32(target, d->hash, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                           &g_unk_7172769740);
+            base::reflection::refl_EmitU32(target, d->hash, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                           &g_anim_time_ref_start);
         }
     }
 }

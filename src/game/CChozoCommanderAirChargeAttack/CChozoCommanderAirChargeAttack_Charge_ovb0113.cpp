@@ -195,8 +195,8 @@ void fn_7100425998(UnkChargeAttack3_ovb0113* self) {
     value.id = 0;
     UnkReflTypeIdArg arg;
     arg.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
-    CAnimationComponent_SendActionToTrack(actions, 0x6fb3d416bd10ce27, 0xf4061ff25a2163d6, &value, &g_unk_710164b958,
-                  &g_unk_7172769740, &arg);
+    CAnimationComponent_SendActionToTrack(actions, 0x6fb3d416bd10ce27, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default,
+                  &g_anim_time_ref_start, &arg);
     self->state = 2;
     self->field_0x14 = false;
     UnkChargeParams_ovb0113 params;

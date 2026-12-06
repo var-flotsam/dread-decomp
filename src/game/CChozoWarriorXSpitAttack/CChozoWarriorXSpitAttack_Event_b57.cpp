@@ -63,7 +63,7 @@ bool fn_71004850c8(UnkCwxAttack_b57* self, const UnkCwxEvent_b57* event) {
             void* target = owner->field_0x220;
             if (target) {
                 base::reflection::refl_EmitU32(target, (*self->field_0x40->vf_0x18(owner))->hash, 0xf4061ff25a2163d6, 2,
-                                               &g_unk_710164b958, &g_unk_7172769740);
+                                               &g_action_blend_time_default, &g_anim_time_ref_start);
                 self->field_0x74 = 0;
                 self->field_0x78 = 0;
                 self->field_0x7c = 0;

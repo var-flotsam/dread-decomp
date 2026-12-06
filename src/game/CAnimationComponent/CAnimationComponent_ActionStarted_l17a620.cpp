@@ -85,7 +85,7 @@ struct UnkAnimComponent_l17a620 {
     base::UnkCountedDeferredSet<void> listeners;
 };
 
-static inline const AnimTimeRef& DefaultStart() { return g_unk_7172769740; }
+static inline const AnimTimeRef& DefaultStart() { return g_anim_time_ref_start; }
 
 static inline ActionBlendTime ActionTime(const UnkActionStarted_l17a620* started) {
     ActionBlendTime at;

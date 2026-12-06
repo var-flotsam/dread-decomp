@@ -253,19 +253,19 @@ start:
                         far_mode.id = 1;
                         far_mask.id = UnkAll_SpitSend().value;
                         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &far_mode,
-                                                              &g_unk_710164b958, &g_unk_7172769740, &far_mask);
+                                                              &g_action_blend_time_default, &g_anim_time_ref_start, &far_mask);
                     } else {
                         u64 hash = reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55c0)->hash;
                         back_mode.id = 1;
                         back_mask.id = UnkAll_SpitSend().value;
                         CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &back_mode,
-                                                              &g_unk_710164b958, &g_unk_7172769740, &back_mask);
+                                                              &g_action_blend_time_default, &g_anim_time_ref_start, &back_mask);
                     }
                 } else {
                     near_mode.id = 1;
                     near_mask.id = UnkAll_SpitSend().value;
                     CAnimationComponent_SendActionToTrack(animation, 0x800830e9bd22c437, 0xf4061ff25a2163d6, &near_mode,
-                                                          &g_unk_710164b958, &g_unk_7172769740, &near_mask);
+                                                          &g_action_blend_time_default, &g_anim_time_ref_start, &near_mask);
                 }
                 fn_7100584590(self);
             }

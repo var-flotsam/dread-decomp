@@ -24,8 +24,8 @@ void fn_7100499e2c(UnkWarriorSend_b58* self, void* arg) {
     if (target) {
         f32 value = self->field_0x1499c;
         reinterpret_cast<void (*)(UnkWarriorSend_b58*, f32)>(self->vtable[0x838 / 8])(self, value);
-        base::reflection::refl_EmitU32(target, 0xd8aa1ffac09fb2fc, 0xf4061ff25a2163d6, 1, &g_unk_710164b958,
-                                       &g_unk_7172769740);
+        base::reflection::refl_EmitU32(target, 0xd8aa1ffac09fb2fc, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start);
     }
     fn_7100369d80(self, arg);
 }

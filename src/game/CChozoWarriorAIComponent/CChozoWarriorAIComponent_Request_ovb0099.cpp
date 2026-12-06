@@ -111,6 +111,6 @@ void CChozoWarriorAIComponent_ReleaseHandleAndClearTimer(UnkChozoWarriorAIFull* 
     tracked.active = false;
     tracked.value = 0;
     ResetRef(&tracked.handle);
-    base::reflection::refl_EmitU32(animation, 0xaabb13fe0e3931fb, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(animation, 0xaabb13fe0e3931fb, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
 }

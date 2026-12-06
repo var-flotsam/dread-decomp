@@ -82,7 +82,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         mode0.id = 0;
         mask0.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0xa4dcb5d1eacce1d8, 0xf4061ff25a2163d6, &mode0,
-                                              &g_unk_710164b958, &g_unk_7172769740, &mask0);
+                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask0);
         return;
     case 1:
         params.xy = self->target_xy;
@@ -92,7 +92,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         mode1.id = 0;
         mask1.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0xe2fc8e7f4b5bcc27, 0xf4061ff25a2163d6, &mode1,
-                                              &g_unk_710164b958, &g_unk_7172769740, &mask1);
+                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
         self->field_0x34 = self->owner->field_0x44;
         self->field_0x38 = self->owner->field_0x54;
         self->field_0x3c = self->owner->field_0x64;
@@ -102,12 +102,12 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
             mode2a.id = 0;
             mask2a.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, 0x786c27607cd83bc5, 0xf4061ff25a2163d6, &mode2a,
-                                                  &g_unk_710164b958, &g_unk_7172769740, &mask2a);
+                                                  &g_action_blend_time_default, &g_anim_time_ref_start, &mask2a);
         } else {
             mode2b.id = 0;
             mask2b.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, 0x57283d1470fff249, 0xf4061ff25a2163d6, &mode2b,
-                                                  &g_unk_710164b958, &g_unk_7172769740, &mask2b);
+                                                  &g_action_blend_time_default, &g_anim_time_ref_start, &mask2b);
         }
         {
             UnkDiveAI_l4e9b20* ai = static_cast<UnkDiveAI_l4e9b20*>(self->owner->field_0x240);
@@ -124,7 +124,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         mode3.id = 2;
         mask3.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, &mode3,
-                                              &g_unk_710164b958, &g_unk_7172769740, &mask3);
+                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
         return;
     }
 }

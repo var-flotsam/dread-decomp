@@ -240,7 +240,7 @@ void fn_71006e6ee0(UnkXParasiteAI* self) {
             UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6, reinterpret_cast<UnkReflTypeIdArg*>(&mode),
-                          &g_unk_710164b958, &start, &mask);
+                          &g_action_blend_time_default, &start, &mask);
         }
     }
 }

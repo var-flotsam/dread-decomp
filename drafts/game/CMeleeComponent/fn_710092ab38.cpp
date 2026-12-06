@@ -199,6 +199,6 @@ bool fn_710092ab38(UnkMeleeComponent* self) {
         mode = 3;
     else
         mode = 1;
-    return base::reflection::refl_EmitU32(anim, action->data->Key(), 0xf4061ff25a2163d6, mode, &g_unk_710164b958,
-                                          &g_unk_7172769740);
+    return base::reflection::refl_EmitU32(anim, action->data->Key(), 0xf4061ff25a2163d6, mode, &g_action_blend_time_default,
+                                          &g_anim_time_ref_start);
 }

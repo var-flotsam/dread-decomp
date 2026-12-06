@@ -140,7 +140,7 @@ void fn_710062ca10(UnkObsydomithonAI_l62ca10* self) {
             fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
         }
         base::reflection::refl_EmitU32(self->owner->animation, 0x1ba5f261458e5017, 0xfc45ff84f571ba40, 2,
-                                       &g_unk_710164b958, &g_unk_7172769740);
+                                       &g_action_blend_time_default, &g_anim_time_ref_start);
     }
 
     if (UnkCollisionContainer* collision = self->owner->collision) {

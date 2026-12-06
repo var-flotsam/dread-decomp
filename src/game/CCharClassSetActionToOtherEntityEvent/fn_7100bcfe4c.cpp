@@ -82,6 +82,6 @@ void CCharClassSetActionToOtherEntityEvent_ApplyActionToEntityWithProbability(Un
         value.value = v;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>();
-        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &value, &mask);
+        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &value, &mask);
     }
 }

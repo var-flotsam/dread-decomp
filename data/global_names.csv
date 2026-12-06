@@ -2,6 +2,8 @@ address,name,name_source,reason
 0x710162e2ed,g_empty_text,inferred,the empty string an id with no text reads as (StrIdBase::Text) and the CRntString constructors pass for no text
 0x71016477a8,g_vector3d_one,inferred,"three floats (1, 1, 1) in .rodata just after the zero vectors; the default scale several units copy"
 0x7101647847,g_rnt_string_empty_text,inferred,the empty text a CRntString copy points at when there is none; never freed (the destructor and assignments test for it)
+0x710164b958,g_action_blend_time_default,inferred,"ActionBlendTime key -1, value -1.0, no unit: ActionInsertRequest's default time (0x710098db28); a negative time makes the track handler fn_710070dffc use the action's own blend time"
+0x710164b968,g_action_blend_time_zero,inferred,"ActionBlendTime key -1, value 0.0, no unit: the blend time most direct CAnimationComponent_SendActionToTrack callers pass (CEmmyAIComponent, CFireComponent, the ChozoCommander grab attacks) and the movement states' fall requests store, so the action starts with no blend"
 0x7101a194b8,g_inline_string_256_allocator_vtable,inferred,"the virtual table stored (at its address point, +2 words) into the allocator object that follows a string with 0x100 bytes of inline storage, after CRntString_InitWithAllocator; the game has no RTTI"
 0x7101a1a4c8,g_block_pool_vtable,inferred,the block pool's virtual table (address point +0x10): stored by BlockPool's constructor and destructor; its slots allocate and free blocks of the pool's free list and count the blocks in use; the game has no RTTI
 0x7101a1b678,g_inline_string_64_allocator_vtable,inferred,"the virtual table stored (at its address point, +2 words) into the allocator object that follows a string with 0x40 bytes of inline storage, after CRntString_InitWithAllocator; the game has no RTTI"
@@ -10,3 +12,13 @@ address,name,name_source,reason
 0x7101d47108,g_string_pool,inferred,the string-id pool: null until EnsureStringPool builds it; every CStrId constructor and destructor reads it
 0x7101d47200,g_file_path_pool,inferred,"CFilePathStrId's pool, built by EnsureFilePathPool like the string-id pool"
 0x7101d58d10,g_empty_rnt_string,inferred,"the global empty CRntString (CRntString::Empty): default strings are copied from it, a string id with no data reads as it, and paths pass it as their default modifiers"
+0x7172769730,g_anim_time_zero,inferred,"AnimTime value 0.0, unit frames, set by InitActionEnumStatics (0x7100b8e430): no time"
+0x7172769738,g_anim_time_whole,inferred,"AnimTime value 1.0, unit fraction, set by InitActionEnumStatics (0x7100b8e430): the whole of an animation"
+0x7172769740,g_anim_time_ref_start,inferred,"AnimTimeRef origin absolute, unit frames, value 0.0, set by InitActionEnumStatics (0x7100b8e430): frame 0 of the animation; ActionInsertRequest's default start"
+0x717276974c,g_anim_time_ref_end,inferred,"AnimTimeRef origin absolute, unit fraction, value 1.0, set by InitActionEnumStatics (0x7100b8e430): the whole of the animation, its last frame"
+0x7172769758,g_anim_time_ref_from_player_frames,inferred,"AnimTimeRef origin from the playing animation's position, unit frames, value 0, set by InitActionEnumStatics (0x7100b8e430); CCharClassToStateTrack's filler (0x7100d2a9bc) uses it for eMaintainFrameMode Frame"
+0x7172769764,g_anim_time_ref_from_player_seconds,inferred,"AnimTimeRef origin from the playing animation's position, unit seconds, value 0, set by InitActionEnumStatics (0x7100b8e430); fn_7100b8dff0 resolves the origin"
+0x7172769770,g_anim_time_ref_from_player_fraction,inferred,"AnimTimeRef origin from the playing animation's position, unit fraction, value 0, set by InitActionEnumStatics (0x7100b8e430); CCharClassToStateTrack's filler (0x7100d2a9bc) uses it for eMaintainFrameMode Pct"
+0x717276977c,g_anim_time_ref_to_end_frames,inferred,"AnimTimeRef origin from the playing animation's position to its end, unit frames, value 0, set by InitActionEnumStatics (0x7100b8e430); fn_7100b8dff0 resolves the origin"
+0x7172769788,g_anim_time_ref_to_end_seconds,inferred,"AnimTimeRef origin from the playing animation's position to its end, unit seconds, value 0, set by InitActionEnumStatics (0x7100b8e430); fn_7100b8dff0 resolves the origin"
+0x7172769794,g_anim_time_ref_to_end_fraction,inferred,"AnimTimeRef origin from the playing animation's position to its end, unit fraction, value 0, set by InitActionEnumStatics (0x7100b8e430); fn_7100b8dff0 resolves the origin"

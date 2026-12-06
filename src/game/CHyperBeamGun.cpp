@@ -177,8 +177,8 @@ void fn_71008449ec(UnkHyperBeamGun* self, bool charged, bool cancelled) {
             void* target = self->owner->field_0x220;
             value.id = 0;
             type_id.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
-            CAnimationComponent_SendActionToTrack(target, 0x90b0b24b6a6a9e1dull, 0xf4061ff25a2163d6ull, &value, &g_unk_710164b958,
-                          &g_unk_7172769740, &type_id);
+            CAnimationComponent_SendActionToTrack(target, 0x90b0b24b6a6a9e1dull, 0xf4061ff25a2163d6ull, &value, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &type_id);
         }
     }
     if (UnkTimelineComponent* timeline = static_cast<UnkTimelineComponent*>(self->owner->field_0x2e8)) {

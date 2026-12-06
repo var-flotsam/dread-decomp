@@ -13,7 +13,7 @@
 
 using base::global::CStrId;
 
-extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
 
 // The CCharClassForceRotationOnActionTrack record: the action for each side.
 struct UnkForceRotationTrack_l9eaa88 {
@@ -69,7 +69,7 @@ static inline void Play(UnkSamusMovement_l9eaa88* self, const CStrId& action, ba
         u64 key = action.data->Key();
         mode->id = 0;
         mask->id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-        CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b968, &g_unk_7172769740, mask);
+        CAnimationComponent_SendActionToTrack(animation, key, 0xf4061ff25a2163d6ull, mode, &g_action_blend_time_zero, &g_anim_time_ref_start, mask);
     }
 }
 

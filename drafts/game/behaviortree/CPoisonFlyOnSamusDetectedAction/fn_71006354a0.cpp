@@ -45,12 +45,12 @@ start:
         self->anim = 0x1720955b012a5867;
         same_mode.id = 0;
         same_mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, self->anim, kind, &same_mode, &g_unk_710164b958, &g_unk_7172769740, &same_mask);
+        CAnimationComponent_SendActionToTrack(animation, self->anim, kind, &same_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &same_mask);
     } else {
         self->anim = 0x1e4b917f54b4f6f2;
         other_mode.id = 0;
         other_mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, self->anim, kind, &other_mode, &g_unk_710164b958, &g_unk_7172769740, &other_mask);
+        CAnimationComponent_SendActionToTrack(animation, self->anim, kind, &other_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &other_mask);
     }
     return 5;
 }

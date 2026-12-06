@@ -44,10 +44,10 @@ void fn_710082c28c(UnkTrapGrapple_l82c28c* self, void* arg, s32 state) {
     if (state == 1) {
         UnkSpitSend(self->owner->animation, 0x4e11536af9ada8fc, 0xf4061ff25a2163d6);
     } else if (state == 0) {
-        const UnkTrapDesc_l82c28c* desc = reinterpret_cast<const UnkTrapDesc_l82c28c*>(&g_unk_710164b958);
+        const UnkTrapDesc_l82c28c* desc = reinterpret_cast<const UnkTrapDesc_l82c28c*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkTrapBlend_l82c28c* blend = reinterpret_cast<const UnkTrapBlend_l82c28c*>(&g_unk_7172769794);
+        const UnkTrapBlend_l82c28c* blend = reinterpret_cast<const UnkTrapBlend_l82c28c*>(&g_anim_time_ref_to_end_fraction);
         u64 kind = blend->kind;
         u32 value = blend->value;
         u32 mask = UnkAll_SpitSend().value;

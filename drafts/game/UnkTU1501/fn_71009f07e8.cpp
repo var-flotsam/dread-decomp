@@ -11,7 +11,7 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
 
 struct UnkDesc16_l9f07e8 {
     u64 a, b;
@@ -28,8 +28,8 @@ struct UnkTrackRequest_l9f07e8 {
     UnkTrackRequest_l9f07e8(UnkDesc16_l9f07e8 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), flags(0), mask(m) {}
     UnkTrackRequest_l9f07e8()
-        : UnkTrackRequest_l9f07e8(*reinterpret_cast<const UnkDesc16_l9f07e8*>(&g_unk_710164b958),
-                                  g_unk_7172769740,
+        : UnkTrackRequest_l9f07e8(*reinterpret_cast<const UnkDesc16_l9f07e8*>(&g_action_blend_time_default),
+                                  g_anim_time_ref_start,
                                   UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkTrackRequest_l9f07e8) == 0x30, "layout");
@@ -78,7 +78,7 @@ static_assert(__builtin_offsetof(UnkSamusMovement_l9f07e8, field_0x2d08) == 0x2d
 void fn_71009f07e8(UnkSamusMovement_l9f07e8* self) {
     UnkTrackRequest_l9f07e8 request;
     request.id = GameManagerIdTable().field_0x1d78.data->Key();
-    request.desc = *reinterpret_cast<const UnkDesc16_l9f07e8*>(&g_unk_710164b968);
+    request.desc = *reinterpret_cast<const UnkDesc16_l9f07e8*>(&g_action_blend_time_zero);
     request.flags |= 2;
     UnkMoveMode_l9f07e8* state = self->field_0x2d08;
     if (state && state->mode == 2) {
