@@ -13,9 +13,11 @@
 
 extern void* g_unk_7101a86df8[];
 
-struct UnkSamusImpulseParams_b0105;
+namespace CSamusMovementState {
+class CParams;
+}
 struct UnkSamusMovementTarget_b0105;
-bool CSamusMovementState_ApplyOffsetToTarget(UnkSamusImpulseParams_b0105* self, UnkSamusMovementTarget_b0105* target);
+bool CSamusMovementState_ApplyOffsetToTarget(CSamusMovementState::CParams* self, UnkSamusMovementTarget_b0105* target);
 
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
@@ -85,7 +87,7 @@ struct UnkSamusState_l9b0d24 {
     UnkSamusMovementTarget_b0105* movement;     // 0x38
     u8 pad_0x40[0x108];
     f32 time;                                   // 0x148
-    UnkSamusImpulseParams_b0105* impulse;       // 0x150
+    CSamusMovementState::CParams* impulse;      // 0x150
     bool impulse_applied;                       // 0x158
 };
 static_assert(__builtin_offsetof(UnkSamusState_l9b0d24, time) == 0x148, "layout");

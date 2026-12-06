@@ -6,7 +6,9 @@
 #include <cstddef>
 
 #include "reflected/CStateParams.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/ActionInsertRequest.h"
 #include "types.h"
 
 namespace CSamusMovementState {
@@ -27,7 +29,15 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CParams() override;
-    u8 pad_0x8[0x40];
+    ActionInsertRequest request;  // 0x8: the action the movement state is entered with (the name is inferred)
+    u32 offset_mode;  // 0x38: how `offset` is applied when the state is entered: 1 as given, 2 added to the target's position, otherwise not (the name is inferred)
+    base::math::CVector3D offset;  // 0x3c: the offset applied to the target when the state is entered (the name is inferred)
 };
 }  // namespace CSamusMovementState
 static_assert(sizeof(CSamusMovementState::CParams) == 0x48, "CSamusMovementState::CParams size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CSamusMovementState::CParams, request) == 0x8, "CSamusMovementState::CParams::request");
+static_assert(offsetof(CSamusMovementState::CParams, offset_mode) == 0x38, "CSamusMovementState::CParams::offset_mode");
+static_assert(offsetof(CSamusMovementState::CParams, offset) == 0x3c, "CSamusMovementState::CParams::offset");
+#pragma GCC diagnostic pop
