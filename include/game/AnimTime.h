@@ -51,11 +51,14 @@ static_assert(sizeof(AnimTimeRef) == 0xc && alignof(AnimTimeRef) == 0x4, "AnimTi
 // transformer's override (fn_71000038f8, the only caller of fn_7100199ef4) looks a mask other than -1 up by
 // this key in its skeleton's table of masks (fn_7100199ef4) and keeps the per-bone bytes found, which its blend step
 // (fn_7100003afc) uses to blend only the bones marked 1; the base transformer ignores it. Every writer found
-// stores -1, so the game blends every bone.
+// stores -1, so the game blends every bone. The id is signed, as the two transformers take it: no code read
+// orders it or does arithmetic on it (fn_71000038f8 tests it against -1, fn_7100199ef4 compares it for
+// equality with each mask's 64-bit key, fn_7100c9619c only passes it on), so both spellings compile alike, and
+// the one constant it is compared with is -1.
 struct ActionBlendTime {
-    u64 bone_mask_id;
+    s64 bone_mask_id;
     AnimTime time;
 };
 // No bone mask: the blend applies to every bone.
-constexpr u64 kNoBoneMask = static_cast<u64>(-1);
+constexpr s64 kNoBoneMask = -1;
 static_assert(sizeof(ActionBlendTime) == 0x10, "ActionBlendTime layout");

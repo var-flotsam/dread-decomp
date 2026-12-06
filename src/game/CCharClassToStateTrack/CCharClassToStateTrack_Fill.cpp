@@ -45,6 +45,6 @@ void fn_7100d2a9bc(UnkToStateTrack* self, ActionInsertRequest* out) {
         out->insertFlags.bits |= 2;
     f32 duration = self->duration;
     if (duration >= 0.0f) {
-        out->time = {(u64)-1, Seconds(duration)};
+        out->time = {kNoBoneMask, Seconds(duration)};
     }
 }
