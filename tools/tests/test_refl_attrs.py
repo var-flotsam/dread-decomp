@@ -82,7 +82,7 @@ class ValueExpr(unittest.TestCase):
         self.assertEqual(ra.value_expr("base::global::CStrId", [("gfield", (0x7101000020, 0x18), 8)]),
                          "CStrId(*g_unk_7101000020[3])")
         self.assertEqual(ra.value_expr("base::global::CName", [("imm", 0x1234, 8)]),
-                         "base::global::CName(base::global::UnkNameHash{}, 0x1234u)")
+                         "base::global::CName(base::global::PrecomputedHash{}, 0x1234u)")
         self.assertEqual(ra.value_expr("base::global::CFilePathStrId", [("global", ra.GLOBAL_CFP, 8)]),
                          "base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())")
         self.assertIsNone(ra.value_expr("base::global::CFilePathStrId", [("global", 0x7101000000, 8)]))

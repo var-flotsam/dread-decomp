@@ -22,7 +22,7 @@ using base::reflection::ClassDescription;
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 void CShotLaunchConfig::refl_AddAttributes(CClass*) {}
 void CShotLaunchConfig::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sID", offsetof(CShotLaunchConfig, sID), (DefaultValue, base::global::CName(base::global::UnkNameHash{}, 0xffffffffffffffffu)));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sID", offsetof(CShotLaunchConfig, sID), (DefaultValue, base::global::CName(base::global::PrecomputedHash{}, 0xffffffffffffffffu)));
     DREAD_REFLECTED_FIELD(f32, "fMaxHitVerticalSpeed", offsetof(CShotLaunchConfig, fMaxHitVerticalSpeed), (DefaultValue, 200.0f));
     DREAD_REFLECTED_FIELD(f32, "fTrajectorySampleTimeInterval", offsetof(CShotLaunchConfig, fTrajectorySampleTimeInterval), (DefaultValue, 0.1f));
 }

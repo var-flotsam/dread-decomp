@@ -22,7 +22,7 @@ void CCharClassSetCutsceneActorVolumeOverrideEvent::refl_AddAttributes(CClass* c
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("Cutscene", true));
 }
 void CCharClassSetCutsceneActorVolumeOverrideEvent::refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(base::global::CName, "sActorName", offsetof(CCharClassSetCutsceneActorVolumeOverrideEvent, sActorName), (DefaultValue, base::global::CName(base::global::UnkNameHash{}, 0xffffffffffffffffu)));
+    DREAD_REFLECTED_FIELD(base::global::CName, "sActorName", offsetof(CCharClassSetCutsceneActorVolumeOverrideEvent, sActorName), (DefaultValue, base::global::CName(base::global::PrecomputedHash{}, 0xffffffffffffffffu)));
     DREAD_REFLECTED_FIELD(f32, "fVolume", offsetof(CCharClassSetCutsceneActorVolumeOverrideEvent, fVolume), (DefaultValue, 1.0f));
     DREAD_REFLECTED_FIELD(f32, "fFadeTime", offsetof(CCharClassSetCutsceneActorVolumeOverrideEvent, fFadeTime), (DefaultValue, 0.0f));
     DREAD_REFLECTED_FIELD(CStrId, "sSoundGroupId", offsetof(CCharClassSetCutsceneActorVolumeOverrideEvent, sSoundGroupId), (DefaultValue, CStrId(CStrId::Empty())));

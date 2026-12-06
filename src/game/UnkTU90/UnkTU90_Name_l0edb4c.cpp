@@ -44,7 +44,7 @@ s32 fn_71000edb4c(UnkWriter_b0202* self, UnkWriteNode_l0edb4c* node, const void*
         name = type->sName;
     }
     if (name.data != &g_string_pool->empty) {
-        CName hashed(base::global::UnkNameHash(), name.data->Key());
+        CName hashed(base::global::PrecomputedHash(), name.data->Key());
         TypedValueRef value = {base::reflection::ValueType<CName>(), &hashed};
         fn_71000ed480(self, &value);
     }
