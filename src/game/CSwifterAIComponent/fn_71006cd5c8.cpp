@@ -1,6 +1,6 @@
 // CSwifterAIComponent's unit (tools/tu_map.py): a start. After the base update it sends the owner's character
-// class the track named g_unk_7172709018 followed by a random digit (0 or 1), with a random delay of up to 6
-// seconds, then points the owner's +0x298 (a kind-5 block) and movement +0x218 (a kind-3 block) along its
+// class the track named g_unk_7172709018 followed by a random digit (0 or 1), blended in over 0.6 seconds and
+// started at a random frame up to 6, then points the owner's +0x298 (a kind-5 block) and movement +0x218 (a kind-3 block) along its
 // forward axis. Names and layouts are placeholders.
 #include <cstdlib>
 #include <string>
@@ -10,6 +10,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/CAutsharpAIComponent.h"
+#include "game/AnimTime.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
@@ -33,19 +34,6 @@ struct UnkOptDir_l6cd5c8 {
     bool set;
 
     void Clear() { __builtin_memset(this, 0, 13); }
-};
-
-// The blend a track send asks for.
-struct UnkSendBlend_l6cd5c8 {
-    s64 id;
-    f32 weight;
-    u32 flags;
-};
-
-// The delay a track send asks for.
-struct UnkSendDelay_l6cd5c8 {
-    u64 field_0x0;
-    f32 delay;
 };
 
 // The kind-5 block (game_s2/UnkParams.h) with its direction and scale written out.
@@ -121,15 +109,16 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     fn_7100066630(&hash, &name);
     {
         mode.id = 0;
-        UnkSendBlend_l6cd5c8 blend;
-        blend.id = -1;
-        UnkSendDelay_l6cd5c8 wait;
-        wait.field_0x0 = 0;
-        blend.weight = 0.6f;
-        wait.delay = delay;
-        blend.flags = 1;
+        ActionBlendTime blend;
+        blend.key = -1;
+        AnimTimeRef start;
+        start.origin = kAnimTimeAbsolute;
+        start.unit = kAnimTimeFrames;
+        blend.time.value = 0.6f;
+        start.value = delay;
+        blend.time.unit = kAnimTimeSeconds;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode, &blend, &wait, &mask);
+        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode, &blend, &start, &mask);
     }
     UnkDirParams_l6cd5c8 params;
     params.scale.set = false;

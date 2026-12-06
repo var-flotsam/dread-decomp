@@ -19,12 +19,10 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
-#include "game/UnkTrackBlend_ovb0082.h"
 #include "game/UnkXformNode.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "types.h"
 
-extern ActionBlendTime g_action_blend_time_default;
 extern char g_unk_710164b3c8[];
 extern void* g_unk_7101a22c88[];
 struct UnkAirTarget_B71a6;
@@ -44,22 +42,17 @@ struct UnkMagnetDirOut_ovb0082;
 void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const UnkVec3f* dir, UnkMagnetDirOut_ovb0082* out_2d,
                    base::math::CVector3D* out_back, UnkVec3f* out_rot, u64* out_id);
 
-struct UnkMagnetTime_l9a8ba4 {
-    u64 key;
-    u64 time;
-};
-
 struct UnkMagnetParams_l9a8ba4 {
     s64 id;
-    UnkMagnetTime_l9a8ba4 time;
-    UnkTrackBlend_ovb0082 blend;
+    ActionBlendTime time;
+    AnimTimeRef start;
     u32 flags;
     u32 mask;
 
     UnkMagnetParams_l9a8ba4()
         : id(-1),
-          time(reinterpret_cast<const UnkMagnetTime_l9a8ba4&>(g_action_blend_time_default)),
-          blend(reinterpret_cast<const UnkTrackBlend_ovb0082&>(g_anim_time_ref_start)),
+          time(g_action_blend_time_default),
+          start(g_anim_time_ref_start),
           flags(0),
           mask(base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
