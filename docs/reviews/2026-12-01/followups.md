@@ -638,8 +638,9 @@ their files still existing.
     pull request), and twelve field types need spellings first (four enums, three 0x60-byte rule-set classes,
     `SDeathImpactDisplacement`, two collection globals), or the class and its 77 subclasses lose their headers.
     No header yet: `CCharClassTimelineComponent` until `CTimelineComponent::ENextPolicy` can be spelled;
-    `CLogicActionTriggerComponent` until `CRntVector<std::unique_ptr<CTriggerLogicAction>>` can. `UnkIdSource`,
-    the other half of `CGameBBPropID`, has no sourced name (#993 lists what would give one). Local views left to
+    `CLogicActionTriggerComponent` until `CRntVector<std::unique_ptr<CTriggerLogicAction>>` can. `GameBBPropDef`
+    (formerly `UnkIdSource`), the other half of `CGameBBPropID`, has an inferred name since #1016 but no sourced
+    one (#993 lists what would give one). Local views left to
     move onto their classes: `CTriggerLogicAction`'s three (#984), the camera shake's and `CCameraFX`'s (#988,
     #992), the grapple point's (#995, which wait for a `CEntity` layout).
   - (av) **Open, a tool bug:** `python tools/tu_map.py --version 2.1.0 --function <addr>` rewrites
