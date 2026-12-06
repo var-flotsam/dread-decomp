@@ -24,7 +24,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CBoneControl() override;
-    u8 pad_0x50[0x8];
+    alignas(4) u8 pad_0x50[0x8];
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CBoneControl) == 0x58, "animtree::CBoneControl size");
