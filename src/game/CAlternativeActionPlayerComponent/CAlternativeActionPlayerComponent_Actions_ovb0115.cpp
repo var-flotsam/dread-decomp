@@ -3,7 +3,7 @@
 // fn_7100712538 clears them on a 0xf4061ff25a2163d6 message of kind 2 and leaves the deferred set it joined
 // (+0x90); fn_710071263c grows the arrays (as CAlternativeActionPlayerComponent_Add_A3_b74.cpp uses it).
 // fn_7100711c88 plays the request the owner's CCharClassTweakAbortAlternativeActionTrack fills in;
-// fn_71007121e0 builds a named request (descriptors as src/game_s2/UnkSpitSend.h) and fn_7100711fe8 plays an
+// fn_71007121e0 builds a named request (an ActionInsertRequest and a name) and fn_7100711fe8 plays an
 // entry's animation once a random draw falls under its building chance. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkDeferredSet.h"
@@ -11,6 +11,7 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAlternativeActionPlayerComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -127,32 +128,12 @@ void fn_710071263c(UnkAltActionArrays_A3_b74* arrays, u32 capacity) {
     self->capacity = capacity;
 }
 
-struct UnkAltDesc_ovb0115 {
-    u64 words[2];
-};
-
-// As in src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp.
-struct __attribute__((packed, aligned(4))) UnkAltBlend_ovb0115 {
-    u64 kind;
-    f32 value;
-};
-
-// An animation request: unset while the id is -1.
-struct UnkAltRequest_ovb0115 {
-    s64 id;
-    u64 desc[2];       // 0x8
-    u64 blend_kind;    // 0x18
-    u32 blend_value;   // 0x20
-    u32 flags;         // 0x24
-    u32 mask;          // 0x28
-};
-
 // What the abort track fills in.
 struct UnkAltAbortTrack_ovb0115 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkAltRequest_ovb0115* request);
+    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 struct UnkAltOwner_ovb0115 {
@@ -167,39 +148,17 @@ struct UnkAltActionAbort_ovb0115 {
 
 // Asks the owner's CCharClassTweakAbortAlternativeActionTrack for an animation request and plays it.
 void fn_7100711c88(UnkAltActionAbort_ovb0115* self) {
-    UnkAltRequest_ovb0115 request;
-    const UnkAltDesc_ovb0115* desc = reinterpret_cast<const UnkAltDesc_ovb0115*>(&g_unk_710164b958);
-    u64 desc0 = desc->words[0];
-    u64 desc1 = desc->words[1];
-    const UnkAltBlend_ovb0115* blend = reinterpret_cast<const UnkAltBlend_ovb0115*>(&g_unk_7172769740);
-    u64 kind = blend->kind;
-    u32 value = *reinterpret_cast<const u32*>(&blend->value);
-    u32 mask = UnkAll_SpitSend().value;
-    request.id = -1;
-    request.desc[0] = desc0;
-    request.desc[1] = desc1;
-    request.blend_kind = kind;
-    request.blend_value = value;
-    request.flags = 0;
-    request.mask = mask;
+    ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                UnkAll_SpitSend().value);
     UnkTrackQuery query = {fn_7100c5561c(), nullptr, -1.0f};
     if (!fn_710117b08c(self->owner->animation, &query))
         return;
     reinterpret_cast<UnkAltAbortTrack_ovb0115*>(query.result)->vf_0x18(&request);
-    if (request.id == -1)
+    if (request.action == -1)
         return;
     CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }
-
-struct UnkAltDesc_ovb0115c {
-    u64 words[2];
-};
-
-struct __attribute__((packed, aligned(4))) UnkAltBlend_ovb0115c {
-    u64 kind;
-    f32 value;
-};
 
 // A request's flags (an 8-byte slot when built as a temporary).
 struct alignas(8) UnkAltFlags_ovb0115 {
@@ -207,24 +166,25 @@ struct alignas(8) UnkAltFlags_ovb0115 {
     UnkAltFlags_ovb0115() { value = 0; }
 };
 
-// An animation request with a name.
+// An animation request with a name: an ActionInsertRequest's fields (spelled out, as fn_71007121e0 fills
+// them in) followed by the name.
 struct UnkAltNamedRequest_ovb0115;
-void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkAltDesc_ovb0115c desc,
-                   UnkAltBlend_ovb0115c blend);
+void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkS16 time,
+                   UnkTrackBlend start);
 struct UnkAltNamedRequest_ovb0115 {
-    u64 id;
-    UnkAltDesc_ovb0115c desc;    // 0x8
-    UnkAltBlend_ovb0115c blend;  // 0x18
-    u32 flags;                   // 0x24
-    u32 mask;                    // 0x28
+    u64 action;
+    UnkS16 time;          // 0x8
+    UnkTrackBlend start;  // 0x18
+    u32 insertFlags;      // 0x24
+    u32 mask;             // 0x28
     u8 pad_0x2c[4];
     union {
         CStrId name;  // 0x30
     };
 
-    UnkAltNamedRequest_ovb0115(const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkAltDesc_ovb0115c desc,
-                               UnkAltBlend_ovb0115c blend) {
-        fn_71007121e0(this, name, flags, desc, blend);
+    UnkAltNamedRequest_ovb0115(const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkS16 time,
+                               UnkTrackBlend start) {
+        fn_71007121e0(this, name, flags, time, start);
     }
     // The name's release, decrement and test in two steps.
     ~UnkAltNamedRequest_ovb0115() {
@@ -244,15 +204,15 @@ struct UnkAltNamedRequest_ovb0115 {
 // Builds a request for the animation `name` (its hash is the id) with an empty name.
 // Weak so that its caller in this file cannot see that it leaves the name alone: the original reloads the
 // caller's temporary id after the call.
-__attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkAltDesc_ovb0115c desc,
-                   UnkAltBlend_ovb0115c blend) {
+__attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkS16 time,
+                   UnkTrackBlend start) {
     u64 id = name.data->Key();
     u32 f = flags.value;
     u32 mask = UnkAll_SpitSend().value;
-    self->id = id;
-    self->desc = desc;
-    self->blend = blend;
-    self->flags = f;
+    self->action = id;
+    self->time = time;
+    self->start = start;
+    self->insertFlags = f;
     self->mask = mask;
     self->name.data = nullptr;
     if (!g_string_pool)
@@ -300,9 +260,8 @@ void CAlternativeActionPlayerComponent_TryPlayActionByAccumulatedChance(UnkAltAc
         rect->v[3] = chance > max ? max : chance;
         return;
     }
-    const UnkAltDesc_ovb0115c* desc = reinterpret_cast<const UnkAltDesc_ovb0115c*>(&g_unk_710164b958);
-    const UnkAltBlend_ovb0115c* blend = reinterpret_cast<const UnkAltBlend_ovb0115c*>(&g_unk_7172769740);
-    UnkAltNamedRequest_ovb0115 request(CStrId(id), UnkAltFlags_ovb0115(), *desc, *blend);
+    UnkAltNamedRequest_ovb0115 request(CStrId(id), UnkAltFlags_ovb0115(), ActionInsertRequest::DefaultTime(),
+                                       ActionInsertRequest::DefaultStart());
     CAnimationComponent_SendActionRequestRecordToTrack(self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
                   0xf4061ff25a2163d6);
 }

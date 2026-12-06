@@ -3,6 +3,7 @@
 // other case; then sends it to the animation track or hands it to the object. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
@@ -12,25 +13,6 @@
 #include "types.h"
 
 __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726b09a8;
-
-struct UnkReqDesc_l329f74 {
-    u64 words[2];
-};
-
-struct UnkReqBlend_l329f74 {
-    u32 a, b, c;
-};
-
-struct UnkReqParams_l329f74 {
-    s64 id;
-    u64 desc[2];
-    UnkReqBlend_l329f74 blend;
-    u32 flags;
-    u32 mask;
-
-    UnkReqParams_l329f74(UnkReqDesc_l329f74 d, UnkReqBlend_l329f74 b, u32 mask_)
-        : id(-1), desc{d.words[0], d.words[1]}, blend(b), flags(0), mask(mask_) {}
-};
 
 struct UnkReqBase_l329f74 {
     void* vtable;
@@ -43,13 +25,13 @@ struct UnkReqSpeed_l329f74 {
 };
 
 struct UnkRequest_l329f74 : UnkReqBase_l329f74 {
-    UnkReqParams_l329f74 params;
+    ActionInsertRequest params;
     u32 mode;
     UnkReqSpeed_l329f74 speed;
     u32 field_0x44;
 
-    UnkRequest_l329f74(const UnkReqDesc_l329f74& d, const UnkReqBlend_l329f74& b, void* state_vtable)
-        : params(d, b, UnkAll_SpitSend().value) {
+    UnkRequest_l329f74(const UnkS16& time, const UnkTrackBlend& start, void* state_vtable)
+        : params(time, start, UnkAll_SpitSend().value) {
         mode = 3;
         speed = UnkReqSpeed_l329f74();
         field_0x44 = 0;
@@ -152,11 +134,10 @@ void fn_7100329f74(UnkShinesparkShot_l329f74* self) {
             if (vt->vf_0x200(sub, pos, nullptr, key, nullptr, 3))
                 self->link->actor->vtable->vf_0xd0(self->link->actor, pos, true);
         }
-        UnkRequest_l329f74 request(reinterpret_cast<const UnkReqDesc_l329f74&>(g_unk_710164b958),
-                                   reinterpret_cast<const UnkReqBlend_l329f74&>(g_unk_7172769740),
+        UnkRequest_l329f74 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                    g_unk_7101a22ce8 + 0x10);
-        request.params.id = GameManagerIdTable().field_0xfd0.data->Key();
-        request.params.flags |= 1;
+        request.params.action = GameManagerIdTable().field_0xfd0.data->Key();
+        request.params.insertFlags.bits |= 1;
         wantedKind = 1;
         if (shot->record && shot->record->kind == wantedKind) {
             CAnimationComponent_SendActionRequestRecordToTrack(
@@ -166,12 +147,11 @@ void fn_7100329f74(UnkShinesparkShot_l329f74* self) {
         }
         fn_710031433c(reinterpret_cast<UnkAccessTarget_la70e48*>(shot), &request);
     } else {
-        UnkRequest_l329f74 request(reinterpret_cast<const UnkReqDesc_l329f74&>(g_unk_710164b958),
-                                   reinterpret_cast<const UnkReqBlend_l329f74&>(g_unk_7172769740),
+        UnkRequest_l329f74 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                    reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
-        request.params.id =
+        request.params.action =
             reinterpret_cast<UnkIdTableB_l329f74&>(GameManagerIdTable()).field_0xfe8.data->Key();
-        request.params.flags |= 1;
+        request.params.insertFlags.bits |= 1;
         wantedKind = 2;
         if (shot->record && shot->record->kind == wantedKind) {
             CAnimationComponent_SendActionRequestRecordToTrack(

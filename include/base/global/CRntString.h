@@ -4,8 +4,8 @@
 // (fn_7100007f84 describes it). Reflected default values and descriptions build one from a
 // literal (fn_710007e704) or copy a global one (fn_710007ea60), and destroy it with
 // fn_710007ecd4. The same three functions build the keys of the named registry
-// (UnkNamedEntry in base/UnkNamedRegistry.h, the same layout). Member names are placeholders
-// inferred from the code.
+// (UnkNamedEntry in base/UnkNamedRegistry.h, the same layout). Member names are inferred from
+// the code.
 //
 // The string is a heap copy from `allocator` (the default allocator when null), unless
 // `borrowed` is set: then it points at memory the string doesn't own (fn_710007ecb4) and

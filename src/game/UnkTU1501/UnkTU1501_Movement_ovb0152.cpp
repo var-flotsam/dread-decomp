@@ -10,6 +10,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilitySpeedBooster.h"
@@ -132,34 +133,17 @@ struct UnkHitInfo_b152 {
 };
 
 // The request that fn_710098ae04 takes (as src/game/CSamusGroundMovementState/CParams/CParams_Default_ovb0138.cpp):
-// the reflected params base holding an unset track request, then a derived part.
+// the reflected params base holding an unset action insert request, then a derived part.
 struct UnkDesc_SpitSend;
 extern void* g_unk_7101a86900[];
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
-struct UnkTrackTime_b152 {
-    u64 key;
-    u64 time;
-};
-struct UnkTrackBlend_b152 {
-    u32 a, b, c;
-};
-
-struct UnkTrackParams_b152 {
-    s64 id;
-    UnkTrackTime_b152 time;
-    UnkTrackBlend_b152 blend;
-    u32 flags;
-    u32 mask;
-
-    UnkTrackParams_b152(UnkTrackTime_b152 time_, UnkTrackBlend_b152 blend_, u32 mask_)
-        : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    UnkTrackParams_b152()
-        : UnkTrackParams_b152(reinterpret_cast<const UnkTrackTime_b152&>(g_unk_710164b958),
-                              reinterpret_cast<const UnkTrackBlend_b152&>(g_unk_7172769740),
-                              base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_b152() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+}
 
 struct UnkParamsVtable_b152 {
     void* vtable;
@@ -168,7 +152,7 @@ struct UnkParamsVtable_b152 {
 
 template <void** VTABLE>
 struct UnkRequest_b152 : UnkParamsVtable_b152 {
-    UnkTrackParams_b152 params;  // 0x8
+    ActionInsertRequest params = DefaultRequest_b152();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;
     u32 field_0x40;
@@ -184,8 +168,8 @@ struct UnkRequest_b152 : UnkParamsVtable_b152 {
 
 struct UnkTrackResult_b152 {
     void** vtable;
-    void vf_0x18(UnkTrackParams_b152* params) {
-        reinterpret_cast<void (*)(UnkTrackResult_b152*, UnkTrackParams_b152*)>(vtable[0x18 / 8])(this, params);
+    void vf_0x18(ActionInsertRequest* params) {
+        reinterpret_cast<void (*)(UnkTrackResult_b152*, ActionInsertRequest*)>(vtable[0x18 / 8])(this, params);
     }
 };
 
@@ -489,7 +473,7 @@ void fn_71009e7d9c(UnkMove_b152* self) {
     UnkTrackQuery query = {fn_7100c5797c(), nullptr, -1.0f};
     if (!fn_710117b08c(anim, &query))
         return;
-    UnkTrackParams_b152 params;
+    ActionInsertRequest params = DefaultRequest_b152();
     reinterpret_cast<UnkTrackResult_b152*>(query.result)->vf_0x18(&params);
     CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(anim), reinterpret_cast<const UnkRequest_7101176ea8*>(&params),
                   0xf4061ff25a2163d6ull);
