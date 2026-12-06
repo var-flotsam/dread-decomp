@@ -1,6 +1,6 @@
 #pragma once
 
-// A function of a character class component (an element of CCharClassComponent::entries, 0x98 bytes): a call
+// A function of a character class component (an element of CCharClassComponent::functions, 0x98 bytes): a call
 // the component's definition makes on the entity's component of the same name when the entity is created
 // or reset. mercury-engine-data-structures reads the same record from a character class file (each
 // component's "functions": a name, two flags and the parameters by name), which gives the members `name`
