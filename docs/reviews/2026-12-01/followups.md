@@ -460,7 +460,10 @@ their files still existing.
     pad_0x11` 68, `CBaseTriggerComponent: pad_0x80` 56, `equals: fn_71002b85e4, ...` 55, `CTunable: pad_0x20`
     55, `CBaseLightComponent: pad_0x3d` 52, `CMovablePlatformComponent: pad_0x230` 48, `CComposite: pad_0x2c`
     46. Documented unknowns in reach: 5,851 functions (5,452 `reflection-declared`, 399 `reflection-open`), ten
-    rows. The big ones are item (au).
+    rows. The big ones are item (au). After #1000 and #1001 `reflection-declared` is 7,311 (`progress.py
+    --quality`, docs round after #1001), and `CMovablePlatformComponent` and `CComposite` leave the list (their
+    descriptions; local views left: `fn_71009518d8.cpp`, and `CComposite`'s two, which wait for `CBehavior`'s
+    slots 0x10, 0x48 and 0x50 to be declared).
   - (ad) **Held byte matches in `drafts/`, from #957** (the table is in the untracked
     `build/recipes2/reloc_held.md`): 0x71005c3160 (CHydrogigaAIComponent's unit) has 4 unchecked relocations,
     all to its own local static `s_rail` and that static's guard: the same class as 0x710049a664, outside the
