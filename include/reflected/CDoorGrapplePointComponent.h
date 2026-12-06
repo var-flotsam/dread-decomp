@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CDoorGrapplePointComponent() override;
-    u8 pad_0x90[0x8];
+    alignas(8) u8 pad_0x90[0x8];
 };
 static_assert(sizeof(CDoorGrapplePointComponent) == 0x98, "CDoorGrapplePointComponent size");
