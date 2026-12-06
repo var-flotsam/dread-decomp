@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CHyperBeamGun.h"
@@ -38,28 +39,12 @@ struct UnkMagnetParams_l9aadf4 {
     s32 pose_kind;  // 0x1c0
 };
 
-struct UnkMagnetBlend_l9aadf4 {
-    u64 kind;
-    u32 value;
-};
-
-struct UnkMagnetRequest_l9aadf4 {
-    s64 id;
-    s64 sub_id;        // 0x8
-    f32 blend_time;    // 0x10
-    u32 mode;          // 0x14
-    u64 blend_kind;    // 0x18
-    u32 blend_value;   // 0x20
-    u32 flags;         // 0x24
-    u32 mask;          // 0x28
-};
-
 // The track that fills the request in.
 struct UnkMagnetTrack_l9aadf4 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkMagnetRequest_l9aadf4* request);
+    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 inline const UnkFlags_SpitSend& UnkNone_l9aadf4() {
@@ -88,20 +73,11 @@ void fn_71009aadf4(UnkMagnetParams_l9aadf4* self) {
     if (fn_710117b348(animation, fn_7100c2f4bc()))
         return;
 
-    const UnkMagnetBlend_l9aadf4* blend = reinterpret_cast<const UnkMagnetBlend_l9aadf4*>(&g_unk_7172769740);
+    // A time of 0.12 seconds.
     u32 flags = UnkNone_l9aadf4().value;
-    u64 kind = blend->kind;
-    u32 value = blend->value;
-    u32 mask = UnkAll_SpitSend().value;
-    UnkMagnetRequest_l9aadf4 request;
-    request.id = -1;
-    request.sub_id = -1;
-    request.blend_time = 0.12f;
-    request.mode = 1;
-    request.blend_kind = kind;
-    request.blend_value = value;
-    request.flags = flags;
-    request.mask = mask;
+    ActionInsertRequest request(UnkS16{static_cast<u64>(-1), {0.12f, 1}}, ActionInsertRequest::DefaultStart(),
+                                UnkAll_SpitSend().value);
+    request.insertFlags.bits = flags;
 
     UnkTrackQuery query = {fn_7100c5bb9c(), nullptr, -1.0f};
     if (fn_710117b08c(animation, &query)) {
@@ -109,15 +85,15 @@ void fn_71009aadf4(UnkMagnetParams_l9aadf4* self) {
     } else {
         switch (self->pose_kind) {
         case 0:
-            request.id = 0x4b74211df45a05d6;
+            request.action = 0x4b74211df45a05d6;
             break;
         case 1:
         case 2:
-            request.id = 0x61a7ccfa79dc6f0c;
+            request.action = 0x61a7ccfa79dc6f0c;
             break;
         }
     }
-    if (request.id == -1)
+    if (request.action == -1)
         return;
     CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(animation),
                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);

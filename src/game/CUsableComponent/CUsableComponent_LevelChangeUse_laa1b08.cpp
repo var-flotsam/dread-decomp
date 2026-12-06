@@ -8,6 +8,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/global/CStrId.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"
@@ -32,44 +33,24 @@ using UnkUsableListeners_laa1b08 = base::UnkDeferredSet<base::UnkDeferredCallbac
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkUsableListeners_laa1b08*,
                                                                            const u64*);
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend_laa1b08 {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend_laa1b08) == 0xc, "layout");
-
-struct UnkDesc16_laa1b08 {
-    u64 a, b;
-};
-
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
-struct UnkMoveTransition_laa1b08 {
-    s64 id;
-    UnkDesc16_laa1b08 desc;
-    UnkTrackBlend_laa1b08 blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_laa1b08(UnkDesc16_laa1b08 d, UnkTrackBlend_laa1b08 b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_laa1b08()
-        : UnkMoveTransition_laa1b08(*reinterpret_cast<const UnkDesc16_laa1b08*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend_laa1b08*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
-static_assert(sizeof(UnkMoveTransition_laa1b08) == 0x30, "layout");
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_laa1b08() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 typedef u64 UnkU64Align4_laa1b08 __attribute__((aligned(4)));
 
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access vtable g_unk_7101a874c0.
 struct UnkUseParams_laa1b08 {
     void* vtable;
-    UnkMoveTransition_laa1b08 transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_laa1b08 field_0x3c;
     u32 field_0x44;
 
-    UnkUseParams_laa1b08() : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
+    UnkUseParams_laa1b08()
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_laa1b08()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;

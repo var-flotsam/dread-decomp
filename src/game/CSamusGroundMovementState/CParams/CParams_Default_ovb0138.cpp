@@ -5,6 +5,7 @@
 // the request (fn_710098ae04), and the movement's flags at +0x2324/+0x2325 are set when fn_71010d1598
 // or fn_71010d15ac holds. Names and layouts are placeholders.
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkGameManager.h"
@@ -23,29 +24,11 @@ struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 struct UnkPlayer;
 
-struct UnkGroundTrackTime_ovb0138 {
-    u64 key;
-    u64 time;
-};
-struct UnkGroundTrackBlend_ovb0138 {
-    u32 a, b, c;
-};
-
-struct UnkGroundTrackParams_ovb0138 {
-    s64 id;
-    UnkGroundTrackTime_ovb0138 time;
-    UnkGroundTrackBlend_ovb0138 blend;
-    u32 flags;
-    u32 mask;
-
-    UnkGroundTrackParams_ovb0138(UnkGroundTrackTime_ovb0138 time_,
-                                 UnkGroundTrackBlend_ovb0138 blend_, u32 mask_)
-        : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    UnkGroundTrackParams_ovb0138()
-        : UnkGroundTrackParams_ovb0138(reinterpret_cast<const UnkGroundTrackTime_ovb0138&>(g_unk_710164b958),
-                                       reinterpret_cast<const UnkGroundTrackBlend_ovb0138&>(g_unk_7172769740),
-                                       base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_ovb0138() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+}
 
 struct UnkGroundParamsVtable_ovb0138 {
     void* vtable;
@@ -53,7 +36,7 @@ struct UnkGroundParamsVtable_ovb0138 {
 };
 
 struct UnkGroundRequest_ovb0138 : UnkGroundParamsVtable_ovb0138 {
-    UnkGroundTrackParams_ovb0138 params;  // 0x8
+    ActionInsertRequest params = DefaultRequest_ovb0138();  // 0x8
     u32 field_0x38;
     u32 field_0x3c;
     u32 field_0x40;

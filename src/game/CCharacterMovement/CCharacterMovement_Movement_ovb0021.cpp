@@ -12,6 +12,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CCharacterMovement.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -319,39 +320,18 @@ void fn_71009765d8(UnkHeldMovement_ovb0021* self) {
 }
 
 // ----
-struct UnkDesc_SpitSend;
-
-struct UnkTrackTime_ovb0021 {
-    u64 key;
-    u64 time;
-};
-struct UnkTrackBlend_ovb0021 {
-    u32 a, b, c;
-};
-
-// What a track request is built from (0x30 bytes): no id, the default time and blend descriptors,
-// no flags and an all-bits mask.
-struct UnkTrackParams_ovb0021 {
-    s64 id;
-    UnkTrackTime_ovb0021 time;
-    UnkTrackBlend_ovb0021 blend;
-    u32 flags;
-    u32 mask;
-
-    UnkTrackParams_ovb0021(UnkTrackTime_ovb0021 time_, UnkTrackBlend_ovb0021 blend_, u32 mask_)
-        : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    inline UnkTrackParams_ovb0021()
-        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_unk_710164b958),
-                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_unk_7172769740),
-                                 base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_ovb0021() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+}
 
 // The track record a query resolves, as these functions use it.
 struct UnkTrackParamRecord_ovb0021 {
     virtual const base::reflection::CType* vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkTrackParams_ovb0021* params);  // fills in the request
+    virtual void vf_0x18(ActionInsertRequest* params);  // fills in the request
     base::global::CStrId name;  // 0x8
     u8 unk_0x10[8];
     base::global::CStrId state;  // 0x18
@@ -374,19 +354,19 @@ struct UnkTrackMovement_ovb0021 {
     u8 unk_0x8[0x28];
     UnkTrackOwner_ovb0021* owner;  // 0x30
 
-    void vf_0x330(UnkTrackParams_ovb0021* params) {
-        reinterpret_cast<void (*)(UnkTrackMovement_ovb0021*, UnkTrackParams_ovb0021*)>(vtable[0x330 / 8])(this, params);
+    void vf_0x330(ActionInsertRequest* params) {
+        reinterpret_cast<void (*)(UnkTrackMovement_ovb0021*, ActionInsertRequest*)>(vtable[0x330 / 8])(this, params);
     }
-    void vf_0x328(UnkTrackParams_ovb0021* params) {
-        reinterpret_cast<void (*)(UnkTrackMovement_ovb0021*, UnkTrackParams_ovb0021*)>(vtable[0x328 / 8])(this, params);
+    void vf_0x328(ActionInsertRequest* params) {
+        reinterpret_cast<void (*)(UnkTrackMovement_ovb0021*, ActionInsertRequest*)>(vtable[0x328 / 8])(this, params);
     }
 };
 
 // Builds the request of the owner's current track of class `cls` when it is a state track that names
 // a state; `forced` marks the request (flag bit 0).
-bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb0021* self, const base::reflection::CClass* cls, UnkTrackParams_ovb0021* params,
+bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb0021* self, const base::reflection::CClass* cls, ActionInsertRequest* params,
                    bool forced) {
-    *params = UnkTrackParams_ovb0021();
+    *params = DefaultRequest_ovb0021();
     UnkAnimationComponent* animation = self->owner->animation;
     if (!animation)
         return false;
@@ -399,26 +379,26 @@ bool CCharacterMovement_BuildRequestParamsFromRecordOfClass(UnkTrackMovement_ovb
     if (record->state.data != &g_string_pool->empty) {
         record->vf_0x18(params);
         if (forced)
-            params->flags |= 1;
+            params->insertFlags.bits |= 1;
     }
     return true;
 }
 
-UnkTrackParams_ovb0021 fn_71009766b8(UnkTrackMovement_ovb0021* self, bool forced) {
-    UnkTrackParams_ovb0021 params;
+ActionInsertRequest fn_71009766b8(UnkTrackMovement_ovb0021* self, bool forced) {
+    ActionInsertRequest params = DefaultRequest_ovb0021();
     CCharacterMovement_BuildRequestParamsFromRecordOfClass(self, fn_7100c440e8(), &params, forced);
     return params;
 }
 
-UnkTrackParams_ovb0021 fn_71009767f4(UnkTrackMovement_ovb0021* self, bool forced) {
-    UnkTrackParams_ovb0021 params;
+ActionInsertRequest fn_71009767f4(UnkTrackMovement_ovb0021* self, bool forced) {
+    ActionInsertRequest params = DefaultRequest_ovb0021();
     CCharacterMovement_BuildRequestParamsFromRecordOfClass(self, fn_7100d28cc8(), &params, forced);
     self->vf_0x328(&params);
     return params;
 }
 
-UnkTrackParams_ovb0021 fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced) {
-    UnkTrackParams_ovb0021 params;
+ActionInsertRequest fn_7100976944(UnkTrackMovement_ovb0021* self, bool forced) {
+    ActionInsertRequest params = DefaultRequest_ovb0021();
     UnkTrackRunState_ovb0021* state = self->owner->run_state;
     if (state && state->running)
         return params;
