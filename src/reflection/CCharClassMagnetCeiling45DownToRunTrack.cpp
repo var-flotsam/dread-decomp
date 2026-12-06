@@ -7,32 +7,25 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CCharClassMagnetCeiling45DownToRunTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassMagnetCeiling45DownToRunTrack
-namespace CCharClassMagnetCeiling45DownToRunTrack {
-void refl_AddAttributes(CClass* cls) {
+void CCharClassMagnetCeiling45DownToRunTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Magnet Ceiling45 Down To Run");
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::TrackGroup(), "Movement");
 }
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+void CCharClassMagnetCeiling45DownToRunTrack::refl_AddFields(CClass*) {}
+bool CCharClassMagnetCeiling45DownToRunTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassMagnetCeiling45DownToRunTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassMagnetCeiling45DownToRunTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassMagnetCeiling45DownToRunTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassMagnetCeiling45DownToRunTrack::refl_Destroy(void* obj) { static_cast<CCharClassMagnetCeiling45DownToRunTrack*>(obj)->~CCharClassMagnetCeiling45DownToRunTrack(); }
+struct CCharClassMagnetCeiling45DownToRunTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassMagnetCeiling45DownToRunTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -41,5 +34,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassMagnetCeiling45DownToRunTrack
-DREAD_REFLECTED_CLASS(CCharClassMagnetCeiling45DownToRunTrack, CCharClassToStateTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassMagnetCeiling45DownToRunTrack, CCharClassToStateTrack);

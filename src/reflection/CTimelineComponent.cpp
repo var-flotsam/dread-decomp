@@ -13,20 +13,16 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CTimelineComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CTimelineComponent
 base::reflection::CTypedValue fn_7100a2dbb4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a2d930(CFunction* fn);
 void fn_7100a2a998(CFunction* fn, const char* name);
-namespace CTimelineComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CTimelineComponent::refl_AddAttributes(CClass*) {}
+void CTimelineComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(base::global::CName, "sInitAction", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("CTimelineComponent::ENextPolicy", "eNextPolicy", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fMinDelayTime", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -38,21 +34,19 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("EndAction")
         fn_7100a2a998(fn, "EndAction");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1b0;
+bool CTimelineComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CTimelineComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CTimelineComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTimelineComponent*>(obj)->refl_GetDynamicClass(); }
+void CTimelineComponent::refl_Destroy(void* obj) { static_cast<CTimelineComponent*>(obj)->~CTimelineComponent(); }
+struct CTimelineComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTimelineComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CTimelineComponent
-DREAD_REFLECTED_CLASS(CTimelineComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CTimelineComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

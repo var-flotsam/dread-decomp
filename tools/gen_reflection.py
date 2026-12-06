@@ -1250,12 +1250,14 @@ def with_final_includes(text: str) -> str:
 from dread.declared_class import CLASS_BLOCK, DECLARED_PARENT, declared_class_block  # noqa: E402,F401
 
 def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, int],
-                          offsets: dict[tuple[str, str], int], bases: dict[str, list[str]] | None = None) -> str:
+                          offsets: dict[tuple[str, str], int], bases: dict[str, list[str]] | None = None,
+                          nested: dict[str, set[str]] | None = None) -> str:
     """`text` with the blocks of the classes tools/gen_classes.py declares (`includes`: class -> header)
     written as the class's members, and the header included (the final pass). A block that keeps the namespace
     form takes its parent's getter from the parent's class (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT) when the
     text includes that class: its header, or the header of a class derived from it (`bases`: class -> its chain).
-    A namespace of the parent's name would clash with the class there."""
+    A namespace of the parent's name would clash with the class there; so would a forward declaration of an enum
+    the class declares nested in it (`nested`: class -> those enums), which goes (without_nested_declarations)."""
     def one(m: re.Match) -> str:
         name, body, kind, parent = m.group(1), m.group(2), m.group(3), m.group(4)
         if name not in includes or (parent and parent not in includes):
@@ -1275,7 +1277,33 @@ def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, 
     for name, include in includes.items():
         if new != text and re.search(rf"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\({re.escape(name)}[,)]", new, re.M):
             new = with_include(new, f'#include "{include}"')
-    return with_declared_parents(new, includes, bases)
+    return without_nested_declarations(with_declared_parents(new, includes, bases), includes, bases, nested)
+
+
+def included_classes(text: str, includes: dict[str, str], bases: dict[str, list[str]] | None = None) -> set[str]:
+    """The declared classes `text` sees: those whose header it includes (`includes`: class -> header) and their
+    bases (`bases`: class -> its chain)."""
+    lines = set(text.split(chr(10)))
+    return {b for name, include in includes.items() if f'#include "{include}"' in lines
+            for b in (bases or {}).get(name, [name])}
+
+
+# A forward declaration of an enum in a namespace of its scope's name (gen_types.enum_declaration).
+ENUM_FORWARD = re.compile(r"^namespace ([\w:]+) \{ enum class (\w+) : \w+; \}\n", re.M)
+
+
+def without_nested_declarations(text: str, includes: dict[str, str], bases: dict[str, list[str]] | None = None,
+                                nested: dict[str, set[str]] | None = None) -> str:
+    """`text` without its forward declarations of the enums a class it sees declares nested in it (`nested`: class
+    -> those enums, tools/gen_classes.py's headers): `namespace X { enum class E : u32; }` would open a namespace
+    of the class's name."""
+    if not nested:
+        return text
+    seen = included_classes(text, includes, bases) & set(nested)
+    if not seen:
+        return text
+    return ENUM_FORWARD.sub(lambda m: "" if m.group(1) in seen and m.group(2) in nested[m.group(1)] else m.group(0),
+                            text)
 
 
 PLAIN_CLASS = re.compile(r"^DREAD_REFLECTED_CLASS\(([\w:]+), ([\w:]+)\);$", re.M)
@@ -1415,13 +1443,27 @@ def declared_chains() -> tuple[dict[str, str], dict[str, list[str]]]:
     return _DECLARED_CHAINS[0]
 
 
-def declared_classes() -> tuple[dict[str, str], dict[str, int], dict[tuple[str, str], int], dict[str, list[str]]]:
+_DECLARED_NESTED: list = []
+
+
+def declared_nested() -> dict[str, set[str]]:
+    """{class: the enums its header declares nested in it} (tools/gen_classes.py's headers), read once."""
+    if not _DECLARED_NESTED:
+        import gen_classes
+
+        _DECLARED_NESTED.append(gen_classes.declared_nested())
+    return _DECLARED_NESTED[0]
+
+
+def declared_classes() -> tuple[dict[str, str], dict[str, int], dict[tuple[str, str], int], dict[str, list[str]],
+                                dict[str, set[str]]]:
     """The arguments of with_declared_classes, from tools/gen_classes.py's headers and the class sizes."""
     import gen_classes
 
     types, _ = gen_classes.tables()
     headers, bases = declared_chains()
-    return (headers, {t: int(r["size"], 16) for t, r in types.items() if r["size"]}, gen_classes.offsets(), bases)
+    return (headers, {t: int(r["size"], 16) for t, r in types.items() if r["size"]}, gen_classes.offsets(), bases,
+            declared_nested())
 
 
 def main() -> int:
@@ -1721,7 +1763,8 @@ def main() -> int:
         if gap:
             lines += padding_lines(block, gap)
         ptrs = [p for g in block for p in items_by_getter.get(g.address, []) + local_others.get(g.address, [])]
-        lines = with_declared_parents(chr(10).join(lines), *declared_chains()).split(chr(10))
+        lines = without_nested_declarations(with_declared_parents(chr(10).join(lines), *declared_chains()),
+                                            *declared_chains(), declared_nested()).split(chr(10))
         files[name] = (lines, ptrs)
         file_getters[name] = {g.address: g.type for g in readable}
         generated += n

@@ -7,37 +7,34 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CMeleeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CMeleeComponent
-namespace CMeleeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sBlockSyncFX", 0xd0, (DefaultValue, "blocksync"), (Description, "Synch block fx id"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMeleeComponent::refl_AddAttributes(CClass*) {}
+void CMeleeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sBlockSyncFX", offsetof(CMeleeComponent, sBlockSyncFX), (DefaultValue, "blocksync"), (Description, "Synch block fx id"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x290;
+bool CMeleeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CMeleeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CMeleeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CMeleeComponent*>(obj)->refl_GetDynamicClass(); }
+void CMeleeComponent::refl_Destroy(void* obj) { static_cast<CMeleeComponent*>(obj)->~CMeleeComponent(); }
+struct CMeleeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMeleeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CMeleeComponent
-DREAD_REFLECTED_CLASS(CMeleeComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CMeleeComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
