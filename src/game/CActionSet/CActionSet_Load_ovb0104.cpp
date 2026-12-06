@@ -69,11 +69,7 @@ void fn_7100b8be4c(UnkActionSetCtor_b0104* self) {
     self->buckets.allocator = GetDefaultAllocator();
     self->last = nullptr;
     self->first = nullptr;
-    self->pool.vtable = g_block_pool_vtable + 0x10;
-    self->pool.parent = nullptr;
-    BlockFreeList_Construct(&self->pool.blocks);
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
+    new (&self->pool) base::BlockPool();
 }
 
 extern void* g_unk_7101a9ff78[];

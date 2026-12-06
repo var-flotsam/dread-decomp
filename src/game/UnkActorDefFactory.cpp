@@ -61,11 +61,7 @@ struct UnkActorDefMap {
 
     UnkActorDefMap()
         : buckets(0xe), first_bucket(-1), first_node(nullptr), allocator(GetDefaultAllocator()), flags(0xe), count(0),
-          version(1) {
-        pool.Init();
-        pool.used_blocks = 0;
-        pool.ignore_frees = false;
-    }
+          version(1) {}
 };
 static_assert(sizeof(UnkActorDefMap) == 0x90, "UnkActorDefMap layout");
 

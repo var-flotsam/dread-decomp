@@ -11,8 +11,6 @@
 
 void fn_710109d810(UnkPooledChainedMap* self) {
     new (&self->map) UnkChainedMap();
-    self->pool.Init();
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
+    new (&self->pool) base::BlockPool();
     fn_710109e290(self, 0xb, 0x100);
 }

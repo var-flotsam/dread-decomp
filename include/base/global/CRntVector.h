@@ -12,13 +12,22 @@
 
 namespace base {
 
-// The allocator interface, its slots named from the two implementations behind it: the default allocator
-// (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out) and its
-// sub-allocators (vtable 0x7101a1ab48, base::UnkSubAllocator; base/UnkDefaultAllocator.h). Its users
-// reach it only through Allocate, Free and GetAllocationSize. The slot names are inferred.
+// The allocator interface, its slots named from the three implementations behind it: the default allocator
+// (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out), its
+// sub-allocators (vtable 0x7101a1ab48, base::UnkSubAllocator; base/UnkDefaultAllocator.h) and the block
+// pool (vtable 0x7101a1a4c8, base::BlockPool; base/BlockPool.h). Most users reach it only through
+// Allocate, Free and GetAllocationSize. The slot names are inferred.
+//
+// The interface has 25 slots: the default allocator's table has exactly 25, and it forwards slots 11 to 14,
+// 17 to 21 and 24 to its sub-allocators at the same offsets. Only the first 12 are declared. Slots 12 to 24
+// are not declared, because nothing in the source calls them and the three implementations do not show
+// what all of them do. Some do nothing or return 0 in all three. Others count blocks or bytes in use, free
+// or in total in the pool and the default allocator, and return 0 in the sub-allocator.
 struct IAllocator {
-    // 0x0 and 0x8: the complete and the deleting destructor.
-    virtual ~IAllocator();
+    // 0x0 and 0x8: the complete and the deleting destructor. Inline and empty: the derived allocators'
+    // destructors (the sub-allocator's at 0x7100081328, the pool's at 0x71000755bc) call no base
+    // destructor.
+    virtual ~IAllocator() {}
     // Sets the allocator up over [begin, end) (the sub-allocator creates its heap there and is ready from
     // then on; the default allocator carves its four sub-allocators from it).
     virtual void Initialize(void* begin, void* end, const char* name, u64 arg);
@@ -38,6 +47,10 @@ struct IAllocator {
     virtual void Free(void* ptr);
     // The usable size of an allocation.
     virtual u64 GetAllocationSize(void* ptr);
+    // Slot 11 (0x58): whether `ptr` is in the memory the allocator hands out. The sub-allocator tests its
+    // range, the pool its buffer, and the default allocator asks its four sub-allocators in turn. The
+    // pool's Free (0x71000756d4) calls it before it returns a block to its free list.
+    virtual bool Contains(const void* ptr);
 };
 
 }  // namespace base

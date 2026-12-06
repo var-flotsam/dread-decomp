@@ -611,9 +611,7 @@ static inline void InitSet(UnkFileCacheSet* s) {
     s->node_flags = 0xe;
     s->node_count = 0;
     s->version = 1;
-    s->nodes.Init();
-    s->nodes.used_blocks = 0;
-    s->nodes.ignore_frees = false;
+    new (&s->nodes) base::BlockPool();
 }
 
 void fn_71000a4598(UnkVersionRegistry* self_) {

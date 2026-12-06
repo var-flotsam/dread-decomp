@@ -37,10 +37,8 @@ __attribute__((always_inline)) inline void refl_ParentPoolListCtor(UnkParentPool
     self->allocator = a;
     self->pool_parent = nullptr;
     self->vtable = Vtable + 0x10;
-    self->pool.Init();
+    new (&self->pool) base::BlockPool();
     base::IAllocator* parent = self->pool_parent;
-    self->pool.used_blocks = 0;
-    self->pool.ignore_frees = false;
     if (!parent)
         parent = self->allocator;
     u32 f = self->flags;
