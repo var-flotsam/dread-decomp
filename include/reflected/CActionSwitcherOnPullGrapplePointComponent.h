@@ -27,7 +27,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CActionSwitcherOnPullGrapplePointComponent() override;
-    u8 pad_0x90[0x10];
+    alignas(8) u8 pad_0x90[0x10];
     base::global::CStrId sActionOnPull;  // 0xa0
 };
 static_assert(sizeof(CActionSwitcherOnPullGrapplePointComponent) == 0xa8, "CActionSwitcherOnPullGrapplePointComponent size");

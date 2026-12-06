@@ -26,6 +26,10 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CPullableGrapplePointComponent() override;
-    u8 pad_0x88[0x8];
+    s32 used;  // 0x88: the point's used state, saved to the blackboard as the "Used" flag (nonzero is used); fn_710082cdb0 compares it with a side, 1 or -1 (the name is inferred, from the blackboard property)
 };
 static_assert(sizeof(CPullableGrapplePointComponent) == 0x90, "CPullableGrapplePointComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CPullableGrapplePointComponent, used) == 0x88, "CPullableGrapplePointComponent::used");
+#pragma GCC diagnostic pop
