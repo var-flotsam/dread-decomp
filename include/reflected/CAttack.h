@@ -33,7 +33,7 @@ public:
     virtual ~CAttack();  // fn_71003606c0
     CEntity* owner = nullptr;  // 0x8: the entity the attack belongs to (the name is inferred; hand-written sources read it as game/UnkActor.h's UnkActor through OwnerActor, game/CAttack.h)
     f32 elapsed_time = 0.0f;  // 0x10: the time since the attack started (the name is inferred)
-    bool field_0x14 = false;  // 0x14: a flag cleared when the attack starts; no writer that sets it read yet
+    bool waiting_for_track = false;  // 0x14: set while the attack waits to start its attack track, so that it is not taken as over (the name is inferred)
     u64 end_timeline_hash = 0xffffffffffffffff;  // 0x18: the key of the timeline the attack plays when it ends (the name is inferred)
     CCharClassAttack* char_class = nullptr;  // 0x20: the attack's character class (the name is inferred)
 };
@@ -42,7 +42,7 @@ static_assert(sizeof(CAttack) == 0x28, "CAttack size");
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CAttack, owner) == 0x8, "CAttack::owner");
 static_assert(offsetof(CAttack, elapsed_time) == 0x10, "CAttack::elapsed_time");
-static_assert(offsetof(CAttack, field_0x14) == 0x14, "CAttack::field_0x14");
+static_assert(offsetof(CAttack, waiting_for_track) == 0x14, "CAttack::waiting_for_track");
 static_assert(offsetof(CAttack, end_timeline_hash) == 0x18, "CAttack::end_timeline_hash");
 static_assert(offsetof(CAttack, char_class) == 0x20, "CAttack::char_class");
 #pragma GCC diagnostic pop
