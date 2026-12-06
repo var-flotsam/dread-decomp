@@ -40,3 +40,5 @@ SamusMovementOffsetMode,0x4,0x4,game/SamusMovementOffsetMode.h,"How CSamusMoveme
 DamageRequest,0x100,0x8,game/DamageRequest.h,"The record of one hit's damage (CWeaponMovement's damage and hit_damage), laid out by hand in game/DamageRequest.h: not reflected, built in tools/tu_map.py unit 1370."
 base::global::CRntVector<WeaponHit>,0x28,0x8,game/WeaponHit.h,"The actors a weapon has hit (CWeaponMovement's hits); game/WeaponHit.h lays the element out and brings the array."
 CCharClassWeaponMovement*,0x8,0x8,class CCharClassWeaponMovement;,"A weapon movement's character class (CWeaponMovement's char_class); the movement's header needs only the name."
+CameraView,0x30,0x4,game/CameraView.h,"A camera controller's view: position, direction, up vector and field of view (CCameraCtrl's view and dest_view), laid out by hand in game/CameraView.h."
+base::UnkDeferredSet<base::UnkDeferredCallback<CCameraCtrl*>>,0x80,0x8,game/CameraCtrlCallbacks.h,"The callbacks a camera controller calls when it is possessed or unpossessed (CCameraCtrl's on_possess and on_unpossess); game/CameraCtrlCallbacks.h brings what spells it."
