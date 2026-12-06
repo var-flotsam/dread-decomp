@@ -30,7 +30,7 @@ void CChozoRobotSoldierUppercutAttack_SendAttackUppercutInit(UnkCrsSend_b57* sel
         params.value = 12.0f;
         base::reflection::UnkReflTypeIdArg arg;
         arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-        CAnimationComponent_SendActionToTrack(target, 0x76e5ef8727346470, 0xf4061ff25a2163d6, &value, &g_unk_710164b958, &params, &arg);
+        CAnimationComponent_SendActionToTrack(target, 0x76e5ef8727346470, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &params, &arg);
     }
 }
 
@@ -70,6 +70,6 @@ void fn_710046aa10(UnkCrsOnce_b57* self) {
         return;
     }
     base::reflection::refl_EmitU32(self->owner->field_0x220, 0xde6f5a5d963ca497, 0xf4061ff25a2163d6, 0,
-                                   &g_unk_710164b958, &g_unk_7172769740);
+                                   &g_action_blend_time_default, &g_anim_time_ref_start);
     self->field_0x40 = true;
 }

@@ -55,7 +55,7 @@ s32 SetEntityAction(lua_State* L) {
     out.field_0x0 = 0;
     if (!fn_7101176ce8(comp, &out, hash))
         return 0;
-    base::reflection::refl_EmitU32(comp, hash, 0xf4061ff25a2163d6ull, 1, &g_unk_710164b968, &g_unk_7172769740);
+    base::reflection::refl_EmitU32(comp, hash, 0xf4061ff25a2163d6ull, 1, &g_action_blend_time_zero, &g_anim_time_ref_start);
     if (value > 0.0f) {
         value = Clamp_710107f0a0(value, 0.0f, 1.0f);
         UnkAction_710107f0a0* act = *reinterpret_cast<UnkAction_710107f0a0**>(&out.field_0x4);

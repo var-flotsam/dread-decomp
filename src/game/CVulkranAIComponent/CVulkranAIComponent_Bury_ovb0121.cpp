@@ -145,8 +145,8 @@ bool fn_71006dcdec(UnkVulkranAIBury_ovb0121* self) {
         return false;
     animation = self->owner->animation;
     u64 hash = (*fn_71006dabb4(self->tuning))->hash;
-    if (base::reflection::refl_EmitU32(animation, hash, 0xf4061ff25a2163d6, 2, &g_unk_710164b958,
-                                       &g_unk_7172769740)) {
+    if (base::reflection::refl_EmitU32(animation, hash, 0xf4061ff25a2163d6, 2, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start)) {
         self->buried = true;
         self->field_0x146d4 = self->tuning->field_0x510;
         self->field_0x121d = true;

@@ -20,7 +20,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 extern UnkTunable g_unk_717273c650;
 
 struct UnkTrackTime_ovb0021 {
@@ -43,8 +43,8 @@ struct UnkTrackParams_ovb0021 {
     __attribute__((always_inline)) UnkTrackParams_ovb0021(UnkTrackTime_ovb0021 time_, UnkTrackBlend_ovb0021 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
     __attribute__((always_inline)) UnkTrackParams_ovb0021()
-        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_unk_710164b958),
-                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_unk_7172769740),
+        : UnkTrackParams_ovb0021(reinterpret_cast<const UnkTrackTime_ovb0021&>(g_action_blend_time_default),
+                                 reinterpret_cast<const UnkTrackBlend_ovb0021&>(g_anim_time_ref_start),
                                  base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
 

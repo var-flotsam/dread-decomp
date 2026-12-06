@@ -33,7 +33,7 @@ static inline AnimTime Seconds(f32 value) {
 void fn_7100d2a9bc(UnkToStateTrack* self, ActionInsertRequest* out) {
     out->action = self->state->hash;
     if (self->has_blend) {
-        const AnimTimeRef* start = self->blend_mode == 1 ? &g_unk_7172769758 : &g_unk_7172769770;
+        const AnimTimeRef* start = self->blend_mode == 1 ? &g_anim_time_ref_from_player_frames : &g_anim_time_ref_from_player_fraction;
         out->start = *start;
     } else {
         s32 frames = self->frames;

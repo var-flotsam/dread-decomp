@@ -29,6 +29,6 @@ void fn_7100664aa8(UnkSuckAttack_ovb0124* self) {
     void* frozen = self->owner->field_0x2c8;
     if (frozen && fn_71007f9f20(frozen))
         return;
-    base::reflection::refl_EmitU32(target, 0x4f36c2305fee37d4, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(target, 0x4f36c2305fee37d4, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
 }

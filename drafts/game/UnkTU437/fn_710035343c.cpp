@@ -32,10 +32,10 @@ struct UnkInvertRequest_l35343c {
     UnkInvertRequest_l35343c() { Reset(); }
 
     void Reset() {
-        const UnkInvertDesc_l35343c* d = reinterpret_cast<const UnkInvertDesc_l35343c*>(&g_unk_710164b958);
+        const UnkInvertDesc_l35343c* d = reinterpret_cast<const UnkInvertDesc_l35343c*>(&g_action_blend_time_default);
         u64 desc0 = d->words[0];
         u64 desc1 = d->words[1];
-        const UnkInvertBlend_l35343c* blend = reinterpret_cast<const UnkInvertBlend_l35343c*>(&g_unk_7172769740);
+        const UnkInvertBlend_l35343c* blend = reinterpret_cast<const UnkInvertBlend_l35343c*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = *reinterpret_cast<const u32*>(&blend->value);
         u32 all = UnkAll_SpitSend().value;

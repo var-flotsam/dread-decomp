@@ -38,7 +38,7 @@ void CCooldownXBossStrongWhipAttack_UpdateCountdownAndEmitOnExpiry(UnkWhipSend_b
     void* target = self->owner->field_0x220;
     if (!target)
         return;
-    base::reflection::refl_EmitU32(target, 0xf589ba7b0e4e0272, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(target, 0xf589ba7b0e4e0272, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
     self->timer = -1.0f;
 }

@@ -60,7 +60,7 @@ void fn_7100802244(UnkAreaFX_l802244* self) {
 
     UnkScope_l802244 scope;
     if (animation && !IsEmpty(self->animation) && self->blend_time > -0.001f) {
-        const UnkDescWords_l802244* desc = reinterpret_cast<const UnkDescWords_l802244*>(&g_unk_710164b958);
+        const UnkDescWords_l802244* desc = reinterpret_cast<const UnkDescWords_l802244*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
         u32 mask = UnkAll_SpitSend().value;

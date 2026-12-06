@@ -178,7 +178,7 @@ u32 fn_71008bec5c(UnkCommanderLife_l8bec5c* self, UnkEvent_l8bec5c* event) {
                 mode.id = 2;
                 mask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(player->animation, 0xa2a1952d1a83a040, 0xf4061ff25a2163d6, &mode,
-                                                      &g_unk_710164b958, &g_unk_7172769740, &mask);
+                                                      &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
             }
     }
     fn_7100e8f9a0(static_cast<char*>(g_unk_7101d47310->field_0x2228), true, reinterpret_cast<CStrId*>(g_unk_71727302a0));

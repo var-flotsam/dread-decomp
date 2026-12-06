@@ -151,7 +151,7 @@ static inline bool PlayReverse(UnkEnemyMovement_l0cab4c* self, bool flag) {
     timing.start = 0;
     timing.length = static_cast<f32>(track->frames - done);
     bool started = false;
-    if (base::reflection::refl_EmitU32(animation, key, kMainTrack, flag ? 9 : 8, &g_unk_710164b958, &timing)) {
+    if (base::reflection::refl_EmitU32(animation, key, kMainTrack, flag ? 9 : 8, &g_action_blend_time_default, &timing)) {
         self->OnTurnStarted();
         started = true;
     }
@@ -199,7 +199,7 @@ bool fn_71010cab4c(UnkEnemyMovement_l0cab4c* self, bool flag) {
             u32 mode = flag;
             if (!fn_7101110964(ai, action, g_unk_7101649fc8, &mode, -1.0f, 0.0f)) {
                 if (!base::reflection::refl_EmitU32(animation, action->data->Key(), kMainTrack, flag,
-                                                    &g_unk_710164b958, &g_unk_7172769740))
+                                                    &g_action_blend_time_default, &g_anim_time_ref_start))
                     return false;
             }
         }

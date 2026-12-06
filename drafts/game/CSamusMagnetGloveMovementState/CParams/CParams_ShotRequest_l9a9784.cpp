@@ -131,7 +131,7 @@ static void* AnimOf(UnkGloveMovement_l9a9784* movement) {
 }
 
 static void Fill(UnkGloveRequest_l9a9784* out, u64 key, u64 sub_id, u64 blend_word) {
-    const UnkGlovePair_l9a9784* desc = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_unk_7172769740);
+    const UnkGlovePair_l9a9784* desc = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_anim_time_ref_start);
     u32 blend_value = *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(desc) + 8);
     u64 blend_kind = desc->first;
     u32 mask = UnkAll_SpitSend().value;
@@ -174,7 +174,7 @@ bool fn_71009a9784(UnkGloveParams_l9a9784* self, void* arg1, UnkGloveInput_l9a97
     u64 sub_id = -1;
     if (has_track && fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(0xcbf6c73aa7b5b849), nullptr)) {
         key = 0xcbf6c73aa7b5b849;
-        const UnkGlovePair_l9a9784* pair = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_unk_710164b968);
+        const UnkGlovePair_l9a9784* pair = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_action_blend_time_zero);
         sub_id = pair->first;
         blend_word = pair->second;
     }
@@ -207,7 +207,7 @@ bool fn_71009a9784(UnkGloveParams_l9a9784* self, void* arg1, UnkGloveInput_l9a97
     key = reinterpret_cast<UnkGloveIdTable_l9a9784&>(GameManagerIdTable()).field_0x12f8.data->Key();
     if (has_track && fn_7101176e78(reinterpret_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(0xffdf32709742b79c), nullptr)) {
         key = 0xffdf32709742b79c;
-        const UnkGlovePair_l9a9784* pair = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_unk_710164b968);
+        const UnkGlovePair_l9a9784* pair = reinterpret_cast<const UnkGlovePair_l9a9784*>(&g_action_blend_time_zero);
         sub_id = pair->first;
         blend_word = pair->second;
     }

@@ -47,8 +47,8 @@ struct UnkTransition_l88b368 {
 
     UnkTransition_l88b368(UnkDesc16_l88b368 d, AnimTimeRef b, u32 m) : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkTransition_l88b368()
-        : UnkTransition_l88b368(*reinterpret_cast<const UnkDesc16_l88b368*>(&g_unk_710164b958),
-                                g_unk_7172769740, UnkAll_SpitSend().value) {}
+        : UnkTransition_l88b368(*reinterpret_cast<const UnkDesc16_l88b368*>(&g_action_blend_time_default),
+                                g_anim_time_ref_start, UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkTransition_l88b368) == 0x30, "layout");
 
@@ -140,7 +140,7 @@ void fn_710088b368(UnkPlatform_l88b368* self) {
             mode.id = 0;
             mask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, 0xb12cbc38a8207d70, 0xf4061ff25a2163d6, &mode,
-                                                  &g_unk_710164b958, &transition.blend, &mask);
+                                                  &g_action_blend_time_default, &transition.blend, &mask);
         }
         RequestState_l88b368(&self->machine, 3);
     } else {

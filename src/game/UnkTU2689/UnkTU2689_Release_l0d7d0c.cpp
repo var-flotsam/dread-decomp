@@ -90,8 +90,8 @@ void fn_71010d7d0c(UnkPlayerMovementD_b0204* self, u32 kind) {
             void* animation = self->owner->animation;
             mode.id = 2;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x6a83a50c8f7f1ee6, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask);
+            CAnimationComponent_SendActionToTrack(animation, 0x6a83a50c8f7f1ee6, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask);
         }
         playTimeline(self->ids->release);
         break;

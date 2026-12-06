@@ -765,7 +765,7 @@ void fn_710077045c() {
         range.field_0x8 = 0x40000000;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(target, 0xa218d351a57ec697, 0x5d523009b8f43e5f, &value, &g_unk_710164b958, &range, &mask);
+        CAnimationComponent_SendActionToTrack(target, 0xa218d351a57ec697, 0x5d523009b8f43e5f, &value, &g_action_blend_time_default, &range, &mask);
     }
 }
 
@@ -773,7 +773,7 @@ struct UnkCentralUnit;
 struct UnkStrIdHandle;
 void fn_71011437bc(void*, const UnkStrIdHandle&);
 extern UnkPropertyEx<> g_unk_717275ac58;
-extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
 struct UnkOwner;
 UnkOwner* fn_7100defcd4(UnkGameManager*);
 
@@ -810,7 +810,7 @@ void fn_71007727f0(UnkCentralUnit* unit) {
         range.field_0x8 = 0x40000000;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(target, 0xbe3a59363755d886, 0x5d523009b8f43e5f, &value, &g_unk_710164b968, &range, &mask);
+        CAnimationComponent_SendActionToTrack(target, 0xbe3a59363755d886, 0x5d523009b8f43e5f, &value, &g_action_blend_time_zero, &range, &mask);
     }
 }
 

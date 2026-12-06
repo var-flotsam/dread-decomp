@@ -22,7 +22,7 @@ struct UnkAutsharpHashed_b57 {
 void fn_71003c91cc(UnkAutsharpSend_b57* self, UnkAutsharpHashed_b57* const* item) {
     void* target = self->owner->field_0x220;
     if (target) {
-        base::reflection::refl_EmitU32(target, (*item)->hash, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                       &g_unk_7172769740);
+        base::reflection::refl_EmitU32(target, (*item)->hash, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start);
     }
 }

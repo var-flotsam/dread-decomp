@@ -37,8 +37,8 @@ struct UnkMoveTransition_l97f71c {
     UnkMoveTransition_l97f71c(UnkDesc16_l97f71c d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), flags(0), mask(m) {}
     UnkMoveTransition_l97f71c()
-        : UnkMoveTransition_l97f71c(*reinterpret_cast<const UnkDesc16_l97f71c*>(&g_unk_710164b958),
-                                    g_unk_7172769740,
+        : UnkMoveTransition_l97f71c(*reinterpret_cast<const UnkDesc16_l97f71c*>(&g_action_blend_time_default),
+                                    g_anim_time_ref_start,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l97f71c) == 0x30, "layout");
@@ -180,7 +180,7 @@ void fn_710097f71c(UnkUnit1452_b56* object, void* arg, UnkReflValue* value) {
                 params.transition.desc.b = SetValue(0.06f);
             }
         } else {
-            params.transition.desc = *reinterpret_cast<const UnkDesc16_l97f71c*>(&g_unk_710164b968);
+            params.transition.desc = *reinterpret_cast<const UnkDesc16_l97f71c*>(&g_action_blend_time_zero);
             params.transition.flags |= 0x80;
             params.transition.id = IdAt(0xfd0).data->Key();
         }

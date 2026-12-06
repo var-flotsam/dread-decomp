@@ -235,7 +235,7 @@ void fn_7100679410(base::reflection::ReflectedObject* ai, u32 value) {
         fn_7101172764(flags, g_unk_710164a4f0);
     }
     if (void* track = self->owner->field_0x220) {
-        base::reflection::refl_EmitU32(track, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 3, &g_unk_710164b958,
-                                       &g_unk_7172769740);
+        base::reflection::refl_EmitU32(track, 0xe2ea001660c8ac66, 0xf4061ff25a2163d6, 3, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start);
     }
 }

@@ -65,8 +65,8 @@ void fn_7100b8e154(void* dst, const void* src) __attribute__((visibility("hidden
 void fn_7100b8e160(void* dst, const void* src) __attribute__((visibility("hidden")));
 
 // Two times: none (0 frames) and the whole animation (a fraction of 1).
-extern AnimTime g_unk_7172769730;
-extern AnimTime g_unk_7172769738;
+extern AnimTime g_anim_time_zero;
+extern AnimTime g_anim_time_whole;
 
 static inline void SetTimeRef(AnimTimeRef& ref, s32 origin, s32 unit) {
     ref.origin = origin;
@@ -88,16 +88,16 @@ void InitActionEnumStatics() {
     InitFlagSet(&g_unk_71727695f8, "TActionInsertFlagset", fn_7100b8dd9c, fn_710009a368, g_unk_71727696e8,
                 TypeOf<base::reflection::ValueType<u32>>, &g_unk_71727696f0, fn_7100b8e154, &g_unk_7172769710, fn_7100b8e160);
 
-    g_unk_7172769730 = {0.0f, kAnimTimeFrames};
-    g_unk_7172769738 = {1.0f, kAnimTimeFraction};
-    SetTimeRef(g_unk_7172769740, kAnimTimeAbsolute, kAnimTimeFrames);
-    g_unk_7172769740.value = 0.0f;
-    SetTimeRef(g_unk_717276974c, kAnimTimeAbsolute, kAnimTimeFraction);
-    g_unk_717276974c.value = 1.0f;
-    SetTimeRef(g_unk_7172769758, kAnimTimeFromPlayer, kAnimTimeFrames);
-    SetTimeRef(g_unk_7172769764, kAnimTimeFromPlayer, kAnimTimeSeconds);
-    SetTimeRef(g_unk_7172769770, kAnimTimeFromPlayer, kAnimTimeFraction);
-    SetTimeRef(g_unk_717276977c, kAnimTimeFromPlayerToEnd, kAnimTimeFrames);
-    SetTimeRef(g_unk_7172769788, kAnimTimeFromPlayerToEnd, kAnimTimeSeconds);
-    SetTimeRef(g_unk_7172769794, kAnimTimeFromPlayerToEnd, kAnimTimeFraction);
+    g_anim_time_zero = {0.0f, kAnimTimeFrames};
+    g_anim_time_whole = {1.0f, kAnimTimeFraction};
+    SetTimeRef(g_anim_time_ref_start, kAnimTimeAbsolute, kAnimTimeFrames);
+    g_anim_time_ref_start.value = 0.0f;
+    SetTimeRef(g_anim_time_ref_end, kAnimTimeAbsolute, kAnimTimeFraction);
+    g_anim_time_ref_end.value = 1.0f;
+    SetTimeRef(g_anim_time_ref_from_player_frames, kAnimTimeFromPlayer, kAnimTimeFrames);
+    SetTimeRef(g_anim_time_ref_from_player_seconds, kAnimTimeFromPlayer, kAnimTimeSeconds);
+    SetTimeRef(g_anim_time_ref_from_player_fraction, kAnimTimeFromPlayer, kAnimTimeFraction);
+    SetTimeRef(g_anim_time_ref_to_end_frames, kAnimTimeFromPlayerToEnd, kAnimTimeFrames);
+    SetTimeRef(g_anim_time_ref_to_end_seconds, kAnimTimeFromPlayerToEnd, kAnimTimeSeconds);
+    SetTimeRef(g_anim_time_ref_to_end_fraction, kAnimTimeFromPlayerToEnd, kAnimTimeFraction);
 }

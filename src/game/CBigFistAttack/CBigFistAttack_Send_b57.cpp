@@ -29,8 +29,8 @@ struct UnkBigFistSend_b57 {
 
 void fn_71003e0d50(UnkBigFistSend_b57* self) {
     UnkBigFistTarget_b57* target = self->owner->field_0x220;
-    base::reflection::refl_EmitU32(target, target->field_0x2b8->hash, 0xf4061ff25a2163d6, 1, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(target, target->field_0x2b8->hash, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
     self->field_0x30 = 0;
 }
 
@@ -52,7 +52,7 @@ struct UnkBigFistState_b57 {
 // Sends a zero under a fixed hash; on success sets the state to 3, otherwise falls back to fn_71003e0d50.
 void fn_71003e0e70(UnkBigFistState_b57* self) {
     if (base::reflection::refl_EmitU32(self->owner->field_0x220, 0x064e7414e91ab8a4, 0xf4061ff25a2163d6, 0,
-                                       &g_unk_710164b958, &g_unk_7172769740)) {
+                                       &g_action_blend_time_default, &g_anim_time_ref_start)) {
         self->field_0x30 = 3;
     } else {
         fn_71003e0d50(reinterpret_cast<UnkBigFistSend_b57*>(self));
@@ -62,7 +62,7 @@ void fn_71003e0e70(UnkBigFistState_b57* self) {
 // The same with another hash; on success sets the state to 2 and copies a tunable word.
 void fn_71003e1134(UnkBigFistState_b57* self) {
     if (base::reflection::refl_EmitU32(self->owner->field_0x220, 0x8d045f916fcc75ad, 0xf4061ff25a2163d6, 0,
-                                       &g_unk_710164b958, &g_unk_7172769740)) {
+                                       &g_action_blend_time_default, &g_anim_time_ref_start)) {
         u32 value = reinterpret_cast<UnkBigFistTunable_b57*>(&g_unk_71726c06a8)->field_0x2c;
         self->field_0x30 = 2;
         self->field_0x34 = value;

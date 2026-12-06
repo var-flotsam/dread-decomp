@@ -42,7 +42,7 @@ static inline void Send_b57a4(void* target, u64 hash, u64 kind, u32 m) {
     mode.id = m;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+    CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 
 // The base attack update, typed as an opaque attack (one declaration for every caller).

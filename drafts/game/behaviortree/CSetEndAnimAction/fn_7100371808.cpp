@@ -58,12 +58,12 @@ s32 fn_7100371808(UnkSetEndAnimAction_l371808* self) {
         if (valid && target && IsSet(target)) {
             u64 hash = target->data->Key();
             u32 mode = self->bForce;  // only the id word of the argument
-            const void* desc = self->bSyncWithCurrent ? static_cast<const void*>(&g_unk_7172769770)
-                                                      : static_cast<const void*>(&g_unk_7172769740);
+            const void* desc = self->bSyncWithCurrent ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
+                                                      : static_cast<const void*>(&g_anim_time_ref_start);
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
             self->started = CAnimationComponent_SendActionToTrack(animation, hash, track, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
-                                          &g_unk_710164b958, desc, &mask) ||
+                                          &g_action_blend_time_default, desc, &mask) ||
                             fn_710117ae38(animation, hash, false);
         }
     }

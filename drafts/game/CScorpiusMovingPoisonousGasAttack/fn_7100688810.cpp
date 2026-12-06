@@ -154,7 +154,7 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
             mode.id = 0;
             UnkGasPlayTiming timing(-1, UnkGasPlaySpeed{0.12f, 1});
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &timing, &g_unk_7172769740, &mask);
+            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &timing, &g_anim_time_ref_start, &mask);
         }
         break;
     case 1:

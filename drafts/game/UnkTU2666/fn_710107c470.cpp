@@ -16,7 +16,7 @@
 #include "types.h"
 
 struct lua_State;
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 extern void* g_unk_7101a874c0[];  // CSamusInteractMovementState::CParams's vtable
 
 struct UnkTrackTime_l07c470 {
@@ -38,8 +38,8 @@ struct UnkTrackParams_l07c470 {
     UnkTrackParams_l07c470(UnkTrackTime_l07c470 time_, UnkTrackBlend_l07c470 blend_, u32 mask_)
         : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
     UnkTrackParams_l07c470()
-        : UnkTrackParams_l07c470(reinterpret_cast<const UnkTrackTime_l07c470&>(g_unk_710164b958),
-                                 reinterpret_cast<const UnkTrackBlend_l07c470&>(g_unk_7172769740),
+        : UnkTrackParams_l07c470(reinterpret_cast<const UnkTrackTime_l07c470&>(g_action_blend_time_default),
+                                 reinterpret_cast<const UnkTrackBlend_l07c470&>(g_anim_time_ref_start),
                                  base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
 

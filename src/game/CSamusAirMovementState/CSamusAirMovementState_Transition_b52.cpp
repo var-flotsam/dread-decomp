@@ -36,7 +36,7 @@ struct UnkAirStateName_b52 {
 bool fn_710098d790(UnkAirState_b52* self, UnkAirTransition_b52* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (animation && fn_710117b348(animation, fn_7100d14d38())) {
-        out->request.start = g_unk_7172769770;
+        out->request.start = g_anim_time_ref_from_player_fraction;
         out->request.action = 0x75960bf29f3f6c1dull;
         out->flag_0x30 = true;
         return true;

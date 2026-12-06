@@ -42,10 +42,10 @@ inline const base::global::CStrId& IdSlot_l9b4688(u32 offset) {
 inline void Request_l9b4688(UnkMove_b152* movement, const base::global::CStrId& id,
                             UnkStandRequest_l9b4688& request) {
     const base::global::CStrId* slot = &id;
-    const UnkStandDesc_l9b4688* desc = reinterpret_cast<const UnkStandDesc_l9b4688*>(&g_unk_710164b958);
+    const UnkStandDesc_l9b4688* desc = reinterpret_cast<const UnkStandDesc_l9b4688*>(&g_action_blend_time_default);
     u64 desc0 = desc->words[0];
     u64 desc1 = desc->words[1];
-    const UnkStandBlend_l9b4688* blend = reinterpret_cast<const UnkStandBlend_l9b4688*>(&g_unk_7172769740);
+    const UnkStandBlend_l9b4688* blend = reinterpret_cast<const UnkStandBlend_l9b4688*>(&g_anim_time_ref_start);
     u64 blend_kind = blend->kind;
     u32 blend_value = blend->value;
     u64 key = slot->data->Key();

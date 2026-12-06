@@ -22,7 +22,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern AnimTimeRef g_unk_7172769764;
+extern AnimTimeRef g_anim_time_ref_from_player_seconds;
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkSlideHitRef_l9933dc {
@@ -113,8 +113,8 @@ struct UnkMoveTransition_ovb0004 {
     UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_ovb0004()
-        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                    g_unk_7172769740,
+        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
+                                    g_anim_time_ref_start,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
@@ -195,7 +195,7 @@ static inline bool Near(f32 v, f32 target, f32 tolerance) {
 
 // Sends `value` to the animation under `hash`, with the descriptors and the type id mask.
 static inline void Emit(UnkAnimationComponent* animation, u64 hash, u32 value, const AnimTimeRef* b) {
-    base::reflection::refl_EmitU32(animation, hash, 0xf4061ff25a2163d6, value, &g_unk_710164b958, b);
+    base::reflection::refl_EmitU32(animation, hash, 0xf4061ff25a2163d6, value, &g_action_blend_time_default, b);
 }
 
 void fn_71009933dc(UnkSlideState_l9933dc* self) {
@@ -246,16 +246,16 @@ void fn_71009933dc(UnkSlideState_l9933dc* self) {
                 if (!sliding)
                     return;
                 if (self->state == 1) {
-                    Emit(animation, 0xa2829c68ac092d1c, 1, &g_unk_7172769764);
+                    Emit(animation, 0xa2829c68ac092d1c, 1, &g_anim_time_ref_from_player_seconds);
                     return;
                 }
-                Emit(animation, 0xbb50d5bb5473c359, 0, &g_unk_7172769740);
+                Emit(animation, 0xbb50d5bb5473c359, 0, &g_anim_time_ref_start);
             } else {
                 if (sliding)
                     return;
                 if (self->state == 1) {
-                    UnkMoveTransition_ovb0004 request(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                                      g_unk_7172769764,
+                    UnkMoveTransition_ovb0004 request(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_action_blend_time_default),
+                                                      g_anim_time_ref_from_player_seconds,
                                                       UnkAll_SpitSend().value);
                     request.id = 0x20ee4036297fa79b;
                     request.field_0x24 = 1;
@@ -266,7 +266,7 @@ void fn_71009933dc(UnkSlideState_l9933dc* self) {
                                   reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
                     return;
                 }
-                Emit(animation, 0x9e44db7c24e1f6cd, 0, &g_unk_7172769740);
+                Emit(animation, 0x9e44db7c24e1f6cd, 0, &g_anim_time_ref_start);
             }
         } else {
             bool on_slope = fn_71010d15b4(player);
@@ -278,18 +278,18 @@ void fn_71009933dc(UnkSlideState_l9933dc* self) {
                 if (!Near(Dot(normal, side), 0.0f, 0.1f))
                     return;
                 if (self->state == 1) {
-                    Emit(animation, 0xa2829c68ac092d1c, 1, &g_unk_7172769764);
+                    Emit(animation, 0xa2829c68ac092d1c, 1, &g_anim_time_ref_from_player_seconds);
                     return;
                 }
-                Emit(animation, 0x63a7d4cbea48447d, 0, &g_unk_7172769740);
+                Emit(animation, 0x63a7d4cbea48447d, 0, &g_anim_time_ref_start);
             } else {
                 if (sliding)
                     return;
                 if (self->state == 1) {
-                    Emit(animation, 0x135b897efe508968, 1, &g_unk_7172769764);
+                    Emit(animation, 0x135b897efe508968, 1, &g_anim_time_ref_from_player_seconds);
                     return;
                 }
-                Emit(animation, 0xb1411bd3eaea3152, 0, &g_unk_7172769740);
+                Emit(animation, 0xb1411bd3eaea3152, 0, &g_anim_time_ref_start);
             }
         }
         self->state = 2;
@@ -306,9 +306,9 @@ void fn_71009933dc(UnkSlideState_l9933dc* self) {
     if (fn_710117b348(animation, fn_7100d2fa08()))
         return;
     if (fn_710117b348(animation, fn_7100c1a968()))
-        Emit(animation, 0xf85faf4733567310, 0, &g_unk_7172769740);
+        Emit(animation, 0xf85faf4733567310, 0, &g_anim_time_ref_start);
     else if (fn_710117b348(animation, fn_7100c1a458()))
-        Emit(animation, 0x2e63b85dc34d3423, 0, &g_unk_7172769740);
+        Emit(animation, 0x2e63b85dc34d3423, 0, &g_anim_time_ref_start);
     else
         return;
     self->state = 5;

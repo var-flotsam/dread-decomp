@@ -100,8 +100,8 @@ void fn_71008d6f48(UnkDoorLife_l8d6f48* self) {
                 shutMode.id = 0;
                 shutMask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(),
-                                                      0xf4061ff25a2163d6, &shutMode, &g_unk_710164b958,
-                                                      &g_unk_7172769740, &shutMask);
+                                                      0xf4061ff25a2163d6, &shutMode, &g_action_blend_time_default,
+                                                      &g_anim_time_ref_start, &shutMask);
             }
         } else if (!IsPlaying(animation, GameManagerIdTable().field_0xb08) &&
                    !IsPlaying(self->owner->animation, GameManagerIdTable().field_0xb10)) {
@@ -110,14 +110,14 @@ void fn_71008d6f48(UnkDoorLife_l8d6f48* self) {
                 altMode.id = 0;
                 altMask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb10.data->Key(),
-                                                      0xf4061ff25a2163d6, &altMode, &g_unk_710164b958,
-                                                      &g_unk_7172769740, &altMask);
+                                                      0xf4061ff25a2163d6, &altMode, &g_action_blend_time_default,
+                                                      &g_anim_time_ref_start, &altMask);
             } else {
                 openMode.id = 0;
                 openMask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(self->owner->animation, GameManagerIdTable().field_0xb08.data->Key(),
-                                                      0xf4061ff25a2163d6, &openMode, &g_unk_710164b958,
-                                                      &g_unk_7172769740, &openMask);
+                                                      0xf4061ff25a2163d6, &openMode, &g_action_blend_time_default,
+                                                      &g_anim_time_ref_start, &openMask);
             }
             fn_7100d7c828(reinterpret_cast<UnkActor*>(self->owner), &g_unk_710164b0b0, false);
             fn_71008d07f8(self);

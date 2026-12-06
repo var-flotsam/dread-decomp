@@ -65,10 +65,10 @@ struct UnkMorphState_l9b0f24 {
 
 void fn_71009b0f24(UnkMorphState_l9b0f24* self) {
     if (fn_71009e7f20(reinterpret_cast<UnkMove_b152*>(self->movement)) && self->movement->pending) {
-        const UnkMorphDesc_l9b0f24* desc = reinterpret_cast<const UnkMorphDesc_l9b0f24*>(&g_unk_710164b958);
+        const UnkMorphDesc_l9b0f24* desc = reinterpret_cast<const UnkMorphDesc_l9b0f24*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkMorphBlend_l9b0f24* blend = reinterpret_cast<const UnkMorphBlend_l9b0f24*>(&g_unk_7172769740);
+        const UnkMorphBlend_l9b0f24* blend = reinterpret_cast<const UnkMorphBlend_l9b0f24*>(&g_anim_time_ref_start);
         u64 kind = blend->kind;
         u32 value = blend->value;
         u32 mask = UnkAll_SpitSend().value;

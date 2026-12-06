@@ -47,12 +47,12 @@ static inline __attribute__((always_inline)) void SendAndNotify_b56(UnkEmmyValve
         UnkAnimationComponent* target = self->field_0x240;
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
-        const AnimTimeRef* start = &g_unk_7172769740;
+        const AnimTimeRef* start = &g_anim_time_ref_start;
         if (fn_710117ae38(target, h3, false))
-            start = &g_unk_7172769794;
+            start = &g_anim_time_ref_to_end_fraction;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(target, h1, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, start, &mask);
+        CAnimationComponent_SendActionToTrack(target, h1, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, start, &mask);
     }
     if (UnkCollisionContainer* collision = self->owner->collision) {
         if (UnkCollisionObject* object = fn_71008640a4(collision, &g_unk_717271a2c0))

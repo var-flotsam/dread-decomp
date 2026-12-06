@@ -106,8 +106,8 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
         case 1:
             mode1.id = 0x200;
             mask1.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x2b58fe4f8b7b9dfd, kIdleTrack, &mode1, &g_unk_710164b958,
-                                                  &g_unk_7172769794, &mask1);
+            CAnimationComponent_SendActionToTrack(animation, 0x2b58fe4f8b7b9dfd, kIdleTrack, &mode1, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_to_end_fraction, &mask1);
             break;
         default:
             if (fn_710117ae38(animation, 0x33963557fd146e7a, false) ||
@@ -115,12 +115,12 @@ void fn_7100844408(UnkHyperBeamGun_l8435f0* gun) {
                 mode2.id = 0;
                 mask2.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(animation, 0xe0a181c51453ea91, kIdleTrack, &mode2,
-                                                      &g_unk_710164b958, &g_unk_7172769740, &mask2);
+                                                      &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
             } else {
                 mode3.id = 0;
                 mask3.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(animation, 0x2b58fe4f8b7b9dfd, kIdleTrack, &mode3,
-                                                      &g_unk_710164b958, &g_unk_7172769740, &mask3);
+                                                      &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
             }
             break;
         }

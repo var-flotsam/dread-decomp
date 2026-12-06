@@ -72,7 +72,7 @@ static inline bool Send(UnkAnim_ovb0010* self, u64 key1, u64 key2) {
     UnkEntry_ovb0010** end = m->values + m->count;
     void* data = (it != end && *it) ? (*it)->field_0x70 : nullptr;
     return fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, data, UnkFlags_7101176ea8{2},
-                         g_unk_710164b968, g_unk_7172769740,
+                         g_action_blend_time_zero, g_anim_time_ref_start,
                          UnkFlags_7101176ea8{UnkAll_SpitSend().value});
 }
 

@@ -237,11 +237,11 @@ start:
             if (dx * m.m[2] + dy * m.m[6] + dz * m.m[10] > 0.0f) {
                 modeA.id = 0;
                 maskA.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(anim, 0x684b8aa7dbfd30da, 0xf4061ff25a2163d6, &modeA, &g_unk_710164b958, &g_unk_7172769740, &maskA);
+                CAnimationComponent_SendActionToTrack(anim, 0x684b8aa7dbfd30da, 0xf4061ff25a2163d6, &modeA, &g_action_blend_time_default, &g_anim_time_ref_start, &maskA);
             } else {
                 modeB.id = 0;
                 maskB.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(anim, 0x9167d6548c000956, 0xf4061ff25a2163d6, &modeB, &g_unk_710164b958, &g_unk_7172769740, &maskB);
+                CAnimationComponent_SendActionToTrack(anim, 0x9167d6548c000956, 0xf4061ff25a2163d6, &modeB, &g_action_blend_time_default, &g_anim_time_ref_start, &maskB);
                 UnkNavQuery_l43559c query;
                 query.field_0x1c = 0;
                 query.field_0x34 = 0;
@@ -272,7 +272,7 @@ start:
             void* anim = fn_7100d7c990(self->owner)->field_0x220;
             mode4.id = 0;
             mask4.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(anim, 0x65447d710ba06d77, 0xf4061ff25a2163d6, &mode4, &g_unk_710164b958, &g_unk_7172769740, &mask4);
+            CAnimationComponent_SendActionToTrack(anim, 0x65447d710ba06d77, 0xf4061ff25a2163d6, &mode4, &g_action_blend_time_default, &g_anim_time_ref_start, &mask4);
             self->phase = 3;
         }
         break;

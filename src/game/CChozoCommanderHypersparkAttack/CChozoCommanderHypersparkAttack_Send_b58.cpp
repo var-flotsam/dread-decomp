@@ -36,8 +36,8 @@ void fn_710042cb8c(UnkHypersparkSend_b58* self) {
     void* b = owner->field_0x298;
     UnkActor* actor = fn_7100d7c990(reinterpret_cast<UnkActor*>(owner));
     if (isCommander && target && a && b && actor && self->stage == 3) {
-        base::reflection::refl_EmitU32(target, 0x34fd472c06268b2e, 0xf4061ff25a2163d6, 1, &g_unk_710164b958,
-                                       &g_unk_7172769740);
+        base::reflection::refl_EmitU32(target, 0x34fd472c06268b2e, 0xf4061ff25a2163d6, 1, &g_action_blend_time_default,
+                                       &g_anim_time_ref_start);
         self->stage = 4;
     }
 }

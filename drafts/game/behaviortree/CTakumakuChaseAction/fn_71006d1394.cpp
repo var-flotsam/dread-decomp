@@ -28,7 +28,7 @@ using base::reflection::CType;
 using base::reflection::UnkReflTypeIdArg;
 using base::reflection::UnkReflValue;
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 
 // The two directions a move request faces: one when the target is ahead in x, the other otherwise.
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164a7b8;
@@ -327,8 +327,8 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
         mode.id = 0;
         UnkReflTypeIdArg mask;
         mask.id = UnkGrabClassDefaultMask();
-        if (CAnimationComponent_SendActionToTrack(animation, turn.data->Key(), 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &mask)) {
+        if (CAnimationComponent_SendActionToTrack(animation, turn.data->Key(), 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &mask)) {
             if (self->turns > 0 && --self->turns == 0)
                 self->ai->field_0x14758 = true;
         }

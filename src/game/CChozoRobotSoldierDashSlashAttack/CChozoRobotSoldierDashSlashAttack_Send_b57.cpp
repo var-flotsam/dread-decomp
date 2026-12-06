@@ -31,6 +31,6 @@ void fn_7100468c94(UnkCrsDash_b57* self) {
     }
     if (fn_710117ae38(target, 0xfb7d4bc21bc9379a, false)) {
         base::reflection::refl_EmitU32(self->owner->field_0x220, 0x1303e8318358324f, 0xf4061ff25a2163d6, 0,
-                                       &g_unk_710164b958, &g_unk_7172769770);
+                                       &g_action_blend_time_default, &g_anim_time_ref_from_player_fraction);
     }
 }

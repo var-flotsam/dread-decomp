@@ -61,11 +61,11 @@ start:
     if (--self->hits != 0) {
         mode1.id = 2;
         mask1.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(cls, track, 0xf4061ff25a2163d6, &mode1, &g_unk_710164b958, &g_unk_7172769740, &mask1);
+        CAnimationComponent_SendActionToTrack(cls, track, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
     } else {
         mode2.id = 1;
         mask2.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(cls, 0xb60395f638ac5184, 0xf4061ff25a2163d6, &mode2, &g_unk_710164b958, &g_unk_7172769740,
+        CAnimationComponent_SendActionToTrack(cls, 0xb60395f638ac5184, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default, &g_anim_time_ref_start,
                       &mask2);
     }
     return true;

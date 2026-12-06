@@ -46,7 +46,7 @@ static inline void SendParams_b56(void* target, u64 hash, UnkSendMode_b56 mode, 
                                   base::reflection::UnkReflTypeIdArg* mask) {
     mask->id = UnkAll_SpitSend().value;
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, reinterpret_cast<base::reflection::UnkReflTypeIdArg*>(&mode),
-                  &params, &g_unk_7172769740, mask);
+                  &params, &g_anim_time_ref_start, mask);
 }
 
 void fn_7100980234(UnkUnit1452_b56* self, UnkUnit1452Message_b56* msg) {

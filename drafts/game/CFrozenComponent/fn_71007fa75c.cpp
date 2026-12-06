@@ -118,11 +118,11 @@ void fn_71007fa75c(UnkFrozenComponent_l7fa75c* self) {
     fn_710117abfc(animation, false, g_unk_7172721120, Key_l7fa75c(track));
     if (!fn_710117b348(animation, fn_7100cfb828())) {
         UnkUnfreezeRequest_l7fa75c request;
-        const UnkUnfreezeDesc_l7fa75c* desc = reinterpret_cast<const UnkUnfreezeDesc_l7fa75c*>(&g_unk_710164b958);
+        const UnkUnfreezeDesc_l7fa75c* desc = reinterpret_cast<const UnkUnfreezeDesc_l7fa75c*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
         const UnkUnfreezeBlend_l7fa75c* blend_desc =
-            reinterpret_cast<const UnkUnfreezeBlend_l7fa75c*>(&g_unk_7172769740);
+            reinterpret_cast<const UnkUnfreezeBlend_l7fa75c*>(&g_anim_time_ref_start);
         u64 kind = blend_desc->kind;
         u32 value = blend_desc->value;
         u32 mask = UnkAll_SpitSend().value;

@@ -153,10 +153,10 @@ static inline UnkItem_710083e9d4* HyperBeam(UnkStruct_710083e9d4* guns) {
 // Sends `target` the request `hash` with `mode` under the all-flags mask; the arguments go in `request`
 // and `mask`.
 static inline void Send(void* target, u64 hash, UnkReflTypeIdArg* request, u32 mode, UnkReflTypeIdArg* mask,
-                        const void* desc = &g_unk_710164b958) {
+                        const void* desc = &g_action_blend_time_default) {
     request->id = mode;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, request, desc, &g_unk_7172769740, mask);
+    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, request, desc, &g_anim_time_ref_start, mask);
 }
 
 void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
@@ -213,7 +213,7 @@ void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
     if (!ai || !animation)
         return;
     ai->state = 4;
-    Send(animation, 0x8b433509a5380892, &rock_request, 2, &rock_mask, &g_unk_710164b968);
+    Send(animation, 0x8b433509a5380892, &rock_request, 2, &rock_mask, &g_action_blend_time_zero);
     UnkVec3f position(player->x, player->y, player->z);
     rock->vf_0xd0(&position, false);
   }

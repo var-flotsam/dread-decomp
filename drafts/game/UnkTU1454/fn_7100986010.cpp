@@ -20,7 +20,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 
 // The animation track a request plays: its key, blend time and blend count.
 struct UnkTurnTrack_l986010 {
@@ -43,8 +43,8 @@ struct UnkTurnTrackParams_l986010 {
     UnkTurnTrackParams_l986010(UnkTurnTrack_l986010 track_, UnkTurnBlend_l986010 blend_, u32 mask_)
         : id(-1), track(track_), blend(blend_), flags(0), mask(mask_) {}
     UnkTurnTrackParams_l986010()
-        : UnkTurnTrackParams_l986010(reinterpret_cast<const UnkTurnTrack_l986010&>(g_unk_710164b958),
-                                     reinterpret_cast<const UnkTurnBlend_l986010&>(g_unk_7172769740),
+        : UnkTurnTrackParams_l986010(reinterpret_cast<const UnkTurnTrack_l986010&>(g_action_blend_time_default),
+                                     reinterpret_cast<const UnkTurnBlend_l986010&>(g_anim_time_ref_start),
                                      base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
 };
 

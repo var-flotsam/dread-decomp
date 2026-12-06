@@ -102,7 +102,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         mode3.id = 1;
         mask3.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0xf261f65c993c5792ull, 0xf4061ff25a2163d6ull, &mode3,
-                                              &g_unk_710164b958, &g_unk_7172769740, &mask3);
+                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
         break;
     case 0x1d2e1272ac97bb00ull: {
         UnkActor* target = fn_7100d7c990(self->owner);
@@ -135,7 +135,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         mode2.id = 1;
         mask2.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0x8a3a9268c0636610ull, 0xf4061ff25a2163d6ull, &mode2,
-                                              &g_unk_710164b958, &g_unk_7172769740, &mask2);
+                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask2);
         break;
     }
     case 0x8a3a9268c0636610ull:
@@ -145,7 +145,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         mode1.id = 1;
         mask1.id = UnkAll_SpitSend().value;
         CAnimationComponent_SendActionToTrack(animation, 0x5ffbe1b5c2fa0c1cull, 0xf4061ff25a2163d6ull, &mode1,
-                                              &g_unk_710164b958, &g_unk_7172769740, &mask1);
+                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask1);
         break;
     }
     return true;

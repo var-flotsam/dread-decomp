@@ -38,8 +38,8 @@ void fn_710049a178(UnkChozoWarriorAI_l49a178* self, void* arg0, void* arg1) {
         f32 value = g_unk_71726d0e00.field_0x30;
         reinterpret_cast<void (*)(UnkChozoWarriorAI_l49a178*, f32)>(self->vtable[0x838 / 8])(self, value);
         if (self->field_0x14999) {
-            base::reflection::refl_EmitU32(target, 0x972422f600dd3f97, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                           &g_unk_7172769740);
+            base::reflection::refl_EmitU32(target, 0x972422f600dd3f97, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                           &g_anim_time_ref_start);
             if (self->field_0x14999 && (f32)((rand() & 0x7fff) * (1.0 / 32767.0)) > 0.5f)
                 self->current = &self->attack_0x14ae0;
             else

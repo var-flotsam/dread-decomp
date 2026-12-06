@@ -41,7 +41,7 @@ UnkVec3f fn_71008a32f8(UnkLuaNode_b0160* node);
 UnkVec3f fn_71008a3314(UnkLuaNode_b0160* node);
 void fn_7100e01fc8(void*);
 
-extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
 
 struct UnkTeleportZero_l07e3f0 {
     u32 value;
@@ -252,7 +252,7 @@ int fn_710107e3f0(lua_State* L) {
         u64 hash = animation->desc->hash;
         mode.id = 1;
         mask.id = UnkTeleportDefaultMask();
-        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968, &g_unk_7172769740, &mask);
+        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &g_anim_time_ref_start, &mask);
     }
     return 0;
 }

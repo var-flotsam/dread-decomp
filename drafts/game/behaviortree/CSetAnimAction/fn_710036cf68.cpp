@@ -92,9 +92,9 @@ void fn_710036cf68(UnkSetAnimAction_l36cf68* self) {
                 fn_710007f634(name.Str(), index);
             }
             u32 mode = self->mode_flag ? self->mode | 0x80 : self->mode;
-            const void* desc = self->second_desc ? static_cast<const void*>(&g_unk_7172769770)
-                                                 : static_cast<const void*>(&g_unk_7172769740);
-            if (base::reflection::refl_EmitU32(animation, name.Str()->key, 0xf4061ff25a2163d6, mode, &g_unk_710164b958,
+            const void* desc = self->second_desc ? static_cast<const void*>(&g_anim_time_ref_from_player_fraction)
+                                                 : static_cast<const void*>(&g_anim_time_ref_start);
+            if (base::reflection::refl_EmitU32(animation, name.Str()->key, 0xf4061ff25a2163d6, mode, &g_action_blend_time_default,
                                                desc))
                 self->started = true;
         }

@@ -129,7 +129,7 @@ static inline void SendMode(void* target, u64 hash, u64 kind, u32 modeValue, bas
                             base::reflection::UnkReflTypeIdArg& mask) {
     mode.id = modeValue;
     mask.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_unk_710164b958, &g_unk_7172769740, &mask);
+    CAnimationComponent_SendActionToTrack(target, hash, kind, &mode, &g_action_blend_time_default, &g_anim_time_ref_start, &mask);
 }
 
 // Takes over the position of the actor the owner follows (its own saved one without it).

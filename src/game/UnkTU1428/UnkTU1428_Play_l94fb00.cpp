@@ -24,7 +24,7 @@ void fn_710094fb00(UnkPlay_l94fb00* self) {
     ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
                                 UnkAll_SpitSend().value);
     request.action = GameManagerIdTable().field_0x1d78.data->Key();
-    request.time = g_unk_710164b968;
+    request.time = g_action_blend_time_zero;
     request.insertFlags.bits |= 2;
     CAnimationComponent_SendActionRequestRecordToTrack(self->owner->animation, reinterpret_cast<const UnkRequest_7101176ea8*>(&request),
                   0xf4061ff25a2163d6);

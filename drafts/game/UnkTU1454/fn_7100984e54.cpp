@@ -122,26 +122,26 @@ void fn_7100984e54(Unk_l984e54* self, UnkSwingInfo_l984e54* info, f32 value, s32
                 u64 track_key = record->name.data->Key();
                 track_mode.id = 1;
                 track_mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, track_key, 0xf4061ff25a2163d6, &track_mode, &g_unk_710164b958,
-                              &g_unk_7172769740, &track_mask);
+                CAnimationComponent_SendActionToTrack(animation, track_key, 0xf4061ff25a2163d6, &track_mode, &g_action_blend_time_default,
+                              &g_anim_time_ref_start, &track_mask);
             } else {
                 u64 grapple_key = TableKey(0x1278);
                 grapple_mode.id = 1;
                 grapple_mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, grapple_key, 0xf4061ff25a2163d6, &grapple_mode, &g_unk_710164b958,
-                              &g_unk_7172769740, &grapple_mask);
+                CAnimationComponent_SendActionToTrack(animation, grapple_key, 0xf4061ff25a2163d6, &grapple_mode, &g_action_blend_time_default,
+                              &g_anim_time_ref_start, &grapple_mask);
             }
         } else if (info->field_0x49) {
             u64 side_key = TableKey(0x12a8);
             side_mode.id = 1;
             side_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, side_key, 0xf4061ff25a2163d6, &side_mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &side_mask);
+            CAnimationComponent_SendActionToTrack(animation, side_key, 0xf4061ff25a2163d6, &side_mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &side_mask);
         } else {
             default_mode.id = 1;
             default_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, 0x5c3ed5663c71384c, 0xf4061ff25a2163d6, &default_mode, &g_unk_710164b958,
-                          &g_unk_7172769740, &default_mask);
+            CAnimationComponent_SendActionToTrack(animation, 0x5c3ed5663c71384c, 0xf4061ff25a2163d6, &default_mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_start, &default_mask);
         }
         self->pair.b = 0.0f;
         f32 current;

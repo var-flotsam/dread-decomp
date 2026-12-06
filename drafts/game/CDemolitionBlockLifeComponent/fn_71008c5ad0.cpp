@@ -61,7 +61,7 @@ extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidd
 extern UnkProperty g_unk_7172730cc0;
 extern const u64 g_unk_710164b010;
 extern const u64 g_unk_710164b018;
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 
 struct UnkStruct_7101176ea8;
 bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
@@ -343,7 +343,7 @@ void fn_71008c5ad0(UnkDemolitionBlockLoad* self, CBlackboard* blackboard) {
             if (fn_7101176e78(static_cast<UnkStruct_7101176ea8*>(animation), reinterpret_cast<void*>(hash), nullptr)) {
                 mode.id = 0;
                 mask.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
-                CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, &g_unk_717276974c,
+                CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_end,
                               &mask);
             }
         }

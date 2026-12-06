@@ -51,6 +51,6 @@ void fn_710046ab68(UnkCrsUp_b58* self, void* arg) {
     if (fn_710117ae38(target, (*self->field_0x28->vf_0x18(owner))->hash, false))
         return;
     base::reflection::refl_EmitU32(self->owner->field_0x220, 0xde6f5a5d963ca497, 0xf4061ff25a2163d6, 0,
-                                   &g_unk_710164b958, &g_unk_7172769740);
+                                   &g_action_blend_time_default, &g_anim_time_ref_start);
     self->field_0x40 = true;
 }

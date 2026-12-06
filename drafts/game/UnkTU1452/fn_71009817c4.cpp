@@ -175,14 +175,14 @@ void fn_71009817c4(UnkUnit1452_b56* self, bool flag) {
     UnkStruct_7101176ea8* animation;
     if (msg.id != -1 && msg.field_0x2 != 0xff && msg.field_0xc < 42.0f) {
         id = 0x8efe16c30efce215;
-        time = reinterpret_cast<const UnkAnimTime_l9817c4&>(g_unk_710164b958);
-        blend = reinterpret_cast<const UnkAnimBlend_l9817c4&>(g_unk_7172769740);
+        time = reinterpret_cast<const UnkAnimTime_l9817c4&>(g_action_blend_time_default);
+        blend = reinterpret_cast<const UnkAnimBlend_l9817c4&>(g_anim_time_ref_start);
         mask = UnkAll_SpitSend().value;
         animation = Animation_l9817c4(self);
     } else {
         id = PartHash_l9817c4(0x1da0);
-        time = reinterpret_cast<const UnkAnimTime_l9817c4&>(g_unk_710164b958);
-        blend = reinterpret_cast<const UnkAnimBlend_l9817c4&>(g_unk_7172769740);
+        time = reinterpret_cast<const UnkAnimTime_l9817c4&>(g_action_blend_time_default);
+        blend = reinterpret_cast<const UnkAnimBlend_l9817c4&>(g_anim_time_ref_start);
         mask = UnkAll_SpitSend().value;
         animation = Animation_l9817c4(self);
     }

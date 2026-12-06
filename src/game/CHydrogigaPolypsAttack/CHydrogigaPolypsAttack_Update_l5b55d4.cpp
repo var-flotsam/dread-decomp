@@ -33,8 +33,8 @@ using base::reflection::UnkReflTypeIdArg;
 static inline void SendAction(void* animation, u64 action, UnkReflTypeIdArg* mode, UnkReflTypeIdArg* mask) {
     mode->id = 1;
     mask->id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(animation, 0xf8d7c7585050c061, action, mode, &g_unk_710164b958,
-                                          &g_unk_7172769740, mask);
+    CAnimationComponent_SendActionToTrack(animation, 0xf8d7c7585050c061, action, mode, &g_action_blend_time_default,
+                                          &g_anim_time_ref_start, mask);
 }
 
 void fn_71005b55d4(UnkPolypsAttack_l5b55d4* self, f32 dt) {

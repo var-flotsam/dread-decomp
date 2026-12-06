@@ -223,6 +223,6 @@ void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
     movement->gravity = dy * (c * (speed * (speed * -2.0f) * c)) / (dx * dx);
     fn_7100ac64cc(movement);
 
-    base::reflection::refl_EmitU32(self->owner->animation, track, action, 2, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(self->owner->animation, track, action, 2, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
 }

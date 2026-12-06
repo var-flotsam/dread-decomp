@@ -223,7 +223,7 @@ void fn_7101176784(UnkAnimComponent_l176784* self) {
     if (holder && holder->source && holder->source->name.data != &g_string_pool->empty) {
         u64 id = holder->source->name.data->Key();
         u32 mask = UnkAll_SpitSend().value;
-        self->Send(id, kMainTrack_l176784, 1, g_unk_710164b968, g_unk_7172769740, mask);
+        self->Send(id, kMainTrack_l176784, 1, g_action_blend_time_zero, g_anim_time_ref_start, mask);
         self->Reset();
         UnkAnimEffectHolder_l176784* effects = self->owner->effects;
         if (effects && effects->effect)

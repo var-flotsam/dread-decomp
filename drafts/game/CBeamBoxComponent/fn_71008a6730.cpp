@@ -138,8 +138,8 @@ void fn_71008a6730(UnkBeamBox_l8a6730* self) {
         if (holder && self->track.data != &g_string_pool->empty) {
             mode.id = 0;
             mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(holder, self->track.data->Key(), 0xf4061ff25a2163d6, &mode, &g_unk_710164b958,
-                          &g_unk_717276974c, &mask);
+            CAnimationComponent_SendActionToTrack(holder, self->track.data->Key(), 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default,
+                          &g_anim_time_ref_end, &mask);
         } else {
             UnkBeamBoxVec3_l8a6730 pos = {saved.x, saved.y, 0.0f};
             SetPosition_l8a6730(owner, pos);

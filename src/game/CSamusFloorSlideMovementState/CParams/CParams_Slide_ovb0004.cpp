@@ -490,7 +490,7 @@ bool fn_71009954ec(UnkSlideState_ovb0004* self, ActionInsertRequest* out) {
             if (!IsMorphing_ovb0004(self))
                 return false;
             out->action = 0x48dddc8e555ed5fe;
-            out->start = g_unk_7172769758;
+            out->start = g_anim_time_ref_from_player_frames;
             return true;
         }
     }

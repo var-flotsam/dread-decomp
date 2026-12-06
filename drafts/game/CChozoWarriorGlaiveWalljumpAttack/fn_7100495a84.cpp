@@ -136,7 +136,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
         id.Release();
         own_mode.id = 2;
         own_mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &own_mode, &g_unk_710164b958, &g_unk_7172769740, &own_mask);
+        CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &own_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &own_mask);
         break;
     }
     case 0xa7859e19ae4a200bull:
@@ -175,7 +175,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
             u64 hash = above ? g_unk_71016499b8 : g_unk_71016499c0;
             jump_mode.id = 0;
             jump_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &jump_mode, &g_unk_710164b958, &g_unk_7172769740, &jump_mask);
+            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &jump_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &jump_mask);
         } else {
             if (void* nav = self->owner->field_0x298) {
                 UnkGlaiveQuery_l495a84 query;
@@ -188,7 +188,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
             u64 hash = above ? g_unk_71016499c8 : g_unk_71016499d0;
             turn_mode.id = 0;
             turn_mask.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &turn_mode, &g_unk_710164b958, &g_unk_7172769740, &turn_mask);
+            CAnimationComponent_SendActionToTrack(animation, hash, 0xf4061ff25a2163d6ull, &turn_mode, &g_action_blend_time_default, &g_anim_time_ref_start, &turn_mask);
         }
         break;
     }

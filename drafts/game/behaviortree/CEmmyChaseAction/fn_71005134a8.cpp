@@ -80,10 +80,10 @@ void fn_71005134a8(UnkChaseAction_l5134a8* self) {
         return;
 
     UnkChaseRequest_l5134a8 request;
-    const UnkChaseDesc_l5134a8* desc = reinterpret_cast<const UnkChaseDesc_l5134a8*>(&g_unk_710164b958);
+    const UnkChaseDesc_l5134a8* desc = reinterpret_cast<const UnkChaseDesc_l5134a8*>(&g_action_blend_time_default);
     u64 desc0 = desc->words[0];
     u64 desc1 = desc->words[1];
-    const UnkChaseBlend_l5134a8* blend = reinterpret_cast<const UnkChaseBlend_l5134a8*>(&g_unk_7172769740);
+    const UnkChaseBlend_l5134a8* blend = reinterpret_cast<const UnkChaseBlend_l5134a8*>(&g_anim_time_ref_start);
     u64 kind = blend->kind;
     u32 value = blend->value;
     u32 mask = UnkAll_SpitSend().value;

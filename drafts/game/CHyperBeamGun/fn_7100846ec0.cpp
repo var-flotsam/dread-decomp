@@ -83,7 +83,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
                     params.ptr = nullptr;
                     params.value = 1.0f;
                     recoil_mask.id = UnkAll_SpitSend().value;
-                    CAnimationComponent_SendActionToTrack(animation, id, kEmptyKey_l846ec0, &recoil_mode, &g_unk_710164b958, &params,
+                    CAnimationComponent_SendActionToTrack(animation, id, kEmptyKey_l846ec0, &recoil_mode, &g_action_blend_time_default, &params,
                                   &recoil_mask);
                 }
             } else {
@@ -95,11 +95,11 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
             fn_710117b08c(animation, &query);
             if (static_cast<UnkTrackRecord*>(query.result)->sAction.data != &g_string_pool->empty) {
                 UnkRecoilRequest_l846ec0 request;
-                const UnkRecoilDesc_l846ec0* desc = reinterpret_cast<const UnkRecoilDesc_l846ec0*>(&g_unk_710164b958);
+                const UnkRecoilDesc_l846ec0* desc = reinterpret_cast<const UnkRecoilDesc_l846ec0*>(&g_action_blend_time_default);
                 u64 desc0 = desc->words[0];
                 u64 desc1 = desc->words[1];
                 const UnkRecoilBlend_l846ec0* blend_desc =
-                    reinterpret_cast<const UnkRecoilBlend_l846ec0*>(&g_unk_7172769740);
+                    reinterpret_cast<const UnkRecoilBlend_l846ec0*>(&g_anim_time_ref_start);
                 u64 kind = blend_desc->kind;
                 u32 value = blend_desc->value;
                 u32 all = UnkAll_SpitSend().value;
@@ -119,7 +119,7 @@ void fn_7100846ec0(UnkHyperBeamGun_l846ec0* self, f32 dt) {
                 params.value = 2.0f;
                 base::reflection::UnkReflTypeIdArg mask;
                 mask.id = UnkAll_SpitSend().value;
-                CAnimationComponent_SendActionToTrack(animation, request.id, kEmptyKey_l846ec0, &mode, &g_unk_710164b958, &params, &mask);
+                CAnimationComponent_SendActionToTrack(animation, request.id, kEmptyKey_l846ec0, &mode, &g_action_blend_time_default, &params, &mask);
                 self->recoil_id = request.id;
             }
         }

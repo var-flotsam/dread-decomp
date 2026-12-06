@@ -99,16 +99,16 @@ void fn_710054efb0(UnkStaggerAI_l54efb0* self, f32 dt, s32 kind) {
             hash = StringCrc64("spr_groundprotectortriggerinit", 30);
             mode0.id = 0;
             mask0.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode0, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask0);
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode0, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask0);
             return;
 } else {
             cls = self->owner->field_0x220;
             hash = StringCrc64("spr_ceilingprotectortriggerinit", 31);
             mode1.id = 0;
             mask1.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode1, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask1);
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode1, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask1);
             return;
 }
     case 1:
@@ -117,16 +117,16 @@ void fn_710054efb0(UnkStaggerAI_l54efb0* self, f32 dt, s32 kind) {
             hash = StringCrc64("spr_groundstaggerinit", 21);
             mode2.id = 0;
             mask2.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode2, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask2);
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode2, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask2);
             return;
 } else {
             cls = self->owner->field_0x220;
             hash = StringCrc64("spr_ceilingstaggerinit", 22);
             mode3.id = 0;
             mask3.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode3, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask3);
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode3, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask3);
             return;
 }
     case 2:
@@ -137,16 +137,16 @@ void fn_710054efb0(UnkStaggerAI_l54efb0* self, f32 dt, s32 kind) {
             hash = StringCrc64("groundstaggerheadprocthotinit", 29);
             mode4.id = 0;
             mask4.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode4, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask4);
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode4, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask4);
             return;
 } else {
             cls = self->owner->field_0x220;
             hash = StringCrc64("ceilingstaggerhotinit", 21);
             mode5.id = 0;
             mask5.id = UnkAll_SpitSend().value;
-            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode5, &g_unk_710164b958,
-                                                  &g_unk_7172769740, &mask5);
+            CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode5, &g_action_blend_time_default,
+                                                  &g_anim_time_ref_start, &mask5);
             return;
 }
     case 3:
@@ -154,16 +154,16 @@ void fn_710054efb0(UnkStaggerAI_l54efb0* self, f32 dt, s32 kind) {
         hash = StringCrc64("grabemmysamus-stagger_loop", 26);
         mode6.id = 1;
         mask6.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode6, &g_unk_710164b958,
-                                              &g_unk_7172769740, &mask6);
+        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode6, &g_action_blend_time_default,
+                                              &g_anim_time_ref_start, &mask6);
         return;
     case 4:
         cls = self->owner->field_0x220;
         hash = StringCrc64("grabemmysamustunnel-stagger_loop", 32);
         mode7.id = 1;
         mask7.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode7, &g_unk_710164b958,
-                                              &g_unk_7172769740, &mask7);
+        CAnimationComponent_SendActionToTrack(cls, hash, 0xf4061ff25a2163d6, &mode7, &g_action_blend_time_default,
+                                              &g_anim_time_ref_start, &mask7);
         return;
     }
 }

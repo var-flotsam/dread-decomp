@@ -178,7 +178,7 @@ void fn_71004990ac(UnkChozoWarriorAI_l4990ac* self, f32 dt) {
                 if (grab.started) {
                     grab.started = false;
                     base::reflection::refl_EmitU32(animation, 0xc70c86aaade0d244, 0xf4061ff25a2163d6, 2,
-                                                   &g_unk_710164b958, &g_unk_7172769740);
+                                                   &g_action_blend_time_default, &g_anim_time_ref_start);
                 }
                 grab.time += dt;
                 if (grab.time >= Tunable().grab_time) {

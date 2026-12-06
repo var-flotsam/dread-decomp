@@ -31,7 +31,7 @@ struct UnkSyncBlockCameraTarget;
 struct UnkWeakTarget;
 struct UnkCameraOwner_l3530d4;
 
-extern ActionBlendTime g_unk_710164b958;
+extern ActionBlendTime g_action_blend_time_default;
 extern __attribute__((visibility("hidden"))) UnkCls_710117af10* g_unk_71726c9508;
 
 void fn_710110ca70(void* self);
@@ -254,7 +254,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
                 desc.field_0x4 = 0.0f;
                 desc.field_0x8 = 4.0f;
                 fall_id.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
-                CAnimationComponent_SendActionToTrack(animation, hash, kKindU32, &fall_mode, &g_unk_710164b958, &desc, &fall_id);
+                CAnimationComponent_SendActionToTrack(animation, hash, kKindU32, &fall_mode, &g_action_blend_time_default, &desc, &fall_id);
                 void* holder = fn_7100defcec(g_unk_7101d47310);
                 if (holder) {
                     UnkCameraCtrl* current = fn_71010e2080(holder);
@@ -285,7 +285,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
                 u64 hash = StringCrc64("meleesuccess_commander", 22);
                 success_mode.id = 1;
                 success_id.id = UnkReflTypeId<UnkReflTypeIdTag>::id();
-                CAnimationComponent_SendActionToTrack(animation, hash, kKindU32, &success_mode, &g_unk_710164b958, &g_unk_7172769740,
+                CAnimationComponent_SendActionToTrack(animation, hash, kKindU32, &success_mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                               &success_id);
             }
         }

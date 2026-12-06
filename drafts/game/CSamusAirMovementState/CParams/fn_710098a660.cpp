@@ -36,8 +36,8 @@ struct UnkMoveTransition_l98a660 {
     UnkMoveTransition_l98a660(UnkDesc16_l98a660 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_l98a660()
-        : UnkMoveTransition_l98a660(*reinterpret_cast<const UnkDesc16_l98a660*>(&g_unk_710164b958),
-                                    g_unk_7172769740,
+        : UnkMoveTransition_l98a660(*reinterpret_cast<const UnkDesc16_l98a660*>(&g_action_blend_time_default),
+                                    g_anim_time_ref_start,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l98a660) == 0x30, "layout");
@@ -165,7 +165,7 @@ bool fn_710098a660(UnkEnterState_l98a660* self, UnkEnterPose_l98a660* pose) {
 
     UnkEnterParams_l98a660 params(reinterpret_cast<char*>(g_unk_7101a22d18) + 0x10);
     params.transition.id = 0x5184bdea49639a85;
-    params.transition.desc = *reinterpret_cast<const UnkDesc16_l98a660*>(&g_unk_710164b968);
+    params.transition.desc = *reinterpret_cast<const UnkDesc16_l98a660*>(&g_action_blend_time_zero);
     params.transition.field_0x24 = 9;
     fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&params));
 

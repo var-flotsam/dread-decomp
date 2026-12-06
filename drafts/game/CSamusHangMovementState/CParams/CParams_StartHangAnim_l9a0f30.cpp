@@ -129,8 +129,8 @@ bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const u8* request) {
         mode.id = 2;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968,
-                                              &g_unk_7172769740, &mask);
+        CAnimationComponent_SendActionToTrack(animation, track, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero,
+                                              &g_anim_time_ref_start, &mask);
         self->move->vtable[0x380 / 8](self->move);
         return true;
     }
@@ -163,12 +163,12 @@ bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const u8* request) {
         return false;
     self->position = out2;
     UnkHangMove_l9a0f30* move = self->move;
-    const UnkHangDescPair_l9a0f30* a = reinterpret_cast<const UnkHangDescPair_l9a0f30*>(&g_unk_710164b968);
-    const UnkHangDescPair_l9a0f30* b = reinterpret_cast<const UnkHangDescPair_l9a0f30*>(&g_unk_7172769740);
+    const UnkHangDescPair_l9a0f30* a = reinterpret_cast<const UnkHangDescPair_l9a0f30*>(&g_action_blend_time_zero);
+    const UnkHangDescPair_l9a0f30* b = reinterpret_cast<const UnkHangDescPair_l9a0f30*>(&g_anim_time_ref_start);
     UnkHangRequest_l9a0f30 req;
     req.hash = track;
     req.desc_a[0] = a->value;
-    req.desc_a[1] = *(reinterpret_cast<const u64*>(&g_unk_710164b968) + 1);
+    req.desc_a[1] = *(reinterpret_cast<const u64*>(&g_action_blend_time_zero) + 1);
     req.desc_b = b->value;
     req.desc_b_value = b->extra;
     req.mode = 1;

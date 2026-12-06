@@ -84,10 +84,10 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
 
     UnkSlideRequest_l992c0c request;
     if (kind == 2) {
-        const UnkSlideDesc_l992c0c* desc = reinterpret_cast<const UnkSlideDesc_l992c0c*>(&g_unk_710164b958);
+        const UnkSlideDesc_l992c0c* desc = reinterpret_cast<const UnkSlideDesc_l992c0c*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkSlideBlend_l992c0c* blend = reinterpret_cast<const UnkSlideBlend_l992c0c*>(&g_unk_7172769740);
+        const UnkSlideBlend_l992c0c* blend = reinterpret_cast<const UnkSlideBlend_l992c0c*>(&g_anim_time_ref_start);
         u64 blendKind = blend->kind;
         u32 blendValue = blend->value;
         u32 mask = UnkAll_SpitSend().value;
@@ -109,10 +109,10 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
             reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
             reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
     } else if (endQuery.result) {
-        const UnkSlideDesc_l992c0c* desc = reinterpret_cast<const UnkSlideDesc_l992c0c*>(&g_unk_710164b958);
+        const UnkSlideDesc_l992c0c* desc = reinterpret_cast<const UnkSlideDesc_l992c0c*>(&g_action_blend_time_default);
         u64 desc0 = desc->words[0];
         u64 desc1 = desc->words[1];
-        const UnkSlideBlend_l992c0c* blend = reinterpret_cast<const UnkSlideBlend_l992c0c*>(&g_unk_7172769740);
+        const UnkSlideBlend_l992c0c* blend = reinterpret_cast<const UnkSlideBlend_l992c0c*>(&g_anim_time_ref_start);
         u64 blendKind = blend->kind;
         u32 blendValue = blend->value;
         u32 mask = UnkAll_SpitSend().value;
@@ -145,7 +145,7 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
             aimMask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(animation, 0x7e576358670149f6, 0xf4061ff25a2163d6,
                                                   reinterpret_cast<UnkReflTypeIdArg*>(&aimMode),
-                                                  &g_unk_710164b958, &g_unk_7172769740, &aimMask);
+                                                  &g_action_blend_time_default, &g_anim_time_ref_start, &aimMask);
             break;
         }
         case 1:
@@ -156,13 +156,13 @@ bool fn_7100992c0c(UnkFloorSlide_l992c0c* self) {
                 groundMode.id = 0;
                 groundMask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(animation, 0x025361d106e274d3, 0xf4061ff25a2163d6,
-                                                      &groundMode, &g_unk_710164b958, &g_unk_7172769740,
+                                                      &groundMode, &g_action_blend_time_default, &g_anim_time_ref_start,
                                                       &groundMask);
             } else {
                 airMode.id = 0;
                 airMask.id = UnkAll_SpitSend().value;
                 CAnimationComponent_SendActionToTrack(animation, 0x426338fc090b4c5d, 0xf4061ff25a2163d6, &airMode,
-                                                      &g_unk_710164b958, &g_unk_7172769740, &airMask);
+                                                      &g_action_blend_time_default, &g_anim_time_ref_start, &airMask);
             }
             break;
         }

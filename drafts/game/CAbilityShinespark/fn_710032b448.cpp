@@ -218,7 +218,7 @@ struct UnkShinesparkParams_l32b448 {
     u32 field_0x44;
 
     UnkShinesparkParams_l32b448() {
-        const u64* desc = reinterpret_cast<const u64*>(&g_unk_710164b958);
+        const u64* desc = reinterpret_cast<const u64*>(&g_action_blend_time_default);
         vtable = reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10;
         id = -1;
         desc_a = desc[0];

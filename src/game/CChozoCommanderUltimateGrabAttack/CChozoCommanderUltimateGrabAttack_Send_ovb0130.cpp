@@ -49,12 +49,12 @@ bool fn_7100440140(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
         param.field_0x4 = 0;
         param.value = value;
     } else {
-        param = reinterpret_cast<const UnkUltimateGrabValue_ovb0130&>(g_unk_7172769740);
+        param = reinterpret_cast<const UnkUltimateGrabValue_ovb0130&>(g_anim_time_ref_start);
     }
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968, &param, &mask);
+    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param, &mask);
 }
 
 extern const u64 g_unk_7101649598[] __attribute__((visibility("hidden")));  // a hash per kind
@@ -79,12 +79,12 @@ bool fn_710043ffa4(UnkUltimateGrab_ovb0130* self, s32 kind, f32 value) {
         param.field_0x4 = 0;
         param.value = value;
     } else {
-        param = reinterpret_cast<const UnkUltimateGrabValue_ovb0130&>(g_unk_7172769740);
+        param = reinterpret_cast<const UnkUltimateGrabValue_ovb0130&>(g_anim_time_ref_start);
     }
     mode.id = 0;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968, &param, &mask);
+    return CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_zero, &param, &mask);
 }
 
 struct UnkSmState_ovb0130 {

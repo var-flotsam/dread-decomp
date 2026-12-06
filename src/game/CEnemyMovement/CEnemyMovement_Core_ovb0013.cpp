@@ -779,8 +779,8 @@ void fn_71010cb1c4(UnkEnemyMovement_j* self) {
     u64 hash = (*self->actions->vf_0x68(6))->hash;
     if (hash == (u64)-1)
         return;
-    base::reflection::refl_EmitU32(self->owner->field_0x220, hash, 0xf4061ff25a2163d6, 0, &g_unk_710164b958,
-                                   &g_unk_7172769740);
+    base::reflection::refl_EmitU32(self->owner->field_0x220, hash, 0xf4061ff25a2163d6, 0, &g_action_blend_time_default,
+                                   &g_anim_time_ref_start);
 }
 
 // fn_71010c9338: a message: forwarded to the state; for kind 1 with a turn track playing, the action set

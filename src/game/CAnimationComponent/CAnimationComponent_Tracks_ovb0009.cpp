@@ -75,9 +75,9 @@ static inline AnimTime Seconds(f32 value) {
     return t;
 }
 
-static inline const ActionBlendTime& DefaultTime() { return g_unk_710164b968; }
-static inline const AnimTimeRef& DefaultStart() { return g_unk_7172769740; }
-static inline const AnimTimeRef& SyncStart() { return g_unk_7172769770; }
+static inline const ActionBlendTime& DefaultTime() { return g_action_blend_time_zero; }
+static inline const AnimTimeRef& DefaultStart() { return g_anim_time_ref_start; }
+static inline const AnimTimeRef& SyncStart() { return g_anim_time_ref_from_player_fraction; }
 
 // The track of the entry whose name hash is `key`, or null.
 static inline UnkTrack* FindTrack(UnkAnimationComponent* self, u64 key) {
@@ -230,7 +230,7 @@ s32 CAnimationComponent_ScriptSendNamedActionToMainTrack(UnkAnimationComponent* 
     u64 id;
     fn_710006663c(&id, name);
     u32 mask = UnkAll_SpitSend().value;
-    SendAction(self, id, kMainTrack, mode, g_unk_710164b958, DefaultStart(), mask);
+    SendAction(self, id, kMainTrack, mode, g_action_blend_time_default, DefaultStart(), mask);
     return 0;
 }
 
