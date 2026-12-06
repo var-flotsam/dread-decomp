@@ -22,6 +22,9 @@ struct UnkAttackBase {
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 static_assert(__builtin_offsetof(UnkAttackBase, field_0x8) == __builtin_offsetof(CAttack, owner),
               "UnkAttackBase.field_0x8 is CAttack.owner");
+static_assert(__builtin_offsetof(UnkAttackBase, pad_0x10) == __builtin_offsetof(CAttack, elapsed_time) &&
+                  __builtin_offsetof(CAttack, waiting_for_track) < __builtin_offsetof(UnkAttackBase, field_0x18),
+              "UnkAttackBase.pad_0x10 holds CAttack.elapsed_time and CAttack.waiting_for_track");
 static_assert(__builtin_offsetof(UnkAttackBase, field_0x18) == __builtin_offsetof(CAttack, end_timeline_hash),
               "UnkAttackBase.field_0x18 is CAttack.end_timeline_hash");
 static_assert(sizeof(UnkAttackBase) == __builtin_offsetof(CAttack, char_class),
