@@ -87,10 +87,15 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - `tools/gen_fields.py` reads hand-written `refl_AddFields` functions (the long calls, the field macros, a getter-then-object type) and holds back a class with a member type `gen_classes` cannot spell or a field it could not read, so a partial read never lays a member over another's bytes. It must also read the typed field forms gen_reflection writes (`TypeObject<T>::object`, `PrimitiveType<T>::Get()`, `PointerType<T>::Get()`): without them a regeneration turned 237 types into raw expressions and dropped four headers. `verify.py --regen gen_fields` now regenerates `data/reflection_fields.csv` (session log, #1010, #1013, #1017).
 - A reflected enum with no known values is spelled by its opaque declaration (`enum class E : u32;`), which may repeat, so it needs no shared header. A subclass that registers members inside its base's bytes cannot be laid out by `gen_classes` (its rule puts a subclass's members after the base's): the perception rule sets are hand-written with those members on the root, as its copy constructor copies them (session log, #1012).
 - A member read by no function can still take an inferred name from what its writers record: `CTunable::field_0x20` (a whole-binary scan with a control, about 800 accesses seen at each neighbouring offset, found no reader; #1003) became `reset_by_registry`, set by the two registry functions right after each tunable's defaults, and its documented-unknown row went (10 rows left). A word every writer sets to -1 and a virtual slot reads is named from the slot's implementations (`vtables.py --family`): `ActionBlendTime::bone_mask_id`, a key into the blend transformer's bone masks; a call graph without indirect calls cannot rule out other readers (session log, #1003, #1016, #1020).
+- A layout that replaces a padding array frees no function while any placeholder stays in reach: after `CWeaponMovement`'s own bytes were laid out its 218 functions stopped at the base's `CMovementComponent: pad_0x3d`, and after that base's layout at the type of one of its members (`UnkXform`, then `field_0x100`). Lay out the base first, and name every type a new member brings (session log, #1023, #1025, #1028).
+- New value types from those layouts: `DamageRequest` (0x100 bytes, unit 1370, a virtual destructor; 43 typed placeholders left), `WeaponHit`, `CameraView` (position, direction, fov), `CollisionHit` (0x48-byte hit record with two weak handle references); `CCameraCtrl`'s possess and unpossess callback sets are `base::DeferredSet<base::DeferredCallback<CCameraCtrl*>>` (session log, #1023, #1024, #1025).
+- `base::DeferredSet` and `base::DeferredCallback` (formerly `Unk...`, inferred): the call loops lock the set and call each callback last first, dropping one that returns non-zero; `Add` and `Remove` go to pending lists while locked; a callback's first word is the set that holds it (`owner`), cleared on destroy and reset on move. A rename the generators spell (`tools/gen_clones.py`) is regenerated with them (session log, #1027).
+- A virtual slot's role is read from the overriding instances in each vtable of the family (`GameBBPropDef`: slots 0 and 1 are the destructors, 0x20 to 0x40 four getters); a member every base constructor sets to its own constant, with no reader, does not take the enum of the values passed elsewhere (`CBehavior::status` keeps its integer) (session log, #1026).
 
 **Transform nodes and math**
 - `UnkXform` layout (4x4 matrix, angle 0x40, scale 0x4c, flags 0x58); the same memory viewed through two struct paths defeats alias analysis, so use one view per function: [hubs batch 2](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-2).
 - Taking both ids by reference in a comparison keeps the owner load from being hoisted; a loop over a matrix becomes memcpy, so write `UnkCopyMatrix` out: [hubs batch 3](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-3).
+- `UnkXform` is now `Transform` (inferred, in `include/game/UnkXformNode.h`): a translation, rotation and scale with a lazily cached matrix (`flags` 2 angles valid, 4 scale, 8 matrix); `UnkVec3f`, `UnkMatrix44` and `UnkXformNode` keep their placeholder names. A bulk rename is checked with a word-level diff (session log, #1028).
 
 **Switches and block layout**
 - A clamp toward a target is two branches, each computing its own bound; every ternary form gives the wrong condition. A hand-written erase or lookup inside a body swaps compare operands that an inline helper with a matched sibling's text does not (session log, #637).
@@ -312,7 +317,323 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 1236178dd8694c7fe6ea6b41f03145a70ecc546a -->
+<!-- journal_sync: through d4745aaa47909b1d8a6b48b3e60e5e820329377e -->
+
+**Rename UnkXform to Transform (#1028, 2026-12-06).**
+
+Renames the shared transform type `UnkXform` (include/game/UnkXformNode.h) to `Transform`. It was the first placeholder in reach for 313 functions, through CMovementComponent's `last_owner_xform` (#1025).
+
+**What the name rests on.** No reflection type, RTTI name or string names the type. `src/reflection_types/` reflects only `base::math::CVector2D/3D/4D` among the math types, there is no reflected 0x5c-byte value type, and CActor's `vPos`/`vAng` are properties, not a member of this type. The name is therefore inferred, and the header says so. It rests on what the code does:
+- `fn_7100025624` constructs one as the identity: unit matrix, zero angles, unit scale and every valid flag set.
+- `fn_710002614c` returns its matrix. When the matrix is not valid, it first rebuilds it from the translation (column 3), the angles and the scale through `fn_71000791a8`, deriving the angles (`fn_7100079b18`) and scale (`fn_7100076cec`) first when those are not valid either.
+
+That is a translation/rotation/scale transform with a lazily cached decomposition. The name has no `C` prefix because it is not one of Mercury's class names. `Xform` was not used because `UnkXformNode::Xform()` already names the accessor that returns one.
+
+**Members.** These are the names the code supports, unchanged from before:
+- `m` (the row-major 4x4 matrix)
+- `angle` (0x40)
+- `scale` (0x4c)
+- `flags` (0x58): 2 means the angles are valid, 4 the scale, 8 the matrix
+
+**Placeholders left:**
+- `UnkVec3f`, the type of `angle` and `scale` and of the accessors' results.
+- `UnkMatrix44`, in the accessors' and constructors' signatures.
+- `UnkXformNode`, which embeds a transform at +0x18. No evidence settles its name, so the header file keeps its name too.
+
+**Files.**
+- By hand:
+  - include/game/UnkXformNode.h (the struct, its comment and its methods)
+  - include/base/UnkMatrix44.h, include/game/UnkTU54.h, UnkActor.h, UnkStruct_71007142e8.h, UnkAcidBlobOwner_ovb0135.h and CGooplotAIComponentLayout.h
+  - 174 sources under src/ and 115 under drafts/ (the rename only, plus five comments where "an UnkXform" became "a Transform")
+  - data/class_member_types.csv (the spelling row) and data/class_members.csv (CMovementComponent's `last_owner_xform` row)
+- By generator: include/reflected/CMovementComponent.h (gen_classes, through `verify.py --regen gen_classes`). No tools/gen_*.py spells the name.
+- Not changed: data/names.csv, whose notes mention `UnkXform` in five places, because only tools/rename.py edits it. The journal is not changed either.
+
+A word-level diff of src/, drafts/ and include/ shows every changed word is `UnkXform` to `Transform`, apart from the header comment and the five grammar fixes.
+
+**Checks.**
+- `verify.py --version 2.1.0 --regen gen_classes`: PASS, O 96405, m 567, M 342, W 1 before and after, 0 regressions.
+- `decl_check --strict --base origin/main`: PASS.
+- `struct_check --base origin/main`: PASS.
+- `documented_unknowns --check`: PASS.
+- `equiv_test --prune --write`: 0 rows taken out.
+- `drafts.py build-check --base origin/main`: breaks 0 drafts.
+
+**Census** (`refl_families.py --census`, first placeholder in reach):
+
+| | First placeholder | Functions |
+|---|---|---|
+| Before | `CMovementComponent: UnkXform` | 313 |
+| After | `CMovementComponent: field_0x100` | 313 |
+
+The next step for those 313 functions is CMovementComponent's member at +0x100.
+
+**Rename base::UnkDeferredSet and UnkDeferredCallback to DeferredSet and DeferredCallback (#1027, 2026-12-06).**
+
+**`base::UnkDeferredSet` is now `base::DeferredSet` and `base::UnkDeferredCallback` is now `base::DeferredCallback`.** The header `include/base/UnkDeferredSet.h` is renamed `include/base/DeferredSet.h`. The callback's first member, `field_0x0`, is now `owner`. These two templates were the first placeholder in reach for 68 `CCameraCtrl` reflection functions, and about 115 hand-written files share them.
+
+The names are inferred. No RTTI, reflected type, string or mercury-engine-data-structures entry names either type: they are neither polymorphic nor reflected. They rest on what the code does with them:
+- **The set's own methods:** `Add` and `Remove` (the out-of-line copies fn_71004f3cf0 and fn_71004f3ea4, and the `deferred_add` and `deferred_remove` clone kinds) go to the pending lists while the set is locked.
+- **The call loops:** `refl_DeferredInvoke` (fn_710003152c and its copies) and `refl_DeferredInvokePtr` (fn_710006ca34 and its copies) lock the set and call each callback last first, with its context and a value. They drop a callback that returns non-zero and clear its first word. Then they unlock and apply the pending removals and additions.
+- **Destroy and move:** the keyed list's destructor (`UnkTU39_Dtors_ovb0250.cpp`) clears every callback's first word. Its move (`UnkTU39_SetMove_ovb0250.cpp`) sets that word to the new set. So the first word is the set that holds the callback, now named `owner`.
+- **Registration entries:** the registration entries elsewhere hold the set they are in as their first word and are added and removed by their address (e.g. `CBeamBoxComponent_Dtor_l8a6128.cpp`'s `registered_in`).
+
+How the rename was done:
+- **By hand (Edit):** `include/base/DeferredSet.h` (moved with `git mv`, comment extended with the evidence above), `include/base/UnkCloneHelpers.h`, `include/game/CameraCtrlCallbacks.h`, 6 other headers in `include/game/`, 78 sources in `src/` and 26 drafts. Also the spellings in `tools/gen_clones.py` (the two names and the header path), the `CCameraCtrl` rows of `data/class_members.csv` and `data/class_member_types.csv`, and one description in `data/names.csv`.
+- **Regenerated:** `src/clones/clones_00.cpp` to `clones_06.cpp` (`gen_clones`) and `include/reflected/CCameraCtrl.h` (`gen_classes`).
+- **Left as they are:** the local view type `UnkDeferredCallback_l76f344` (its own struct, in `UnkTU1176_Destruct_l76f344.cpp`) and the traits template `UnkDeferredInvokeTraits`, which this change was not scoped to rename.
+
+**Still placeholders on these types:**
+- `base::UnkDeferredInvokeTraits` (the generated clones' per-copy accessor of an item's slot).
+- The out-of-line `Add` and `Remove`, `fn_71004f3cf0` and `fn_71004f3ea4`.
+
+Neither is in reach of the census's 68 functions.
+
+**Census (`refl_families.py --census`):** the 68 functions (6,636 bytes) used to stop at `CCameraCtrl: UnkDeferredCallback`. They now stop at `CCameraCtrl: field_0x18`, the controller's own member at 0x18 ("the object the controller was possessed with; its class is not established"). The class still has other placeholder members after it: `field_0x28`, `field_0x30`, `field_0x35`, `field_0x98`, `field_0x9c`, `field_0xa0`, `field_0xa8`, `field_0xac`, `field_0xb8`, `field_0xc0` and `field_0xc4`. The sub-family totals did not change (reflection-open 3,018).
+
+**Name GameBBPropDef's slots, sign bone_mask_id, maintain_frame_unit, CBehavior::status and CVariable::field_0xa9 evidence (#1026, 2026-12-06).**
+
+Settles five findings from the reflection sub-family read (follow-ups (ax), (ay), (az), (aw) for `CBehavior::status`, and (ba) in `docs/reviews/2026-12-01/followups.md`). No code changes: the check is the same before and after.
+
+**`GameBBPropDef`'s slots get inferred names** (`include/game/UnkGameBlackboard.h`). The slots were re-read in the property classes' vtables (family 2714 at 0x7101a45fa0, 0x7101a8d840, and the item unit's 0x7101a97640 to 0x7101a977f8):
+- Slots 0 and 1 are the destructors: the generated `refl_DtorInlineBase` and `refl_DeletingDtorInlineBase` instances, and slot 0 is the function the static initialisers register with `__cxa_atexit`. They are now `virtual ~GameBBPropDef()`.
+- Slot 0x20 `GetSection` (a `refl_GetStaticStrIdCopy` instance), 0x28 `GetName` (returns +0x28), 0x30 `GetValueType` (+0x30), 0x40 `GetHash` (a `refl_HashKeyFields` instance). In 0x7101a8d840, whose base member is the 0x160-byte one, the same getters read +0x170, +0x178 and +0x180.
+- Kept as `vf_<slot>`: 0x10 and 0x18 (the static initialisers' two checks; both false in 0x7101a45fa0 and the item tables, but 0x18 is true in 0x7101a8d840, which the old comment did not say) and 0x38 (the word; its role is still unknown).
+- Call sites renamed: `fn_7100ae9a10` and `fn_7100ae9d7c`. No hand-written class overrides the slots. The overriding functions in the binary keep their `fn_` names: their sources are generated (`src/reflection_statics/`, `src/clones/`) or lifted, and their names key the generators, so they were not renamed through `rename.py`.
+
+**`ActionBlendTime::bone_mask_id` is now `s64`** (`include/game/AnimTime.h`), and `kNoBoneMask` is `-1`, matching the two transformers' parameters. No code read orders the id or does arithmetic on it: `fn_71000038f8` tests it against -1, `fn_7100199ef4` compares it for equality with each mask's 64-bit key, and `fn_7100c9619c` only passes it on. Both spellings compile the same, and the one constant it is compared with is -1. `CCharClassToStateTrack_Fill.cpp` wrote the sentinel as `(u64)-1` in a braced initialiser. That would be a narrowing error now, so it uses `kNoBoneMask`.
+
+**`CCharClassTweakActionBaseTrack::maintain_frame_mode` is renamed `maintain_frame_unit`.** The rename covers the `data/class_members.csv` rows, the `class_member_types.csv` note, the setter and the generated header.
+
+**`behaviortree::CBehavior::status` keeps its integer and gets no enum.** The reflected `behaviortree::SStatus::Enum` exists (None 0, Invalid 1, Running 2, Aborting 3, Suspended 4, Success 5, Failed 6, Aborted 7, Count 8, from its value initialiser `fn_71003a9710` and mercury-engine-data-structures). The statuses the tree passes match it: `CBehavior_AdvanceStatus`, the pending list in `fn_71003aa8e0`, and `CInverter`'s 5/6 swap. But those statuses travel in arguments and pending entries, not in this member. The member at +0x28 is a constant that each base class's constructor stores:
+- `CBehavior` (fn_7100394a88): 7
+- `CDecorator` (fn_71003a4c38): 2
+- `CBaseCondition` (fn_71003944e8): 3
+- `CBaseAction` (fn_7100393e68): 4
+- `CComposite` (fn_710039618c): 6
+
+No reader was found. The row's evidence used to cite `CBehavior_AdvanceStatus`, which does not touch the member. It now lists these writers and says the name is doubtful. Renaming the member is left for when a reader is found.
+
+**`CVariable::field_0xa9` stays a documented unknown, with tighter evidence.** The one true write is in `CDaivoAIComponent`'s `refl_AddFields` (fn_71004ded68). It finds `CAIComponent`'s inherited `wpPathToFollow` with `refl_FindField`, sets the byte, and then gives the field a DisplayName ("Swarm path") in a separate store. Nothing in the binary reads the byte. A single writer with no reader cannot show which property of the re-described field the flag records, so the row now says that instead of only hinting at a role.
+
+**Lay out CMovementComponent's members with CollisionHit (#1025, 2026-12-06).**
+
+Lays out `CMovementComponent`'s members over its padding (0x3d to 0x230), the base of every movement
+component (CWeaponMovement, CCharacterMovement, CSteeringMovement, CDummyMovement, CFakePhysicsMovement,
+CMovablePlatformComponent and their subclasses): 40 rows in `data/class_members.csv`, three member types in
+`data/class_member_types.csv`, and one new hand-written layout, `include/game/CollisionHit.h`. No source
+changes; no match gained or lost.
+
+Evidence, read for this change: the constructor (fn_71010d0754, inlined in refl_Construct fn_71010d482c),
+the destructor (fn_71010d092c), the initialisation (fn_71010d0b00, fn_71010d0b78), the step
+(fn_71010d1b60) and update (fn_71010d18e4, fn_71010d1a90), the reset (fn_71010d2f84), the property handler
+(CMovementComponent_ReadWriteProperty, which names "OriginPos" and "OriginAng"), and the unit's other
+readers (fn_71010d08d4, fn_71010d0d1c, fn_71010d0da8, fn_71010d1204, fn_71010d1414, fn_71010d1598 to
+fn_71010d15bc, fn_71010d17c0, fn_71010d1850, fn_71010d1ca4, fn_71010d2118, fn_71010d23c4, fn_71010d2cf4,
+fn_71010d30f4, fn_71010d32b8, fn_71010d33ec, fn_71010d432c, fn_71010d43f8, fn_71010d457c, fn_71010d46dc).
+Each row's `source` column lists what it rests on.
+
+### Members named (28)
+
+- From strings: `origin_pos` (0x84) and `origin_ang` (0x90), the property handler's "OriginPos" and
+  "OriginAng".
+- Inferred (26): `direction`, `last_direction`, `speed`, `last_speed` (fn_71010d30f4 sets direction and
+  speed, the step copies them into the last_ ones, fn_71010d2118 moves by direction times speed);
+  `last_owner_xform` (0x9c, the owner's transform copied each update); `in_air`, `was_in_air` (set on an
+  upward velocity, cleared when the owner is placed on the ground, set from CCharClassFlyingTrack on reset);
+  `ghost_time_left`, `in_ghost_time` (after CCharClassGhostTimeTrack); `gravity_enabled` (with
+  CCharClassIgnoreGravityTrack); `gravity` (2200 by default, copied from the definition's fGravityScalar,
+  taken off acceleration's y); `measured_velocity`, `measured_speed`, `last_measured_velocity` (the owner's
+  position change over the step); `floor`, `floor_slope`, `last_floor_slope`; `velocity` (damped by the
+  step, integrated from acceleration by the update); `acceleration`; `ignore_collision` (with
+  CCharClassIgnoreCollisionTrack); `movement_def` (the definition as a CCharClassMovementComponent);
+  `time_in_air`, `time_on_ground`; `timed_velocity`, `timed_scale`, `timed_time_left` (a velocity applied
+  for a time, the seven-word record fn_71010d457c sets).
+
+### Types
+
+- `CollisionHit` (new, `include/game/CollisionHit.h`, inferred name): the 0x48-byte hit record: two weak
+  handle references (dropped by the destructor, copied through fn_71002a5d1c), an id at -1, the point,
+  a second vector, the normal and three words. Typed placeholders where evidence ends (`field_0x8`,
+  `field_0x10`, `field_0x20`, `field_0x38`, `field_0x3c`, `field_0x40`).
+- `UnkXform` (existing, `game/UnkXformNode.h`) for `last_owner_xform`.
+- `CCharClassMovementComponent*`, forward-declared, for `movement_def`.
+
+### Placeholders left (12)
+
+`field_0x58`, `field_0x64` (its copy), `field_0x70`, `field_0xf8`, `field_0x100` (a z taken from
+`field_0x178`), `field_0x170`, `field_0x171`, `field_0x178` (a second CollisionHit), `field_0x1c0`,
+`field_0x1c1`, `field_0x1c8`, `field_0x1e4`; each typed, with what is known in its note.
+
+### Local views this supersedes (not removed here)
+
+In `src/game/CMovementComponent/`: `UnkObj_71010d3508`, `UnkMovement_l0d18e4`, `UnkMovementComponent`
+(fn_71010d1a90.cpp; `include/game/UnkMovementComponent.h`), `UnkMovementComponent_c4`,
+`UnkMovement_71010d08d4`, `UnkMovement_71010d0e38`, and in CMovementComponent_Motion_ovb0048.cpp
+`UnkMovement_ovb0048`, `UnkMovement2_ovb0048`, `UnkFloorMovement_ovb0048`, `UnkResetMovement_ovb0048`,
+`UnkResetMovement2_ovb0048`, `UnkMovementSide_ovb0048`, `UnkBlendStep_ovb0048`. The 0x48-byte hit views
+`UnkFloorRef_ovb0048`, `UnkMoveHit_ovb0021` and `UnkCollisionHit` (src/game/CCharacterMovement.cpp)
+describe `CollisionHit`. The base part (below 0x230) of subclass views such as CSteeringMovement's and
+CProjectileMovement's too.
+
+### Checks
+
+- verify (gen_fields, gen_classes, gen_reflection): before and after O 96405, m 567, M 342, W 1; 0
+  regressions.
+- decl_check --strict, struct_check, equiv_test --prune (0 taken out), documented_unknowns --check, drafts
+  build-check (0 broken): pass.
+- Census: reflection-declared 7,562 and reflection-open 3,018 before and after. The first placeholder in
+  reach was `CMovementComponent: pad_0x3d` for 241 functions; it is now `CMovementComponent: UnkXform`
+  (the type of `last_owner_xform`) for 313. Naming that type is the next step; the placeholders above
+  come after it.
+
+**Lay out CCameraCtrl's members (CameraView, callback sets) (#1024, 2026-12-06).**
+
+Lays out CCameraCtrl's own bytes between its reflected members (0x11 to 0xc8 and 0xd8 to 0x1d8), which were
+two padding arrays, and the types they need: CameraView (game/CameraView.h, the 0x30-byte view held twice) and
+game/CameraCtrlCallbacks.h, which spells the two callback sets. Data only: two rows in
+data/class_member_types.csv, 21 in data/class_members.csv, two hand-written headers; the generated
+include/reflected/CCameraCtrl.h follows. No source changes, no function's bytes change.
+
+Every row's evidence was read for this pull request: the constructor (fn_71010ed044) and the subclass
+constructors that build on it (fn_7100763ed4, fn_7100a20b10, fn_71009278cc, fn_71007af56c, fn_71010f06bc,
+fn_71010e81e8, fn_7100722124, CBossCameraCtrl_Construct, CEmmyFloorSlideCameraCtrl_Construct), possessing
+(fn_71010ed98c) and unpossessing (fn_71010edd64), the update (fn_71010edeb4), fn_71010ed924 and fn_71010ed948,
+the set-up (fn_71010ed5d4) and its caller CCameraComponent_CreateSceneObjectAndControllers, fn_71010ed7e8,
+fn_71010ee0f8, fn_71010e5da4, CCameraCtrl_ReadWritePosDirProperty, and the camera parameter setters
+fn_71001b7d80, fn_71001b7bb8 and fn_71001bab1c.
+
+### Members named (all inferred)
+
+| Offset | Type | Name | What it rests on |
+|---|---|---|---|
+| 0x20 | base::global::CStrId | name | fn_71010ed5d4 stores the id-table key CCameraComponent_CreateSceneObjectAndControllers gives it, which that function then copies from here into the component's list of keys; fn_71010e5da4 compares a controller's id here |
+| 0x2c | f32 | elapsed_time | the update adds the step's time; possess, unpossess and fn_71010ee0f8 zero it |
+| 0x34 | bool | possessed | set by fn_71010ed98c, which calls the script function sLuaCallbackOnPossess names; cleared by fn_71010edd64, which calls sLuaCallbackOnUnPossess's |
+| 0x38 | CameraView | view | "Pos" and "Dir" in CCameraCtrl_ReadWritePosDirProperty |
+| 0x68 | CameraView | dest_view | "DestPos" and "DestDir"; fn_71010ee0f8 copies it into view |
+| 0xa4 | f32 | update_period | while field_0x9c is 0 or 1 the update runs slot 0x48 only once a timer reaches it, then takes it off the timer or zeroes the timer |
+| 0xb0 | WeakHandle* | camera_component | fn_71010ed5d4 points it at its first argument, which CCameraComponent_CreateSceneObjectAndControllers passes as the component itself; its object's +0x25c, +0x260 and +0xc40 are read inside CCameraComponent's 0xc50 bytes; possessing passes it to fn_71010e5da4 and fn_71010e2080 |
+| 0xd8 | base::UnkDeferredSet&lt;base::UnkDeferredCallback&lt;CCameraCtrl*&gt;&gt; | on_possess | possessing calls each callback with the controller (fn_71010eea84) beside sLuaCallbackOnPossess's script function |
+| 0x158 | same | on_unpossess | unpossessing does the same beside sLuaCallbackOnUnPossess's |
+
+CameraView: `position` and `direction` (the property names) and `fov` (45 by default; possessing hands it to
+fn_71001b7d80, which converts it from degrees and takes the tangent of half of it).
+
+### Placeholders left, with what is known
+
+- `void* field_0x18`: the object possessing is given (a position at its +0x20, projection parameters at its
+  +0x130). Its class is not established, so it stays `void*` under a placeholder name.
+- `s32 field_0x28`: 0 here; subclasses set 2 (CBossCameraCtrl_Construct), 3 (fn_7100a20b10, fn_7100722124,
+  CEmmyFloorSlideCameraCtrl_Construct), 5 (fn_71010e81e8) or 100 (fn_71007af56c). No reader read yet.
+- `f32 field_0x30` (the field of view fn_71010ed5d4 was given), `bool field_0x35` (set by fn_7100a20b10,
+  fn_7100722124, CEmmyFloorSlideCameraCtrl_Construct), `bool field_0x98` (set until the first possess, which
+  takes another path while it is set).
+- `s32 field_0x9c`: the update's pacing. Values seen: 1 (this constructor, fn_71010f06bc, fn_7100722124,
+  CBossCameraCtrl_Construct, fn_71010e81e8) and 0 (fn_7100a20b10); the update (fn_71010edeb4) treats 0, 1 and 2
+  differently (0 and 1 gate slot 0x48 on update_period, 0 and 2 set field_0xa8 their own way). One reader read,
+  so no enum: what the values mean is not established.
+- `f32 field_0xa0` (1; the timer's remainder, then a value clamped to 1, in mode 0), `f32 field_0xa8` (set by
+  the update before slot 0xd0: the step's time times a rate, field_0xa0, or 1).
+- `bool field_0xac`: fn_71010ed924 sets it and calls slot 0x128 unless already set; fn_71010ed948 clears it and
+  returns false when set, otherwise calls slot 0x128 and returns true; unpossess clears it.
+- `WeakHandle* field_0xb8`: a camera description (fn_71010e5da4 reads an id at its +0x18 naming one of the
+  component's controllers, offsets, and its +0x3c); fn_71010ed7e8 takes dest_view's field of view from that
+  +0x3c. Its class is not established.
+- `f32 field_0xc0`, `field_0xc4`: -1 here, 1000 in fn_7100a20b10; unpossess passes field_0xc0 to fn_71010e6470.
+- CameraView: `field_0x18` ((0, 1, 0) by default, from the parameters' +0x11c), `field_0x28` (parameters'
+  +0x90) and `field_0x2c` (parameters' +0x74, the distance fn_71001b7bb8 sets).
+- The callback sets are spelled with the existing `base::UnkDeferredSet` and `base::UnkDeferredCallback`
+  (base/UnkDeferredSet.h, base/UnkCloneHelpers.h), which the census counts as placeholders: they are now the
+  first placeholder in reach for CCameraCtrl's 68 functions. Naming them needs tools/gen_clones.py, which
+  spells both names in src/clones (133 uses).
+
+### Check
+
+`tools/verify.py --version 2.1.0 --regen gen_fields,gen_classes,gen_reflection`: PASS after merging main.
+gen_classes wrote one header (CCameraCtrl's); gen_reflection's output is unchanged. check.py: O 96405, m 567,
+M 342, W 1 before and after (+0, 0 regressions, no status change). equiv_test --prune: 0 of 895 rows out.
+documented_unknowns --check: 10 rows agree. decl_check --strict --base origin/main: PASS, nothing new.
+struct_check --base origin/main: PASS (one new type name, CameraView, defined once). drafts build-check: 0
+broken, 0 new failures.
+
+### Census (tools/refl_families.py --census)
+
+Totals unchanged: reflection-declared 7,562 functions (903,816 bytes), reflection-open 3,018 (344,372 bytes),
+before and after. First placeholder in reach for CCameraCtrl's functions: 68 (6,636 bytes) at `pad_0x11`
+before, 68 at `UnkDeferredCallback` after. The rest of the top ten is unchanged from main (241
+CMovementComponent: pad_0x3d, 101 CCharClassAIComponent: field_0x15c, 56 CBaseTriggerComponent: pad_0x80, ...).
+
+**Lay out CWeaponMovement's members (DamageRequest, WeaponHit) (#1023, 2026-12-06).**
+
+Lays out CWeaponMovement's own bytes (0x230 to 0x480), which were one padding array, and the two types they
+need: DamageRequest (game/DamageRequest.h, the 0x100-byte damage record of tools/tu_map.py unit 1370, held
+twice) and WeaponHit (game/WeaponHit.h, the element of the hit list). Data only: three rows in
+data/class_member_types.csv, seven in data/class_members.csv, two hand-written headers; the generated
+include/reflected/CWeaponMovement.h follows. No source changes, no function's bytes change.
+
+### Members named (CWeaponMovement, all inferred)
+
+| Offset | Type | Name | What it rests on |
+|---|---|---|---|
+| 0x230 | WeakHandle* | target | CProjectileMovement's fn_7100ac397c points it at its argument's weak handle and records its position; fn_7100ac43ec ends the movement when that object is out of range; the hit (fn_7100ac82c0) hands it to slot 0x2a0 |
+| 0x238 | base::math::CVector3D | drift | zeroed by the constructor and the reset; CProjectileMovement's step (fn_7100ac41e0) adds it times dt to the position beside the velocity |
+| 0x248 | DamageRequest | damage | filled by the set-up (fn_7100ac73c8) from the class's sDamageID, eDamageType, eDamageStrength, eForcedDamageMode; the projectile subclasses set its amount through fn_71008c1538 |
+| 0x348 | DamageRequest | hit_damage | the set-up and the reset assign `damage` to it; the hit (fn_7100ac7f08) fills its source, target, position and direction; fn_7100ac82c0 sends a copy |
+| 0x448 | u32 | breakable_tile_types | 1 by default; fn_7100ac7db8 breaks a tile whose type (fn_7100c9e960, CBreakableTileGroup's) is below 2 or has its bit set |
+| 0x450 | base::global::CRntVector&lt;WeaponHit&gt; | hits | fn_7100ac7bec appends an actor and part, fn_7100ac79d8 looks one up, fn_7100ac77c4 drops entries; the hit records one unless bAllowMultipleHitsToSameEntity |
+| 0x478 | CCharClassWeaponMovement* | char_class | the set-up stores the definition here when it is a CCharClassWeaponMovement; fn_7100ac7db8 and fn_7100ac7f08 read its reflected flags |
+
+### DamageRequest (game/DamageRequest.h)
+
+Not reflected; a virtual destructor (life components destroy queued ones through the table). Named: `source` and
+`target` (fn_7100ac7f08 points them at the attacker's and the struck actor's weak handles; fn_71008c16e0 swaps
+them), `forced_damage_mode` (EForcedDamageMode), `damage_type` (EDamageType), `damage_strength`
+(EDamageStrength) (fn_7100ac73c8 copies each from the class's reflected property of that name), `damage_id`
+(built from the class's sDamageID, whose storage at +0x68 the property getter fn_7100ab3a44 reads), `amount`
+(fn_71008c1538 sets it rounded to hundredths, from a damage id's value or a tunable damage), `position` and
+`direction` (fn_7100ac7f08: the hit point, and the hit normal or the unit vector from attacker to target).
+The three enums are declared opaque, as src/reflection_types/ declares them.
+
+WeaponHit: `actor` (counted reference to the struck actor's weak handle) and `part`.
+
+### Placeholders left
+
+- DamageRequest: 43 typed `field_0x..` members and one 4-byte `pad_0xf0` that nothing reads or writes (the
+  flag bytes 0x18 to 0x30, the 16-byte value at 0x38, 0x48 to 0x58, the pointers at 0x60 and 0x98, the record at
+  0x68 to 0x94 apart from position and direction, the string ids at 0xa0 and 0xa8, 0xb4, 0xc0 to 0xd5, the three
+  words 0xd8 to 0xe8 only the constructor zeroes, 0xf4 to 0xf6). Their writers are the constructor, reset and
+  copy (fn_71008c0c74, fn_71008c0e30, fn_71008c1090) and some 80 hand-written consumers, each with its own local
+  layout; naming them means reading those consumers together, a piece of work of its own.
+- WeaponHit: field_0xc (the lowest s32 when appended, compared by fn_7100ac79d8) and field_0x10 (FLT_MAX).
+
+The 218 reflection functions CWeaponMovement's padding held back (its own and its subclasses') are not freed
+yet: their first placeholder in reach is now the base class's, CMovementComponent's `pad_0x3d`, and
+DamageRequest's typed placeholders stand behind it. The next layout to free them is CMovementComponent's
+(0x3d onward), then DamageRequest's fields.
+
+### Check
+
+`tools/verify.py --version 2.1.0 --regen gen_fields,gen_classes,gen_reflection`: PASS. gen_classes wrote one
+header (CWeaponMovement's); gen_reflection's output is unchanged. check.py: O 96405, m 567, M 342, W 1 before
+and after (+0, 0 regressions, no status change). equiv_test --prune: 0 of 895 rows out. documented_unknowns
+--check: 10 rows agree. decl_check --strict --base origin/main: PASS, nothing new. struct_check --base
+origin/main: PASS (two new type names, DamageRequest and WeaponHit, each defined once).
+
+### Census (tools/refl_families.py --census)
+
+Totals unchanged: reflection-declared 7,562 functions (903,816 bytes), reflection-open 3,018 (344,372 bytes),
+before and after. First placeholder in reach, top of the list:
+
+| Before | After |
+|---|---|
+| 218 (20,208 bytes) CWeaponMovement: pad_0x230 | 241 (21,644 bytes) CMovementComponent: pad_0x3d |
+| 101 CCharClassAIComponent: field_0x15c | 101 CCharClassAIComponent: field_0x15c |
+| 68 CCameraCtrl: pad_0x11 | 68 CCameraCtrl: pad_0x11 |
+| 56 CBaseTriggerComponent: pad_0x80 | 56 CBaseTriggerComponent: pad_0x80 |
+
+The rest of the top ten is unchanged. CMovementComponent's 241 are its 23 from before and CWeaponMovement's
+218.
 
 **Sampled read of reflection-declared (seed 2026120603): pass, 20 of 20 (#1021, 2026-12-06).**
 
