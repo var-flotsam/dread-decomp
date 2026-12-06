@@ -669,11 +669,6 @@ static inline const CGameBBPropID& ItemId_b0230(UnkPropertyEx<>& item) {
     return qid;
 }
 
-struct UnkEnergyRange_b0230 {
-    u64 field_0x0;
-    u32 field_0x8;
-};
-
 // Shows the central unit energy effects for the amount the player holds, and sends the player's class a request when
 // there is some.
 void fn_710077045c() {
@@ -693,12 +688,13 @@ void fn_710077045c() {
     if (void* target = player->field_0x220) {
         base::reflection::UnkReflTypeIdArg value;
         value.id = 0x80;
-        UnkEnergyRange_b0230 range;
-        range.field_0x0 = 0;
-        range.field_0x8 = 0x40000000;
+        AnimTimeRef start;  // frame 2
+        start.origin = kAnimTimeAbsolute;
+        start.unit = kAnimTimeFrames;
+        start.value = 2.0f;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(target, 0xa218d351a57ec697, 0x5d523009b8f43e5f, &value, &g_action_blend_time_default, &range, &mask);
+        CAnimationComponent_SendActionToTrack(target, 0xa218d351a57ec697, 0x5d523009b8f43e5f, &value, &g_action_blend_time_default, &start, &mask);
     }
 }
 
@@ -734,12 +730,13 @@ void fn_71007727f0(UnkCentralUnit* unit) {
     if (void* target = owner->field_0x220) {
         base::reflection::UnkReflTypeIdArg value;
         value.id = 0x82;
-        UnkEnergyRange_b0230 range;
-        range.field_0x0 = 0;
-        range.field_0x8 = 0x40000000;
+        AnimTimeRef start;  // frame 2
+        start.origin = kAnimTimeAbsolute;
+        start.unit = kAnimTimeFrames;
+        start.value = 2.0f;
         base::reflection::UnkReflTypeIdArg mask;
         mask.id = UnkAll_SpitSend().value;
-        CAnimationComponent_SendActionToTrack(target, 0xbe3a59363755d886, 0x5d523009b8f43e5f, &value, &g_action_blend_time_zero, &range, &mask);
+        CAnimationComponent_SendActionToTrack(target, 0xbe3a59363755d886, 0x5d523009b8f43e5f, &value, &g_action_blend_time_zero, &start, &mask);
     }
 }
 
