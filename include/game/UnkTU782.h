@@ -6,5 +6,5 @@
 
 // The blackboard property name of a marker, built in place from an owner and the marker's key: 16 bytes,
 // the name's string first, then the owner.
-void fn_71004f1748(base::reflection::UnkReflRegistryMap::Value* value, base::reflection::UnkReflRegistryItem* item,
+void fn_71004f1748(base::reflection::PropertyBlackboardIds::Value* value, base::reflection::UnkReflRegistryItem* item,
                    const base::global::CStrId& name);

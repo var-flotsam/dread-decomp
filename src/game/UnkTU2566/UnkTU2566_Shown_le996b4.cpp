@@ -89,8 +89,8 @@ void fn_7100e996b4(UnkMarkersOwner_996b4* self) {
         UnkMapMarker_996b4* marker = &it.Element();
         bool shown = false;
         if (section) {
-            alignas(8) u8 property[sizeof(base::reflection::UnkReflRegistryMap::Value)];
-            fn_71004f1748(reinterpret_cast<base::reflection::UnkReflRegistryMap::Value*>(property),
+            alignas(8) u8 property[sizeof(base::reflection::PropertyBlackboardIds::Value)];
+            fn_71004f1748(reinterpret_cast<base::reflection::PropertyBlackboardIds::Value*>(property),
                           reinterpret_cast<base::reflection::UnkReflRegistryItem*>(g_unk_7172753148), it.Index());
             CStrId* name = reinterpret_cast<CStrId*>(property);
             fn_710006d11c(section, name, &shown);

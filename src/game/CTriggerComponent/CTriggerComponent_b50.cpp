@@ -1,7 +1,7 @@
 // In the CTriggerComponent unit (name from reflection): fn_7100a5e240 runs the base step
 // (fn_71010c4228), registers the object with the game manager under the id g_unk_717274e4d0
 // (fn_7100de9540) and hands the registry map at +0x280 a counted copy of the owner's (+0x18) name id
-// at +0x30 (refl_RegistryMapInit, fn_7100a5e2f4). Same shape as fn_71009d0184. Names and layouts are
+// at +0x30 (refl_InitPropertyBlackboardIds, fn_7100a5e2f4). Same shape as fn_71009d0184. Names and layouts are
 // placeholders.
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CComponent.h"
@@ -13,8 +13,8 @@
 struct UnkParent;
 extern u64 g_unk_717274e4d0 __attribute__((visibility("hidden")));
 struct UnkRefl_fn_7100a5e2f4;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a5e2f4>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a5e2f4>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
     fn_71010c4228(reinterpret_cast<UnkParent*>(self));
@@ -31,8 +31,8 @@ void CTriggerComponent_RegisterAndBuildPropertyMap(char* self) {
         u.id.data = d;
         if (&g_string_pool->empty != d)
             ++d->ref_count;
-        base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a5e2f4>(
-            reinterpret_cast<base::reflection::UnkReflRegistryMap*>(m), u.id);
+        base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a5e2f4>(
+            reinterpret_cast<base::reflection::PropertyBlackboardIds*>(m), u.id);
     }
 }
 

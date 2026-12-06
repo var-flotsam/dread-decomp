@@ -7,6 +7,7 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTimelineCalls.h"
 
@@ -114,28 +115,14 @@ struct UnkReflRegistryItem {
     virtual const base::global::CStrId& vf_0x28();
 };
 
-// A table built from a registry (UnkReflStatic<G>::Registry names its refl_Register): one
-// 16-byte value per registered item, constructed from the item and the table's name, and the
-// item's name as its key.
-struct UnkReflRegistryMap {
-    struct Value {
-        u8 unk_0x0[0x10];
-    };
-
-    bool initialized;
-    base::global::CStrId name;
-    Value* values;
-    base::global::CStrId* keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-};
-
+// Fills a PropertyBlackboardIds from a registry (UnkReflStatic<G>::Registry names its
+// refl_Register): one blackboard id per registered item, constructed from the item and the table's
+// name, and the item's name as its key.
 // UnkReflStatic<G>::grow(&values, n) resizes both arrays; construct(value, item, name) builds a
 // value. The key is copied as raw bytes, then its string referenced: the original reloads
 // `count` after the copy on both paths, which only an untyped copy gives.
 template <class G>
-bool refl_RegistryMapInit(UnkReflRegistryMap* self, const base::global::CStrId& name) {
+bool refl_InitPropertyBlackboardIds(PropertyBlackboardIds* self, const base::global::CStrId& name) {
     using S = UnkReflStatic<G>;
     self->name = name;
     UnkReflRegistry& registry = refl_GetRegistry<typename S::Registry>();

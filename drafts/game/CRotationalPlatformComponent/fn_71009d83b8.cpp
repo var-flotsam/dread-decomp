@@ -40,8 +40,8 @@ struct UnkRotationalPlatformTU {
 };
 
 struct UnkRefl_fn_71009d8744;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71009d8744>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d8744>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 struct UnkRefl_fn_710031cd8c;
 template <>
@@ -89,8 +89,7 @@ struct UnkRotationalPlatform_l9d83b8 {
     f32 field_0x8c;
     f32 angle;  // 0x90, in degrees
     u8 pad_0x94[0x4];
-    base::reflection::UnkReflRegistryMap properties;  // 0x98
-    u8 pad_0xc8[0x8];
+    base::reflection::PropertyBlackboardIds properties;  // 0x98
     UnkLinkList* registration;  // 0xd0
     u8 pad_0xd8[0x10];
     s32 direction;  // 0xe8
@@ -118,8 +117,8 @@ static inline void SetSwitchedOn(UnkCollisionObject* object, bool on) {
 }
 
 // Fills the component's registry map under `name` (passed by value, as the original's caller copies it).
-static inline void InitProperties(base::reflection::UnkReflRegistryMap* map, CStrId name) {
-    base::reflection::refl_RegistryMapInit<UnkRefl_fn_71009d8744>(map, name);
+static inline void InitProperties(base::reflection::PropertyBlackboardIds* map, CStrId name) {
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d8744>(map, name);
 }
 
 void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
@@ -140,7 +139,7 @@ void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
                     break;
             }
         }
-        base::reflection::UnkReflRegistryMap::Value* values = self->properties.values;
+        base::reflection::PropertyBlackboardIds::Value* values = self->properties.values;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
             fn_710006d11c(section, reinterpret_cast<const CStrId*>(&values[index]), &used);
     }

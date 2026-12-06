@@ -9,8 +9,8 @@
 using base::global::CStrId;
 
 struct UnkRefl_fn_7100a85774;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a85774>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a85774>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 struct UnkStateObject;
 
@@ -84,7 +84,7 @@ struct UnkMapAcquisition_la854fc {
     UnkMapMachine_la854fc machine;  // 0x548
     UnkMapState_la854fc states[4];  // 0x5f8
     u8 pad_0x7b8[0x7c0 - 0x7b8];
-    base::reflection::UnkReflRegistryMap registry;  // 0x7c0
+    base::reflection::PropertyBlackboardIds registry;  // 0x7c0
 };
 static_assert(__builtin_offsetof(UnkMapAcquisition_la854fc, states) == 0x5f8, "layout");
 static_assert(__builtin_offsetof(UnkMapAcquisition_la854fc, registry) == 0x7c0, "layout");
@@ -105,5 +105,5 @@ void CMapAcquisitionComponent_InitStates(UnkMapAcquisition_la854fc* self) {
     Bind(self, &self->states[2], fn_7100a884e0, fn_7100a884e4, fn_7100a8858c);
     Bind(self, &self->states[3], fn_7100a88600, fn_7100a88604, fn_7100a88608);
 
-    base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a85774>(&self->registry, CStrId(self->info->name));
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a85774>(&self->registry, CStrId(self->info->name));
 }

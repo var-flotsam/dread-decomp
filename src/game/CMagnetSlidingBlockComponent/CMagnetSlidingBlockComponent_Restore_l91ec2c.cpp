@@ -17,11 +17,11 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflRegistryMap;
+using base::reflection::PropertyBlackboardIds;
 
 struct UnkRefl_fn_710091ef38;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710091ef38>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_710091ef38>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 struct UnkMagnetSlidingBlockRail_ovb0097;
 // The rail component of an object.
@@ -103,7 +103,7 @@ struct UnkMagnetSlidingBlock_l91ec2c {
     s32 rail_state;        // 0x458
     u8 pad_0x45c[0x4];
     base::UnkRefHandle rail;          // 0x460
-    UnkReflRegistryMap properties;  // 0x468
+    PropertyBlackboardIds properties;  // 0x468
 };
 static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91ec2c, machine) == 0x280, "layout");
 static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91ec2c, machine.pending) == 0x324, "layout");
@@ -135,7 +135,7 @@ static inline void AddKey(UnkMagnetSlidingBlock_l91ec2c* self, CStrId* key) {
 }
 
 // The name of `property` in the map's values (the value past the last when the map lacks it).
-static inline const CStrId* FindName(UnkReflRegistryMap* map, const UnkProperty& property) {
+static inline const CStrId* FindName(PropertyBlackboardIds* map, const UnkProperty& property) {
     u64 index = 0;
     u32 count = map->count;
     if (count) {
@@ -156,8 +156,8 @@ static inline bool GetSectionBool(CBlackboard* blackboard, const CStrId& section
 }
 
 // Fills the property map from the registry under `name`.
-static inline void InitProperties(UnkReflRegistryMap* properties, CStrId name) {
-    base::reflection::refl_RegistryMapInit<UnkRefl_fn_710091ef38>(properties, name);
+static inline void InitProperties(PropertyBlackboardIds* properties, CStrId name) {
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_710091ef38>(properties, name);
 }
 
 void CMagnetSlidingBlockComponent_RestoreFinishedMovementFromBlackboard(UnkMagnetSlidingBlock_l91ec2c* self, CBlackboard* blackboard) {

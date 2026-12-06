@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,6 +27,12 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CGrapplePointComponent() override;
-    u8 pad_0x3d[0x4b];
+    u8 pad_0x3d[0xb];
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x48: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)
+    u8 pad_0x80[0x8];
 };
 static_assert(sizeof(CGrapplePointComponent) == 0x88, "CGrapplePointComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CGrapplePointComponent, blackboard_ids) == 0x48, "CGrapplePointComponent::blackboard_ids");
+#pragma GCC diagnostic pop
