@@ -1,6 +1,6 @@
 class,offset,type,name,init,source,note
-CCameraFX_Shake,0x50,f32,field_0x50,,fn_71010f27c0,"the time the shake has run; over fTime, where on its curve it is"
-CCameraFX_Shake,0x54,bool,field_0x54,,fn_71010f2918,set once the shake has stopped
+CCameraFX_Shake,0x50,f32,elapsed,,"fn_71010f3e94 (the base reset zeroes it), fn_71010f3eb0 (the base step adds the frame's time to it, capped at the global step fn_7100080e30 returns), fn_71010f27c0 and fn_71010f2918 (divide it by fTime to read sFunction's curve)","the time the shake has run; over fTime, where on its curve it is (the name is inferred)"
+CCameraFX_Shake,0x54,bool,stopped,,"fn_71010f3e94 (the base reset clears it), fn_71010f3eb0 (the base step sets it once elapsed passes a non-negative fTime), fn_71010f2918 (the shake adds no offset while it is set)","set once the shake has run its time (the name is inferred)"
 CCameraFX_RandShake,0x58,base::global::CStrId,sFunction,"{"""", true}",fn_71010f2b68,
 CCameraFX_RandShake,0x60,f32,fDistance,0.0f,fn_71010f2b68,
 CCameraFX_RandShake,0x64,f32,fTwist,0.0f,fn_71010f2b68,

@@ -31,7 +31,7 @@ static inline f32 RandRange(f32 lo, f32 hi) {
 static inline f32 CurveStrength(CCameraFX_RandShake* self) {
     if (self->sFunction.data == &g_string_pool->empty)
         return 1.0f;
-    f32 t = self->field_0x50 / self->fTime;
+    f32 t = self->elapsed / self->fTime;
     return fn_7100076020(t, self->sFunction.Text());
 }
 
@@ -49,7 +49,7 @@ static inline void Roll(CCameraFX_RandShake* self, f32 strength) {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71010f2918(CCameraFX_RandShake* self, void* camera, CVector3D* pos, CVector3D* target, void* arg4,
                    f32* roll, f32 dt) {
-    if (!self->field_0x54 && (self->fTime <= 0.0f || self->field_0x50 <= self->fTime)) {
+    if (!self->stopped && (self->fTime <= 0.0f || self->elapsed <= self->fTime)) {
         f32 strength = CurveStrength(self);
         f32 scale = fn_71010f3f20(reinterpret_cast<UnkCameraShake_ovb0108*>(self),
                                   reinterpret_cast<const UnkShakePos_ovb0108*>(pos), strength);
