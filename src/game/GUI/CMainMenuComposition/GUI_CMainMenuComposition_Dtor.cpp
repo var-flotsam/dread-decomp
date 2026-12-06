@@ -1,7 +1,7 @@
 // GUI::CMainMenuComposition (unit 1688 of tools/tu_map.py, the name from reflection): the
 // destructor and the deleting destructor. Three registrations in deferred sets (+0x260, +0x248,
 // +0x230, last first) are dropped, then the display object's destructor runs (fn_71011d8e90).
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkGuiDisplayObject.h"
 
@@ -16,7 +16,7 @@ struct base::UnkDtorTraits<UnkTag_7100b36bf8> {
 
 // A registration in a deferred set (the set pointer, then two cleared words).
 struct UnkSetEntry_7100b36bf8 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* field_0x8;
     void* field_0x10;
     ~UnkSetEntry_7100b36bf8() {

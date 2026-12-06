@@ -6,13 +6,13 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CStrId;
 
 struct UnkKeyNode_b0250_ovb0250 {
@@ -32,7 +32,7 @@ struct UnkKeyList_b0250 {
     UnkKeyNode_b0250_ovb0250* tail;
     base::IAllocator* allocator;
     u32 tag;
-    UnkDeferredSet<UnkDeferredCallback<f32>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<f32>> on_change;  // 0x30
 };
 
 void fn_7100030ce0(void* list) {

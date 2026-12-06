@@ -1,6 +1,6 @@
 // Destructor of a GUI class: releases a refcounted pointer, unregisters from a deferred set,
 // releases four string ids, then runs the base destructor.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "game/GUI/CButton.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -15,7 +15,7 @@ struct base::UnkDtorTraits<UnkTag_71011bf1a4> {
 
 // A registration in a deferred set (the set pointer, then two cleared words).
 struct UnkSetEntry_71011bf1a4 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* field_0x8;
     void* field_0x10;
     ~UnkSetEntry_71011bf1a4() {

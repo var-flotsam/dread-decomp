@@ -24,7 +24,7 @@ using base::global::CRntString;
 using base::global::CStrId;
 
 struct UnkClone_fn_710082d0ac;
-using UnkTrainListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkTrainListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkTrainListeners*, const u64*);
 
 // The unit's listeners (built by its static initialiser).

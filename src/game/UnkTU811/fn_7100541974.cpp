@@ -2,7 +2,7 @@
 // listeners, unregisters it from the E.M.M.I. registry and the game manager, switches the alerts off and
 // clears both sightings, restarts its animation state and timeline, and clears the marks of every dirty
 // navigation group, handing each mark to the mesh group the AI names. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -36,7 +36,7 @@ extern const UnkVec3 g_unk_7101649ed8 __attribute__((visibility("hidden")));
 
 // An entry registered in a deferred set (the entry is the registration's address).
 struct UnkRegistration_l541974 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u8 pad_0x8[0xc0];
 
     void Unregister() {
@@ -100,7 +100,7 @@ struct UnkOwner_l541974 {
 
 struct UnkGameManagerView_l541974 {
     u8 pad_0x0[0x1fa8];
-    base::UnkDeferredSet<base::UnkDeferredCallback<bool>> onEmmyStop;  // 0x1fa8
+    base::DeferredSet<base::DeferredCallback<bool>> onEmmyStop;  // 0x1fa8
 };
 
 // A navigation mark: cleared on reset, then handed back to the mesh's group.

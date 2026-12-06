@@ -5,7 +5,7 @@
 // and, when fn vf_0x818 says so, registers the callback record (+0x2a710) in the set of the kind-3 entry
 // of that actor's info. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CAbilityShinespark.h"
@@ -29,8 +29,8 @@ extern u32 g_unk_7101649db8;
 extern const base::math::CVector4D g_unk_7101649d08 __attribute__((visibility("hidden")));
 
 void fn_71005447a0(UnkEmmyActor_b55* self);
-void fn_71004fd510(base::UnkDeferredSet<void>* set, void* item);
-void fn_71004fd6a0(base::UnkDeferredSet<void>* set, void* item);
+void fn_71004fd510(base::DeferredSet<void>* set, void* item);
+void fn_71004fd6a0(base::DeferredSet<void>* set, void* item);
 
 struct UnkEmmyModel_l4faea8 {
     u8 pad_0x0[0x138];
@@ -52,7 +52,7 @@ struct UnkGrabEntry_l4faea8 {
     u8 pad_0x0[0x10];
     u32 kind;  // 0x10
     u8 pad_0x14[0x48 - 0x14];
-    base::UnkDeferredSet<void> set;  // 0x48
+    base::DeferredSet<void> set;  // 0x48
 };
 
 // The entries are 4-byte aligned in the original (the array follows the count directly).
@@ -74,7 +74,7 @@ struct UnkEmmyProto_l4faea8 {
     u8 pad_0x38[0x1260 - 0x38];
     CBlackboard blackboard;  // 0x1260
     u8 pad_after[0x2a710 - 0x1260 - sizeof(CBlackboard)];
-    base::UnkDeferredSet<void>* registered;  // 0x2a710
+    base::DeferredSet<void>* registered;  // 0x2a710
 
     bool vf_0x818() { return reinterpret_cast<bool (*)(UnkEmmyProto_l4faea8*)>(vtable[0x818 / 8])(this); }
 };

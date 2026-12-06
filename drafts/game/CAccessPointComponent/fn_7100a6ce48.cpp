@@ -3,7 +3,7 @@
 // deferred-set registration, the four states, the state machine, the chained map, three string ids and the
 // callback set, then runs the usable component's destructor. Names and layouts are placeholders.
 #include "base/UnkChainedMap.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -27,7 +27,7 @@ struct UnkNamedIds;
 void fn_7100a73ec8(UnkNamedIds* self);
 
 struct UnkClone_fn_7100a73fd0;
-using UnkApRegistrations_la6ce48 = base::UnkDeferredSet<UnkClone_fn_7100a73fd0>;
+using UnkApRegistrations_la6ce48 = base::DeferredSet<UnkClone_fn_7100a73fd0>;
 extern template void UnkApRegistrations_la6ce48::Remove(UnkClone_fn_7100a73fd0*);
 
 // A callback slot: the operations it was bound with destroy it.

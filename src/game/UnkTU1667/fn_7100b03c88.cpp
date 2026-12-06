@@ -1,7 +1,7 @@
 #include "types.h"
 #include "game/UnkTU39.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 
 struct Unk1_7100b03c88 {
     s32 field_0x0;  // 0x0
@@ -15,8 +15,8 @@ struct Unk0_7100b03c88 {
     bool field_0x10;                 // 0x10
     bool field_0x11;                 // 0x11
     u8 pad_0x12[0x6];
-    base::UnkDeferredSet<base::UnkDeferredCallback<bool>> field_0x18;  // 0x18
-    base::UnkDeferredSet<base::UnkDeferredCallback<bool>> field_0x98;  // 0x98
+    base::DeferredSet<base::DeferredCallback<bool>> field_0x18;  // 0x18
+    base::DeferredSet<base::DeferredCallback<bool>> field_0x98;  // 0x98
 };
 
 extern f32 g_unk_710164b8c8;

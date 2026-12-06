@@ -3,7 +3,7 @@
 // fn_71009d42e8, dropping those whose objects are flagged fn_71009cf780, dropping one by key
 // fn_71009d2be0), placing the item on a breakable tile (fn_71009d0404), its timer (fn_71009d0570) and
 // marking it picked in the blackboard (fn_71009d383c). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -362,11 +362,11 @@ void fn_71009d0404(UnkPickPlaced_ovb0094* self) {
     self->Register();
     UnkGameManager* manager = g_unk_7101d47310;
     if (self->tree.root) {
-        fn_71004f3ea4(static_cast<base::UnkDeferredSet<void>*>(self->tree.root), &self->tree);
+        fn_71004f3ea4(static_cast<base::DeferredSet<void>*>(self->tree.root), &self->tree);
         self->tree.root = nullptr;
     }
     self->tree.root = manager->field_0x21a8;
-    fn_71004f3cf0(static_cast<base::UnkDeferredSet<void>*>(self->tree.root), &self->tree);
+    fn_71004f3cf0(static_cast<base::DeferredSet<void>*>(self->tree.root), &self->tree);
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
     reinterpret_cast<void (*)(UnkPickPlaced_ovb0094*, CBlackboard*)>(self->vtable[0x140 / 8])(self, blackboard);
 }

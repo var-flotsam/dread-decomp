@@ -1,6 +1,6 @@
 // Destructor body: tears down the object's trees, pooled arrays, strings and string ids in
 // reverse member order, then runs the base-class destructor.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntString.h"
 #include "game/CPickableItemComponent.h"
@@ -15,7 +15,7 @@ using base::global::StringPool;
 struct UnkTree_9cf440;
 
 struct UnkTree_9cf440 {
-    base::UnkDeferredSet<void>* root;
+    base::DeferredSet<void>* root;
     void* field_0x8;
     void* field_0x10;
 

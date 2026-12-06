@@ -1,7 +1,7 @@
 // CEmmyAIComponent's unit (tools/tu_map.py unit 811): the Emmy AI component's destructor. It removes its two
 // render labels (fading out the sound of the second), then its members are destroyed and the base AI
 // component's destructor runs. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -104,7 +104,7 @@ struct UnkTutoSlot_l53f510 {
 };
 
 struct UnkDeferredSlot_l53f510 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
     ~UnkDeferredSlot_l53f510() {

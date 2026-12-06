@@ -13,7 +13,7 @@
 #include "base/UnkCollectionIter.h"
 #include "base/UnkCountedDeferredSet.h"
 #include "base/UnkCountedResource.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
 #include "base/UnkMatrix44.h"
@@ -897,9 +897,14 @@ void refl_PushPair(char* self) {
 // Calls each callback in a deferred set with a value, last first, dropping those that return
 // non-zero; then applies the pending removals and additions (fn_710003152c and its copies).
 namespace base {
+// A callback held in a DeferredSet: the set that holds it, a context and a function called with the
+// context and a value, which returns non-zero to be dropped. The name is inferred from that use; no
+// RTTI, reflected type or string names it. `owner` is cleared when the set drops it or is destroyed
+// (src/game/UnkTU39/UnkTU39_Dtors_ovb0250.cpp) and set to the new set when one is moved
+// (UnkTU39_SetMove_ovb0250.cpp).
 template <class Arg>
-struct UnkDeferredCallback {
-    void* field_0x0;  // cleared when the callback is dropped
+struct DeferredCallback {
+    void* owner;
     void* context;
     u32 (*fn)(void* context, Arg value);
 };
@@ -908,12 +913,12 @@ template <class Tag>
 struct UnkDeferredInvokeTraits;  // at(items, index): the slot of an item (out of line)
 
 template <class Tag, class Callback, class Call>
-__attribute__((always_inline)) inline void refl_DeferredInvokeWith(UnkDeferredSet<Callback>* s, Call call) {
+__attribute__((always_inline)) inline void refl_DeferredInvokeWith(DeferredSet<Callback>* s, Call call) {
     s->locked = true;
     for (u32 i = s->items.count - 1; (s32)i >= 0; --i) {
         Callback* cb = *UnkDeferredInvokeTraits<Tag>::at(&s->items, i);
         if (call(cb)) {
-            cb->field_0x0 = nullptr;
+            cb->owner = nullptr;
             u32 n = s->items.count;
             if (n > i) {
                 u32 last = n - 1;
@@ -946,8 +951,8 @@ __attribute__((always_inline)) inline void refl_DeferredInvokeWith(UnkDeferredSe
 
 // The value is read from `arg` for each call.
 template <class Tag, class Arg>
-void refl_DeferredInvoke(UnkDeferredSet<UnkDeferredCallback<Arg>>* s, const Arg* arg) {
-    refl_DeferredInvokeWith<Tag>(s, [arg](UnkDeferredCallback<Arg>* cb) {
+void refl_DeferredInvoke(DeferredSet<DeferredCallback<Arg>>* s, const Arg* arg) {
+    refl_DeferredInvokeWith<Tag>(s, [arg](DeferredCallback<Arg>* cb) {
         Arg value = *arg;
         return cb->fn(cb->context, value);
     });
@@ -955,8 +960,8 @@ void refl_DeferredInvoke(UnkDeferredSet<UnkDeferredCallback<Arg>>* s, const Arg*
 
 // The same passing `arg` itself (fn_710006ca34 and its copies).
 template <class Tag>
-void refl_DeferredInvokePtr(UnkDeferredSet<UnkDeferredCallback<const void*>>* s, const void* arg) {
-    refl_DeferredInvokeWith<Tag>(s, [arg](UnkDeferredCallback<const void*>* cb) { return cb->fn(cb->context, arg); });
+void refl_DeferredInvokePtr(DeferredSet<DeferredCallback<const void*>>* s, const void* arg) {
+    refl_DeferredInvokeWith<Tag>(s, [arg](DeferredCallback<const void*>* cb) { return cb->fn(cb->context, arg); });
 }
 }  // namespace base
 

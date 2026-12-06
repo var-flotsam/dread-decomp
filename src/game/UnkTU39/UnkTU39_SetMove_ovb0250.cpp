@@ -5,21 +5,21 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CRntVector;
 
-void MoveConstructFloatCallbackSet(UnkDeferredSet<UnkDeferredCallback<f32>>* self, UnkDeferredSet<UnkDeferredCallback<f32>>* other) {
-    new (&self->items) CRntVector<UnkDeferredCallback<f32>*>(0xf);
-    new (&self->pending_add) CRntVector<UnkDeferredCallback<f32>*>(0xf);
-    new (&self->pending_remove) CRntVector<UnkDeferredCallback<f32>*>(0xf);
+void MoveConstructFloatCallbackSet(DeferredSet<DeferredCallback<f32>>* self, DeferredSet<DeferredCallback<f32>>* other) {
+    new (&self->items) CRntVector<DeferredCallback<f32>*>(0xf);
+    new (&self->pending_add) CRntVector<DeferredCallback<f32>*>(0xf);
+    new (&self->pending_remove) CRntVector<DeferredCallback<f32>*>(0xf);
     self->locked = other->locked;
-    for (UnkDeferredCallback<f32>**it = other->items.data, **end = it + other->items.count; it != end; ++it) {
-        UnkDeferredCallback<f32>* cb = *it;
-        cb->field_0x0 = self;
+    for (DeferredCallback<f32>**it = other->items.data, **end = it + other->items.count; it != end; ++it) {
+        DeferredCallback<f32>* cb = *it;
+        cb->owner = self;
         self->items.PushBack(cb);
     }
     other->items.count = 0;

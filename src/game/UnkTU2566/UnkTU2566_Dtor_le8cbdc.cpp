@@ -1,7 +1,7 @@
 // The minimap manager's unit (CMinimapManager, CTunableMinimapManager): the owner's destructor, the
 // constructor (fn_7100e8c114) undone member by member in reverse. Names and layouts are placeholders.
 #include "base/UnkCountedResource.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -35,8 +35,8 @@ void fn_7100e8d784(void* set);  // the pooled set's destructor
 
 // The removals from the sets the owner's callbacks were added to.
 struct UnkHintRef_ovb0093;
-void fn_7100a73fd0(base::UnkDeferredSet<void>* set, void* item);
-void fn_7100eb437c(base::UnkDeferredSet<void>* set, void* item);
+void fn_7100a73fd0(base::DeferredSet<void>* set, void* item);
+void fn_7100eb437c(base::DeferredSet<void>* set, void* item);
 
 // A callback bound to the owner (0x18 bytes): the set it was added to, the object and the function.
 struct UnkMinimapCallback_e8cbdc {
@@ -244,17 +244,17 @@ void fn_7100e8cbdc(UnkMinimapManager_e8cbdc* self) {
     });
     callbacks[18].Unbind([](UnkMinimapCallback_e8cbdc* cb) { fn_7100840f50(cb->set, &cb->set); });
     callbacks[17].Unbind([](UnkMinimapCallback_e8cbdc* cb) {
-        fn_7100a73fd0(static_cast<base::UnkDeferredSet<void>*>(cb->set), cb);
+        fn_7100a73fd0(static_cast<base::DeferredSet<void>*>(cb->set), cb);
     });
     callbacks[16].Unbind([](UnkMinimapCallback_e8cbdc* cb) {
-        fn_7100eb437c(static_cast<base::UnkDeferredSet<void>*>(cb->set), cb);
+        fn_7100eb437c(static_cast<base::DeferredSet<void>*>(cb->set), cb);
     });
     callbacks[15].Unbind([](UnkMinimapCallback_e8cbdc* cb) {
-        fn_71004f3ea4(static_cast<base::UnkDeferredSet<void>*>(cb->set), cb);
+        fn_71004f3ea4(static_cast<base::DeferredSet<void>*>(cb->set), cb);
     });
     for (s32 i = 14; i >= 0; --i)
         callbacks[i].Unbind([](UnkMinimapCallback_e8cbdc* cb) {
-            fn_7100752ba8(static_cast<base::UnkDeferredSet<UnkHintRef_ovb0093>*>(cb->set),
+            fn_7100752ba8(static_cast<base::DeferredSet<UnkHintRef_ovb0093>*>(cb->set),
                           reinterpret_cast<UnkHintRef_ovb0093*>(cb));
         });
 

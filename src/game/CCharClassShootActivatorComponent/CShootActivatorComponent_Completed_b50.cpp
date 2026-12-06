@@ -9,7 +9,7 @@
 #include "types.h"
 
 struct UnkClone_fn_710082d0ac;
-using UnkShootListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkShootListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkShootListeners*, const u64*);
 
 struct UnkShootEntity {

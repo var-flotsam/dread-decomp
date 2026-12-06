@@ -1,7 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's death-by-escape reaction. It fades the music,
 // plays a sound, sets the rumble, starts a screen effect and plays the escape stream. Names and layouts are
 // placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -59,7 +59,7 @@ inline u32 RumbleChannelsAll_l18d308() {
 
 struct UnkGameManagerSets_l18d308 {
     u8 pad_0x0[0x24f8];
-    base::UnkDeferredSet<base::UnkDeferredCallback<bool>> callbacks;
+    base::DeferredSet<base::DeferredCallback<bool>> callbacks;
 };
 
 // The file path of a string id's text (its use count at +0x44 goes up first).

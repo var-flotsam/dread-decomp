@@ -2,7 +2,7 @@
 // its members last first (the string id, the registration in a deferred set, the two listeners, the id list
 // and the array of callback-set entries), then the life component base destructor (fn_71008e05e8).
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkErasedVector.h"
 #include "base/UnkRefHandle.h"
@@ -112,7 +112,7 @@ struct UnkBeamBox_l8a6128 {
     UnkBeamWeakListener_l8a6128 listener_0x3e8;
     UnkBeamListener_l8a6128 listener_0x408;
     u8 pad_0x428[0x38];
-    base::UnkDeferredSet<void>* registered_in;  // 0x460
+    base::DeferredSet<void>* registered_in;  // 0x460
     void* callback_object;
     void* callback;
     base::UnkStrIdMember id;  // 0x478

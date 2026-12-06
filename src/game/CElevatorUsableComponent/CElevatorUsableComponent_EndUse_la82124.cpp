@@ -35,7 +35,7 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkClone_fn_710082d0ac;
-using UnkElevatorListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkElevatorListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkElevatorListeners*, const u64*);
 
 struct UnkLinkGroups;

@@ -5,7 +5,7 @@
 // then is done when the slot's target has a LIFE component whose flag fn_71008c5970 reads as set.
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkRefHandle.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -95,7 +95,7 @@ struct base::UnkCallbackTraits<UnkFreeAimTutoCallbacks_b53> {
 };
 
 struct UnkFreeAimSetReg_b53 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* obj;
     void (*fn)();
     // Registers in the set at +0x198 of `owner`.
@@ -104,7 +104,7 @@ struct UnkFreeAimSetReg_b53 {
             fn_71004f3ea4(set, &set);
             set = nullptr;
         }
-        set = reinterpret_cast<base::UnkDeferredSet<void>*>(owner + 0x198);
+        set = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x198);
         fn_71004f3cf0(set, &set);
     }
     ~UnkFreeAimSetReg_b53() {

@@ -3,7 +3,7 @@
 // gives up past the last state or while busy, and otherwise switches state. Larger caller shapes:
 // requests after a base call and before a virtual tail call, behind timers, behind message tests.
 // Names are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -389,7 +389,7 @@ struct UnkCentralUnitA5_b61 {
     UnkCentralUnitTarget_b61* target;
     UnkLinkList* link;
     u8 pad_0x6e8[0x7c8 - 0x6e8];
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
 };
 
 void fn_7100773768(UnkCentralUnitA5_b61* self) {

@@ -17,7 +17,7 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -33,8 +33,8 @@
 #include "types.h"
 #include "base/reflection/TypeObject.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::UnkStrIdMember;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
@@ -188,7 +188,7 @@ struct UnkZiplineLinkTarget_b49;
 struct UnkZiplineLink_b49;
 
 void* fn_7100ec1278(UnkNavMeshManager* self, const base::global::CStrId* name);
-void fn_71009c4aa0(UnkDeferredSet<UnkDeferredCallback<u64>>* s, const u64* arg);
+void fn_71009c4aa0(DeferredSet<DeferredCallback<u64>>* s, const u64* arg);
 
 // The global descriptor (as src/game/CNavMeshItemComponent/CNavMeshItemComponent_b36.cpp declares it).
 struct UnkSourceDesc;
@@ -209,8 +209,8 @@ struct UnkNavLink_ovb0100 {
 
 struct UnkNavMeshItemUpdate_ovb0100 {
     u8 pad_0x0[0x48];
-    UnkDeferredSet<UnkDeferredCallback<u64>> listeners;  // 0x48
-    u8 pad_0x48[0x148 - 0x48 - sizeof(UnkDeferredSet<UnkDeferredCallback<u64>>)];
+    DeferredSet<DeferredCallback<u64>> listeners;  // 0x48
+    u8 pad_0x48[0x148 - 0x48 - sizeof(DeferredSet<DeferredCallback<u64>>)];
     UnkNavSourceList_ovb0100 sources;  // 0x148
     u8 pad_0x154[0x1c];
     bool started;                    // 0x170

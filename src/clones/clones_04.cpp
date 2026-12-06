@@ -2165,11 +2165,11 @@ void fn_7100c9c184(void* e) {
     fn_7100014948(e, base::global::CStrId("Invalid", true), 0x7fffffff);
 }
 struct UnkClone_fn_7100ca0118;
-namespace deferred_invoke { base::UnkDeferredCallback<const void*>** fn_7100ca0330(base::global::CRntVector<base::UnkDeferredCallback<const void*>*>*, u32); }
+namespace deferred_invoke { base::DeferredCallback<const void*>** fn_7100ca0330(base::global::CRntVector<base::DeferredCallback<const void*>*>*, u32); }
 template <> struct base::UnkDeferredInvokeTraits<UnkClone_fn_7100ca0118> {
-    static base::UnkDeferredCallback<const void*>** at(base::global::CRntVector<base::UnkDeferredCallback<const void*>*>* v, u32 i) { return deferred_invoke::fn_7100ca0330(v, i); }
+    static base::DeferredCallback<const void*>** at(base::global::CRntVector<base::DeferredCallback<const void*>*>* v, u32 i) { return deferred_invoke::fn_7100ca0330(v, i); }
 };
-template void base::refl_DeferredInvokePtr<UnkClone_fn_7100ca0118>(base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>*, const void*);
+template void base::refl_DeferredInvokePtr<UnkClone_fn_7100ca0118>(base::DeferredSet<base::DeferredCallback<const void*>>*, const void*);
 struct UnkClone_fn_7100ca0330;
 template UnkCloneElem<UnkClone_fn_7100ca0330, 8>& base::global::CRntVector<UnkCloneElem<UnkClone_fn_7100ca0330, 8>>::GrowAt(u32);
 struct UnkClone_fn_7100ca3aa0;
@@ -5157,11 +5157,11 @@ template void base::refl_ListDeletingDtor<UnkClone_fn_7100e05f04, 0x20, 0x8>(cha
 struct UnkClone_fn_7100e05f58;
 template void base::refl_HashMapClear<UnkCloneStrId<UnkClone_fn_7100e05f58>, 0x0, 0x10>(char*);
 struct UnkClone_fn_7100e06220;
-namespace deferred_invoke { base::UnkDeferredCallback<u64>** fn_7100e06438(base::global::CRntVector<base::UnkDeferredCallback<u64>*>*, u32); }
+namespace deferred_invoke { base::DeferredCallback<u64>** fn_7100e06438(base::global::CRntVector<base::DeferredCallback<u64>*>*, u32); }
 template <> struct base::UnkDeferredInvokeTraits<UnkClone_fn_7100e06220> {
-    static base::UnkDeferredCallback<u64>** at(base::global::CRntVector<base::UnkDeferredCallback<u64>*>* v, u32 i) { return deferred_invoke::fn_7100e06438(v, i); }
+    static base::DeferredCallback<u64>** at(base::global::CRntVector<base::DeferredCallback<u64>*>* v, u32 i) { return deferred_invoke::fn_7100e06438(v, i); }
 };
-template void base::refl_DeferredInvoke<UnkClone_fn_7100e06220, u64>(base::UnkDeferredSet<base::UnkDeferredCallback<u64>>*, const u64*);
+template void base::refl_DeferredInvoke<UnkClone_fn_7100e06220, u64>(base::DeferredSet<base::DeferredCallback<u64>>*, const u64*);
 struct UnkClone_fn_7100e06438;
 template UnkCloneElem<UnkClone_fn_7100e06438, 8>& base::global::CRntVector<UnkCloneElem<UnkClone_fn_7100e06438, 8>>::GrowAt(u32);
 struct UnkClone_fn_7100e06ce0;

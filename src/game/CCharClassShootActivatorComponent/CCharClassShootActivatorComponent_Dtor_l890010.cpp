@@ -2,7 +2,7 @@
 // fn_710088fce4 constructs for): clears its four arrays, destroys its members last first, then runs the
 // base destructor (fn_71008e05e8). Names and layouts are placeholders.
 #include "base/UnkCountedResource.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkErasedVector.h"
 #include "base/UnkRefHandle.h"
@@ -63,7 +63,7 @@ struct UnkShootActivator_l890010 {
     CRntVector<UnkShootCallback_l890010> field_0x3b0;
     CRntVector<u64> field_0x3d8;
     CRntVector<u64> field_0x400;
-    base::UnkDeferredSet<void>* field_0x428;
+    base::DeferredSet<void>* field_0x428;
     void* callback_owner;
     void* callback;
     u64 field_0x440;

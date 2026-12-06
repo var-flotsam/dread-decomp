@@ -3,17 +3,17 @@
 // (+0x184). Then the range at +0x318 is reset to (-1, 1) and the callbacks at +0x198 are told `true`.
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkTU2747.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 
 struct UnkLabel_l1ee87c : UnkGuiDisplayObject {
-    UnkDeferredSet<UnkDeferredCallback<bool>> on_change;  // 0x198
+    DeferredSet<DeferredCallback<bool>> on_change;  // 0x198
     u8 pad_0x218[0xf8];
     s32 current;  // 0x310
     s32 pending;  // 0x314

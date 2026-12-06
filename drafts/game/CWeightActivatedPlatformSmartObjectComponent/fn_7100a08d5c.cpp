@@ -3,7 +3,7 @@
 // name, the state machine (no state yet, "none" 6) and its seven states (ids 1 to 5, 7 and 6), the watch and its
 // delegate (fn_7100a0d480), the id map at +0x560 (fn_7100a0cfe8) and the key at +0x5a0. Names and layouts are
 // placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -100,7 +100,7 @@ struct UnkWeightPlatform_la08d5c {
     CStrId track;                     // 0x178
     UnkWapMachine_la08d5c machine;    // 0x180
     UnkWapState_la08d5c states[7];    // 0x230
-    base::UnkDeferredSet<void>* watch;  // 0x540
+    base::DeferredSet<void>* watch;  // 0x540
     UnkWapDelegate_la08d5c delegate;  // 0x548
     UnkWapIdMap_la08d5c ids;          // 0x560
     u64 key;                          // 0x5a0

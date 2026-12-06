@@ -5,7 +5,7 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-typedef base::UnkDeferredSet<base::UnkDeferredCallback<bool>> UnkFlagWatchers_ldf2b68;
+typedef base::DeferredSet<base::DeferredCallback<bool>> UnkFlagWatchers_ldf2b68;
 
 struct UnkCooldownManager_ldf2b68 {
     u8 pad_0x0[0x968];

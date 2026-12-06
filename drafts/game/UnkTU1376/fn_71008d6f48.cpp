@@ -18,11 +18,11 @@ struct UnkDoor_b0251;
 
 struct UnkClone_fn_710082d0ac;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(
-    base::UnkDeferredSet<base::UnkDeferredCallback<u64>>*, const u64*);
+    base::DeferredSet<base::DeferredCallback<u64>>*, const u64*);
 
 struct UnkStruct_7172731438 {
     u8 pad_0x0[0x100];
-    base::UnkDeferredSet<base::UnkDeferredCallback<u64>> field_0x100;
+    base::DeferredSet<base::DeferredCallback<u64>> field_0x100;
 };
 extern UnkStruct_7172731438 g_unk_7172731438;
 extern const u64 g_unk_710164b0b0;

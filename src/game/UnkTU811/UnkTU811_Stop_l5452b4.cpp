@@ -77,7 +77,7 @@ struct UnkOwner_l5452b4 {
 
 struct UnkGameManagerView_l5452b4 {
     u8 pad_0x0[0x1fa8];
-    base::UnkDeferredSet<base::UnkDeferredCallback<bool>> onEmmyStop;  // 0x1fa8
+    base::DeferredSet<base::DeferredCallback<bool>> onEmmyStop;  // 0x1fa8
 };
 
 struct UnkEmmyAI_l5452b4 {

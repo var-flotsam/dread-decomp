@@ -2,7 +2,7 @@
 // step, hands the owner's name to the registry at +0x660, enters state 2, registers with the game manager under
 // g_unk_7172731758 and joins the target's two deferred sets. Names and layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
@@ -16,7 +16,7 @@ struct UnkDoorOwner_l8d109c {
     CStrId name;
 };
 
-typedef base::UnkDeferredSet<void> UnkDoorSet_l8d109c;
+typedef base::DeferredSet<void> UnkDoorSet_l8d109c;
 
 struct UnkDoorTarget_l8d109c {
     u8 pad_0x0[0x48];

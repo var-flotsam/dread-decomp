@@ -1319,12 +1319,12 @@ def deferred_invoke(orig, addr: int, tag: str, insns) -> str | None:
     if any(a != b for i, (a, b) in enumerate(zip(insns, _DEFERRED_INVOKE_REF)) if i not in (18, 20)):
         return None
     at = int(insns[18][1][1:], 16)
-    cb = f"base::UnkDeferredCallback<{arg}>"
+    cb = f"base::DeferredCallback<{arg}>"
     return "\n".join([f"namespace deferred_invoke {{ {cb}** fn_{at:x}(base::global::CRntVector<{cb}*>*, u32); }}",
                       f"template <> struct base::UnkDeferredInvokeTraits<{tag}> {{",
                       f"    static {cb}** at(base::global::CRntVector<{cb}*>* v, u32 i) {{ return deferred_invoke::fn_{at:x}(v, i); }}",
                       "};",
-                      f"template void base::refl_DeferredInvoke<{tag}, {arg}>(base::UnkDeferredSet<{cb}>*, const {arg}*);"])
+                      f"template void base::refl_DeferredInvoke<{tag}, {arg}>(base::DeferredSet<{cb}>*, const {arg}*);"])
 
 
 _DEFERRED_INVOKE_PTR_REF: list = []
@@ -1340,12 +1340,12 @@ def deferred_invoke_ptr(orig, addr: int, tag: str, insns) -> str | None:
     if any(a != b for i, (a, b) in enumerate(zip(insns, _DEFERRED_INVOKE_PTR_REF)) if i != 18):
         return None
     at = int(insns[18][1][1:], 16)
-    cb = "base::UnkDeferredCallback<const void*>"
+    cb = "base::DeferredCallback<const void*>"
     return "\n".join([f"namespace deferred_invoke {{ {cb}** fn_{at:x}(base::global::CRntVector<{cb}*>*, u32); }}",
                       f"template <> struct base::UnkDeferredInvokeTraits<{tag}> {{",
                       f"    static {cb}** at(base::global::CRntVector<{cb}*>* v, u32 i) {{ return deferred_invoke::fn_{at:x}(v, i); }}",
                       "};",
-                      f"template void base::refl_DeferredInvokePtr<{tag}>(base::UnkDeferredSet<{cb}>*, const void*);"])
+                      f"template void base::refl_DeferredInvokePtr<{tag}>(base::DeferredSet<{cb}>*, const void*);"])
 
 
 # (element offset, list size) -> a reference copy of that layout
@@ -2839,8 +2839,8 @@ KINDS = {
         "base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);")),
     "id_pair_assign": Kind(0x7100B96DEC, "base/UnkIdPair.h", lambda tag, _: (
         f"template base::UnkIdPair<{tag}>& base::UnkIdPair<{tag}>::operator=(const base::UnkIdPair<{tag}>&);")),
-    "deferred_add": Kind(0x71002AEEBC, "base/UnkDeferredSet.h", lambda tag, _: (
-        f"template void base::UnkDeferredSet<{tag}>::Add({tag}*);")),
+    "deferred_add": Kind(0x71002AEEBC, "base/DeferredSet.h", lambda tag, _: (
+        f"template void base::DeferredSet<{tag}>::Add({tag}*);")),
     "set_dynamic_value": Kind(0x71002FA764, "base/reflection/UnkReflCast.h", lambda tag, _: (
         f"template void base::reflection::refl_SetDynamicValue<{tag}>(char*, base::reflection::ReflectedObject*);")),
     "strid_list_ctor": Kind(0x71004F112C, "base/UnkCloneHelpers.h", lambda tag, _: (
@@ -2934,8 +2934,8 @@ KINDS = {
         f"template base::UnkIterValue<base::global::CRntVector<UnkCloneOwner<{tag}>>, u32>& base::refl_IterValueMoveFrom("
         f"base::UnkIterValue<base::global::CRntVector<UnkCloneOwner<{tag}>>, u32>*, "
         f"base::UnkIterValue<base::global::CRntVector<UnkCloneOwner<{tag}>>, u32>*);")),
-    "deferred_remove": Kind(0x71002AE87C, "base/UnkDeferredSet.h", lambda tag, _: (
-        f"template void base::UnkDeferredSet<{tag}>::Remove({tag}*);")),
+    "deferred_remove": Kind(0x71002AE87C, "base/DeferredSet.h", lambda tag, _: (
+        f"template void base::DeferredSet<{tag}>::Remove({tag}*);")),
     "strid_array_move": Kind(0x71000DF128, "base/UnkCloneHelpers.h", lambda tag, _: (
         f"template base::UnkStrIdArray<{tag}>& base::UnkStrIdArray<{tag}>::operator=(base::UnkStrIdArray<{tag}>&&);")),
     "vector_emplace_vec_handle": Kind(0x71004A940C, "base/UnkCloneHelpers.h", lambda tag, _: (

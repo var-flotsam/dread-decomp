@@ -5,14 +5,14 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkTU39.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CStrId;
 
 struct UnkKeyNode_b0250_02fd10 {
@@ -31,7 +31,7 @@ struct UnkKeyList_b0250_02fd10 {
     UnkKeyNode_b0250_02fd10* tail;
     base::IAllocator* allocator;
     u32 tag;
-    UnkDeferredSet<UnkDeferredCallback<bool>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<bool>> on_change;  // 0x30
 };
 
 void fn_710002fd10(UnkGuiKeyList* list, CStrId* key) {

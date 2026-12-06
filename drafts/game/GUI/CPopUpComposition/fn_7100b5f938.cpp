@@ -3,7 +3,7 @@
 // composition asks, the reduced one otherwise), shows the fade screen, registers the pop-up and its
 // panel in their deferred sets, plays the opening sound and clears the closing flags. Names and layouts
 // are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "game/GUI/CAmiiboComposition.h"
@@ -15,7 +15,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using base::UnkDeferredSet;
+using base::DeferredSet;
 using base::global::CStrId;
 using base::global::StrIdInline;
 
@@ -28,7 +28,7 @@ extern UnkStateKey g_unk_71729f0178;
 // What the panel's owner registers the pop-up in.
 struct UnkPopUpPanelOwner_b5f938 {
     u8 pad_0x0[0x18];
-    UnkDeferredSet<void> registrations;
+    DeferredSet<void> registrations;
 };
 
 struct UnkPopUpPanel_b5f938 : UnkWeakTarget {
@@ -81,9 +81,9 @@ struct UnkPopUpComposition_b5f938 : UnkGuiDisplayObject {
     virtual void vf_0x1f0(const CStrId* animation);  // plays the animation
 
     u8 pad_0x198[0x98];
-    UnkDeferredSet<void>* registration;        // 0x230
+    DeferredSet<void>* registration;        // 0x230
     u8 pad_0x238[0x10];
-    UnkDeferredSet<void>* panel_registration;  // 0x248
+    DeferredSet<void>* panel_registration;  // 0x248
     u8 pad_0x250[0x93];
     bool field_0x2e3;
     bool field_0x2e4;
@@ -100,7 +100,7 @@ static_assert(__builtin_offsetof(UnkPopUpComposition_b5f938, field_0x3a0) == 0x3
 
 struct UnkPopUpComposition_ovb0085;
 
-static inline void Unregister(UnkDeferredSet<void>** slot) {
+static inline void Unregister(DeferredSet<void>** slot) {
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;

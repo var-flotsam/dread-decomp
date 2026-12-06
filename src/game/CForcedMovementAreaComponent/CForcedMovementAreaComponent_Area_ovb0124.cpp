@@ -6,7 +6,7 @@
 // and an overlap test of its bounds. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -101,7 +101,7 @@ static_assert(sizeof(UnkAreaMapOwned_ovb0124) == 0x28, "layout");
 
 // A registration in a deferred set, removed on destruction.
 struct UnkAreaRegistration_ovb0124 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 
@@ -356,7 +356,7 @@ struct UnkAreaUnitLink_ovb0124 {
 };
 
 struct UnkAreaReg_ovb0124 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 };
@@ -404,7 +404,7 @@ void fn_71007ec21c(UnkForcedAreaEmmy_ovb0124* self) {
         fn_71004f3ea4(r->set, r);
         r->set = nullptr;
     }
-    r->set = reinterpret_cast<base::UnkDeferredSet<void>*>(static_cast<char*>(manager) + 8);
+    r->set = reinterpret_cast<base::DeferredSet<void>*>(static_cast<char*>(manager) + 8);
     fn_71004f3cf0(r->set, r);
     if (fn_7100eea7b0(Manager_ovb0124()))
         return;

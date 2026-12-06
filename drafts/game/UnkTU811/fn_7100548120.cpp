@@ -3,7 +3,7 @@
 // clears its targeting state, re-registers its two sets and creates its scene object. Names and layouts
 // are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"
@@ -22,7 +22,7 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-using base::UnkDeferredSet;
+using base::DeferredSet;
 
 struct UnkAIModeOwner;
 struct UnkHeatableShieldMap_A5_b66;
@@ -111,8 +111,8 @@ struct UnkEmmyTunable_l548120 {
 
 // A set and an entry registered in a set (its own one, after a reset).
 struct UnkEmmySet_l548120 {
-    UnkDeferredSet<void> set;
-    UnkDeferredSet<void>* entry;  // 0x80: the set the entry is in
+    DeferredSet<void> set;
+    DeferredSet<void>* entry;  // 0x80: the set the entry is in
 
     // Moves the entry from the set it is in to this one.
     void Reregister() {
