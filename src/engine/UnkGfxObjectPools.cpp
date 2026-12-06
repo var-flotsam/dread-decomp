@@ -10,34 +10,6 @@
 #include "game/UnkTU180.h"
 #include "types.h"
 
-// The default allocator (base/UnkDefaultAllocator.h) up to its slot 0x90: the free size, summed over
-// its sub-allocators (as in src/engine/UnkGfxBlockPool.cpp).
-struct UnkGfxObjectPoolAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual u64 vf_0x90();
-};
-
-static inline UnkGfxObjectPoolAllocator* GfxObjectPoolAllocator() {
-    return reinterpret_cast<UnkGfxObjectPoolAllocator*>(GetDefaultAllocator());
-}
-
 // A record of the first table. +0x90-+0xb8 look like an array (growth step 10, allocator flags 0xe).
 struct UnkGfxRecord_0xc0 {
     u64 field_0x0;
@@ -90,9 +62,10 @@ static inline void InitializeSync(void* sync, void* device) {
     g_unk_716e29bbb0(sync, device);
 }
 
-// Creates the pools. The free size is read before and after (the results are unused).
+// Creates the pools. The default allocator's free size is read before and after (the results are
+// unused).
 void fn_710015c520() {
-    GfxObjectPoolAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     for (u32 i = 0; i < 0x800; ++i)
         g_unk_716e29d438[i] = new (AllocateObject(sizeof(UnkGfxRecord_0xc0), 0x47)) UnkGfxRecord_0xc0;
     g_unk_716e2a1438 = 0;
@@ -100,7 +73,7 @@ void fn_710015c520() {
         p = new (AllocateObject(sizeof(UnkGfxProgram), 0x47)) UnkGfxProgram;
     g_unk_716e2a3440 = 0;
     g_unk_716e2a3448 = nullptr;
-    GfxObjectPoolAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     InitializeSync(g_unk_716e2a3458, fn_7100153cd0());
     fn_710015385c(&g_unk_716e29d318, 0x100000, 0xa1, fn_7100153cd0());
 }
