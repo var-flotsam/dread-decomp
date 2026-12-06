@@ -6,12 +6,17 @@
 // "QUARENTINE_OPENED", ...); each holds at +0x10 an id that is joined on first use from a
 // prefix, the definition's group id (vtable slot 0x20) and its own id (slot 0x28), with the
 // definition itself after it. tools/tu_map.py puts the builder fn_7100ae9a10 in the
-// CGameBlackboard unit (1647). Only what the callers share is spelled out; the names and the
-// layout are placeholders.
+// CGameBlackboard unit (1647). CGameBBPropID's name is reflection's and its layout is its reflected
+// functions' (below); UnkIdSource and UnkQualifiedName are placeholders, with only what the callers
+// share spelled out.
 
 #include "base/global/CStrId.h"
 
-// The object a qualified id names: its group id (vf_0x20) and its own id (vf_0x28).
+// The object a qualified id names: its group id (vf_0x20) and its own id (vf_0x28). A placeholder: the
+// game code has no RTTI, no reflected type is shown to be this one (gameeditor::TPropertyId is reflected
+// as a type, but nothing ties it to these objects: its getters are used only by reflection's own
+// descriptors), and no string names it. Its implementations are the registered property objects
+// (UnkPropertyEx<> in game/UnkTUProperty.h) and the definitions that derive from this in the sources.
 struct UnkIdSource {
     virtual void vf_0x0();
     virtual void vf_0x8();
