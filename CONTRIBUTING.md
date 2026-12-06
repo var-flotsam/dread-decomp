@@ -29,7 +29,8 @@ to be purged from the history.
    [mercury-engine-data-structures](https://github.com/randovania/mercury-engine-data-structures).
    A member a whole-binary search shows has no meaning anywhere keeps its placeholder as a *documented
    unknown*: a row in `data/documented_unknowns.csv` and a "Documented unknown" comment above it
-   (`CLAUDE.md`, "Names"; `tools/documented_unknowns.py --check`).
+   (`CLAUDE.md`, "Names"; `tools/documented_unknowns.py --check`). A derived class's `override` of a listed
+   slot is covered by the base's row, with a "Documented unknown (`Class::vf_..`)" comment above it.
 7. **One declaration per shared symbol.** A function or global that more than one file uses is
    declared once, in a header under `include/`, with one signature. A `.cpp` may declare only
    what it alone uses. `tools/decl_check.py --strict --base origin/main` must not report growth
