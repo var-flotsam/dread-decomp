@@ -2546,8 +2546,8 @@ address,size,name,name_source,subsystem,status
 0x710087818c,388,CActivatableComponent::refl_InitClass,reflection,game/components,O
 0x7100878310,152,fn_7100878310,unknown,game/components?,O
 0x71008783a8,456,fn_71008783a8,unknown,game/ai?,O
-0x7100878570,272,fn_7100878570,unknown,game/components?,O
-0x7100878680,328,fn_7100878680,unknown,unknown,O
+0x7100878570,272,CActivatableComponent_LoadEnabledFromBlackboard,inferred,game/components?,O
+0x7100878680,328,CActivatableComponent_StoreEnabledToBlackboard,inferred,unknown,O
 0x71008787c8,28,fn_71008787c8,unknown,game/components?,O
 0x71008787e4,36,fn_71008787e4,unknown,game/components?,O
 0x7100878808,128,fn_7100878808,unknown,unknown,O
