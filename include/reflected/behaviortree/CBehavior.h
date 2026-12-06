@@ -31,7 +31,7 @@ public:
     behaviortree::CBehaviorTree* tree;  // 0x10: the behaviour tree the node belongs to (the name is inferred)
     CEntity* entity;  // 0x18: the entity the behaviour acts for: the entity of the AI component that runs the tree (the name is inferred)
     WeakHandle* parent;  // 0x20: a weak reference to the node that holds this one, a composite or a decorator (the name is inferred)
-    s32 status;  // 0x28: the behaviour's status (the name is inferred; no enum is reflected for it)
+    s32 status;  // 0x28: the behaviour's status (the name is inferred and doubtful: the values are per-class constants, not the reflected behaviortree::SStatus::Enum values the tree passes; no reader found, so no enum is given)
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CBehavior) == 0x30, "behaviortree::CBehavior size");

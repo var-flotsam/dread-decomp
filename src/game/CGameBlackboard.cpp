@@ -23,9 +23,9 @@ void fn_7100ae9d7c(UnkQualifiedName* self, GameBBPropDef* source, const CStrId& 
         CRntString_Append(str, UseStr(prefix));
         CRntString_AppendChar(str, ':');
     }
-    if (HasValue(source->vf_0x20())) {
-        CRntString_Append(str, UseStr(source->vf_0x20()));
+    if (HasValue(source->GetSection())) {
+        CRntString_Append(str, UseStr(source->GetSection()));
         CRntString_AppendChar(str, ':');
     }
-    CRntString_Append(str, UseStr(source->vf_0x28()));
+    CRntString_Append(str, UseStr(source->GetName()));
 }
