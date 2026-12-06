@@ -21,7 +21,7 @@ using base::reflection::ReflectedObject;
 using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 
-struct UnkCommand_b0163;
+struct ComponentMessage;
 
 // A script command: the component and function it names, its parameters and its packed file.
 struct UnkScriptCall_l233a38 {
@@ -123,7 +123,7 @@ extern template void* base::refl_KeyedFind<UnkClone_fn_71000978e4, 0x110, 0xb8>(
 const base::reflection::CType* fn_710009d884();  // base::reflection::refl_GetType<base::reflection::CTypedValue>
 extern const base::reflection::CType g_unk_7101d58bd0;
 
-void fn_7100233a38(void* object, UnkCommand_b0163* command) {
+void fn_7100233a38(void* object, ComponentMessage* command) {
     using Component = UnkScriptComponent_l233a38;
     auto* actor = static_cast<UnkScriptActor_l233a38*>(object);
     auto* call = reinterpret_cast<UnkScriptCall_l233a38*>(command);

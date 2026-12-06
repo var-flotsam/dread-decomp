@@ -20,7 +20,7 @@ static inline void InitEmpty(CStrId* id) {
     id->data = &g_string_pool->empty;
 }
 
-void fn_71011ad358(UnkCommand_b0163* self) {
+void fn_71011ad358(ComponentMessage* self) {
     InitEmpty(&self->component);
     InitEmpty(&self->function);
     new (&self->args) base::global::CRntVector<base::reflection::CTypedValue>(5);

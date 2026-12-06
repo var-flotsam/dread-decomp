@@ -33,7 +33,7 @@
 #include "game/UnkTU2666.h"
 #include "game/UnkTU2676.h"
 #include "game/UnkTU2677.h"
-#include "game/UnkCommand_b0163.h"
+#include "game/ComponentMessage.h"
 #include "game/UnkTU2685.h"
 #include "game/UnkTU2704.h"
 #include "game/UnkTU2728.h"
@@ -613,30 +613,30 @@ inline void* FindByName_b0163(UnkGameManager* manager, const char* name) {
     return fn_7100deba8c(manager, &key, &kind);
 }
 
-void fn_71010c7284(UnkCommand_b0163* self, const CStrId* id, const CRntString* text, bool flag, void* extra);
+void fn_71010c7284(ComponentMessage* self, const CStrId* id, const CRntString* text, bool set, void* extra);
 void fn_71010bf250(lua_State* L, s32 kind, const char* name, base::global::CRntFile* file);
-void fn_7100233a38(void* object, UnkCommand_b0163* command);
+void fn_7100233a38(void* object, ComponentMessage* command);
 
 namespace lua_bind {
 s32 SendMsgToEntity(lua_State* L) {
     const char* object_name;
     const char* id_name;
     const char* text_name;
-    bool flag = false;
+    bool set = false;
     const char* command_name;
-    fn_71010c0ad0(L, 0, 1, "sssbs", &object_name, &id_name, &text_name, &flag, &command_name);
+    fn_71010c0ad0(L, 0, 1, "sssbs", &object_name, &id_name, &text_name, &set, &command_name);
     void* object = FindByName_b0163(g_unk_7101d47310, object_name);
     if (!object)
         return 0;
     union Slot {
         Slot() {}
         ~Slot() {}
-        UnkCommand_b0163 command;
+        ComponentMessage command;
     } slot;
     {
         CStrId id(id_name, true);
         CRntString text(text_name);
-        fn_71010c7284(&slot.command, &id, &text, flag, nullptr);
+        fn_71010c7284(&slot.command, &id, &text, set, nullptr);
     }
     fn_71010bf250(L, 5, command_name, &slot.command.stream);
     CRntFile_Seek(&slot.command.stream, 0, 0);
