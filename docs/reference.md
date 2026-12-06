@@ -148,7 +148,10 @@ Clang 9.0.1 has no arm64 macOS build; the x86_64 build runs under Rosetta 2. Bef
   `data/class_methods.csv` the virtual table's address, constructors and destructors (with `// fn_`
   naming the original, or `default` for one the original inlines), other methods (declared plainly,
   no address: their names go through `tools/rename.py`) and new virtual slots. Each row names its
-  evidence (`source`). An overlap, a misfit or a malformed or duplicate row is a generator error. The
+  evidence (`source`). A member type the generator does not yet spell (a pointer to a class with no header,
+  a template instance) is a row in `data/class_member_types.csv` (`spelling,size,align,declaration,note`),
+  not an edit of `gen_classes.py`: a data row does not make a sampled read of the reflection family stale,
+  as a change of the generator does. An overlap, a misfit or a malformed or duplicate row is a generator error. The
   generator picks every class whose layout it can write and whose reflection source converts;
   `data/class_scope.csv` limits that while the family is brought over (`*` lifts the limit). A
   declared class's getter is its static `T::refl_GetClass`, which `UnkClassGetters.h` no longer
