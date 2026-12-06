@@ -13,86 +13,81 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CAutofocusAimCameraCtrl.h"
+#include "reflected/CAutofocusAimCameraCtrl/CTunableAutofocusAimCameraCtrl.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CAutofocusAimCameraCtrl
-namespace CAutofocusAimCameraCtrl {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x248;
+void CAutofocusAimCameraCtrl::refl_AddAttributes(CClass*) {}
+void CAutofocusAimCameraCtrl::refl_AddFields(CClass*) {}
+bool CAutofocusAimCameraCtrl::refl_Equals(const void*, const void*) { return false; }
+s32 CAutofocusAimCameraCtrl::refl_Hash() { return -1; }
+const base::reflection::CType& CAutofocusAimCameraCtrl::refl_TypeOf(const void* obj) { return *static_cast<const CAutofocusAimCameraCtrl*>(obj)->refl_GetDynamicClass(); }
+void CAutofocusAimCameraCtrl::refl_Destroy(void* obj) { static_cast<CAutofocusAimCameraCtrl*>(obj)->~CAutofocusAimCameraCtrl(); }
+struct CAutofocusAimCameraCtrl::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CAutofocusAimCameraCtrl);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CAutofocusAimCameraCtrl
-DREAD_REFLECTED_CLASS(CAutofocusAimCameraCtrl, CCameraCtrl);
+DREAD_REFLECTED_DECLARED_CLASS(CAutofocusAimCameraCtrl, CCameraCtrl);
 
 // CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl
-namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl { extern bool refl_fields_added asm("g_unk_717270f988"); }
+extern bool refl_fields_added asm("g_unk_717270f988");
 base::reflection::CTypedValue fn_71007236e4(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100721b74(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710072378c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100721cf0(CFunction* fn, const char* name);
-namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl { extern base::tunable::CTunable refl_tunable asm("g_unk_717270f910"); }
-namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100721e6c"); }
-namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_717270f910");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100721e6c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_AddAttributes(CClass*) {}
+void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bForceActivation", 0x21, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fInterpolationSpeed", 0x24, (DefaultValue, 0.5f), (Description, "Interpolation speed"));
-    DREAD_REFLECTED_FIELD(f32, "fInterpolationAccel", 0x28, (DefaultValue, 0.7f), (Description, "Interpolation accel"));
-    DREAD_REFLECTED_FIELD(f32, "fInterpolationInterruptFactor", 0x2c, (DefaultValue, 0.7f), (Description, "Pct to can interupt exit interpolation"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3TargetOffset", 0x30, (DefaultValue, base::math::CVector3D{50.0f, 50.0f, 0.0f}), (Description, "Offset added to the camera target to check when the target is in close range (ie: is inside of the projection of the delegate camera)"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3TargetPadding", 0x3c, (DefaultValue, base::math::CVector3D{150.0f, 50.0f, 0.0f}), (Description, "Padding added to the offset to make sure that the target stays inside camera when in mid and long range"));
-    DREAD_REFLECTED_FIELD(f32, "fEmmyAlarmVolume", 0x48, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraDistance", 0x68, (DefaultValue, 600.0f), (ShowInConfig, true), (Description, "Distance"), (MinValue, 500.0f), (MaxValue, 5000.0f), (ControlFloatStep, 10.0f), (InternalTag, "Camera|Aim"));
+    DREAD_REFLECTED_FIELD(bool, "bForceActivation", offsetof(CTunableAutofocusAimCameraCtrl, bForceActivation), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fInterpolationSpeed", offsetof(CTunableAutofocusAimCameraCtrl, fInterpolationSpeed), (DefaultValue, 0.5f), (Description, "Interpolation speed"));
+    DREAD_REFLECTED_FIELD(f32, "fInterpolationAccel", offsetof(CTunableAutofocusAimCameraCtrl, fInterpolationAccel), (DefaultValue, 0.7f), (Description, "Interpolation accel"));
+    DREAD_REFLECTED_FIELD(f32, "fInterpolationInterruptFactor", offsetof(CTunableAutofocusAimCameraCtrl, fInterpolationInterruptFactor), (DefaultValue, 0.7f), (Description, "Pct to can interupt exit interpolation"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3TargetOffset", offsetof(CTunableAutofocusAimCameraCtrl, v3TargetOffset), (DefaultValue, base::math::CVector3D{50.0f, 50.0f, 0.0f}), (Description, "Offset added to the camera target to check when the target is in close range (ie: is inside of the projection of the delegate camera)"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "v3TargetPadding", offsetof(CTunableAutofocusAimCameraCtrl, v3TargetPadding), (DefaultValue, base::math::CVector3D{150.0f, 50.0f, 0.0f}), (Description, "Padding added to the offset to make sure that the target stays inside camera when in mid and long range"));
+    DREAD_REFLECTED_FIELD(f32, "fEmmyAlarmVolume", offsetof(CTunableAutofocusAimCameraCtrl, fEmmyAlarmVolume), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraDistance", offsetof(CTunableAutofocusAimCameraCtrl, fAimNewCameraDistance), (DefaultValue, 600.0f), (ShowInConfig, true), (Description, "Distance"), (MinValue, 500.0f), (MaxValue, 5000.0f), (ControlFloatStep, 10.0f), (InternalTag, "Camera|Aim"));
     DREAD_REFLECTED_FUNCTION_OF("_fAimNewCameraAng_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_71007236e4);
     DREAD_REFLECTED_FUNCTION("_fAimNewCameraAng_SetterFunction")
         fn_7100721b74(fn, "_fAimNewCameraAng_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fAimNewCameraAng", (DefaultValue, 60.0f), (ShowInConfig, true), (Description, "Angle"), (MinValue, 0.0f), (MaxValue, 90.0f), (ControlFloatStep, 1.0f), (InternalTag, "Camera|Aim"));
-    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraOffsetY", 0x6c, (DefaultValue, 70.0f), (ShowInConfig, true), (Description, "Offset Y"), (MinValue, -200.0f), (MaxValue, 200.0f), (ControlFloatStep, 10.0f), (InternalTag, "Camera|Aim"));
-    DREAD_REFLECTED_FIELD(bool, "bAimNewCameraAvoidWallOcclusion", 0x54, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraChaseAutoAimMinInterpolationDist", 0x58, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraChaseAutoAimMaxInterpolationDist", 0x5c, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(bool, "bAimNewCameraChaseAutoAimForceEmmyMaxYInsideCamera", 0x60, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraFreeAimInterpolationSpeed", 0x64, (DefaultValue, 100.0f), (ShowInConfig, true), (Description, "Free aim interpolation speed"), (MinValue, 1.0f), (MaxValue, 10000.0f), (ControlFloatStep, 1.0f), (InternalTag, "Camera|Aim"));
+    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraOffsetY", offsetof(CTunableAutofocusAimCameraCtrl, fAimNewCameraOffsetY), (DefaultValue, 70.0f), (ShowInConfig, true), (Description, "Offset Y"), (MinValue, -200.0f), (MaxValue, 200.0f), (ControlFloatStep, 10.0f), (InternalTag, "Camera|Aim"));
+    DREAD_REFLECTED_FIELD(bool, "bAimNewCameraAvoidWallOcclusion", offsetof(CTunableAutofocusAimCameraCtrl, bAimNewCameraAvoidWallOcclusion), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraChaseAutoAimMinInterpolationDist", offsetof(CTunableAutofocusAimCameraCtrl, fAimNewCameraChaseAutoAimMinInterpolationDist), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraChaseAutoAimMaxInterpolationDist", offsetof(CTunableAutofocusAimCameraCtrl, fAimNewCameraChaseAutoAimMaxInterpolationDist), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(bool, "bAimNewCameraChaseAutoAimForceEmmyMaxYInsideCamera", offsetof(CTunableAutofocusAimCameraCtrl, bAimNewCameraChaseAutoAimForceEmmyMaxYInsideCamera), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fAimNewCameraFreeAimInterpolationSpeed", offsetof(CTunableAutofocusAimCameraCtrl, fAimNewCameraFreeAimInterpolationSpeed), (DefaultValue, 100.0f), (ShowInConfig, true), (Description, "Free aim interpolation speed"), (MinValue, 1.0f), (MaxValue, 10000.0f), (ControlFloatStep, 1.0f), (InternalTag, "Camera|Aim"));
     DREAD_REFLECTED_FUNCTION_OF("_iAimNewCameraInputMode_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_710072378c);
     DREAD_REFLECTED_FUNCTION("_iAimNewCameraInputMode_SetterFunction")
         fn_7100721cf0(fn, "_iAimNewCameraInputMode_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "iAimNewCameraInputMode", (DefaultValue, 1));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "AutofocusAimCameraCtrl");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x78;
+bool CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Equals(const void*, const void*) { return false; }
+s32 CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Hash() { return -1; }
+const base::reflection::CType& CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_TypeOf(const void* obj) { return *static_cast<const CTunableAutofocusAimCameraCtrl*>(obj)->refl_GetDynamicClass(); }
+void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_CopyConstruct(void*, const void*) {}
+void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_MoveConstruct(void*, const void*) {}
+void CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Destroy(void* obj) { static_cast<CTunableAutofocusAimCameraCtrl*>(obj)->~CTunableAutofocusAimCameraCtrl(); }
+void* CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableAutofocusAimCameraCtrl);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -103,5 +98,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CAutofocusAimCameraCtrl::CTunableAutofocusAimCameraCtrl, base::tunable::CTunable);
+#pragma GCC diagnostic pop

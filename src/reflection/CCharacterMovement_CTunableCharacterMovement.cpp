@@ -9,42 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharacterMovement.h"
+#include "reflected/CCharacterMovement/CTunableCharacterMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharacterMovement::CTunableCharacterMovement
-namespace CCharacterMovement::CTunableCharacterMovement { extern bool refl_fields_added asm("g_unk_717273a7c8"); }
-namespace CCharacterMovement::CTunableCharacterMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_717273a7a0"); }
-namespace CCharacterMovement::CTunableCharacterMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100975880"); }
-namespace CCharacterMovement::CTunableCharacterMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717273a7c8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717273a7a0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100975880");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharacterMovement::CTunableCharacterMovement::refl_AddAttributes(CClass*) {}
+void CCharacterMovement::CTunableCharacterMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fFixPositionDefaultTolerance", 0x24, (DefaultValue, 42.0f), (Description, "Fix position default tolerance"));
+    DREAD_REFLECTED_FIELD(f32, "fFixPositionDefaultTolerance", offsetof(CTunableCharacterMovement, fFixPositionDefaultTolerance), (DefaultValue, 42.0f), (Description, "Fix position default tolerance"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharacterMovement::CTunableCharacterMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharacterMovement::CTunableCharacterMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharacterMovement::CTunableCharacterMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharacterMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharacterMovement::CTunableCharacterMovement::refl_CopyConstruct(void*, const void*) {}
+void CCharacterMovement::CTunableCharacterMovement::refl_MoveConstruct(void*, const void*) {}
+void CCharacterMovement::CTunableCharacterMovement::refl_Destroy(void* obj) { static_cast<CTunableCharacterMovement*>(obj)->~CTunableCharacterMovement(); }
+void* CCharacterMovement::CTunableCharacterMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharacterMovement::CTunableCharacterMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharacterMovement::CTunableCharacterMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharacterMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,24 +53,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharacterMovement::CTunableCharacterMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharacterMovement::CTunableCharacterMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharacterMovement::CTunableCharacterMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharacterMovement
-namespace CCharacterMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x6e8;
+void CCharacterMovement::refl_AddAttributes(CClass*) {}
+void CCharacterMovement::refl_AddFields(CClass*) {}
+bool CCharacterMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CCharacterMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CCharacterMovement::refl_TypeOf(const void* obj) { return *static_cast<const CCharacterMovement*>(obj)->refl_GetDynamicClass(); }
+void CCharacterMovement::refl_Destroy(void* obj) { static_cast<CCharacterMovement*>(obj)->~CCharacterMovement(); }
+struct CCharacterMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharacterMovement);
     static constexpr bool abstract = true;
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharacterMovement
-DREAD_REFLECTED_CLASS(CCharacterMovement, CMovementComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharacterMovement, CMovementComponent);

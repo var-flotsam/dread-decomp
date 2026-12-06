@@ -9,51 +9,48 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CBreakableTileManager/CTunableBreakableTileManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CBreakableTileManager::CTunableBreakableTileManager
-namespace CBreakableTileManager::CTunableBreakableTileManager { extern bool refl_fields_added asm("g_unk_7172796970"); }
-namespace CBreakableTileManager::CTunableBreakableTileManager { extern base::tunable::CTunable refl_tunable asm("g_unk_7172796920"); }
-namespace CBreakableTileManager::CTunableBreakableTileManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ca4c4c"); }
-namespace CBreakableTileManager::CTunableBreakableTileManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172796970");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172796920");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ca4c4c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CBreakableTileManager::CTunableBreakableTileManager::refl_AddAttributes(CClass*) {}
+void CBreakableTileManager::CTunableBreakableTileManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fPowerBeamRespawnTime", 0x24, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBombRespawnTime", 0x28, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMissileRespawnTime", 0x2c, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSuperMissileRespawnTime", 0x30, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombRespawnTime", 0x34, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fScrewAttackRespawnTime", 0x38, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWeightRespawnTime", 0x3c, (DefaultValue, 0.25f));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedBoostRespawnTime", 0x40, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChainDestructionTimePerTile", 0x44, (DefaultValue, 0.05f));
-    DREAD_REFLECTED_FIELD(f32, "fRespawnTimeWhenDestroyedWithHyperBeam", 0x48, (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBeamRespawnTime", offsetof(CTunableBreakableTileManager, fPowerBeamRespawnTime), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBombRespawnTime", offsetof(CTunableBreakableTileManager, fBombRespawnTime), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMissileRespawnTime", offsetof(CTunableBreakableTileManager, fMissileRespawnTime), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSuperMissileRespawnTime", offsetof(CTunableBreakableTileManager, fSuperMissileRespawnTime), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombRespawnTime", offsetof(CTunableBreakableTileManager, fPowerBombRespawnTime), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fScrewAttackRespawnTime", offsetof(CTunableBreakableTileManager, fScrewAttackRespawnTime), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWeightRespawnTime", offsetof(CTunableBreakableTileManager, fWeightRespawnTime), (DefaultValue, 0.25f));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedBoostRespawnTime", offsetof(CTunableBreakableTileManager, fSpeedBoostRespawnTime), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChainDestructionTimePerTile", offsetof(CTunableBreakableTileManager, fChainDestructionTimePerTile), (DefaultValue, 0.05f));
+    DREAD_REFLECTED_FIELD(f32, "fRespawnTimeWhenDestroyedWithHyperBeam", offsetof(CTunableBreakableTileManager, fRespawnTimeWhenDestroyedWithHyperBeam), (DefaultValue, 5.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x50;
+bool CBreakableTileManager::CTunableBreakableTileManager::refl_Equals(const void*, const void*) { return false; }
+s32 CBreakableTileManager::CTunableBreakableTileManager::refl_Hash() { return -1; }
+const base::reflection::CType& CBreakableTileManager::CTunableBreakableTileManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableBreakableTileManager*>(obj)->refl_GetDynamicClass(); }
+void CBreakableTileManager::CTunableBreakableTileManager::refl_CopyConstruct(void*, const void*) {}
+void CBreakableTileManager::CTunableBreakableTileManager::refl_MoveConstruct(void*, const void*) {}
+void CBreakableTileManager::CTunableBreakableTileManager::refl_Destroy(void* obj) { static_cast<CTunableBreakableTileManager*>(obj)->~CTunableBreakableTileManager(); }
+void* CBreakableTileManager::CTunableBreakableTileManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CBreakableTileManager::CTunableBreakableTileManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CBreakableTileManager::CTunableBreakableTileManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableBreakableTileManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -64,5 +61,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CBreakableTileManager::CTunableBreakableTileManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CBreakableTileManager::CTunableBreakableTileManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CBreakableTileManager::CTunableBreakableTileManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop

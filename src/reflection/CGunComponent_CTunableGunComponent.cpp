@@ -9,49 +9,47 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CGunComponent.h"
+#include "reflected/CGunComponent/CTunableGunComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CGunComponent::CTunableGunComponent
-namespace CGunComponent::CTunableGunComponent { extern bool refl_fields_added asm("g_unk_7172726270"); }
-namespace CGunComponent::CTunableGunComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172726228"); }
-namespace CGunComponent::CTunableGunComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100837e98"); }
-namespace CGunComponent::CTunableGunComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172726270");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172726228");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100837e98");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CGunComponent::CTunableGunComponent::refl_AddAttributes(CClass*) {}
+void CGunComponent::CTunableGunComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombMinTimeToStartCharge", 0x24, (DefaultValue, 0.1f), (Description, "Min time to Start Recharge"));
-    DREAD_REFLECTED_FIELD(f32, "fNormalFireChargeMinTime", 0x28, (DefaultValue, 0.5f), (Description, "Min time to Start Charge Normal Beams"));
-    DREAD_REFLECTED_FIELD(f32, "fNormalFireChargeMaxTime", 0x2c, (DefaultValue, 1.0f), (Description, "Max time to End Charge Normal Beams"));
-    DREAD_REFLECTED_FIELD(f32, "fSPBFireChargeMinTime", 0x30, (DefaultValue, 0.0f), (Description, "Min time to Start Charge SPB"));
-    DREAD_REFLECTED_FIELD(f32, "fSPBFireChargeMaxTime", 0x34, (DefaultValue, 0.0f), (Description, "Max time to End Charge SPB"));
-    DREAD_REFLECTED_FIELD(f32, "fDiffusionFireChargeMinTime", 0x38, (DefaultValue, 0.0f), (Description, "Min time to Start Charge Diffusion Beams"));
-    DREAD_REFLECTED_FIELD(f32, "fDiffusionFireChargeMaxTime", 0x3c, (DefaultValue, 0.0f), (Description, "Max time to End Charge Diffusion Beams"));
-    DREAD_REFLECTED_FIELD(f32, "fIgnoreFireAfterChargeReleasedTime", 0x40, (DefaultValue, 0.2f), (Description, "Time after firing a charged beam that the fire input is ignored"));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombMinTimeToStartCharge", offsetof(CTunableGunComponent, fPowerBombMinTimeToStartCharge), (DefaultValue, 0.1f), (Description, "Min time to Start Recharge"));
+    DREAD_REFLECTED_FIELD(f32, "fNormalFireChargeMinTime", offsetof(CTunableGunComponent, fNormalFireChargeMinTime), (DefaultValue, 0.5f), (Description, "Min time to Start Charge Normal Beams"));
+    DREAD_REFLECTED_FIELD(f32, "fNormalFireChargeMaxTime", offsetof(CTunableGunComponent, fNormalFireChargeMaxTime), (DefaultValue, 1.0f), (Description, "Max time to End Charge Normal Beams"));
+    DREAD_REFLECTED_FIELD(f32, "fSPBFireChargeMinTime", offsetof(CTunableGunComponent, fSPBFireChargeMinTime), (DefaultValue, 0.0f), (Description, "Min time to Start Charge SPB"));
+    DREAD_REFLECTED_FIELD(f32, "fSPBFireChargeMaxTime", offsetof(CTunableGunComponent, fSPBFireChargeMaxTime), (DefaultValue, 0.0f), (Description, "Max time to End Charge SPB"));
+    DREAD_REFLECTED_FIELD(f32, "fDiffusionFireChargeMinTime", offsetof(CTunableGunComponent, fDiffusionFireChargeMinTime), (DefaultValue, 0.0f), (Description, "Min time to Start Charge Diffusion Beams"));
+    DREAD_REFLECTED_FIELD(f32, "fDiffusionFireChargeMaxTime", offsetof(CTunableGunComponent, fDiffusionFireChargeMaxTime), (DefaultValue, 0.0f), (Description, "Max time to End Charge Diffusion Beams"));
+    DREAD_REFLECTED_FIELD(f32, "fIgnoreFireAfterChargeReleasedTime", offsetof(CTunableGunComponent, fIgnoreFireAfterChargeReleasedTime), (DefaultValue, 0.2f), (Description, "Time after firing a charged beam that the fire input is ignored"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Gun");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CGunComponent::CTunableGunComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CGunComponent::CTunableGunComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CGunComponent::CTunableGunComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableGunComponent*>(obj)->refl_GetDynamicClass(); }
+void CGunComponent::CTunableGunComponent::refl_CopyConstruct(void*, const void*) {}
+void CGunComponent::CTunableGunComponent::refl_MoveConstruct(void*, const void*) {}
+void CGunComponent::CTunableGunComponent::refl_Destroy(void* obj) { static_cast<CTunableGunComponent*>(obj)->~CTunableGunComponent(); }
+void* CGunComponent::CTunableGunComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CGunComponent::CTunableGunComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CGunComponent::CTunableGunComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableGunComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -62,8 +60,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CGunComponent::CTunableGunComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CGunComponent::CTunableGunComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CGunComponent::CTunableGunComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CGunComponent
 void fn_71008388f8(CFunction* fn, const char* name);
@@ -71,9 +69,8 @@ void fn_71008389ac(CFunction* fn, const char* name);
 void fn_7100838a60(CFunction* fn, const char* name);
 void fn_7100838b14(CFunction* fn, const char* name);
 void fn_7100838bc8(CFunction* fn, const char* name);
-namespace CGunComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CGunComponent::refl_AddAttributes(CClass*) {}
+void CGunComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("AddPrimaryGun") {
         fn_71008388f8(fn, "AddPrimaryGun");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Add Primary Gun"));
@@ -100,21 +97,19 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x328;
+bool CGunComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CGunComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CGunComponent::refl_TypeOf(const void* obj) { return *static_cast<const CGunComponent*>(obj)->refl_GetDynamicClass(); }
+void CGunComponent::refl_Destroy(void* obj) { static_cast<CGunComponent*>(obj)->~CGunComponent(); }
+struct CGunComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CGunComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CGunComponent
-DREAD_REFLECTED_CLASS(CGunComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CGunComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

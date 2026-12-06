@@ -9,68 +9,66 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassShineonAIComponent.h"
+#include "reflected/CCharClassShineonAIComponent/CTunableCharClassShineonAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassShineonAIComponent
-namespace CCharClassShineonAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fSteeringAcceleration", 0x50c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSteeringSpeed", 0x510, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTargetDistanceToAccelerateCloseToTarget", 0x514, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCloseToTargetAcceleration", 0x518, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToTurn", 0x51c, (DefaultValue, 100.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassShineonAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassShineonAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fSteeringAcceleration", offsetof(CCharClassShineonAIComponent, fSteeringAcceleration), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSteeringSpeed", offsetof(CCharClassShineonAIComponent, fSteeringSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTargetDistanceToAccelerateCloseToTarget", offsetof(CCharClassShineonAIComponent, fMaxTargetDistanceToAccelerateCloseToTarget), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCloseToTargetAcceleration", offsetof(CCharClassShineonAIComponent, fCloseToTargetAcceleration), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToTurn", offsetof(CCharClassShineonAIComponent, fMaxDistanceToTurn), (DefaultValue, 100.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x520;
+bool CCharClassShineonAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassShineonAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassShineonAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassShineonAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassShineonAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassShineonAIComponent*>(obj)->~CCharClassShineonAIComponent(); }
+struct CCharClassShineonAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassShineonAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassShineonAIComponent
-DREAD_REFLECTED_CLASS(CCharClassShineonAIComponent, CCharClassBehaviorTreeAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassShineonAIComponent, CCharClassBehaviorTreeAIComponent);
+#pragma GCC diagnostic pop
 
 // CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent
-namespace CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent { extern bool refl_fields_added asm("g_unk_71727074c8"); }
-namespace CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71727074a0"); }
-namespace CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006be730"); }
-namespace CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71727074c8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727074a0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006be730");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", 0x24, (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassShineonAIComponent, fMotionSpeed), (DefaultValue, 400.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Shineon");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassShineonAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassShineonAIComponent*>(obj)->~CTunableCharClassShineonAIComponent(); }
+void* CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassShineonAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -81,5 +79,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassShineonAIComponent::CTunableCharClassShineonAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

@@ -9,43 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CTeamManager/CTunableTeamManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CTeamManager::CTunableTeamManager
-namespace CTeamManager::CTunableTeamManager { extern bool refl_fields_added asm("g_unk_7172a0c2a0"); }
-namespace CTeamManager::CTunableTeamManager { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0c270"); }
-namespace CTeamManager::CTunableTeamManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011a6394"); }
-namespace CTeamManager::CTunableTeamManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172a0c2a0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a0c270");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011a6394");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CTeamManager::CTunableTeamManager::refl_AddAttributes(CClass*) {}
+void CTeamManager::CTunableTeamManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fCoordinatedAttacksMinTime", 0x24, (DefaultValue, 0.0f), (ShowInConfig, false));
-    DREAD_REFLECTED_FIELD(f32, "fCoordinatedAttacksMaxTime", 0x28, (DefaultValue, 0.0f), (ShowInConfig, false));
+    DREAD_REFLECTED_FIELD(f32, "fCoordinatedAttacksMinTime", offsetof(CTunableTeamManager, fCoordinatedAttacksMinTime), (DefaultValue, 0.0f), (ShowInConfig, false));
+    DREAD_REFLECTED_FIELD(f32, "fCoordinatedAttacksMaxTime", offsetof(CTunableTeamManager, fCoordinatedAttacksMaxTime), (DefaultValue, 0.0f), (ShowInConfig, false));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "AI");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CTeamManager::CTunableTeamManager::refl_Equals(const void*, const void*) { return false; }
+s32 CTeamManager::CTunableTeamManager::refl_Hash() { return -1; }
+const base::reflection::CType& CTeamManager::CTunableTeamManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableTeamManager*>(obj)->refl_GetDynamicClass(); }
+void CTeamManager::CTunableTeamManager::refl_CopyConstruct(void*, const void*) {}
+void CTeamManager::CTunableTeamManager::refl_MoveConstruct(void*, const void*) {}
+void CTeamManager::CTunableTeamManager::refl_Destroy(void* obj) { static_cast<CTunableTeamManager*>(obj)->~CTunableTeamManager(); }
+void* CTeamManager::CTunableTeamManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CTeamManager::CTunableTeamManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CTeamManager::CTunableTeamManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableTeamManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,5 +53,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CTeamManager::CTunableTeamManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CTeamManager::CTunableTeamManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CTeamManager::CTunableTeamManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop

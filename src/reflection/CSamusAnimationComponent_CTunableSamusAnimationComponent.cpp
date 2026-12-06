@@ -9,46 +9,44 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSamusAnimationComponent.h"
+#include "reflected/CSamusAnimationComponent/CTunableSamusAnimationComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CSamusAnimationComponent::CTunableSamusAnimationComponent
-namespace CSamusAnimationComponent::CTunableSamusAnimationComponent { extern bool refl_fields_added asm("g_unk_717270e908"); }
-namespace CSamusAnimationComponent::CTunableSamusAnimationComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717270e8d0"); }
-namespace CSamusAnimationComponent::CTunableSamusAnimationComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007138f4"); }
-namespace CSamusAnimationComponent::CTunableSamusAnimationComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717270e908");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717270e8d0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007138f4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_AddAttributes(CClass*) {}
+void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fToRecoilBlendTime", 0x24, (DefaultValue, 0.03f));
-    DREAD_REFLECTED_FIELD(f32, "fFromRecoilBlendTime", 0x28, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fToAimBlendTime", 0x2c, (DefaultValue, 0.12f));
-    DREAD_REFLECTED_FIELD(f32, "fToDefaultBlendTime", 0x30, (DefaultValue, 0.12f));
-    DREAD_REFLECTED_FIELD(f32, "fRecoilTime", 0x34, (DefaultValue, 0.12f));
+    DREAD_REFLECTED_FIELD(f32, "fToRecoilBlendTime", offsetof(CTunableSamusAnimationComponent, fToRecoilBlendTime), (DefaultValue, 0.03f));
+    DREAD_REFLECTED_FIELD(f32, "fFromRecoilBlendTime", offsetof(CTunableSamusAnimationComponent, fFromRecoilBlendTime), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fToAimBlendTime", offsetof(CTunableSamusAnimationComponent, fToAimBlendTime), (DefaultValue, 0.12f));
+    DREAD_REFLECTED_FIELD(f32, "fToDefaultBlendTime", offsetof(CTunableSamusAnimationComponent, fToDefaultBlendTime), (DefaultValue, 0.12f));
+    DREAD_REFLECTED_FIELD(f32, "fRecoilTime", offsetof(CTunableSamusAnimationComponent, fRecoilTime), (DefaultValue, 0.12f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SamusAnimationComponent");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSamusAnimationComponent*>(obj)->refl_GetDynamicClass(); }
+void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_CopyConstruct(void*, const void*) {}
+void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_MoveConstruct(void*, const void*) {}
+void CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_Destroy(void* obj) { static_cast<CTunableSamusAnimationComponent*>(obj)->~CTunableSamusAnimationComponent(); }
+void* CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSamusAnimationComponent::CTunableSamusAnimationComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSamusAnimationComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -59,28 +57,25 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSamusAnimationComponent::CTunableSamusAnimationComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusAnimationComponent::CTunableSamusAnimationComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusAnimationComponent::CTunableSamusAnimationComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CSamusAnimationComponent
-namespace CSamusAnimationComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x540;
+void CSamusAnimationComponent::refl_AddAttributes(CClass*) {}
+void CSamusAnimationComponent::refl_AddFields(CClass*) {}
+bool CSamusAnimationComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusAnimationComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusAnimationComponent::refl_TypeOf(const void* obj) { return *static_cast<const CSamusAnimationComponent*>(obj)->refl_GetDynamicClass(); }
+void CSamusAnimationComponent::refl_Destroy(void* obj) { static_cast<CSamusAnimationComponent*>(obj)->~CSamusAnimationComponent(); }
+struct CSamusAnimationComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSamusAnimationComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSamusAnimationComponent
-DREAD_REFLECTED_CLASS(CSamusAnimationComponent, CAnimationComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusAnimationComponent, CAnimationComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -7,35 +7,32 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CTotalRechargeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CTotalRechargeComponent
-namespace CTotalRechargeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sRechargeFX", 0x550, (DefaultValue, "recharge"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(CStrId, "sEyeRFX", 0x548, (DefaultValue, "eyeglowr"), (Description, "fx id"));
-    DREAD_REFLECTED_FIELD(CStrId, "sEyeLFX", 0x540, (DefaultValue, "eyeglowl"), (Description, "fx id"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CTotalRechargeComponent::refl_AddAttributes(CClass*) {}
+void CTotalRechargeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sRechargeFX", offsetof(CTotalRechargeComponent, sRechargeFX), (DefaultValue, "recharge"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(CStrId, "sEyeRFX", offsetof(CTotalRechargeComponent, sEyeRFX), (DefaultValue, "eyeglowr"), (Description, "fx id"));
+    DREAD_REFLECTED_FIELD(CStrId, "sEyeLFX", offsetof(CTotalRechargeComponent, sEyeLFX), (DefaultValue, "eyeglowl"), (Description, "fx id"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x558;
+bool CTotalRechargeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CTotalRechargeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CTotalRechargeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTotalRechargeComponent*>(obj)->refl_GetDynamicClass(); }
+void CTotalRechargeComponent::refl_CopyConstruct(void*, const void*) {}
+void CTotalRechargeComponent::refl_MoveConstruct(void*, const void*) {}
+void CTotalRechargeComponent::refl_Destroy(void* obj) { static_cast<CTotalRechargeComponent*>(obj)->~CTotalRechargeComponent(); }
+void* CTotalRechargeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CTotalRechargeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CTotalRechargeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTotalRechargeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -46,8 +43,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CTotalRechargeComponent
-DREAD_REFLECTED_CLASS(CTotalRechargeComponent, CUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CTotalRechargeComponent, CUsableComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -9,43 +9,41 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassRinkaUnitComponent.h"
+#include "reflected/CCharClassRinkaUnitComponent/CTunableCharClassRinkaUnitComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent
-namespace CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent { extern bool refl_fields_added asm("g_unk_71726fca28"); }
-namespace CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726fc9f8"); }
-namespace CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710065d284"); }
-namespace CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726fca28");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726fc9f8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710065d284");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fPreparationTime", 0x24, (DefaultValue, 0.25f));
-    DREAD_REFLECTED_FIELD(f32, "fSpawnTime", 0x28, (DefaultValue, 0.6f));
+    DREAD_REFLECTED_FIELD(f32, "fPreparationTime", offsetof(CTunableCharClassRinkaUnitComponent, fPreparationTime), (DefaultValue, 0.25f));
+    DREAD_REFLECTED_FIELD(f32, "fSpawnTime", offsetof(CTunableCharClassRinkaUnitComponent, fSpawnTime), (DefaultValue, 0.6f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "RinkaUnit");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassRinkaUnitComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassRinkaUnitComponent*>(obj)->~CTunableCharClassRinkaUnitComponent(); }
+void* CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassRinkaUnitComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,24 +54,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaUnitComponent::CTunableCharClassRinkaUnitComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassRinkaUnitComponent
-namespace CCharClassRinkaUnitComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x58;
+void CCharClassRinkaUnitComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRinkaUnitComponent::refl_AddFields(CClass*) {}
+bool CCharClassRinkaUnitComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRinkaUnitComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRinkaUnitComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassRinkaUnitComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRinkaUnitComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassRinkaUnitComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassRinkaUnitComponent::refl_Destroy(void* obj) { static_cast<CCharClassRinkaUnitComponent*>(obj)->~CCharClassRinkaUnitComponent(); }
+void* CCharClassRinkaUnitComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassRinkaUnitComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassRinkaUnitComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassRinkaUnitComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -84,5 +80,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassRinkaUnitComponent
-DREAD_REFLECTED_CLASS(CCharClassRinkaUnitComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaUnitComponent, CCharClassComponent);

@@ -13,46 +13,44 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSpecialEnergyComponent.h"
+#include "reflected/CSpecialEnergyComponent/CTunableSpecialEnergyComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CSpecialEnergyComponent::CTunableSpecialEnergyComponent
-namespace CSpecialEnergyComponent::CTunableSpecialEnergyComponent { extern bool refl_fields_added asm("g_unk_71727457b0"); }
-namespace CSpecialEnergyComponent::CTunableSpecialEnergyComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172745770"); }
-namespace CSpecialEnergyComponent::CTunableSpecialEnergyComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a1e21c"); }
-namespace CSpecialEnergyComponent::CTunableSpecialEnergyComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71727457b0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172745770");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a1e21c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_AddAttributes(CClass*) {}
+void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fTimeToStartEnergyRecover", 0x24, (DefaultValue, 0.25f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergy", 0x28, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyGhostDash", 0x2c, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyOpticalCamuflage", 0x30, (DefaultValue, 6.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyOpticalCamuflageNotMoving", 0x34, (DefaultValue, 12.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergySonar", 0x38, (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToStartEnergyRecover", offsetof(CTunableSpecialEnergyComponent, fTimeToStartEnergyRecover), (DefaultValue, 0.25f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergy", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergy), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyGhostDash", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergyGhostDash), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyOpticalCamuflage", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergyOpticalCamuflage), (DefaultValue, 6.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergyOpticalCamuflageNotMoving", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergyOpticalCamuflageNotMoving), (DefaultValue, 12.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRecoverAllEnergySonar", offsetof(CTunableSpecialEnergyComponent, fTimeToRecoverAllEnergySonar), (DefaultValue, 1.5f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSpecialEnergyComponent*>(obj)->refl_GetDynamicClass(); }
+void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_CopyConstruct(void*, const void*) {}
+void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_MoveConstruct(void*, const void*) {}
+void CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_Destroy(void* obj) { static_cast<CTunableSpecialEnergyComponent*>(obj)->~CTunableSpecialEnergyComponent(); }
+void* CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSpecialEnergyComponent::CTunableSpecialEnergyComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSpecialEnergyComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,8 +61,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSpecialEnergyComponent::CTunableSpecialEnergyComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSpecialEnergyComponent::CTunableSpecialEnergyComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSpecialEnergyComponent::CTunableSpecialEnergyComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CSpecialEnergyComponent
 void fn_7100a1eff8(CFunction* fn, const char* name);
@@ -76,9 +74,8 @@ void fn_7100a1f228(CFunction* fn, const char* name);
 void fn_71000e8180(CVariable* field, u64 index);
 base::reflection::CTypedValue fn_7100a203a8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100a1f3a4(CFunction* fn, const char* name);
-namespace CSpecialEnergyComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CSpecialEnergyComponent::refl_AddAttributes(CClass*) {}
+void CSpecialEnergyComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("Fill") {
         fn_7100a1eff8(fn, "Fill");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("Fill energy tanks"));
@@ -99,21 +96,19 @@ void refl_AddFields(CClass* cls) {
         fn_7100a1f3a4(fn, "_m_bSpecialEnergyLocked_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSpecialEnergyLocked", (DefaultValue, false), (Description, "special energy locked"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xd8;
+bool CSpecialEnergyComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSpecialEnergyComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSpecialEnergyComponent::refl_TypeOf(const void* obj) { return *static_cast<const CSpecialEnergyComponent*>(obj)->refl_GetDynamicClass(); }
+void CSpecialEnergyComponent::refl_Destroy(void* obj) { static_cast<CSpecialEnergyComponent*>(obj)->~CSpecialEnergyComponent(); }
+struct CSpecialEnergyComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSpecialEnergyComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSpecialEnergyComponent
-DREAD_REFLECTED_CLASS(CSpecialEnergyComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CSpecialEnergyComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

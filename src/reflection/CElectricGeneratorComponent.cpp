@@ -13,34 +13,31 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CElectricGeneratorComponent.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CElectricGeneratorComponent
-namespace CElectricGeneratorComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CElectricGeneratorComponent::EBlackOutZone", "eBlackOutZone", 0x578, (DefaultValue, 2));
-    DREAD_REFLECTED_FIELD(CStrId, "sOnEnterUseLuaCallback", 0x570, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CElectricGeneratorComponent::refl_AddAttributes(CClass*) {}
+void CElectricGeneratorComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("CElectricGeneratorComponent::EBlackOutZone", "eBlackOutZone", offsetof(CElectricGeneratorComponent, eBlackOutZone), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD(CStrId, "sOnEnterUseLuaCallback", offsetof(CElectricGeneratorComponent, sOnEnterUseLuaCallback), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field2 = AddReflectedField(cls, CStrId("vAffectedSubAreas", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x540, -1, -1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x590;
+bool CElectricGeneratorComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CElectricGeneratorComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CElectricGeneratorComponent::refl_TypeOf(const void* obj) { return *static_cast<const CElectricGeneratorComponent*>(obj)->refl_GetDynamicClass(); }
+void CElectricGeneratorComponent::refl_CopyConstruct(void*, const void*) {}
+void CElectricGeneratorComponent::refl_MoveConstruct(void*, const void*) {}
+void CElectricGeneratorComponent::refl_Destroy(void* obj) { static_cast<CElectricGeneratorComponent*>(obj)->~CElectricGeneratorComponent(); }
+void* CElectricGeneratorComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CElectricGeneratorComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CElectricGeneratorComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CElectricGeneratorComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +48,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CElectricGeneratorComponent
-DREAD_REFLECTED_CLASS(CElectricGeneratorComponent, CUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CElectricGeneratorComponent, CUsableComponent);
+#pragma GCC diagnostic pop

@@ -13,46 +13,44 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CHeatableShieldComponent.h"
+#include "reflected/CHeatableShieldComponent/CTunableHeatableShield.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 // CHeatableShieldComponent::CTunableHeatableShield
-namespace CHeatableShieldComponent::CTunableHeatableShield { extern bool refl_fields_added asm("g_unk_7172729370"); }
-namespace CHeatableShieldComponent::CTunableHeatableShield { extern base::tunable::CTunable refl_tunable asm("g_unk_7172729300"); }
-namespace CHeatableShieldComponent::CTunableHeatableShield { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710086a398"); }
-namespace CHeatableShieldComponent::CTunableHeatableShield {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172729370");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172729300");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710086a398");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CHeatableShieldComponent::CTunableHeatableShield::refl_AddAttributes(CClass*) {}
+void CHeatableShieldComponent::CTunableHeatableShield::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sFunction", 0x28, (DefaultValue, "S"), (Description, "Function for the heat"));
-    DREAD_REFLECTED_FIELD(f32, "fHeatRecoveredPerSecond", 0x58, (DefaultValue, 0.2f), (Description, "Heat recovered per second"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", 0x5c, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(f32, "fHeatIncrementFactor", 0x60, (DefaultValue, 1.0f), (Description, "Heat increment factor"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxRGBColor", 0x64, (DefaultValue, 1.0f), (Description, "Maximum value of red, green or blue [0..1]"));
-    DREAD_REFLECTED_FIELD(f32, "fStartEmmitingParticlesOnHeat", 0x68, (DefaultValue, 0.0f), (Description, "Heat value that when reached causes the heat particles to be spawned."));
-    DREAD_REFLECTED_FIELD(f32, "fStopEmmitingParticlesOnCooldown", 0x6c, (DefaultValue, 0.1f), (Description, "Heat value that when reduced to from a higher point causes the heat particles to be despawned."));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sFunction", offsetof(CTunableHeatableShield, sFunction), (DefaultValue, "S"), (Description, "Function for the heat"));
+    DREAD_REFLECTED_FIELD(f32, "fHeatRecoveredPerSecond", offsetof(CTunableHeatableShield, fHeatRecoveredPerSecond), (DefaultValue, 0.2f), (Description, "Heat recovered per second"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToStartHeatRecover", offsetof(CTunableHeatableShield, fTimeToStartHeatRecover), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(f32, "fHeatIncrementFactor", offsetof(CTunableHeatableShield, fHeatIncrementFactor), (DefaultValue, 1.0f), (Description, "Heat increment factor"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxRGBColor", offsetof(CTunableHeatableShield, fMaxRGBColor), (DefaultValue, 1.0f), (Description, "Maximum value of red, green or blue [0..1]"));
+    DREAD_REFLECTED_FIELD(f32, "fStartEmmitingParticlesOnHeat", offsetof(CTunableHeatableShield, fStartEmmitingParticlesOnHeat), (DefaultValue, 0.0f), (Description, "Heat value that when reached causes the heat particles to be spawned."));
+    DREAD_REFLECTED_FIELD(f32, "fStopEmmitingParticlesOnCooldown", offsetof(CTunableHeatableShield, fStopEmmitingParticlesOnCooldown), (DefaultValue, 0.1f), (Description, "Heat value that when reduced to from a higher point causes the heat particles to be despawned."));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool CHeatableShieldComponent::CTunableHeatableShield::refl_Equals(const void*, const void*) { return false; }
+s32 CHeatableShieldComponent::CTunableHeatableShield::refl_Hash() { return -1; }
+const base::reflection::CType& CHeatableShieldComponent::CTunableHeatableShield::refl_TypeOf(const void* obj) { return *static_cast<const CTunableHeatableShield*>(obj)->refl_GetDynamicClass(); }
+void CHeatableShieldComponent::CTunableHeatableShield::refl_CopyConstruct(void*, const void*) {}
+void CHeatableShieldComponent::CTunableHeatableShield::refl_MoveConstruct(void*, const void*) {}
+void CHeatableShieldComponent::CTunableHeatableShield::refl_Destroy(void* obj) { static_cast<CTunableHeatableShield*>(obj)->~CTunableHeatableShield(); }
+void* CHeatableShieldComponent::CTunableHeatableShield::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CHeatableShieldComponent::CTunableHeatableShield::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CHeatableShieldComponent::CTunableHeatableShield::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableHeatableShield);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,8 +61,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CHeatableShieldComponent::CTunableHeatableShield
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CHeatableShieldComponent::CTunableHeatableShield, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CHeatableShieldComponent::CTunableHeatableShield, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CHeatableShieldComponent
 base::reflection::CTypedValue fn_710086ce20(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -72,9 +70,8 @@ void fn_710086cb28(CFunction* fn);
 base::reflection::CTypedValue fn_710086d4f8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100500260(CFunction* fn);
 base::reflection::CTypedValue fn_710086d530(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CHeatableShieldComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CHeatableShieldComponent::refl_AddAttributes(CClass*) {}
+void CHeatableShieldComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("CreateShield") {
         DREAD_REFLECTED_FUNCTION_DESCRIPTION("CreateShield", &base::reflection::TypeObject<void>::object, ByValue, fn_710086ce20);
         fn_710086cb28(fn);
@@ -88,21 +85,19 @@ void refl_AddFields(CClass* cls) {
         fn_7100500260(fn);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x278;
+bool CHeatableShieldComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CHeatableShieldComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CHeatableShieldComponent::refl_TypeOf(const void* obj) { return *static_cast<const CHeatableShieldComponent*>(obj)->refl_GetDynamicClass(); }
+void CHeatableShieldComponent::refl_Destroy(void* obj) { static_cast<CHeatableShieldComponent*>(obj)->~CHeatableShieldComponent(); }
+struct CHeatableShieldComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CHeatableShieldComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CHeatableShieldComponent
-DREAD_REFLECTED_CLASS(CHeatableShieldComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CHeatableShieldComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

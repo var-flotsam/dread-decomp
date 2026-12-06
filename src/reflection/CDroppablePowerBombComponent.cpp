@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CDroppablePowerBombComponent.h"
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();
 
@@ -25,9 +22,8 @@ base::reflection::CTypedValue fn_71007bd9e8(void* data, void* object, base::refl
 void fn_71007bd3e8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71007bdb68(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007bd564(CFunction* fn, const char* name);
-namespace CDroppablePowerBombComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CDroppablePowerBombComponent::refl_AddAttributes(CClass*) {}
+void CDroppablePowerBombComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sItemMax_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_71007bd9e8);
     DREAD_REFLECTED_FUNCTION("_sItemMax_SetterFunction")
         fn_71007bd3e8(fn, "_sItemMax_SetterFunction");
@@ -37,17 +33,16 @@ void refl_AddFields(CClass* cls) {
         fn_71007bd564(fn, "_sItemCurrent_SetterFunction");
     DREAD_REFLECTED_PROPERTY(CStrId, "sItemCurrent", (DefaultValue, ""), (Description, "Inventory item current"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xc8;
+bool CDroppablePowerBombComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDroppablePowerBombComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDroppablePowerBombComponent::refl_TypeOf(const void* obj) { return *static_cast<const CDroppablePowerBombComponent*>(obj)->refl_GetDynamicClass(); }
+void CDroppablePowerBombComponent::refl_CopyConstruct(void*, const void*) {}
+void CDroppablePowerBombComponent::refl_MoveConstruct(void*, const void*) {}
+void CDroppablePowerBombComponent::refl_Destroy(void* obj) { static_cast<CDroppablePowerBombComponent*>(obj)->~CDroppablePowerBombComponent(); }
+void* CDroppablePowerBombComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CDroppablePowerBombComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CDroppablePowerBombComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDroppablePowerBombComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -58,5 +53,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CDroppablePowerBombComponent
-DREAD_REFLECTED_CLASS(CDroppablePowerBombComponent, CDroppableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CDroppablePowerBombComponent, CDroppableComponent);

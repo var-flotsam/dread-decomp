@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassMushroomPlatformComponent.h"
 #include "reflected/CMushroomPlatformComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
@@ -15,23 +16,21 @@ using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 
 // CCharClassMushroomPlatformComponent
-namespace CCharClassMushroomPlatformComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fTimeToRetract", 0xa4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRetractedTime", 0xa8, (DefaultValue, 5.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassMushroomPlatformComponent::refl_AddAttributes(CClass*) {}
+void CCharClassMushroomPlatformComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fTimeToRetract", offsetof(CCharClassMushroomPlatformComponent, fTimeToRetract), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRetractedTime", offsetof(CCharClassMushroomPlatformComponent, fRetractedTime), (DefaultValue, 5.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj);
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj);
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb0;
+bool CCharClassMushroomPlatformComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassMushroomPlatformComponent::refl_Hash() { return -1; }
+void CCharClassMushroomPlatformComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassMushroomPlatformComponent::refl_MoveConstruct(void*, const void*) {}
+void* CCharClassMushroomPlatformComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassMushroomPlatformComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassMushroomPlatformComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassMushroomPlatformComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -42,8 +41,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassMushroomPlatformComponent
-DREAD_REFLECTED_CLASS(CCharClassMushroomPlatformComponent, CCharClassLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassMushroomPlatformComponent, CCharClassLifeComponent);
+#pragma GCC diagnostic pop
 
 // CMushroomPlatformComponent
 #pragma GCC diagnostic push

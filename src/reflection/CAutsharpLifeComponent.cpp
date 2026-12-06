@@ -5,29 +5,23 @@
 // descriptor points to (those of a known uniform shape defined, the others declared) and the
 // attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/CAutsharpLifeComponent.h"
 using base::reflection::CClass;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CAutsharpLifeComponent
-namespace CAutsharpLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x288;
+void CAutsharpLifeComponent::refl_AddAttributes(CClass*) {}
+void CAutsharpLifeComponent::refl_AddFields(CClass*) {}
+bool CAutsharpLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CAutsharpLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CAutsharpLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CAutsharpLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CAutsharpLifeComponent::refl_Destroy(void* obj) { static_cast<CAutsharpLifeComponent*>(obj)->~CAutsharpLifeComponent(); }
+struct CAutsharpLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CAutsharpLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CAutsharpLifeComponent
-DREAD_REFLECTED_CLASS(CAutsharpLifeComponent, CEnemyLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CAutsharpLifeComponent, CEnemyLifeComponent);

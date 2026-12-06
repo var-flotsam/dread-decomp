@@ -10,80 +10,78 @@
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassHecathonAIComponent.h"
+#include "reflected/CCharClassHecathonAIComponent/CTunableCharClassHecathoAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassHecathonAIComponent
-namespace CCharClassHecathonAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CCharClassHecathonAIComponent::ESubspecies", "eSubspecies", 0x50c, (DefaultValue, 2147483647));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassHecathonAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassHecathonAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("CCharClassHecathonAIComponent::ESubspecies", "eSubspecies", offsetof(CCharClassHecathonAIComponent, eSubspecies), (DefaultValue, 2147483647));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x510;
+bool CCharClassHecathonAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassHecathonAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassHecathonAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassHecathonAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassHecathonAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassHecathonAIComponent*>(obj)->~CCharClassHecathonAIComponent(); }
+struct CCharClassHecathonAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassHecathonAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassHecathonAIComponent
-DREAD_REFLECTED_CLASS(CCharClassHecathonAIComponent, CCharClassBehaviorTreeAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassHecathonAIComponent, CCharClassBehaviorTreeAIComponent);
+#pragma GCC diagnostic pop
 
 // CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent
-namespace CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent { extern bool refl_fields_added asm("g_unk_71726e8d68"); }
-namespace CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e8d00"); }
-namespace CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005a7384"); }
-namespace CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726e8d68");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726e8d00");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005a7384");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fTimeToGoPatrol", 0x24, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPatrolEatPreparationTime", 0x28, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFeedAnimPreparationTime", 0x2c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fStopFeedAnimPreparationTime", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPatrolEatDurationMin", 0x34, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPatrolEatDurationMax", 0x38, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPatrolEatCooldownMin", 0x3c, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPatrolEatCooldownMax", 0x40, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToPlanktonDamage", 0x44, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExtraDistanceDamage", 0x48, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToNoticeOtherHecathons", 0x4c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToChangeBetweenModes", 0x50, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToAdjustDir", 0x54, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fDistToEndPathToAttack", 0x58, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToChangeSpeed", 0x5c, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fSpeedFactor", 0x60, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToEat", 0x64, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToGoPatrol", offsetof(CTunableCharClassHecathoAIComponent, fTimeToGoPatrol), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPatrolEatPreparationTime", offsetof(CTunableCharClassHecathoAIComponent, fPatrolEatPreparationTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFeedAnimPreparationTime", offsetof(CTunableCharClassHecathoAIComponent, fFeedAnimPreparationTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fStopFeedAnimPreparationTime", offsetof(CTunableCharClassHecathoAIComponent, fStopFeedAnimPreparationTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPatrolEatDurationMin", offsetof(CTunableCharClassHecathoAIComponent, fPatrolEatDurationMin), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPatrolEatDurationMax", offsetof(CTunableCharClassHecathoAIComponent, fPatrolEatDurationMax), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPatrolEatCooldownMin", offsetof(CTunableCharClassHecathoAIComponent, fPatrolEatCooldownMin), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPatrolEatCooldownMax", offsetof(CTunableCharClassHecathoAIComponent, fPatrolEatCooldownMax), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToPlanktonDamage", offsetof(CTunableCharClassHecathoAIComponent, fTimeToPlanktonDamage), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExtraDistanceDamage", offsetof(CTunableCharClassHecathoAIComponent, fExtraDistanceDamage), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToNoticeOtherHecathons", offsetof(CTunableCharClassHecathoAIComponent, fDistanceToNoticeOtherHecathons), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToChangeBetweenModes", offsetof(CTunableCharClassHecathoAIComponent, fTimeToChangeBetweenModes), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToAdjustDir", offsetof(CTunableCharClassHecathoAIComponent, fTimeToAdjustDir), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fDistToEndPathToAttack", offsetof(CTunableCharClassHecathoAIComponent, fDistToEndPathToAttack), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToChangeSpeed", offsetof(CTunableCharClassHecathoAIComponent, fTimeToChangeSpeed), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fSpeedFactor", offsetof(CTunableCharClassHecathoAIComponent, fSpeedFactor), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToEat", offsetof(CTunableCharClassHecathoAIComponent, fTimeToEat), (DefaultValue, 1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "HecathonAI");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassHecathoAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassHecathoAIComponent*>(obj)->~CTunableCharClassHecathoAIComponent(); }
+void* CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassHecathoAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -94,5 +92,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassHecathonAIComponent::CTunableCharClassHecathoAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

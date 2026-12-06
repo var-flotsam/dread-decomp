@@ -9,62 +9,57 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassSwifterAIComponent.h"
+#include "reflected/CCharClassSwifterAIComponent/CTunableCharClassSwifterAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassSwifterAIComponent
-namespace CCharClassSwifterAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x510;
+void CCharClassSwifterAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassSwifterAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassSwifterAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassSwifterAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSwifterAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSwifterAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSwifterAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassSwifterAIComponent*>(obj)->~CCharClassSwifterAIComponent(); }
+struct CCharClassSwifterAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSwifterAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassSwifterAIComponent
-DREAD_REFLECTED_CLASS(CCharClassSwifterAIComponent, CCharClassBehaviorTreeAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSwifterAIComponent, CCharClassBehaviorTreeAIComponent);
 
 // CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent
-namespace CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent { extern bool refl_fields_added asm("g_unk_7172708d50"); }
-namespace CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172708d28"); }
-namespace CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006ccd84"); }
-namespace CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172708d50");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172708d28");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006ccd84");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", 0x24, (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassSwifterAIComponent, fMotionSpeed), (DefaultValue, 100.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Swifter");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassSwifterAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassSwifterAIComponent*>(obj)->~CTunableCharClassSwifterAIComponent(); }
+void* CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassSwifterAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -75,5 +70,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSwifterAIComponent::CTunableCharClassSwifterAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

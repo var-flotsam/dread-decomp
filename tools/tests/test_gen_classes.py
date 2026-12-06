@@ -316,11 +316,11 @@ class Selection(unittest.TestCase):
         refl = ({"base::core::CRoot", "CMid"}, {"CLeaf": body})
         types = {**TYPES, "CLeaf::CInner": {"type": "CLeaf::CInner", "kind": "class", "parent": "", "size": "0x8"}}
         classes, errors = gc.selected(types, FIELDS, gc.NO_EXTRA, None, refl)
-        self.assertEqual(classes, ["CLeaf", "CMid", "base::core::CRoot"])  # not the nested class
+        self.assertEqual(classes, ["CLeaf", "CMid", "base::core::CRoot"])  # not the nested class: no source of it
         classes, errors = gc.selected(types, FIELDS, gc.NO_EXTRA, {"CMid", "CLeaf::CInner"}, refl)
         self.assertEqual(classes, ["CMid"])
         self.assertEqual(len(errors), 1)
-        self.assertIn("nested", errors[0])
+        self.assertIn("CLeaf::CInner: its reflection source does not convert", errors[0])
         self.assertEqual(gc.declared(types, ["CLeaf"]), ["base::core::CRoot", "CMid", "CLeaf"])
 
     def test_units_that_open_a_declared_class_namespace(self):
@@ -534,6 +534,95 @@ class NestedEnums(unittest.TestCase):
         # not seen: kept
         self.assertEqual(gr.without_nested_declarations(text, {"CMid": "reflected/CMid.h"}, {},
                                                         {"CLeaf": {"EMode"}}), text)
+
+
+class NestedClasses(unittest.TestCase):
+    """A reflected class nested in another (a CTunable* class in its host) is declared in its host's body and
+    defined in a header of its own; its statics go to the unit's scope."""
+    TYPES = {**TYPES, "CLeaf::CTunableLeaf": {"type": "CLeaf::CTunableLeaf", "kind": "class", "parent": "CMid",
+                                              "size": "0x20"}}
+    INNER = BLOCK.replace("CLeaf", "CLeaf::CTunableLeaf").replace("0x28", "0x20").replace(
+        '    DREAD_REFLECTED_FIELD(bool, "bOn", 0x1c, (DefaultValue, false));\n'
+        '    DREAD_REFLECTED_FIELD(s32, "iCount", 0x20, (DefaultValue, 0));\n', "")
+
+    def body(self, block):
+        return gc.CLASS_BLOCK.search(block).group(2)
+
+    def test_deps_and_header(self):
+        name = "CLeaf::CTunableLeaf"
+        self.assertEqual(gc.host(name, self.TYPES), "CLeaf")
+        self.assertIsNone(gc.host("CLeaf", self.TYPES))
+        self.assertEqual(gc.deps(name, self.TYPES), [name, "CMid", "base::core::CRoot", "CLeaf"])
+        self.assertEqual(gc.declared(self.TYPES, [name]), ["base::core::CRoot", "CMid", "CLeaf", name])
+        self.assertEqual(gc.nested_classes("CLeaf", self.TYPES), ["CTunableLeaf"])
+        self.assertEqual(gc.nested_classes("CLeaf", self.TYPES, ["CLeaf"]), [])
+        lines, _ = gc.class_lines(name, self.TYPES, FIELDS)
+        self.assertEqual(lines[0], "class CLeaf::CTunableLeaf : public CMid {")  # out of its host, no namespace
+        self.assertIn('static_assert(sizeof(CLeaf::CTunableLeaf) == 0x20, "CLeaf::CTunableLeaf size");', lines)
+        lines, _ = gc.class_lines("CLeaf", self.TYPES, FIELDS, nested=["CTunableLeaf"])
+        self.assertEqual(lines[2:4], ["    // The reflected classes nested in it, each defined in a header of its own.",
+                                      "    class CTunableLeaf;"])
+        text = gc.header(name, self.TYPES, FIELDS)
+        self.assertIn('#include "reflected/CLeaf.h"\n#include "reflected/CMid.h"\n', text)
+        self.assertEqual(gc.include_of(name), "reflected/CLeaf/CTunableLeaf.h")
+
+    def test_rule(self):
+        blocks = {"CLeaf": self.body(BLOCK), "CLeaf::CTunableLeaf": self.body(self.INNER)}
+        everyone = ["CLeaf", "CLeaf::CTunableLeaf", "CMid", "base::core::CRoot"]
+        # the host names its nested class (src/reflection/): a reflected class, declared in it
+        refl = ({"base::core::CRoot", "CMid"}, blocks, {"CLeaf": {"CTunableLeaf"}}, [])
+        self.assertEqual(gc.selected(self.TYPES, FIELDS, gc.NO_EXTRA, None, refl, destroys=set())[0], everyone)
+        # the nested class needs its host: a host that is left out takes it along
+        why = {}
+        refl = ({"base::core::CRoot", "CMid"}, blocks, {"CLeaf": {"CTunableLeaf", "SOther"}}, [])
+        self.assertEqual(gc.selected(self.TYPES, FIELDS, gc.NO_EXTRA, None, refl, why, destroys=set())[0],
+                         ["CMid", "base::core::CRoot"])
+        self.assertIn("CLeaf: src/reflection/ names a type nested in it (CLeaf::SOther)", why["CLeaf::CTunableLeaf"])
+        # a nested class that keeps the namespace form opens its host's namespace in a unit that sees the host
+        units = [gc.Unit("CLeaf.cpp", set(), {"CLeaf": "CMid", "CLeaf::CTunableLeaf": "CMid"}, set())]
+        self.assertEqual(gc.clashes({"base::core::CRoot", "CMid", "CLeaf"}, self.TYPES, units), {"CLeaf": "CLeaf.cpp"})
+        self.assertEqual(gc.clashes(set(everyone), self.TYPES, units), {})
+        # a class in a namespace of a reflected class's name (not nested in a reflected class) is left out
+        types = {**self.TYPES, "CLeaf::ns::CDeep": {"type": "CLeaf::ns::CDeep", "kind": "class", "parent": "",
+                                                   "size": "0x8"}}
+        self.assertIn("nested in a namespace", *gc.own_problems("CLeaf::ns::CDeep", types, FIELDS, gc.NO_EXTRA,
+                                                               set(), {}, {}, {}))
+
+    def test_statics_open_the_namespace_only_in_the_namespace_form(self):
+        text = ('namespace CLeaf::CTunableLeaf { extern bool refl_fields_added asm("g_unk_7100000010"); }\n'
+                'namespace CLeaf::CTunableLeaf { base::tunable::CTunable* refl_RegisterTunable'
+                + gr.TUNABLE_REGISTER_ARGS + ' asm("fn_7100000030"); }\nnamespace CLeaf::CTunableLeaf {\n')
+        self.assertEqual(gc.STATICS_LINE.findall(text), ["CLeaf::CTunableLeaf"] * 2)
+        unit = gc.Unit("CLeaf.cpp", {"CLeaf"}, {}, set(), statics={"CLeaf::CTunableLeaf"})
+        everyone = {"CLeaf", "CLeaf::CTunableLeaf", "CMid", "base::core::CRoot"}
+        self.assertEqual(gc.clashes(everyone, self.TYPES, [unit]), {})
+        self.assertEqual(gc.clashes(everyone - {"CLeaf::CTunableLeaf"}, self.TYPES, [unit]), {"CLeaf": "CLeaf.cpp"})
+
+    def test_statics_of_a_declared_class_at_the_unit_scope(self):
+        text = "\n".join([
+            "extern bool g_unk_7100000010;",
+            "extern bool g_unk_7100000020;",
+            "namespace A::CTunableA {",
+            "void refl_AddFields(CClass* cls) {",
+            "    if (g_unk_7100000010)",
+            "        return;",
+            "    g_unk_7100000010 = true;",
+            "}",
+            "}  // namespace A::CTunableA",
+            "namespace B {",
+            "void refl_AddFields(CClass* cls) {",
+            "    if (g_unk_7100000020)",
+            "        return;",
+            "    g_unk_7100000020 = true;",
+            "}",
+            "}  // namespace B"])
+        out = gr.class_statics_by_name(text, {"A::CTunableA"}).split("\n")
+        self.assertEqual(out[0], 'extern bool refl_fields_added asm("g_unk_7100000010");')
+        self.assertEqual(out[1], 'namespace B { extern bool refl_fields_added asm("g_unk_7100000020"); }')
+        self.assertEqual(out[4], "    if (refl_fields_added)")
+        # two declared classes' statics of one name in one unit: both keep their addresses
+        out = gr.class_statics_by_name(text, {"A::CTunableA", "B"})
+        self.assertEqual(out, text)
 
 
 if __name__ == "__main__":

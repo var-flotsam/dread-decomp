@@ -9,42 +9,39 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/base/input/CRumbleManager/CTunableRumbleManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // base::input::CRumbleManager::CTunableRumbleManager
-namespace base::input::CRumbleManager::CTunableRumbleManager { extern bool refl_fields_added asm("g_unk_7101d58710"); }
-namespace base::input::CRumbleManager::CTunableRumbleManager { extern base::tunable::CTunable refl_tunable asm("g_unk_7101d586e8"); }
-namespace base::input::CRumbleManager::CTunableRumbleManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100072940"); }
-namespace base::input::CRumbleManager::CTunableRumbleManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7101d58710");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7101d586e8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100072940");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void base::input::CRumbleManager::CTunableRumbleManager::refl_AddAttributes(CClass*) {}
+void base::input::CRumbleManager::CTunableRumbleManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMainGain", 0x24, (DefaultValue, 1.0f), (Description, "Main Gain"));
+    DREAD_REFLECTED_FIELD(f32, "fMainGain", offsetof(CTunableRumbleManager, fMainGain), (DefaultValue, 1.0f), (Description, "Main Gain"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Rumble");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool base::input::CRumbleManager::CTunableRumbleManager::refl_Equals(const void*, const void*) { return false; }
+s32 base::input::CRumbleManager::CTunableRumbleManager::refl_Hash() { return -1; }
+const base::reflection::CType& base::input::CRumbleManager::CTunableRumbleManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableRumbleManager*>(obj)->refl_GetDynamicClass(); }
+void base::input::CRumbleManager::CTunableRumbleManager::refl_CopyConstruct(void*, const void*) {}
+void base::input::CRumbleManager::CTunableRumbleManager::refl_MoveConstruct(void*, const void*) {}
+void base::input::CRumbleManager::CTunableRumbleManager::refl_Destroy(void* obj) { static_cast<CTunableRumbleManager*>(obj)->~CTunableRumbleManager(); }
+void* base::input::CRumbleManager::CTunableRumbleManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* base::input::CRumbleManager::CTunableRumbleManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct base::input::CRumbleManager::CTunableRumbleManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableRumbleManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,8 +52,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace base::input::CRumbleManager::CTunableRumbleManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(base::input::CRumbleManager::CTunableRumbleManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(base::input::CRumbleManager::CTunableRumbleManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

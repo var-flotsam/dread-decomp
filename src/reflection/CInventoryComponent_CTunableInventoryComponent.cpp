@@ -13,23 +13,20 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CInventoryComponent.h"
+#include "reflected/CInventoryComponent/CTunableInventoryComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CInventoryComponent::CTunableInventoryComponent
-namespace CInventoryComponent::CTunableInventoryComponent { extern bool refl_fields_added asm("g_unk_7172a09290"); }
+extern bool refl_fields_added asm("g_unk_7172a09290");
 base::reflection::CTypedValue fn_7101149248(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710113ff7c(CFunction* fn, const char* name);
-namespace CInventoryComponent::CTunableInventoryComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09268"); }
-namespace CInventoryComponent::CTunableInventoryComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011400f8"); }
-namespace CInventoryComponent::CTunableInventoryComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a09268");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71011400f8");
+void CInventoryComponent::CTunableInventoryComponent::refl_AddAttributes(CClass*) {}
+void CInventoryComponent::CTunableInventoryComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
@@ -41,17 +38,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_PROPERTY(s32, "iMaxNumMissiles", (DefaultValue, 100), (ShowInConfig, true), (Description, "Max missiles"), (MinValueI, 0), (MaxValueI, 500), (ControlIntStep, 1), (InternalTag, "General"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CInventoryComponent::CTunableInventoryComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CInventoryComponent::CTunableInventoryComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CInventoryComponent::CTunableInventoryComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableInventoryComponent*>(obj)->refl_GetDynamicClass(); }
+void CInventoryComponent::CTunableInventoryComponent::refl_CopyConstruct(void*, const void*) {}
+void CInventoryComponent::CTunableInventoryComponent::refl_MoveConstruct(void*, const void*) {}
+void CInventoryComponent::CTunableInventoryComponent::refl_Destroy(void* obj) { static_cast<CTunableInventoryComponent*>(obj)->~CTunableInventoryComponent(); }
+void* CInventoryComponent::CTunableInventoryComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CInventoryComponent::CTunableInventoryComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CInventoryComponent::CTunableInventoryComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableInventoryComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -62,16 +58,14 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CInventoryComponent::CTunableInventoryComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CInventoryComponent::CTunableInventoryComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CInventoryComponent::CTunableInventoryComponent, base::tunable::CTunable);
 
 // CInventoryComponent
 void fn_7101140d84(CFunction* fn, const char* name);
 void fn_7101140f00(CFunction* fn, const char* name);
 void fn_7101140fb4(CFunction* fn, const char* name);
-namespace CInventoryComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CInventoryComponent::refl_AddAttributes(CClass*) {}
+void CInventoryComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("BindToGameBlackboard") {
         fn_7101140d84(fn, "BindToGameBlackboard");
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Bind an inventory component to a blackboard section");
@@ -84,18 +78,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("GetItemAmount")
         fn_7101140fb4(fn, "GetItemAmount");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb8;
+bool CInventoryComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CInventoryComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CInventoryComponent::refl_TypeOf(const void* obj) { return *static_cast<const CInventoryComponent*>(obj)->refl_GetDynamicClass(); }
+void CInventoryComponent::refl_Destroy(void* obj) { static_cast<CInventoryComponent*>(obj)->~CInventoryComponent(); }
+struct CInventoryComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CInventoryComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CInventoryComponent
-DREAD_REFLECTED_CLASS(CInventoryComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CInventoryComponent, CComponent);

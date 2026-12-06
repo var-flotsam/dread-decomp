@@ -9,44 +9,41 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSubAreaManager/CTunableSubAreaManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CSubAreaManager::CTunableSubAreaManager
-namespace CSubAreaManager::CTunableSubAreaManager { extern bool refl_fields_added asm("g_unk_71729da8a8"); }
-namespace CSubAreaManager::CTunableSubAreaManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71729da878"); }
-namespace CSubAreaManager::CTunableSubAreaManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100edff64"); }
-namespace CSubAreaManager::CTunableSubAreaManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71729da8a8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71729da878");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100edff64");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSubAreaManager::CTunableSubAreaManager::refl_AddAttributes(CClass*) {}
+void CSubAreaManager::CTunableSubAreaManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMaxFadeOutTimeLights", 0x28, (DefaultValue, 1.2f), (Description, "Time that the lights that are dissapearing in the previous subarea take to fade"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxFadeInTimeLights", 0x24, (DefaultValue, 0.9f), (Description, "Time that the lights that are appearing in the next subarea take to fade"));
-    DREAD_REFLECTED_FIELD(bool, "bKillPlayerOutsideScenario", 0x2c, (DefaultValue, false), (Description, "Tracks if the player cross the scenario boundaries and kills it"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxFadeOutTimeLights", offsetof(CTunableSubAreaManager, fMaxFadeOutTimeLights), (DefaultValue, 1.2f), (Description, "Time that the lights that are dissapearing in the previous subarea take to fade"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxFadeInTimeLights", offsetof(CTunableSubAreaManager, fMaxFadeInTimeLights), (DefaultValue, 0.9f), (Description, "Time that the lights that are appearing in the next subarea take to fade"));
+    DREAD_REFLECTED_FIELD(bool, "bKillPlayerOutsideScenario", offsetof(CTunableSubAreaManager, bKillPlayerOutsideScenario), (DefaultValue, false), (Description, "Tracks if the player cross the scenario boundaries and kills it"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SubAreaManager");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CSubAreaManager::CTunableSubAreaManager::refl_Equals(const void*, const void*) { return false; }
+s32 CSubAreaManager::CTunableSubAreaManager::refl_Hash() { return -1; }
+const base::reflection::CType& CSubAreaManager::CTunableSubAreaManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSubAreaManager*>(obj)->refl_GetDynamicClass(); }
+void CSubAreaManager::CTunableSubAreaManager::refl_CopyConstruct(void*, const void*) {}
+void CSubAreaManager::CTunableSubAreaManager::refl_MoveConstruct(void*, const void*) {}
+void CSubAreaManager::CTunableSubAreaManager::refl_Destroy(void* obj) { static_cast<CTunableSubAreaManager*>(obj)->~CTunableSubAreaManager(); }
+void* CSubAreaManager::CTunableSubAreaManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSubAreaManager::CTunableSubAreaManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSubAreaManager::CTunableSubAreaManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSubAreaManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -57,8 +54,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSubAreaManager::CTunableSubAreaManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSubAreaManager::CTunableSubAreaManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSubAreaManager::CTunableSubAreaManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

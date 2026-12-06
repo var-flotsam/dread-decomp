@@ -9,172 +9,170 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassLifeComponent.h"
+#include "reflected/CCharClassLifeComponent/CTunableCharClassLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassLifeComponent::CTunableCharClassLifeComponent
-namespace CCharClassLifeComponent::CTunableCharClassLifeComponent { extern bool refl_fields_added asm("g_unk_717272ff68"); }
-namespace CCharClassLifeComponent::CTunableCharClassLifeComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717272fd38"); }
-namespace CCharClassLifeComponent::CTunableCharClassLifeComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008bb96c"); }
-namespace CCharClassLifeComponent::CTunableCharClassLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717272ff68");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717272fd38");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008bb96c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fLifeArachnus", 0x24, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeArmadigger", 0x28, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAutclast", 0x2c, (DefaultValue, 1000.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Autclast life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Autool"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAutector", 0x30, (DefaultValue, 100.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Autector life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Autector"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAutomper", 0x34, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAutool", 0x38, (DefaultValue, 1.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Autool life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Autool"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAutsharp", 0x3c, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAutsniper", 0x40, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeBatalloon", 0x44, (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Batalloon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeBigFist", 0x48, (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Big fist life"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|BigFist"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeBigkranX", 0x4c, (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Bigkran life"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|BigkranX"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeBlindFly", 0x50, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCaterzilla", 0x54, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorCaves", 0x58, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorForest", 0x5c, (DefaultValue, 6000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorLaboratory", 0x60, (DefaultValue, 2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorMagma", 0x64, (DefaultValue, 2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorPlaceholder", 0x68, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorSanctuary", 0x6c, (DefaultValue, 10000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitCaves", 0x70, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitForest", 0x74, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitLaboratory", 0x78, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitMagma", 0x7c, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitPlaceholder", 0x80, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitSanctuary", 0x84, (DefaultValue, 2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommander", 0x88, (DefaultValue, 9000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderEnergyShards", 0x8c, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderSentenceSphere", 0x90, (DefaultValue, 250.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderStage1", 0x94, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderStage2", 0x98, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoRobotSoldier", 0x9c, (DefaultValue, 2250.0f), (ShowInConfig, true), (Description, "Chozo robot soldier life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoRobotSoldierAlternative", 0xa0, (DefaultValue, 4500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarrior", 0xa4, (DefaultValue, 4500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorElite", 0xa8, (DefaultValue, 5500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorWeak", 0xac, (DefaultValue, 4500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorX", 0xb0, (DefaultValue, 4500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorXElite", 0xb4, (DefaultValue, 5500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorXWeak", 0xb8, (DefaultValue, 4500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeChozoZombieX", 0xbc, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCooldownXBoss", 0xc0, (DefaultValue, 6000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCooldownXBossFireBall", 0xc4, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCooldownXBossWeakPoint", 0xc8, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCoreX", 0xcc, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeCoreXSuperQuetzoa", 0xd0, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDaivo", 0xd4, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDaivoSwarm", 0xd8, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDepthorn", 0xdc, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDizzean", 0xe0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDredhed", 0xe4, (DefaultValue, 250.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDropter", 0xe8, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeDummy", 0xec, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeEmmy", 0xf0, (DefaultValue, 1300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeFing", 0xf4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeFulmite", 0xf8, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeFulmiteBellyMine", 0xfc, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobbler", 0x100, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerChozoWarriorX", 0x104, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerCooldownX", 0x108, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerHydrogiga", 0x10c, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerKraid", 0x110, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerScorpius", 0x114, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerSuperGoliath", 0x118, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerSuperQuetzoa", 0x11c, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGoliath", 0x120, (DefaultValue, 1000.0f), (ShowInConfig, true), (Description, "Goliath life"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGoliathX", 0x124, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGooplot", 0x128, (DefaultValue, 100.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Gooplot life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Gooplot"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGooshocker", 0x12c, (DefaultValue, 300.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Gooshocker life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Gooshocker"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeGroundShocker", 0x130, (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Ground shocker life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeHecathon", 0x134, (DefaultValue, 1500.0f), (ShowInConfig, true), (Description, "Hecathon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeHydrogiga", 0x138, (DefaultValue, 3000.0f), (ShowInConfig, true), (Description, "Hydrogiga life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeHydrogigaBlockingTentacle", 0x13c, (DefaultValue, 2000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeHydrogigaPolyps", 0x140, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeIceflea", 0x144, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeInfester", 0x148, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeInfesterBall", 0x14c, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKlaida", 0x150, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKraid", 0x154, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKraidAcidBlobs", 0x158, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKraidBouncingCreatures", 0x15c, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKraidNail", 0x160, (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKraidStage1", 0x164, (DefaultValue, 1200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeKreep", 0x168, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeMagnetHusk", 0x16c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeNailong", 0x170, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeNailugger", 0x174, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeObsydomithon", 0x178, (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Obsydomithon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeOmnithon", 0x17c, (DefaultValue, 1500.0f), (ShowInConfig, true), (Description, "Omnithon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifePoisonFly", 0x180, (DefaultValue, 75.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Poison fly life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|PoisonFly"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeQuetshocker", 0x184, (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Quetshocker life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeQuetshockerEnergyWave", 0x188, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeQuetzoa", 0x18c, (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Quetzoa life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeQuetzoaX", 0x190, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRedenki", 0x194, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRinka", 0x198, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaCaves", 0x19c, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaForest", 0x1a0, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaLab", 0x1a4, (DefaultValue, 75.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaMagma", 0x1a8, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaSanc", 0x1ac, (DefaultValue, 125.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRockDiver", 0x1b0, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRodomithonX", 0x1b4, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeRodotuk", 0x1b8, (DefaultValue, 300.0f), (ShowInConfig, true), (Description, "Rodotuk life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSabotoru", 0x1bc, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSakai", 0x1c0, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSclawk", 0x1c4, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeScorpius", 0x1c8, (DefaultValue, 4000.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Scorpius life"), (MinValue, 0.0f), (MaxValue, 100000.0f), (ControlFloatStep, 10.0f), (InternalTag, "Bosses"), (InternalDevTag, "Bosses|Scorpius"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusSpit", 0x1cc, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusStage1", 0x1d0, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusTail", 0x1d4, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusTailPhase3", 0x1d8, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeScourge", 0x1dc, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeShakernaut", 0x1e0, (DefaultValue, 1500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSharpaw", 0x1e4, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeShelmit", 0x1e8, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeShelmitNaked", 0x1ec, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeShineon", 0x1f0, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSlidle", 0x1f4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSlugger", 0x1f8, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSluggerAcidBall", 0x1fc, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSpitclawk", 0x200, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSpittail", 0x204, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSunnap", 0x208, (DefaultValue, 300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSwarmer", 0x20c, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeSwifter", 0x210, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeTakumaku", 0x214, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeVulkran", 0x218, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeWarLotus", 0x21c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeXParasite", 0x220, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeYampa", 0x224, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeYamplotX", 0x228, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeYojimbee", 0x22c, (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeArachnus", offsetof(CTunableCharClassLifeComponent, fLifeArachnus), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeArmadigger", offsetof(CTunableCharClassLifeComponent, fLifeArmadigger), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAutclast", offsetof(CTunableCharClassLifeComponent, fLifeAutclast), (DefaultValue, 1000.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Autclast life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAutector", offsetof(CTunableCharClassLifeComponent, fLifeAutector), (DefaultValue, 100.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Autector life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Autector"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAutomper", offsetof(CTunableCharClassLifeComponent, fLifeAutomper), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAutool", offsetof(CTunableCharClassLifeComponent, fLifeAutool), (DefaultValue, 1.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Autool life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAutsharp", offsetof(CTunableCharClassLifeComponent, fLifeAutsharp), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAutsniper", offsetof(CTunableCharClassLifeComponent, fLifeAutsniper), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeBatalloon", offsetof(CTunableCharClassLifeComponent, fLifeBatalloon), (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Batalloon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeBigFist", offsetof(CTunableCharClassLifeComponent, fLifeBigFist), (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Big fist life"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|BigFist"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeBigkranX", offsetof(CTunableCharClassLifeComponent, fLifeBigkranX), (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Bigkran life"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|BigkranX"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeBlindFly", offsetof(CTunableCharClassLifeComponent, fLifeBlindFly), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCaterzilla", offsetof(CTunableCharClassLifeComponent, fLifeCaterzilla), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorCaves", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitArmorCaves), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorForest", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitArmorForest), (DefaultValue, 6000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorLaboratory", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitArmorLaboratory), (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorMagma", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitArmorMagma), (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorPlaceholder", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitArmorPlaceholder), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitArmorSanctuary", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitArmorSanctuary), (DefaultValue, 10000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitCaves", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitCaves), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitForest", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitForest), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitLaboratory", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitLaboratory), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitMagma", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitMagma), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitPlaceholder", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitPlaceholder), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCentralUnitSanctuary", offsetof(CTunableCharClassLifeComponent, fLifeCentralUnitSanctuary), (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommander", offsetof(CTunableCharClassLifeComponent, fLifeChozoCommander), (DefaultValue, 9000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderEnergyShards", offsetof(CTunableCharClassLifeComponent, fLifeChozoCommanderEnergyShards), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderSentenceSphere", offsetof(CTunableCharClassLifeComponent, fLifeChozoCommanderSentenceSphere), (DefaultValue, 250.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderStage1", offsetof(CTunableCharClassLifeComponent, fLifeChozoCommanderStage1), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoCommanderStage2", offsetof(CTunableCharClassLifeComponent, fLifeChozoCommanderStage2), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoRobotSoldier", offsetof(CTunableCharClassLifeComponent, fLifeChozoRobotSoldier), (DefaultValue, 2250.0f), (ShowInConfig, true), (Description, "Chozo robot soldier life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoRobotSoldierAlternative", offsetof(CTunableCharClassLifeComponent, fLifeChozoRobotSoldierAlternative), (DefaultValue, 4500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarrior", offsetof(CTunableCharClassLifeComponent, fLifeChozoWarrior), (DefaultValue, 4500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorElite", offsetof(CTunableCharClassLifeComponent, fLifeChozoWarriorElite), (DefaultValue, 5500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorWeak", offsetof(CTunableCharClassLifeComponent, fLifeChozoWarriorWeak), (DefaultValue, 4500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorX", offsetof(CTunableCharClassLifeComponent, fLifeChozoWarriorX), (DefaultValue, 4500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorXElite", offsetof(CTunableCharClassLifeComponent, fLifeChozoWarriorXElite), (DefaultValue, 5500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoWarriorXWeak", offsetof(CTunableCharClassLifeComponent, fLifeChozoWarriorXWeak), (DefaultValue, 4500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeChozoZombieX", offsetof(CTunableCharClassLifeComponent, fLifeChozoZombieX), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCooldownXBoss", offsetof(CTunableCharClassLifeComponent, fLifeCooldownXBoss), (DefaultValue, 6000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCooldownXBossFireBall", offsetof(CTunableCharClassLifeComponent, fLifeCooldownXBossFireBall), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCooldownXBossWeakPoint", offsetof(CTunableCharClassLifeComponent, fLifeCooldownXBossWeakPoint), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCoreX", offsetof(CTunableCharClassLifeComponent, fLifeCoreX), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeCoreXSuperQuetzoa", offsetof(CTunableCharClassLifeComponent, fLifeCoreXSuperQuetzoa), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDaivo", offsetof(CTunableCharClassLifeComponent, fLifeDaivo), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDaivoSwarm", offsetof(CTunableCharClassLifeComponent, fLifeDaivoSwarm), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDepthorn", offsetof(CTunableCharClassLifeComponent, fLifeDepthorn), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDizzean", offsetof(CTunableCharClassLifeComponent, fLifeDizzean), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDredhed", offsetof(CTunableCharClassLifeComponent, fLifeDredhed), (DefaultValue, 250.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDropter", offsetof(CTunableCharClassLifeComponent, fLifeDropter), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeDummy", offsetof(CTunableCharClassLifeComponent, fLifeDummy), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeEmmy", offsetof(CTunableCharClassLifeComponent, fLifeEmmy), (DefaultValue, 1300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeFing", offsetof(CTunableCharClassLifeComponent, fLifeFing), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeFulmite", offsetof(CTunableCharClassLifeComponent, fLifeFulmite), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeFulmiteBellyMine", offsetof(CTunableCharClassLifeComponent, fLifeFulmiteBellyMine), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobbler", offsetof(CTunableCharClassLifeComponent, fLifeGobbler), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerChozoWarriorX", offsetof(CTunableCharClassLifeComponent, fLifeGobblerChozoWarriorX), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerCooldownX", offsetof(CTunableCharClassLifeComponent, fLifeGobblerCooldownX), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerHydrogiga", offsetof(CTunableCharClassLifeComponent, fLifeGobblerHydrogiga), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerKraid", offsetof(CTunableCharClassLifeComponent, fLifeGobblerKraid), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerScorpius", offsetof(CTunableCharClassLifeComponent, fLifeGobblerScorpius), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerSuperGoliath", offsetof(CTunableCharClassLifeComponent, fLifeGobblerSuperGoliath), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGobblerSuperQuetzoa", offsetof(CTunableCharClassLifeComponent, fLifeGobblerSuperQuetzoa), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGoliath", offsetof(CTunableCharClassLifeComponent, fLifeGoliath), (DefaultValue, 1000.0f), (ShowInConfig, true), (Description, "Goliath life"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGoliathX", offsetof(CTunableCharClassLifeComponent, fLifeGoliathX), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGooplot", offsetof(CTunableCharClassLifeComponent, fLifeGooplot), (DefaultValue, 100.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Gooplot life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Gooplot"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGooshocker", offsetof(CTunableCharClassLifeComponent, fLifeGooshocker), (DefaultValue, 300.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Gooshocker life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|Gooshocker"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeGroundShocker", offsetof(CTunableCharClassLifeComponent, fLifeGroundShocker), (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Ground shocker life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeHecathon", offsetof(CTunableCharClassLifeComponent, fLifeHecathon), (DefaultValue, 1500.0f), (ShowInConfig, true), (Description, "Hecathon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeHydrogiga", offsetof(CTunableCharClassLifeComponent, fLifeHydrogiga), (DefaultValue, 3000.0f), (ShowInConfig, true), (Description, "Hydrogiga life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeHydrogigaBlockingTentacle", offsetof(CTunableCharClassLifeComponent, fLifeHydrogigaBlockingTentacle), (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeHydrogigaPolyps", offsetof(CTunableCharClassLifeComponent, fLifeHydrogigaPolyps), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeIceflea", offsetof(CTunableCharClassLifeComponent, fLifeIceflea), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeInfester", offsetof(CTunableCharClassLifeComponent, fLifeInfester), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeInfesterBall", offsetof(CTunableCharClassLifeComponent, fLifeInfesterBall), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKlaida", offsetof(CTunableCharClassLifeComponent, fLifeKlaida), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKraid", offsetof(CTunableCharClassLifeComponent, fLifeKraid), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKraidAcidBlobs", offsetof(CTunableCharClassLifeComponent, fLifeKraidAcidBlobs), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKraidBouncingCreatures", offsetof(CTunableCharClassLifeComponent, fLifeKraidBouncingCreatures), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKraidNail", offsetof(CTunableCharClassLifeComponent, fLifeKraidNail), (DefaultValue, 150.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKraidStage1", offsetof(CTunableCharClassLifeComponent, fLifeKraidStage1), (DefaultValue, 1200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeKreep", offsetof(CTunableCharClassLifeComponent, fLifeKreep), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeMagnetHusk", offsetof(CTunableCharClassLifeComponent, fLifeMagnetHusk), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeNailong", offsetof(CTunableCharClassLifeComponent, fLifeNailong), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeNailugger", offsetof(CTunableCharClassLifeComponent, fLifeNailugger), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeObsydomithon", offsetof(CTunableCharClassLifeComponent, fLifeObsydomithon), (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Obsydomithon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeOmnithon", offsetof(CTunableCharClassLifeComponent, fLifeOmnithon), (DefaultValue, 1500.0f), (ShowInConfig, true), (Description, "Omnithon life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifePoisonFly", offsetof(CTunableCharClassLifeComponent, fLifePoisonFly), (DefaultValue, 75.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Poison fly life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"), (InternalDevTag, "RegularEnemies|PoisonFly"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeQuetshocker", offsetof(CTunableCharClassLifeComponent, fLifeQuetshocker), (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Quetshocker life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeQuetshockerEnergyWave", offsetof(CTunableCharClassLifeComponent, fLifeQuetshockerEnergyWave), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeQuetzoa", offsetof(CTunableCharClassLifeComponent, fLifeQuetzoa), (DefaultValue, 500.0f), (ShowInConfig, true), (Description, "Quetzoa life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeQuetzoaX", offsetof(CTunableCharClassLifeComponent, fLifeQuetzoaX), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRedenki", offsetof(CTunableCharClassLifeComponent, fLifeRedenki), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRinka", offsetof(CTunableCharClassLifeComponent, fLifeRinka), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaCaves", offsetof(CTunableCharClassLifeComponent, fLifeRinkaCaves), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaForest", offsetof(CTunableCharClassLifeComponent, fLifeRinkaForest), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaLab", offsetof(CTunableCharClassLifeComponent, fLifeRinkaLab), (DefaultValue, 75.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaMagma", offsetof(CTunableCharClassLifeComponent, fLifeRinkaMagma), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRinkaSanc", offsetof(CTunableCharClassLifeComponent, fLifeRinkaSanc), (DefaultValue, 125.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRockDiver", offsetof(CTunableCharClassLifeComponent, fLifeRockDiver), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRodomithonX", offsetof(CTunableCharClassLifeComponent, fLifeRodomithonX), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeRodotuk", offsetof(CTunableCharClassLifeComponent, fLifeRodotuk), (DefaultValue, 300.0f), (ShowInConfig, true), (Description, "Rodotuk life"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "RegularEnemies"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSabotoru", offsetof(CTunableCharClassLifeComponent, fLifeSabotoru), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSakai", offsetof(CTunableCharClassLifeComponent, fLifeSakai), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSclawk", offsetof(CTunableCharClassLifeComponent, fLifeSclawk), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeScorpius", offsetof(CTunableCharClassLifeComponent, fLifeScorpius), (DefaultValue, 4000.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Scorpius life"), (MinValue, 0.0f), (MaxValue, 100000.0f), (ControlFloatStep, 10.0f), (InternalTag, "Bosses"), (InternalDevTag, "Bosses|Scorpius"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusSpit", offsetof(CTunableCharClassLifeComponent, fLifeScorpiusSpit), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusStage1", offsetof(CTunableCharClassLifeComponent, fLifeScorpiusStage1), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusTail", offsetof(CTunableCharClassLifeComponent, fLifeScorpiusTail), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeScorpiusTailPhase3", offsetof(CTunableCharClassLifeComponent, fLifeScorpiusTailPhase3), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeScourge", offsetof(CTunableCharClassLifeComponent, fLifeScourge), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeShakernaut", offsetof(CTunableCharClassLifeComponent, fLifeShakernaut), (DefaultValue, 1500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSharpaw", offsetof(CTunableCharClassLifeComponent, fLifeSharpaw), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeShelmit", offsetof(CTunableCharClassLifeComponent, fLifeShelmit), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeShelmitNaked", offsetof(CTunableCharClassLifeComponent, fLifeShelmitNaked), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeShineon", offsetof(CTunableCharClassLifeComponent, fLifeShineon), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSlidle", offsetof(CTunableCharClassLifeComponent, fLifeSlidle), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSlugger", offsetof(CTunableCharClassLifeComponent, fLifeSlugger), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSluggerAcidBall", offsetof(CTunableCharClassLifeComponent, fLifeSluggerAcidBall), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSpitclawk", offsetof(CTunableCharClassLifeComponent, fLifeSpitclawk), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSpittail", offsetof(CTunableCharClassLifeComponent, fLifeSpittail), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSunnap", offsetof(CTunableCharClassLifeComponent, fLifeSunnap), (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSwarmer", offsetof(CTunableCharClassLifeComponent, fLifeSwarmer), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeSwifter", offsetof(CTunableCharClassLifeComponent, fLifeSwifter), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeTakumaku", offsetof(CTunableCharClassLifeComponent, fLifeTakumaku), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeVulkran", offsetof(CTunableCharClassLifeComponent, fLifeVulkran), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeWarLotus", offsetof(CTunableCharClassLifeComponent, fLifeWarLotus), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeXParasite", offsetof(CTunableCharClassLifeComponent, fLifeXParasite), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeYampa", offsetof(CTunableCharClassLifeComponent, fLifeYampa), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeYamplotX", offsetof(CTunableCharClassLifeComponent, fLifeYamplotX), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeYojimbee", offsetof(CTunableCharClassLifeComponent, fLifeYojimbee), (DefaultValue, 100.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Life");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x230;
+bool CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassLifeComponent*>(obj)->~CTunableCharClassLifeComponent(); }
+void* CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassLifeComponent::CTunableCharClassLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -185,35 +183,35 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassLifeComponent::CTunableCharClassLifeComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassLifeComponent::CTunableCharClassLifeComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassLifeComponent::CTunableCharClassLifeComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassLifeComponent
-namespace CCharClassLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sLife", 0x58, (DefaultValue, ""), (Description, "Life of the enemy"));
-    DREAD_REFLECTED_FIELD(CStrId, "sImpactAnim", 0x60, (DefaultValue, ""), (Description, "Impact anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sImpactBackAnim", 0x68, (DefaultValue, ""), (Description, "Impact back anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDeadAnim", 0x70, (DefaultValue, ""), (Description, "Death anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDeadBackAnim", 0x78, (DefaultValue, ""), (Description, "Death back anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDeadAirAnim", 0x80, (DefaultValue, ""), (Description, "Death air anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDeadAirBackAnim", 0x88, (DefaultValue, ""), (Description, "Death air back anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDeadMeleeAnim", 0x90, (DefaultValue, ""), (Description, "Death melee anim"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDeadNoInstigatorAnim", 0x98, (DefaultValue, ""), (Description, "Death no instigator anim"));
-    DREAD_REFLECTED_FIELD(bool, "bDisableCollidersOnDead", 0xa0, (DefaultValue, true), (Description, "Disable colliders on dead"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sLife", offsetof(CCharClassLifeComponent, sLife), (DefaultValue, ""), (Description, "Life of the enemy"));
+    DREAD_REFLECTED_FIELD(CStrId, "sImpactAnim", offsetof(CCharClassLifeComponent, sImpactAnim), (DefaultValue, ""), (Description, "Impact anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sImpactBackAnim", offsetof(CCharClassLifeComponent, sImpactBackAnim), (DefaultValue, ""), (Description, "Impact back anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDeadAnim", offsetof(CCharClassLifeComponent, sDeadAnim), (DefaultValue, ""), (Description, "Death anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDeadBackAnim", offsetof(CCharClassLifeComponent, sDeadBackAnim), (DefaultValue, ""), (Description, "Death back anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDeadAirAnim", offsetof(CCharClassLifeComponent, sDeadAirAnim), (DefaultValue, ""), (Description, "Death air anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDeadAirBackAnim", offsetof(CCharClassLifeComponent, sDeadAirBackAnim), (DefaultValue, ""), (Description, "Death air back anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDeadMeleeAnim", offsetof(CCharClassLifeComponent, sDeadMeleeAnim), (DefaultValue, ""), (Description, "Death melee anim"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDeadNoInstigatorAnim", offsetof(CCharClassLifeComponent, sDeadNoInstigatorAnim), (DefaultValue, ""), (Description, "Death no instigator anim"));
+    DREAD_REFLECTED_FIELD(bool, "bDisableCollidersOnDead", offsetof(CCharClassLifeComponent, bDisableCollidersOnDead), (DefaultValue, true), (Description, "Disable colliders on dead"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xa8;
+bool CCharClassLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassLifeComponent*>(obj)->~CCharClassLifeComponent(); }
+void* CCharClassLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -224,5 +222,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassLifeComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassLifeComponent, CCharClassComponent);
+#pragma GCC diagnostic pop
