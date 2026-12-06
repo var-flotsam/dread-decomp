@@ -8,44 +8,37 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassFXLinkEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassFXLinkEvent
-namespace CCharClassFXLinkEvent {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassFXLinkEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "FX Link");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("FX", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sName", 0x10, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("ELinkType", "eLinkType", 0x18, (DefaultValue, 4));
-    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetX", 0x28, (DefaultValue, 0.0f), (MinValue, -3.4028235e+38f), (MaxValue, 3.4028235e+38f));
-    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetY", 0x2c, (DefaultValue, 0.0f), (MinValue, -3.4028235e+38f), (MaxValue, 3.4028235e+38f));
-    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetZ", 0x30, (DefaultValue, 0.0f), (MinValue, -3.4028235e+38f), (MaxValue, 3.4028235e+38f));
-    DREAD_REFLECTED_FIELD(f32, "fAngleOffsetX", 0x34, (DefaultValue, 0.0f), (MinValue, -3.14f), (MaxValue, 3.14f));
-    DREAD_REFLECTED_FIELD(f32, "fAngleOffsetY", 0x38, (DefaultValue, 0.0f), (MinValue, -3.14f), (MaxValue, 3.14f));
-    DREAD_REFLECTED_FIELD(f32, "fAngleOffsetZ", 0x3c, (DefaultValue, 0.0f), (MinValue, -3.14f), (MaxValue, 3.14f));
-    DREAD_REFLECTED_FIELD(CStrId, "sAdditional", 0x40, (DefaultValue, CStrId(CStrId::Empty())));
+void CCharClassFXLinkEvent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CCharClassFXLinkEvent, sName), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("ELinkType", "eLinkType", offsetof(CCharClassFXLinkEvent, eLinkType), (DefaultValue, 4));
+    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetX", offsetof(CCharClassFXLinkEvent, fPositionOffsetX), (DefaultValue, 0.0f), (MinValue, -3.4028235e+38f), (MaxValue, 3.4028235e+38f));
+    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetY", offsetof(CCharClassFXLinkEvent, fPositionOffsetY), (DefaultValue, 0.0f), (MinValue, -3.4028235e+38f), (MaxValue, 3.4028235e+38f));
+    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetZ", offsetof(CCharClassFXLinkEvent, fPositionOffsetZ), (DefaultValue, 0.0f), (MinValue, -3.4028235e+38f), (MaxValue, 3.4028235e+38f));
+    DREAD_REFLECTED_FIELD(f32, "fAngleOffsetX", offsetof(CCharClassFXLinkEvent, fAngleOffsetX), (DefaultValue, 0.0f), (MinValue, -3.14f), (MaxValue, 3.14f));
+    DREAD_REFLECTED_FIELD(f32, "fAngleOffsetY", offsetof(CCharClassFXLinkEvent, fAngleOffsetY), (DefaultValue, 0.0f), (MinValue, -3.14f), (MaxValue, 3.14f));
+    DREAD_REFLECTED_FIELD(f32, "fAngleOffsetZ", offsetof(CCharClassFXLinkEvent, fAngleOffsetZ), (DefaultValue, 0.0f), (MinValue, -3.14f), (MaxValue, 3.14f));
+    DREAD_REFLECTED_FIELD(CStrId, "sAdditional", offsetof(CCharClassFXLinkEvent, sAdditional), (DefaultValue, CStrId(CStrId::Empty())));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CCharClassFXLinkEvent::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassFXLinkEvent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassFXLinkEvent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassFXLinkEvent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassFXLinkEvent::refl_Destroy(void* obj) { static_cast<CCharClassFXLinkEvent*>(obj)->~CCharClassFXLinkEvent(); }
+struct CCharClassFXLinkEvent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassFXLinkEvent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,5 +49,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassFXLinkEvent
-DREAD_REFLECTED_CLASS(CCharClassFXLinkEvent, base::global::timeline::CEvent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassFXLinkEvent, base::global::timeline::CEvent);
+#pragma GCC diagnostic pop
