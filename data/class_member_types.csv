@@ -11,6 +11,7 @@ animtree::CAnimTreeElementDef*,0x8,0x8,namespace animtree { class CAnimTreeEleme
 animtree::CAnimTreeNode*,0x8,0x8,namespace animtree { class CAnimTreeNode; },"A node of an animation tree (animtree::CAnimTreeNode's `parent`); the header needs only the name."
 animtree::AnimTreeInstance*,0x8,0x8,namespace animtree { class AnimTreeInstance; },"The animation tree an element belongs to (animtree::CAnimTreeElement's `owner`), laid out by hand in game/animtree/AnimTreeInstance.h; the element's header needs only the name."
 base::global::CRntVector<animtree::CAnimTreeNode*>,0x28,0x8,base/global/CRntVector.h,"animtree::CAnimTreeNode's `children`: an array of pointers to nodes, which the class names itself."
+base::global::CRntVector<behaviortree::CBehavior*>,0x28,0x8,base/global/CRntVector.h,"behaviortree::CComposite's `children`: an array of pointers to behaviour nodes, which the composite owns."
 void*,0x8,0x8,,"A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two)."
 base::global::CRntVector<ComponentFunction>,0x28,0x8,game/ComponentFunction.h,"CCharClassComponent's functions (game/ComponentFunction.h defines the element)."
 TEventPropsFlags,0x4,0x4,base/global/timeline/TEventPropsFlags.h,"The reflected flag set of a timeline event's properties (base::global::timeline::CEvent's `props`); its header is the one src/reflection_types/ includes (tools/gen_types.py, FLAGSET_HEADERS)."
