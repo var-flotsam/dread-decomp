@@ -27,7 +27,27 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAnimTreeControl() override;
-    alignas(8) u8 pad_0x28[0x28];
+    void* blend_control;  // 0x28: the engine animation object whose weight (its +0x8) the control drives; its pointee's type is not known yet (the name is inferred)
+    f32 blend_in_time;  // 0x30: how long the control takes to blend in (the name is inferred, after CBoneControlDef's fBlendInTime)
+    f32 blend_out_time;  // 0x34: how long the control takes to blend out (the name is inferred, after CBoneControlDef's fBlendOutTime)
+    u32 blend_direction;  // 0x38: 0 while the control blends in, 1 while it blends out; unset in the original until the first blend starts (the name is inferred)
+    f32 blend_elapsed;  // 0x3c: the time the current blend has run (the name is inferred)
+    f32 blend_duration;  // 0x40: the length of the current blend (the name is inferred)
+    bool blending;  // 0x44: whether a blend in or out is running (the name is inferred)
+    f32 time_left;  // 0x48: the time before the control switches itself off; negative for never (the name is inferred)
+    bool stopping;  // 0x4c: whether the control is blending out after being switched off (the name is inferred)
 };
 }  // namespace animtree
 static_assert(sizeof(animtree::CAnimTreeControl) == 0x50, "animtree::CAnimTreeControl size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(animtree::CAnimTreeControl, blend_control) == 0x28, "animtree::CAnimTreeControl::blend_control");
+static_assert(offsetof(animtree::CAnimTreeControl, blend_in_time) == 0x30, "animtree::CAnimTreeControl::blend_in_time");
+static_assert(offsetof(animtree::CAnimTreeControl, blend_out_time) == 0x34, "animtree::CAnimTreeControl::blend_out_time");
+static_assert(offsetof(animtree::CAnimTreeControl, blend_direction) == 0x38, "animtree::CAnimTreeControl::blend_direction");
+static_assert(offsetof(animtree::CAnimTreeControl, blend_elapsed) == 0x3c, "animtree::CAnimTreeControl::blend_elapsed");
+static_assert(offsetof(animtree::CAnimTreeControl, blend_duration) == 0x40, "animtree::CAnimTreeControl::blend_duration");
+static_assert(offsetof(animtree::CAnimTreeControl, blending) == 0x44, "animtree::CAnimTreeControl::blending");
+static_assert(offsetof(animtree::CAnimTreeControl, time_left) == 0x48, "animtree::CAnimTreeControl::time_left");
+static_assert(offsetof(animtree::CAnimTreeControl, stopping) == 0x4c, "animtree::CAnimTreeControl::stopping");
+#pragma GCC diagnostic pop
