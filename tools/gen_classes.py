@@ -134,6 +134,10 @@ SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     # The tree a behaviour node belongs to (behaviortree::CBehavior's `tree`); a node's header needs only the name.
     "behaviortree::CBehaviorTree*": (
         "behaviortree::CBehaviorTree*", 8, 8, "namespace behaviortree { class CBehaviorTree; }"),
+    # The definition an animation tree element is made from (animtree::CAnimTreeElement's `def`); the element's
+    # header needs only the name.
+    "animtree::CAnimTreeElementDef*": (
+        "animtree::CAnimTreeElementDef*", 8, 8, "namespace animtree { class CAnimTreeElementDef; }"),
     # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
     "void*": ("void*", 8, 8, None),
     # CCharClassComponent's functions (game/ComponentFunction.h defines the element).
