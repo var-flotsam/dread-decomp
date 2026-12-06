@@ -8,38 +8,35 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CForcedMovementAreaComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CForcedMovementAreaComponent
-namespace CForcedMovementAreaComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bForcedAreaOnce", 0x98, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD_OF("CForcedMovementAreaComponent::EForcedDirection", "eForcedDirection", 0x40, (DefaultValue, 0));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CForcedMovementAreaComponent::refl_AddAttributes(CClass*) {}
+void CForcedMovementAreaComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bForcedAreaOnce", offsetof(CForcedMovementAreaComponent, bForcedAreaOnce), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD_OF("CForcedMovementAreaComponent::EForcedDirection", "eForcedDirection", offsetof(CForcedMovementAreaComponent, eForcedDirection), (DefaultValue, 0));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+bool CForcedMovementAreaComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CForcedMovementAreaComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CForcedMovementAreaComponent::refl_TypeOf(const void* obj) { return *static_cast<const CForcedMovementAreaComponent*>(obj)->refl_GetDynamicClass(); }
+void CForcedMovementAreaComponent::refl_Destroy(void* obj) { static_cast<CForcedMovementAreaComponent*>(obj)->~CForcedMovementAreaComponent(); }
+struct CForcedMovementAreaComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CForcedMovementAreaComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CForcedMovementAreaComponent
-DREAD_REFLECTED_CLASS(CForcedMovementAreaComponent, CActorComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CForcedMovementAreaComponent, CActorComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

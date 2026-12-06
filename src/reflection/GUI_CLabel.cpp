@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/GUI/CLabel.h"
 namespace base::global { class CRntString; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CRntString>::Get();
 namespace base::global { class CStrId; }
@@ -52,9 +49,8 @@ base::reflection::CTypedValue fn_71011f0418(void* data, void* object, base::refl
 void fn_71011ebabc(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71011f04cc(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71011ebc38(CFunction* fn, const char* name);
-namespace GUI::CLabel {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void GUI::CLabel::refl_AddAttributes(CClass*) {}
+void GUI::CLabel::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bApplyVerticalAlignment", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bSequentialTyping", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION_OF("_Outline_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71011ef99c);
@@ -110,18 +106,16 @@ void refl_AddFields(CClass* cls) {
         fn_71011ebc38(fn, "_LineHeightOverride_SetterFunction");
     DREAD_REFLECTED_PROPERTY(s32, "LineHeightOverride");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x340;
+bool GUI::CLabel::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CLabel::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CLabel::refl_TypeOf(const void* obj) { return *static_cast<const CLabel*>(obj)->refl_GetDynamicClass(); }
+void GUI::CLabel::refl_Destroy(void* obj) { static_cast<CLabel*>(obj)->~CLabel(); }
+struct GUI::CLabel::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CLabel);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CLabel
-DREAD_REFLECTED_CLASS(GUI::CLabel, GUI::CDisplayObject);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CLabel, GUI::CDisplayObject);

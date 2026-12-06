@@ -8,34 +8,31 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CParallel.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CParallel
-namespace behaviortree::CParallel {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("behaviortree::CParallel::EPolicy", "eSuccessPolicy", 0x58, (DefaultValue, 0), (Description, base::global::CRntString("")));
-    DREAD_REFLECTED_FIELD_OF("behaviortree::CParallel::EPolicy", "eFailurePolicy", 0x5c, (DefaultValue, 0), (Description, base::global::CRntString("")));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CParallel::refl_AddAttributes(CClass*) {}
+void behaviortree::CParallel::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("behaviortree::CParallel::EPolicy", "eSuccessPolicy", offsetof(CParallel, eSuccessPolicy), (DefaultValue, 0), (Description, base::global::CRntString("")));
+    DREAD_REFLECTED_FIELD_OF("behaviortree::CParallel::EPolicy", "eFailurePolicy", offsetof(CParallel, eFailurePolicy), (DefaultValue, 0), (Description, base::global::CRntString("")));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xe8;
+bool behaviortree::CParallel::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CParallel::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CParallel::refl_TypeOf(const void* obj) { return *static_cast<const CParallel*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CParallel::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CParallel::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CParallel::refl_Destroy(void* obj) { static_cast<CParallel*>(obj)->~CParallel(); }
+void* behaviortree::CParallel::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CParallel::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CParallel::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CParallel);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -46,5 +43,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CParallel
-DREAD_REFLECTED_CLASS(behaviortree::CParallel, behaviortree::CComposite);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CParallel, behaviortree::CComposite);
+#pragma GCC diagnostic pop

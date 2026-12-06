@@ -260,8 +260,13 @@ def extra_tables() -> Extra:
     return extra_from_rows(read_rows(MEMBERS), read_rows(METHODS))
 
 
-def member_type(typ: str) -> tuple[str, int, int, str | None] | None:
-    return MEMBER_TYPES.get(typ) or SPELLINGS.get(typ)
+def member_type(typ: str, owner: str | None = None) -> tuple[str, int, int, str | None] | None:
+    """(spelling, size, alignment, header) of a member type; `owner` is the class whose member it is: an enum nested
+    in it (reflected_enums) is spelled by its own name, which its class declares (nested_enums)."""
+    t = MEMBER_TYPES.get(typ) or SPELLINGS.get(typ)
+    if t is None and owner and typ.rpartition("::")[0] == owner and typ in reflected_enums():
+        t = (typ.rpartition("::")[2], 4, 4, None)  # s32 or u32 underneath
+    return t
 
 
 @dataclass
@@ -350,7 +355,7 @@ def children_aligned_after(name: str, at: int, types: dict[str, dict], fields: d
             if children(types).get(k) and not children_aligned_after(k, at, types, fields, extra):
                 return False
             continue
-        t = member_type(own[0].type)
+        t = member_type(own[0].type, k)
         if t is None:
             continue
         if own[0].offset != align_up(at, t[2]) and own[0].offset <= align_up(start, t[2]):
@@ -431,7 +436,7 @@ def layout(name: str, types: dict[str, dict], fields: dict,
 
     own = members(name, fields, extra)
     for m in own:
-        t = member_type(m.type)
+        t = member_type(m.type, name)
         if t is None:
             raise LayoutError(f"{name}::{m.name}: type {m.type} is not declared")
         spelled, msize, malign, header = t
@@ -467,9 +472,11 @@ def layout(name: str, types: dict[str, dict], fields: dict,
 
 
 def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA,
-                refl: dict[str, set[str]] | None = None) -> tuple[list[str], set[str]]:
+                refl: dict[str, set[str]] | None = None,
+                enums: dict[str, str] | None = None) -> tuple[list[str], set[str]]:
     """The declaration of `name` and the headers its members need; `refl` ({class: its refl_ functions}) limits
-    the reflection functions declared to those the class has (None: all of them)."""
+    the reflection functions declared to those the class has (None: all of them); `enums` ({enum: its underlying
+    type's spelling}, nested_enums) are the enums nested in it, declared opaque."""
     row = types[name]
     parent = row["parent"]
     *outer, short = name.split("::")
@@ -517,8 +524,12 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
 
     base = f" : public {parent}" if parent else ""
     lines = [f"namespace {'::'.join(outer)} {{"] if outer else []
-    lines += [f"class {short}{base} {{{vtable}", "public:",
-              "    // The reflection functions it has (src/reflection/), and its descriptor's traits.",
+    lines += [f"class {short}{base} {{{vtable}", "public:"]
+    if enums:
+        lines += ["    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/);",
+                  "    // their values are not recorded.",
+                  *[f"    enum class {e} : {u};" for e, u in enums.items()]]
+    lines += ["    // The reflection functions it has (src/reflection/), and its descriptor's traits.",
               *[f"    {decl};" for fn, decl in REFL_MEMBERS if refl is None or fn in refl.get(name, ())],
               "    struct refl_Description;"]
     if not parent:
@@ -553,8 +564,8 @@ OFFSETOF_ALLOWED = ["#pragma GCC diagnostic push", '#pragma GCC diagnostic ignor
 
 
 def header(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA,
-           refl: dict[str, set[str]] | None = None) -> str:
-    lines, includes = class_lines(name, types, fields, extra, refl)
+           refl: dict[str, set[str]] | None = None, enums: dict[str, str] | None = None) -> str:
+    lines, includes = class_lines(name, types, fields, extra, refl, enums)
     parent = types[name]["parent"]
     incs = ["#include <cstddef>", ""]
     if parent:
@@ -581,6 +592,50 @@ NESTED_PART = re.compile(r"(?!refl_)[A-Z]")  # a type's name, not a member funct
 
 
 NAMESPACE_OPEN = re.compile(r"^namespace ([\w:]+) \{", re.M)
+# A forward declaration of an enum in a namespace of its scope's name, as the generators write one (gen_types.py,
+# enum_declaration): `namespace CFoo { enum class EBar : u32; }`.
+ENUM_FORWARD = re.compile(r"^namespace ([\w:]+) \{ enum class (\w+) : \w+; \}$", re.M)
+
+# --- Enums nested in a class ---------------------------------------------------------------------------------
+
+REFLECTION_TYPES = ROOT / "src" / "reflection_types"
+# An enum's descriptor (src/reflection_types/, tools/gen_types.py): its underlying type is the type its first
+# function returns, a refl_GetType<T> getter named in data/functions/.
+ENUM_DESCRIPTION = re.compile(r"^struct base::reflection::EnumTypeDescription<([\w:]+)> : .*\{\n"
+                              r"    static const CType\* underlying\(\) \{ return fn_([0-9a-f]+)\(\); \}$", re.M)
+UNDERLYING_GETTER = re.compile(r"base::reflection::refl_GetType<(int|unsigned int)>")
+UNDERLYING_SPELLINGS = {"int": "s32", "unsigned int": "u32"}
+_ENUMS: list = []
+
+
+def reflected_enums() -> dict[str, str]:
+    """{enum: the spelling of its underlying type} of the enums src/reflection_types/ describes, whose descriptor's
+    underlying type is a getter data/functions/ names (refl_GetType<int> or <unsigned int>). Read once per run."""
+    if not _ENUMS:
+        getters: dict[str, set[str]] = {}
+        for f in sorted(REFLECTION_TYPES.glob("*.cpp")):
+            for m in ENUM_DESCRIPTION.finditer(f.read_text(encoding="utf-8")):
+                getters.setdefault(m.group(2), set()).add(m.group(1))
+        out: dict[str, str] = {}
+        for path in sorted(FUNCTIONS.glob("*.csv")):
+            for r in read_rows(path):
+                addr = r["address"].removeprefix("0x").lower()
+                if addr in getters:
+                    m = UNDERLYING_GETTER.fullmatch(r["name"])
+                    if m:
+                        out.update((e, UNDERLYING_SPELLINGS[m.group(1)]) for e in getters[addr])
+        _ENUMS.append(out)
+    return _ENUMS[0]
+
+
+def nested_enums(name: str, outer: dict[str, set[str]], fields: dict,
+                 enums: dict[str, str] | None = None) -> dict[str, str]:
+    """{enum: its underlying type's spelling} of the enums nested in class `name` that its header declares: those
+    src/reflection/ names (`outer`, reflection_blocks()) and those its own reflected fields have as their type."""
+    enums = reflected_enums() if enums is None else enums
+    names = set(outer.get(name, ())) | {t.rpartition("::")[2] for _, _, t in fields.get(name, [])
+                                        if t.rpartition("::")[0] == name}
+    return {n: enums[f"{name}::{n}"] for n in sorted(names) if f"{name}::{n}" in enums}
 
 
 @dataclass
@@ -591,6 +646,9 @@ class Unit:
     blocks: dict[str, str | None]  # {class: parent} of its namespace-form blocks (None: a root)
     opened: set[str]               # namespaces it opens outside those blocks (`namespace X { extern ... }`)
     slots: dict[str, set[str]] = field(default_factory=dict)  # {class: SLOT_FORMS its declared-form lines show}
+    # (scope, enum) of its forward declarations of enums (ENUM_FORWARD): where the unit sees a class of the scope's
+    # name that declares the enum, tools/gen_reflection.py drops the line (without_nested_declarations)
+    enums: set[tuple[str, str]] = field(default_factory=set)
 
 
 def prefixes(name: str) -> set[str]:
@@ -599,13 +657,13 @@ def prefixes(name: str) -> set[str]:
     return {"::".join(parts[:i]) for i in range(1, len(parts) + 1)}
 
 
-def reflection_blocks() -> tuple[set[str], dict[str, str], set[str], list[Unit]]:
+def reflection_blocks() -> tuple[set[str], dict[str, str], dict[str, set[str]], list[Unit]]:
     """(classes src/reflection/ already writes in the declared form, {class: body} of the namespace-form blocks,
-    the names src/reflection/ qualifies another type with: `X` of every `X::Y` that is not one of X's own
-    refl_ members, and each source as a Unit). Read once per run."""
+    the names src/reflection/ qualifies another type with: {`X`: every `Y`} of each `X::Y` that is not one of X's
+    own refl_ members, and each source as a Unit). Read once per run."""
     done: set[str] = set()
     blocks: dict[str, str] = {}
-    outer: set[str] = set()
+    outer: dict[str, set[str]] = {}
     units: list[Unit] = []
     for f in sorted(REFLECTION.glob("*.cpp")):
         text = f.read_text(encoding="utf-8")
@@ -616,12 +674,18 @@ def reflection_blocks() -> tuple[set[str], dict[str, str], set[str], list[Unit]]
             blocks[m.group(1)] = m.group(2)
             unit.blocks[m.group(1)] = m.group(4)
             starts.add(m.start())
+        for m in ENUM_FORWARD.finditer(text):
+            unit.enums.add((m.group(1), m.group(2)))
+            unit.opened |= prefixes(m.group(1)) - {m.group(1)}  # the namespaces around the scope (clashes: the scope)
+            starts.add(m.start())
         for m in NAMESPACE_OPEN.finditer(text):
             if m.start() not in starts:
                 unit.opened |= prefixes(m.group(1))
         for m in QUALIFIED_NAME.finditer(text):
             parts = m.group(0).split("::")
-            outer.update("::".join(parts[:i]) for i in range(1, len(parts)) if NESTED_PART.match(parts[i]))
+            for i in range(1, len(parts)):
+                if NESTED_PART.match(parts[i]):
+                    outer.setdefault("::".join(parts[:i]), set()).add(parts[i])
         for m in DECLARED_LINE.finditer(text):
             tags = slot_forms(m.group(0))
             if tags:
@@ -682,19 +746,23 @@ def refl_functions() -> dict[str, set[str]]:
 DECLARED_DESCRIPTION = re.compile(r"^struct ([\w:]+)::refl_Description : ClassDescription \{\n(.*?)^\};$", re.M | re.S)
 
 
-def clashes(classes: set[str], types: dict[str, dict], units: list[Unit]) -> dict[str, str]:
+def clashes(classes: set[str], types: dict[str, dict], units: list[Unit],
+            nested: dict[str, dict[str, str]] | None = None) -> dict[str, str]:
     """{declared class: the source that would also open a namespace of its name}. A unit includes the header of
     every class it writes in the declared form (and so its bases'); a block it keeps in the namespace form opens
     its class's namespace and declares its parent's getter in the parent's (DREAD_REFLECTED_CLASS), and the
     lines outside the blocks open theirs (the CTunable* statics, `refl_fields_added` and `refl_tunable`). A
     namespace-form block whose parent is declared opens the namespaces around the parent, not the parent's:
     where its unit sees the parent's class, tools/gen_reflection.py has it take the getter from the class
-    (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT)."""
+    (DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT). A forward declaration of an enum nested in a class (`namespace X {
+    enum class E : u32; }`) opens X's namespace unless X's header declares E (`nested`: class -> its nested enums):
+    a unit that sees the class drops that line (tools/gen_reflection.py, without_nested_declarations)."""
     out: dict[str, str] = {}
     for u in units:
         converted = (u.done | set(u.blocks)) & classes
         included = {b for c in converted for b in chain(c, types)}
         opened = set(u.opened)
+        opened |= {scope for scope, e in u.enums if e not in (nested or {}).get(scope, {})}
         for c, parent in u.blocks.items():
             if c not in classes and parent in classes:
                 opened |= prefixes(c) | (prefixes(parent) - {parent})
@@ -798,8 +866,11 @@ def own_problems(b: str, types: dict[str, dict], fields: dict, extra: Extra, don
     if any("::".join(parts[:i]) in types for i in range(1, len(parts))):
         return [f"{b}: nested in another reflected class"]
     if b in outer:
-        # src/reflection/ declares that type in a namespace of b's name, which a class b would clash with
-        return [f"{b}: src/reflection/ names a type nested in it ({b}::...)"]
+        # src/reflection/ declares that type in a namespace of b's name, which a class b would clash with; an enum
+        # src/reflection_types/ describes is declared in the class instead (nested_enums)
+        others = sorted(outer[b] - set(nested_enums(b, outer, fields))) if isinstance(outer, dict) else ["..."]
+        if others:
+            return [f"{b}: src/reflection/ names a type nested in it ({b}::{others[0]})"]
     if b in EXCLUDED:
         return [f"{b}: excluded by data/class_scope.csv: {EXCLUDED[b]}"]
     try:
@@ -882,8 +953,10 @@ def selected(types: dict[str, dict], fields: dict, extra: Extra, limit: set[str]
         out = kept
     # A unit that would both see a declared class and open a namespace of its name does not compile: that class
     # (and so every class based on it) is left out, until no unit clashes.
+    outer = refl[2] if len(refl) > 2 and isinstance(refl[2], dict) else {}
     while True:
-        clash = clashes(set(declared(types, out)), types, units)
+        everyone = declared(types, out)
+        clash = clashes(set(everyone), types, units, {c: nested_enums(c, outer, fields) for c in everyone if c in outer})
         if not clash:
             break
         kept = []
@@ -932,6 +1005,21 @@ def offsets() -> dict[tuple[str, str], int]:
     for f in OUT.rglob("*.h"):
         for cls, member, off in pat.findall(f.read_text(encoding="utf-8")):
             out[(cls, member)] = int(off, 16)
+    return out
+
+
+NESTED_ENUM = re.compile(r"^    enum class (\w+) : \w+;$", re.M)
+
+
+def declared_nested() -> dict[str, set[str]]:
+    """{class: the enums its header declares nested in it} for the headers on disk (class_lines)."""
+    out = {}
+    pat = re.compile(r"^static_assert\(sizeof\(([\w:]+)\) ==", re.M)
+    for f in OUT.rglob("*.h"):
+        text = f.read_text(encoding="utf-8")
+        m, enums = pat.search(text), set(NESTED_ENUM.findall(text))
+        if m and enums:
+            out[m.group(1)] = enums
     return out
 
 
@@ -1022,7 +1110,8 @@ def main() -> int:
     if errors:
         return 1
     refl_of = refl_functions()
-    want = {OUT / (include_of(c)[len("reflected/"):]): header(c, types, fields, extra, refl_of)
+    want = {OUT / (include_of(c)[len("reflected/"):]): header(c, types, fields, extra, refl_of,
+                                                              nested_enums(c, refl[2], fields))
             for c in declared(types, classes)}
     have = {f: f.read_text(encoding="utf-8") for f in OUT.rglob("*.h")} if OUT.exists() else {}
     stale = [f for f in have if f not in want] + [f for f, t in want.items() if have.get(f) != t]

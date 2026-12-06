@@ -8,40 +8,37 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CDoorShieldLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CDoorShieldLifeComponent
-namespace CDoorShieldLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fDamageFXTime", 0x3e8, (DefaultValue, 0.15f), (Description, "Damage FX Time"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDamageSound", 0x388, (DefaultValue, ""), (Description, "Sound on damaged"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sKillSound", 0x3b8, (DefaultValue, ""), (Description, "Sound on opened"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CDoorShieldLifeComponent::refl_AddAttributes(CClass*) {}
+void CDoorShieldLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fDamageFXTime", offsetof(CDoorShieldLifeComponent, fDamageFXTime), (DefaultValue, 0.15f), (Description, "Damage FX Time"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDamageSound", offsetof(CDoorShieldLifeComponent, sDamageSound), (DefaultValue, ""), (Description, "Sound on damaged"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sKillSound", offsetof(CDoorShieldLifeComponent, sKillSound), (DefaultValue, ""), (Description, "Sound on opened"));
     DREAD_REFLECTED_FIELD_OF("CDoorShieldLifeComponent::EColor", "eColor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x498;
+bool CDoorShieldLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDoorShieldLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDoorShieldLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CDoorShieldLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CDoorShieldLifeComponent::refl_Destroy(void* obj) { static_cast<CDoorShieldLifeComponent*>(obj)->~CDoorShieldLifeComponent(); }
+struct CDoorShieldLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDoorShieldLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CDoorShieldLifeComponent
-DREAD_REFLECTED_CLASS(CDoorShieldLifeComponent, CItemLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CDoorShieldLifeComponent, CItemLifeComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
