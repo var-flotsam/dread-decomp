@@ -10,6 +10,9 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CCharClassGrapplePointComponent;
+struct WeakHandle;
+
 class CGrapplePointComponent : public CComponent {
 public:
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
@@ -27,12 +30,14 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CGrapplePointComponent() override;
-    u8 pad_0x3d[0xb];
+    WeakHandle* attached;  // 0x40: a weak reference to the object whose grapple beam is attached to the point, null while none is (the name is inferred)
     base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x48: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)
-    u8 pad_0x80[0x8];
+    CCharClassGrapplePointComponent* grapple_point_def;  // 0x80: the component's definition as a CCharClassGrapplePointComponent, or null when it is not one (the name is inferred)
 };
 static_assert(sizeof(CGrapplePointComponent) == 0x88, "CGrapplePointComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CGrapplePointComponent, attached) == 0x40, "CGrapplePointComponent::attached");
 static_assert(offsetof(CGrapplePointComponent, blackboard_ids) == 0x48, "CGrapplePointComponent::blackboard_ids");
+static_assert(offsetof(CGrapplePointComponent, grapple_point_def) == 0x80, "CGrapplePointComponent::grapple_point_def");
 #pragma GCC diagnostic pop
