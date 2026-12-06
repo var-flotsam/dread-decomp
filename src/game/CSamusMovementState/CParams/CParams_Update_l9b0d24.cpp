@@ -4,9 +4,9 @@
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CGunComponent.h"
-#include "game/UnkDesc16_l9b0d24.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
@@ -20,28 +20,11 @@ bool CSamusMovementState_ApplyOffsetToTarget(UnkSamusImpulseParams_b0105* self, 
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
-struct UnkMoveTransition_l9b0d24 {
-    s64 id;
-    UnkDesc16_l9b0d24 desc;
-    UnkTrackBlend blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_l9b0d24(UnkDesc16_l9b0d24 d, UnkTrackBlend b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_l9b0d24()
-        : UnkMoveTransition_l9b0d24(*reinterpret_cast<const UnkDesc16_l9b0d24*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
-static_assert(sizeof(UnkMoveTransition_l9b0d24) == 0x30, "layout");
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_l9b0d24() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 // A 64-bit word at a 4-byte aligned offset.
 typedef u64 UnkU64Align4_l9b0d24 __attribute__((aligned(4)));
@@ -49,12 +32,13 @@ typedef u64 UnkU64Align4_l9b0d24 __attribute__((aligned(4)));
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with this state's vtable.
 struct UnkGrappleParams_l9b0d24 {
     void* vtable;
-    UnkMoveTransition_l9b0d24 transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_l9b0d24 field_0x3c;
     u32 field_0x44;
 
-    UnkGrappleParams_l9b0d24() : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
+    UnkGrappleParams_l9b0d24()
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_l9b0d24()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;
