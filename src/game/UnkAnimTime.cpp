@@ -20,7 +20,7 @@ f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);   // frames -> secon
 // NON_MATCHING(minor): the original tests the target unit as 0, 2, then 1 and lays the branches
 // out in that order; Clang 9 turns ours into a switch tested 2, 1, 0. The frame count is loaded
 // before the value in the original's products.
-f32 fn_7100b8deec(const AnimTime* time, s32 unit, const UnkAnimTiming* timing) {
+f32 fn_7100b8deec(const AnimTime* time, AnimTimeUnit unit, const UnkAnimTiming* timing) {
     switch (unit) {
     case kAnimTimeFrames:
         if (time->unit == kAnimTimeSeconds)

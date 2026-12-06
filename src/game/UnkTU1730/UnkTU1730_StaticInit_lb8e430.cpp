@@ -68,7 +68,7 @@ void fn_7100b8e160(void* dst, const void* src) __attribute__((visibility("hidden
 extern AnimTime g_anim_time_zero;
 extern AnimTime g_anim_time_whole;
 
-static inline void SetTimeRef(AnimTimeRef& ref, s32 origin, s32 unit) {
+static inline void SetTimeRef(AnimTimeRef& ref, AnimTimeOrigin origin, AnimTimeUnit unit) {
     ref.origin = origin;
     ref.unit = unit;
 }
