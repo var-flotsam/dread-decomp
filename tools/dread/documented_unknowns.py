@@ -50,7 +50,11 @@ show the class plainly. A name is tied only:
     base that resolves to C from where it stands, or to one class of the tree whose every definition does the
     same, step by step (at most eight); every class on the way, D included, has exactly one base, so the
     override cannot belong to a second base's slot of the same name. A base the pattern cannot read (a template
-    argument list, a macro) or a base name the tree defines more than once under different full names refuses.
+    argument list, a macro) or a base name the tree defines more than once under different full names refuses;
+    so does a chain through a class whose short name the text at that step gives to anything else (a nested
+    type, an alias, a typedef), whose name has a head the pattern does not read anywhere in the tree
+    (`struct alignas(16) B`, `__attribute__`), or that declares the slot's name itself other than as an
+    `override` (its own virtual, which D's override would override instead).
     The override's comment directly above it must say "Documented unknown" and name the row as `C::member`
     (`// Documented unknown (base::IAllocator::vf_0x60): empty here, 0x7100075758.`), so a reader of the derived
     class is told; tools/documented_unknowns.py --check fails a tied override without it (override_problems).
@@ -59,6 +63,10 @@ show the class plainly. A name is tied only:
 A text that defines another type of the class's short name, aliases it (`using C = ...`, `typedef`) or uses it
 as a template parameter ties nothing to that class. An anonymous namespace is a level of the name of what it
 holds. The same name on any other class, or on an object whose type the text does not show, stays a placeholder.
+
+Known limits:
+  - the preprocessor is not modelled: `#if 0` blocks and `#define` lines inside a class block are read as code;
+  - spans() ties an override without reading its comment; it relies on --check scanning the same directories.
 
 Standard library only (CI's policy job reads it).
 """
@@ -283,8 +291,44 @@ MAX_DEPTH = 8   # the most steps from a derived class to the listed class the ru
 _TYPE_BASES = re.compile(r"\b(?:struct|class)\s+(?:\w+\s*::\s*)*\w+\s*(?:\bfinal\b\s*)?:(?!:)([^;{}]*)$")
 _BASE_SPEC = re.compile(r"\s*(?:\b(?:public|protected|private|virtual)\b\s*)*((?:::\s*)?(?:\w+\s*::\s*)*\w+)\s*$")
 _TYPE_DEF = re.compile(r"\b(?:struct|class)\s+(?:\w+\s*::\s*)*(\w+)\b[^;{}()]*\{")
+# Any class head with a body, whatever stands between the keyword and the name (`alignas(16)`, `__attribute__`,
+# `[[...]]`): group 1 is what stands there, group 2 the name.
+_ANY_TYPE_DEF = re.compile(r"\b(?:struct|class)\s+((?:[^;{}:<>]|::)*?)\b(\w+)\s*(?:\bfinal\b\s*)?(?::(?!:)[^;{}]*)?\{")
+_PLAIN_PREFIX = re.compile(r"\s*(?:\w+\s*::\s*)*")
 # What may follow an override's parameter list before `override`: qualifiers.
 _OVERRIDE_TAIL = re.compile(r"\s*(?:\bconst\b\s*)?(?:\bvolatile\b\s*)?(?:&{1,2}\s*)?(?:\bnoexcept\b\s*)?\boverride\b")
+
+
+def _unparsed(text: str) -> set[str]:
+    """The names of the class heads of `text` the pattern does not read (`struct alignas(16) B {`): Scopes sees no
+    type there, so a chain through such a name cannot know every definition of it."""
+    return {m.group(2) for m in _ANY_TYPE_DEF.finditer(text) if not _PLAIN_PREFIX.fullmatch(m.group(1))}
+
+
+def _slot_decls(code: str, scopes: Scopes, i: int, word: re.Pattern):
+    """(match, whether it is an `override`) of each member declaration directly in type region `i` of a name
+    `word` matches. A data member, a static, friend, typedef or using declaration is not an override."""
+    r = scopes.regions[i]
+    for m in word.finditer(code, r[0], r[1]):
+        if scopes.innermost(m.start()) != i or not _member_decl(code, m):
+            continue
+        stmt = code[_statement_start(code, m.start()):m.start()]
+        call = re.compile(r"\s*\(").match(code, m.end())
+        if not call or re.search(r"\b(?:static|friend|typedef|using)\b|[:.]\s*$", stmt):
+            yield m, False
+            continue
+        depth, j = 0, call.end() - 1
+        for j in range(j, r[1]):
+            depth += (code[j] == "(") - (code[j] == ")")
+            if depth == 0:
+                break
+        yield m, bool(_OVERRIDE_TAIL.match(code, j + 1))
+
+
+def _declares_slot(code: str, scopes: Scopes, i: int, name: str) -> bool:
+    """Whether type region `i` declares the slot `name` directly other than as an `override`: its own virtual or
+    member of that name, which an override in a derived class would override instead of the listed slot."""
+    return any(not over for _, over in _slot_decls(code, scopes, i, re.compile(r"\b" + re.escape(name) + r"\b")))
 
 
 def _bases(code: str, scopes: Scopes, i: int) -> list[tuple[str, int]] | None:
@@ -316,8 +360,9 @@ class Hierarchy:
     def __init__(self, root: Path | None = ROOT):
         self.root = root
         self._where: dict[str, list[str]] | None = None   # {short name: files that define a type of it}
+        self._unparsed: set[str] = set()   # names of class heads the pattern does not read (_unparsed)
         self._files: dict[str, tuple] = {}
-        self._derives: dict[tuple[str, str, int], bool] = {}
+        self._derives: dict[tuple[str, str, str, int], bool] = {}
 
     def _index(self) -> dict[str, list[str]]:
         if self._where is None:
@@ -330,9 +375,17 @@ class Hierarchy:
                     if p.suffix not in SOURCE_SUFFIXES or not p.is_file():
                         continue
                     rel = p.relative_to(self.root).as_posix()
-                    for name in set(_TYPE_DEF.findall(p.read_text(encoding="utf-8", errors="replace"))):
+                    text = p.read_text(encoding="utf-8", errors="replace")
+                    for name in set(_TYPE_DEF.findall(text)):
                         self._where.setdefault(name, []).append(rel)
+                    if "struct" in text or "class" in text:
+                        self._unparsed |= _unparsed(strip(text))
         return self._where
+
+    def unparsed(self, name: str) -> bool:
+        """Whether the tree has a class head of `name` the pattern does not read."""
+        self._index()
+        return name in self._unparsed
 
     def _file(self, rel: str) -> tuple:
         if rel not in self._files:
@@ -358,20 +411,25 @@ class Hierarchy:
                 out.add(full)
         return out
 
-    def derives(self, full: str, q: str, depth: int = MAX_DEPTH) -> bool:
-        """Whether every definition of class `full` in the tree derives from `q` by the rule (module docstring)."""
-        key = (full, q, depth)
+    def derives(self, full: str, q: str, slot: str, depth: int = MAX_DEPTH) -> bool:
+        """Whether every definition of class `full` in the tree derives from `q` by the rule (module docstring)
+        without declaring `slot` itself other than as an `override`."""
+        key = (full, q, slot, depth)
         if key not in self._derives:
             self._derives[key] = False   # a cycle refuses
             defs = [(rel, k) for rel, k in self._blocks(short(full)) if self._file(rel)[1].full_name(k) == full]
             self._derives[key] = bool(defs) and all(
-                block_derives(*self._file(rel), k, q, self, depth) for rel, k in defs)
+                not _declares_slot(self._file(rel)[0], self._file(rel)[1], k, slot)
+                and block_derives(*self._file(rel), k, q, self, slot, depth) for rel, k in defs)
         return self._derives[key]
 
 
-def block_derives(code: str, scopes: Scopes, usings, i: int, q: str, tree: Hierarchy, depth: int = MAX_DEPTH) -> bool:
+def block_derives(code: str, scopes: Scopes, usings, i: int, q: str, tree: Hierarchy, slot: str,
+                  depth: int = MAX_DEPTH) -> bool:
     """Whether type region `i` of `code` derives from the listed class `q` by the rule: one base, resolving to `q`
-    here, or to the one class of the tree of that name that resolves here and derives from `q` itself."""
+    here, or to the one class of the tree of that name that resolves here, whose short name this text gives to
+    nothing else, whose every head the pattern reads, that declares `slot` only as an `override` and derives from
+    `q` itself."""
     bases = _bases(code, scopes, i)
     if not bases or len(bases) != 1:
         return False
@@ -380,11 +438,15 @@ def block_derives(code: str, scopes: Scopes, usings, i: int, q: str, tree: Hiera
         return not _conflicts(code, scopes, q)
     if depth <= 1:
         return False
-    found = {f for f in tree.full_names(_parts(chain)[-1]) if resolves(chain, pos, scopes, f, usings)}
+    name = _parts(chain)[-1]
+    if tree.unparsed(name) or name in _unparsed(code):
+        return False
+    found = {f for f in tree.full_names(name) if resolves(chain, pos, scopes, f, usings)}
     if len(found) != 1:
         return False
     (cand,) = found
-    return cand != q and cand != scopes.full_name(i) and tree.derives(cand, q, depth - 1)
+    return (cand != q and cand != scopes.full_name(i) and not _conflicts(code, scopes, cand)
+            and tree.derives(cand, q, slot, depth - 1))
 
 
 def _override_ties(code: str, scopes: Scopes, usings, table: dict[str, frozenset[str]], tree: Hierarchy) -> dict[int, str]:
@@ -402,20 +464,11 @@ def _override_ties(code: str, scopes: Scopes, usings, table: dict[str, frozenset
         if r[2] != "type":
             continue
         full = scopes.full_name(i)
-        for m in word.finditer(code, r[0], r[1]):
-            if scopes.innermost(m.start()) != i or not _member_decl(code, m) or code[m.end():].lstrip()[:1] != "(":
+        for m, over in _slot_decls(code, scopes, i, word):
+            if not over:
                 continue
-            stmt = code[_statement_start(code, m.start()):m.start()]
-            if re.search(r"\b(?:static|friend|typedef|using)\b|[:.]\s*$", stmt):
-                continue
-            depth, j = 0, code.index("(", m.end())
-            for j in range(j, r[1]):
-                depth += (code[j] == "(") - (code[j] == ")")
-                if depth == 0:
-                    break
-            if not _OVERRIDE_TAIL.match(code, j + 1):
-                continue
-            owners = [q for q in slots[m.group(1)] if q != full and block_derives(code, scopes, usings, i, q, tree)]
+            name = m.group(1)
+            owners = [q for q in slots[name] if q != full and block_derives(code, scopes, usings, i, q, tree, name)]
             if len(owners) == 1:
                 out[m.start()] = f"{owners[0]}::{m.group(1)}"
     return out
@@ -731,7 +784,7 @@ def override_problems(rows: list[dict], root: Path = ROOT) -> list[str]:
             rel = p.relative_to(root).as_posix()
             for o, name in sorted(_override_ties(code, scopes, _usings(code), table, tree).items()):
                 note = _comment_above(text, code, o)
-                if MARK not in note.lower() or name not in note:
+                if MARK not in note.lower() or not re.search(r"(?<![\w:])" + re.escape(name) + r"(?!\w)", note):
                     out.append(f"{rel}:{code.count(chr(10), 0, o) + 1}: the override of {name} needs a comment "
                                f"directly above it that says \"Documented unknown ({name})\" and what it does here")
     return out

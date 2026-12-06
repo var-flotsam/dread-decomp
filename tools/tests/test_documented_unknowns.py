@@ -197,7 +197,7 @@ class NoTie(unittest.TestCase):
 
 class Overrides(unittest.TestCase):
     """An override of a listed slot in a class derived from the listed class is the same documented unknown
-    (2026-12-06); anything short of that stays a placeholder."""
+    (2026-12-05); anything short of that stays a placeholder."""
 
     BASE = "namespace ns { struct CFunc { virtual bool vf_0x20() const; bool field_0xb1; }; }\n"
 
@@ -273,6 +273,59 @@ class Overrides(unittest.TestCase):
             self.assertRegex(got[0], r"^include/ns/D\.h:[5-7]: the override of ns::CVar::vf_0x20 needs", got)
         # an untied same-named function is no row's: the check leaves it to the placeholder figures
         self.assertEqual(self.check(self.DERIVED.replace(" const override;", " const;")), [])
+
+    def test_the_comment_names_the_slot_whole(self):   # review round, fix 3
+        for longer in ("(ns::CVar::vf_0x200)", "(ns::CVar::vf_0x20a)", "(ns::CVar::vf_0x20_old)"):
+            got = self.check(self.DERIVED.replace("(ns::CVar::vf_0x20)", longer))
+            self.assertEqual(len(got), 1, longer)
+        self.assertEqual(self.check(self.DERIVED.replace("(ns::CVar::vf_0x20)", "(ns::CVar::vf_0x20, slot 4)")), [])
+
+
+class OverrideChains(unittest.TestCase):
+    """Review round of the override rule: every class on a followed chain is held as the listed class is."""
+
+    ALLOC = {"base::IAllocator": frozenset({"vf_0x60"})}
+    GAME_B = {"include/game/B.h": "namespace game { struct B : base::IAllocator {}; }\n"}
+
+    def ties(self, code: str, files: dict[str, str]) -> list[str]:
+        with tree(None, files) as d:
+            s = du.spans(du.strip(code), self.ALLOC, "src/a.cpp", {}, du.Hierarchy(Path(d)))
+        return [s[k] for k in sorted(s)]
+
+    def test_a_shadowed_intermediate_base_refuses(self):   # fix 1
+        tied = "namespace game { struct D : B { void vf_0x60(int) override; }; }"
+        self.assertEqual(self.ties(tied, self.GAME_B), ["base::IAllocator::vf_0x60"])
+        for code in ("namespace game { struct Outer { struct B { virtual void vf_0x60(int); };"
+                     " struct D : B { void vf_0x60(int) override; }; }; }",
+                     "namespace game { struct Outer { struct B {}; struct D : B { void vf_0x60(int) override; }; }; }",
+                     "namespace game { using B = Other; struct D : B { void vf_0x60(int) override; }; }",
+                     "namespace game { typedef Other B; struct D : B { void vf_0x60(int) override; }; }",
+                     "namespace x { using B = Other; struct D : B { void vf_0x60(int) override; }; }"):
+            self.assertEqual(self.ties(code, self.GAME_B), [], code)
+
+    def test_an_intermediate_that_declares_the_slot_refuses(self):   # fix 2
+        own = ("namespace base { struct M : IAllocator { virtual void vf_0x60(int); };"
+               " struct D : M { void vf_0x60(int) override; }; }")
+        self.assertEqual(self.ties(own, {"src/m.cpp": own}), [])
+        plain = own.replace(" virtual void vf_0x60(int); ", " ")
+        self.assertEqual(self.ties(plain, {"src/m.cpp": plain}), ["base::IAllocator::vf_0x60"])
+        over = own.replace("virtual void vf_0x60(int);", "void vf_0x60(int) override;")
+        self.assertEqual(self.ties(over, {"src/m.cpp": over}), ["base::IAllocator::vf_0x60"] * 2)
+        # a data member of the slot's name on the way refuses as well
+        field = own.replace("virtual void vf_0x60(int);", "int vf_0x60;")
+        self.assertEqual(self.ties(field, {"src/m.cpp": field}), [])
+
+    def test_a_head_the_pattern_does_not_read_refuses(self):   # fix 4
+        tied = "namespace game { struct D : B { void vf_0x60(int) override; }; }"
+        for head in ("struct alignas(16) B : Other {};", "struct __attribute__((aligned(16))) B {};",
+                     "struct [[deprecated]] B final {};"):
+            files = dict(self.GAME_B, **{"src/b.cpp": "namespace game { " + head + " }\n"})
+            self.assertEqual(self.ties(tied, files), [], head)
+            self.assertEqual(self.ties("namespace game { " + head + " }\n" + tied, self.GAME_B), [], head)
+        # a template head or a function returning a struct is not an unread head of the name
+        files = dict(self.GAME_B, **{"src/t.cpp": "template <class T> struct Holder : T {};\n"
+                                                  "struct B* make() { return nullptr; }\n"})
+        self.assertEqual(self.ties(tied, files), ["base::IAllocator::vf_0x60"])
 
 
 ROW = {"class": "ns::CVar", "member": "field_0xa9", "header": "include/ns/CVar.h", "date": "2026-12-05",
