@@ -97,6 +97,52 @@ def members(text: str) -> list[tuple[str, int, str, str]]:
     return out
 
 
+# Generated sources: a class's member-field function there is read above, never as hand-written.
+GENERATED = ("reflection", "reflection_types", "reflection_statics", "clones", "tables", "lifted")
+
+
+def add_fields_functions() -> dict[int, str]:
+    """{address: class} of the functions data/functions/ names `<class>::refl_AddFields`."""
+    out = {}
+    for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
+        with f.open(newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                m = re.fullmatch(r"(.+)::refl_AddFields", r["name"])
+                if m:
+                    out[int(r["address"], 16)] = m.group(1)
+    return out
+
+
+VALUE_TYPE = re.compile(r"base::reflection::ValueType<(.+)>\(\)")
+TYPE_OBJECT = re.compile(r"&base::reflection::TypeObject<(\w+)>::object")
+
+
+def handwritten_type(expr: str) -> str:
+    """A hand-written field's type expression as the generated sources have it: `ValueType<T>()` as the
+    getter tools/refl_attrs.py spells T with, `&TypeObject<E>::object` as the enum's name; else unchanged."""
+    import refl_attrs
+
+    m = VALUE_TYPE.fullmatch(expr)
+    if m:
+        getter = {v: k for k, v in refl_attrs.FIELD_TYPES.items()}.get(m.group(1))
+        return f"fn_{getter:x}()" if getter else expr
+    m = TYPE_OBJECT.fullmatch(expr)
+    return m.group(1) if m else expr
+
+
+def handwritten_members(text: str, add_fields: dict[int, str]) -> list[tuple[str, int, str, str]]:
+    """(class, offset, member, type expression) for the member-field functions a hand-written source defines
+    by address (`void fn_<addr>(CClass* cls)`, the long form), when data/functions/ names the address a
+    class's refl_AddFields."""
+    out = []
+    for m in FUNCTION.finditer(text):
+        cls = add_fields.get(int(m.group(1), 16))
+        if cls:
+            out += [(cls, int(off, 0), member, handwritten_type(expr.strip()))
+                    for member, expr, off in FIELD.findall(m.group(2))]
+    return out
+
+
 def getter_names(type_rows: list[dict], type_sources: list[str]) -> dict[int, str]:
     """{type getter address: type name} from data/reflection_types.csv and the generated type sources. A
     description keyed by its type (PointerType<T>, PrimitiveType<T>) carries no address: its getter is the
@@ -292,6 +338,16 @@ def main() -> int:
     found = []
     for p in sorted((ROOT / "src" / "reflection").glob("*.cpp")):
         found += members(p.read_text(encoding="utf-8"))
+    # A class whose member-field function is hand-written (outside the generated sources), for a class
+    # the generated ones register no field of.
+    generated_classes = {r[0] for r in found}
+    add_fields = {a: c for a, c in add_fields_functions().items() if c not in generated_classes}
+    for p in sorted((ROOT / "src").rglob("*.cpp")):
+        if p.relative_to(ROOT / "src").parts[0] in GENERATED:
+            continue
+        text = p.read_text(encoding="utf-8")
+        if "AddReflectedField(cls, " in text:
+            found += handwritten_members(text, add_fields)
     if args.version:
         unnamed = {int(m.group(1), 16) for _c, _o, _m, e in found
                    for m in [re.fullmatch(r"&g_unk_(71[0-9a-f]{8})", e)] if m} - set(objects)
