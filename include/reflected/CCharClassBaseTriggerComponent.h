@@ -26,6 +26,10 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassBaseTriggerComponent() override;
-    u8 pad_0x58[0x8];
+    // Documented unknown: set to true by the constructors and read nowhere a whole-binary search found (data/documented_unknowns.csv)
+    bool field_0x58;  // 0x58
 };
 static_assert(sizeof(CCharClassBaseTriggerComponent) == 0x60, "CCharClassBaseTriggerComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+#pragma GCC diagnostic pop
