@@ -36,7 +36,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "reflection_fields.csv"
 TYPES = ROOT / "data" / "reflection_types.csv"
-FIELD = re.compile(r'AddReflectedField\(cls, CStrId\("([^"]+)", true\),\s+([^,]+), (0x[0-9a-f]+|\d+), ')
+# The type is an expression without a comma, or (hand-written sources) a parenthesised comma expression that
+# calls the type's getter and then names its type object: `(fn_<getter>(), &g_unk_<object>)`.
+FIELD = re.compile(r'AddReflectedField\(cls, CStrId\("([^"]+)", true\),\s+(\([^()]*\(\), [^,()]+\)|[^,]+), '
+                   r'(0x[0-9a-f]+|\d+), ')
 FUNCTION = re.compile(r"^void fn_(71[0-9a-f]{8})\((?:base::reflection::)?CClass\* cls\) \{\n(.*?)^\}", re.M | re.S)
 GETTER = re.compile(r"DREAD_REFL_(?:ROOT_)?CLASS_GETTER(?:_INLINE_NAME)?\(([^)]*)\)")
 NAMED = re.compile(r'(?:PointerTypeGetter|PrimitiveTypeDescription)<UnkRefl_fn_(71[0-9a-f]{8})>(?: : [^{]*)? \{\s*static constexpr const char\* name = "([^"]*)";')
@@ -120,14 +123,19 @@ VALUE_TYPE = re.compile(r"base::reflection::ValueType<(.+)>\(\)")
 TYPE_OBJECT = re.compile(r"(?:reinterpret_cast<(?:base::reflection::)?CType\*>\()?"
                          r"&base::reflection::TypeObject<(\w+)>::object\)?")
 TYPE_OF = re.compile(r"TypeOf\((g_unk_71[0-9a-f]{8})\)")
+GETTER_THEN_OBJECT = re.compile(r"\((fn_71[0-9a-f]{8}\(\)), &g_unk_71[0-9a-f]{8}\)")
 
 
 def handwritten_type(expr: str) -> str:
     """A hand-written field's type expression as the generated sources have it: `ValueType<T>()` as the
     getter tools/refl_attrs.py spells T with (by its full name or its last part), `&TypeObject<E>::object`
-    (or a cast of it to CType*) as the enum's name, `TypeOf(g_unk_<addr>)` as `&g_unk_<addr>`; else unchanged."""
+    (or a cast of it to CType*) as the enum's name, `TypeOf(g_unk_<addr>)` as `&g_unk_<addr>`,
+    `(fn_<getter>(), &g_unk_<object>)` as the getter's call; else unchanged."""
     import refl_attrs
 
+    m = GETTER_THEN_OBJECT.fullmatch(expr)
+    if m:
+        return m.group(1)
     m = VALUE_TYPE.fullmatch(expr)
     if m:
         by_name = {v: k for k, v in refl_attrs.FIELD_TYPES.items()}
@@ -151,6 +159,19 @@ def handwritten_members(text: str, add_fields: dict[int, str]) -> list[tuple[str
         if cls:
             out += [(c, off, member, handwritten_type(expr))
                     for c, off, member, expr in readable_members(cls, m.group(2))]
+    return out
+
+
+def unread(text: str, add_fields: dict[int, str]) -> set[str]:
+    """The classes of the hand-written member-field functions in `text` with a field call or field line
+    handwritten_members cannot read: a partial read would lay the class out without the member."""
+    out = set()
+    for m in FUNCTION.finditer(text):
+        cls = add_fields.get(int(m.group(1), 16))
+        if cls:
+            calls = m.group(2).count("AddReflectedField(cls,") + len(FIELD_LINE.findall(m.group(2)))
+            if calls > len(readable_members(cls, m.group(2))):
+                out.add(cls)
     return out
 
 
@@ -361,13 +382,14 @@ def main() -> int:
     # the generated ones register no field of.
     generated_classes = {r[0] for r in found}
     add_fields = {a: c for a, c in add_fields_functions().items() if c not in generated_classes}
-    handwritten = []
+    handwritten, partial = [], set()
     for p in sorted((ROOT / "src").rglob("*.cpp")):
         if p.relative_to(ROOT / "src").parts[0] in GENERATED:
             continue
         text = p.read_text(encoding="utf-8")
         if "AddReflectedField(cls, " in text:
             handwritten += handwritten_members(text, add_fields)
+            partial |= unread(text, add_fields)
     found += handwritten
     if args.version:
         unnamed = {int(m.group(1), 16) for _c, _o, _m, e in found
@@ -376,10 +398,15 @@ def main() -> int:
             objects.setdefault(obj, name)
     # Until every member type of a hand-written class is spelled (data/class_member_types.csv), its rows are
     # left out: tools/gen_classes.py would otherwise drop the header it has (and its subclasses') today.
+    # A class with a field this tool cannot read is held the same way: its read would be partial.
     held = unspelled(handwritten, lambda e: type_name(e, getters, objects))
+    if partial:
+        print(f"held back (a field this tool cannot read): {', '.join(sorted(partial))}")
+    held |= partial
+    if held - partial:
+        print(f"held back (a member type is not spelled yet): {', '.join(sorted(held - partial))}")
     if held:
         found = [r for r in found if r[0] not in held]  # a held class has no generated rows (add_fields above)
-        print(f"held back (a member type is not spelled yet): {', '.join(sorted(held))}")
     found.sort(key=lambda r: (r[0], r[1], r[2]))
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
