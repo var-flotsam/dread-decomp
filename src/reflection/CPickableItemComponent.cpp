@@ -7,22 +7,20 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CPickableItemComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CPickableItemComponent
 void fn_71009cedb8(CFunction* fn, const char* name);
 void fn_71009cee6c(CFunction* fn, const char* name);
-namespace CPickableItemComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPickableItemComponent::refl_AddAttributes(CClass*) {}
+void CPickableItemComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "sBTType", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "sBTHiddenSceneGroup", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FUNCTION("SetCustomParams") {
@@ -35,24 +33,23 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Item End"));
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
-    DREAD_REFLECTED_FIELD(f32, "fTimeToCanBePicked", 0x12c, (DefaultValue, 0.0f), (Description, "Time to can be picked"));
-    DREAD_REFLECTED_FIELD(CStrId, "sStartPoint", 0x120, (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToCanBePicked", offsetof(CPickableItemComponent, fTimeToCanBePicked), (DefaultValue, 0.0f), (Description, "Time to can be picked"));
+    DREAD_REFLECTED_FIELD(CStrId, "sStartPoint", offsetof(CPickableItemComponent, sStartPoint), (DefaultValue, CStrId(CStrId::Empty())));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2d0;
+bool CPickableItemComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CPickableItemComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CPickableItemComponent::refl_TypeOf(const void* obj) { return *static_cast<const CPickableItemComponent*>(obj)->refl_GetDynamicClass(); }
+void CPickableItemComponent::refl_Destroy(void* obj) { static_cast<CPickableItemComponent*>(obj)->~CPickableItemComponent(); }
+struct CPickableItemComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPickableItemComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CPickableItemComponent
-DREAD_REFLECTED_CLASS(CPickableItemComponent, CPickableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CPickableItemComponent, CPickableComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

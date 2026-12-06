@@ -17,6 +17,8 @@ CLASS_BLOCK = re.compile(r"^namespace ([\w:]+) \{\n(.*?)^\}  // namespace \1\n"
                          re.M | re.S)
 REFL_DECLARATION = re.compile(r"^[^ ].*? refl_\w+\([^)]*\);$")
 REFL_DEFINITION = re.compile(r"^([^ ].*?) (refl_\w+\(.*)$")
+# The offset a field with no storage registers ((DeprecatedVar, true)); tools/gen_classes.py declares no member for it.
+NO_STORAGE = "0xffffffff"
 FIELD_OFFSET = re.compile(r'^(    DREAD_REFLECTED_(?:FIELD|CLASS_FIELD|FIELD_OF)\((?:"[^"]*"|[^,]+), "(\w+)", )(0x[0-9a-f]+|\d+)\b')
 
 
@@ -41,6 +43,9 @@ def declared_class_block(name: str, body: str, sizes: dict[str, int], offsets: d
             out.append(f"    static constexpr u64 size = sizeof({short});")
             continue
         m = FIELD_OFFSET.match(line)
+        if m and m.group(3) == NO_STORAGE:
+            out.append(line)  # a deprecated field, with no storage in the class: its offset stays as registered
+            continue
         if m:
             if offsets.get((name, m.group(2))) != int(m.group(3), 0):
                 return None

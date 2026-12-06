@@ -7,37 +7,34 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassHydrogigaZiplineComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassHydrogigaZiplineComponent
-namespace CCharClassHydrogigaZiplineComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassHydrogigaZiplineComponent::refl_AddAttributes(CClass*) {}
+void CCharClassHydrogigaZiplineComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fMovementMultiplierUnderwater", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fWaterLevelToSlowDownBeforeUnderwater", 0x60, (DefaultValue, 0.8f));
-    DREAD_REFLECTED_FIELD(f32, "fWaterLevelToConsiderUnderwater", 0x64, (DefaultValue, 0.9f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToMatchMovementMultiplierGoingBackToStartUnderwater", 0x68, (DefaultValue, 0.01f));
+    DREAD_REFLECTED_FIELD(f32, "fWaterLevelToSlowDownBeforeUnderwater", offsetof(CCharClassHydrogigaZiplineComponent, fWaterLevelToSlowDownBeforeUnderwater), (DefaultValue, 0.8f));
+    DREAD_REFLECTED_FIELD(f32, "fWaterLevelToConsiderUnderwater", offsetof(CCharClassHydrogigaZiplineComponent, fWaterLevelToConsiderUnderwater), (DefaultValue, 0.9f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToMatchMovementMultiplierGoingBackToStartUnderwater", offsetof(CCharClassHydrogigaZiplineComponent, fTimeToMatchMovementMultiplierGoingBackToStartUnderwater), (DefaultValue, 0.01f));
     DREAD_REFLECTED_FIELD(f32, "fTimeToMatchMovementMultiplierSlowingDown", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool CCharClassHydrogigaZiplineComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassHydrogigaZiplineComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassHydrogigaZiplineComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassHydrogigaZiplineComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassHydrogigaZiplineComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassHydrogigaZiplineComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassHydrogigaZiplineComponent::refl_Destroy(void* obj) { static_cast<CCharClassHydrogigaZiplineComponent*>(obj)->~CCharClassHydrogigaZiplineComponent(); }
+void* CCharClassHydrogigaZiplineComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassHydrogigaZiplineComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassHydrogigaZiplineComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassHydrogigaZiplineComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,5 +45,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassHydrogigaZiplineComponent
-DREAD_REFLECTED_CLASS(CCharClassHydrogigaZiplineComponent, CCharClassMagnetSlidingBlockComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaZiplineComponent, CCharClassMagnetSlidingBlockComponent);
+#pragma GCC diagnostic pop

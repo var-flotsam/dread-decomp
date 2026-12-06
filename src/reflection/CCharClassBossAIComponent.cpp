@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassBossAIComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassBossAIComponent
@@ -30,9 +27,10 @@ base::reflection::CTypedValue fn_710041a690(void* data, void* object, base::refl
 void fn_7100419ea0(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710041a720(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710041a01c(CFunction* fn, const char* name);
-namespace CCharClassBossAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBossAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassBossAIComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bUseIsInFrustumForBossCamera_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a4e0);
     DREAD_REFLECTED_FUNCTION("_m_bUseIsInFrustumForBossCamera_SetterFunction")
         fn_7100419a2c(fn, "_m_bUseIsInFrustumForBossCamera_SetterFunction");
@@ -41,7 +39,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_bUseAngry_SetterFunction")
         fn_7100419ba8(fn, "_m_bUseAngry_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bUseAngry", (DefaultValue, false), (Description, "Use angry?"));
-    DREAD_REFLECTED_FIELD(bool, "bManuallyRemoveFromTeamManager", 0x50f, (DefaultValue, false), (Description, "Manually remove from team manager?"));
+    DREAD_REFLECTED_FIELD(bool, "bManuallyRemoveFromTeamManager", offsetof(CCharClassBossAIComponent, bManuallyRemoveFromTeamManager), (DefaultValue, false), (Description, "Manually remove from team manager?"));
     DREAD_REFLECTED_FUNCTION_OF("_m_bWantsLifeFeedback_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710041a600);
     DREAD_REFLECTED_FUNCTION("_m_bWantsLifeFeedback_SetterFunction")
         fn_7100419d24(fn, "_m_bWantsLifeFeedback_SetterFunction");
@@ -54,25 +52,24 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_bSetPlayerInvulnerableWithReactionOnDeath_SetterFunction")
         fn_710041a01c(fn, "_m_bSetPlayerInvulnerableWithReactionOnDeath_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bSetPlayerInvulnerableWithReactionOnDeath", (DefaultValue, true), (Description, "Set Samus invulnerable with reaction on death?"));
-    DREAD_REFLECTED_FIELD(bool, "bOpenDoorWhenDie", 0x513, (DefaultValue, true), (Description, "Opens door after death?"));
+    DREAD_REFLECTED_FIELD(bool, "bOpenDoorWhenDie", offsetof(CCharClassBossAIComponent, bOpenDoorWhenDie), (DefaultValue, true), (Description, "Opens door after death?"));
     DREAD_REFLECTED_FIELD(CStrId, "sBossBattleLabel", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sInventoryItemOnKilled", 0x518, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(bool, "bCheckOrientationInGrab", 0x520, (DefaultValue, true), (Description, "Check orientation in grab?"));
-    DREAD_REFLECTED_FIELD(bool, "bPersistenBossDefeatedPushSetup", 0x521, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bGiveInventoryItemOnDead", 0x522, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(CStrId, "sInventoryItemOnKilled", offsetof(CCharClassBossAIComponent, sInventoryItemOnKilled), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(bool, "bCheckOrientationInGrab", offsetof(CCharClassBossAIComponent, bCheckOrientationInGrab), (DefaultValue, true), (Description, "Check orientation in grab?"));
+    DREAD_REFLECTED_FIELD(bool, "bPersistenBossDefeatedPushSetup", offsetof(CCharClassBossAIComponent, bPersistenBossDefeatedPushSetup), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bGiveInventoryItemOnDead", offsetof(CCharClassBossAIComponent, bGiveInventoryItemOnDead), (DefaultValue, true));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x528;
+bool CCharClassBossAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBossAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBossAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBossAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBossAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassBossAIComponent*>(obj)->~CCharClassBossAIComponent(); }
+struct CCharClassBossAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBossAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassBossAIComponent
-DREAD_REFLECTED_CLASS(CCharClassBossAIComponent, CCharClassBehaviorTreeAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBossAIComponent, CCharClassBehaviorTreeAIComponent);
+#pragma GCC diagnostic pop
