@@ -464,6 +464,18 @@ their files still existing.
     --quality`, docs round after #1001), and `CMovablePlatformComponent` and `CComposite` leave the list (their
     descriptions; local views left: `fn_71009518d8.cpp`, and `CComposite`'s two, which wait for `CBehavior`'s
     slots 0x10, 0x48 and 0x50 to be declared).
+    **Since (#1002 to #1021): failed once, passed again.** After about 785 functions joined through layout data
+    alone, the read of seed 2026120602 failed 19 of 20 on `include/game/AnimTime.h` (members `s32` beside their
+    own enums; #1011). #1014 typed them, #1015 typed `PropertyBlackboardIds`' dictionary and made the rule follow
+    type aliases (a change to `refl_families.py`, so the earlier pass was stale by rule), #1016 named
+    `bone_mask_id` and `GameBBPropDef`; the read of seed 2026120603 (#1021, population 7,562, generator commit
+    8c656d92c40d) **passed, 20 of 20**. **Census** as #1019 and #1020 report it (not rerun for this round):
+    `reflection-declared` 7,562 functions, `reflection-open` 3,018, `reflection-functions` 80,
+    `reflection-undeclared` 11,560, `reflection-other` 3,870; 26,090 in all. After #1016 the first placeholders in
+    reach were `CWeaponMovement: pad_0x230` (218), `CCharClassAIComponent: pad_0x58` (94, since laid out; its
+    remaining placeholders gate 84, item (bb)), `CCameraCtrl: pad_0x11` (68) and `CBaseTriggerComponent:
+    pad_0x80` (56). Documented-unknown rows: 10 (#1020). Open points from the readers: items (aw) to (ba); the
+    process lesson: item (bg).
   - (ad) **Held byte matches in `drafts/`, from #957** (the table is in the untracked
     `build/recipes2/reloc_held.md`): 0x71005c3160 (CHydrogigaAIComponent's unit) has 4 unchecked relocations,
     all to its own local static `s_rail` and that static's guard: the same class as 0x710049a664, outside the
@@ -557,6 +569,10 @@ their files still existing.
     `reflection-declared`); hand-written with a steering form 5.43% (3,022); generated 48.81% (83,093), of it
     not yet read 44.11%; functional 0.62% (301); proved 0.62% (240). Names: loose 81 (0.08%), strict 58,
     touching a documented unknown 0; named 0.07% (79 = 26 from a source + 53 inferred).
+    **Docs round after #1021 (2026-12-06):** matching and clean in form **23.44%** (17,836 functions;
+    hand-written, no steering form 18.62%, 10,274; generated, read and passed 4.81%, the 7,562 of
+    `reflection-declared`); hand-written with a steering form 5.43%; generated not yet read 43.99%; functional
+    0.62% (301); proved 0.62% (240). Names unchanged: loose 81, strict 58, named 0.07% (79 = 26 + 53).
   - (al) **For the owner to confirm:** the documented-unknown tier is applied to the strict and loose name
     figures of `--quality` as well as to the generated family's read. That is the coordinator's reading of the
     option's words "the way inferred names are", labelled so in `docs/reference.md`, "Decisions made"; the
@@ -574,6 +590,14 @@ their files still existing.
     current layout batches. (4) #986, #989, #993 to #997 and others were merged with `check` shown as skipped by
     the workflow's cache rule after the earlier passing run on the branch was confirmed (`docs/maintaining.md`,
     "Merging a pull request").
+    **And the coordinator's calls of the later 2026-12-06 round (#1002 to #1021; not decisions):** (5)
+    `tools/verify.py` gained a `gen_fields` step, so `data/reflection_fields.csv` is regenerated through
+    `verify.py --regen gen_fields` rather than by a standalone generator run (#1017). (6) The eleventh
+    documented-unknown row, `CTunable::field_0x20` (#1003), was removed again when the member took an inferred
+    name from its writers, `reset_by_registry` (#1020), leaving 10 rows. (7) The rename of ten preset globals
+    across 446 files (#1008) was treated as an ordinary pull request, not a sweeping revision for the owner.
+    (8) #1019 and #1020 were merged with `check` skipped by the workflow's cache rule after an earlier pass on
+    the same inputs.
   - (am) **Open, from #969, #972 and #982 (a class batch):** `base::UnkDefaultAllocator` and
     `base::UnkSubAllocator` (`include/base/UnkDefaultAllocator.h`) still do not derive from `IAllocator`. The
     batch: rename the `vf_0x..` calls in `src/base/UnkDefaultAllocator.cpp`, `UnkSubAllocator.cpp` and
@@ -628,15 +652,29 @@ their files still existing.
     `const ActionInsertRequest*`, dropping a cast in every caller; `include/game/UnkTrackTiming.h` has no user left
     under `src/`, `include/` or `drafts/` (search, 2026-12-06). `CSamusMovementState::CParams` can now declare the
     record at +0x8.
+    **Done since (#1006 to #1009):** `CSamusMovementState::CParams` declares the record at +0x8 with
+    `offset_mode` and `offset` (#1006); the record's parts are `ActionBlendTime`, `AnimTimeRef` and `AnimTime`
+    (`include/game/AnimTime.h`), `UnkTU1730.h` declares the two default times and the eight start presets with
+    those types and inferred names, and `UnkS16`, `UnkS12`, `UnkAnimTime_ovb0009.h` and `UnkTrackBlend_ovb0082.h`
+    are gone (#1007, #1008, #1009). **Still open:** `CParams_EndSlide_l992c0c.cpp` (fn_7100992c0c) keeps
+    word-level local copies of the time and start (typed, its frame grows and it stops matching, #1009); the
+    draft-only copies `UnkTrackTime_ovb0021`/`UnkTrackBlend_ovb0021` (eight movement-state drafts),
+    `UnkBlendDesc_l45332c` and fn_710077b638's local struct; `UnkRequest_7101176ea8` and the unused
+    `include/game/UnkTrackTiming.h` (both checked by search on 2026-12-06); the derived `CParams` views of #1006
+    that set a derived vtable by hand.
   - (au) **Open, the census's large layouts and the header blockers (#984 to #998):** not started: `CWeaponMovement`
     (`pad_0x230`, 218 functions; the damage-request class of unit 1370), `CCameraCtrl` (`pad_0x11`, 68; its
     constructor lays out about 35 members over 0x11 to 0x1d8, six `CRntVector`s of unknown element types, so the
     whole class at once), `CAIAttackComponent` (`pad_0x138`, 0x210 bytes), `CBaseTriggerComponent` (`pad_0x80`,
-    56; about 2.3 KB the constructor leaves unset); in progress: `CSamusMovementState::CParams` (128).
+    56; about 2.3 KB the constructor leaves unset); in progress: `CSamusMovementState::CParams` (128; **done**,
+    #1006 to #1008, item (at)).
     `CCharClassAIComponent` (`pad_0x58`, 94): its 142 reflected fields live in a hand-written source the field
     tool does not read; a `gen_fields.py` change is parked on branch `claude/genfields-handwritten-20261206b` (no
     pull request), and twelve field types need spellings first (four enums, three 0x60-byte rule-set classes,
     `SDeathImpactDisplacement`, two collection globals), or the class and its 77 subclasses lose their headers.
+    **Done (#1010, #1012, #1013, #1017, #1019):** `gen_fields.py` reads hand-written field functions, the
+    spellings are rows (the rule sets laid out by hand), and the class is laid out to 0x500 with no padding left;
+    what stays a placeholder there is item (bb).
     No header yet: `CCharClassTimelineComponent` until `CTimelineComponent::ENextPolicy` can be spelled;
     `CLogicActionTriggerComponent` until `CRntVector<std::unique_ptr<CTriggerLogicAction>>` can. `GameBBPropDef`
     (formerly `UnkIdSource`), the other half of `CGameBBPropID`, has an inferred name since #1016 but no sourced
@@ -645,6 +683,49 @@ their files still existing.
     #992), the grapple point's (#995, which wait for a `CEntity` layout).
   - (av) **Open, a tool bug:** `python tools/tu_map.py --version 2.1.0 --function <addr>` rewrites
     `data/tu_map.csv` (356 lines changed when seen on 2026-12-06); a query must not write.
+  - (aw) **Open, close calls the readers keep recording and nobody has decided (#985, #1011, #1021):**
+    `StringPoolStorage`'s aligned storage (14 of #1021's functions), `CPointerType`'s `SlotFn` accessors,
+    `behaviortree::CBehavior::status` (an `s32` with no enum and no values stated) and the placeholder file name
+    `include/game/UnkTU1730.h` (its tokens are clean). Each is a judgement a stricter reader could count.
+  - (ax) **Open, from #1016 and #1021:** `GameBBPropDef` keeps its slots as `vf_0x0` to `vf_0x40` although its
+    comment gives the roles of five (the section id, the name, the value's type, the word, a hash); the role of
+    the `u32` word at slot 0x38 is unknown, and three suffixed local types remain (`UnkIdSource_b190`,
+    `UnkIdSource_b239`, `UnkIdSource_b256`).
+  - (ay) **Open, from #1016 and #1021:** `ActionBlendTime::bone_mask_id` is a `u64` while the two transformers
+    take it as an `s64`; make the signedness agree. The search behind the name could not see indirect calls to
+    the skeleton transformer's slot 0x40.
+  - (az) **Open, from #1021:** `CCharClassTweakActionBaseTrack::maintain_frame_mode` holds an `AnimTimeUnit`
+    (#1020), so a name ending in `_unit` would describe it better (a rename through the member data).
+  - (ba) **Open, from #1011 and #1021:** `CVariable::field_0xa9`'s documented-unknown row has the thinnest
+    evidence of the ten: its one true write, on a re-described inherited field, hints at a role. Two readers
+    said so.
+  - (bb) **Open, from #1012 and #1019 (`CCharClassAIComponent`):** 28 members keep `field_0x..` names (typed and
+    initialised as refl_Construct sets them, `field_0x238` among them, beside the parsed id words) and
+    `dynamic_smart_link_rules` and `dynamic_navigation_rules` stay `void*` until the navmesh registry
+    (fn_7100ec0d20) is read; they gate the 84 functions the census counts through
+    `CCharClassBehaviorTreeAIComponent`. `CPerceptionRuleSet::field_0x39` (copied, never registered) is the rule
+    sets' one placeholder.
+  - (bc) **Open, a generator limit (#1012):** `tools/gen_classes.py` cannot lay out a subclass that registers
+    members inside its base's bytes (its rule puts a subclass's members after the base's), so the perception
+    rule sets are hand-written in `include/game/CPerceptionRuleSetLayout.h`.
+  - (bd) **Open, classes `gen_fields.py` still holds back (#1013, #1017):** `CBossRushManager::CTunableBossRushManager`
+    (its configuration types `CBossRushSurvivalConfiguration` and `CBossRushDebugTime` have no spelling),
+    `CCharClassCooldownXBossLavaDropsAttack`, `CChozoCommanderAIComponent`, `CCutsceneComponent` and
+    `CDaivoAIComponent` (a member type not spelled yet); `CExplosionGfx`'s 17 rows stay out and it keeps its
+    hand-written layout (`game/CExplosionGfxLayout.h`).
+  - (be) **Open, from #1003 and #1020:** `include/game/UnkTunableEntry_b0235.h`, the registry's local view used
+    by `UnkTU112_Tunables_ovb0235.cpp`, still names `CTunable::reset_by_registry` `field_0x20`.
+  - (bf) **Open, local views the day's layouts left (as their descriptions list them):** the four light
+    updates' views of `CBaseLightComponent` (#1002; they call slot 0x168 and read the render-light pointer and
+    the entity's transform, none declared); `CEventPropComponent_b48.cpp`'s `UnkEventProp_b48` (#1004; the
+    owner's ready state and slot 0x170); the derived `CParams` constructors' views (#1006; item (at));
+    `fn_71009518d8.cpp` (#1000) and `CComposite`'s two (#1001, waiting for `CBehavior`'s slots 0x10, 0x48, 0x50).
+    The `AnimTreeInstance` views and `Unk` member types are item (as).
+  - (bg) **Process, from #1011 and #1021:** a passed sub-family that grows through layout data alone needs its
+    own check: the read after about 785 such functions failed on one new shared type (`AnimTime.h`), fixed in
+    #1014 and passed again in #1021. Layout briefs now carry the reader's quality bar (a new `include/game/`
+    type a reflected class holds by value gets its enums used and no `Unk` alias), and a re-read follows each
+    large layout batch.
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
