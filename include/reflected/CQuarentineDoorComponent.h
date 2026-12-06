@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CQuarentineDoorComponent() override;
-    u8 pad_0x80[0x228];
+    alignas(8) u8 pad_0x80[0x228];
 };
 static_assert(sizeof(CQuarentineDoorComponent) == 0x2a8, "CQuarentineDoorComponent size");

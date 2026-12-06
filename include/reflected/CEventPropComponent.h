@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,6 +27,16 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CEventPropComponent() override;
-    u8 pad_0x3d[0x43];
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x40: the blackboard ids of the unit's registered properties, as in CActivatableComponent (the name is inferred)
+    bool event_pending;  // 0x78: whether the event is pending, saved to the blackboard as "EventPending" (the name is inferred, from the blackboard property)
+    bool event_launched;  // 0x79: whether the event has been launched, saved to the blackboard as "EventLaunched" (the name is inferred, from the blackboard property)
+    bool event_finished;  // 0x7a: whether the event has finished, saved to the blackboard as "EventFinished" (the name is inferred, from the blackboard property)
 };
 static_assert(sizeof(CEventPropComponent) == 0x80, "CEventPropComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CEventPropComponent, blackboard_ids) == 0x40, "CEventPropComponent::blackboard_ids");
+static_assert(offsetof(CEventPropComponent, event_pending) == 0x78, "CEventPropComponent::event_pending");
+static_assert(offsetof(CEventPropComponent, event_launched) == 0x79, "CEventPropComponent::event_launched");
+static_assert(offsetof(CEventPropComponent, event_finished) == 0x7a, "CEventPropComponent::event_finished");
+#pragma GCC diagnostic pop
