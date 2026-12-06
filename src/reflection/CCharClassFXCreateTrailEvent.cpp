@@ -8,55 +8,48 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassFXCreateTrailEvent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassFXCreateTrailEvent
-namespace CCharClassFXCreateTrailEvent {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassFXCreateTrailEvent::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "FX Create Trail");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::EventGroup(), CStrId("FX", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sName", 0x10, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sMaterial", 0x18, (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
-    DREAD_REFLECTED_FIELD_OF("ELinkType", "eLinkType", 0x20, (DefaultValue, 4));
-    DREAD_REFLECTED_FIELD(CStrId, "sBone", 0x28, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(f32, "fColorR", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fColorG", 0x34, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fColorB", 0x38, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fColorA", 0x3c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLength", 0x40, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(f32, "fStepLength", 0x44, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWidth", 0x48, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(bool, "bUVCycling", 0x4c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fUVCyclingDistance", 0x50, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fLifeTime", 0x54, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetX", 0x58, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetY", 0x5c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetZ", 0x60, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRotationOffsetX", 0x64, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRotationOffsetY", 0x68, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRotationOffsetZ", 0x6c, (DefaultValue, 0.0f));
+void CCharClassFXCreateTrailEvent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sName", offsetof(CCharClassFXCreateTrailEvent, sName), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sMaterial", offsetof(CCharClassFXCreateTrailEvent, sMaterial), (DefaultValue, base::global::CFilePathStrId(base::global::CFilePathStrId::Empty())));
+    DREAD_REFLECTED_FIELD_OF("ELinkType", "eLinkType", offsetof(CCharClassFXCreateTrailEvent, eLinkType), (DefaultValue, 4));
+    DREAD_REFLECTED_FIELD(CStrId, "sBone", offsetof(CCharClassFXCreateTrailEvent, sBone), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fColorR", offsetof(CCharClassFXCreateTrailEvent, fColorR), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fColorG", offsetof(CCharClassFXCreateTrailEvent, fColorG), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fColorB", offsetof(CCharClassFXCreateTrailEvent, fColorB), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fColorA", offsetof(CCharClassFXCreateTrailEvent, fColorA), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLength", offsetof(CCharClassFXCreateTrailEvent, fLength), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(f32, "fStepLength", offsetof(CCharClassFXCreateTrailEvent, fStepLength), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWidth", offsetof(CCharClassFXCreateTrailEvent, fWidth), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(bool, "bUVCycling", offsetof(CCharClassFXCreateTrailEvent, bUVCycling), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fUVCyclingDistance", offsetof(CCharClassFXCreateTrailEvent, fUVCyclingDistance), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fLifeTime", offsetof(CCharClassFXCreateTrailEvent, fLifeTime), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetX", offsetof(CCharClassFXCreateTrailEvent, fPositionOffsetX), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetY", offsetof(CCharClassFXCreateTrailEvent, fPositionOffsetY), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPositionOffsetZ", offsetof(CCharClassFXCreateTrailEvent, fPositionOffsetZ), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRotationOffsetX", offsetof(CCharClassFXCreateTrailEvent, fRotationOffsetX), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRotationOffsetY", offsetof(CCharClassFXCreateTrailEvent, fRotationOffsetY), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRotationOffsetZ", offsetof(CCharClassFXCreateTrailEvent, fRotationOffsetZ), (DefaultValue, 0.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool CCharClassFXCreateTrailEvent::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassFXCreateTrailEvent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassFXCreateTrailEvent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassFXCreateTrailEvent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassFXCreateTrailEvent::refl_Destroy(void* obj) { static_cast<CCharClassFXCreateTrailEvent*>(obj)->~CCharClassFXCreateTrailEvent(); }
+struct CCharClassFXCreateTrailEvent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassFXCreateTrailEvent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -67,5 +60,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassFXCreateTrailEvent
-DREAD_REFLECTED_CLASS(CCharClassFXCreateTrailEvent, base::global::timeline::CEvent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassFXCreateTrailEvent, base::global::timeline::CEvent);
+#pragma GCC diagnostic pop
