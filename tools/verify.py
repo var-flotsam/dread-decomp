@@ -3,10 +3,12 @@
 
 Runs, in order:
   1. the generators named with --regen, in the order CLAUDE.md lists them
-     (gen_class_getters, gen_classes, gen_reflection, gen_types, gen_statics, gen_clones, gen_tables,
-     gen_lift; gen_class_getters writes include/base/reflection/UnkClassGetters.h from
-     data/functions/ alone; gen_classes writes include/reflected/, which gen_reflection reads, and
-     without --regen gen_classes `gen_classes.py --check` fails the gate when those headers are stale);
+     (gen_class_getters, gen_fields, gen_classes, gen_reflection, gen_types, gen_statics, gen_clones,
+     gen_tables, gen_lift; gen_class_getters writes include/base/reflection/UnkClassGetters.h from
+     data/functions/ alone; gen_fields writes data/reflection_fields.csv, which gen_classes reads;
+     gen_classes writes include/reflected/, which gen_reflection reads, and without --regen
+     gen_classes `gen_classes.py --check` (after gen_fields, when that runs) fails the gate when those
+     headers are stale);
      without gen_lift, `gen_lift.py --prune` instead (seconds), which
      drops lifted copies of functions that other sources now define. gen_types brings the rest of
      its chain: gen_functions_csv (its named forms' names into data/functions/), gen_types again
@@ -55,8 +57,8 @@ import policy_check  # noqa: E402
 from dread import runlock  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-GENERATORS = ["gen_class_getters", "gen_classes", "gen_reflection", "gen_types", "gen_statics", "gen_clones", "gen_tables",
-              "gen_lift"]
+GENERATORS = ["gen_class_getters", "gen_fields", "gen_classes", "gen_reflection", "gen_types", "gen_statics",
+              "gen_clones", "gen_tables", "gen_lift"]
 STATUS_LINE = re.compile(r"^([OmMW])  (0x[0-9a-f]+)  ")
 SUMMARY_LINE = re.compile(r"^\d+ functions in src/: (.*)$")
 PROGRESS_LINE = re.compile(r"^matching \(O\): (\d+) functions, ([\d.]+)% of code")
@@ -175,7 +177,9 @@ def run_steps(args: argparse.Namespace) -> int:
             if g == "gen_types":
                 steps += [("gen_functions_csv", ["--version", v]), ("gen_types", ["--version", v])]
     if "gen_classes" not in wanted:
-        steps.insert(0, ("gen_classes", ["--check"]))
+        # after gen_fields, when it runs: the headers are checked against the members it writes
+        after = [i + 1 for i, (g, _a) in enumerate(steps) if g == "gen_fields"]
+        steps.insert(after[0] if after else 0, ("gen_classes", ["--check"]))
     if "gen_lift" not in wanted:
         steps.append(("gen_lift", ["--prune"]))
     for g, gargs in steps:

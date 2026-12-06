@@ -36,9 +36,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "reflection_fields.csv"
 TYPES = ROOT / "data" / "reflection_types.csv"
-# The type is an expression without a comma, or (hand-written sources) a parenthesised comma expression that
+# The type is an expression without a comma; the type named as a template argument, which may hold commas
+# (`&base::reflection::TypeObject<T>::object`, `&base::reflection::PrimitiveType<T>::Get()`,
+# `base::reflection::PointerType<T>::Get()`); or (hand-written sources) a parenthesised comma expression that
 # calls the type's getter and then names its type object: `(fn_<getter>(), &g_unk_<object>)`.
-FIELD = re.compile(r'AddReflectedField\(cls, CStrId\("([^"]+)", true\),\s+(\([^()]*\(\), [^,()]+\)|[^,]+), '
+NAMED_TYPE = re.compile(r"&?base::reflection::(?:TypeObject<(.+?)>::object|PrimitiveType<(.+?)>::Get\(\)"
+                        r"|PointerType<(.+?)>::Get\(\))")
+FIELD = re.compile(r'AddReflectedField\(cls, CStrId\("([^"]+)", true\),\s+'
+                   r'(&?base::reflection::\w+<.+?>::(?:object|Get\(\))|\([^()]*\(\), [^,()]+\)|[^,]+), '
                    r'(0x[0-9a-f]+|\d+), ')
 FUNCTION = re.compile(r"^void fn_(71[0-9a-f]{8})\((?:base::reflection::)?CClass\* cls\) \{\n(.*?)^\}", re.M | re.S)
 GETTER = re.compile(r"DREAD_REFL_(?:ROOT_)?CLASS_GETTER(?:_INLINE_NAME)?\(([^)]*)\)")
@@ -222,7 +227,8 @@ def type_name(expr: str, getters: dict[int, str], objects: dict[int, str]) -> st
     m = re.fullmatch(r"&g_unk_(71[0-9a-f]{8})", expr)
     if m:
         return objects.get(int(m.group(1), 16), expr)
-    return expr
+    m = NAMED_TYPE.fullmatch(expr)
+    return next(g for g in m.groups() if g is not None) if m else expr
 
 
 def returned_objects(version: str, getters: dict[int, str]) -> dict[int, str]:

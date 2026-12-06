@@ -6,8 +6,13 @@
 #include <cstddef>
 
 #include "reflected/base/global/timeline/CEvent.h"
+#include "base/global/CFilePathStrId.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
+
+enum class EFXType : u32;
+enum class ELinkType : u32;
 
 class ICharClassFXCreateAndLinkEvent : public base::global::timeline::CEvent {
 public:
@@ -23,6 +28,42 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~ICharClassFXCreateAndLinkEvent() override;
-    u8 pad_0xc[0x64];
+    base::global::CStrId sName;  // 0x10
+    EFXType eType;  // 0x18
+    base::global::CFilePathStrId sPath;  // 0x20
+    ELinkType eLinkType;  // 0x28
+    base::global::CStrId sTarget;  // 0x30
+    f32 fPositionOffsetX;  // 0x38
+    f32 fPositionOffsetY;  // 0x3c
+    f32 fPositionOffsetZ;  // 0x40
+    f32 fAngleOffsetX;  // 0x44
+    f32 fAngleOffsetY;  // 0x48
+    f32 fAngleOffsetZ;  // 0x4c
+    f32 fScaleX;  // 0x50
+    f32 fScaleY;  // 0x54
+    f32 fScaleZ;  // 0x58
+    base::global::CStrId sAdditional;  // 0x60
+    bool bDropToFloor;  // 0x68
+    f32 fLifeTime;  // 0x6c
 };
 static_assert(sizeof(ICharClassFXCreateAndLinkEvent) == 0x70, "ICharClassFXCreateAndLinkEvent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, sName) == 0x10, "ICharClassFXCreateAndLinkEvent::sName");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, eType) == 0x18, "ICharClassFXCreateAndLinkEvent::eType");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, sPath) == 0x20, "ICharClassFXCreateAndLinkEvent::sPath");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, eLinkType) == 0x28, "ICharClassFXCreateAndLinkEvent::eLinkType");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, sTarget) == 0x30, "ICharClassFXCreateAndLinkEvent::sTarget");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fPositionOffsetX) == 0x38, "ICharClassFXCreateAndLinkEvent::fPositionOffsetX");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fPositionOffsetY) == 0x3c, "ICharClassFXCreateAndLinkEvent::fPositionOffsetY");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fPositionOffsetZ) == 0x40, "ICharClassFXCreateAndLinkEvent::fPositionOffsetZ");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fAngleOffsetX) == 0x44, "ICharClassFXCreateAndLinkEvent::fAngleOffsetX");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fAngleOffsetY) == 0x48, "ICharClassFXCreateAndLinkEvent::fAngleOffsetY");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fAngleOffsetZ) == 0x4c, "ICharClassFXCreateAndLinkEvent::fAngleOffsetZ");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fScaleX) == 0x50, "ICharClassFXCreateAndLinkEvent::fScaleX");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fScaleY) == 0x54, "ICharClassFXCreateAndLinkEvent::fScaleY");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fScaleZ) == 0x58, "ICharClassFXCreateAndLinkEvent::fScaleZ");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, sAdditional) == 0x60, "ICharClassFXCreateAndLinkEvent::sAdditional");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, bDropToFloor) == 0x68, "ICharClassFXCreateAndLinkEvent::bDropToFloor");
+static_assert(offsetof(ICharClassFXCreateAndLinkEvent, fLifeTime) == 0x6c, "ICharClassFXCreateAndLinkEvent::fLifeTime");
+#pragma GCC diagnostic pop

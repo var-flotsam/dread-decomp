@@ -43,6 +43,23 @@ class Members(unittest.TestCase):
             ("game::CNode", 8, "pOwner", "fn_7100000def()"),
         ])
 
+    def test_members_typed_by_template_argument(self):
+        source = '''void fn_7100000200(CClass* cls) {
+    CVariable* field0 = AddReflectedField(cls, CStrId("wpLink", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x10, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("iMode", true), &base::reflection::PrimitiveType<int>::Get(), 0x18, -1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("pDict", true), base::reflection::PointerType<base::global::CRntSmallDictionary<base::global::CStrId, CActor*>*>::Get(), 0xffffffff, 1, -1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("dictIds", true), &base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>>::object, 0x20, -1, -1);
+}
+DREAD_REFL_CLASS_GETTER(7100000400, 7100000500, "game::CNode", 7100000600, 7100000100, 7100000200);
+'''
+        found = gen_fields.members(source)
+        self.assertEqual([(o, m) for _c, o, m, _e in found],
+                         [(0x10, "wpLink"), (0x18, "iMode"), (0xffffffff, "pDict"), (0x20, "dictIds")])
+        self.assertEqual([gen_fields.type_name(e, {}, {}) for _c, _o, _m, e in found],
+                         ["CGameLink<CActor>", "int",
+                          "base::global::CRntSmallDictionary<base::global::CStrId, CActor*>*",
+                          "base::global::CRntSmallDictionary<base::global::CStrId, base::global::CStrId>"])
+
     def test_members_of_the_readable_form(self):
         source = '''namespace game::CNode {
 void refl_AddFields(CClass* cls) {
