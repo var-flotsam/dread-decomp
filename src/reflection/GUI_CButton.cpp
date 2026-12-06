@@ -8,20 +8,18 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CButton.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CButton
-namespace GUI::CButton {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CButton::refl_AddAttributes(CClass*) {}
+void GUI::CButton::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "ShowIcon", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "LabelText", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(CStrId, "ActivationState", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -30,27 +28,26 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD_OF("GUI::CButton::TextAlign", "eTextLabelAlignment", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sOnActivatedSound", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(base::global::CRntString, "sOnSelectedSound", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sTopNeighbour", 0x230);
-    DREAD_REFLECTED_FIELD(CStrId, "sBottomNeighbour", 0x238);
-    DREAD_REFLECTED_FIELD(CStrId, "sRightNeighbour", 0x248);
-    DREAD_REFLECTED_FIELD(CStrId, "sLeftNeighbour", 0x240);
-    DREAD_REFLECTED_FIELD(bool, "bDebugBehaviour", 0x250, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sTopNeighbour", offsetof(CButton, sTopNeighbour));
+    DREAD_REFLECTED_FIELD(CStrId, "sBottomNeighbour", offsetof(CButton, sBottomNeighbour));
+    DREAD_REFLECTED_FIELD(CStrId, "sRightNeighbour", offsetof(CButton, sRightNeighbour));
+    DREAD_REFLECTED_FIELD(CStrId, "sLeftNeighbour", offsetof(CButton, sLeftNeighbour));
+    DREAD_REFLECTED_FIELD(bool, "bDebugBehaviour", offsetof(CButton, bDebugBehaviour), (DefaultValue, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2a8;
+bool GUI::CButton::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CButton::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CButton::refl_TypeOf(const void* obj) { return *static_cast<const CButton*>(obj)->refl_GetDynamicClass(); }
+void GUI::CButton::refl_Destroy(void* obj) { static_cast<CButton*>(obj)->~CButton(); }
+struct GUI::CButton::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CButton);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CButton
-DREAD_REFLECTED_CLASS(GUI::CButton, GUI::CDisplayObjectContainer);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CButton, GUI::CDisplayObjectContainer);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

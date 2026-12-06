@@ -8,46 +8,43 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassNailongThornsAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassNailongThornsAttack
-namespace CCharClassNailongThornsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bAttackInIntervals", 0xec, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fIntervalMin", 0xf0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fIntervalMax", 0xf4, (DefaultValue, 3.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRepeatAttackTimer", 0xf8, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToChargeAttack", 0xfc, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sProjectile", 0x100, (DefaultValue, "nailongthorn"));
-    DREAD_REFLECTED_FIELD(f32, "fBallGravity", 0x108, (DefaultValue, 4000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBallInitialSpeed", 0x10c, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD_OF("CCharClassNailongThornsAttack::EDepthornAttackType", "eDepthornAttackType", 0x110, (DefaultValue, 2147483647));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenThornsMin", 0x114, (DefaultValue, 0.03f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenThornsMax", 0x118, (DefaultValue, 0.08f));
-    DREAD_REFLECTED_FIELD(bool, "bUseSineWavesInSequenceShoot", 0x11c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(u32, "uNumSequences", 0x120, (DefaultValue, 1));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassNailongThornsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassNailongThornsAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bAttackInIntervals", offsetof(CCharClassNailongThornsAttack, bAttackInIntervals), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fIntervalMin", offsetof(CCharClassNailongThornsAttack, fIntervalMin), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fIntervalMax", offsetof(CCharClassNailongThornsAttack, fIntervalMax), (DefaultValue, 3.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRepeatAttackTimer", offsetof(CCharClassNailongThornsAttack, fRepeatAttackTimer), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToChargeAttack", offsetof(CCharClassNailongThornsAttack, fTimeToChargeAttack), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sProjectile", offsetof(CCharClassNailongThornsAttack, sProjectile), (DefaultValue, "nailongthorn"));
+    DREAD_REFLECTED_FIELD(f32, "fBallGravity", offsetof(CCharClassNailongThornsAttack, fBallGravity), (DefaultValue, 4000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBallInitialSpeed", offsetof(CCharClassNailongThornsAttack, fBallInitialSpeed), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD_OF("CCharClassNailongThornsAttack::EDepthornAttackType", "eDepthornAttackType", offsetof(CCharClassNailongThornsAttack, eDepthornAttackType), (DefaultValue, 2147483647));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenThornsMin", offsetof(CCharClassNailongThornsAttack, fTimeBetweenThornsMin), (DefaultValue, 0.03f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenThornsMax", offsetof(CCharClassNailongThornsAttack, fTimeBetweenThornsMax), (DefaultValue, 0.08f));
+    DREAD_REFLECTED_FIELD(bool, "bUseSineWavesInSequenceShoot", offsetof(CCharClassNailongThornsAttack, bUseSineWavesInSequenceShoot), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(u32, "uNumSequences", offsetof(CCharClassNailongThornsAttack, uNumSequences), (DefaultValue, 1));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x128;
+bool CCharClassNailongThornsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassNailongThornsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassNailongThornsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassNailongThornsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassNailongThornsAttack::refl_Destroy(void* obj) { static_cast<CCharClassNailongThornsAttack*>(obj)->~CCharClassNailongThornsAttack(); }
+struct CCharClassNailongThornsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassNailongThornsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassNailongThornsAttack
-DREAD_REFLECTED_CLASS(CCharClassNailongThornsAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassNailongThornsAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

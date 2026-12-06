@@ -7,37 +7,34 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassSpittailMagmaBallMovementComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassSpittailMagmaBallMovementComponent
-namespace CCharClassSpittailMagmaBallMovementComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fWidthMax", 0x134, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWidthMin", 0x138, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fYOffset", 0x13c, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToGrow", 0x140, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxSize", 0x144, (DefaultValue, 2.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSpittailMagmaBallMovementComponent::refl_AddAttributes(CClass*) {}
+void CCharClassSpittailMagmaBallMovementComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fWidthMax", offsetof(CCharClassSpittailMagmaBallMovementComponent, fWidthMax), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWidthMin", offsetof(CCharClassSpittailMagmaBallMovementComponent, fWidthMin), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fYOffset", offsetof(CCharClassSpittailMagmaBallMovementComponent, fYOffset), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToGrow", offsetof(CCharClassSpittailMagmaBallMovementComponent, fTimeToGrow), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxSize", offsetof(CCharClassSpittailMagmaBallMovementComponent, fTimeAtMaxSize), (DefaultValue, 2.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x148;
+bool CCharClassSpittailMagmaBallMovementComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassSpittailMagmaBallMovementComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSpittailMagmaBallMovementComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSpittailMagmaBallMovementComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSpittailMagmaBallMovementComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassSpittailMagmaBallMovementComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassSpittailMagmaBallMovementComponent::refl_Destroy(void* obj) { static_cast<CCharClassSpittailMagmaBallMovementComponent*>(obj)->~CCharClassSpittailMagmaBallMovementComponent(); }
+void* CCharClassSpittailMagmaBallMovementComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassSpittailMagmaBallMovementComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassSpittailMagmaBallMovementComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSpittailMagmaBallMovementComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,5 +45,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassSpittailMagmaBallMovementComponent
-DREAD_REFLECTED_CLASS(CCharClassSpittailMagmaBallMovementComponent, CCharClassVulkranMagmaBallMovementComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSpittailMagmaBallMovementComponent, CCharClassVulkranMagmaBallMovementComponent);
+#pragma GCC diagnostic pop

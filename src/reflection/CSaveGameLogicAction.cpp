@@ -13,11 +13,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CSaveGameLogicAction.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -25,27 +22,27 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CSaveGameLogicAction
-namespace CSaveGameLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CSaveGameLogicAction::EDestination", "eDestination", 0x10, (DefaultValue, 1));
-    DREAD_REFLECTED_FIELD(CStrId, "sCheckpointKey", 0x18, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSaveGameLogicAction::refl_AddAttributes(CClass*) {}
+void CSaveGameLogicAction::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("CSaveGameLogicAction::EDestination", "eDestination", offsetof(CSaveGameLogicAction, eDestination), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD(CStrId, "sCheckpointKey", offsetof(CSaveGameLogicAction, sCheckpointKey), (DefaultValue, CStrId(CStrId::Empty())));
     CVariable* field2 = AddReflectedField(cls, CStrId("wpStartPoint", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x20, -1, -1);
     field2->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 0);
-    DREAD_REFLECTED_FIELD(bool, "bForce", 0x60, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bForce", offsetof(CSaveGameLogicAction, bForce), (DefaultValue, false));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CSaveGameLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CSaveGameLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CSaveGameLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CSaveGameLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CSaveGameLogicAction::refl_Destroy(void* obj) { static_cast<CSaveGameLogicAction*>(obj)->~CSaveGameLogicAction(); }
+struct CSaveGameLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSaveGameLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSaveGameLogicAction
-DREAD_REFLECTED_CLASS(CSaveGameLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CSaveGameLogicAction, CTriggerLogicAction);
+#pragma GCC diagnostic pop

@@ -7,38 +7,35 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassChozoCommanderEnergyShardsSphereMovementComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderEnergyShardsSphereMovementComponent
-namespace CCharClassChozoCommanderEnergyShardsSphereMovementComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fAngleDispersion", 0x134, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPositionDispersion", 0x138, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(s32, "iNumExplosions", 0x13c, (DefaultValue, -1));
-    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenExplosions", 0x140, (DefaultValue, 2.5f));
-    DREAD_REFLECTED_FIELD(f32, "fInitialTimeBetweenExplosions", 0x144, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxLifeTime", 0x148, (DefaultValue, 15.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fAngleDispersion", offsetof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, fAngleDispersion), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPositionDispersion", offsetof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, fPositionDispersion), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(s32, "iNumExplosions", offsetof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, iNumExplosions), (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(f32, "fTimeBetweenExplosions", offsetof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, fTimeBetweenExplosions), (DefaultValue, 2.5f));
+    DREAD_REFLECTED_FIELD(f32, "fInitialTimeBetweenExplosions", offsetof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, fInitialTimeBetweenExplosions), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxLifeTime", offsetof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, fMaxLifeTime), (DefaultValue, 15.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x150;
+bool CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderEnergyShardsSphereMovementComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderEnergyShardsSphereMovementComponent*>(obj)->~CCharClassChozoCommanderEnergyShardsSphereMovementComponent(); }
+void* CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoCommanderEnergyShardsSphereMovementComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderEnergyShardsSphereMovementComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -49,5 +46,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoCommanderEnergyShardsSphereMovementComponent
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, CCharClassProjectileMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderEnergyShardsSphereMovementComponent, CCharClassProjectileMovement);
+#pragma GCC diagnostic pop

@@ -1,2 +1,3 @@
 class,reason
 *,
+CCharClassSwarmControllerComponent,"Its member oDamageSourceFactor brings in the declared CDamageSourceFactor, while its reflection source still declares that class's getter in a namespace of its name, which does not compile; held back until tools/gen_reflection.py takes a declared field class's getter from the class."

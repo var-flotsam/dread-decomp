@@ -8,20 +8,18 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/GUI/CList.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // GUI::CList
-namespace GUI::CList {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void GUI::CList::refl_AddAttributes(CClass*) {}
+void GUI::CList::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "ItemSelectionLoops", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "SelectDisabledItems", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "ItemActivateOnSelected", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
@@ -29,25 +27,24 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(CStrId, "ItemRendererType", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(s32, "NumItemRenderers", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD_OF("GUI::CButton::TextAlign", "eButtonsTextAlignment", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(s32, "iMaxItemNum", 0x238, (DefaultValue, 10));
-    DREAD_REFLECTED_FIELD(bool, "bDebugBehaviour", 0x260, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bVerticalLayout", 0x261, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iMaxItemNum", offsetof(CList, iMaxItemNum), (DefaultValue, 10));
+    DREAD_REFLECTED_FIELD(bool, "bDebugBehaviour", offsetof(CList, bDebugBehaviour), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bVerticalLayout", offsetof(CList, bVerticalLayout), (DefaultValue, true));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x268;
+bool GUI::CList::refl_Equals(const void*, const void*) { return false; }
+s32 GUI::CList::refl_Hash() { return -1; }
+const base::reflection::CType& GUI::CList::refl_TypeOf(const void* obj) { return *static_cast<const CList*>(obj)->refl_GetDynamicClass(); }
+void GUI::CList::refl_Destroy(void* obj) { static_cast<CList*>(obj)->~CList(); }
+struct GUI::CList::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CList);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace GUI::CList
-DREAD_REFLECTED_CLASS(GUI::CList, GUI::CDisplayObjectContainer);
+DREAD_REFLECTED_DECLARED_CLASS(GUI::CList, GUI::CDisplayObjectContainer);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
