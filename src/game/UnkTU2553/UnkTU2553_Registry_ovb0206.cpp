@@ -520,8 +520,8 @@ __attribute__((flatten)) UnkStepCallback* fn_7100dfc428(UnkStepCallbacks* self, 
 using base::global::CStrId;
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid_dfbba8(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid_dfbba8(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -539,8 +539,8 @@ s32 fn_7100dfbba8(void* unused, const CStrId* id) {
     UnkGameManager* manager = g_unk_7101d47310;
     CStrId section_id = Mapped_dfbba8(manager, *id);
     CBlackboard* blackboard = &manager->field_0x968;
-    const UnkQualifiedId& max_name = Qid_dfbba8(g_unk_7172759138);
-    const UnkQualifiedId& picked_name = Qid_dfbba8(g_unk_71727590f8);
+    const CGameBBPropID& max_name = Qid_dfbba8(g_unk_7172759138);
+    const CGameBBPropID& picked_name = Qid_dfbba8(g_unk_71727590f8);
     s32 max = 0;
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_7100395a30(section, &max_name, &max);

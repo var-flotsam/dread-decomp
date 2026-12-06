@@ -298,7 +298,7 @@ void fn_7100e9cbac(void* world, const CStrId* current, CStrId* id, bool flag) {
 
 struct UnkNamedId_b0200 : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };
 extern UnkNamedId_b0200 g_unk_71727ca210;
 

@@ -40,7 +40,7 @@ void* fn_7100df6d84(UnkGameManager* gm);
 // The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.
 struct UnkProtoNamedId_A3_b66 : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };
 
 struct UnkEmmyProtoAI_l4fbd00;
@@ -181,7 +181,7 @@ struct UnkEmmyProtoAI_l4fbd00 {
 };
 static_assert(__builtin_offsetof(UnkEmmyProtoAI_l4fbd00, grab) == 0x2a710, "layout");
 
-static inline UnkQualifiedId& TutoLaunchedId() {
+static inline CGameBBPropID& TutoLaunchedId() {
     UnkProtoNamedId_A3_b66& def = reinterpret_cast<UnkProtoNamedId_A3_b66&>(g_unk_71726dd158);
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, g_empty_str_id);
@@ -227,7 +227,7 @@ void fn_71004fbd00(UnkEmmyProtoAI_l4fbd00* self, f32 dt) {
         UnkGameManager* gm = g_unk_7101d47310;
         const CStrId& section = *static_cast<const CStrId*>(fn_7100df6d84(gm));
         gm = g_unk_7101d47310;
-        UnkQualifiedId& id = TutoLaunchedId();
+        CGameBBPropID& id = TutoLaunchedId();
         bool launched = true;
         if (CBlackboard::CSection* s = fn_71010472e0(&gm->field_0x968, section)) {
             if (!gm->field_0x968.field_0xe8) {

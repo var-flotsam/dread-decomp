@@ -52,8 +52,8 @@ struct UnkHeatRoom_la26828 {
 static_assert(__builtin_offsetof(UnkHeatRoom_la26828, field_0xc04) == 0xc04, "layout");
 
 // The list's qualified id, built on first use.
-static inline const UnkQualifiedId& HeatRoomsId() {
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727461c8);
+static inline const CGameBBPropID& HeatRoomsId() {
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_71727461c8);
     if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
         fn_7100ae9a10(&qid, ItemSource(g_unk_71727461c8), g_empty_str_id);
     return qid;
@@ -161,19 +161,19 @@ void fn_7100a26828(UnkHeatRoom_b49* room) {
     {
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         {
-            const UnkQualifiedId& key = HeatRoomsId();
+            const CGameBBPropID& key = HeatRoomsId();
             if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
                 base::refl_GetKeyedValue<UnkHeatRoomsTag_la26828>(
                     reinterpret_cast<char*>(section), reinterpret_cast<const base::UnkStrIdMember*>(&key.id), &rooms);
         }
         if (UpdateRooms(self, rooms)) {
-            const UnkQualifiedId& key = HeatRoomsId();
+            const CGameBBPropID& key = HeatRoomsId();
             if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
                 if (!blackboard->field_0xe8) {
                     UnkTypedValue v;
                     v.type = &g_unk_7101d5c998;
                     v.value = &rooms;
-                    fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&key)), &v);
+                    fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&key)), &v);
                 }
             }
         }

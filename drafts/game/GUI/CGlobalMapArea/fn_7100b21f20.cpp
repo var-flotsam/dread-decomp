@@ -96,15 +96,15 @@ static inline const CRntString& TextOf(const CStrId& id) {
 }
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }
 
 // Reads the value of `key` from the blackboard section `section`; false when either is missing.
-static inline bool ReadValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& key,
+static inline bool ReadValue(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& key,
                              base::math::CVector3D* out) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         return fn_7100395d3c(s, &key.id, out);

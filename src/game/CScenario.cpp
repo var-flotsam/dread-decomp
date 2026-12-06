@@ -78,9 +78,9 @@ void fn_71011a2190(void* arg, const char* path) {
 // built on first use (as src/game/CGameManager.cpp's UnkGameManagerDef).
 struct UnkScenarioDef : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };
-static inline const UnkQualifiedId& Qid(UnkScenarioDef& def) {
+static inline const CGameBBPropID& Qid(UnkScenarioDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
@@ -111,7 +111,7 @@ void fn_71011a2500(UnkGameManagerSub_0x608* self) {
     UnkScenarioEmptyStrId setup;
     {
         CStrId section = fn_7100dfbda4(g_unk_7101d47310, Ids(self)->sScenarioID);
-        const UnkQualifiedId& name = Qid(reinterpret_cast<UnkScenarioDef&>(g_unk_7172759808));
+        const CGameBBPropID& name = Qid(reinterpret_cast<UnkScenarioDef&>(g_unk_7172759808));
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_710051d464(s, &name, &setup.id);
     }
@@ -266,19 +266,19 @@ void fn_71011a4050(UnkGameManagerSub_0x608* scenario) {
     CStrId section = fn_7100dfbda4(gm, *fn_7100de9bf8(gm));
     UnkScenarioDef& def = reinterpret_cast<UnkScenarioDef&>(g_unk_7172759138);
     {
-        const UnkQualifiedId& name = Qid(def);
+        const CGameBBPropID& name = Qid(def);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_7100395a30(s, &name, &tanks);
     }
     if (tanks > 0) {
-        const UnkQualifiedId& name = Qid(def);
+        const CGameBBPropID& name = Qid(def);
         s32 zero = 0;
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue v;
                 v.type = base::reflection::ValueType<s32>();
                 v.value = &zero;
-                fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+                fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
             }
         }
     }

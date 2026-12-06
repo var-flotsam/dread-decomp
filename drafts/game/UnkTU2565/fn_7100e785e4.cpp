@@ -82,8 +82,8 @@ struct UnkMinimapGrid_le785e4 {
 };
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -98,7 +98,7 @@ void fn_7100e785e4(UnkMinimapGrid_le785e4* self, const u32* rows) {
     CStrId key = fn_7100dfbda4(manager, self->id);
     UnkRowTexts_le785e4 texts;
     {
-        const UnkQualifiedId& name = Qid(g_unk_71727c94c0);
+        const CGameBBPropID& name = Qid(g_unk_71727c94c0);
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, key))
             base::refl_GetKeyedValue<UnkRowTextsTag_le785e4>(
                 reinterpret_cast<char*>(section), reinterpret_cast<const base::UnkStrIdMember*>(&name.id), &texts);
@@ -113,12 +113,12 @@ void fn_7100e785e4(UnkMinimapGrid_le785e4* self, const u32* rows) {
         fn_7100e7a110(reinterpret_cast<UnkRowCell_b0238*>(self), row, text->Str());
     }
     {
-        const UnkQualifiedId& name = Qid(g_unk_71727c94c0);
+        const CGameBBPropID& name = Qid(g_unk_71727c94c0);
         CBlackboard::CSection* section = fn_71010472e0(blackboard, key);
         if (section && !manager->field_0x968.field_0xe8) {
             base::reflection::UnkTypedRef value{base::reflection::UnkFieldTraits<UnkRowTextsTag_le785e4>::type(),
                                                 &texts};
-            fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)),
+            fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)),
                           reinterpret_cast<const UnkTypedValue*>(&value));
         }
     }

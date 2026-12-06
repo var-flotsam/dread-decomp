@@ -18,10 +18,10 @@ struct UnkDef_7100fc4b34;  // src/game_s7/fn_7100fc4b34.cpp
 // The view of a definition this file uses.
 struct UnkDefView_b55 : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };
 
-static inline const UnkQualifiedId& Qid_b55(UnkDef_7100fc4b34& def_) {
+static inline const CGameBBPropID& Qid_b55(UnkDef_7100fc4b34& def_) {
     UnkDefView_b55& def = reinterpret_cast<UnkDefView_b55&>(def_);
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
@@ -40,10 +40,10 @@ struct UnkQidPairBase_b55 {
 
 template <char* Vtable>
 struct UnkQidPair_b55 : UnkQidPairBase_b55 {
-    UnkQualifiedId first;
-    UnkQualifiedId second;
+    CGameBBPropID first;
+    CGameBBPropID second;
 
-    UnkQidPair_b55(const UnkQualifiedId& a, const UnkQualifiedId& b)
+    UnkQidPair_b55(const CGameBBPropID& a, const CGameBBPropID& b)
         : first(a), second(b) {
         vtable = reinterpret_cast<void**>(Vtable) + 2;
     }

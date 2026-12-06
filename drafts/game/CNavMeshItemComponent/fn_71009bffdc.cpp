@@ -172,8 +172,8 @@ static inline bool OwnerLifeIs(UnkNavMeshItem_l9bffdc* self) {
     return life && fn_710009d50c(life->refl_GetDynamicClass(), getter());
 }
 
-static inline const UnkQualifiedId& NodesQualifiedId() {
-    UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(g_unk_717273e210.field_0x10);
+static inline const CGameBBPropID& NodesQualifiedId() {
+    CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(g_unk_717273e210.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&g_unk_717273e210), g_empty_str_id);
     return qid;
@@ -207,7 +207,7 @@ static inline void ReadNodeMap(CBlackboard::CSection* section, const CStrId& id,
 
 // Stores the nodes map in the current scenario's section, unless the blackboard is locked.
 static inline void WriteNodeMap(UnkGameManager* manager, const CStrId& scenario, UnkNavNodeMap_l9bffdc* map) {
-    const UnkQualifiedId& qid = NodesQualifiedId();
+    const CGameBBPropID& qid = NodesQualifiedId();
     CBlackboard::CSection* section = fn_71010472e0(&manager->field_0x968, scenario);
     if (section && !manager->field_0x968.field_0xe8) {
         UnkTypedValue v;
@@ -250,7 +250,7 @@ void fn_71009bffdc(UnkNavMeshItem_l9bffdc* self, bool force) {
     if (!manager->field_0x968.field_0xe8) {
         CStrId scenario = fn_71011a2fbc(manager->field_0x608);
         CBlackboard* blackboard = &manager->field_0x968;
-        const UnkQualifiedId& qid = NodesQualifiedId();
+        const CGameBBPropID& qid = NodesQualifiedId();
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, scenario))
             ReadNodeMap(section, qid.id, &map);
 

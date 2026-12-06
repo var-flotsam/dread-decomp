@@ -171,8 +171,8 @@ static_assert(__builtin_offsetof(UnkPickable_l9d2558, item) == 0x1a0, "UnkPickab
 static_assert(__builtin_offsetof(UnkPickable_l9d2558, registered) == 0x1b3, "UnkPickable_l9d2558 layout");
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -221,7 +221,7 @@ void fn_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard) {
     ReadFlag(self, blackboard, section_id, g_unk_717273fe30, &self->field_0x1b2);
     self->picked = false;
     ReadFlag(self, blackboard, section_id, g_unk_717273fe08, &self->picked);
-    const UnkQualifiedId& tank = Qid(g_unk_71727590f8);
+    const CGameBBPropID& tank = Qid(g_unk_71727590f8);
     if (self->item.data == tank.id.data) {
         // Counts one more tank picked up in the game's own blackboard.
         UnkGameManager* manager = g_unk_7101d47310;
@@ -229,12 +229,12 @@ void fn_71009d2558(UnkPickable_l9d2558* self, CBlackboard* blackboard) {
         CBlackboard* game_blackboard = &manager->field_0x968;
         CStrId game_section_id = fn_7100dfbda4(manager, *fn_7100de9bf8(manager));
         {
-            const UnkQualifiedId& name = Qid(g_unk_7172759138);
+            const CGameBBPropID& name = Qid(g_unk_7172759138);
             if (CBlackboard::CSection* section = fn_7101047270(game_blackboard, game_section_id))
                 fn_7100395a30(section, &name.id, &count);
         }
         ++count;
-        const UnkQualifiedId& name = Qid(g_unk_7172759138);
+        const CGameBBPropID& name = Qid(g_unk_7172759138);
         if (CBlackboard::CSection* section = fn_71010472e0(game_blackboard, game_section_id)) {
             if (!game_blackboard->field_0xe8) {
                 UnkTypedValue v = {base::reflection::ValueType<int>(), &count};

@@ -142,8 +142,8 @@ static inline bool ReadBool(CBlackboard* data, const CStrId* name, bool* out) {
 }
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -157,7 +157,7 @@ static inline const CStrId& ArchiveSectionId() {
 template <class Tag>
 static inline void ReadArchive(CBlackboard* archive, UnkPropertyEx<>& item, void* out) {
     const CStrId& section_id = ArchiveSectionId();
-    const UnkQualifiedId& name = Qid(item);
+    const CGameBBPropID& name = Qid(item);
     if (CBlackboard::CSection* section = fn_7101047270(archive, section_id))
         base::refl_GetKeyedValue<Tag>(reinterpret_cast<char*>(section),
                                       reinterpret_cast<const base::UnkStrIdMember*>(&name.id), out);

@@ -37,8 +37,8 @@ static inline PropertyRecord* FindRecord_ldfb930(PropertyBag& results, const CSt
     return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
-static inline const UnkQualifiedId& DefId_ldfb930(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_ldfb930(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
@@ -49,7 +49,7 @@ s32 fn_7100dfb930() {
     f32 ratio = 0.0f;
     PropertyBag results;
     if (CallScriptFunctionByName(&results, "Init.GetMaxGameProgressStats", g_empty_text)) {
-        const UnkQualifiedId& name = DefId_ldfb930(g_unk_71727590f8);
+        const CGameBBPropID& name = DefId_ldfb930(g_unk_71727590f8);
         s32 total = 0;
         PropertyRecord* it = FindRecord_ldfb930(results, name.id);
         if (it != &results.records.data[results.records.count] && it->kind == 'i') {

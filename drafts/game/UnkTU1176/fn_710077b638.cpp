@@ -713,7 +713,7 @@ void fn_7100775918(UnkCentralUnit* unit, void* arg) {
 }
 
 struct UnkInventory;
-f32 fn_7101142928(UnkInventory*, const UnkQualifiedId&);
+f32 fn_7101142928(UnkInventory*, const CGameBBPropID&);
 struct UnkEnergyWaveFxComp_b49;
 void fn_71011738f8(UnkEnergyWaveFxComp_b49* comp, void* id, u32 flags);
 extern char g_unk_710164aa98[];
@@ -728,8 +728,8 @@ struct UnkEnergyPlayer_b0230 {
 };
 
 // An item's qualified id, built on first use.
-static inline const UnkQualifiedId& ItemId_b0230(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId_b0230(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

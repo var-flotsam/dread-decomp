@@ -17,8 +17,8 @@ using base::global::CStrId;
 struct UnkInventory;
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& Qid_ovb0130(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_ovb0130(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -36,7 +36,7 @@ static inline UnkSubAreaGuiCache* GuiCache_ovb0130() {
 
 struct UnkPowerBombGun_ovb0130 {
     u8 pad_0x0[0x1880];
-    UnkQualifiedId ammo;  // 0x1880
+    CGameBBPropID ammo;  // 0x1880
 };
 
 // fn_71008565a8: whether the power bomb can be fired: with ammunition or the hyper suit

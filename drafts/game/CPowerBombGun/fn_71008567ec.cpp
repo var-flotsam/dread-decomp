@@ -112,7 +112,7 @@ struct UnkPowerBombGun_l8567ec {
     u8 pad_0x20[0x70 - 0x20];
     CStrId script_name;  // 0x70
     u8 pad_0x78[0x1880 - 0x78];
-    UnkQualifiedId ammo;  // 0x1880
+    CGameBBPropID ammo;  // 0x1880
     u8 pad_0x1890[0x18a0 - 0x1890];
     WeakHandle* bomb;  // 0x18a0
 };

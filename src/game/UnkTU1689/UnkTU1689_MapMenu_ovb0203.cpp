@@ -210,7 +210,7 @@ const base::math::CVector3D* GetMinimapMarkerColorForKind(const void* kind) {
 void fn_7100b44ae4(UnkMapMenuController_ovb0203* self) {
     self->field_0x8e8 = true;
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727639d0);
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_71727639d0);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_71727639d0), base::global::CStrId::Empty());
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, g_unk_71727cc990))
@@ -492,7 +492,7 @@ void fn_7100b42148(UnkMapMenuController_ovb0203* self, void* arg) {
     bool flag = false;
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
     const CStrId& section_id = SectionId_ovb0203(0x1150);
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172759478);
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_7172759478);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172759478), base::global::CStrId::Empty());
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))

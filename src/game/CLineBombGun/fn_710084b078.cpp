@@ -53,8 +53,8 @@ struct UnkLineBombGun_l84b078 {
     UnkLineBombOwner_l84b078* owner;  // 0x18
 };
 
-static inline UnkQualifiedId& Qid_l84b078(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_l84b078(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

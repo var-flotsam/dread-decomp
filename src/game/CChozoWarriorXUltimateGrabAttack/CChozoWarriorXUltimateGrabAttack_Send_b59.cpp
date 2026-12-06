@@ -44,7 +44,7 @@ bool fn_7100488f50(UnkUltGrab_b59* self, s32 kind, f32 value) {
     if (kind == 12) {
         auto* owner = reinterpret_cast<UnkUltGrabManagerOwner_b59*>(fn_7100defcd4(g_unk_7101d47310));
         if (void* object = owner->field_0x270) {
-            UnkQualifiedId& id = ItemQualifiedId(g_unk_717275ab18);
+            CGameBBPropID& id = ItemQualifiedId(g_unk_717275ab18);
             if (id.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&id, ItemSource(g_unk_717275ab18), base::global::CStrId::Empty());
             if (fn_71011428bc(static_cast<UnkInventory*>(object), id)) {

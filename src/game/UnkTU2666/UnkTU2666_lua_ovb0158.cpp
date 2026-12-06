@@ -459,7 +459,7 @@ static inline f64 ItemAmount_b0158(UnkPropertyEx<>& item) {
     f64 amount = 0.0;
     if (UnkSuitPlayer_b0158* player = reinterpret_cast<UnkSuitPlayer_b0158*>(fn_7100dec788(g_unk_7101d47310))) {
         if (UnkInventory* inventory = player->inventory) {
-            UnkQualifiedId& qid = ItemQualifiedId(item);
+            CGameBBPropID& qid = ItemQualifiedId(item);
             if (qid.id.data == &g_string_pool->empty)
                 fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
             amount = fn_7101142928(inventory, qid);

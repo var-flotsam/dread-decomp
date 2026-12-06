@@ -18,8 +18,8 @@ static inline const CStrId& Section_lec74c8(u32 index) {
     return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[index];
 }
 
-static inline const UnkQualifiedId& DefId_lec74c8(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_lec74c8(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
@@ -28,7 +28,7 @@ static inline const UnkQualifiedId& DefId_lec74c8(UnkPropertyEx<>& def) {
 // Reads the number `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadNumber_lec74c8(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                       f32* out) {
-    const UnkQualifiedId& name = DefId_lec74c8(def);
+    const CGameBBPropID& name = DefId_lec74c8(def);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395b34(s, &name.id, out);
 }
@@ -36,7 +36,7 @@ static inline void ReadNumber_lec74c8(CBlackboard* blackboard, const CStrId& sec
 // Reads the flag `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadFlag_lec74c8(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                     bool* out) {
-    const UnkQualifiedId& name = DefId_lec74c8(def);
+    const CGameBBPropID& name = DefId_lec74c8(def);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_710006d11c(s, &name.id, out);
 }

@@ -36,8 +36,8 @@ struct UnkRewardList_lb1db14 : CRntVector<CStrId> {
 };
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -49,14 +49,14 @@ static inline const CStrId& RewardsSectionId() {
 }
 
 // Stores `value` of type `type` under `name` in the section `section` names (unless the blackboard is locked).
-static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                             const base::reflection::CType* type, void* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = type;
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
@@ -65,7 +65,7 @@ void CEndingRewardsComposition_ClearRewardsAndStoreHiddenFlags(UnkEndingRewards_
     CBlackboard* profile = &g_unk_7101d47310->field_0x820;
     {
         const CStrId& section = RewardsSectionId();
-        const UnkQualifiedId& name = Qid(g_unk_717275ae78);
+        const CGameBBPropID& name = Qid(g_unk_717275ae78);
         UnkRewardList_lb1db14 none;
         SetValue(profile, section, name, &g_unk_7101d5c998, &none);
     }

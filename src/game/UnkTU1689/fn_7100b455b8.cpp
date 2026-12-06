@@ -80,7 +80,7 @@ void fn_7100b455b8(Unk4_7100b455b8* self) {
     self->field_0x8e8 = !self->field_0x8e8;
 
     Unk1_7100b455b8* manager = reinterpret_cast<Unk1_7100b455b8*>(g_unk_7101d47310);
-    UnkQualifiedId* id = reinterpret_cast<UnkQualifiedId*>(g_unk_71727639d0.field_0x10);
+    CGameBBPropID* id = reinterpret_cast<CGameBBPropID*>(g_unk_71727639d0.field_0x10);
     CBlackboard* blackboard = reinterpret_cast<CBlackboard*>(&manager->field_0x968);
     if (id->id.data == &g_string_pool->empty)
         fn_7100ae9a10(id, reinterpret_cast<UnkIdSource*>(&g_unk_71727639d0), g_empty_str_id);

@@ -196,26 +196,26 @@ s32 TeleportEntityToStartPoint(lua_State* L) {
 
 void fn_7100dffe04(UnkGameManager* self, s32 value);
 
-static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
+static inline const CGameBBPropID& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
 }
-static inline const UnkQualifiedId& DefId(UnkPropertyEx<>& def) {
+static inline const CGameBBPropID& DefId(UnkPropertyEx<>& def) {
     return Qid(reinterpret_cast<UnkGameManagerDef&>(def));
 }
 static inline const CStrId& TableId(u32 offset) {
     return *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + offset);
 }
 template <class T>
-static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                             const base::reflection::CType* (*type)(), const T& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = type();
             v.value = const_cast<T*>(&value);
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

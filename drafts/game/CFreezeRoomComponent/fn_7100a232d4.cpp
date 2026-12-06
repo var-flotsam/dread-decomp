@@ -47,8 +47,8 @@ struct UnkFreezeRoom_la232d4 {
 };
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& RoomsId() {
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172745bc0);
+static inline CGameBBPropID& RoomsId() {
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_7172745bc0);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172745bc0), g_empty_str_id);
     return qid;
@@ -68,7 +68,7 @@ static inline UnkReflValue* Find(UnkPropertyArrays& properties, const CStrId& ke
 }
 
 // Copies the list stored under `key` in the section `section_key` names into `out`, if there is one.
-static inline void ReadRooms(CBlackboard* blackboard, const CStrId& section_key, const UnkQualifiedId& key,
+static inline void ReadRooms(CBlackboard* blackboard, const CStrId& section_key, const CGameBBPropID& key,
                              CRntVector<CStrId>* out) {
     CBlackboard::CSection* section = fn_7101047270(blackboard, section_key);
     if (!section)
@@ -91,7 +91,7 @@ static inline void ReadRooms(CBlackboard* blackboard, const CStrId& section_key,
 }
 
 // Stores the list under `key` in the section `section_key` names (unless the blackboard is locked).
-static inline void WriteRooms(CBlackboard* blackboard, const CStrId& section_key, UnkQualifiedId& key,
+static inline void WriteRooms(CBlackboard* blackboard, const CStrId& section_key, CGameBBPropID& key,
                               CRntVector<CStrId>* rooms) {
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_key)) {
         if (!blackboard->field_0xe8) {

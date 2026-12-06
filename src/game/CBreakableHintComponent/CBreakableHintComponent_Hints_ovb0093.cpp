@@ -375,8 +375,8 @@ struct UnkHintSectionValues_ovb0093 {
     }
 };
 
-static inline const UnkQualifiedId& HintsQualifiedId() {
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172711390);
+static inline const CGameBBPropID& HintsQualifiedId() {
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_7172711390);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172711390), base::global::CStrId::Empty());
     return qid;
@@ -386,7 +386,7 @@ void fn_7100751ffc(UnkBreakableHint_ovb0093* self, CBlackboard* blackboard) {
     CStrId section_id = fn_71011a2fbc(g_unk_7101d47310->field_0x608);
     self->timer = -1.0f;
     self->entered = false;
-    const UnkQualifiedId& qid = HintsQualifiedId();
+    const CGameBBPropID& qid = HintsQualifiedId();
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id)) {
         UnkHintSectionValues_ovb0093* values = reinterpret_cast<UnkHintSectionValues_ovb0093*>(&section->data.properties);
         base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));

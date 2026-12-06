@@ -90,22 +90,22 @@ static inline const CStrId& IdTableKey(u32 offset) {
 }
 
 // The property's qualified id (game/UnkGameBlackboard.h), built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(item.field_0x10);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(item.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&item), base::global::CStrId::Empty());
     return qid;
 }
 
 // Stores `value` under `name` in the section `section` names (unless the blackboard is locked).
-static inline void SetBool_b0249(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetBool_b0249(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                  const bool& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = const_cast<bool*>(&value);
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

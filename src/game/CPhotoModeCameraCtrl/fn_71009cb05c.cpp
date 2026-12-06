@@ -22,21 +22,21 @@
 
 using base::global::CStrId;
 
-static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
+static inline const CGameBBPropID& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, g_empty_str_id);
     return def.qid;
 }
 
 template <class T>
-static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                             const base::reflection::CType* (*type)(), const T& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = type();
             v.value = const_cast<T*>(&value);
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

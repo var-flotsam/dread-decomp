@@ -82,7 +82,7 @@ void fn_7100717108(UnkChaseMusicTrigger_ovb0137* self, f32 dt) {
     UnkInventory* inventory = player->inventory;
     if (!inventory)
         return;
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_717275ac18);
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_717275ac18);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_717275ac18), base::global::CStrId::Empty());
     if (!fn_71011428bc(inventory, qid))

@@ -16,7 +16,7 @@ using base::global::CStrId;
 
 // An item's qualified id (game/UnkGameBlackboard.h), built on first use (as in fn_7100fc4b34).
 static inline const CStrId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+    CGameBBPropID& qid = ItemQualifiedId(item);
     // A pointer compare (an integer compare inverts the branch and the block layout).
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());

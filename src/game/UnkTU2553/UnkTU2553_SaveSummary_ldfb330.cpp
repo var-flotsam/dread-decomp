@@ -53,8 +53,8 @@ static inline PropertyRecord* FindRecord_ldfb330(PropertyBag& results, const CSt
     return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
-static inline const UnkQualifiedId& DefId_ldfb330(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_ldfb330(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
@@ -63,7 +63,7 @@ static inline const UnkQualifiedId& DefId_ldfb330(UnkPropertyEx<>& def) {
 // Reads the float `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadFloat_ldfb330(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                      f32* out) {
-    const UnkQualifiedId& name = DefId_ldfb330(def);
+    const CGameBBPropID& name = DefId_ldfb330(def);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395b34(s, &name, out);
 }

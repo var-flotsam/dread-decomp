@@ -74,7 +74,7 @@ static inline bool IsA_le19f84(ReflectedObject* object) {
 // Reads the float `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadFloat_le19f84(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                      f32* out) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), g_empty_str_id);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

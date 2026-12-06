@@ -133,8 +133,8 @@ static inline const CStrId& IdTableKey(u32 offset) {
     return *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x0 + offset);
 }
 
-static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(item.field_0x10);
+static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(item.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&item), base::global::CStrId::Empty());
     return qid;
@@ -180,14 +180,14 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
     CBlackboard* blackboard = &reinterpret_cast<UnkGameManagerData_l557ae4*>(g_unk_7101d47310)->blackboard;
     {
         const CStrId& section = IdTableKey(0x1150);
-        UnkQualifiedId& name = Qid(g_unk_71727593f8);
+        CGameBBPropID& name = Qid(g_unk_71727593f8);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_7100395a30(s, &name, &count);
     }
     ++count;
     {
         const CStrId& section = IdTableKey(0x1150);
-        UnkQualifiedId& name = Qid(g_unk_71727593f8);
+        CGameBBPropID& name = Qid(g_unk_71727593f8);
         if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
             if (!blackboard->field_0xe8) {
                 UnkTypedValue v;

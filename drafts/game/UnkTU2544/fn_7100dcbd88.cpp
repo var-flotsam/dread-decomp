@@ -593,8 +593,8 @@ extern UnkPropertyEx<> g_unk_71727bcb00;
 extern const CStrId g_unk_71727bdb80 __attribute__((visibility("hidden")));
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -602,7 +602,7 @@ static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
 
 template <const base::reflection::CType* (*Type)()>
 __attribute__((always_inline)) static inline void Store(CBlackboard* data, UnkPropertyEx<>& item, void* value) {
-    UnkQualifiedId& name = Qid(item);
+    CGameBBPropID& name = Qid(item);
     if (CBlackboard::CSection* section = fn_71010472e0(data, g_unk_71727bdb80)) {
         if (!data->field_0xe8) {
             UnkTypedValue v;

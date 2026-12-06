@@ -113,8 +113,8 @@ struct UnkEmmyProtoAI_l4fb1d0 {
     bool vf_0x818() { return reinterpret_cast<bool (*)(UnkEmmyProtoAI_l4fb1d0*)>(vtable[0x818 / 8])(this); }
 };
 
-static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

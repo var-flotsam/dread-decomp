@@ -18,8 +18,8 @@ using base::global::CStrId;
 static_assert(__builtin_offsetof(UnkCooldownManager_ldf2b68, cooldown_watchers) == 0x1e28, "layout");
 static_assert(__builtin_offsetof(UnkCooldownManager_ldf2b68, cooldown) == 0x2441, "layout");
 
-static inline const UnkQualifiedId& DefId_le00cc0(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_le00cc0(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
@@ -28,20 +28,20 @@ static inline const UnkQualifiedId& DefId_le00cc0(UnkPropertyEx<>& def) {
 // Reads the flag `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadFlag_le00cc0(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                     bool* out) {
-    const UnkQualifiedId& name = DefId_le00cc0(def);
+    const CGameBBPropID& name = DefId_le00cc0(def);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_710006d11c(s, &name.id, out);
 }
 
 // Stores the flag `value` points to under `name` in the section `section`, unless the blackboard is locked.
-static inline void SetFlag_le00cc0(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetFlag_le00cc0(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                    bool* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
@@ -62,7 +62,7 @@ void fn_7100e00cc0(UnkGameManager* manager, bool on) {
                     DefId_le00cc0(g_unk_7172759238), &self->cooldown);
     if (!on) {
         const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0x229];
-        const UnkQualifiedId& name = DefId_le00cc0(g_unk_7172759278);
+        const CGameBBPropID& name = DefId_le00cc0(g_unk_7172759278);
         bool done = true;
         SetFlag_le00cc0(blackboard, section, name, &done);
     }

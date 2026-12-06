@@ -77,8 +77,8 @@ static inline const CStrId& IdTableKey(u32 offset) {
 }
 
 // The property's qualified id (game/UnkGameBlackboard.h), built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(item.field_0x10);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(item.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&item), base::global::CStrId::Empty());
     return qid;
@@ -93,14 +93,14 @@ struct UnkArchivesEntryItem_ovb0124 {
 };
 
 // Stores `value` under `name` in the section `section` names (unless the blackboard is locked).
-static inline void SetBool_ovb0124(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetBool_ovb0124(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                    const bool& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = const_cast<bool*>(&value);
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
@@ -111,7 +111,7 @@ void CChozoArchivesComposition_RevealSecretMemoryOnce(void* self, UnkArchivesEnt
     bool visited = false;
     {
         const CStrId& section = IdTableKey(0x1be8);
-        const UnkQualifiedId& name = Qid(g_unk_717275ae30);
+        const CGameBBPropID& name = Qid(g_unk_717275ae30);
         if (CBlackboard::CSection* s = fn_7101047270(profile, section))
             fn_710006d11c(s, &name.id, &visited);
     }
