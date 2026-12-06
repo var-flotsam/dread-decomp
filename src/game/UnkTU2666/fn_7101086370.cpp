@@ -34,7 +34,7 @@ struct UnkAttackHolder_l086370 {
 
 static inline UnkAttackEntry_l086370* GetEntry_l086370(CAttack* attack, u32 i) {
     return static_cast<UnkAttackEntry_l086370*>(
-        fn_71003646b0(reinterpret_cast<UnkAttackTarget_A2_b68*>(attack->field_0x20), i));
+        fn_71003646b0(reinterpret_cast<UnkAttackTarget_A2_b68*>(attack->char_class), i));
 }
 
 namespace lua_bind {

@@ -56,11 +56,11 @@ bool fn_71003b47bc(CAttack* self, void* arg, u32 mode) {
     if (!fn_7100360b84(self, arg, mode))
         return false;
 
-    if (!MovesAlongAxis(self->field_0x8))
+    if (!MovesAlongAxis(OwnerActor(self)))
         return false;
 
-    const UnkMatrix44& m = Matrix(self->field_0x8);
-    f32 coordinate = __builtin_fabsf(m.m[2]) > 0.9 ? self->field_0x8->field_0x44 : self->field_0x8->field_0x54;
+    const UnkMatrix44& m = Matrix(OwnerActor(self));
+    f32 coordinate = __builtin_fabsf(m.m[2]) > 0.9 ? OwnerActor(self)->field_0x44 : OwnerActor(self)->field_0x54;
     s32 whole = (s32)coordinate;
     s32 offset = (s32)__builtin_fabsf((f32)whole) % 100 - 40;
     if (!(__builtin_fabsf((f32)offset) < 2.0f * g_unk_7101a2adf8))
@@ -72,15 +72,15 @@ bool fn_71003b47bc(CAttack* self, void* arg, u32 mode) {
 
     CVector2D up;
     {
-        CVector3D axis = UpAxis(self->field_0x8);
+        CVector3D axis = UpAxis(OwnerActor(self));
         fn_710007b430(&up, &axis);
     }
-    UnkActorPosition position = fn_7100d7b7a8(self->field_0x8);
+    UnkActorPosition position = fn_7100d7b7a8(OwnerActor(self));
     CVector2D from;
     fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&position));
     if (__builtin_fabsf(up.x) > 0.95f)
         SnapToCellMiddle(&from.y);
     else if (__builtin_fabsf(up.y) > 0.95f)
         SnapToCellMiddle(&from.x);
-    return fn_71003b514c(reinterpret_cast<UnkAutclastBody_ovb0088*>(self->field_0x8), &from, &up);
+    return fn_71003b514c(reinterpret_cast<UnkAutclastBody_ovb0088*>(self->owner), &from, &up);
 }

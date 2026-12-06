@@ -36,16 +36,16 @@ static inline UnkBigFistAI_gla* CastAI(UnkActor* actor) {
 
 bool CBigFistAttack_CanStart(CAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(self, arg, mode);
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     bool result = false;
     if (ok && target) {
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         if (sub && sub->field_0x820) {
             f32 distance = TunableDistance();
-            result = !fn_71003e6c04(CastAI<fn_71003e70dc>(self->field_0x8), distance);
+            result = !fn_71003e6c04(CastAI<fn_71003e70dc>(OwnerActor(self)), distance);
         }
     }
-    UnkBigFistAI_gla* ai = CastAI<fn_71003e53c4>(self->field_0x8);
+    UnkBigFistAI_gla* ai = CastAI<fn_71003e53c4>(OwnerActor(self));
     if (result && ai) {
         s32 out = 0;
         result = fn_71003e60ac(ai, &out);

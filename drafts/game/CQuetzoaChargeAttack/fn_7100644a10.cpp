@@ -78,10 +78,10 @@ static inline UnkVec3f Position(const UnkActor* actor) {
 static inline f32 Sign(f32 x) { return (f32)((x > 0.0f) - (x < 0.0f)); }
 
 bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
-    UnkQuetzoaAI_l644a10* ai = static_cast<UnkQuetzoaAI_l644a10*>(self->field_0x8->field_0x240);
+    UnkQuetzoaAI_l644a10* ai = static_cast<UnkQuetzoaAI_l644a10*>(OwnerActor(self)->field_0x240);
     if (ai && !fn_710009d50c(ai->vf_0x0(), fn_7100649630()))
         ai = nullptr;
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     if (!target)
         return false;
     if (!ai)
@@ -95,11 +95,11 @@ bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
     if (!(request->x == -1.0f && request->y == -1.0f) && object->field_0x68 > 0.5f)
         return false;
 
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38));
+    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38));
     UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
     UnkVec3f dir = forward;
-    UnkVec3f from = Position(self->field_0x8);
-    UnkActor* other = fn_7100d7c990(self->field_0x8);
+    UnkVec3f from = Position(OwnerActor(self));
+    UnkActor* other = fn_7100d7c990(OwnerActor(self));
     if (!other)
         return false;
     f32 side = Sign(dir.x);
@@ -122,7 +122,7 @@ bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
         if (held)
             return false;
     }
-    if (UnkNav_l644a10* nav = static_cast<UnkNav_l644a10*>(self->field_0x8->field_0x298)) {
+    if (UnkNav_l644a10* nav = static_cast<UnkNav_l644a10*>(OwnerActor(self)->field_0x298)) {
         UnkNavRecord_l644a10* record = nav->record;
         if (!record->field_0x0 || !record->field_0x0->field_0x10 || record->field_0x0->field_0x10->kind != 3 ||
             !record->field_0x18)

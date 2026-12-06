@@ -75,7 +75,7 @@ static inline bool NoSentenceSphere() {
 bool fn_7100427b24(CAttack* self, UnkScratchRequest_l427b24* request) {
     if (!fn_710042bb38(reinterpret_cast<UnkHypersparkAttack3_ovb0023*>(self)) || !NoSentenceSphere())
         return false;
-    ReflectedObject* object = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* object = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     if (!object || !Cast<fn_710044e708>(object))
         return true;
     auto* ai = static_cast<UnkScratchCommanderAI_l427b24*>(object);
@@ -84,10 +84,10 @@ bool fn_7100427b24(CAttack* self, UnkScratchRequest_l427b24* request) {
     if (!fn_7100453d84(reinterpret_cast<const UnkUnit665Object*>(ai)))
         return false;
     bool in_reach = true;
-    if (fn_7100d7c990(self->field_0x8)) {
+    if (fn_7100d7c990(OwnerActor(self))) {
         f32 value;
         fn_71010fc478(ai, &value);
-        f32 distance = fabsf(self->field_0x8->field_0x44 - value);
+        f32 distance = fabsf(OwnerActor(self)->field_0x44 - value);
         if (ai->flag || request->field_0x8 != -1.0f || request->field_0xc != -1.0f)
             in_reach = distance < 150.0f;
     }
