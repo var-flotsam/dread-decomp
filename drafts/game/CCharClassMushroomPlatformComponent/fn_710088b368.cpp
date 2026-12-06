@@ -4,6 +4,7 @@
 // the platform. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/AnimTime.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkCollisionRecord.h"
@@ -32,12 +33,6 @@ struct UnkContactBuffer {
 
 extern base::global::CStrId g_unk_717272c198 __attribute__((visibility("hidden")));
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
 struct UnkDesc16_l88b368 {
     u64 a, b;
 };
@@ -46,14 +41,14 @@ struct UnkDesc16_l88b368 {
 struct UnkTransition_l88b368 {
     s64 id;
     UnkDesc16_l88b368 desc;
-    UnkTrackBlend blend;
+    AnimTimeRef blend;
     u32 field_0x24;
     u32 mask;
 
-    UnkTransition_l88b368(UnkDesc16_l88b368 d, UnkTrackBlend b, u32 m) : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
+    UnkTransition_l88b368(UnkDesc16_l88b368 d, AnimTimeRef b, u32 m) : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkTransition_l88b368()
         : UnkTransition_l88b368(*reinterpret_cast<const UnkDesc16_l88b368*>(&g_unk_710164b958),
-                                *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740), UnkAll_SpitSend().value) {}
+                                g_unk_7172769740, UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkTransition_l88b368) == 0x30, "layout");
 

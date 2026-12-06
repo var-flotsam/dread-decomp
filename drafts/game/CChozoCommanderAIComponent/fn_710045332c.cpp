@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCameraComponent.h"
 #include "game/CMeleeComponent.h"
@@ -29,9 +30,8 @@ struct UnkStruct_7101176ea8;
 struct UnkSyncBlockCameraTarget;
 struct UnkWeakTarget;
 struct UnkCameraOwner_l3530d4;
-struct UnkDesc_SpitSend;
 
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 extern __attribute__((visibility("hidden"))) UnkCls_710117af10* g_unk_71726c9508;
 
 void fn_710110ca70(void* self);

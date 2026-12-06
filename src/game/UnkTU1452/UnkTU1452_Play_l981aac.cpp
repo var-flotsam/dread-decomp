@@ -29,8 +29,8 @@ static inline u64 PartHash_l981aac(u64 offset) {
 
 void fn_7100981aac(UnkUnit1452_b56* self, bool flag) {
     u64 id = PartHash_l981aac(0x1298);
-    UnkS16 time = ActionInsertRequest::DefaultTime();
-    UnkTrackBlend start = ActionInsertRequest::DefaultStart();
+    ActionBlendTime time = ActionInsertRequest::DefaultTime();
+    AnimTimeRef start = ActionInsertRequest::DefaultStart();
     u32 mask = UnkAll_SpitSend().value;
     UnkStruct_7101176ea8* animation = reinterpret_cast<UnkAnimOwner_l981aac*>(fn_710097f1b8(self))->animation;
     ActionInsertRequest req(id, time, start, flag ? 0x11u : 0x10u, mask);

@@ -4,15 +4,9 @@
 // at +0x28; fn_7100b8aff0 turns seconds into frames and fn_7100b8af0c frames into seconds, through
 // its table of (frame, second, rate) points. Names and layouts are placeholders.
 // Holds fn_7100b8deec and fn_7100b8dff0.
+#include "game/AnimTime.h"
 #include "game/UnkTU1728.h"
 #include "types.h"
-
-// The units a time can be in.
-enum UnkAnimTimeUnit : s32 {
-    kAnimTimeFrames = 0,
-    kAnimTimeSeconds = 1,
-    kAnimTimeFraction = 2,
-};
 
 struct UnkAnimTiming {
     u8 pad_0x0[0x24];
@@ -22,16 +16,11 @@ struct UnkAnimTiming {
 
 f32 fn_7100b8af0c(f32 frames, const UnkAnimTiming* timing);   // frames -> seconds
 
-struct UnkAnimTime {
-    f32 value;
-    s32 unit;
-};
-
 // `time` in `unit` on `timing`'s clock; 0 for an unknown unit.
 // NON_MATCHING(minor): the original tests the target unit as 0, 2, then 1 and lays the branches
 // out in that order; Clang 9 turns ours into a switch tested 2, 1, 0. The frame count is loaded
 // before the value in the original's products.
-f32 fn_7100b8deec(const UnkAnimTime* time, s32 unit, const UnkAnimTiming* timing) {
+f32 fn_7100b8deec(const AnimTime* time, s32 unit, const UnkAnimTiming* timing) {
     switch (unit) {
     case kAnimTimeFrames:
         if (time->unit == kAnimTimeSeconds)
@@ -68,27 +57,13 @@ struct UnkAnimPlayer {
     f32 frame;
 };
 
-// What a time is measured from: an absolute time, the player's current position, or the
-// position counted back from the end.
-enum UnkAnimTimeRefKind : s32 {
-    kAnimTimeAbsolute = 0,
-    kAnimTimeFromPlayer = 1,
-    kAnimTimeFromPlayerToEnd = 2,
-};
-
-struct UnkAnimTimeRef {
-    s32 kind;
-    s32 unit;
-    f32 value;
-};
-
 // `ref` in seconds on `timing`'s clock: the time itself, the player's position (converted to
 // ref's unit on the player's clock, read back on `timing`'s) or what is left of `timing` after it.
 // 0 without a player.
 // NON_MATCHING(minor): the original keeps the result in d8 (saved in the frame) and stores the
 // player's position as one zero-extended word; ours returns from each branch and stores two words.
-f32 fn_7100b8dff0(const UnkAnimTimeRef* ref, const UnkAnimPlayer* player, const UnkAnimTiming* timing) {
-    if (ref->kind == kAnimTimeAbsolute) {
+f32 fn_7100b8dff0(const AnimTimeRef* ref, const UnkAnimPlayer* player, const UnkAnimTiming* timing) {
+    if (ref->origin == kAnimTimeAbsolute) {
         if (ref->unit == kAnimTimeSeconds)
             return ref->value;
         if (ref->unit == kAnimTimeFrames)
@@ -97,15 +72,15 @@ f32 fn_7100b8dff0(const UnkAnimTimeRef* ref, const UnkAnimPlayer* player, const 
     }
     f32 result = 0.0f;
     if (player) {
-        UnkAnimTime pos = {player->frame, kAnimTimeFrames};
+        AnimTime pos ={player->frame, kAnimTimeFrames};
         f32 t = fn_7100b8deec(&pos, ref->unit, player->timing);
         if (ref->unit == kAnimTimeFrames)
             t = fn_7100b8af0c(t, timing);
         else if (ref->unit != kAnimTimeSeconds)
             t = fn_7100b8af0c(t * (f32)timing->frame_count, timing);
-        if (ref->kind == kAnimTimeFromPlayer)
+        if (ref->origin == kAnimTimeFromPlayer)
             result = t;
-        else if (ref->kind == kAnimTimeFromPlayerToEnd)
+        else if (ref->origin == kAnimTimeFromPlayerToEnd)
             result = timing->length - t;
     }
     return result;

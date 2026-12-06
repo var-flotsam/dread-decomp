@@ -15,8 +15,6 @@
 #include "reflected/CCharClassFloorSlideRunTurnTrack.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_l99() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),

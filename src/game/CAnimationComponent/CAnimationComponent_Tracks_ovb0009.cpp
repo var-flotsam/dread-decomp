@@ -18,13 +18,11 @@
 #include "game/CActorComponent.h"
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
-#include "game/UnkAnimTime_ovb0009.h"
+#include "game/AnimTime.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkMtx44_b46a2.h"
-#include "game/UnkS12.h"
-#include "game/UnkS16.h"
 #include "game/UnkSlomoFlags.h"
 #include "game/UnkTU1134.h"
 #include "game/UnkTU1141.h"
@@ -56,7 +54,6 @@ struct UnkAnimTiming;
 struct UnkCutsceneTimeline;
 struct UnkObj_710117af10;
 struct UnkCls_710117af10;
-struct UnkTrackBlend;
 struct UnkTrackAction_1444;
 
 // A request's mode (passed by value, through memory).
@@ -71,16 +68,16 @@ struct UnkFlags_7101176ea8 {
 };
 
 // Built out of line in the original (returned in a register), so it is stored as one word.
-static inline UnkAnimTime_ovb0009 Seconds(f32 value) {
-    UnkAnimTime_ovb0009 t;
+static inline AnimTime Seconds(f32 value) {
+    AnimTime t;
     t.value = value;
-    t.unit = 1;
+    t.unit = kAnimTimeSeconds;
     return t;
 }
 
-static inline const UnkS16& DefaultTime() { return reinterpret_cast<const UnkS16&>(g_unk_710164b968); }
-static inline const UnkS12& DefaultBlend() { return reinterpret_cast<const UnkS12&>(g_unk_7172769740); }
-static inline const UnkS12& SyncBlend() { return reinterpret_cast<const UnkS12&>(g_unk_7172769770); }
+static inline const ActionBlendTime& DefaultTime() { return g_unk_710164b968; }
+static inline const AnimTimeRef& DefaultStart() { return g_unk_7172769740; }
+static inline const AnimTimeRef& SyncStart() { return g_unk_7172769770; }
 
 // The track of the entry whose name hash is `key`, or null.
 static inline UnkTrack* FindTrack(UnkAnimationComponent* self, u64 key) {
@@ -116,18 +113,19 @@ static const u64 kMainTrack = 0xf4061ff25a2163d6;
 
 // ---- Requests -------------------------------------------------------------------------------
 
-// What fn_710070df40 and fn_710070dffc are given: the action, its mode, a key and time, a blend,
-// a variant index and a mask; the defaults are the global time and blend and the all-bits mask.
+// What fn_710070df40 and fn_710070dffc are given: the action, its mode, a blend time, a start,
+// a variant index and a mask; the defaults are the global time and start and the all-bits mask.
 struct UnkAnimRequest {
     void* action;
     UnkFlags_7101176ea8 flags;
-    UnkS16 a;
-    UnkS12 b;
+    ActionBlendTime time;
+    AnimTimeRef start;
     s32 idx;
     UnkFlags_7101176ea8 mask;
 
     UnkAnimRequest()
-        : action(nullptr), flags(0), a(DefaultTime()), b(DefaultBlend()), idx(-1), mask(UnkAll_SpitSend().value) {}
+        : action(nullptr), flags(0), time(DefaultTime()), start(DefaultStart()), idx(-1),
+          mask(UnkAll_SpitSend().value) {}
 };
 
 bool CanAnimationTrackAcceptRequest(UnkTrack* track, UnkAnimRequest* request);
@@ -143,15 +141,15 @@ struct UnkAnimComponent_ovb0009 {
 // Sends a request to `data`'s track: refused while the component's flag is set or without a
 // track; bit 0x2000 is added to the mode unless fn_710024fbc8 holds.
 bool fn_7101177044(UnkStruct_7101176ea8* self, void* r, s32 idx, void* data, UnkFlags_7101176ea8 flags,
-                   const UnkS16& a, const UnkS12& b, UnkFlags_7101176ea8 c) {
+                   const ActionBlendTime& time, const AnimTimeRef& start, UnkFlags_7101176ea8 c) {
     UnkAnimComponent_ovb0009* component = reinterpret_cast<UnkAnimComponent_ovb0009*>(self);
     if (component->field_0x4ba)
         return false;
     UnkAnimRequest request;
     request.action = r;
     request.flags = flags;
-    request.a = a;
-    request.b = b;
+    request.time = time;
+    request.start = start;
     request.idx = idx;
     request.mask = c;
     if (!fn_710024fbc8(component))
@@ -175,10 +173,10 @@ bool fn_7101178394(UnkAnimComponent_ovb0009* self, u64 key, void* id, const u32*
 }
 
 // fn_7101177044 with the track whose name hash is `key`.
-bool CAnimationComponent_SendActionToTrackByHash(UnkAnimationComponent* self, void* r, s32 idx, u64 key, const u32& flags, const UnkS16& a,
-                   const UnkS12& b, const u32& c) {
-    return fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, idx, TrackData(self, key), flags, a, b,
-                         c);
+bool CAnimationComponent_SendActionToTrackByHash(UnkAnimationComponent* self, void* r, s32 idx, u64 key, const u32& flags, const ActionBlendTime& time,
+                   const AnimTimeRef& start, const u32& c) {
+    return fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, idx, TrackData(self, key), flags, time,
+                         start, c);
 }
 
 // An action's variants (0x120 bytes each) by key.
@@ -206,20 +204,20 @@ struct UnkActionVariants {
 };
 
 // fn_71011773e4 with the action `id` names and the index of its variant `variant` (-1 without).
-bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const UnkS16& a,
-                   const UnkS12& b, const u32& c) {
+bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const ActionBlendTime& time,
+                   const AnimTimeRef& start, const u32& c) {
     UnkActionVariants* action =
         static_cast<UnkActionVariants*>(fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), id));
     s32 idx = action ? action->IndexOf(variant) : -1;
-    return CAnimationComponent_SendActionToTrackByHash(self, action, idx, key, flags, a, b, c);
+    return CAnimationComponent_SendActionToTrackByHash(self, action, idx, key, flags, time, start, c);
 }
 
 // fn_7101176690 inlined: the action `id` names to the track whose name hash is `key`.
-static inline bool SendAction(UnkAnimationComponent* self, u64 id, u64 key, const u32& flags, const UnkS16& a,
-                              const UnkS12& b, const u32& mask) {
+static inline bool SendAction(UnkAnimationComponent* self, u64 id, u64 key, const u32& flags, const ActionBlendTime& time,
+                              const AnimTimeRef& start, const u32& mask) {
     UnkStruct_7101176ea8* target = reinterpret_cast<UnkStruct_7101176ea8*>(self);
     void* r = fn_7101176d34(target, reinterpret_cast<void*>(id));
-    return fn_7101177044(target, r, -1, TrackData(self, key), flags, a, b, mask);
+    return fn_7101177044(target, r, -1, TrackData(self, key), flags, time, start, mask);
 }
 
 // Script binding: reads a name and a flag, sends the action the name's hash names to the main
@@ -232,8 +230,7 @@ s32 CAnimationComponent_ScriptSendNamedActionToMainTrack(UnkAnimationComponent* 
     u64 id;
     fn_710006663c(&id, name);
     u32 mask = UnkAll_SpitSend().value;
-    SendAction(self, id, kMainTrack, mode, reinterpret_cast<const UnkS16&>(g_unk_710164b958), DefaultBlend(),
-               mask);
+    SendAction(self, id, kMainTrack, mode, g_unk_710164b958, DefaultStart(), mask);
     return 0;
 }
 
@@ -244,8 +241,9 @@ void CAnimationComponent_ResendActionsToAllTracks(UnkAnimationComponent* self, b
     for (UnkTrackEntry** it = set->field_0xc8.values; it != self->field_0x40->field_0xc8.End(); ++it) {
         UnkObj_710117af10* track = reinterpret_cast<UnkObj_710117af10*>((*it)->field_0x70);
         void* r = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), reinterpret_cast<void*>(TrackName(track)));
-        fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21, UnkS16{~0ull, Seconds(time)},
-                      sync ? SyncBlend() : DefaultBlend(), UnkAll_SpitSend().value);
+        fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21,
+                      ActionBlendTime{~0ull, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
+                      UnkAll_SpitSend().value);
     }
 }
 
@@ -257,8 +255,9 @@ void fn_7101178b00(UnkAnimationComponent* self, bool sync, f32 time) {
         void* r = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), reinterpret_cast<void*>(TrackName(track)));
         if (fn_710070d830(track))
             continue;
-        fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21, UnkS16{~0ull, Seconds(time)},
-                      sync ? SyncBlend() : DefaultBlend(), UnkAll_SpitSend().value);
+        fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21,
+                      ActionBlendTime{~0ull, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
+                      UnkAll_SpitSend().value);
     }
 }
 

@@ -35,7 +35,7 @@ struct UnkMoveRequest_l9b2170 : UnkMoveRequestBase_l9b2170 {
     UnkMoveSpeed_l9b2170 speed;  // 0x3c
     u32 field_0x44;
 
-    UnkMoveRequest_l9b2170(const UnkS16& time, const UnkTrackBlend& start)
+    UnkMoveRequest_l9b2170(const ActionBlendTime& time, const AnimTimeRef& start)
         : params(time, start, UnkAll_SpitSend().value) {
         mode = 3;
         speed = UnkMoveSpeed_l9b2170();
@@ -114,7 +114,7 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
                 request.params.action = 0xf646dbcca84b1693;
             else
                 request.params.action = MoveIds().field_0x2190.data->Key();
-            request.params.time = reinterpret_cast<const UnkS16&>(g_unk_710164b968);
+            request.params.time = g_unk_710164b968;
         }
     }
     u32 own = request.params.insertFlags.bits;

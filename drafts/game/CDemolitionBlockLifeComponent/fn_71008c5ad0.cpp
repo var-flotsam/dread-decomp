@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
 #include "game/CCoreXAIComponent.h"
@@ -60,7 +61,7 @@ extern UnkDemolitionBlockLifeTU g_unk_7172730d30 __attribute__((visibility("hidd
 extern UnkProperty g_unk_7172730cc0;
 extern const u64 g_unk_710164b010;
 extern const u64 g_unk_710164b018;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 
 struct UnkStruct_7101176ea8;
 bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);

@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CLandmarkComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1176.h"
@@ -40,8 +41,7 @@ UnkVec3f fn_71008a32f8(UnkLuaNode_b0160* node);
 UnkVec3f fn_71008a3314(UnkLuaNode_b0160* node);
 void fn_7100e01fc8(void*);
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
 
 struct UnkTeleportZero_l07e3f0 {
     u32 value;

@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -14,8 +15,7 @@
 #include "game/UnkTU2553.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 
 struct UnkTrackTime_ovb0021 {
     u64 key;

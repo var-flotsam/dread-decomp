@@ -6,6 +6,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -30,12 +31,6 @@ struct UnkWeakTarget;
 UnkGrabRequest_ovb0057* CGrabComponent_FindRequestAcceptingActor(UnkGrabComponent_ovb0057* self, UnkGrabActor_ovb0057* other);
 void CGrabComponent_SetTarget(UnkGrabComponent_ovb0057* self, UnkWeakTarget* target);
 char* fn_7100861048(char* p0);
-
-// As in src/game/CGrabComponent/CGrabComponent_Grab_ovb0057.cpp.
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
 
 // A track the success queries found: its action's key and whether it is the second kind.
 struct UnkActionKey_l92a3ac {
@@ -113,7 +108,7 @@ struct UnkBody_l92a3ac {
 using base::reflection::UnkReflTypeIdArg;
 
 // Sends the melee action under `key` with mode 1 and the all-bits mask.
-inline void SendMeleeAction(void* animation, u64 key, const UnkTrackBlend* blend, UnkReflTypeIdArg* mode,
+inline void SendMeleeAction(void* animation, u64 key, const AnimTimeRef* blend, UnkReflTypeIdArg* mode,
                                    UnkReflTypeIdArg* mask) {
     mode->id = 1;
     mask->id = UnkAll_SpitSend().value;
@@ -153,16 +148,16 @@ bool fn_710092a3ac(UnkMelee_l92a3ac* self, UnkActor* actor) {
     if (animation) {
         UnkReflTypeIdArg modeA, modeB, modeC, modeD;
         UnkReflTypeIdArg maskA, maskB, maskC, maskD;
-        UnkTrackBlend blend;
+        AnimTimeRef blend;
         fn_710117b08c(static_cast<UnkAnimationComponent*>(animation), &meleeQuery);
         fn_710117b08c(static_cast<UnkAnimationComponent*>(animation), &bigQuery);
         UnkMeleeTrack_l92a3ac* melee = reinterpret_cast<UnkMeleeTrack_l92a3ac*>(meleeQuery.result);
         UnkMeleeTrack_l92a3ac* big = reinterpret_cast<UnkMeleeTrack_l92a3ac*>(bigQuery.result);
         UnkMeleeTrack_l92a3ac* track = (flag && big) ? big : melee;
         if (track && track->field_0x20)
-            blend = reinterpret_cast<const UnkTrackBlend&>(g_unk_7172769758);
+            blend = g_unk_7172769758;
         else
-            blend = reinterpret_cast<const UnkTrackBlend&>(g_unk_7172769740);
+            blend = g_unk_7172769740;
         if (track) {
             SendMeleeAction(animation, track->action->key, &blend, &modeA, &maskA);
         } else {

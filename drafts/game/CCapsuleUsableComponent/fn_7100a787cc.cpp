@@ -4,12 +4,12 @@
 // Names and layouts are placeholders.
 #include "base/UnkRefHandle.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
-extern UnkDesc_SpitSend g_unk_7172769740;
+extern ActionBlendTime g_unk_710164b958;
+extern AnimTimeRef g_unk_7172769740;
 
 void fn_7100316018(UnkWeakTarget* self, WeakHandle** out);
 void fn_710117b3e8(UnkWeakTarget* target, void* link);

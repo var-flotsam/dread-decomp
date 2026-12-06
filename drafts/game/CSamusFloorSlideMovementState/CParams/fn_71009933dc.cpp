@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -21,7 +22,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-extern UnkDesc_SpitSend g_unk_7172769764;
+extern AnimTimeRef g_unk_7172769764;
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkSlideHitRef_l9933dc {
@@ -97,12 +98,6 @@ struct UnkSlideSegment_l9933dc {
     }
 };
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
 struct UnkDesc16_ovb0004 {
     u64 a, b;
 };
@@ -111,15 +106,15 @@ struct UnkDesc16_ovb0004 {
 struct UnkMoveTransition_ovb0004 {
     s64 id;
     UnkDesc16_ovb0004 desc;
-    UnkTrackBlend blend;
+    AnimTimeRef blend;
     u32 field_0x24;
     u32 mask;
 
-    UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, UnkTrackBlend b, u32 m)
+    UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_ovb0004()
         : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
+                                    g_unk_7172769740,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
@@ -199,7 +194,7 @@ static inline bool Near(f32 v, f32 target, f32 tolerance) {
 }
 
 // Sends `value` to the animation under `hash`, with the descriptors and the type id mask.
-static inline void Emit(UnkAnimationComponent* animation, u64 hash, u32 value, const UnkDesc_SpitSend* b) {
+static inline void Emit(UnkAnimationComponent* animation, u64 hash, u32 value, const AnimTimeRef* b) {
     base::reflection::refl_EmitU32(animation, hash, 0xf4061ff25a2163d6, value, &g_unk_710164b958, b);
 }
 
@@ -260,7 +255,7 @@ void fn_71009933dc(UnkSlideState_l9933dc* self) {
                     return;
                 if (self->state == 1) {
                     UnkMoveTransition_ovb0004 request(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                                      *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769764),
+                                                      g_unk_7172769764,
                                                       UnkAll_SpitSend().value);
                     request.id = 0x20ee4036297fa79b;
                     request.field_0x24 = 1;

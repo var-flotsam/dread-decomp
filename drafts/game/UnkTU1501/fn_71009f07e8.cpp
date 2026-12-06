@@ -3,6 +3,7 @@
 // movement state machine at +0x2cf8 as CParams (fn_710098ae04). Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -10,12 +11,7 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-extern UnkDesc_SpitSend g_unk_710164b968;  // reached through the GOT
-
-struct __attribute__((packed, aligned(4))) UnkTrackBlend_l9f07e8 {
-    u64 kind;
-    f32 value;
-};
+extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
 
 struct UnkDesc16_l9f07e8 {
     u64 a, b;
@@ -25,15 +21,15 @@ struct UnkDesc16_l9f07e8 {
 struct UnkTrackRequest_l9f07e8 {
     s64 id;
     UnkDesc16_l9f07e8 desc;
-    UnkTrackBlend_l9f07e8 blend;
+    AnimTimeRef blend;
     u32 flags;
     u32 mask;
 
-    UnkTrackRequest_l9f07e8(UnkDesc16_l9f07e8 d, UnkTrackBlend_l9f07e8 b, u32 m)
+    UnkTrackRequest_l9f07e8(UnkDesc16_l9f07e8 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), flags(0), mask(m) {}
     UnkTrackRequest_l9f07e8()
         : UnkTrackRequest_l9f07e8(*reinterpret_cast<const UnkDesc16_l9f07e8*>(&g_unk_710164b958),
-                                  *reinterpret_cast<const UnkTrackBlend_l9f07e8*>(&g_unk_7172769740),
+                                  g_unk_7172769740,
                                   UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkTrackRequest_l9f07e8) == 0x30, "layout");

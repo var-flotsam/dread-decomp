@@ -74,7 +74,7 @@ void fn_71009a9434(UnkMagnetFallState_ovb0082* self) {
         flags = 1;
     }
     req.field_0x40 = 0;
-    req.params.time = reinterpret_cast<const UnkS16&>(g_unk_710164b968);
+    req.params.time = g_unk_710164b968;
     req.params.insertFlags.bits = flags;
     fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&req));
 }

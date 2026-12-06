@@ -5,6 +5,7 @@
 // placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -14,26 +15,15 @@
 
 struct UnkGroundPlayer_b52;
 
-// As src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp declares it.
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-
-struct UnkDesc_SpitSend {
-    u64 field_0x0;
-    u64 field_0x8;
-};
-
 // The request fn_7101176ea8 reads.
 struct UnkAimLandRequest_l98f028 {
     u64 id;
-    UnkDesc_SpitSend desc;
-    UnkTrackBlend blend;
+    ActionBlendTime desc;
+    AnimTimeRef blend;
     u32 mode;
     u32 mask;
 
-    UnkAimLandRequest_l98f028(u64 id, UnkDesc_SpitSend desc, UnkTrackBlend blend, u32 mode, u32 mask)
+    UnkAimLandRequest_l98f028(u64 id, ActionBlendTime desc, AnimTimeRef blend, u32 mode, u32 mask)
         : id(id), desc(desc), blend(blend), mode(mode), mask(mask) {}
 };
 
@@ -96,8 +86,7 @@ void fn_710098f028(UnkAimLandState_l98f028* self) {
         return;
 
     UnkAimLandRequest_l98f028 request(0x182a3d12989fdcbfull,
-                                      *reinterpret_cast<const UnkDesc_SpitSend*>(&g_unk_710164b958),
-                                      g_unk_7172769770, 0, UnkAll_SpitSend().value);
+                                      g_unk_710164b958, g_unk_7172769770, 0, UnkAll_SpitSend().value);
     UnkTrackQuery query = {fn_7100d2ffa8(), nullptr, -1.0f};
     if (UnkAnimationComponent* animation = self->owner->animation) {
         fn_710117b08c(animation, &query);

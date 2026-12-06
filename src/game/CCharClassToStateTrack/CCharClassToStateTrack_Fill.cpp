@@ -1,7 +1,7 @@
 // CCharClassToStateTrack (unit 2476 of tools/tu_map.py, the name from reflection): fills an
 // ActionInsertRequest from the track. The target state's hash (+0x18) as the action, then as the start
-// either one of two global settings (by the mode at +0x24, when +0x20 is set) or kind 0 with the frame
-// count (+0x28) as a float; insert flag 2 when +0x2c is set, and the duration (+0x30) in seconds as the
+// either one of two global settings (by the mode at +0x24, when +0x20 is set) or an absolute start at
+// the frame count (+0x28); insert flag 2 when +0x2c is set, and the duration (+0x30) in seconds as the
 // time when it is not negative.
 // Names and layouts are placeholders.
 #include "game/ActionInsertRequest.h"
@@ -25,19 +25,20 @@ struct UnkToStateTrack {
     f32 duration;
 };
 
-// A time of `value` seconds (unit 1).
-static inline UnkAnimTime_ovb0009 Seconds(f32 value) {
-    return {value, 1};
+// A time of `value` seconds.
+static inline AnimTime Seconds(f32 value) {
+    return {value, kAnimTimeSeconds};
 }
 
 void fn_7100d2a9bc(UnkToStateTrack* self, ActionInsertRequest* out) {
     out->action = self->state->hash;
     if (self->has_blend) {
-        const UnkTrackBlend* blend = self->blend_mode == 1 ? &g_unk_7172769758 : &g_unk_7172769770;
-        out->start = *blend;
+        const AnimTimeRef* start = self->blend_mode == 1 ? &g_unk_7172769758 : &g_unk_7172769770;
+        out->start = *start;
     } else {
         s32 frames = self->frames;
-        out->start.kind = 0;
+        out->start.origin = kAnimTimeAbsolute;
+        out->start.unit = kAnimTimeFrames;
         out->start.value = (f32)frames;
     }
     if (self->flag)

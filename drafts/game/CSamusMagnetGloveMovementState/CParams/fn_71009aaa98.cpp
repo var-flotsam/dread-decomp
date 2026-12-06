@@ -2,6 +2,7 @@
 // It falls when either attachment lost its body, cancels to a default move request, counts the two timers
 // down and eases the camera offset towards the attachment point. Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkTU1455.h"
 #include "game/UnkTU1501.h"
@@ -19,12 +20,6 @@ void fn_71009aadf4(UnkMagnetParams_l9aadf4* self);
 void fn_71009ab0cc(UnkMagnetRumbleState_ovb0082* self);
 void fn_71009b0d24(void* object, void* arg);
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
 struct UnkDesc16_l9aaa98 {
     u64 a, b;
 };
@@ -33,15 +28,15 @@ struct UnkDesc16_l9aaa98 {
 struct UnkMoveTransition_l9aaa98 {
     s64 id;
     UnkDesc16_l9aaa98 desc;
-    UnkTrackBlend blend;
+    AnimTimeRef blend;
     u32 field_0x24;
     u32 mask;
 
-    UnkMoveTransition_l9aaa98(UnkDesc16_l9aaa98 d, UnkTrackBlend b, u32 m)
+    UnkMoveTransition_l9aaa98(UnkDesc16_l9aaa98 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_l9aaa98()
         : UnkMoveTransition_l9aaa98(*reinterpret_cast<const UnkDesc16_l9aaa98*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
+                                    g_unk_7172769740,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l9aaa98) == 0x30, "layout");

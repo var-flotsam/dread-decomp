@@ -7,6 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CFXComponent.h"
 #include "game/UnkActor.h"
@@ -165,7 +166,7 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71727265b8;
 // Sends the mode `value` under `hash` to the character class, with its descriptor and the type id
 // (refl_EmitU32 of base/reflection/UnkReflStatics.h, with the two arguments in the caller's scope).
 static inline void SendMode(void* target, u64 hash, base::reflection::UnkReflTypeIdArg* mode, u32 value,
-                            const UnkDesc_SpitSend* desc, base::reflection::UnkReflTypeIdArg* type_id) {
+                            const AnimTimeRef* desc, base::reflection::UnkReflTypeIdArg* type_id) {
     mode->id = value;
     type_id->id = UnkReflTypeId<UnkReflTypeIdTag>::id();
     CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6ull, mode, &g_unk_710164b958, desc, type_id);

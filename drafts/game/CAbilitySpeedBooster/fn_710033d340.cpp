@@ -6,6 +6,7 @@
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
 #include "game/CAbility.h"
 #include "game/CAnimationComponent.h"
 #include "game/CSamusModelUpdaterComponent.h"
@@ -24,7 +25,7 @@ struct UnkSpeedBoosterAbility_ovb0088;
 void fn_710033c350(UnkSpeedBoosterAbility_ovb0088* self);
 extern const u8 g_unk_7101649064[] __attribute__((visibility("hidden")));  // the model colour of the end
 extern const u8 g_unk_7101649074[] __attribute__((visibility("hidden")));
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 
 struct UnkBoostState_l33d340 {
     virtual void vf_0x0();

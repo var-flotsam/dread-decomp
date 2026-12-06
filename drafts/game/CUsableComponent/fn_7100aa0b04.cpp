@@ -7,6 +7,7 @@
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -22,8 +23,8 @@ using base::global::CStrId;
 struct UnkScreenFadeState_b48a3;
 bool fn_7101053a1c(UnkScreenFadeState_b48a3* self, f32 t);
 bool fn_7101176e78(UnkStruct_7101176ea8* self, void* key, void** out);
-bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const UnkS16& a,
-                   const UnkS12& b, const u32& c);
+bool fn_7101177258(UnkAnimationComponent* self, void* id, u64 variant, u64 key, const u32& flags, const ActionBlendTime& a,
+                   const AnimTimeRef& b, const u32& c);
 
 // An animation entry: its tracks at +0x170.
 struct UnkUsableAnimEntry_laa0b04 {
@@ -126,7 +127,7 @@ bool fn_7100aa0b04(UnkUsableStart_laa0b04* self, const CStrId* user_anim_ptr, co
         if (UnkAnimationComponent* animation = player->animation) {
             u64 key = user_anim.data->Key();
             user_mode.id = fn_710117ae38(animation, key, false) ? 0 : 2;
-            const UnkDesc_SpitSend* desc =
+            const ActionBlendTime* desc =
                 fn_7101053a0c(g_unk_7101d47310->field_0x1040) ||
                         fn_7101053a1c(reinterpret_cast<UnkScreenFadeState_b48a3*>(g_unk_7101d47310->field_0x1040), 0.0f)
                     ? &g_unk_710164b968
@@ -134,8 +135,7 @@ bool fn_7100aa0b04(UnkUsableStart_laa0b04* self, const CStrId* user_anim_ptr, co
             u64 variant = *c;
             user_mask.id = UnkAll_SpitSend().value;
             fn_7101177258(animation, reinterpret_cast<void*>(key), variant, 0xf4061ff25a2163d6, user_mode.id,
-                          *reinterpret_cast<const UnkS16*>(desc),
-                          *reinterpret_cast<const UnkS12*>(&g_unk_7172769740), user_mask.id);
+                          *desc, g_unk_7172769740, user_mask.id);
         }
     }
 

@@ -27,8 +27,6 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-struct UnkDesc_SpitSend;
-
 // The default request: no action, the default time and start, no insert flags and the all-flags mask.
 static inline ActionInsertRequest DefaultRequest_ovb0280() {
     return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),

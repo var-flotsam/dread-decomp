@@ -21,7 +21,6 @@ struct UnkOwner {
 };
 
 
-struct UnkDesc_SpitSend;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_71016498b8[];  // a hash per kind
 
 struct UnkEventValue {

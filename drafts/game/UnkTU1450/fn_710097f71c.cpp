@@ -9,6 +9,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -21,12 +22,6 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
 struct UnkDesc16_l97f71c {
     u64 a, b;
 };
@@ -35,15 +30,15 @@ struct UnkDesc16_l97f71c {
 struct UnkMoveTransition_l97f71c {
     s64 id;
     UnkDesc16_l97f71c desc;
-    UnkTrackBlend blend;
+    AnimTimeRef blend;
     u32 flags;
     u32 mask;
 
-    UnkMoveTransition_l97f71c(UnkDesc16_l97f71c d, UnkTrackBlend b, u32 m)
+    UnkMoveTransition_l97f71c(UnkDesc16_l97f71c d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), flags(0), mask(m) {}
     UnkMoveTransition_l97f71c()
         : UnkMoveTransition_l97f71c(*reinterpret_cast<const UnkDesc16_l97f71c*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
+                                    g_unk_7172769740,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l97f71c) == 0x30, "layout");
