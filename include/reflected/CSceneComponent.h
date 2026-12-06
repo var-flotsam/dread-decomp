@@ -23,6 +23,12 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CSceneComponent() override;
-    u8 pad_0x3d[0xb];
+    u32 layer;  // 0x40: the render layer of the component's scene nodes (the name is inferred)
+    bool visible;  // 0x44: whether the component itself is shown, before its actor's visibility (the name is inferred)
 };
 static_assert(sizeof(CSceneComponent) == 0x48, "CSceneComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CSceneComponent, layer) == 0x40, "CSceneComponent::layer");
+static_assert(offsetof(CSceneComponent, visible) == 0x44, "CSceneComponent::visible");
+#pragma GCC diagnostic pop

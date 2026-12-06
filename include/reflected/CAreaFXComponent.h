@@ -27,7 +27,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CAreaFXComponent() override;
-    u8 pad_0x48[0xc80];
+    alignas(4) u8 pad_0x48[0xc80];
     base::global::CFilePathStrId sModelResPath;  // 0xcc8
     u8 pad_0xcd0[0x1a8];
 };
