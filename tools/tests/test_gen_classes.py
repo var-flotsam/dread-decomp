@@ -401,6 +401,17 @@ class DeclaredClassPass(unittest.TestCase):
         self.assertTrue(out.endswith("DREAD_REFLECTED_DECLARED_CLASS(CLeaf, CMid);\n#pragma GCC diagnostic pop\n"))
         self.assertEqual(gr.unconverted_classes([out], self.INCLUDES), ["CMid"])
 
+    def test_a_deprecated_field_keeps_its_line(self):
+        # a (DeprecatedVar, true) field registers the offset 0xffffffff and has no member: its line stays as it is
+        line = '    DREAD_REFLECTED_FIELD(f32, "fOld", 0xffffffff, (DeprecatedVar, true), (EditorVisible, false));'
+        text = BLOCK.replace('(DefaultValue, 0));\n', '(DefaultValue, 0));\n' + line + "\n")
+        out = self.convert(text)
+        self.assertNotIn("namespace CLeaf", out)
+        self.assertIn(line + "\n", out)
+        self.assertIn('DREAD_REFLECTED_FIELD(s32, "iCount", offsetof(CLeaf, iCount), (DefaultValue, 0));', out)
+        # any other offset still has to be the member's
+        self.assertIn("namespace CLeaf", self.convert(text.replace("0xffffffff", "0x24")))
+
     def test_kept_when_an_offset_disagrees_or_the_parent_is_not_declared(self):
         text = '#include "base/reflection/ReflectedClass.h"\n' + BLOCK
         self.assertEqual(gr.with_declared_classes(text, {"CLeaf": "reflected/CLeaf.h"}, self.SIZES, self.OFFSETS),
