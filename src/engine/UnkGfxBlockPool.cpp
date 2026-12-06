@@ -21,38 +21,10 @@ constexpr u32 kGfxBlockCount = 0x4000;
 struct UnkObj_71001541a0;
 extern UnkGfxBlock* g_unk_716e29ab38;          // the records
 
-// The default allocator (base/UnkDefaultAllocator.h) up to its slot 0x90: the free size, summed over
-// its sub-allocators (fn_71000834b8).
-struct UnkGfxPoolAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual u64 vf_0x90();
-};
-
-static inline UnkGfxPoolAllocator* GfxPoolAllocator() {
-    return reinterpret_cast<UnkGfxPoolAllocator*>(GetDefaultAllocator());
-}
-
 // Creates the pool: every record cleared, every table entry pointing at its record, none live. The
-// free size is read before and after (the results are unused).
+// default allocator's free size is read before and after (the results are unused).
 void fn_7100153f40() {
-    GfxPoolAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     auto* blocks = static_cast<UnkGfxBlock*>(AllocateArray(kGfxBlockCount * sizeof(UnkGfxBlock), 0x45));
     for (UnkGfxBlock *p = blocks, *end = blocks + kGfxBlockCount; p != end; ++p)
         p->flags = 0;
@@ -60,5 +32,5 @@ void fn_7100153f40() {
     for (u32 i = 0; i < kGfxBlockCount; ++i)
         g_unk_716e27ab38[i] = reinterpret_cast<UnkObj_71001541a0*>(&blocks[i]);
     g_unk_716e29ab40 = 0;
-    GfxPoolAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
 }

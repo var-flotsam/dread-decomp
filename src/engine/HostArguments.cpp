@@ -367,31 +367,6 @@ struct UnkFramePauseView {
     virtual bool vf_0x60();
 };
 
-// The default allocator's interface as far as the memory size (slot 0xa0).
-struct UnkSizedAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual void vf_0x90();
-    virtual void vf_0x98();
-    virtual u64 vf_0xa0();
-};
-
 void fn_7100132c30();
 void SampleClockAndUpdateElapsedSeconds();
 void fn_7100083980(f32 dt);
@@ -450,7 +425,7 @@ void fn_7100000d40() {
 
     f32 elapsed = fn_7100081020(FrameTimer());
     UnkStatsObject* stats = Singleton<UnkStatsObject, 0x78, fn_7100131f48>(g_unk_7101d47100);
-    f32 kib = (f32)reinterpret_cast<UnkSizedAllocator*>(GetDefaultAllocator())->vf_0xa0() * (1.0f / 1024.0f);
+    f32 kib = (f32)GetDefaultAllocator()->GetUsedSize() * (1.0f / 1024.0f);
     fn_7100132248(stats, CStrId("DEVICE_SIZE", true), kib);
     g_unk_7101d47398.time = elapsed + g_unk_7101d47398.time;
     ++g_unk_7101d47398.frames;
