@@ -7,32 +7,25 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/ReflectedFields.h"
+#include "reflected/CCharClassTweakAIEndActionTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassTweakAIEndActionTrack
-namespace CCharClassTweakAIEndActionTrack {
-void refl_AddAttributes(CClass* cls) {
+void CCharClassTweakAIEndActionTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Tweak Ai End Action");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("AI", true));
 }
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+void CCharClassTweakAIEndActionTrack::refl_AddFields(CClass*) {}
+bool CCharClassTweakAIEndActionTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassTweakAIEndActionTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassTweakAIEndActionTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassTweakAIEndActionTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassTweakAIEndActionTrack::refl_Destroy(void* obj) { static_cast<CCharClassTweakAIEndActionTrack*>(obj)->~CCharClassTweakAIEndActionTrack(); }
+struct CCharClassTweakAIEndActionTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassTweakAIEndActionTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -41,5 +34,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassTweakAIEndActionTrack
-DREAD_REFLECTED_CLASS(CCharClassTweakAIEndActionTrack, CCharClassTweakActionBaseTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakAIEndActionTrack, CCharClassTweakActionBaseTrack);

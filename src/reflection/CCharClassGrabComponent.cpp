@@ -12,33 +12,30 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CCharClassGrabComponent.h"
 namespace base::global::timeline { struct TLayers; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::timeline::TLayers>::object asm("g_unk_7101d580f0");
 
 // CCharClassGrabComponent
-namespace CCharClassGrabComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sFireCameraFXPreset", 0x88, (DefaultValue, ""), (Description, "Fire Camera FX Preset"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGrabComponent::refl_AddAttributes(CClass*) {}
+void CCharClassGrabComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sFireCameraFXPreset", offsetof(CCharClassGrabComponent, sFireCameraFXPreset), (DefaultValue, ""), (Description, "Fire Camera FX Preset"));
     CVariable* field1 = AddReflectedField(cls, CStrId("oAnimationLayers", true), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, 0x90, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::DefaultValue(), &base::reflection::TypeObject<base::global::timeline::TLayers>::object, s32(base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x98;
+bool CCharClassGrabComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassGrabComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGrabComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassGrabComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGrabComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassGrabComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassGrabComponent::refl_Destroy(void* obj) { static_cast<CCharClassGrabComponent*>(obj)->~CCharClassGrabComponent(); }
+void* CCharClassGrabComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassGrabComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassGrabComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassGrabComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -49,5 +46,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassGrabComponent
-DREAD_REFLECTED_CLASS(CCharClassGrabComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGrabComponent, CCharClassComponent);
+#pragma GCC diagnostic pop

@@ -7,34 +7,30 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassFireActionBaseTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassFireActionBaseTrack
-namespace CCharClassFireActionBaseTrack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bWantsRecoil", 0x58, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sActionForward", 0x38, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sActionForwardShort", 0x40, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sActionBackward", 0x48, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sActionBackwardShort", 0x50, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassFireActionBaseTrack::refl_AddAttributes(CClass*) {}
+void CCharClassFireActionBaseTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bWantsRecoil", offsetof(CCharClassFireActionBaseTrack, bWantsRecoil), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sActionForward", offsetof(CCharClassFireActionBaseTrack, sActionForward), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sActionForwardShort", offsetof(CCharClassFireActionBaseTrack, sActionForwardShort), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sActionBackward", offsetof(CCharClassFireActionBaseTrack, sActionBackward), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sActionBackwardShort", offsetof(CCharClassFireActionBaseTrack, sActionBackwardShort), (DefaultValue, CStrId(CStrId::Empty())));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool CCharClassFireActionBaseTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassFireActionBaseTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassFireActionBaseTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassFireActionBaseTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassFireActionBaseTrack::refl_Destroy(void* obj) { static_cast<CCharClassFireActionBaseTrack*>(obj)->~CCharClassFireActionBaseTrack(); }
+struct CCharClassFireActionBaseTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassFireActionBaseTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -42,5 +38,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassFireActionBaseTrack
-DREAD_REFLECTED_CLASS(CCharClassFireActionBaseTrack, CCharClassTweakActionBaseTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassFireActionBaseTrack, CCharClassTweakActionBaseTrack);
+#pragma GCC diagnostic pop
