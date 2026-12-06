@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflValue.h"
 #include "game/CEnemyPreset.h"
 #include "game/SDeathImpactDisplacement.h"
+#include "game/SDeathImpactDisplacementLayout.h"
 #include "game/UnkTU1112.h"
 #include "game/UnkTU2702.h"
 using base::global::CStrId;
@@ -74,14 +75,6 @@ CTypedValue fn_7100416674(void* data, void* object, FunctionArguments* args);
 void fn_7100412d8c(CFunction* fn, const char* name);
 CTypedValue fn_71004167c0(void* data, void* object, FunctionArguments* args);
 void fn_7100412f08(CFunction* fn, const char* name);
-// The value type of four fields' defaults (0x10 bytes; its class getter is fn_710035cb6c).
-struct SDeathImpactDisplacement {
-    f32 field_0x0;
-    f32 field_0x4;
-    f32 field_0x8;
-    f32 field_0xc;
-};
-
 // An empty string id built the way the original builds this default: the pointer is set once the
 // pool exists, with no check of it in between (CStrId's inline constructor checks it). It is
 // released as a CStrId.

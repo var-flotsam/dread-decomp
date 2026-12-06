@@ -11,33 +11,27 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CShowPopUpCompositionLogicAction.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // CShowPopUpCompositionLogicAction
-namespace CShowPopUpCompositionLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CShowPopUpCompositionLogicAction::refl_AddAttributes(CClass*) {}
+void CShowPopUpCompositionLogicAction::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("vtexts", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CShowPopUpCompositionLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CShowPopUpCompositionLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CShowPopUpCompositionLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CShowPopUpCompositionLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CShowPopUpCompositionLogicAction::refl_Destroy(void* obj) { static_cast<CShowPopUpCompositionLogicAction*>(obj)->~CShowPopUpCompositionLogicAction(); }
+struct CShowPopUpCompositionLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CShowPopUpCompositionLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CShowPopUpCompositionLogicAction
-DREAD_REFLECTED_CLASS(CShowPopUpCompositionLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CShowPopUpCompositionLogicAction, CTriggerLogicAction);
