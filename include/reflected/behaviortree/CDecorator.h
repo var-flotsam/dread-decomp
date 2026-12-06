@@ -9,6 +9,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+namespace behaviortree { class CBehavior; }
+
 namespace behaviortree {
 class CDecorator : public behaviortree::CBehavior {
 public:
@@ -24,7 +26,11 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CDecorator() override;
-    u8 pad_0x2c[0xc];
+    behaviortree::CBehavior* child;  // 0x30: the node the decorator wraps, which it owns (the name is inferred)
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CDecorator) == 0x38, "behaviortree::CDecorator size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(behaviortree::CDecorator, child) == 0x30, "behaviortree::CDecorator::child");
+#pragma GCC diagnostic pop
