@@ -33,8 +33,8 @@ struct BlockPool final : IAllocator {  // vtable g_unk_7101a1a4c8
     void Finalize() override;
     void SetAllocationDisabled(bool disabled) override;
     bool IsAllocationDisabled() override;
-    void SetOwnerThread(void* thread) override;
-    void* GetOwnerThread() override;
+    void SetOwnerThread(nn::os::ThreadType* thread) override;
+    nn::os::ThreadType* GetOwnerThread() override;
     // Slot 8 (0x7100075684): a block, when `size` fits in one; counted in `used_blocks`.
     void* Allocate(u64 size, u64 align, u32 flags) override;
     // Slot 9 (0x71000756d4): returns the block to the free list (unless `ignore_frees` is set or the block

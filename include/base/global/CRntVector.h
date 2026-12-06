@@ -10,7 +10,17 @@
 
 #include "types.h"
 
+namespace nn::os {
+struct ThreadType;
+}
+
 namespace base {
+
+// The owner-thread value that stands for any thread: all bits set. The sub-allocator starts with it,
+// and the default allocator's thread-agnostic paths store and read it.
+inline nn::os::ThreadType* AnyThread() {
+    return reinterpret_cast<nn::os::ThreadType*>(-1);
+}
 
 // The allocator interface, its slots named from the three implementations behind it: the default allocator
 // (vtable 0x7101a1ac38, base::UnkDefaultAllocator, which GetDefaultAllocator hands out), its
@@ -34,12 +44,12 @@ struct IAllocator {
     // While set, the sub-allocator's Allocate returns null (the default allocator ignores it and reads false).
     virtual void SetAllocationDisabled(bool disabled);
     virtual bool IsAllocationDisabled();
-    // The thread the allocator serves, (void*)-1 (the sub-allocator's initial value) for any: the default
+    // The thread the allocator serves, AnyThread() (the sub-allocator's initial value) for any: the default
     // allocator's Allocate takes memory from a sub-allocator whose owner is the current thread or any
     // (fn_71000813a4 compares it with nn::os::GetCurrentThread()). The default allocator ignores the set and
-    // reads (void*)-1.
-    virtual void SetOwnerThread(void* thread);
-    virtual void* GetOwnerThread();
+    // reads AnyThread().
+    virtual void SetOwnerThread(nn::os::ThreadType* thread);
+    virtual nn::os::ThreadType* GetOwnerThread();
     // `size` bytes aligned to `align`, with the allocation flags.
     virtual void* Allocate(u64 size, u64 align, u32 flags);
     virtual void Free(void* ptr);
