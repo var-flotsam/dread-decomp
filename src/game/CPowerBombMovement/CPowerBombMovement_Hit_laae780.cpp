@@ -43,7 +43,7 @@ struct UnkPowerBombGame_laae780 {
 
 struct UnkPowerBombOwner_laae780 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkPowerBombActor_laae780 {
@@ -109,7 +109,7 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
         scale.x = 0.7f;
         scale.y = 0.8f;
         for (s32 i = 0; i < 12; ++i) {
-            UnkXform& xform = self->owner->xform;
+            Transform& xform = self->owner->xform;
             UnkVec3f origin = xform.GetTranslation();
             CVector2D at;
             CVector3D point;
@@ -137,7 +137,7 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
         }
     }
     if (push) {
-        UnkXform& xform = self->owner->xform;
+        Transform& xform = self->owner->xform;
         CVector3D pos;
         pos.x = xform.m[0][3];
         pos.y = xform.m[1][3];

@@ -56,7 +56,7 @@ struct UnkPullOffListener_l82e2b8 {
 
 struct UnkPullOffOwner_l82e2b8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38 (the UnkXform of game/UnkXformNode.h)
+    UnkMatrix44 transform;  // 0x38 (the Transform of game/UnkXformNode.h)
     u8 pad_0x78[0x2a0 - 0x78];
     UnkStruct_7100861148* collision;  // 0x2a0
     u8 pad_0x2a8[0x2e8 - 0x2a8];

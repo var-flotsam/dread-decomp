@@ -48,7 +48,7 @@ struct UnkPointCallback_l6fd70c {
 struct UnkReachOwner_l6fd70c {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 
     // The xy of the owner's position.
     void Position2D(CVector2D* out) {

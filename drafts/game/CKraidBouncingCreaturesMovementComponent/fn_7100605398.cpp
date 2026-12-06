@@ -21,7 +21,7 @@ struct UnkKraidSlotsOwner_l605398 {
 
 struct UnkKraidOwner_l605398 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x228 - 0x94];
     UnkKraidSlotsOwner_l605398* field_0x228;
     u8 pad_0x230[0x3c0 - 0x230];

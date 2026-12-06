@@ -8,5 +8,5 @@
 UnkVec3f fn_710007a8d0(const void* a, const void* b, const void* c) {
     UnkMatrix44 m;
     fn_71000769f0(&m, a, b, c, &g_unk_7101647790);
-    return fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+    return fn_7100076acc(reinterpret_cast<const Transform*>(&m));
 }

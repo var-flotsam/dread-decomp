@@ -84,12 +84,12 @@ struct UnkOwner_l9e2c34 {
 // The moving body (+0x280): its transform, a step along x, and the transform it is placed at.
 struct UnkBody_l9e2c34 {
     u32 field_0x0;
-    UnkXform xform;   // 0x4
+    Transform xform;   // 0x4
     f32 step_x;       // 0x60
     u8 pad_0x64[8];
     u8 field_0x6c[0xc];
     u8 field_0x78[0x40];
-    UnkXform placed;  // 0xb8
+    Transform placed;  // 0xb8
 };
 static_assert(__builtin_offsetof(UnkBody_l9e2c34, step_x) == 0x60, "layout");
 static_assert(__builtin_offsetof(UnkBody_l9e2c34, placed) == 0xb8, "layout");

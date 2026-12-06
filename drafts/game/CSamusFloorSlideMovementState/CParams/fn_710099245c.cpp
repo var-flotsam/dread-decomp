@@ -95,7 +95,7 @@ void CAABoxShape2D_ScaleUniformAboutCentre(UnkCeilingBox_l99245c* box, f32 scale
 struct UnkCeilingOwner_l99245c {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkCeilingMovement_l99245c {

@@ -73,7 +73,7 @@ struct UnkPlasmaRayAi_l6b3904 {
 
 struct UnkPlasmaRayOwner_l6b3904 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
     UnkEffectSink* sink;  // 0x218
     void* track;          // 0x220

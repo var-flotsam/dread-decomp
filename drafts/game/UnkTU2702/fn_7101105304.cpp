@@ -23,7 +23,7 @@ struct UnkOwnerParams_l105304 {
 
 struct UnkOwner_l105304 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x15c];
     UnkOwnerParams_l105304* params;  // 0x1f0
 

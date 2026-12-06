@@ -16,7 +16,7 @@
 struct UnkBvhTree;
 struct UnkBvhShape;
 bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const base::math::CVector2D* delta, void* arg);
-UnkVec3f fn_7100714d78(const UnkXform* self, const UnkMatrix44* m);
+UnkVec3f fn_7100714d78(const Transform* self, const UnkMatrix44* m);
 
 extern void* g_unk_7101a23590[];
 
@@ -114,7 +114,7 @@ struct UnkMover_l3519c0 {
 
 struct UnkMotionOwner_l3519c0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x15c];
     UnkMotionFlying_l3519c0* flying;  // 0x1f0
     UnkMover_l3519c0* mover;          // 0x1f8
@@ -155,7 +155,7 @@ static inline void FillStep(UnkMotionStep_l3519c0* request, f32 step) {
 
 // The motion the transforms hold, turned by `angle`.
 static inline UnkVec3f Motion(const UnkMotionXform_l3519c0* xforms, const UnkVec3f& angle) {
-    return fn_7100714d78(reinterpret_cast<const UnkXform*>(xforms), reinterpret_cast<const UnkMatrix44*>(&angle));
+    return fn_7100714d78(reinterpret_cast<const Transform*>(xforms), reinterpret_cast<const UnkMatrix44*>(&angle));
 }
 
 UnkVec3f fn_71003519c0(UnkMotionSelf_l3519c0* self, UnkMotionOwner_l3519c0* owner, f32 dt) {

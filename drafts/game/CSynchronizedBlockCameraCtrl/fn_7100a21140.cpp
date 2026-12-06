@@ -43,7 +43,7 @@ struct UnkBox_la21140 {
 
 struct UnkSyncPlayer_la21140 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x2f4];
     f32 width;     // 0x388
     f32 height;    // 0x38c

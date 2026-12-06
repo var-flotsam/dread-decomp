@@ -426,7 +426,7 @@ void fn_710116c128(UnkGeneratorTarget_ovb0120*, const UnkVec3f*, const UnkVec3f*
 
 struct UnkPositioned_b0230 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkCentralFollow_b0230 {

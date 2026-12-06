@@ -117,7 +117,7 @@ static_assert(__builtin_offsetof(UnkThornAI_l60ce44, mode) == 0x148c8, "UnkThorn
 struct UnkThornsActor_l60ce44 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x194];
     void* model;  // 0x228
     u8 pad_0x230[0x10];
@@ -129,7 +129,7 @@ struct UnkThornsActor_l60ce44 {
 struct UnkThornsTarget_l60ce44 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x16c];
     UnkPlayerMovementCache* movement;  // 0x200
 };
@@ -137,7 +137,7 @@ struct UnkThornsTarget_l60ce44 {
 struct UnkThorn_l60ce44 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 
     void vf_0xd0(const UnkVec3f* pos, bool flag) {
         reinterpret_cast<void (*)(UnkThorn_l60ce44*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);

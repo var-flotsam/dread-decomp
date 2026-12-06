@@ -92,7 +92,7 @@ struct UnkMotion_laaf2e8 {
 
 struct UnkPowerBombActor_laaf2e8 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1d8 - 0x94];
     UnkMotion_laaf2e8* motion;  // 0x1d8
     u8 pad_0x1e0[0x210 - 0x1e0];

@@ -62,7 +62,7 @@ struct UnkGameManagerView_l18c7a0 {
 
 struct UnkPlayerView_l18c7a0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x17c];
     void* field_0x210;
     u8 pad_0x218[0x58];

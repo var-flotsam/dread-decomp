@@ -30,7 +30,7 @@ struct UnkThermalName_la92e58 {
 struct UnkThermalActor_la92e58 {
     u8 pad_0x0[0x30];
     UnkThermalName_la92e58* name;  // 0x30
-    UnkXform xform;                // 0x38
+    Transform xform;               // 0x38
 
     // The name, counting the read.
     const char* const& Name() {

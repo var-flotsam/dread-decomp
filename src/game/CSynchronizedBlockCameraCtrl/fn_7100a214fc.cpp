@@ -24,7 +24,7 @@ static_assert(__builtin_offsetof(UnkSyncBlockCameraCtrl_la214fc, direction) == 0
 
 struct UnkSyncBlockPlayer_la214fc {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 bool fn_7100a214fc(UnkMeleeCameraCtrl_ovb0088* ctrl) {

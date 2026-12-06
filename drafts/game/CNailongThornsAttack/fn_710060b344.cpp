@@ -137,7 +137,7 @@ static_assert(__builtin_offsetof(UnkThornAI_l60b344, mode) == 0x148c8, "UnkThorn
 struct UnkThornsTarget_l60b344 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x16c];
     UnkPlayerMovementCache* movement;  // 0x200
 };
@@ -145,7 +145,7 @@ struct UnkThornsTarget_l60b344 {
 struct UnkThornsOwner_l60b344 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1ac];
     UnkThornAI_l60b344* ai;  // 0x240
     u8 pad_0x248[0x80];

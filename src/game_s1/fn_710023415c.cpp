@@ -1,4 +1,4 @@
-// Sets the rotation angles of the UnkXform at +0x38 (include/game/UnkXformNode.h) and, when
+// Sets the rotation angles of the Transform at +0x38 (include/game/UnkXformNode.h) and, when
 // asked, reports the change through the owner's virtual at 0x118 (with the code 2).
 #include "game/UnkXformNode.h"
 
@@ -10,13 +10,13 @@ struct UnkXformChange {
 
 struct UnkXformOwner_0x38Vtbl {
     u8 pad_0x0[0x118];
-    void (*vf_0x118)(UnkXformOwner_0x38* self, UnkXform* x, UnkXformChange* change);
+    void (*vf_0x118)(UnkXformOwner_0x38* self, Transform* x, UnkXformChange* change);
 };
 
 struct UnkXformOwner_0x38 {
     UnkXformOwner_0x38Vtbl* vtbl;
     u8 pad_0x8[0x30];
-    UnkXform xform;
+    Transform xform;
 };
 
 void fn_710023415c(UnkXformOwner_0x38* self, const UnkVec3f* v, bool notify) {

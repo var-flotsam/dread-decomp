@@ -1,6 +1,6 @@
 #pragma once
 
-// A 4x4 matrix of f32, row-major (the transform matrix of UnkXform, game/UnkXformNode.h).
+// A 4x4 matrix of f32, row-major (the transform matrix of Transform, game/UnkXformNode.h).
 #include "types.h"
 
 struct UnkMatrix44 {
@@ -28,7 +28,7 @@ inline void UnkCopyMatrix(UnkMatrix44* dst, const UnkMatrix44& src) {
     dst->m[15] = src.m[15];
 }
 
-// The matrix of a transform (UnkXform, game/UnkXformNode.h, whose matrix is its first member):
+// The matrix of a transform (Transform, game/UnkXformNode.h, whose matrix is its first member):
 // rebuilt from the translation, angles and scale when it is not valid, so the argument is the
 // transform itself, not a bare matrix. Defined in src/game_s1/fn_710002614c.cpp.
 const UnkMatrix44& fn_710002614c(const UnkMatrix44* m);

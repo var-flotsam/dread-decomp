@@ -30,7 +30,7 @@ struct UnkMatrix44Words {
 };
 
 UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
-UnkVec3f fn_7100076acc(const UnkXform* x);  // The rotation angles of a transform.
+UnkVec3f fn_7100076acc(const Transform* x);  // The rotation angles of a transform.
 UnkVec3f fn_710007a7f0(const UnkVec3f& dir);  // Direction to rotation angles.
 
 // The shard actor's definition and the launch point's key.
@@ -138,7 +138,7 @@ void fn_710042ac8c(UnkShardsAttack_42ac8c* self) {
     if (fn_71011735e8(static_cast<UnkEntity*>(self->owner->field_0x228), g_unk_7101649450, &launch, 0)) {
         // From the launch point, along its x axis.
         position = UnkVec3f(launch.m[3], launch.m[7], launch.m[11]);
-        angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&launch));
+        angles = fn_7100076acc(reinterpret_cast<const Transform*>(&launch));
         dir = XAxis(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&launch)));
     } else {
         f32 inv = 1.0f / (length + 0.0001f);

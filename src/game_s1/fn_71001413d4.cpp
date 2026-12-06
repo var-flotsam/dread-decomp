@@ -1,4 +1,4 @@
-// Objects that hold an UnkXform at +0x40 (include/game/UnkXformNode.h) and a transform node at
+// Objects that hold a Transform at +0x40 (include/game/UnkXformNode.h) and a transform node at
 // +0x28. Out-of-line angle and scale getters of three of them (each derives and caches the value
 // on first use), and two that apply a transform to the node while keeping their own scale
 // (fn_7100140f8c, fn_7100145f80).
@@ -7,7 +7,7 @@
 struct UnkXformHolder_0x40 {
     u8 pad_0x0[0x28];
     char field_0x28[0x18];  // the transform node
-    UnkXform xform;
+    Transform xform;
 };
 
 UnkVec3f fn_71001413d4(UnkXformHolder_0x40* self) {
@@ -34,14 +34,14 @@ UnkVec3f fn_7100146f98(UnkXformHolder_0x40* self) {
     return self->xform.GetScale();
 }
 
-void fn_71001f7220(char* node, const UnkXform* x);
-void fn_7100207e9c(char* node, const UnkXform* x);
+void fn_71001f7220(char* node, const Transform* x);
+void fn_7100207e9c(char* node, const Transform* x);
 
-typedef void (*UnkXformApply)(char* node, const UnkXform* x);
+typedef void (*UnkXformApply)(char* node, const Transform* x);
 
 template <UnkXformApply Apply>
-static inline void ApplyKeepingScale(UnkXformHolder_0x40* self, const UnkXform* src) {
-    UnkXform x(*src);
+static inline void ApplyKeepingScale(UnkXformHolder_0x40* self, const Transform* src) {
+    Transform x(*src);
     UnkVec3f mine = self->xform.GetScale();
     char* node = self->field_0x28;
     UnkVec3f s = x.GetScale();
@@ -50,10 +50,10 @@ static inline void ApplyKeepingScale(UnkXformHolder_0x40* self, const UnkXform* 
     Apply(node, &x);
 }
 
-void fn_7100140f8c(UnkXformHolder_0x40* self, const UnkXform* src) {
+void fn_7100140f8c(UnkXformHolder_0x40* self, const Transform* src) {
     ApplyKeepingScale<fn_71001f7220>(self, src);
 }
 
-void fn_7100145f80(UnkXformHolder_0x40* self, const UnkXform* src) {
+void fn_7100145f80(UnkXformHolder_0x40* self, const Transform* src) {
     ApplyKeepingScale<fn_7100207e9c>(self, src);
 }

@@ -70,7 +70,7 @@ struct UnkEnemyMovement_l1074c0 {
 
 struct UnkPathOwner_l1074c0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x15c];
     ReflectedObject* movement;  // 0x1f0
 };

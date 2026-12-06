@@ -101,7 +101,7 @@ struct UnkWarriorXAI_l482aec {
 // The owner as this function reads it: a weak-handle target with its transform at +0x38.
 struct UnkLandOwner_l482aec : UnkWeakTarget {
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1ac];
     ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x10];

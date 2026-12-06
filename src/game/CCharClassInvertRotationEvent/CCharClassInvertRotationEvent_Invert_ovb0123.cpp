@@ -8,12 +8,12 @@
 struct UnkInvertRotationActor_ovb0123 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x32c];
     bool field_0x3c0;
 
-    void vf_0x118(UnkXform* xform, s32* mode) {
-        reinterpret_cast<void (*)(UnkInvertRotationActor_ovb0123*, UnkXform*, s32*)>(vtable[0x118 / 8])(this, xform,
+    void vf_0x118(Transform* xform, s32* mode) {
+        reinterpret_cast<void (*)(UnkInvertRotationActor_ovb0123*, Transform*, s32*)>(vtable[0x118 / 8])(this, xform,
                                                                                                     mode);
     }
 };
@@ -34,10 +34,10 @@ void CCharClassInvertRotationEvent_NegateTargetActorAngle(UnkInvertRotationEvent
         return;
     // The transform reached as the end of the bytes before it: the original computes its address
     // separately for the read and for the update.
-    UnkVec3f angle = reinterpret_cast<UnkXform*>(&actor->pad_0x8[0x30])->GetAngle();
+    UnkVec3f angle = reinterpret_cast<Transform*>(&actor->pad_0x8[0x30])->GetAngle();
     UnkVec3f inverted = Inverted(angle);
     bool notify = self->notify;
-    UnkXform* xform = &actor->transform;
+    Transform* xform = &actor->transform;
     xform->SetAngle(inverted);
     if (notify) {
         s32 mode = 2;

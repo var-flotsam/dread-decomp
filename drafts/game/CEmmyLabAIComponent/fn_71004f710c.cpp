@@ -40,7 +40,7 @@ struct UnkEmmyLabMovement_l4f710c {
 
 struct UnkEmmyLabOwner_l4f710c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
     UnkEmmyLabMovement_l4f710c* movement;  // 0x218
     u8 pad_0x220[0x8];

@@ -33,7 +33,7 @@ using base::math::CVector3D;
 struct UnkAutsharpOwner_b0117 {
     void** vtable;
     u8 pad_0x8[0x38 - 0x8];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     void* field_0x1f0;
     u8 pad_0x1f8[0x218 - 0x1f8];

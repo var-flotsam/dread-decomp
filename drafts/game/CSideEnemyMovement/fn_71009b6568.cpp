@@ -77,5 +77,5 @@ UnkVec3f fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, f32 dt, const UnkVec3
     UnkMatrix44 basis;
     fn_71000769f0(&basis, &side, &up, &fwd, g_unk_710164b434);
     UnkMatrix44 blended = fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(&rot), &basis, t);
-    return fn_7100079b18(reinterpret_cast<UnkXform*>(&blended), current.z);
+    return fn_7100079b18(reinterpret_cast<Transform*>(&blended), current.z);
 }

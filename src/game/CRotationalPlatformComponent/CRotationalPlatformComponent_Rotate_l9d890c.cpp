@@ -15,7 +15,7 @@ extern const u64 g_unk_710164b450;
 
 struct UnkRotationalPlatformOwner_l9d890c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x32c];
     u8 dirty[4];  // 0x3c0: byte flags; [0] is set when the transform changes (a byte array: the original reloads after the store)
 };
@@ -56,7 +56,7 @@ void CRotationalPlatformComponent_UpdateRotation(UnkRotationalPlatform_l9d890c* 
     f32 angle = EaseSine(0.0f, self->angle, self->time / 0.3f) * kDegToRad;
 
     UnkRotationalPlatformOwner_l9d890c* owner = self->owner;
-    UnkXform& xf = owner->xform;
+    Transform& xf = owner->xform;
     if ((xf.flags & 0xc) == 8) {
         xf.scale = fn_7100076cec(&xf);
         xf.flags |= 4;

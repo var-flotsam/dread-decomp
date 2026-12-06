@@ -181,7 +181,7 @@ struct UnkTurnTarget_l134718 {
 
 struct UnkTurnOwner_l134718 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x1f0 - 0x94];
     ReflectedObject* movement;
     u8 pad_0x1f8[0x220 - 0x1f8];
@@ -261,7 +261,7 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
                 UnkTurnVec_l134718 side = Cross(u, f);
                 UnkMatrix44 basis;
                 fn_71000769f0(&basis, &side, &u, &f, &g_unk_710164cfc4);
-                turned = fn_7100079b18(reinterpret_cast<UnkXform*>(&basis), angle.z);
+                turned = fn_7100079b18(reinterpret_cast<Transform*>(&basis), angle.z);
             }
         }
     }

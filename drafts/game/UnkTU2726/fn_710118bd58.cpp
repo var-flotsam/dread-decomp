@@ -33,7 +33,7 @@ struct UnkEnvManager_710118bd58 {
 
 struct Unk2_710118bd58 {
     u8 pad_0x0[0x38];
-    UnkXform field_0x38;  // 0x38
+    Transform field_0x38;  // 0x38
 };
 
 // The fade of the environment manager singleton, which is created on first use.
@@ -67,7 +67,7 @@ void fn_710118bd58(Unk1_710118bd58* self) {
     fn_7100f98f28(-10.0f, self->field_0x264 * 0.5f, fade);
 
     Unk2_710118bd58* player = reinterpret_cast<Unk2_710118bd58*>(fn_7100dec788(g_unk_7101d47310));
-    UnkXform* xform = &player->field_0x38;
+    Transform* xform = &player->field_0x38;
     const UnkMatrix44& matrix = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(xform));
     self->field_0x268 = static_cast<f32>(Sign_710118bd58(matrix.m[2])) * 1.5707964f;
     {

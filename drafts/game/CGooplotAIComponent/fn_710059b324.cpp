@@ -39,7 +39,7 @@ struct UnkGooplotNode_l59b324 {
 struct UnkGooplotOwner_l59b324 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     UnkGooplotNode_l59b324* node;  // 0x1f0
     u8 pad_0x1f8[0x218 - 0x1f8];
@@ -51,8 +51,8 @@ struct UnkGooplotOwner_l59b324 {
     u8 pad_0x3b1[0xf];
     bool angle_changed;  // 0x3c0
 
-    void OnXformChanged(UnkXform* x, const u32& what) {
-        reinterpret_cast<void (*)(UnkGooplotOwner_l59b324*, UnkXform*, const u32&)>(vtable[0x118 / 8])(this, x, what);
+    void OnXformChanged(Transform* x, const u32& what) {
+        reinterpret_cast<void (*)(UnkGooplotOwner_l59b324*, Transform*, const u32&)>(vtable[0x118 / 8])(this, x, what);
     }
 };
 static_assert(__builtin_offsetof(UnkGooplotOwner_l59b324, angle_changed) == 0x3c0, "");

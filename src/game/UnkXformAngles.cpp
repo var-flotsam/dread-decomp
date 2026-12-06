@@ -1,4 +1,4 @@
-// Rotation angles of an affine transform (UnkXform, include/game/UnkXformNode.h), from the transform
+// Rotation angles of an affine transform (Transform, include/game/UnkXformNode.h), from the transform
 // math of translation unit 54 of data/tu_map.csv (next to fn_7100076cec's scale and
 // fn_7100079b18's cached angles): the basis columns are normalised when none is degenerate, then
 // the angles come from the third row (with the gimbal-lock cases at +-90 degrees). fn_7100076acc
@@ -11,7 +11,7 @@ extern "C" f32 asinf(f32);
 extern "C" f32 cosf(f32);
 extern "C" f32 atan2f(f32 y, f32 x);
 
-static inline f32 ColumnLength(const UnkXform* x, int c) {
+static inline f32 ColumnLength(const Transform* x, int c) {
     f32 a = x->m[0][c];
     f32 b = x->m[1][c];
     f32 d = x->m[2][c];
@@ -20,7 +20,7 @@ static inline f32 ColumnLength(const UnkXform* x, int c) {
 
 // NON_MATCHING(minor): register allocation: m21 and m22 swap registers (the original spills m21
 // across the square roots, ours m22), and m01/m02 are loaded after the first column's sum.
-UnkVec3f fn_7100076acc(const UnkXform* x) {
+UnkVec3f fn_7100076acc(const Transform* x) {
     f32 m22 = x->m[2][2];
     f32 m02 = x->m[0][2];
     f32 m00 = x->m[0][0];
@@ -74,7 +74,7 @@ static inline bool NearlyEqual(f32 v, f32 target) {
 
 // NON_MATCHING(minor): scheduling: the first row's loads pair m01 with m02 (the original m00 with
 // m01) and come before the other loads.
-void fn_7100077038(const UnkXform* x, UnkVec3f* a, UnkVec3f* b, f32 z) {
+void fn_7100077038(const Transform* x, UnkVec3f* a, UnkVec3f* b, f32 z) {
     f32 m02 = x->m[0][2];
     f32 m21 = x->m[2][1];
     f32 m00 = x->m[0][0];

@@ -19,7 +19,7 @@ void fn_7101179e68(UnkAnimationComponent* self, void* entry, u64 key, UnkMatrix4
 
 struct UnkAimFrameOwner_l347bd8 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x18c];
     UnkAnimationComponent* animation;  // 0x220
     UnkEntity* entity;                 // 0x228

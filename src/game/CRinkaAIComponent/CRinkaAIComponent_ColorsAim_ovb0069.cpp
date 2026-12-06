@@ -93,7 +93,7 @@ UnkRinkaMovement_ovb0069* fn_710065e520(UnkActor* actor);
 
 struct UnkRinkaOwner_ovb0069 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x254];
     UnkTimelineComponent* timeline;  // 0x2e8
     u8 pad_0x2f0[0xd0];
@@ -130,7 +130,7 @@ void fn_710065e31c(UnkRinkaAimAI_ovb0069* self) {
     movement->dir_z = dz;
     f32 angle = atan2f(dy, dx);
     auto* o = reinterpret_cast<UnkRinkaOwner_ovb0069*>(self->owner);
-    UnkXform& xf = o->xform;
+    Transform& xf = o->xform;
     if ((xf.flags & 0xc) == 8) {
         xf.scale = fn_7100076cec(&xf);
         xf.flags |= 4;

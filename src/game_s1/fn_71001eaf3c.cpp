@@ -14,7 +14,7 @@ struct UnkPoolEntry {
     u32 field_0xd8;
 };
 
-bool fn_71001eaf3c(char* self, UnkPoolEntry* entry, UnkXform* x) {
+bool fn_71001eaf3c(char* self, UnkPoolEntry* entry, Transform* x) {
     if (!entry)
         return false;
     char* p = reinterpret_cast<char*>(entry);

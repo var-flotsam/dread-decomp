@@ -59,8 +59,8 @@ struct UnkQuetzoaAI_l646760 {
 
 struct UnkQuetzoaOwner_l646760 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
-    u8 pad_0x9c[0x240 - 0x38 - sizeof(UnkXform)];
+    Transform xform;  // 0x38
+    u8 pad_0x9c[0x240 - 0x38 - sizeof(Transform)];
     ReflectedObject* ai;  // 0x240
     u8 pad_0x248[0x298 - 0x248];
     void* navigation;  // 0x298
@@ -181,7 +181,7 @@ void fn_7100646760(UnkQuetzoaFollowInPath_l646760* self) {
     if (ai->following) {
         fn_71006469ac(self);
     } else {
-        const UnkXform& xform = self->owner->xform;
+        const Transform& xform = self->owner->xform;
         UnkQuetzoaVec_A3_b76 point = fn_710064b0b4(
             reinterpret_cast<UnkQuetzoaDodgeAI_A3_b76*>(ai),
             UnkQuetzoaPos_A3_b76(*reinterpret_cast<const u32*>(&xform.m[0][3]),

@@ -13,7 +13,7 @@ extern u32 g_unk_716e598d38 __attribute__((visibility("hidden")));
 // DirtyFirst: marks the node dirty before the copy, and compares in the other operand order.
 template <bool DirtyFirst>
 static inline void SetMatrixAndTranslation(UnkXformNode* self, const UnkMatrix44* m, const u32& mask) {
-    UnkXform* x = self->Xform();
+    Transform* x = self->Xform();
     const UnkMatrix44* cur = &x->GetMatrix();
     if ((DirtyFirst ? __builtin_memcmp(m, cur, sizeof(UnkMatrix44)) : __builtin_memcmp(cur, m, sizeof(UnkMatrix44))) == 0)
         return;

@@ -41,8 +41,8 @@ static inline base::math::CVector3D GetActorPosition(const UnkActor* actor) {
     return v;
 }
 
-static inline UnkXform* GetActorXform(UnkActor* actor) {
-    return reinterpret_cast<UnkXform*>(actor->field_0x38);
+static inline Transform* GetActorXform(UnkActor* actor) {
+    return reinterpret_cast<Transform*>(actor->field_0x38);
 }
 
 // The point to aim at on the actor's target: its position, moved by the class's offsets for what the

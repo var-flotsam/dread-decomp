@@ -9,7 +9,7 @@
 // The target as the position read sees it: its transform at +0x38.
 struct UnkProjectileTargetXform_b46a3 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkProjectileMovement3_b46a3 {

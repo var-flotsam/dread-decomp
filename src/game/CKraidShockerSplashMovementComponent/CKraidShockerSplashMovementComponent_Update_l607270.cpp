@@ -22,14 +22,14 @@ bool fn_71001c2a2c(UnkSlots* self, u32 kind, const CColor4F* color, u32 mode);
 struct UnkSplashOwner_l607270 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x1ec];
     UnkWorld* world;  // 0x280
     u8 pad_0x288[0x138];
     bool field_0x3c0;
 
-    void vf_0x118(UnkXform* xform, s32* mode) {
-        reinterpret_cast<void (*)(UnkSplashOwner_l607270*, UnkXform*, s32*)>(vtable[0x118 / 8])(this, xform, mode);
+    void vf_0x118(Transform* xform, s32* mode) {
+        reinterpret_cast<void (*)(UnkSplashOwner_l607270*, Transform*, s32*)>(vtable[0x118 / 8])(this, xform, mode);
     }
 };
 static_assert(__builtin_offsetof(UnkSplashOwner_l607270, field_0x3c0) == 0x3c0, "owner layout");

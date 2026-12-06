@@ -53,7 +53,7 @@ void fn_7100025624(void* self) {
 
 
 void ResetXformToIdentity(void* self) {
-    UnkXform* r = static_cast<UnkXform*>(self);
+    Transform* r = static_cast<Transform*>(self);
     for (int i = 0; i < 16; i++)
         r->m[i / 4][i % 4] = 0.0f;
     r->m[3][3] = 1.0f;

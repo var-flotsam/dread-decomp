@@ -14,7 +14,7 @@ struct UnkMoveState_l978c24 {
     u8 pad_0x4[0x68];
     UnkVec3f field_0x6c;  // the offset added to the position
     UnkMatrix44 field_0x78;  // the relative matrix
-    UnkXform field_0xb8;  // the start transform
+    Transform field_0xb8;  // the start transform
 };
 static_assert(__builtin_offsetof(UnkMoveState_l978c24, field_0xb8) == 0xb8, "UnkMoveState_l978c24 layout");
 
@@ -26,9 +26,9 @@ static inline bool Near(f32 a, f32 b) {
 void fn_7100978c24(UnkMoveState_l978c24* self, const UnkVec3f* velocity, const UnkVec3f* accel, f32 scale) {
     UnkMatrix44 m = fn_71000127c8(self->field_0xb8.GetMatrix(), self->field_0x78);
     if (scale == 1.0f) {
-        fn_71000774fc(reinterpret_cast<UnkXform*>(&m));
+        fn_71000774fc(reinterpret_cast<Transform*>(&m));
     } else if (scale > 1e-7f) {
-        UnkVec3f s = fn_7100076cec(reinterpret_cast<UnkXform*>(&m));
+        UnkVec3f s = fn_7100076cec(reinterpret_cast<Transform*>(&m));
         if ((!Near(s.x, scale) || !Near(s.y, scale) || !Near(s.z, scale)) && s.x > 1e-5f && s.y > 1e-5f &&
             s.z > 1e-5f) {
             m = fn_71000127c8(m, fn_7100079138(scale / s.x, scale / s.y, scale / s.z));

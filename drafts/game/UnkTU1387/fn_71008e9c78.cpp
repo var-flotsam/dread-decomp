@@ -56,7 +56,7 @@ struct UnkLightDef_l8e9c78 {
 
 struct UnkLightObject_l8e9c78 {
     u8 pad_0x0[0x38];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x194];
     UnkEntity* model;  // 0x228
 };
@@ -88,7 +88,7 @@ static inline f32 Inverse(f32 v) {
 }
 
 // The transform's rotation with its scale divided out.
-static inline UnkMatrix44 Unscaled(UnkXform& transform) {
+static inline UnkMatrix44 Unscaled(Transform& transform) {
     UnkMatrix44 rotation = WithoutTranslation(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&transform)));
     const UnkVec3f& scale = transform.scale;
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
@@ -96,7 +96,7 @@ static inline UnkMatrix44 Unscaled(UnkXform& transform) {
 
 // The light value for a rotation matrix's angles.
 static inline UnkVec3_b42 LightValue(const UnkMatrix44& m, s32 mode) {
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), mode);
 }
 
@@ -126,8 +126,8 @@ void fn_71008e9c78(UnkLightAim_l8e9c78* self) {
         if (UnkEntity* model = self->object->model) {
             UnkMatrix44 matrix;
             if (NodeMatrix(model, node->hash, &matrix)) {
-                if (HasScale(fn_7100076cec(reinterpret_cast<UnkXform*>(&matrix))))
-                    fn_71000774fc(reinterpret_cast<UnkXform*>(&matrix));
+                if (HasScale(fn_7100076cec(reinterpret_cast<Transform*>(&matrix))))
+                    fn_71000774fc(reinterpret_cast<Transform*>(&matrix));
                 value = LightValue(fn_7100076e30(matrix), mode);
             }
         }

@@ -20,12 +20,12 @@ struct UnkMoveBody_l9698f8;
 
 struct UnkBody_l97091c {
     u32 field_0x0;
-    UnkXform xform;  // 0x284
+    Transform xform;  // 0x284
     UnkVec3f offset;   // 0x2e0
     UnkVec3f offset2;  // 0x2ec
     UnkVec3f field_0x2f8;
     u8 pad_0x304[0x34];
-    UnkXform xform2;  // 0x338
+    Transform xform2;  // 0x338
 };
 
 struct UnkQuad_l97091c {

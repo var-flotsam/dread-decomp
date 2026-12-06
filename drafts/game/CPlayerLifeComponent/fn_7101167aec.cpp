@@ -48,7 +48,7 @@ struct UnkHitAnswer {
 
 struct UnkHitOwner {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x16c];
     UnkHitMovement* field_0x200;
     UnkHitFacing* field_0x208;

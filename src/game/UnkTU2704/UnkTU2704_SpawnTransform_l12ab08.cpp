@@ -16,7 +16,7 @@ static inline UnkVec3f Position(UnkActor* actor) {
 }
 
 static inline UnkVec3f Angle(UnkActor* actor) {
-    return reinterpret_cast<UnkXform*>(actor->field_0x38)->GetAngle();
+    return reinterpret_cast<Transform*>(actor->field_0x38)->GetAngle();
 }
 
 static inline f32 Square(f32 v) {

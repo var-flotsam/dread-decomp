@@ -126,7 +126,7 @@ struct UnkMenuEntity_l188c2c {
 
 struct UnkMenuPlayer_l188c2c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x3c0 - 0x94];
     bool field_0x3c0;
 };
@@ -283,7 +283,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             UnkMatrix44 turn = fn_7100078e54(0.0f, self->angle, 0.0f);
             UnkMatrix44 blended =
                 fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(self->field_0x26c), &turn, weight);
-            UnkVec3f angle = fn_7100076acc(reinterpret_cast<const UnkXform*>(&blended));
+            UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&blended));
             player->xform.SetAngle(angle);
             player->field_0x3c0 = true;
         }

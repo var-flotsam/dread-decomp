@@ -63,7 +63,7 @@ struct UnkRotationalPlatformLinked_l9d83b8 {
 
 struct UnkRotationalPlatformOwner_l9d83b8 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x20c];
     UnkCollisionContainer* collision;  // 0x2a0
     u8 pad_0x2a8[0x118];

@@ -155,8 +155,8 @@ UnkColliderResult fn_7100d63870(UnkShape10* self, const UnkBox2D* box, UnkLocalQ
 
 UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* sink, u32 x6) {
     UnkCollectionShape_d52bd0* collection = reinterpret_cast<UnkCollectionShape_d52bd0*>(a);
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkColliderResult result = NoContact();
     // The option bits (bit 0: only what the tree finds is wanted). The original seems to receive them
     // as a small type of their own; the shared declaration of this function passes a u32.

@@ -6,7 +6,7 @@
 
 struct UnkTU2689SpeedNode {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 static_assert(__builtin_offsetof(UnkTU2689SpeedNode, xform) == 0x38, "xform");
 

@@ -367,7 +367,7 @@ static inline void Update(UnkFrameUpdater_ovb0167* self, u32 id) {
     positions->values[id] = TransformPointByMatrixWithPerspectiveDivide(static_cast<const UnkMat4f*>(frame), position);
     UnkVec3Target_ovb0167* angles = self->angles;
     {
-        UnkVec3f delta = fn_7100076acc(static_cast<const UnkXform*>(frame));
+        UnkVec3f delta = fn_7100076acc(static_cast<const Transform*>(frame));
         const UnkVec3f& old = old_angles[id];
         angles->values[id] = UnkVec3f(old.x + delta.x, old.y + delta.y, old.z + delta.z);
     }

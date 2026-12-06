@@ -13,7 +13,7 @@ class ReflectedObject;
 
 struct UnkLiquidModel {
     u8 unk_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkLiquidModelUpdater {

@@ -116,7 +116,7 @@ bool fn_71006af8ec(UnkShakernautAI_l6a7ee4* ai, UnkVec3f* aim, UnkVec3f* out, Un
                    bool* flag);
 
 static inline UnkVec3f Pos(const UnkActor* actor) {
-    return reinterpret_cast<const UnkXform*>(actor->field_0x38)->GetTranslation();
+    return reinterpret_cast<const Transform*>(actor->field_0x38)->GetTranslation();
 }
 
 static inline UnkVec3f operator-(const UnkVec3f& a, const UnkVec3f& b) {

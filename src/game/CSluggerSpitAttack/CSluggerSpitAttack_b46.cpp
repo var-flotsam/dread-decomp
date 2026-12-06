@@ -19,7 +19,7 @@ struct UnkSluggerBagHolder_b46a2 {
 
 struct UnkSluggerOwner_b46a2 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x220 - 0x94];
     UnkSluggerBagHolder_b46a2* holder;
 };

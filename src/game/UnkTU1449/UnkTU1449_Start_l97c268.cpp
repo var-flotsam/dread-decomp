@@ -134,7 +134,7 @@ struct UnkTarget_l97c268 {
 
 struct UnkOwner_l97c268 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
 };
 
 struct UnkMovement_l97c268;
@@ -187,7 +187,7 @@ void fn_710097c268(UnkGrappleStart_l97c268* self) {
             base::math::CVector3D delta;
             UnkVec3f target =
                 reinterpret_cast<UnkPointFn_l97c268*>(*reinterpret_cast<void***>(source))[0x188 / 8](source);
-            const UnkXform& xform = reinterpret_cast<UnkOwner_l97c268*>(owner)->xform;
+            const Transform& xform = reinterpret_cast<UnkOwner_l97c268*>(owner)->xform;
             f32 tx = xform.m[0][3], ty = xform.m[1][3], tz = xform.m[2][3];
             delta.x = target.x - tx;
             delta.y = target.y - ty;

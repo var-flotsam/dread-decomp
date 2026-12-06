@@ -204,7 +204,7 @@ bool CModelUpdaterComponent_ModelHasPartWithId(UnkModelUpdater_ovb0032* self, co
 void fn_71001435b4(UnkModel_ovb0032* self, const UnkVec3f* angle);
 
 // Passes the transform's translation (bit 0 of `what`) and angles (bit 1) to the model.
-void CModelUpdaterComponent_ApplyTransformToModel(UnkModelUpdater_ovb0032* self, UnkXform* xform, const u32* what) {
+void CModelUpdaterComponent_ApplyTransformToModel(UnkModelUpdater_ovb0032* self, Transform* xform, const u32* what) {
     if (!self->model)
         return;
     if (*what & 1) {

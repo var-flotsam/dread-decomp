@@ -30,7 +30,7 @@ const UnkVec3f* fn_710110f230(UnkXParasiteModel_l6e9aa8* model);
 // changed.
 struct UnkXParasiteBody_l6e9aa8 {
     u8 pad_0x0[0x38];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x11e];
     bool field_0x1b2;
     u8 pad_0x1b3[0x75];

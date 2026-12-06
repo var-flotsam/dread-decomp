@@ -91,7 +91,7 @@ struct UnkGrappleAim_l99bab0 {
 
 struct UnkGrappleOwner_l99bab0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x2b0 - 0x94];
     UnkGrappleAim_l99bab0* aim;
 };

@@ -71,7 +71,7 @@ bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u3
     UnkSampledMotion_l9eaf78 current;
     fn_7101179d08(static_cast<UnkAnimationComponent*>(self->actor->field_0x220), &current.motion,
                   &g_unk_717270ec68);
-    UnkXform end(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)) *
+    Transform end(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)) *
                  fn_710002614c(current.Matrix()) * fn_710002614c(motion.Matrix()));
     UnkVec3f there = end.GetTranslation();
     f32 dx = there.x - actor->field_0x44;

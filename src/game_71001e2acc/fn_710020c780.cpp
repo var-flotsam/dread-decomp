@@ -193,7 +193,7 @@ bool fn_710020da1c(UnkUpdater_710020c780* self, f32 dt) {
             self->field_0xfa = false;
             // The source is the node's target and the state its transform (include/game/UnkXformNode.h).
             fn_71001c2480(reinterpret_cast<UnkXformTarget*>(self->field_0x108),
-                          reinterpret_cast<UnkXform*>(self->field_0x18));
+                          reinterpret_cast<Transform*>(self->field_0x18));
         }
         fn_71001c1030(self->field_0x108, 0, dt);
         CopyBack(self);

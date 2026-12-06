@@ -15,7 +15,7 @@ using base::math::UnkVector4D;
 
 // A transform with a channel mask, a translation and a weight.
 struct UnkWeighted_7100714808 {
-    UnkXform xform;     // 0x0
+    Transform xform;     // 0x0
     u32 mask;           // 0x5c
     f32 tx, ty, tz;     // 0x60
     f32 weight;         // 0x6c

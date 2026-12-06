@@ -18,7 +18,7 @@ UnkVec3f fn_7100d7b7dc(const UnkEntityPos* self);
 // An object looked up by id: its transform at +0x38.
 struct UnkLookAtTarget_b2e55e8 : ReflectedObject {
     u8 pad_0x8[0x30];
-    UnkXform xform;
+    Transform xform;
 };
 
 struct UnkLookAtName_b2e55e8 {

@@ -20,7 +20,7 @@ struct UnkViewDir_ovb0134 {
 
 struct UnkRotateComponent_ovb0134 {
     u8 pad_0x0[0x338];
-    UnkXform xform;  // 0x338
+    Transform xform;  // 0x338
     u8 pad_0x394[0x1];
     bool immediate;  // 0x395
     bool active;     // 0x396
@@ -57,7 +57,7 @@ struct UnkRotateActor_ovb0134 {
     virtual void vf_0xd8(const UnkVec3f* angle, bool now);  // turns the actor
 
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x15c];
     UnkViewDir_ovb0134* view_dir;  // 0x1f0
     u8 pad_0x1f8[0x10];

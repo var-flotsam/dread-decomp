@@ -515,7 +515,7 @@ bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, boo
     }
     void* object = self->actor->field_0x2b0;
     if (fn_710035343c(object)) {
-        UnkXform* xform = reinterpret_cast<UnkXform*>(self->actor->field_0x38);
+        Transform* xform = reinterpret_cast<Transform*>(self->actor->field_0x38);
         UnkVec3f angle = xform->GetAngle();
         UnkVec3f flipped;
         flipped.x = angle.x;
@@ -584,7 +584,7 @@ bool IsCapsuleSweepAheadInFacingDirectionClear(UnkMove_b152* self) {
     f32 delta[2];
     {
         UnkActor* actor = self->actor;
-        UnkXform* xform = reinterpret_cast<UnkXform*>(actor->field_0x38);
+        Transform* xform = reinterpret_cast<Transform*>(actor->field_0x38);
         UnkVec3f angle = xform->GetAngle();
         f32 sign = (f32)((angle.y > 0.0f) - (angle.y < 0.0f));
         delta[0] = sign * 80.0f;

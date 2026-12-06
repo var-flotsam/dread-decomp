@@ -162,7 +162,7 @@ struct UnkLifeGun_l167348 {
 struct UnkLifeOwner_l167348 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x200 - 0x94];
     UnkLifeAI_l167348* ai;                  // 0x200
     UnkLifeMovement_l167348* movement;      // 0x208

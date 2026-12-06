@@ -100,7 +100,7 @@ struct UnkTurnFlags_l986010 {
 
 struct UnkTurnOwner_l986010 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1d8 - 0x94];
     UnkTurnFacing_l986010* facing;  // 0x1d8
     u8 pad_0x1e0[0x2b0 - 0x1e0];
@@ -201,7 +201,7 @@ struct UnkTurnSelf_l986010 {
 struct UnkTurnObject_l986010 {
     u8 pad_0x0[0x78];
     f32 matrix[16];  // 0x78
-    UnkXform xform;  // 0xb8
+    Transform xform;  // 0xb8
 };
 static_assert(__builtin_offsetof(UnkTurnObject_l986010, xform) == 0xb8, "object");
 

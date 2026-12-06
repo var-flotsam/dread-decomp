@@ -95,7 +95,7 @@ struct UnkXParasiteActorId_l6e6ee0 {
 
 struct UnkXParasiteOwner_l6e6ee0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkXParasiteAnim_l6e6ee0* animation;  // 0x220
     UnkXParasiteHolder* model;            // 0x228
@@ -194,7 +194,7 @@ void fn_71006e6ee0(UnkXParasiteAI* self) {
 
     // A random point far away on the owner's plane.
     f32 angle = RandomRange(0.0f, 6.2831855f);
-    UnkXform& xform = Owner(self)->xform;
+    Transform& xform = Owner(self)->xform;
     f32 x = xform.m[0][3];
     f32 y = xform.m[1][3];
     f32 z = xform.m[2][3];

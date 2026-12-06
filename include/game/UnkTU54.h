@@ -10,17 +10,17 @@
 struct UnkMatrix44_7100078c9c;
 struct UnkKeyedEntry;
 struct UnkMatrix44;
-struct UnkXform;
+struct Transform;
 struct UnkAim;
 struct UnkMat4f;
 f32 fn_710007a1d0(f32 angle);  // Wraps an angle into (-pi, pi].
 void fn_7100077bbc(UnkMat4f* m);
 void fn_710007a170(UnkAim* aim, f32 current);
 UnkMatrix44 fn_7100078fc8(const UnkVec3f& angles);  // The rotation by three angles (x, y, z).
-void fn_71000774fc(UnkXform* x);
+void fn_71000774fc(Transform* x);
 UnkMatrix44 fn_7100078834(const UnkKeyedEntry* entry, const UnkMatrix44* matrix, f32 weight);
 UnkMatrix44 fn_71000791a8(const UnkVec3f& translation, const UnkVec3f& angle, const UnkVec3f& scale);
-UnkVec3f fn_7100076acc(const UnkXform* x);  // The rotation angles of a transform.
+UnkVec3f fn_7100076acc(const Transform* x);  // The rotation angles of a transform.
 UnkVec3f fn_710007a7f0(UnkVec3f dir);  // Direction to rotation angles.
 UnkMatrix44_7100078c9c BuildTranslationMatrixFromVec3(const UnkVec3f& t);
 UnkVec3f WrapAngles3ToPi(const UnkVec3f* v);

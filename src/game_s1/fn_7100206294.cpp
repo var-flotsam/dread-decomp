@@ -13,7 +13,7 @@ struct UnkXformNodeVtbl {
 };
 
 void fn_7100206294(UnkXformNode* self, const UnkMatrix44* m) {
-    UnkXform* x = self->Xform();
+    Transform* x = self->Xform();
     if (__builtin_memcmp(&x->GetMatrix(), m, sizeof(UnkMatrix44)) == 0)
         return;
     for (int i = 0; i < 16; ++i)

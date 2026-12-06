@@ -82,7 +82,7 @@ struct UnkSpitDefHolder_l3f1594 {
 
 struct UnkSpitOwner_l3f1594 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkStruct_7101176ea8* animation;  // 0x220
     u8 pad_0x228[0x70];

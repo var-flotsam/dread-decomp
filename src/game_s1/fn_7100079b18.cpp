@@ -1,4 +1,4 @@
-// The rotation angles of an affine matrix (UnkXform, include/game/UnkXformNode.h). The
+// The rotation angles of an affine matrix (Transform, include/game/UnkXformNode.h). The
 // decomposition fn_7100077038 yields two equivalent angle triples; both are wrapped into
 // (-pi, pi] by fn_710007a220. When exactly one has a z angle within 0.001 of `hint` (the
 // previously cached z) that one wins, else the one with the smaller sum of absolute angles.
@@ -14,7 +14,7 @@ static inline bool Near(f32 v, f32 hint) {
 }
 
 // NON_MATCHING(minor): b's x and y swap registers (w8/w9) in the copy-back and the final select.
-UnkVec3f fn_7100079b18(UnkXform* x, f32 hint) {
+UnkVec3f fn_7100079b18(Transform* x, f32 hint) {
     UnkVec3f a(0.0f, 0.0f, 0.0f);
     UnkVec3f b(0.0f, 0.0f, 0.0f);
     fn_7100077038(x, &a, &b, hint);

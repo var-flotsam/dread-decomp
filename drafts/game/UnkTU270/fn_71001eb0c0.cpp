@@ -89,7 +89,7 @@ struct UnkBoxCorners_l1eb0c0 {
                  UnkVec3f(lo.x, hi.y, hi.z), UnkVec3f(hi.x, hi.y, hi.z)} {}
 };
 
-bool fn_71001eb0c0(UnkPlacedPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object, UnkXform* xform, bool add, s32 kind,
+bool fn_71001eb0c0(UnkPlacedPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object, Transform* xform, bool add, s32 kind,
                    UnkPlacedEntry_l1eb0c0** out) {
     if (!self->counts.disabled && self->counts.slots < kPlacedPoolSize) {
         u32& used = self->counts.slots;

@@ -193,7 +193,7 @@ struct alignas(8) UnkMotion_ovb0048 {
 
 struct UnkMoveOwner_ovb0048 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
 
@@ -547,7 +547,7 @@ struct UnkResetMovement_ovb0048 {
 static_assert(__builtin_offsetof(UnkResetMovement_ovb0048, speed) == 0x118, "layout");
 
 // Takes the position (bit 0: velocity cleared) and the angles and facing (bit 1) of a transform.
-void CMovementComponent_SetPositionAndAngleFromXform(UnkResetMovement_ovb0048* self, UnkXform* xform, const u32* what) {
+void CMovementComponent_SetPositionAndAngleFromXform(UnkResetMovement_ovb0048* self, Transform* xform, const u32* what) {
     if (*what & 1) {
         self->position = xform->GetTranslation();
         self->velocity = *reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
@@ -593,7 +593,7 @@ struct UnkBlendStep_ovb0048 {
 };
 
 // A transform assigned word by word.
-static inline void AssignXform(const UnkXform& src, UnkXform* dst) {
+static inline void AssignXform(const Transform& src, Transform* dst) {
     if (&src != dst) {
         UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(dst->m), *reinterpret_cast<const UnkMatrix44*>(src.m));
         dst->angle = src.angle;
@@ -609,7 +609,7 @@ struct UnkResetParams_ovb0048 {
 
 struct UnkResetOwner_ovb0048 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
 };
@@ -618,7 +618,7 @@ struct UnkResetMovement2_ovb0048 {
     u8 pad_0x0[0x30];
     UnkResetOwner_ovb0048* owner;  // 0x30
     u8 pad_0x38[0x9c - 0x38];
-    UnkXform last_xform;  // 0x9c
+    Transform last_xform;  // 0x9c
     u8 pad_0xf8[0x0];
     bool field_0xf8;
     bool flying;  // 0xf9
@@ -655,7 +655,7 @@ void fn_71010d2f84(UnkResetMovement2_ovb0048* self, bool) {
     self->step = UnkBlendStep_ovb0048();
 }
 
-UnkVec3f fn_7100714d78(const UnkXform* self, const UnkMatrix44* m);
+UnkVec3f fn_7100714d78(const Transform* self, const UnkMatrix44* m);
 
 struct UnkWeightedXform_ovb0048 {
     u8 pad_0x0[0x6c];
@@ -674,7 +674,7 @@ UnkBlendStep_ovb0048 fn_71010d432c(UnkBlender_ovb0048* self, f32 max_time, const
         if (t > max_time)
             t = max_time;
         r.time = t;
-        UnkVec3f d = fn_7100714d78(reinterpret_cast<const UnkXform*>(target), m);
+        UnkVec3f d = fn_7100714d78(reinterpret_cast<const Transform*>(target), m);
         f32 ax = from->x + d.x;
         f32 ay = from->y + d.y;
         f32 az = from->z + d.z;

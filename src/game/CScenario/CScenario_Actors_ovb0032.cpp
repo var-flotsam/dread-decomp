@@ -34,7 +34,7 @@ using UnkScenarioList_ovb0032 = base::UnkSList<UnkScenarioListTag_ovb0032>;
 struct UnkScenarioObject_ovb0032 {
     u8 pad_0x0[0x30];
     CStrId name;  // 0x30
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x114];
     void* field_0x1a8;
 };

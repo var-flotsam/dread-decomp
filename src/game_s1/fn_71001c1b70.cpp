@@ -1,5 +1,5 @@
 // The world matrix of one bone of a skinned model, if it exists: the owner's transform matrix
-// (UnkXform at +0x80, include/game/UnkXformNode.h) times the bone's matrix (fn_71000127c8). The
+// (Transform at +0x80, include/game/UnkXformNode.h) times the bone's matrix (fn_71000127c8). The
 // bones (0x98-byte entries keyed by u64 ids, in the skeleton reached through +0x78 and +0x80) are
 // updated first (fn_710019b9c8). By index (fn_71001c1b70) or by id (fn_71001c1694).
 #include "base/UnkCloneCalls.h"
@@ -48,7 +48,7 @@ struct UnkBoneOwner {
     UnkSphere sphere;
     u8 pad_0x70[0x8];
     UnkBoneArrayHolder* holder;
-    UnkXform xform;
+    Transform xform;
     u8 pad_0xdc[0xc];
     struct UnkBoneDriver* driver;
     u8 matrices_by_id[0x28];  // fn_7100015508 looks a matrix up by id
@@ -235,14 +235,14 @@ void fn_71001c21d4(UnkBoneOwner* self, const UnkMatrix44* m) {
 }
 
 // The same from a whole transform, copied when it is another one (fn_71001c2480).
-void fn_71001c2480(UnkXformTarget* target, UnkXform* x) {
+void fn_71001c2480(UnkXformTarget* target, Transform* x) {
     // The transform nodes know this owner as UnkXformTarget (include/game/UnkXformNode.h).
     UnkBoneOwner* self = reinterpret_cast<UnkBoneOwner*>(target);
     if (__builtin_memcmp(&x->GetMatrix(), &self->xform.GetMatrix(), sizeof(UnkMatrix44)) == 0)
         return;
     f32 old_largest = Largest(self->xform.GetScale());
     if (&self->xform != x)
-        new (&self->xform) UnkXform(*x);
+        new (&self->xform) Transform(*x);
     UnkSphere* sphere = &self->sphere;
     {
         UnkVec3f p = fn_7100077c70(self->xform.GetMatrix(), sphere->offset);

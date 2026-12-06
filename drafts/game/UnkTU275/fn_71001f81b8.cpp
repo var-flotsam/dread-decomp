@@ -15,11 +15,11 @@ static inline bool NearlyEqual(const UnkVec3f& a, const UnkVec3f& b) {
 }
 
 // Whether the transform has every derived part the type's mask names.
-static inline bool HasDerived(const UnkXform* x) {
+static inline bool HasDerived(const Transform* x) {
     return (x->flags & g_unk_716e597848) == g_unk_716e597848;
 }
 
-bool fn_71001f81b8(const UnkXform* a, const UnkXform* b) {
+bool fn_71001f81b8(const Transform* a, const Transform* b) {
     if (!NearlyEqual(a->m[0][3], b->m[0][3]) || !NearlyEqual(a->m[1][3], b->m[1][3]) ||
         !NearlyEqual(a->m[2][3], b->m[2][3]))
         return false;

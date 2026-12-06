@@ -34,7 +34,7 @@ struct UnkHolderRef_bf20 {
 struct UnkNode_bf20 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x98[0x220 - 0x98];
     void* props;  // 0x220
 
@@ -46,7 +46,7 @@ struct UnkNode_bf20 {
 // The second node: its transform at +0xb8, mirrored at +0xf8.
 struct UnkMirror_bf20 {
     u8 pad_0x0[0xb8];
-    UnkXform xform;  // 0xb8
+    Transform xform;  // 0xb8
 };
 
 struct UnkGrappleState_bf20 {

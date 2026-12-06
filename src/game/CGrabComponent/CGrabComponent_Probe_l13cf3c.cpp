@@ -88,7 +88,7 @@ struct UnkGrabTarget_l13cf3c {
     UnkAnimationComponent* animation;  // 0x220
 };
 
-void CGrabComponent_ProbeTargetColliderPosition(CGrabComponent* self, UnkXform* out, UnkGrabTarget_l13cf3c* target, const UnkXform* from,
+void CGrabComponent_ProbeTargetColliderPosition(CGrabComponent* self, Transform* out, UnkGrabTarget_l13cf3c* target, const Transform* from,
                    const UnkVec3f* a, const UnkVec3f* b, f32 radius) {
     ReflectedObject* object = target->movement;
     auto* movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100975b3c())

@@ -16,7 +16,7 @@ extern UnkVec3f g_unk_7101a337c8;
 struct UnkCentralUnitOwner_ovb0125 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 
     void vf_0xd8(const UnkVec3f* angle, bool flag) {
         reinterpret_cast<void (*)(UnkCentralUnitOwner_ovb0125*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle, flag);

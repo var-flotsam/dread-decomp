@@ -59,8 +59,8 @@ struct UnkUltimateGrabAI_l4885b0;
 
 struct UnkUltimateGrabActor_l4885b0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
-    u8 pad_0x98[0x1f8 - 0x38 - sizeof(UnkXform)];
+    Transform xform;  // 0x38
+    u8 pad_0x98[0x1f8 - 0x38 - sizeof(Transform)];
     UnkUltimateGrabTracked_l4885b0* tracked;  // 0x1f8
     u8 pad_0x200[0x40];
     UnkUltimateGrabAI_l4885b0* ai;  // 0x240

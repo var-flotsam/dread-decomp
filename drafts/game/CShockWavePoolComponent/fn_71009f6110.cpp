@@ -114,7 +114,7 @@ struct UnkShockWavePoolModelData {
 struct UnkShockWavePoolModel {
     void* vtable;
     u8 node[0x30];  // 0x8, the scene node the render manager takes
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x138 - 0x94];
     UnkShockWavePoolModelData* data;  // 0x138
 };

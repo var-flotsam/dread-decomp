@@ -224,7 +224,7 @@ void fn_710082a87c(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller, bool
                     offset.y = self->field_0x9c - y;
                     offset.z = 200.0f;
                 }
-                UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&bone));
+                UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&bone));
                 StartEffect_l82a87c(component, effect, offset, Add_l82a87c(angles, spin));
             }
         }

@@ -96,7 +96,7 @@ struct UnkDropterMotor_ovb0131 {
 struct UnkDropterActor_ovb0131 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x13c];
     UnkDropterMotor_ovb0131* motor;  // 0x1d0
 

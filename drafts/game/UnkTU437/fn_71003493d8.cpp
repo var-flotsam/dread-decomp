@@ -53,7 +53,7 @@ static inline const UnkAimPoseIds_l3493d8& PoseIds() {
 
 struct UnkAimOwner_l3493d8 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
 };

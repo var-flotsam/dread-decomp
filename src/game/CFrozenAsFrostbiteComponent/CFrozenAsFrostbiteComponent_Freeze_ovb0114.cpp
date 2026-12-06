@@ -225,7 +225,7 @@ void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0
         }
         {
             UnkSwitchObject* object = fn_71007f4d8c(&self->objects, i);
-            UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+            UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
             fn_7100145f3c(object, &angles);
         }
     }

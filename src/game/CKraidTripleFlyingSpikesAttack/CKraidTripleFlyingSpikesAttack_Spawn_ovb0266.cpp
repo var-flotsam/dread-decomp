@@ -41,14 +41,14 @@ struct UnkSpikeComponent_b0266 {
 
 struct UnkSpikeActor_b0266 : ReflectedObject {
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x31c];
     u8 field_0x3b0;
     u8 pad_0x3b1[0xf];
     bool field_0x3c0;
 
-    void vf_0x118(UnkXform* x, s32* mode) {
-        reinterpret_cast<void (*)(UnkSpikeActor_b0266*, UnkXform*, s32*)>((*reinterpret_cast<void***>(this))[0x118 / 8])(this, x, mode);
+    void vf_0x118(Transform* x, s32* mode) {
+        reinterpret_cast<void (*)(UnkSpikeActor_b0266*, Transform*, s32*)>((*reinterpret_cast<void***>(this))[0x118 / 8])(this, x, mode);
     }
 };
 

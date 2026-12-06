@@ -69,7 +69,7 @@ struct UnkBigkranXOwner_ovb0125 {
     u8 pad_0x0[0x38];
     union {
         UnkMatrix44 transform;
-        UnkXform xform;
+        Transform xform;
     };
 };
 

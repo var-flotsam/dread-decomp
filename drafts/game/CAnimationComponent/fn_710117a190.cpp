@@ -82,7 +82,7 @@ struct UnkAnimEffectHolder_a190 {
 
 struct UnkAnimOwner_a190 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x228 - 0x94];
     UnkAnimEffectHolder_a190* effects;  // 0x228
 };
@@ -91,7 +91,7 @@ struct UnkAnimComponent_a190 {
     u8 pad_0x0[0x30];
     UnkAnimOwner_a190* owner;  // 0x30
     u8 pad_0x38[0x258 - 0x38];
-    UnkXform xform;  // 0x258
+    Transform xform;  // 0x258
     u8 pad_0x2b4[0x2d0 - 0x2b4];
     UnkGuiKeyList keys_0x2d0;
     u8 pad_0x300[0x80];
@@ -102,7 +102,7 @@ struct UnkAnimComponent_a190 {
 static_assert(__builtin_offsetof(UnkAnimComponent_a190, listeners) == 0x438, "layout");
 
 // Word-by-word assignment of a whole transform.
-static inline void AssignXform(UnkXform* dst, const UnkXform& src) {
+static inline void AssignXform(Transform* dst, const Transform& src) {
     if (dst == &src)
         return;
     UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(dst->m), *reinterpret_cast<const UnkMatrix44*>(src.m));

@@ -218,7 +218,7 @@ struct UnkBeamHitMessage_l8a77c4 {
 
 struct UnkBeamOwner_l8a77c4 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x2a0 - 0x94];
     UnkCollisionContainer* collision;
     u8 pad_0x2a8[0x2e8 - 0x2a8];

@@ -144,7 +144,7 @@ bool fn_71003f1ba8(UnkSpitAim_ovb0267* self, bool b) {
     f32 m2 = mat.m[2], m6 = mat.m[6], m10 = mat.m[10];
     f32 side = dx * m2 + dy * m6 + dz * m10;
     UnkActor* o = self->field_0x8;
-    UnkVec3f angle = reinterpret_cast<UnkXform*>(o->field_0x38)->GetAngle();
+    UnkVec3f angle = reinterpret_cast<Transform*>(o->field_0x38)->GetAngle();
     UnkSpitVec3_ovb0267 dir;
     dir.x = angle.x;
     dir.y = angle.y;

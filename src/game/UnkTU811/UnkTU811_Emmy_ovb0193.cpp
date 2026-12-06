@@ -88,8 +88,8 @@ struct UnkPathHolder_b0193 {
 };
 struct UnkPathOwner_b0193 {
     u8 unk_0x0[0x38];
-    UnkXform field_0x38;
-    u8 unk_0x38_pad[0x298 - 0x38 - sizeof(UnkXform)];
+    Transform field_0x38;
+    u8 unk_0x38_pad[0x298 - 0x38 - sizeof(Transform)];
     UnkPathHolder_b0193* field_0x298;
 };
 struct UnkPathAI_b0193 {

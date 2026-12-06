@@ -94,7 +94,7 @@ struct UnkPlayerModes_laa030c {
 
 struct UnkPlayer_laa030c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     UnkMovement2_ovb0048* motion;  // 0x1f0
     u8 pad_0x1f8[0x208 - 0x1f8];

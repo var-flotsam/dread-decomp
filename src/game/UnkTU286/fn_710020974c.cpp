@@ -19,7 +19,7 @@ struct Unk2_710020974c {
 
 struct Unk0_710020974c {
     u8 pad_0x0[0x18];
-    UnkXform field_0x18;  // 0x18
+    Transform field_0x18;  // 0x18
     u8 pad_0x74[0xc];
     UnkSphere field_0x80;  // 0x80
     u8 pad_0xd0[0x29];

@@ -32,8 +32,8 @@ struct UnkShelmitTurnAI_l6bba7c {
     u32 field_0x14790;
 };
 
-static inline UnkXform* Xform(UnkActor* actor) {
-    return reinterpret_cast<UnkXform*>(actor->field_0x38);
+static inline Transform* Xform(UnkActor* actor) {
+    return reinterpret_cast<Transform*>(actor->field_0x38);
 }
 
 // Where an actor is: its model's root node when it has one (its transform read into `m`), otherwise its

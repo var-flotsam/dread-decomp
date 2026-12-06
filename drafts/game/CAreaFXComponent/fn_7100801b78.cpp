@@ -76,7 +76,7 @@ struct UnkAreaFXState_l801b78 {
 struct UnkAreaFXOwner_l801b78 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1b8 - 0x94];
     UnkAreaFXState_l801b78* field_0x1b8;
     u8 pad_0x1c0[0x218 - 0x1c0];
@@ -211,7 +211,7 @@ void fn_7100801b78(UnkAreaFXComponent_l801b78* self, bool flag) {
                 UnkVec3f pos = self->owner->xform.GetTranslation();
                 fn_71000769f0(&m, &right, &up, &forward, &pos);
             }
-            UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+            UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
             self->ApplyAngles(angles);
             facing.x = dir;
             facing.y = 0.0f;

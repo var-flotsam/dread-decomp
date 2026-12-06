@@ -29,7 +29,7 @@ struct UnkOBoxShape2D {
     UnkOBoxPlacement placement;  // 0xa8
 };
 
-UnkOBoxPlacement fn_7100d685c0(const UnkOBoxShape2D* self, const UnkXform* xf);
+UnkOBoxPlacement fn_7100d685c0(const UnkOBoxShape2D* self, const Transform* xf);
 
 // A collision shape: its kind (0x40 is the oriented 2D box).
 struct UnkObsyShape_l62ece4 {
@@ -176,7 +176,7 @@ bool fn_710062ece4(UnkObsydomithonAI_l62ece4* self, UnkObsyContacts_l62ece4* out
 
     UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->collider));
     UnkOBoxPlacement box = fn_7100d685c0(reinterpret_cast<UnkOBoxShape2D*>(shape),
-                                         reinterpret_cast<const UnkXform*>(&transform));
+                                         reinterpret_cast<const Transform*>(&transform));
     f32 half = box.size.x * 0.5f;
     CVector2D extent = {box.axis_x.x * half, box.axis_x.y * half};
     CVector2D min = {box.center.x - extent.x, box.center.y - extent.y};

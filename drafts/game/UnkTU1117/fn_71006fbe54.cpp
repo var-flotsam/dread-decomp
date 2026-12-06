@@ -30,7 +30,7 @@ struct UnkPathNode_l6fbe54 {
 
 struct UnkEntity_l6fbe54 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkPathFollower_l6fbe54 {
@@ -146,7 +146,7 @@ void fn_71006fbe54(UnkPathFollower_l6fbe54* self) {
         }
         self->position.z = self->owner->xform.m[2][3];
     }
-    const UnkXform& owner = self->owner->xform;
+    const Transform& owner = self->owner->xform;
     f32 dx = self->position.x - owner.m[0][3];
     f32 dy = self->position.y - owner.m[1][3];
     f32 dz = self->position.z - owner.m[2][3];

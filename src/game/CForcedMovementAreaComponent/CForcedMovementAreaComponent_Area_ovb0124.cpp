@@ -306,7 +306,7 @@ struct UnkGeneratorTarget_ovb0120;
 
 struct UnkAreaActor_ovb0124 {
     u8 pad_0x0[0x38];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
 };
 
 struct UnkForcedMovementArea_A5_b68e;

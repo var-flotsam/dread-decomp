@@ -55,7 +55,7 @@ struct UnkHecathonActorVt_l5aa4b4 {
 struct UnkHecathonActor_l5aa4b4 {
     UnkHecathonActorVt_l5aa4b4* vt;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
 };

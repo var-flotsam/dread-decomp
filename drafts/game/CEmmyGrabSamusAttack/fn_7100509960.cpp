@@ -280,7 +280,7 @@ static inline void UpdateEffect(UnkGrabAttack_l509960* self) {
     if (!fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), &g_unk_7101649d68, &m, 0))
         return;
     self->effect->SetPosition(UnkVec3f(m.m[3], m.m[7], m.m[11]), true);
-    self->effect->SetRotation(fn_7100076acc(reinterpret_cast<const UnkXform*>(&m)), true);
+    self->effect->SetRotation(fn_7100076acc(reinterpret_cast<const Transform*>(&m)), true);
 }
 
 void fn_7100509960(UnkGrabAttack_l509960* self, f32 dt) {

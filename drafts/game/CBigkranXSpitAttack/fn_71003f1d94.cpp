@@ -63,7 +63,7 @@ UnkVec3f fn_71003f1d94(UnkSpitAttack* self, bool keepOffset) {
             y += -50.0f;
             r.y = y;
         }
-        UnkVec3f angle = reinterpret_cast<UnkXform*>(target->field_0x38)->GetAngle();
+        UnkVec3f angle = reinterpret_cast<Transform*>(target->field_0x38)->GetAngle();
         x += angle.y > 0.0f ? 20.0f : -20.0f;
         r.x = x;
     } else if (other) {
