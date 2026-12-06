@@ -50,8 +50,8 @@ struct UnkAutofocusCtrl_l859e2c : ReflectedObject {
 u64 fn_710085a1e8(UnkSamusGun_l859e2c* self);
 u64 CSamusGunComponent_GetPrimaryWeaponKey(UnkSamusGun_l859e2c* self);
 
-static inline UnkQualifiedId& Qid_l859e2c(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_l859e2c(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

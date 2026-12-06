@@ -116,7 +116,7 @@ s32 SetItem(lua_State* L) {
         return 1;
     CStrId b(second, true);
     UnkStrIdHandle_b0164 handle(b);
-    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const UnkQualifiedId&>(handle), true, true, true, 1.0f,
+    fn_7101142a28(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle), true, true, true, 1.0f,
                   0.0f);
     return 0;
 }
@@ -138,7 +138,7 @@ s32 GetItemAmount(lua_State* L) {
     s32 result = 0;
     if (UnkEntityA_b0164* entity = reinterpret_cast<UnkEntityA_b0164*>(fn_7100debbc8(manager, &key, &kind))) {
         if (entity->field_0x270)
-            result = fn_71010c0b40(L, "f", (double)fn_7101142928(static_cast<UnkInventory*>(entity->field_0x270), reinterpret_cast<const UnkQualifiedId&>(handle)));
+            result = fn_71010c0b40(L, "f", (double)fn_7101142928(static_cast<UnkInventory*>(entity->field_0x270), reinterpret_cast<const CGameBBPropID&>(handle)));
     }
     return result;
 }
@@ -232,7 +232,7 @@ s32 HasItem(lua_State* L) {
         return 1;
     CStrId b(second, true);
     UnkStrIdHandle_b0164 handle(b);
-    return fn_71010c0b40(L, "b", fn_71011428bc(static_cast<UnkInventory*>(object), reinterpret_cast<const UnkQualifiedId&>(handle)));
+    return fn_71010c0b40(L, "b", fn_71011428bc(static_cast<UnkInventory*>(object), reinterpret_cast<const CGameBBPropID&>(handle)));
 }
 }  // namespace lua_bind
 

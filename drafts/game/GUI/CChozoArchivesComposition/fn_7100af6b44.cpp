@@ -100,8 +100,8 @@ struct UnkScenarioList_laf6b44 : CRntVector<CStrId> {
 };
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -157,7 +157,7 @@ void fn_7100af6b44(UnkChozoArchives_laf6b44* self) {
     self->hidden.Clear();
     {
         const CStrId& section_id = ArchivesSectionId();
-        const UnkQualifiedId& name = Qid(g_unk_717275adf0);
+        const CGameBBPropID& name = Qid(g_unk_717275adf0);
         if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
             base::refl_GetKeyedValue<UnkArchiveFlagsTag>(reinterpret_cast<char*>(section),
                                                          reinterpret_cast<const base::UnkStrIdMember*>(&name.id),
@@ -205,7 +205,7 @@ void fn_7100af6b44(UnkChozoArchives_laf6b44* self) {
     UnkScenarioList_laf6b44 scenarios;
     {
         const CStrId& section_id = ArchivesSectionId();
-        const UnkQualifiedId& name = Qid(g_unk_717275adb0);
+        const CGameBBPropID& name = Qid(g_unk_717275adb0);
         if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
             base::refl_GetKeyedValue<UnkScenarioListTag_laf6b44>(
                 reinterpret_cast<char*>(section), reinterpret_cast<const base::UnkStrIdMember*>(&name.id),
@@ -241,7 +241,7 @@ void fn_7100af6b44(UnkChozoArchives_laf6b44* self) {
         bool visited = false;
         {
             const CStrId& section_id = ArchivesSectionId();
-            const UnkQualifiedId& name = Qid(g_unk_717275ae30);
+            const CGameBBPropID& name = Qid(g_unk_717275ae30);
             if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
                 fn_710006d11c(section, &name.id, &visited);
         }

@@ -21,7 +21,7 @@ struct UnkAbilityDef_l2fc970 {
     f32 field_0x10;
     f32 field_0x14;
     f32 field_0x18;
-    UnkQualifiedId item;  // 0x20: the item that unlocks the ability
+    CGameBBPropID item;  // 0x20: the item that unlocks the ability
 
 };
 
@@ -38,8 +38,8 @@ extern UnkAbilityDef_l2fc970 g_unk_71726aef08[7] __attribute__((visibility("hidd
 
 void fn_71002fce70();  // destroys the table
 
-static inline const UnkQualifiedId& ItemId_l2fc970(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId_l2fc970(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -61,7 +61,7 @@ static inline void InitDef(UnkAbilityDef_l2fc970* def, const CStrId& id, const c
     def->field_0x10 = a;
     def->field_0x14 = b;
     def->field_0x18 = c;
-    new (&def->item) UnkQualifiedId(ItemId_l2fc970(item));
+    new (&def->item) CGameBBPropID(ItemId_l2fc970(item));
 }
 
 static inline UnkAbilityDef_l2fc970* AbilityDefs() {

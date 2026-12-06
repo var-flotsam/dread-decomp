@@ -78,8 +78,8 @@ struct UnkGameManagerScenario_lb51d40 {
 void fn_7100b7af7c(UnkSlotInfo_lb51d40* self);
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -114,7 +114,7 @@ void SetUpFileMenuScreenAndSlotHeader(UnkSlotOwner_lb51d40* self, UnkFileScreen_
         bool show_new_item = false;
         {
             const CStrId& section_id = NewItemSectionId();
-            const UnkQualifiedId& name = Qid(g_unk_717275ad68);
+            const CGameBBPropID& name = Qid(g_unk_717275ad68);
             if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
                 fn_710006d11c(section, &name.id, &show_new_item);
         }

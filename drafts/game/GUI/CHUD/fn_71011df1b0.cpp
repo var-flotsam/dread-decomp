@@ -50,7 +50,7 @@ __attribute__((visibility("hidden"))) extern u64 g_unk_7172a10018;  // its guard
 
 // The item's qualified id (built on first use), read as a list element: the id and its source.
 static inline const UnkHudIdValue_ovb0017& ItemId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return reinterpret_cast<const UnkHudIdValue_ovb0017&>(qid);

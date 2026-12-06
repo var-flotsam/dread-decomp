@@ -584,8 +584,8 @@ static inline UnkUserDataOwner* GetOwner() {
 // g_unk_71727bcac0, is in game/UnkTU2544.h).
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -593,7 +593,7 @@ static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
 
 template <const base::reflection::CType* (*Type)()>
 static inline void Store(CBlackboard* data, UnkPropertyEx<>& item, void* value) {
-    UnkQualifiedId& name = Qid(item);
+    CGameBBPropID& name = Qid(item);
     if (CBlackboard::CSection* section = fn_71010472e0(data, g_unk_71727bdb80)) {
         if (!data->field_0xe8) {
             UnkTypedValue v;

@@ -10,7 +10,7 @@ struct UnkInventory;
 
 struct UnkAbilityItem_b66a2 {
     u8 pad_0x0[0x20];
-    UnkQualifiedId id;
+    CGameBBPropID id;
 };
 
 struct UnkAbilityActor_b66a2 {

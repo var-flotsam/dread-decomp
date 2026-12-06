@@ -63,8 +63,8 @@ extern UnkPropertyEx<> g_unk_717275ab98;  // ITEM_MULTILOCKON
 extern UnkPropertyEx<> g_unk_717275ac18;  // ITEM_CENTRAL_UNIT_ENERGY
 
 // The qualified id an item property holds at +0x10 (empty until it is first built).
-static inline UnkQualifiedId& ItemQualifiedId(UnkPropertyEx<>& item) {
-    return reinterpret_cast<UnkQualifiedId&>(item.field_0x10);
+static inline CGameBBPropID& ItemQualifiedId(UnkPropertyEx<>& item) {
+    return reinterpret_cast<CGameBBPropID&>(item.field_0x10);
 }
 
 // The object the item's qualified id names: the property itself.

@@ -11,7 +11,7 @@ struct UnkInventory;
 
 struct UnkMissileBaseGun_b45a2 {
     u8 pad_0x0[0x1880];
-    UnkQualifiedId ammo;
+    CGameBBPropID ammo;
 };
 
 s32 fn_710084f828(UnkMissileBaseGun_b45a2* self) {

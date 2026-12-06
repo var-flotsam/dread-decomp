@@ -92,8 +92,8 @@ static inline UnkAirMoveState_B71a6* FindState(UnkAirMove_B71a6* self, s32 kind)
     return nullptr;
 }
 
-static inline const UnkQualifiedId& ItemId_B71a6(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId_B71a6(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

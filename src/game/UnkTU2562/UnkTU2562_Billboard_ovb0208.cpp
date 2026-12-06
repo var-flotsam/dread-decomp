@@ -288,8 +288,8 @@ struct UnkDropPlayerInv_ovb0208 {
     UnkInventory* inventory;  // 0x270
 };
 
-static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -306,8 +306,8 @@ void fn_7100e2ebf4(void* self_, void* item_, void* arg_, u32 flags) {
     void* holder = Holder(reinterpret_cast<UnkDropPlayer_ovb0208*>(fn_7100dec788(g_unk_7101d47310)));
     if (holder && fn_71006eb1f0(holder))
         return;
-    const UnkQualifiedId& current_id = GetQualifiedId(g_unk_717275a258);
-    const UnkQualifiedId& max_id = GetQualifiedId(g_unk_717275a298);
+    const CGameBBPropID& current_id = GetQualifiedId(g_unk_717275a258);
+    const CGameBBPropID& max_id = GetQualifiedId(g_unk_717275a298);
     if (UnkDropPlayerInv_ovb0208* player = reinterpret_cast<UnkDropPlayerInv_ovb0208*>(fn_7100dec788(g_unk_7101d47310))) {
         if (UnkInventory* inventory = player->inventory) {
             f32 total = fn_7101142928(inventory, current_id) + item->amount;
@@ -353,8 +353,8 @@ void fn_7100e2e9b0(void* self_, void* item_, void* arg_, u32 flags) {
         if (fn_71006eb1f0(holder))
             return;
     }
-    const UnkQualifiedId& current_id = GetQualifiedId(g_unk_717275a1d8);
-    const UnkQualifiedId& max_id = GetQualifiedId(g_unk_717275a218);
+    const CGameBBPropID& current_id = GetQualifiedId(g_unk_717275a1d8);
+    const CGameBBPropID& max_id = GetQualifiedId(g_unk_717275a218);
     if (UnkDropPlayerInv_ovb0208* player = reinterpret_cast<UnkDropPlayerInv_ovb0208*>(fn_7100dec788(g_unk_7101d47310))) {
         if (UnkInventory* inventory = player->inventory) {
             f32 total = fn_7101142928(inventory, current_id) + item->amount;

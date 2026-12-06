@@ -155,8 +155,8 @@ static inline void SetDepth(UnkGuiDisplayObject* object, s32 depth, bool flag) {
 }
 
 // The property's qualified id (game/UnkGameBlackboard.h), built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = reinterpret_cast<UnkQualifiedId&>(item.field_0x10);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(item.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&item), base::global::CStrId::Empty());
     return qid;
@@ -172,7 +172,7 @@ void fn_7100b266d4(UnkGuiDisplayObject* object, UnkMapEvent_lb266d4* event) {
     bool show_ship = false;
     {
         const CStrId& section = GameManagerIdTable().field_0x1150;
-        const UnkQualifiedId& name = Qid(g_unk_7172759378);
+        const CGameBBPropID& name = Qid(g_unk_7172759378);
         if (CBlackboard::CSection* s = fn_7101047270(profile, section))
             fn_710006d11c(s, &name.id, &show_ship);
     }

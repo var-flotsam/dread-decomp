@@ -1,6 +1,6 @@
 // Unit 399 (tools/tu_map.py): creates the node a definition describes (an object of the class the
 // definition's vf_0x18 gives, when that is an animtree::CAnimTreeControl and has a constructor at
-// +0x28), lets the node read the definition (vf_0x38) and appends it to the vector at +0xa0.
+// +0x28), lets the node read the definition (vf_0x38) and appends it to the tree's controls.
 // Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
@@ -11,6 +11,7 @@
 #include "game/UnkTU1141.h"
 #include "types.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/animtree/AnimTreeInstance.h"
 
 struct UnkNode_b0249 {
     virtual void vf_0x0();
@@ -30,12 +31,7 @@ struct UnkClassView_b0249 {
     void (*construct)(void* node);  // 0x28
 };
 
-struct UnkNodeOwner_b0249 {
-    u8 pad_0x0[0xa0];
-    base::global::CRntVector<UnkNode_b0249*> nodes;  // 0xa0
-};
-
-UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::ReflectedObjectDestructorFirst* def) {
+UnkNode_b0249* fn_71002d5070(animtree::AnimTreeInstance* self, base::reflection::ReflectedObjectDestructorFirst* def) {
     UnkClassView_b0249* cls = reinterpret_cast<UnkClassView_b0249*>(const_cast<base::reflection::CClass*>(def->refl_GetDynamicClass()));
     UnkNode_b0249* node = nullptr;
     if (fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(cls), fn_71002d5cf0()) &&
@@ -45,8 +41,9 @@ UnkNode_b0249* fn_71002d5070(UnkNodeOwner_b0249* self, base::reflection::Reflect
             cls->construct(node);
     }
     node->vf_0x38(def, self);
+    // The node is an animtree::CAnimTreeControl (the class check above); UnkNode_b0249 spells the slot it calls.
     if (node)
-        self->nodes.PushBack(node);
+        self->controls.PushBack(reinterpret_cast<animtree::CAnimTreeControl*>(node));
     return node;
 }
 

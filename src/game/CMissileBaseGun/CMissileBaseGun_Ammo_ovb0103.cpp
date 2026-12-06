@@ -31,7 +31,7 @@ struct UnkMissileGun_ovb0103 {
     base::global::CStrId name;  // 0x10
     UnkMissileGunOwner_ovb0103* owner;  // 0x18
     u8 pad_0x20[0x1880 - 0x20];
-    UnkQualifiedId ammo;  // 0x1880
+    CGameBBPropID ammo;  // 0x1880
     u8 pad_0x1890[0x18a0 - 0x1890];
     u8 field_0x18a0[8];
 };

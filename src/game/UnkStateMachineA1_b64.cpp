@@ -203,7 +203,7 @@ struct UnkSmAbilityFlags_A1_b64 {
 
 struct UnkSmAbilityId_A1_b64 {
     u8 pad_0x0[0x20];
-    UnkQualifiedId id;
+    CGameBBPropID id;
 };
 
 struct UnkSmAbility_A1_b64 {

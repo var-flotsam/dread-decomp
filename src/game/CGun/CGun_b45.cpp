@@ -18,7 +18,7 @@ struct UnkGun_b45a2 {
     u8 pad_0x0[0x18];
     UnkGunOwner_b45a2* owner;
     u8 pad_0x20[8];
-    UnkQualifiedId ammo;  // 0x28
+    CGameBBPropID ammo;  // 0x28
 };
 
 bool fn_7100835974(UnkGun_b45a2* self) {

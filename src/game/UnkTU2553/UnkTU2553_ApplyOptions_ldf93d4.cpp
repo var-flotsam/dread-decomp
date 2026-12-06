@@ -29,7 +29,7 @@ struct UnkOptionsManager_ldf93d4 {
 
 // Reads the int `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadInt_ldf93d4(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def, s32* out) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

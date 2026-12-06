@@ -41,8 +41,8 @@ static inline UnkUserDataOwner* GetOwner() {
 }
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -88,7 +88,7 @@ static inline void AddTime(UnkLevelTimes* times, u32 level, f32* time) {
 }
 
 static inline void StoreRecord(CBlackboard* data, UnkPropertyEx<>& item, UnkRushRecord_dcd278* record) {
-    UnkQualifiedId& name = Qid(item);
+    CGameBBPropID& name = Qid(item);
     if (CBlackboard::CSection* section = fn_71010472e0(data, g_unk_71727bdb80)) {
         if (!data->field_0xe8) {
             UnkTypedValue v;
@@ -182,7 +182,7 @@ static inline void AddSplitTime(UnkLevelTimes* times, const u32& level, f32* tim
 }
 
 static inline void StoreRushRecord(CBlackboard* data, UnkPropertyEx<>& item, UnkRushRecord_dcca90* record) {
-    UnkQualifiedId& name = Qid(item);
+    CGameBBPropID& name = Qid(item);
     if (CBlackboard::CSection* section = fn_71010472e0(data, g_unk_71727bdb80)) {
         if (!data->field_0xe8) {
             UnkTypedValue v;

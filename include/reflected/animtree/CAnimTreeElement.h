@@ -9,6 +9,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+namespace animtree { class AnimTreeInstance; }
 namespace animtree { class CAnimTreeElementDef; }
 
 namespace animtree {
@@ -27,7 +28,7 @@ public:
     struct refl_Description;
     ~CAnimTreeElement() override;
     animtree::CAnimTreeElementDef* def;  // 0x10: the definition the element was made from (the name is inferred)
-    void* owner;  // 0x18: the object the element was set up for, beside its definition; its pointee's type is not known yet (the name is inferred)
+    animtree::AnimTreeInstance* owner;  // 0x18: the animation tree the element belongs to (the name is inferred)
     bool active;  // 0x20: whether the element has a positive global weight in the tree (the name is inferred)
 };
 }  // namespace animtree

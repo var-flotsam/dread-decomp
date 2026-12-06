@@ -61,22 +61,22 @@ static inline UnkAmiiboMessages_laf0d38* Messages() {
     return static_cast<UnkAmiiboGuiRef_laf0d38*>(g_unk_7101d47310->field_0x2258)->messages;
 }
 
-static inline const UnkQualifiedId& DefId_laf0d38(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_laf0d38(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }
 
 // Stores the flag `value` points to under `name` in the section `section`, unless the blackboard is locked.
-static inline void SetFlag_laf0d38(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetFlag_laf0d38(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                    bool* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
@@ -115,7 +115,7 @@ void fn_7100af0d38(UnkAmiiboComposition_laf0d38* self) {
         return;
     }
     const CStrId& section = base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xb4];
-    const UnkQualifiedId& name = DefId_laf0d38(g_unk_717275b0c8);
+    const CGameBBPropID& name = DefId_laf0d38(g_unk_717275b0c8);
     bool seen = true;
     SetFlag_laf0d38(blackboard, section, name, &seen);
     fn_7101203854(UserData_laf0d38());

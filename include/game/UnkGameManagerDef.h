@@ -6,5 +6,5 @@
 // use (as in src/game_s7/fn_7100fc4b34.cpp).
 struct UnkGameManagerDef : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };

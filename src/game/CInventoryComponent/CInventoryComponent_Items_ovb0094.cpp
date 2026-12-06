@@ -74,7 +74,7 @@ struct UnkInventory;
 // A qualified id built from a string id (fn_7100ae986c), its id released when it goes.
 struct UnkInvItemId_ovb0094 {
     union {
-        UnkQualifiedId item;
+        CGameBBPropID item;
     };
 
     explicit UnkInvItemId_ovb0094(const CStrId& from) { fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(this), from); }
@@ -117,15 +117,15 @@ void fn_7101149354(UnkInvSection_ovb0094* self, const base::global::CRntString& 
 }
 
 // The item's qualified id, built on first use (as src/game_s7/fn_7100fc4b34.cpp's).
-static inline UnkQualifiedId& Qid_ovb0094(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_ovb0094(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
 
 inline void SetF32_ovb0094(CBlackboard* blackboard, const CStrId& section,
-                                  UnkQualifiedId& name, f32 amount) {
+                                  CGameBBPropID& name, f32 amount) {
     UnkTypedValue v;
     f32 value = amount;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {

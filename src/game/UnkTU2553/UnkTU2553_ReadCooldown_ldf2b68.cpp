@@ -18,7 +18,7 @@ static_assert(__builtin_offsetof(UnkCooldownManager_ldf2b68, cooldown) == 0x2441
 // Reads the flag `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadFlag_ldf2b68(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                     bool* out) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

@@ -251,8 +251,8 @@ s32 fn_7101092ca0(lua_State* L) {
     return 0;
 }
 
-static inline const UnkQualifiedId& GetQualifiedId_b0162(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_b0162(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -265,7 +265,7 @@ static inline void SetFlag_b0162(UnkPropertyEx<>& property) {
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
     const CStrId& section_id = GameManagerIdTable().field_0x1148;
-    UnkQualifiedId& qid = ItemQualifiedId(property);
+    CGameBBPropID& qid = ItemQualifiedId(property);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(property), g_empty_str_id);
     bool value = true;
@@ -306,7 +306,7 @@ s32 RecoverMissiles(lua_State*) {
     f32 amount = 0.0f;
     {
         CStrId id("PLAYER_INVENTORY", true);
-        const UnkQualifiedId& max_item = GetQualifiedId_b0162(g_unk_717275a218);
+        const CGameBBPropID& max_item = GetQualifiedId_b0162(g_unk_717275a218);
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, id))
             fn_7100395b34(section, &max_item, &amount);
     }

@@ -28,14 +28,16 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CTunable() override;
-    base::global::CStrId field_0x8;  // 0x8: the category it is registered under, set with sName when the manager files it
+    base::global::CStrId category;  // 0x8: the category it is registered under, set with sName when the manager files it (the name is inferred, from the prefixes it is given)
     base::global::CStrId sName;  // 0x10
-    u8 pad_0x18[0x9];
+    base::global::CStrId key;  // 0x18: the key it is filed under in the tunable manager: "<category>|<sName>", or sName when it has no category (the name is inferred)
+    u8 pad_0x20[0x1];
 };
 }  // namespace base::tunable
 static_assert(sizeof(base::tunable::CTunable) == 0x28, "base::tunable::CTunable size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
-static_assert(offsetof(base::tunable::CTunable, field_0x8) == 0x8, "base::tunable::CTunable::field_0x8");
+static_assert(offsetof(base::tunable::CTunable, category) == 0x8, "base::tunable::CTunable::category");
 static_assert(offsetof(base::tunable::CTunable, sName) == 0x10, "base::tunable::CTunable::sName");
+static_assert(offsetof(base::tunable::CTunable, key) == 0x18, "base::tunable::CTunable::key");
 #pragma GCC diagnostic pop

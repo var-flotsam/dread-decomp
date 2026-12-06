@@ -71,22 +71,22 @@ struct UnkMapAcquisition_la862b0 {
 };
 static_assert(__builtin_offsetof(UnkMapAcquisition_la862b0, listener) == 0x820, "layout");
 
-static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
 }
 
 // Stores `value` under `name` in the section `section` names (unless the blackboard is locked).
-static inline void SetBool(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetBool(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                            const bool& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = const_cast<bool*>(&value);
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

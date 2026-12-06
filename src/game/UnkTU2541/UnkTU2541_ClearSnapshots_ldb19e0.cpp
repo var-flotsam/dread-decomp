@@ -40,22 +40,22 @@ static inline const CStrId& Section() {
     return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xb4];
 }
 
-static inline const UnkQualifiedId& DefId(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }
 
 // Stores the block `value` under `name` in the section `section`, unless the blackboard is locked.
-static inline void SetBlob(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetBlob(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                            UnkBlob_u71* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = static_cast<const base::reflection::CType*>(fn_710000ffd0());
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

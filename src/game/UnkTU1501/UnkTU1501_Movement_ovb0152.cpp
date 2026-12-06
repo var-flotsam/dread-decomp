@@ -232,8 +232,8 @@ struct UnkColliderObj_b152 {
     UnkColliderNode_b152* field_0x158;
 };
 
-static inline const UnkQualifiedId& GetQualifiedId_b152(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_b152(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

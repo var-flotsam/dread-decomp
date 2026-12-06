@@ -98,8 +98,8 @@ struct UnkRewardList_lb1ca40 : CRntVector<CStrId> {
 };
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -153,7 +153,7 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
     self->hidden.Clear();
     {
         const CStrId& section_id = RewardsSectionId();
-        const UnkQualifiedId& name = Qid(g_unk_717275aeb8);
+        const CGameBBPropID& name = Qid(g_unk_717275aeb8);
         if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
             base::refl_GetKeyedValue<UnkRewardFlagsTag_lb1ca40>(reinterpret_cast<char*>(section),
                                                          reinterpret_cast<const base::UnkStrIdMember*>(&name.id),
@@ -201,7 +201,7 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
     UnkRewardList_lb1ca40 rewards;
     {
         const CStrId& section_id = RewardsSectionId();
-        const UnkQualifiedId& name = Qid(g_unk_717275ae78);
+        const CGameBBPropID& name = Qid(g_unk_717275ae78);
         if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
             base::refl_GetKeyedValue<UnkRewardListTag_lb1ca40>(
                 reinterpret_cast<char*>(section), reinterpret_cast<const base::UnkStrIdMember*>(&name.id),
@@ -232,7 +232,7 @@ void CEndingRewardsComposition_InitGalleryFromProfileRewards(UnkEndingRewards_lb
         bool visited = false;
         {
             const CStrId& section_id = SecretSectionId();
-            const UnkQualifiedId& name = Qid(g_unk_717275aef8);
+            const CGameBBPropID& name = Qid(g_unk_717275aef8);
             if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
                 fn_710006d11c(section, &name.id, &visited);
         }

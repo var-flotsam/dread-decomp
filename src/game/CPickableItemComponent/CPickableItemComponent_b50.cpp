@@ -67,8 +67,8 @@ bool fn_71009d377c(char* self) {
     if (!player || !item->field_0x129)
         return false;
     UnkInventory* inventory = player->field_0x270;
-    alignas(UnkQualifiedId) char storage[sizeof(UnkQualifiedId)];
-    UnkQualifiedId& q = *reinterpret_cast<UnkQualifiedId*>(storage);
+    alignas(CGameBBPropID) char storage[sizeof(CGameBBPropID)];
+    CGameBBPropID& q = *reinterpret_cast<CGameBBPropID*>(storage);
     fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(&q), item->field_0x98);
     bool r = fn_71011428bc(inventory, q);
     q.id.~CStrId();

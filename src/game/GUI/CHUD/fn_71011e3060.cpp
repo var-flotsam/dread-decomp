@@ -85,8 +85,8 @@ struct UnkMissileAnim_3060 : UnkHudAnim_3060 {
 };
 static_assert(sizeof(UnkMissileAnim_3060) == 0x30, "UnkMissileAnim_3060 layout");
 
-static inline UnkQualifiedId& Qid_3060(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_3060(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

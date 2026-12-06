@@ -23,7 +23,7 @@ namespace base::reflection {
 struct PropertyBlackboardIds {
     // A property's blackboard id: the id and the property (16 bytes; the layout CGameBBPropID's reflected
     // copy and destroy functions use, 0x7100aecef8 and 0x7100aecf68).
-    using Value = UnkQualifiedId;
+    using Value = CGameBBPropID;
 
     bool initialized;
     base::global::CStrId name;  // the owner's name, the prefix of every id

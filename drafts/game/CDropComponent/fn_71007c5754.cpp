@@ -24,8 +24,8 @@ struct UnkDropLimits_l7c5754 {
     u32 count[6];
 };
 
-static inline UnkQualifiedId& Qid_l7c5754(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_l7c5754(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

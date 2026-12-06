@@ -161,7 +161,7 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
                 fn_710006d11c(s, reinterpret_cast<const CStrId*>(&values[index].name), &self->unlocked);
         }
         const CStrId& section = SectionId_la6e354();
-        UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727592f8);
+        CGameBBPropID& qid = ItemQualifiedId(g_unk_71727592f8);
         if (qid.id.data == &g_string_pool->empty)
             fn_7100ae9a10(&qid, ItemSource(g_unk_71727592f8), CStrId::Empty());
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))

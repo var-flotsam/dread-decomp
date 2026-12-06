@@ -30,8 +30,8 @@ struct UnkDrop_b46a2 {
 };
 
 // An item's qualified id, built on first use.
-static inline const UnkQualifiedId& ItemId_b46a2(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId_b46a2(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

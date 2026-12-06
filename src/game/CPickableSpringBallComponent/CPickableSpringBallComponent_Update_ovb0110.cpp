@@ -38,8 +38,8 @@ void fn_71009d5260(UnkPickableSpringBall_ov110* self) {
         UnkInventory* inventory = static_cast<UnkInventory*>(fn_7100df55e4(g_unk_7101d47310));
         if (!inventory)
             return;
-        alignas(UnkQualifiedId) char storage[sizeof(UnkQualifiedId)];
-        UnkQualifiedId& id = *reinterpret_cast<UnkQualifiedId*>(storage);
+        alignas(CGameBBPropID) char storage[sizeof(CGameBBPropID)];
+        CGameBBPropID& id = *reinterpret_cast<CGameBBPropID*>(storage);
         fn_7100ae986c(reinterpret_cast<UnkStrIdHandle*>(&id), self->item);
         f32 held = fn_7101142928(inventory, id);
         id.id.~CStrId();

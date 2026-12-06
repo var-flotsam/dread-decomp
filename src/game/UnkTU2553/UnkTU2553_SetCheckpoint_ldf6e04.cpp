@@ -22,8 +22,8 @@ inline const CStrId& SectionId_ldf6e04() {
     return *reinterpret_cast<const CStrId*>(s_table.pad_0x0 + 0x1bd0);
 }
 
-static inline const UnkQualifiedId& DefId_ldf6e04(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_ldf6e04(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
@@ -31,13 +31,13 @@ static inline const UnkQualifiedId& DefId_ldf6e04(UnkPropertyEx<>& def) {
 
 static inline void SetString_ldf6e04(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                      void* value) {
-    const UnkQualifiedId& name = DefId_ldf6e04(def);
+    const CGameBBPropID& name = DefId_ldf6e04(def);
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<base::global::CRntString>();
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
