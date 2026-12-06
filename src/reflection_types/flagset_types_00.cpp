@@ -27,7 +27,7 @@ extern base::reflection::CType g_unk_7172769498;
 extern base::reflection::CType g_unk_71727695f8;
 extern base::reflection::CType g_unk_71727c0bc0;
 extern base::reflection::CType g_unk_71727c0d20;
-struct TEventPropsFlags { u32 bits = 0; bool operator==(const TEventPropsFlags& other) const { return bits == other.bits; } };
+#include "base/global/timeline/TEventPropsFlags.h"
 template <>
 const CType& base::reflection::ValueOps<TEventPropsFlags>::TypeOf(const void*) { return g_unk_7101d57e58; }
 template struct base::reflection::ValueOps<TEventPropsFlags>;
