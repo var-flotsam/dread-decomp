@@ -54,7 +54,7 @@ void fn_7100a0bbf0(UnkWap_la0bbf0* self) {
         u64 kind = self->kind;
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
-        const void* start = &g_unk_7172769740;
+        const AnimTimeRef* start = &g_unk_7172769740;
         if (fn_710117ae38(animation, GameManagerIdTable().field_0x1c78.data->Key(), false))
             start = &g_unk_7172769794;
         base::reflection::UnkReflTypeIdArg mask;

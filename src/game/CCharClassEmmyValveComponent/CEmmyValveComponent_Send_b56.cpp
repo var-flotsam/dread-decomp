@@ -47,7 +47,7 @@ static inline __attribute__((always_inline)) void SendAndNotify_b56(UnkEmmyValve
         UnkAnimationComponent* target = self->field_0x240;
         base::reflection::UnkReflTypeIdArg mode;
         mode.id = 0;
-        const void* start = &g_unk_7172769740;
+        const AnimTimeRef* start = &g_unk_7172769740;
         if (fn_710117ae38(target, h3, false))
             start = &g_unk_7172769794;
         base::reflection::UnkReflTypeIdArg mask;

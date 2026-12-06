@@ -240,7 +240,7 @@ start:
         !fn_710117ae38(self->field_0x240, 0x6909d27d2c787fba, false)) {
         UnkAnimationComponent* target = self->field_0x240;
         mode = 0;
-        const void* start = &g_unk_7172769740;
+        const AnimTimeRef* start = &g_unk_7172769740;
         if (fn_710117ae38(target, 0x6a17390fc912b900, false))
             start = &g_unk_7172769794;
         mask.id = UnkAll_SpitSend().value;

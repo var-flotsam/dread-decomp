@@ -63,9 +63,11 @@ bool fn_7100831aa0(UnkFireComponent_b57* self, UnkFireMessage_b57* message, void
             u64 hash = record->sBufferInputAction.data->Key();
             base::reflection::UnkReflTypeIdArg mode;
             mode.id = 0;
-            const void* start = &g_unk_7172769740;
+            const AnimTimeRef* start;
             if (record->bBufferInputActionSynchronized)
                 start = &g_unk_7172769758;
+            else
+                start = &g_unk_7172769740;
             base::reflection::UnkReflTypeIdArg mask;
             mask.id = UnkAll_SpitSend().value;
             CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b968, start, &mask);

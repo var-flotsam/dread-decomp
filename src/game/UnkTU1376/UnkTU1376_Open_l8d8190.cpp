@@ -214,7 +214,7 @@ void fn_71008d8190(UnkDoorLife_l8d8190* self) {
             base::reflection::UnkReflTypeIdArg mode;
             base::reflection::UnkReflTypeIdArg mask;
             mode.id = 0;
-            const void* start = &g_unk_7172769740;
+            const AnimTimeRef* start = &g_unk_7172769740;
             if (fn_710117ae38(animation, GameManagerIdTable().field_0xb08.data->Key(), false))
                 start = &g_unk_7172769794;
             mask.id = UnkAll_SpitSend().value;

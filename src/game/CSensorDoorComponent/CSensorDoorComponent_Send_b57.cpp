@@ -43,7 +43,7 @@ static inline void Send_b57(UnkSensorDoor_b57* self, const char (&a)[NA],
     u64 hash = base::global::CName(a).hash;
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
-    const void* start = &g_unk_7172769740;
+    const AnimTimeRef* start = &g_unk_7172769740;
     if (fn_710117ae38(target, base::global::CName(c).hash, false))
         start = &g_unk_7172769794;
     base::reflection::UnkReflTypeIdArg mask;
