@@ -6,8 +6,13 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/CollisionHit.h"
+#include "game/UnkXformNode.h"
 #include "types.h"
+
+class CCharClassMovementComponent;
 
 class CMovementComponent : public CComponent {
 public:
@@ -26,6 +31,88 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CMovementComponent() override;
-    u8 pad_0x3d[0x1f3];
+    base::math::CVector3D direction = {1.0f, 0.0f, 0.0f};  // 0x40: the direction the component moves in at speed (the name is inferred)
+    base::math::CVector3D last_direction = {1.0f, 0.0f, 0.0f};  // 0x4c: direction as of the step before (the name is inferred)
+    base::math::CVector3D field_0x58 = {1.0f, 0.0f, 0.0f};  // 0x58: a direction; what it points along is not established
+    base::math::CVector3D field_0x64 = {1.0f, 0.0f, 0.0f};  // 0x64: field_0x58 as of the step before
+    base::math::CVector3D field_0x70 = {1.0f, 0.0f, 0.0f};  // 0x70: no reader read yet
+    f32 speed = 0.0f;  // 0x7c: the speed along direction (the name is inferred)
+    f32 last_speed = 0.0f;  // 0x80: speed as of the step before (the name is inferred)
+    base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
+    base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)
+    UnkXform last_owner_xform;  // 0x9c: the owner's transform as of the last update (the name is inferred)
+    bool field_0xf8 = true;  // 0xf8
+    bool in_air = false;  // 0xf9: whether the owner is off the ground (the name is inferred)
+    bool was_in_air = false;  // 0xfa: in_air as of the step before (the name is inferred)
+    f32 ghost_time_left = 0.0f;  // 0xfc: the time in_ghost_time stays set for (the name is inferred, after CCharClassGhostTimeTrack, which sets in_ghost_time otherwise)
+    f32 field_0x100 = 0.0f;  // 0x100: a depth (z) taken from field_0x178
+    bool gravity_enabled = true;  // 0x104: whether gravity applies to the owner (the name is inferred)
+    f32 gravity = 2200.0f;  // 0x108: the downward acceleration gravity adds (the name is inferred, after fGravityScalar)
+    base::math::CVector3D measured_velocity = {};  // 0x10c: the owner's velocity measured over the last step (the name is inferred)
+    f32 measured_speed = 0.0f;  // 0x118: measured_velocity's length (the name is inferred)
+    base::math::CVector3D last_measured_velocity = {};  // 0x11c: measured_velocity as of the step before (the name is inferred)
+    CollisionHit floor;  // 0x128: the floor under the owner (the name is inferred; game/CollisionHit.h)
+    bool field_0x170 = false;  // 0x170
+    bool field_0x171 = false;  // 0x171
+    f32 floor_slope = 0.0f;  // 0x174: the slope of the floor, in radians (the name is inferred)
+    CollisionHit field_0x178;  // 0x178: a second hit; how it differs from floor is not established (game/CollisionHit.h)
+    bool field_0x1c0 = false;  // 0x1c0
+    bool field_0x1c1 = false;  // 0x1c1
+    f32 last_floor_slope = 0.0f;  // 0x1c4: floor_slope as it was before the last floor (the name is inferred)
+    base::math::CVector3D field_0x1c8 = {};  // 0x1c8: no reader read yet; typed as a vector by its size and its zeroing, as velocity is zeroed
+    bool in_ghost_time = false;  // 0x1d4: whether the owner is in ghost time (the name is inferred, after CCharClassGhostTimeTrack)
+    base::math::CVector3D velocity = {};  // 0x1d8: the component's velocity (the name is inferred)
+    base::math::CVector3D field_0x1e4 = {};  // 0x1e4: a vector cleared after each update; no writer read yet
+    bool ignore_collision = false;  // 0x1f0: whether the owner ignores collision (the name is inferred)
+    CCharClassMovementComponent* movement_def;  // 0x1f8: the component's definition as its character class (the name is inferred)
+    f32 time_in_air = 0.0f;  // 0x200: the time since the owner left the ground (the name is inferred)
+    f32 time_on_ground = 0.0f;  // 0x204: the time since the owner landed (the name is inferred)
+    base::math::CVector3D acceleration = {};  // 0x208: the acceleration gathered for the next update (the name is inferred)
+    base::math::CVector3D timed_velocity = {};  // 0x214: a velocity applied for timed_time_left (the name is inferred)
+    base::math::CVector3D timed_scale = {1.0f, 1.0f, 1.0f};  // 0x220: the scale of the component's own motion while timed_velocity applies (the name is inferred)
+    f32 timed_time_left = 0.0f;  // 0x22c: the time timed_velocity still applies for (the name is inferred)
 };
 static_assert(sizeof(CMovementComponent) == 0x230, "CMovementComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CMovementComponent, direction) == 0x40, "CMovementComponent::direction");
+static_assert(offsetof(CMovementComponent, last_direction) == 0x4c, "CMovementComponent::last_direction");
+static_assert(offsetof(CMovementComponent, field_0x58) == 0x58, "CMovementComponent::field_0x58");
+static_assert(offsetof(CMovementComponent, field_0x64) == 0x64, "CMovementComponent::field_0x64");
+static_assert(offsetof(CMovementComponent, field_0x70) == 0x70, "CMovementComponent::field_0x70");
+static_assert(offsetof(CMovementComponent, speed) == 0x7c, "CMovementComponent::speed");
+static_assert(offsetof(CMovementComponent, last_speed) == 0x80, "CMovementComponent::last_speed");
+static_assert(offsetof(CMovementComponent, origin_pos) == 0x84, "CMovementComponent::origin_pos");
+static_assert(offsetof(CMovementComponent, origin_ang) == 0x90, "CMovementComponent::origin_ang");
+static_assert(offsetof(CMovementComponent, last_owner_xform) == 0x9c, "CMovementComponent::last_owner_xform");
+static_assert(offsetof(CMovementComponent, field_0xf8) == 0xf8, "CMovementComponent::field_0xf8");
+static_assert(offsetof(CMovementComponent, in_air) == 0xf9, "CMovementComponent::in_air");
+static_assert(offsetof(CMovementComponent, was_in_air) == 0xfa, "CMovementComponent::was_in_air");
+static_assert(offsetof(CMovementComponent, ghost_time_left) == 0xfc, "CMovementComponent::ghost_time_left");
+static_assert(offsetof(CMovementComponent, field_0x100) == 0x100, "CMovementComponent::field_0x100");
+static_assert(offsetof(CMovementComponent, gravity_enabled) == 0x104, "CMovementComponent::gravity_enabled");
+static_assert(offsetof(CMovementComponent, gravity) == 0x108, "CMovementComponent::gravity");
+static_assert(offsetof(CMovementComponent, measured_velocity) == 0x10c, "CMovementComponent::measured_velocity");
+static_assert(offsetof(CMovementComponent, measured_speed) == 0x118, "CMovementComponent::measured_speed");
+static_assert(offsetof(CMovementComponent, last_measured_velocity) == 0x11c, "CMovementComponent::last_measured_velocity");
+static_assert(offsetof(CMovementComponent, floor) == 0x128, "CMovementComponent::floor");
+static_assert(offsetof(CMovementComponent, field_0x170) == 0x170, "CMovementComponent::field_0x170");
+static_assert(offsetof(CMovementComponent, field_0x171) == 0x171, "CMovementComponent::field_0x171");
+static_assert(offsetof(CMovementComponent, floor_slope) == 0x174, "CMovementComponent::floor_slope");
+static_assert(offsetof(CMovementComponent, field_0x178) == 0x178, "CMovementComponent::field_0x178");
+static_assert(offsetof(CMovementComponent, field_0x1c0) == 0x1c0, "CMovementComponent::field_0x1c0");
+static_assert(offsetof(CMovementComponent, field_0x1c1) == 0x1c1, "CMovementComponent::field_0x1c1");
+static_assert(offsetof(CMovementComponent, last_floor_slope) == 0x1c4, "CMovementComponent::last_floor_slope");
+static_assert(offsetof(CMovementComponent, field_0x1c8) == 0x1c8, "CMovementComponent::field_0x1c8");
+static_assert(offsetof(CMovementComponent, in_ghost_time) == 0x1d4, "CMovementComponent::in_ghost_time");
+static_assert(offsetof(CMovementComponent, velocity) == 0x1d8, "CMovementComponent::velocity");
+static_assert(offsetof(CMovementComponent, field_0x1e4) == 0x1e4, "CMovementComponent::field_0x1e4");
+static_assert(offsetof(CMovementComponent, ignore_collision) == 0x1f0, "CMovementComponent::ignore_collision");
+static_assert(offsetof(CMovementComponent, movement_def) == 0x1f8, "CMovementComponent::movement_def");
+static_assert(offsetof(CMovementComponent, time_in_air) == 0x200, "CMovementComponent::time_in_air");
+static_assert(offsetof(CMovementComponent, time_on_ground) == 0x204, "CMovementComponent::time_on_ground");
+static_assert(offsetof(CMovementComponent, acceleration) == 0x208, "CMovementComponent::acceleration");
+static_assert(offsetof(CMovementComponent, timed_velocity) == 0x214, "CMovementComponent::timed_velocity");
+static_assert(offsetof(CMovementComponent, timed_scale) == 0x220, "CMovementComponent::timed_scale");
+static_assert(offsetof(CMovementComponent, timed_time_left) == 0x22c, "CMovementComponent::timed_time_left");
+#pragma GCC diagnostic pop
