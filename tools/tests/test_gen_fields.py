@@ -60,6 +60,24 @@ void refl_AddFields(CClass* cls) {
             ("game::CNode", 0xFFFFFFFF, "bOn", "fn_710000d228()"),
         ])
 
+    def test_members_of_a_handwritten_function(self):
+        source = '''void fn_7100000200(CClass* cls) {
+    CVariable* field0 = AddReflectedField(cls, CStrId("fSpeed", true), base::reflection::ValueType<f32>(), 0x124, -1, -1);
+    CVariable* field1 = AddReflectedField(cls, CStrId("bOn", true), fn_710000d228(), 0xffffffff, -1, -1);
+    CVariable* field2 = AddReflectedField(cls, CStrId("eKind", true), &base::reflection::TypeObject<EKind>::object, 0x20, -1, -1);
+    CVariable* field3 = AddReflectedField(cls, CStrId("x", true), base::reflection::ValueType<Unknown>(), 0x28, -1, -1);
+}
+void fn_7100000300(CClass* cls) {
+    CVariable* field0 = AddReflectedField(cls, CStrId("sName", true), fn_7100000abc(), 0x10, -1, -1);
+}
+'''
+        self.assertEqual(gen_fields.handwritten_members(source, {0x7100000200: "game::CNode"}), [
+            ("game::CNode", 0x124, "fSpeed", "fn_710000abbc()"),
+            ("game::CNode", 0xFFFFFFFF, "bOn", "fn_710000d228()"),
+            ("game::CNode", 0x20, "eKind", "EKind"),
+            ("game::CNode", 0x28, "x", "base::reflection::ValueType<Unknown>()"),
+        ])
+
     def test_type_names(self):
         getters = gen_fields.getter_names([{"type": "int", "getter": "0x7100000111"}, {"type": "x", "getter": ""}],
                                           [TYPE_SOURCE])
