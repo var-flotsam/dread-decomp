@@ -57,12 +57,12 @@ base::IAllocator* GetDefaultAllocator() {
 
 void fn_71000839c0(bool current_thread) {
     fn_71000830f0(s_current, 2, false);
-    fn_710008314c(s_current, 2, current_thread ? (u64)nn::os::GetCurrentThread() : (u64)-1);
+    fn_710008314c(s_current, 2, current_thread ? nn::os::GetCurrentThread() : base::AnyThread());
 }
 
 void fn_7100083a10() {
     fn_71000830f0(s_current, 2, true);
-    fn_710008314c(s_current, 2, (u64)-1);
+    fn_710008314c(s_current, 2, base::AnyThread());
 }
 
 // realloc: grows by copying into a new block; never shrinks.
