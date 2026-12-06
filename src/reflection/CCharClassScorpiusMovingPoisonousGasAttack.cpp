@@ -9,65 +9,60 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassScorpiusMovingPoisonousGasAttack.h"
+#include "reflected/CCharClassScorpiusMovingPoisonousGasAttack/CTunableCharClassScorpiusMovingPoisonousGasAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassScorpiusMovingPoisonousGasAttack
-namespace CCharClassScorpiusMovingPoisonousGasAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+void CCharClassScorpiusMovingPoisonousGasAttack::refl_AddAttributes(CClass*) {}
+void CCharClassScorpiusMovingPoisonousGasAttack::refl_AddFields(CClass*) {}
+bool CCharClassScorpiusMovingPoisonousGasAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassScorpiusMovingPoisonousGasAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassScorpiusMovingPoisonousGasAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassScorpiusMovingPoisonousGasAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassScorpiusMovingPoisonousGasAttack::refl_Destroy(void* obj) { static_cast<CCharClassScorpiusMovingPoisonousGasAttack*>(obj)->~CCharClassScorpiusMovingPoisonousGasAttack(); }
+struct CCharClassScorpiusMovingPoisonousGasAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassScorpiusMovingPoisonousGasAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassScorpiusMovingPoisonousGasAttack
-DREAD_REFLECTED_CLASS(CCharClassScorpiusMovingPoisonousGasAttack, CCharClassScorpiusPoisonousGasAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusMovingPoisonousGasAttack, CCharClassScorpiusPoisonousGasAttack);
 
 // CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack
-namespace CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack { extern bool refl_fields_added asm("g_unk_7172701d88"); }
-namespace CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_7172701d58"); }
-namespace CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100680540"); }
-namespace CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172701d88");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172701d58");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100680540");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_AddAttributes(CClass*) {}
+void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToMove", 0x24, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToStopMoving", 0x28, (DefaultValue, 300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToSmash", 0x2c, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToMove", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, fTimeToMove), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToStopMoving", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, fDistanceToStopMoving), (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToSmash", offsetof(CTunableCharClassScorpiusMovingPoisonousGasAttack, fTimeToSmash), (DefaultValue, 1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassScorpiusMovingPoisonousGasAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassScorpiusMovingPoisonousGasAttack*>(obj)->~CTunableCharClassScorpiusMovingPoisonousGasAttack(); }
+void* CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassScorpiusMovingPoisonousGasAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -78,5 +73,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusMovingPoisonousGasAttack::CTunableCharClassScorpiusMovingPoisonousGasAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

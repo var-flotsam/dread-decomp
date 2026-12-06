@@ -10,42 +10,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CMultiLockOnBlockComponent.h"
+#include "reflected/CMultiLockOnBlockComponent/CTunableMultiLockOnBlockComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent
-namespace CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent { extern bool refl_fields_added asm("g_unk_717272b628"); }
-namespace CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717272b600"); }
-namespace CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100881e44"); }
-namespace CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717272b628");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717272b600");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100881e44");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_AddAttributes(CClass*) {}
+void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeActivate", 0x24, (DefaultValue, 0.9f), (Description, "Max time to activated multi lock on points"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeActivate", offsetof(CTunableMultiLockOnBlockComponent, fMaxTimeActivate), (DefaultValue, 0.9f), (Description, "Max time to activated multi lock on points"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Multi lock on block");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableMultiLockOnBlockComponent*>(obj)->refl_GetDynamicClass(); }
+void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_CopyConstruct(void*, const void*) {}
+void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_MoveConstruct(void*, const void*) {}
+void CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_Destroy(void* obj) { static_cast<CTunableMultiLockOnBlockComponent*>(obj)->~CTunableMultiLockOnBlockComponent(); }
+void* CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableMultiLockOnBlockComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,30 +54,30 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CMultiLockOnBlockComponent::CTunableMultiLockOnBlockComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CMultiLockOnBlockComponent
-namespace CMultiLockOnBlockComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vMultiLockOnPoints", 0xa8);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CMultiLockOnBlockComponent::refl_AddAttributes(CClass*) {}
+void CMultiLockOnBlockComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("base::global::CRntVector<CGameLink<CEntity>>", "vMultiLockOnPoints", offsetof(CMultiLockOnBlockComponent, vMultiLockOnPoints));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x118;
+bool CMultiLockOnBlockComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CMultiLockOnBlockComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CMultiLockOnBlockComponent::refl_TypeOf(const void* obj) { return *static_cast<const CMultiLockOnBlockComponent*>(obj)->refl_GetDynamicClass(); }
+void CMultiLockOnBlockComponent::refl_Destroy(void* obj) { static_cast<CMultiLockOnBlockComponent*>(obj)->~CMultiLockOnBlockComponent(); }
+struct CMultiLockOnBlockComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CMultiLockOnBlockComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CMultiLockOnBlockComponent
-DREAD_REFLECTED_CLASS(CMultiLockOnBlockComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CMultiLockOnBlockComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

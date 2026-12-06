@@ -9,43 +9,41 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoRobotSoldierUppercutAttack.h"
+#include "reflected/CCharClassChozoRobotSoldierUppercutAttack/CTunableCharClassChozoRobotSoldierUppercutAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack
-namespace CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack { extern bool refl_fields_added asm("g_unk_71726cb710"); }
-namespace CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726cb6e0"); }
-namespace CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004639d0"); }
-namespace CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726cb710");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726cb6e0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004639d0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierUppercutAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierUppercutAttack, fMaxAttackDistance), (DefaultValue, 300.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoRobotSoldier");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoRobotSoldierUppercutAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoRobotSoldierUppercutAttack*>(obj)->~CTunableCharClassChozoRobotSoldierUppercutAttack(); }
+void* CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoRobotSoldierUppercutAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,31 +54,31 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierUppercutAttack::CTunableCharClassChozoRobotSoldierUppercutAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassChozoRobotSoldierUppercutAttack
-namespace CCharClassChozoRobotSoldierUppercutAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fTraveledMaxDistanceToAddToMaxDistance", 0xec, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToReachableTarget", 0xf0, (DefaultValue, 400.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToReachableTargetMB", 0xf4, (DefaultValue, 335.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToNonReachableTarget", 0xf8, (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchEnd4m", 0xfc, (DefaultValue, 250.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoRobotSoldierUppercutAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoRobotSoldierUppercutAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fTraveledMaxDistanceToAddToMaxDistance", offsetof(CCharClassChozoRobotSoldierUppercutAttack, fTraveledMaxDistanceToAddToMaxDistance), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToReachableTarget", offsetof(CCharClassChozoRobotSoldierUppercutAttack, fDistanceToReachableTarget), (DefaultValue, 400.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToReachableTargetMB", offsetof(CCharClassChozoRobotSoldierUppercutAttack, fDistanceToReachableTargetMB), (DefaultValue, 335.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToNonReachableTarget", offsetof(CCharClassChozoRobotSoldierUppercutAttack, fDistanceToNonReachableTarget), (DefaultValue, 150.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchEnd4m", offsetof(CCharClassChozoRobotSoldierUppercutAttack, fDistanceToLaunchEnd4m), (DefaultValue, 250.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x100;
+bool CCharClassChozoRobotSoldierUppercutAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoRobotSoldierUppercutAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoRobotSoldierUppercutAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoRobotSoldierUppercutAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoRobotSoldierUppercutAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoRobotSoldierUppercutAttack*>(obj)->~CCharClassChozoRobotSoldierUppercutAttack(); }
+struct CCharClassChozoRobotSoldierUppercutAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoRobotSoldierUppercutAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoRobotSoldierUppercutAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoRobotSoldierUppercutAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierUppercutAttack, CCharClassAttack);
+#pragma GCC diagnostic pop

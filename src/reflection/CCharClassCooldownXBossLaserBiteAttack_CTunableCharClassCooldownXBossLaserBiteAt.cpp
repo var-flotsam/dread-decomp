@@ -9,42 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCooldownXBossLaserBiteAttack.h"
+#include "reflected/CCharClassCooldownXBossLaserBiteAttack/CTunableCharClassCooldownXBossLaserBiteAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack
-namespace CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack { extern bool refl_fields_added asm("g_unk_71726d1ca0"); }
-namespace CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d1c78"); }
-namespace CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004a1100"); }
-namespace CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726d1ca0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726d1c78");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004a1100");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLaserBiteAttack, bEnabled), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCooldownXBossLaserBiteAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassCooldownXBossLaserBiteAttack*>(obj)->~CTunableCharClassCooldownXBossLaserBiteAttack(); }
+void* CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCooldownXBossLaserBiteAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,28 +53,28 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossLaserBiteAttack
-namespace CCharClassCooldownXBossLaserBiteAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fLoopTimeout", 0x100, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchAttackIfImpacted", 0x104, (DefaultValue, 300.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossLaserBiteAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossLaserBiteAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fLoopTimeout", offsetof(CCharClassCooldownXBossLaserBiteAttack, fLoopTimeout), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToLaunchAttackIfImpacted", offsetof(CCharClassCooldownXBossLaserBiteAttack, fDistanceToLaunchAttackIfImpacted), (DefaultValue, 300.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x108;
+bool CCharClassCooldownXBossLaserBiteAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCooldownXBossLaserBiteAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLaserBiteAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossLaserBiteAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLaserBiteAttack::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossLaserBiteAttack*>(obj)->~CCharClassCooldownXBossLaserBiteAttack(); }
+struct CCharClassCooldownXBossLaserBiteAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossLaserBiteAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCooldownXBossLaserBiteAttack
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossLaserBiteAttack, CCharClassCooldownXBossAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLaserBiteAttack, CCharClassCooldownXBossAttack);
+#pragma GCC diagnostic pop

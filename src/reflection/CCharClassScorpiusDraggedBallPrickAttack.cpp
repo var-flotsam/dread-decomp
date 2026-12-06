@@ -9,64 +9,59 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassScorpiusDraggedBallPrickAttack.h"
+#include "reflected/CCharClassScorpiusDraggedBallPrickAttack/CTunableCharClassScorpiusDraggedBallPrickAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassScorpiusDraggedBallPrickAttack
-namespace CCharClassScorpiusDraggedBallPrickAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+void CCharClassScorpiusDraggedBallPrickAttack::refl_AddAttributes(CClass*) {}
+void CCharClassScorpiusDraggedBallPrickAttack::refl_AddFields(CClass*) {}
+bool CCharClassScorpiusDraggedBallPrickAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassScorpiusDraggedBallPrickAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassScorpiusDraggedBallPrickAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassScorpiusDraggedBallPrickAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassScorpiusDraggedBallPrickAttack::refl_Destroy(void* obj) { static_cast<CCharClassScorpiusDraggedBallPrickAttack*>(obj)->~CCharClassScorpiusDraggedBallPrickAttack(); }
+struct CCharClassScorpiusDraggedBallPrickAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassScorpiusDraggedBallPrickAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassScorpiusDraggedBallPrickAttack
-DREAD_REFLECTED_CLASS(CCharClassScorpiusDraggedBallPrickAttack, CCharClassScorpiusAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusDraggedBallPrickAttack, CCharClassScorpiusAttack);
 
 // CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack
-namespace CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack { extern bool refl_fields_added asm("g_unk_7172701ab0"); }
-namespace CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_7172701a80"); }
-namespace CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710067f6f0"); }
-namespace CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172701ab0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172701a80");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710067f6f0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_AddAttributes(CClass*) {}
+void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassScorpiusDraggedBallPrickAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassScorpiusDraggedBallPrickAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassScorpiusDraggedBallPrickAttack, fMaxAttackDistance), (DefaultValue, 500.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Scorpius");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassScorpiusDraggedBallPrickAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassScorpiusDraggedBallPrickAttack*>(obj)->~CTunableCharClassScorpiusDraggedBallPrickAttack(); }
+void* CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassScorpiusDraggedBallPrickAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -77,5 +72,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusDraggedBallPrickAttack::CTunableCharClassScorpiusDraggedBallPrickAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

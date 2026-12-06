@@ -9,67 +9,62 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoRobotSoldierDisruptionFieldAttack.h"
+#include "reflected/CCharClassChozoRobotSoldierDisruptionFieldAttack/CTunableCharClassChozoRobotSoldierDisruptionFieldAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoRobotSoldierDisruptionFieldAttack
-namespace CCharClassChozoRobotSoldierDisruptionFieldAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddFields(CClass*) {}
+bool CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoRobotSoldierDisruptionFieldAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoRobotSoldierDisruptionFieldAttack*>(obj)->~CCharClassChozoRobotSoldierDisruptionFieldAttack(); }
+struct CCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoRobotSoldierDisruptionFieldAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoRobotSoldierDisruptionFieldAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoRobotSoldierDisruptionFieldAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierDisruptionFieldAttack, CCharClassAttack);
 
 // CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack
-namespace CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack { extern bool refl_fields_added asm("g_unk_71726cb438"); }
-namespace CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726cb3f8"); }
-namespace CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100462ff4"); }
-namespace CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726cb438");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726cb3f8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100462ff4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0x2c, (DefaultValue, 3000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionTimeToReachRadius", 0x30, (DefaultValue, 0.7f));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionTimeAtMaxRadius", 0x34, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fSpecialEnergyConsume", 0x38, (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fMaxAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fExplosionRadius), (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionTimeToReachRadius", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fExplosionTimeToReachRadius), (DefaultValue, 0.7f));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionTimeAtMaxRadius", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fExplosionTimeAtMaxRadius), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fSpecialEnergyConsume", offsetof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, fSpecialEnergyConsume), (DefaultValue, 1000.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoRobotSoldier");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoRobotSoldierDisruptionFieldAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoRobotSoldierDisruptionFieldAttack*>(obj)->~CTunableCharClassChozoRobotSoldierDisruptionFieldAttack(); }
+void* CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoRobotSoldierDisruptionFieldAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -80,5 +75,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoRobotSoldierDisruptionFieldAttack::CTunableCharClassChozoRobotSoldierDisruptionFieldAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

@@ -9,63 +9,58 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassGooplotJumpAttack.h"
+#include "reflected/CCharClassGooplotJumpAttack/CTunableCharClassGooplotJumpAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassGooplotJumpAttack
-namespace CCharClassGooplotJumpAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassGooplotJumpAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGooplotJumpAttack::refl_AddFields(CClass*) {}
+bool CCharClassGooplotJumpAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassGooplotJumpAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGooplotJumpAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassGooplotJumpAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGooplotJumpAttack::refl_Destroy(void* obj) { static_cast<CCharClassGooplotJumpAttack*>(obj)->~CCharClassGooplotJumpAttack(); }
+struct CCharClassGooplotJumpAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassGooplotJumpAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassGooplotJumpAttack
-DREAD_REFLECTED_CLASS(CCharClassGooplotJumpAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGooplotJumpAttack, CCharClassAttack);
 
 // CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack
-namespace CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack { extern bool refl_fields_added asm("g_unk_71726e6a58"); }
-namespace CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e6a28"); }
-namespace CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100592f20"); }
-namespace CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726e6a58");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726e6a28");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100592f20");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassGooplotJumpAttack, fMinAttackDistance), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassGooplotJumpAttack, fMaxAttackDistance), (DefaultValue, 300.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Gooplot");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassGooplotJumpAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassGooplotJumpAttack*>(obj)->~CTunableCharClassGooplotJumpAttack(); }
+void* CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassGooplotJumpAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -76,5 +71,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGooplotJumpAttack::CTunableCharClassGooplotJumpAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

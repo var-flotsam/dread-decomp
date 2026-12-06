@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CCapsuleUsableComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,25 +21,23 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCapsuleUsableComponent
-namespace CCapsuleUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CCapsuleUsableComponent::refl_AddAttributes(CClass*) {}
+void CCapsuleUsableComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpCapsule", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x5a8, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
     CVariable* field1 = AddReflectedField(cls, CStrId("wpSkybase", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x5e8, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x658;
+bool CCapsuleUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCapsuleUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCapsuleUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCapsuleUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CCapsuleUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CCapsuleUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CCapsuleUsableComponent::refl_Destroy(void* obj) { static_cast<CCapsuleUsableComponent*>(obj)->~CCapsuleUsableComponent(); }
+void* CCapsuleUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCapsuleUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCapsuleUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCapsuleUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -53,5 +48,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCapsuleUsableComponent
-DREAD_REFLECTED_CLASS(CCapsuleUsableComponent, CElevatorUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCapsuleUsableComponent, CElevatorUsableComponent);

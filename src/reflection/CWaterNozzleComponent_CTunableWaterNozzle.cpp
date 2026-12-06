@@ -13,12 +13,10 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CWaterNozzleComponent.h"
+#include "reflected/CWaterNozzleComponent/CTunableWaterNozzle.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -26,31 +24,31 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CWaterNozzleComponent::CTunableWaterNozzle
-namespace CWaterNozzleComponent::CTunableWaterNozzle { extern bool refl_fields_added asm("g_unk_717272dbd0"); }
-namespace CWaterNozzleComponent::CTunableWaterNozzle { extern base::tunable::CTunable refl_tunable asm("g_unk_717272dba8"); }
-namespace CWaterNozzleComponent::CTunableWaterNozzle { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008a0b3c"); }
-namespace CWaterNozzleComponent::CTunableWaterNozzle {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717272dbd0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717272dba8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71008a0b3c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CWaterNozzleComponent::CTunableWaterNozzle::refl_AddAttributes(CClass*) {}
+void CWaterNozzleComponent::CTunableWaterNozzle::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fStopWaterJetDelayTime", 0x24, (DefaultValue, 1.0f), (Description, "Delay time to stop water jet "));
+    DREAD_REFLECTED_FIELD(f32, "fStopWaterJetDelayTime", offsetof(CTunableWaterNozzle, fStopWaterJetDelayTime), (DefaultValue, 1.0f), (Description, "Delay time to stop water jet "));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "WaterNozzle");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CWaterNozzleComponent::CTunableWaterNozzle::refl_Equals(const void*, const void*) { return false; }
+s32 CWaterNozzleComponent::CTunableWaterNozzle::refl_Hash() { return -1; }
+const base::reflection::CType& CWaterNozzleComponent::CTunableWaterNozzle::refl_TypeOf(const void* obj) { return *static_cast<const CTunableWaterNozzle*>(obj)->refl_GetDynamicClass(); }
+void CWaterNozzleComponent::CTunableWaterNozzle::refl_CopyConstruct(void*, const void*) {}
+void CWaterNozzleComponent::CTunableWaterNozzle::refl_MoveConstruct(void*, const void*) {}
+void CWaterNozzleComponent::CTunableWaterNozzle::refl_Destroy(void* obj) { static_cast<CTunableWaterNozzle*>(obj)->~CTunableWaterNozzle(); }
+void* CWaterNozzleComponent::CTunableWaterNozzle::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CWaterNozzleComponent::CTunableWaterNozzle::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CWaterNozzleComponent::CTunableWaterNozzle::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableWaterNozzle);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -61,27 +59,25 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CWaterNozzleComponent::CTunableWaterNozzle
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CWaterNozzleComponent::CTunableWaterNozzle, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CWaterNozzleComponent::CTunableWaterNozzle, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CWaterNozzleComponent
-namespace CWaterNozzleComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CWaterNozzleComponent::refl_AddAttributes(CClass*) {}
+void CWaterNozzleComponent::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("wpWaterPool", true), &base::reflection::TypeObject<CGameLink<CEntity>>::object, 0x2b0, -1, -1);
     field0->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 1);
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x300;
+bool CWaterNozzleComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CWaterNozzleComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CWaterNozzleComponent::refl_TypeOf(const void* obj) { return *static_cast<const CWaterNozzleComponent*>(obj)->refl_GetDynamicClass(); }
+void CWaterNozzleComponent::refl_CopyConstruct(void*, const void*) {}
+void CWaterNozzleComponent::refl_MoveConstruct(void*, const void*) {}
+void CWaterNozzleComponent::refl_Destroy(void* obj) { static_cast<CWaterNozzleComponent*>(obj)->~CWaterNozzleComponent(); }
+void* CWaterNozzleComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CWaterNozzleComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CWaterNozzleComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CWaterNozzleComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -92,8 +88,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CWaterNozzleComponent
-DREAD_REFLECTED_CLASS(CWaterNozzleComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CWaterNozzleComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

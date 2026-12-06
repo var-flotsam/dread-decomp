@@ -9,43 +9,41 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoWarriorXWallClimbAttack.h"
+#include "reflected/CCharClassChozoWarriorXWallClimbAttack/CTunableCharClassChozoWarriorXWallClimbAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack
-namespace CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack { extern bool refl_fields_added asm("g_unk_71726ceae0"); }
-namespace CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726ceab0"); }
-namespace CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047fc00"); }
-namespace CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726ceae0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726ceab0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047fc00");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 2000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorXWallClimbAttack, fMinAttackDistance), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorXWallClimbAttack, fMaxAttackDistance), (DefaultValue, 2000.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorXWallClimbAttack");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoWarriorXWallClimbAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoWarriorXWallClimbAttack*>(obj)->~CTunableCharClassChozoWarriorXWallClimbAttack(); }
+void* CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoWarriorXWallClimbAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,25 +54,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXWallClimbAttack::CTunableCharClassChozoWarriorXWallClimbAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorXWallClimbAttack
-namespace CCharClassChozoWarriorXWallClimbAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassChozoWarriorXWallClimbAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXWallClimbAttack::refl_AddFields(CClass*) {}
+bool CCharClassChozoWarriorXWallClimbAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoWarriorXWallClimbAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXWallClimbAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoWarriorXWallClimbAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXWallClimbAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoWarriorXWallClimbAttack*>(obj)->~CCharClassChozoWarriorXWallClimbAttack(); }
+struct CCharClassChozoWarriorXWallClimbAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoWarriorXWallClimbAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoWarriorXWallClimbAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoWarriorXWallClimbAttack, CCharClassChozoWarriorAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXWallClimbAttack, CCharClassChozoWarriorAttack);

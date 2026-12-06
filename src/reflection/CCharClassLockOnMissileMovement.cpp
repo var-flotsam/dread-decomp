@@ -10,13 +10,13 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CCharClassLockOnMissileMovement.h"
+#include "reflected/CLockOnMissileMovement.h"
+#include "reflected/CLockOnMissileMovement/CTunableLockOnMissileMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CCharClassLockOnMissileMovement
 void CCharClassLockOnMissileMovement::refl_AddAttributes(CClass*) {}
@@ -44,45 +44,45 @@ struct CCharClassLockOnMissileMovement::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLockOnMissileMovement, CCharClassMissileMovement);
 
 // CLockOnMissileMovement::CTunableLockOnMissileMovement
-namespace CLockOnMissileMovement::CTunableLockOnMissileMovement { extern bool refl_fields_added asm("g_unk_71727548d0"); }
-namespace CLockOnMissileMovement::CTunableLockOnMissileMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172754868"); }
-namespace CLockOnMissileMovement::CTunableLockOnMissileMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ab5ac4"); }
-namespace CLockOnMissileMovement::CTunableLockOnMissileMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71727548d0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172754868");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ab5ac4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_AddAttributes(CClass*) {}
+void CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTrailColor", 0x24, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 1.0f}));
-    DREAD_REFLECTED_FIELD(f32, "fStabalizingSpeed", 0x38, (DefaultValue, 3.5f));
-    DREAD_REFLECTED_FIELD(f32, "fSteeringSpeed", 0x34, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fStabalizingDistance", 0x3c, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEdgeCrossingDistance", 0x40, (DefaultValue, 300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFromEdgeMaxDistance", 0x44, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fNoiseAmplitude", 0x48, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fNoiseFrequency", 0x4c, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceFromScenario", 0x50, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceFromPath", 0x54, (DefaultValue, 50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTrailVerticalSize", 0x58, (DefaultValue, 15.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTrailVerticalOffset", 0x5c, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTrailLength", 0x60, (DefaultValue, 500.0f));
-    DREAD_REFLECTED_FIELD(bool, "bSwarmMovement", 0x64, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bTextureCycling", 0x65, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vTrailColor", offsetof(CTunableLockOnMissileMovement, vTrailColor), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 1.0f}));
+    DREAD_REFLECTED_FIELD(f32, "fStabalizingSpeed", offsetof(CTunableLockOnMissileMovement, fStabalizingSpeed), (DefaultValue, 3.5f));
+    DREAD_REFLECTED_FIELD(f32, "fSteeringSpeed", offsetof(CTunableLockOnMissileMovement, fSteeringSpeed), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fStabalizingDistance", offsetof(CTunableLockOnMissileMovement, fStabalizingDistance), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEdgeCrossingDistance", offsetof(CTunableLockOnMissileMovement, fEdgeCrossingDistance), (DefaultValue, 300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFromEdgeMaxDistance", offsetof(CTunableLockOnMissileMovement, fFromEdgeMaxDistance), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fNoiseAmplitude", offsetof(CTunableLockOnMissileMovement, fNoiseAmplitude), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fNoiseFrequency", offsetof(CTunableLockOnMissileMovement, fNoiseFrequency), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceFromScenario", offsetof(CTunableLockOnMissileMovement, fDistanceFromScenario), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceFromPath", offsetof(CTunableLockOnMissileMovement, fDistanceFromPath), (DefaultValue, 50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTrailVerticalSize", offsetof(CTunableLockOnMissileMovement, fTrailVerticalSize), (DefaultValue, 15.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTrailVerticalOffset", offsetof(CTunableLockOnMissileMovement, fTrailVerticalOffset), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTrailLength", offsetof(CTunableLockOnMissileMovement, fTrailLength), (DefaultValue, 500.0f));
+    DREAD_REFLECTED_FIELD(bool, "bSwarmMovement", offsetof(CTunableLockOnMissileMovement, bSwarmMovement), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bTextureCycling", offsetof(CTunableLockOnMissileMovement, bTextureCycling), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunableLockOnMissileMovement*>(obj)->refl_GetDynamicClass(); }
+void CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_CopyConstruct(void*, const void*) {}
+void CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_MoveConstruct(void*, const void*) {}
+void CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_Destroy(void* obj) { static_cast<CTunableLockOnMissileMovement*>(obj)->~CTunableLockOnMissileMovement(); }
+void* CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CLockOnMissileMovement::CTunableLockOnMissileMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableLockOnMissileMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -93,28 +93,25 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CLockOnMissileMovement::CTunableLockOnMissileMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CLockOnMissileMovement::CTunableLockOnMissileMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CLockOnMissileMovement::CTunableLockOnMissileMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CLockOnMissileMovement
-namespace CLockOnMissileMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x13300;
+void CLockOnMissileMovement::refl_AddAttributes(CClass*) {}
+void CLockOnMissileMovement::refl_AddFields(CClass*) {}
+bool CLockOnMissileMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CLockOnMissileMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CLockOnMissileMovement::refl_TypeOf(const void* obj) { return *static_cast<const CLockOnMissileMovement*>(obj)->refl_GetDynamicClass(); }
+void CLockOnMissileMovement::refl_Destroy(void* obj) { static_cast<CLockOnMissileMovement*>(obj)->~CLockOnMissileMovement(); }
+struct CLockOnMissileMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CLockOnMissileMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CLockOnMissileMovement
-DREAD_REFLECTED_CLASS(CLockOnMissileMovement, CMissileMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CLockOnMissileMovement, CMissileMovement);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

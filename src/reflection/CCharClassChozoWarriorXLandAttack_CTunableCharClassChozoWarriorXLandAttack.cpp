@@ -9,50 +9,48 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoWarriorXLandAttack.h"
+#include "reflected/CCharClassChozoWarriorXLandAttack/CTunableCharClassChozoWarriorXLandAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack
-namespace CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack { extern bool refl_fields_added asm("g_unk_71726ce250"); }
-namespace CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726ce200"); }
-namespace CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047d31c"); }
-namespace CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726ce250");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726ce200");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710047d31c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaveSpeed", 0x2c, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaveProjectileRadius", 0x30, (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaveHeight", 0x34, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaveInitialOffset", 0x38, (DefaultValue, -50.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaveOffset", 0x3c, (DefaultValue, 550.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWaveParticlesOffset", 0x40, (DefaultValue, 80.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sWaveOffsetFactorizerFunction", 0x48, (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassChozoWarriorXLandAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassChozoWarriorXLandAttack, fMaxAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveSpeed", offsetof(CTunableCharClassChozoWarriorXLandAttack, fWaveSpeed), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveProjectileRadius", offsetof(CTunableCharClassChozoWarriorXLandAttack, fWaveProjectileRadius), (DefaultValue, 150.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveHeight", offsetof(CTunableCharClassChozoWarriorXLandAttack, fWaveHeight), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveInitialOffset", offsetof(CTunableCharClassChozoWarriorXLandAttack, fWaveInitialOffset), (DefaultValue, -50.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveOffset", offsetof(CTunableCharClassChozoWarriorXLandAttack, fWaveOffset), (DefaultValue, 550.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWaveParticlesOffset", offsetof(CTunableCharClassChozoWarriorXLandAttack, fWaveParticlesOffset), (DefaultValue, 80.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sWaveOffsetFactorizerFunction", offsetof(CTunableCharClassChozoWarriorXLandAttack, sWaveOffsetFactorizerFunction), (DefaultValue, CStrId(CStrId::Empty())));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoWarriorXLandAttack");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x50;
+bool CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoWarriorXLandAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoWarriorXLandAttack*>(obj)->~CTunableCharClassChozoWarriorXLandAttack(); }
+void* CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoWarriorXLandAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,25 +61,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXLandAttack::CTunableCharClassChozoWarriorXLandAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorXLandAttack
-namespace CCharClassChozoWarriorXLandAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassChozoWarriorXLandAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoWarriorXLandAttack::refl_AddFields(CClass*) {}
+bool CCharClassChozoWarriorXLandAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoWarriorXLandAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoWarriorXLandAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoWarriorXLandAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoWarriorXLandAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoWarriorXLandAttack*>(obj)->~CCharClassChozoWarriorXLandAttack(); }
+struct CCharClassChozoWarriorXLandAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoWarriorXLandAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoWarriorXLandAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoWarriorXLandAttack, CCharClassChozoWarriorAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXLandAttack, CCharClassChozoWarriorAttack);

@@ -9,65 +9,60 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoCommanderAirChargeAttack.h"
+#include "reflected/CCharClassChozoCommanderAirChargeAttack/CTunableCharClassChozoCommanderAirAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassChozoCommanderAirChargeAttack
-namespace CCharClassChozoCommanderAirChargeAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassChozoCommanderAirChargeAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderAirChargeAttack::refl_AddFields(CClass*) {}
+bool CCharClassChozoCommanderAirChargeAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassChozoCommanderAirChargeAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderAirChargeAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassChozoCommanderAirChargeAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderAirChargeAttack::refl_Destroy(void* obj) { static_cast<CCharClassChozoCommanderAirChargeAttack*>(obj)->~CCharClassChozoCommanderAirChargeAttack(); }
+struct CCharClassChozoCommanderAirChargeAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassChozoCommanderAirChargeAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassChozoCommanderAirChargeAttack
-DREAD_REFLECTED_CLASS(CCharClassChozoCommanderAirChargeAttack, CCharClassChozoCommanderAirAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderAirChargeAttack, CCharClassChozoCommanderAirAttack);
 
 // CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack
-namespace CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack { extern bool refl_fields_added asm("g_unk_71726c5180"); }
-namespace CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c5150"); }
-namespace CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710041c188"); }
-namespace CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726c5180");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726c5150");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710041c188");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_AddAttributes(CClass*) {}
+void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fMinDistanceBetweenPlayerAndWall", 0x24, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToDashBack", 0x28, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToEndCharge", 0x2c, (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassChozoCommanderAirAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fMinDistanceBetweenPlayerAndWall", offsetof(CTunableCharClassChozoCommanderAirAttack, fMinDistanceBetweenPlayerAndWall), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToDashBack", offsetof(CTunableCharClassChozoCommanderAirAttack, fMaxDistanceToDashBack), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToEndCharge", offsetof(CTunableCharClassChozoCommanderAirAttack, fDistanceToEndCharge), (DefaultValue, 200.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "ChozoCommander");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassChozoCommanderAirAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassChozoCommanderAirAttack*>(obj)->~CTunableCharClassChozoCommanderAirAttack(); }
+void* CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassChozoCommanderAirAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -78,5 +73,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoCommanderAirChargeAttack::CTunableCharClassChozoCommanderAirAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

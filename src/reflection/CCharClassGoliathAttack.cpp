@@ -9,71 +9,69 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassGoliathAttack.h"
+#include "reflected/CCharClassGoliathAttack/CTunableCharClassGoliathAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassGoliathAttack
-namespace CCharClassGoliathAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fPostAttackLoopDuration", 0xec, (DefaultValue, 0.8f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGoliathAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGoliathAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fPostAttackLoopDuration", offsetof(CCharClassGoliathAttack, fPostAttackLoopDuration), (DefaultValue, 0.8f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+bool CCharClassGoliathAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassGoliathAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGoliathAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassGoliathAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGoliathAttack::refl_Destroy(void* obj) { static_cast<CCharClassGoliathAttack*>(obj)->~CCharClassGoliathAttack(); }
+struct CCharClassGoliathAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassGoliathAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassGoliathAttack
-DREAD_REFLECTED_CLASS(CCharClassGoliathAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathAttack, CCharClassAttack);
+#pragma GCC diagnostic pop
 
 // CCharClassGoliathAttack::CTunableCharClassGoliathAttack
-namespace CCharClassGoliathAttack::CTunableCharClassGoliathAttack { extern bool refl_fields_added asm("g_unk_71726e5eb8"); }
-namespace CCharClassGoliathAttack::CTunableCharClassGoliathAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726e5e70"); }
-namespace CCharClassGoliathAttack::CTunableCharClassGoliathAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710058d6a8"); }
-namespace CCharClassGoliathAttack::CTunableCharClassGoliathAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726e5eb8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726e5e70");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710058d6a8");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_AddAttributes(CClass*) {}
+void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 540.0f), (Description, "Desired max distance to start attack"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistanceWShockwave", 0x2c, (DefaultValue, 900.0f), (Description, "Desired max distance to start attack when shockwave is preferred"));
-    DREAD_REFLECTED_FIELD(f32, "fFrontSpaceToForbidAttack", 0x30, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fShockWaveLength", 0x34, (DefaultValue, 900.0f));
-    DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeGrowing", 0x38, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeAtMaxRadius", 0x3c, (DefaultValue, 0.6f));
-    DREAD_REFLECTED_FIELD(f32, "fShockWaveAttackHeight", 0x40, (DefaultValue, 110.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassGoliathAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassGoliathAttack, fMaxAttackDistance), (DefaultValue, 540.0f), (Description, "Desired max distance to start attack"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistanceWShockwave", offsetof(CTunableCharClassGoliathAttack, fMaxAttackDistanceWShockwave), (DefaultValue, 900.0f), (Description, "Desired max distance to start attack when shockwave is preferred"));
+    DREAD_REFLECTED_FIELD(f32, "fFrontSpaceToForbidAttack", offsetof(CTunableCharClassGoliathAttack, fFrontSpaceToForbidAttack), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fShockWaveLength", offsetof(CTunableCharClassGoliathAttack, fShockWaveLength), (DefaultValue, 900.0f));
+    DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeGrowing", offsetof(CTunableCharClassGoliathAttack, fShockWaveTimeGrowing), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fShockWaveTimeAtMaxRadius", offsetof(CTunableCharClassGoliathAttack, fShockWaveTimeAtMaxRadius), (DefaultValue, 0.6f));
+    DREAD_REFLECTED_FIELD(f32, "fShockWaveAttackHeight", offsetof(CTunableCharClassGoliathAttack, fShockWaveAttackHeight), (DefaultValue, 110.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Goliath");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassGoliathAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassGoliathAttack*>(obj)->~CTunableCharClassGoliathAttack(); }
+void* CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassGoliathAttack::CTunableCharClassGoliathAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassGoliathAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -84,5 +82,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassGoliathAttack::CTunableCharClassGoliathAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassGoliathAttack::CTunableCharClassGoliathAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassGoliathAttack::CTunableCharClassGoliathAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

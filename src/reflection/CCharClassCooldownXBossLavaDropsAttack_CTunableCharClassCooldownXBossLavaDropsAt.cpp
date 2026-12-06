@@ -21,7 +21,9 @@ using base::reflection::Destroy;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCooldownXBossLavaDropsAttack.h"
 #include "reflected/CCooldownXBossLavaDropsMovementDef.h"
+#include "reflected/CCharClassCooldownXBossLavaDropsAttack/CTunableCharClassCooldownXBossLavaDropsAttack.h"
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
@@ -30,32 +32,32 @@ template <> base::reflection::CType base::reflection::TypeObject<base::serializa
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 
 // CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack { extern bool refl_fields_added asm("g_unk_71726d37e0"); }
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726d37b8"); }
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004aa7fc"); }
-namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726d37e0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726d37b8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004aa7fc");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddAttributes(CClass*) {}
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iForcedPattern", 0x24, (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassCooldownXBossLavaDropsAttack, bEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iForcedPattern", offsetof(CTunableCharClassCooldownXBossLavaDropsAttack, iForcedPattern), (DefaultValue, -1));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CooldownXBoss");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCooldownXBossLavaDropsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassCooldownXBossLavaDropsAttack*>(obj)->~CTunableCharClassCooldownXBossLavaDropsAttack(); }
+void* CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCooldownXBossLavaDropsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -66,8 +68,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaDropsAttack::CTunableCharClassCooldownXBossLavaDropsAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCooldownXBossLavaDropsMovementDef
 #pragma GCC diagnostic push
@@ -132,24 +134,20 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_ROOT_CLASS(CCooldownXBossLavaDropsDef);
 
 // CCharClassCooldownXBossLavaDropsAttack
-namespace CCharClassCooldownXBossLavaDropsAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls);
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x190;
+void CCharClassCooldownXBossLavaDropsAttack::refl_AddAttributes(CClass*) {}
+bool CCharClassCooldownXBossLavaDropsAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassCooldownXBossLavaDropsAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCooldownXBossLavaDropsAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCooldownXBossLavaDropsAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCooldownXBossLavaDropsAttack::refl_Destroy(void* obj) { static_cast<CCharClassCooldownXBossLavaDropsAttack*>(obj)->~CCharClassCooldownXBossLavaDropsAttack(); }
+struct CCharClassCooldownXBossLavaDropsAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCooldownXBossLavaDropsAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCooldownXBossLavaDropsAttack
-DREAD_REFLECTED_CLASS(CCharClassCooldownXBossLavaDropsAttack, CCharClassCooldownXBossAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLavaDropsAttack, CCharClassCooldownXBossAttack);
 
 const base::reflection::CType* fn_71004acd8c();
 const base::reflection::CType* fn_71004ad458();

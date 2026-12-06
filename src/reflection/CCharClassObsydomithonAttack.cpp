@@ -9,69 +9,67 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassObsydomithonAttack.h"
+#include "reflected/CCharClassObsydomithonAttack/CTunableCharClassObsydomithonAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassObsydomithonAttack
-namespace CCharClassObsydomithonAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackTime", 0xec, (DefaultValue, 0.7f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningTime", 0xf0, (DefaultValue, 0.9f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassObsydomithonAttack::refl_AddAttributes(CClass*) {}
+void CCharClassObsydomithonAttack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackTime", offsetof(CCharClassObsydomithonAttack, fBlockableAttackTime), (DefaultValue, 0.7f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningTime", offsetof(CCharClassObsydomithonAttack, fBlockableAttackWarningTime), (DefaultValue, 0.9f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf8;
+bool CCharClassObsydomithonAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassObsydomithonAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassObsydomithonAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassObsydomithonAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassObsydomithonAttack::refl_Destroy(void* obj) { static_cast<CCharClassObsydomithonAttack*>(obj)->~CCharClassObsydomithonAttack(); }
+struct CCharClassObsydomithonAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassObsydomithonAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassObsydomithonAttack
-DREAD_REFLECTED_CLASS(CCharClassObsydomithonAttack, CCharClassAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassObsydomithonAttack, CCharClassAttack);
+#pragma GCC diagnostic pop
 
 // CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack
-namespace CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack { extern bool refl_fields_added asm("g_unk_71726f89c0"); }
-namespace CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726f8988"); }
-namespace CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006279b0"); }
-namespace CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726f89c0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726f8988");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71006279b0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_AddAttributes(CClass*) {}
+void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", 0x24, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", 0x28, (DefaultValue, 450.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChargeLoopDuration", 0x2c, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fAttackLoopDuration", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fVerticalAttackAngleToleranceForOtherPlatform", 0x34, (DefaultValue, 30.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAttackDistance", offsetof(CTunableCharClassObsydomithonAttack, fMinAttackDistance), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAttackDistance", offsetof(CTunableCharClassObsydomithonAttack, fMaxAttackDistance), (DefaultValue, 450.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChargeLoopDuration", offsetof(CTunableCharClassObsydomithonAttack, fChargeLoopDuration), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fAttackLoopDuration", offsetof(CTunableCharClassObsydomithonAttack, fAttackLoopDuration), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fVerticalAttackAngleToleranceForOtherPlatform", offsetof(CTunableCharClassObsydomithonAttack, fVerticalAttackAngleToleranceForOtherPlatform), (DefaultValue, 30.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Obsydomithon");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassObsydomithonAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassObsydomithonAttack*>(obj)->~CTunableCharClassObsydomithonAttack(); }
+void* CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassObsydomithonAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -82,5 +80,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassObsydomithonAttack::CTunableCharClassObsydomithonAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop

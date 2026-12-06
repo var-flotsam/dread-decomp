@@ -8,39 +8,36 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CTrainUsableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CTrainUsableComponent
-namespace CTrainUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("ETrainDirection", "eDirection", 0x548, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", 0x54c, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(CStrId, "sLevelName", 0x550, (DefaultValue, CStrId("c10_samus", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sScenarioName", 0x558, (DefaultValue, CStrId("", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sTargetSpawnPoint", 0x560, (DefaultValue, CStrId("", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sMapConnectionId", 0x540);
-    DREAD_REFLECTED_FIELD(bool, "bAquaLoadingScreen", 0x568, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CTrainUsableComponent::refl_AddAttributes(CClass*) {}
+void CTrainUsableComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("ETrainDirection", "eDirection", offsetof(CTrainUsableComponent, eDirection), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("ELoadingScreen", "eLoadingScreen", offsetof(CTrainUsableComponent, eLoadingScreen), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(CStrId, "sLevelName", offsetof(CTrainUsableComponent, sLevelName), (DefaultValue, CStrId("c10_samus", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sScenarioName", offsetof(CTrainUsableComponent, sScenarioName), (DefaultValue, CStrId("", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sTargetSpawnPoint", offsetof(CTrainUsableComponent, sTargetSpawnPoint), (DefaultValue, CStrId("", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sMapConnectionId", offsetof(CTrainUsableComponent, sMapConnectionId));
+    DREAD_REFLECTED_FIELD(bool, "bAquaLoadingScreen", offsetof(CTrainUsableComponent, bAquaLoadingScreen), (DefaultValue, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x570;
+bool CTrainUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CTrainUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CTrainUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTrainUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CTrainUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CTrainUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CTrainUsableComponent::refl_Destroy(void* obj) { static_cast<CTrainUsableComponent*>(obj)->~CTrainUsableComponent(); }
+void* CTrainUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CTrainUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CTrainUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTrainUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -51,5 +48,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CTrainUsableComponent
-DREAD_REFLECTED_CLASS(CTrainUsableComponent, CUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CTrainUsableComponent, CUsableComponent);
+#pragma GCC diagnostic pop

@@ -9,66 +9,63 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CEvacuationCountDown/CTunableEvacuationCountDown.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CEvacuationCountDown::CTunableEvacuationCountDown
-namespace CEvacuationCountDown::CTunableEvacuationCountDown { extern bool refl_fields_added asm("g_unk_717271e8f0"); }
-namespace CEvacuationCountDown::CTunableEvacuationCountDown { extern base::tunable::CTunable refl_tunable asm("g_unk_717271e848"); }
-namespace CEvacuationCountDown::CTunableEvacuationCountDown { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007d9774"); }
-namespace CEvacuationCountDown::CTunableEvacuationCountDown {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717271e8f0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717271e848");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007d9774");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CEvacuationCountDown::CTunableEvacuationCountDown::refl_AddAttributes(CClass*) {}
+void CEvacuationCountDown::CTunableEvacuationCountDown::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fRumbleMinGain", 0x24, (DefaultValue, 1.0f), (Description, "Gain min Rumble progression "));
-    DREAD_REFLECTED_FIELD(f32, "fRumbleMaxGain", 0x28, (DefaultValue, 10.0f), (Description, "Gain max Rumble progression"));
-    DREAD_REFLECTED_FIELD(CStrId, "sRumbleEasingFunction", 0x30, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Rumble progression"));
-    DREAD_REFLECTED_FIELD(f32, "fEscapeSequenceMaxTime", 0x38, (DefaultValue, 50.0f), (Description, "Escape sequence max time "));
-    DREAD_REFLECTED_FIELD(f32, "fCameraShakeMinShakeDist", 0x3c, (DefaultValue, 0.0f), (Description, "Camera Shake min distance "));
-    DREAD_REFLECTED_FIELD(f32, "fCameraShakeMaxShakeDist", 0x40, (DefaultValue, 5.0f), (Description, "Camera Shake max distance"));
-    DREAD_REFLECTED_FIELD(CStrId, "sShakeEasingFunction", 0x48, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Camera Shake progression"));
-    DREAD_REFLECTED_FIELD(f32, "fPercentActivationAmbientFXSoft", 0x50, (DefaultValue, 25.0f), (Description, "Percent to activate ambient soft fx"));
-    DREAD_REFLECTED_FIELD(f32, "fPercentActivationAmbientFXMedium", 0x54, (DefaultValue, 50.0f), (Description, "Percent to activate ambient medium fx"));
-    DREAD_REFLECTED_FIELD(f32, "fPercentActivationAmbientFXHard", 0x58, (DefaultValue, 75.0f), (Description, "Percent to activate ambient hard fx"));
-    DREAD_REFLECTED_FIELD(s32, "iTimeToBlinkEvery10s", 0x5c, (DefaultValue, 60), (Description, "Time left to blink every 10 seconds"));
-    DREAD_REFLECTED_FIELD(s32, "iTimeToBlinkEvery5s", 0x60, (DefaultValue, 30), (Description, "Time left to blink every 5 seconds"));
-    DREAD_REFLECTED_FIELD(s32, "iTimeToBlinkEverysecond", 0x64, (DefaultValue, 15), (Description, "Time left to blink every second"));
-    DREAD_REFLECTED_FIELD(f32, "fMinInterPulseTime", 0x68, (DefaultValue, 3.0f), (Description, "Min Time between pulses"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxInterPulseTime", 0x6c, (DefaultValue, 1.5f), (Description, "Max Time between pulses"));
-    DREAD_REFLECTED_FIELD(CStrId, "sInterPulseTimeEasingFunction", 0x70, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Pulse Time progression"));
-    DREAD_REFLECTED_FIELD(f32, "fMinPulseSpeed", 0x78, (DefaultValue, 2.0f), (Description, "Pulse min Speed"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxPulseSpeed", 0x7c, (DefaultValue, 5.0f), (Description, "Pulse max Speed"));
-    DREAD_REFLECTED_FIELD(CStrId, "sPulseSpeedEasingFunction", 0x80, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Pulse Speed progression"));
-    DREAD_REFLECTED_FIELD(f32, "fMinBaseColor", 0x88, (DefaultValue, 0.65f), (Description, "Min color factor"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxBaseColor", 0x8c, (DefaultValue, 0.8f), (Description, "Max color factor"));
-    DREAD_REFLECTED_FIELD(CStrId, "sBaseColorEasingFunction", 0x90, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Base color factor progression"));
-    DREAD_REFLECTED_FIELD(f32, "fMinEmberFlyingPercentage", 0x98, (DefaultValue, 0.0f), (Description, "Min ember percentage"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxEmberFlyingPercentage", 0x9c, (DefaultValue, 1.0f), (Description, "Max ember percentage"));
-    DREAD_REFLECTED_FIELD(CStrId, "sEmberFyingEasingFunction", 0xa0, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function ember progression"));
+    DREAD_REFLECTED_FIELD(f32, "fRumbleMinGain", offsetof(CTunableEvacuationCountDown, fRumbleMinGain), (DefaultValue, 1.0f), (Description, "Gain min Rumble progression "));
+    DREAD_REFLECTED_FIELD(f32, "fRumbleMaxGain", offsetof(CTunableEvacuationCountDown, fRumbleMaxGain), (DefaultValue, 10.0f), (Description, "Gain max Rumble progression"));
+    DREAD_REFLECTED_FIELD(CStrId, "sRumbleEasingFunction", offsetof(CTunableEvacuationCountDown, sRumbleEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Rumble progression"));
+    DREAD_REFLECTED_FIELD(f32, "fEscapeSequenceMaxTime", offsetof(CTunableEvacuationCountDown, fEscapeSequenceMaxTime), (DefaultValue, 50.0f), (Description, "Escape sequence max time "));
+    DREAD_REFLECTED_FIELD(f32, "fCameraShakeMinShakeDist", offsetof(CTunableEvacuationCountDown, fCameraShakeMinShakeDist), (DefaultValue, 0.0f), (Description, "Camera Shake min distance "));
+    DREAD_REFLECTED_FIELD(f32, "fCameraShakeMaxShakeDist", offsetof(CTunableEvacuationCountDown, fCameraShakeMaxShakeDist), (DefaultValue, 5.0f), (Description, "Camera Shake max distance"));
+    DREAD_REFLECTED_FIELD(CStrId, "sShakeEasingFunction", offsetof(CTunableEvacuationCountDown, sShakeEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Camera Shake progression"));
+    DREAD_REFLECTED_FIELD(f32, "fPercentActivationAmbientFXSoft", offsetof(CTunableEvacuationCountDown, fPercentActivationAmbientFXSoft), (DefaultValue, 25.0f), (Description, "Percent to activate ambient soft fx"));
+    DREAD_REFLECTED_FIELD(f32, "fPercentActivationAmbientFXMedium", offsetof(CTunableEvacuationCountDown, fPercentActivationAmbientFXMedium), (DefaultValue, 50.0f), (Description, "Percent to activate ambient medium fx"));
+    DREAD_REFLECTED_FIELD(f32, "fPercentActivationAmbientFXHard", offsetof(CTunableEvacuationCountDown, fPercentActivationAmbientFXHard), (DefaultValue, 75.0f), (Description, "Percent to activate ambient hard fx"));
+    DREAD_REFLECTED_FIELD(s32, "iTimeToBlinkEvery10s", offsetof(CTunableEvacuationCountDown, iTimeToBlinkEvery10s), (DefaultValue, 60), (Description, "Time left to blink every 10 seconds"));
+    DREAD_REFLECTED_FIELD(s32, "iTimeToBlinkEvery5s", offsetof(CTunableEvacuationCountDown, iTimeToBlinkEvery5s), (DefaultValue, 30), (Description, "Time left to blink every 5 seconds"));
+    DREAD_REFLECTED_FIELD(s32, "iTimeToBlinkEverysecond", offsetof(CTunableEvacuationCountDown, iTimeToBlinkEverysecond), (DefaultValue, 15), (Description, "Time left to blink every second"));
+    DREAD_REFLECTED_FIELD(f32, "fMinInterPulseTime", offsetof(CTunableEvacuationCountDown, fMinInterPulseTime), (DefaultValue, 3.0f), (Description, "Min Time between pulses"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxInterPulseTime", offsetof(CTunableEvacuationCountDown, fMaxInterPulseTime), (DefaultValue, 1.5f), (Description, "Max Time between pulses"));
+    DREAD_REFLECTED_FIELD(CStrId, "sInterPulseTimeEasingFunction", offsetof(CTunableEvacuationCountDown, sInterPulseTimeEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Pulse Time progression"));
+    DREAD_REFLECTED_FIELD(f32, "fMinPulseSpeed", offsetof(CTunableEvacuationCountDown, fMinPulseSpeed), (DefaultValue, 2.0f), (Description, "Pulse min Speed"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxPulseSpeed", offsetof(CTunableEvacuationCountDown, fMaxPulseSpeed), (DefaultValue, 5.0f), (Description, "Pulse max Speed"));
+    DREAD_REFLECTED_FIELD(CStrId, "sPulseSpeedEasingFunction", offsetof(CTunableEvacuationCountDown, sPulseSpeedEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Pulse Speed progression"));
+    DREAD_REFLECTED_FIELD(f32, "fMinBaseColor", offsetof(CTunableEvacuationCountDown, fMinBaseColor), (DefaultValue, 0.65f), (Description, "Min color factor"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxBaseColor", offsetof(CTunableEvacuationCountDown, fMaxBaseColor), (DefaultValue, 0.8f), (Description, "Max color factor"));
+    DREAD_REFLECTED_FIELD(CStrId, "sBaseColorEasingFunction", offsetof(CTunableEvacuationCountDown, sBaseColorEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function Base color factor progression"));
+    DREAD_REFLECTED_FIELD(f32, "fMinEmberFlyingPercentage", offsetof(CTunableEvacuationCountDown, fMinEmberFlyingPercentage), (DefaultValue, 0.0f), (Description, "Min ember percentage"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxEmberFlyingPercentage", offsetof(CTunableEvacuationCountDown, fMaxEmberFlyingPercentage), (DefaultValue, 1.0f), (Description, "Max ember percentage"));
+    DREAD_REFLECTED_FIELD(CStrId, "sEmberFyingEasingFunction", offsetof(CTunableEvacuationCountDown, sEmberFyingEasingFunction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Easing function ember progression"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "EvacuationCountDown");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xa8;
+bool CEvacuationCountDown::CTunableEvacuationCountDown::refl_Equals(const void*, const void*) { return false; }
+s32 CEvacuationCountDown::CTunableEvacuationCountDown::refl_Hash() { return -1; }
+const base::reflection::CType& CEvacuationCountDown::CTunableEvacuationCountDown::refl_TypeOf(const void* obj) { return *static_cast<const CTunableEvacuationCountDown*>(obj)->refl_GetDynamicClass(); }
+void CEvacuationCountDown::CTunableEvacuationCountDown::refl_CopyConstruct(void*, const void*) {}
+void CEvacuationCountDown::CTunableEvacuationCountDown::refl_MoveConstruct(void*, const void*) {}
+void CEvacuationCountDown::CTunableEvacuationCountDown::refl_Destroy(void* obj) { static_cast<CTunableEvacuationCountDown*>(obj)->~CTunableEvacuationCountDown(); }
+void* CEvacuationCountDown::CTunableEvacuationCountDown::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CEvacuationCountDown::CTunableEvacuationCountDown::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CEvacuationCountDown::CTunableEvacuationCountDown::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableEvacuationCountDown);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -79,8 +76,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CEvacuationCountDown::CTunableEvacuationCountDown
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CEvacuationCountDown::CTunableEvacuationCountDown, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CEvacuationCountDown::CTunableEvacuationCountDown, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

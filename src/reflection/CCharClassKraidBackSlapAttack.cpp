@@ -9,62 +9,57 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassKraidBackSlapAttack.h"
+#include "reflected/CCharClassKraidBackSlapAttack/CTunableCharClassKraidBackSlapAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassKraidBackSlapAttack
-namespace CCharClassKraidBackSlapAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xf0;
+void CCharClassKraidBackSlapAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidBackSlapAttack::refl_AddFields(CClass*) {}
+bool CCharClassKraidBackSlapAttack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassKraidBackSlapAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidBackSlapAttack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassKraidBackSlapAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidBackSlapAttack::refl_Destroy(void* obj) { static_cast<CCharClassKraidBackSlapAttack*>(obj)->~CCharClassKraidBackSlapAttack(); }
+struct CCharClassKraidBackSlapAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassKraidBackSlapAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassKraidBackSlapAttack
-DREAD_REFLECTED_CLASS(CCharClassKraidBackSlapAttack, CCharClassKraidAttack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBackSlapAttack, CCharClassKraidAttack);
 
 // CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack
-namespace CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack { extern bool refl_fields_added asm("g_unk_71726ee930"); }
-namespace CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack { extern base::tunable::CTunable refl_tunable asm("g_unk_71726ee908"); }
-namespace CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005dc66c"); }
-namespace CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726ee930");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726ee908");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71005dc66c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_AddAttributes(CClass*) {}
+void CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bEnabled", 0x21, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bEnabled", offsetof(CTunableCharClassKraidBackSlapAttack, bEnabled), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Kraid");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassKraidBackSlapAttack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_Destroy(void* obj) { static_cast<CTunableCharClassKraidBackSlapAttack*>(obj)->~CTunableCharClassKraidBackSlapAttack(); }
+void* CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassKraidBackSlapAttack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -75,5 +70,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBackSlapAttack::CTunableCharClassKraidBackSlapAttack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
