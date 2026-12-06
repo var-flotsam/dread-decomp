@@ -8,6 +8,8 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CEntity;
+
 class CTriggerLogicAction {
 public:
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
@@ -26,6 +28,10 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CTriggerLogicAction();
-    u8 pad_0x8[0x8];
+    CEntity* entity;  // 0x8: the entity of the trigger that runs the action (the name is inferred)
 };
 static_assert(sizeof(CTriggerLogicAction) == 0x10, "CTriggerLogicAction size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CTriggerLogicAction, entity) == 0x8, "CTriggerLogicAction::entity");
+#pragma GCC diagnostic pop
