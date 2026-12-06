@@ -4,7 +4,7 @@
 // reading a whole file into a new buffer (fn_710002ed98) and deleting a file, optionally committing
 // the save data (fn_710002f210). nn::fs results are taken as s32 (0 on success). Names and layouts
 // are placeholders.
-#include "base/UnkBuffer.h"
+#include "base/HeapBuffer.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "game/UnkTU57.h"
@@ -139,19 +139,7 @@ u32 fn_710002ec40(void* table, CRntString* path) {
     return info.exists ^ 1;
 }
 
-class UnkFileBuffer_ovb0066 {
-public:
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void* vf_0x38();
-};
-
-void fn_71000810cc(base::UnkBuffer* self, u64 size, base::IAllocator* allocator, s32 align, u32 flags);
+void fn_71000810cc(base::HeapBuffer* self, u64 size, base::IAllocator* allocator, s32 align, u32 flags);
 
 u32 fn_710002ed98(void* table, CRntString* path, void* out, u32 b, void* allocator, u32 align, u32 flags) {
     CRntString full = fn_710002df80(table, *path);
@@ -161,18 +149,17 @@ u32 fn_710002ed98(void* table, CRntString* path, void* out, u32 b, void* allocat
         s64 size = 0;
         nn::fs::GetFileSize(&size, file);
         void* mem = AllocateObject(0x28, 3);
-        fn_71000810cc(static_cast<base::UnkBuffer*>(mem), size, static_cast<base::IAllocator*>(allocator),
-                      align, flags);
-        UnkFileBuffer_ovb0066* buffer = static_cast<UnkFileBuffer_ovb0066*>(mem);
+        auto* buffer = static_cast<base::HeapBuffer*>(mem);
+        fn_71000810cc(buffer, size, static_cast<base::IAllocator*>(allocator), align, flags);
         ret = 0x7fffffff;
         if (buffer) {
-            void* data = buffer->vf_0x38();
+            void* data = buffer->MutableContents();
             u64 read = 0;
             if (nn::fs::ReadFile(&read, file, 0, data, size) == 0 && read == (u64)size) {
                 ret = 0;
-                *static_cast<UnkFileBuffer_ovb0066**>(out) = buffer;
+                *static_cast<base::HeapBuffer**>(out) = buffer;
             } else {
-                buffer->vf_0x8();
+                delete buffer;
             }
         }
         nn::fs::CloseFile(file);
