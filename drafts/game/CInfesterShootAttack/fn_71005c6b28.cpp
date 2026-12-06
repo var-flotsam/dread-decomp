@@ -73,7 +73,7 @@ bool fn_71005cbc64(UnkInfesterAI_l5c6b28* ai);
 bool fn_71005c6da0(CAttack* self);
 
 static inline UnkInfesterOwner_l5c6b28* Owner(CAttack* self) {
-    return reinterpret_cast<UnkInfesterOwner_l5c6b28*>(self->field_0x8);
+    return reinterpret_cast<UnkInfesterOwner_l5c6b28*>(OwnerActor(self));
 }
 
 // Whether `y` is below `top` raised by `radius`.
@@ -88,7 +88,7 @@ static inline f32 Facing(CAttack* self) {
 
 bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(self, arg, mode);
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     if (!ok || !target)
         return false;
     ReflectedObject* aiObject = Owner(self)->ai;
@@ -108,8 +108,8 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
         fn_71005cbcb4(reinterpret_cast<UnkInfesterAI_ovb0130*>(ai))) {
         inReach = true;
     } else {
-        inReach = Below(Owner(self)->y, fn_7100d7c990(self->field_0x8)->field_0x37c,
-                        fn_7100d7c990(self->field_0x8)->field_0x54) &
+        inReach = Below(Owner(self)->y, fn_7100d7c990(OwnerActor(self))->field_0x37c,
+                        fn_7100d7c990(OwnerActor(self))->field_0x54) &
                   (ai->field_0x3f == 0);
     }
     f32 reach = Owner(self)->radius + 100.0f;
@@ -123,7 +123,7 @@ bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {
     if (shot.state->mode == 0) {
         f32 facing = Facing(self);
         if ((facing + 0.01f >= 0.0f && facing - 0.01f <= 0.0f) || Facing(self) < 0.0f) {
-            UnkActor* other = fn_7100d7c990(self->field_0x8);
+            UnkActor* other = fn_7100d7c990(OwnerActor(self));
             if (other->field_0x54 >= Owner(self)->y + Owner(self)->radius)
                 return false;
         }

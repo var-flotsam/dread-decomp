@@ -52,19 +52,19 @@ static inline const UnkMatrix44& Matrix(UnkActor* actor) {
 
 void CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider(CAttack* self, void* arg, UnkTriComboResult_ovb0127* result) {
     UnkPlayerMovementSource* colliders =
-        reinterpret_cast<UnkTriComboOwner_ovb0127*>(self->field_0x8)->colliders;
+        reinterpret_cast<UnkTriComboOwner_ovb0127*>(OwnerActor(self))->colliders;
     auto* collider = colliders ? static_cast<UnkTriComboCollider_ovb0127*>(fn_710086406c(colliders, g_unk_71726c8520))
                                : nullptr;
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     if (!collider || !target)
         return;
     if (collider->dirty)
         collider->vf_0x98();
     f32 side = Sign(target->field_0x44 + (collider->min_x + collider->max_x) * -0.5f);
-    if (Sign(Matrix(self->field_0x8).m[2]) != side)
+    if (Sign(Matrix(OwnerActor(self)).m[2]) != side)
         return;
     result->hit = true;
-    const UnkMatrix44& m = Matrix(self->field_0x8);
+    const UnkMatrix44& m = Matrix(OwnerActor(self));
     f32 x = m.m[2];
     f32 y = m.m[6];
     f32 z = m.m[10];

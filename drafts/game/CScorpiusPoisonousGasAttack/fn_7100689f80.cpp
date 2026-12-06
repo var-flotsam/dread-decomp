@@ -98,7 +98,7 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
         if (fn_7100689c0c(self) && self->timer >= Tunable().fMinChargingTime) {
             self->state = 1;
             self->timer = 0.0f;
-            void* target = reinterpret_cast<UnkPoisonGasOwner_l689f80*>(self->field_0x8)->animation;
+            void* target = reinterpret_cast<UnkPoisonGasOwner_l689f80*>(OwnerActor(self))->animation;
             u64 hash = self->data->attack->hash;
             base::reflection::UnkReflTypeIdArg mode;
             UnkPoisonGasSendValue_l689f80 value;
@@ -121,13 +121,13 @@ void fn_7100689f80(UnkPoisonGasAttack_l689f80* self, f32 dt) {
                               time * Tunable().fShockWaveLength / Tunable().fShockWaveTimeGrowing);
             }
         }
-        ReflectedObject* object = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+        ReflectedObject* object = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
         bool isScorpius = object ? fn_710009d50c(object->refl_GetDynamicClass(), fn_7100690c74()) : false;
         ReflectedObject* ai = isScorpius ? object : nullptr;
         UnkScorpiusGasFlags_l689f80& gas = reinterpret_cast<UnkScorpiusAI_l689f80*>(ai)->gas;
         gas.gassing = true;
-        if (fn_7100d7c990(self->field_0x8)) {
-            if (void* helper = fn_7100d7c990(self->field_0x8)->field_0x208) {
+        if (fn_7100d7c990(OwnerActor(self))) {
+            if (void* helper = fn_7100d7c990(OwnerActor(self))->field_0x208) {
                 if (fn_71009e6434(static_cast<UnkHelper*>(helper)))
                     gas.gassingTarget = true;
             }

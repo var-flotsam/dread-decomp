@@ -32,17 +32,17 @@ static inline UnkBigFistAI_gla* BigFistAI_gla(UnkActor* actor) {
 
 bool fn_710058e488(CAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(self, arg, mode);
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     if (!ok || !target)
         return false;
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     if (!sub || !sub->field_0x820)
         return false;
     f32 distance = g_unk_71726e5e70.distance;
-    if (fn_71003e6c04(BigFistAI_gla(self->field_0x8), distance))
+    if (fn_71003e6c04(BigFistAI_gla(OwnerActor(self)), distance))
         return false;
     s32 out = 0;
-    return fn_71003e60ac(BigFistAI_gla(self->field_0x8), &out);
+    return fn_71003e60ac(BigFistAI_gla(OwnerActor(self)), &out);
 }
 
 // The shot description fn_71009f35b0 builds (0x210 bytes, its file path at +0x1d8) and
@@ -72,7 +72,7 @@ void fn_710058f1c8(UnkGoliathAttack_gla* self) {
     void* owner = self->link ? self->link->owner : nullptr;
     alignas(8) char shot[0x210];
     fn_71009f35b0(shot);
-    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_71005908ac())) {
         base::global::CFilePathStrId* path = reinterpret_cast<base::global::CFilePathStrId*>(shot + 0x1d8);
         *path = base::global::CFilePathStrId(*reinterpret_cast<UnkGoliathAI_gla*>(ai)->ShotPath());
