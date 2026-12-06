@@ -359,7 +359,9 @@ class TypeKeyed(unittest.TestCase):
                 # the header defines the type as the generator would have
                 text = (gt.ROOT / "include" / header).read_text(encoding="utf-8")
                 scope, _, leaf = name.rpartition("::")
-                self.assertFalse(scope)  # a namespaced one would need its namespace checked too
+                if scope:  # a namespaced one defines it inside its namespace
+                    self.assertIn(f"namespace {scope} {{\n", text)
+                    self.assertIn(f"}}  // namespace {scope}\n", text)
                 self.assertIn(f"struct {leaf} {{\n    u32 bits = 0;\n    bool operator==(const {leaf}& other) const "
                               f"{{ return bits == other.bits; }}\n}};", text)
 

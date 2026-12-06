@@ -1271,7 +1271,11 @@ def emit_flagset(init: int, body: list[str]) -> list[str]:
 # Flag sets whose value type a header under include/ declares (other code names them: a reflected class's
 # member): the generated file includes it instead of defining the type itself. The header's definition is the
 # one flagset_definition would write.
-FLAGSET_HEADERS = {"TEventPropsFlags": "base/global/timeline/TEventPropsFlags.h"}
+FLAGSET_HEADERS = {
+    "TEventPropsFlags": "base/global/timeline/TEventPropsFlags.h",
+    "base::global::timeline::TLayers": "base/global/timeline/TLayers.h",
+    "TActionInsertFlagset": "game/TActionInsertFlagset.h",
+}
 
 
 def flagset_definition(name: str) -> str:
