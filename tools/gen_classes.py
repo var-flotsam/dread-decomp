@@ -11,7 +11,15 @@ offsetof(T, member) for each field. The class declares the refl_ functions it ha
 or by a source) and its descriptor, `struct refl_Description`.
 
 The header is the class's one declaration, so what the reflection does not record is kept in two tracked
-tables that this merges in (a header is never edited by hand):
+tables that this merges in (a header is never edited by hand), and a third file names the member types a
+`type` can spell:
+
+  data/class_member_types.csv  spelling,size,align,declaration,note
+      A member type beyond the built-in ones (the reflected primitives and the integer spellings, in code):
+      `spelling` as `type` writes it, `size` and `align` in hex, `declaration` empty (no header needed), a
+      header under include/ (ends in .h, included) or a forward declaration (written ahead of the class: a
+      pointer to a type the class only names), `note` which class's member uses it and why. A new type a layout
+      needs is a row here, not an edit of this file.
 
   data/class_members.csv  class,offset,type,name,init,source,note
       A member the reflection does not describe, at its offset: `type` is a spelling (f32, bool,
@@ -93,6 +101,7 @@ FIELDS = ROOT / "data" / "reflection_fields.csv"
 MEMBERS = ROOT / "data" / "class_members.csv"
 METHODS = ROOT / "data" / "class_methods.csv"
 SCOPE = ROOT / "data" / "class_scope.csv"
+MEMBER_TYPES_CSV = ROOT / "data" / "class_member_types.csv"
 FUNCTIONS = ROOT / "data" / "functions"
 REFLECTION = ROOT / "src" / "reflection"
 
@@ -112,34 +121,47 @@ MEMBER_TYPES = {
     "base::math::CVector3D": ("base::math::CVector3D", 0xC, 4, "base/math/CVector.h"),
     "base::math::CVector4D": ("base::math::CVector4D", 0x10, 4, "base/math/CVector4D.h"),
 }
-# The same types by their spelling (the extra members' `type`), and the other integer spellings.
-SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
+# The same types by their spelling (the extra members' `type`), and the other integer spellings: the built-in part.
+BUILTIN_SPELLINGS = {v[0]: v for v in MEMBER_TYPES.values()} | {
     "u8": ("u8", 1, 1, None), "s8": ("s8", 1, 1, None), "u16": ("u16", 2, 2, None), "s16": ("s16", 2, 2, None),
     "u64": ("u64", 8, 8, None), "s64": ("s64", 8, 8, None), "f64": ("f64", 8, 8, None),
-    # A class object, as a root keeps the one its constructor is given (base/reflection/ReflectedClass.h,
-    # which every header includes, declares CClass).
-    "const base::reflection::CClass*": ("const base::reflection::CClass*", 8, 8, None),
-    # A pointer to a type the class only refers to: declared ahead of the class (the "header" is the forward
-    # declaration), not included. CGameObject's weak handle (game_s2/WeakHandle.h defines it).
-    "WeakHandle*": ("WeakHandle*", 8, 8, "struct WeakHandle;"),
-    # A reflected class with no header of its own yet (CComponent's owner, kept when it is an entity).
-    "CEntity*": ("CEntity*", 8, 8, "class CEntity;"),
-    # CActorComponent's owner and its definition (data/class_members.csv); CActor has no header of its own
-    # yet, and a component's header needs no more of its definition's class than the name.
-    "CActor*": ("CActor*", 8, 8, "class CActor;"),
-    "CActorComponentDef*": ("CActorComponentDef*", 8, 8, "class CActorComponentDef;"),
-    # The actor definition a component definition belongs to (CActorComponentDef's `owner`); CActorDef has no
-    # header of its own yet.
-    "CActorDef*": ("CActorDef*", 8, 8, "class CActorDef;"),
-    # The tree a behaviour node belongs to (behaviortree::CBehavior's `tree`); a node's header needs only the name.
-    "behaviortree::CBehaviorTree*": (
-        "behaviortree::CBehaviorTree*", 8, 8, "namespace behaviortree { class CBehaviorTree; }"),
-    # A pointer whose pointee no evidence shows yet (behaviortree::CBehavior's two).
-    "void*": ("void*", 8, 8, None),
-    # CCharClassComponent's functions (game/ComponentFunction.h defines the element).
-    "base::global::CRntVector<ComponentFunction>": (
-        "base::global::CRntVector<ComponentFunction>", 0x28, 8, "game/ComponentFunction.h"),
 }
+MEMBER_TYPE_COLUMNS = ("spelling", "size", "align", "declaration", "note")
+
+
+def spellings_from_rows(rows: list[dict], where: str = "data/class_member_types.csv") -> dict[str, tuple]:
+    """The hand-added spellings of data/class_member_types.csv, checked: {spelling: (spelling, size, alignment,
+    header)}, in file order. `declaration` is empty (a type that needs no header), a header under include/
+    (ends in .h) or a forward declaration written ahead of the class. A bad row is a LayoutError naming its line."""
+    out: dict[str, tuple] = {}
+    seen: dict[str, str] = {}
+    for line, r in enumerate(rows, start=2):  # line 1 is the header
+        at = f"{where}:{line}"
+        missing = [c for c in MEMBER_TYPE_COLUMNS if r.get(c) is None]
+        if missing or None in r or set(r) - set(MEMBER_TYPE_COLUMNS):
+            what = f"missing {', '.join(missing)}" if missing else "extra or unknown columns"
+            raise LayoutError(f"{at}: {what} (columns: {','.join(MEMBER_TYPE_COLUMNS)})")
+        spelling = r["spelling"].strip()
+        if not spelling:
+            raise LayoutError(f"{at}: no spelling")
+        nums = {}
+        for col in ("size", "align"):
+            if not re.fullmatch(r"0x[0-9a-f]+", r[col]):
+                raise LayoutError(f"{at}: {spelling}: {col} {r[col]!r} is not lowercase hex (0x..)")
+            nums[col] = int(r[col], 16)
+        if nums["size"] <= 0:
+            raise LayoutError(f"{at}: {spelling}: size must be positive")
+        if nums["align"] <= 0 or nums["align"] & (nums["align"] - 1):
+            raise LayoutError(f"{at}: {spelling}: align {r['align']} is not a power of two")
+        if spelling in BUILTIN_SPELLINGS:
+            raise LayoutError(f"{at}: {spelling} is a built-in spelling (MEMBER_TYPES or an integer type)")
+        if spelling in seen:
+            raise LayoutError(f"{at}: {spelling} already has a row ({seen[spelling]})")
+        seen[spelling] = at
+        out[spelling] = (spelling, nums["size"], nums["align"], r["declaration"].strip() or None)
+    return out
+
+
 KINDS = ("vtable", "ctor", "dtor", "static", "plain")
 # A member row whose note starts with this (any case) is a documented unknown: the note is written as a comment
 # directly above the member (CLAUDE.md, "Names"; tools/dread/documented_unknowns.py's MARK).
@@ -182,6 +204,9 @@ def read_rows(path: Path) -> list[dict]:
     with path.open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
+
+# The built-in spellings and the hand-added ones (data/class_member_types.csv: a new member type is a row there).
+SPELLINGS = BUILTIN_SPELLINGS | spellings_from_rows(read_rows(MEMBER_TYPES_CSV))
 
 MEMBER_COLUMNS = ("class", "offset", "type", "name", "init", "source", "note")
 METHOD_COLUMNS = ("class", "kind", "declaration", "address", "definition", "source")
