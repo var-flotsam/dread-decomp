@@ -132,7 +132,7 @@ void fn_71004dc204(UnkDaivoSpitAttack_l4dc204* self) {
         return;
     }
     self->done = true;
-    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004dec74()))
         ai = nullptr;
     auto* spit = reinterpret_cast<UnkSpit_l4dc204*>(spawned);
@@ -143,16 +143,16 @@ void fn_71004dc204(UnkDaivoSpitAttack_l4dc204* self) {
     position.x = 0.0f;
     position.y = 0.0f;
     position.z = 0.0f;
-    fn_710117364c(self->field_0x8->field_0x228, &g_unk_7101649be0,
+    fn_710117364c(OwnerActor(self)->field_0x228, &g_unk_7101649be0,
                   reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
     position.z = 0.0f;
-    const UnkMatrix44* xform = reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38);
+    const UnkMatrix44* xform = reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38);
     const UnkMatrix44& m = fn_710002614c(xform);
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];
     CVector3D forward = {fx, fy, fz};
-    const UnkMatrix44& n = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38));
+    const UnkMatrix44& n = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38));
     f32 sx = n.m[1];
     f32 sy = n.m[5];
     CVector3D side = {sx, sy, 0.0f};

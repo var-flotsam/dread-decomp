@@ -7,3 +7,5 @@ CCameraFX_OscillationShake,vtable,,0x7101a6e8b8,,fn_7100767fb8
 CCameraFX_OscillationShake,ctor,CCameraFX_OscillationShake(),,default,fn_7100767fb8 (inlined into refl_Construct)
 CCooldownXBossFireBallDef,vtable,,0x7101a3e2b0,,fn_71004c095c
 CCooldownXBossFireBallDef,ctor,CCooldownXBossFireBallDef(),,default,fn_71004c095c (inlined into the array's grow)
+CAttack,vtable,,0x7101a24060,,"the constructor fn_710036069c and refl_Construct (0x7100362ca8) store its address point; the subclasses' copy constructors in src/clones (base::refl_CopyCtor2) store it as their base's table before their own"
+CAttack,dtor,virtual ~CAttack(),0x71003606c0,,"empty; the subclasses' destructors (src/clones' base::UnkDtorTraits instances) call it last, as their base's"

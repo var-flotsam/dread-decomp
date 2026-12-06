@@ -21,10 +21,10 @@ static inline CVector3D Pos(const UnkActor* a) {
 bool fn_710046971c(CAttack* self, void* arg, u32 mode) {
     if (!fn_7100df5740(g_unk_7101d47310))
         return false;
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     if (target) {
         CVector3D t = Pos(target);
-        CVector3D p = Pos(self->field_0x8);
+        CVector3D p = Pos(OwnerActor(self));
         f32 dx = t.x - p.x;
         f32 dy = t.y - p.y;
         f32 dz = t.z - p.z;

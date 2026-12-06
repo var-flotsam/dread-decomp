@@ -1,31 +1,26 @@
 #pragma once
 
-// Types shared by the reflected copy and move constructors of CAttack's subclasses (the class
-// names come from reflection, src/reflection/). Each reflected class has a copy constructor
-// (descriptor slot 0x30) and a move constructor (0x38); for these classes both are the
-// implicit ones, and their members have no separate moves, so the two are identical.
+// What CAttack's unit and its subclasses share beyond the class itself, which is generated
+// (reflected/CAttack.h, from data/class_members.csv and data/class_methods.csv), and the types shared by
+// the reflected copy and move constructors of CAttack's subclasses (the class names come from
+// reflection, src/reflection/). Each reflected class has a copy constructor (descriptor slot 0x30) and a
+// move constructor (0x38); for these classes both are the implicit ones, and their members have no
+// separate moves, so the two are identical.
 
 #include "base/global/CRntVector.h"
 #include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
+#include "reflected/CAttack.h"
 #include "types.h"
 
-// CAttack (reflection: size 0x28), the root class. Only its layout and vtable are needed.
-// The subclass views in game/UnkAttack.h (UnkAttackBase) see the same first 0x20 bytes without
-// the virtual destructor.
-struct CAttack {
-    virtual ~CAttack();
-    UnkActor* field_0x8;  // the actor the attack belongs to
-    u32 field_0x10;
-    bool field_0x14;
-    s64 field_0x18;
-    u64 field_0x20;
-};
-static_assert(sizeof(CAttack) == 0x28, "CAttack layout");
-
-// CAttack's vtable: every subclass's constructors store it first (the copy constructors copy CAttack's
-// part, 0x8 to 0x28, under it).
+// CAttack's vtable (the generated class's `vtable` row) under its address name, which the subclasses'
+// hand-written copy constructors store as their base's table.
 extern void* g_unk_7101a24060[];
+
+// The attack's owner as the hand-written sources read an entity (game/UnkActor.h).
+inline UnkActor* OwnerActor(const CAttack* attack) {
+    return reinterpret_cast<UnkActor*>(attack->owner);
+}
 
 // The base check whether an attack may start (the CAttack unit): the derived checks pass on the
 // pointer (x1) and the mode (w2) they are given.

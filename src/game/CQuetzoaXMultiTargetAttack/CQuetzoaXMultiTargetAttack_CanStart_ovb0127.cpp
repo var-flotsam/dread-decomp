@@ -74,14 +74,14 @@ static inline bool SameName(const u64& a, const u64& b) {
 
 bool CQuetzoaXMultiTargetAttack_CanStart(CAttack* self, UnkQuetzoaXContext_ovb0127* ctx, u32 mode) {
     bool ok = fn_7100360b84(self, ctx, mode);
-    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     if (!ai)
         return false;
     if (!(ok & fn_710009d50c(ai->refl_GetDynamicClass(), fn_710063efe4())))
         return false;
     if (Lock(reinterpret_cast<UnkQuetzoaXAI_ovb0127*>(ai)->target))
         return false;
-    if (auto* part = static_cast<UnkQuetzoaXPart_ovb0127*>(self->field_0x8->field_0x298)) {
+    if (auto* part = static_cast<UnkQuetzoaXPart_ovb0127*>(OwnerActor(self)->field_0x298)) {
         UnkQuetzoaXStatus_ovb0127* status = part->status;
         UnkQuetzoaXStateRef_ovb0127* ref = status->handle ? status->handle->target : nullptr;
         if (ref && ref->state == 1 && status->flag)

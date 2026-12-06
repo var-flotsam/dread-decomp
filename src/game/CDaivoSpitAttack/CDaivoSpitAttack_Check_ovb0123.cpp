@@ -19,12 +19,12 @@ static inline f32 Sign(f32 v) {
 
 bool fn_71004dc0d8(CAttack* self, void* arg, u32 mode) {
     bool ok = fn_7100360b84(self, arg, mode);
-    ReflectedObject* ai = static_cast<ReflectedObject*>(self->field_0x8->field_0x240);
+    ReflectedObject* ai = static_cast<ReflectedObject*>(OwnerActor(self)->field_0x240);
     if (ai && !fn_710009d50c(ai->refl_GetDynamicClass(), fn_71004dec74()))
         ai = nullptr;
-    UnkActor* target = fn_7100d7c990(self->field_0x8);
+    UnkActor* target = fn_7100d7c990(OwnerActor(self));
     if (ok && target) {
-        UnkActor* actor = self->field_0x8;
+        UnkActor* actor = OwnerActor(self);
         f32 x = target->field_0x44;
         const UnkMatrix44* xf = reinterpret_cast<const UnkMatrix44*>(actor->field_0x38);
         f32 side = Sign(x - actor->field_0x44);

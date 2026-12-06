@@ -45,3 +45,4 @@ base::DeferredSet<base::DeferredCallback<CCameraCtrl*>>,0x80,0x8,game/CameraCtrl
 Transform,0x5c,0x4,game/UnkXformNode.h,"A transform: matrix, cached angles and scale, and their flags (CMovementComponent's last_owner_xform, a copy of its owner's at +0x38), laid out in game/UnkXformNode.h; fn_7100025624 constructs one in place."
 CollisionHit,0x48,0x8,game/CollisionHit.h,"The record of one collision query's hit (CMovementComponent's floor and field_0x178), laid out by hand in game/CollisionHit.h."
 CCharClassMovementComponent*,0x8,0x8,class CCharClassMovementComponent;,"A movement component's definition as its character class (CMovementComponent's movement_def); the component's header needs only the name."
+CCharClassAttack*,0x8,0x8,class CCharClassAttack;,"An attack's character class, the reflected class whose fields it reads (CAttack's char_class); the attack's header needs only the name."
