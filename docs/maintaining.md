@@ -103,6 +103,13 @@ git status --short data/functions                               # should match w
 generator. For generator changes, also rerun the generator and confirm its output is unchanged
 (`git status` clean). Then merge on GitHub with a merge commit.
 
+Two skips are normal and count as passing, but the merging session confirms the reason before it merges.
+A pull request's `check` job shows as skipped on its current head when a check with the same inputs (the
+hash of every `DECOMP_PATHS` file) already passed on that pull request or on `main`, the workflow's cache
+rule; stacked branches meet it after `update-branch`, so find the earlier passing `check` run on the
+branch. A docs-only pull request has `compile` skipped (its `docs-only` job decides), so read its changed
+paths.
+
 After a round of merges, the merging session first adds the merged pull requests' descriptions to the
 journal (`tools/journal_sync.py`; `--dry-run` shows them first) and puts any reusable finding they record
 in the journal's index, then refreshes `docs/HANDOFF.md`
