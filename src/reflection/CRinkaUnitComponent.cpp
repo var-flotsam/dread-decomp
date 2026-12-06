@@ -8,33 +8,30 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CRinkaUnitComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CRinkaUnitComponent
-namespace CRinkaUnitComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CRinkaUnitComponent::ERinkaType", "eRinkaType", 0x4c, (DefaultValue, 0), (Description, "Rinka type to spawn"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CRinkaUnitComponent::refl_AddAttributes(CClass*) {}
+void CRinkaUnitComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("CRinkaUnitComponent::ERinkaType", "eRinkaType", offsetof(CRinkaUnitComponent, eRinkaType), (DefaultValue, 0), (Description, "Rinka type to spawn"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x278;
+bool CRinkaUnitComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CRinkaUnitComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CRinkaUnitComponent::refl_TypeOf(const void* obj) { return *static_cast<const CRinkaUnitComponent*>(obj)->refl_GetDynamicClass(); }
+void CRinkaUnitComponent::refl_CopyConstruct(void*, const void*) {}
+void CRinkaUnitComponent::refl_MoveConstruct(void*, const void*) {}
+void CRinkaUnitComponent::refl_Destroy(void* obj) { static_cast<CRinkaUnitComponent*>(obj)->~CRinkaUnitComponent(); }
+void* CRinkaUnitComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CRinkaUnitComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CRinkaUnitComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CRinkaUnitComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,8 +42,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CRinkaUnitComponent
-DREAD_REFLECTED_CLASS(CRinkaUnitComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CRinkaUnitComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

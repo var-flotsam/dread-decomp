@@ -13,37 +13,34 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CGrabComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CGrabComponent
 base::reflection::CTypedValue fn_710113f59c(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CGrabComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CGrabComponent::refl_AddAttributes(CClass*) {}
+void CGrabComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bIsInGrab_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_710113f59c);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bIsInGrab", (Persistence, 0), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", 0xc4, (DefaultValue, 1), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
+    DREAD_REFLECTED_FIELD_OF("CGrabComponent::ELinkMode", "eLinkModeAsGrabber", offsetof(CGrabComponent, eLinkModeAsGrabber), (DefaultValue, 1), (Description, "Link Node as Grabbed (DC_Grab, Usable)"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1f8;
+bool CGrabComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CGrabComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CGrabComponent::refl_TypeOf(const void* obj) { return *static_cast<const CGrabComponent*>(obj)->refl_GetDynamicClass(); }
+void CGrabComponent::refl_Destroy(void* obj) { static_cast<CGrabComponent*>(obj)->~CGrabComponent(); }
+struct CGrabComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CGrabComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CGrabComponent
-DREAD_REFLECTED_CLASS(CGrabComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CGrabComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
