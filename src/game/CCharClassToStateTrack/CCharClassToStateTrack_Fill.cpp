@@ -1,18 +1,12 @@
-// CCharClassToStateTrack (unit 2476 of tools/tu_map.py, the name from reflection): fills a
-// transition description from the track. The target state's hash (+0x18), then either one of two
-// global blend settings (by the mode at +0x24, when +0x20 is set) or none with the frame count
-// (+0x28) as a float; flag 2 when +0x2c is set, and the duration (+0x30) when it is not negative.
+// CCharClassToStateTrack (unit 2476 of tools/tu_map.py, the name from reflection): fills an
+// ActionInsertRequest from the track. The target state's hash (+0x18) as the action, then as the start
+// either one of two global settings (by the mode at +0x24, when +0x20 is set) or kind 0 with the frame
+// count (+0x28) as a float; insert flag 2 when +0x2c is set, and the duration (+0x30) in seconds as the
+// time when it is not negative.
 // Names and layouts are placeholders.
+#include "game/ActionInsertRequest.h"
 #include "game/UnkTU1730.h"
-#include "game/UnkTrackOptional.h"
-#include "game/UnkTrackTiming.h"
 #include "types.h"
-
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
 
 struct UnkTrackStateName {
     u8 unk_0x0[0x30];
@@ -31,29 +25,25 @@ struct UnkToStateTrack {
     f32 duration;
 };
 
-struct UnkTrackTransition {
-    u64 state;
-    UnkTrackTiming timing;
-    UnkTrackBlend blend;
-    u32 flags;
-};
+// A time of `value` seconds (unit 1).
+static inline UnkAnimTime_ovb0009 Seconds(f32 value) {
+    return {value, 1};
+}
 
-void fn_7100d2a9bc(UnkToStateTrack* self, UnkTrackTransition* out) {
-    out->state = self->state->hash;
+void fn_7100d2a9bc(UnkToStateTrack* self, ActionInsertRequest* out) {
+    out->action = self->state->hash;
     if (self->has_blend) {
         const UnkTrackBlend* blend = self->blend_mode == 1 ? &g_unk_7172769758 : &g_unk_7172769770;
-        out->blend = *blend;
+        out->start = *blend;
     } else {
         s32 frames = self->frames;
-        out->blend.kind = 0;
-        out->blend.value = (f32)frames;
+        out->start.kind = 0;
+        out->start.value = (f32)frames;
     }
     if (self->flag)
-        out->flags |= 2;
+        out->insertFlags.bits |= 2;
     f32 duration = self->duration;
     if (duration >= 0.0f) {
-        u32 value;
-        __builtin_memcpy(&value, &duration, sizeof(value));
-        out->timing = {-1, {(u64)value | (1ull << 32)}};
+        out->time = {(u64)-1, Seconds(duration)};
     }
 }

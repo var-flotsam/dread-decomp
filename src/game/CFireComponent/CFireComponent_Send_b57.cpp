@@ -7,18 +7,13 @@
 // message applied. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2553.h"
 #include "reflected/CCharClassCantFireTrack.h"
 #include "types.h"
-
-// As in src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp.
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
 
 struct UnkFireMessage_b57 {
     virtual void vf_0x0();

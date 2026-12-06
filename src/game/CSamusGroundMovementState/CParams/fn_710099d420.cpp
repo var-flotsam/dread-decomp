@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1455.h"
@@ -16,33 +17,16 @@
 
 struct UnkDesc_SpitSend;
 
-struct UnkGroundTrackTime_l99 {
-    u64 key;
-    u64 time;
-};
-struct UnkGroundTrackBlend_l99 {
-    u32 a, b, c;
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_l99() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+}
 
-struct UnkGroundTrackParams_l99 {
-    s64 id;
-    UnkGroundTrackTime_l99 time;
-    UnkGroundTrackBlend_l99 blend;
-    u32 flags;
-    u32 mask;
-
-    UnkGroundTrackParams_l99(UnkGroundTrackTime_l99 time_, UnkGroundTrackBlend_l99 blend_, u32 mask_)
-        : id(-1), time(time_), blend(blend_), flags(0), mask(mask_) {}
-    UnkGroundTrackParams_l99()
-        : UnkGroundTrackParams_l99(reinterpret_cast<const UnkGroundTrackTime_l99&>(g_unk_710164b958),
-                                   reinterpret_cast<const UnkGroundTrackBlend_l99&>(g_unk_7172769740),
-                                   base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
-};
-
-// The reflected params base (vtable g_unk_7101a22cb8) holding the track params.
+// The reflected params base (vtable g_unk_7101a22cb8) holding the request.
 struct UnkGroundParamsBase_l99 {
     void* vtable = g_unk_7101a22cb8 + 2;
-    UnkGroundTrackParams_l99 params;  // 0x8
+    ActionInsertRequest params = DefaultRequest_l99();  // 0x8
 };
 
 struct UnkGroundWordPair_l99 {
@@ -118,8 +102,8 @@ bool fn_710099d420(UnkGroundState_l99* self, const UnkGroundEvent_l99d420* event
         return true;
     }
     UnkGroundParkourRequest_l99 req;
-    req.params.id = track;
-    req.params.flags |= 2;
+    req.params.action = track;
+    req.params.insertFlags.bits |= 2;
     fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->target), reinterpret_cast<UnkAirRequest_B71a6*>(&req));
     return true;
 }

@@ -3,6 +3,7 @@
 // (+0x208) a transition of the vtable-0x7101a874c0 kind, then runs fn_7100aa01a4 and its own virtual at
 // 0x2b0. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusInteractMovementState/CParams.h"
 #include "game/UnkGameManager.h"
@@ -17,32 +18,11 @@ void fn_7100aa01a4(UnkUsable_b0101* self);
 
 struct UnkAccessTarget_la70e48;
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
-struct UnkDesc16_la70e48 {
-    u64 a, b;
-};
-
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
-struct UnkMoveTransition_la70e48 {
-    s64 id;
-    UnkDesc16_la70e48 desc;
-    UnkTrackBlend blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_la70e48(UnkDesc16_la70e48 d, UnkTrackBlend b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_la70e48()
-        : UnkMoveTransition_la70e48(*reinterpret_cast<const UnkDesc16_la70e48*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
-static_assert(sizeof(UnkMoveTransition_la70e48) == 0x30, "layout");
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_la70e48() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 // A 64-bit word at a 4-byte aligned offset.
 typedef u64 UnkU64Align4_la70e48 __attribute__((aligned(4)));
@@ -50,12 +30,13 @@ typedef u64 UnkU64Align4_la70e48 __attribute__((aligned(4)));
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8) with the access point's vtable.
 struct UnkAccessParams_la70e48 {
     void* vtable;
-    UnkMoveTransition_la70e48 transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_la70e48 field_0x3c;
     u32 field_0x44;
 
-    UnkAccessParams_la70e48() : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
+    UnkAccessParams_la70e48()
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_la70e48()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;
