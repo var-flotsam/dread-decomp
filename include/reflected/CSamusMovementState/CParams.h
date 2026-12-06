@@ -9,6 +9,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/ActionInsertRequest.h"
+#include "game/SamusMovementOffsetMode.h"
 #include "types.h"
 
 namespace CSamusMovementState {
@@ -30,7 +31,7 @@ public:
     struct refl_Description;
     ~CParams() override;
     ActionInsertRequest request;  // 0x8: the action the movement state is entered with (the name is inferred)
-    u32 offset_mode;  // 0x38: how `offset` is applied when the state is entered: 1 as given, 2 added to the target's position, otherwise not (the name is inferred)
+    SamusMovementOffsetMode offset_mode;  // 0x38: how `offset` is applied when the state is entered: kSamusMovementOffsetSet (1), kSamusMovementOffsetAdd (2), or kSamusMovementOffsetNone (3, the default) (the type's and the values' names are inferred, game/SamusMovementOffsetMode.h)
     base::math::CVector3D offset;  // 0x3c: the offset applied to the target when the state is entered (the name is inferred)
 };
 }  // namespace CSamusMovementState

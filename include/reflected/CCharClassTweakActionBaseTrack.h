@@ -8,6 +8,7 @@
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/AnimTime.h"
 #include "game/TActionInsertFlagset.h"
 #include "types.h"
 
@@ -27,7 +28,7 @@ public:
     ~CCharClassTweakActionBaseTrack() override;
     base::global::CStrId sAction;  // 0x18
     bool bMaintainFrame;  // 0x20: whether the action keeps the current frame instead of starting at fToFrame (the name is the reflected property's; the sibling tracks CCharClassMeleeFailActionTrack and CCharClassToStateTrack reflect a field of that name at the same offset)
-    u32 maintain_frame_mode;  // 0x24: how bMaintainFrame keeps the frame: 2 by percentage of the animation (bMaintainFrameUsePercentage), 0 by frame number (the name is inferred; no enum is reflected for it)
+    AnimTimeUnit maintain_frame_mode;  // 0x24: the unit bMaintainFrame keeps the frame in: kAnimTimeFraction (2) when bMaintainFrameUsePercentage is set, else kAnimTimeFrames (0) (the name is inferred)
     f32 fToFrame;  // 0x28
     f32 fBlendTime;  // 0x2c
     TActionInsertFlagset oAditionalActionInsertFlags;  // 0x30
