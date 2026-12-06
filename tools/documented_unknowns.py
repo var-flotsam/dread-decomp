@@ -18,7 +18,9 @@ its listed header, aliases the name or uses it as a template parameter, or decla
 namespace: the rule ties names by what a text shows, so the tree must hold one type of that name. And it pins
 the uses through a variable: it fails, naming the file and line, where the variable rule would tie a use in a
 file the row's `uses` column does not list, and on a listed file that no longer has such a use (stale), so a new
-use, true or false, waits for a person to check the variable's type and add the file. A row is added by a pull request that records a
+use, true or false, waits for a person to check the variable's type and add the file. It fails, too, on an
+override of a listed slot that the rule ties in a derived class when the comment directly above it does not say
+"Documented unknown" and name the row as `Class::member`. A row is added by a pull request that records a
 whole-binary search for the member's readers and writers, and deleted when a source for a name turns up
 (CLAUDE.md, "Names").
 

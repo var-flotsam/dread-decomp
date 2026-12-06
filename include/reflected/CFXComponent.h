@@ -26,7 +26,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CFXComponent() override;
-    u8 pad_0x48[0xcc];
+    alignas(4) u8 pad_0x48[0xcc];
     f32 fSelectedLowRadius;  // 0x114
     f32 fSelectedHighRadius;  // 0x118
     u8 pad_0x11c[0x94];

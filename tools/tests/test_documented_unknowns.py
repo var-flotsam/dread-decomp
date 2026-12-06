@@ -195,6 +195,139 @@ class NoTie(unittest.TestCase):
         self.assertEqual(du.spans("namespace ns { struct CVar { bool field_0xa9; }; }", {}), {})
 
 
+class Overrides(unittest.TestCase):
+    """An override of a listed slot in a class derived from the listed class is the same documented unknown
+    (2026-12-05); anything short of that stays a placeholder."""
+
+    BASE = "namespace ns { struct CFunc { virtual bool vf_0x20() const; bool field_0xb1; }; }\n"
+
+    def ties(self, code: str, files: dict[str, str] | None = None) -> list[str]:
+        if files is None:
+            s = du.spans(du.strip(code), TABLE, "src/a.cpp", USES)
+        else:
+            with tree(None, files) as d:
+                s = du.spans(du.strip(code), TABLE, "src/a.cpp", USES, du.Hierarchy(Path(d)))
+        return [s[k] for k in sorted(s)]
+
+    def test_a_direct_derived_class(self):
+        self.assertEqual(self.ties(self.BASE + "namespace ns { struct D final : CFunc {\n"
+                                   "    bool vf_0x20() const override;\n}; }"),
+                         ["ns::CFunc::vf_0x20", "ns::CFunc::field_0xb1", "ns::CFunc::vf_0x20"])
+        self.assertEqual(self.ties(self.BASE + "struct D : public ns::CFunc { bool vf_0x20() const override { return 0; } };"),
+                         ["ns::CFunc::vf_0x20", "ns::CFunc::field_0xb1", "ns::CFunc::vf_0x20"])
+
+    def test_through_a_two_step_base_chain(self):
+        files = {"include/ns/B.h": "namespace ns { struct B : CFunc { int x; }; }\n"}
+        code = "namespace ns { struct D : B { bool vf_0x20() const override; }; }"
+        self.assertEqual(self.ties(code, files), ["ns::CFunc::vf_0x20"])
+        self.assertEqual(self.ties(code), [])   # without the tree, B is not shown to derive from CFunc
+
+    def test_the_same_name_in_an_unrelated_class(self):
+        files = {"include/ns/Other.h": "namespace ns { struct Other { virtual bool vf_0x20() const; }; }\n",
+                 "include/game/B.h": "namespace game { struct B : CFunc {}; }\n"}
+        for code in ("namespace ns { struct D : Other { bool vf_0x20() const override; }; }",
+                     "namespace ns { struct D { bool vf_0x20() const override; }; }",
+                     "namespace ns { struct D : B { bool vf_0x20() const override; }; }",   # game::B is not ns's
+                     "namespace game { struct CFunc { virtual void vf_0x20(); }; struct D : CFunc { void vf_0x20() override; }; }"):
+            self.assertEqual(self.ties(code, files), [], code)
+
+    def test_without_override_or_not_a_slot_override(self):
+        for decl in ("virtual bool vf_0x20() const;", "bool vf_0x20() const;", "bool vf_0x20;",
+                     "static bool vf_0x20() override;", "bool field_0xb1() const override;",
+                     "struct In { bool vf_0x20() const override; };"):
+            got = self.ties(self.BASE + "namespace ns { struct D : CFunc { " + decl + " }; }")
+            self.assertEqual(got, ["ns::CFunc::vf_0x20", "ns::CFunc::field_0xb1"], decl)
+
+    def test_refusals_on_the_chain(self):
+        files = {"include/ns/B.h": "namespace ns { struct B : CFunc {}; }\n",
+                 "include/ns/Other.h": "namespace ns { struct Other { virtual bool vf_0x20() const; }; }\n"}
+        for code in ("namespace ns { struct D : CFunc, Other { bool vf_0x20() const override; }; }",   # two bases
+                     "namespace ns { struct D : Holder<CFunc> { bool vf_0x20() const override; }; }",
+                     "namespace ns { struct D : B, Other { bool vf_0x20() const override; }; }"):
+            self.assertEqual(self.ties(code, files), [], code)
+        # a base name the tree defines twice under one full name, once not deriving: every definition must
+        files["src/x.cpp"] = "namespace ns { struct B : Other {}; }\n"
+        self.assertEqual(self.ties("namespace ns { struct D : B { bool vf_0x20() const override; }; }", files), [])
+
+    def test_a_variable_of_the_derived_type_stays_a_placeholder(self):
+        self.assertEqual(self.ties(self.BASE + "namespace ns { struct D : CFunc { bool vf_0x20() const override; }; }\n"
+                                   "void f(ns::D* d) { d->vf_0x20(); }"),
+                         ["ns::CFunc::vf_0x20", "ns::CFunc::field_0xb1", "ns::CFunc::vf_0x20"])
+
+    DERIVED = ("#pragma once\n#include \"ns/CVar.h\"\nnamespace ns {\nstruct D : CVar {\n"
+               "    // Documented unknown (ns::CVar::vf_0x20): no caller; returns 0 here.\n"
+               "    bool vf_0x20() const override;\n};\n}  // namespace ns\n")
+
+    def check(self, derived: str) -> list[str]:
+        with tree(HEADER, {"include/ns/D.h": derived}) as d:
+            return du.override_problems([dict(ROW, member="vf_0x20")], Path(d))
+
+    def test_the_check_wants_the_comment(self):
+        self.assertEqual(self.check(self.DERIVED), [])
+        for text in (self.DERIVED.replace("    // Documented unknown (ns::CVar::vf_0x20): no caller; returns 0 here.\n", ""),
+                     self.DERIVED.replace("(ns::CVar::vf_0x20)", "(vf_0x20)"),
+                     self.DERIVED.replace("Documented unknown", "Unknown"),
+                     self.DERIVED.replace("here.\n", "here.\n\n")):
+            got = self.check(text)
+            self.assertEqual(len(got), 1, text)
+            self.assertRegex(got[0], r"^include/ns/D\.h:[5-7]: the override of ns::CVar::vf_0x20 needs", got)
+        # an untied same-named function is no row's: the check leaves it to the placeholder figures
+        self.assertEqual(self.check(self.DERIVED.replace(" const override;", " const;")), [])
+
+    def test_the_comment_names_the_slot_whole(self):   # review round, fix 3
+        for longer in ("(ns::CVar::vf_0x200)", "(ns::CVar::vf_0x20a)", "(ns::CVar::vf_0x20_old)"):
+            got = self.check(self.DERIVED.replace("(ns::CVar::vf_0x20)", longer))
+            self.assertEqual(len(got), 1, longer)
+        self.assertEqual(self.check(self.DERIVED.replace("(ns::CVar::vf_0x20)", "(ns::CVar::vf_0x20, slot 4)")), [])
+
+
+class OverrideChains(unittest.TestCase):
+    """Review round of the override rule: every class on a followed chain is held as the listed class is."""
+
+    ALLOC = {"base::IAllocator": frozenset({"vf_0x60"})}
+    GAME_B = {"include/game/B.h": "namespace game { struct B : base::IAllocator {}; }\n"}
+
+    def ties(self, code: str, files: dict[str, str]) -> list[str]:
+        with tree(None, files) as d:
+            s = du.spans(du.strip(code), self.ALLOC, "src/a.cpp", {}, du.Hierarchy(Path(d)))
+        return [s[k] for k in sorted(s)]
+
+    def test_a_shadowed_intermediate_base_refuses(self):   # fix 1
+        tied = "namespace game { struct D : B { void vf_0x60(int) override; }; }"
+        self.assertEqual(self.ties(tied, self.GAME_B), ["base::IAllocator::vf_0x60"])
+        for code in ("namespace game { struct Outer { struct B { virtual void vf_0x60(int); };"
+                     " struct D : B { void vf_0x60(int) override; }; }; }",
+                     "namespace game { struct Outer { struct B {}; struct D : B { void vf_0x60(int) override; }; }; }",
+                     "namespace game { using B = Other; struct D : B { void vf_0x60(int) override; }; }",
+                     "namespace game { typedef Other B; struct D : B { void vf_0x60(int) override; }; }",
+                     "namespace x { using B = Other; struct D : B { void vf_0x60(int) override; }; }"):
+            self.assertEqual(self.ties(code, self.GAME_B), [], code)
+
+    def test_an_intermediate_that_declares_the_slot_refuses(self):   # fix 2
+        own = ("namespace base { struct M : IAllocator { virtual void vf_0x60(int); };"
+               " struct D : M { void vf_0x60(int) override; }; }")
+        self.assertEqual(self.ties(own, {"src/m.cpp": own}), [])
+        plain = own.replace(" virtual void vf_0x60(int); ", " ")
+        self.assertEqual(self.ties(plain, {"src/m.cpp": plain}), ["base::IAllocator::vf_0x60"])
+        over = own.replace("virtual void vf_0x60(int);", "void vf_0x60(int) override;")
+        self.assertEqual(self.ties(over, {"src/m.cpp": over}), ["base::IAllocator::vf_0x60"] * 2)
+        # a data member of the slot's name on the way refuses as well
+        field = own.replace("virtual void vf_0x60(int);", "int vf_0x60;")
+        self.assertEqual(self.ties(field, {"src/m.cpp": field}), [])
+
+    def test_a_head_the_pattern_does_not_read_refuses(self):   # fix 4
+        tied = "namespace game { struct D : B { void vf_0x60(int) override; }; }"
+        for head in ("struct alignas(16) B : Other {};", "struct __attribute__((aligned(16))) B {};",
+                     "struct [[deprecated]] B final {};"):
+            files = dict(self.GAME_B, **{"src/b.cpp": "namespace game { " + head + " }\n"})
+            self.assertEqual(self.ties(tied, files), [], head)
+            self.assertEqual(self.ties("namespace game { " + head + " }\n" + tied, self.GAME_B), [], head)
+        # a template head or a function returning a struct is not an unread head of the name
+        files = dict(self.GAME_B, **{"src/t.cpp": "template <class T> struct Holder : T {};\n"
+                                                  "struct B* make() { return nullptr; }\n"})
+        self.assertEqual(self.ties(tied, files), ["base::IAllocator::vf_0x60"])
+
+
 ROW = {"class": "ns::CVar", "member": "field_0xa9", "header": "include/ns/CVar.h", "date": "2026-12-05",
        "evidence": "A whole-binary scan found one writer and no reader.", "uses": ""}
 
