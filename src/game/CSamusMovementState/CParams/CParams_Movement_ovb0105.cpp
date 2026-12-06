@@ -66,7 +66,7 @@ static inline bool NearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
 
-// Moves the target by the offset (mode 1) or to its position plus the offset (mode 2), unless the
+// Sets the target's vector to the offset, or to the vector plus the offset, as offset_mode says, unless the
 // offset is zero.
 bool CSamusMovementState_ApplyOffsetToTarget(CSamusMovementState::CParams* self, UnkSamusMovementTarget_b0105* target) {
     if (!target)
@@ -74,11 +74,11 @@ bool CSamusMovementState_ApplyOffsetToTarget(CSamusMovementState::CParams* self,
     if (NearZero(self->offset.x) && NearZero(self->offset.y) && NearZero(self->offset.z))
         return false;
     switch (self->offset_mode) {
-    case 1:
+    case kSamusMovementOffsetSet:
         fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(target),
                       reinterpret_cast<const UnkMovementVec_71010d08d4*>(&self->offset), true);
         break;
-    case 2: {
+    case kSamusMovementOffsetAdd: {
         f32 x = target->position.x + self->offset.x;
         f32 y = target->position.y + self->offset.y;
         f32 z = target->position.z + self->offset.z;
@@ -90,6 +90,8 @@ bool CSamusMovementState_ApplyOffsetToTarget(CSamusMovementState::CParams* self,
                       reinterpret_cast<const UnkMovementVec_71010d08d4*>(&p), true);
         break;
     }
+    default:  // kSamusMovementOffsetNone, or any other value
+        break;
     }
     return false;
 }
