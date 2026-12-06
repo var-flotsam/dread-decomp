@@ -40,6 +40,14 @@ tables that this merges in (a header is never edited by hand), and a third file 
       kind `virtual <slot>`: a virtual function the class adds, in that slot of the table (a root's first
       is 3, after the getter and the two destructor slots; the rows of a class and its bases count up).
 
+Reflected enums: an enum nested in a declared class is declared in its body, and an enum at namespace scope (not
+nested in a reflected class) whose values are recorded has a header of its own, include/reflected/<its path>.h,
+which a member of its type includes. Each has the underlying type its descriptor gives (src/reflection_types/,
+named in data/functions/) and the names and values its value registration gives it, in that order
+(data/reflection_enum_values.csv, which tools/gen_types.py writes). A nested enum with none recorded, or with a
+registered name that cannot be an enumerator as written (ENUMERATOR_RULE), is declared opaque; such an enum at
+namespace scope has no header (a data/class_member_types.csv row may declare it opaque).
+
 An overlap or a misaligned member, a member past the class's data, a type the generator cannot spell,
 a malformed row (a missing column, an offset or address that is not hex), a second row for one member
 or a second virtual table is an error, reported with the file and line.
@@ -266,10 +274,13 @@ def extra_tables() -> Extra:
 
 def member_type(typ: str, owner: str | None = None) -> tuple[str, int, int, str | None] | None:
     """(spelling, size, alignment, header) of a member type; `owner` is the class whose member it is: an enum nested
-    in it (reflected_enums) is spelled by its own name, which its class declares (nested_enums)."""
+    in it (reflected_enums) is spelled by its own name, which its class declares (nested_enums); an enum at namespace
+    scope with its values recorded (top_level_enums) by its name, from its own header (enum_header)."""
     t = MEMBER_TYPES.get(typ) or SPELLINGS.get(typ)
     if t is None and owner and typ.rpartition("::")[0] == owner and typ in reflected_enums():
         t = (typ.rpartition("::")[2], 4, 4, None)  # s32 or u32 underneath
+    if t is None and typ in top_level_enums():
+        t = (typ, 4, 4, include_of(typ))
     return t
 
 
@@ -504,10 +515,12 @@ def layout(name: str, types: dict[str, dict], fields: dict,
 
 def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = NO_EXTRA,
                 refl: dict[str, set[str]] | None = None,
-                enums: dict[str, str] | None = None, nested: list[str] | None = None) -> tuple[list[str], set[str]]:
+                enums: dict[str, str] | None = None, nested: list[str] | None = None,
+                values: dict | None = None) -> tuple[list[str], set[str]]:
     """The declaration of `name` and the headers its members need; `refl` ({class: its refl_ functions}) limits
     the reflection functions declared to those the class has (None: all of them); `enums` ({enum: its underlying
-    type's spelling}, nested_enums) are the enums nested in it, declared opaque; `nested` the reflected classes
+    type's spelling}, nested_enums) are the enums nested in it, each with its enumerators where `values` (None:
+    enum_values()) records them, else opaque; `nested` the reflected classes
     nested in it that have a header (nested_classes), declared in it and defined in their own headers. A class
     nested in a reflected class is defined out of its host, `class X::Y`, in the namespace around X."""
     row = types[name]
@@ -565,9 +578,23 @@ def class_lines(name: str, types: dict[str, dict], fields: dict, extra: Extra = 
         lines += ["    // The reflected classes nested in it, each defined in a header of its own.",
                   *[f"    class {n};" for n in nested]]
     if enums:
-        lines += ["    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/);",
-                  "    // their values are not recorded.",
-                  *[f"    enum class {e} : {u};" for e, u in enums.items()]]
+        items = {e: enumerators(f"{name}::{e}", u, values) for e, u in enums.items()}
+        known = [e for e, i in items.items() if i is not None]
+        if not known:
+            lines += ["    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/);",
+                      "    // their values are not recorded."]
+        else:
+            text = ("The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and "
+                    "the names and values their value registrations give them, in that order "
+                    f"(data/reflection_enum_values.csv): {ENUMERATOR_RULE}.")
+            recorded = enum_values() if values is None else values
+            for e in items:
+                if e not in known:
+                    text += (f" {e} has a registered name that cannot be an enumerator." if f"{name}::{e}" in recorded
+                             else f" {e} has no values recorded there.")
+            lines += [f"    {line}" for line in wrap_comment(["// " + text], 116)]
+        for e, u in enums.items():
+            lines += enum_lines(e, u, items[e], "    ")
     lines += ["    // The reflection functions it has (src/reflection/), and its descriptor's traits.",
               *[f"    {decl};" for fn, decl in REFL_MEMBERS if refl is None or fn in refl.get(name, ())],
               "    struct refl_Description;"]
@@ -671,6 +698,115 @@ def reflected_enums() -> dict[str, str]:
     return _ENUMS[0]
 
 
+ENUM_VALUES = ROOT / "data" / "reflection_enum_values.csv"
+_VALUES: list = []
+# C++17's keywords and alternative tokens: a registered name that is one cannot be an enumerator.
+CPP_KEYWORDS = frozenset(
+    "alignas alignof and and_eq asm auto bitand bitor bool break case catch char char16_t char32_t class compl const "
+    "constexpr const_cast continue decltype default delete do double dynamic_cast else enum explicit export extern "
+    "false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or "
+    "or_eq private protected public register reinterpret_cast return short signed sizeof static static_assert "
+    "static_cast struct switch template this thread_local throw true try typedef typeid typename union unsigned using "
+    "virtual void volatile wchar_t while xor xor_eq".split())
+IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
+# The rule for a registered name, as the generated declarations state it.
+ENUMERATOR_RULE = ("each enumerator is the name registered for it, as written; an enum with a name that cannot be "
+                   "one (not an identifier, a keyword, a reserved name, a repeat) is not given its values")
+
+
+def enum_values() -> dict[str, list[tuple[str, int]]]:
+    """{enum: [(name, value)] in registration order} from data/reflection_enum_values.csv (tools/gen_types.py writes
+    it from each enum's value registration). Read once per run."""
+    if not _VALUES:
+        out: dict[str, list[tuple[str, int]]] = {}
+        for r in read_rows(ENUM_VALUES):
+            out.setdefault(r["enum"], []).append((r["name"], int(r["value"], 16)))
+        _VALUES.append(out)
+    return _VALUES[0]
+
+
+def usable_name(name: str) -> bool:
+    """Whether a registered name can be an enumerator as written (ENUMERATOR_RULE): an identifier, not a keyword
+    and not reserved (two underscores anywhere, or an underscore and a capital first)."""
+    return bool(IDENTIFIER.fullmatch(name)) and name not in CPP_KEYWORDS and "__" not in name \
+        and not re.match(r"_[A-Z]", name)
+
+
+def value_text(value: int, underlying: str) -> str:
+    """A registered value (its 32 bits) as the underlying type reads it: decimal up to 0xffff either way, hex past."""
+    if underlying == "s32" and value & 0x80000000:
+        value -= 1 << 32
+    return str(value) if abs(value) <= 0xFFFF else ("-" if value < 0 else "") + f"{abs(value):#x}"
+
+
+def enumerators(enum: str, underlying: str, values: dict | None = None) -> list[str] | None:
+    """The enumerator lines (`A = 0,`) of `enum` from its registered names and values (enum_values), in registration
+    order; None when none are recorded or a name breaks ENUMERATOR_RULE."""
+    found = (enum_values() if values is None else values).get(enum)
+    if not found:
+        return None
+    names = [n for n, _ in found]
+    if any(not usable_name(n) for n in names) or len(set(names)) != len(names):
+        return None
+    return [f"{n} = {value_text(v, underlying)}," for n, v in found]
+
+
+def enum_lines(leaf: str, underlying: str, items: list[str] | None, indent: str = "") -> list[str]:
+    """`enum class E : u32 { ... };` with `items` (enumerators), or the opaque `enum class E : u32;` without."""
+    if items is None:
+        return [f"{indent}enum class {leaf} : {underlying};"]
+    return [f"{indent}enum class {leaf} : {underlying} {{", *[f"{indent}    {i}" for i in items], f"{indent}}};"]
+
+
+_TOP_ENUMS: list = []
+
+
+def top_level_enums() -> dict[str, str]:
+    """{enum: its underlying type's spelling} of the reflected enums (reflected_enums) not nested in a reflected class
+    (data/reflection_types.csv) whose names and values are recorded (enumerators), but for one a hand-written source
+    declares with another underlying type where generated code meets it (hand_enum_bases): each is declared in a
+    header of its own (enum_header), which a member of its type includes. Read once per run."""
+    if not _TOP_ENUMS:
+        types, _ = tables()
+        out = {}
+        hand = hand_enum_bases()
+        for e, u in reflected_enums().items():
+            if not prefixes(e.rpartition("::")[0]) & set(types) and enumerators(e, u) is not None \
+                    and hand.get(e, u) == u:
+                out[e] = u
+        _TOP_ENUMS.append(out)
+    return _TOP_ENUMS[0]
+
+
+def enum_header(enum: str, underlying: str, values: dict | None = None) -> str:
+    """The header of a reflected enum at namespace scope (top_level_enums): an enclosing name is a namespace, as the
+    generated sources declare it (tools/gen_types.py, enum_declaration)."""
+    scope, _, leaf = enum.rpartition("::")
+    body = enum_lines(leaf, underlying, enumerators(enum, underlying, values))
+    lines = [f"namespace {scope} {{", *body, f"}}  // namespace {scope}"] if scope else body
+    text = ("Generated by tools/gen_classes.py from data/reflection_enum_values.csv and src/reflection_types/; "
+            f'regenerate rather than edit. The reflected enum "{enum}", with the underlying type its descriptor gives '
+            f"and the names and values its value registration gives it, in that order: {ENUMERATOR_RULE}.")
+    return "\n".join(["#pragma once", "", *wrap_comment(["// " + text]), '#include "types.h"', "", *lines]) + "\n"
+
+
+def wrap_comment(lines: list[str], width: int = 120) -> list[str]:
+    """`lines` with each `// ` line longer than `width` broken at spaces into `// ` lines that fit."""
+    out = []
+    for line in lines:
+        if not line.startswith("// ") or len(line) <= width:
+            out.append(line)
+            continue
+        words, cur = line[3:].split(" "), "//"
+        for w in words:
+            if len(cur) + 1 + len(w) > width and cur != "//":
+                out.append(cur)
+                cur = "//"
+            cur += " " + w
+        out.append(cur)
+    return out
+
+
 def nested_enums(name: str, outer: dict[str, set[str]], fields: dict,
                  enums: dict[str, str] | None = None) -> dict[str, str]:
     """{enum: its underlying type's spelling} of the enums nested in class `name` that its header declares: those
@@ -767,6 +903,53 @@ def hand_written_types(short_names: set[str]) -> set[str]:
             text = f.read_text(encoding="utf-8", errors="replace")
             if any(m.group(1) in short_names for m in TYPE_HEAD.finditer(text)):
                 out.update(d.name for d in struct_check.definitions(text, rel))
+    return out
+
+
+# An enum a hand-written source declares at namespace scope, with its underlying type: `enum class E : u32;` or
+# `namespace A::B { enum class E : u32; }` at the start of a line (one nested in a class's body is indented).
+HAND_ENUM = re.compile(r"^(?:namespace ([\w:]+) \{ )?enum class (\w+) : (\w+)\s*[;{]", re.M)
+INCLUDE_LINE = re.compile(r'^\s*#\s*include\s+"([^"]+)"', re.M)
+_HAND_ENUMS: list = []
+
+
+def hand_enum_bases() -> dict[str, str]:
+    """{enum: the underlying type a hand-written source gives it} for the enums at namespace scope that hand-written
+    sources declare where generated code meets them: in a unit that includes a header of include/reflected/ or is
+    generated (src/reflection/, src/reflection_types/), or in a header such a unit includes, directly or not. A
+    generated declaration of such an enum must keep that type (two would not compile together): tools/gen_types.py's
+    enum_declaration takes it, and top_level_enums leaves the enum out when it is not the descriptor's. Read once."""
+    if _HAND_ENUMS:
+        return _HAND_ENUMS[0]
+    import struct_check  # standard library only (with tools/decl_check.py)
+
+    texts: dict[Path, str] = {}
+    for top, glob in (("src", "*.cpp"), ("include", "*.h")):
+        for f in (ROOT / top).rglob(glob):
+            texts[f] = f.read_text(encoding="utf-8", errors="replace")
+    generated = (REFLECTION, REFLECTION_TYPES, OUT)
+    todo = [f for f, t in texts.items()
+            if any(f.is_relative_to(g) for g in generated) or '#include "reflected/' in t]
+    seen = set(todo)
+    while todo:
+        f = todo.pop()
+        for inc in INCLUDE_LINE.findall(texts[f]):
+            for cand in (ROOT / "include" / inc, f.parent / inc):
+                cand = cand.resolve()
+                if cand in texts and cand not in seen:
+                    seen.add(cand)
+                    todo.append(cand)
+                    break
+    classes = set(tables()[0])
+    out: dict[str, str] = {}
+    for f in sorted(seen):
+        rel = f.relative_to(ROOT).as_posix()
+        if any(f.is_relative_to(g) for g in generated) or not struct_check.decl_check.hand_written(rel):
+            continue
+        for scope, leaf, base in HAND_ENUM.findall(texts[f]):
+            if not prefixes(scope) & classes:  # an enum nested in a reflected class is its class's to declare
+                out.setdefault(f"{scope}::{leaf}" if scope else leaf, base)
+    _HAND_ENUMS.append(out)
     return out
 
 
@@ -1078,7 +1261,7 @@ def offsets() -> dict[tuple[str, str], int]:
     return out
 
 
-NESTED_ENUM = re.compile(r"^    enum class (\w+) : \w+;$", re.M)
+NESTED_ENUM = re.compile(r"^    enum class (\w+) : \w+(?:;| \{)$", re.M)  # opaque, or with its enumerators
 
 
 def declared_nested() -> dict[str, set[str]]:
@@ -1185,6 +1368,7 @@ def main() -> int:
                                                               nested_enums(c, refl[2], fields),
                                                               nested_classes(c, types, everyone))
             for c in everyone}
+    want.update({OUT / (include_of(e)[len("reflected/"):]): enum_header(e, u) for e, u in top_level_enums().items()})
     have = {f: f.read_text(encoding="utf-8") for f in OUT.rglob("*.h")} if OUT.exists() else {}
     stale = [f for f in have if f not in want] + [f for f, t in want.items() if have.get(f) != t]
     if args.check:
@@ -1198,7 +1382,8 @@ def main() -> int:
         if have.get(f) != text:
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(want)} class headers in {OUT.relative_to(ROOT).as_posix()}/ ({len(stale)} written or removed)")
+    print(f"{len(everyone)} class headers and {len(top_level_enums())} enum headers in {OUT.relative_to(ROOT).as_posix()}/ "
+          f"({len(stale)} written or removed)")
     return 0
 
 

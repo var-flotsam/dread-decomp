@@ -51,44 +51,44 @@ extern base::reflection::CType g_unk_7172a0aa28;
 extern base::reflection::CType g_unk_7172a0d1b8;
 extern base::reflection::CType g_unk_7172a0f690;
 void fn_7100014a48(void* values, u32 count);
-enum class EAmiibo : u32;
-enum class EDifficultyMode : u32;
-enum class EEntryType : u32;
+enum class EAmiibo : s32;
+enum class EDifficultyMode : s32;
+enum class EEntryType : s32;
 enum class ELOSCheckLevel : u32;
 enum class ELOSMode : u32;
 enum class ELightAttachment : u32;
-enum class ELoadingScreen : u32;
-enum class EMapTutoType : u32;
-enum class EMarkerType : u32;
-enum class EMinimapFowType : u32;
-enum class EMusicFadeType : u32;
-enum class EMusicManagerInGameState : u32;
+enum class ELoadingScreen : s32;
+enum class EMapTutoType : s32;
+enum class EMarkerType : s32;
+enum class EMinimapFowType : s32;
+enum class EMusicFadeType : s32;
+enum class EMusicManagerInGameState : s32;
 enum class ESubAreaItem : u32;
-enum class ETooltipCond : u32;
-enum class ETooltipType : u32;
+enum class ETooltipCond : s32;
+enum class ETooltipType : s32;
 enum class EWeaponState : u32;
 enum class EWeaponType : u32;
-enum class SMusicManagerState : u32;
-enum class SMusicPlayFlag : u32;
-enum class SMusicPriority : u32;
-enum class SMusicStopFlag : u32;
-namespace CAIComponent { enum class PathLimitSelectionMode : u32; }
-namespace CAIManager { enum class EAIGroup : u32; }
-namespace CAIManager { enum class EBumpMode : u32; }
-namespace CExplosionGfx { enum class ETransitionOperationMode : u32; }
-namespace CGrabComponent { enum class ELinkMode : u32; }
-namespace CInterpolationComponent { enum class EInterpDirection : u32; }
-namespace CInterpolationComponent { enum class EInterpolationType : u32; }
-namespace CPrologueMode { enum class SState : u32; }
-namespace CSpawnPointComponent { enum class EDynamicSpawnPositionMode : u32; }
-namespace CSpawnPointComponent { enum class EXCellSpawnPositionMode : u32; }
-namespace CSubAreaManager { enum class ETransitionType : u32; }
-namespace GUI::CButton { enum class TextAlign : u32; }
-namespace GUI::CHUD { enum class EForceVisibilityState : u32; }
-namespace IPath { enum class EType : u32; }
+enum class SMusicManagerState : s32;
+enum class SMusicPlayFlag : s32;
+enum class SMusicPriority : s32;
+enum class SMusicStopFlag : s32;
+namespace CAIComponent { enum class PathLimitSelectionMode : s32; }
+namespace CAIManager { enum class EAIGroup : s32; }
+namespace CAIManager { enum class EBumpMode : s32; }
+namespace CExplosionGfx { enum class ETransitionOperationMode : s32; }
+namespace CGrabComponent { enum class ELinkMode : s32; }
+namespace CInterpolationComponent { enum class EInterpDirection : s32; }
+namespace CInterpolationComponent { enum class EInterpolationType : s32; }
+namespace CPrologueMode { enum class SState : s32; }
+namespace CSpawnPointComponent { enum class EDynamicSpawnPositionMode : s32; }
+namespace CSpawnPointComponent { enum class EXCellSpawnPositionMode : s32; }
+namespace CSubAreaManager { enum class ETransitionType : s32; }
+namespace GUI::CButton { enum class TextAlign : s32; }
+namespace GUI::CHUD { enum class EForceVisibilityState : s32; }
+namespace IPath { enum class EType : s32; }
 namespace SLinkType { enum class ELinkType : u32; }
-namespace SLoadScenarioRequest { enum class EMode : u32; }
-namespace minimap { enum class EIconAnimID : u32; }
+namespace SLoadScenarioRequest { enum class EMode : s32; }
+namespace minimap { enum class EIconAnimID : s32; }
 template <>
 const CType& base::reflection::ValueOps<ELightAttachment>::TypeOf(const void*) { return g_unk_71727ba480; }
 template struct base::reflection::ValueOps<ELightAttachment>;

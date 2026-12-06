@@ -140,6 +140,37 @@ class Casts(unittest.TestCase):
         self.assertIsNone(gc.call_and_cast_arg(FakeOriginal(), 0, "T", self.INSNS[1:]))  # no mov x19, x0
 
 
+class EnumValues(unittest.TestCase):
+    """An enum's value registration: CStrId(name), then callee(x0, id, value), per value."""
+    STRINGS = {0x10: "Pct", 0x20: "Frame", 0x30: "Invalid"}
+
+    def orig(self):
+        o = FakeOriginal()
+        o.img.cstring = lambda off: self.STRINGS.get(off)
+        return o
+
+    def insns(self, values=(0, 1, 0x7FFFFFFF), callees=None):
+        out = []
+        for k, (off, v) in enumerate(zip(self.STRINGS, values)):
+            out += [("adrp", f"x1, #{BASE:#x}"), ("add", f"x1, x1, #{off:#x}"), ("bl", f"#{gc.CSTRID_CTOR:#x}"),
+                    ("mov", "w2, wzr" if v == 0 else f"w2, #{v:#x}"),
+                    ("bl", f"#{(callees or {}).get(k, 0x7100014948):#x}")]
+        return out + [("ret", "")]
+
+    def test_values_in_order(self):
+        self.assertEqual(gc.registered_values(self.orig(), self.insns()),
+                         (0x7100014948, [("Pct", 0), ("Frame", 1), ("Invalid", 0x7FFFFFFF)]))
+        text = gc.enum_values(self.orig(), 0x7100d29ec0, "T", self.insns())
+        self.assertIn('    fn_7100014948(e, base::global::CStrId("Invalid", true), 0x7fffffff);', text)
+        self.assertTrue(text.startswith("void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);\n"
+                                        "void fn_7100d29ec0(void* e) {"))
+
+    def test_other_shapes(self):
+        self.assertIsNone(gc.registered_values(self.orig(), self.insns(callees={1: 0x7100000999})))  # two callees
+        self.assertIsNone(gc.registered_values(self.orig(), self.insns()[:5] + [("ret", "")]))     # one value
+        self.assertIsNone(gc.registered_values(self.orig(), [("blr", "x8")] + self.insns()))
+
+
 class Disassembly(unittest.TestCase):
     def test_internal_branches_made_relative(self):
         a = 0x7100000100

@@ -1508,8 +1508,8 @@ class DoorStateInfo;
 class SDoorInfo;
 class SWorldGraphNode;
 class TEnabledOccluderCollidersMap;
-enum class ECoolShinesparkSituation : u32;
-enum class EShinesparkTravellingDirection : u32;
+enum class ECoolShinesparkSituation : s32;
+enum class EShinesparkTravellingDirection : s32;
 namespace CBreakableTileManager { class STileGroupGroup; }
 namespace CGameBlackboard { class TPropDeltaValues; }
 namespace CTriggerComponent { class SActivationCondition; }
@@ -1534,7 +1534,7 @@ namespace game::logic::collision { class CShape; }
 namespace gameeditor { class CGameModelQueryBoard; }
 namespace gameeditor { class CGameModelRoot; }
 namespace gameeditor { class TPropertyId; }
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 namespace sound { class CMusicManager; }
 namespace sound { class CSoundManager; }
 template <class> class CGameLink;

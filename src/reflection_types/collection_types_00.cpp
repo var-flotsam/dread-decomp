@@ -2800,9 +2800,9 @@ class TLaunchConfigs;
 class TLaunchPattern;
 class float32;
 class uint64;
-enum class ECoolShinesparkSituation : u32;
-enum class EMapTutoType : u32;
-enum class EShinesparkTravellingDirection : u32;
+enum class ECoolShinesparkSituation : s32;
+enum class EMapTutoType : s32;
+enum class EShinesparkTravellingDirection : s32;
 namespace CBlackboard { class CSection; }
 namespace CBlackboard { class TSectionContainer; }
 namespace CBreakableTileGroupComponent { class STileInfo; }
@@ -2869,7 +2869,7 @@ namespace engine::scene::sceneItems { class CSceneGroup; }
 namespace game::logic::collision { class CCollider; }
 namespace game::logic::collision { class CShape; }
 namespace game::logic::collision { enum class EColMat : u32; }
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 namespace minimapGrid { class TMinimapVisMap; }
 namespace navmesh { class CDynamicSmartLinkRule; }
 namespace navmesh::CFixedDynamicSmartLinkRule { class SMask; }

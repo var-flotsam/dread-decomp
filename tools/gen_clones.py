@@ -904,6 +904,19 @@ def enum_values(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> st
     """Registers named values with one callee: CStrId(name) then callee(x0, id, value) per value
     (enum value lists such as fn_7100028ed8). Emitted as a plain function."""
     import refl_attrs  # noqa: E402
+    found = registered_values(orig, insns)
+    if found is None:
+        return None
+    callee, values = found
+    body = [f"    fn_{callee:x}(e, base::global::CStrId({refl_attrs.c_string(n)}, true), {v:#x});" for n, v in values]
+    return "\n".join([f"void fn_{callee:x}(void* e, const base::global::CStrId& name, u32 value);",
+                      f"void fn_{addr:x}(void* e) {{", *body, "}"])
+
+
+def registered_values(orig: asmdiff.Original, insns: Insns) -> tuple[int, list[tuple[str, int]]] | None:
+    """(callee, [(name, value)]) of a function that registers named values with one callee, in order: CStrId(name)
+    then callee(x0, id, value) per value, two values or more (enum_values; tools/gen_types.py reads an enum's values
+    from its registration with it). None for any other shape."""
     page: dict[str, int] = {}
     pending: str | None = None
     name: str | None = None
@@ -936,9 +949,7 @@ def enum_values(orig: asmdiff.Original, addr: int, tag: str, insns: Insns) -> st
             return None
     if callee is None or len(values) < 2 or name is not None:
         return None
-    body = [f"    fn_{callee:x}(e, base::global::CStrId({refl_attrs.c_string(n)}, true), {v:#x});" for n, v in values]
-    return "\n".join([f"void fn_{callee:x}(void* e, const base::global::CStrId& name, u32 value);",
-                      f"void fn_{addr:x}(void* e) {{", *body, "}"])
+    return callee, values
 
 
 def got_at(orig: asmdiff.Original, insns: Insns, i: int, j: int) -> int | None:

@@ -213,192 +213,192 @@ extern base::reflection::CType g_unk_71727b8dd8;
 extern base::reflection::CType g_unk_71727b8ef8;
 extern base::reflection::CType g_unk_71727ba2e0;
 void fn_7100014a48(void* values, u32 count);
-enum class EAIAnimationStates : u32;
-enum class EActionInsertFlags : u32;
-enum class EActionPlayMode : u32;
-enum class EActionProps : u32;
-enum class EActionSegmentType : u32;
+enum class EAIAnimationStates : s32;
+enum class EActionInsertFlags : s32;
+enum class EActionPlayMode : s32;
+enum class EActionProps : s32;
+enum class EActionSegmentType : s32;
 enum class EActorLayer : u32;
-enum class EAimDirection : u32;
-enum class EAnimationTag : u32;
-enum class EAutsharpSpawnPointDir : u32;
-enum class EAutsniperSpawnPointDir : u32;
-enum class EBreakableTileType : u32;
-enum class ECaterzillaSpawnPointDir : u32;
-enum class ECaterzillaSpawnPointOrder : u32;
-enum class ECoolShinesparkSituation : u32;
-enum class ECutPathMode : u32;
+enum class EAimDirection : s32;
+enum class EAnimationTag : s32;
+enum class EAutsharpSpawnPointDir : s32;
+enum class EAutsniperSpawnPointDir : s32;
+enum class EBreakableTileType : s32;
+enum class ECaterzillaSpawnPointDir : s32;
+enum class ECaterzillaSpawnPointOrder : s32;
+enum class ECoolShinesparkSituation : s32;
+enum class ECutPathMode : s32;
 enum class EDamageStrength : u32;
 enum class EDamageType : u32;
-enum class EDemolitionPhase : u32;
-enum class EElevatorDirection : u32;
-enum class EEmmyAlertLevel : u32;
-enum class EEventProps : u32;
-enum class EExecutionReturnValue : u32;
-enum class EFXType : u32;
-enum class EFollowInPathOrientation : u32;
-enum class EFollowPathRotationMode : u32;
-enum class EForceOpticCamouflageMode : u32;
+enum class EDemolitionPhase : s32;
+enum class EElevatorDirection : s32;
+enum class EEmmyAlertLevel : s32;
+enum class EEventProps : s32;
+enum class EExecutionReturnValue : s32;
+enum class EFXType : s32;
+enum class EFollowInPathOrientation : s32;
+enum class EFollowPathRotationMode : s32;
+enum class EForceOpticCamouflageMode : s32;
 enum class EForcedDamageMode : u32;
-enum class EGrabEmmySamusQTEMode : u32;
-enum class EIceMode : u32;
+enum class EGrabEmmySamusQTEMode : s32;
+enum class EIceMode : s32;
 enum class EInFrustumMode : u32;
-enum class EInputAction : u32;
-enum class EInputAimDir : u32;
-enum class EJumpType : u32;
-enum class ELavaCarpetState : u32;
-enum class ELavaDropArm : u32;
-enum class ELavaDropArmPos : u32;
+enum class EInputAction : s32;
+enum class EInputAimDir : s32;
+enum class EJumpType : s32;
+enum class ELavaCarpetState : s32;
+enum class ELavaDropArm : s32;
+enum class ELavaDropArmPos : s32;
 enum class ELightType : u32;
-enum class ELinkType : u32;
-enum class EMinimapMode : u32;
-enum class ENavMeshItemType : u32;
-enum class ENavigablePathType : u32;
-enum class EOnActionEnd : u32;
-enum class EPickingMode : u32;
-enum class ERotationDirection : u32;
-enum class ESamusUsingGrapplePullPointStatePullStage : u32;
-enum class EShellState : u32;
-enum class EShieldAction : u32;
-enum class EShinesparkTravellingDirection : u32;
-enum class ESlidleOutSpawnPointDir : u32;
-enum class ESpinningNailsSpeed : u32;
-enum class ESpinningNailsState : u32;
-enum class ESwifterSpawnGroupDirection : u32;
-enum class ESwifterSpawnGroupSpawnMode : u32;
-enum class ETeleporterColorSphere : u32;
-enum class EThermalFreezeRoomType : u32;
-enum class EThermalHeatRoomType : u32;
-enum class ETrainDirection : u32;
-enum class EWalkInputMode : u32;
-enum class EWings : u32;
-enum class EXpawnAngPolicy : u32;
-enum class eDoorStateLogicAction : u32;
-namespace CAbilityMultiLockon { enum class SSubState : u32; }
+enum class ELinkType : s32;
+enum class EMinimapMode : s32;
+enum class ENavMeshItemType : s32;
+enum class ENavigablePathType : s32;
+enum class EOnActionEnd : s32;
+enum class EPickingMode : s32;
+enum class ERotationDirection : s32;
+enum class ESamusUsingGrapplePullPointStatePullStage : s32;
+enum class EShellState : s32;
+enum class EShieldAction : s32;
+enum class EShinesparkTravellingDirection : s32;
+enum class ESlidleOutSpawnPointDir : s32;
+enum class ESpinningNailsSpeed : s32;
+enum class ESpinningNailsState : s32;
+enum class ESwifterSpawnGroupDirection : s32;
+enum class ESwifterSpawnGroupSpawnMode : s32;
+enum class ETeleporterColorSphere : s32;
+enum class EThermalFreezeRoomType : s32;
+enum class EThermalHeatRoomType : s32;
+enum class ETrainDirection : s32;
+enum class EWalkInputMode : s32;
+enum class EWings : s32;
+enum class EXpawnAngPolicy : s32;
+enum class eDoorStateLogicAction : s32;
+namespace CAbilityMultiLockon { enum class SSubState : s32; }
 namespace CAbilityOpticCamouflage { enum class ESelectionInput : u32; }
 namespace CAbilityOpticCamouflage { enum class ESelectionMode : u32; }
 namespace CAnimationPrefix::SPrefix { enum class Enum : u32; }
-namespace CAutoolAIComponent { enum class EThrusterMode : u32; }
-namespace CAutsniperShootAttack { enum class EAutsniperState : u32; }
-namespace CAutsniperShootAttack { enum class ELaserState : u32; }
-namespace CBigFistAttack { enum class EBigFistAttackState : u32; }
-namespace CBigkranXMagmaRainAttack { enum class EState : u32; }
-namespace CBigkranXSpitAttack { enum class EState : u32; }
-namespace CCentralUnitCannonAIComponent { enum class EState : u32; }
-namespace CCentralUnitComponent { enum class ECentralUnitMode : u32; }
-namespace CCharClassAnalogAimTrack { enum class EAbortAnalogAimInput : u32; }
-namespace CCharClassDredhedAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassDropterAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassEnemyMovement { enum class ETurn180Mode : u32; }
-namespace CCharClassFlockingSwarmControllerComponent { enum class SRotationMode : u32; }
-namespace CCharClassGooplotAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassHecathonAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassInfesterAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassNailongThornsAttack { enum class EDepthornAttackType : u32; }
-namespace CCharClassPoisonFlyAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassProjectileMovement { enum class EProjectileMeleeHitReaction : u32; }
-namespace CCharClassQuetzoaAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : u32; }
-namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : u32; }
-namespace CCharClassSabotoruAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassSetCameraNearEvent { enum class EDir : u32; }
-namespace CCharClassTakumakuAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassToStateTrack { enum class EMaintainFrameMode : u32; }
-namespace CCharClassVulkranAIComponent { enum class EDir : u32; }
-namespace CCharClassVulkranAIComponent { enum class ESubspecies : u32; }
-namespace CCharClassYamplotXAIComponent { enum class ESubspecies : u32; }
-namespace CChozoCommanderKiGrabAttack { enum class SState : u32; }
-namespace CChozoCommanderUltimateGrabAttack { enum class SState : u32; }
-namespace CChozoWarriorAIComponent { enum class ETransformationType : u32; }
-namespace CChozoWarriorXUltimateGrabAttack { enum class SState : u32; }
-namespace CChozoZombieXPoisonClawsAttack { enum class EState : u32; }
-namespace CDoorLifeComponent { enum class SState : u32; }
-namespace CDoorShieldLifeComponent { enum class EColor : u32; }
-namespace CDoorShieldLifeComponent { enum class EDoorsShieldType : u32; }
-namespace CElectricGeneratorComponent { enum class EBlackOutZone : u32; }
-namespace CEmmyAIComponent { enum class ETargetPerceptionType : u32; }
-namespace CEmmyStateOverrideLogicAction { enum class EMode : u32; }
-namespace CEscapeSequenceExplosionComponent { enum class EExplosionType : u32; }
-namespace CForbiddenEdgesLogicAction { enum class EState : u32; }
-namespace CForcedMovementAreaComponent { enum class EForcedDirection : u32; }
-namespace CGoliathAttack { enum class EGoliathAttackState : u32; }
+namespace CAutoolAIComponent { enum class EThrusterMode : s32; }
+namespace CAutsniperShootAttack { enum class EAutsniperState : s32; }
+namespace CAutsniperShootAttack { enum class ELaserState : s32; }
+namespace CBigFistAttack { enum class EBigFistAttackState : s32; }
+namespace CBigkranXMagmaRainAttack { enum class EState : s32; }
+namespace CBigkranXSpitAttack { enum class EState : s32; }
+namespace CCentralUnitCannonAIComponent { enum class EState : s32; }
+namespace CCentralUnitComponent { enum class ECentralUnitMode : s32; }
+namespace CCharClassAnalogAimTrack { enum class EAbortAnalogAimInput : s32; }
+namespace CCharClassDredhedAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassDropterAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassEnemyMovement { enum class ETurn180Mode : s32; }
+namespace CCharClassFlockingSwarmControllerComponent { enum class SRotationMode : s32; }
+namespace CCharClassGooplotAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassHecathonAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassInfesterAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassNailongThornsAttack { enum class EDepthornAttackType : s32; }
+namespace CCharClassPoisonFlyAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassProjectileMovement { enum class EProjectileMeleeHitReaction : s32; }
+namespace CCharClassQuetzoaAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : s32; }
+namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : s32; }
+namespace CCharClassSabotoruAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassSetCameraNearEvent { enum class EDir : s32; }
+namespace CCharClassTakumakuAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassToStateTrack { enum class EMaintainFrameMode : s32; }
+namespace CCharClassVulkranAIComponent { enum class EDir : s32; }
+namespace CCharClassVulkranAIComponent { enum class ESubspecies : s32; }
+namespace CCharClassYamplotXAIComponent { enum class ESubspecies : s32; }
+namespace CChozoCommanderKiGrabAttack { enum class SState : s32; }
+namespace CChozoCommanderUltimateGrabAttack { enum class SState : s32; }
+namespace CChozoWarriorAIComponent { enum class ETransformationType : s32; }
+namespace CChozoWarriorXUltimateGrabAttack { enum class SState : s32; }
+namespace CChozoZombieXPoisonClawsAttack { enum class EState : s32; }
+namespace CDoorLifeComponent { enum class SState : s32; }
+namespace CDoorShieldLifeComponent { enum class EColor : s32; }
+namespace CDoorShieldLifeComponent { enum class EDoorsShieldType : s32; }
+namespace CElectricGeneratorComponent { enum class EBlackOutZone : s32; }
+namespace CEmmyAIComponent { enum class ETargetPerceptionType : s32; }
+namespace CEmmyStateOverrideLogicAction { enum class EMode : s32; }
+namespace CEscapeSequenceExplosionComponent { enum class EExplosionType : s32; }
+namespace CForbiddenEdgesLogicAction { enum class EState : s32; }
+namespace CForcedMovementAreaComponent { enum class EForcedDirection : s32; }
+namespace CGoliathAttack { enum class EGoliathAttackState : s32; }
 namespace CGrappleBeamGun { enum class ESelectionInput : u32; }
 namespace CGrappleBeamGun { enum class ESelectionMode : u32; }
-namespace CGroundShockerAttack { enum class EState : u32; }
-namespace CInfesterShootAttack { enum class EState : u32; }
-namespace CLiquidPoolBaseComponent { enum class ELiquidType : u32; }
-namespace CLockOnMissileMovement { enum class SSubState : u32; }
-namespace CMeleeComponent { enum class EMeleeTrailFXType : u32; }
-namespace CNailongAIComponent { enum class EType : u32; }
-namespace CNailongThornsAttack { enum class EState : u32; }
-namespace CNailuggerAcidBallsAttack { enum class EState : u32; }
-namespace CNavMeshItemStage { enum class ESide : u32; }
-namespace CObsydomithonAttack { enum class EState : u32; }
-namespace CPerceptionModifierLogicAction { enum class EMode : u32; }
-namespace CRinkaUnitComponent { enum class ECentralUnitType : u32; }
-namespace CRinkaUnitComponent { enum class ERinkaType : u32; }
-namespace CSabotoruTurnInDoorAttack { enum class EState : u32; }
-namespace CSamusMagnetGloveMovementState { enum class ESurfaceType : u32; }
-namespace CSamusMovement { enum class EUpdateCollisionsPhaseOrder : u32; }
-namespace CSaveGameLogicAction { enum class EDestination : u32; }
-namespace CScourgeTongueSlashAttack { enum class EState : u32; }
-namespace CShakernautDoubleGroundShockAttack { enum class ESide : u32; }
-namespace CShakernautDoubleGroundShockAttack { enum class EState : u32; }
-namespace CShakernautPiercingLaserAttack { enum class ESide : u32; }
-namespace CShakernautPiercingLaserAttack { enum class EState : u32; }
-namespace CShelmitPlasmaRayAttack { enum class EAttackState : u32; }
-namespace CSideEnemyMovement { enum class EDir : u32; }
-namespace CSluggerSpitAttack { enum class EState : u32; }
-namespace CTakumakuDashAttack { enum class EState : u32; }
-namespace CThermalDeviceComponent { enum class EPipeGroup : u32; }
-namespace CTimelineComponent { enum class ENextPolicy : u32; }
-namespace CTriggerComponent { enum class EEvent : u32; }
-namespace CXParasiteAIComponent { enum class EXParasiteBehaviorType : u32; }
-namespace GUI::CGlobalMapComposition { enum class SState : u32; }
-namespace GUI::CMapMenuController { enum class SState : u32; }
-namespace SDropProbabilities { enum class SDir : u32; }
-namespace SDropProbabilities { enum class SType : u32; }
-namespace animtree::CAnimatedNodeDef { enum class EAnimNodeType : u32; }
-namespace base::animation { enum class EBlendFunction : u32; }
-namespace base::curves { enum class EInterpMode : u32; }
-namespace base::curves { enum class EKeysType : u32; }
-namespace base::curves { enum class ETimeType : u32; }
-namespace base::global::timeline { enum class ELayer : u32; }
-namespace base::input { enum class ERumbleType : u32; }
-namespace base::math { enum class EMaxAxis : u32; }
-namespace base::math { enum class ETransformSpace : u32; }
-namespace base::reflection { enum class EAttributeTarget : u32; }
-namespace base::reflection { enum class ECollectionAccessMode : u32; }
-namespace base::serialization { enum class EDeserializeCollectionElementMode : u32; }
+namespace CGroundShockerAttack { enum class EState : s32; }
+namespace CInfesterShootAttack { enum class EState : s32; }
+namespace CLiquidPoolBaseComponent { enum class ELiquidType : s32; }
+namespace CLockOnMissileMovement { enum class SSubState : s32; }
+namespace CMeleeComponent { enum class EMeleeTrailFXType : s32; }
+namespace CNailongAIComponent { enum class EType : s32; }
+namespace CNailongThornsAttack { enum class EState : s32; }
+namespace CNailuggerAcidBallsAttack { enum class EState : s32; }
+namespace CNavMeshItemStage { enum class ESide : s32; }
+namespace CObsydomithonAttack { enum class EState : s32; }
+namespace CPerceptionModifierLogicAction { enum class EMode : s32; }
+namespace CRinkaUnitComponent { enum class ECentralUnitType : s32; }
+namespace CRinkaUnitComponent { enum class ERinkaType : s32; }
+namespace CSabotoruTurnInDoorAttack { enum class EState : s32; }
+namespace CSamusMagnetGloveMovementState { enum class ESurfaceType : s32; }
+namespace CSamusMovement { enum class EUpdateCollisionsPhaseOrder : s32; }
+namespace CSaveGameLogicAction { enum class EDestination : s32; }
+namespace CScourgeTongueSlashAttack { enum class EState : s32; }
+namespace CShakernautDoubleGroundShockAttack { enum class ESide : s32; }
+namespace CShakernautDoubleGroundShockAttack { enum class EState : s32; }
+namespace CShakernautPiercingLaserAttack { enum class ESide : s32; }
+namespace CShakernautPiercingLaserAttack { enum class EState : s32; }
+namespace CShelmitPlasmaRayAttack { enum class EAttackState : s32; }
+namespace CSideEnemyMovement { enum class EDir : s32; }
+namespace CSluggerSpitAttack { enum class EState : s32; }
+namespace CTakumakuDashAttack { enum class EState : s32; }
+namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
+namespace CTimelineComponent { enum class ENextPolicy : s32; }
+namespace CTriggerComponent { enum class EEvent : s32; }
+namespace CXParasiteAIComponent { enum class EXParasiteBehaviorType : s32; }
+namespace GUI::CGlobalMapComposition { enum class SState : s32; }
+namespace GUI::CMapMenuController { enum class SState : s32; }
+namespace SDropProbabilities { enum class SDir : s32; }
+namespace SDropProbabilities { enum class SType : s32; }
+namespace animtree::CAnimatedNodeDef { enum class EAnimNodeType : s32; }
+namespace base::animation { enum class EBlendFunction : s32; }
+namespace base::curves { enum class EInterpMode : s32; }
+namespace base::curves { enum class EKeysType : s32; }
+namespace base::curves { enum class ETimeType : s32; }
+namespace base::global::timeline { enum class ELayer : s32; }
+namespace base::input { enum class ERumbleType : s32; }
+namespace base::math { enum class EMaxAxis : s32; }
+namespace base::math { enum class ETransformSpace : s32; }
+namespace base::reflection { enum class EAttributeTarget : s32; }
+namespace base::reflection { enum class ECollectionAccessMode : s32; }
+namespace base::serialization { enum class EDeserializeCollectionElementMode : s32; }
 namespace base::serialization { enum class EPersistence : u32; }
-namespace base::snd { enum class EAttenuationCurve : u32; }
-namespace base::snd { enum class ELowPassFilter : u32; }
-namespace base::snd { enum class EPositionalType : u32; }
-namespace base::snd { enum class EReverbIntensity : u32; }
-namespace base::snd { enum class ESndLogicId : u32; }
-namespace base::snd { enum class ESndPlayerId : u32; }
-namespace base::snd { enum class ESndType : u32; }
-namespace base::snd { enum class ESoundGroupIds : u32; }
-namespace base::snd { enum class ESoundSystemImGuiTabs : u32; }
-namespace behaviortree::CParallel { enum class EPolicy : u32; }
-namespace behaviortree::CScaredAction { enum class EState : u32; }
+namespace base::snd { enum class EAttenuationCurve : s32; }
+namespace base::snd { enum class ELowPassFilter : s32; }
+namespace base::snd { enum class EPositionalType : s32; }
+namespace base::snd { enum class EReverbIntensity : s32; }
+namespace base::snd { enum class ESndLogicId : s32; }
+namespace base::snd { enum class ESndPlayerId : s32; }
+namespace base::snd { enum class ESndType : s32; }
+namespace base::snd { enum class ESoundGroupIds : s32; }
+namespace base::snd { enum class ESoundSystemImGuiTabs : s32; }
+namespace behaviortree::CParallel { enum class EPolicy : s32; }
+namespace behaviortree::CScaredAction { enum class EState : s32; }
 namespace behaviortree::SCompareOperator { enum class Enum : u32; }
 namespace behaviortree::SStatus { enum class Enum : u32; }
-namespace cutscene { enum class EDevelopmentState : u32; }
-namespace cutscene { enum class ETakePlayMode : u32; }
+namespace cutscene { enum class EDevelopmentState : s32; }
+namespace cutscene { enum class ETakePlayMode : s32; }
 namespace darkness { enum class EDarknessPreset : u32; }
-namespace engine::scene::sceneItems { enum class EItemType : u32; }
-namespace engine::utils { enum class ELightPreset : u32; }
-namespace engine::utils { enum class EMaterialConstantColor : u32; }
-namespace game::curves { enum class EProcessorType : u32; }
+namespace engine::scene::sceneItems { enum class EItemType : s32; }
+namespace engine::utils { enum class ELightPreset : s32; }
+namespace engine::utils { enum class EMaterialConstantColor : s32; }
+namespace game::curves { enum class EProcessorType : s32; }
 namespace game::logic::collision { enum class EColMat : u32; }
 namespace gameeditor { enum class EEditorModeDataFlow : u32; }
-namespace gameeditor { enum class EPersistenceTarget : u32; }
-namespace media { enum class EMovieStatus : u32; }
-namespace msapi::api::idx { enum class EDataType : u32; }
-namespace msapi::api::idx { enum class EPrimitiveType : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
+namespace media { enum class EMovieStatus : s32; }
+namespace msapi::api::idx { enum class EDataType : s32; }
+namespace msapi::api::idx { enum class EPrimitiveType : s32; }
 namespace msapi::api::rs { enum class ERenderStateValue : u32; }
-namespace msapi::api::shdr { enum class EShaderType : u32; }
+namespace msapi::api::shdr { enum class EShaderType : s32; }
 namespace msapi::api::tex { enum class EArrangement : u32; }
 namespace msapi::api::tex { enum class EComponents : u32; }
 namespace msapi::api::tex { enum class EFiltering : u32; }
@@ -412,7 +412,7 @@ namespace msapi::api::types::stencilOp { enum class EStencilOp : u32; }
 namespace msapi::api::types::textureAddress { enum class ETextureAddress : u32; }
 namespace msapi::api::types::textureFilter { enum class ETextureFilter : u32; }
 namespace msapi::material { enum class ETranslucencyType : u32; }
-namespace navmesh { enum class ENavMeshGroup : u32; }
+namespace navmesh { enum class ENavMeshGroup : s32; }
 template <>
 const CType& base::reflection::ValueOps<base::animation::EBlendFunction>::TypeOf(const void*) { return g_unk_7101d4d5d0; }
 template struct base::reflection::ValueOps<base::animation::EBlendFunction>;
