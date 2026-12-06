@@ -1,7 +1,8 @@
 // CCharClassTweakActionBaseTrack unit (tools/tu_map.py, the name from reflection): a property setter.
 // The byte picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
-// kind 1) is stored doubled as a word at +0x24 of the object at 8. Returns an empty result of kind 2.
-// Names and layouts are placeholders.
+// kind 1) is stored doubled in the track's maintain_frame_mode: the setter of bMaintainFrameUsePercentage.
+// Returns an empty result of kind 2. The argument and result layouts are placeholders.
+#include "reflected/CCharClassTweakActionBaseTrack.h"
 #include "types.h"
 
 struct UnkValueSet_tab {
@@ -29,21 +30,16 @@ static inline T* PickArg_tab(UnkValueSource_tab* src) {
     return reinterpret_cast<T*>(src);
 }
 
-struct UnkTweakActionTrack_tab {
-    u8 unk_0x0[0x24];
-    u32 field_0x24;
-};
-
 struct UnkTweakActionTrackOwner_tab {
     u8 unk_0x0[8];
-    UnkTweakActionTrack_tab* target;
+    CCharClassTweakActionBaseTrack* target;
 };
 
 UnkResult_0x18_tab fn_7100d2c8d4(void* unused, UnkTweakActionTrackOwner_tab* owner, UnkValueSource_tab** source) {
     UnkValueSource_tab* src = *source;
-    UnkTweakActionTrack_tab* target = owner->target;
+    CCharClassTweakActionBaseTrack* target = owner->target;
     u8 value = *PickArg_tab<u8>(src);
-    target->field_0x24 = value << 1;
+    target->maintain_frame_mode = value << 1;
     UnkResult_0x18_tab result = {};
     result.kind_and_flag = 0x100000002;
     return result;

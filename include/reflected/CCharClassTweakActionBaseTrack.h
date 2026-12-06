@@ -26,7 +26,8 @@ public:
     struct refl_Description;
     ~CCharClassTweakActionBaseTrack() override;
     base::global::CStrId sAction;  // 0x18
-    u8 pad_0x20[0x8];
+    bool bMaintainFrame;  // 0x20: whether the action keeps the current frame instead of starting at fToFrame (the name is the reflected property's; the sibling tracks CCharClassMeleeFailActionTrack and CCharClassToStateTrack reflect a field of that name at the same offset)
+    u32 maintain_frame_mode;  // 0x24: how bMaintainFrame keeps the frame: 2 by percentage of the animation (bMaintainFrameUsePercentage), 0 by frame number (the name is inferred; no enum is reflected for it)
     f32 fToFrame;  // 0x28
     f32 fBlendTime;  // 0x2c
     TActionInsertFlagset oAditionalActionInsertFlags;  // 0x30
@@ -35,6 +36,8 @@ static_assert(sizeof(CCharClassTweakActionBaseTrack) == 0x38, "CCharClassTweakAc
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassTweakActionBaseTrack, sAction) == 0x18, "CCharClassTweakActionBaseTrack::sAction");
+static_assert(offsetof(CCharClassTweakActionBaseTrack, bMaintainFrame) == 0x20, "CCharClassTweakActionBaseTrack::bMaintainFrame");
+static_assert(offsetof(CCharClassTweakActionBaseTrack, maintain_frame_mode) == 0x24, "CCharClassTweakActionBaseTrack::maintain_frame_mode");
 static_assert(offsetof(CCharClassTweakActionBaseTrack, fToFrame) == 0x28, "CCharClassTweakActionBaseTrack::fToFrame");
 static_assert(offsetof(CCharClassTweakActionBaseTrack, fBlendTime) == 0x2c, "CCharClassTweakActionBaseTrack::fBlendTime");
 static_assert(offsetof(CCharClassTweakActionBaseTrack, oAditionalActionInsertFlags) == 0x30, "CCharClassTweakActionBaseTrack::oAditionalActionInsertFlags");
