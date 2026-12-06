@@ -4,39 +4,21 @@
 // are placeholders.
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/ActionInsertRequest.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
-#include "game/UnkTrackBlend_ovb0082.h"
 #include "game/UnkTrackOwner_ovb0082.h"
 #include "game/UnkTrackRecord_ovb0082.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-
-struct UnkTrackTime_ovb0082 {
-    u64 key;
-    f32 time;
-    u32 count;
-};
-
-// A track request (0x30 bytes): no id, the default time and blend descriptors, flag bit 0 set and an
-// all-bits mask.
-struct UnkTrackParams_ovb0082 {
-    s64 id;
-    UnkTrackTime_ovb0082 time;
-    UnkTrackBlend_ovb0082 blend;
-    u32 flags;
-    u32 mask;
-
-    __attribute__((always_inline)) UnkTrackParams_ovb0082(UnkTrackTime_ovb0082 time_, UnkTrackBlend_ovb0082 blend_,
-                                                          u32 mask_)
-        : id(-1), time(time_), blend(blend_), mask(mask_) { flags = 1; }
-    __attribute__((always_inline)) UnkTrackParams_ovb0082()
-        : UnkTrackParams_ovb0082(reinterpret_cast<const UnkTrackTime_ovb0082&>(g_unk_710164b958),
-                                 reinterpret_cast<const UnkTrackBlend_ovb0082&>(g_unk_7172769740),
-                                 base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>()) {}
-};
-static_assert(sizeof(UnkTrackParams_ovb0082) == 0x30, "layout");
+// The request these start from: no action, the default time and start, insert flag bit 0 and the all-flags
+// mask.
+static inline ActionInsertRequest DefaultRequest_ovb0082() {
+    ActionInsertRequest params(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               base::reflection::refl_GetEnumNot8<0x7101d57cb8, 0x7101d57cc8>());
+    params.insertFlags.bits = 1;
+    return params;
+}
 
 struct UnkMagnetTrackState_ovb0082 {
     u8 unk_0x0[0x30];
@@ -48,20 +30,20 @@ struct UnkMagnetTrackState_ovb0082 {
 extern const s64 g_unk_710164b3f8[3] __attribute__((visibility("hidden")));
 extern const s64 g_unk_710164b410[3] __attribute__((visibility("hidden")));
 
-UnkTrackParams_ovb0082 fn_71009ac4ac(UnkMagnetTrackState_ovb0082* self) {
-    UnkTrackParams_ovb0082 params;
+ActionInsertRequest fn_71009ac4ac(UnkMagnetTrackState_ovb0082* self) {
+    ActionInsertRequest params = DefaultRequest_ovb0082();
     if (static_cast<u32>(self->surface) <= 2)
-        params.id = g_unk_710164b3f8[self->surface];
+        params.action = g_unk_710164b3f8[self->surface];
     return params;
 }
 
-UnkTrackParams_ovb0082 fn_71009ac5f8(UnkMagnetTrackState_ovb0082* self) {
-    UnkTrackParams_ovb0082 params;
+ActionInsertRequest fn_71009ac5f8(UnkMagnetTrackState_ovb0082* self) {
+    ActionInsertRequest params = DefaultRequest_ovb0082();
     if (static_cast<u32>(self->surface) <= 2) {
-        params.id = g_unk_710164b410[self->surface];
+        params.action = g_unk_710164b410[self->surface];
         params.time.key = -1;
-        params.time.time = 0.4f;
-        params.time.count = 1;
+        params.time.time.value = 0.4f;
+        params.time.time.unit = 1;
     }
     UnkTrackQuery query = {fn_7100d28cc8(), nullptr, -1.0f};
     if (fn_710117b08c(self->owner->animation, &query))

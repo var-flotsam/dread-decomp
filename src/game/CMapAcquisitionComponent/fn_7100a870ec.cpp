@@ -4,6 +4,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "../UnkSmRequest_A5_b73.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrabComponent.h"
 #include "game/CSamusInteractMovementState/CParams.h"
@@ -30,39 +31,24 @@ struct UnkMoveTarget_la870ec {
 };
 static_assert(__builtin_offsetof(UnkMoveTarget_la870ec, machine) == 0x2cf8, "layout");
 
-struct UnkAccessDesc_la870ec {
-    u64 a, b;
-};
-struct __attribute__((packed, aligned(4))) UnkTrackBlend_la870ec {
-    u64 kind;
-    f32 value;
-};
 typedef u64 UnkU64Align4_la870ec __attribute__((aligned(4)));
 
-struct UnkMoveTransition_la870ec {
-    s64 id;
-    UnkAccessDesc_la870ec desc;
-    UnkTrackBlend_la870ec blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_la870ec(UnkAccessDesc_la870ec d, UnkTrackBlend_la870ec b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_la870ec()
-        : UnkMoveTransition_la870ec(*reinterpret_cast<const UnkAccessDesc_la870ec*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend_la870ec*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_la870ec() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 struct UnkAccessParams_la870ec {
     void** vtable;
-    UnkMoveTransition_la870ec transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_la870ec field_0x3c;
     u32 field_0x44;
 
     UnkAccessParams_la870ec()
-        : vtable(reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10)), transition() {
+        : vtable(reinterpret_cast<void**>(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10)),
+          request(DefaultRequest_la870ec()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;

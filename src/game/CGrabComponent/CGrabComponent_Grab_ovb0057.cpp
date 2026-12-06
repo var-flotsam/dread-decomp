@@ -14,6 +14,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CActorComponent.h"
 #include "game/CBombGun.h"
 #include "game/CComponent.h"
@@ -39,12 +40,6 @@ void fn_71010ff850(void* target, bool flag, void* arg);
 bool fn_710119dc88(UnkSubAreaGuiCache* self, void* actor, bool flag);
 
 extern u8 g_unk_7172a09100[] __attribute__((visibility("hidden")));
-
-// As in src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp.
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
 
 // A zero whose constructor isn't constexpr, so the static is guarded (as
 // src/game/CUsableComponent/fn_7100a9e244.cpp's).

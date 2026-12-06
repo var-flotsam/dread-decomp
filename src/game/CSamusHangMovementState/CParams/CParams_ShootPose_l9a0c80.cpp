@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CHyperBeamGun.h"
@@ -35,28 +36,12 @@ struct UnkHangParams_l9a0c80 {
     UnkHangOwner_l9a0c80* owner;  // 0x30
 };
 
-struct UnkHangBlend_l9a0c80 {
-    u64 kind;
-    u32 value;
-};
-
-struct UnkHangRequest_l9a0c80 {
-    u64 hash;
-    s64 id;            // 0x8
-    f32 blend_time;    // 0x10
-    u32 mode;          // 0x14
-    u64 blend_kind;    // 0x18
-    u32 blend_value;   // 0x20
-    u32 flags;         // 0x24
-    u32 mask;          // 0x28
-};
-
 // The track that fills the request in.
 struct UnkHangTrack_l9a0c80 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkHangRequest_l9a0c80* request);
+    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 inline const UnkFlags_SpitSend& UnkNone_l9a0c80() {
@@ -85,20 +70,10 @@ void fn_71009a0c80(UnkHangParams_l9a0c80* self) {
     if (fn_710117b348(animation, fn_7100c2f4bc()))
         return;
 
-    const UnkHangBlend_l9a0c80* blend = reinterpret_cast<const UnkHangBlend_l9a0c80*>(&g_unk_7172769740);
     u32 flags = UnkNone_l9a0c80().value;
-    u64 kind = blend->kind;
-    u32 value = blend->value;
+    UnkTrackBlend start = ActionInsertRequest::DefaultStart();
     u32 mask = UnkAll_SpitSend().value;
-    UnkHangRequest_l9a0c80 request;
-    request.hash = 0x0addd0f24aa5f054;
-    request.id = -1;
-    request.blend_time = 0.12f;
-    request.mode = 1;
-    request.blend_kind = kind;
-    request.blend_value = value;
-    request.flags = flags;
-    request.mask = mask;
+    ActionInsertRequest request(0x0addd0f24aa5f054, UnkS16{(u64)-1, {0.12f, 1}}, start, flags, mask);
 
     UnkTrackQuery query = {fn_7100c5bb9c(), nullptr, -1.0f};
     if (fn_710117b08c(animation, &query))
