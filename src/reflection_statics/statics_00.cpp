@@ -6,7 +6,7 @@ using base::reflection::CClass;
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
 using base::reflection::UnkReflRegistryItem;
-using base::reflection::UnkReflRegistryMap;
+using base::reflection::PropertyBlackboardIds;
 base::reflection::ReflectedObject* fn_710023341c(void* owner, const base::global::CStrId& name);
 base::reflection::ReflectedObject* fn_710023348c(void* owner, const base::global::CStrId& name);
 bool fn_710009d50c(const base::reflection::CClass* cls, const base::reflection::CClass* base);
@@ -180,8 +180,8 @@ extern u8 g_unk_710164a800;
 extern u8 g_unk_710164ae40;
 extern u8 g_unk_710164b958;
 extern u8 g_unk_7172769740;
-void fn_71004f1558(base::reflection::UnkReflRegistryMap::Value** values, u32 n);
-void fn_71004f1748(base::reflection::UnkReflRegistryMap::Value* value, base::reflection::UnkReflRegistryItem* item, const base::global::CStrId& name);
+void fn_71004f1558(base::reflection::PropertyBlackboardIds::Value** values, u32 n);
+void fn_71004f1748(base::reflection::PropertyBlackboardIds::Value* value, base::reflection::UnkReflRegistryItem* item, const base::global::CStrId& name);
 struct UnkRefl_fn_7100005070;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100005070> {
@@ -1470,8 +1470,8 @@ struct UnkRefl_fn_71004f0648;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71004f0648> {
     using Registry = UnkRefl_fn_71004f1338;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71004f0dbc;
 template <>
@@ -2348,8 +2348,8 @@ struct UnkRefl_fn_71007591e0;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71007591e0> {
     using Registry = UnkRefl_fn_710075d124;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_710075a0c0;
 template <>
@@ -2386,8 +2386,8 @@ struct UnkRefl_fn_710077018c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710077018c> {
     using Registry = UnkRefl_fn_71007798d0;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_710077368c;
 template <>
@@ -2463,8 +2463,8 @@ struct UnkRefl_fn_71007b0240;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71007b0240> {
     using Registry = UnkRefl_fn_71007b16c0;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71007b1300;
 template <>
@@ -2481,8 +2481,8 @@ struct UnkRefl_fn_71007b24f4;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71007b24f4> {
     using Registry = UnkRefl_fn_71007b4824;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71007b4170;
 template <>
@@ -2703,8 +2703,8 @@ struct UnkRefl_fn_71007dbf44;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71007dbf44> {
     using Registry = UnkRefl_fn_71007dca34;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71007dc6f8;
 template <>
@@ -2736,8 +2736,8 @@ struct UnkRefl_fn_71007e1408;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71007e1408> {
     using Registry = UnkRefl_fn_71007e53d0;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71007e4924;
 template <>
@@ -2886,8 +2886,8 @@ struct UnkRefl_fn_710082248c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710082248c> {
     using Registry = UnkRefl_fn_71008230c8;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_7100822cbc;
 template <>
@@ -2967,8 +2967,8 @@ struct UnkRefl_fn_710082dc7c;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_710082dc7c> {
     using Registry = UnkRefl_fn_710082ec70;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_710082e510;
 template <>
@@ -3096,8 +3096,8 @@ struct UnkRefl_fn_71008783a8;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_71008783a8> {
     using Registry = UnkRefl_fn_7100878ac0;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_7100878898;
 template <>
@@ -3150,8 +3150,8 @@ struct UnkRefl_fn_7100882970;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100882970> {
     using Registry = UnkRefl_fn_7100883c28;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71008836ec;
 template <>
@@ -3241,8 +3241,8 @@ struct UnkRefl_fn_7100890754;
 template <>
 struct base::reflection::UnkReflStatic<UnkRefl_fn_7100890754> {
     using Registry = UnkRefl_fn_7100893ae8;
-    static void grow(UnkReflRegistryMap::Value** v, u32 n) { fn_71004f1558(v, n); }
-    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
+    static void grow(PropertyBlackboardIds::Value** v, u32 n) { fn_71004f1558(v, n); }
+    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, const base::global::CStrId& n) { fn_71004f1748(v, i, n); }
 };
 struct UnkRefl_fn_71008922f0;
 template <>
@@ -3478,7 +3478,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71004ee92c>(void*);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTypedHidden<UnkRefl_fn_71004eea08>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71004ef0a8>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71004f0648>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71004f0648>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71004f0dbc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71004f0f04>();
 template void base::reflection::refl_Register<UnkRefl_fn_71004f1338>(void*);
@@ -3623,14 +3623,14 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100751520>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007517dc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100752958>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007591e0>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007591e0>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710075a0c0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_710075a1d4>();
 template void base::reflection::refl_Register<UnkRefl_fn_710075d124>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007635e0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100768620>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100769e4c>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710077018c>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_710077018c>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710077368c>(void*);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100774014>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100776398>();
@@ -3643,10 +3643,10 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007a06a0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007aa814>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007af0f0>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007b0240>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007b0240>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71007b1300>();
 template void base::reflection::refl_Register<UnkRefl_fn_71007b16c0>(void*);
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007b24f4>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007b24f4>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007b4170>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71007b4284>();
 template void base::reflection::refl_Register<UnkRefl_fn_71007b4824>(void*);
@@ -3682,13 +3682,13 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71007d74b0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007d75a8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007db3a4>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007dbf44>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007dbf44>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007dc6f8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71007dc80c>();
 template void base::reflection::refl_Register<UnkRefl_fn_71007dca34>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007ddcdc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007df8f4>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007e1408>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007e1408>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71007e4924>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71007e4fc8>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71007e50dc>();
@@ -3713,7 +3713,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100813560>();
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710081c4a8>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710081c6ac>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710082248c>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_710082248c>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100822cbc>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100822dd4>();
 template void base::reflection::refl_Register<UnkRefl_fn_71008230c8>(void*);
@@ -3728,7 +3728,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710082bd74>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710082c4d0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710082cfa0>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_710082dc7c>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_710082dc7c>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_710082e510>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710082e868>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_710082e97c>();
@@ -3749,7 +3749,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710087649c>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100876bf4>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008779e8>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71008783a8>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71008783a8>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100878898>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100878ac0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710087a070>();
@@ -3759,7 +3759,7 @@ template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRe
 template void base::reflection::refl_SendTypeId<UnkRefl_fn_7100880840>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100880cc0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008817c4>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100882970>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100882970>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008836ec>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_7100883840>();
 template void base::reflection::refl_Register<UnkRefl_fn_7100883c28>(void*);
@@ -3770,7 +3770,7 @@ template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<Unk
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100888d80>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_7100889ed0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_710088c7a8>();
-template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100890754>(base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100890754>(base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 template base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_71008922f0>(void*);
 template const base::global::CStrId& base::reflection::refl_GetStaticStrId<UnkRefl_fn_71008927a0>();
 template const base::global::CStrId& base::reflection::refl_GetStaticStrIdCopy<UnkRefl_fn_71008928b4>();

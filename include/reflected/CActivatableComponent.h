@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/reflection/PropertyBlackboardIds.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,6 +27,14 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CActivatableComponent() override;
-    u8 pad_0x3d[0x43];
+    base::reflection::PropertyBlackboardIds blackboard_ids;  // 0x40: the blackboard ids of the unit's registered properties, under the owner's name (the name is inferred)
+    bool loaded;  // 0x78: set once the component has read its state from the blackboard (the name is inferred)
+    f32 activation;  // 0x7c: how far the component is activated, 1.0 when fully (the name is inferred)
 };
 static_assert(sizeof(CActivatableComponent) == 0x80, "CActivatableComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CActivatableComponent, blackboard_ids) == 0x40, "CActivatableComponent::blackboard_ids");
+static_assert(offsetof(CActivatableComponent, loaded) == 0x78, "CActivatableComponent::loaded");
+static_assert(offsetof(CActivatableComponent, activation) == 0x7c, "CActivatableComponent::activation");
+#pragma GCC diagnostic pop

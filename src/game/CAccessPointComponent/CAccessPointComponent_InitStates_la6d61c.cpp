@@ -9,8 +9,8 @@
 using base::global::CStrId;
 
 struct UnkRefl_fn_7100a6d894;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a6d894>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a6d894>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 struct UnkStateObject;
 
@@ -85,7 +85,7 @@ struct UnkAp_la6d61c {
     UnkApMachine_la6d61c machine;  // 0x5e8
     UnkApState_la6d61c states[4];  // 0x6a0
     u8 pad_0x860[0x928 - 0x860];
-    base::reflection::UnkReflRegistryMap registry;  // 0x928
+    base::reflection::PropertyBlackboardIds registry;  // 0x928
 };
 static_assert(__builtin_offsetof(UnkAp_la6d61c, states) == 0x6a0, "layout");
 static_assert(__builtin_offsetof(UnkAp_la6d61c, registry) == 0x928, "layout");
@@ -105,5 +105,5 @@ void CAccessPointComponent_InitStates(UnkAp_la6d61c* self) {
     Bind(self, &self->states[3], fn_7100a743b4, fn_7100a743b8, fn_7100a743bc);
     Bind(self, &self->states[2], fn_7100a743c0, fn_7100a743cc, fn_7100a743d8);
 
-    base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a6d894>(&self->registry, CStrId(self->info->name));
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a6d894>(&self->registry, CStrId(self->info->name));
 }

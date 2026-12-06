@@ -8,8 +8,8 @@
 using base::global::CStrId;
 
 struct UnkRefl_fn_71007b24f4;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007b24f4>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007b24f4>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 void fn_71007b4c60();
 void fn_71007b4c64();
@@ -73,7 +73,7 @@ struct UnkValve_l7b2334 {
     UnkValveMachine_l7b2334 machine;   // 0x40
     UnkValveState_l7b2334 states[3];   // 0xf0
     u8 pad_0x240[0x258 - 0x240];
-    base::reflection::UnkReflRegistryMap registry;  // 0x258
+    base::reflection::PropertyBlackboardIds registry;  // 0x258
 };
 static_assert(__builtin_offsetof(UnkValve_l7b2334, states) == 0xf0, "layout");
 static_assert(__builtin_offsetof(UnkValve_l7b2334, registry) == 0x258, "layout");
@@ -90,5 +90,5 @@ void CCharClassEmmyValveComponent_InitStateMachineAndRegistry(UnkValve_l7b2334* 
     Bind(self, &self->states[1], fn_71007b4c68, fn_71007b4c6c);
     Bind(self, &self->states[2], fn_71007b4c70, fn_71007b4c74);
 
-    base::reflection::refl_RegistryMapInit<UnkRefl_fn_71007b24f4>(&self->registry, CStrId(self->info->name));
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71007b24f4>(&self->registry, CStrId(self->info->name));
 }

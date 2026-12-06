@@ -54,7 +54,7 @@ REFERENCES = {
     "strid_copy": 0x71004F0F04,  # refl_GetStaticStrIdCopy
     "find": 0x7100286AD4,  # refl_FindTyped
     "register": 0x71004F1338,  # refl_Register
-    "registry_map": 0x71004F0648,  # refl_RegistryMapInit (uses the registry of fn_71004f1338)
+    "registry_map": 0x71004F0648,  # refl_InitPropertyBlackboardIds (uses the registry of fn_71004f1338)
     # A static string id with internal linkage (a plain function; object and guard adjacent).
     "strid_local": 0x7100304140,
     "send_type_id": 0x71003D3CF8,  # refl_SendTypeId
@@ -229,8 +229,8 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
         if len(calls) != 2 or "guard" not in f:
             return None
         construct, grow = calls
-        decls |= {f"void fn_{grow:x}(base::reflection::UnkReflRegistryMap::Value** values, u32 n);",
-                  f"void fn_{construct:x}(base::reflection::UnkReflRegistryMap::Value* value, "
+        decls |= {f"void fn_{grow:x}(base::reflection::PropertyBlackboardIds::Value** values, u32 n);",
+                  f"void fn_{construct:x}(base::reflection::PropertyBlackboardIds::Value* value, "
                   f"base::reflection::UnkReflRegistryItem* item, const base::global::CStrId& name);"}
         reg = registries.get(f["guard"])
         if reg is not None:
@@ -239,12 +239,12 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
             head += [f"    using Registry = {tag};", f"    static constexpr u32 flags = {f['flags']:#x};"]
         else:
             return None
-        return head + ["    static void grow(UnkReflRegistryMap::Value** v, u32 n) "
+        return head + ["    static void grow(PropertyBlackboardIds::Value** v, u32 n) "
                        f"{{ fn_{grow:x}(v, n); }}",
-                       "    static void construct(UnkReflRegistryMap::Value* v, UnkReflRegistryItem* i, "
+                       "    static void construct(PropertyBlackboardIds::Value* v, UnkReflRegistryItem* i, "
                        f"const base::global::CStrId& n) {{ fn_{construct:x}(v, i, n); }}", "};",
-                       f"template bool base::reflection::refl_RegistryMapInit<{tag}>("
-                       "base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);"]
+                       f"template bool base::reflection::refl_InitPropertyBlackboardIds<{tag}>("
+                       "base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);"]
     if kind == "strid_copy":
         if "source" not in f:
             return None
@@ -291,7 +291,7 @@ def emit(kind: str, addr: int, f: dict, decls: set[str], registries: dict[int, i
 
 PRELUDE = ['#include "base/reflection/UnkReflStatics.h"', "using base::reflection::CClass;",
            "using base::reflection::CType;", "using base::reflection::ReflectedObject;",
-           "using base::reflection::UnkReflRegistryItem;", "using base::reflection::UnkReflRegistryMap;"]
+           "using base::reflection::UnkReflRegistryItem;", "using base::reflection::PropertyBlackboardIds;"]
 
 # Game code that sends a u32 under a hash (fn_7101176690, with the type id's statics inlined):
 # a short chain of loads from `self` (optionally null-checked) gives the target, the hash is a

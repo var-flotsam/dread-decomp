@@ -23,7 +23,7 @@ using base::global::CStrId;
 
 // The activatable base, as CCharClassActivatableComponent_b48.cpp defines it.
 struct UnkActivatable_b48;
-void fn_7100878680(UnkActivatable_b48* self, bool enabled);
+void CActivatableComponent_StoreEnabledToBlackboard(UnkActivatable_b48* self, bool enabled);
 
 // The id of `name` within the property's qualified name (the name built on first use, as
 // src/game/CAbilityShinespark/CAbilityShinespark_Glow_ovb0045.cpp's SubId).
@@ -46,7 +46,7 @@ struct UnkHeatRoom_b49 {
 
 void CHeatRoomComponent_SetEnabledAndSaveToBlackboard(UnkHeatRoom_b49* self, bool on) {
     bool value = on;
-    fn_7100878680((UnkActivatable_b48*)self, on);
+    CActivatableComponent_StoreEnabledToBlackboard((UnkActivatable_b48*)self, on);
     UnkGameManager* manager = g_unk_7101d47310;
     if (!fn_710024fb2c((UnkActivatable_b48*)self) || manager->field_0x968.field_0xe8)
         return;

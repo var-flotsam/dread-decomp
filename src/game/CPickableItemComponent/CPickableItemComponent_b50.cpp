@@ -17,8 +17,8 @@
 extern u64 g_unk_717273ffc0 __attribute__((visibility("hidden")));
 void fn_71009cd5c4(char*);
 struct UnkRefl_fn_71009d023c;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_71009d023c>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 void fn_71009d0184(char* self) {
     fn_71009cd5c4(self);
@@ -36,8 +36,8 @@ void fn_71009d0184(char* self) {
         u.id.data = d;
         if (&g_string_pool->empty != d)
             ++d->ref_count;
-        base::reflection::refl_RegistryMapInit<UnkRefl_fn_71009d023c>(
-            reinterpret_cast<base::reflection::UnkReflRegistryMap*>(m), u.id);
+        base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_71009d023c>(
+            reinterpret_cast<base::reflection::PropertyBlackboardIds*>(m), u.id);
     }
 }
 

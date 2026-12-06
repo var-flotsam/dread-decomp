@@ -9,8 +9,8 @@
 using base::global::CStrId;
 
 struct UnkRefl_fn_7100a09710;
-extern template bool base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a09710>(
-    base::reflection::UnkReflRegistryMap*, const base::global::CStrId&);
+extern template bool base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a09710>(
+    base::reflection::PropertyBlackboardIds*, const base::global::CStrId&);
 
 struct UnkSmTimer_A6_b62;
 void fn_7100a0d4f4(UnkSmTimer_A6_b62* self);
@@ -93,8 +93,7 @@ struct UnkWap_la09348 {
     UnkWapMachine_la09348 machine;  // 0x180
     UnkWapState_la09348 states[7];  // 0x230
     u8 pad_0x540[0x560 - 0x540];
-    base::reflection::UnkReflRegistryMap registry;  // 0x560
-    u8 pad_0x590[0x598 - 0x590];
+    base::reflection::PropertyBlackboardIds registry;  // 0x560
     UnkWapNamed_la09348* named;  // 0x598
     u64 name_hash;  // 0x5a0
 };
@@ -120,6 +119,6 @@ void CWeightActivatedPlatformSmartObjectComponent_InitStates(UnkWap_la09348* sel
     self->machine.Add(&self->states[5]);
     self->states[5].field_0x30 = {self, fn_7100a0d714};
 
-    base::reflection::refl_RegistryMapInit<UnkRefl_fn_7100a09710>(&self->registry, CStrId(self->info->name));
+    base::reflection::refl_InitPropertyBlackboardIds<UnkRefl_fn_7100a09710>(&self->registry, CStrId(self->info->name));
     self->name_hash = self->named->name.data->Key();
 }

@@ -53,7 +53,7 @@ struct UnkActivatable_b48 {
     f32 enabled;
 };
 
-void fn_7100878680(UnkActivatable_b48* self, bool enabled) {
+void CActivatableComponent_StoreEnabledToBlackboard(UnkActivatable_b48* self, bool enabled) {
     UnkGameManager* manager = g_unk_7101d47310;
     bool value = enabled;
     if (manager->field_0x968.field_0xe8 || !fn_710024fb2c(self))
@@ -75,7 +75,7 @@ void fn_7100878680(UnkActivatable_b48* self, bool enabled) {
     self->enabled = value ? 1.0f : 0.0f;
 }
 
-void fn_7100878570(UnkActivatable_b48* self) {
+void CActivatableComponent_LoadEnabledFromBlackboard(UnkActivatable_b48* self) {
     self->loaded = true;
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;

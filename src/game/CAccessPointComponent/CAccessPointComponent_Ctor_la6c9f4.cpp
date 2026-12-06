@@ -100,8 +100,7 @@ struct UnkAp_la6c9f4 {
     bool field_0x91c;
     bool field_0x91d;
     f32 field_0x920;
-    base::reflection::UnkReflRegistryMap registry;  // 0x928
-    u8 pad_0x958[0x960 - 0x958];
+    base::reflection::PropertyBlackboardIds registry;  // 0x928
     u64 field_0x960;
     u64 field_0x968;
     u32 field_0x970;

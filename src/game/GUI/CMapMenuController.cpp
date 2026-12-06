@@ -135,8 +135,8 @@ void fn_7100b414f8(UnkMapMenuController* self) {
         UnkGuiObj* widget = fn_7100b4190c(self, key, m->name);
         bool shown = false;
         {
-            alignas(8) u8 property[sizeof(base::reflection::UnkReflRegistryMap::Value)];
-            fn_71004f1748(reinterpret_cast<base::reflection::UnkReflRegistryMap::Value*>(property),
+            alignas(8) u8 property[sizeof(base::reflection::PropertyBlackboardIds::Value)];
+            fn_71004f1748(reinterpret_cast<base::reflection::PropertyBlackboardIds::Value*>(property),
                           reinterpret_cast<base::reflection::UnkReflRegistryItem*>(g_unk_7172753148), *key);
             CStrId* name = reinterpret_cast<CStrId*>(property);
             if (CBlackboard::CSection* s = fn_7101047270(&gm->field_0x968, section))

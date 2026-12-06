@@ -59,8 +59,8 @@ struct UnkMapAcquisition_la84d78 {
     bool field_0x7b8;
     bool field_0x7b9;
     u8 pad_0x7ba[0x7c0 - 0x7ba];
-    base::reflection::UnkReflRegistryMap registry;  // 0x7c0
-    u8 pad_0x7f0[0x800 - 0x7f0];
+    base::reflection::PropertyBlackboardIds registry;  // 0x7c0
+    u8 pad_0x7f8[0x800 - 0x7f8];
     u64 field_0x800;
     f32 field_0x808;
     u32 field_0x80c;

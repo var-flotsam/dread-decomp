@@ -17,7 +17,7 @@
 #include "types.h"
 
 using base::global::CStrId;
-using base::reflection::UnkReflRegistryMap;
+using base::reflection::PropertyBlackboardIds;
 
 extern UnkProperty g_unk_717271a040;
 
@@ -64,8 +64,7 @@ struct UnkDemolitionBlock_l7b046c {
     u8 pad_0x0[0x30];
     void* owner;  // 0x30
     u8 pad_0x38[0x48];
-    UnkReflRegistryMap properties;  // 0x80
-    u8 pad_0xb0[0x8];
+    PropertyBlackboardIds properties;  // 0x80
     bool used;  // 0xb8
     bool field_0xb9;
     u8 pad_0xba[0x26];
@@ -79,7 +78,7 @@ static_assert(__builtin_offsetof(UnkDemolitionBlock_l7b046c, holders_0xe0) == 0x
 static_assert(__builtin_offsetof(UnkDemolitionBlock_l7b046c, holders_0x108) == 0x108, "layout");
 
 // The name of `property` in the map's values (the value past the last when the map lacks it).
-static inline const CStrId* FindName(UnkReflRegistryMap* map, const UnkProperty& property) {
+static inline const CStrId* FindName(PropertyBlackboardIds* map, const UnkProperty& property) {
     u64 index = 0;
     u32 count = map->count;
     if (count) {
