@@ -142,7 +142,7 @@ bool fn_71009a0f30(UnkHangParams_l9a0f30* self, const u8* request) {
     if (!player)
         return false;
     UnkInventory* inventory = self->owner->inventory;
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_717275a8d8);
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_717275a8d8);
     if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
         fn_7100ae9a10(&qid, ItemSource(g_unk_717275a8d8), g_empty_str_id);
     if (!fn_71011428bc(inventory, qid))

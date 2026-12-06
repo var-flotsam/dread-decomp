@@ -19,7 +19,7 @@ void* fn_7100df6d84(UnkGameManager* gm);
 // The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.
 struct UnkProtoNamedId_A3_b66 : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };
 
 bool CEmmyProtoAIComponent_IsGrabTutoNotLaunched() {

@@ -124,7 +124,7 @@ struct UnkTileGroupComponent_l759440 {
 
 // The property's id, built on first use.
 inline const CStrId& PropertyId(UnkPropertyEx<>& property) {
-    UnkQualifiedId& id = ItemQualifiedId(property);
+    CGameBBPropID& id = ItemQualifiedId(property);
     if (id.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&id, ItemSource(property), g_empty_str_id);
     return id.id;

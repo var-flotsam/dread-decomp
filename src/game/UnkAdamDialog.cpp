@@ -59,7 +59,7 @@ struct UnkAdamDialog {
 };
 static_assert(__builtin_offsetof(UnkAdamDialog, field_0x98) == 0x98, "UnkAdamDialog placeholder layout");
 
-static inline const UnkQualifiedId& Qid(UnkDialogDef& def) {
+static inline const CGameBBPropID& Qid(UnkDialogDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
@@ -94,7 +94,7 @@ void fn_7100fb89b4(UnkAdamDialog* owner, const CStrId& key, void* arg2, const CS
     s32 mode = 2;
     CBlackboard* blackboard = reinterpret_cast<CBlackboard*>(reinterpret_cast<char*>(g_unk_7101d47310) + 0x820);
     const CStrId& section = *reinterpret_cast<CStrId*>(GameManagerIdTable().pad_0x0 + 0x2050);
-    const UnkQualifiedId& name = Qid(reinterpret_cast<UnkDialogDef&>(g_unk_7172759b50));
+    const CGameBBPropID& name = Qid(reinterpret_cast<UnkDialogDef&>(g_unk_7172759b50));
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395a30(s, &name, &mode);
     UnkDialogHolder_fb89b4* holder =

@@ -86,8 +86,8 @@ static inline const CStrId& IdTableKey(u32 offset) {
     return *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0x0 + offset);
 }
 
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -105,11 +105,11 @@ static inline bool Equal(const CRntString& a, const CRntString& b) {
 }
 
 // Stores a string under `name` in a blackboard section.
-static inline void SetString(CBlackboard::CSection* section, const UnkQualifiedId& name, CRntString* value) {
+static inline void SetString(CBlackboard::CSection* section, const CGameBBPropID& name, CRntString* value) {
     UnkTypedValue v;
     v.type = base::reflection::ValueType<CRntString>();
     v.value = value;
-    fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+    fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
@@ -140,7 +140,7 @@ void fn_7100afa6ec(UnkContinueGameButton_lafa6ec* self) {
             FormatUuid(text, nn::util::GenerateUuid());
             {
                 const CStrId& section = IdTableKey(0x1148);
-                const UnkQualifiedId& name = Qid(g_unk_71727594b8);
+                const CGameBBPropID& name = Qid(g_unk_71727594b8);
                 CRntString value(text);
                 if (CBlackboard::CSection* s = fn_71010472e0(profile, section)) {
                     if (!profile->field_0xe8) {
@@ -163,7 +163,7 @@ void fn_7100afa6ec(UnkContinueGameButton_lafa6ec* self) {
         FormatUuid(text, nn::util::GenerateUuid());
         {
             const CStrId& section = IdTableKey(0x1148);
-            const UnkQualifiedId& name = Qid(g_unk_71727594b8);
+            const CGameBBPropID& name = Qid(g_unk_71727594b8);
             CRntString value(text);
             if (CBlackboard::CSection* s = fn_71010472e0(profile, section)) {
                 if (!profile->field_0xe8) {

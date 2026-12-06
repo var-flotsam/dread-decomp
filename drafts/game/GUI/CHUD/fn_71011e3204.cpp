@@ -76,8 +76,8 @@ struct UnkPowerBombAnim_3204 {
 };
 static_assert(sizeof(UnkPowerBombAnim_3204) == 0x30, "UnkPowerBombAnim_3204 layout");
 
-static inline UnkQualifiedId& Qid_3204(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_3204(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

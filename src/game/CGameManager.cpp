@@ -392,7 +392,7 @@ void fn_7100df026c(UnkGameManager* self, const CFilePathStrId& path) {
 
 using base::global::StrIdBase;
 
-static inline const UnkQualifiedId& Qid(UnkGameManagerDef& def) {
+static inline const CGameBBPropID& Qid(UnkGameManagerDef& def) {
     if (def.qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&def.qid, &def, base::global::CStrId::Empty());
     return def.qid;
@@ -436,14 +436,14 @@ static inline bool CutsceneSeen(CBlackboard* blackboard, u32* count) {
 // Sets the GAME_PROGRESS flag g_unk_71727591b8 names, unless the blackboard is locked.
 static inline void SetProgressFlag(CBlackboard* blackboard) {
     static CStrId s_progress("GAME_PROGRESS", true);
-    const UnkQualifiedId& name = Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_71727591b8));
+    const CGameBBPropID& name = Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_71727591b8));
     bool value = true;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, s_progress)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = &value;
-            fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
@@ -854,14 +854,14 @@ s32 fn_7100df99f8(UnkGameManager* self, u32 mode, const UnkLoadCallback* callbac
             CBlackboard* blackboard = &load->field_0x968;
             {
                 UnkGameManagerIdTable& table = GameManagerIdTable();
-                const UnkQualifiedId& name = Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758c30));
+                const CGameBBPropID& name = Qid(reinterpret_cast<UnkGameManagerDef&>(g_unk_7172758c30));
                 s32 value = 0;
                 if (CBlackboard::CSection* section = fn_71010472e0(blackboard, *reinterpret_cast<CStrId*>(table.pad_0x0 + 0x1148))) {
                     if (!blackboard->field_0xe8) {
                         UnkTypedValue v;
                         v.type = base::reflection::ValueType<s32>();
                         v.value = &value;
-                        fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+                        fn_7100332c80(section, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
                     }
                 }
             }
@@ -1207,27 +1207,27 @@ struct UnkGameManagerProfileValues {
 };
 static_assert(__builtin_offsetof(UnkGameManagerProfileValues, field_0x29b8) == 0x29b8, "UnkGameManagerProfileValues placeholder layout");
 
-static inline const UnkQualifiedId& DefId(UnkPropertyEx<>& def) {
+static inline const CGameBBPropID& DefId(UnkPropertyEx<>& def) {
     return Qid(reinterpret_cast<UnkGameManagerDef&>(def));
 }
 // Sets the value `name` names in the section `section` names (created when there is none) to
 // `value` of type `type`, unless the blackboard is locked.
 template <class T>
-static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetValue(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                             const base::reflection::CType* (*type)(), const T& value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = type();
             v.value = const_cast<T*>(&value);
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
 static inline const base::reflection::CType* TRntString128Type() {
     return reinterpret_cast<const base::reflection::CType*>(fn_710009fb38());
 }
-static inline void GetFloat(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name, f32* out) {
+static inline void GetFloat(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name, f32* out) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395b34(s, &name, out);
 }
@@ -1269,7 +1269,7 @@ void fn_7100dfc638(UnkGameManager* self, CBlackboard* blackboard, const CRntStri
     CStrId section = TableId(0x1bd0);
     if (StringBuffer_Differs(reinterpret_cast<char*>(const_cast<CRntString*>(name)), "[MANTAIN]")) {
         UnkBufferString<0x100, g_inline_string_256_allocator_vtable> current(g_empty_text);
-        const UnkQualifiedId& id = DefId(g_unk_7172759a90);
+        const CGameBBPropID& id = DefId(g_unk_7172759a90);
         if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
             fn_7100395c38(s, &id, current.Str());
         if (CRntString_KeysDiffer(current.Str(), name))

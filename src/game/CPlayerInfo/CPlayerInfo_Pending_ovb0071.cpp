@@ -133,15 +133,15 @@ static inline void* Manager_ovb0071() {
     return manager;
 }
 
-static inline const UnkQualifiedId& GetQualifiedId_ovb0071(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_ovb0071(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
 }
 
 bool CPlayerInfo_RefreshHasItemFlagOnMessage(UnkPlayerInfo_ovb0071* self, UnkPlayerInfoMsg_ovb0071 msg) {
-    const UnkQualifiedId& item = GetQualifiedId_ovb0071(g_unk_717275a458);
+    const CGameBBPropID& item = GetQualifiedId_ovb0071(g_unk_717275a458);
     if (msg.id.data == item.id.data) {
         char* player = reinterpret_cast<char*>(fn_7100dec788(g_unk_7101d47310));
         UnkInventory* inventory = *reinterpret_cast<UnkInventory**>(player + 0x270);

@@ -27,22 +27,22 @@ struct UnkMissionLogGameManager_b59690 {
 };
 static_assert(__builtin_offsetof(UnkMissionLogGameManager_b59690, field_0x968) == 0x968, "layout");
 
-static inline const UnkQualifiedId& DefId_b59690(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_b59690(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }
 
 // Stores the record array `value` under `name` in the section `section`, unless the blackboard is locked.
-static inline void SetRecords_b59690(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetRecords_b59690(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                      void* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = reinterpret_cast<const base::reflection::CType*>(&g_unk_7172764a30);
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

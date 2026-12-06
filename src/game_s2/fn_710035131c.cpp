@@ -71,7 +71,7 @@ void fn_710035131c(UnkSelf_710035131c* self) {
     void* object = owner->field_0x270;
     if (!object)
         return;
-    UnkQualifiedId& id = ItemQualifiedId(g_unk_717275ac18);
+    CGameBBPropID& id = ItemQualifiedId(g_unk_717275ac18);
     if (id.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&id, ItemSource(g_unk_717275ac18), base::global::CStrId::Empty());
     if (!fn_71011428bc(static_cast<UnkInventory*>(object), id))

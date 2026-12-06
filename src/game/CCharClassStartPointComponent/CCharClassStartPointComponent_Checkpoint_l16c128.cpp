@@ -71,8 +71,8 @@ static inline const CRntString& NameString(const CStrId& id) {
 }
 
 // The property's qualified id, built on first use.
-static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -80,7 +80,7 @@ static inline UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
 
 // Stores `value` under `name` in the blackboard's section `section` names (unless the blackboard is
 // locked).
-static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& section, UnkQualifiedId& name, void* value) {
+static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& section, CGameBBPropID& name, void* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
@@ -221,7 +221,7 @@ void fn_710116c870(UnkStartPoint_l16c870* self, UnkSpawned_l16c870* spawned) {
     {
         CStrId section_id = fn_7100de9c30(g_unk_7101d47310);
         CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
-        UnkQualifiedId& name = Qid(g_unk_7172a0a5e8);
+        CGameBBPropID& name = Qid(g_unk_7172a0a5e8);
         CBlackboard::CSection* section = fn_7101047270(blackboard, section_id);
         if (section && GetSectionValue(section, name.id, &record) &&
             fn_710007f120(reinterpret_cast<const UnkCompared_0x30*>(record.name.Str()),

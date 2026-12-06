@@ -24,7 +24,7 @@ using base::global::StringPool;
 
 struct UnkStrIdHandle;
 void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
-void fn_7101144104(UnkInventory* inventory, const UnkQualifiedId& item, f32 amount, bool flag);
+void fn_7101144104(UnkInventory* inventory, const CGameBBPropID& item, f32 amount, bool flag);
 
 // CPlayerLifeComponent_Life_ovb0049.cpp's UnkPlayerLife_ovb0049 (its caller) seen with the fields used here;
 // its layout there does not name the change signal at 0x118 yet.
@@ -67,35 +67,35 @@ struct UnkItemHandle_l165180 {
             id = &pool->empty;
         }
     }
-    const UnkQualifiedId& Id() const { return *reinterpret_cast<const UnkQualifiedId*>(this); }
+    const CGameBBPropID& Id() const { return *reinterpret_cast<const CGameBBPropID*>(this); }
 };
 
 static inline const CStrId& Section() {
     return base::reflection::refl_GetStrIdTable<0x7100031894>().ids[0xb4];
 }
 
-static inline const UnkQualifiedId& DefId(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), base::global::CStrId::Empty());
     return qid;
 }
 
 // Reads the flag `name` of the section `section` into `out` (left as it is when the section is missing).
-static inline void GetFlag(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name, bool* out) {
+static inline void GetFlag(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name, bool* out) {
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_710006d11c(s, &name.id, out);
 }
 
 // Sets the flag `name` of the section `section`, unless the blackboard is locked.
-static inline void SetFlag(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name) {
+static inline void SetFlag(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name) {
     bool value = true;
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<bool>();
             v.value = &value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

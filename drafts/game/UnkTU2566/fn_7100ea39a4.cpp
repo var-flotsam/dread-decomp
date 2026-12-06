@@ -98,8 +98,8 @@ struct UnkGeoColor_ea39a4 {
     f32 r, g, b, a;
 };
 
-static inline const UnkQualifiedId& VignettesQualifiedId() {
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_71727133c0);
+static inline const CGameBBPropID& VignettesQualifiedId() {
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_71727133c0);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_71727133c0), base::global::CStrId::Empty());
     return qid;
@@ -110,7 +110,7 @@ void fn_7100ea39a4(UnkMinimapOwner* owner, CBlackboard* blackboard, CBlackboard:
     bool in_current_area = self->area == *fn_7100de9bf8(g_unk_7101d47310);
     self->found_occluders.Clear();
     if (section) {
-        const UnkQualifiedId& qid = VignettesQualifiedId();
+        const CGameBBPropID& qid = VignettesQualifiedId();
         UnkSectionValues_ea39a4* values = reinterpret_cast<UnkSectionValues_ea39a4*>(&section->data.properties);
         base::reflection::UnkReflValue* v = values->Find(*reinterpret_cast<const u64*>(&qid.id));
         if (v != &values->values[values->count] && v->type) {

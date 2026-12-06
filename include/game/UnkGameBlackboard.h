@@ -21,9 +21,15 @@ struct UnkIdSource {
     virtual const base::global::CStrId& vf_0x28();
 };
 
-// An id of the form "prefix:group:own" (empty parts and their ':' left out) and the object it
-// names. Callers compare `id` with the empty id (base::global::CStrId::Empty()) to see whether it is built.
-struct UnkQualifiedId {
+// A blackboard property's id: an id of the form "prefix:group:own" (empty parts and their ':' left
+// out) and the object it names. Callers compare `id` with the empty id (base::global::CStrId::Empty())
+// to see whether it is built. The name is the reflected type's: the string "CGameBBPropID" at
+// 0x71015dcedb names the type that refl_InitClass (fn_7100ae96e8) describes, whose reflected copy
+// (fn_7100aecef8) copies a CStrId, taking a reference, and the pointer after it, and whose destroy
+// (fn_7100aecf68) releases the CStrId: these 16 bytes. CCharClassPersistenceComponent's
+// sBoolProperty, sIntProperty and sFloatProperty are of this type.
+class CGameBBPropID {
+public:
     base::global::CStrId id;
     UnkIdSource* source;
 };
@@ -31,7 +37,7 @@ struct UnkQualifiedId {
 // Builds `self` for `source`: joins `prefix`, the source's group id and its own id with ':'
 // (skipping empty parts) into a string, interns it as `self->id` and stores the source
 // (src/game/CGameBlackboard/fn_7100ae9a10.cpp).
-void fn_7100ae9a10(UnkQualifiedId* self, UnkIdSource* source, const base::global::CStrId& prefix);
+void fn_7100ae9a10(CGameBBPropID* self, UnkIdSource* source, const base::global::CStrId& prefix);
 
 // A qualified id kept as a string with inline storage (0xc8 bytes: the string, whose data pointer
 // is first, and the buffer after it) and the object it names. Built by fn_7100ae9d7c; callers

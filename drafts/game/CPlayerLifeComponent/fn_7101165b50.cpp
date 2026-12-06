@@ -31,8 +31,8 @@ struct UnkPlayerLife_l165b50 {
 };
 static_assert(__builtin_offsetof(UnkPlayerLife_l165b50, tanks) == 0x314, "layout");
 
-static inline const UnkQualifiedId& GetQualifiedId_l165b50(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_l165b50(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

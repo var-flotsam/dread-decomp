@@ -36,7 +36,7 @@ struct UnkAirParams_l98d5a0 {
 };
 
 inline bool Has_l98d5a0(UnkInventory* inventory, UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return fn_71011428bc(inventory, qid);

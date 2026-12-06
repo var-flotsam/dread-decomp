@@ -29,7 +29,7 @@ void fn_7100ae986c(UnkStrIdHandle* self, const CStrId& id);
 extern void* g_unk_71726ad550;
 void* fn_7100ae09a4(void* registry, CStrId id);
 
-f32 fn_7101142988(UnkInventory* inventory, const UnkQualifiedId& item, f32 fallback);
+f32 fn_7101142988(UnkInventory* inventory, const CGameBBPropID& item, f32 fallback);
 
 struct UnkPickableItem_l9d0e28;
 
@@ -105,8 +105,8 @@ static inline bool Contains(CStrId id, const char* part) {
 }
 
 // An item's qualified id, built on first use.
-static inline const UnkQualifiedId& ItemId_l9d0e28(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId_l9d0e28(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -117,7 +117,7 @@ static inline bool Has(UnkInventory* inventory, const CStrId& id) {
     alignas(UnkStrIdHandle) char storage[sizeof(UnkStrIdHandle)];
     UnkStrIdHandle& h = *reinterpret_cast<UnkStrIdHandle*>(storage);
     fn_7100ae986c(&h, id);
-    bool has = fn_71011428bc(inventory, reinterpret_cast<const UnkQualifiedId&>(h));
+    bool has = fn_71011428bc(inventory, reinterpret_cast<const CGameBBPropID&>(h));
     h.id.~CStrId();
     return has;
 }

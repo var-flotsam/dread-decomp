@@ -6,5 +6,5 @@
 // use (as in src/game/CGameManager.cpp).
 struct UnkDialogDef : UnkIdSource {
     u64 field_0x8;
-    UnkQualifiedId qid;
+    CGameBBPropID qid;
 };

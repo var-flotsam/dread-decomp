@@ -117,8 +117,8 @@ static inline bool Parse(UnkGameBlackboard_fc4640* blackboard, UnkSaveBuffer_fc4
 }
 
 // An item's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if ((u64)qid.id.data == (u64)g_string_pool + 0x10)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -172,7 +172,7 @@ bool fn_7100fc4640(UnkSaveSystem_fc4640* self, const CRntString* path, UnkSaveSl
         CRntString_Assign(&slot->field_0x90, &g_empty_rnt_string);
         UnkString100_fc4640 name;
         const base::global::CStrId& section = GameManagerIdTable().field_0x1148;
-        const UnkQualifiedId& id = Qid(g_unk_7172758cb0);
+        const CGameBBPropID& id = Qid(g_unk_7172758cb0);
         if (CBlackboard::CSection* s = fn_7101047270(common_data.Blackboard(), section))
             fn_7100395c38(s, &id, name.Str());
         CRntString_Assign(&slot->name, name.Str());

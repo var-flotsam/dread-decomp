@@ -12,7 +12,7 @@ struct UnkInventory;
 
 struct UnkSelf_sg41 {
     u8 pad_0x0[0x1890];
-    UnkQualifiedId ammo;  // 0x1890
+    CGameBBPropID ammo;  // 0x1890
 };
 
 f32 fn_710085ccf4(UnkSelf_sg41* self) {

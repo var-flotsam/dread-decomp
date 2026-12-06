@@ -647,8 +647,8 @@ struct UnkLuaPlayer_b0160 {
     UnkInventory* inventory;  // 0x270
 };
 
-static inline const UnkQualifiedId& GetQualifiedId_b0160(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_b0160(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

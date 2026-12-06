@@ -92,8 +92,8 @@ struct UnkGrid_e78d08 {
 };
 static_assert(__builtin_offsetof(UnkGrid_e78d08, bounds) == 0xd63be0, "UnkGrid_e78d08");
 
-static inline const UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -145,7 +145,7 @@ void fn_7100e78d08(UnkGrid_e78d08* self) {
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId name = fn_7100dfbda4(manager, self->section);
     UnkGridRows_e78d08 rows;
-    const UnkQualifiedId& id = GetQualifiedId(g_unk_71727c94c0);
+    const CGameBBPropID& id = GetQualifiedId(g_unk_71727c94c0);
     CBlackboard::CSection* section = fn_7101047270(blackboard, name);
     if (!section || !ReadRows(section, id.id, &rows))
         return;

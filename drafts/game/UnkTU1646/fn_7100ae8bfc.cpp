@@ -50,8 +50,8 @@ struct UnkUpgrader_lae8bfc {
     UnkUpgradeSteps_lae8bfc steps;  // 0x8
 };
 
-static inline const UnkQualifiedId& DefId_lae8bfc(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_lae8bfc(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), g_empty_str_id);
     return qid;
@@ -59,20 +59,20 @@ static inline const UnkQualifiedId& DefId_lae8bfc(UnkPropertyEx<>& def) {
 
 // Reads the int `def` names in the blackboard section `section` into `out`, when the section exists.
 static inline void ReadInt_lae8bfc(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def, s32* out) {
-    const UnkQualifiedId& name = DefId_lae8bfc(def);
+    const CGameBBPropID& name = DefId_lae8bfc(def);
     if (CBlackboard::CSection* s = fn_7101047270(blackboard, section))
         fn_7100395a30(s, &name.id, out);
 }
 
 // Stores the int `value` points to under `name` in the section `section`, unless the blackboard is locked.
-static inline void SetInt_lae8bfc(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetInt_lae8bfc(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                   s32* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<s32>();
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

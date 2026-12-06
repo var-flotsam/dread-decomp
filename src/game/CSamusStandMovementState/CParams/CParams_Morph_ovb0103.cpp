@@ -76,8 +76,8 @@ u32 fn_71009b4de0(UnkStandState_ovb0103* self, bool* out);
 void fn_71009b4688(UnkStandState_ovb0103* self, u32 kind);
 void fn_710099d8f4(UnkStandState_ovb0103* self);
 
-static inline const UnkQualifiedId& GetQualifiedId_ovb0103(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_ovb0103(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

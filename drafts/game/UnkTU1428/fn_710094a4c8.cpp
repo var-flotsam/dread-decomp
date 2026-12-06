@@ -84,8 +84,8 @@ struct UnkJumpBall_l94a4c8 {
 };
 static_assert(__builtin_offsetof(UnkJumpBall_l94a4c8, field_0x2650) == 0x2650, "layout");
 
-static inline const UnkQualifiedId& GetQualifiedId_l94a4c8(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_l94a4c8(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

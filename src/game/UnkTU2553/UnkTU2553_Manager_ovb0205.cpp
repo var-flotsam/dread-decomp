@@ -457,8 +457,8 @@ struct UnkTgmBlackboards_b205 {
     CBlackboard field_0x820;
 };
 
-static inline UnkQualifiedId& Qid_b205(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& Qid_b205(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -469,7 +469,7 @@ s32 fn_7100dffc58(UnkGameManager* manager) {
     s32 value = -1;
     CBlackboard* blackboard = &self->field_0x820;
     const CStrId& section_id = GameManagerIdTable().field_0x2050;
-    UnkQualifiedId& name = Qid_b205(g_unk_7172759d90);
+    CGameBBPropID& name = Qid_b205(g_unk_7172759d90);
     if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
         fn_7100395a30(section, &name, &value);
     return static_cast<u32>(value) < 4 ? value : 0;
@@ -479,7 +479,7 @@ void fn_7100dffe04(UnkGameManager* manager, s32 value) {
     UnkTgmBlackboards_b205* self = reinterpret_cast<UnkTgmBlackboards_b205*>(manager);
     CBlackboard* blackboard = &self->field_0x820;
     const CStrId& section_id = GameManagerIdTable().field_0x2050;
-    UnkQualifiedId& name = Qid_b205(g_unk_7172759d90);
+    CGameBBPropID& name = Qid_b205(g_unk_7172759d90);
     UnkTypedValue typed;
     s32 stored = value;
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
@@ -510,7 +510,7 @@ void fn_7100e00f74(UnkGameManager* manager, bool value) {
     fn_71000303c0(reinterpret_cast<UnkDeferredSet<UnkDeferredCallback<bool>>*>(self->field_0x1ea8), flag);
     CBlackboard* blackboard = &self->field_0x968;
     const CStrId& section_id = GameManagerIdTable().field_0x1150;
-    UnkQualifiedId& name = Qid_b205(g_unk_7172759178);
+    CGameBBPropID& name = Qid_b205(g_unk_7172759178);
     if (CBlackboard::CSection* section = fn_71010472e0(blackboard, section_id)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue typed;

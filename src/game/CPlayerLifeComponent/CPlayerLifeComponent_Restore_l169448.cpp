@@ -162,8 +162,8 @@ static inline void MoveOwnerToTarget(UnkPlayerLife_l169448* self) {
     self->owner->vf_0xd8(self->Target()->xform.GetAngle(), true);
 }
 
-static inline const UnkQualifiedId& ItemId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

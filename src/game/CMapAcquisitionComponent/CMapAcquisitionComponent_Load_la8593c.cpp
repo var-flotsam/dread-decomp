@@ -27,8 +27,8 @@ static_assert(__builtin_offsetof(UnkMapAcquisition_la8593c, table) == 0x7d0, "la
 
 void fn_7100a9eff4(UnkMapAcquisition_la8593c* self, CBlackboard* blackboard);  // the base method
 
-static inline const UnkQualifiedId& AcquiredId() {
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_7172750dd0);
+static inline const CGameBBPropID& AcquiredId() {
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_7172750dd0);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_7172750dd0), g_empty_str_id);
     return qid;

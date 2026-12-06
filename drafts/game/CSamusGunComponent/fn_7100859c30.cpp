@@ -36,8 +36,8 @@ struct UnkSamusGun_l859c30 {
 void fn_710083e4fc(void* self);
 void fn_7100859d0c(UnkSamusGun_l859c30* self);
 
-static inline const UnkQualifiedId& GetQualifiedId_l859c30(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_l859c30(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

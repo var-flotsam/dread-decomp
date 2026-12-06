@@ -14,9 +14,9 @@ struct UnkDroppableMissileOwner {
 
 struct UnkDroppableMissileComponent {
     u8 pad_0x0[0xa8];
-    UnkQualifiedId max_item;
-    u8 pad_0xa8_end[0xb8 - 0xa8 - sizeof(UnkQualifiedId)];
-    UnkQualifiedId item;
+    CGameBBPropID max_item;
+    u8 pad_0xa8_end[0xb8 - 0xa8 - sizeof(CGameBBPropID)];
+    CGameBBPropID item;
 };
 
 void CDroppableMissileComponent_AddFiveToOwnerItemCapped(UnkDroppableMissileComponent* self, UnkDroppableMissileOwner* owner) {

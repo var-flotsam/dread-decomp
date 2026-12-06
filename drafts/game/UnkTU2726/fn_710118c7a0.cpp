@@ -88,8 +88,8 @@ static inline const CRntString& StringOf_l18c7a0(const CStrId& id) {
 }
 
 // The item's qualified id, built on first use.
-static inline const UnkQualifiedId& ItemId_l18c7a0(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& ItemId_l18c7a0(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;

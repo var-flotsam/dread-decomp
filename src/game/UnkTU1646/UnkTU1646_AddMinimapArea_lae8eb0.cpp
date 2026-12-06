@@ -64,8 +64,8 @@ struct UnkAreaList_lae8eb0 : CRntVector<CStrId> {
     }
 };
 
-static inline const UnkQualifiedId& DefId_lae8eb0(UnkPropertyEx<>& def) {
-    UnkQualifiedId& qid = ItemQualifiedId(def);
+static inline const CGameBBPropID& DefId_lae8eb0(UnkPropertyEx<>& def) {
+    CGameBBPropID& qid = ItemQualifiedId(def);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(def), g_empty_str_id);
     return qid;
@@ -91,7 +91,7 @@ static inline UnkReflValue* FindValue_lae8eb0(UnkPropertyArrays& properties, con
 // the property or its value is missing.
 static inline bool ReadIds_lae8eb0(CBlackboard* blackboard, const CStrId& section, UnkPropertyEx<>& def,
                                    CRntVector<CStrId>* out) {
-    const UnkQualifiedId& name = DefId_lae8eb0(def);
+    const CGameBBPropID& name = DefId_lae8eb0(def);
     CBlackboard::CSection* s = fn_7101047270(blackboard, section);
     if (!s)
         return false;
@@ -113,14 +113,14 @@ static inline bool ReadIds_lae8eb0(CBlackboard* blackboard, const CStrId& sectio
 
 // Stores the list of ids `value` points to under `name` in the section `section`, unless the blackboard
 // is locked.
-static inline void SetIds_lae8eb0(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetIds_lae8eb0(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                   CRntVector<CStrId>* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = &g_unk_7101d5c998;
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }

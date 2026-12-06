@@ -90,8 +90,8 @@ static void Append(UnkScenarioList_l9d1b8c* list, const CStrId& id) {
 }
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), g_empty_str_id);
     return qid;
@@ -182,7 +182,7 @@ void fn_71009d1b8c(UnkPickableItem_l9d1b8c* self, CBlackboard* board, bool found
 
     s32 max = -1;
     {
-        const UnkQualifiedId& name = Qid(g_unk_7172759138);
+        const CGameBBPropID& name = Qid(g_unk_7172759138);
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, scenario))
             fn_7100395a30(section, &name, &max);
     }
@@ -195,7 +195,7 @@ void fn_71009d1b8c(UnkPickableItem_l9d1b8c* self, CBlackboard* board, bool found
         UnkScenarioList_l9d1b8c scenarios;
         {
             const CStrId& section_id = ArchivesSectionId();
-            const UnkQualifiedId& name = Qid(g_unk_717275adb0);
+            const CGameBBPropID& name = Qid(g_unk_717275adb0);
             if (CBlackboard::CSection* section = fn_7101047270(profile, section_id))
                 base::refl_GetKeyedValue<UnkScenarioListTag_l9d1b8c>(
                     reinterpret_cast<char*>(section), reinterpret_cast<const base::UnkStrIdMember*>(&name.id),

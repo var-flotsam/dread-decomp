@@ -27,8 +27,8 @@ extern const u64 g_unk_710164ad90;
 extern const u64 g_unk_710164ad80;
 extern const u64 g_unk_710164ad88;
 
-static inline const UnkQualifiedId& GetQualifiedId_A4_b76(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& GetQualifiedId_A4_b76(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;

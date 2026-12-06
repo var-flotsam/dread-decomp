@@ -39,8 +39,8 @@ struct UnkUltGrab_488990 {
 };
 static_assert(__builtin_offsetof(UnkUltGrab_488990, field_0x131) == 0x131, "layout");
 
-static inline const UnkQualifiedId& MetroidnizationId() {
-    UnkQualifiedId& qid = ItemQualifiedId(g_unk_717275ab18);
+static inline const CGameBBPropID& MetroidnizationId() {
+    CGameBBPropID& qid = ItemQualifiedId(g_unk_717275ab18);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(g_unk_717275ab18), g_empty_str_id);
     return qid;

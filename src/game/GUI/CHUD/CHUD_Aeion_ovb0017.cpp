@@ -92,8 +92,8 @@ static inline UnkSpecialEnergy_ovb0017* PlayerSpecialEnergy() {
 }
 
 // The item's qualified id, built on first use.
-static inline UnkQualifiedId& GetQualifiedId(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline CGameBBPropID& GetQualifiedId(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -152,7 +152,7 @@ u32 CHUD_ResetAeionGaugeOnItemChange(UnkHud_ovb0017* self, UnkHudEvent_ovb0017 e
         return false;
     self->aeion->target->SendEvent("OnAeionDefault", false);
     fn_71011cdce8(reinterpret_cast<UnkGuiDisplayObject*>(self->aeion ? self->aeion->target : nullptr), true);
-    const UnkQualifiedId& camouflage = GetQualifiedId(g_unk_717275aa58);
+    const CGameBBPropID& camouflage = GetQualifiedId(g_unk_717275aa58);
     if (event.id.data != camouflage.id.data)
         return false;
     UnkSpecialEnergy_ovb0017* energy = PlayerSpecialEnergy();

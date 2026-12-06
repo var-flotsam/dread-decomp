@@ -74,8 +74,8 @@ static inline const CStrId& IdTableKey(u32 offset) {
 }
 
 // An item's qualified id (game/UnkGameBlackboard.h), built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -121,14 +121,14 @@ static inline void FormatUuid(char* buffer, const nn::util::Uuid& u) {
 
 // Sets the string value `name` of the blackboard's section (made when missing), unless the
 // blackboard is locked (+0xe8).
-static inline void SetStringValue(CBlackboard* blackboard, const CStrId& section, const UnkQualifiedId& name,
+static inline void SetStringValue(CBlackboard* blackboard, const CStrId& section, const CGameBBPropID& name,
                                   CRntString* value) {
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section)) {
         if (!blackboard->field_0xe8) {
             UnkTypedValue v;
             v.type = base::reflection::ValueType<CRntString>();
             v.value = value;
-            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<UnkQualifiedId*>(&name)), &v);
+            fn_7100332c80(s, reinterpret_cast<UnkPropertyName*>(const_cast<CGameBBPropID*>(&name)), &v);
         }
     }
 }
@@ -150,14 +150,14 @@ bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
     s32 count = 0;
     {
         const CStrId& section = IdTableKey(0x2050);
-        const UnkQualifiedId& name = Qid(g_unk_7172759d90);
+        const CGameBBPropID& name = Qid(g_unk_7172759d90);
         if (CBlackboard::CSection* s = fn_7101047270(profile, section))
             fn_7100395a30(s, &name, &count);
     }
     UnkReportString id(0x40);
     {
         const CStrId& section = IdTableKey(0x1148);
-        const UnkQualifiedId& name = Qid(g_unk_71727594b8);
+        const CGameBBPropID& name = Qid(g_unk_71727594b8);
         if (CBlackboard::CSection* s = fn_7101047270(profile, section))
             fn_7100ec50e4(s, &name, id.Raw());
     }
@@ -166,7 +166,7 @@ bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
         FormatUuid(text, nn::util::GenerateUuid());
         {
             const CStrId& section = IdTableKey(0x1148);
-            const UnkQualifiedId& name = Qid(g_unk_71727594b8);
+            const CGameBBPropID& name = Qid(g_unk_71727594b8);
             CRntString value(text);
             SetStringValue(profile, section, name, &value);
         }
@@ -175,7 +175,7 @@ bool fn_7100ec32c0(UnkPlayReport* self, bool fixed_mode) {
     }
     {
         const CStrId& section = IdTableKey(0x1148);
-        const UnkQualifiedId& name = Qid(g_unk_71727594b8);
+        const CGameBBPropID& name = Qid(g_unk_71727594b8);
         if (CBlackboard::CSection* s = fn_7101047270(profile, section))
             fn_7100ec50e4(s, &name, id.Raw());
     }

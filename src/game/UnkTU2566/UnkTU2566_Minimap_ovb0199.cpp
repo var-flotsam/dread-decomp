@@ -243,7 +243,7 @@ void fn_7100ea585c(UnkMmOwner_b0199* self) {
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;
     CStrId section_id = fn_7100dfbda4(manager, self->field_0x110);
-    UnkQualifiedId* qualified = reinterpret_cast<UnkQualifiedId*>(g_unk_71727ca190.field_0x10);
+    CGameBBPropID* qualified = reinterpret_cast<CGameBBPropID*>(g_unk_71727ca190.field_0x10);
     if (qualified->id.data == &g_string_pool->empty)
         fn_7100ae9a10(qualified, reinterpret_cast<UnkIdSource*>(&g_unk_71727ca190), base::global::CStrId::Empty());
     if (CBlackboard::CSection* s = fn_71010472e0(blackboard, section_id)) {

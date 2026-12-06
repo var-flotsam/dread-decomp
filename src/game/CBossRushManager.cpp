@@ -48,8 +48,8 @@ struct base::reflection::UnkFieldTraits<UnkRushRecordTag> {
 // Read an int and a float from a section (src/clones/: refl_GetKeyedValue instances).
 
 // The property's qualified id, built on first use.
-static inline const UnkQualifiedId& Qid(UnkPropertyEx<>& item) {
-    UnkQualifiedId& qid = ItemQualifiedId(item);
+static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
+    CGameBBPropID& qid = ItemQualifiedId(item);
     if (qid.id.data == &g_string_pool->empty)
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid;
@@ -74,7 +74,7 @@ static_assert(__builtin_offsetof(UnkBossRushManager, survival_rush_record) == 0x
 // Reads the record `item` names into `out` (left as it is when the section or the value is
 // missing).
 static inline void ReadRecord(CBlackboard* data, UnkPropertyEx<>& item, UnkBossRushRecord* out) {
-    const UnkQualifiedId& name = Qid(item);
+    const CGameBBPropID& name = Qid(item);
     if (CBlackboard::CSection* section = fn_7101047270(data, g_unk_71727bdb80))
         base::refl_GetKeyedValue<UnkRushRecordTag>(reinterpret_cast<char*>(section),
                                                    reinterpret_cast<const base::UnkStrIdMember*>(&name.id), out);
@@ -90,13 +90,13 @@ void fn_7100dc82b4(UnkBossRush* manager) {
     ReadRecord(data, g_unk_71727bca80, &self->dread_rush_record);
     self->survival_rush_record = -1;
     {
-        const UnkQualifiedId& name = Qid(g_unk_71727bcac0);
+        const CGameBBPropID& name = Qid(g_unk_71727bcac0);
         if (CBlackboard::CSection* section = fn_7101047270(data, g_unk_71727bdb80))
             fn_7100395a30(section, &name, &self->survival_rush_record);
     }
     self->survival_rush_time = 0.0f;
     {
-        const UnkQualifiedId& name = Qid(g_unk_71727bcb00);
+        const CGameBBPropID& name = Qid(g_unk_71727bcb00);
         if (CBlackboard::CSection* section = fn_7101047270(data, g_unk_71727bdb80))
             fn_7100395b34(section, &name, &self->survival_rush_time);
     }
