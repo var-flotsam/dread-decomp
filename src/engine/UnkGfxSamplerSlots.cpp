@@ -14,34 +14,6 @@
 #include "game/UnkTU182.h"
 #include "types.h"
 
-// The default allocator (base/UnkDefaultAllocator.h) up to its slot 0x90: the free size, summed over
-// its sub-allocators (as in src/engine/UnkGfxBlockPool.cpp).
-struct UnkGfxTextureAllocator {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
-    virtual void vf_0x40();
-    virtual void vf_0x48();
-    virtual void vf_0x50();
-    virtual void vf_0x58();
-    virtual void vf_0x60();
-    virtual void vf_0x68();
-    virtual void vf_0x70();
-    virtual void vf_0x78();
-    virtual void vf_0x80();
-    virtual void vf_0x88();
-    virtual u64 vf_0x90();
-};
-
-static inline UnkGfxTextureAllocator* GfxTextureAllocator() {
-    return reinterpret_cast<UnkGfxTextureAllocator*>(GetDefaultAllocator());
-}
-
 static_assert(sizeof(UnkGfxTexture) == 0x100, "UnkGfxTexture layout");
 
 struct UnkPool_1587f0;  // the memory pool type of src/game_s7/fn_71001587f0.cpp: its NVN pool at +0x8
@@ -157,11 +129,11 @@ static inline void ResetGroup(u32 group) {
 // NON_MATCHING(minor): in the second and third slot loops two address computations (+0x3c and
 // +0x54 of the slot) are scheduled and allocated the other way round; the stores are the same.
 void fn_710015f100() {
-    GfxTextureAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     for (u32 i = 0; i < 0x800; ++i)
         g_unk_716e2a3568[i] = new (AllocateObject(sizeof(UnkGfxTexture), 0x46)) UnkGfxTexture;
     g_unk_716e2a7568 = 0;
-    GfxTextureAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     s32 texture_size = 0;
     s32 sampler_size = 0;
     s32 max_textures = 0;
@@ -435,7 +407,7 @@ void fn_7100161654(UnkGfxObject* obj);  // constructs an object
 // NON_MATCHING(minor): the two constants of the child records' loop (-1 and 0x1600000000) are
 // materialised into each other's registers; the stores are the same.
 void fn_7100161520() {
-    GfxTextureAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     auto* objects = static_cast<UnkGfxObject*>(AllocateArray(0x4000 * sizeof(UnkGfxObject), 0x44));
     for (u32 i = 0; i < 0x4000; ++i)
         fn_7100161654(&objects[i]);
@@ -443,11 +415,11 @@ void fn_7100161520() {
     for (u32 i = 0; i < 0x4000; ++i)
         unk_716e2aadf8[i] = reinterpret_cast<UnkObj_7100161b90*>(&objects[i]);
     unk_716e2cadf8 = 0;
-    GfxTextureAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
     auto* children = new (AllocateArray(0x10000 * sizeof(UnkGfxChild), 0x44)) UnkGfxChild[0x10000];
     g_unk_716e2cae00 = children;
     for (u32 i = 0; i < 0x10000; ++i)
         unk_716e2cae08[i] = reinterpret_cast<UnkChild_7100161b90*>(&children[i]);
     unk_716e34ae08 = 0;
-    GfxTextureAllocator()->vf_0x90();
+    GetDefaultAllocator()->GetFreeSize();
 }

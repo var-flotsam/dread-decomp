@@ -18,11 +18,9 @@ namespace base {
 // pool (vtable 0x7101a1a4c8, base::BlockPool; base/BlockPool.h). Most users reach it only through
 // Allocate, Free and GetAllocationSize. The slot names are inferred.
 //
-// The interface has 25 slots: the default allocator's table has exactly 25, and it forwards slots 11 to 14,
-// 17 to 21 and 24 to its sub-allocators at the same offsets. Only the first 12 are declared. Slots 12 to 24
-// are not declared, because nothing in the source calls them and the three implementations do not show
-// what all of them do. Some do nothing or return 0 in all three. Others count blocks or bytes in use, free
-// or in total in the pool and the default allocator, and return 0 in the sub-allocator.
+// The interface has 25 slots, all declared below in table order: the default allocator's table has exactly
+// 25, and it forwards slots 11 to 14, 17 to 21 and 24 to its sub-allocators at the same offsets. The
+// sub-allocator and the pool add slots of their own after them.
 struct IAllocator {
     // 0x0 and 0x8: the complete and the deleting destructor. Inline and empty: the derived allocators'
     // destructors (the sub-allocator's at 0x7100081328, the pool's at 0x71000755bc) call no base
@@ -51,6 +49,51 @@ struct IAllocator {
     // range, the pool its buffer, and the default allocator asks its four sub-allocators in turn. The
     // pool's Free (0x71000756d4) calls it before it returns a block to its free list.
     virtual bool Contains(const void* ptr);
+    // Documented unknown: slot 12 (0x60) does nothing in the pool (0x7100075758) and the sub-allocator
+    // (0x71000814c0); the default allocator (0x7100083634) calls it on its four sub-allocators under its
+    // mutex. Nothing calls it on an allocator (data/documented_unknowns.csv).
+    virtual void vf_0x60();
+    // Documented unknown: slot 13 (0x68) has the same shape: empty in the pool (0x710007575c) and the
+    // sub-allocator (0x71000814bc), forwarded to the four under the mutex by the default allocator
+    // (0x71000836a0). Nothing calls it on an allocator.
+    virtual void vf_0x68();
+    // Documented unknown: slot 14 (0x70) is empty in the pool (0x7100075760) and the sub-allocator
+    // (0x71000814fc); the default allocator (0x7100082f5c) forwards it to its first sub-allocator. Nothing
+    // calls it on an allocator.
+    virtual void vf_0x70();
+    // Slot 15 (0x78): the pool's count of blocks in use (0x7100075764); 0 in the sub-allocator and the
+    // default allocator.
+    virtual u32 GetUsedBlockCount();
+    // Slot 16 (0x80): the pool clears that count (0x710007576c); the other two do nothing.
+    virtual void ResetUsedBlockCount();
+    // Slot 17 (0x88): allocations outstanding: the pool's blocks in use (0x7100075774), the sum over the
+    // default allocator's four (0x7100083374), 0 in the sub-allocator.
+    virtual u32 GetAllocationCount();
+    // Slot 18 (0x90): bytes still free: the pool's total less its used size (0x710007577c), the sum over the
+    // default allocator's four (0x71000834b8), 0 in the sub-allocator. The graphics set-up reads the
+    // default allocator's around its pools (fn_7100153f40), as does fn_710029958c with slot 17.
+    virtual u64 GetFreeSize();
+    // Slot 19 (0x98): the most bytes in use at once. The name is inferred from the default allocator, which
+    // sums it over its four apart from slot 20 (0x710008344c); the pool keeps no high-water mark and gives
+    // its current use (0x71000757bc tail-calls its slot 20); 0 in the sub-allocator.
+    virtual u64 GetPeakUsedSize();
+    // Slot 20 (0xa0): bytes in use: the pool's block size times its blocks in use (0x71000757c8), the sum
+    // over the default allocator's four (0x71000833e0), 0 in the sub-allocator. The frame statistics report
+    // the default allocator's in KiB as "DEVICE_SIZE" (fn_7100000d40).
+    virtual u64 GetUsedSize();
+    // Slot 21 (0xa8): bytes managed: the pool's buffer size (0x71000757d8), the sub-allocator's range size
+    // (0x71000814c4), the sum over the default allocator's four (0x7100083524).
+    virtual u64 GetTotalSize();
+    // Documented unknown: slot 22 (0xb0) returns 0 in all three (0x71000757e0, 0x71000814ac,
+    // 0x7100083624). Nothing calls it on an allocator.
+    virtual u64 vf_0xb0();
+    // Documented unknown: slot 23 (0xb8) returns 0 in all three (0x71000757e8, 0x71000814b4,
+    // 0x710008362c). Nothing calls it on an allocator.
+    virtual u64 vf_0xb8();
+    // Slot 24 (0xc0): the largest single allocation: the pool's block size (0x71000757f0), the largest
+    // block the sub-allocator's heap still hands out (0x7100081504, by a binary search), the default
+    // allocator's first sub-allocator's (0x7100083590).
+    virtual u64 GetMaxAllocationSize();
 };
 
 }  // namespace base
