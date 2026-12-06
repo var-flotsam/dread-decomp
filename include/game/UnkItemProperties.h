@@ -7,7 +7,7 @@
 //
 // The item code reads the same objects as item definitions: the property's member at +0x10 is the
 // qualified id of game/UnkGameBlackboard.h, and the property itself is the object the id names
-// (it starts with a vtable, as UnkIdSource does). ItemQualifiedId and ItemSource give those two
+// (it starts with a vtable, as GameBBPropDef does). ItemQualifiedId and ItemSource give those two
 // views; a reader builds the id on first use with fn_7100ae9a10(&id, ItemSource(item), prefix).
 
 #include "game/UnkGameBlackboard.h"
@@ -68,6 +68,6 @@ static inline CGameBBPropID& ItemQualifiedId(UnkPropertyEx<>& item) {
 }
 
 // The object the item's qualified id names: the property itself.
-static inline UnkIdSource* ItemSource(UnkPropertyEx<>& item) {
-    return reinterpret_cast<UnkIdSource*>(&item);
+static inline GameBBPropDef* ItemSource(UnkPropertyEx<>& item) {
+    return reinterpret_cast<GameBBPropDef*>(&item);
 }

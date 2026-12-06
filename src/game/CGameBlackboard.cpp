@@ -16,7 +16,7 @@ static inline bool HasValue(const CStrId& id) {
     return (u64)id.data != (u64)g_string_pool + 0x10;
 }
 
-void fn_7100ae9d7c(UnkQualifiedName* self, UnkIdSource* source, const CStrId& prefix) {
+void fn_7100ae9d7c(UnkQualifiedName* self, GameBBPropDef* source, const CStrId& prefix) {
     auto* str = reinterpret_cast<base::global::CRntString*>(self);
     self->source = source;
     if (HasValue(prefix)) {

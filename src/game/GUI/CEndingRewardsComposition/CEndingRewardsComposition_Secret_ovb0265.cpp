@@ -26,7 +26,7 @@ static inline const CStrId& IdTableKey(u32 offset) {
 static inline const CGameBBPropID& Qid(UnkPropertyEx<>& item) {
     CGameBBPropID& qid = reinterpret_cast<CGameBBPropID&>(item.field_0x10);
     if (qid.id.data == &g_string_pool->empty)
-        fn_7100ae9a10(&qid, reinterpret_cast<UnkIdSource*>(&item), base::global::CStrId::Empty());
+        fn_7100ae9a10(&qid, reinterpret_cast<GameBBPropDef*>(&item), base::global::CStrId::Empty());
     return qid;
 }
 

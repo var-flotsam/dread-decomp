@@ -38,7 +38,7 @@ UnkSoundHandle fn_7100d7c2f0(UnkEntityWithSound* self, const u32* params, bool a
 void* fn_7100df6d84(UnkGameManager* gm);
 
 // The property as a blackboard definition (game/UnkGameBlackboard.h): its qualified id at +0x10.
-struct UnkProtoNamedId_A3_b66 : UnkIdSource {
+struct UnkProtoNamedId_A3_b66 : GameBBPropDef {
     u64 field_0x8;
     CGameBBPropID qid;
 };

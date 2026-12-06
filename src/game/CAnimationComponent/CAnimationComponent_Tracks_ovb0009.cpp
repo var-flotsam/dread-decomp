@@ -242,7 +242,7 @@ void CAnimationComponent_ResendActionsToAllTracks(UnkAnimationComponent* self, b
         UnkObj_710117af10* track = reinterpret_cast<UnkObj_710117af10*>((*it)->field_0x70);
         void* r = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), reinterpret_cast<void*>(TrackName(track)));
         fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21,
-                      ActionBlendTime{~0ull, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
+                      ActionBlendTime{kNoBoneMask, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
                       UnkAll_SpitSend().value);
     }
 }
@@ -256,7 +256,7 @@ void fn_7101178b00(UnkAnimationComponent* self, bool sync, f32 time) {
         if (fn_710070d830(track))
             continue;
         fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, track, 0x21,
-                      ActionBlendTime{~0ull, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
+                      ActionBlendTime{kNoBoneMask, Seconds(time)}, sync ? SyncStart() : DefaultStart(),
                       UnkAll_SpitSend().value);
     }
 }

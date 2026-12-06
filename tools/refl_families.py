@@ -41,7 +41,9 @@ definition is text of the same step. What a name brings, one step on, and what t
     its members: the coordinator's review of #729), at the step the type is reached. Its data members go on:
     a member held by value (or an array of them) brings its statement, so its type and that type's members in
     turn; a pointer or reference brings only its initializer, since the pointee is not part of the object
-    (code that uses the pointee names it).
+    (code that uses the pointee names it). A type alias the block declares (`using Value = T;`,
+    `typedef T Value;`, in the block or a type nested in it) is a declaration of it: it brings the types it
+    names, so the alias leads to the type it stands for.
 Not followed: a function's body in the source itself (the generated source's other functions are read on their
 own text), a member function's name in a block (only the functions code names), and the statements inside a
 function's body in its declaration (a body is followed only as above). A string DREAD_REFLECTED_FIELD_OF names a
@@ -300,6 +302,36 @@ def members(block: str) -> list[tuple[str, str, str]]:
     return out
 
 
+_ALIAS = re.compile(r"^(?:using\s+(\w+)\s*=|typedef\b.*?(\w+)\s*(?:\[[^\]]*\]\s*)*$)", re.S)
+
+
+def aliases(block: str) -> list[tuple[str, str]]:
+    """The type aliases a type's block declares (`using N = T;`, `typedef T N;`), those of the unions and types
+    nested in it included: [(name, statement)]. An alias in a reached block is read as a declaration of it: it
+    brings the types it names, as any declaration does."""
+    a, b = block.find("{"), block.rfind("}")
+    code = block[a + 1:b] if a != -1 and b > a else ""
+    out: list[tuple[str, str]] = []
+    i = start = paren = 0
+    while i < len(code):
+        ch = code[i]
+        if ch in "()":
+            paren += 1 if ch == "(" else -1
+        elif ch in ";{}" and paren <= 0:
+            paren = 0
+            head = _head(code[start:i])
+            if ch == "{" and not _SCOPE.match(head):
+                i = start = _close(code, i)   # a member function's body or an initializer: no alias in it
+                continue
+            if ch == ";" and head:
+                m = _ALIAS.match(_LABEL.sub(" ", head).rstrip())
+                if m:
+                    out.append((m.group(1) or m.group(2), head))
+            start = i + 1
+        i += 1
+    return out
+
+
 _LOCAL = re.compile(r"(?:^|[;{}(,])\s*(?:(?:const|static|constexpr)\s+)*([A-Za-z_][\w:]*(?:<[^;{}()]*?>)?)"
                     r"(?:\s*[*&]+\s*|\s+)(?:const\s+)?([A-Za-z_]\w*)\s*(?=[=;,)\[{]|:(?!:))")
 _NOT_A_TYPE = frozenset("return delete else case goto throw new sizeof".split())
@@ -326,6 +358,7 @@ class Headers:
         self.defs: dict[str, list[tuple[Path, str, str]]] = {}   # name -> (file, owner, head and body)
         self._facts: dict[str, tuple[list[str], frozenset[str], list[str]]] = {}
         self._members: dict[str, list[tuple[str, str, str]]] = {}
+        self._aliases: dict[str, list[tuple[str, str]]] = {}
         self._own: dict[str, frozenset[str]] = {}
         self._doc_skip: dict[str, dict[int, str]] | None = None   # a piece of a file -> its documented unknowns
 
@@ -386,6 +419,11 @@ class Headers:
         if block not in self._members:
             self._members[block] = members(block)
         return self._members[block]
+
+    def aliases(self, block: str) -> list[tuple[str, str]]:
+        if block not in self._aliases:
+            self._aliases[block] = aliases(block)
+        return self._aliases[block]
 
     def own_names(self, definition: str) -> frozenset[str]:
         if definition not in self._own:
@@ -502,6 +540,7 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
             via, tname, block = todo.pop()
             take(step, headers.facts(block), via)
             nxt.extend((brings, "all", {mname}) for mname, _, brings in headers.members(block) if brings.strip())
+            nxt.extend((stmt, "types", {aname}) for aname, stmt in headers.aliases(block))
             for key in (tname, "~" + tname):
                 bodies(key, tname, step, f"{via}::{key}", nxt)
             for base in base_names(block):
