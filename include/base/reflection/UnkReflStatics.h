@@ -129,14 +129,14 @@ bool refl_InitPropertyBlackboardIds(PropertyBlackboardIds* self, const base::glo
     for (void **p = registry.items.data, **e = p + registry.items.count; p != e; ++p) {
         UnkReflRegistryItem* item = static_cast<UnkReflRegistryItem*>(*p);
         const base::global::CStrId& key = item->vf_0x28();
-        if (self->count == self->capacity)
-            S::grow(&self->values, self->count + self->step);
-        base::global::CStrId* k = &self->keys[self->count];
+        if (self->ids.count == self->ids.capacity)
+            S::grow(&self->ids.values, self->ids.count + self->ids.step);
+        base::global::CStrId* k = &self->ids.keys[self->ids.count];
         __builtin_memcpy(k, &key, sizeof(*k));
         if (&g_string_pool->empty != k->data)
             ++k->data->ref_count;
-        S::construct(&self->values[self->count], item, name);
-        ++self->count;
+        S::construct(&self->ids.values[self->ids.count], item, name);
+        ++self->ids.count;
     }
     self->initialized = true;
     return true;

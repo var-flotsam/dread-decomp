@@ -137,15 +137,15 @@ static inline void AddKey(UnkMagnetSlidingBlock_l91ec2c* self, CStrId* key) {
 // The name of `property` in the map's values (the value past the last when the map lacks it).
 static inline const CStrId* FindName(PropertyBlackboardIds* map, const UnkProperty& property) {
     u64 index = 0;
-    u32 count = map->count;
+    u32 count = map->ids.count;
     if (count) {
-        CStrId* keys = map->keys;
+        CStrId* keys = map->ids.keys;
         for (; index != count; ++index) {
             if (keys[index].data == property.name.data)
                 break;
         }
     }
-    return reinterpret_cast<const CStrId*>(&map->values[index]);
+    return &map->ids.values[index].id;
 }
 
 // Reads the bool stored under `name` in the blackboard section `section` names; false when there is none.

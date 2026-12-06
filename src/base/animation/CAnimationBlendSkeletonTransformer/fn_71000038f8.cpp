@@ -18,11 +18,12 @@ struct UnkBlendTransformer_71000038f8 {
     bool field_0x100;  // 0x100
 };
 
-bool fn_7100199ef4(void* obj, s64 index, unsigned __int128* out);
+bool fn_7100199ef4(void* obj, s64 bone_mask_id, unsigned __int128* out);
 
-// time > 0: start a blend of that length; time < 0: keep the current blend; otherwise drop the blend state.
-// Then the base class sets the shared pointer.
-void fn_71000038f8(void* obj, std::shared_ptr<void> value, s32 flag, s64 index, f32 time) {
+// time > 0: start a blend of that length in the time's unit (`flag`), limited to the bones of the skeleton's
+// mask `bone_mask_id` when it is not -1 (an ActionBlendTime's mask, game/AnimTime.h); time < 0: keep the
+// current blend; otherwise drop the blend state. Then the base class sets the shared pointer.
+void fn_71000038f8(void* obj, std::shared_ptr<void> value, s32 flag, s64 bone_mask_id, f32 time) {
     auto* self = static_cast<UnkBlendTransformer_71000038f8*>(obj);
     if (time > 0.0f) {
         self->field_0xf0 = 0;
@@ -30,9 +31,9 @@ void fn_71000038f8(void* obj, std::shared_ptr<void> value, s32 flag, s64 index, 
         self->field_0xe8 = time;
         self->field_0xe0 = 0.0f;
         self->field_0xe4 = 0.0f;
-        if (index != -1) {
+        if (bone_mask_id != -1) {
             unsigned __int128 target = 0;
-            if (fn_7100199ef4(self->field_0x18, index, &target)) {
+            if (fn_7100199ef4(self->field_0x18, bone_mask_id, &target)) {
                 self->field_0xf0 = target;
             }
         }

@@ -75,7 +75,7 @@ void fn_71009aadf4(UnkMagnetParams_l9aadf4* self) {
 
     // A time of 0.12 seconds.
     u32 flags = UnkNone_l9aadf4().value;
-    ActionInsertRequest request(ActionBlendTime{static_cast<u64>(-1), {0.12f, kAnimTimeSeconds}}, ActionInsertRequest::DefaultStart(),
+    ActionInsertRequest request(ActionBlendTime{kNoBoneMask, {0.12f, kAnimTimeSeconds}}, ActionInsertRequest::DefaultStart(),
                                 UnkAll_SpitSend().value);
     request.insertFlags.bits = flags;
 

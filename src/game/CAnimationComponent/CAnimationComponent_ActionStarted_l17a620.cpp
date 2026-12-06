@@ -30,7 +30,7 @@ struct UnkActionInfo_l17a620 {
     u8 pad_0x0[0x14];
     s32 kind;
     u8 pad_0x18[4];
-    s32 time_unit;  // 0x1c
+    AnimTimeUnit time_unit;  // 0x1c
     u8 pad_0x20[0x10];
     f32 time;       // 0x30
     u32 flags;      // 0x34
@@ -89,7 +89,7 @@ static inline const AnimTimeRef& DefaultStart() { return g_anim_time_ref_start; 
 
 static inline ActionBlendTime ActionTime(const UnkActionStarted_l17a620* started) {
     ActionBlendTime at;
-    at.key = static_cast<u64>(-1);
+    at.bone_mask_id = kNoBoneMask;
     at.time.value = Info(started->action)->time;
     at.time.unit = Info(started->action)->time_unit;
     return at;

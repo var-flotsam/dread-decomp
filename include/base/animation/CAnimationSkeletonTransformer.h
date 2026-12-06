@@ -6,8 +6,8 @@
 
 #include "types.h"
 
-// Sets the transformer's shared animation. The flag, index and time are unused here; the blend
-// transformer's override (fn_71000038f8) passes -1.0 as the time.
+// Sets the transformer's shared animation. The flag, bone mask and time are unused here; the blend
+// transformer's override (fn_71000038f8) passes -1 and -1.0 for them.
 // src/base/animation/CAnimationSkeletonTransformer/CAnimationSkeletonTransformer_SetShared_ovb0069.cpp
-void CAnimationSkeletonTransformer_SetSharedPtr(void* obj, std::shared_ptr<void> value, bool flag, s64 index, f32 time);
+void CAnimationSkeletonTransformer_SetSharedPtr(void* obj, std::shared_ptr<void> value, bool flag, s64 bone_mask_id, f32 time);
 extern char g_unk_7101a190e8[];  // The skeleton transformers' base class vtable.
