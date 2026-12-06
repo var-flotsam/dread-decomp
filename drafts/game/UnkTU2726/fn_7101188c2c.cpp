@@ -3,7 +3,7 @@
 #include <algorithm>
 
 #include "../../../src/game_s7/UnkIter.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "../../../src/game_s7/UnkGuiS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntFile.h"
@@ -38,11 +38,9 @@
 using base::global::CStrId;
 using base::math::CVector3D;
 using base::math::CVector4D;
-using unk_prop_bag::Key;
-using unk_prop_bag::UnkPropBag;
 
 // Calls the script function `name`, collecting what it returns in `results`.
-bool CallScriptFunctionByName(UnkPropBag* results, const char* name, const char* fmt, ...);
+bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
 UnkMatrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
@@ -224,16 +222,16 @@ inline u32 RumbleChannelsAll_l188c2c() {
     return s_mask;
 }
 
-static inline UnkScriptValue_l188c2c* Values_l188c2c(UnkPropBag& results) {
-    return reinterpret_cast<UnkScriptValue_l188c2c*>(results.values.data);
+static inline UnkScriptValue_l188c2c* Values_l188c2c(PropertyBag& results) {
+    return reinterpret_cast<UnkScriptValue_l188c2c*>(results.records.data);
 }
 
 // The value named `id`, or the end of the values when there is none.
-static inline UnkScriptValue_l188c2c* FindValue_l188c2c(UnkPropBag& results, const CStrId& id) {
+static inline UnkScriptValue_l188c2c* FindValue_l188c2c(PropertyBag& results, const CStrId& id) {
     UnkScriptValue_l188c2c* values = Values_l188c2c(results);
     u64 key = id.data->Key();
     UnkIter<UnkScriptValue_l188c2c> first{values};
-    UnkIter<UnkScriptValue_l188c2c> last{&values[results.values.count]};
+    UnkIter<UnkScriptValue_l188c2c> last{&values[results.records.count]};
     return std::find_if(first, last, [key](const UnkScriptValue_l188c2c& v) { return v.key == key; }).p;
 }
 
@@ -368,12 +366,12 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         // Then as the death.
     case 7: {
         bool overrides = false;
-        UnkPropBag results;
+        PropertyBag results;
         if (CallScriptFunctionByName(&results, "CurrentScenario.GetOnDeathOverrides", g_empty_text)) {
-            UnkScriptValue_l188c2c* it = FindValue_l188c2c(results, Key(0x1218));
-            if (it != &Values_l188c2c(results)[results.values.count] && it->type == 'b') {
-                CRntFile_Seek(&results.lock, it->offset, 0);
-                fn_710007c70c(&results.lock, &overrides, 1);
+            UnkScriptValue_l188c2c* it = FindValue_l188c2c(results, BagKey(0x1218));
+            if (it != &Values_l188c2c(results)[results.records.count] && it->type == 'b') {
+                CRntFile_Seek(&results.stream, it->offset, 0);
+                fn_710007c70c(&results.stream, &overrides, 1);
             }
         }
         if (self->timer > 0.0f) {

@@ -7,7 +7,7 @@
 #include "base/global/StrIdInline.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -15,12 +15,11 @@ using base::global::StrIdBase;
 using base::global::StringPool;
 using base::global::StringPoolEntry;
 using base::reflection::UnkReflValue;
-using unk_prop_bag::UnkPropBag;
 
 int fn_71010c0b40(lua_State* L, const char* fmt, ...);
 
 s32 fn_710108ea80(lua_State* L) {
-    UnkPropBag bag;
+    PropertyBag bag;
     fn_710033187c(&bag, CStrId("LR", true), 0.0f);
     fn_710033187c(&bag, CStrId("LF", true), 0.0f);
     fn_710033187c(&bag, CStrId("RR", true), 0.0f);

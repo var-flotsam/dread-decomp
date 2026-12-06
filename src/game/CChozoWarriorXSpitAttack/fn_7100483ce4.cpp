@@ -4,7 +4,7 @@
 // 10 over the first 0.7 seconds (+0x4c), then hands the angle in degrees to the owner's bag under "Angle"
 // and runs fn_7100483f20. Names and layouts are placeholders.
 #include "game_s2/UnkSpitAttack.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
@@ -84,9 +84,9 @@ void CChozoWarriorXSpitAttack_UpdateAngle(UnkSpitUpdate_b0266* self, f32 dt) {
         self->angle = target > lo ? target : lo;
     }
     if (void* bag = self->owner->field_0x220) {
-        auto* props = reinterpret_cast<unk_prop_bag::UnkPropBag*>(static_cast<char*>(bag) + 0x80);
+        auto* props = reinterpret_cast<PropertyBag*>(static_cast<char*>(bag) + 0x80);
         CStrId id("Angle", true);
-        unk_prop_bag::fn_710033187c(props, id, (f32)((f64)(self->angle * 180.0f) / 3.14159265358979323846));
+        fn_710033187c(props, id, (f32)((f64)(self->angle * 180.0f) / 3.14159265358979323846));
     }
     fn_7100483f20(reinterpret_cast<UnkSpitAttack*>(self), dt);
 }

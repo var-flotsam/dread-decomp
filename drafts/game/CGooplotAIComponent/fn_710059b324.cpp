@@ -3,7 +3,7 @@
 // saved angles and position on the owner, sends the animation its request and the movement its effect,
 // then either finishes (fn_710059aa2c) or clears the active flags. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "game/CEnemyMovement.h"
 #include "game/CGooplotAIComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -25,7 +25,7 @@ bool fn_710059ad88();
 
 struct UnkGooplotAnim_l59b324 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkGooplotNode_l59b324 {
@@ -92,7 +92,7 @@ void fn_710059b324(UnkGooplotAI_l59b324* self) {
     UnkGooplotAnim_l59b324* animation = owner->animation;
     f32 facing = owner->xform.GetAngle().x;
     f32 heading = fn_710007a1d0(fn_710007a1d0(facing + 3.14159265f) - self->angle.x);
-    unk_prop_bag::fn_710033187c(&self->owner->animation->bag, g_unk_71726e7738, heading);
+    fn_710033187c(&self->owner->animation->bag, g_unk_71726e7738, heading);
 
     void* movement = self->owner->movement;
     if (self->active) {

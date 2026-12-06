@@ -5,7 +5,6 @@
 #include <algorithm>
 
 #include "../../../game_s7/UnkIter.h"
-#include "../../../game_s7/UnkPropBagS7.h"
 #include "UnkClone.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
@@ -15,6 +14,7 @@
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CDisplayObjectContainer.h"
 #include "game/GUI/CMainMenu.h"
+#include "game/PropertyBag.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "game/UnkGuiEvent.h"
 #include "game/UnkTU56.h"
@@ -22,7 +22,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-using unk_prop_bag::UnkPropBag;
 
 struct UnkClone_fn_7100b34974;
 using UnkMenuStateSlot_lb35b60 = UnkCloneElem<UnkClone_fn_7100b34974, 8>;
@@ -43,13 +42,6 @@ struct UnkMenuEvent_lb35b60 {
     u64 field_0x20;
 };
 static_assert(sizeof(UnkMenuEvent_lb35b60) == 0x28, "UnkMenuEvent_lb35b60");
-
-// A value in the bag: where it is in the bag's stream, the hash of its name and its type.
-struct UnkBagValue_lb35b60 {
-    u64 offset;
-    u64 key;
-    s32 type;  // 'i' for an integer
-};
 
 // A menu state: whether it can be opened now (vf_0x30).
 struct UnkMenuState_lb35b60 {
@@ -102,16 +94,12 @@ struct UnkMainMenu_lb35b60 {
 };
 static_assert(__builtin_offsetof(UnkMainMenu_lb35b60, lock) == 0x540, "UnkMainMenu_lb35b60");
 
-static inline UnkBagValue_lb35b60* Values_lb35b60(UnkPropBag* bag) {
-    return reinterpret_cast<UnkBagValue_lb35b60*>(bag->values.data);
-}
-
-// The value whose name hashes to `key`, or the end of the values when there is none.
-static inline UnkBagValue_lb35b60* FindValue_lb35b60(UnkPropBag* bag, u64 key) {
-    UnkBagValue_lb35b60* values = Values_lb35b60(bag);
-    UnkIter<UnkBagValue_lb35b60> first{values};
-    UnkIter<UnkBagValue_lb35b60> last{&values[bag->values.count]};
-    return std::find_if(first, last, [key](const UnkBagValue_lb35b60& v) { return v.key == key; }).p;
+// The record of the value whose name hashes to `key`, or the end of the records when there is none.
+static inline PropertyRecord* FindRecord_lb35b60(PropertyBag* bag, u64 key) {
+    PropertyRecord* records = bag->records.data;
+    UnkIter<PropertyRecord> first{records};
+    UnkIter<PropertyRecord> last{&records[bag->records.count]};
+    return std::find_if(first, last, [key](const PropertyRecord& r) { return r.key == key; }).p;
 }
 
 static inline base::reflection::ReflectedObject* Owner(UnkMainMenu_lb35b60* self) {
@@ -125,11 +113,11 @@ void CMainMenu_HandleGuiEvent(UnkMainMenu_lb35b60* self, UnkMenuEvent_lb35b60* e
     switch (ev->kind) {
     case 4: {
         s32 index = 0;
-        UnkPropBag* bag = fn_71012024f4(reinterpret_cast<UnkGuiEvent*>(ev));
-        UnkBagValue_lb35b60* it = FindValue_lb35b60(bag, StringCrc64("StateIdx", 8));
-        if (it != &Values_lb35b60(bag)[bag->values.count] && it->type == 'i') {
-            CRntFile_Seek(&bag->lock, it->offset, 0);
-            fn_710007c70c(&bag->lock, &index, 4);
+        PropertyBag* bag = fn_71012024f4(reinterpret_cast<UnkGuiEvent*>(ev));
+        PropertyRecord* it = FindRecord_lb35b60(bag, StringCrc64("StateIdx", 8));
+        if (it != &bag->records.data[bag->records.count] && it->kind == 'i') {
+            CRntFile_Seek(&bag->stream, it->position, 0);
+            fn_710007c70c(&bag->stream, &index, 4);
         }
         fn_7100b35704(Owner(self), index, true);
         ev->handled = true;

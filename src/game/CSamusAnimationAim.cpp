@@ -2,7 +2,7 @@
 // reflection): the aim angle the animation's "Angle" parameter is fed. Names and layouts are
 // placeholders.
 // Holds fn_7100713e2c.
-#include "../game_s7/UnkPropBagS7.h"
+#include "../game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU54.h"
@@ -39,8 +39,8 @@ struct UnkSamusAnimation {
     u8 pad_0x0[0x30];
     UnkSamusAnimOwner* owner;
     u8 pad_0x38[0x48];
-    unk_prop_bag::UnkPropBag params;  // 0x80
-    u8 pad_after_params[0x530 - 0x80 - sizeof(unk_prop_bag::UnkPropBag)];
+    PropertyBag params;  // 0x80
+    u8 pad_after_params[0x530 - 0x80 - sizeof(PropertyBag)];
     s32 mode;     // 0x530
     u8 pad_0x534[0x4];
     f32 blend;    // 0x538, fades the angle out in mode 3
@@ -84,5 +84,5 @@ void fn_7100713e2c(UnkSamusAnimation* self, f32 dt) {
         angle = fn_710007a1d0(aim->field_0x2b8);
         self->blend = 0.0f;
     }
-    unk_prop_bag::fn_710033187c(&self->params, s_angle, (f32)((angle * 180.0f) / 3.141592653589793));
+    fn_710033187c(&self->params, s_angle, (f32)((angle * 180.0f) / 3.141592653589793));
 }

@@ -4,7 +4,7 @@
 // animation values, and lets a Gooshocker AI know (fn_710059f058). Names and layouts are placeholders.
 #include <math.h>
 
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -66,8 +66,8 @@ void fn_7100596914(UnkGooplotUndoJump_l596914* self) {
     angle = !(angle <= -limit) ? (!(angle >= limit) ? angle : limit) : -limit;
 
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
-    unk_prop_bag::fn_710033187c(reinterpret_cast<unk_prop_bag::UnkPropBag*>(anim->field_0x80),
-                                *reinterpret_cast<const unk_prop_bag::CStrId*>(g_unk_71726e7170), angle);
+    fn_710033187c(reinterpret_cast<PropertyBag*>(anim->field_0x80),
+                  *reinterpret_cast<const base::global::CStrId*>(g_unk_71726e7170), angle);
 
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710059e014()))

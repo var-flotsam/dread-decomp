@@ -3,7 +3,7 @@
 // AI's attacks with a query built from the owner and the attack parameters. Names and layouts are
 // placeholders.
 #include <math.h>
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/UnkMatrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
@@ -89,7 +89,7 @@ struct UnkNailongMovement_l6212a8 {
 
 struct UnkNailongBagOwner_l6212a8 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkNailongAI_l6212a8;
@@ -167,7 +167,7 @@ void fn_71006212a8(UnkNailongAI_l6212a8* self, f32 dt) {
     f32 down = target > low ? target : low;
     f32 up = target < high ? target : high;
     self->up_down = !(target > current) ? down : up;
-    unk_prop_bag::fn_710033187c(&owner->bag_owner->bag, CStrId("UpDownFactor", true), self->up_down);
+    fn_710033187c(&owner->bag_owner->bag, CStrId("UpDownFactor", true), self->up_down);
 
     UnkNailongAI_l6212a8* ai = AsNailongAI(self->owner->ai);
     UnkNailongAttack_l6212a8* attack = &ai->attack;

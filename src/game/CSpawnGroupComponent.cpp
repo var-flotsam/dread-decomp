@@ -4,7 +4,7 @@
 #include <stdarg.h>
 
 #include "../game_aca57c/UnkBufferString.h"
-#include "../game_s7/UnkPropBagS7.h"
+#include "../game_s7/PropertyBagS7.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntVectorReloading.h"
 #include "base/global/CFilePathStrId.h"
@@ -14,7 +14,7 @@
 #include "game/UnkTU2677.h"
 #include "types.h"
 
-using namespace unk_prop_bag;
+using base::global::CStrId;
 
 using UnkString80 = UnkBufferString<0x80, g_unk_7101a1b750>;
 
@@ -66,7 +66,7 @@ struct UnkSpawnGroupScript {
 // NON_MATCHING(minor): scheduling: the Lua state's GOT load comes after the empty-string address
 // (the original loads it first), the copy loop compares its counter in 64 bits (the original in
 // 32), and the result's clearing and the count's increment swap places.
-bool fn_710111c0fc(UnkSpawnGroupScript* self, UnkPropBag* results, const char* name, const char* fmt, ...) {
+bool fn_710111c0fc(UnkSpawnGroupScript* self, PropertyBag* results, const char* name, const char* fmt, ...) {
     char buf[0x200];
     if (!name)
         return false;

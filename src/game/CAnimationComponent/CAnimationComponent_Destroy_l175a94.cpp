@@ -10,6 +10,7 @@
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CComponent.h"
+#include "game/PropertyBag.h"
 #include "game/UnkAnimListenerSet_l1757f4.h"
 #include "game/UnkAnimOwned_l1757f4.h"
 #include "game/UnkComponent.h"
@@ -23,8 +24,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkStruct_71007142e8;
-struct UnkPropBag;
-void fn_710050e8e4(UnkPropBag*);
 
 // The pool list at +0x4c0 (an out-of-line base::refl_PoolListCtor).
 
@@ -76,7 +75,7 @@ void fn_7101175a94(UnkAnimState_l1757f4* self) {
     fn_710002f67c(self->field_0x2d0);
     self->name_b.~CStrId();
     self->name_a.~CStrId();
-    fn_710050e8e4(reinterpret_cast<UnkPropBag*>(&self->field_0x80));
+    fn_710050e8e4(reinterpret_cast<PropertyBag*>(&self->field_0x80));
     self->resources.Free();
     UnkAnimOwned_l1757f4* owned = self->owned;
     self->owned = nullptr;

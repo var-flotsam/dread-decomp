@@ -32,7 +32,7 @@
 #include "game/lua_lib.h"
 #include "game/malloc.h"
 #include "game/sound/CMusicManager.h"
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "types.h"
 
@@ -510,13 +510,13 @@ s32 DeleteSpawnGroupEntities(lua_State* L) {
 }
 }  // namespace lua_bind
 
-void fn_7100e03b08(UnkGameManager* self, const char* first, const char* second, unk_prop_bag::UnkPropBag* bag);
+void fn_7100e03b08(UnkGameManager* self, const char* first, const char* second, PropertyBag* bag);
 
 namespace lua_bind {
 s32 AddCameraFXPreset(lua_State* L) {
     const char* first;
     const char* second;
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
     if (fn_71010c0270(L, "sst", &first, &second, &bag))
         fn_7100e03b08(g_unk_7101d47310, first, second, &bag);
     return 0;

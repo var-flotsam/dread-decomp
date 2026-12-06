@@ -8,7 +8,7 @@
 #include "game/UnkTU1450.h"
 #include "types.h"
 #include <math.h>
-#include "../../game_s7/UnkPropBagS7.h"
+#include "../../game_s7/PropertyBagS7.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkXformNode.h"
 
@@ -84,7 +84,7 @@ struct UnkUnit1452Owner_b56;
 
 struct UnkBagHolder_b0249 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;
+    PropertyBag bag;
 };
 
 struct UnkAimOwner_b0249 {
@@ -125,5 +125,5 @@ void fn_7100981048(UnkUnit1452_b56* self) {
         ny = p.y;
     }
     f32 angle = atan2f(ny, fabsf(nx));
-    unk_prop_bag::fn_710033187c(&holder->bag, g_unk_717273ae40, (f32)((angle * 180.0f) / 3.141592653589793));
+    fn_710033187c(&holder->bag, g_unk_717273ae40, (f32)((angle * 180.0f) / 3.141592653589793));
 }

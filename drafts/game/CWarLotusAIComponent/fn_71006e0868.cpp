@@ -3,7 +3,7 @@
 // and reports it as "BumpToRelaxToImpactFactor". Names and layouts are placeholders.
 #include <math.h>
 #include <float.h>
-#include "../../../src/game_s7/UnkPropBagS7.h"
+#include "../../../src/game_s7/PropertyBagS7.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBehaviorTree.h"
 #include "types.h"
@@ -32,7 +32,7 @@ struct UnkWarLotusBump_l6e0868 {
 
 struct UnkWarLotusBagOwner_l6e0868 {
     u8 pad_0x0[0x80];
-    unk_prop_bag::UnkPropBag bag;  // 0x80
+    PropertyBag bag;  // 0x80
 };
 
 struct UnkWarLotusOwner_l6e0868 {
@@ -62,9 +62,9 @@ static inline void Relax(UnkWarLotusAI_l6e0868* self, UnkWarLotusBump_l6e0868* b
     }
     bump->impact_factor = r;
     if (UnkWarLotusBagOwner_l6e0868* bag_owner = self->owner->bag_owner) {
-        unk_prop_bag::UnkPropBag* bag = &bag_owner->bag;
+        PropertyBag* bag = &bag_owner->bag;
         CStrId key("BumpToRelaxToImpactFactor", true);
-        unk_prop_bag::fn_710033187c(bag, key, bump->impact_factor);
+        fn_710033187c(bag, key, bump->impact_factor);
     }
     if (!(fabsf(bump->impact_factor) > FLT_EPSILON))
         bump->relaxing = false;
