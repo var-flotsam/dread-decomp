@@ -7,34 +7,29 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassTweakFloorSlideEndActionTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassTweakFloorSlideEndActionTrack
-namespace CCharClassTweakFloorSlideEndActionTrack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassTweakFloorSlideEndActionTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Tweak Floor Slide End Action");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Floor Slide", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToCollision", 0x34, (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 1000.0f));
+void CCharClassTweakFloorSlideEndActionTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fMaxDistanceToCollision", offsetof(CCharClassTweakFloorSlideEndActionTrack, fMaxDistanceToCollision), (DefaultValue, -1.0f), (MinValue, -1.0f), (MaxValue, 1000.0f));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassTweakFloorSlideEndActionTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassTweakFloorSlideEndActionTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassTweakFloorSlideEndActionTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassTweakFloorSlideEndActionTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassTweakFloorSlideEndActionTrack::refl_Destroy(void* obj) { static_cast<CCharClassTweakFloorSlideEndActionTrack*>(obj)->~CCharClassTweakFloorSlideEndActionTrack(); }
+struct CCharClassTweakFloorSlideEndActionTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassTweakFloorSlideEndActionTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -43,5 +38,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassTweakFloorSlideEndActionTrack
-DREAD_REFLECTED_CLASS(CCharClassTweakFloorSlideEndActionTrack, CCharClassTweakActionBaseTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakFloorSlideEndActionTrack, CCharClassTweakActionBaseTrack);
+#pragma GCC diagnostic pop

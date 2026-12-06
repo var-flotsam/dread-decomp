@@ -13,11 +13,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassTweakActionBaseTrack.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassTweakActionBaseTrack
@@ -25,13 +22,14 @@ base::reflection::CTypedValue fn_7100d2c7f0(void* data, void* object, base::refl
 void fn_7100d2c1e8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100d2c880(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100d2c364(CFunction* fn, const char* name);
-namespace CCharClassTweakActionBaseTrack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassTweakActionBaseTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Tweak Jump Ground Action");
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::TrackGroup(), "Tweak");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sAction", 0x18, (DefaultValue, CStrId(CStrId::Empty())));
+void CCharClassTweakActionBaseTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sAction", offsetof(CCharClassTweakActionBaseTrack, sAction), (DefaultValue, CStrId(CStrId::Empty())));
     DREAD_REFLECTED_FUNCTION_OF("_bMaintainFrame_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100d2c7f0);
     DREAD_REFLECTED_FUNCTION("_bMaintainFrame_SetterFunction")
         fn_7100d2c1e8(fn, "_bMaintainFrame_SetterFunction");
@@ -40,18 +38,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_bMaintainFrameUsePercentage_SetterFunction")
         fn_7100d2c364(fn, "_bMaintainFrameUsePercentage_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bMaintainFrameUsePercentage", (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fToFrame", 0x28, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlendTime", 0x2c, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD_OF("TActionInsertFlagset", "oAditionalActionInsertFlags", 0x30, (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(f32, "fToFrame", offsetof(CCharClassTweakActionBaseTrack, fToFrame), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlendTime", offsetof(CCharClassTweakActionBaseTrack, fBlendTime), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD_OF("TActionInsertFlagset", "oAditionalActionInsertFlags", offsetof(CCharClassTweakActionBaseTrack, oAditionalActionInsertFlags), (DefaultValue, 0));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassTweakActionBaseTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassTweakActionBaseTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassTweakActionBaseTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassTweakActionBaseTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassTweakActionBaseTrack::refl_Destroy(void* obj) { static_cast<CCharClassTweakActionBaseTrack*>(obj)->~CCharClassTweakActionBaseTrack(); }
+struct CCharClassTweakActionBaseTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassTweakActionBaseTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -59,5 +55,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassTweakActionBaseTrack
-DREAD_REFLECTED_CLASS(CCharClassTweakActionBaseTrack, base::global::timeline::CTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakActionBaseTrack, base::global::timeline::CTrack);
+#pragma GCC diagnostic pop

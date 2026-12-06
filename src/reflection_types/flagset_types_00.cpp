@@ -37,7 +37,7 @@ struct base::reflection::FlagsetTypeDescription<TEventPropsFlags> : base::reflec
     static const CType* field_0xe8() { return &g_unk_7101d57cf8; }
 };
 template base::reflection::CFlagsetType::CFlagsetType(const base::global::CStrId&, TEventPropsFlags*);
-namespace base::global::timeline { struct TLayers { u32 bits = 0; bool operator==(const TLayers& other) const { return bits == other.bits; } }; }
+#include "base/global/timeline/TLayers.h"
 template <>
 const CType& base::reflection::ValueOps<base::global::timeline::TLayers>::TypeOf(const void*) { return g_unk_7101d580f0; }
 template struct base::reflection::ValueOps<base::global::timeline::TLayers>;
@@ -87,7 +87,7 @@ struct base::reflection::FlagsetTypeDescription<TPickingModeFlagSet> : base::ref
     static const CType* field_0xe8() { return &g_unk_7172758838; }
 };
 template base::reflection::CFlagsetType::CFlagsetType(const base::global::CStrId&, TPickingModeFlagSet*);
-struct TActionInsertFlagset { u32 bits = 0; bool operator==(const TActionInsertFlagset& other) const { return bits == other.bits; } };
+#include "game/TActionInsertFlagset.h"
 template <>
 const CType& base::reflection::ValueOps<TActionInsertFlagset>::TypeOf(const void*) { return g_unk_71727695f8; }
 template struct base::reflection::ValueOps<TActionInsertFlagset>;
