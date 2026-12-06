@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CScorpiusFXComponent() override;
-    u8 pad_0x48[0x1b0];
+    alignas(4) u8 pad_0x48[0x1b0];
 };
 static_assert(sizeof(CScorpiusFXComponent) == 0x1f8, "CScorpiusFXComponent size");

@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CModelInstanceComponent() override;
-    u8 pad_0x48[0x20];
+    alignas(4) u8 pad_0x48[0x20];
 };
 static_assert(sizeof(CModelInstanceComponent) == 0x68, "CModelInstanceComponent size");
