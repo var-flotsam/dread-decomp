@@ -43,11 +43,12 @@ static inline void Send_b57(UnkSensorDoor_b57* self, const char (&a)[NA],
     u64 hash = base::global::CName(a).hash;
     base::reflection::UnkReflTypeIdArg mode;
     mode.id = 0;
-    UnkDesc_SpitSend* desc =
-        fn_710117ae38(target, base::global::CName(c).hash, false) ? &g_unk_7172769794 : &g_unk_7172769740;
+    const AnimTimeRef* start = &g_unk_7172769740;
+    if (fn_710117ae38(target, base::global::CName(c).hash, false))
+        start = &g_unk_7172769794;
     base::reflection::UnkReflTypeIdArg mask;
     mask.id = UnkAll_SpitSend().value;
-    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, desc, &mask);
+    CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &mode, &g_unk_710164b958, start, &mask);
     if (void* weak = fn_71002b3b84(reinterpret_cast<UnkWeakTarget*>(self->owner)))
         fn_71009c0f1c(weak, weak_hash);
     self->field_0x1ec = 0;

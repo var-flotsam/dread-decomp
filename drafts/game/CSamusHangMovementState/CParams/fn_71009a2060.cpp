@@ -2,6 +2,7 @@
 // from the wall drops Samus (or turns her round the ledge), pushing up climbs, else a jump off the ledge.
 // Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -15,8 +16,7 @@
 #include "reflected/CCharClassIgnoreClimbTrack.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 struct UnkSamusMovement_l9e13b4;
 struct UnkMoveState_l9788f4;
 struct UnkMoveSource_l9788f4;

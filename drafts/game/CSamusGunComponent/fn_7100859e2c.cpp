@@ -8,6 +8,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CCameraComponent.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkGameBlackboard.h"
@@ -21,8 +22,7 @@ using base::UnkDeferredCallback;
 using base::UnkDeferredSet;
 using base::reflection::ReflectedObject;
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;  // reached through the GOT
+extern ActionBlendTime g_unk_710164b958;  // reached through the GOT
 
 struct UnkSamusGunOwner_l859e2c {
     u8 pad_0x0[0x220];

@@ -7,6 +7,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CCameraComponent.h"
 #include "game/CGunComponent.h"
 #include "game/CInventoryComponent.h"
@@ -28,8 +29,7 @@
 
 #include <new>
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;  // reached through the GOT
+extern ActionBlendTime g_unk_710164b958;  // reached through the GOT
 
 extern char g_unk_7101a795e0[];  // the contact list's vtable
 extern char g_unk_7101a6ba70[];  // its base's vtable

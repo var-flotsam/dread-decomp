@@ -13,8 +13,8 @@
 struct UnkStruct_71007142e8;
 struct UnkAnimTags_ovb0010;
 struct UnkFlags_7101176ea8;
-struct UnkS12;
-struct UnkS16;
+struct AnimTimeRef;
+struct ActionBlendTime;
 struct UnkTrack;
 struct UnkWeakTarget;
 struct UnkActionSwitcherAnimation_b48;
@@ -57,7 +57,7 @@ bool fn_71011782ec(UnkAnimationComponent* self, u64 key);
 void* fn_7101176d34(UnkStruct_7101176ea8* self, void* arg);  // The entry for a key (a name's hash).
 s32 fn_7101177da8(void* object, u64 hash);
 bool fn_710117aaac(void* cls, const base::reflection::CClass* track_class, f32 frames);
-bool fn_7101177044(UnkStruct_7101176ea8* self, void* r, s32 idx, void* data, UnkFlags_7101176ea8 flags, const UnkS16& a, const UnkS12& b, UnkFlags_7101176ea8 c);
+bool fn_7101177044(UnkStruct_7101176ea8* self, void* r, s32 idx, void* data, UnkFlags_7101176ea8 flags, const ActionBlendTime& time, const AnimTimeRef& start, UnkFlags_7101176ea8 c);
 const base::global::CStrId* fn_7101177ae8(UnkAnimationComponent* self, u64 kind);
 f32 fn_710117808c(UnkAnimationComponent* self, u64 key);
 void fn_710117b794(void* list, u32 capacity, u32 a, u32 step, base::IAllocator* allocator);

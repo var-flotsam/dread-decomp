@@ -1,8 +1,7 @@
 // Looks up an entry by key in a parallel key/value array, then forwards the request with the entry's field_0x70.
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
-#include "game/UnkS12.h"
-#include "game/UnkS16.h"
 #include "types.h"
 
 struct UnkEntry_7101176690 {
@@ -38,12 +37,12 @@ struct alignas(8) UnkFlags_7101176ea8 {
 
 struct UnkStruct_7101176ea8;
 
-bool CAnimationComponent_SendActionToTrack(UnkStruct_7101176690* self, void* arg, u64 key, const u32& flags, const UnkS16& a,
-                   const UnkS12& b, const u32& c) {
+bool CAnimationComponent_SendActionToTrack(UnkStruct_7101176690* self, void* arg, u64 key, const u32& flags, const ActionBlendTime& time,
+                   const AnimTimeRef& start, const u32& c) {
     void* r = fn_7101176d34(reinterpret_cast<UnkStruct_7101176ea8*>(self), arg);
     UnkMap_7101176690* m = self->field_0x40;
     UnkEntry_7101176690** it = m->Find(key);
     UnkEntry_7101176690** end = m->values + m->count;
     void* data = (it != end && *it) ? (*it)->field_0x70 : nullptr;
-    return fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, data, UnkFlags_7101176ea8{flags}, a, b, UnkFlags_7101176ea8{c});
+    return fn_7101177044(reinterpret_cast<UnkStruct_7101176ea8*>(self), r, -1, data, UnkFlags_7101176ea8{flags}, time, start, UnkFlags_7101176ea8{c});
 }

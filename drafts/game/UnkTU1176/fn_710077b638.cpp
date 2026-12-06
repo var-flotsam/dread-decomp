@@ -17,6 +17,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/global/CStrId.h"
+#include "game/AnimTime.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkXformNode.h"
 #include "game_s2/WeakHandle.h"
@@ -772,7 +773,7 @@ struct UnkCentralUnit;
 struct UnkStrIdHandle;
 void fn_71011437bc(void*, const UnkStrIdHandle&);
 extern UnkPropertyEx<> g_unk_717275ac58;
-extern UnkDesc_SpitSend g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
 struct UnkOwner;
 UnkOwner* fn_7100defcd4(UnkGameManager*);
 

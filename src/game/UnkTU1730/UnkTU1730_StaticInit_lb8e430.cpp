@@ -64,21 +64,14 @@ extern TypeConverter g_unk_7172769710;
 void fn_7100b8e154(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100b8e160(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-struct __attribute__((packed, aligned(4))) UnkDesc_SpitSend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkDesc_SpitSend) == 0xc, "UnkDesc_SpitSend layout");
+// Two times: none (0 frames) and the whole animation (a fraction of 1).
+extern AnimTime g_unk_7172769730;
+extern AnimTime g_unk_7172769738;
 
-// A float with a mode (the float's bits in the low word, the mode in the high).
-extern u64 g_unk_7172769730;
-extern u64 g_unk_7172769738;
-extern UnkTrackBlend g_unk_7172769764;
-extern UnkTrackBlend g_unk_717276977c;
-extern UnkTrackBlend g_unk_7172769788;
-
-// The kind word of a blend setting: the kind in the low half, the mode in the high.
-static inline u64 BlendKind(u32 kind, u32 mode) { return (u64)mode << 32 | kind; }
+static inline void SetTimeRef(AnimTimeRef& ref, s32 origin, s32 unit) {
+    ref.origin = origin;
+    ref.unit = unit;
+}
 
 void InitActionEnumStatics() {
     InitHeaderIds(&g_unk_71727697a0);
@@ -95,16 +88,16 @@ void InitActionEnumStatics() {
     InitFlagSet(&g_unk_71727695f8, "TActionInsertFlagset", fn_7100b8dd9c, fn_710009a368, g_unk_71727696e8,
                 TypeOf<base::reflection::ValueType<u32>>, &g_unk_71727696f0, fn_7100b8e154, &g_unk_7172769710, fn_7100b8e160);
 
-    g_unk_7172769730 = 0;
-    g_unk_7172769738 = (u64)2 << 32 | 0x3f800000;  // 1.0f, mode 2
-    g_unk_7172769740.kind = BlendKind(0, 0);
+    g_unk_7172769730 = {0.0f, kAnimTimeFrames};
+    g_unk_7172769738 = {1.0f, kAnimTimeFraction};
+    SetTimeRef(g_unk_7172769740, kAnimTimeAbsolute, kAnimTimeFrames);
     g_unk_7172769740.value = 0.0f;
-    g_unk_717276974c.kind = BlendKind(0, 2);
+    SetTimeRef(g_unk_717276974c, kAnimTimeAbsolute, kAnimTimeFraction);
     g_unk_717276974c.value = 1.0f;
-    g_unk_7172769758.kind = BlendKind(1, 0);
-    g_unk_7172769764.kind = BlendKind(1, 1);
-    g_unk_7172769770.kind = BlendKind(1, 2);
-    g_unk_717276977c.kind = BlendKind(2, 0);
-    g_unk_7172769788.kind = BlendKind(2, 1);
-    g_unk_7172769794.kind = BlendKind(2, 2);
+    SetTimeRef(g_unk_7172769758, kAnimTimeFromPlayer, kAnimTimeFrames);
+    SetTimeRef(g_unk_7172769764, kAnimTimeFromPlayer, kAnimTimeSeconds);
+    SetTimeRef(g_unk_7172769770, kAnimTimeFromPlayer, kAnimTimeFraction);
+    SetTimeRef(g_unk_717276977c, kAnimTimeFromPlayerToEnd, kAnimTimeFrames);
+    SetTimeRef(g_unk_7172769788, kAnimTimeFromPlayerToEnd, kAnimTimeSeconds);
+    SetTimeRef(g_unk_7172769794, kAnimTimeFromPlayerToEnd, kAnimTimeFraction);
 }

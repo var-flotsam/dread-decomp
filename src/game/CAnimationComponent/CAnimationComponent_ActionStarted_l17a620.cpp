@@ -6,11 +6,9 @@
 #include "base/UnkCountedDeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
+#include "game/AnimTime.h"
 #include "game/UnkActor.h"
-#include "game/UnkAnimTime_ovb0009.h"
 #include "game/UnkAnimationComponent.h"
-#include "game/UnkS12.h"
-#include "game/UnkS16.h"
 #include "game/animtree/CAnimTreeElement.h"
 #include "types.h"
 
@@ -87,10 +85,10 @@ struct UnkAnimComponent_l17a620 {
     base::UnkCountedDeferredSet<void> listeners;
 };
 
-static inline const UnkS12& DefaultBlend() { return reinterpret_cast<const UnkS12&>(g_unk_7172769740); }
+static inline const AnimTimeRef& DefaultStart() { return g_unk_7172769740; }
 
-static inline UnkS16 ActionTime(const UnkActionStarted_l17a620* started) {
-    UnkS16 at;
+static inline ActionBlendTime ActionTime(const UnkActionStarted_l17a620* started) {
+    ActionBlendTime at;
     at.key = static_cast<u64>(-1);
     at.time.value = Info(started->action)->time;
     at.time.unit = Info(started->action)->time_unit;
@@ -118,14 +116,14 @@ void fn_710117a620(UnkAnimComponent_l17a620* self, UnkPairOwner* source, UnkActi
         auto* char_class = static_cast<UnkCharClass_l17a620*>(self->owner->field_0x220);
         void* action = fn_7101176d34(target, char_class->actions->name);
         fn_7101177044(target, action, -1, started->track, UnkFlags_7101176ea8(0x201), ActionTime(started),
-                      DefaultBlend(), UnkFlags_7101176ea8(UnkAll_SpitSend().value));
+                      DefaultStart(), UnkFlags_7101176ea8(UnkAll_SpitSend().value));
         break;
     }
     case 2: {
         u32 mode = (Info(playing)->flags & 4) ? 0x381 : 0x301;
         void* action = fn_7101176d34(target, Info(playing)->name);
         fn_7101177044(target, action, -1, started->track, UnkFlags_7101176ea8(mode), ActionTime(started),
-                      DefaultBlend(), UnkFlags_7101176ea8(UnkAll_SpitSend().value));
+                      DefaultStart(), UnkFlags_7101176ea8(UnkAll_SpitSend().value));
         break;
     }
     }

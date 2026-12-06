@@ -8,6 +8,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -23,8 +24,7 @@
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 extern char g_unk_710164b3c8[];
 extern void* g_unk_7101a22c88[];
 struct UnkAirTarget_B71a6;

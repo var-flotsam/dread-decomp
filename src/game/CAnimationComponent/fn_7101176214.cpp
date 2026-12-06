@@ -28,23 +28,6 @@ struct UnkFlags_7101176ea8 {
     }
 };
 
-// A time on an animation's clock (src/game/UnkAnimTime.cpp): unit 1 is seconds.
-struct UnkAnimTime_ovb0009 {
-    f32 value;
-    s32 unit;
-};
-
-// A key and a time.
-struct UnkS16 {
-    u64 key;
-    UnkAnimTime_ovb0009 time;
-};
-
-// A blend descriptor (g_unk_7172769740, g_unk_7172769770).
-struct UnkS12 {
-    u32 a, b, c;
-};
-
 // Defined in src/game/animtree/CAnimTreeNode/CAnimTreeNode_GlobalWeight_ovb0097.cpp.
 struct UnkAnimTreeNode_ovb0097;
 void fn_71002df844(UnkAnimTreeNode_ovb0097* self);
@@ -83,7 +66,7 @@ struct UnkAnimCharClass_l176214 : ReflectedObject {
     u8 pad_0x68[0x8];
     u32 field_0x70;
     u8 pad_0x74[4];
-    u32 field_0x78;
+    f32 initial_frame;  // 0x78: fInitialFrame (reflection)
 };
 
 struct UnkAnimOwnerPart_l176214 {
@@ -120,7 +103,7 @@ static_assert(__builtin_offsetof(UnkAnimComponent_l176214, list_0x4c0) == 0x4c0,
 // The name hash of the actor's main track.
 static const u64 kMainTrack = 0xf4061ff25a2163d6;
 
-static inline const UnkS16& DefaultTime() { return reinterpret_cast<const UnkS16&>(g_unk_710164b968); }
+static inline const ActionBlendTime& DefaultTime() { return g_unk_710164b968; }
 
 static inline bool IsEmpty(const CStrId& id) {
     return id.data == reinterpret_cast<base::global::StringPoolEntry*>(reinterpret_cast<u8*>(g_string_pool) + 0x10);
@@ -133,11 +116,11 @@ static inline void* TrackData(UnkAnimComponent_l176214* self, u64 key) {
 }
 
 // fn_7101176690 inlined: the action `id` names to the track whose name hash is `key`.
-static inline bool SendAction(UnkAnimComponent_l176214* self, u64 id, u64 key, u32 flags, const UnkS16& a,
-                              const UnkS12& b, u32 mask) {
+static inline bool SendAction(UnkAnimComponent_l176214* self, u64 id, u64 key, u32 flags, const ActionBlendTime& time,
+                              const AnimTimeRef& start, u32 mask) {
     UnkStruct_7101176ea8* target = reinterpret_cast<UnkStruct_7101176ea8*>(self);
     void* r = fn_7101176d34(target, reinterpret_cast<void*>(id));
-    return fn_7101177044(target, r, -1, TrackData(self, key), flags, a, b, mask);
+    return fn_7101177044(target, r, -1, TrackData(self, key), flags, time, start, mask);
 }
 
 void fn_7101176214(UnkAnimComponent_l176214* self) {
@@ -162,15 +145,17 @@ void fn_7101176214(UnkAnimComponent_l176214* self) {
         SetKeyEntryInListSortedByValueDesc(reinterpret_cast<UnkOwner_710070f098*>(&self->list_0x4c0),
                                            char_class->field_0x70, 0);
 
-    // The start action, or the default one when the class names none.
-    u32 blend_value = char_class->field_0x78;
+    // The start action, or the default one when the class names none, from the class's initial frame.
+    f32 initial_frame = char_class->initial_frame;
     bool requested;
     if (!IsEmpty(char_class->start_action))
         requested = SendAction(self, char_class->start_action.data->Key(), kMainTrack, 1, DefaultTime(),
-                               UnkS12{0, 0, blend_value}, UnkAll_SpitSend().value);
+                               AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, initial_frame},
+                               UnkAll_SpitSend().value);
     else
         requested = SendAction(self, self->action_0x2b8.data->Key(), kMainTrack, 1, DefaultTime(),
-                               UnkS12{0, 0, blend_value}, UnkAll_SpitSend().value);
+                               AnimTimeRef{kAnimTimeAbsolute, kAnimTimeFrames, initial_frame},
+                               UnkAll_SpitSend().value);
     if (requested) {
         if (UnkAnimOwnerPart_l176214* part = self->owner->field_0x218)
             part->field_0x1c09 = false;

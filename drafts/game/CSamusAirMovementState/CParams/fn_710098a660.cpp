@@ -6,6 +6,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkTU1455.h"
@@ -20,12 +21,6 @@ bool fn_71009e69c4(UnkMove_b152* self);
 
 __attribute__((visibility("hidden"))) extern UnkMovementVec_71010d08d4 g_unk_710164b328;
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
 struct UnkDesc16_l98a660 {
     u64 a, b;
 };
@@ -34,15 +29,15 @@ struct UnkDesc16_l98a660 {
 struct UnkMoveTransition_l98a660 {
     s64 id;
     UnkDesc16_l98a660 desc;
-    UnkTrackBlend blend;
+    AnimTimeRef blend;
     u32 field_0x24;
     u32 mask;
 
-    UnkMoveTransition_l98a660(UnkDesc16_l98a660 d, UnkTrackBlend b, u32 m)
+    UnkMoveTransition_l98a660(UnkDesc16_l98a660 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_l98a660()
         : UnkMoveTransition_l98a660(*reinterpret_cast<const UnkDesc16_l98a660*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
+                                    g_unk_7172769740,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l98a660) == 0x30, "layout");

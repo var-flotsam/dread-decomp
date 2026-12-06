@@ -169,12 +169,12 @@ struct alignas(8) UnkAltFlags_ovb0115 {
 // An animation request with a name: an ActionInsertRequest's fields (spelled out, as fn_71007121e0 fills
 // them in) followed by the name.
 struct UnkAltNamedRequest_ovb0115;
-void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkS16 time,
-                   UnkTrackBlend start);
+void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
+                   AnimTimeRef start);
 struct UnkAltNamedRequest_ovb0115 {
     u64 action;
-    UnkS16 time;          // 0x8
-    UnkTrackBlend start;  // 0x18
+    ActionBlendTime time;  // 0x8
+    AnimTimeRef start;     // 0x18
     u32 insertFlags;      // 0x24
     u32 mask;             // 0x28
     u8 pad_0x2c[4];
@@ -182,8 +182,8 @@ struct UnkAltNamedRequest_ovb0115 {
         CStrId name;  // 0x30
     };
 
-    UnkAltNamedRequest_ovb0115(const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkS16 time,
-                               UnkTrackBlend start) {
+    UnkAltNamedRequest_ovb0115(const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
+                               AnimTimeRef start) {
         fn_71007121e0(this, name, flags, time, start);
     }
     // The name's release, decrement and test in two steps.
@@ -204,8 +204,8 @@ struct UnkAltNamedRequest_ovb0115 {
 // Builds a request for the animation `name` (its hash is the id) with an empty name.
 // Weak so that its caller in this file cannot see that it leaves the name alone: the original reloads the
 // caller's temporary id after the call.
-__attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, UnkS16 time,
-                   UnkTrackBlend start) {
+__attribute__((weak)) void fn_71007121e0(UnkAltNamedRequest_ovb0115* self, const CStrId& name, const UnkAltFlags_ovb0115& flags, ActionBlendTime time,
+                   AnimTimeRef start) {
     u64 id = name.data->Key();
     u32 f = flags.value;
     u32 mask = UnkAll_SpitSend().value;

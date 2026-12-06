@@ -15,8 +15,6 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
-
 // Timeline ids reached through the GOT.
 
 struct UnkSamusGun_ovb0070;

@@ -6,6 +6,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkStateMachineFind.h"
@@ -15,8 +16,7 @@
 #include "types.h"
 
 struct lua_State;
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 extern void* g_unk_7101a874c0[];  // CSamusInteractMovementState::CParams's vtable
 
 struct UnkTrackTime_l07c470 {

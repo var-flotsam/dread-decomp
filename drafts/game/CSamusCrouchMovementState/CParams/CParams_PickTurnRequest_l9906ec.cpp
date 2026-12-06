@@ -19,7 +19,6 @@
 #include "reflected/CCharClassTurnTrack.h"
 #include "types.h"
 
-struct UnkDesc_SpitSend;
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 

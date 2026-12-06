@@ -4,6 +4,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -12,8 +13,7 @@
 
 using base::global::CStrId;
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b968;  // reached through the GOT
+extern ActionBlendTime g_unk_710164b968;  // reached through the GOT
 
 // The CCharClassForceRotationOnActionTrack record: the action for each side.
 struct UnkForceRotationTrack_l9eaa88 {

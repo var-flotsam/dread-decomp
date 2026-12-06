@@ -8,6 +8,7 @@
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU1730.h"
@@ -19,8 +20,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 extern UnkTunable g_unk_717273c650;
 
 struct UnkTrackTime_ovb0021 {

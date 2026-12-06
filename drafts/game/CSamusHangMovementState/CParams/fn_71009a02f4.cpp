@@ -5,6 +5,7 @@
 
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAimTunable.h"
@@ -30,25 +31,19 @@ char* fn_710034eaa8(char* p0, u32 p1);
 struct UnkAirTarget_B71a6;
 struct UnkAirRequest_B71a6;
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
 // A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
 struct UnkMoveTransition_l9b0d24 {
     s64 id;
     UnkDesc16_l9b0d24 desc;
-    UnkTrackBlend blend;
+    AnimTimeRef blend;
     u32 field_0x24;
     u32 mask;
 
-    UnkMoveTransition_l9b0d24(UnkDesc16_l9b0d24 d, UnkTrackBlend b, u32 m)
+    UnkMoveTransition_l9b0d24(UnkDesc16_l9b0d24 d, AnimTimeRef b, u32 m)
         : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
     UnkMoveTransition_l9b0d24()
         : UnkMoveTransition_l9b0d24(*reinterpret_cast<const UnkDesc16_l9b0d24*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
+                                    g_unk_7172769740,
                                     UnkAll_SpitSend().value) {}
 };
 static_assert(sizeof(UnkMoveTransition_l9b0d24) == 0x30, "layout");

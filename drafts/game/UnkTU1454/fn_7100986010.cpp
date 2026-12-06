@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CSamusGrappleMovementState.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -19,8 +20,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 
 // The animation track a request plays: its key, blend time and blend count.
 struct UnkTurnTrack_l986010 {

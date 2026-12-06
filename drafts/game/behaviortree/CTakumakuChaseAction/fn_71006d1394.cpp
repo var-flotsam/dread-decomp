@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/AnimTime.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -27,8 +28,7 @@ using base::reflection::CType;
 using base::reflection::UnkReflTypeIdArg;
 using base::reflection::UnkReflValue;
 
-struct UnkDesc_SpitSend;
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 
 // The two directions a move request faces: one when the target is ahead in x, the other otherwise.
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164a7b8;

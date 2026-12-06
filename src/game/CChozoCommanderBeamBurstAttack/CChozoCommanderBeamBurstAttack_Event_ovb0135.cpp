@@ -148,7 +148,6 @@ struct UnkBurstParams_ovb0135 {
     }
 };
 
-struct UnkTrackBlend;
 using base::reflection::UnkTunable;
 extern UnkTunable g_unk_71726c56e8;
 

@@ -8,6 +8,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -21,7 +22,7 @@
 
 using base::math::CVector3D;
 
-extern UnkDesc_SpitSend g_unk_710164b958;
+extern ActionBlendTime g_unk_710164b958;
 
 // As src/game/CCharacterMovement/CCharacterMovement_Movement_ovb0021.cpp declares them.
 struct UnkTrackTime_ovb0021 {

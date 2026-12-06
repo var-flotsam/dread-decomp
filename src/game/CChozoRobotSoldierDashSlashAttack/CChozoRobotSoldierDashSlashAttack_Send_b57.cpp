@@ -7,9 +7,6 @@
 #include "game/UnkTU1730.h"
 #include "types.h"
 
-// The blend setting (as in src/game/CCharClassToStateTrack/CCharClassToStateTrack_Fill.cpp).
-struct UnkTrackBlend;
-
 struct UnkCrsDashOwner_b57 {
     u8 pad_0x0[0x220];
     UnkAnimationComponent* field_0x220;

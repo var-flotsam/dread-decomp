@@ -4,6 +4,7 @@
 // owner has nothing at +0x1f0. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/global/CStrId.h"
+#include "game/AnimTime.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCollisionComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -23,23 +24,6 @@ struct UnkFlags_7101176ea8 {
         value = o.value;
         return *this;
     }
-};
-
-// A time on an animation's clock (src/game/UnkAnimTime.cpp): unit 1 is seconds.
-struct UnkAnimTime_ovb0009 {
-    f32 value;
-    s32 unit;
-};
-
-// A key and a time.
-struct UnkS16 {
-    u64 key;
-    UnkAnimTime_ovb0009 time;
-};
-
-// A blend descriptor (g_unk_7172769740, g_unk_7172769770).
-struct UnkS12 {
-    u32 a, b, c;
 };
 
 struct UnkStruct_71007142e8;
@@ -215,7 +199,7 @@ struct UnkAnimComponent_l176784 {
     }
 
     // fn_7101176690 inlined: the action `id` names to the track whose name hash is `key`.
-    void Send(u64 id, u64 key, UnkFlags_7101176ea8 flags, const UnkS16& a, const UnkS12& b,
+    void Send(u64 id, u64 key, UnkFlags_7101176ea8 flags, const ActionBlendTime& a, const AnimTimeRef& b,
               UnkFlags_7101176ea8 mask) {
         UnkStruct_7101176ea8* target = reinterpret_cast<UnkStruct_7101176ea8*>(this);
         void* r = fn_7101176d34(target, reinterpret_cast<void*>(id));
@@ -239,8 +223,7 @@ void fn_7101176784(UnkAnimComponent_l176784* self) {
     if (holder && holder->source && holder->source->name.data != &g_string_pool->empty) {
         u64 id = holder->source->name.data->Key();
         u32 mask = UnkAll_SpitSend().value;
-        self->Send(id, kMainTrack_l176784, 1, reinterpret_cast<const UnkS16&>(g_unk_710164b968),
-                   reinterpret_cast<const UnkS12&>(g_unk_7172769740), mask);
+        self->Send(id, kMainTrack_l176784, 1, g_unk_710164b968, g_unk_7172769740, mask);
         self->Reset();
         UnkAnimEffectHolder_l176784* effects = self->owner->effects;
         if (effects && effects->effect)
