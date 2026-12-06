@@ -5,5 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkCommand_b0163;
-void fn_71010c7328(UnkCommand_b0163* self);
+struct ComponentMessage;
+void fn_71010c7328(ComponentMessage* self);

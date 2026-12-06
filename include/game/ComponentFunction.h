@@ -8,7 +8,7 @@
 // fn_71011ad60c (in CCharClassComponent's unit), made empty by fn_71011ad29c and destroyed by fn_71011ad580
 // (src/game/UnkTU2742/UnkTU2742_CharEntry_ovb0216.cpp).
 #include "base/global/CStrId.h"
-#include "game/UnkCommand_b0163.h"
+#include "game/ComponentMessage.h"
 #include "types.h"
 
 namespace unk_prop_bag {
@@ -30,8 +30,8 @@ struct ComponentFunction {
     // Where the message's stream is rewound to before each send (both senders); the reader sets 0.
     u32 stream_start;  // 0x14
     // The call itself, built by the reader: the component's name, this function's name, its parameters
-    // as values and as a stream, and this function as the source.
-    UnkCommand_b0163 message;  // 0x18
+    // as values and as a stream, this function as the source, and set.
+    ComponentMessage message;  // 0x18
 };
 static_assert(sizeof(ComponentFunction) == 0x98, "ComponentFunction size");
 static_assert(__builtin_offsetof(ComponentFunction, stream_start) == 0x14, "ComponentFunction::stream_start");
