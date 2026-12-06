@@ -168,6 +168,17 @@ class ExtraTables(unittest.TestCase):
         self.assertNotIn('#include "struct', text)
         self.assertLess(text.index("struct WeakHandle;"), text.index("namespace base::core"))
 
+    def test_a_pointer_to_a_type_in_a_namespace(self):
+        root = "base::core::CRoot"
+        spelling = "animtree::CAnimTreeElementDef*"
+        extra = gc.Extra(members={root: [member(root, "0x8", spelling, "def")]})
+        lines, _ = gc.class_lines(root, TYPES, FIELDS, extra)
+        self.assertIn(f"    {spelling} def;  // 0x8", lines)
+        text = gc.header(root, TYPES, FIELDS, extra)
+        declaration = "namespace animtree { class CAnimTreeElementDef; }"
+        self.assertIn(f"\n{declaration}\n", text)
+        self.assertLess(text.index(declaration), text.index("namespace base::core {"))
+
     def test_init_row_and_overlaps(self):
         extra = gc.Extra(members={"CLeaf": [member("CLeaf", "0x1c", "bool", "bOn", init="true")]})
         self.assertIn("    bool bOn = true;  // 0x1c", gc.class_lines("CLeaf", TYPES, FIELDS, extra)[0])

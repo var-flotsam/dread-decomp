@@ -26,6 +26,6 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CMaterialFXComponent() override;
-    u8 pad_0x48[0x12c8];
+    alignas(4) u8 pad_0x48[0x12c8];
 };
 static_assert(sizeof(CMaterialFXComponent) == 0x1310, "CMaterialFXComponent size");
