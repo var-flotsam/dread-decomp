@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include <string.h>
 
+#include "base/HeapBuffer.h"
 #include "base/UnkFileReader.h"
 #include "base/UnkRegistry.h"
 #include "base/UnkStrPair.h"
@@ -12,50 +13,26 @@
 #include "base/global/CRntVector.h"
 #include "types.h"
 
-// The object the registry opens: its contents and their size.
-struct UnkOpenedFile_l07c1ac {
-    virtual ~UnkOpenedFile_l07c1ac();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual void vf_0x20();
-    virtual void* vf_0x28();  // the contents
-    virtual u64 vf_0x30();    // their size
-};
-
 struct UnkFileOpener_l07c1ac {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual bool vf_0x28(const UnkStrPair_0x10* path, UnkOpenedFile_l07c1ac** out, bool binary, u64 size, u32 align,
+    virtual bool vf_0x28(const UnkStrPair_0x10* path, base::HeapBuffer** out, bool binary, u64 size, u32 align,
                          u32 tag);
 };
 
-// CRntFile with the members the opener sets.
-struct UnkFile_l07c1ac {
-    base::IAllocator* allocator;  // 0x0
-    u64 position;                   // 0x8
-    u32 alloc_flags;                // 0x10
-    void* data;                     // 0x18
-    u64 size;                       // 0x20
-    UnkOpenedFile_l07c1ac* opened;  // 0x28
-    u8 alloc_align;                 // 0x30
-    u8 swap;                        // 0x31
-    u8 in_place;                    // 0x32: reads the opened object's contents
-    u8 binary;                      // 0x33
-    u8 is_open;                     // 0x34
-
-    base::IAllocator* Allocator() {
-        if (!allocator)
-            allocator = GetDefaultAllocator();
-        return allocator;
-    }
-};
+// The file's allocator, taking the default one on first use.
+static inline base::IAllocator* Allocator(base::global::CRntFile* file) {
+    if (!file->allocator)
+        file->allocator = GetDefaultAllocator();
+    return file->allocator;
+}
 
 bool fn_710007c1ac(UnkFileReader* reader, const UnkStrPair_0x10* path, const base::global::CRntString* mode) {
-    UnkFile_l07c1ac* self = reinterpret_cast<UnkFile_l07c1ac*>(reader);
-    if (self->is_open)
+    base::global::CRntFile* self = &reader->file;
+    if (self->borrowed)
         return false;
 
     self->in_place = !CRntString_Contains(mode, "w") && !CRntString_Contains(mode, "a");
@@ -67,17 +44,17 @@ bool fn_710007c1ac(UnkFileReader* reader, const UnkStrPair_0x10* path, const bas
         fn_7100087388(reg);
         g_unk_7101d4b5a0 = reg;
     }
-    if (!reinterpret_cast<UnkFileOpener_l07c1ac*>(reg)->vf_0x28(path, &self->opened, self->binary != 0, 0, 8, 3))
+    if (!reinterpret_cast<UnkFileOpener_l07c1ac*>(reg)->vf_0x28(path, &self->buffer, self->binary, 0, 8, 3))
         return false;
 
     if (self->in_place) {
-        self->data = self->opened->vf_0x28();
-        self->size = self->opened->vf_0x30();
+        self->data = static_cast<u8*>(self->buffer->Contents());
+        self->size = self->buffer->Size();
     } else {
-        u64 size = self->opened->vf_0x30();
-        void* data;
-        if (base::IAllocator* allocator = self->Allocator()) {
-            data = allocator->Allocate(size, self->alloc_align, self->alloc_flags);
+        u64 size = self->buffer->Size();
+        u8* data;
+        if (base::IAllocator* allocator = Allocator(self)) {
+            data = static_cast<u8*>(allocator->Allocate(size, self->alloc_align, self->alloc_flags));
             self->data = data;
             if (data) {
                 self->size = size;
@@ -87,10 +64,10 @@ bool fn_710007c1ac(UnkFileReader* reader, const UnkStrPair_0x10* path, const bas
             data = nullptr;
             self->data = nullptr;
         }
-        memcpy(data, self->opened->vf_0x28(), self->opened->vf_0x30());
-        if (self->opened) {
-            delete self->opened;
-            self->opened = nullptr;
+        memcpy(data, self->buffer->Contents(), self->buffer->Size());
+        if (self->buffer) {
+            delete self->buffer;
+            self->buffer = nullptr;
         }
         self->in_place = false;
     }

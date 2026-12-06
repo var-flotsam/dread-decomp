@@ -8,10 +8,17 @@
 // names and layout are placeholders inferred from the code.
 //
 // The file is open once `data` is set: a block from the allocator at +0x0, of which the first
-// `size` bytes are the contents. `position` is the read/write offset into it.
+// `size` bytes are the contents. `position` is the read/write offset into it. A file opened by path
+// for reading only (fn_710007c1ac) reads a device's buffer in place instead (`buffer`, `in_place`);
+// one made over a buffer someone else keeps (fn_710007c080) does not release it (`borrowed`). The
+// names of the members from `buffer` on are inferred from the code that reads and writes them.
 
 #include "base/global/CRntVector.h"
 #include "types.h"
+
+namespace base {
+struct HeapBuffer;  // base/HeapBuffer.h
+}
 
 namespace base::global {
 
@@ -21,12 +28,28 @@ struct CRntFile {
     u32 alloc_flags;                // +0x10: the allocation flags (0x3d for the property bag's)
     u8* data;  // +0x18: null while no block is allocated
     u64 size;  // +0x20
-    u8 pad_0x28[0x8];
+    // +0x28: the buffer whose contents `data` points into, when the file reads one in place: the
+    // device's read of a path (fn_710007c1ac, through the file registry) or the caller's buffer
+    // (fn_710007c080). The destructor (fn_710007c0e4) and the copy assignment (fn_710007e258) delete it
+    // instead of freeing `data` through the allocator; the constructors (fn_710007be8c, fn_710007beac)
+    // clear it.
+    base::HeapBuffer* buffer;
     u8 alloc_align;  // +0x30: the alignment byte passed to the allocator
     bool swap;       // +0x31: reads swap the bytes of each element (2, 4 and 8 byte ones)
-    u8 pad_0x32[6];
+    // +0x32: `data` is `buffer`'s contents, not a copy: set by fn_710007c1ac when the mode has neither "w"
+    // nor "a", and by fn_710007c080; cleared once the contents are copied. The copy constructor
+    // (fn_710007beac) copies it.
+    bool in_place;
+    // +0x33: the mode has "b" (fn_710007c1ac, which passes it on to the registry's open); set by
+    // fn_710007c080, copied by fn_710007beac.
+    bool binary;
+    // +0x34: the contents belong to someone else: the destructor and the copy assignment release
+    // nothing, and fn_710007c1ac will not open such a file. Set only by fn_710007c080.
+    bool borrowed;
 };
 static_assert(sizeof(CRntFile) == 0x38, "CRntFile layout");
+static_assert(__builtin_offsetof(CRntFile, buffer) == 0x28, "CRntFile::buffer");
+static_assert(__builtin_offsetof(CRntFile, borrowed) == 0x34, "CRntFile::borrowed");
 
 }  // namespace base::global
 
