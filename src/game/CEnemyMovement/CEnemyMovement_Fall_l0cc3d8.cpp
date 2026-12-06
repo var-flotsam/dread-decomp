@@ -5,34 +5,17 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "game/UnkGameManagerIdTable.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
-
-struct UnkFallDesc_l0cc3d8 {
-    u64 words[2];
-};
-
-struct UnkFallBlend_l0cc3d8 {
-    u64 kind;
-    u32 value;
-};
-
-struct UnkFallRequest_l0cc3d8 {
-    s64 id;
-    u64 desc[2];     // 0x8
-    u64 blend_kind;  // 0x18
-    u32 blend_value; // 0x20
-    u32 flags;       // 0x24
-    u32 mask;        // 0x28
-};
 
 // The track that fills the request in.
 struct UnkFallTrack_l0cc3d8 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkFallRequest_l0cc3d8* request);
+    virtual void vf_0x18(ActionInsertRequest* request);
 };
 
 struct UnkFallAI_l0cc3d8 {
@@ -112,23 +95,10 @@ void fn_71010cc3d8(UnkEnemyMovement_l0cc3d8* self) {
     if (fn_710117b348(animation, fn_7100cf96a8()))
         return;
 
-    UnkFallRequest_l0cc3d8 request;
-    const UnkFallDesc_l0cc3d8* desc = reinterpret_cast<const UnkFallDesc_l0cc3d8*>(&g_unk_710164b958);
-    u64 desc0 = desc->words[0];
-    u64 desc1 = desc->words[1];
-    const UnkFallBlend_l0cc3d8* blend = reinterpret_cast<const UnkFallBlend_l0cc3d8*>(&g_unk_7172769740);
-    u64 kind = blend->kind;
-    u32 value = blend->value;
-    u32 mask = UnkAll_SpitSend().value;
-    request.id = -1;
-    request.desc[0] = desc0;
-    request.desc[1] = desc1;
-    request.blend_kind = kind;
-    request.blend_value = value;
-    request.flags = 0;
-    request.mask = mask;
-    request.id = GameManagerIdTable().field_0xfd0.data->Key();
-    request.flags |= 1;
+    ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                UnkAll_SpitSend().value);
+    request.action = GameManagerIdTable().field_0xfd0.data->Key();
+    request.insertFlags.bits |= 1;
 
     UnkTrackQuery query = {fn_7100d2fa08(), nullptr, -1.0f};
     if (self->actor->animation) {
@@ -136,7 +106,7 @@ void fn_71010cc3d8(UnkEnemyMovement_l0cc3d8* self) {
         if (query.result)
             reinterpret_cast<UnkFallTrack_l0cc3d8*>(query.result)->vf_0x18(&request);
     }
-    if (request.id == -1)
+    if (request.action == -1)
         return;
     if (ai)
         ai->vf_0x500();

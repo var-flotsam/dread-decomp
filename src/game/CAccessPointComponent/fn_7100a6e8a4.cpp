@@ -7,7 +7,7 @@
 #include "game/CAbilityGhostAura.h"
 #include "game/CGrabComponent.h"
 #include "game/CUsableComponent.h"
-#include "game/UnkDesc16_ovb0004.h"
+#include "game/ActionInsertRequest.h"
 #include "game/UnkMatrix4_b0233.h"
 #include "game/UnkTU1730.h"
 #include "game/UnkTU2523.h"
@@ -17,28 +17,11 @@
 #include "game/CSamusInteractMovementState/CParams.h"
 #include "types.h"
 
-struct __attribute__((packed, aligned(4))) UnkTrackBlend {
-    u64 kind;
-    f32 value;
-};
-static_assert(sizeof(UnkTrackBlend) == 0xc, "UnkTrackBlend layout");
-
-// A movement transition: an id (-1 for none), the two descriptors of UnkSpitSend.h and a mask.
-struct UnkMoveTransition_ovb0004 {
-    s64 id;
-    UnkDesc16_ovb0004 desc;
-    UnkTrackBlend blend;
-    u32 field_0x24;
-    u32 mask;
-
-    UnkMoveTransition_ovb0004(UnkDesc16_ovb0004 d, UnkTrackBlend b, u32 m)
-        : id(-1), desc(d), blend(b), field_0x24(0), mask(m) {}
-    UnkMoveTransition_ovb0004()
-        : UnkMoveTransition_ovb0004(*reinterpret_cast<const UnkDesc16_ovb0004*>(&g_unk_710164b958),
-                                    *reinterpret_cast<const UnkTrackBlend*>(&g_unk_7172769740),
-                                    UnkAll_SpitSend().value) {}
-};
-static_assert(sizeof(UnkMoveTransition_ovb0004) == 0x30, "layout");
+// The default request: no action, the default time and start, no insert flags and the all-flags mask.
+static inline ActionInsertRequest DefaultRequest_l9968ec() {
+    return ActionInsertRequest(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                               UnkAll_SpitSend().value);
+}
 
 // A 64-bit word at a 4-byte aligned offset.
 typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
@@ -46,13 +29,13 @@ typedef u64 UnkU64Align4_ovb0004 __attribute__((aligned(4)));
 // CSamusMovementState::CParams (vtable g_unk_7101a22cb8), given the vtable of the state it asks for.
 struct UnkLeaveParams_l9968ec {
     void* vtable;
-    UnkMoveTransition_ovb0004 transition;  // 0x8
+    ActionInsertRequest request;  // 0x8
     u32 field_0x38;
     UnkU64Align4_ovb0004 field_0x3c;
     u32 field_0x44;
 
     explicit UnkLeaveParams_l9968ec(void* state_vtable)
-        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
+        : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), request(DefaultRequest_l9968ec()) {
         field_0x38 = 3;
         field_0x3c = 0;
         field_0x44 = 0;

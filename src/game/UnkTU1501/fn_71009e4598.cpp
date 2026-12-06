@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkGameManager.h"
@@ -14,32 +15,12 @@
 #include "game/UnkTU2689.h"
 #include "types.h"
 
-
-struct UnkStealthDesc_l9e4598 {
-    u64 words[2];
-};
-
-struct __attribute__((packed, aligned(4))) UnkStealthBlend_l9e4598 {
-    u64 kind;
-    f32 value;
-};
-
-// An animation request: unset while the id is -1.
-struct UnkStealthRequest_l9e4598 {
-    s64 id;
-    u64 desc[2];      // 0x8
-    u64 blend_kind;   // 0x18
-    u32 blend_value;  // 0x20
-    u32 flags;        // 0x24
-    u32 mask;         // 0x28
-};
-
 // The track a query resolves, as it fills in a request.
 struct UnkStealthTrack_l9e4598 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkStealthRequest_l9e4598* request);
+    virtual void vf_0x18(ActionInsertRequest* request);
     u8 pad_0x8[0x10];
     base::global::CStrId sources;  // 0x18
 };
@@ -91,27 +72,15 @@ void fn_71009e4598(UnkSamusMovementUpdate* movement) {
     }
     self->scheduled = false;
 
-    const UnkStealthDesc_l9e4598* desc = reinterpret_cast<const UnkStealthDesc_l9e4598*>(&g_unk_710164b958);
-    u64 desc0 = desc->words[0];
-    u64 desc1 = desc->words[1];
-    const UnkStealthBlend_l9e4598* blend = reinterpret_cast<const UnkStealthBlend_l9e4598*>(&g_unk_7172769740);
-    u64 kind = blend->kind;
-    u32 value = *reinterpret_cast<const u32*>(&blend->value);
-    u32 mask = UnkAll_SpitSend().value;
-    UnkStealthRequest_l9e4598 request;
-    request.id = -1;
-    request.desc[0] = desc0;
-    request.desc[1] = desc1;
-    request.blend_kind = kind;
-    request.blend_value = value;
-    request.flags = 1;
-    request.mask = mask;
+    ActionInsertRequest request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                                UnkAll_SpitSend().value);
+    request.insertFlags.bits |= 1;
 
     if (self->stealth) {
         if (fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)) && self->field_0x3a8) {
             UnkStealthState_l9e4598* state = self->field_0x2d08;
             if (!state || state->field_0x10 != 3)
-                request.id = 0xf646dbcca84b1693;
+                request.action = 0xf646dbcca84b1693;
         }
         UnkTrackQuery query = {fn_7100d33d28(), nullptr, -1.0f};
         if (UnkAnimationComponent* animation = self->owner->animation) {
@@ -133,7 +102,7 @@ void fn_71009e4598(UnkSamusMovementUpdate* movement) {
         }
     }
 
-    if (request.id != -1)
+    if (request.action != -1)
         CAnimationComponent_SendActionRequestRecordToTrack(reinterpret_cast<UnkStruct_7101176ea8*>(self->owner->animation),
                       reinterpret_cast<const UnkRequest_7101176ea8*>(&request), 0xf4061ff25a2163d6);
 }
