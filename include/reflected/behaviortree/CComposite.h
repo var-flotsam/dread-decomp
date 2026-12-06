@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/behaviortree/CBehavior.h"
+#include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -24,7 +25,11 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CComposite() override;
-    u8 pad_0x2c[0x2c];
+    base::global::CRntVector<behaviortree::CBehavior*> children;  // 0x30: the nodes the composite runs, which it owns (the name is inferred)
 };
 }  // namespace behaviortree
 static_assert(sizeof(behaviortree::CComposite) == 0x58, "behaviortree::CComposite size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(behaviortree::CComposite, children) == 0x30, "behaviortree::CComposite::children");
+#pragma GCC diagnostic pop
