@@ -76,7 +76,7 @@ void fn_71011a2190(void* arg, const char* path) {
 
 // A blackboard property seen as a definition whose qualified id (game/UnkGameBlackboard.h) is
 // built on first use (as src/game/CGameManager.cpp's UnkGameManagerDef).
-struct UnkScenarioDef : UnkIdSource {
+struct UnkScenarioDef : GameBBPropDef {
     u64 field_0x8;
     CGameBBPropID qid;
 };

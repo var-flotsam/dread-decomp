@@ -24,7 +24,7 @@
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkSetFlagDef_b0200 : UnkIdSource {
+struct UnkSetFlagDef_b0200 : GameBBPropDef {
     u64 field_0x8;
     UnkQualifiedName name;
 };

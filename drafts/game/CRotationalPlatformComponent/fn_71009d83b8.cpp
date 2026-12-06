@@ -131,15 +131,15 @@ void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
         CBlackboard* blackboard = &manager->field_0x968;
         CStrId section_id = fn_71011a2fbc(manager->field_0x608);
         u64 index = 0;
-        u32 count = self->properties.count;
+        u32 count = self->properties.ids.count;
         if (count) {
-            CStrId* keys = self->properties.keys;
+            CStrId* keys = self->properties.ids.keys;
             for (; index != count; ++index) {
                 if (keys[index].data == g_unk_71727408f0.name.data)
                     break;
             }
         }
-        base::reflection::PropertyBlackboardIds::Value* values = self->properties.values;
+        base::reflection::PropertyBlackboardIds::Value* values = self->properties.ids.values;
         if (CBlackboard::CSection* section = fn_7101047270(blackboard, section_id))
             fn_710006d11c(section, reinterpret_cast<const CStrId*>(&values[index]), &used);
     }

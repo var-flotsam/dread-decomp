@@ -462,6 +462,38 @@ class Declarations(unittest.TestCase):
         self.assertIn("__attribute__((always_inline))", [t for _, t, _ in fam["CNamed"][1]])
         self.assertEqual(fam["CClean"], ("reflection-declared", []))
 
+    def test_an_alias_in_a_reached_block_leads_to_its_type(self):
+        # the read of 2026-12-06: a `using Value = ...` inside a member's type named a type with a placeholder
+        self.assertEqual(rf.aliases("struct S {\n    using Value = Id;\n    typedef Other Name;\n"
+                                    "    typedef Thing Arr[2];\n    int Get() { using Local = Hidden; return 0; }\n"
+                                    "    struct In { using Deep = Inner; };\n    u32 n;\n};"),
+                         [("Value", "using Value = Id"), ("Name", "typedef Other Name"),
+                          ("Arr", "typedef Thing Arr[2]"), ("Deep", "using Deep = Inner")])
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "include").mkdir()
+            (root / "src" / "reflection").mkdir(parents=True)
+            (root / "include" / "Ids.h").write_text(
+                "struct UnkSource;\nstruct Id { int id; UnkSource* source; };\n"
+                "struct Table { using Value = Id; Value* values; u32 count; };\n"
+                "struct Named { typedef Id Value; Value* values; };\n"
+                "struct Plain { using Count = u32; Count n; };\n", encoding="utf-8")
+            (root / "include" / "C.h").write_text(
+                '#include "Ids.h"\nstruct CUsing { Table table; static void refl_A(); };\n'
+                "struct CTypedef { Named named; static void refl_A(); };\n"
+                "struct CPlain { Plain plain; static void refl_A(); };\n", encoding="utf-8")
+            src = root / "src" / "reflection" / "C.cpp"
+            text = ('#include "C.h"\nDREAD_REFLECTED_DECLARED_CLASS(CUsing, X)\nDREAD_REFLECTED_DECLARED_CLASS(CTypedef, X)\n'
+                    "DREAD_REFLECTED_DECLARED_CLASS(CPlain, X)\nvoid CUsing::refl_A() {}\n"
+                    "void CTypedef::refl_A() {}\nvoid CPlain::refl_A() {}\n")
+            src.write_text(text, encoding="utf-8")
+            headers = rf.Headers(root)
+            fam = {n: rf.classify(text, f"void {n}::refl_A()", src, headers) for n in ("CUsing", "CTypedef", "CPlain")}
+        self.assertEqual(fam["CUsing"][0], "reflection-open")
+        self.assertIn("UnkSource", [t for _, t, _ in fam["CUsing"][1]])
+        self.assertEqual(fam["CTypedef"][0], "reflection-open")
+        self.assertEqual(fam["CPlain"], ("reflection-declared", []))
+
 
 class DocumentedUnknown(unittest.TestCase):
     """A member data/documented_unknowns.csv lists for its class does not open a function (owner, 2026-12-05); the

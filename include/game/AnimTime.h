@@ -18,7 +18,7 @@ enum AnimTimeUnit : s32 {
 // (0x7100d2a9bc, 0x7100d2c654) store fBlendTime here with unit 1.
 struct AnimTime {
     f32 value;
-    s32 unit;
+    AnimTimeUnit unit;
 };
 static_assert(sizeof(AnimTime) == 0x8, "AnimTime layout");
 
@@ -36,18 +36,26 @@ enum AnimTimeOrigin : s32 {
 // value in frames and 0x7100d2a9bc iFrame, or the "from player" preset in frames or as a fraction for
 // CCharClassToStateTrack's eMaintainFrameMode Frame and Pct.
 struct AnimTimeRef {
-    s32 origin;
-    s32 unit;
+    AnimTimeOrigin origin;
+    AnimTimeUnit unit;
     f32 value;
 };
 static_assert(sizeof(AnimTimeRef) == 0xc && alignof(AnimTimeRef) == 0x4, "AnimTimeRef layout");
 
-// The blend time of an ActionInsertRequest: a key and a time. The request fillers above store fBlendTime here
-// when it is not negative, with the key -1; the defaults (0x710164b958, 0x710164b968) are key -1, no unit and
-// -1.0 or 0.0. The track's request handler (fn_710070dffc) uses the time when it is not negative, else the
-// action's own blend time, and does not read the key; every writer found stores -1 there.
+// The blend time of an ActionInsertRequest and of a track's playing action: the bone mask the blend is limited
+// to, and a time. The request fillers above store fBlendTime here when it is not negative; the defaults
+// (0x710164b958, 0x710164b968) have no unit and -1.0 or 0.0. The track's request handler (fn_710070dffc) uses
+// the time when it is not negative, else the action's own blend time, and does not read the request's mask: it
+// builds the track's own record with kNoBoneMask. fn_7100c9619c passes a track record's mask, time value and
+// unit to the skeleton transformer's slot 0x40. The name rests on that slot (it is inferred): the blend
+// transformer's override (fn_71000038f8, the only caller of fn_7100199ef4) looks a mask other than -1 up by
+// this key in its skeleton's table of masks (fn_7100199ef4) and keeps the per-bone bytes found, which its blend step
+// (fn_7100003afc) uses to blend only the bones marked 1; the base transformer ignores it. Every writer found
+// stores -1, so the game blends every bone.
 struct ActionBlendTime {
-    u64 key;
+    u64 bone_mask_id;
     AnimTime time;
 };
+// No bone mask: the blend applies to every bone.
+constexpr u64 kNoBoneMask = static_cast<u64>(-1);
 static_assert(sizeof(ActionBlendTime) == 0x10, "ActionBlendTime layout");

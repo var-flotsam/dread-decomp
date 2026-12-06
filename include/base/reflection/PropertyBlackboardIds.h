@@ -9,11 +9,12 @@
 // CActivatableComponent_LoadEnabledFromBlackboard (fn_7100878570) and
 // CActivatableComponent_StoreEnabledToBlackboard (fn_7100878680).
 //
-// The layout: fn_71007b1528 and fn_7100822ffc construct it (the step 10 and the allocation flags 0xe in
-// one store, then the default allocator), fn_71004f11f8 releases the names of both arrays, and an
-// instance's grow step (fn_71004f1558, for one) allocates and frees the two arrays through `allocator`'s
-// slots 0x40 and 0x48, passing `flags`.
-#include "base/global/CRntVector.h"
+// The ids are a base::global::CRntSmallDictionary from property names to CGameBBPropID, the layout the
+// code uses: fn_71007b1528 and fn_7100822ffc construct it (the step 10 and the allocation flags 0xe in one
+// store, then the default allocator), fn_71004f11f8 releases the names of both arrays, and the grow step
+// (fn_71004f1558) is written against the dictionary (allocating and freeing the two arrays through its
+// allocator, passing its flags).
+#include "base/global/CRntSmallDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameBlackboard.h"
 #include "types.h"
@@ -27,14 +28,9 @@ struct PropertyBlackboardIds {
 
     bool initialized;
     base::global::CStrId name;  // the owner's name, the prefix of every id
-    Value* values;
-    base::global::CStrId* keys;  // each property's own name, parallel to `values`
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
+    base::global::CRntSmallDictionary<base::global::CStrId, Value> ids;  // each property's own name to its id
 };
 static_assert(sizeof(PropertyBlackboardIds) == 0x38, "PropertyBlackboardIds size");
+static_assert(__builtin_offsetof(PropertyBlackboardIds, ids) == 0x10, "PropertyBlackboardIds layout");
 
 }  // namespace base::reflection

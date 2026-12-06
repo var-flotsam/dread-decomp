@@ -56,7 +56,7 @@ static inline bool GetSectionBool(CBlackboard* blackboard, const CStrId& section
 // Builds the qualified name of the conditions' done flag on first use.
 static inline void BuildConditionName(UnkTriggerRestore_a5e4f8* self) {
     if (!self->condition_name.str || !self->condition_name.str[0])
-        fn_7100ae9d7c(&self->condition_name, (UnkIdSource*)&g_unk_717274d6f0, CStrId(self->name));
+        fn_7100ae9d7c(&self->condition_name, (GameBBPropDef*)&g_unk_717274d6f0, CStrId(self->name));
 }
 
 void CTriggerComponent_RestorePersistentState(UnkTriggerRestore_a5e4f8* self) {

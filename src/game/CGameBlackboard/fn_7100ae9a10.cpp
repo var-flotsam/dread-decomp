@@ -21,7 +21,7 @@ static inline bool HasValue(const CStrId& id) {
     return (u64)id.data != (u64)g_string_pool + 0x10;
 }
 
-void fn_7100ae9a10(CGameBBPropID* self, UnkIdSource* source, const CStrId& prefix) {
+void fn_7100ae9a10(CGameBBPropID* self, GameBBPropDef* source, const CStrId& prefix) {
     UnkInlineString s;
     auto* str = reinterpret_cast<base::global::CRntString*>(&s);
     CRntString_InitWithAllocator(str, reinterpret_cast<base::IAllocator*>(&s.vtable));
