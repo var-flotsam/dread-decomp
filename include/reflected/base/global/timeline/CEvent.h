@@ -5,6 +5,7 @@
 // at their offsets; the pad_ arrays are members nothing describes yet.
 #include <cstddef>
 
+#include "base/global/timeline/TEventPropsFlags.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,7 +27,7 @@ public:
     // functions call them.
     virtual const base::reflection::CClass* refl_GetDynamicClass() const;
     virtual ~CEvent();
-    u32 props;  // 0x8: a TEventPropsFlags: a bit per EEventProps, the layers in the low byte, Discardable 0x100 and DiscardableOnSync 0x200 (the name is inferred)
+    TEventPropsFlags props;  // 0x8: a bit per EEventProps: the layers in the low byte (Layer_0 to Layer_7), Discardable 0x100 and DiscardableOnSync 0x200 (the name is inferred)
 };
 }  // namespace base::global::timeline
 static_assert(sizeof(base::global::timeline::CEvent) == 0x10, "base::global::timeline::CEvent size");
