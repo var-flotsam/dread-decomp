@@ -6,8 +6,11 @@
 #include <cstddef>
 
 #include "reflected/CMovementComponent.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
+
+class CCharClassMovablePlatformComponent;
 
 class CMovablePlatformComponent : public CMovementComponent {
 public:
@@ -26,6 +29,14 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CMovablePlatformComponent() override;
-    u8 pad_0x230[0x20];
+    CCharClassMovablePlatformComponent* movable_platform_def;  // 0x230: the platform's definition, when it is a movable platform's (the name is inferred, like CGrapplePointComponent's grapple_point_def)
+    base::math::CVector3D held_back_move;  // 0x238: the part of the platform's move held back because the player was in the way, made in a later update (the name is inferred)
+    base::math::CVector3D last_move;  // 0x244: the move the platform made in its last update (the name is inferred)
 };
 static_assert(sizeof(CMovablePlatformComponent) == 0x250, "CMovablePlatformComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CMovablePlatformComponent, movable_platform_def) == 0x230, "CMovablePlatformComponent::movable_platform_def");
+static_assert(offsetof(CMovablePlatformComponent, held_back_move) == 0x238, "CMovablePlatformComponent::held_back_move");
+static_assert(offsetof(CMovablePlatformComponent, last_move) == 0x244, "CMovablePlatformComponent::last_move");
+#pragma GCC diagnostic pop
