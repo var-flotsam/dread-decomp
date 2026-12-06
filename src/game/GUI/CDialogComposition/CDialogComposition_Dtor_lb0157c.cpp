@@ -2,7 +2,7 @@
 // at +0x318 and the string ids, clears the back pointer of every linked object (+0x268), empties and frees the
 // three arrays in reverse order, releases the page id, unregisters both callbacks and runs the GUI container's
 // destructor (fn_71011d8e90). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -14,7 +14,7 @@ using base::global::CStrId;
 
 // A callback registered with a deferred set: unregistered when destroyed.
 struct UnkDlgCallback_lb0157c {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* object;
     void (*fn)();
 

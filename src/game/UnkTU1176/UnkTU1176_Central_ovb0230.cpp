@@ -9,7 +9,7 @@
 #include "base/UnkCollectionIter.h"
 #include "base/UnkErasedVector.h"
 #include "base/UnkRefHandle.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
@@ -414,7 +414,7 @@ struct UnkCentralRegistered_b0230 {
     u8 pad_0x3f4[0x6d8 - 0x3f4];
     UnkCentralLinkNode_b0230* link;  // 0x6d8
     u8 pad_0x6e0[0x7c8 - 0x6e0];
-    base::UnkDeferredSet<void>* registered;  // 0x7c8
+    base::DeferredSet<void>* registered;  // 0x7c8
 };
 
 // The linked entity's Emmy AI component, if it has one.
@@ -434,7 +434,7 @@ static inline base::reflection::ReflectedObject* LinkedEmmyAI_b0230(UnkCentralRe
 void fn_71007749d4(UnkCentralUnit_b49* unit) {
     UnkCentralRegistered_b0230* self = reinterpret_cast<UnkCentralRegistered_b0230*>(unit);
     fn_71007717c0(unit);
-    base::UnkDeferredSet<void>** slot = &self->registered;
+    base::DeferredSet<void>** slot = &self->registered;
     void* manager = g_unk_7101d47360;
     if (!manager) {
         manager = AllocateObject(0xae8, 0x3f);
@@ -445,7 +445,7 @@ void fn_71007749d4(UnkCentralUnit_b49* unit) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    base::UnkDeferredSet<void>* set = reinterpret_cast<base::UnkDeferredSet<void>*>(static_cast<u8*>(manager) + 8);
+    base::DeferredSet<void>* set = reinterpret_cast<base::DeferredSet<void>*>(static_cast<u8*>(manager) + 8);
     self->registered = set;
     fn_71004f3cf0(set, slot);
     u32 mode = self->mode;

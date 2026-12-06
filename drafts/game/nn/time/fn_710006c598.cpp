@@ -9,7 +9,7 @@
 
 struct UnkClone_fn_710006ca34;
 extern template void base::refl_DeferredInvokePtr<UnkClone_fn_710006ca34>(
-    base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>*, const void*);
+    base::DeferredSet<base::DeferredCallback<const void*>>*, const void*);
 
 struct UnkPoint_l06c598 {
     f32 x;
@@ -33,7 +33,7 @@ struct UnkPointNode_l06c598 {
 struct UnkPointList_l06c598 {
     u8 pad_0x0[0x8];
     base::UnkLinkedList<UnkPointNode_l06c598> points;  // 0x8
-    base::UnkDeferredSet<base::UnkDeferredCallback<const void*>> listeners;  // 0x30
+    base::DeferredSet<base::DeferredCallback<const void*>> listeners;  // 0x30
 };
 
 // The point used when the list is empty.

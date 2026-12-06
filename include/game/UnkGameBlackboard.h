@@ -4,7 +4,7 @@
 // definitions are the polymorphic property objects the per-unit static initialisers build
 // (UnkPropertyEx<> in game/UnkTUProperty.h: "ITEM_CENTRAL_UNIT_ENERGY",
 // "QUARENTINE_OPENED", ...); each holds at +0x10 an id that is joined on first use from a
-// prefix, the definition's group id (vtable slot 0x20) and its own id (slot 0x28), with the
+// prefix, the definition's section id (GetSection, slot 0x20) and its name (GetName, slot 0x28), with the
 // definition itself after it. tools/tu_map.py puts the builder fn_7100ae9a10 in the
 // CGameBlackboard unit (1647). CGameBBPropID's name is reflection's and its layout is its reflected
 // functions' (below); GameBBPropDef's name is inferred; UnkQualifiedName is a placeholder, with only
@@ -23,23 +23,29 @@ class CType;
 // link into the global list g_unk_71726db788, are UnkPropertyHead in game/UnkTUSymbols.h), each with a
 // property name ("ITEM_MAX_LIFE", "TotalPlayTime", ...), the reflected type of its value and a word,
 // grouped under a section id set just before them ("MISSION_LOG", "CHOZO_ARCHIVES", "GALLERY", ...: the
-// sections of the blackboard). The slots, read in the property classes' vtables (0x7101a45fa0 and the
-// item unit's 0x7101a97640 to 0x7101a977f8): vf_0x20 returns the section id (the empty id for properties
-// with none), vf_0x28 the name (+0x28), vf_0x30 the value's type (+0x30), vf_0x38 the word (+0x38) and
-// vf_0x40 a hash of the four; vf_0x10 and vf_0x18 answer the static initialisers' two checks
-// (InitPropertyEx), both false in the classes read. fn_7100ae9a10 and fn_7100ae9d7c join a prefix, the
-// section and the name into the property's qualified id. The derived definitions in the sources are the
-// same objects seen with their qualified id (+0x10).
+// sections of the blackboard). The slots, read in the property classes' vtables (0x7101a45fa0,
+// 0x7101a8d840 and the item unit's 0x7101a97640 to 0x7101a977f8): slots 0 and 1 are the destructors
+// (the generated refl_DtorInlineBase and refl_DeletingDtorInlineBase instances, and slot 0 is the
+// function the static initialisers register with __cxa_atexit); GetSection returns the section id (a
+// refl_GetStaticStrIdCopy instance: the empty id for properties with none), GetName the name (+0x28),
+// GetValueType the value's type (+0x30), vf_0x38 the word (+0x38) and GetHash a hash of the four (a
+// refl_HashKeyFields instance); in 0x7101a8d840, whose base member is the 0x160-byte one, the same
+// getters read +0x170, +0x178 and +0x180. vf_0x10 and vf_0x18 answer the static initialisers' two
+// checks (InitPropertyEx): both false in 0x7101a45fa0 and the item unit's tables, vf_0x18 true in
+// 0x7101a8d840. The method names are inferred from those bodies,
+// not given by any source; the word's role and the two checks' meaning are not established, so those
+// slots keep vf_<slot> names. fn_7100ae9a10 and fn_7100ae9d7c join a prefix, the section and the name
+// into the property's qualified id. The derived definitions in the sources are the same objects seen
+// with their qualified id (+0x10).
 struct GameBBPropDef {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
+    virtual ~GameBBPropDef();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual const base::global::CStrId& vf_0x20();  // the section id
-    virtual const base::global::CStrId& vf_0x28();  // the property's name
-    virtual const base::reflection::CType* vf_0x30();  // the value's type
+    virtual const base::global::CStrId& GetSection();
+    virtual const base::global::CStrId& GetName();
+    virtual const base::reflection::CType* GetValueType();
     virtual u32 vf_0x38();
-    virtual u32 vf_0x40();  // a hash of the section, the name, the type and the word
+    virtual u32 GetHash();  // a hash of the section, the name, the type and the word
 };
 
 // A blackboard property's id: an id of the form "prefix:group:own" (empty parts and their ':' left

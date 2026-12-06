@@ -49,8 +49,8 @@ public:
     f32 field_0xc4 = -1.0f;  // 0xc4
     base::global::CStrId sLuaCallbackOnPossess;  // 0xc8
     base::global::CStrId sLuaCallbackOnUnPossess;  // 0xd0
-    base::UnkDeferredSet<base::UnkDeferredCallback<CCameraCtrl*>> on_possess;  // 0xd8: the callbacks told when the controller is possessed (the name is inferred, after sLuaCallbackOnPossess; game/CameraCtrlCallbacks.h)
-    base::UnkDeferredSet<base::UnkDeferredCallback<CCameraCtrl*>> on_unpossess;  // 0x158: the callbacks told when the controller is unpossessed (the name is inferred, after sLuaCallbackOnUnPossess; game/CameraCtrlCallbacks.h)
+    base::DeferredSet<base::DeferredCallback<CCameraCtrl*>> on_possess;  // 0xd8: the callbacks told when the controller is possessed (the name is inferred, after sLuaCallbackOnPossess; game/CameraCtrlCallbacks.h)
+    base::DeferredSet<base::DeferredCallback<CCameraCtrl*>> on_unpossess;  // 0x158: the callbacks told when the controller is unpossessed (the name is inferred, after sLuaCallbackOnUnPossess; game/CameraCtrlCallbacks.h)
 };
 static_assert(sizeof(CCameraCtrl) == 0x1d8, "CCameraCtrl size");
 #pragma GCC diagnostic push

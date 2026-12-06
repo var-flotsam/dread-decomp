@@ -3,7 +3,7 @@
 // src/game/GUI/CLoadCheckPointButton/CLoadCheckPointButton_Prompt_ovb0118.cpp does), its opening (unless a
 // marker is selected it plays its event, tells the GUI sound selector, and waits on its "Panel" child's set) and
 // its destructor. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -113,11 +113,11 @@ struct UnkMarkersPanelState_ovb0124 {
     u8 pad_0x0[0x11];
     bool closed;  // 0x11
     u8 pad_0x12[0x6];
-    base::UnkDeferredSet<void> field_0x18;
+    base::DeferredSet<void> field_0x18;
 };
 
 struct UnkMarkersRegView_ovb0124 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 };
@@ -210,7 +210,7 @@ struct UnkMarkersRefs_ovb0124 {
 
 // A registration in a deferred set, removed on destruction.
 struct UnkMarkersReg_ovb0124 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 

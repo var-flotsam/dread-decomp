@@ -29,7 +29,7 @@ struct UnkPlayer;
 struct UnkInputComponent;
 
 struct UnkClone_fn_710082d0ac;
-using UnkTeleporterListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkTeleporterListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkTeleporterListeners*, const u64*);
 
 struct UnkLinkGroups;

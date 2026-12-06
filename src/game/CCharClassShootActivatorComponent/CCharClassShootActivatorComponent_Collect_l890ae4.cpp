@@ -1,7 +1,7 @@
 // CCharClassShootActivatorComponent unit: after the base setup, registers the component with the player's
 // set, caches a pointer from the owner's model, resolves both link lists and collects each linked actor's
 // target into the matching array, then notifies itself. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "game/CItemLifeComponent.h"
@@ -16,7 +16,7 @@ struct UnkItemLife_l8e0f30;
 
 struct UnkShootTarget_l890ae4 {
     u8 pad_0x0[0x198];
-    base::UnkDeferredSet<void> set;  // 0x198
+    base::DeferredSet<void> set;  // 0x198
 };
 
 struct UnkShootPlayer_l890ae4 {
@@ -73,7 +73,7 @@ struct UnkShootActivator_l890ae4 {
     u8 pad_0x3bc[0x3d8 - 0x3bc];
     base::global::CRntVector<void*> targets_a;  // 0x3d8
     base::global::CRntVector<void*> targets_b;  // 0x400
-    base::UnkDeferredSet<void>* registered_in;  // 0x428
+    base::DeferredSet<void>* registered_in;  // 0x428
     u8 pad_0x430[0x448 - 0x430];
     void* field_0x448;
     u8 pad_0x450[0x4b8 - 0x450];
@@ -94,7 +94,7 @@ static inline UnkShootPlayer_l890ae4* Player() {
 
 // Moves the registration kept in `slot` (its own address is the item) out of the set it is in and into
 // `target`'s set.
-static inline void RegisterIn(base::UnkDeferredSet<void>** slot, UnkShootTarget_l890ae4* target) {
+static inline void RegisterIn(base::DeferredSet<void>** slot, UnkShootTarget_l890ae4* target) {
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;

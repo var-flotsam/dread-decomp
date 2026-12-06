@@ -6,9 +6,9 @@
 
 struct UnkClone_fn_7100280c9c;
 extern template void base::refl_DeferredInvokePtr<UnkClone_fn_7100280c9c>(
-    base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>*, const void*);
+    base::DeferredSet<base::DeferredCallback<const void*>>*, const void*);
 
-typedef base::UnkDeferredSet<base::UnkDeferredCallback<const void*>> UnkNavMeshCallbacks_b65a1;
+typedef base::DeferredSet<base::DeferredCallback<const void*>> UnkNavMeshCallbacks_b65a1;
 
 struct UnkNavMesh_b65a1 {
     u8 pad_0x0[0x190];

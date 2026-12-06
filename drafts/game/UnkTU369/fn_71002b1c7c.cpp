@@ -1,7 +1,7 @@
 // Unit 369 (tools/tu_map.py): adds an object to the list for its cell unless it is there already,
 // then tells the listeners for added objects. Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
@@ -9,7 +9,7 @@
 using base::global::CRntVector;
 
 struct UnkClone_fn_71002b1eac;
-using UnkTrackerListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkTrackerListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_71002b1eac, u64>(UnkTrackerListeners*, const u64*);
 
 UnkOwnedList* GrowOwnedListArrayAndGetListAt(base::global::CRntVector<UnkOwnedList>* self, u32 index);

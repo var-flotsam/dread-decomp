@@ -2,7 +2,7 @@
 // the area: it registers the area with the sub-area manager (placing its push direction from the toucher when
 // it has none), runs the emmy door logic, and either flags the central unit's emmy or pushes the toucher.
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -55,7 +55,7 @@ struct UnkTouchArg_l7e9ee8 {
 };
 
 struct UnkTouchReg_l7e9ee8 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 };
@@ -121,7 +121,7 @@ static inline void Register_l7e9ee8(UnkTouchReg_l7e9ee8* r, u64 offset) {
         fn_71004f3ea4(r->set, r);
         r->set = nullptr;
     }
-    r->set = reinterpret_cast<base::UnkDeferredSet<void>*>(static_cast<char*>(manager) + offset);
+    r->set = reinterpret_cast<base::DeferredSet<void>*>(static_cast<char*>(manager) + offset);
     fn_71004f3cf0(r->set, r);
 }
 

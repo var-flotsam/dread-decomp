@@ -1,14 +1,14 @@
 // Unit 39 (no reliable name): a list of string ids, each with a timer, counted down by a time step;
 // an entry whose timer runs out is unlinked, its id released and its node freed, and the callbacks
 // at +0x30 are told when the list turns empty or not. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 
 struct UnkTimedStrIdNode_l02fb80 {
     base::global::CStrId id;
@@ -23,7 +23,7 @@ struct UnkTimedStrIdList_l02fb80 {
     UnkTimedStrIdNode_l02fb80* tail;
     base::IAllocator* allocator;
     u64 field_0x28;
-    UnkDeferredSet<UnkDeferredCallback<bool>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<bool>> on_change;  // 0x30
 };
 
 void fn_710002fb80(void* list, f32 dt) {

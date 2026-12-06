@@ -3,7 +3,7 @@
 #include <string.h>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game_s2/UnkOwnedList.h"
 #include "types.h"
@@ -11,7 +11,7 @@
 using base::global::CRntVector;
 
 struct UnkClone_fn_71002b1eac;
-using UnkRemovalListeners_l2b1de0 = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkRemovalListeners_l2b1de0 = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_71002b1eac, u64>(UnkRemovalListeners_l2b1de0*,
                                                                               const u64*);
 

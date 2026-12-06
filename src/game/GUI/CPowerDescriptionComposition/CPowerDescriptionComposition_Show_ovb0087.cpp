@@ -7,7 +7,7 @@
 // at +0x310), the close (event 0x2b to the on-close set at +0x230, focus handed back, the Samus menu's flag cleared
 // when the focus was a GUI::CList in menu state 8, else the environment manager told) and the destructor. Names and
 // layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/reflection.h"
@@ -159,9 +159,9 @@ struct UnkPowerDescCompositionShow {
     u8 pad_0x2b1[0x7];
     WeakHandle* focus;  // 0x2b8
     u8 pad_0x2c0[0x38];
-    base::UnkDeferredSet<void>* watch_0x2f8;
+    base::DeferredSet<void>* watch_0x2f8;
     u8 pad_0x300[0x10];
-    base::UnkDeferredSet<void>* watch_0x310;
+    base::DeferredSet<void>* watch_0x310;
 
     UnkGuiDisplayObject* AsObject() { return reinterpret_cast<UnkGuiDisplayObject*>(this); }
     void SendEvent(const char* name, bool flag) {
@@ -196,14 +196,14 @@ void CPowerDescriptionComposition_Show(UnkPowerDescCompositionShow* self) {
             fn_71004f3ea4(self->watch_0x2f8, &self->watch_0x2f8);
             self->watch_0x2f8 = nullptr;
         }
-        base::UnkDeferredSet<void>** slot = &self->watch_0x310;
+        base::DeferredSet<void>** slot = &self->watch_0x310;
         char* owner = reinterpret_cast<char* (*)(UnkGuiDisplayObject*)>(
             (*reinterpret_cast<void***>(panel))[0x1f8 / 8])(panel);
         if (*slot) {
             fn_71004f3ea4(*slot, slot);
             *slot = nullptr;
         }
-        *slot = reinterpret_cast<base::UnkDeferredSet<void>*>(owner + 0x18);
+        *slot = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
         fn_71004f3cf0(*slot, slot);
     }
 }
@@ -291,7 +291,7 @@ bool fn_7100b64290(UnkPowerDescCompositionClose* self) {
 extern void* g_unk_7101a9df38[];
 
 struct UnkPowerDescWatch {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 

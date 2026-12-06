@@ -16,7 +16,7 @@
 #include <new>
 
 #include "base/UnkCollectionIter.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -69,7 +69,7 @@ struct UnkLiquidPoolSelf_ovb0075 {
     UnkLiquidPoolBox_ovb0075* box;  // 0x88
     void* box_used;                 // 0x90
     u8 pad_0x98[0xb50];
-    base::UnkDeferredSet<void>* field_0xbe8;  // 0xbe8
+    base::DeferredSet<void>* field_0xbe8;  // 0xbe8
     u8 pad_0xbf0[0x21];
     bool field_0xc11;
     u8 pad_0xc12[0x3e];
@@ -87,13 +87,13 @@ void fn_7100900b40(UnkLiquidPoolSelf_ovb0075* self) {
     fn_7100a46f74(self);
     bool active = reinterpret_cast<char*>(g_unk_7101d47310)[0x2441] ? true : self->field_0xc11;
     reinterpret_cast<void (*)(UnkLiquidPoolSelf_ovb0075*, bool)>(self->vtable[0x208 / 8])(self, active);
-    base::UnkDeferredSet<void>** slot = &self->field_0xbe8;
+    base::DeferredSet<void>** slot = &self->field_0xbe8;
     char* manager = reinterpret_cast<char*>(g_unk_7101d47310);
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::UnkDeferredSet<void>*>(manager + 0x1e28);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(manager + 0x1e28);
     fn_71004f3cf0(*slot, slot);
     UnkLiquidPoolOwner_ovb0075* owner = self->owner;
     owner->field_0x388 = reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolSelf_ovb0075*)>(self->vtable[0x178 / 8])(self);
@@ -322,7 +322,7 @@ struct UnkLiquidShared_ovb0075 {
 struct UnkLiquidPoolDtor_ovb0075 {
     void** vtable;
     u8 pad_0x8[0xbe0];
-    base::UnkDeferredSet<void>* registered_in;  // 0xbe8
+    base::DeferredSet<void>* registered_in;  // 0xbe8
     u64 field_0xbf0;
     u64 field_0xbf8;
     UnkLiquidOwned_ovb0075* owned;  // 0xc00

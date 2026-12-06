@@ -2,7 +2,7 @@
 // when the owner's animation component is a CSamusAnimationComponent, sends it a 0x80 under the id of
 // fn_710085a1e8 or fn_710085961c, picked by `aiming` and the autofocus camera. Names and layouts are
 // placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -18,8 +18,8 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::reflection::ReflectedObject;
 
 extern ActionBlendTime g_action_blend_time_default;  // reached through the GOT
@@ -35,8 +35,8 @@ struct UnkSamusGun_l859e2c {
     u8 pad_0x0[0x30];
     UnkSamusGunOwner_l859e2c* owner;  // 0x30
     u8 pad_0x38[0x160];
-    UnkDeferredSet<UnkDeferredCallback<bool>> field_0x198;
-    u8 pad_0x198[0x384 - 0x198 - sizeof(UnkDeferredSet<UnkDeferredCallback<bool>>)];
+    DeferredSet<DeferredCallback<bool>> field_0x198;
+    u8 pad_0x198[0x384 - 0x198 - sizeof(DeferredSet<DeferredCallback<bool>>)];
     f32 field_0x384;
 };
 static_assert(__builtin_offsetof(UnkSamusGun_l859e2c, field_0x384) == 0x384, "layout");

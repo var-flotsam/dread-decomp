@@ -6,14 +6,14 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkKeyNode_b0250.h"
 #include "game/UnkTU39.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CStrId;
 
 struct UnkKeyList_b0250_ovb0250 {
@@ -23,10 +23,10 @@ struct UnkKeyList_b0250_ovb0250 {
     UnkKeyNode_b0250* tail;
     base::IAllocator* allocator;
     u32 tag;
-    UnkDeferredSet<UnkDeferredCallback<f32>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<f32>> on_change;  // 0x30
 };
 
-void MoveConstructFloatCallbackSet(UnkDeferredSet<UnkDeferredCallback<f32>>* self, UnkDeferredSet<UnkDeferredCallback<f32>>* other);
+void MoveConstructFloatCallbackSet(DeferredSet<DeferredCallback<f32>>* self, DeferredSet<DeferredCallback<f32>>* other);
 
 void fn_710002f588(void* dst, const void* src) {
     UnkKeyList_b0250_ovb0250* self = static_cast<UnkKeyList_b0250_ovb0250*>(dst);
@@ -56,5 +56,5 @@ void fn_710002f588(void* dst, const void* src) {
         }
         self->count = new_count;
     }
-    MoveConstructFloatCallbackSet(&self->on_change, const_cast<UnkDeferredSet<UnkDeferredCallback<f32>>*>(&other->on_change));
+    MoveConstructFloatCallbackSet(&self->on_change, const_cast<DeferredSet<DeferredCallback<f32>>*>(&other->on_change));
 }

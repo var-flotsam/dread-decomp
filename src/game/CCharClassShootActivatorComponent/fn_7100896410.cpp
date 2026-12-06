@@ -5,7 +5,7 @@
 #include <new>
 
 #include "../../game_5821e4/UnkStaticInit.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/global/CRntString.h"
@@ -74,7 +74,7 @@ extern char g_unk_717272c9b9[];
 void fn_710088fae8(void* sets);
 
 // An empty listener set whose arrays use flags 0xf.
-static void InitListenerSet(base::UnkDeferredSet<void>* set) {
+static void InitListenerSet(base::DeferredSet<void>* set) {
     new (&set->items) base::global::CRntVector<void*>(0xf);
     new (&set->pending_add) base::global::CRntVector<void*>(0xf);
     new (&set->pending_remove) base::global::CRntVector<void*>(0xf);
@@ -136,7 +136,7 @@ void CCharClassShootActivatorComponent_InitStatics() {
         CRntString_Destroy(reinterpret_cast<base::global::CRntString*>(&path));
     }
     fn_7100000250(reinterpret_cast<void (*)(void*)>(fn_7100333544), tu.field_0x40, g_unk_7101a19000);
-    base::UnkDeferredSet<void>* sets = reinterpret_cast<base::UnkDeferredSet<void>*>(g_unk_717272c9c0);
+    base::DeferredSet<void>* sets = reinterpret_cast<base::DeferredSet<void>*>(g_unk_717272c9c0);
     InitListenerSet(&sets[0]);
     InitListenerSet(&sets[1]);
     fn_7100000250(fn_710088fae8, g_unk_717272c9c0, g_unk_7101a19000);

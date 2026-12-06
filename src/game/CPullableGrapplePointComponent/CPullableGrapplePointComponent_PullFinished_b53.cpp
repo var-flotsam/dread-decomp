@@ -17,7 +17,7 @@ struct UnkRinkaControl_ruc;
 extern char g_unk_7172724df8[];
 
 struct UnkClone_fn_710082d0ac;
-using UnkPullListeners_b53 = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkPullListeners_b53 = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkPullListeners_b53*, const u64*);
 
 struct UnkPullEntity_b53 {

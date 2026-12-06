@@ -3,13 +3,13 @@
 // +0x30 told when the list is emptied (src/game_s1/fn_71000303c0.cpp). Holds the clear
 // (fn_710002fa90). Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 
 struct UnkStrIdListNode {
     base::global::CStrId id;
@@ -24,7 +24,7 @@ struct UnkStrIdList {
     UnkStrIdListNode* tail;
     base::IAllocator* allocator;
     u64 field_0x28;
-    UnkDeferredSet<UnkDeferredCallback<bool>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<bool>> on_change;  // 0x30
 };
 
 // Releases every id, frees the nodes and empties the list; when it was not empty, tells the

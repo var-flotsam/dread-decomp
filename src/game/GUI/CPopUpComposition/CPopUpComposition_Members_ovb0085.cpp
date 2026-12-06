@@ -8,7 +8,7 @@
 // layouts are placeholders.
 #include <new>
 
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -69,7 +69,7 @@ static inline bool IsA(UnkGuiDisplayObject* obj) {
 
 // A registration in a deferred set: the set, this composition and the callback.
 struct UnkPopUpListener_ovb0085 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* target;
     void (*callback)();
 

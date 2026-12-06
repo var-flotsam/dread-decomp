@@ -29,7 +29,7 @@ struct UnkCutsceneComponent_b53;
 bool fn_71007a6d6c(UnkCutsceneComponent_b53* self);
 
 struct UnkClone_fn_710082d0ac;
-using UnkUsableListeners_laa1b08 = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkUsableListeners_laa1b08 = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkUsableListeners_laa1b08*,
                                                                            const u64*);
 

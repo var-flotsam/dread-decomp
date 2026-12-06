@@ -2,7 +2,7 @@
 // its listeners from their sets, frees its two arrays, drops its counted references and runs the base GUI
 // object's destructor. Names and layouts are placeholders.
 #include "base/UnkCountedResource.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -19,15 +19,15 @@ struct UnkClone_fn_71011e824c;
 struct UnkClone_fn_71011e80bc;
 struct UnkClone_fn_71011e7f2c;
 struct UnkClone_fn_710071294c;
-extern template void base::UnkDeferredSet<UnkClone_fn_71011e83dc>::Remove(UnkClone_fn_71011e83dc*);
-extern template void base::UnkDeferredSet<UnkClone_fn_71011e824c>::Remove(UnkClone_fn_71011e824c*);
-extern template void base::UnkDeferredSet<UnkClone_fn_71011e80bc>::Remove(UnkClone_fn_71011e80bc*);
-extern template void base::UnkDeferredSet<UnkClone_fn_71011e7f2c>::Remove(UnkClone_fn_71011e7f2c*);
-extern template void base::UnkDeferredSet<UnkClone_fn_710071294c>::Remove(UnkClone_fn_710071294c*);
+extern template void base::DeferredSet<UnkClone_fn_71011e83dc>::Remove(UnkClone_fn_71011e83dc*);
+extern template void base::DeferredSet<UnkClone_fn_71011e824c>::Remove(UnkClone_fn_71011e824c*);
+extern template void base::DeferredSet<UnkClone_fn_71011e80bc>::Remove(UnkClone_fn_71011e80bc*);
+extern template void base::DeferredSet<UnkClone_fn_71011e7f2c>::Remove(UnkClone_fn_71011e7f2c*);
+extern template void base::DeferredSet<UnkClone_fn_710071294c>::Remove(UnkClone_fn_710071294c*);
 
 // How a listener leaves the set it is registered in.
 struct UnkHudVoidSet {
-    using Set = base::UnkDeferredSet<void>;
+    using Set = base::DeferredSet<void>;
     static void Remove(Set* set, void* listener) { fn_71004f3ea4(set, listener); }
 };
 
@@ -43,7 +43,7 @@ struct UnkHudAISet {
 
 template <class T>
 struct UnkHudCloneSet {
-    using Set = base::UnkDeferredSet<T>;
+    using Set = base::DeferredSet<T>;
     static void Remove(Set* set, void* listener) { set->Remove(static_cast<T*>(listener)); }
 };
 

@@ -3,15 +3,15 @@
 // callbacks forget their owner, the three arrays are freed, then the list releases every id and node.
 // Two copies with their own vtables. Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkKeyNode_b0250.h"
 #include "game/UnkTU39.h"
 #include "base/UnkVtableList.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CStrId;
 
 template <void** Vtable>
@@ -32,11 +32,11 @@ struct UnkKeyListBase_b0250 : base::UnkVtableList<UnkKeyNode_b0250> {
 
 template <void** Vtable>
 struct UnkKeyList_b0250 : UnkKeyListBase_b0250<Vtable> {
-    UnkDeferredSet<UnkDeferredCallback<f32>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<f32>> on_change;  // 0x30
 
     ~UnkKeyList_b0250() {
-        for (UnkDeferredCallback<f32>**it = on_change.items.data, **end = it + on_change.items.count; it != end; ++it)
-            (*it)->field_0x0 = nullptr;
+        for (DeferredCallback<f32>**it = on_change.items.data, **end = it + on_change.items.count; it != end; ++it)
+            (*it)->owner = nullptr;
         on_change.items.count = 0;
         on_change.pending_add.count = 0;
         on_change.pending_remove.count = 0;

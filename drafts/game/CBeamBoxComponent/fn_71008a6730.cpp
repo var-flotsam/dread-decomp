@@ -4,7 +4,7 @@
 // marks the navigation item open. Otherwise it registers with the player's set, points along its path
 // and marks the item closed. Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBlackboard.h"
@@ -88,7 +88,7 @@ struct UnkBeamBox_l8a6730 {
     bool placed;                  // 0x438
     UnkBeamBoxVec3_l8a6730 dir;   // 0x43c
     u8 pad_0x448[0x460 - 0x448];
-    base::UnkDeferredSet<void>* set;  // 0x460
+    base::DeferredSet<void>* set;  // 0x460
     u8 pad_0x468[0x478 - 0x468];
     base::global::StrIdBase track;  // 0x478
 };
@@ -156,7 +156,7 @@ void fn_71008a6730(UnkBeamBox_l8a6730* self) {
         }
     } else {
         if (Player_l8a6730() && Player_l8a6730()->field_0x2a8) {
-            auto* set = reinterpret_cast<base::UnkDeferredSet<void>*>(Player_l8a6730()->field_0x2a8 + 0x198);
+            auto* set = reinterpret_cast<base::DeferredSet<void>*>(Player_l8a6730()->field_0x2a8 + 0x198);
             if (self->set) {
                 fn_71004f3ea4(self->set, &self->set);
                 self->set = nullptr;

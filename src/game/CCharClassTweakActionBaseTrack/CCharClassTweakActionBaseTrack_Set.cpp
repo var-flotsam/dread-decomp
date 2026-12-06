@@ -1,6 +1,6 @@
 // CCharClassTweakActionBaseTrack unit (tools/tu_map.py, the name from reflection): a property setter.
 // The byte picked from the argument's holder (inline, or behind a pointer for 9 or more entries or
-// kind 1) picks the track's maintain_frame_mode, fraction or frames: the setter of bMaintainFrameUsePercentage.
+// kind 1) picks the track's maintain_frame_unit, fraction or frames: the setter of bMaintainFrameUsePercentage.
 // Returns an empty result of kind 2. The argument and result layouts are placeholders.
 #include "reflected/CCharClassTweakActionBaseTrack.h"
 #include "types.h"
@@ -39,7 +39,7 @@ UnkResult_0x18_tab fn_7100d2c8d4(void* unused, UnkTweakActionTrackOwner_tab* own
     UnkValueSource_tab* src = *source;
     CCharClassTweakActionBaseTrack* target = owner->target;
     bool use_percentage = *PickArg_tab<bool>(src);
-    target->maintain_frame_mode = use_percentage ? kAnimTimeFraction : kAnimTimeFrames;
+    target->maintain_frame_unit =use_percentage ? kAnimTimeFraction : kAnimTimeFrames;
     UnkResult_0x18_tab result = {};
     result.kind_and_flag = 0x100000002;
     return result;

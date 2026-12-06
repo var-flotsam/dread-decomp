@@ -1,7 +1,7 @@
 // Unit 1176 (CCentralUnitComponent): saves the central unit, drops its deferred-set registration and, in
 // mode 6, resets every linked door lock and opens the unit's own door (or its central door's stay-opened
 // state). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -57,7 +57,7 @@ struct UnkCentralUnit_l775fe0 {
     UnkEntityLink_l775fe0* locks;    // 0x640
     u32 lock_count;                  // 0x648
     u8 pad_0x64c[0x7c8 - 0x64c];
-    base::UnkDeferredSet<void>* registered;  // 0x7c8
+    base::DeferredSet<void>* registered;  // 0x7c8
 };
 
 static inline void SetLockState(UnkDoorLock* lock, u32 state, CStrId id) {

@@ -5,7 +5,7 @@
 // The page close sends the current page's (+0x260) event, reports the state key g_unk_71729f0180
 // (fn_7100fc9d78) unless the page is "OnPageClose", and moves the watch at +0x248 to the set at +0x18 of
 // the owner (+0x30). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -95,7 +95,7 @@ struct UnkDialogClose_ovb0069 {
     u8 pad_0x8[0x28];
     char* owner;  // 0x30
     u8 pad_0x38[0x210];
-    base::UnkDeferredSet<void>* watch;  // 0x248
+    base::DeferredSet<void>* watch;  // 0x248
     u8 pad_0x250[0x10];
     CStrId page;  // 0x260
 
@@ -119,12 +119,12 @@ void CDialogComposition_ClosePage(UnkDialogClose_ovb0069* self) {
     if (Differ(self->page, CStrId("OnPageClose", true)))
         fn_7100fc9d78(g_unk_717275c380, &g_unk_71729f0180, self);
     if (char* owner = self->owner) {
-        base::UnkDeferredSet<void>** slot = &self->watch;
+        base::DeferredSet<void>** slot = &self->watch;
         if (*slot) {
             fn_71004f3ea4(*slot, slot);
             *slot = nullptr;
         }
-        *slot = reinterpret_cast<base::UnkDeferredSet<void>*>(owner + 0x18);
+        *slot = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
         fn_71004f3cf0(*slot, slot);
     }
 }

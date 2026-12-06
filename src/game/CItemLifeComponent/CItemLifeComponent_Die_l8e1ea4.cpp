@@ -42,7 +42,7 @@ struct UnkItemLifeOwner_l8e1ea4;
 struct UnkItemLife_l8e1ea4;
 
 struct UnkClone_fn_710082d0ac;
-using UnkItemLifeListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkItemLifeListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkItemLifeListeners*, const u64*);
 
 struct UnkItemLifeComponent_b43a2;

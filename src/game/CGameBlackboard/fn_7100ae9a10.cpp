@@ -1,5 +1,5 @@
-// Builds a qualified id for an object: joins a prefix id, the object's group id (vf_0x20) and
-// its own id (vf_0x28) with ':' (skipping empty parts), and stores the result and the object.
+// Builds a qualified id for an object: joins a prefix id, the object's section id (GetSection) and
+// its name (GetName) with ':' (skipping empty parts), and stores the result and the object.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkBufferStringPool.h"
@@ -33,11 +33,11 @@ void fn_7100ae9a10(CGameBBPropID* self, GameBBPropDef* source, const CStrId& pre
         CRntString_Append(str, UseStr(prefix));
         CRntString_AppendChar(str, ':');
     }
-    if (HasValue(source->vf_0x20())) {
-        CRntString_Append(str, UseStr(source->vf_0x20()));
+    if (HasValue(source->GetSection())) {
+        CRntString_Append(str, UseStr(source->GetSection()));
         CRntString_AppendChar(str, ':');
     }
-    CRntString_Append(str, UseStr(source->vf_0x28()));
+    CRntString_Append(str, UseStr(source->GetName()));
     {
         StringPoolEntry* tmp;
         CStrId_ConstructFromRntString(reinterpret_cast<base::global::StrIdBase*>(&tmp), *str, true);

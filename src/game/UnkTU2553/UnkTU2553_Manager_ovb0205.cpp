@@ -6,7 +6,7 @@
 
 #include "base/BlockFreeList.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkHashMap.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkNoArg.h"
@@ -56,8 +56,8 @@
 #include "types.h"
 #include "game/UnkTypedValue.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
@@ -507,7 +507,7 @@ void fn_7100e00f74(UnkGameManager* manager, bool value) {
     if (*flag == value)
         return;
     *flag = value;
-    fn_71000303c0(reinterpret_cast<UnkDeferredSet<UnkDeferredCallback<bool>>*>(self->field_0x1ea8), flag);
+    fn_71000303c0(reinterpret_cast<DeferredSet<DeferredCallback<bool>>*>(self->field_0x1ea8), flag);
     CBlackboard* blackboard = &self->field_0x968;
     const CStrId& section_id = GameManagerIdTable().field_0x1150;
     CGameBBPropID& name = Qid_b205(g_unk_7172759178);
@@ -648,7 +648,7 @@ static inline void ResetHandles(UnkTgmHandles_b205* self) {
         fn_7100d7b238(c, blackboard);
     fn_7100f0bf10(self->field_0x38);
     bool on = true;
-    fn_71000303c0(reinterpret_cast<UnkDeferredSet<UnkDeferredCallback<bool>>*>(self->field_0x2478), &on);
+    fn_71000303c0(reinterpret_cast<DeferredSet<DeferredCallback<bool>>*>(self->field_0x2478), &on);
 }
 
 // ---- fn_7100dfff10

@@ -3,7 +3,7 @@
 // timer, then destroys the members last first and runs the life component base's destructor.
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CFilePathStrId.h"
@@ -33,7 +33,7 @@ void fn_71002b5698(UnkNode* self);
 void fn_710027e18c(UnkNavMesh* navmesh, UnkNode* link);
 
 // As src/game/UnkTU1376/UnkTU1376_Start_l8d109c.cpp and UnkTU1376_Release_l8cf3ac.cpp declare them.
-void fn_71008dd384(base::UnkDeferredSet<void>* set, void* item);
+void fn_71008dd384(base::DeferredSet<void>* set, void* item);
 struct UnkListSets_l8cf3ac;
 void fn_71008cf3ac(UnkListSets_l8cf3ac* self);
 
@@ -103,7 +103,7 @@ struct UnkDoorLinks_l8ceda0 {
 
 // A function bound to an object, registered in a set while it is.
 struct UnkDoorSetBound_l8ceda0 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* object;
     void* function;
 

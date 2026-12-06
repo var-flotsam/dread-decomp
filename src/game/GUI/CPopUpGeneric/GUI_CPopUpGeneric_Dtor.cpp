@@ -2,7 +2,7 @@
 // Two registrations in deferred sets (+0x3c0, +0x3a8) are dropped, the member at +0x2a8 is
 // destroyed (fn_7100b61264), then two id pairs (+0x290, +0x278, fn_7100026f70) and two refcounted
 // pointers (+0x240, +0x238); last the display object's destructor runs (fn_71011d8e90).
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "game/GUI/CPopUpGeneric.h"
 #include "game/UnkGuiDisplayObject.h"
@@ -22,7 +22,7 @@ struct base::UnkDtorTraits<UnkTag_7100b6117c> {
 
 // A registration in a deferred set (the set pointer, then two cleared words).
 struct UnkSetEntry_7100b6117c {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* field_0x8;
     void* field_0x10;
     ~UnkSetEntry_7100b6117c() {

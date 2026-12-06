@@ -7,7 +7,7 @@
 // - fn_71004fae68: runs fn_7100541974, then detaches the callback record at +0x2a6f8 (built by
 //   fn_71004faad4.cpp) from the set it is registered in.
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -27,7 +27,7 @@ void CEmmyProtoAIComponent_SendDefeatMlogMessage(void* self, void* arg) {
     fn_7100554740(self, arg);
 }
 
-void fn_71004fd510(base::UnkDeferredSet<void>* set, void* item);
+void fn_71004fd510(base::DeferredSet<void>* set, void* item);
 
 // The callback record: an id, a state word, and the registration in a set (the set, the
 // component and the function).
@@ -35,7 +35,7 @@ struct UnkProtoCallback_ovb0003 {
     u64 field_0x0;
     base::UnkStrIdMember id;  // 0x8
     u32 field_0x10;
-    base::UnkDeferredSet<void>* set;  // 0x18
+    base::DeferredSet<void>* set;  // 0x18
     void* obj;                        // 0x20
     void (*fn)();                     // 0x28
     u32 field_0x30;

@@ -10,7 +10,7 @@
 // BREAKABLE_HINTS property, a map of entity ids to flags). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -30,14 +30,14 @@
 #include "types.h"
 
 // The out-of-line Remove and Add of the deferred set a hint reference registers in (copies of
-// base::UnkDeferredSet's members; the item is the reference's address).
+// base::DeferredSet's members; the item is the reference's address).
 struct UnkHintRef_ovb0093;
-void fn_7100752d38(base::UnkDeferredSet<UnkHintRef_ovb0093>* set, UnkHintRef_ovb0093* item);
+void fn_7100752d38(base::DeferredSet<UnkHintRef_ovb0093>* set, UnkHintRef_ovb0093* item);
 
 // A reference that keeps itself registered in a deferred set: moving it re-registers the new
 // address and leaves the source empty.
 struct UnkHintRef_ovb0093 {
-    base::UnkDeferredSet<UnkHintRef_ovb0093>* set;
+    base::DeferredSet<UnkHintRef_ovb0093>* set;
     void* field_0x8;
     void* field_0x10;
 
@@ -56,7 +56,7 @@ struct UnkHintRef_ovb0093 {
     }
     ~UnkHintRef_ovb0093() { Reset(); }
     UnkHintRef_ovb0093() : set(nullptr), field_0x8(nullptr), field_0x10(nullptr) {}
-    void Assign(base::UnkDeferredSet<UnkHintRef_ovb0093>* s, void* a, void* b) {
+    void Assign(base::DeferredSet<UnkHintRef_ovb0093>* s, void* a, void* b) {
         field_0x8 = a;
         field_0x10 = b;
         if (set) {
@@ -147,7 +147,7 @@ struct UnkHintItem_ovb0093 : base::reflection::ReflectedObject {
     u8 pad_0x20[0x10b];
     bool field_0x12b;
     u8 pad_0x12c[0x124];
-    base::UnkDeferredSet<UnkHintRef_ovb0093> hints;  // 0x250
+    base::DeferredSet<UnkHintRef_ovb0093> hints;  // 0x250
 };
 
 struct UnkHintItemSlot_ovb0093 {
