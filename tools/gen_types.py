@@ -1268,9 +1268,18 @@ def emit_flagset(init: int, body: list[str]) -> list[str]:
             f"UnkRefl_fn_{init:x}*);"]
 
 
+# Flag sets whose value type a header under include/ declares (other code names them: a reflected class's
+# member): the generated file includes it instead of defining the type itself. The header's definition is the
+# one flagset_definition would write.
+FLAGSET_HEADERS = {"TEventPropsFlags": "base/global/timeline/TEventPropsFlags.h"}
+
+
 def flagset_definition(name: str) -> str:
     """A flag set's value type: its 32 bits, zero by default and compared whole. Only the alias name
-    survives in the game (its CStrId), so the value is a struct of that name."""
+    survives in the game (its CStrId), so the value is a struct of that name. A flag set of
+    FLAGSET_HEADERS is included from its header instead."""
+    if name in FLAGSET_HEADERS:
+        return f'#include "{FLAGSET_HEADERS[name]}"'
     scope, _, leaf = name.rpartition("::")
     return declare_in(scope, f"struct {leaf} {{ u32 bits = 0; bool operator==(const {leaf}& other) const "
                              f"{{ return bits == other.bits; }} }};")
