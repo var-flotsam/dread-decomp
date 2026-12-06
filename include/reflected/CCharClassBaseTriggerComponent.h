@@ -26,7 +26,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassBaseTriggerComponent() override;
-    // Documented unknown: set to true by the constructors and read nowhere the search of the trigger units, their runtime components and mercury-engine-data-structures found (data/documented_unknowns.csv)
+    // Documented unknown: set to true by the constructors and read nowhere a whole-binary search found (data/documented_unknowns.csv)
     bool field_0x58;  // 0x58
 };
 static_assert(sizeof(CCharClassBaseTriggerComponent) == 0x60, "CCharClassBaseTriggerComponent size");
