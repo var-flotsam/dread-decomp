@@ -1,7 +1,7 @@
 // UnkTU811 (CEmmyAIComponent's unit): whether the owner is out of the player's view and far enough from its
 // target, told to the game manager's watchers as the opposite flag. Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -178,7 +178,7 @@ static inline bool IsOutOfView(UnkEmmyAI_l54bcb8* self) {
 bool fn_710054bcb8(UnkEmmyAI_l54bcb8* self) {
     bool outOfView = IsOutOfView(self);
     bool visible = !outOfView;
-    fn_71000303c0(reinterpret_cast<base::UnkDeferredSet<base::UnkDeferredCallback<bool>>*>(
+    fn_71000303c0(reinterpret_cast<base::DeferredSet<base::DeferredCallback<bool>>*>(
                       reinterpret_cast<UnkManagerView_l54bcb8*>(g_unk_7101d47310)->field_0x1da8),
                   &visible);
     return outOfView;

@@ -159,7 +159,7 @@ void fn_71003041c0(UnkEnergyWaveSpr_l3041c0* self, f32 dt) {
     if (self->State() == 6)
         mode = gunEnabled ? 1 : 2;
     fn_7100306498(self->stateListeners, &mode);
-    fn_71000303c0(reinterpret_cast<base::UnkDeferredSet<base::UnkDeferredCallback<bool>>*>(self->modeListeners),
+    fn_71000303c0(reinterpret_cast<base::DeferredSet<base::DeferredCallback<bool>>*>(self->modeListeners),
                   &sprMode);
 
     f32 previous = self->charge;

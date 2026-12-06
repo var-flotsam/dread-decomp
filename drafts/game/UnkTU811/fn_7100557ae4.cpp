@@ -283,7 +283,7 @@ void fn_7100557ae4(UnkEmmyAI_l557ae4* self) {
     if (base->flag_0xe10) {
         base->flag_0xe10 = false;
         bool arg = true;
-        fn_71000303c0(reinterpret_cast<base::UnkDeferredSet<base::UnkDeferredCallback<bool>>*>(
+        fn_71000303c0(reinterpret_cast<base::DeferredSet<base::DeferredCallback<bool>>*>(
                           reinterpret_cast<u8*>(g_unk_7101d47310) + 0x1fa8),
                       &arg);
     }

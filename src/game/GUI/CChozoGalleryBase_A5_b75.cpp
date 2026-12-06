@@ -5,7 +5,7 @@
 // (fn_7100af8cf4), next and previous visible entry (fn_7100af9108, fn_7100af94e4) and the reveal queue's step
 // (fn_7100af999c). Names and layouts are placeholders.
 #include "base/global/CRntVector.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/CRntStringAssign.h"
@@ -53,7 +53,7 @@ struct UnkGalleryEntry_A5_b75 {
 struct UnkGallery_A5_b75 {
     void** vtable;
     u8 pad_0x8[0x230 - 0x8];
-    base::UnkDeferredSet<void>* watch;
+    base::DeferredSet<void>* watch;
     void* watch_object;
     void (*watch_fn)();
     u32 count;

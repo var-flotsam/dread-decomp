@@ -14,13 +14,13 @@ struct UnkObserverEntry_A6_b68;
 struct UnkQueryObj;
 namespace base {
 template <class Arg>
-struct UnkDeferredCallback;
+struct DeferredCallback;
 template <class T>
-struct UnkDeferredSet;
+struct DeferredSet;
 }  // namespace base
 u32 fn_7100c9e960(UnkQueryObj* obj);
 // Tells each callback of a deferred set about `event` (the tiles' state changes; the behaviour-tree observer's).
-void fn_7100ca0118(base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>* set, const void* event);
+void fn_7100ca0118(base::DeferredSet<base::DeferredCallback<const void*>>* set, const void* event);
 UnkQueryObj* fn_7100ca2048(void* observer, void* query, u32 flags);
 void fn_7100c9e6ac(UnkQueryObj* obj, u32 state, bool a, bool b);
 void fn_7100c9ea08(UnkQueryObj* obj);

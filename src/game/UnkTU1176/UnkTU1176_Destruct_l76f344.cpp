@@ -1,7 +1,7 @@
 // Unit 1176 (CCentralUnitComponent): the component's destructor. Destroys the members last first (the
 // callback sets, arrays, listeners, string ids and the state machine's states), then runs the base's.
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -134,7 +134,7 @@ struct UnkRegistryCallback_l76f344 {
 };
 
 struct UnkDeferredCallback_l76f344 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* owner;
     void (*fn)(void*);
 

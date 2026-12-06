@@ -1,6 +1,6 @@
 // GUI::CArchivesInspectorComposition's unit (tools/tu_map.py): the show/hide toggle (fn_7100af25dc) and the
 // destructor (fn_7100af21a8). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGuiDisplayObject.h"
 #include "types.h"
@@ -38,7 +38,7 @@ extern void* g_unk_7101a97e00[];
 
 // A callback registered with a deferred set: unregistered when destroyed.
 struct UnkArchivesCallback_ovb0043 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* object;
     void (*fn)();
 

@@ -6,7 +6,7 @@
 // and +0x340, the member at +0x2f8 (fn_7100b52460), a listener at +0x2e0, the pointer list, the string at
 // +0x288 and the two callbacks at +0x248 and +0x230 (each leaving its deferred set, fn_71004f3ea4); then the
 // display object's destructor (fn_71011d8e90). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "game/GUI/CMainMenu.h"
@@ -81,7 +81,7 @@ struct UnkMainMenuPtrList_ovb0126 : base::global::CRntVector<void*> {
 };
 
 struct UnkMainMenuCallback_ovb0126 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* owner;
     void (*fn)();
     ~UnkMainMenuCallback_ovb0126() {

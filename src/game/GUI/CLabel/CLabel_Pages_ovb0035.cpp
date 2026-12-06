@@ -10,7 +10,7 @@
 
 #include "../../../game_s7/UnkGuiS7.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -30,8 +30,8 @@
 #include "game/UnkTU39.h"
 #include "types.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CRntString;
 using base::global::CStrId;
 
@@ -569,7 +569,7 @@ struct UnkLabelScroller_b0035 {
     u8 pad_0x0[0x184];
     bool changed;  // 0x184: as UnkGuiDisplayObject's field_0x184
     u8 pad_0x185[0x13];
-    UnkDeferredSet<UnkDeferredCallback<bool>> on_end;  // 0x198
+    DeferredSet<DeferredCallback<bool>> on_end;  // 0x198
     u8 pad_0x218[0x48];
     base::UnkStrIdMember font_path;  // 0x260
     u8 pad_0x268[0x30];

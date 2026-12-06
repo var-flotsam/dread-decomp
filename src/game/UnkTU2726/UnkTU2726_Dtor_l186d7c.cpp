@@ -1,7 +1,7 @@
 // Unit 2726 (gui/scripts/msemenu_ingame.lua): the in-game menu's destructor. It unregisters the two
 // render items the menu put on layer 2, unmounts its packs, drops its handles, empties its three arrays and
 // its callback, and destroys its strings before the music trigger base. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkGameManager.h"
@@ -22,7 +22,7 @@ void fn_7100e02984(UnkGameManager* manager);
 
 // A callback registered with a deferred set: unregistered when destroyed.
 struct UnkIngameCallback_l186d7c {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* object;
     void (*fn)();
 

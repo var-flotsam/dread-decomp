@@ -6,7 +6,7 @@
 // entry at +0x90 in the deferred set at +0x118 of the owner's +0x1b8. Names and layouts are
 // placeholders. The id's pointer is copied with memcpy and the 16-byte entries are a union (both
 // may alias the count, which the original reloads after each store).
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
@@ -14,7 +14,7 @@
 #include "types.h"
 
 struct UnkClone_fn_7100712798;
-using UnkAltActionSet_A3_b74 = base::UnkDeferredSet<UnkClone_fn_7100712798>;
+using UnkAltActionSet_A3_b74 = base::DeferredSet<UnkClone_fn_7100712798>;
 extern template void UnkAltActionSet_A3_b74::Add(UnkClone_fn_7100712798*);
 
 struct UnkAltActionOwner_A3_b74 {

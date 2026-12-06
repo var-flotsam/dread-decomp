@@ -7,7 +7,7 @@
 // (fn_71007e572c) and the collider rebuilt from a shape (fn_71007e4328, as fn_7100a4c444 in
 // src/game/CColliderTriggerComponent/CColliderTriggerComponent_Shape_ovb0058.cpp). Names and
 // layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -125,7 +125,7 @@ struct UnkEventScenario_ovb0097;
 
 // A callback registration: the set it is in (none yet), the component and the function.
 struct UnkScenarioReg_ovb0097 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     UnkEventScenario_ovb0097* object;
     void (*callback)(UnkEventScenario_ovb0097*);
 };

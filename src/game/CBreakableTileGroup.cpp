@@ -4,7 +4,7 @@
 // names and layouts here are placeholders.
 // Holds fn_7100c9e2a8 (whether a tile may respawn), fn_7100c9e6ac (a tile's state change) and
 // fn_7100ca2978 (the tiles a shape touches).
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -39,7 +39,7 @@
 
 namespace base {
 template <class Arg>
-struct UnkDeferredCallback;
+struct DeferredCallback;
 }
 
 struct UnkTileGroup;
@@ -69,7 +69,7 @@ static_assert(sizeof(UnkQueryObj) == 0xa8, "UnkQueryObj placeholder layout");
 static const u64 kNoRenderObject = 0xffffffff;
 
 // The deferred callbacks told of every state change, with an UnkTileStateEvent.
-using UnkTileEventSet = base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>;
+using UnkTileEventSet = base::DeferredSet<base::DeferredCallback<const void*>>;
 extern UnkTileEventSet g_unk_7172795e08;
 
 struct UnkTileStateEvent {

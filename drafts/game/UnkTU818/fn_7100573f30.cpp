@@ -250,7 +250,7 @@ struct UnkVisionCone_l573f30 {
     bool field_0x78;
     bool visible;  // 0x79
     u8 pad_0x7a[0x6];
-    base::UnkDeferredSet<base::UnkDeferredCallback<bool>> onVisible;  // 0x80
+    base::DeferredSet<base::DeferredCallback<bool>> onVisible;  // 0x80
 };
 
 // A colour with its negative components raised to zero.

@@ -22,7 +22,7 @@ UnkLockOnTarget_A5_b68* fn_710031ca1c(u64 key);
 u32 fn_7100883d84(char* p0, char* p1);
 
 struct UnkClone_fn_710082d0ac;
-using UnkMultiLockOnListeners = base::UnkDeferredSet<base::UnkDeferredCallback<u64>>;
+using UnkMultiLockOnListeners = base::DeferredSet<base::DeferredCallback<u64>>;
 extern template void base::refl_DeferredInvoke<UnkClone_fn_710082d0ac, u64>(UnkMultiLockOnListeners*, const u64*);
 
 struct UnkTunable;

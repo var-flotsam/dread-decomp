@@ -3,13 +3,13 @@
 // are placeholders.
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkLinkedList.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU39.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 
 struct UnkStrIdListNode {
     base::global::CStrId id;
@@ -20,7 +20,7 @@ struct UnkStrIdListNode {
 struct UnkStrIdList {
     u64 field_0x0;
     base::UnkLinkedList<UnkStrIdListNode> list;  // 0x8
-    UnkDeferredSet<UnkDeferredCallback<bool>> on_change;  // 0x30
+    DeferredSet<DeferredCallback<bool>> on_change;  // 0x30
 };
 
 void fn_710002ffb4(UnkStrIdList* self, const base::global::CStrId* key) {

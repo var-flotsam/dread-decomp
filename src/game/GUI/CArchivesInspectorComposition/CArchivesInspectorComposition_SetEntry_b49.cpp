@@ -6,7 +6,7 @@
 // fn_7100af2db4 sets an entry: the sprite (+0x2e0) gets the image id and the label (+0x2e8) the text, each refreshed
 // (fn_71011cd5a0); the composition's key goes to the GUI root's key list (+0xca8) and +0x30c is set to
 // 0.12. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -33,9 +33,9 @@ struct UnkArchivesWatched {
 
 struct UnkArchivesInspector {
     u8 pad_0x0[0x230];
-    base::UnkDeferredSet<void>* watch_0x230;
+    base::DeferredSet<void>* watch_0x230;
     u8 pad_0x238[0x10];
-    base::UnkDeferredSet<void>* watch_0x248;
+    base::DeferredSet<void>* watch_0x248;
     u8 pad_0x250[0x90];
     UnkGuiDisplayObject* sprite;  // 0x2e0
     UnkGuiDisplayObject* label;   // 0x2e8
@@ -71,13 +71,13 @@ void fn_7100af2b94(UnkArchivesInspector* self, const UnkGuiText& text, const CSt
         fn_71004f3ea4(self->watch_0x230, &self->watch_0x230);
         self->watch_0x230 = nullptr;
     }
-    base::UnkDeferredSet<void>* current = self->watch_0x248;
+    base::DeferredSet<void>* current = self->watch_0x248;
     char* owner = self->field_0x2f0->field_0x30;
     if (current) {
         fn_71004f3ea4(current, &self->watch_0x248);
         self->watch_0x248 = nullptr;
     }
-    self->watch_0x248 = reinterpret_cast<base::UnkDeferredSet<void>*>(owner + 0x18);
+    self->watch_0x248 = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
     fn_71004f3cf0(self->watch_0x248, &self->watch_0x248);
     fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_717275c5e0);
     self->field_0x30c = 0.12f;

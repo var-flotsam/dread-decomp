@@ -6,7 +6,7 @@
 // fn_7100af8bd8 down) post the move sound (fn_7100fc9d78), deselect, move and play "OnMemorySelected";
 // fn_7100af8648 reveals the entry *+0x280 and watches its "Background" child's set through +0x230.
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "game/GUI/CAmiiboComposition.h"
 #include "game/GUI/CChozoGalleryBase.h"
@@ -42,7 +42,7 @@ struct UnkGalleryWatched_A5_b74 {
 
 struct UnkGallery_A5_b74 {
     u8 pad_0x0[0x230];
-    base::UnkDeferredSet<void>* watch;
+    base::DeferredSet<void>* watch;
     u8 pad_0x238[0x248 - 0x238];
     u32 count;
     u32 columns;
@@ -154,7 +154,7 @@ void fn_7100af8648(UnkGallery_A5_b74* self) {
             self->watch = nullptr;
         }
         auto* watched = reinterpret_cast<UnkGalleryWatched_A5_b74*>(background);
-        self->watch = reinterpret_cast<base::UnkDeferredSet<void>*>(watched->field_0x30 + 0x18);
+        self->watch = reinterpret_cast<base::DeferredSet<void>*>(watched->field_0x30 + 0x18);
         fn_71004f3cf0(self->watch, &self->watch);
     }
 }

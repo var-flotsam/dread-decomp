@@ -6,7 +6,7 @@
 // fn_71007121e0 builds a named request (an ActionInsertRequest and a name) and fn_7100711fe8 plays an
 // entry's animation once a random draw falls under its building chance. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -25,7 +25,7 @@ struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
 
 struct UnkClone_fn_710071294c;
-using UnkAltActionRemoveSet_ovb0115 = base::UnkDeferredSet<UnkClone_fn_710071294c>;
+using UnkAltActionRemoveSet_ovb0115 = base::DeferredSet<UnkClone_fn_710071294c>;
 extern template void UnkAltActionRemoveSet_ovb0115::Remove(UnkClone_fn_710071294c*);
 
 struct UnkAltActionMsgType_ovb0115 {

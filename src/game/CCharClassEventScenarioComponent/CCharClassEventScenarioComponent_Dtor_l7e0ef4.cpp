@@ -1,7 +1,7 @@
 // CCharClassEventScenarioComponent unit: the destructor of the event scenario component. The collider goes
 // back to the collision manager, the arrays and ids are released last first, the four callback
 // registrations leave their sets, then the base component's destructor runs. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
@@ -42,7 +42,7 @@ struct UnkRegA_l7e0ef4 {
     void* callback;
     ~UnkRegA_l7e0ef4() {
         if (set) {
-            fn_71004f3ea4(static_cast<base::UnkDeferredSet<void>*>(set), this);
+            fn_71004f3ea4(static_cast<base::DeferredSet<void>*>(set), this);
             set = nullptr;
         }
         object = nullptr;

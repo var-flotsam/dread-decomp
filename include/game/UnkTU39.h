@@ -4,7 +4,7 @@
 // 0x710002f4e4-0x7100065d24). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/color/CColor4F.h"
 #include "types.h"
 
@@ -27,6 +27,6 @@ void fn_710003152c(void* self, const f32* value);
 extern void* g_unk_7101a1a090[];
 extern void* g_unk_7101a1a0b0[];
 void fn_710002f4e4(void*);
-void fn_71000303c0(base::UnkDeferredSet<base::UnkDeferredCallback<bool>>* s, const bool* arg);
+void fn_71000303c0(base::DeferredSet<base::DeferredCallback<bool>>* s, const bool* arg);
 void fn_7100030fc0(void* dst, const void* src, f32 value);
 void fn_7100030938(base::color::CColor4F* self, u32 mode, f32 r, f32 g, f32 b, f32 a);

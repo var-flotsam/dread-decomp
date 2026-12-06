@@ -13,7 +13,7 @@
 // - fn_7100b289f4 fades out the two sounds, resets the selected ids and leaves two deferred sets.
 // - fn_7100b2a898 stores a target and four ids and moves to state 3.
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -179,7 +179,7 @@ struct UnkMapSoundHandle_ovb0109 {
 
 // A registration in a deferred set: the set, removed from it by the entry's address.
 struct UnkMapRegistration_ovb0109 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
 
     void Remove() {
         if (set) {

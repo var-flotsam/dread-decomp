@@ -2,7 +2,7 @@
 // Clears and frees the id table at +0x570, releases the string id at +0x568, unregisters the watch at +0x540,
 // destroys the seven states (last first) and the state machine at +0x180, releases the track name at +0x178 and
 // runs the base destructor (fn_7100a02c54). Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
@@ -49,7 +49,7 @@ struct UnkWapMachine_la09060 {
 };
 
 struct UnkWapWatch_la09060 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u64 field_0x8;
     u64 field_0x10;
 

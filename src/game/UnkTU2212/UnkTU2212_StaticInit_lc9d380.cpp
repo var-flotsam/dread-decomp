@@ -2,7 +2,7 @@
 // model, effect and sound preset paths, and three empty vectors. Names and layouts are placeholders.
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
@@ -39,7 +39,7 @@ struct UnkBreakableTilePaths {
 extern UnkBreakableTilePaths g_unk_7172795ef0 __attribute__((visibility("hidden")));
 
 // The deferred callbacks told of every tile state change.
-using UnkTileEventSet = base::UnkDeferredSet<base::UnkDeferredCallback<const void*>>;
+using UnkTileEventSet = base::DeferredSet<base::DeferredCallback<const void*>>;
 extern UnkTileEventSet g_unk_7172795e08;
 
 extern UnkEnumType g_unk_7172795ca8;
@@ -133,7 +133,7 @@ void fn_7100c9d380() {
     InitPath(&p.fx_respawn[9], "maps/blocks/breakable_block_powerbeam/breakable_block_powerbeam_respawn.bcptl");
     fn_7100000250(fn_7100c9d070, nullptr, g_unk_7101a19000);
 
-    using Callbacks = base::global::CRntVector<base::UnkDeferredCallback<const void*>*>;
+    using Callbacks = base::global::CRntVector<base::DeferredCallback<const void*>*>;
     UnkTileEventSet* events = &g_unk_7172795e08;
     new (&events->items) Callbacks(0xf);
     new (&events->pending_add) Callbacks(0xf);

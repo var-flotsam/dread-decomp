@@ -2,7 +2,7 @@
 // area and the hovered scenario's map: plays their animations and sounds, watches both animations, labels
 // the root with "<area>_<current>-<map>" and, for the sky base, centres the root. Names and layouts are
 // placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
 #include "base/global/CStrId.h"
@@ -82,7 +82,7 @@ static inline const UnkVec2Result& AsPoint(const UnkGuiPos& pos) {
 // What a widget's animation getter returns: the listeners of the animation at +0x98.
 struct UnkMapAnimation {
     u8 pad_0x0[0x98];
-    base::UnkDeferredSet<void> listeners;  // 0x98
+    base::DeferredSet<void> listeners;  // 0x98
 };
 
 // A display object as this file uses it: its animation calls and its name.
@@ -169,7 +169,7 @@ static inline UnkGuiItemState* Anchor(UnkGuiDisplayObject* object) {
 
 // A registration in a deferred set: the set, removed from it by the entry's address.
 struct UnkMapListener {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     u8 pad_0x8[0x10];
 
     // Moves the registration to the animation's listeners.

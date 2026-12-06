@@ -3,7 +3,7 @@
 // holders and the state machine, then the display object container's destructor.
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntString.h"
@@ -41,7 +41,7 @@ static_assert(sizeof(UnkMapHolder_lb245c0) == 0x70, "UnkMapHolder_lb245c0 size")
 
 // A registration in a deferred set: it takes itself out of the set when destroyed.
 struct UnkMapRegistration_lb245c0 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* field_0x8;
     void* field_0x10;
 

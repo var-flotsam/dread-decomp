@@ -5,7 +5,7 @@
 // set. Finally the global at 0x7101d47340 (created on first use) gets 0xfd.
 #include "base/UnkCountedResource.h"
 #include "UnkArmMemberFn.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
@@ -49,7 +49,7 @@ using base::global::CFilePathStrId;
 using base::global::CStrId;
 using base::reflection::CClass;
 
-using UnkWatchSet = base::UnkDeferredSet<void>;
+using UnkWatchSet = base::DeferredSet<void>;
 
 // A child of a composition: a count behind the pointer at 0x30, and through vf_0x1f8 an object
 // whose watch set sits at 0x18.

@@ -9,7 +9,7 @@
 // reverse blend on the second (+0x1c78); then, once the animation reaches fn_7100d0d6d8's class, gives the player
 // its input back. Names and layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -243,7 +243,7 @@ struct UnkPlatformSelf_A5_b76 {
     UnkPlatformTrackKey_A5_b76* track;
     UnkSmMachine_A5_b73 machine;
     u8 pad_0x230[0x540 - 0x230];
-    base::UnkDeferredSet<void>* watch;
+    base::DeferredSet<void>* watch;
     u8 pad_0x548[0x5a8 - 0x548];
     bool on;
 };
@@ -295,12 +295,12 @@ void fn_7100a09948(UnkPlatformSelf_A5_b76* self) {
     }
     if (void* part = self->entity->part)
         fn_7100861fc8(part, false);
-    base::UnkDeferredSet<void>** slot = &self->watch;
+    base::DeferredSet<void>** slot = &self->watch;
     char* manager = reinterpret_cast<char*>(g_unk_7101d47310);
     if (*slot) {
         fn_71004f3ea4(*slot, slot);
         *slot = nullptr;
     }
-    *slot = reinterpret_cast<base::UnkDeferredSet<void>*>(manager + 0x1da8);
+    *slot = reinterpret_cast<base::DeferredSet<void>*>(manager + 0x1da8);
     fn_71004f3cf0(*slot, slot);
 }

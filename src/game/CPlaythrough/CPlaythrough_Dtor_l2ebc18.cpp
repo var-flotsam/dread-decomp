@@ -3,7 +3,7 @@
 // string ids, the id table and the resource) and runs the asset's destructor. Names and layouts are
 // placeholders.
 #include "base/UnkCountedResource.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
@@ -17,7 +17,7 @@ using base::global::StringPool;
 
 struct UnkRecords_l2ef66c;
 void fn_71002ef66c(UnkRecords_l2ef66c* self, u32 n);
-void fn_71002ef8a4(base::UnkDeferredSet<void>* set, void* item);
+void fn_71002ef8a4(base::DeferredSet<void>* set, void* item);
 
 // A string id's destructor on the given pool: decrement, then test the reloaded count.
 static inline void ReleaseId(StringPoolEntry** id, StringPool** global_pool) {
@@ -53,7 +53,7 @@ struct UnkOwnedPtr_l2ebc18 {
 
 // The set registration at +0x110: removed from its set when torn down.
 struct UnkSetEntry_l2ebc18 {
-    base::UnkDeferredSet<void>* set;
+    base::DeferredSet<void>* set;
     void* field_0x8;
     void* field_0x10;
 

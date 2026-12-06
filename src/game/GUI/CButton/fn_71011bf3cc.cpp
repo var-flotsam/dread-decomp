@@ -2,7 +2,7 @@
 // tells the list and plays the list sound; otherwise it plays the accept sound (unless muted), sends
 // "OnAccept", and when its target answers to "OnAccept" watches the target's set, else calls vf_0x268.
 // Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -27,7 +27,7 @@ void fn_710120186c(UnkGuiDisplayObject* list);
 // What the target hands out to be watched: a set at +0x18.
 struct UnkButtonWatched_l1bf3cc {
     u8 pad_0x0[0x18];
-    base::UnkDeferredSet<void> watchers;
+    base::DeferredSet<void> watchers;
 };
 
 struct UnkButtonTarget_l1bf3cc {
@@ -52,7 +52,7 @@ struct UnkButtonAccept_l1bf3cc {
     u8 pad_0x128[0x128];
     bool muted;  // 0x250
     u8 pad_0x251[0x7];
-    base::UnkDeferredSet<void>* watch;  // 0x258
+    base::DeferredSet<void>* watch;  // 0x258
     u8 pad_0x260[0x18];
     UnkButtonTarget_l1bf3cc* target;  // 0x278
     u8 pad_0x280[0x20];
@@ -88,7 +88,7 @@ void fn_71011bf3cc(UnkButtonAccept_l1bf3cc* self) {
         }
         if (accepted) {
             fn_710002fd10(&g_unk_717271e8f8->field_0xca8, &g_unk_7172a0d340.name);
-            base::UnkDeferredSet<void>** watch = &self->watch;
+            base::DeferredSet<void>** watch = &self->watch;
             UnkButtonWatched_l1bf3cc* watched = self->target->vf_0x1f8();
             if (*watch) {
                 fn_71004f3ea4(*watch, watch);

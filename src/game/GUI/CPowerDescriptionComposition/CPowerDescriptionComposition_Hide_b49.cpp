@@ -4,7 +4,7 @@
 // g_unk_71729f0180 is reported (fn_7100fc9d78), and when the "PopUpComposition.ModalPanel" is a
 // GUI::CDisplayObjectContainer the watch at +0x310 is dropped and the one at +0x2f8 moved to the set
 // at +0x18 of what the panel's vf_0x1f8 returns. Names and layouts are placeholders.
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -50,9 +50,9 @@ struct UnkPowerDescCompositionHide {
     u8 pad_0x0[0x2b0];
     bool hidden;  // 0x2b0
     u8 pad_0x2b1[0x47];
-    base::UnkDeferredSet<void>* watch_0x2f8;
+    base::DeferredSet<void>* watch_0x2f8;
     u8 pad_0x300[0x10];
-    base::UnkDeferredSet<void>* watch_0x310;
+    base::DeferredSet<void>* watch_0x310;
     u8 pad_0x318[0x10];
     u32 music;  // 0x328
 
@@ -86,14 +86,14 @@ void CPowerDescriptionComposition_SendOnHideAndResetMusic(UnkPowerDescCompositio
                 fn_71004f3ea4(self->watch_0x310, &self->watch_0x310);
                 self->watch_0x310 = nullptr;
             }
-            base::UnkDeferredSet<void>** slot = &self->watch_0x2f8;
+            base::DeferredSet<void>** slot = &self->watch_0x2f8;
             char* owner = reinterpret_cast<char* (*)(UnkGuiDisplayObject*)>(
                 (*reinterpret_cast<void***>(panel))[0x1f8 / 8])(panel);
             if (*slot) {
                 fn_71004f3ea4(*slot, slot);
                 *slot = nullptr;
             }
-            *slot = reinterpret_cast<base::UnkDeferredSet<void>*>(owner + 0x18);
+            *slot = reinterpret_cast<base::DeferredSet<void>*>(owner + 0x18);
             fn_71004f3cf0(*slot, slot);
         }
     }

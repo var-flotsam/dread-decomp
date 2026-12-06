@@ -3,7 +3,7 @@
 // sub-area, restores the faded render items and tells the listeners. Names and layouts are placeholders.
 #include "UnkLeftoverReg.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkDeferredSet.h"
+#include "base/DeferredSet.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -13,8 +13,8 @@
 #include "game/UnkRenderManager.h"
 #include "types.h"
 
-using base::UnkDeferredCallback;
-using base::UnkDeferredSet;
+using base::DeferredCallback;
+using base::DeferredSet;
 using base::global::CStrId;
 
 // A bit mask passed by value (copied into a temporary).
@@ -137,7 +137,7 @@ void fn_7100eea25c(CSubAreaManager* self);
 void fn_7100faced0(UnkBitMaskHolder_b47a3* self, u32 bit, bool set);
 void fn_7100219560(UnkRenderManager* self, void* item, f32 value, bool flag);
 bool fn_7100eea7b0(void* manager);
-void fn_71000303c0(UnkDeferredSet<UnkDeferredCallback<bool>>* s, const bool* arg);
+void fn_71000303c0(DeferredSet<DeferredCallback<bool>>* s, const bool* arg);
 
 // The sub-area's ids, the global empty id without one.
 static inline const CStrId& FirstId(const UnkSubArea* area) { return area ? area->field_0x0 : g_empty_str_id; }
@@ -149,7 +149,7 @@ static inline void CameraSnap(UnkCameraCtrl* camera, f32 time, bool flag) {
 }
 
 static inline void Notify(UnkListeners* listeners, const bool* value) {
-    fn_71000303c0(reinterpret_cast<UnkDeferredSet<UnkDeferredCallback<bool>>*>(listeners), value);
+    fn_71000303c0(reinterpret_cast<DeferredSet<DeferredCallback<bool>>*>(listeners), value);
 }
 
 void fn_7100ee62bc(CSubAreaManager* self, UnkSubArea* area) {
