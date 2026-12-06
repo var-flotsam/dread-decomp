@@ -27,12 +27,13 @@ public:
     struct refl_Description;
     ~CCharClassMovementComponent() override;
     bool bWantsCheckViewDirInComputeKinematicRotationDelta;  // 0x58
-    u8 pad_0x59[0x7];
+    f32 fPhysicsVelocityFriction;  // 0x5c: the friction applied to the physics velocity (the name is the reflected property's)
     f32 fGravityScalar;  // 0x60
 };
 static_assert(sizeof(CCharClassMovementComponent) == 0x68, "CCharClassMovementComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassMovementComponent, bWantsCheckViewDirInComputeKinematicRotationDelta) == 0x58, "CCharClassMovementComponent::bWantsCheckViewDirInComputeKinematicRotationDelta");
+static_assert(offsetof(CCharClassMovementComponent, fPhysicsVelocityFriction) == 0x5c, "CCharClassMovementComponent::fPhysicsVelocityFriction");
 static_assert(offsetof(CCharClassMovementComponent, fGravityScalar) == 0x60, "CCharClassMovementComponent::fGravityScalar");
 #pragma GCC diagnostic pop
