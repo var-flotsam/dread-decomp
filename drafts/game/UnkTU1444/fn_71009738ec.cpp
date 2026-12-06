@@ -63,7 +63,7 @@ struct UnkWallMovement_l9738ec {
 struct UnkWallOwner_l9738ec {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1b8 - 0x94];
     UnkWallState_l9738ec* state;  // 0x1b8
     u8 pad_0x1c0[0x1f0 - 0x1c0];
@@ -75,8 +75,8 @@ struct UnkWallOwner_l9738ec {
     u8 pad_0x3b1[0xf];
     bool turned;  // 0x3c0
 
-    void vf_0x118(UnkXform* x, u32* what) {
-        reinterpret_cast<void (*)(UnkWallOwner_l9738ec*, UnkXform*, u32*)>(vtable[0x118 / 8])(this, x, what);
+    void vf_0x118(Transform* x, u32* what) {
+        reinterpret_cast<void (*)(UnkWallOwner_l9738ec*, Transform*, u32*)>(vtable[0x118 / 8])(this, x, what);
     }
     bool IsSideEnemy() {
         return movement && fn_710009d50c(movement->vf_0x0(), fn_71009b57c4());
@@ -185,7 +185,7 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
     if (turn) {
         self->owner->ai->wall_side = side;
         owner = self->owner;
-        owner->xform.SetAngle(fn_7100076acc(reinterpret_cast<const UnkXform*>(&facing)));
+        owner->xform.SetAngle(fn_7100076acc(reinterpret_cast<const Transform*>(&facing)));
         u32 turned = 2;
         owner->vf_0x118(&owner->xform, &turned);
         owner->turned = true;

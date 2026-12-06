@@ -67,6 +67,6 @@ UnkVec3f fn_710016e468(const UnkSpawnVolume* self) {
         v = d * r;
     }
     UnkVec3f p = UnkVec3f(v.x * self->size[0], v.y * self->size[1], v.z * self->size[2]) *
-                 fn_7100076cec(reinterpret_cast<UnkXform*>(const_cast<UnkMat4f*>(&self->matrix)));
+                 fn_7100076cec(reinterpret_cast<Transform*>(const_cast<UnkMat4f*>(&self->matrix)));
     return TransformPointByMatrixWithPerspectiveDivide(&self->matrix, &p);
 }

@@ -57,7 +57,7 @@ struct UnkSphereOwnerState_l45c17c {
 struct UnkSphereOwner_l45c17c {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x124];
     UnkSphereOwnerState_l45c17c* state;  // 0x1b8
     u8 pad_0x1c0[0xc0];
@@ -81,7 +81,7 @@ static_assert(__builtin_offsetof(UnkSphereOwner_l45c17c, moved) == 0x3b0, "layou
 
 struct UnkSphereAnchor_l45c17c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x194];
     UnkEntity* model;  // 0x228
 };

@@ -12,8 +12,8 @@ struct UnkShakernautCtrl_b53;
 
 struct UnkSideEnemyOwner_l9b601c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
-    u8 pad_0x94[0x220 - 0x38 - sizeof(UnkXform)];
+    Transform xform;  // 0x38
+    u8 pad_0x94[0x220 - 0x38 - sizeof(Transform)];
     UnkShakernautCtrl_b53* ctrl;  // 0x220
     u8 pad_0x228[0x198];
     bool transform_changed;  // 0x3c0

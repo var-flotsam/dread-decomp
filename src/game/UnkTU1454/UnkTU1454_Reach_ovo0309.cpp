@@ -15,7 +15,7 @@ struct UnkTrackedPos_b0248;
 
 struct UnkOwnerTf_b0248 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkPlan_b0248 {
@@ -36,7 +36,7 @@ bool fn_7100984d24(UnkNpc_b0248* self) {
         reinterpret_cast<UnkTarget_b0248*>(fn_710097f1e0(reinterpret_cast<UnkUnit1452_b56*>(self)));
     if (self->state == 2) {
         UnkPlan_b0248* plan = reinterpret_cast<UnkPlan_b0248*>(fn_710097f198(reinterpret_cast<UnkSmBase_b60*>(self)));
-        UnkXform* xf = &plan->owner->xform;
+        Transform* xf = &plan->owner->xform;
         f32 x = xf->m[0][3];
         bool far;
         {

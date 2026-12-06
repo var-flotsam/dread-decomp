@@ -88,7 +88,7 @@ struct UnkEntry_l7744d0 {
 
 struct UnkTrackedObject_l7744d0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkTracked_l7744d0 {

@@ -18,7 +18,7 @@ using base::global::CStrId;
 
 struct UnkShockOwner_l9f4080 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x3b0 - 0x94];
     u8 field_0x3b0;
     u8 pad_0x3b1[0xf];
@@ -119,7 +119,7 @@ void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
                 owner->field_0x3b0 = 1;
             }
             if (self->followAngle) {
-                UnkVec3f angle = fn_7100076acc(reinterpret_cast<const UnkXform*>(&matrix));
+                UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&matrix));
                 UnkShockOwner_l9f4080* owner = self->owner;
                 owner->xform.SetAngle(angle);
                 owner->field_0x3c0 = 1;

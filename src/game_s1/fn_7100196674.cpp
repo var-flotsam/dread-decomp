@@ -1,4 +1,4 @@
-// A lazily computed matrix: on first use, the matrix of the UnkXform at +0x30
+// A lazily computed matrix: on first use, the matrix of the Transform at +0x30
 // (include/game/UnkXformNode.h) with its y axis scaled by the aspect ratio of `size`
 // (fn_710015bf40), cached at +0xbc.
 #include "game/UnkTU178.h"
@@ -12,7 +12,7 @@ struct UnkSize_7100196674 {
 
 struct UnkCachedMatrix_7100196674 {
     u8 pad_0x0[0x30];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x8c[0x30];
     UnkMatrix44 matrix;  // 0xbc
     u8 pad_0xfc[0x38];

@@ -11,12 +11,12 @@
 struct UnkSpitOwner_ovb0124 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x32c];
     bool field_0x3c0;
 
-    void vf_0x118(UnkXform* xform, s32* mode) {
-        reinterpret_cast<void (*)(UnkSpitOwner_ovb0124*, UnkXform*, s32*)>(vtable[0x118 / 8])(this, xform, mode);
+    void vf_0x118(Transform* xform, s32* mode) {
+        reinterpret_cast<void (*)(UnkSpitOwner_ovb0124*, Transform*, s32*)>(vtable[0x118 / 8])(this, xform, mode);
     }
 };
 

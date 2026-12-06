@@ -49,7 +49,7 @@ UnkQuatRet_b0172 MatrixToQuaternion(const UnkMatrix44* mat) {
     return q;
 }
 
-void fn_71000774fc(UnkXform* x) {
+void fn_71000774fc(Transform* x) {
     f32* a = &x->m[0][0];
     f32 inv = 1.0f / sqrtf(a[0] * a[0] + a[4] * a[4] + a[8] * a[8]);
     a[0] = a[0] * inv;

@@ -111,8 +111,8 @@ static_assert(__builtin_offsetof(UnkFlyingChaseTargetAction_l37efb8, floor) == 0
 
 s32 fn_710037a7e4(UnkFlyingChaseTargetAction_l37efb8* self);  // the base run
 
-static inline UnkXform& XformOf(UnkActor* actor) {
-    return *reinterpret_cast<UnkXform*>(actor->field_0x38);
+static inline Transform& XformOf(UnkActor* actor) {
+    return *reinterpret_cast<Transform*>(actor->field_0x38);
 }
 
 // The AI's character class, when it is a CCharClassAIComponent.

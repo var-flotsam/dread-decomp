@@ -48,7 +48,7 @@ struct UnkCoreXBody_l4d9b88 {
 
 struct UnkCoreXOwner_l4d9b88 {
     u8 pad_0x0[0x38];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x15c];
     UnkCoreXBody_l4d9b88* body;  // 0x1f0
     u8 pad_0x1f8[0x1b8];

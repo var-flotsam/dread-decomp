@@ -18,7 +18,7 @@ struct UnkMat4f;
 // The rotation matrix for three angles, returned through x8.
 UnkMatrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 // The rotation part of a transform, returned through x8.
-UnkMatrix44 fn_7100076e30(UnkXform* x);
+UnkMatrix44 fn_7100076e30(Transform* x);
 UnkVec3f fn_71008e62b8(const UnkVec3f* angles, u32 kind);
 // The point the final matrix places.
 __attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164b1c0;
@@ -32,7 +32,7 @@ struct UnkPlaceInfo_l8e9368 {
 
 struct UnkPlaceActor_l8e9368 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x228 - 0x94];
     UnkEntity* model;  // 0x228
 };
@@ -76,7 +76,7 @@ static inline f32 Inverse(f32 v) {
 }
 
 // The actor's rotation: its world matrix without the translation, with the scale divided out.
-static inline UnkMatrix44 Unscaled(UnkXform& xform) {
+static inline UnkMatrix44 Unscaled(Transform& xform) {
     const UnkMatrix44& world = xform.GetMatrix();
     UnkMatrix44 rotation;
     UnkCopyMatrix(&rotation, world);
@@ -88,7 +88,7 @@ static inline UnkMatrix44 Unscaled(UnkXform& xform) {
 }
 
 static inline UnkVec3f AngleOf(const UnkMatrix44& m, u32 kind) {
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     return fn_71008e62b8(&angles, kind);
 }
 
@@ -116,12 +116,12 @@ void fn_71008e9368(UnkPlace_l8e9368* self) {
         if (UnkEntity* model = self->actor->model) {
             UnkMatrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {
-                UnkXform* xform = reinterpret_cast<UnkXform*>(&m);
+                Transform* xform = reinterpret_cast<Transform*>(&m);
                 UnkVec3f s = fn_7100076cec(xform);
                 if (s.x != 0.0f && s.y != 0.0f && s.z != 0.0f)
                     fn_71000774fc(xform);
                 UnkMatrix44 r = fn_7100076e30(xform);
-                UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&r));
+                UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&r));
                 angle = fn_71008e62b8(&angles, kind);
             }
         }

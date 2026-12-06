@@ -20,7 +20,7 @@ u64 fn_7100e04a54(UnkGameManager* self, const CFilePathStrId* path);
 
 struct UnkModelOwner_mic {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkModelInstanceComponent_mic {
@@ -37,7 +37,7 @@ static const u64 kNoInstance_mic = 0xffffffff;
 void fn_710093704c(UnkModelInstanceComponent_mic* self) {
     if (self->instance == kNoInstance_mic)
         return;
-    UnkXform xform(self->owner->xform);
+    Transform xform(self->owner->xform);
     xform.SetScale(self->scale);
     const UnkMatrix44& matrix = xform.GetMatrix();
     fn_7100219e64(g_unk_7101d47300, self->instance, &matrix);
@@ -51,7 +51,7 @@ void fn_7100936da0(UnkModelInstanceComponent_mic* self) {
     u64 model = fn_7100e04a54(g_unk_7101d47310, &self->model);
     if (!model)
         return;
-    UnkXform xform(self->owner->xform);
+    Transform xform(self->owner->xform);
     xform.SetScale(self->scale);
     UnkMatrix44 matrix;
     UnkCopyMatrix(&matrix, xform.GetMatrix());

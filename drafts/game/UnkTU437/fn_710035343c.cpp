@@ -77,7 +77,7 @@ struct UnkInvertAim_l35343c {
 
 struct UnkInvertOwner_l35343c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x15c];
     UnkInvertAim_l35343c* aim;  // 0x1f0
     u8 pad_0x1f8[0x10];

@@ -113,7 +113,7 @@ static_assert(__builtin_offsetof(UnkEnterMovement_l98a660, links) == 0x51d8, "la
 
 struct UnkEnterOwner_l98a660 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkEnterState_l98a660 {
@@ -137,7 +137,7 @@ struct UnkEnterQuat_l98a660 {
 // The pose: two transforms with the values between them.
 struct UnkEnterPose_l98a660 {
     u32 field_0x0;
-    UnkXform xform_a;  // 0x4
+    Transform xform_a;  // 0x4
     UnkVec3f field_0x60;
     UnkEnterQuat_l98a660 field_0x6c;
     f32 field_0x7c;
@@ -146,7 +146,7 @@ struct UnkEnterPose_l98a660 {
     UnkEnterQuat_l98a660 field_0x94;
     f32 field_0xa4;
     UnkEnterQuat_l98a660 field_0xa8;
-    UnkXform xform_b;  // 0xb8
+    Transform xform_b;  // 0xb8
 };
 static_assert(__builtin_offsetof(UnkEnterPose_l98a660, xform_b) == 0xb8, "layout");
 

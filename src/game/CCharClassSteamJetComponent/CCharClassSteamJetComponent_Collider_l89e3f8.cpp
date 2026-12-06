@@ -53,8 +53,8 @@ struct UnkSteamJetCollider_l89e3f8 {
 
 struct UnkSteamJetOwner_l89e3f8 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // +0x38
-    u8 pad_0x98[0x2a0 - 0x38 - sizeof(UnkXform)];
+    Transform xform;  // +0x38
+    u8 pad_0x98[0x2a0 - 0x38 - sizeof(Transform)];
     UnkCollisionContainer* collision;  // +0x2a0
 };
 static_assert(__builtin_offsetof(UnkSteamJetOwner_l89e3f8, collision) == 0x2a0, "UnkSteamJetOwner_l89e3f8 layout");

@@ -44,7 +44,7 @@ struct UnkOwner_ovb0081 {
     virtual void vf_0xd8(const f32* angle, bool flag);
 
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1ac];
     UnkFlagHolder_ovb0081* field_0x240;
 };

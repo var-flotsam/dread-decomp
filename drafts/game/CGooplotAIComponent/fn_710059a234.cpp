@@ -66,7 +66,7 @@ struct UnkGooplotState_l59a234 {
 
 struct UnkGooplotOwner_l59a234 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
     UnkEffectSink* sink;  // 0x218
     u8 pad_0x220[0x3c0 - 0x220];

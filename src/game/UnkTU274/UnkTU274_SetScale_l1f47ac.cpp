@@ -11,7 +11,7 @@ struct UnkScaledModel_l1f47ac {
 
 struct UnkSphereXformNode_l1f47ac {
     u8 pad_0x0[0x18];
-    UnkXform xform;  // 0x18
+    Transform xform;  // 0x18
     u8 pad_0x74[0xc];
     UnkSphere sphere;  // 0x80
     u8 pad_0xd0[0x38];
@@ -28,7 +28,7 @@ static inline f32 MaxScale(UnkVec3f s) {
 }
 
 void fn_71001f47ac(UnkSphereXformNode_l1f47ac* self, const UnkVec3f* v) {
-    UnkXform* x = &self->xform;
+    Transform* x =&self->xform;
     UnkVec3f cur = x->GetScale();
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         f32 oldMax = MaxScale(x->GetScale());

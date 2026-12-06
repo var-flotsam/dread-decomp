@@ -25,7 +25,7 @@ struct UnkWorldBounds_ld68654 {
 };
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkWorldBounds_ld68654 fn_7100d68654(const UnkOBoxShape2D* self, const UnkXform* xf) {
+UnkWorldBounds_ld68654 fn_7100d68654(const UnkOBoxShape2D* self, const Transform* xf) {
     UnkOBoxPlacement box = self->placement;
     base::math::CVector2D t = {xf->m[0][3], xf->m[1][3]};
     base::math::CVector2D center = {box.center.x + t.x, box.center.y + t.y};

@@ -34,5 +34,5 @@ static inline UnkVec3f Side(UnkSmartObjectComponent_ovb0069* self) {
 UnkVec3f CAISmartObjectComponent_GetSpawnDirectionAngles(UnkSmartObjectComponent_ovb0069* self) {
     UnkMat4f frame = fn_7100079c60(&static_cast<const UnkVec3f&>(Up(self)), &static_cast<const UnkVec3f&>(Side(self)));
     fn_7100077bbc(&frame);
-    return fn_7100076acc(reinterpret_cast<const UnkXform*>(&frame));
+    return fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
 }

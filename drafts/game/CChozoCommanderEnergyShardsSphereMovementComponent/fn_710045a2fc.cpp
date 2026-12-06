@@ -112,7 +112,7 @@ void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
     }
 
     UnkVec3f pos;
-    pos = reinterpret_cast<const UnkXform*>(self->owner->field_0x38)->GetTranslation();
+    pos = reinterpret_cast<const Transform*>(self->owner->field_0x38)->GetTranslation();
     if (self->angle == 0.0f) {
         UnkActor* target = fn_7100d7c990(self->owner);
         UnkVec3f target_pos(target->field_0x44, target->field_0x54, target->field_0x64);

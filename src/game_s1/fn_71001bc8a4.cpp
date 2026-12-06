@@ -1,4 +1,4 @@
-// An object with an UnkXform at +0x84 (include/game/UnkXformNode.h). fn_71001bc8a4 sets its
+// An object with a Transform at +0x84 (include/game/UnkXformNode.h). fn_71001bc8a4 sets its
 // rotation angles when the object is active (+0x81); fn_71001bc740 moves it, first turning it
 // to face the new position when +0x80 is set (direction to angles by fn_710007a7f0, plus 1.57
 // on x). Both mark it dirty (+0x82).
@@ -13,7 +13,7 @@ struct UnkXformHolder_0x84 {
     bool active_0x81;
     u8 dirty_0x82;
     u8 pad_0x83;
-    UnkXform xform;
+    Transform xform;
 };
 
 void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const UnkVec3f* v) {
@@ -25,7 +25,7 @@ void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const UnkVec3f* v) 
 
 void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const UnkVec3f* v) {
     if (self->face_0x80) {
-        UnkXform* x = &self->xform;
+        Transform* x = &self->xform;
         UnkVec3f t = x->GetTranslation();
         f32 dx = v->x - t.x;
         f32 dy = v->y - t.y;

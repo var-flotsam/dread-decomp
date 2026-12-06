@@ -44,7 +44,7 @@ struct UnkInfesterBallTuning_l5cf038 {
 
 struct UnkInfesterBallBody_l5cf038 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
 };
 
 // An object and the function to call on it.

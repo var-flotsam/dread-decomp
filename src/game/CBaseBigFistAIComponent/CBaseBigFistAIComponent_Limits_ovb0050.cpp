@@ -23,8 +23,8 @@ struct UnkBigFistKind_ovb0050 {
 
 struct UnkBigFistActor_ovb0050 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
-    u8 pad_0x9c[0x37c - 0x38 - sizeof(UnkXform)];
+    Transform xform;  // 0x38
+    u8 pad_0x9c[0x37c - 0x38 - sizeof(Transform)];
     f32 radius;  // 0x37c
     u8 pad_0x380[0x30];
     u8 field_0x3b0;  // a flag

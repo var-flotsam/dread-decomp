@@ -43,7 +43,7 @@ struct UnkLifeMovement_l158fa0 {
 
 struct UnkLifeActor_l158fa0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x1f0 - 0x94];
     UnkLifeOwnMovement_l158fa0* movement;  // 0x1f0
     UnkLifePlacement_l158fa0* placement;   // 0x1f8

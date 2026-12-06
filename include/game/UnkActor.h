@@ -1,7 +1,7 @@
 #pragma once
 
 // An actor as the hand-written AI sources (game_s2, game_s7, game_hi) see it: a vtable whose slot 0xd0
-// sets the position, a transform at +0x38 (the UnkXform of game/UnkXformNode.h, whose translation column the callers read directly
+// sets the position, a transform at +0x38 (the Transform of game/UnkXformNode.h, whose translation column the callers read directly
 // as the three floats at +0x44, +0x54 and +0x64), component and object slots from +0x1b8 to
 // +0x2e8, and the target slot at +0x290 that fn_7100d7c990 below follows. Only the members the
 // hand-written callers share are spelled out; the names and the layout are placeholders.

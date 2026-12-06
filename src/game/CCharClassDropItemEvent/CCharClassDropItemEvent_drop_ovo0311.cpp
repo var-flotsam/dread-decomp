@@ -91,7 +91,7 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
                         pos.x = m.m[3];
                         pos.y = m.m[7];
                         pos.z = m.m[11];
-                        new (&angle) UnkVec3f(fn_7100076acc(reinterpret_cast<const UnkXform*>(&m)));
+                        new (&angle) UnkVec3f(fn_7100076acc(reinterpret_cast<const Transform*>(&m)));
                         new (&moved) UnkVec3f(fn_710007a450(frame, &angle));
                         pos.x = moved.x + pos.x;
                         pos.y = moved.y + pos.y;

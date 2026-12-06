@@ -36,7 +36,7 @@ struct UnkReaction_l9e13b4 {
 // The moving body: a word, then its transform.
 struct UnkBody_l9e13b4 {
     u32 field_0x0;
-    UnkXform xform;
+    Transform xform;
 };
 
 // What the eased value's target comes from.

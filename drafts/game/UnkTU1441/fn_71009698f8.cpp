@@ -26,7 +26,7 @@ static_assert(__builtin_offsetof(UnkOwner_l9698f8, frozen) == 0x2c8, "layout");
 // The moving body: a word, then its transform.
 struct UnkMoveBody_l9698f8 {
     u32 field_0x0;
-    UnkXform xform;  // 0x4
+    Transform xform;  // 0x4
 };
 
 struct UnkMovement_l9698f8;
@@ -67,7 +67,7 @@ struct UnkMovement_l9698f8 {
     UnkVec3f field_0x2ec;
     UnkVec3f field_0x2f8;
     u8 pad_0x304[0x338 - 0x304];
-    UnkXform target;  // 0x338
+    Transform target;  // 0x338
     u8 pad_0x394[0x6f8 - 0x394];
     u32 state;  // 0x6f8
 
@@ -154,7 +154,7 @@ void fn_71009698f8(UnkDriver_l9698f8* self, f32 dt) {
     if (!self->movement->vtable->vf_0x178(self->movement))
         self->movement->vtable->vf_0x2f8(self->movement, body, dt);
 
-    UnkXform* target = &movement->target;
+    Transform* target = &movement->target;
     UnkVec3f resolved = target->GetTranslation();
     bool ok = self->movement->Resolve(body->xform.GetTranslation(), target->GetTranslation(), &resolved);
     target->SetTranslation(resolved);
@@ -173,11 +173,11 @@ void fn_71009698f8(UnkDriver_l9698f8* self, f32 dt) {
     self->goal = goal;
 
     // The owner's rotation angles, from its matrix with the translation taken out.
-    UnkVec3f angles = fn_7100079b18(reinterpret_cast<UnkXform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
+    UnkVec3f angles = fn_7100079b18(reinterpret_cast<Transform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
                                         &fn_710002614c(&self->owner->transform))))),
                                     0.0f);
     self->time += dt;
-    UnkVec3f current = fn_7100079b18(reinterpret_cast<UnkXform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
+    UnkVec3f current = fn_7100079b18(reinterpret_cast<Transform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
                                          &fn_710002614c(&self->owner->transform))))),
                                      0.0f);
     f32 t = self->time * self->speed;

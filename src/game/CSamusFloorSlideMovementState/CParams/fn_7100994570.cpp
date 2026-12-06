@@ -63,7 +63,7 @@ struct UnkRoomMovement_l994570 {
 
 struct UnkRoomOwner_l994570 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
 };
 
 struct UnkRoomState_l994570 {

@@ -6,7 +6,7 @@
 #include "game/UnkXformNode.h"
 
 void fn_710020d4b8(UnkXformNode* self, const UnkVec3f* v) {
-    UnkXform* x = self->Xform();
+    Transform* x = self->Xform();
     if (UNK_CHANGED(x->m[0][3], v->x) || UNK_CHANGED(x->m[1][3], v->y) || UNK_CHANGED(x->m[2][3], v->z)) {
         x->SetTranslation(*v);
         self->dirty_0xfa = 1;

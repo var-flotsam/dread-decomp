@@ -38,7 +38,7 @@ struct UnkMeleeDir_l352b14 {
 
 struct UnkMeleeEntity_l352b14 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkMeleeConfig_l352b14 {
@@ -73,7 +73,7 @@ struct UnkMeleeSource_l352b14 {
 
 struct UnkMeleeOwner_l352b14 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x18c];
     UnkAnimationComponent* animation;  // 0x220
 };

@@ -61,7 +61,7 @@ struct UnkEnemyMovement_A5;
 struct UnkBatalloonOwner_ovb0132 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // +0x38
+    Transform xform;  // +0x38
 
     void vf_0xd8(const UnkVec3f* angles, bool flag) {
         reinterpret_cast<void (*)(UnkBatalloonOwner_ovb0132*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angles,

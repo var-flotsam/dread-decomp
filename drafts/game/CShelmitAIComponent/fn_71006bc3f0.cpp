@@ -36,7 +36,7 @@ struct UnkShelmitAttack_l6bc3f0 {
 struct UnkShelmitOwner_l6bc3f0 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x278 - 0x228];
@@ -46,8 +46,8 @@ struct UnkShelmitOwner_l6bc3f0 {
     u8 pad_0x3b1[0x3c0 - 0x3b1];
     bool turned;  // 0x3c0
 
-    void OnTransformChanged(UnkXform* x, u32* what) {
-        reinterpret_cast<void (*)(UnkShelmitOwner_l6bc3f0*, UnkXform*, u32*)>(vtable[0x118 / 8])(this, x, what);
+    void OnTransformChanged(Transform* x, u32* what) {
+        reinterpret_cast<void (*)(UnkShelmitOwner_l6bc3f0*, Transform*, u32*)>(vtable[0x118 / 8])(this, x, what);
     }
 };
 static_assert(__builtin_offsetof(UnkShelmitOwner_l6bc3f0, turned) == 0x3c0, "layout");

@@ -71,7 +71,7 @@ static inline void SetIdentity(UnkMatrix44* m) {
 // from the transform's angle toward the one the component wants (identity when there is none to
 // make). False when nothing was concatenated.
 static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkMatrix44* first,
-                                UnkAnimationComponent* animation, UnkXform* xform, UnkMatrix44* rotation) {
+                                UnkAnimationComponent* animation, Transform* xform, UnkMatrix44* rotation) {
     UnkMatrix44 inverse;
     UnkMatrix44 turn;
     const UnkMatrix44* lhs;
@@ -109,7 +109,7 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
 }
 
 void fn_71010d25a0(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkRootPoses_l0d25a0* poses,
-                   UnkXform* xform, UnkMatrix44* rotation, UnkVec3f* facing) {
+                   Transform* xform, UnkMatrix44* rotation, UnkVec3f* facing) {
     const UnkMatrix44* second = PoseRotation(poses->second);
     const UnkMatrix44* first = PoseRotation(poses->first);
     UnkAnimationComponent* animation = self->owner->animation;
@@ -125,7 +125,7 @@ void fn_71010d25a0(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkRootPoses
         compose = true;
 
     if (compose) {
-        UnkXform world(fn_71000127c8(xform->GetMatrix(), *rotation));
+        Transform world(fn_71000127c8(xform->GetMatrix(), *rotation));
         const UnkMatrix44& m = world.GetMatrix();
         *facing = UnkVec3f(m.m[2], m.m[6], m.m[10]);
     } else {

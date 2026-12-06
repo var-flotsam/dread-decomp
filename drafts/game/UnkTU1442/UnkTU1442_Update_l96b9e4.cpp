@@ -26,12 +26,12 @@ const base::reflection::CClass* fn_7100bfc078();  // CCharClassAllowInterpolatio
 
 struct UnkBody_l96b9e4 {
     u32 field_0x0;
-    UnkXform xform;  // 0x284
+    Transform xform;  // 0x284
     UnkVec3f offset;   // 0x2e0
     UnkVec3f offset2;  // 0x2ec
     UnkVec3f field_0x2f8;
     u8 pad_0x304[0x34];
-    UnkXform xform2;  // 0x338
+    Transform xform2;  // 0x338
 };
 
 struct UnkMovement_l96b9e4 {
@@ -87,7 +87,7 @@ struct UnkSpeed_l96b9e4 {
 
 struct UnkOwner_l96b9e4 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x18c];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x10];

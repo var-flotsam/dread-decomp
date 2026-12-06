@@ -63,11 +63,11 @@ void fn_7100979514(UnkMorphBallMovement_9db0* self, UnkMorphBallHitList_9db0* hi
 // The step's transforms: the one it starts from (+0x4) and the one it writes (+0xb8).
 struct UnkMorphBallStep_9db0 {
     u32 field_0x0;
-    UnkXform from;  // 0x4
+    Transform from;  // 0x4
     UnkVec3f field_0x60;
     UnkVec3f field_0x6c;
     u8 pad_0x78[0xb8 - 0x78];
-    UnkXform to;  // 0xb8
+    Transform to;  // 0xb8
 };
 static_assert(__builtin_offsetof(UnkMorphBallStep_9db0, to) == 0xb8, "layout");
 

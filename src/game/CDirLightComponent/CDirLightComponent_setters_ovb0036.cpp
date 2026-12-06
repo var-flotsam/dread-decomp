@@ -80,7 +80,7 @@ static inline UnkVec3f Rotate_ovb0036(const UnkMatrix44& m, const UnkVec3f& v) {
 
 struct UnkDirLightOwner_ovb0036 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkDirLightComponent_ovb0036 {

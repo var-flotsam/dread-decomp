@@ -119,5 +119,5 @@ UnkVec3f fn_71010cd7ec(UnkEnemyMovement_l0cd7ec* self, const UnkVec3f* current, 
     UnkMatrix44 target;
     fn_71000769f0(&target, &right, &up, &forward, &g_unk_710164ceac);
     UnkMatrix44 blended = fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(&rotation), &target, step);
-    return fn_7100079b18(reinterpret_cast<UnkXform*>(&blended), current->z);
+    return fn_7100079b18(reinterpret_cast<Transform*>(&blended), current->z);
 }

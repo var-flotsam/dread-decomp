@@ -54,7 +54,7 @@ u32 fn_7100ac62c8(UnkProjectileMovement8_b46a3* self, UnkActor* at, UnkOnHitInfo
     if (!fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
         return false;
     UnkActor* actor = component->actor;
-    UnkVec3f pos = reinterpret_cast<UnkXform*>(at->field_0x38)->GetTranslation();
+    UnkVec3f pos = reinterpret_cast<Transform*>(at->field_0x38)->GetTranslation();
     UnkOnHitRecord_b46a3 record;
     return self->vf_0x330(actor, &pos, &record, hit, hit->other ? hit->other->target : nullptr) & 1;
 }

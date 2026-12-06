@@ -143,7 +143,7 @@ struct UnkGooplotCollision_l59aec4 {
 
 struct UnkGooplotOwner_l59aec4 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
     UnkGooplotCollision_l59aec4* collision;  // 0x218
     u8 pad_0x220[0x37c - 0x220];

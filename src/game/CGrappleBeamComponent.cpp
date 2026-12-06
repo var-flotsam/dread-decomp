@@ -54,6 +54,6 @@ bool fn_710081b434(UnkGrappleComponent* self) {
     UnkGrappleTarget* target = self->link->holder->target;
     if (IsNear(target->field_0x118, 0.0f))
         return true;
-    UnkVec3f pos = reinterpret_cast<const UnkXform*>(self->owner->actor->field_0x38)->GetTranslation();
+    UnkVec3f pos = reinterpret_cast<const Transform*>(self->owner->actor->field_0x38)->GetTranslation();
     return !fn_7100976c94(target, &pos, target->field_0x3c8, nullptr, true, -0.1f);
 }

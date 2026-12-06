@@ -88,7 +88,7 @@ struct UnkCollider_l94c19c {
 
 struct UnkBallOwner_l94c19c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1d8 - 0x94];
     UnkInputComponent_l872690* input;  // 0x1d8
     u8 pad_0x1e0[0x3b0 - 0x1e0];

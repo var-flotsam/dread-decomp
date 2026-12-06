@@ -39,7 +39,7 @@ struct UnkSpitConfig_l484b10 {
 
 struct UnkSpitOwner_l484b10 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
     UnkSpitConfig_l484b10* config;  // 0x218
     u8 pad_0x220[0x8];
@@ -167,7 +167,7 @@ void fn_7100484b10(UnkSpitAttack_l484b10* self) {
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
         if (target && tree) {
-            UnkXform& xform = self->owner->xform;
+            Transform& xform = self->owner->xform;
             self->start = UnkVec3f(xform.m[0][3], xform.m[1][3], xform.m[2][3]);
             f32 x = target->field_0x44 - self->start.x;
             f32 y = target->field_0x54 - self->start.y;

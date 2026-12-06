@@ -139,11 +139,11 @@ static inline CVector3D MakeVec3(f32 x, f32 y, f32 z) {
     return v;
 }
 
-static inline CVector3D Translation(const UnkXform* m) {
+static inline CVector3D Translation(const Transform* m) {
     return MakeVec3(m->m[0][3], m->m[1][3], m->m[2][3]);
 }
 
-static inline base::math::CVector2D Position2D(const UnkXform* m) {
+static inline base::math::CVector2D Position2D(const Transform* m) {
     base::math::CVector2D v;
     v.x = m->m[0][3];
     v.y = m->m[1][3];
@@ -199,8 +199,8 @@ bool fn_7100129360(const UnkPlacement2D* a, const void* b, UnkContactBuffer<8>* 
 // differ per shape pair. The first argument is passed through to fn_7100d53b2c, which ignores it.
 UnkColliderResult fn_7100d5337c(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
                          u16 flags) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     f32 dx = xa->m[0][3] - xb->m[0][3];
     f32 dy = xa->m[1][3] - xb->m[1][3];
     UnkPlacement2D local = a->placement;
@@ -219,8 +219,8 @@ UnkColliderResult fn_7100d5337c(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
 
 UnkColliderResult fn_7100d534d0(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
                          u16 flags) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     f32 dx = xa->m[0][3] - xb->m[0][3];
     f32 dy = xa->m[1][3] - xb->m[1][3];
     UnkPlacement2D local = a->placement;
@@ -238,8 +238,8 @@ UnkColliderResult fn_7100d534d0(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
 
 UnkColliderResult fn_7100d53624(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
                          u16 flags) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     f32 dx = xa->m[0][3] - xb->m[0][3];
     f32 dy = xa->m[1][3] - xb->m[1][3];
     UnkPlacement2D local = a->placement;
@@ -257,8 +257,8 @@ UnkColliderResult fn_7100d53624(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
 
 UnkColliderResult fn_7100d53784(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
                          u16 flags) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     f32 dx = xa->m[0][3] - xb->m[0][3];
     f32 dy = xa->m[1][3] - xb->m[1][3];
     UnkPlacement2D local = a->placement;
@@ -278,8 +278,8 @@ UnkColliderResult fn_7100d53784(UnkShapeTester_A5_b68* self, UnkOrientedShape* a
 
 UnkColliderResult fn_7100d538fc(UnkShapeTester_A5_b68* self, UnkOrientedShape* a, void* ta, UnkShape* b, void* tb, UnkContactSink* sink,
                          u16 flags) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     f32 dx = xa->m[0][3] - xb->m[0][3];
     f32 dy = xa->m[1][3] - xb->m[1][3];
     UnkPlacement2D local = a->placement;
@@ -470,8 +470,8 @@ template <class G, class Placer, UnkCollectionPairFn Pair,
           UnkColliderResult (*Query)(UnkShape*, const G*, const CVector3D*, UnkLocalQuery*)>
 static inline UnkColliderResult QueryCollection(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5,
                                          void* x6, bool swapped, bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     const base::math::CVector2D* d = static_cast<const base::math::CVector2D*>(x5);
     UnkColliderResult result = NoContact();
     if (flag)
@@ -503,8 +503,8 @@ UnkColliderResult fn_7100d54bc0(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 // NON_MATCHING(minor): the placed circle's radius is stored after its centre instead of before.
 UnkColliderResult fn_7100d54d78(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     const base::math::CVector2D* d = static_cast<const base::math::CVector2D*>(x5);
     UnkColliderResult result = NoContact();
     if (flag)
@@ -530,7 +530,7 @@ bool fn_710012d6b0(const void* b, void* x5, const UnkBox2D* a, UnkContactPoint* 
 // The shape `a` placed in b's frame against b's contact point set (`SetTest`), reported through
 // fn_7100d53b2c.
 template <class G, class Placer, class SetTest>
-static inline UnkColliderResult TestSet(UnkShapeTester_A5_b68* self, UnkShape* a, const UnkXform* ta, UnkShape* b, const UnkXform* tb,
+static inline UnkColliderResult TestSet(UnkShapeTester_A5_b68* self, UnkShape* a, const Transform* ta, UnkShape* b, const Transform* tb,
                                  UnkContactSink* sink, u16 flags, SetTest test) {
     CVector3D pa = Translation(ta);
     CVector3D pb = Translation(tb);
@@ -550,8 +550,8 @@ static inline UnkColliderResult TestSet(UnkShapeTester_A5_b68* self, UnkShape* a
 template <class G, class Placer, class FlagSet, class Test, class TestReversed>
 static inline UnkColliderResult TestSingle(UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool swapped,
                                     bool flag, FlagSet flag_set, Test test, TestReversed test_reversed) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     UnkColliderResult result = NoContact();
     if (flag)
@@ -575,7 +575,7 @@ UnkColliderResult fn_7100d54f28(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
                          bool swapped, bool flag) {
     return TestSingle<UnkCircle2D, UnkPlacedCircle>(
         a, ta, b, tb, x5, x6, swapped, flag,
-        [self, a, b](const UnkXform*, const UnkXform* xb, UnkContactSink* sink) {
+        [self, a, b](const Transform*, const Transform* xb, UnkContactSink* sink) {
             return TestSet<UnkCircle2D, UnkPlacedCircle>(
                 self, a, xb, b, xb, sink, 6, [](const UnkCircle2D* p, const void* g, UnkContactBuffer<2>* out) {
                     fn_71001271d0(g, p, out, true);
@@ -591,7 +591,7 @@ UnkColliderResult fn_7100d551c8(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
                          bool swapped, bool flag) {
     return TestSingle<UnkBox2D, UnkBox2D>(
         a, ta, b, tb, x5, x6, swapped, flag,
-        [self, a, b](const UnkXform* xa, const UnkXform* xb, UnkContactSink* sink) {
+        [self, a, b](const Transform* xa, const Transform* xb, UnkContactSink* sink) {
             return TestSet<UnkBox2D, UnkBox2D>(self, a, xa, b, xb, sink, 4,
                                                [](const UnkBox2D* p, const void* g, UnkContactBuffer<2>* out) {
                                                    fn_7100128510(p, g, out, true);
@@ -616,8 +616,8 @@ bool fn_710012d960(const UnkSegment2D* segment, const base::math::CVector2D* del
 // it gives no verdict.
 UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6,
                          bool swapped, bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkOrientedShape* oa = static_cast<UnkOrientedShape*>(a);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     UnkColliderResult result = NoContact();
@@ -646,8 +646,8 @@ UnkColliderResult fn_7100d55484(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
 // The box `a` against the box `b`: with `flag`, the point set of the pair first, each point through
 // fn_7100d54020 until the sink asks to stop; then the single contact point along `x5`.
 UnkColliderResult fn_7100d556d0(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     UnkColliderResult result = NoContact();
     base::math::CVector2D pa = Position2D(xa);
@@ -672,8 +672,8 @@ UnkColliderResult fn_7100d556d0(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
 
 // The circle `a` against the circle `b`, as fn_7100d556d0 (b as a circle at the origin).
 UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     const f32* radius = static_cast<const f32*>(Geometry(b));
     UnkColliderResult result = NoContact();
@@ -703,8 +703,8 @@ UnkColliderResult fn_7100d55920(UnkNoContext, UnkShape* a, void* ta, UnkShape* b
 // round when the pair is swapped.
 UnkColliderResult fn_7100d55b80(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool swapped,
                          bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     UnkColliderResult result = NoContact();
     base::math::CVector2D pa = Position2D(xa);
@@ -738,8 +738,8 @@ bool fn_710012e400(const UnkCircle2D& b, void* x5, const UnkPlacement2D* a, UnkC
 // (fn_7100128da0) first; then, unless the pair is swapped, the single contact point along `x5`.
 UnkColliderResult fn_7100d55df4(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool swapped,
                          bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkOrientedShape* oa = static_cast<UnkOrientedShape*>(a);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     const f32* radius = static_cast<const f32*>(Geometry(b));
@@ -776,8 +776,8 @@ bool fn_710012efb0(const void* b, void* x5, const UnkShape8Geometry* a, UnkConta
 // tested the other way round when the pair is swapped.
 UnkColliderResult fn_7100d560bc(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool swapped,
                          bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     UnkColliderResult result = NoContact();
     base::math::CVector2D pa = Position2D(xa);
@@ -813,8 +813,8 @@ bool fn_710012ec40(const UnkCircle2D& b, void* x5, const UnkShape8Geometry* a, U
 // The type-8 shape `a` against the circle `b`, as fn_7100d560bc.
 UnkColliderResult fn_7100d5635c(UnkNoContext, UnkShape* a, void* ta, UnkShape* b, void* tb, void* x5, void* x6, bool swapped,
                          bool flag) {
-    const UnkXform* xa = static_cast<const UnkXform*>(ta);
-    const UnkXform* xb = static_cast<const UnkXform*>(tb);
+    const Transform* xa = static_cast<const Transform*>(ta);
+    const Transform* xb = static_cast<const Transform*>(tb);
     UnkContactSink* sink = static_cast<UnkContactSink*>(x6);
     const f32* radius = static_cast<const f32*>(Geometry(b));
     UnkColliderResult result = NoContact();
@@ -874,8 +874,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 3: {
         UnkShape* first = a->GetType() == 1 ? a : b;
         UnkShape* second = a->GetType() == 1 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 1 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 1 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 1 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 1 ? tb : ta);
         u32 f = flags | (a->GetType() != 1) << 1;
         CVector3D ps = Translation(ts);
         CVector3D pf = Translation(tf);
@@ -892,8 +892,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 4: {
         UnkShape* first = a->GetType() == 2 ? a : b;
         UnkShape* second = a->GetType() == 2 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 2 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 2 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 2 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 2 ? tb : ta);
         u32 f = flags | (a->GetType() != 2) << 1;
         CVector3D pf = Translation(tf);
         CVector3D ps = Translation(ts);
@@ -910,8 +910,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 5: {
         UnkShape* first = a->GetType() == 4 ? a : b;
         UnkShape* second = a->GetType() == 4 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 4 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 4 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
         CVector3D pf = Translation(tf);
         CVector3D ps = Translation(ts);
@@ -928,8 +928,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 6: {
         UnkShape* first = a->GetType() == 4 ? a : b;
         UnkShape* second = a->GetType() == 4 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 4 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 4 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
         CVector3D ps = Translation(ts);
         CVector3D pf = Translation(tf);
@@ -946,8 +946,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 8: {
         UnkShape* first = a->GetType() == 4 ? a : b;
         UnkShape* second = a->GetType() == 4 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 4 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 4 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
         CVector3D pf = Translation(tf);
         CVector3D ps = Translation(ts);
@@ -964,8 +964,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 9: {
         UnkShape* first = a->GetType() == 8 ? a : b;
         UnkShape* second = a->GetType() == 8 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 8 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 8 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 8 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 8 ? tb : ta);
         u32 f = flags | (a->GetType() != 8) << 1;
         CVector3D pf = Translation(tf);
         CVector3D ps = Translation(ts);
@@ -982,8 +982,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 10: {
         UnkShape* first = a->GetType() == 2 ? a : b;
         UnkShape* second = a->GetType() == 2 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 2 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 2 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 2 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 2 ? tb : ta);
         u32 f = flags | (a->GetType() != 2) << 1;
         CVector3D pf = Translation(tf);
         CVector3D ps = Translation(ts);
@@ -1000,8 +1000,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 0xc: {
         UnkShape* first = a->GetType() == 4 ? a : b;
         UnkShape* second = a->GetType() == 4 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 4 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 4 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 4 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 4 ? tb : ta);
         u32 f = flags | (a->GetType() != 4) << 1;
         CVector3D pf = Translation(tf);
         CVector3D ps = Translation(ts);
@@ -1050,8 +1050,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 0x20: {
         UnkShape* first = a->GetType() == 0x10 ? a : b;
         UnkShape* second = a->GetType() == 0x10 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 0x10 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 0x10 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 0x10 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 0x10 ? tb : ta);
         u32 f = flags | (a->GetType() != 0x10) << 1;
         UnkColliderResult r = NoContact();
         base::math::CVector2D delta;
@@ -1103,8 +1103,8 @@ UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     case 0x50: {
         UnkShape* first = a->GetType() == 0x40 ? a : b;
         UnkShape* second = a->GetType() == 0x40 ? b : a;
-        const UnkXform* tf = static_cast<const UnkXform*>(a->GetType() == 0x40 ? ta : tb);
-        const UnkXform* ts = static_cast<const UnkXform*>(a->GetType() == 0x40 ? tb : ta);
+        const Transform* tf = static_cast<const Transform*>(a->GetType() == 0x40 ? ta : tb);
+        const Transform* ts = static_cast<const Transform*>(a->GetType() == 0x40 ? tb : ta);
         u32 f = flags | (a->GetType() != 0x40) << 1;
         f32 dx = tf->m[0][3] - ts->m[0][3];
         f32 dy = tf->m[1][3] - ts->m[1][3];

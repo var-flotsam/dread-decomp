@@ -40,7 +40,7 @@ public:
     f32 last_speed = 0.0f;  // 0x80: speed as of the step before (the name is inferred)
     base::math::CVector3D origin_pos = {};  // 0x84: the position the component started from (the name is the key's, OriginPos)
     base::math::CVector3D origin_ang = {};  // 0x90: the angles the component started from (the name is the key's, OriginAng)
-    UnkXform last_owner_xform;  // 0x9c: the owner's transform as of the last update (the name is inferred)
+    Transform last_owner_xform;  // 0x9c: the owner's transform as of the last update (the name is inferred)
     bool field_0xf8 = true;  // 0xf8
     bool in_air = false;  // 0xf9: whether the owner is off the ground (the name is inferred)
     bool was_in_air = false;  // 0xfa: in_air as of the step before (the name is inferred)

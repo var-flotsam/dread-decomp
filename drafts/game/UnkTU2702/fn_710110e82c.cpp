@@ -133,7 +133,7 @@ void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
     UnkMatrix44 m;
     fn_71000769f0(&m, &right, &up, &forward, &g_unk_710164cf5c);
     UnkActor* owner = self->owner;
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(owner->vtable[0xd8 / 8])(owner, &angles, true);
 
     owner = self->owner;

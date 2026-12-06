@@ -70,7 +70,7 @@ void* fn_71010fb288(UnkComponent_7100286798* self);
 
 struct UnkActor_7100286798 {
     u8 unk_0x0[0x38];
-    u8 field_0x38;  // the transform (UnkXform); fn_710002614c returns its matrix
+    u8 field_0x38;  // the transform (Transform); fn_710002614c returns its matrix
     u8 unk_0x39[0x207];
     UnkComponent_7100286798* component;  // 0x240
 };

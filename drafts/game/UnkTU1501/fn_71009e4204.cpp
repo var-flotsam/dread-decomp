@@ -63,7 +63,7 @@ struct UnkSamusMovement_l9e4204 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x338 - 0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x394[0x2cf8 - 0x394];
     UnkMoveMachine_l9e4204 machine;
 };

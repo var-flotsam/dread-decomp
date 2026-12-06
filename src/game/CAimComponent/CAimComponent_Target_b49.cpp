@@ -31,7 +31,7 @@ struct UnkAimAI_b49 {
 
 struct UnkAimActor_b49 {
     u8 pad_0x0[0x38];
-    UnkXform transform;
+    Transform transform;
     u8 pad_0x94[0x1ac];
     UnkAimAI_b49* ai;
     u8 pad_0x248[0x58];

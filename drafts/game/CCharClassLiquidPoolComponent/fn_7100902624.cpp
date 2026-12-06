@@ -43,7 +43,7 @@ struct UnkLiquidPoolModel_l902624 {
 
 struct UnkLiquidPoolOwner_l902624 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x194];
     UnkLiquidPoolModel_l902624* model;  // 0x228
     u8 pad_0x230[0x180];

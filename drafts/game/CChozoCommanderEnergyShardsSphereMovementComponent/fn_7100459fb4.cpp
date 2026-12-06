@@ -98,7 +98,7 @@ void fn_7100459fb4(UnkShardsSphereMovement_l459fb4* self, f32 dt) {
         m.m[0] = 1.0f;
         if (fn_71011735e8(static_cast<UnkEntity*>(self->holder->actor->field_0x228), g_unk_7101649718, &m, 0)) {
             pos = UnkVec3f(m.m[3], m.m[7], m.m[11]);
-            angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+            angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
         }
         pos.z = 0.0f;
         self->owner->vf_0xd0(&pos, true);

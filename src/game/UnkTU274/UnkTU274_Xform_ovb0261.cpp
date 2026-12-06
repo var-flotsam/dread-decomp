@@ -16,7 +16,7 @@ struct UnkMatrixTarget_b0261 {
 };
 
 void fn_71001f4a60(UnkXformNode* self, const UnkMatrix44* m) {
-    UnkXform* x = self->Xform();
+    Transform* x =self->Xform();
     const UnkMatrix44* cur = &x->GetMatrix();
     if (__builtin_memcmp(cur, m, sizeof(UnkMatrix44)) == 0)
         return;
@@ -34,7 +34,7 @@ struct UnkXformModel_b0261 {
 };
 
 void fn_71001f45a4(UnkXformNode* self, const UnkVec3f* v) {
-    UnkXform* x = self->Xform();
+    Transform* x =self->Xform();
     UnkVec3f angle = self->GetAngle(x);
     if (UNK_CHANGED(angle.x, v->x) || UNK_CHANGED(angle.y, v->y) || UNK_CHANGED(angle.z, v->z)) {
         x->SetAngle(*v);

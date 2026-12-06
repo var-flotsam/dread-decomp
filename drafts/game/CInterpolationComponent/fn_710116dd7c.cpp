@@ -23,7 +23,7 @@ struct UnkInterpolationData {
 
 struct UnkInterpolationOwner {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x15c];
     UnkInterpolationData* data;  // 0x1f0
     u8 pad_0x1f8[0x28];

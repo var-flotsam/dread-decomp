@@ -8,7 +8,7 @@ void fn_71001f6df8(UnkXformNode* self, const UnkVec3f* v) {
     UnkVec3f cur = self->GetAngle();
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         if ((self->flags_0x70 & 0xc) == 8) {
-            self->scale_0x64 = fn_7100076cec((UnkXform*)self->xform_0x18);
+            self->scale_0x64 = fn_7100076cec((Transform*)self->xform_0x18);
             self->flags_0x70 |= 4;
         }
         self->angle_0x58 = *v;

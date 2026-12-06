@@ -11,7 +11,7 @@ extern u32 g_unk_710b3729d8 __attribute__((visibility("hidden")));
 
 struct UnkBoneXformOwner_ovb0262h {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x98[0xa0];
     UnkBoneOwner* bones;  // 0x138
 };
@@ -25,7 +25,7 @@ static inline void SetIdentity_ovb0262h(UnkMatrix44* m) {
         m->m[i * 5] = 1.0f;
 }
 
-bool fn_71001437f8(UnkBoneXformOwner_ovb0262h* self, UnkXform* out, s32 index) {
+bool fn_71001437f8(UnkBoneXformOwner_ovb0262h* self, Transform* out, s32 index) {
     if (index >= 0) {
         UnkMatrix44 matrix;
         SetIdentity_ovb0262h(&matrix);

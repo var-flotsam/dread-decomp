@@ -15,7 +15,7 @@
 
 struct UnkBombOwner_laaa1a0 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x2a0 - 0x94];
     UnkCollisionContainer* collision;  // 0x2a0
     u8 pad_0x2a8[0x3b0 - 0x2a8];

@@ -11,7 +11,7 @@ extern const UnkVec3f g_unk_710164ae30 __attribute__((visibility("hidden")));
 
 struct UnkFanNode {
     u8 pad_0x0[0x38];
-    UnkXform xform_0x38;
+    Transform xform_0x38;
 };
 
 struct UnkFanComponent {

@@ -268,7 +268,7 @@ struct UnkCapture_aadc {
 
 struct UnkEntity_710096aadc {
     u8 pad_0x0[0x38];
-    UnkXform field_0x38;  // 0x38
+    Transform field_0x38;  // 0x38
 };
 
 void fn_710096aadc(UnkRecord_aadc* out, UnkCapture_aadc* capture) {
@@ -391,9 +391,9 @@ bool fn_71010caa64(UnkEnemyMovement_f* self);
 struct UnkTarget_b720 {
     void** vtable;
     u8 pad_0x8[0x27c];
-    UnkXform rotation_source;  // 0x284
+    Transform rotation_source;  // 0x284
     u8 pad_0x2e0[0x58];
-    UnkXform rotation_target;  // 0x338
+    Transform rotation_target;  // 0x338
 
     bool vf_0x340(bool flag) { return reinterpret_cast<bool (*)(UnkTarget_b720*, bool)>(vtable[0x340 / 8])(this, flag); }
 };

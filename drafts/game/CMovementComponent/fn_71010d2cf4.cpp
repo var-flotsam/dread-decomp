@@ -45,5 +45,5 @@ UnkVec3f fn_71010d2cf4(UnkMovement_l0d2cf4* self, const UnkVec3f* angles) {
     }
     UnkMatrix44 basis;
     fn_71000769f0(&basis, &side, &forward, &up, &g_unk_710164ceb8);
-    return fn_7100079b18(reinterpret_cast<UnkXform*>(&basis), angles->z);
+    return fn_7100079b18(reinterpret_cast<Transform*>(&basis), angles->z);
 }

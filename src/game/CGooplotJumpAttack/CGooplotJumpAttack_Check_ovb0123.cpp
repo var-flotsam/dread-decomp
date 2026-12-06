@@ -163,7 +163,7 @@ struct UnkGooplotStartAI_ovb0123 {
 
 struct UnkGooplotStartOwner_ovb0123 {
     u8 pad_0x0[0x38];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x18c];
     UnkGooplotRecords_ovb0123* records;  // 0x220
 };

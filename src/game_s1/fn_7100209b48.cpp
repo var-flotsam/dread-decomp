@@ -5,7 +5,7 @@
 #include "game/UnkXformNode.h"
 
 void fn_7100209b48(UnkXformNode* self, const UnkVec3f* v) {
-    UnkXform* x = self->Xform();
+    Transform* x = self->Xform();
     if (UNK_CHANGED(x->m[0][3], v->x) || UNK_CHANGED(x->m[1][3], v->y) || UNK_CHANGED(x->m[2][3], v->z)) {
         if ((self->flags_0x70 & 0xc) == 8) {
             self->scale_0x64 = fn_7100076cec(x);

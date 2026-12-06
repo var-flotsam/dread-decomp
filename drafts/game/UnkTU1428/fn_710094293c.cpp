@@ -72,11 +72,11 @@ struct UnkBallOwner_293c {
 // The step's transforms: the one it starts from (+0x4) and the one it writes (+0xb8).
 struct UnkMorphBallStep_293c {
     u32 field_0x0;
-    UnkXform from;  // 0x4
+    Transform from;  // 0x4
     UnkVec3f field_0x60;
     UnkVec3f field_0x6c;
     u8 field_0x78[0xb8 - 0x78];
-    UnkXform to;  // 0xb8
+    Transform to;  // 0xb8
 };
 static_assert(__builtin_offsetof(UnkMorphBallStep_293c, to) == 0xb8, "layout");
 
@@ -175,7 +175,7 @@ inline UnkBallBone_293c* FindBone(UnkMorphBallMovement_293c* self) {
 // The rotation angles of the bone control's frame.
 inline UnkVec3f BoneAngles(UnkBallBone_293c* bone) {
     UnkWaterLevel_b57 frame = fn_71002e2958(reinterpret_cast<UnkWaterEntry_b57*>(bone));
-    return fn_7100076acc(reinterpret_cast<const UnkXform*>(&frame));
+    return fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
 }
 
 void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
@@ -213,7 +213,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
         UnkVec3f through = self->target + (self->target - predicted) * 0.5f;
         fn_7100942e14(self, self->target, through, &angles, self->field_0x265c);
     } else {
-        const UnkXform& end = step->to;
+        const Transform& end = step->to;
         bool settled = fabsf(end.m[0][3] - self->target.x) < 0.1f && fabsf(end.m[1][3] - self->target.y) < 0.1f &&
                        fabsf(end.m[2][3] - self->target.z) < 0.1f && !(fabsf(self->field_0x24a4) >= 0.1f);
         if (!settled)

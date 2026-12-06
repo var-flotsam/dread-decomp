@@ -20,7 +20,7 @@ base::reflection::refl_FindTyped<UnkRefl_fn_71003c4a7c>(void*);
 // The object a resolved link points at: its transform at +0x38.
 struct UnkAutoolLinkTarget_l3c5d74 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 // The resolved link's handle: its target at +0x10.

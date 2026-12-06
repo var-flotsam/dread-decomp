@@ -89,7 +89,7 @@ struct UnkDropSpawner2_ovb0096 {
 
 struct UnkDropSpawnOwner_ovb0096 {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x1d0 - 0x94];
     UnkDropSpawnFlags_ovb0096* flags;
     u8 pad_0x1d8[0x68];

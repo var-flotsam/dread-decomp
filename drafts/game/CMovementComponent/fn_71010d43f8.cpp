@@ -38,7 +38,7 @@ struct UnkStepResult_l0d43f8 {
     }
 };
 
-UnkVec3f fn_7100714d78(const UnkXform* self, const UnkMatrix44* m);
+UnkVec3f fn_7100714d78(const Transform* self, const UnkMatrix44* m);
 
 UnkStepResult_l0d43f8 fn_71010d43f8(void* self, UnkTimeline* timeline, const UnkVec3f* from, const UnkMatrix44* m,
                                     f32 to_y, f32 max_time) {
@@ -55,7 +55,7 @@ UnkStepResult_l0d43f8 fn_71010d43f8(void* self, UnkTimeline* timeline, const Unk
         if (t > max_time)
             t = max_time;
         r.time = t;
-        UnkVec3f d = fn_7100714d78(reinterpret_cast<const UnkXform*>(&motion), m);
+        UnkVec3f d = fn_7100714d78(reinterpret_cast<const Transform*>(&motion), m);
         r.velocity.y = (to_y - (from->y + d.y)) / t;
     }
     return r;

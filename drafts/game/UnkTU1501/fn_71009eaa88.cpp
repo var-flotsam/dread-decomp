@@ -25,12 +25,12 @@ struct UnkForceRotationTrack_l9eaa88 {
 struct UnkTurnActor_l9eaa88;
 struct UnkTurnActorVtbl_l9eaa88 {
     void* slots[0x118 / 8];
-    void (*SetTransform)(UnkTurnActor_l9eaa88* self, UnkXform* xform, base::reflection::UnkReflTypeIdArg* how);
+    void (*SetTransform)(UnkTurnActor_l9eaa88* self, Transform* xform, base::reflection::UnkReflTypeIdArg* how);
 };
 struct UnkTurnActor_l9eaa88 {
     UnkTurnActorVtbl_l9eaa88* vtable;
     u8 pad_0x8[0x30];
-    UnkXform xform;  // +0x38
+    Transform xform;  // +0x38
     u8 pad_0x94[0x18c];
     void* animation;  // +0x220
     u8 pad_0x228[0x198];
@@ -53,7 +53,7 @@ static inline const UnkForceRotationTrack_l9eaa88* Track(const UnkTrackQuery& qu
 // Turns the actor to `yaw`.
 static inline void Face(UnkSamusMovement_l9eaa88* self, f32 yaw) {
     UnkTurnActor_l9eaa88* actor = self->actor;
-    UnkXform* xform = &actor->xform;
+    Transform* xform = &actor->xform;
     xform->SetAngle(UnkVec3f(0.0f, yaw, 0.0f));
     base::reflection::UnkReflTypeIdArg how;
     how.id = 2;

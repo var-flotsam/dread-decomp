@@ -14,7 +14,7 @@ struct UnkEmmyCaveSpeed_b49 {
 struct UnkEmmyCaveOwner_b49 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkXform transform;
+    Transform transform;
     u8 pad_0x94[0x184];
     UnkEmmyCaveSpeed_b49* field_0x218;
     u8 pad_0x220[0x78];
@@ -22,8 +22,8 @@ struct UnkEmmyCaveOwner_b49 {
     u8 pad_0x2a0[0x120];
     bool field_0x3c0;
 
-    void vf_0x118(UnkXform* xform, s32* mode) {
-        reinterpret_cast<void (*)(UnkEmmyCaveOwner_b49*, UnkXform*, s32*)>(vtable[0x118 / 8])(this, xform, mode);
+    void vf_0x118(Transform* xform, s32* mode) {
+        reinterpret_cast<void (*)(UnkEmmyCaveOwner_b49*, Transform*, s32*)>(vtable[0x118 / 8])(this, xform, mode);
     }
 };
 

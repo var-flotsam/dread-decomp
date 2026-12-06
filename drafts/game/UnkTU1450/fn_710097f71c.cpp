@@ -70,7 +70,7 @@ struct UnkOwnerState_l97f71c {
 
 struct UnkOwner_l97f71c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     UnkStruct_710117af10* animation;  // 0x220
     u8 pad_0x228[0x2b0 - 0x228];
@@ -108,7 +108,7 @@ struct UnkMoveStep_l97f71c {
 struct UnkMoveTarget_l97f71c {
     u8 pad_0x0[0x78];
     UnkMatrix44 matrix;  // 0x78
-    UnkXform xform;      // 0xb8
+    Transform xform;      // 0xb8
 };
 static_assert(__builtin_offsetof(UnkMoveTarget_l97f71c, xform) == 0xb8, "layout");
 

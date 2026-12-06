@@ -69,7 +69,7 @@ struct UnkModelEntity_l1f48dc {
     virtual void SetPosition(const UnkVec3f* position, bool snap);  // vf_0xd0
 
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x228 - 0x94];
     UnkModelPart_l1f48dc* part;  // 0x228
     u8 pad_0x230[0x280 - 0x230];

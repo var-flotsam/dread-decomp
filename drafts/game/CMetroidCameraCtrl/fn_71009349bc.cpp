@@ -144,7 +144,7 @@ struct UnkSamusAnimation_l9349bc {
 
 struct UnkCamPlayer_l9349bc {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     UnkMorphMovement_l9349bc* movement;
     u8 pad_0x1f8[0x200 - 0x1f8];
@@ -159,7 +159,7 @@ struct UnkCamPlayer_l9349bc {
 
 struct UnkEmmyActor_l9349bc {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x1b4 - 0x94];
     bool field_0x1b4;
 };

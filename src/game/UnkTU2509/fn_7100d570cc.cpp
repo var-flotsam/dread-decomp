@@ -103,7 +103,7 @@ UnkFlags_d56604 fn_7100d570cc(UnkWorld* self, const UnkQueryBox* box, UnkShape40
     placed.center_x = t.x + placed.center_x;
     placed.center_y = t.y + placed.center_y;
     SetOBox2DAngleAndRebuildAxes(reinterpret_cast<base::spatial::COBox2D*>(&placed),
-                  fn_7100076acc(reinterpret_cast<const UnkXform*>(xf)).z + placed.angle);
+                  fn_7100076acc(reinterpret_cast<const Transform*>(xf)).z + placed.angle);
     UnkSweepContact_d570cc contact;
     // The original also passes arg2 to fn_710012bb00, which takes no fourth argument.
     if (fn_710012bb00(reinterpret_cast<const UnkSegment2D*>(box), reinterpret_cast<const UnkOrientedBox2D*>(&placed),

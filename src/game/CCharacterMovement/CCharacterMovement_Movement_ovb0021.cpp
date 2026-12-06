@@ -759,13 +759,13 @@ void CCharacterMovement_SetOwnerPositionDroppedToGround(char* self_, const void*
 // ----
 struct UnkCharacterMovementXform_ovb0021 {
     u8 unk_0x0[0x284];
-    UnkXform current;  // 0x284
+    Transform current;  // 0x284
     u8 unk_0x2e0[0x58];
-    UnkXform previous;  // 0x338
+    Transform previous;  // 0x338
 };
 static_assert(__builtin_offsetof(UnkCharacterMovementXform_ovb0021, previous) == 0x338, "layout");
 
-void CMovementComponent_SetPositionAndAngleFromXform(UnkCharacterMovementXform_ovb0021* self, UnkXform* xform, const u32* changed);
+void CMovementComponent_SetPositionAndAngleFromXform(UnkCharacterMovementXform_ovb0021* self, Transform* xform, const u32* changed);
 
 // Read untyped: the original reloads the mask after the translation is stored.
 static inline u32 Changed(const u32* changed) {
@@ -775,7 +775,7 @@ static inline u32 Changed(const u32* changed) {
 }
 
 // Takes the translation (bit 0 of `changed`) and the angles (bit 1) of `xform` into both poses.
-void fn_7100979854(UnkCharacterMovementXform_ovb0021* self, UnkXform* xform, const u32* changed) {
+void fn_7100979854(UnkCharacterMovementXform_ovb0021* self, Transform* xform, const u32* changed) {
     CMovementComponent_SetPositionAndAngleFromXform(self, xform, changed);
     if (Changed(changed) & 1) {
         self->current.SetTranslation(xform->GetTranslation());

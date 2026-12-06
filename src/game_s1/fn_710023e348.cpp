@@ -1,4 +1,4 @@
-// A reflected property getter: the rotation angles (as a base::math::CVector3D) of the UnkXform
+// A reflected property getter: the rotation angles (as a base::math::CVector3D) of the Transform
 // at +0x38 in the object `obj` points to at +8, deriving and caching them on first use. The first
 // parameter is unused.
 #include "base/reflection/ReflectedAttributes.h"
@@ -8,7 +8,7 @@
 using base::reflection::UnkReflValue;
 
 UnkReflValue fn_710023e348(void*, char* obj) {
-    UnkXform* x = reinterpret_cast<UnkXform*>(*reinterpret_cast<char**>(obj + 8) + 0x38);
+    Transform* x = reinterpret_cast<Transform*>(*reinterpret_cast<char**>(obj + 8) + 0x38);
     UnkVec3f value = x->GetAngle();
     const base::reflection::CType* type = base::reflection::ValueType<base::math::CVector3D>();
     UnkReflValue r;

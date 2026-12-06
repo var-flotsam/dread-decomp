@@ -8,7 +8,7 @@
 // mode word of motion-part bits, a vector and one more word. Readers of its translation take column 3 of
 // the matrix (xform.m[i][3]). Names are placeholders.
 struct UnkStruct_71007142e8 {
-    UnkXform xform;  // 0x0
+    Transform xform;  // 0x0
     u32 mode;  // 0x5c
     base::math::CVector3D vector;  // 0x60
     f32 field_0x6c;

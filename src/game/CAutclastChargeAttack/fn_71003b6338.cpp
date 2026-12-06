@@ -38,7 +38,7 @@ struct UnkAutclastAI_l3b6338 {
 
 struct UnkAutclastOwner_l3b6338 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x220 - 0x94];
     void* field_0x220;  // takes the attack's requests
     u8 pad_0x228[0x18];

@@ -36,7 +36,7 @@ struct UnkFacingSource_l6ff05c {
 
 struct UnkPickOwner_l6ff05c {
     u8 pad_0x0[0x38];
-    UnkXform xform;                       // 0x38
+    Transform xform;                       // 0x38
     u8 pad_0x94[0x184];
     UnkFacingSource_l6ff05c* facing;      // 0x218
 
@@ -82,7 +82,7 @@ s32 fn_71006ff05c(UnkPickState_l6ff05c* self, UnkPickList_l6ff05c* list, const U
     {
         for (s32 i = 0; i < count; i++) {
             const UnkVec3f* pos = items->Item(i)->vf_0x18();
-            UnkXform& xform = self->owner->xform;
+            Transform& xform = self->owner->xform;
             f32 refX = xform.m[0][3] + self->offset.x;
             f32 refY = xform.m[1][3] + self->offset.y;
             f32 refZ = xform.m[2][3] + self->offset.z;

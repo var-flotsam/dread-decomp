@@ -63,7 +63,7 @@ struct UnkShakernautMovement_l6adda8 {
 
 struct UnkShakernautOwner_l6adda8 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];

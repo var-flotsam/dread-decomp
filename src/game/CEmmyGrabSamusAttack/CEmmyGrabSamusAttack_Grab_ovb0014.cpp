@@ -489,14 +489,14 @@ void fn_710050a1b0(UnkStruct_710050f26c* attack) {
     fn_71001bad24(camera, &screen, &info, &position);
     // Both effects at that point, facing the camera, at the camera's scale.
     if (UnkSceneObject* effect = self->field_0x6f0) {
-        UnkVec3f angle = fn_7100076acc(reinterpret_cast<const UnkXform*>(
+        UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(
             &static_cast<const UnkMatrix44&>(fn_7100078314(&camera->field_0x170->transform))));
         fn_7100149474(effect, &angle);
         fn_7100149460(self->field_0x6f0, &position);
         fn_7100149488(self->field_0x6f0, Addr(UnkVec3f(camera->field_0x84, camera->field_0x84, camera->field_0x84)));
     }
     if (UnkSceneObject* effect = self->field_0x6f8) {
-        UnkVec3f angle = fn_7100076acc(reinterpret_cast<const UnkXform*>(
+        UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(
             &static_cast<const UnkMatrix44&>(fn_7100078314(&camera->field_0x170->transform))));
         fn_7100149474(effect, &angle);
         fn_7100149460(self->field_0x6f8, &position);

@@ -1,4 +1,4 @@
-// Follows a transform (UnkXform, include/game/UnkXformNode.h): when its matrix differs from the
+// Follows a transform (Transform, include/game/UnkXformNode.h): when its matrix differs from the
 // copy kept at +0xa4, passes its translation to the sphere at +0x20 (fn_7100216978) and takes a
 // new copy of the matrix.
 #include "game/UnkSphere.h"
@@ -11,7 +11,7 @@ struct UnkXformFollower {
     UnkMatrix44 matrix;  // 0xa4
 };
 
-void PassXformTranslationToSphereOnMatrixChange(UnkXformFollower* self, UnkXform* x) {
+void PassXformTranslationToSphereOnMatrixChange(UnkXformFollower* self, Transform* x) {
     if (__builtin_memcmp(&x->GetMatrix(), &self->matrix, sizeof(UnkMatrix44)) == 0)
         return;
     UnkVec3f t = x->GetTranslation();

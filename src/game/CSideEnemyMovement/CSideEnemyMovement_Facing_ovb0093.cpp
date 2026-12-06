@@ -13,7 +13,7 @@ struct UnkEnemyMovement_A5;
 
 struct UnkSideEnemyOwner_ovb0093 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkSideEnemyMovement2_ovb0093 {

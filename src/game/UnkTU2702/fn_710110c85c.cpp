@@ -18,8 +18,8 @@ struct UnkFacing_l10c85c {
     }
 };
 
-static inline UnkXform* XformOf(UnkActor* actor) {
-    return reinterpret_cast<UnkXform*>(actor->field_0x38);
+static inline Transform* XformOf(UnkActor* actor) {
+    return reinterpret_cast<Transform*>(actor->field_0x38);
 }
 
 inline f32 Sign(f32 v) {

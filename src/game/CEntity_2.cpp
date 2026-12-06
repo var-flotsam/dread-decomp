@@ -332,7 +332,7 @@ struct UnkEntityPosSource {
 };
 struct UnkEntityPos {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x238 - 0x94];
     UnkEntityPosSource* field_0x238;
 };
@@ -428,7 +428,7 @@ void fn_7100d78108(UnkEntityPaths* self) {
 // at +0x218 is of kind 3 or has no shape; else the transform's.
 struct UnkEntityCollided {
     u8 pad_0x0[0x38];
-    UnkXform xform;
+    Transform xform;
     u8 pad_0x94[0x218 - 0x94];
     void* collider;
 };

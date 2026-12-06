@@ -135,7 +135,7 @@ void fn_710110ed94(UnkDeathAI_l10ed94* self) {
     UnkVec3f side = Cross(dir, up);
     UnkMatrix44 m;
     fn_71000769f0(&m, &side, &dir, &up, g_unk_710164cf5c);
-    UnkVec3f angle = fn_7100076acc(reinterpret_cast<const UnkXform*>(&m));
+    UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
 
     for (u32 i = 0; i < 10; ++i) {
         UnkDeathFx_l10ed94& fx = reinterpret_cast<UnkDeathFxStatics_l10ed94&>(g_unk_7172a062c0).effects[i];

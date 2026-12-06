@@ -21,7 +21,7 @@ struct UnkImpactShield_ovb0121 {
 
 struct UnkImpactActor_ovb0121 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x218 - 0x94];
     UnkImpactShield_ovb0121* field_0x218;
     u8 pad_0x220[0x240 - 0x220];

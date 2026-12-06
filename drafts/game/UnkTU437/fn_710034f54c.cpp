@@ -35,7 +35,7 @@ struct UnkShotPlayer_l34f54c {
 
 struct UnkShotOwner_l34f54c {
     u8 pad_0x0[0x38];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x208 - 0x94];
     UnkShotPlayer_l34f54c* player;  // 0x208
     u8 pad_0x210[0x220 - 0x210];

@@ -35,7 +35,7 @@ struct UnkFxPart_551c {
 
 struct UnkBallOwner_551c {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x280 - 0x94];
     UnkWorld* world;  // 0x280
 };
@@ -79,7 +79,7 @@ struct UnkMorphBallMovement_551c {
     f32 speed;  // 0x118
     u8 pad_0x11c[0x128 - 0x11c];
     u8 contact[0x15c];  // 0x128
-    UnkXform xform;     // 0x284
+    Transform xform;     // 0x284
     u8 pad_0x2e0[0x396 - 0x2e0];
     bool field_0x396;
     u8 pad_0x397[0x2288 - 0x397];

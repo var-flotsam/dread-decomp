@@ -36,7 +36,7 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71726f44b8;
 
 struct UnkShockerActor_l6077d4 : UnkWeakTarget {
     u8 pad_0x8[0x30];
-    UnkXform transform;  // 0x38
+    Transform transform;  // 0x38
     u8 pad_0x94[0x1ec];
     UnkWorld* world;  // 0x280
 };

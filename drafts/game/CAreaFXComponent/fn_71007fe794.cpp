@@ -50,7 +50,7 @@ static_assert(__builtin_offsetof(UnkMovement_e794, field_0x199e) == 0x199e, "Unk
 
 struct UnkOwner_e794 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x184];
     UnkMovement_e794* movement;    // 0x218
     UnkComponent_e794* animation;  // 0x220
@@ -107,7 +107,7 @@ void fn_71007fe794(UnkAreaFX_e794* self) {
             UnkMatrix44 frame;
             fn_71000769f0(&frame, -Cross(direction, Up(self->owner)), Up(self->owner), direction,
                           self->owner->xform.GetTranslation());
-            self->angle = fn_7100076acc(reinterpret_cast<const UnkXform*>(&frame));
+            self->angle = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
         }
         switch (fn_71010cc3a4(movement)) {
         case 1:

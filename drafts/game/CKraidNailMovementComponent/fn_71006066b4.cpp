@@ -9,7 +9,7 @@ struct UnkNailongThornMovement;
 
 struct UnkNailOwner_l6066b4 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x3c0 - 0x94];
     bool dirty;  // 0x3c0
 };

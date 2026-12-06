@@ -159,11 +159,11 @@ void fn_7100d4c198(void* collider, UnkSweepQuery_l0cb9c0* query, const UnkSweepP
 // The transforms the movement moves between.
 struct UnkSweepTransforms_l0cb9c0 {
     u32 field_0x0;
-    UnkXform current;  // 0x4
+    Transform current;  // 0x4
     u8 pad_0x60[0xc];
     CVector3D velocity;  // 0x6c
     u8 pad_0x78[0x40];
-    UnkXform next;  // 0xb8
+    Transform next;  // 0xb8
 };
 static_assert(__builtin_offsetof(UnkSweepTransforms_l0cb9c0, next) == 0xb8, "transforms");
 

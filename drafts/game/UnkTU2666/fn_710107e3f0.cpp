@@ -176,7 +176,7 @@ struct UnkTeleportEntity_l07e3f0 {
     virtual void vf_0xd8(const UnkGroundPoint* angle, bool now);
 
     u8 pad_0x8[0x30];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
     u8 pad_0x94[0x1f0 - 0x94];
     UnkTeleportMovement_l07e3f0* movement;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];

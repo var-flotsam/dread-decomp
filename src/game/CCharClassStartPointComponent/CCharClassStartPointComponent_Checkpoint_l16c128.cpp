@@ -147,7 +147,7 @@ struct UnkStartPointActor_l16c870 {
 
 struct UnkStartPointOwner_l16c870 {
     u8 pad_0x0[0x38];
-    UnkXform xform;  // 0x38
+    Transform xform;  // 0x38
 };
 
 struct UnkStartPoint_l16c870 {
@@ -213,7 +213,7 @@ static inline bool GetSectionValue(CBlackboard::CSection* section, const CStrId&
 }
 
 void fn_710116c870(UnkStartPoint_l16c870* self, UnkSpawned_l16c870* spawned) {
-    UnkXform& xform = self->owner->xform;
+    Transform& xform = self->owner->xform;
     UnkVec3f position = xform.GetTranslation();
     UnkVec3f angle = xform.GetAngle();
 

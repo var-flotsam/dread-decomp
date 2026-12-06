@@ -96,7 +96,7 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
 
     UnkActor* target = fn_7100d7c990(self->owner);
     UnkVec3f target_pos;
-    target_pos = reinterpret_cast<const UnkXform*>(target->field_0x38)->GetTranslation();
+    target_pos = reinterpret_cast<const Transform*>(target->field_0x38)->GetTranslation();
     UnkVec3f dir = target_pos - origin;
     const UnkMatrix44& facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
     if (SignOf(facing.m[2]) != SignOf(dir.x)) {
@@ -139,7 +139,7 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
     UnkVec3f up = Normalized(Cross(aim, right));
     UnkMatrix44 basis;
     fn_71000769f0(&basis, &right, &up, &aim, g_unk_710164a398);
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const UnkXform*>(&basis));
+    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&basis));
     SetAngles(projectile, &angles, true);
 
     movement->direction = aim;
