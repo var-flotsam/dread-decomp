@@ -2,6 +2,7 @@
 // the track fills in, or else picks its id from the movement's speed and flags. Names and layouts are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMovementComponent.h"
@@ -18,25 +19,6 @@
 
 struct UnkPlayer;
 
-struct UnkMoveDesc_l9b2170 {
-    u64 words[2];
-};
-
-struct UnkMoveBlend_l9b2170 {
-    u32 a, b, c;
-};
-
-struct UnkMoveParams_l9b2170 {
-    s64 id;
-    u64 desc[2];                 // 0x8
-    UnkMoveBlend_l9b2170 blend;  // 0x18
-    u32 flags;                   // 0x24
-    u32 mask;                    // 0x28
-
-    UnkMoveParams_l9b2170(UnkMoveDesc_l9b2170 d, UnkMoveBlend_l9b2170 b, u32 mask_)
-        : id(-1), desc{d.words[0], d.words[1]}, blend(b), flags(0), mask(mask_) {}
-};
-
 struct UnkMoveRequestBase_l9b2170 {
     void* vtable;
     UnkMoveRequestBase_l9b2170() { vtable = g_unk_7101a22cb8 + 2; }
@@ -48,13 +30,13 @@ struct UnkMoveSpeed_l9b2170 {
 };
 
 struct UnkMoveRequest_l9b2170 : UnkMoveRequestBase_l9b2170 {
-    UnkMoveParams_l9b2170 params;  // 0x8
-    u32 mode;                      // 0x38
-    UnkMoveSpeed_l9b2170 speed;    // 0x3c
+    ActionInsertRequest params;  // 0x8
+    u32 mode;                    // 0x38
+    UnkMoveSpeed_l9b2170 speed;  // 0x3c
     u32 field_0x44;
 
-    UnkMoveRequest_l9b2170(const UnkMoveDesc_l9b2170& d, const UnkMoveBlend_l9b2170& b)
-        : params(d, b, UnkAll_SpitSend().value) {
+    UnkMoveRequest_l9b2170(const UnkS16& time, const UnkTrackBlend& start)
+        : params(time, start, UnkAll_SpitSend().value) {
         mode = 3;
         speed = UnkMoveSpeed_l9b2170();
         field_0x44 = 0;
@@ -67,7 +49,7 @@ struct UnkMoveTrack_l9b2170 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual void vf_0x18(UnkMoveParams_l9b2170* params);
+    virtual void vf_0x18(ActionInsertRequest* params);
 };
 
 // The movement's members this function reads.
@@ -99,8 +81,7 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
         fn_71009e1fd4(reinterpret_cast<UnkGroundPlayer_b52*>(self->movement)))
         return;
 
-    UnkMoveRequest_l9b2170 request(reinterpret_cast<const UnkMoveDesc_l9b2170&>(g_unk_710164b958),
-                                   reinterpret_cast<const UnkMoveBlend_l9b2170&>(g_unk_7172769740));
+    UnkMoveRequest_l9b2170 request(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart());
 
     UnkTrackQuery query = {fn_7100d2ffa8(), nullptr, -1.0f};
     UnkAnimationComponent* animation = *reinterpret_cast<UnkAnimationComponent**>(
@@ -116,29 +97,27 @@ void fn_71009b2170(UnkSamusGroundState* self, const u32* flags) {
         bool flagged = fn_71009e75e8(reinterpret_cast<UnkFlagged*>(self->movement));
         if (!flagged) {
             if (speed > 0.0f) {
-                request.params.id = MoveIds().field_0xff0.data->Key();
-                request.params.flags |= 1;
+                request.params.action = MoveIds().field_0xff0.data->Key();
+                request.params.insertFlags.bits |= 1;
             } else if (boosted) {
-                request.params.id = 0xf646dbcca84b1693;
+                request.params.action = 0xf646dbcca84b1693;
             } else {
-                request.params.id = MoveIds().field_0xfe8.data->Key();
+                request.params.action = MoveIds().field_0xfe8.data->Key();
                 if (reinterpret_cast<UnkMoveView_l9b2170*>(self->movement)->field_0x7e4)
-                    request.params.id = 0x4383cd25a060d4e1;
-                request.params.flags |= 1;
+                    request.params.action = 0x4383cd25a060d4e1;
+                request.params.insertFlags.bits |= 1;
             }
         } else {
             if (speed > 0.0f)
-                request.params.id = MoveIds().field_0x2198.data->Key();
+                request.params.action = MoveIds().field_0x2198.data->Key();
             else if (boosted)
-                request.params.id = 0xf646dbcca84b1693;
+                request.params.action = 0xf646dbcca84b1693;
             else
-                request.params.id = MoveIds().field_0x2190.data->Key();
-            const UnkMoveDesc_l9b2170& desc = reinterpret_cast<const UnkMoveDesc_l9b2170&>(g_unk_710164b968);
-            request.params.desc[0] = desc.words[0];
-            request.params.desc[1] = desc.words[1];
+                request.params.action = MoveIds().field_0x2190.data->Key();
+            request.params.time = reinterpret_cast<const UnkS16&>(g_unk_710164b968);
         }
     }
-    u32 own = request.params.flags;
-    request.params.flags = *flags | own;
+    u32 own = request.params.insertFlags.bits;
+    request.params.insertFlags.bits = *flags | own;
     fn_710098ae04(reinterpret_cast<UnkAirTarget_B71a6*>(self->machine), reinterpret_cast<UnkAirRequest_B71a6*>(&request));
 }

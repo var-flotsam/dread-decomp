@@ -9,6 +9,7 @@
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
+#include "game/ActionInsertRequest.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
@@ -787,25 +788,6 @@ void fn_71010cb1c4(UnkEnemyMovement_j* self) {
 struct UnkStruct_7101176ea8;
 struct UnkRequest_7101176ea8;
 
-struct UnkAnimTime_q {
-    u64 a, b;
-};
-struct UnkAnimBlend_q {
-    u32 a, b, c;
-};
-
-// An animation request record (as fn_7101176ea8 takes it): no id, the default time and blend.
-struct UnkAnimRequest_q {
-    s64 id;
-    UnkAnimTime_q time;    // 0x8
-    UnkAnimBlend_q blend;  // 0x18
-    u32 flags;             // 0x24
-    u32 mask;              // 0x28
-
-    UnkAnimRequest_q(s64 id_, UnkAnimTime_q time_, UnkAnimBlend_q blend_, u32 flags_, u32 mask_)
-        : id(id_), time(time_), blend(blend_), flags(flags_), mask(mask_) {}
-};
-
 struct UnkMessage_q {
     s32 kind;  // 0x0
     u8 pad_0x4[0x4];
@@ -823,9 +805,9 @@ struct UnkMovementState_q {
 
 struct UnkActionSet_q {
     void** vtable;
-    void vf_0x60(s32* mode, UnkAnimRequest_q* req, bool flag) {
-        reinterpret_cast<void (*)(UnkActionSet_q*, s32*, UnkAnimRequest_q*, bool)>(vtable[0x60 / 8])(this, mode, req,
-                                                                                                 flag);
+    void vf_0x60(s32* mode, ActionInsertRequest* req, bool flag) {
+        reinterpret_cast<void (*)(UnkActionSet_q*, s32*, ActionInsertRequest*, bool)>(vtable[0x60 / 8])(this, mode,
+                                                                                                    req, flag);
     }
 };
 
@@ -869,10 +851,11 @@ bool fn_71010c9338(UnkEnemyMovement_q* self, UnkMessage_q* message) {
     if (!actions)
         return true;
     s32 mode = self->mode;
-    UnkAnimRequest_q req(-1, reinterpret_cast<const UnkAnimTime_q&>(g_unk_710164b958),
-                         reinterpret_cast<const UnkAnimBlend_q&>(g_unk_7172769740), 0, UnkAll_SpitSend().value);
+    // No action, the default time and start, no insert flags and the all-flags mask.
+    ActionInsertRequest req(ActionInsertRequest::DefaultTime(), ActionInsertRequest::DefaultStart(),
+                            UnkAll_SpitSend().value);
     actions->vf_0x60(&mode, &req, false);
-    req.flags |= 0x100;
+    req.insertFlags.bits |= 0x100;
     if (mode == 2) {
         if (!fn_710117b348(animation, fn_7100c59098()))
             return true;
