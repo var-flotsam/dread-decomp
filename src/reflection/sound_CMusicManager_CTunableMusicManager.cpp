@@ -9,42 +9,39 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/sound/CMusicManager/CTunableMusicManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // sound::CMusicManager::CTunableMusicManager
-namespace sound::CMusicManager::CTunableMusicManager { extern bool refl_fields_added asm("g_unk_71729f0880"); }
-namespace sound::CMusicManager::CTunableMusicManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71729f0858"); }
-namespace sound::CMusicManager::CTunableMusicManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100fd352c"); }
-namespace sound::CMusicManager::CTunableMusicManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71729f0880");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71729f0858");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100fd352c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void sound::CMusicManager::CTunableMusicManager::refl_AddAttributes(CClass*) {}
+void sound::CMusicManager::CTunableMusicManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bNCLCurrentMusicDebugEnable", 0x21, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bNCLCurrentMusicDebugEnable", offsetof(CTunableMusicManager, bNCLCurrentMusicDebugEnable), (DefaultValue, false));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MUSIC");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool sound::CMusicManager::CTunableMusicManager::refl_Equals(const void*, const void*) { return false; }
+s32 sound::CMusicManager::CTunableMusicManager::refl_Hash() { return -1; }
+const base::reflection::CType& sound::CMusicManager::CTunableMusicManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableMusicManager*>(obj)->refl_GetDynamicClass(); }
+void sound::CMusicManager::CTunableMusicManager::refl_CopyConstruct(void*, const void*) {}
+void sound::CMusicManager::CTunableMusicManager::refl_MoveConstruct(void*, const void*) {}
+void sound::CMusicManager::CTunableMusicManager::refl_Destroy(void* obj) { static_cast<CTunableMusicManager*>(obj)->~CTunableMusicManager(); }
+void* sound::CMusicManager::CTunableMusicManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* sound::CMusicManager::CTunableMusicManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct sound::CMusicManager::CTunableMusicManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableMusicManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,8 +52,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace sound::CMusicManager::CTunableMusicManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(sound::CMusicManager::CTunableMusicManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(sound::CMusicManager::CTunableMusicManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -7,31 +7,26 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassCoreXAIComponent.h"
+#include "reflected/CCharClassCoreXAIComponent/CTunableCharClassCoreXAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent
-namespace CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls);
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+void CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_AddAttributes(CClass*) {}
+bool CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCoreXAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassCoreXAIComponent*>(obj)->~CTunableCharClassCoreXAIComponent(); }
+void* CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCoreXAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -42,39 +37,38 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent
-DREAD_REFLECTED_CLASS(CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCoreXAIComponent::CTunableCharClassCoreXAIComponent, base::tunable::CTunable);
 
 // CCharClassCoreXAIComponent
-namespace CCharClassCoreXAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fAcceleration", 0x524, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTurningAcceleration", 0x528, (DefaultValue, 1300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTurningAngle", 0x52c, (DefaultValue, 110.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBrakeDistance", 0x530, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinBrakeSpeed", 0x534, (DefaultValue, 150.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sBrakeCurve", 0x538, (DefaultValue, CStrId("22", true)));
-    DREAD_REFLECTED_FIELD(f32, "fImpactSpeed", 0x540, (DefaultValue, 900.0f));
-    DREAD_REFLECTED_FIELD(f32, "fImpactTime", 0x544, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", 0x548, (DefaultValue, 2.2f));
-    DREAD_REFLECTED_FIELD(f32, "fXParasiteDropCooldownTime", 0x54c, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(s32, "iXParasiteMinDrop", 0x550, (DefaultValue, 3));
-    DREAD_REFLECTED_FIELD(s32, "iXParasiteMaxDrop", 0x554, (DefaultValue, 5));
-    DREAD_REFLECTED_FIELD(CStrId, "sInventoryItemOnBigXAbsorbed", 0x558, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCoreXAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassCoreXAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fAcceleration", offsetof(CCharClassCoreXAIComponent, fAcceleration), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTurningAcceleration", offsetof(CCharClassCoreXAIComponent, fTurningAcceleration), (DefaultValue, 1300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTurningAngle", offsetof(CCharClassCoreXAIComponent, fMaxTurningAngle), (DefaultValue, 110.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBrakeDistance", offsetof(CCharClassCoreXAIComponent, fBrakeDistance), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinBrakeSpeed", offsetof(CCharClassCoreXAIComponent, fMinBrakeSpeed), (DefaultValue, 150.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sBrakeCurve", offsetof(CCharClassCoreXAIComponent, sBrakeCurve), (DefaultValue, CStrId("22", true)));
+    DREAD_REFLECTED_FIELD(f32, "fImpactSpeed", offsetof(CCharClassCoreXAIComponent, fImpactSpeed), (DefaultValue, 900.0f));
+    DREAD_REFLECTED_FIELD(f32, "fImpactTime", offsetof(CCharClassCoreXAIComponent, fImpactTime), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", offsetof(CCharClassCoreXAIComponent, fImpactInvulnerableTime), (DefaultValue, 2.2f));
+    DREAD_REFLECTED_FIELD(f32, "fXParasiteDropCooldownTime", offsetof(CCharClassCoreXAIComponent, fXParasiteDropCooldownTime), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(s32, "iXParasiteMinDrop", offsetof(CCharClassCoreXAIComponent, iXParasiteMinDrop), (DefaultValue, 3));
+    DREAD_REFLECTED_FIELD(s32, "iXParasiteMaxDrop", offsetof(CCharClassCoreXAIComponent, iXParasiteMaxDrop), (DefaultValue, 5));
+    DREAD_REFLECTED_FIELD(CStrId, "sInventoryItemOnBigXAbsorbed", offsetof(CCharClassCoreXAIComponent, sInventoryItemOnBigXAbsorbed), (DefaultValue, CStrId(CStrId::Empty())));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x560;
+bool CCharClassCoreXAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCoreXAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCoreXAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCoreXAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCoreXAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassCoreXAIComponent*>(obj)->~CCharClassCoreXAIComponent(); }
+struct CCharClassCoreXAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCoreXAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCoreXAIComponent
-DREAD_REFLECTED_CLASS(CCharClassCoreXAIComponent, CCharClassBossAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCoreXAIComponent, CCharClassBossAIComponent);
+#pragma GCC diagnostic pop

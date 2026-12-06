@@ -13,16 +13,13 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/sound/CMusicVolumeOverride/CTunableMusicVolumeOverride.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // sound::CMusicVolumeOverride::CTunableMusicVolumeOverride
-namespace sound::CMusicVolumeOverride::CTunableMusicVolumeOverride { extern bool refl_fields_added asm("g_unk_71729f8298"); }
+extern bool refl_fields_added asm("g_unk_71729f8298");
 base::reflection::CTypedValue fn_710101a4b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010113e8(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710101a59c(void* data, void* object, base::reflection::FunctionArguments* args);
@@ -169,11 +166,10 @@ base::reflection::CTypedValue fn_710101e3f4(void* data, void* object, base::refl
 void fn_7101017d4c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710101e4d8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7101017ec8(CFunction* fn, const char* name);
-namespace sound::CMusicVolumeOverride::CTunableMusicVolumeOverride { extern base::tunable::CTunable refl_tunable asm("g_unk_71729f8150"); }
-namespace sound::CMusicVolumeOverride::CTunableMusicVolumeOverride { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7101018044"); }
-namespace sound::CMusicVolumeOverride::CTunableMusicVolumeOverride {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_71729f8150");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7101018044");
+void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddAttributes(CClass*) {}
+void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
@@ -473,17 +469,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_PROPERTY(f32, "fJinglePowerUpGet", (DefaultValue, -1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MUSIC");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x148;
+bool sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Equals(const void*, const void*) { return false; }
+s32 sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Hash() { return -1; }
+const base::reflection::CType& sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_TypeOf(const void* obj) { return *static_cast<const CTunableMusicVolumeOverride*>(obj)->refl_GetDynamicClass(); }
+void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_CopyConstruct(void*, const void*) {}
+void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_MoveConstruct(void*, const void*) {}
+void sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Destroy(void* obj) { static_cast<CTunableMusicVolumeOverride*>(obj)->~CTunableMusicVolumeOverride(); }
+void* sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct sound::CMusicVolumeOverride::CTunableMusicVolumeOverride::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableMusicVolumeOverride);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -494,5 +489,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace sound::CMusicVolumeOverride::CTunableMusicVolumeOverride
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(sound::CMusicVolumeOverride::CTunableMusicVolumeOverride, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(sound::CMusicVolumeOverride::CTunableMusicVolumeOverride, base::tunable::CTunable);

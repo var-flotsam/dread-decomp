@@ -13,13 +13,11 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CInputComponent.h"
+#include "reflected/CInputComponent/CTunableInputComponent.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
@@ -28,9 +26,8 @@ base::reflection::CTypedValue fn_710087412c(void* data, void* object, base::refl
 void fn_7100874050(CFunction* fn);
 void fn_7100870a5c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100874290(void* data, void* object, base::reflection::FunctionArguments* args);
-namespace CInputComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+void CInputComponent::refl_AddAttributes(CClass*) {}
+void CInputComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("IgnoreInput") {
         DREAD_REFLECTED_FUNCTION_DESCRIPTION("IgnoreInput", &base::reflection::TypeObject<void>::object, ByValue, fn_710087412c);
         fn_7100874050(fn);
@@ -43,55 +40,53 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bInputIgnored_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100874290);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bInputIgnored", (Persistence, 0));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xcf0;
+bool CInputComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CInputComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CInputComponent::refl_TypeOf(const void* obj) { return *static_cast<const CInputComponent*>(obj)->refl_GetDynamicClass(); }
+void CInputComponent::refl_Destroy(void* obj) { static_cast<CInputComponent*>(obj)->~CInputComponent(); }
+struct CInputComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CInputComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CInputComponent
-DREAD_REFLECTED_CLASS(CInputComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CInputComponent, CComponent);
 
 // CInputComponent::CTunableInputComponent
-namespace CInputComponent::CTunableInputComponent { extern bool refl_fields_added asm("g_unk_71727298f8"); }
-namespace CInputComponent::CTunableInputComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71727298b0"); }
-namespace CInputComponent::CTunableInputComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100871330"); }
-namespace CInputComponent::CTunableInputComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71727298f8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727298b0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100871330");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CInputComponent::CTunableInputComponent::refl_AddAttributes(CClass*) {}
+void CInputComponent::CTunableInputComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(s32, "iWalkInputMode", 0x24, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(f32, "fNoWalkMusicVolume", 0x28, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWalkMusicVolume", 0x2c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fNoWalkEnvironmentVolume", 0x30, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWalkEnvironmentVolume", 0x34, (DefaultValue, 0.3f));
-    DREAD_REFLECTED_FIELD(f32, "fWalkSamusMovementVolume", 0x38, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(bool, "bWalkEmmySoundReverb", 0x3c, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iInputPreset", 0x40, (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(s32, "iWalkInputMode", offsetof(CTunableInputComponent, iWalkInputMode), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(f32, "fNoWalkMusicVolume", offsetof(CTunableInputComponent, fNoWalkMusicVolume), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWalkMusicVolume", offsetof(CTunableInputComponent, fWalkMusicVolume), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fNoWalkEnvironmentVolume", offsetof(CTunableInputComponent, fNoWalkEnvironmentVolume), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWalkEnvironmentVolume", offsetof(CTunableInputComponent, fWalkEnvironmentVolume), (DefaultValue, 0.3f));
+    DREAD_REFLECTED_FIELD(f32, "fWalkSamusMovementVolume", offsetof(CTunableInputComponent, fWalkSamusMovementVolume), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(bool, "bWalkEmmySoundReverb", offsetof(CTunableInputComponent, bWalkEmmySoundReverb), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iInputPreset", offsetof(CTunableInputComponent, iInputPreset), (DefaultValue, 0));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Input");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CInputComponent::CTunableInputComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CInputComponent::CTunableInputComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CInputComponent::CTunableInputComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableInputComponent*>(obj)->refl_GetDynamicClass(); }
+void CInputComponent::CTunableInputComponent::refl_CopyConstruct(void*, const void*) {}
+void CInputComponent::CTunableInputComponent::refl_MoveConstruct(void*, const void*) {}
+void CInputComponent::CTunableInputComponent::refl_Destroy(void* obj) { static_cast<CTunableInputComponent*>(obj)->~CTunableInputComponent(); }
+void* CInputComponent::CTunableInputComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CInputComponent::CTunableInputComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CInputComponent::CTunableInputComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableInputComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -102,8 +97,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CInputComponent::CTunableInputComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CInputComponent::CTunableInputComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CInputComponent::CTunableInputComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

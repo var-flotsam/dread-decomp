@@ -9,48 +9,45 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/base/snd/CSoundSystemATK/CTunableSoundSystemATK.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // base::snd::CSoundSystemATK::CTunableSoundSystemATK
-namespace base::snd::CSoundSystemATK::CTunableSoundSystemATK { extern bool refl_fields_added asm("g_unk_7101d685c0"); }
-namespace base::snd::CSoundSystemATK::CTunableSoundSystemATK { extern base::tunable::CTunable refl_tunable asm("g_unk_7101d68580"); }
-namespace base::snd::CSoundSystemATK::CTunableSoundSystemATK { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71000f60e4"); }
-namespace base::snd::CSoundSystemATK::CTunableSoundSystemATK {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7101d685c0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7101d68580");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71000f60e4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_AddAttributes(CClass*) {}
+void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fMainVolume", 0x24, (DefaultValue, 0.5f), (Description, "Main Volume"));
-    DREAD_REFLECTED_FIELD(f32, "fSfxVolume", 0x28, (DefaultValue, 0.5f), (Description, "SFX Volume"));
-    DREAD_REFLECTED_FIELD(f32, "fMusicVolume", 0x2c, (DefaultValue, 0.5f), (Description, "Music Volume"));
-    DREAD_REFLECTED_FIELD(f32, "fSpeechVolume", 0x30, (DefaultValue, 0.5f), (Description, "Speech Volume"));
-    DREAD_REFLECTED_FIELD(f32, "fGruntVolume", 0x34, (DefaultValue, 0.5f), (Description, "Grunt Volume"));
-    DREAD_REFLECTED_FIELD(f32, "fGUIVolume", 0x38, (DefaultValue, 0.5f), (Description, "GUI Volume"));
-    DREAD_REFLECTED_FIELD(f32, "fEnvironmentStreamsVolume", 0x3c, (DefaultValue, 0.5f), (Description, "Environment Streams Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fMainVolume", offsetof(CTunableSoundSystemATK, fMainVolume), (DefaultValue, 0.5f), (Description, "Main Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fSfxVolume", offsetof(CTunableSoundSystemATK, fSfxVolume), (DefaultValue, 0.5f), (Description, "SFX Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fMusicVolume", offsetof(CTunableSoundSystemATK, fMusicVolume), (DefaultValue, 0.5f), (Description, "Music Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fSpeechVolume", offsetof(CTunableSoundSystemATK, fSpeechVolume), (DefaultValue, 0.5f), (Description, "Speech Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fGruntVolume", offsetof(CTunableSoundSystemATK, fGruntVolume), (DefaultValue, 0.5f), (Description, "Grunt Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fGUIVolume", offsetof(CTunableSoundSystemATK, fGUIVolume), (DefaultValue, 0.5f), (Description, "GUI Volume"));
+    DREAD_REFLECTED_FIELD(f32, "fEnvironmentStreamsVolume", offsetof(CTunableSoundSystemATK, fEnvironmentStreamsVolume), (DefaultValue, 0.5f), (Description, "Environment Streams Volume"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Sounds");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x40;
+bool base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_Equals(const void*, const void*) { return false; }
+s32 base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_Hash() { return -1; }
+const base::reflection::CType& base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSoundSystemATK*>(obj)->refl_GetDynamicClass(); }
+void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_CopyConstruct(void*, const void*) {}
+void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_MoveConstruct(void*, const void*) {}
+void base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_Destroy(void* obj) { static_cast<CTunableSoundSystemATK*>(obj)->~CTunableSoundSystemATK(); }
+void* base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct base::snd::CSoundSystemATK::CTunableSoundSystemATK::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSoundSystemATK);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -61,8 +58,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace base::snd::CSoundSystemATK::CTunableSoundSystemATK
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(base::snd::CSoundSystemATK::CTunableSoundSystemATK, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(base::snd::CSoundSystemATK::CTunableSoundSystemATK, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

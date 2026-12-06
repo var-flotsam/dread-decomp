@@ -13,52 +13,50 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CPlayerMovement/CTunablePlayerMovement.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
 // CPlayerMovement::CTunablePlayerMovement
-namespace CPlayerMovement::CTunablePlayerMovement { extern bool refl_fields_added asm("g_unk_7172a03df0"); }
+extern bool refl_fields_added asm("g_unk_7172a03df0");
 base::reflection::CTypedValue fn_71010dce08(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71010d6424(CFunction* fn, const char* name);
-namespace CPlayerMovement::CTunablePlayerMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172a03d80"); }
-namespace CPlayerMovement::CTunablePlayerMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010d65a0"); }
-namespace CPlayerMovement::CTunablePlayerMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172a03d80");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71010d65a0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPlayerMovement::CTunablePlayerMovement::refl_AddAttributes(CClass*) {}
+void CPlayerMovement::CTunablePlayerMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fSlowDownFactor", 0x24, (DefaultValue, 0.6f), (Description, "Slow down factor"));
-    DREAD_REFLECTED_FIELD(f32, "fSlowDownFactorMorphBall", 0x28, (DefaultValue, 0.8f), (Description, "Slow down factor morph ball"));
-    DREAD_REFLECTED_FIELD(f32, "fSlowDownImpulseFactor", 0x2c, (DefaultValue, 0.72f), (Description, "Slow down movement factor"));
-    DREAD_REFLECTED_FIELD(f32, "fWalkingJumpVerticalMultiplier", 0x30, (DefaultValue, 0.85f), (ShowInConfig, true), (Description, "Walking jump vertical multiplier"), (MinValue, 0.1f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalTag, "OpticCamouflage"));
-    DREAD_REFLECTED_FIELD(f32, "fWalkingJumpHorizontalMultiplier", 0x34, (DefaultValue, 0.65f), (ShowInConfig, true), (Description, "Walking jump horizontal multiplier"), (MinValue, 0.1f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalTag, "OpticCamouflage"));
-    DREAD_REFLECTED_FIELD(bool, "bStealthAbortsSpinJump", 0x38, (DefaultValue, false), (Description, "Whether WalkMode aborts a spin jump"));
-    DREAD_REFLECTED_FIELD(bool, "bStealthDuringSpinJumpChangesAnimation", 0x39, (DefaultValue, true), (Description, "Whether WalkMode during a spin jump can change animation or keep spin jump"));
-    DREAD_REFLECTED_FIELD(bool, "bWalkingFireEnabled", 0x3a, (DefaultValue, true), (Description, "WalkMode Fire Enabled"));
-    DREAD_REFLECTED_FIELD(bool, "bWalkingMeleeEnabled", 0x3b, (DefaultValue, true), (Description, "WalkMode Melee Enabled"));
-    DREAD_REFLECTED_FIELD(bool, "bWalkingAnalogAimEnabled", 0x3c, (DefaultValue, true), (Description, "WalkMode Analog Aim Enabled"));
-    DREAD_REFLECTED_FIELD(bool, "bMoveDuringWalk", 0x3d, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bParkourUpEnabled", 0x3e, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bParkourDownEnabled", 0x3f, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fParkourAnticipationDistance", 0x40, (DefaultValue, 110.0f));
-    DREAD_REFLECTED_FIELD(f32, "fParkourAnticipationDistanceSpeedBooster", 0x44, (DefaultValue, 175.0f));
-    DREAD_REFLECTED_FIELD(f32, "fParkourDownAnticipationDistance", 0x48, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(f32, "fParkourWallMaxDistance", 0x4c, (DefaultValue, 15.0f), (Description, "Maximum distance to a valid parkour spot to consider it in close distance"));
-    DREAD_REFLECTED_FIELD(f32, "fParkourNearMaxDistance", 0x50, (DefaultValue, 35.0f), (Description, "Maximum distance to a valid parkour spot to consider it in a near distance"));
-    DREAD_REFLECTED_FIELD(bool, "bDetectRunNearWall", 0x54, (DefaultValue, true), (Description, "Whether to perform checks when running towards a wall and act accordingly"));
-    DREAD_REFLECTED_FIELD(bool, "bFallTurnEnabled", 0x55, (DefaultValue, true), (Description, "Whether to play turn animations while falling"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToScheduleLandingJump", 0x58, (DefaultValue, 0.15f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToStartFocusInOpticCamo", 0x5c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fFrozenDamage", 0x60, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToFrozenDamage", 0x64, (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fSlowDownFactor", offsetof(CTunablePlayerMovement, fSlowDownFactor), (DefaultValue, 0.6f), (Description, "Slow down factor"));
+    DREAD_REFLECTED_FIELD(f32, "fSlowDownFactorMorphBall", offsetof(CTunablePlayerMovement, fSlowDownFactorMorphBall), (DefaultValue, 0.8f), (Description, "Slow down factor morph ball"));
+    DREAD_REFLECTED_FIELD(f32, "fSlowDownImpulseFactor", offsetof(CTunablePlayerMovement, fSlowDownImpulseFactor), (DefaultValue, 0.72f), (Description, "Slow down movement factor"));
+    DREAD_REFLECTED_FIELD(f32, "fWalkingJumpVerticalMultiplier", offsetof(CTunablePlayerMovement, fWalkingJumpVerticalMultiplier), (DefaultValue, 0.85f), (ShowInConfig, true), (Description, "Walking jump vertical multiplier"), (MinValue, 0.1f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalTag, "OpticCamouflage"));
+    DREAD_REFLECTED_FIELD(f32, "fWalkingJumpHorizontalMultiplier", offsetof(CTunablePlayerMovement, fWalkingJumpHorizontalMultiplier), (DefaultValue, 0.65f), (ShowInConfig, true), (Description, "Walking jump horizontal multiplier"), (MinValue, 0.1f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalTag, "OpticCamouflage"));
+    DREAD_REFLECTED_FIELD(bool, "bStealthAbortsSpinJump", offsetof(CTunablePlayerMovement, bStealthAbortsSpinJump), (DefaultValue, false), (Description, "Whether WalkMode aborts a spin jump"));
+    DREAD_REFLECTED_FIELD(bool, "bStealthDuringSpinJumpChangesAnimation", offsetof(CTunablePlayerMovement, bStealthDuringSpinJumpChangesAnimation), (DefaultValue, true), (Description, "Whether WalkMode during a spin jump can change animation or keep spin jump"));
+    DREAD_REFLECTED_FIELD(bool, "bWalkingFireEnabled", offsetof(CTunablePlayerMovement, bWalkingFireEnabled), (DefaultValue, true), (Description, "WalkMode Fire Enabled"));
+    DREAD_REFLECTED_FIELD(bool, "bWalkingMeleeEnabled", offsetof(CTunablePlayerMovement, bWalkingMeleeEnabled), (DefaultValue, true), (Description, "WalkMode Melee Enabled"));
+    DREAD_REFLECTED_FIELD(bool, "bWalkingAnalogAimEnabled", offsetof(CTunablePlayerMovement, bWalkingAnalogAimEnabled), (DefaultValue, true), (Description, "WalkMode Analog Aim Enabled"));
+    DREAD_REFLECTED_FIELD(bool, "bMoveDuringWalk", offsetof(CTunablePlayerMovement, bMoveDuringWalk), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bParkourUpEnabled", offsetof(CTunablePlayerMovement, bParkourUpEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bParkourDownEnabled", offsetof(CTunablePlayerMovement, bParkourDownEnabled), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fParkourAnticipationDistance", offsetof(CTunablePlayerMovement, fParkourAnticipationDistance), (DefaultValue, 110.0f));
+    DREAD_REFLECTED_FIELD(f32, "fParkourAnticipationDistanceSpeedBooster", offsetof(CTunablePlayerMovement, fParkourAnticipationDistanceSpeedBooster), (DefaultValue, 175.0f));
+    DREAD_REFLECTED_FIELD(f32, "fParkourDownAnticipationDistance", offsetof(CTunablePlayerMovement, fParkourDownAnticipationDistance), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(f32, "fParkourWallMaxDistance", offsetof(CTunablePlayerMovement, fParkourWallMaxDistance), (DefaultValue, 15.0f), (Description, "Maximum distance to a valid parkour spot to consider it in close distance"));
+    DREAD_REFLECTED_FIELD(f32, "fParkourNearMaxDistance", offsetof(CTunablePlayerMovement, fParkourNearMaxDistance), (DefaultValue, 35.0f), (Description, "Maximum distance to a valid parkour spot to consider it in a near distance"));
+    DREAD_REFLECTED_FIELD(bool, "bDetectRunNearWall", offsetof(CTunablePlayerMovement, bDetectRunNearWall), (DefaultValue, true), (Description, "Whether to perform checks when running towards a wall and act accordingly"));
+    DREAD_REFLECTED_FIELD(bool, "bFallTurnEnabled", offsetof(CTunablePlayerMovement, bFallTurnEnabled), (DefaultValue, true), (Description, "Whether to play turn animations while falling"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToScheduleLandingJump", offsetof(CTunablePlayerMovement, fTimeToScheduleLandingJump), (DefaultValue, 0.15f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToStartFocusInOpticCamo", offsetof(CTunablePlayerMovement, fTimeToStartFocusInOpticCamo), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fFrozenDamage", offsetof(CTunablePlayerMovement, fFrozenDamage), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToFrozenDamage", offsetof(CTunablePlayerMovement, fTimeToFrozenDamage), (DefaultValue, 0.5f));
     DREAD_REFLECTED_FUNCTION_OF("_iFocusMode_GetterFunction", &base::reflection::PrimitiveType<int>::Get(), ByValue, fn_71010dce08);
     DREAD_REFLECTED_FUNCTION("_iFocusMode_SetterFunction")
         fn_71010d6424(fn, "_iFocusMode_SetterFunction");
@@ -66,17 +64,16 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fParkourMinAdaptiveAnticipationFactor", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x70;
+bool CPlayerMovement::CTunablePlayerMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CPlayerMovement::CTunablePlayerMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CPlayerMovement::CTunablePlayerMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunablePlayerMovement*>(obj)->refl_GetDynamicClass(); }
+void CPlayerMovement::CTunablePlayerMovement::refl_CopyConstruct(void*, const void*) {}
+void CPlayerMovement::CTunablePlayerMovement::refl_MoveConstruct(void*, const void*) {}
+void CPlayerMovement::CTunablePlayerMovement::refl_Destroy(void* obj) { static_cast<CTunablePlayerMovement*>(obj)->~CTunablePlayerMovement(); }
+void* CPlayerMovement::CTunablePlayerMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CPlayerMovement::CTunablePlayerMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CPlayerMovement::CTunablePlayerMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunablePlayerMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -87,8 +84,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CPlayerMovement::CTunablePlayerMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CPlayerMovement::CTunablePlayerMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CPlayerMovement::CTunablePlayerMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

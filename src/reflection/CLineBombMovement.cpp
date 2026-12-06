@@ -9,31 +9,27 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CLineBombMovement.h"
+#include "reflected/CLineBombMovement/CTunableLineBombMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CLineBombMovement
-namespace CLineBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x530;
+void CLineBombMovement::refl_AddAttributes(CClass*) {}
+void CLineBombMovement::refl_AddFields(CClass*) {}
+bool CLineBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CLineBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CLineBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CLineBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CLineBombMovement::refl_CopyConstruct(void*, const void*) {}
+void CLineBombMovement::refl_MoveConstruct(void*, const void*) {}
+void CLineBombMovement::refl_Destroy(void* obj) { static_cast<CLineBombMovement*>(obj)->~CLineBombMovement(); }
+void* CLineBombMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CLineBombMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CLineBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CLineBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -44,42 +40,41 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CLineBombMovement
-DREAD_REFLECTED_CLASS(CLineBombMovement, CBombMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CLineBombMovement, CBombMovement);
 
 // CLineBombMovement::CTunableLineBombMovement
-namespace CLineBombMovement::CTunableLineBombMovement { extern bool refl_fields_added asm("g_unk_7172753df8"); }
-namespace CLineBombMovement::CTunableLineBombMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172753dc0"); }
-namespace CLineBombMovement::CTunableLineBombMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100aad3c4"); }
-namespace CLineBombMovement::CTunableLineBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172753df8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172753dc0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100aad3c4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CLineBombMovement::CTunableLineBombMovement::refl_AddAttributes(CClass*) {}
+void CLineBombMovement::CTunableLineBombMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0x24, (DefaultValue, 100.0f), (Description, "Final explosion radius"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionExpansionTime", 0x28, (DefaultValue, 0.35f), (Description, "Time it takes for the explosion radius to get to the final one"));
-    DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", 0x2c, (DefaultValue, 0.7f));
-    DREAD_REFLECTED_FIELD(f32, "fCheckDistance", 0x30, (DefaultValue, 80.0f));
-    DREAD_REFLECTED_FIELD(bool, "bSingleHit", 0x34, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bEachBombImpulsesPlayer", 0x35, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bStickyBomb", 0x36, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bOrientateToClosestSurfaceNormal", 0x37, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CTunableLineBombMovement, fExplosionRadius), (DefaultValue, 100.0f), (Description, "Final explosion radius"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionExpansionTime", offsetof(CTunableLineBombMovement, fExplosionExpansionTime), (DefaultValue, 0.35f), (Description, "Time it takes for the explosion radius to get to the final one"));
+    DREAD_REFLECTED_FIELD(f32, "fExplosionLifeTime", offsetof(CTunableLineBombMovement, fExplosionLifeTime), (DefaultValue, 0.7f));
+    DREAD_REFLECTED_FIELD(f32, "fCheckDistance", offsetof(CTunableLineBombMovement, fCheckDistance), (DefaultValue, 80.0f));
+    DREAD_REFLECTED_FIELD(bool, "bSingleHit", offsetof(CTunableLineBombMovement, bSingleHit), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bEachBombImpulsesPlayer", offsetof(CTunableLineBombMovement, bEachBombImpulsesPlayer), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bStickyBomb", offsetof(CTunableLineBombMovement, bStickyBomb), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bOrientateToClosestSurfaceNormal", offsetof(CTunableLineBombMovement, bOrientateToClosestSurfaceNormal), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CLineBombMovement::CTunableLineBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CLineBombMovement::CTunableLineBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CLineBombMovement::CTunableLineBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunableLineBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CLineBombMovement::CTunableLineBombMovement::refl_CopyConstruct(void*, const void*) {}
+void CLineBombMovement::CTunableLineBombMovement::refl_MoveConstruct(void*, const void*) {}
+void CLineBombMovement::CTunableLineBombMovement::refl_Destroy(void* obj) { static_cast<CTunableLineBombMovement*>(obj)->~CTunableLineBombMovement(); }
+void* CLineBombMovement::CTunableLineBombMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CLineBombMovement::CTunableLineBombMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CLineBombMovement::CTunableLineBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableLineBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -90,8 +85,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CLineBombMovement::CTunableLineBombMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CLineBombMovement::CTunableLineBombMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CLineBombMovement::CTunableLineBombMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

@@ -9,68 +9,66 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSamusGunComponent.h"
+#include "reflected/CSamusGunComponent/CTunableSamusGunComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CSamusGunComponent
-namespace CSamusGunComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sSpinAttackFX", 0x328, (DefaultValue, "spinattack"), (Description, "spinattack fx id"));
-    DREAD_REFLECTED_FIELD(CStrId, "sScrewAttackFX", 0x338, (DefaultValue, "screwattack"), (Description, "spinattack fx id"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusGunComponent::refl_AddAttributes(CClass*) {}
+void CSamusGunComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sSpinAttackFX", offsetof(CSamusGunComponent, sSpinAttackFX), (DefaultValue, "spinattack"), (Description, "spinattack fx id"));
+    DREAD_REFLECTED_FIELD(CStrId, "sScrewAttackFX", offsetof(CSamusGunComponent, sScrewAttackFX), (DefaultValue, "screwattack"), (Description, "spinattack fx id"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x390;
+bool CSamusGunComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusGunComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusGunComponent::refl_TypeOf(const void* obj) { return *static_cast<const CSamusGunComponent*>(obj)->refl_GetDynamicClass(); }
+void CSamusGunComponent::refl_Destroy(void* obj) { static_cast<CSamusGunComponent*>(obj)->~CSamusGunComponent(); }
+struct CSamusGunComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSamusGunComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CSamusGunComponent
-DREAD_REFLECTED_CLASS(CSamusGunComponent, CGunComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusGunComponent, CGunComponent);
+#pragma GCC diagnostic pop
 
 // CSamusGunComponent::CTunableSamusGunComponent
-namespace CSamusGunComponent::CTunableSamusGunComponent { extern bool refl_fields_added asm("g_unk_7172728188"); }
-namespace CSamusGunComponent::CTunableSamusGunComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172728150"); }
-namespace CSamusGunComponent::CTunableSamusGunComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100857fdc"); }
-namespace CSamusGunComponent::CTunableSamusGunComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172728188");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172728150");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100857fdc");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusGunComponent::CTunableSamusGunComponent::refl_AddAttributes(CClass*) {}
+void CSamusGunComponent::CTunableSamusGunComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fScrewAttackDamage", 0x24, (DefaultValue, 75.0f), (Description, "Screw attack damage"));
-    DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamActiveTime", 0x28, (DefaultValue, 5.0f), (Description, "Burst Charge Beam max active time"));
-    DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamIdleActiveTimeFactor", 0x2c, (DefaultValue, 1.3f), (Description, "Burst Charge Beam idle active time factor"));
-    DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamInitialBurstTime", 0x30, (DefaultValue, 0.0f), (Description, "Burst Charge Beam Initial burst time"));
+    DREAD_REFLECTED_FIELD(f32, "fScrewAttackDamage", offsetof(CTunableSamusGunComponent, fScrewAttackDamage), (DefaultValue, 75.0f), (Description, "Screw attack damage"));
+    DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamActiveTime", offsetof(CTunableSamusGunComponent, fBurstChargeBeamActiveTime), (DefaultValue, 5.0f), (Description, "Burst Charge Beam max active time"));
+    DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamIdleActiveTimeFactor", offsetof(CTunableSamusGunComponent, fBurstChargeBeamIdleActiveTimeFactor), (DefaultValue, 1.3f), (Description, "Burst Charge Beam idle active time factor"));
+    DREAD_REFLECTED_FIELD(f32, "fBurstChargeBeamInitialBurstTime", offsetof(CTunableSamusGunComponent, fBurstChargeBeamInitialBurstTime), (DefaultValue, 0.0f), (Description, "Burst Charge Beam Initial burst time"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Player");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CSamusGunComponent::CTunableSamusGunComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusGunComponent::CTunableSamusGunComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusGunComponent::CTunableSamusGunComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSamusGunComponent*>(obj)->refl_GetDynamicClass(); }
+void CSamusGunComponent::CTunableSamusGunComponent::refl_CopyConstruct(void*, const void*) {}
+void CSamusGunComponent::CTunableSamusGunComponent::refl_MoveConstruct(void*, const void*) {}
+void CSamusGunComponent::CTunableSamusGunComponent::refl_Destroy(void* obj) { static_cast<CTunableSamusGunComponent*>(obj)->~CTunableSamusGunComponent(); }
+void* CSamusGunComponent::CTunableSamusGunComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSamusGunComponent::CTunableSamusGunComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSamusGunComponent::CTunableSamusGunComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSamusGunComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -81,5 +79,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSamusGunComponent::CTunableSamusGunComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusGunComponent::CTunableSamusGunComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusGunComponent::CTunableSamusGunComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

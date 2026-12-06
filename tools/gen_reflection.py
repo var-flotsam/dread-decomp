@@ -1161,13 +1161,14 @@ def namespace_at(lines: list[str], i: int) -> str | None:
     return scope
 
 
-def class_statics_by_name(text: str) -> str:
+def class_statics_by_name(text: str, declared: set[str] | frozenset = frozenset()) -> str:
     """`text` with each class's run-once guard, tunable object and tunable registration written by name,
     `refl_fields_added`, `refl_tunable` and `refl_RegisterTunable`, declared in the class's namespace with the
     object's or function's own label (asm("g_unk_<addr>"), asm("fn_<addr>")) in place of the file's
     `extern bool g_unk_<addr>;` / `extern base::tunable::CTunable g_unk_<addr>;` / `base::tunable::CTunable*
-    fn_<addr>(...);`. One named twice in one namespace, declared otherwise or used outside its namespace keeps its
-    address."""
+    fn_<addr>(...);`. Those of a class tools/gen_classes.py declares (`declared`) are declared at the unit's scope
+    instead, where its members' bodies find them: a namespace of its name would clash with the class. One named
+    twice in one scope, declared otherwise or used outside its class's block keeps its address."""
     lines = text.split(chr(10))
     found: dict[str, tuple[str, str, str, str]] = {}  # symbol -> (namespace, name, before the name, after it)
     for regex, name, before, after in ((GUARD_RE, "refl_fields_added", "extern bool ", ""),
@@ -1178,17 +1179,21 @@ def class_statics_by_name(text: str) -> str:
             scope = namespace_at(lines, text.count(chr(10), 0, m.start()))
             if scope:
                 found.setdefault(m.group(1), (scope, name, before, after))
-    taken = collections.Counter((scope, name) for scope, name, _, _ in found.values())
+    def where(scope: str) -> str:
+        return "" if scope in declared else scope
+
+    taken = collections.Counter((where(scope), name) for scope, name, _, _ in found.values())
     for g, (scope, name, before, after) in found.items():
         decl = f"{before}{g}{after};"
-        if taken[(scope, name)] != 1 or lines.count(decl) != 1:
+        if taken[(where(scope), name)] != 1 or lines.count(decl) != 1:
             continue
         uses = [i for i, line in enumerate(lines) if re.search(rf"\b{g}\b", line) and line != decl]
         if any(namespace_at(lines, i) != scope for i in uses):
             continue
         for i in uses:
             lines[i] = re.sub(rf"\b{g}\b", name, lines[i])
-        lines[lines.index(decl)] = f'namespace {scope} {{ {before}{name}{after} asm("{g}"); }}'
+        named = f'{before}{name}{after} asm("{g}");'
+        lines[lines.index(decl)] = named if where(scope) == "" else f"namespace {scope} {{ {named} }}"
     return chr(10).join(lines)
 
 
@@ -1433,13 +1438,14 @@ _DECLARED_CHAINS: list = []
 
 
 def declared_chains() -> tuple[dict[str, str], dict[str, list[str]]]:
-    """({class: its header's include path} of the headers tools/gen_classes.py wrote, {class: its base chain})."""
+    """({class: its header's include path} of the headers tools/gen_classes.py wrote, {class: the classes its
+    header makes visible: its base chain and the classes it is nested in (gen_classes.deps)})."""
     if not _DECLARED_CHAINS:
         import gen_classes
 
         headers = gen_classes.declared_includes()
         types, _ = gen_classes.tables()
-        _DECLARED_CHAINS.append((headers, {c: gen_classes.chain(c, types) for c in headers}))
+        _DECLARED_CHAINS.append((headers, {c: gen_classes.deps(c, types) for c in headers}))
     return _DECLARED_CHAINS[0]
 
 
@@ -2004,7 +2010,8 @@ def main() -> int:
     declared = declared_classes()
     for f in sorted(OUT.glob("*.cpp")):
         old = f.read_text(encoding="utf-8")
-        new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys))))
+        new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys)),
+                                                        set(declared[0])))
         new = without_unused_declared_usings(with_declared_classes(new, *declared))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))

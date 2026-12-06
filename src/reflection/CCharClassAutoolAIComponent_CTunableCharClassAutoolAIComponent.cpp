@@ -9,52 +9,50 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassAutoolAIComponent.h"
+#include "reflected/CCharClassAutoolAIComponent/CTunableCharClassAutoolAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent
-namespace CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent { extern bool refl_fields_added asm("g_unk_71726beb68"); }
-namespace CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726beb18"); }
-namespace CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003c82a0"); }
-namespace CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726beb68");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726beb18");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003c82a0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bRepairEnabled", 0x21, (DefaultValue, true), (ShowInDevConfig, true), (Description, "Repair points"), (InternalDevTag, "RegularEnemies|Autool"));
-    DREAD_REFLECTED_FIELD(f32, "fExtraTimeAfterKill", 0x24, (DefaultValue, 5.0f), (ShowInDevConfig, true), (Description, "Extra time after kill"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|Autool"));
-    DREAD_REFLECTED_FIELD(f32, "fRandTimeFirstSpawnMin", 0x28, (DefaultValue, 3.0f), (ShowInDevConfig, true), (Description, "Min rand for first spawn wait time"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 1.0f), (InternalDevTag, "RegularEnemies|Autool"));
-    DREAD_REFLECTED_FIELD(f32, "fRandTimeFirstSpawnMax", 0x2c, (DefaultValue, 10.0f), (ShowInDevConfig, true), (Description, "Max rand for first spawn wait time"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 1.0f), (InternalDevTag, "RegularEnemies|Autool"));
-    DREAD_REFLECTED_FIELD(f32, "fBrakeDistance", 0x30, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinSpeed", 0x34, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxInclination", 0x38, (DefaultValue, 0.7f));
-    DREAD_REFLECTED_FIELD(f32, "fReachedDistance", 0x3c, (DefaultValue, 10.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAcceleration", 0x40, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMinAcceleration", 0x44, (DefaultValue, 0.8f));
-    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", 0x48, (DefaultValue, 800.0f), (ShowInDevConfig, true), (Description, "Motion speed"), (MinValue, 0.0f), (MaxValue, 5000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(bool, "bRepairEnabled", offsetof(CTunableCharClassAutoolAIComponent, bRepairEnabled), (DefaultValue, true), (ShowInDevConfig, true), (Description, "Repair points"), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(f32, "fExtraTimeAfterKill", offsetof(CTunableCharClassAutoolAIComponent, fExtraTimeAfterKill), (DefaultValue, 5.0f), (ShowInDevConfig, true), (Description, "Extra time after kill"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(f32, "fRandTimeFirstSpawnMin", offsetof(CTunableCharClassAutoolAIComponent, fRandTimeFirstSpawnMin), (DefaultValue, 3.0f), (ShowInDevConfig, true), (Description, "Min rand for first spawn wait time"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 1.0f), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(f32, "fRandTimeFirstSpawnMax", offsetof(CTunableCharClassAutoolAIComponent, fRandTimeFirstSpawnMax), (DefaultValue, 10.0f), (ShowInDevConfig, true), (Description, "Max rand for first spawn wait time"), (MinValue, 0.0f), (MaxValue, 1000.0f), (ControlFloatStep, 1.0f), (InternalDevTag, "RegularEnemies|Autool"));
+    DREAD_REFLECTED_FIELD(f32, "fBrakeDistance", offsetof(CTunableCharClassAutoolAIComponent, fBrakeDistance), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinSpeed", offsetof(CTunableCharClassAutoolAIComponent, fMinSpeed), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxInclination", offsetof(CTunableCharClassAutoolAIComponent, fMaxInclination), (DefaultValue, 0.7f));
+    DREAD_REFLECTED_FIELD(f32, "fReachedDistance", offsetof(CTunableCharClassAutoolAIComponent, fReachedDistance), (DefaultValue, 10.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAcceleration", offsetof(CTunableCharClassAutoolAIComponent, fMaxAcceleration), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMinAcceleration", offsetof(CTunableCharClassAutoolAIComponent, fMinAcceleration), (DefaultValue, 0.8f));
+    DREAD_REFLECTED_FIELD(f32, "fMotionSpeed", offsetof(CTunableCharClassAutoolAIComponent, fMotionSpeed), (DefaultValue, 800.0f), (ShowInDevConfig, true), (Description, "Motion speed"), (MinValue, 0.0f), (MaxValue, 5000.0f), (ControlFloatStep, 50.0f), (InternalDevTag, "RegularEnemies|Autool"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autool");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x50;
+bool CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassAutoolAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassAutoolAIComponent*>(obj)->~CTunableCharClassAutoolAIComponent(); }
+void* CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassAutoolAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -65,25 +63,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutoolAIComponent::CTunableCharClassAutoolAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassAutoolAIComponent
-namespace CCharClassAutoolAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x520;
+void CCharClassAutoolAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAutoolAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassAutoolAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAutoolAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutoolAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAutoolAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutoolAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassAutoolAIComponent*>(obj)->~CCharClassAutoolAIComponent(); }
+struct CCharClassAutoolAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAutoolAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassAutoolAIComponent
-DREAD_REFLECTED_CLASS(CCharClassAutoolAIComponent, CCharClassRobotAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutoolAIComponent, CCharClassRobotAIComponent);

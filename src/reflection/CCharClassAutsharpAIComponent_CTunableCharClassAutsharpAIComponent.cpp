@@ -9,46 +9,44 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassAutsharpAIComponent.h"
+#include "reflected/CCharClassAutsharpAIComponent/CTunableCharClassAutsharpAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent
-namespace CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent { extern bool refl_fields_added asm("g_unk_71726bf130"); }
-namespace CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726bf0f8"); }
-namespace CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003d18e8"); }
-namespace CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726bf130");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726bf0f8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003d18e8");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bCanBeSpawned", 0x21, (DefaultValue, true), (Description, "Autsharp can be spawned"));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToDetectMagnet", 0x24, (DefaultValue, 500.0f), (Description, "Distance to detect a magnet surface"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToPrepareExplosion", 0x28, (DefaultValue, 1.0f), (Description, "Time to prepare the explosion"));
-    DREAD_REFLECTED_FIELD(f32, "fRotationInc", 0x2c, (DefaultValue, 1.0f), (Description, "Rotation incrementation time"));
-    DREAD_REFLECTED_FIELD(f32, "fRotationMultiplier", 0x30, (DefaultValue, 2.0f), (Description, "Base rotation multiplier"));
+    DREAD_REFLECTED_FIELD(bool, "bCanBeSpawned", offsetof(CTunableCharClassAutsharpAIComponent, bCanBeSpawned), (DefaultValue, true), (Description, "Autsharp can be spawned"));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToDetectMagnet", offsetof(CTunableCharClassAutsharpAIComponent, fDistanceToDetectMagnet), (DefaultValue, 500.0f), (Description, "Distance to detect a magnet surface"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToPrepareExplosion", offsetof(CTunableCharClassAutsharpAIComponent, fTimeToPrepareExplosion), (DefaultValue, 1.0f), (Description, "Time to prepare the explosion"));
+    DREAD_REFLECTED_FIELD(f32, "fRotationInc", offsetof(CTunableCharClassAutsharpAIComponent, fRotationInc), (DefaultValue, 1.0f), (Description, "Rotation incrementation time"));
+    DREAD_REFLECTED_FIELD(f32, "fRotationMultiplier", offsetof(CTunableCharClassAutsharpAIComponent, fRotationMultiplier), (DefaultValue, 2.0f), (Description, "Base rotation multiplier"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Autsharp");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassAutsharpAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassAutsharpAIComponent*>(obj)->~CTunableCharClassAutsharpAIComponent(); }
+void* CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassAutsharpAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -59,38 +57,38 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutsharpAIComponent::CTunableCharClassAutsharpAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassAutsharpAIComponent
-namespace CCharClassAutsharpAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", 0x520, (DefaultValue, 20.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToExplosion", 0x524, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxRadiusExplosion", 0x528, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fDamageAutsharpExplosion", 0x52c, (DefaultValue, 20.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToPrepareExplosion", 0x530, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRotationAccelTime", 0x534, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRotationMultiplier", 0x538, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAccelIncrementation", 0x53c, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToDecelerate", 0x540, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpUpImpulse", 0x544, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fJumpFrontImpulse", 0x548, (DefaultValue, 100.0f));
-    DREAD_REFLECTED_FIELD(bool, "bIncrementRotationInJump", 0x54c, (DefaultValue, true));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAutsharpAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAutsharpAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fExplosionRadius", offsetof(CCharClassAutsharpAIComponent, fExplosionRadius), (DefaultValue, 20.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToExplosion", offsetof(CCharClassAutsharpAIComponent, fTimeToExplosion), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAtMaxRadiusExplosion", offsetof(CCharClassAutsharpAIComponent, fTimeAtMaxRadiusExplosion), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fDamageAutsharpExplosion", offsetof(CCharClassAutsharpAIComponent, fDamageAutsharpExplosion), (DefaultValue, 20.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToPrepareExplosion", offsetof(CCharClassAutsharpAIComponent, fTimeToPrepareExplosion), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRotationAccelTime", offsetof(CCharClassAutsharpAIComponent, fRotationAccelTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRotationMultiplier", offsetof(CCharClassAutsharpAIComponent, fRotationMultiplier), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAccelIncrementation", offsetof(CCharClassAutsharpAIComponent, fAccelIncrementation), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToDecelerate", offsetof(CCharClassAutsharpAIComponent, fTimeToDecelerate), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpUpImpulse", offsetof(CCharClassAutsharpAIComponent, fJumpUpImpulse), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fJumpFrontImpulse", offsetof(CCharClassAutsharpAIComponent, fJumpFrontImpulse), (DefaultValue, 100.0f));
+    DREAD_REFLECTED_FIELD(bool, "bIncrementRotationInJump", offsetof(CCharClassAutsharpAIComponent, bIncrementRotationInJump), (DefaultValue, true));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x550;
+bool CCharClassAutsharpAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAutsharpAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAutsharpAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAutsharpAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAutsharpAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassAutsharpAIComponent*>(obj)->~CCharClassAutsharpAIComponent(); }
+struct CCharClassAutsharpAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAutsharpAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassAutsharpAIComponent
-DREAD_REFLECTED_CLASS(CCharClassAutsharpAIComponent, CCharClassRobotAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAutsharpAIComponent, CCharClassRobotAIComponent);
+#pragma GCC diagnostic pop

@@ -9,65 +9,60 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCentralUnitCannonAIComponent.h"
+#include "reflected/CCharClassCentralUnitCannonAIComponent/CTunableCharClassCentralUnitCannonAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCentralUnitCannonAIComponent
-namespace CCharClassCentralUnitCannonAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x500;
+void CCharClassCentralUnitCannonAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassCentralUnitCannonAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassCentralUnitCannonAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCentralUnitCannonAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCentralUnitCannonAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCentralUnitCannonAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCentralUnitCannonAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassCentralUnitCannonAIComponent*>(obj)->~CCharClassCentralUnitCannonAIComponent(); }
+struct CCharClassCentralUnitCannonAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCentralUnitCannonAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCentralUnitCannonAIComponent
-DREAD_REFLECTED_CLASS(CCharClassCentralUnitCannonAIComponent, CCharClassAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitCannonAIComponent, CCharClassAIComponent);
 
 // CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent
-namespace CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent { extern bool refl_fields_added asm("g_unk_71726c32d8"); }
-namespace CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c32a0"); }
-namespace CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003ff338"); }
-namespace CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726c32d8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726c32a0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71003ff338");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpolationSpeed", 0x24, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(f32, "fAimAngleTolerance", 0x28, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fAttackPreparationTime", 0x2c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fAttackCooldownTime", 0x30, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAimAngleInterpolationSpeed", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAimAngleInterpolationSpeed), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(f32, "fAimAngleTolerance", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAimAngleTolerance), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fAttackPreparationTime", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAttackPreparationTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fAttackCooldownTime", offsetof(CTunableCharClassCentralUnitCannonAIComponent, fAttackCooldownTime), (DefaultValue, 1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CentralUnitCannon");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCentralUnitCannonAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassCentralUnitCannonAIComponent*>(obj)->~CTunableCharClassCentralUnitCannonAIComponent(); }
+void* CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCentralUnitCannonAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -78,5 +73,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitCannonAIComponent::CTunableCharClassCentralUnitCannonAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

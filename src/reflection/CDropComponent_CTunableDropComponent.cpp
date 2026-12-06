@@ -9,53 +9,51 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CDropComponent.h"
+#include "reflected/CDropComponent/CTunableDropComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CDropComponent::CTunableDropComponent
-namespace CDropComponent::CTunableDropComponent { extern bool refl_fields_added asm("g_unk_717271b6b0"); }
-namespace CDropComponent::CTunableDropComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_717271b668"); }
-namespace CDropComponent::CTunableDropComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007c1420"); }
-namespace CDropComponent::CTunableDropComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717271b6b0");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717271b668");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71007c1420");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CDropComponent::CTunableDropComponent::refl_AddAttributes(CClass*) {}
+void CDropComponent::CTunableDropComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fTimeToFade", 0x24, (DefaultValue, 1.5f));
-    DREAD_REFLECTED_FIELD(bool, "bUseCrazyWeaponBoostConfiguration", 0x28, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bForceNoDrop", 0x29, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bForceXParasiteDrop", 0x2a, (DefaultValue, false), (ShowInDevConfig, true), (Description, "Force X-Parasite drop"), (InternalDevTag, "General"));
-    DREAD_REFLECTED_FIELD(bool, "bForceXParasiteSelfSpawnLoop", 0x2b, (DefaultValue, false), (ShowInDevConfig, true), (Description, "Force X-Parasite self spawn loop"), (InternalDevTag, "General"));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreXParasiteDrop", 0x2c, (DefaultValue, false), (ShowInDevConfig, true), (Description, "Ignore X-Parasite drop"), (InternalDevTag, "General"));
-    DREAD_REFLECTED_FIELD(f32, "fLowHealthRuleMaxLife", 0x30, (DefaultValue, 50.0f), (Description, "When the entity that will receive drops is under this life (absolute value), the low health rule will apply"));
-    DREAD_REFLECTED_FIELD(f32, "fCriticalHealthRuleMaxLife", 0x34, (DefaultValue, 25.0f), (Description, "When the entity that will receive drops is under this life (absolute value), the critical health rule will apply"));
-    DREAD_REFLECTED_FIELD(bool, "bSkipCriticalHealthRuleTakingCurrentDropsIntoAccount", 0x38, (DefaultValue, true), (Description, "When under critical health, whether to stop applying its rule when current life plus current drops would make player leave low health zone"));
-    DREAD_REFLECTED_FIELD(bool, "bApplyLowHealthRuleCountingPreviousDrops", 0x39, (DefaultValue, true), (Description, "When under critical health, whether to force low health drops when current life plus current drops would make player leave low health zone"));
-    DREAD_REFLECTED_FIELD(f32, "fXParasiteOrangeReductionOnFullPowerBombAmmo", 0x3c, (DefaultValue, 0.5f), (Description, "When dropping X-Parasites, if Power Bomb ammo is full, reduce base orange parasite probability by this factor"));
-    DREAD_REFLECTED_FIELD(f32, "fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull", 0x40, (DefaultValue, 0.5f), (Description, "When dropping X-Parasite, if Power Bomb ammo is empty and other resources are full (life, missiles), alter orange parasite probability to be this relative value within the total parasite probabilities"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToFade", offsetof(CTunableDropComponent, fTimeToFade), (DefaultValue, 1.5f));
+    DREAD_REFLECTED_FIELD(bool, "bUseCrazyWeaponBoostConfiguration", offsetof(CTunableDropComponent, bUseCrazyWeaponBoostConfiguration), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bForceNoDrop", offsetof(CTunableDropComponent, bForceNoDrop), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bForceXParasiteDrop", offsetof(CTunableDropComponent, bForceXParasiteDrop), (DefaultValue, false), (ShowInDevConfig, true), (Description, "Force X-Parasite drop"), (InternalDevTag, "General"));
+    DREAD_REFLECTED_FIELD(bool, "bForceXParasiteSelfSpawnLoop", offsetof(CTunableDropComponent, bForceXParasiteSelfSpawnLoop), (DefaultValue, false), (ShowInDevConfig, true), (Description, "Force X-Parasite self spawn loop"), (InternalDevTag, "General"));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreXParasiteDrop", offsetof(CTunableDropComponent, bIgnoreXParasiteDrop), (DefaultValue, false), (ShowInDevConfig, true), (Description, "Ignore X-Parasite drop"), (InternalDevTag, "General"));
+    DREAD_REFLECTED_FIELD(f32, "fLowHealthRuleMaxLife", offsetof(CTunableDropComponent, fLowHealthRuleMaxLife), (DefaultValue, 50.0f), (Description, "When the entity that will receive drops is under this life (absolute value), the low health rule will apply"));
+    DREAD_REFLECTED_FIELD(f32, "fCriticalHealthRuleMaxLife", offsetof(CTunableDropComponent, fCriticalHealthRuleMaxLife), (DefaultValue, 25.0f), (Description, "When the entity that will receive drops is under this life (absolute value), the critical health rule will apply"));
+    DREAD_REFLECTED_FIELD(bool, "bSkipCriticalHealthRuleTakingCurrentDropsIntoAccount", offsetof(CTunableDropComponent, bSkipCriticalHealthRuleTakingCurrentDropsIntoAccount), (DefaultValue, true), (Description, "When under critical health, whether to stop applying its rule when current life plus current drops would make player leave low health zone"));
+    DREAD_REFLECTED_FIELD(bool, "bApplyLowHealthRuleCountingPreviousDrops", offsetof(CTunableDropComponent, bApplyLowHealthRuleCountingPreviousDrops), (DefaultValue, true), (Description, "When under critical health, whether to force low health drops when current life plus current drops would make player leave low health zone"));
+    DREAD_REFLECTED_FIELD(f32, "fXParasiteOrangeReductionOnFullPowerBombAmmo", offsetof(CTunableDropComponent, fXParasiteOrangeReductionOnFullPowerBombAmmo), (DefaultValue, 0.5f), (Description, "When dropping X-Parasites, if Power Bomb ammo is full, reduce base orange parasite probability by this factor"));
+    DREAD_REFLECTED_FIELD(f32, "fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull", offsetof(CTunableDropComponent, fXParasiteOrangeRelativeProbabilityOnOtherResourcesFull), (DefaultValue, 0.5f), (Description, "When dropping X-Parasite, if Power Bomb ammo is empty and other resources are full (life, missiles), alter orange parasite probability to be this relative value within the total parasite probabilities"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Drop");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x48;
+bool CDropComponent::CTunableDropComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDropComponent::CTunableDropComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDropComponent::CTunableDropComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableDropComponent*>(obj)->refl_GetDynamicClass(); }
+void CDropComponent::CTunableDropComponent::refl_CopyConstruct(void*, const void*) {}
+void CDropComponent::CTunableDropComponent::refl_MoveConstruct(void*, const void*) {}
+void CDropComponent::CTunableDropComponent::refl_Destroy(void* obj) { static_cast<CTunableDropComponent*>(obj)->~CTunableDropComponent(); }
+void* CDropComponent::CTunableDropComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CDropComponent::CTunableDropComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CDropComponent::CTunableDropComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableDropComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -66,24 +64,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CDropComponent::CTunableDropComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CDropComponent::CTunableDropComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CDropComponent::CTunableDropComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CDropComponent
-namespace CDropComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x178;
+void CDropComponent::refl_AddAttributes(CClass*) {}
+void CDropComponent::refl_AddFields(CClass*) {}
+bool CDropComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CDropComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CDropComponent::refl_TypeOf(const void* obj) { return *static_cast<const CDropComponent*>(obj)->refl_GetDynamicClass(); }
+void CDropComponent::refl_CopyConstruct(void*, const void*) {}
+void CDropComponent::refl_MoveConstruct(void*, const void*) {}
+void CDropComponent::refl_Destroy(void* obj) { static_cast<CDropComponent*>(obj)->~CDropComponent(); }
+void* CDropComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CDropComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CDropComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CDropComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -94,8 +90,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CDropComponent
-DREAD_REFLECTED_CLASS(CDropComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CDropComponent, CComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

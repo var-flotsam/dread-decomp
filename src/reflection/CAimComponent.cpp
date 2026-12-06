@@ -13,13 +13,11 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CAimComponent.h"
+#include "reflected/CAimComponent/CTunableAim.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
@@ -35,11 +33,12 @@ base::reflection::CTypedValue fn_7100354048(void* data, void* object, base::refl
 void fn_7100341120(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100354274(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71003540d8(CFunction* fn);
-namespace CAimComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sLaserFX", 0x4e0, (DefaultValue, "lasertarget"), (Description, "Laser target ID"));
-    DREAD_REFLECTED_FIELD(CStrId, "sAutoAimLaserFX", 0x4e8, (DefaultValue, "lasertargeautoaim"), (Description, "Autoaim laser target ID"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CAimComponent::refl_AddAttributes(CClass*) {}
+void CAimComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sLaserFX", offsetof(CAimComponent, sLaserFX), (DefaultValue, "lasertarget"), (Description, "Laser target ID"));
+    DREAD_REFLECTED_FIELD(CStrId, "sAutoAimLaserFX", offsetof(CAimComponent, sAutoAimLaserFX), (DefaultValue, "lasertargeautoaim"), (Description, "Autoaim laser target ID"));
     DREAD_REFLECTED_FUNCTION_OF("_m_bAutoAimActive_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100353e98);
     DREAD_REFLECTED_FUNCTION("_m_bAutoAimActive_SetterFunction")
         fn_7100340cac(fn, "_m_bAutoAimActive_SetterFunction");
@@ -61,71 +60,70 @@ void refl_AddFields(CClass* cls) {
         fn_71003540d8(fn);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x998;
+bool CAimComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CAimComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CAimComponent::refl_TypeOf(const void* obj) { return *static_cast<const CAimComponent*>(obj)->refl_GetDynamicClass(); }
+void CAimComponent::refl_Destroy(void* obj) { static_cast<CAimComponent*>(obj)->~CAimComponent(); }
+struct CAimComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CAimComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CAimComponent
-DREAD_REFLECTED_CLASS(CAimComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CAimComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // CAimComponent::CTunableAim
-namespace CAimComponent::CTunableAim { extern bool refl_fields_added asm("g_unk_71726b1500"); }
-namespace CAimComponent::CTunableAim { extern base::tunable::CTunable refl_tunable asm("g_unk_71726b1438"); }
-namespace CAimComponent::CTunableAim { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100342780"); }
-namespace CAimComponent::CTunableAim {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726b1500");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726b1438");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100342780");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CAimComponent::CTunableAim::refl_AddAttributes(CClass*) {}
+void CAimComponent::CTunableAim::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserLockedColor0", 0x24, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (Description, "Laser locked constat 0"));
-    DREAD_REFLECTED_FIELD(f32, "fLaserLockedAlpha0", 0x30, (DefaultValue, 0.75f), (Description, "Laser locked constat 0 Alpha"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserUnlockedColor0", 0x34, (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (Description, "Laser unlocked constat 0"));
-    DREAD_REFLECTED_FIELD(f32, "fLaserUnlockedAlpha0", 0x40, (DefaultValue, 0.45f), (Description, "Laser unlocked constat 0 Alpha"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserLockedColor2", 0x44, (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Laser locked constat 2"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserUnlockedColor2", 0x50, (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Laser unlocked constat 2"));
-    DREAD_REFLECTED_FIELD(f32, "fLaserLockedScale", 0x5c, (DefaultValue, 2.0f), (Description, "Laser locked scale"));
-    DREAD_REFLECTED_FIELD(f32, "fLaserUnlockedScale", 0x60, (DefaultValue, 1.0f), (Description, "Laser unlocked scale"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserLockedColor0", 0x64, (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 1.0f}), (Description, "Grapple Laser locked constat 0"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserUnlockedColor0", 0x70, (DefaultValue, base::math::CVector3D{0.0f, 0.5f, 1.0f}), (Description, "Grapple Laser unlocked constat 0"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserLockedColor2", 0x7c, (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Grapple Laser locked constat 2"));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserUnlockedColor2", 0x88, (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Grapple Laser unlocked constat 2"));
-    DREAD_REFLECTED_FIELD(bool, "bAutoLockOnForceAutoGrapple", 0x94, (DefaultValue, false), (Description, "AutoLockOn after melee success force Auto Grapple"));
-    DREAD_REFLECTED_FIELD(f32, "fEndForceFullyChargedTime", 0x98, (DefaultValue, 0.4f));
-    DREAD_REFLECTED_FIELD(f32, "fWalkToRunInputSize", 0x9c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fRunToWalkInputSize", 0xa0, (DefaultValue, 0.8f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontUp", 0xa4, (DefaultValue, 0.7853982f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontUpUp", 0xa8, (DefaultValue, 1.3744467f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontUpDown", 0xac, (DefaultValue, 0.3926991f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontDown", 0xb0, (DefaultValue, -0.7853982f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontDownUp", 0xb4, (DefaultValue, -0.3926991f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontDownDown", 0xb8, (DefaultValue, -1.1780972f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontLockUp", 0xbc, (DefaultValue, 0.19634955f));
-    DREAD_REFLECTED_FIELD(f32, "fFrontLockDown", 0xc0, (DefaultValue, -0.19634955f));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserLockedColor0", offsetof(CTunableAim, vLaserLockedColor0), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (Description, "Laser locked constat 0"));
+    DREAD_REFLECTED_FIELD(f32, "fLaserLockedAlpha0", offsetof(CTunableAim, fLaserLockedAlpha0), (DefaultValue, 0.75f), (Description, "Laser locked constat 0 Alpha"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserUnlockedColor0", offsetof(CTunableAim, vLaserUnlockedColor0), (DefaultValue, base::math::CVector3D{1.0f, 0.0f, 0.0f}), (Description, "Laser unlocked constat 0"));
+    DREAD_REFLECTED_FIELD(f32, "fLaserUnlockedAlpha0", offsetof(CTunableAim, fLaserUnlockedAlpha0), (DefaultValue, 0.45f), (Description, "Laser unlocked constat 0 Alpha"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserLockedColor2", offsetof(CTunableAim, vLaserLockedColor2), (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Laser locked constat 2"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLaserUnlockedColor2", offsetof(CTunableAim, vLaserUnlockedColor2), (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Laser unlocked constat 2"));
+    DREAD_REFLECTED_FIELD(f32, "fLaserLockedScale", offsetof(CTunableAim, fLaserLockedScale), (DefaultValue, 2.0f), (Description, "Laser locked scale"));
+    DREAD_REFLECTED_FIELD(f32, "fLaserUnlockedScale", offsetof(CTunableAim, fLaserUnlockedScale), (DefaultValue, 1.0f), (Description, "Laser unlocked scale"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserLockedColor0", offsetof(CTunableAim, vGrappleLaserLockedColor0), (DefaultValue, base::math::CVector3D{0.0f, 1.0f, 1.0f}), (Description, "Grapple Laser locked constat 0"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserUnlockedColor0", offsetof(CTunableAim, vGrappleLaserUnlockedColor0), (DefaultValue, base::math::CVector3D{0.0f, 0.5f, 1.0f}), (Description, "Grapple Laser unlocked constat 0"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserLockedColor2", offsetof(CTunableAim, vGrappleLaserLockedColor2), (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Grapple Laser locked constat 2"));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vGrappleLaserUnlockedColor2", offsetof(CTunableAim, vGrappleLaserUnlockedColor2), (DefaultValue, base::math::CVector3D{0.3f, 0.3f, 0.3f}), (Description, "Grapple Laser unlocked constat 2"));
+    DREAD_REFLECTED_FIELD(bool, "bAutoLockOnForceAutoGrapple", offsetof(CTunableAim, bAutoLockOnForceAutoGrapple), (DefaultValue, false), (Description, "AutoLockOn after melee success force Auto Grapple"));
+    DREAD_REFLECTED_FIELD(f32, "fEndForceFullyChargedTime", offsetof(CTunableAim, fEndForceFullyChargedTime), (DefaultValue, 0.4f));
+    DREAD_REFLECTED_FIELD(f32, "fWalkToRunInputSize", offsetof(CTunableAim, fWalkToRunInputSize), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fRunToWalkInputSize", offsetof(CTunableAim, fRunToWalkInputSize), (DefaultValue, 0.8f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontUp", offsetof(CTunableAim, fFrontUp), (DefaultValue, 0.7853982f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontUpUp", offsetof(CTunableAim, fFrontUpUp), (DefaultValue, 1.3744467f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontUpDown", offsetof(CTunableAim, fFrontUpDown), (DefaultValue, 0.3926991f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontDown", offsetof(CTunableAim, fFrontDown), (DefaultValue, -0.7853982f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontDownUp", offsetof(CTunableAim, fFrontDownUp), (DefaultValue, -0.3926991f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontDownDown", offsetof(CTunableAim, fFrontDownDown), (DefaultValue, -1.1780972f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontLockUp", offsetof(CTunableAim, fFrontLockUp), (DefaultValue, 0.19634955f));
+    DREAD_REFLECTED_FIELD(f32, "fFrontLockDown", offsetof(CTunableAim, fFrontLockDown), (DefaultValue, -0.19634955f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Aim");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xc8;
+bool CAimComponent::CTunableAim::refl_Equals(const void*, const void*) { return false; }
+s32 CAimComponent::CTunableAim::refl_Hash() { return -1; }
+const base::reflection::CType& CAimComponent::CTunableAim::refl_TypeOf(const void* obj) { return *static_cast<const CTunableAim*>(obj)->refl_GetDynamicClass(); }
+void CAimComponent::CTunableAim::refl_CopyConstruct(void*, const void*) {}
+void CAimComponent::CTunableAim::refl_MoveConstruct(void*, const void*) {}
+void CAimComponent::CTunableAim::refl_Destroy(void* obj) { static_cast<CTunableAim*>(obj)->~CTunableAim(); }
+void* CAimComponent::CTunableAim::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CAimComponent::CTunableAim::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CAimComponent::CTunableAim::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableAim);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -136,8 +134,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CAimComponent::CTunableAim
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CAimComponent::CTunableAim, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CAimComponent::CTunableAim, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

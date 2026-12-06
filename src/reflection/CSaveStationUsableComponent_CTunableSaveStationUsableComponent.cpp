@@ -9,42 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CSaveStationUsableComponent.h"
+#include "reflected/CSaveStationUsableComponent/CTunableSaveStationUsableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CSaveStationUsableComponent::CTunableSaveStationUsableComponent
-namespace CSaveStationUsableComponent::CTunableSaveStationUsableComponent { extern bool refl_fields_added asm("g_unk_7172751140"); }
-namespace CSaveStationUsableComponent::CTunableSaveStationUsableComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_7172751118"); }
-namespace CSaveStationUsableComponent::CTunableSaveStationUsableComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a8940c"); }
-namespace CSaveStationUsableComponent::CTunableSaveStationUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172751140");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172751118");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a8940c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_AddAttributes(CClass*) {}
+void CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fTimeMaxSaveInteract", 0x24, (DefaultValue, 0.5f), (Description, "Max time save station interact"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeMaxSaveInteract", offsetof(CTunableSaveStationUsableComponent, fTimeMaxSaveInteract), (DefaultValue, 0.5f), (Description, "Max time save station interact"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SaveStationUsableComponent");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSaveStationUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_Destroy(void* obj) { static_cast<CTunableSaveStationUsableComponent*>(obj)->~CTunableSaveStationUsableComponent(); }
+void* CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSaveStationUsableComponent::CTunableSaveStationUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSaveStationUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,24 +53,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSaveStationUsableComponent::CTunableSaveStationUsableComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSaveStationUsableComponent::CTunableSaveStationUsableComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSaveStationUsableComponent::CTunableSaveStationUsableComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CSaveStationUsableComponent
-namespace CSaveStationUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x570;
+void CSaveStationUsableComponent::refl_AddAttributes(CClass*) {}
+void CSaveStationUsableComponent::refl_AddFields(CClass*) {}
+bool CSaveStationUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CSaveStationUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CSaveStationUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CSaveStationUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CSaveStationUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CSaveStationUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CSaveStationUsableComponent::refl_Destroy(void* obj) { static_cast<CSaveStationUsableComponent*>(obj)->~CSaveStationUsableComponent(); }
+void* CSaveStationUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSaveStationUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSaveStationUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CSaveStationUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -83,8 +79,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSaveStationUsableComponent
-DREAD_REFLECTED_CLASS(CSaveStationUsableComponent, CUsableComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CSaveStationUsableComponent, CUsableComponent);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

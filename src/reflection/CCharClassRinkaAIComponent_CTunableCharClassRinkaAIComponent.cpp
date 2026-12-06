@@ -9,46 +9,44 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassRinkaAIComponent.h"
+#include "reflected/CCharClassRinkaAIComponent/CTunableCharClassRinkaAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent
-namespace CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent { extern bool refl_fields_added asm("g_unk_71726fc750"); }
-namespace CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726fc718"); }
-namespace CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710065c5ac"); }
-namespace CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726fc750");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726fc718");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_710065c5ac");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fInitialScale", 0x24, (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Rinka initial scale"), (MinValue, 0.0f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalDevTag, "MidBosses"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToMaxScale", 0x28, (DefaultValue, 0.3f), (ShowInDevConfig, true), (Description, "Rinka time to max scale"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "MidBosses"));
-    DREAD_REFLECTED_FIELD(f32, "fATypeMotionSpeed", 0x2c, (DefaultValue, 400.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type A speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
-    DREAD_REFLECTED_FIELD(f32, "fBTypeMotionSpeed", 0x30, (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type B speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
-    DREAD_REFLECTED_FIELD(f32, "fCTypeMotionSpeed", 0x34, (DefaultValue, 400.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type C speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fInitialScale", offsetof(CTunableCharClassRinkaAIComponent, fInitialScale), (DefaultValue, 0.1f), (ShowInDevConfig, true), (Description, "Rinka initial scale"), (MinValue, 0.0f), (MaxValue, 1.0f), (ControlFloatStep, 0.05f), (InternalDevTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToMaxScale", offsetof(CTunableCharClassRinkaAIComponent, fTimeToMaxScale), (DefaultValue, 0.3f), (ShowInDevConfig, true), (Description, "Rinka time to max scale"), (MinValue, 0.0f), (MaxValue, 10.0f), (ControlFloatStep, 0.1f), (InternalDevTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fATypeMotionSpeed", offsetof(CTunableCharClassRinkaAIComponent, fATypeMotionSpeed), (DefaultValue, 400.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type A speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fBTypeMotionSpeed", offsetof(CTunableCharClassRinkaAIComponent, fBTypeMotionSpeed), (DefaultValue, 800.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type B speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(f32, "fCTypeMotionSpeed", offsetof(CTunableCharClassRinkaAIComponent, fCTypeMotionSpeed), (DefaultValue, 400.0f), (ShowInConfig, true), (ShowInDevConfig, true), (Description, "Rinka Type C speed"), (MinValue, 0.0f), (MaxValue, 10000.0f), (ControlFloatStep, 10.0f), (InternalTag, "MidBosses"), (InternalDevTag, "MidBosses"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Rinka");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassRinkaAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassRinkaAIComponent*>(obj)->~CTunableCharClassRinkaAIComponent(); }
+void* CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassRinkaAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -59,25 +57,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassRinkaAIComponent
-namespace CCharClassRinkaAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x500;
+void CCharClassRinkaAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassRinkaAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassRinkaAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassRinkaAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassRinkaAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassRinkaAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassRinkaAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassRinkaAIComponent*>(obj)->~CCharClassRinkaAIComponent(); }
+struct CCharClassRinkaAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassRinkaAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassRinkaAIComponent
-DREAD_REFLECTED_CLASS(CCharClassRinkaAIComponent, CCharClassAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaAIComponent, CCharClassAIComponent);

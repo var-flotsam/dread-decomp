@@ -9,23 +9,22 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassTweakPlayRateTrack.h"
+#include "reflected/CCharClassTweakPlayRateTrack/CTunableCharClassTweakPlayRateTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack
-namespace CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack { extern bool refl_fields_added asm("g_unk_7172790ab8"); }
-namespace CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack { extern base::tunable::CTunable refl_tunable asm("g_unk_7172790a08"); }
-namespace CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100c611bc"); }
-namespace CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172790ab8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172790a08");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100c611bc");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_AddAttributes(CClass*) {}
+void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
@@ -35,54 +34,53 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed2", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed1", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed2", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(f32, "fPlayRateFactor", 0x24, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fMagnetWallRunUp", 0x28, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move up"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fMagnetWallRunDown", 0x2c, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move down"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fMagnetCeilingRun", 0x30, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet ceiling move"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fStealthMagnetWallRunUp", 0x34, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move up with OC enabled"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fStealthMagnetWallRunDown", 0x38, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move down with OC enabled"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fStealthMagnetCeilingRun", 0x3c, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet ceiling move with OC enabled"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fShinesparkChargeExtensionFactor", 0x40, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Shinespark charge pose modifier"), (MinValue, 0.05f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
-    DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed0", 0x44, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Commander ultimate grab speed 0"), (MinValue, 1.0f), (MaxValue, 100.0f), (ControlFloatStep, 1.0f), (InternalTag, "Bosses"));
-    DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed0", 0x48, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "CWX ultimate grab speed 0"), (MinValue, 1.0f), (MaxValue, 100.0f), (ControlFloatStep, 1.0f), (InternalTag, "Bosses"));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp01FallSpeed", 0x4c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp02FallSpeed", 0x50, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp03FallSpeed", 0x54, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp04FallSpeed", 0x58, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp05FallSpeed", 0x5c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp06FallSpeed", 0x60, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp07FallSpeed", 0x64, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp08FallSpeed", 0x68, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp09FallSpeed", 0x6c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fOpticCamouflageSpeed", 0x70, (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Walking speed"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "OpticCamouflage"));
-    DREAD_REFLECTED_FIELD(f32, "fKraidPistonMoveUpSpeed", 0x74, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fGoliathSpeed", 0x78, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fChozoCommanderCommanderXSpeed", 0x7c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossLavaCarpetSpeed", 0x80, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedLeftUp", 0x84, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedLeftDown", 0x88, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedRightUp", 0x8c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedRightDown", 0x90, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEmmyTunnelWalk", 0x94, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMeleeSpeed", 0xa0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEmmyStaggerRecoverySpeed", 0xa4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fEmmyStaggerRecoveryTurnSpeed", 0xa8, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fCantFireBufferedInput", 0x98, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fScorpiusRegereratingMaskAction", 0xac, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fScorpiusHeadBlendSpeed", 0x9c, (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPlayRateFactor", offsetof(CTunableCharClassTweakPlayRateTrack, fPlayRateFactor), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fMagnetWallRunUp", offsetof(CTunableCharClassTweakPlayRateTrack, fMagnetWallRunUp), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move up"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fMagnetWallRunDown", offsetof(CTunableCharClassTweakPlayRateTrack, fMagnetWallRunDown), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move down"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fMagnetCeilingRun", offsetof(CTunableCharClassTweakPlayRateTrack, fMagnetCeilingRun), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet ceiling move"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fStealthMagnetWallRunUp", offsetof(CTunableCharClassTweakPlayRateTrack, fStealthMagnetWallRunUp), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move up with OC enabled"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fStealthMagnetWallRunDown", offsetof(CTunableCharClassTweakPlayRateTrack, fStealthMagnetWallRunDown), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet wall move down with OC enabled"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fStealthMagnetCeilingRun", offsetof(CTunableCharClassTweakPlayRateTrack, fStealthMagnetCeilingRun), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Magnet ceiling move with OC enabled"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fShinesparkChargeExtensionFactor", offsetof(CTunableCharClassTweakPlayRateTrack, fShinesparkChargeExtensionFactor), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Shinespark charge pose modifier"), (MinValue, 0.05f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "Animation"));
+    DREAD_REFLECTED_FIELD(f32, "fCommanderUltimateGrabSpeed0", offsetof(CTunableCharClassTweakPlayRateTrack, fCommanderUltimateGrabSpeed0), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Commander ultimate grab speed 0"), (MinValue, 1.0f), (MaxValue, 100.0f), (ControlFloatStep, 1.0f), (InternalTag, "Bosses"));
+    DREAD_REFLECTED_FIELD(f32, "fWarriorXUltimateGrabSpeed0", offsetof(CTunableCharClassTweakPlayRateTrack, fWarriorXUltimateGrabSpeed0), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "CWX ultimate grab speed 0"), (MinValue, 1.0f), (MaxValue, 100.0f), (ControlFloatStep, 1.0f), (InternalTag, "Bosses"));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp01FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp01FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp02FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp02FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp03FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp03FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp04FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp04FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp05FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp05FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp06FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp06FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp07FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp07FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp08FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp08FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fHydrogigaPolyp09FallSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fHydrogigaPolyp09FallSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fOpticCamouflageSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fOpticCamouflageSpeed), (DefaultValue, 1.0f), (ShowInConfig, true), (Description, "Walking speed"), (MinValue, 0.1f), (MaxValue, 2.0f), (ControlFloatStep, 0.05f), (InternalTag, "OpticCamouflage"));
+    DREAD_REFLECTED_FIELD(f32, "fKraidPistonMoveUpSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fKraidPistonMoveUpSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fGoliathSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fGoliathSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fChozoCommanderCommanderXSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fChozoCommanderCommanderXSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossLavaCarpetSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fCooldownXBossLavaCarpetSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedLeftUp", offsetof(CTunableCharClassTweakPlayRateTrack, fCooldownXBossMoveArmSpeedLeftUp), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedLeftDown", offsetof(CTunableCharClassTweakPlayRateTrack, fCooldownXBossMoveArmSpeedLeftDown), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedRightUp", offsetof(CTunableCharClassTweakPlayRateTrack, fCooldownXBossMoveArmSpeedRightUp), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCooldownXBossMoveArmSpeedRightDown", offsetof(CTunableCharClassTweakPlayRateTrack, fCooldownXBossMoveArmSpeedRightDown), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEmmyTunnelWalk", offsetof(CTunableCharClassTweakPlayRateTrack, fEmmyTunnelWalk), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMeleeSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fMeleeSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEmmyStaggerRecoverySpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fEmmyStaggerRecoverySpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fEmmyStaggerRecoveryTurnSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fEmmyStaggerRecoveryTurnSpeed), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fCantFireBufferedInput", offsetof(CTunableCharClassTweakPlayRateTrack, fCantFireBufferedInput), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fScorpiusRegereratingMaskAction", offsetof(CTunableCharClassTweakPlayRateTrack, fScorpiusRegereratingMaskAction), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fScorpiusHeadBlendSpeed", offsetof(CTunableCharClassTweakPlayRateTrack, fScorpiusHeadBlendSpeed), (DefaultValue, 1.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb0;
+bool CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassTweakPlayRateTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_CopyConstruct(void*, const void*) {}
+void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_MoveConstruct(void*, const void*) {}
+void CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Destroy(void* obj) { static_cast<CTunableCharClassTweakPlayRateTrack*>(obj)->~CTunableCharClassTweakPlayRateTrack(); }
+void* CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassTweakPlayRateTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -93,27 +91,25 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassTweakPlayRateTrack
-namespace CCharClassTweakPlayRateTrack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassTweakPlayRateTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Use Tunable Play Rate");
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::TrackGroup(), CStrId("Animation", true));
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableId", 0x18, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Tunable within CTunableCharClassTweakPlayRateTrack to use when modifying play rate. Uses default tunable when not found"));
+void CCharClassTweakPlayRateTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableId", offsetof(CCharClassTweakPlayRateTrack, sTunableId), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Tunable within CTunableCharClassTweakPlayRateTrack to use when modifying play rate. Uses default tunable when not found"));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x20;
+bool CCharClassTweakPlayRateTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassTweakPlayRateTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassTweakPlayRateTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassTweakPlayRateTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassTweakPlayRateTrack::refl_Destroy(void* obj) { static_cast<CCharClassTweakPlayRateTrack*>(obj)->~CCharClassTweakPlayRateTrack(); }
+struct CCharClassTweakPlayRateTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassTweakPlayRateTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -122,5 +118,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassTweakPlayRateTrack
-DREAD_REFLECTED_CLASS(CCharClassTweakPlayRateTrack, base::global::timeline::CTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakPlayRateTrack, base::global::timeline::CTrack);
+#pragma GCC diagnostic pop

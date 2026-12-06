@@ -13,53 +13,51 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CLogicDroppedItemManager/CTunableDroppableBillboard.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CLogicDroppedItemManager::CTunableDroppableBillboard
-namespace CLogicDroppedItemManager::CTunableDroppableBillboard { extern bool refl_fields_added asm("g_unk_71727c1320"); }
+extern bool refl_fields_added asm("g_unk_71727c1320");
 base::reflection::CTypedValue fn_7100e2f79c(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e20c1c(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_7100e2f894(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100e20d98(CFunction* fn, const char* name);
-namespace CLogicDroppedItemManager::CTunableDroppableBillboard { extern base::tunable::CTunable refl_tunable asm("g_unk_71727c10c8"); }
-namespace CLogicDroppedItemManager::CTunableDroppableBillboard { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e20f14"); }
-namespace CLogicDroppedItemManager::CTunableDroppableBillboard {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727c10c8");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100e20f14");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_AddAttributes(CClass*) {}
+void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fSpawnSpeedFactor", 0x24, (DefaultValue, 2.0f), (Description, "Speed factor related with the distance"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxSpawnVelocity", 0x28, (DefaultValue, 300.0f), (Description, "Max velocity in the dispersion"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeAlive", 0x2c, (DefaultValue, 7.0f), (Description, "Max time alive"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXMaxTimeAlive", 0x30, (DefaultValue, 60.0f), (Description, "Max time alive for Mini-X parasites"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToStartBlinking", 0x34, (DefaultValue, 4.5f), (Description, "Time to start disappear"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXTimeToStartBlinking", 0x38, (DefaultValue, 57.5f), (Description, "Time to start disappear for Mini-X parasites"));
-    DREAD_REFLECTED_FIELD(f32, "fBlinkPeriod", 0x3c, (DefaultValue, 0.25f), (Description, "Period of time visible and invisible"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxSqrDistanceToAbsorb", 0x40, (DefaultValue, 1690000.0f), (Description, "Square distance to absorb items around Samus by using charge beam"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeAmount", 0x44, (DefaultValue, 10.0f), (Description, "Incremented amount when Samus gets a life item"));
-    DREAD_REFLECTED_FIELD(f32, "fLifeBigAmount", 0x48, (DefaultValue, 20.0f), (Description, "Incremented amount when Samus gets a big life item"));
-    DREAD_REFLECTED_FIELD(f32, "fMissileAmount", 0x4c, (DefaultValue, 5.0f), (Description, "Incremented amount when Samus gets a missile item"));
-    DREAD_REFLECTED_FIELD(f32, "fMissileBigAmount", 0x50, (DefaultValue, 10.0f), (Description, "Incremented amount when Samus gets a big missile item"));
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombAmount", 0x54, (DefaultValue, 1.0f), (Description, "Incremented amount when Samus gets a power bomb item"));
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombBigAmount", 0x58, (DefaultValue, 3.0f), (Description, "Incremented amount when Samus gets a big power bomb item"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXLifeAmount", 0x5c, (DefaultValue, 5.0f), (Description, "Incremented amount when Samus gets a Mini-X that replenishes life"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXMissileAmount", 0x60, (DefaultValue, 1.0f), (Description, "Incremented amount when Samus gets a Mini-X that replenishes missile ammo"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeSpawning", 0x64, (DefaultValue, 0.8f), (Description, "Time to expand the item after it is dropped"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeSpawningMelee", 0x68, (DefaultValue, 0.3f), (Description, "Time to expand the item after it is dropped"));
-    DREAD_REFLECTED_FIELD(f32, "fTimeToBeCollectible", 0x6c, (DefaultValue, 0.15f), (Description, "Time to can be collected"));
-    DREAD_REFLECTED_FIELD(f32, "fDropsRelaxMovementSize", 0x70, (DefaultValue, 0.0f), (Description, "When drops move, this is the amplitude of the movement"));
-    DREAD_REFLECTED_FIELD(s32, "iDropsRelaxMovementAnimationFrames", 0x74, (DefaultValue, 0), (Description, "When drops move, this is the length of the animation in frames"));
-    DREAD_REFLECTED_FIELD(bool, "bDropsDoRelaxMovement", 0x78, (DefaultValue, false), (Description, "Whether drops perform a small movement while in place"));
-    DREAD_REFLECTED_FIELD(bool, "bAbsorbDissolvingPickables", 0x79, (DefaultValue, false), (Description, "Whether player can absorb pickables that have started their dissolution process"));
+    DREAD_REFLECTED_FIELD(f32, "fSpawnSpeedFactor", offsetof(CTunableDroppableBillboard, fSpawnSpeedFactor), (DefaultValue, 2.0f), (Description, "Speed factor related with the distance"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxSpawnVelocity", offsetof(CTunableDroppableBillboard, fMaxSpawnVelocity), (DefaultValue, 300.0f), (Description, "Max velocity in the dispersion"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeAlive", offsetof(CTunableDroppableBillboard, fMaxTimeAlive), (DefaultValue, 7.0f), (Description, "Max time alive"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXMaxTimeAlive", offsetof(CTunableDroppableBillboard, fMiniXMaxTimeAlive), (DefaultValue, 60.0f), (Description, "Max time alive for Mini-X parasites"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToStartBlinking", offsetof(CTunableDroppableBillboard, fTimeToStartBlinking), (DefaultValue, 4.5f), (Description, "Time to start disappear"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXTimeToStartBlinking", offsetof(CTunableDroppableBillboard, fMiniXTimeToStartBlinking), (DefaultValue, 57.5f), (Description, "Time to start disappear for Mini-X parasites"));
+    DREAD_REFLECTED_FIELD(f32, "fBlinkPeriod", offsetof(CTunableDroppableBillboard, fBlinkPeriod), (DefaultValue, 0.25f), (Description, "Period of time visible and invisible"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxSqrDistanceToAbsorb", offsetof(CTunableDroppableBillboard, fMaxSqrDistanceToAbsorb), (DefaultValue, 1690000.0f), (Description, "Square distance to absorb items around Samus by using charge beam"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeAmount", offsetof(CTunableDroppableBillboard, fLifeAmount), (DefaultValue, 10.0f), (Description, "Incremented amount when Samus gets a life item"));
+    DREAD_REFLECTED_FIELD(f32, "fLifeBigAmount", offsetof(CTunableDroppableBillboard, fLifeBigAmount), (DefaultValue, 20.0f), (Description, "Incremented amount when Samus gets a big life item"));
+    DREAD_REFLECTED_FIELD(f32, "fMissileAmount", offsetof(CTunableDroppableBillboard, fMissileAmount), (DefaultValue, 5.0f), (Description, "Incremented amount when Samus gets a missile item"));
+    DREAD_REFLECTED_FIELD(f32, "fMissileBigAmount", offsetof(CTunableDroppableBillboard, fMissileBigAmount), (DefaultValue, 10.0f), (Description, "Incremented amount when Samus gets a big missile item"));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombAmount", offsetof(CTunableDroppableBillboard, fPowerBombAmount), (DefaultValue, 1.0f), (Description, "Incremented amount when Samus gets a power bomb item"));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombBigAmount", offsetof(CTunableDroppableBillboard, fPowerBombBigAmount), (DefaultValue, 3.0f), (Description, "Incremented amount when Samus gets a big power bomb item"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXLifeAmount", offsetof(CTunableDroppableBillboard, fMiniXLifeAmount), (DefaultValue, 5.0f), (Description, "Incremented amount when Samus gets a Mini-X that replenishes life"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXMissileAmount", offsetof(CTunableDroppableBillboard, fMiniXMissileAmount), (DefaultValue, 1.0f), (Description, "Incremented amount when Samus gets a Mini-X that replenishes missile ammo"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeSpawning", offsetof(CTunableDroppableBillboard, fTimeSpawning), (DefaultValue, 0.8f), (Description, "Time to expand the item after it is dropped"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeSpawningMelee", offsetof(CTunableDroppableBillboard, fTimeSpawningMelee), (DefaultValue, 0.3f), (Description, "Time to expand the item after it is dropped"));
+    DREAD_REFLECTED_FIELD(f32, "fTimeToBeCollectible", offsetof(CTunableDroppableBillboard, fTimeToBeCollectible), (DefaultValue, 0.15f), (Description, "Time to can be collected"));
+    DREAD_REFLECTED_FIELD(f32, "fDropsRelaxMovementSize", offsetof(CTunableDroppableBillboard, fDropsRelaxMovementSize), (DefaultValue, 0.0f), (Description, "When drops move, this is the amplitude of the movement"));
+    DREAD_REFLECTED_FIELD(s32, "iDropsRelaxMovementAnimationFrames", offsetof(CTunableDroppableBillboard, iDropsRelaxMovementAnimationFrames), (DefaultValue, 0), (Description, "When drops move, this is the length of the animation in frames"));
+    DREAD_REFLECTED_FIELD(bool, "bDropsDoRelaxMovement", offsetof(CTunableDroppableBillboard, bDropsDoRelaxMovement), (DefaultValue, false), (Description, "Whether drops perform a small movement while in place"));
+    DREAD_REFLECTED_FIELD(bool, "bAbsorbDissolvingPickables", offsetof(CTunableDroppableBillboard, bAbsorbDissolvingPickables), (DefaultValue, false), (Description, "Whether player can absorb pickables that have started their dissolution process"));
     DREAD_REFLECTED_FUNCTION_OF("_m_fDefaultAttractionDistanceCm_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100e2f79c);
     DREAD_REFLECTED_FUNCTION("_m_fDefaultAttractionDistanceCm_SetterFunction")
         fn_7100e20c1c(fn, "_m_fDefaultAttractionDistanceCm_SetterFunction");
@@ -68,37 +66,36 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_fMiniXAttractionDistanceCm_SetterFunction")
         fn_7100e20d98(fn, "_m_fMiniXAttractionDistanceCm_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fMiniXAttractionDistanceCm", (DefaultValue, 100.0f), (Description, "Distance, in centimeters, from which a Mini-X will start to be attracted"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXGreenMotionScale", 0x7c, (DefaultValue, 1.0f), (Description, "Multiplier to Green Mini-X movement"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXYellowMotionScale", 0x80, (DefaultValue, 1.0f), (Description, "Multiplier to Yellow Mini-X movement"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXScaleMinFactor", 0x84, (DefaultValue, 0.0f), (Description, "Mini-X get smaller and bigger in their animation, this is how smaller"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXScaleMaxFactor", 0x88, (DefaultValue, 0.0f), (Description, "Mini-X get smaller and bigger in their animation, this is how bigger"));
-    DREAD_REFLECTED_FIELD(f32, "fMiniXScaleFrequency", 0x8c, (DefaultValue, 1.0f), (Description, "Mini-X get smaller and bigger in their animation, this is how many times it happens in the full animation"));
-    DREAD_REFLECTED_FIELD(u32, "uMiniXSmallGroupMaxSize", 0x90, (DefaultValue, u32(0x2u)), (Description, "Maximum size of a group of MiniX to be considered of small size"));
-    DREAD_REFLECTED_FIELD(u32, "uMiniXMediumGroupMaxSize", 0x94, (DefaultValue, u32(0x5u)), (Description, "Maximum size of a group of MiniX to be considered of medium size"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXAbsorbSmallGroupPresetName", 0x98, (DefaultValue, ""), (Description, "Name of the preset to play for the absorb event for small groups"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXAbsorbMediumGroupPresetName", 0xc8, (DefaultValue, ""), (Description, "Name of the preset to play for the absorb event for medium groups"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXAbsorbLargeGroupPresetName", 0xf8, (DefaultValue, ""), (Description, "Name of the preset to play for the absorb event for large groups"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXFlyPresetName", 0x128, (DefaultValue, ""), (Description, "Prefix of the name of the preset to play for the fly event for small groups. To build the name of the preset a suffix will be appended (_small, _medium, _big) "));
-    DREAD_REFLECTED_FIELD(bool, "bMissileBigDeprecated", 0x248, (DefaultValue, false), (Description, "Should we drop Missile Big, or drop two Missile instead?"));
-    DREAD_REFLECTED_FIELD(bool, "bPowerBombBigDeprecated", 0x249, (DefaultValue, false), (Description, "Should we drop Power Bomb Big, or drop two Power Bomb instead?"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbLifePresetName", 0x158, (DefaultValue, ""), (Description, "Audio Preset Launched when a Life Drop is absorbed"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbLifeBigPresetName", 0x188, (DefaultValue, ""), (Description, "Audio Preset Launched when a Life Big Drop is absorbed"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbMissilePresetName", 0x1b8, (DefaultValue, ""), (Description, "Audio Preset Launched when a Missile Drop is absorbed"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbPowerBombPresetName", 0x1e8, (DefaultValue, ""), (Description, "Audio Preset Launched when a Power Bomb Drop is absorbed"));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sAbsorbingSoundPresetName", 0x218, (DefaultValue, ""), (Description, "Audio Preset Launched when a Drop is being atracted"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXGreenMotionScale", offsetof(CTunableDroppableBillboard, fMiniXGreenMotionScale), (DefaultValue, 1.0f), (Description, "Multiplier to Green Mini-X movement"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXYellowMotionScale", offsetof(CTunableDroppableBillboard, fMiniXYellowMotionScale), (DefaultValue, 1.0f), (Description, "Multiplier to Yellow Mini-X movement"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXScaleMinFactor", offsetof(CTunableDroppableBillboard, fMiniXScaleMinFactor), (DefaultValue, 0.0f), (Description, "Mini-X get smaller and bigger in their animation, this is how smaller"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXScaleMaxFactor", offsetof(CTunableDroppableBillboard, fMiniXScaleMaxFactor), (DefaultValue, 0.0f), (Description, "Mini-X get smaller and bigger in their animation, this is how bigger"));
+    DREAD_REFLECTED_FIELD(f32, "fMiniXScaleFrequency", offsetof(CTunableDroppableBillboard, fMiniXScaleFrequency), (DefaultValue, 1.0f), (Description, "Mini-X get smaller and bigger in their animation, this is how many times it happens in the full animation"));
+    DREAD_REFLECTED_FIELD(u32, "uMiniXSmallGroupMaxSize", offsetof(CTunableDroppableBillboard, uMiniXSmallGroupMaxSize), (DefaultValue, u32(0x2u)), (Description, "Maximum size of a group of MiniX to be considered of small size"));
+    DREAD_REFLECTED_FIELD(u32, "uMiniXMediumGroupMaxSize", offsetof(CTunableDroppableBillboard, uMiniXMediumGroupMaxSize), (DefaultValue, u32(0x5u)), (Description, "Maximum size of a group of MiniX to be considered of medium size"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXAbsorbSmallGroupPresetName", offsetof(CTunableDroppableBillboard, sMiniXAbsorbSmallGroupPresetName), (DefaultValue, ""), (Description, "Name of the preset to play for the absorb event for small groups"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXAbsorbMediumGroupPresetName", offsetof(CTunableDroppableBillboard, sMiniXAbsorbMediumGroupPresetName), (DefaultValue, ""), (Description, "Name of the preset to play for the absorb event for medium groups"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXAbsorbLargeGroupPresetName", offsetof(CTunableDroppableBillboard, sMiniXAbsorbLargeGroupPresetName), (DefaultValue, ""), (Description, "Name of the preset to play for the absorb event for large groups"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMiniXFlyPresetName", offsetof(CTunableDroppableBillboard, sMiniXFlyPresetName), (DefaultValue, ""), (Description, "Prefix of the name of the preset to play for the fly event for small groups. To build the name of the preset a suffix will be appended (_small, _medium, _big) "));
+    DREAD_REFLECTED_FIELD(bool, "bMissileBigDeprecated", offsetof(CTunableDroppableBillboard, bMissileBigDeprecated), (DefaultValue, false), (Description, "Should we drop Missile Big, or drop two Missile instead?"));
+    DREAD_REFLECTED_FIELD(bool, "bPowerBombBigDeprecated", offsetof(CTunableDroppableBillboard, bPowerBombBigDeprecated), (DefaultValue, false), (Description, "Should we drop Power Bomb Big, or drop two Power Bomb instead?"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbLifePresetName", offsetof(CTunableDroppableBillboard, sDropAbsorbLifePresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Life Drop is absorbed"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbLifeBigPresetName", offsetof(CTunableDroppableBillboard, sDropAbsorbLifeBigPresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Life Big Drop is absorbed"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbMissilePresetName", offsetof(CTunableDroppableBillboard, sDropAbsorbMissilePresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Missile Drop is absorbed"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sDropAbsorbPowerBombPresetName", offsetof(CTunableDroppableBillboard, sDropAbsorbPowerBombPresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Power Bomb Drop is absorbed"));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sAbsorbingSoundPresetName", offsetof(CTunableDroppableBillboard, sAbsorbingSoundPresetName), (DefaultValue, ""), (Description, "Audio Preset Launched when a Drop is being atracted"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x258;
+bool CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Equals(const void*, const void*) { return false; }
+s32 CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Hash() { return -1; }
+const base::reflection::CType& CLogicDroppedItemManager::CTunableDroppableBillboard::refl_TypeOf(const void* obj) { return *static_cast<const CTunableDroppableBillboard*>(obj)->refl_GetDynamicClass(); }
+void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_CopyConstruct(void*, const void*) {}
+void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_MoveConstruct(void*, const void*) {}
+void CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Destroy(void* obj) { static_cast<CTunableDroppableBillboard*>(obj)->~CTunableDroppableBillboard(); }
+void* CLogicDroppedItemManager::CTunableDroppableBillboard::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CLogicDroppedItemManager::CTunableDroppableBillboard::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CLogicDroppedItemManager::CTunableDroppableBillboard::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableDroppableBillboard);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -109,8 +106,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CLogicDroppedItemManager::CTunableDroppableBillboard
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CLogicDroppedItemManager::CTunableDroppableBillboard, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CLogicDroppedItemManager::CTunableDroppableBillboard, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

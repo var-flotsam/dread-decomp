@@ -10,13 +10,12 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CSamusAirMovementState/CParams.h"
+#include "reflected/CSamusAirMovementState/CTunableSamusAirMovementState.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CSamusAirMovementState::CParams
 void CSamusAirMovementState::CParams::refl_AddAttributes(CClass*) {}
@@ -40,33 +39,33 @@ struct CSamusAirMovementState::CParams::refl_Description : ClassDescription {
 DREAD_REFLECTED_DECLARED_CLASS(CSamusAirMovementState::CParams, CSamusMovementState::CParams);
 
 // CSamusAirMovementState::CTunableSamusAirMovementState
-namespace CSamusAirMovementState::CTunableSamusAirMovementState { extern bool refl_fields_added asm("g_unk_717273b008"); }
-namespace CSamusAirMovementState::CTunableSamusAirMovementState { extern base::tunable::CTunable refl_tunable asm("g_unk_717273afe0"); }
-namespace CSamusAirMovementState::CTunableSamusAirMovementState { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100988ac0"); }
-namespace CSamusAirMovementState::CTunableSamusAirMovementState {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_717273b008");
+extern base::tunable::CTunable refl_tunable asm("g_unk_717273afe0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100988ac0");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CSamusAirMovementState::CTunableSamusAirMovementState::refl_AddAttributes(CClass*) {}
+void CSamusAirMovementState::CTunableSamusAirMovementState::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bSpinDoubleJump", 0x21, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bWallDoubleJump", 0x22, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bAllowKickJumpWithSpaceJump", 0x23, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bSpinDoubleJump", offsetof(CTunableSamusAirMovementState, bSpinDoubleJump), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bWallDoubleJump", offsetof(CTunableSamusAirMovementState, bWallDoubleJump), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bAllowKickJumpWithSpaceJump", offsetof(CTunableSamusAirMovementState, bAllowKickJumpWithSpaceJump), (DefaultValue, true));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "SamusAir");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CSamusAirMovementState::CTunableSamusAirMovementState::refl_Equals(const void*, const void*) { return false; }
+s32 CSamusAirMovementState::CTunableSamusAirMovementState::refl_Hash() { return -1; }
+const base::reflection::CType& CSamusAirMovementState::CTunableSamusAirMovementState::refl_TypeOf(const void* obj) { return *static_cast<const CTunableSamusAirMovementState*>(obj)->refl_GetDynamicClass(); }
+void CSamusAirMovementState::CTunableSamusAirMovementState::refl_CopyConstruct(void*, const void*) {}
+void CSamusAirMovementState::CTunableSamusAirMovementState::refl_MoveConstruct(void*, const void*) {}
+void CSamusAirMovementState::CTunableSamusAirMovementState::refl_Destroy(void* obj) { static_cast<CTunableSamusAirMovementState*>(obj)->~CTunableSamusAirMovementState(); }
+void* CSamusAirMovementState::CTunableSamusAirMovementState::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CSamusAirMovementState::CTunableSamusAirMovementState::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CSamusAirMovementState::CTunableSamusAirMovementState::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableSamusAirMovementState);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -77,8 +76,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CSamusAirMovementState::CTunableSamusAirMovementState
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CSamusAirMovementState::CTunableSamusAirMovementState, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CSamusAirMovementState::CTunableSamusAirMovementState, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

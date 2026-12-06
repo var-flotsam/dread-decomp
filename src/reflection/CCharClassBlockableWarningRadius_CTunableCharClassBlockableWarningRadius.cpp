@@ -9,57 +9,55 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassBlockableWarningRadius.h"
+#include "reflected/CCharClassBlockableWarningRadius/CTunableCharClassBlockableWarningRadius.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius
-namespace CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius { extern bool refl_fields_added asm("g_unk_71726c48f8"); }
-namespace CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c4890"); }
-namespace CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100417f14"); }
-namespace CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726c48f8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726c4890");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100417f14");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_AddAttributes(CClass*) {}
+void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusGooplot", 0x24, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusChozoCommanderKiCounter", 0x28, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusChozoCommanderKiStrike", 0x2c, (DefaultValue, 1300.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusPoisonfly", 0x30, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusQuetzoa", 0x34, (DefaultValue, 1200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusIceflea", 0x38, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusTakumaku", 0x3c, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusDredhed", 0x40, (DefaultValue, 900.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusBlindfly", 0x44, (DefaultValue, 800.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusKlaida", 0x48, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusArmadigger", 0x4c, (DefaultValue, 600.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusShelmit", 0x50, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusDropter", 0x54, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusSakai", 0x58, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusSharpaw", 0x5c, (DefaultValue, 700.0f));
-    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusQuetshockerX", 0x60, (DefaultValue, 1200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusGooplot", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusGooplot), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusChozoCommanderKiCounter", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusChozoCommanderKiCounter), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusChozoCommanderKiStrike", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusChozoCommanderKiStrike), (DefaultValue, 1300.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusPoisonfly", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusPoisonfly), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusQuetzoa", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusQuetzoa), (DefaultValue, 1200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusIceflea", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusIceflea), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusTakumaku", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusTakumaku), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusDredhed", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusDredhed), (DefaultValue, 900.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusBlindfly", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusBlindfly), (DefaultValue, 800.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusKlaida", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusKlaida), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusArmadigger", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusArmadigger), (DefaultValue, 600.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusShelmit", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusShelmit), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusDropter", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusDropter), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusSakai", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusSakai), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusSharpaw", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusSharpaw), (DefaultValue, 700.0f));
+    DREAD_REFLECTED_FIELD(f32, "fBlockableAttackWarningRadiusQuetshockerX", offsetof(CTunableCharClassBlockableWarningRadius, fBlockableAttackWarningRadiusQuetshockerX), (DefaultValue, 1200.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "BlockableWarningRadius");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassBlockableWarningRadius*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_CopyConstruct(void*, const void*) {}
+void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_MoveConstruct(void*, const void*) {}
+void CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_Destroy(void* obj) { static_cast<CTunableCharClassBlockableWarningRadius*>(obj)->~CTunableCharClassBlockableWarningRadius(); }
+void* CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassBlockableWarningRadius);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -70,24 +68,22 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBlockableWarningRadius::CTunableCharClassBlockableWarningRadius, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassBlockableWarningRadius
-namespace CCharClassBlockableWarningRadius {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x58;
+void CCharClassBlockableWarningRadius::refl_AddAttributes(CClass*) {}
+void CCharClassBlockableWarningRadius::refl_AddFields(CClass*) {}
+bool CCharClassBlockableWarningRadius::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBlockableWarningRadius::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBlockableWarningRadius::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBlockableWarningRadius*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBlockableWarningRadius::refl_CopyConstruct(void*, const void*) {}
+void CCharClassBlockableWarningRadius::refl_MoveConstruct(void*, const void*) {}
+void CCharClassBlockableWarningRadius::refl_Destroy(void* obj) { static_cast<CCharClassBlockableWarningRadius*>(obj)->~CCharClassBlockableWarningRadius(); }
+void* CCharClassBlockableWarningRadius::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassBlockableWarningRadius::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassBlockableWarningRadius::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBlockableWarningRadius);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -98,5 +94,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassBlockableWarningRadius
-DREAD_REFLECTED_CLASS(CCharClassBlockableWarningRadius, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBlockableWarningRadius, CCharClassComponent);

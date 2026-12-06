@@ -12,11 +12,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CPlayerMovement.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CPlayerMovement
@@ -24,17 +21,18 @@ base::reflection::CTypedValue fn_71010dced0(void* data, void* object, base::refl
 void fn_71010d74bc(CFunction* fn, const char* name);
 void fn_71010d7570(CFunction* fn, const char* name);
 void fn_71010d7624(CFunction* fn, const char* name);
-namespace CPlayerMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPlayerMovement::refl_AddAttributes(CClass*) {}
+void CPlayerMovement::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_bForcedAnalogInput_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_71010dced0);
     DREAD_REFLECTED_READ_ONLY_PROPERTY(bool, "bForcedAnalogInput", (Persistence, 0));
-    DREAD_REFLECTED_FIELD(f32, "fImpactImpulseX", 0x7cc, (DefaultValue, 700.0f), (Description, "Impact impulse X"));
-    DREAD_REFLECTED_FIELD(f32, "fImpactImpulseY", 0x7d0, (DefaultValue, 1700.0f), (Description, "Impact impulse Y"));
-    DREAD_REFLECTED_FIELD(f32, "fImpactAirImpulseY", 0x7d4, (DefaultValue, 1200.0f), (Description, "Impact impulse Y (on air)"));
-    DREAD_REFLECTED_FIELD(f32, "fImpactHardImpulseX", 0x7d8, (DefaultValue, 2000.0f), (Description, "Impact hard impulse X"));
-    DREAD_REFLECTED_FIELD(f32, "fImpactHardImpulseY", 0x7dc, (DefaultValue, 3400.0f), (Description, "Impact hard impulse Y"));
-    DREAD_REFLECTED_FIELD(f32, "fImpactHardAirImpulseY", 0x7e0, (DefaultValue, 2400.0f), (Description, "Impact hard impulse Y (on air)"));
+    DREAD_REFLECTED_FIELD(f32, "fImpactImpulseX", offsetof(CPlayerMovement, fImpactImpulseX), (DefaultValue, 700.0f), (Description, "Impact impulse X"));
+    DREAD_REFLECTED_FIELD(f32, "fImpactImpulseY", offsetof(CPlayerMovement, fImpactImpulseY), (DefaultValue, 1700.0f), (Description, "Impact impulse Y"));
+    DREAD_REFLECTED_FIELD(f32, "fImpactAirImpulseY", offsetof(CPlayerMovement, fImpactAirImpulseY), (DefaultValue, 1200.0f), (Description, "Impact impulse Y (on air)"));
+    DREAD_REFLECTED_FIELD(f32, "fImpactHardImpulseX", offsetof(CPlayerMovement, fImpactHardImpulseX), (DefaultValue, 2000.0f), (Description, "Impact hard impulse X"));
+    DREAD_REFLECTED_FIELD(f32, "fImpactHardImpulseY", offsetof(CPlayerMovement, fImpactHardImpulseY), (DefaultValue, 3400.0f), (Description, "Impact hard impulse Y"));
+    DREAD_REFLECTED_FIELD(f32, "fImpactHardAirImpulseY", offsetof(CPlayerMovement, fImpactHardAirImpulseY), (DefaultValue, 2400.0f), (Description, "Impact hard impulse Y (on air)"));
     DREAD_REFLECTED_FUNCTION("SetRunEnabled") {
         fn_71010d74bc(fn, "SetRunEnabled");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString(""));
@@ -51,20 +49,20 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<bool>(base::reflection::attr::RntFilePackedParams(), true);
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x2278;
+bool CPlayerMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CPlayerMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CPlayerMovement::refl_TypeOf(const void* obj) { return *static_cast<const CPlayerMovement*>(obj)->refl_GetDynamicClass(); }
+void CPlayerMovement::refl_Destroy(void* obj) { static_cast<CPlayerMovement*>(obj)->~CPlayerMovement(); }
+struct CPlayerMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPlayerMovement);
     static constexpr bool abstract = true;
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CPlayerMovement
-DREAD_REFLECTED_CLASS(CPlayerMovement, CCharacterMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CPlayerMovement, CCharacterMovement);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

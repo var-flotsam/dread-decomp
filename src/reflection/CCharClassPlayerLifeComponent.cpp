@@ -7,34 +7,31 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassPlayerLifeComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassPlayerLifeComponent
-namespace CCharClassPlayerLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", 0xa4, (DefaultValue, 1.5f), (Description, "Time invulnerable after impact"));
-    DREAD_REFLECTED_FIELD(f32, "fMinImpactInvulnerableTime", 0xa8, (DefaultValue, 0.5f), (Description, "Min time invulnerable after impact beeing invulnerable"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassPlayerLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassPlayerLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fImpactInvulnerableTime", offsetof(CCharClassPlayerLifeComponent, fImpactInvulnerableTime), (DefaultValue, 1.5f), (Description, "Time invulnerable after impact"));
+    DREAD_REFLECTED_FIELD(f32, "fMinImpactInvulnerableTime", offsetof(CCharClassPlayerLifeComponent, fMinImpactInvulnerableTime), (DefaultValue, 0.5f), (Description, "Min time invulnerable after impact beeing invulnerable"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0xb0;
+bool CCharClassPlayerLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassPlayerLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassPlayerLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassPlayerLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassPlayerLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassPlayerLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassPlayerLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassPlayerLifeComponent*>(obj)->~CCharClassPlayerLifeComponent(); }
+void* CCharClassPlayerLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassPlayerLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassPlayerLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassPlayerLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -45,5 +42,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassPlayerLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassPlayerLifeComponent, CCharClassLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassPlayerLifeComponent, CCharClassLifeComponent);
+#pragma GCC diagnostic pop

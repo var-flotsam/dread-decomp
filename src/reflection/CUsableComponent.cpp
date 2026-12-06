@@ -9,25 +9,24 @@
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CUsableComponent.h"
+#include "reflected/CUsableComponent/CTunableUsableComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CUsableComponent
 void fn_7100a9c458(CFunction* fn, const char* name);
 void fn_7100a9c50c(CFunction* fn, const char* name);
 void fn_7100a9c5c0(CFunction* fn, const char* name);
 void fn_7100a9c674(CFunction* fn, const char* name);
-namespace CUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bFadeInActived", 0xfd, (DefaultValue, false));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CUsableComponent::refl_AddAttributes(CClass*) {}
+void CUsableComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bFadeInActived", offsetof(CUsableComponent, bFadeInActived), (DefaultValue, false));
     DREAD_REFLECTED_FUNCTION("OnCanNotUseAccepted") {
         fn_7100a9c458(fn, "OnCanNotUseAccepted");
         fn->Attrs()->Add<base::global::CRntString>(base::reflection::attr::Description(), base::global::CRntString("On Can Not Use Accepted"));
@@ -49,17 +48,16 @@ void refl_AddFields(CClass* cls) {
         fn->ParamAttrs(0)->Add<CStrId>(base::reflection::attr::Name(), CStrId("_bTransition", true));
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x540;
+bool CUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CUsableComponent::refl_Destroy(void* obj) { static_cast<CUsableComponent*>(obj)->~CUsableComponent(); }
+void* CUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -70,44 +68,44 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CUsableComponent
-DREAD_REFLECTED_CLASS(CUsableComponent, CComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CUsableComponent, CComponent);
+#pragma GCC diagnostic pop
 
 // CUsableComponent::CTunableUsableComponent
-namespace CUsableComponent::CTunableUsableComponent { extern bool refl_fields_added asm("g_unk_7172753258"); }
-namespace CUsableComponent::CTunableUsableComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71727531f0"); }
-namespace CUsableComponent::CTunableUsableComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a9d8f4"); }
-namespace CUsableComponent::CTunableUsableComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172753258");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727531f0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100a9d8f4");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CUsableComponent::CTunableUsableComponent::refl_AddAttributes(CClass*) {}
+void CUsableComponent::CTunableUsableComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fOnLoadBackGroundTimeMax", 0x24, (DefaultValue, 0.0f), (Description, "Max time to stay on backgorund when player loads game"));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceChannelMin", 0x28, (DefaultValue, 25.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceChannelA", 0x2c, (DefaultValue, 75.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sForwardChannelA", 0x30, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sBackwardChannelA", 0x38, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceChannelB", 0x40, (DefaultValue, 125.0f));
-    DREAD_REFLECTED_FIELD(CStrId, "sForwardChannelB", 0x48, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sBackwardChannelB", 0x50, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sForwardChannelC", 0x58, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sBackwardChannelC", 0x60, (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fOnLoadBackGroundTimeMax", offsetof(CTunableUsableComponent, fOnLoadBackGroundTimeMax), (DefaultValue, 0.0f), (Description, "Max time to stay on backgorund when player loads game"));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceChannelMin", offsetof(CTunableUsableComponent, fDistanceChannelMin), (DefaultValue, 25.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceChannelA", offsetof(CTunableUsableComponent, fDistanceChannelA), (DefaultValue, 75.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sForwardChannelA", offsetof(CTunableUsableComponent, sForwardChannelA), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sBackwardChannelA", offsetof(CTunableUsableComponent, sBackwardChannelA), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceChannelB", offsetof(CTunableUsableComponent, fDistanceChannelB), (DefaultValue, 125.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sForwardChannelB", offsetof(CTunableUsableComponent, sForwardChannelB), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sBackwardChannelB", offsetof(CTunableUsableComponent, sBackwardChannelB), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sForwardChannelC", offsetof(CTunableUsableComponent, sForwardChannelC), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sBackwardChannelC", offsetof(CTunableUsableComponent, sBackwardChannelC), (DefaultValue, CStrId(CStrId::Empty())));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Logic");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x68;
+bool CUsableComponent::CTunableUsableComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CUsableComponent::CTunableUsableComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CUsableComponent::CTunableUsableComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableUsableComponent*>(obj)->refl_GetDynamicClass(); }
+void CUsableComponent::CTunableUsableComponent::refl_CopyConstruct(void*, const void*) {}
+void CUsableComponent::CTunableUsableComponent::refl_MoveConstruct(void*, const void*) {}
+void CUsableComponent::CTunableUsableComponent::refl_Destroy(void* obj) { static_cast<CTunableUsableComponent*>(obj)->~CTunableUsableComponent(); }
+void* CUsableComponent::CTunableUsableComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CUsableComponent::CTunableUsableComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CUsableComponent::CTunableUsableComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableUsableComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -118,5 +116,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CUsableComponent::CTunableUsableComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CUsableComponent::CTunableUsableComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CUsableComponent::CTunableUsableComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

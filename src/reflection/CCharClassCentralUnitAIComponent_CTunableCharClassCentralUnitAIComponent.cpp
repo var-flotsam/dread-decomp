@@ -9,42 +9,40 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCentralUnitAIComponent.h"
+#include "reflected/CCharClassCentralUnitAIComponent/CTunableCharClassCentralUnitAIComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent
-namespace CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent { extern bool refl_fields_added asm("g_unk_71726c42c8"); }
-namespace CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726c42a0"); }
-namespace CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100407f7c"); }
-namespace CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726c42c8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726c42a0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100407f7c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(bool, "bAllowSimultaneousRinkas", 0x21, (DefaultValue, false), (ShowInDevConfig, true), (Description, "Allow simultaneous Rinkas"), (InternalDevTag, "MidBosses"));
+    DREAD_REFLECTED_FIELD(bool, "bAllowSimultaneousRinkas", offsetof(CTunableCharClassCentralUnitAIComponent, bAllowSimultaneousRinkas), (DefaultValue, false), (ShowInDevConfig, true), (Description, "Allow simultaneous Rinkas"), (InternalDevTag, "MidBosses"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "CentralUnit");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableCharClassCentralUnitAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_Destroy(void* obj) { static_cast<CTunableCharClassCentralUnitAIComponent*>(obj)->~CTunableCharClassCentralUnitAIComponent(); }
+void* CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableCharClassCentralUnitAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,28 +53,28 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitAIComponent::CTunableCharClassCentralUnitAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CCharClassCentralUnitAIComponent
-namespace CCharClassCentralUnitAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(bool, "bPlaceholder", 0x50c, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(CStrId, "sArmorLifeTunableId", 0x510, (DefaultValue, CStrId(CStrId::Empty())));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassCentralUnitAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassCentralUnitAIComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(bool, "bPlaceholder", offsetof(CCharClassCentralUnitAIComponent, bPlaceholder), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(CStrId, "sArmorLifeTunableId", offsetof(CCharClassCentralUnitAIComponent, sArmorLifeTunableId), (DefaultValue, CStrId(CStrId::Empty())));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x518;
+bool CCharClassCentralUnitAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassCentralUnitAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassCentralUnitAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassCentralUnitAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassCentralUnitAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassCentralUnitAIComponent*>(obj)->~CCharClassCentralUnitAIComponent(); }
+struct CCharClassCentralUnitAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassCentralUnitAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassCentralUnitAIComponent
-DREAD_REFLECTED_CLASS(CCharClassCentralUnitAIComponent, CCharClassBehaviorTreeAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassCentralUnitAIComponent, CCharClassBehaviorTreeAIComponent);
+#pragma GCC diagnostic pop

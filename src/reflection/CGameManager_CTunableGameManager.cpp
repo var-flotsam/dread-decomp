@@ -10,45 +10,45 @@
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
 #include "reflected/CGameManager/CTunableEnemies.h"
+#include "reflected/CGameManager/CTunableGameManager.h"
 #include "reflected/CGameManager/CTunableGraphicSettings.h"
+#include "reflected/CGameManager/CTunableMusicVolume.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::Destroy;
 
 // CGameManager::CTunableGameManager
-namespace CGameManager::CTunableGameManager { extern bool refl_fields_added asm("g_unk_71727be8a0"); }
-namespace CGameManager::CTunableGameManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71727be870"); }
-namespace CGameManager::CTunableGameManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100de2e20"); }
-namespace CGameManager::CTunableGameManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+extern bool g_unk_71727be8a0;
+extern base::tunable::CTunable g_unk_71727be870;
+base::tunable::CTunable* fn_7100de2e20(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CGameManager::CTunableGameManager::refl_AddAttributes(CClass*) {}
+void CGameManager::CTunableGameManager::refl_AddFields(CClass* cls) {
+    if (g_unk_71727be8a0)
         return;
-    refl_fields_added = true;
+    g_unk_71727be8a0 = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(s32, "iConfigMode", 0x24, (DefaultValue, 1));
-    DREAD_REFLECTED_FIELD(bool, "bPlayerPosDebug", 0x28, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bSamusCenterPointDebug", 0x29, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bCheatDetectedDebug", 0x2a, (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iConfigMode", offsetof(CTunableGameManager, iConfigMode), (DefaultValue, 1));
+    DREAD_REFLECTED_FIELD(bool, "bPlayerPosDebug", offsetof(CTunableGameManager, bPlayerPosDebug), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bSamusCenterPointDebug", offsetof(CTunableGameManager, bSamusCenterPointDebug), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bCheatDetectedDebug", offsetof(CTunableGameManager, bCheatDetectedDebug), (DefaultValue, true));
     DREAD_REFLECTED_FIELD(bool, "bForceHardMode", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "");
+    fn_7100de2e20(base::tunable::TunableManager(), &g_unk_71727be870, "");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x30;
+bool CGameManager::CTunableGameManager::refl_Equals(const void*, const void*) { return false; }
+s32 CGameManager::CTunableGameManager::refl_Hash() { return -1; }
+const base::reflection::CType& CGameManager::CTunableGameManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableGameManager*>(obj)->refl_GetDynamicClass(); }
+void CGameManager::CTunableGameManager::refl_CopyConstruct(void*, const void*) {}
+void CGameManager::CTunableGameManager::refl_MoveConstruct(void*, const void*) {}
+void CGameManager::CTunableGameManager::refl_Destroy(void* obj) { static_cast<CTunableGameManager*>(obj)->~CTunableGameManager(); }
+void* CGameManager::CTunableGameManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CGameManager::CTunableGameManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CGameManager::CTunableGameManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableGameManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -59,8 +59,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CGameManager::CTunableGameManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CGameManager::CTunableGameManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableGameManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CGameManager::CTunableGraphicSettings
 void CGameManager::CTunableGraphicSettings::refl_AddAttributes(CClass*) {}
@@ -87,31 +87,31 @@ struct CGameManager::CTunableGraphicSettings::refl_Description : ClassDescriptio
 DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableGraphicSettings, base::tunable::CTunable);
 
 // CGameManager::CTunableMusicVolume
-namespace CGameManager::CTunableMusicVolume { extern bool refl_fields_added asm("g_unk_71727be900"); }
-namespace CGameManager::CTunableMusicVolume { extern base::tunable::CTunable refl_tunable asm("g_unk_71727be8d8"); }
-namespace CGameManager::CTunableMusicVolume { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100de3a68"); }
-namespace CGameManager::CTunableMusicVolume {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    if (refl_fields_added)
+extern bool g_unk_71727be900;
+extern base::tunable::CTunable g_unk_71727be8d8;
+base::tunable::CTunable* fn_7100de3a68(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CGameManager::CTunableMusicVolume::refl_AddAttributes(CClass*) {}
+void CGameManager::CTunableMusicVolume::refl_AddFields(CClass* cls) {
+    if (g_unk_71727be900)
         return;
-    refl_fields_added = true;
+    g_unk_71727be900 = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fVolumeInMenu", 0x24, (DefaultValue, 0.7f), (Description, "Multiplier for the music volume in menu"));
-    refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "MUSIC");
+    DREAD_REFLECTED_FIELD(f32, "fVolumeInMenu", offsetof(CTunableMusicVolume, fVolumeInMenu), (DefaultValue, 0.7f), (Description, "Multiplier for the music volume in menu"));
+    fn_7100de3a68(base::tunable::TunableManager(), &g_unk_71727be8d8, "MUSIC");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x28;
+bool CGameManager::CTunableMusicVolume::refl_Equals(const void*, const void*) { return false; }
+s32 CGameManager::CTunableMusicVolume::refl_Hash() { return -1; }
+const base::reflection::CType& CGameManager::CTunableMusicVolume::refl_TypeOf(const void* obj) { return *static_cast<const CTunableMusicVolume*>(obj)->refl_GetDynamicClass(); }
+void CGameManager::CTunableMusicVolume::refl_CopyConstruct(void*, const void*) {}
+void CGameManager::CTunableMusicVolume::refl_MoveConstruct(void*, const void*) {}
+void CGameManager::CTunableMusicVolume::refl_Destroy(void* obj) { static_cast<CTunableMusicVolume*>(obj)->~CTunableMusicVolume(); }
+void* CGameManager::CTunableMusicVolume::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CGameManager::CTunableMusicVolume::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CGameManager::CTunableMusicVolume::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableMusicVolume);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -122,8 +122,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CGameManager::CTunableMusicVolume
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CGameManager::CTunableMusicVolume, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CGameManager::CTunableMusicVolume, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CGameManager::CTunableEnemies
 void CGameManager::CTunableEnemies::refl_AddAttributes(CClass*) {}

@@ -9,45 +9,43 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CPowerBombMovement.h"
+#include "reflected/CPowerBombMovement/CTunablePowerBombMovement.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CPowerBombMovement::CTunablePowerBombMovement
-namespace CPowerBombMovement::CTunablePowerBombMovement { extern bool refl_fields_added asm("g_unk_7172754170"); }
-namespace CPowerBombMovement::CTunablePowerBombMovement { extern base::tunable::CTunable refl_tunable asm("g_unk_7172754138"); }
-namespace CPowerBombMovement::CTunablePowerBombMovement { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ab005c"); }
-namespace CPowerBombMovement::CTunablePowerBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_7172754170");
+extern base::tunable::CTunable refl_tunable asm("g_unk_7172754138");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100ab005c");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPowerBombMovement::CTunablePowerBombMovement::refl_AddAttributes(CClass*) {}
+void CPowerBombMovement::CTunablePowerBombMovement::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(f32, "fColdDownPowerBombMinTime", 0x24, (DefaultValue, 0.0f), (Description, "Min time between Power Bombs"));
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombExplosionMaxRadius", 0x28, (DefaultValue, 3000.0f), (Description, "Radius at maximum extension"));
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombExplosionSpeed", 0x2c, (DefaultValue, 3800.0f), (Description, "Radius growth speed"));
-    DREAD_REFLECTED_FIELD(f32, "fPowerBombImplosionSpeed", 0x30, (DefaultValue, 3800.0f), (Description, "Radius decreasing speed"));
+    DREAD_REFLECTED_FIELD(f32, "fColdDownPowerBombMinTime", offsetof(CTunablePowerBombMovement, fColdDownPowerBombMinTime), (DefaultValue, 0.0f), (Description, "Min time between Power Bombs"));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombExplosionMaxRadius", offsetof(CTunablePowerBombMovement, fPowerBombExplosionMaxRadius), (DefaultValue, 3000.0f), (Description, "Radius at maximum extension"));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombExplosionSpeed", offsetof(CTunablePowerBombMovement, fPowerBombExplosionSpeed), (DefaultValue, 3800.0f), (Description, "Radius growth speed"));
+    DREAD_REFLECTED_FIELD(f32, "fPowerBombImplosionSpeed", offsetof(CTunablePowerBombMovement, fPowerBombImplosionSpeed), (DefaultValue, 3800.0f), (Description, "Radius decreasing speed"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "PowerBombMovement");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CPowerBombMovement::CTunablePowerBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CPowerBombMovement::CTunablePowerBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CPowerBombMovement::CTunablePowerBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CTunablePowerBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CPowerBombMovement::CTunablePowerBombMovement::refl_CopyConstruct(void*, const void*) {}
+void CPowerBombMovement::CTunablePowerBombMovement::refl_MoveConstruct(void*, const void*) {}
+void CPowerBombMovement::CTunablePowerBombMovement::refl_Destroy(void* obj) { static_cast<CTunablePowerBombMovement*>(obj)->~CTunablePowerBombMovement(); }
+void* CPowerBombMovement::CTunablePowerBombMovement::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CPowerBombMovement::CTunablePowerBombMovement::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CPowerBombMovement::CTunablePowerBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunablePowerBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -58,30 +56,30 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CPowerBombMovement::CTunablePowerBombMovement
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CPowerBombMovement::CTunablePowerBombMovement, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CPowerBombMovement::CTunablePowerBombMovement, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // CPowerBombMovement
-namespace CPowerBombMovement {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fRadiusToAlertMorphball", 0x4c0, (DefaultValue, 75.0f), (Description, "Radius"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPowerBombMovement::refl_AddAttributes(CClass*) {}
+void CPowerBombMovement::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fRadiusToAlertMorphball", offsetof(CPowerBombMovement, fRadiusToAlertMorphball), (DefaultValue, 75.0f), (Description, "Radius"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x538;
+bool CPowerBombMovement::refl_Equals(const void*, const void*) { return false; }
+s32 CPowerBombMovement::refl_Hash() { return -1; }
+const base::reflection::CType& CPowerBombMovement::refl_TypeOf(const void* obj) { return *static_cast<const CPowerBombMovement*>(obj)->refl_GetDynamicClass(); }
+void CPowerBombMovement::refl_Destroy(void* obj) { static_cast<CPowerBombMovement*>(obj)->~CPowerBombMovement(); }
+struct CPowerBombMovement::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPowerBombMovement);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CPowerBombMovement
-DREAD_REFLECTED_CLASS(CPowerBombMovement, CBombMovement);
+DREAD_REFLECTED_DECLARED_CLASS(CPowerBombMovement, CBombMovement);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
