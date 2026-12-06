@@ -73,7 +73,7 @@ void fn_71009a0c80(UnkHangParams_l9a0c80* self) {
     u32 flags = UnkNone_l9a0c80().value;
     AnimTimeRef start = ActionInsertRequest::DefaultStart();
     u32 mask = UnkAll_SpitSend().value;
-    ActionInsertRequest request(0x0addd0f24aa5f054, ActionBlendTime{(u64)-1, {0.12f, kAnimTimeSeconds}}, start,
+    ActionInsertRequest request(0x0addd0f24aa5f054, ActionBlendTime{kNoBoneMask, {0.12f, kAnimTimeSeconds}}, start,
                                 flags, mask);
 
     UnkTrackQuery query = {fn_7100c5bb9c(), nullptr, -1.0f};
