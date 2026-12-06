@@ -12,37 +12,28 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/animtree/CBoneFilterNodeDef.h"
 namespace base::global { class CStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 
 // animtree::CBoneFilterNodeDef
-namespace animtree::CBoneFilterNodeDef {
-void refl_AddAttributes(CClass* cls) {
+void animtree::CBoneFilterNodeDef::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Bone Filter Node Definition");
 }
-void refl_AddFields(CClass* cls) {
+void animtree::CBoneFilterNodeDef::refl_AddFields(CClass* cls) {
     CVariable* field0 = AddReflectedField(cls, CStrId("vBones", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x10, -1, -1);
     field0->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone filters");
     CVariable* field1 = AddReflectedField(cls, CStrId("vBoneHierarchies", true), &base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object, 0x38, -1, -1);
     field1->attrs.Add<const char*>(base::reflection::attr::Description(), "List of bone hierarchies filters");
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void* dst, const void* src);
-void* refl_MoveAssign(void* dst, const void* src);
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool animtree::CBoneFilterNodeDef::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 animtree::CBoneFilterNodeDef::refl_Hash() { return -1; }
+const base::reflection::CType& animtree::CBoneFilterNodeDef::refl_TypeOf(const void* obj) { return *static_cast<const CBoneFilterNodeDef*>(obj)->refl_GetDynamicClass(); }
+void animtree::CBoneFilterNodeDef::refl_Destroy(void* obj) { static_cast<CBoneFilterNodeDef*>(obj)->~CBoneFilterNodeDef(); }
+struct animtree::CBoneFilterNodeDef::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CBoneFilterNodeDef);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -53,5 +44,4 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace animtree::CBoneFilterNodeDef
-DREAD_REFLECTED_CLASS(animtree::CBoneFilterNodeDef, animtree::CAnimTreeElementDef);
+DREAD_REFLECTED_DECLARED_CLASS(animtree::CBoneFilterNodeDef, animtree::CAnimTreeElementDef);
