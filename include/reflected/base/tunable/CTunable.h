@@ -31,7 +31,8 @@ public:
     base::global::CStrId category;  // 0x8: the category it is registered under, set with sName when the manager files it (the name is inferred, from the prefixes it is given)
     base::global::CStrId sName;  // 0x10
     base::global::CStrId key;  // 0x18: the key it is filed under in the tunable manager: "<category>|<sName>", or sName when it has no category (the name is inferred)
-    u8 pad_0x20[0x1];
+    // Documented unknown: cleared by the constructors and set to true by the tunable registry after it applies each tunable's defaults, and read nowhere a whole-binary search found (data/documented_unknowns.csv)
+    bool field_0x20;  // 0x20
 };
 }  // namespace base::tunable
 static_assert(sizeof(base::tunable::CTunable) == 0x28, "base::tunable::CTunable size");
