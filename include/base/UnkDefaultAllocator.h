@@ -9,6 +9,7 @@
 
 #include <nn/os.h>
 
+#include "base/global/CRntVector.h"
 #include "types.h"
 
 // Mutex helpers shared by the engine (recursive init, finalize, lock, unlock).
@@ -34,8 +35,8 @@ struct UnkSubAllocator {
     virtual void vf_0x18();
     virtual void vf_0x20(bool value);
     virtual void vf_0x28();
-    virtual void vf_0x30(u64 value);
-    virtual void vf_0x38();
+    virtual void vf_0x30(nn::os::ThreadType* thread);  // IAllocator::SetOwnerThread
+    virtual nn::os::ThreadType* vf_0x38();             // IAllocator::GetOwnerThread
     virtual void* vf_0x40(u64 size, u64 align, u32 flags);
     virtual void vf_0x48(void* ptr);
     virtual u64 vf_0x50(void* ptr);   // the usable size of an allocation
@@ -61,7 +62,7 @@ struct UnkSubAllocator {
     u64 size = 0;
     char* begin = nullptr;
     char* end = nullptr;
-    s64 field_0x28 = -1;
+    nn::os::ThreadType* field_0x28 = AnyThread();  // the thread it serves (IAllocator::SetOwnerThread), any at first
     bool ready = false;  // +0x30, set once space is created
     bool field_0x31 = false;
 };
@@ -81,8 +82,8 @@ struct UnkDefaultAllocator {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
-    virtual void vf_0x30();
-    virtual void vf_0x38();
+    virtual void vf_0x30(nn::os::ThreadType* thread);  // IAllocator::SetOwnerThread
+    virtual nn::os::ThreadType* vf_0x38();             // IAllocator::GetOwnerThread
     virtual void* vf_0x40(u64 size, u64 align, u32 flags);
     virtual void vf_0x48(void* ptr);
     virtual u64 vf_0x50(void* ptr);  // the usable size of an allocation
@@ -111,4 +112,4 @@ void fn_7100081380(base::UnkSubAllocator* self, bool value);  // sets field_0x31
 
 // Lock, forward to sub-allocator `index` (0 to 3), unlock.
 void fn_71000830f0(base::UnkDefaultAllocator* self, u32 index, bool value);  // slot 0x20
-void fn_710008314c(base::UnkDefaultAllocator* self, u32 index, u64 value);   // slot 0x30
+void fn_710008314c(base::UnkDefaultAllocator* self, u32 index, nn::os::ThreadType* thread);  // slot 0x30
