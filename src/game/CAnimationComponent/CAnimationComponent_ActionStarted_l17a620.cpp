@@ -89,7 +89,7 @@ static inline const AnimTimeRef& DefaultStart() { return g_anim_time_ref_start; 
 
 static inline ActionBlendTime ActionTime(const UnkActionStarted_l17a620* started) {
     ActionBlendTime at;
-    at.field_0x0 = static_cast<u64>(-1);
+    at.bone_mask_id = kNoBoneMask;
     at.time.value = Info(started->action)->time;
     at.time.unit = Info(started->action)->time_unit;
     return at;

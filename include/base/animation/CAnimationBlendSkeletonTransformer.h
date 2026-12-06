@@ -7,5 +7,6 @@
 
 #include "types.h"
 extern char g_unk_7101a19018[];
-// Sets the shared animation, starting a blend of `time` (src/base/animation/CAnimationBlendSkeletonTransformer/fn_71000038f8.cpp).
-void fn_71000038f8(void* obj, std::shared_ptr<void> value, s32 flag, s64 index, f32 time);
+// Sets the shared animation, starting a blend of `time`, limited to the bone mask `bone_mask_id` unless it is -1
+// (src/base/animation/CAnimationBlendSkeletonTransformer/fn_71000038f8.cpp).
+void fn_71000038f8(void* obj, std::shared_ptr<void> value, s32 flag, s64 bone_mask_id, f32 time);

@@ -41,7 +41,7 @@ ActionInsertRequest fn_71009ac5f8(UnkMagnetTrackState_ovb0082* self) {
     ActionInsertRequest params = DefaultRequest_ovb0082();
     if (static_cast<u32>(self->surface) <= 2) {
         params.action = g_unk_710164b410[self->surface];
-        params.time.field_0x0 = -1;
+        params.time.bone_mask_id = kNoBoneMask;
         params.time.time.value = 0.4f;
         params.time.time.unit = kAnimTimeSeconds;
     }
