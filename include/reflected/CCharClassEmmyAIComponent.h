@@ -8,6 +8,7 @@
 #include "reflected/CCharClassBehaviorTreeAIComponent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/CCharClassEmmyGrabSamusAttack.h"
 #include "types.h"
 
 class CCharClassEmmyAIComponent : public CCharClassBehaviorTreeAIComponent {
@@ -22,11 +23,26 @@ public:
     static void refl_Destroy(void* obj);
     struct refl_Description;
     ~CCharClassEmmyAIComponent() override;
-    u8 pad_0x50c[0x10c];
+    CCharClassEmmyGrabSamusAttack grab_samus_attack_def;  // 0x510: the definition of the E.M.M.I.'s grab attack (the name is inferred)
+    bool plans_patrol_route = true;  // 0x600: the patrol action plans a route to a random destination of the patrol graph (the name is inferred)
+    bool target_always_reachable = false;  // 0x601: the target counts as reachable without a path query (the name is inferred)
+    bool ignores_optic_camouflage = false;  // 0x602: the E.M.M.I.'s sense check does not ask about the player's optic camouflage (the name is inferred)
+    bool extended_min_chase_time = false;  // 0x603: a chase in which the E.M.M.I. has not been in view lasts at least 7.5 seconds instead of 5 before it can end (the name is inferred)
+    base::global::CStrId ability_obtained_callback;  // 0x608: the name of the scenario's Lua function passed to Scenario.EmmyAbilityObtained_ShowMessage (the name is inferred)
+    bool bControlsEmmyZoneLight = true;  // 0x610: the reflected property bControlsEmmyZoneLight's storage (the name is the property's)
+    bool bCanUseTunnels = true;  // 0x611: the reflected property bCanUseTunnels's storage (the name is the property's)
     base::global::CStrId sInventoryItemOnKilled;  // 0x618
 };
 static_assert(sizeof(CCharClassEmmyAIComponent) == 0x620, "CCharClassEmmyAIComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassEmmyAIComponent, grab_samus_attack_def) == 0x510, "CCharClassEmmyAIComponent::grab_samus_attack_def");
+static_assert(offsetof(CCharClassEmmyAIComponent, plans_patrol_route) == 0x600, "CCharClassEmmyAIComponent::plans_patrol_route");
+static_assert(offsetof(CCharClassEmmyAIComponent, target_always_reachable) == 0x601, "CCharClassEmmyAIComponent::target_always_reachable");
+static_assert(offsetof(CCharClassEmmyAIComponent, ignores_optic_camouflage) == 0x602, "CCharClassEmmyAIComponent::ignores_optic_camouflage");
+static_assert(offsetof(CCharClassEmmyAIComponent, extended_min_chase_time) == 0x603, "CCharClassEmmyAIComponent::extended_min_chase_time");
+static_assert(offsetof(CCharClassEmmyAIComponent, ability_obtained_callback) == 0x608, "CCharClassEmmyAIComponent::ability_obtained_callback");
+static_assert(offsetof(CCharClassEmmyAIComponent, bControlsEmmyZoneLight) == 0x610, "CCharClassEmmyAIComponent::bControlsEmmyZoneLight");
+static_assert(offsetof(CCharClassEmmyAIComponent, bCanUseTunnels) == 0x611, "CCharClassEmmyAIComponent::bCanUseTunnels");
 static_assert(offsetof(CCharClassEmmyAIComponent, sInventoryItemOnKilled) == 0x618, "CCharClassEmmyAIComponent::sInventoryItemOnKilled");
 #pragma GCC diagnostic pop
