@@ -12,7 +12,7 @@ struct UnkStatics_7100390910 {
 };
 extern UnkStatics_7100390910 g_unk_71726b71b8 __attribute__((visibility("hidden")));
 extern char g_unk_71726b7050[];
-namespace behaviortree::CScaredAction { enum class EState : u32; }
+namespace behaviortree::CScaredAction { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<behaviortree::CScaredAction::EState, UnkEnumType>::object asm("g_unk_71726b7058");
 void fn_710038fde8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710038fb1c();

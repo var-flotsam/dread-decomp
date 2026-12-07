@@ -14,7 +14,7 @@ struct UnkStatics_710058f690 {
     u8 field_0x38[8];
 };
 extern UnkStatics_710058f690 g_unk_71726e62c0 __attribute__((visibility("hidden")));
-namespace CGoliathAttack { enum class EGoliathAttackState : u32; }
+namespace CGoliathAttack { enum class EGoliathAttackState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CGoliathAttack::EGoliathAttackState, UnkEnumType>::object asm("g_unk_71726e6158");
 void fn_710058df44(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710058dd38();

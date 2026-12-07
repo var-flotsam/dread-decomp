@@ -4,7 +4,7 @@
 // timeline (or schedules fn_7100d7b054 when there is none) and switches the owner's collision (+0x2a0) off.
 // Returns 0. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"

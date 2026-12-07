@@ -15,7 +15,7 @@ struct UnkStatics_71003fe930 {
 };
 extern UnkStatics_71003fe930 g_unk_71726c30e0 __attribute__((visibility("hidden")));
 extern char g_unk_71726c2f78[];
-namespace CCentralUnitCannonAIComponent { enum class EState : u32; }
+namespace CCentralUnitCannonAIComponent { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCentralUnitCannonAIComponent::EState, UnkEnumType>::object asm("g_unk_71726c2f80");
 void fn_71003fb528(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003fb1fc();

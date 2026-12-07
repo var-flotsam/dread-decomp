@@ -33,7 +33,7 @@ struct UnkStatics_71004a9c40 {
 extern UnkStatics_71004a9c40 g_unk_71726d3398 __attribute__((visibility("hidden")));
 extern char g_unk_71726d1f40[];
 extern void* g_unk_7101a3e038[];
-enum class ELavaCarpetState : u32;
+enum class ELavaCarpetState : s32;
 template <> UnkEnumType base::reflection::TypeObject<ELavaCarpetState, UnkEnumType>::object asm("g_unk_71726d1f78");
 void fn_71004a2404(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004a2138();

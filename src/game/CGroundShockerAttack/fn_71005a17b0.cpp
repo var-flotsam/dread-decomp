@@ -14,7 +14,7 @@ struct UnkStatics_71005a17b0 {
 };
 extern UnkStatics_71005a17b0 g_unk_71726e8028 __attribute__((visibility("hidden")));
 extern char g_unk_71726e7ec0[];
-namespace CGroundShockerAttack { enum class EState : u32; }
+namespace CGroundShockerAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CGroundShockerAttack::EState, UnkEnumType>::object asm("g_unk_71726e7ec8");
 void fn_71005a0814(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005a0488();

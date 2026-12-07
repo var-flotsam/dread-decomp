@@ -4,8 +4,8 @@
 // Names and layouts are placeholders.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -21,7 +21,7 @@
 
 struct UnkBeamSetBase_l8a6128 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     ~UnkBeamSetBase_l8a6128() { vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10; }
@@ -29,7 +29,7 @@ struct UnkBeamSetBase_l8a6128 {
 
 // A callback set with the refcounted owner it belongs to.
 struct UnkBeamSet_l8a6128 : UnkBeamSetBase_l8a6128 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     ~UnkBeamSet_l8a6128() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

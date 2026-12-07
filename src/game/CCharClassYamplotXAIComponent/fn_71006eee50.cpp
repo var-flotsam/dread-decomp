@@ -13,7 +13,7 @@ struct UnkStatics_71006eee50 {
     u8 field_0x30[8];
 };
 extern UnkStatics_71006eee50 g_unk_717270c300 __attribute__((visibility("hidden")));
-namespace CCharClassYamplotXAIComponent { enum class ESubspecies : u32; }
+namespace CCharClassYamplotXAIComponent { enum class ESubspecies : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassYamplotXAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_717270c198");
 void fn_71006ee52c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006ee3e0();

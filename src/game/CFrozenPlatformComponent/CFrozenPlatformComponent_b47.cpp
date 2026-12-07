@@ -1,7 +1,7 @@
 // CFrozenPlatformComponent unit (tools/tu_map.py): resolves the handle at +0x90 (source +0x60, state +0x88)
 // and switches the entity it names to the opposite of `on`, then the owner's entity (+0x30) to `on`;
 // returns false. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU341.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
@@ -22,13 +22,13 @@ struct UnkLazyHandle_FrozenB47 {
     u8 source[0x28];
     u32 state;
     u32 pad;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     bool Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

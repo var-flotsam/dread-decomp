@@ -7,6 +7,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
+#include "game/UnkGfx258_b0247.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
@@ -19,100 +20,6 @@
 #include "game/UnkTU259.h"
 #include "game/msapi/material/SAlpha.h"
 #include "types.h"
-
-struct UnkRenderItem_b0247 {
-    u8 pad_0x0[0x18];
-    u32 field_0x18;
-    u8 pad_0x1c[0x2c];
-    u32 field_0x48;
-    u8 pad_0x4c[0x34];
-    u8 field_0x80;
-    u8 pad_0x81[0xcb];
-    f32 field_0x14c[4];
-    u8 pad_0x15c[0x10];
-    f32 field_0x16c[4];
-};
-
-struct UnkRenderCmd_b0247 {
-    void* field_0x0;
-    UnkRenderItem_b0247* item;  // 0x8
-};
-
-struct UnkDrawState_b0247 {
-    u8 pad_0x0[0x20];
-    void* field_0x20[8];  // 0x20: indexed by field_0x98
-    u8 pad_0x60[0x38];
-    u32 field_0x98;
-    u8 pad_0x9c[4];
-    void* field_0xa0;
-    void* field_0xa8;
-    u32 field_0xb0;
-    u32 field_0xb4;
-    u32 field_0xb8;
-    u8 pad_0xbc[4];
-    void* field_0xc0;
-    u8 pad_0xc8[8];
-    u32 field_0xd0;
-    u32 field_0xd4;
-    u32 field_0xd8;
-    u8 pad_0xdc[4];
-    u32 field_0xe0[4];
-    u8 pad_0xf0[0xc];
-    u32 field_0xfc;
-    u8 pad_0x100[0x30];
-    u32 field_0x130;
-    u8 pad_0x134[2];
-    u8 field_0x136;
-};
-
-struct UnkDrawState2_b0247 {
-    u8 pad_0x0[0xa0];
-    void* field_0xa0[2];  // 0xa0: indexed by field_0xb0
-    u32 field_0xb0;
-    u8 pad_0xb4[4];
-    void* field_0xb8;
-    void* field_0xc0;
-    u8 pad_0xc8[8];
-    u32 field_0xd0;
-    u32 field_0xd4;
-    u32 field_0xd8;
-    u8 pad_0xdc[4];
-    f32 field_0xe0[4];
-    u8 pad_0xf0[0x40];
-    u32 field_0x130;
-    u8 pad_0x134[2];
-    u8 field_0x136;
-};
-
-struct UnkRenderEntry_b0247 {
-    u8 pad_0x0[0x8];
-    UnkRenderCmd_b0247* cmd;  // 0x8
-    u8 pad_0x10[0x20];
-    const UnkMatrix44* field_0x30;
-};
-
-struct UnkGfx258_b0247 {
-    u8 pad_0x0[0x317a998];
-    u32 field_0x317a998;
-    u32 field_0x317a99c;
-    u8 pad_0x317a9a0[0x317aa08 - 0x317a9a0];
-    s32 field_0x317aa08[4];
-    u8 pad_0x317aa18[0x317ab28 - 0x317aa18];
-    const UnkMatrix44* field_0x317ab28;
-    u8 pad_0x317ab30[0x317acc0 - 0x317ab30];
-    UnkRenderItem_b0247* field_0x317acc0;
-    u8 pad_0x317acc8[0x317add0 - 0x317acc8];
-    u32 field_0x317add0;
-    u8 pad_0x317add4[0x317ae18 - 0x317add4];
-    u64 field_0x317ae18;
-    u8 pad_0x317ae20[0x317af68 - 0x317ae20];
-    void* field_0x317af68;
-    void* field_0x317af70;
-    u8 pad_0x317af78[0x3183650 - 0x317af78];
-    s32 field_0x3183650;
-    u8 pad_0x3183654[0x318366b - 0x3183654];
-    u8 field_0x318366b;
-};
 
 // Binds a render item (src/game/UnkTU259/UnkTU259_BindItem_l1d010c.cpp lays out the two types it reads).
 static inline void BindItem(UnkGfx258_b0247* self, UnkRenderItem_b0247* item, bool flag) {
@@ -143,7 +50,6 @@ void fn_71001c5a74(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     }
     fn_71001d03f8(self, cmd->field_0x0, true, true);
 }
-
 
 void fn_71001c5b74(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     UnkRenderCmd_b0247* cmd = entry->cmd;
@@ -208,7 +114,6 @@ void fn_71001c5b74(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     }
 }
 
-
 void fn_71001c5114(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     UnkDrawState_b0247* cmd = reinterpret_cast<UnkDrawState_b0247*>(entry->cmd);
     if (self->field_0x3183650 != (s32)cmd->field_0xfc) {
@@ -244,7 +149,6 @@ void fn_71001c5114(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
         DrawIndexedFromCurrentState(0, n);
     }
 }
-
 
 void fn_71001c52d4(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     UnkDrawState2_b0247* cmd = reinterpret_cast<UnkDrawState2_b0247*>(entry->cmd);
@@ -287,7 +191,6 @@ void fn_71001c52d4(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
         DrawIndexedFromCurrentState(0, -1);
     }
 }
-
 
 struct UnkSubmitGroup_b0247 {
     u8 pad_0x0[0x34];

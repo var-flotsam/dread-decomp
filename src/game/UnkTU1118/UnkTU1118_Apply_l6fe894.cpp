@@ -2,19 +2,11 @@
 // ready target, it resets its tracked indices and path, and when the owner's navigation record names this
 // state it hands its own ready object on (fn_71006fc7c4). Names and layouts are placeholders.
 #include "game/UnkAIComponent.h"
+#include "game/UnkReadyObject_l6fe894.h"
 #include "game/UnkTU1118.h"
 #include "game/UnkTU1124.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
-
-// An object asked whether it is ready (its slot at +0x20).
-struct UnkReadyObject_l6fe894 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
-};
 
 // The parameter block the state receives.
 struct UnkParams_l6fe894 {

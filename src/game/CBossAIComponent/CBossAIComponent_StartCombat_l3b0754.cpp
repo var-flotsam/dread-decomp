@@ -2,7 +2,7 @@
 // camera back when the settings ask for it and the boss is not busy; once active, unlocks the doors and (unless
 // the mode flags forbid it) hands the game manager "<owner name>_startcombat" with the lazily resolved target's
 // name, and the combat id when it is not empty. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
@@ -64,7 +64,7 @@ struct UnkBossAI_l3b0754 {
     u8 source[0x28];
     u32 state;
     u8 pad_0x14944[4];
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     StringPoolEntry* combat_id;
 
     // vf_0x2d8: whether the boss is busy.
@@ -78,7 +78,7 @@ struct UnkBossAI_l3b0754 {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

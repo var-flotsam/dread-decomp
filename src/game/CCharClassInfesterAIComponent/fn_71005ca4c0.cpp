@@ -11,7 +11,7 @@ struct UnkStatics_71005ca4c0 {
     u8 field_0x20[8];
 };
 extern UnkStatics_71005ca4c0 g_unk_71726ec2b8 __attribute__((visibility("hidden")));
-namespace CCharClassInfesterAIComponent { enum class ESubspecies : u32; }
+namespace CCharClassInfesterAIComponent { enum class ESubspecies : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassInfesterAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_71726ec150");
 void fn_71005c9acc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005c9980();

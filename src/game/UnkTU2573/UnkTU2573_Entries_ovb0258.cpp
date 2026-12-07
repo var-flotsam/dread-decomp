@@ -1,6 +1,6 @@
 // Unit 2573 (no reliable name): a growing array of 0x18-byte records (a counted reference and two ids), and the
 // damage request built from an attack. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -11,7 +11,7 @@
 #include "types.h"
 
 struct UnkRefEntry_b0258b {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     u32 value;
 };
 

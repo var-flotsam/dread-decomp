@@ -4,7 +4,7 @@
 // requests after a base call and before a virtual tail call, behind timers, behind message tests.
 // Names are placeholders.
 #include "base/DeferredSet.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -308,7 +308,7 @@ struct UnkHidrogigaActivatorA5_b61 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x5f4;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 // The object the lazily resolved handle at +0x5f8 names (resolving it on first use), or null.
@@ -316,7 +316,7 @@ static inline void* GetActivatorObject_A5_b61(UnkHidrogigaActivatorA5_b61* self)
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }
@@ -384,7 +384,7 @@ struct UnkCentralUnitA5_b61 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x52c;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     u8 pad_0x538[0x6d8 - 0x538];
     UnkCentralUnitTarget_b61* target;
     UnkLinkList* link;
@@ -420,7 +420,7 @@ bool fn_710077418c(UnkCentralUnitA5_b61* self, void* entity) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

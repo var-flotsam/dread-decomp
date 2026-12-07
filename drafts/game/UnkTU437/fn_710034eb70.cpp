@@ -3,7 +3,7 @@
 // one (+0x630), drops the held references, reads the aim's angle limits from the animation's track and
 // runs the state machine at +0x40. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
@@ -155,12 +155,12 @@ struct UnkAim_l34eb70 {
     bool field_0x4d8;
     u8 pad_0x4d9[0x62c - 0x4d9];
     bool keep_target;               // 0x62c
-    base::UnkRefHandle next_target;  // 0x630
-    base::UnkRefHandle target;       // 0x638
+    base::CountedRef next_target;  // 0x630
+    base::CountedRef target;       // 0x638
     u8 pad_0x640[0x8];
     base::global::CRntVector<base::UnkRefPtrMember> held;  // 0x648
     u8 pad_0x670[0x680 - 0x670];
-    base::UnkRefHandle field_0x680;
+    base::CountedRef field_0x680;
     u8 pad_0x688[0x691 - 0x688];
     bool field_0x691;
 };
@@ -174,7 +174,7 @@ void fn_7100347540(UnkAim_l34eb70* self);
 void fn_710034f220(UnkAim_l34eb70* self);
 UnkAimTargetView_l34eb70* fn_710035379c(void* object);
 
-static inline void* HeldObject_l34eb70(const base::UnkRefHandle& handle) {
+static inline void* HeldObject_l34eb70(const base::CountedRef& handle) {
     auto* held = static_cast<UnkAimHeld_l34eb70*>(handle.ptr);
     return held ? held->object : nullptr;
 }

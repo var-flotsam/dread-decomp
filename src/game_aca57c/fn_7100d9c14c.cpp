@@ -9,19 +9,19 @@
 using base::reflection::CType;
 using base::reflection::UnkReflValue;
 #include "base/reflection/TypeObject.h"
-namespace base::snd { enum class EAttenuationCurve : u32; }
+namespace base::snd { enum class EAttenuationCurve : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
-namespace base::snd { enum class EReverbIntensity : u32; }
+namespace base::snd { enum class EReverbIntensity : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");
-namespace base::snd { enum class ELowPassFilter : u32; }
+namespace base::snd { enum class ELowPassFilter : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ELowPassFilter>::object asm("g_unk_7108b6cde8");
-namespace base::snd { enum class EPositionalType : u32; }
+namespace base::snd { enum class EPositionalType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108b6cf48");
-namespace base::snd { enum class ESndPlayerId : u32; }
+namespace base::snd { enum class ESndPlayerId : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d110");
-namespace base::snd { enum class ESndLogicId : u32; }
+namespace base::snd { enum class ESndLogicId : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d270");
-namespace CThermalDeviceComponent { enum class EPipeGroup : u32; }
+namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
 namespace game::logic::collision { enum class EColMat : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<game::logic::collision::EColMat>::object asm("g_unk_7172791c90");
@@ -46,9 +46,9 @@ static inline UnkReflValue GetWord(UnkArgument_d9c14c* argument, const void* des
     return result;
 }
 
-enum class EMinimapFowType : u32;
+enum class EMinimapFowType : s32;
 template <> const CType base::reflection::TypeObject<EMinimapFowType, const CType>::object asm("g_unk_71727ca958");
-enum class EMarkerType : u32;
+enum class EMarkerType : s32;
 template <> const CType base::reflection::TypeObject<EMarkerType, const CType>::object asm("g_unk_71727caab8");
 
 UnkReflValue fn_7100d9c14c(void* unused,
@@ -68,7 +68,7 @@ using unk_static_init::UnkEnumType;
 
 enum class EDamageStrength : u32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object asm("g_unk_7172730858");
-enum class ESwifterSpawnGroupDirection : u32;
+enum class ESwifterSpawnGroupDirection : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESwifterSpawnGroupDirection, UnkEnumType>::object asm("g_unk_7172743e90");
 
 UnkReflValue fn_7100718544(void* unused, UnkArgument_d9c14c* argument) { return GetWord<0xac0>(argument, &base::reflection::TypeObject<base::snd::EReverbIntensity>::object); }

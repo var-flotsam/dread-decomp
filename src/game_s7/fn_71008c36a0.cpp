@@ -10,13 +10,13 @@ extern UnkStatics_7100359b10 g_unk_717273afa8 __attribute__((visibility("hidden"
 extern UnkStatics_7100359b10 g_unk_717273a268 __attribute__((visibility("hidden")));
 extern UnkStatics_7100359b10 g_unk_71727309b8 __attribute__((visibility("hidden")));
 extern UnkStatics_7100359b10 g_unk_716e599aa8 __attribute__((visibility("hidden")));
-enum class ESamusUsingGrapplePullPointStatePullStage : u32;
+enum class ESamusUsingGrapplePullPointStatePullStage : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESamusUsingGrapplePullPointStatePullStage, UnkEnumType>::object asm("g_unk_717273ae48");
-enum class EAIAnimationStates : u32;
+enum class EAIAnimationStates : s32;
 template <> UnkEnumType base::reflection::TypeObject<EAIAnimationStates, UnkEnumType>::object asm("g_unk_717273a108");
 enum class EDamageStrength : u32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object asm("g_unk_7172730858");
-namespace media { enum class EMovieStatus : u32; }
+namespace media { enum class EMovieStatus : s32; }
 template <> UnkEnumType base::reflection::TypeObject<media::EMovieStatus, UnkEnumType>::object asm("g_unk_716e599948");
 void fn_71003598f8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71009826c4();

@@ -9,7 +9,7 @@
 #include "game/UnkTUProperty.h"
 #include "base/reflection/TypeObject.h"
 
-enum class ERotationDirection : u32;
+enum class ERotationDirection : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ERotationDirection>::object asm("g_unk_7172740788");
 void fn_71009d7c0c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71009d7ac0(void* e);  // src/clones/clones_03.cpp

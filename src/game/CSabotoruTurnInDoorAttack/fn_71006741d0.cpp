@@ -13,7 +13,7 @@ struct UnkStatics_71006741d0 {
 };
 extern UnkStatics_71006741d0 g_unk_71726fffe0 __attribute__((visibility("hidden")));
 extern char g_unk_71726ffe78[];
-namespace CSabotoruTurnInDoorAttack { enum class EState : u32; }
+namespace CSabotoruTurnInDoorAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CSabotoruTurnInDoorAttack::EState, UnkEnumType>::object asm("g_unk_71726ffe80");
 void fn_710067307c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100672e10();

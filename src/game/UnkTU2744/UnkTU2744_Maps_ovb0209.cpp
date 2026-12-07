@@ -38,19 +38,13 @@
 #include "game/UnkTU39.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+#include "game/UnkIdHashData_b0209.h"
 
 using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using FilePathId = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-// A string id's data as the maps hash it: two words at +0x30.
-struct UnkIdHashData_b0209 {
-    u8 pad_0x0[0x30];
-    u32 hash_a;
-    u32 hash_b;
-};
 
 // ---- fn_71011ba240: a position centred on an object, through the object's anchor ----
 struct UnkGuiSize_b0209 {
@@ -181,7 +175,6 @@ UnkGuiTextNode_b0209* fn_71011b8344(UnkGuiTextMap_b0209* self, const CStrId* key
     return r;
 }
 
-
 // ---- fn_71011b8d10 and fn_71011b9968: a name, looked up in the registry (g_unk_7101d4b5a0, created on first
 // use), handed to the loader of its file kind when found ----
 
@@ -269,7 +262,6 @@ bool fn_71011b3778(UnkGuiFlags_b0209* self) {
     const u8* flag = *reinterpret_cast<const u8* const*>(reinterpret_cast<const u8*>(g_unk_7101d47310) + 0x5d0);
     return !flag || *flag == 0;
 }
-
 
 // ---- fn_71011b33cc: the scale of the second layout against the screen size ----
 
@@ -362,7 +354,6 @@ UnkRefPtr fn_71011b685c(void* self, const char* const* path, CRntString* name, v
     return out;
 }
 
-
 // ---- fn_71011b364c: puts each scene node on each of the five layers, then empties the map ----
 // The scene items by file path.
 using UnkGuiSceneMap_b0209 = base::global::CRntDictionary<FilePathId, UnkItemBase_71011a91c4*>;
@@ -381,7 +372,6 @@ void fn_71011b364c(UnkGuiScenesRoot_b0209* self) {
         self->map.Clear();
     }
 }
-
 
 // ---- fn_71011b8be0: adds a name to the list (and has fn_71011b8d10 look it up) ----
 struct UnkGuiNames_b0209 {

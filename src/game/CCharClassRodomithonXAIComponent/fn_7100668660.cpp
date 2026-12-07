@@ -16,7 +16,7 @@ struct UnkStatics_7100668660 {
 };
 extern UnkStatics_7100668660 g_unk_71726fe6f8 __attribute__((visibility("hidden")));
 extern char g_unk_71726fdc18[];
-namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : u32; }
+namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType, UnkEnumType>::object asm("g_unk_71726fdc20");
 void fn_7100665544(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100665338();

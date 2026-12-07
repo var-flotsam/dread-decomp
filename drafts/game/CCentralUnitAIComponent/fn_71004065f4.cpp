@@ -3,7 +3,7 @@
 // the id g_unk_71726c40f0, and fn_71007aa7c4 agrees, registers a callback with the manager. Names and
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -61,7 +61,7 @@ struct UnkCUSource {
     u32 pad_0x14784;
     union {
         UnkCountedCU* handle;  // 0x14788
-        base::UnkRefHandle handle_slot;
+        base::CountedRef handle_slot;
     };
 };
 static_assert(__builtin_offsetof(UnkCUSource, state) == 0x14780, "layout");
@@ -71,7 +71,7 @@ void fn_71004065f4(UnkCUSource* self) {
     if (self->state == 1) {
         {
             UnkRefCU fresh = fn_7100353be8(self->items);
-            fn_710031d208(&self->handle_slot, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle_slot, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

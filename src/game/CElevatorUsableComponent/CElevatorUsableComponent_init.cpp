@@ -12,7 +12,7 @@ struct UnkTUHeader_71727508f8 {
 };
 
 extern UnkTUHeader_71727508f8 g_unk_71727508f8 __attribute__((visibility("hidden")));
-enum class EElevatorDirection : u32;
+enum class EElevatorDirection : s32;
 template <> UnkReflType base::reflection::TypeObject<EElevatorDirection, UnkReflType>::object asm("g_unk_7172750790");
 void fn_7100a80f20();
 void fn_7100a8106c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);

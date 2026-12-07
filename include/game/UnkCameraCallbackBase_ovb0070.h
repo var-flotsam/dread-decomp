@@ -1,6 +1,6 @@
 #pragma once
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
@@ -11,7 +11,7 @@
 // +0x30 (1: not resolved yet, 2: resolved) and the handle at +0x38.
 struct UnkCameraCallbackBase_ovb0070 {
     void** vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 state;
 
     UnkCameraCallbackBase_ovb0070(const UnkCameraCallbackBase_ovb0070& other) asm("fn_7100da4dcc");

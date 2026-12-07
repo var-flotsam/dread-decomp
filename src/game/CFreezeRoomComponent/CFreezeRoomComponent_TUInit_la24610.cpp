@@ -30,7 +30,7 @@ struct UnkFreezeRoomClassTU_la24610 {
 extern UnkFreezeRoomTU_la24610 g_unk_7172745fe0 __attribute__((visibility("hidden")));
 extern UnkFreezeRoomClassTU_la24610 g_unk_7172746000 __attribute__((visibility("hidden")));
 extern UnkPropertyEx<> g_unk_7172745bc0;
-enum class EThermalFreezeRoomType : u32;
+enum class EThermalFreezeRoomType : s32;
 template <> UnkReflType base::reflection::TypeObject<EThermalFreezeRoomType, UnkReflType>::object asm("g_unk_7172745c00");
 extern char g_unk_7172745d18;
 extern base::reflection::TypeConverter g_unk_7172745d20;

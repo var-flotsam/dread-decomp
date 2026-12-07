@@ -7,7 +7,7 @@
 // src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp; UnkCallbackSet_7101cb2880 in
 // src/game_s7/fn_7101132350.cpp). Names are placeholders.
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 
 struct UnkRefCounted {
     virtual void vf0();
@@ -20,7 +20,7 @@ struct UnkRefCounted {
 
 struct UnkCallbackBase {
     virtual void vf0();
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkCallbackBase() : field_0x30(0) {}

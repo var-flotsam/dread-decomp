@@ -7,8 +7,8 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -20,14 +20,14 @@ using base::global::StringPoolEntry;
 
 struct UnkGrowSetBase_ovb0126 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkGrowSetBase_ovb0126() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
 };
 
 struct UnkGrowSet_ovb0126 : UnkGrowSetBase_ovb0126 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkGrowSet_ovb0126() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

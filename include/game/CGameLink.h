@@ -7,18 +7,21 @@
 // copies of the same two functions (the spawn point's unit with fn_710023b580 and fn_7100234f78).
 // The link is polymorphic: reflection destroys one through its vtable (refl_Destroy, DestroyDestructorFirst)
 // and so does an array of links (CRntVector<CGameLink<CActor>>::Free in fn_7101125c90); a member link is
-// destroyed inline, the link's part (the handle) first, then its base's (the callback array). The member
-// names and the base are placeholders.
+// destroyed inline, the link's part (the handle) first, then its base's (the callback array). The base,
+// CBaseGameLink, is reflection's name: it registers the class "CBaseGameLink" (fn_7100da54b0) and gives its
+// type as the base of every CGameLink<T> it registers (CActor, CEntity, CLogicCamera, CSpawnPointComponent). The member names
+// are inferred from what the lookup and the destructors do with them.
 #include "base/UnkDestructors.h"
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/reflection/ReflectedValue.h"
 #include "types.h"
 
-// The base of a link: the callback array the lookup reads (+0x8).
-struct UnkGameLinkBase {  // vtable g_unk_7101a20998
-    virtual ~UnkGameLinkBase() {}
-    UnkOwnedErasedVector callbacks;  // 0x8: what the lookup reads
+// The base of every link (reflection's name; it was UnkGameLinkBase): the callback array the lookup
+// reads (+0x8).
+struct CBaseGameLink {  // vtable g_unk_7101a20998
+    virtual ~CBaseGameLink() {}
+    OwnedErasedValueVector callbacks;  // 0x8: what the lookup reads
 };
 
 // The weak handle a resolved link holds (base::UnkRefCounted's layout): its target at +0x10.
@@ -30,10 +33,10 @@ struct CGameLinkHandle : base::UnkRefCounted {
 // The vtable is CGameLink<CActor>'s; another instance has its own (UnkSpawnHolder's g_unk_7101cb2880 is
 // likely CGameLink<CSpawnPointComponent>'s), which check.py would report as a RELOC where one is used.
 template <class T>
-struct CGameLink : UnkGameLinkBase {  // vtable g_unk_7101a20950
+struct CGameLink : CBaseGameLink {  // vtable g_unk_7101a20950
     u32 state;  // 0x30: 1 until resolved, then 2
     u8 pad_0x34[0x4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     virtual ~CGameLink() {
         if (base::UnkRefCounted* p = handle.ptr) {

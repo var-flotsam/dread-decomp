@@ -16,7 +16,7 @@ struct UnkTUHeaderEx_b0225 : UnkTUHeader {
 };
 
 extern UnkTUHeaderEx_b0225 g_unk_71729dc218 __attribute__((visibility("hidden")));
-namespace CPrologueMode { enum class SState : u32; }
+namespace CPrologueMode { enum class SState : s32; }
 template <> UnkReflType base::reflection::TypeObject<CPrologueMode::SState, UnkReflType>::object asm("g_unk_71729dc0b0");
 extern char g_unk_71729dc1c8;
 extern base::reflection::TypeConverter g_unk_71729dc1d0;

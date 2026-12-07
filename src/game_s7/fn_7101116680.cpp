@@ -64,7 +64,7 @@ extern TypeConverter g_unk_7172a05900;
 extern TypeConverter g_unk_7172a05920;
 void fn_7101112220(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710111222c(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CAIComponent { enum class PathLimitSelectionMode : u32; }
+namespace CAIComponent { enum class PathLimitSelectionMode : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CAIComponent::PathLimitSelectionMode, UnkEnumType>::object asm("g_unk_7172a057e0");
 extern char g_unk_7172a058f8[];
 void fn_71010f57c8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

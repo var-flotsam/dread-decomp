@@ -4,7 +4,7 @@
 // hands it the stage's linked target, shows the stage's message when the manager does not take it, and queues
 // that stage's music. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -53,13 +53,13 @@ struct UnkChozoLazyLink_l45270c {
     u8 source[0x28];  // 0x8
     u32 state;        // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     UnkWeakTarget* Target() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

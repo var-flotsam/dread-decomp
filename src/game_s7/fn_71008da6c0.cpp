@@ -43,7 +43,7 @@ extern StrIdBase g_unk_71727310b8;
 extern void* g_unk_7101a7ea58[];
 void fn_71008dbddc(void* p);
 void fn_71008cac70(void* p);
-namespace CDoorLifeComponent { enum class SState : u32; }
+namespace CDoorLifeComponent { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
 extern UnkProperty g_unk_71727311b0;
 extern UnkProperty g_unk_71727311d8;

@@ -14,11 +14,11 @@ extern UnkStatics_71002d4770 g_unk_717273d180 __attribute__((visibility("hidden"
 extern char g_unk_7172750030[];
 extern char g_unk_717273ef50[];
 extern char g_unk_717273d018[];
-namespace CElectricGeneratorComponent { enum class EBlackOutZone : u32; }
+namespace CElectricGeneratorComponent { enum class EBlackOutZone : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CElectricGeneratorComponent::EBlackOutZone, UnkEnumType>::object asm("g_unk_7172750038");
-namespace CNavMeshItemStage { enum class ESide : u32; }
+namespace CNavMeshItemStage { enum class ESide : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CNavMeshItemStage::ESide, UnkEnumType>::object asm("g_unk_717273ef58");
-namespace CSideEnemyMovement { enum class EDir : u32; }
+namespace CSideEnemyMovement { enum class EDir : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CSideEnemyMovement::EDir, UnkEnumType>::object asm("g_unk_717273d020");
 void fn_7100a7c484();
 void fn_71009c5668();

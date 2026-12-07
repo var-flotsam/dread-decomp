@@ -1,6 +1,6 @@
 #pragma once
 
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "types.h"
 
 struct UnkTarget;

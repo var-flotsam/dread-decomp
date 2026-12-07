@@ -20,7 +20,7 @@ struct UnkStatics_710031d5f0 {
     u8 field_0x270[8];
 };
 extern UnkStatics_710031d5f0 g_unk_71726af948 __attribute__((visibility("hidden")));
-namespace CAbilityMultiLockon { enum class SSubState : u32; }
+namespace CAbilityMultiLockon { enum class SSubState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CAbilityMultiLockon::SSubState, UnkEnumType>::object asm("g_unk_71726af748");
 void fn_71003164b4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003162a8();

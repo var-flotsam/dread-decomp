@@ -12,19 +12,13 @@
 #include "game/UnkSceneObject.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU252.h"
+#include "game/UnkTrailColor_ovb0137.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
 
 struct UnkAttackBase;
 struct UnkEffectSink;
-
-// A colour (its copy constructor makes it passed through memory).
-struct UnkTrailColor_ovb0137 {
-    f32 r, g, b, a;
-    UnkTrailColor_ovb0137(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-    UnkTrailColor_ovb0137(const UnkTrailColor_ovb0137& o) : r(o.r), g(o.g), b(o.b), a(o.a) {}
-};
 
 struct UnkWallClimbParams_ovb0137 {
     void** vtable;

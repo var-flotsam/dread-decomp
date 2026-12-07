@@ -1,7 +1,7 @@
 // CCharClassSteamJetComponent unit: resolves both link lists and collects each linked actor's target, notifies
 // itself, then stores the offset between the two linked actors' positions and resets the scale to one.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/UnkGameManager.h"
@@ -60,8 +60,8 @@ struct UnkSteamJetEnd_l899780 {
         if (state == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(source);
-                fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&target),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(reinterpret_cast<base::CountedRef*>(&target),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
@@ -100,8 +100,8 @@ static inline UnkSteamJetLink_l899780* ResolvedLink(UnkSteamJetLinks_l899780& li
     if (link->state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(link->member);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link->target),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link->target),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link->state = 2;
     }

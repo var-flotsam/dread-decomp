@@ -15,6 +15,7 @@
 #include "game/CComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkScenarioIdList_ovb0097.h"
 #include "game/UnkTU2506.h"
 #include "game/UnkTU365.h"
 #include "game/UnkTU67.h"
@@ -311,11 +312,6 @@ __attribute__((flatten)) UnkScenarioTimer_ovb0097& fn_71007e45dc(base::global::C
     return self->GrowAt(index);
 }
 
-// A small fixed array of string ids with its count in front (0x24 bytes, 4-byte aligned).
-struct __attribute__((packed)) UnkScenarioIdList_ovb0097 {
-    u32 count;
-    CStrId ids[4];  // 0x4
-};
 static_assert(sizeof(UnkScenarioIdList_ovb0097) == 0x24, "UnkScenarioIdList_ovb0097 layout");
 
 // Sets the count: new ids are the empty string, dropped ones are released.

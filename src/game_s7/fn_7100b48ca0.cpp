@@ -51,7 +51,7 @@ extern TypeConverter g_unk_7172763b38;
 extern TypeConverter g_unk_7172763b58;
 void fn_7100b47ea0(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100b47eac(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace GUI::CMapMenuController { enum class SState : u32; }
+namespace GUI::CMapMenuController { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<GUI::CMapMenuController::SState, UnkEnumType>::object asm("g_unk_7172763a18");
 extern char g_unk_7172763b30[];
 void fn_7100b378f4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

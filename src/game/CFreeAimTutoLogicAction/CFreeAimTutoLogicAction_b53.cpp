@@ -6,7 +6,7 @@
 // Names and layouts are placeholders.
 #include "base/UnkCloneHelpers.h"
 #include "base/DeferredSet.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CTriggerLogicAction.h"
@@ -38,7 +38,7 @@ struct UnkFreeAimTutoLogicAction_b53 {
     u8 field_0x18[0x28];
     u32 state;
     u8 pad_0x44[4];
-    base::UnkRefHandle target;
+    base::CountedRef target;
 };
 
 static inline void* At(void* p, u32 off) {
@@ -59,7 +59,7 @@ u32 fn_7100a3da50(UnkFreeAimTutoLogicAction_b53* self) {
     if (self->state == 1) {
         {
             UnkRef handle = fn_7100353be8(self->field_0x18);
-            fn_710031d208(&self->target, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state = 2;
     }
@@ -175,7 +175,7 @@ void CFreeAimTutoLogicAction_RegisterPlayerAndItemCallbacks(UnkFreeAimTutoAction
     if (action->state == 1) {
         {
             UnkRef handle = fn_7100353be8(action->field_0x18);
-            fn_710031d208(&action->target, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&action->target, reinterpret_cast<base::CountedRef*>(&handle));
         }
         action->state = 2;
     }

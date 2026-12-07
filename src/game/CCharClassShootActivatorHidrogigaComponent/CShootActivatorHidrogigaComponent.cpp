@@ -3,7 +3,7 @@
 // the handle fn_7100353be8 builds from +0x588 into the slot at +0x5b8 and moves to state 2, then
 // gives the object the slot's target refers to a back pointer (+0xa0). Clears the flag at +0x601.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTU883.h"
 #include "types.h"
@@ -15,7 +15,7 @@ struct UnkHidrogigaShootActivator {
     u8 field_0x588[0x28];
     u32 field_0x5b0;
     u8 pad_0x5b4[4];
-    base::UnkRefHandle field_0x5b8;
+    base::CountedRef field_0x5b8;
     u8 pad_0x5c0[0x601 - 0x5c0];
     bool field_0x601;
 };
@@ -30,7 +30,7 @@ void fn_7100897298(UnkHidrogigaShootActivator* self) {
         if (self->field_0x5b0 == 1) {
             {
                 base::UnkRefPtrMember handle = fn_7100353be8(self->field_0x588);
-                fn_710031d208(&self->field_0x5b8, reinterpret_cast<base::UnkRefHandle*>(&handle));
+                fn_710031d208(&self->field_0x5b8, reinterpret_cast<base::CountedRef*>(&handle));
             }
             self->field_0x5b0 = 2;
         }

@@ -3,7 +3,7 @@
 // group, or a scenario or liquid pool), keeping the last contact handled. With `facing` set only
 // contacts flagged for it that the projectile moves into count. True as soon as a handler reports
 // the projectile done. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CLifeComponent.h"
@@ -72,7 +72,7 @@ struct UnkContactTarget : base::UnkRefCounted {
 };
 
 // A counted reference: copies take a reference, assignment is out of line.
-struct UnkContactRef : base::UnkRefHandle {
+struct UnkContactRef : base::CountedRef {
     UnkContactRef(const UnkContactRef& other) {
         ptr = nullptr;
         Set(other.ptr);

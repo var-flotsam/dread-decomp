@@ -150,7 +150,7 @@ void fn_71000a1978(base::reflection::UnkReflValue* out, const base::reflection::
 void fn_7100d9012c(void* member);
 void fn_7100d90218(UnkOwnedC_ld8d45c* self);
 void fn_7100d8ce3c(void* self);
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 template <> UnkReflType base::reflection::TypeObject<gameeditor::EPersistenceTarget, UnkReflType>::object asm("g_unk_7172756f90");
 extern void* g_unk_7101a20c98[];
 UnkStrIdRecord_lfa4b64* fn_7100fa4b64(UnkStrIdRecord_lfa4b64* self, const UnkStrIdRecord_lfa4b64* other);

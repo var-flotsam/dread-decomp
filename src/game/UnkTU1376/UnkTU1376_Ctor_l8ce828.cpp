@@ -4,7 +4,7 @@
 // callbacks, two timers and a list. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -39,7 +39,7 @@ bool fn_71008dd010(void* self);
 // A callback list: an empty array of callables under the base vtable, then the derived one.
 struct UnkDoorCallbacksBase_l8ce828 {
     void** vtable;
-    UnkOwnedErasedVector callables;
+    OwnedErasedValueVector callables;
     u32 field_0x30;
 
     UnkDoorCallbacksBase_l8ce828() : vtable(&g_unk_7101a20998[2]), field_0x30(0) {}

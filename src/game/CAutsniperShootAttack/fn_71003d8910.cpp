@@ -22,7 +22,7 @@ struct UnkStatics_71003d8910 {
 };
 extern UnkStatics_71003d8910 g_unk_71726bf7f8 __attribute__((visibility("hidden")));
 extern char g_unk_71726bf530[];
-namespace CAutsniperShootAttack { enum class ELaserState : u32; }
+namespace CAutsniperShootAttack { enum class ELaserState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CAutsniperShootAttack::ELaserState, UnkEnumType>::object asm("g_unk_71726bf538");
 void fn_71003d32d0(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003d2f44();
@@ -31,7 +31,7 @@ extern TypeConverter g_unk_71726bf658;
 extern TypeConverter g_unk_71726bf678;
 void fn_71003d8448(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71003d8454(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CAutsniperShootAttack { enum class EAutsniperState : u32; }
+namespace CAutsniperShootAttack { enum class EAutsniperState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CAutsniperShootAttack::EAutsniperState, UnkEnumType>::object asm("g_unk_71726bf698");
 void fn_71003d35fc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003d3450();

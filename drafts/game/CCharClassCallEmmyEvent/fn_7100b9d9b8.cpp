@@ -2,7 +2,7 @@
 // registered (g_unk_71726af0a8), the actor stands on its shape (fn_7100b9db84) and it is not in state 2,
 // it is sent after the actor (fn_7100547428) unless it already chases that actor and the event's delay
 // has not passed since its last call. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU0.h"
@@ -24,7 +24,7 @@ struct UnkEmmyEntry_b55 : base::UnkRefCounted {
 };
 
 struct __attribute__((packed, aligned(4))) UnkEmmyEntryPtr_b55 {
-    base::UnkRefHandle h;
+    base::CountedRef h;
 };
 
 template <u32 N>

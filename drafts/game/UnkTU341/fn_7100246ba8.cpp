@@ -1,7 +1,7 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "types.h"
 
 struct UnkRefCounted {
@@ -15,7 +15,7 @@ struct UnkRefCounted {
 
 struct UnkCallbackBase {
     virtual void vf0();
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkCallbackBase() : field_0x30(0) {}
@@ -38,7 +38,7 @@ struct UnkCallbackSet_7101a20950 : UnkCallbackBase {
         }
         field_0x30 = other.field_0x30;
         // The destination's address is taken from raw bytes, before the source's.
-        UnkErasedVector* to = reinterpret_cast<UnkErasedVector*>(reinterpret_cast<u8*>(this) + 8);
+        ErasedValueVector* to = reinterpret_cast<ErasedValueVector*>(reinterpret_cast<u8*>(this) + 8);
         fn_710023b29c(to, &other.callbacks);
     }
 };

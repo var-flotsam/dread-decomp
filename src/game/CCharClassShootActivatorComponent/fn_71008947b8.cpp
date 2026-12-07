@@ -3,8 +3,8 @@
 // fn_71008aa61c is an identical copy.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
@@ -18,7 +18,7 @@ using base::global::StringPool;
 
 struct UnkCallbackSet : UnkCallbackBase {
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     __attribute__((always_inline)) UnkCallbackSet& operator=(UnkCallbackSet&& other) {
         fn_710031d208(&owner, &other.owner);
@@ -44,7 +44,7 @@ struct UnkCallbackSet : UnkCallbackBase {
     UnkCallbackSet(UnkCallbackSet&& other);  // fn_71007b1928
 
     __attribute__((always_inline)) UnkCallbackSet& operator=(const UnkCallbackSet& other) {
-        const base::UnkRefHandle* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
+        const base::CountedRef* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
         fn_710023b29c(&callbacks, &other.callbacks);

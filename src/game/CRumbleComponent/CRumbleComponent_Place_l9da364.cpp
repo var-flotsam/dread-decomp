@@ -14,14 +14,13 @@
 #include "game/UnkRumbleTarget_ovb0083.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
+#include "game/UnkRumbleComponent_l9da364.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
 
 static_assert(sizeof(UnkRumbleEntry_ovb0083) == 0x68, "UnkRumbleEntry_ovb0083 layout");
-
-using UnkRumbleEntries_ovb0083 = base::global::CRntVector<UnkRumbleEntry_ovb0083>;
 
 void fn_7100072484(char* p0, char* p1);
 
@@ -34,13 +33,6 @@ struct UnkRumbleOwner_l9da364 {
     f32 z;  // 0x64
     u8 pad_0x68[0x228 - 0x68];
     void* field_0x228;
-};
-
-struct UnkRumbleComponent_l9da364 {
-    u8 pad_0x0[0x30];
-    UnkRumbleOwner_l9da364* owner;  // 0x30
-    u8 pad_0x38[0x48 - 0x38];
-    UnkRumbleEntries_ovb0083 entries;  // 0x48
 };
 
 // The id table's slot at +0x2128 (a string id; UnkGameManagerIdTable has no member for it yet).

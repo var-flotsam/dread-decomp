@@ -18,7 +18,7 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
 #include "base/reflection/TypeObject.h"
-namespace CThermalDeviceComponent { enum class EPipeGroup : u32; }
+namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
 
 extern UnkTUHeader g_unk_7172752700 __attribute__((visibility("hidden")));

@@ -10,6 +10,7 @@
 #include "game/CGun.h"
 #include "game/CInventoryComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkFanBombList_ovb0122.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -24,16 +25,6 @@ using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
 struct UnkInventory;
-
-struct UnkFanBombEntry_ovb0122 {
-    u8 pad_0x0[0x10];
-    ReflectedObject* movement;  // 0x10
-};
-
-struct UnkFanBombList_ovb0122 {
-    UnkFanBombEntry_ovb0122** data;
-    u32 count;
-};
 
 struct UnkLineBombMovement_l84b078 {
     u8 pad_0x0[0x488];

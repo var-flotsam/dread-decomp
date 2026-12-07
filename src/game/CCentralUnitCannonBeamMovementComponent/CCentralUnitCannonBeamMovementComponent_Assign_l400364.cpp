@@ -2,7 +2,7 @@
 // the 0x100-byte damage description (built by fn_71008c0c74, reset by fn_71008c0e30). The callers
 // declare it as a free function (game/CCentralUnitCannonBeamMovementComponent.h).
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -10,7 +10,7 @@ using base::global::CStrId;
 
 // A handle to the description's source, assigned out of line.
 struct UnkDamageHandle_l400364 {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     UnkDamageHandle_l400364& operator=(const UnkDamageHandle_l400364& other) {
         fn_710031d208(&handle, &other.handle);
         return *this;

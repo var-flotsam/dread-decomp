@@ -3,15 +3,15 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
 
 struct UnkSetBase_la94e9c {
     char* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
 
     // An empty array with growth step 10 and allocation flags 0xf.
@@ -30,7 +30,7 @@ struct UnkSetBase_la94e9c {
 
 // A callback set with the refcounted owner it belongs to.
 struct UnkSet_la94e9c : UnkSetBase_la94e9c {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkSet_la94e9c(const UnkSet_la94e9c& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

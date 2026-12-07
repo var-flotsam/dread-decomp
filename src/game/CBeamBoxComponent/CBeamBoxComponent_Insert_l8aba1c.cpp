@@ -3,8 +3,8 @@
 // the array (fn_71008ab4e0); at the end it appends (fn_71008ab6b4). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -17,7 +17,7 @@ using base::global::StringPool;
 
 struct UnkBeamSetBase_l8aba1c {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkBeamSetBase_l8aba1c() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
@@ -27,7 +27,7 @@ struct UnkBeamSetBase_l8aba1c {
 // A callback set with the refcounted owner it belongs to; its move constructor is out of line
 // (fn_71007b1928).
 struct UnkBeamSet_l8aba1c : UnkBeamSetBase_l8aba1c {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkBeamSet_l8aba1c(const UnkBeamSet_l8aba1c& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

@@ -1,7 +1,7 @@
 // CThermalDeviceComponent's unit (tools/tu_map.py unit 1601): the walks over the component's links
 // (+0x548, 0x48 bytes each) that resolve each link's door lock and set it to a state, then call the
 // script function named at +0x578 or +0x580 with the owner. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/CActorComponent.h"
@@ -38,8 +38,8 @@ static inline void ResolveLink(UnkThermalLink_b0279* link) {
     if (link->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(link->source);
-            fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&link->handle),
-                          reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(reinterpret_cast<base::CountedRef*>(&link->handle),
+                          reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         link->state = 2;
     }

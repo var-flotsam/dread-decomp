@@ -33,7 +33,7 @@ base::global::CStrId fn_71007cd398(UnkGoTransformBehavior_71007cd398* self) {
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(&link.owner, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&link.owner, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

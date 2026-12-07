@@ -2,7 +2,7 @@
 // setup, hands the game manager's blackboard to the door (vtable slot 0x140), attaches each of its two linked
 // entities' shield or demolition block list to the door, then refreshes its state. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CItemLifeComponent.h"
@@ -47,13 +47,13 @@ struct UnkEntityLink_l8d1604 {
     u8 key[0x28];               // 0x8
     u32 state;                  // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38: an UnkLinkHandle_l8d1604
+    base::CountedRef handle;  // 0x38: an UnkLinkHandle_l8d1604
 
     void Resolve() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

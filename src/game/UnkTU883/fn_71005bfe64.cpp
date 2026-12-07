@@ -3,7 +3,7 @@
 // time (0.26 or 0.1 by the event's flags); when the manager refuses, unlinks and sends the owner's character
 // class a request. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkBossAIComponent.h"
@@ -39,7 +39,7 @@ struct UnkHydrogigaAI_l5bfe64 {
     u8 source[0x28];  // +0x14da0
     u32 state;        // +0x14dc8
     u8 pad_0x14dcc[4];
-    base::UnkRefHandle handle;  // +0x14dd0
+    base::CountedRef handle;  // +0x14dd0
     u8 pad_0x14dd8[0x15060 - 0x14dd8];
     UnkLinkList* link;  // +0x15060
 };
@@ -79,8 +79,8 @@ static inline void Link(UnkLinkList** slot, UnkLinkList* list) {
 }
 
 // The counted reference fn_7100353be8 returns, seen as a handle (the same pointer).
-static inline const base::UnkRefHandle* AsHandle(const base::UnkRefPtrMember& reference) {
-    return reinterpret_cast<const base::UnkRefHandle*>(&reference);
+static inline const base::CountedRef* AsHandle(const base::UnkRefPtrMember& reference) {
+    return reinterpret_cast<const base::CountedRef*>(&reference);
 }
 
 // The target behind the handle at +0x14dd0, resolved from +0x14da0 on first use.

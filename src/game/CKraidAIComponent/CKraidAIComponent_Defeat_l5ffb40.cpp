@@ -1,7 +1,7 @@
 // CKraidAIComponent unit: what the component does when Kraid is defeated. It posts the "defeated"
 // message, runs the base handler (fn_71003aea40), wires up the stage targets and hands the AI manager
 // the death target, unregistering when the manager does not take it. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -33,13 +33,13 @@ struct UnkKraidLazyLink_l5ffb40 {
     u8 source[0x28];  // 0x8
     u32 state;        // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     UnkWeakTarget* Target() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

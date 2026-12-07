@@ -17,7 +17,7 @@ struct UnkStatics_710048c680 {
     u8 field_0x170[8];
 };
 extern UnkStatics_710048c680 g_unk_71726cf4d0 __attribute__((visibility("hidden")));
-namespace CChozoWarriorXUltimateGrabAttack { enum class SState : u32; }
+namespace CChozoWarriorXUltimateGrabAttack { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CChozoWarriorXUltimateGrabAttack::SState, UnkEnumType>::object asm("g_unk_71726cf338");
 void fn_7100486004(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100485a98();

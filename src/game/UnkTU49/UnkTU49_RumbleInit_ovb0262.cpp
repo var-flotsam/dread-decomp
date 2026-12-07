@@ -7,7 +7,7 @@
 #include "base/reflection/CClass.h"
 #include "game/UnkTUInit.h"
 #include "base/reflection/TypeObject.h"
-namespace base::input { enum class ERumbleType : u32; }
+namespace base::input { enum class ERumbleType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::input::ERumbleType>::object asm("g_unk_7101d58410");
 
 struct UnkRumbleHeader_ovb0262w {

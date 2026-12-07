@@ -26,7 +26,7 @@ static_assert(__builtin_offsetof(UnkHeatRoomTU, component_type) == 0xb0, "layout
 
 extern UnkHeatRoomTU g_unk_7172746770 __attribute__((visibility("hidden")));
 extern UnkPropertyEx<> g_unk_71727461c8;
-enum class EThermalHeatRoomType : u32;
+enum class EThermalHeatRoomType : s32;
 template <> UnkReflType base::reflection::TypeObject<EThermalHeatRoomType, UnkReflType>::object asm("g_unk_7172746390");
 void fn_7100a24c3c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_7100a24af0();

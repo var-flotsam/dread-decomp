@@ -21,11 +21,11 @@ static inline UnkEnumInfo* TypeOf() {
     return reinterpret_cast<UnkEnumInfo*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
-namespace base::curves { enum class EKeysType : u32; }
+namespace base::curves { enum class EKeysType : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::curves::EKeysType, UnkEnumInfo>::object asm("g_unk_7101d4ef10");
-namespace base::curves { enum class ETimeType : u32; }
+namespace base::curves { enum class ETimeType : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::curves::ETimeType, UnkEnumInfo>::object asm("g_unk_7101d4f070");
-namespace base::curves { enum class EInterpMode : u32; }
+namespace base::curves { enum class EInterpMode : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::curves::EInterpMode, UnkEnumInfo>::object asm("g_unk_7101d4f1d0");
 extern base::reflection::TypeConverter g_unk_7101d4f030;
 extern base::reflection::TypeConverter g_unk_7101d4f050;

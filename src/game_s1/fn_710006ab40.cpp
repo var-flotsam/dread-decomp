@@ -21,7 +21,7 @@ static inline UnkEnumInfo* TypeOf() {
     return reinterpret_cast<UnkEnumInfo*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
-namespace base::global::timeline { enum class ELayer : u32; }
+namespace base::global::timeline { enum class ELayer : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::ELayer, UnkEnumInfo>::object asm("g_unk_7101d57f90");
 namespace base::global::timeline { struct TLayers; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::global::timeline::TLayers, UnkEnumInfo>::object asm("g_unk_7101d580f0");

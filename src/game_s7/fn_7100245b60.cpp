@@ -4,12 +4,12 @@
 #include <new>
 #include "base/UnkAssignedString.h"
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkValueFlag.h"
 #include "base/UnkValueString.h"
 #include "base/UnkValues2.h"
@@ -192,17 +192,17 @@ using UnkU32PolyRecordPair = UnkValuePairRef<u32, UnkIdPolyRecord>;
 
 // A callback set (as in src/game/CCharClassShootActivatorComponent/fn_71008947b8.cpp): a vtable, an array assigned by
 // fn_710023b29c, a value and an owner reference assigned by AssignOwner.
-// Another copy of the handle assignment (base/UnkRefHandle.h), the one this unit's sets use.
+// Another copy of the handle assignment (base/CountedRef.h), the one this unit's sets use.
 
-template <base::UnkRefHandle* (*AssignOwner)(base::UnkRefHandle*, const base::UnkRefHandle*)>
+template <base::CountedRef* (*AssignOwner)(base::CountedRef*, const base::CountedRef*)>
 struct UnkCallbackSet {
     void* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkCallbackSet& operator=(const UnkCallbackSet& other) {
-        const base::UnkRefHandle* from = &other.owner;
+        const base::CountedRef* from = &other.owner;
         AssignOwner(&owner, from);
         field_0x30 = other.field_0x30;
         fn_710023b29c(&callbacks, &other.callbacks);

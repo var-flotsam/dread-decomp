@@ -15,7 +15,7 @@ void fn_7100c79130();
 void fn_7100c7a8c0(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100c7a8cc(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_7172792120;
-namespace game::curves { enum class EProcessorType : u32; }
+namespace game::curves { enum class EProcessorType : s32; }
 template <> UnkReflType base::reflection::TypeObject<game::curves::EProcessorType, UnkReflType>::object asm("g_unk_7172792008");
 extern UnkTUHeader g_unk_7172792168 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_7172792128;

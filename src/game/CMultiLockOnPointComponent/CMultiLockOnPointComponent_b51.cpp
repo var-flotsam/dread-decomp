@@ -2,7 +2,7 @@
 // handle (the shape of CTutoExitLogicAction_b47.cpp) and, when it names a block, passes it the
 // owner and the hit's flag 0x200, then updates the owner's two timeline keys. Names and layouts
 // are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
@@ -34,7 +34,7 @@ struct UnkLockOnPoint {
     u8 source[0x28];  // 0x48
     u32 state;        // 0x70
     u32 pad_0x74;
-    base::UnkRefHandle handle;  // 0x78
+    base::CountedRef handle;  // 0x78
 };
 
 bool CMultiLockOnPointComponent_MarkLockedInBlockOnHit(UnkLockOnPoint* self, void* sender, UnkLockOnHit* hit) {
@@ -43,7 +43,7 @@ bool CMultiLockOnPointComponent_MarkLockedInBlockOnHit(UnkLockOnPoint* self, voi
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }
