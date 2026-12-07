@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
@@ -323,8 +323,8 @@ void fn_7100eebbd4(UnkSubAreaManager* self) {
                             if (set->field_0x30 == 1) {
                                 {
                                     UnkRefPtr ref = fn_710023b580(&set->callbacks);
-                                    fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&set->owner),
-                                                  reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                                    fn_7100234f78(reinterpret_cast<base::CountedRef*>(&set->owner),
+                                                  reinterpret_cast<const base::CountedRef*>(&ref));
                                 }
                                 set->field_0x30 = 2;
                             }
@@ -374,8 +374,8 @@ void fn_7100eebbd4(UnkSubAreaManager* self) {
                         UnkSet set;
                         {
                             UnkOwnerRef owner(fn_7100232f18(object));
-                            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&set.owner),
-                                          reinterpret_cast<const base::UnkRefHandle*>(&owner));
+                            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&set.owner),
+                                          reinterpret_cast<const base::CountedRef*>(&owner));
                             set.field_0x30 = (owner.ptr && owner.ptr->target) ? 2 : 0;
                         }
                         orphans->EmplaceBack(&set);

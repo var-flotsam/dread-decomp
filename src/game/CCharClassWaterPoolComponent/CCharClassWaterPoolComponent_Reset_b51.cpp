@@ -2,7 +2,7 @@
 // lazily resolved handle of its 0x48-byte entries (the shape of CTutoExitLogicAction_b47.cpp) and
 // passing what each names to fn_71007e670c, before the shared reset fn_7100901260. Names and
 // layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCharClassLiquidPoolComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/UnkCountedWater_b51.h"
@@ -24,7 +24,7 @@ struct UnkWaterEntry {
     u8 source[0x28];
     u32 state;  // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
     u8 pad_0x40[0x8];
 };
 
@@ -55,7 +55,7 @@ void fn_7100909cdc(UnkWaterPool* self) {
         if (entry->state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(entry->source);
-                fn_710031d208(&entry->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&entry->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             entry->state = 2;
         }

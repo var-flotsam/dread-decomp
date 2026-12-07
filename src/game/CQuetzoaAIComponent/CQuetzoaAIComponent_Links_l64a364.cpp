@@ -3,7 +3,7 @@
 // sets g_unk_710164a3c8 on the owner's timeline (+0x2e8) to the all-flags mask. Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
@@ -23,13 +23,13 @@ struct UnkQuetzoaLink_l64a364 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     WeakHandle* Handle() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

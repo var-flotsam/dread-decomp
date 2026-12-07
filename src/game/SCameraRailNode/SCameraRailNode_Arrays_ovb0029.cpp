@@ -8,7 +8,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -333,7 +333,7 @@ struct UnkRailNodeM_b29 {
     void* set_vtable;           // 0x18
     UnkErasedVector callbacks;  // 0x20
     u32 field_0x48;
-    base::UnkRefHandle owner;  // 0x50
+    base::CountedRef owner;  // 0x50
 
     UnkRailNodeM_b29& operator=(UnkRailNodeM_b29&& other) {
         field_0x8 = other.field_0x8;

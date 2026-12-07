@@ -6,7 +6,7 @@
 #include <new>
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDemolitionBlockComponent.h"
@@ -22,7 +22,7 @@ struct UnkDemolitionHolderBase_ovb0112 {
 };
 
 struct UnkDemolitionHolder_ovb0112 : UnkDemolitionHolderBase_ovb0112 {
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     inline UnkDemolitionHolder_ovb0112(UnkDemolitionHolder_ovb0112& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

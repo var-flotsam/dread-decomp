@@ -6,7 +6,7 @@
 // the temporary's destructor has it inlined. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -18,7 +18,7 @@ struct UnkIterEntry_A4_b73 {
     void* vtable;
     UnkErasedVector list;  // 0x8
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
     void Destroy() {

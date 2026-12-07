@@ -1,7 +1,7 @@
 // CCharClassSoundProofTriggerComponent's unit (tools/tu_map.py, unit 1544): the trigger's links to actors,
 // resolved on first use as src/game/CActor/UnkLinkVectorEqual_b54.cpp does. Names and layouts are placeholders.
 #include <new>
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -24,8 +24,8 @@ struct UnkLink_ovb0130 {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(key);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&handle),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&handle),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
@@ -85,6 +85,6 @@ void fn_7100a30a9c(UnkTargetLink_ovb0130* self, UnkWeakTarget* target) {
         ++h->ref_count;
         ref.field_0x0 = h;
     }
-    fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&self->handle), reinterpret_cast<const base::UnkRefHandle*>(&ref));
+    fn_7100234f78(reinterpret_cast<base::CountedRef*>(&self->handle), reinterpret_cast<const base::CountedRef*>(&ref));
     self->state = 2;
 }

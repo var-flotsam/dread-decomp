@@ -7,7 +7,7 @@
 #include <string>
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -95,7 +95,7 @@ public:
     virtual void vf_0x0();
 
     UnkSub_ovb0077& operator=(const UnkSub_ovb0077& o) {
-        const base::UnkRefHandle* src = &o.handle;
+        const base::CountedRef* src = &o.handle;
         fn_7100234f78(&handle, src);
         field_0x68 = o.field_0x68;
         fn_710023b29c(&values, &o.values);
@@ -104,7 +104,7 @@ public:
 
     UnkErasedVector values;
     u32 field_0x68;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 // The entry fn_71007abba4 copies (its copy assignment).
@@ -283,7 +283,7 @@ struct UnkCutsceneActorRef_ovb0077 {
     u8 values[0x28];  // 0x8
     s32 state;        // 0x30: 0 none, 1 unresolved, 2 resolved
     union {
-        base::UnkRefHandle handle;  // 0x38
+        base::CountedRef handle;  // 0x38
         UnkCutsceneActorHandle_ovb0077* actor;
     };
 };
@@ -301,7 +301,7 @@ struct UnkCutsceneActor_ovb0077 {
 static inline void Resolve(UnkCutsceneActorRef_ovb0077* e) {
     {
         UnkRefPtr r = fn_710023b580(e->values);
-        fn_7100234f78(&e->handle, reinterpret_cast<const base::UnkRefHandle*>(&r));
+        fn_7100234f78(&e->handle, reinterpret_cast<const base::CountedRef*>(&r));
     }
     e->state = 2;
 }

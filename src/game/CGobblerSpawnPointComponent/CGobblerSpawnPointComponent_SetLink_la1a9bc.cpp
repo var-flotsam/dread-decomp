@@ -2,7 +2,7 @@
 // link (a callback set holding a lazily resolved handle) passed as its argument into the component's
 // link at +0x3b8, unless either one is resolved to a dead target. Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -17,9 +17,9 @@ struct UnkLinkTarget_la1a9bc : base::UnkRefCounted {
 
 // The resolved handle, assigned out of line.
 struct UnkLinkHandle_la1a9bc {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     UnkLinkHandle_la1a9bc& operator=(const UnkLinkHandle_la1a9bc& other) {
-        const base::UnkRefHandle* from = &other.handle;
+        const base::CountedRef* from = &other.handle;
         fn_710031d208(&handle, from);
         return *this;
     }

@@ -70,7 +70,7 @@ public:
         fn_710023b29c(&values, &o.values);
     }
 
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 class UnkStruct_71007abba4 {

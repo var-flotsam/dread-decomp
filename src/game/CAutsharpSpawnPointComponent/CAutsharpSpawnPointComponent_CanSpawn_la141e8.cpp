@@ -3,7 +3,7 @@
 // twice the player's radius plus 50), with no cutscene or effect running; then the owner's sub-object at +0x220
 // is sent the spawn request and +0x400 is set. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CSpawnPointComponent.h"
 #include "game/UnkActor.h"
@@ -44,7 +44,7 @@ struct UnkAutsharpSpawn_la141e8 : CSpawnPointComponent {
     u8 link_source[0x28];  // 0x3c8
     s32 link_state;        // 0x3f0
     u8 pad_0x3f4[0x4];
-    base::UnkRefHandle link;  // 0x3f8
+    base::CountedRef link;  // 0x3f8
     bool sent;                // 0x400
 };
 static_assert(__builtin_offsetof(UnkAutsharpSpawn_la141e8, side) == 0x3b8, "layout");
@@ -58,7 +58,7 @@ static inline UnkTracker* LinkedTracker(UnkAutsharpSpawn_la141e8* self) {
     if (self->link_state == 1) {
         {
             UnkRefPtr fetched = fn_710023b580(self->link_source);
-            fn_7100234f78(&self->link, reinterpret_cast<const base::UnkRefHandle*>(&fetched));
+            fn_7100234f78(&self->link, reinterpret_cast<const base::CountedRef*>(&fetched));
         }
         self->link_state = 2;
     }

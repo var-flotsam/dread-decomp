@@ -2,7 +2,7 @@
 // own (fn_7100775fe0), the entity linked at +0xa00 is played a fixed animation id through its character
 // class (+0x220) unless it already plays it, and its weak target gets the same id (fn_71009c0f1c).
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CNavMeshItemComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU372.h"
@@ -31,13 +31,13 @@ struct UnkProtoLink_l77e0d8 {
     u8 key[0x28];               // 0x8
     u32 state;                  // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38: an UnkProtoLinkHandle_l77e0d8
+    base::CountedRef handle;  // 0x38: an UnkProtoLinkHandle_l77e0d8
 
     void Resolve() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

@@ -6,7 +6,7 @@
 #include "base/UnkVtableList.h"
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -70,7 +70,7 @@ struct UnkSpawnHolder_ovb0065 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 // Resolves the handle from its source on first use.
@@ -78,7 +78,7 @@ static inline void Resolve(UnkSpawnHolder_ovb0065* holder) {
     if (holder->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(holder->source);
-            fn_71006eb8cc(&holder->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_71006eb8cc(&holder->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         holder->state = 2;
     }
@@ -552,7 +552,7 @@ struct UnkSpawnHolderBase_ovb0065 {
 };
 
 struct UnkSpawnHolderMoved_ovb0065 : UnkSpawnHolderBase_ovb0065 {
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     inline UnkSpawnHolderMoved_ovb0065(UnkSpawnHolderMoved_ovb0065& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101cb2880) + 0x10;

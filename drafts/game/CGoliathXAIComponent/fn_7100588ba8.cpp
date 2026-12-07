@@ -2,7 +2,7 @@
 // detonates every burst projection bomb still out, takes the core's handle once and moves the core to the
 // owner's position, telling its AI component and its collision about it. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -80,7 +80,7 @@ struct UnkGoliathX_l588ba8 {
     u8 field_0x14c88[0x28];
     u32 coreState;  // 0x14cb0
     u8 pad_0x14cb4[4];
-    base::UnkRefHandle core;  // 0x14cb8
+    base::CountedRef core;  // 0x14cb8
 };
 static_assert(__builtin_offsetof(UnkGoliathX_l588ba8, coreState) == 0x14cb0, "layout");
 
@@ -118,7 +118,7 @@ void fn_7100588ba8(UnkGoliathX_l588ba8* self, void* arg) {
         {
             UnkRefPtr reference = fn_710023b580(self->field_0x14c88);
             // The reference's pointer is the handle's.
-            fn_7100234f78(&self->core, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->core, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->coreState = 2;
     }

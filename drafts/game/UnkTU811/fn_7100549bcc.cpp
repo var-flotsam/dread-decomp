@@ -2,7 +2,7 @@
 // the manager refuses answers yes; otherwise the target's movement must be busy and not in the state of
 // the kind fn_71009a60fc names, not hanging on a breakable tile group (state 6), and not reached by any
 // of the component's links. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -78,7 +78,7 @@ struct UnkLink_l549bcc {
     u8 field_0x8[0x28];
     u32 state;  // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 };
 static_assert(sizeof(UnkLink_l549bcc) == 0x40, "UnkLink_l549bcc layout");
 
@@ -164,7 +164,7 @@ bool fn_7100549bcc(UnkEmmyAI_l549bcc* self) {
         if (link->state == 1) {
             {
                 UnkRefPtr reference = fn_710023b580(link->field_0x8);
-                fn_7100234f78(&link->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+                fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&reference));
             }
             link->state = 2;
         }

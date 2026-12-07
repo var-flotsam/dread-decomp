@@ -1,7 +1,7 @@
 // CSpawnPointComponent's unit: copies a link into the component's link at +0x60 (its key, its state and its
 // resolved handle), resolving both first when the actor is active. Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CGameLink.h"
 #include "game/CSpawnPointComponent.h"
 #include "game_s2/WeakHandle.h"
@@ -18,7 +18,7 @@ static bool IsGone(const CGameLink<CActor>& link) {
 static void Resolve(CGameLink<CActor>& link) {
     {
         UnkRefPtr ref = fn_710023b580(&link.callbacks);
-        fn_7100234f78(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+        fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
     }
     link.state = 2;
 }

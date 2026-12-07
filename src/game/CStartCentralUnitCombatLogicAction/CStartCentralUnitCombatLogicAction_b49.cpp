@@ -2,7 +2,7 @@
 // resolves the lazily resolved handle at +0x48 (source at +0x18, state at +0x40: 1 until the handle takes
 // its value, 2 after; as src/game/CTutoExitLogicAction/CTutoExitLogicAction_b47.cpp) and, when the actor
 // it names is a central unit (fn_71007d74b0), starts it (fn_710077561c). Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU1176.h"
@@ -24,7 +24,7 @@ struct UnkStartCentralUnitAction_b49a6 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x44;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 void fn_7100f182c8(UnkStartCentralUnitAction_b49a6* self) {
@@ -32,7 +32,7 @@ void fn_7100f182c8(UnkStartCentralUnitAction_b49a6* self) {
     if (self->state == 1) {
         {
             UnkRefPtr reference = fn_710023b580(self->source);
-            fn_7100234f78(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->state = 2;
     }

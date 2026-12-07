@@ -3,7 +3,7 @@
 // +0x78 takes its value from the source and 2 after; the shape of fn_7100897458), then, when the
 // handle names an object, passes it to fn_7100d7c828 with a key and false. Names and layout are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/UnkDestructors.h"
@@ -25,7 +25,7 @@ struct UnkMagmaKraidController_b45a2 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x74;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 // The object the handle names (null when it names none); the handle takes its value from the
@@ -34,7 +34,7 @@ static inline UnkActor* GetActor(UnkMagmaKraidController_b45a2* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

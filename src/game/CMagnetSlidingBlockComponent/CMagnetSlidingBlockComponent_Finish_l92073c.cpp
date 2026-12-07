@@ -2,7 +2,7 @@
 // goes to full, the timer restarts, the owner's object is told the "finished" id; once the block is used up its
 // rail goes dark and the "used" property is set in the current scenario's blackboard section; a running
 // vibration fades out. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -60,7 +60,7 @@ struct UnkMagnetSlidingBlock_l92073c {
     u8 rail_source[0x28];  // 0x430
     s32 rail_state;        // 0x458
     u8 pad_0x45c[0x4];
-    base::UnkRefHandle rail;  // 0x460
+    base::CountedRef rail;  // 0x460
     u8 pad_0x468[0x478 - 0x468];
     UnkStrIdTable properties;  // 0x478
     u8 pad_0x4a0[0x4e0 - 0x4a0];
@@ -75,7 +75,7 @@ static inline void* RailObject(UnkMagnetSlidingBlock_l92073c* self) {
     if (self->rail_state == 1) {
         {
             base::UnkRefPtrMember fetched = fn_7100353be8(self->rail_source);
-            fn_710031d208(&self->rail, reinterpret_cast<const base::UnkRefHandle*>(&fetched));
+            fn_710031d208(&self->rail, reinterpret_cast<const base::CountedRef*>(&fetched));
         }
         self->rail_state = 2;
     }

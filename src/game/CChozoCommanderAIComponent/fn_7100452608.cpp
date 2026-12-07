@@ -3,7 +3,7 @@
 // is 1 the handle at 0x15df0 first takes a new value and the state becomes 2. The answer is then
 // whether the object found for the handle has its byte at +0x212 other than 1 (true when there is
 // no such object).
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkAnimationComponent.h"
 #include "base/UnkDestructors.h"
@@ -35,7 +35,7 @@ struct UnkSelf_452608 {
     u8 field_0x15dc0[0x28];
     u32 state;
     u32 pad_0x15dec;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 bool fn_7100452608(UnkSelf_452608* self) {
@@ -47,7 +47,7 @@ bool fn_7100452608(UnkSelf_452608* self) {
         {
             UnkRef fresh = fn_7100353be8(self->field_0x15dc0);
             // The reference's pointer is the handle's.
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

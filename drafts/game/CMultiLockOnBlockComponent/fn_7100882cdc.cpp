@@ -1,7 +1,7 @@
 // CMultiLockOnBlockComponent's unit (tools/tu_map.py unit 1339): for each linked block, numbers it and
 // files its "try_to_activate_point_<n>" and "relax_point_<n>" keys in the component's map by the linked
 // object. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "base/global/timeline/CEvent.h"
@@ -148,8 +148,8 @@ inline void* LockOnLinkTarget_l882cdc(UnkCallbackSet& link) {
     if (link.field_0x30 == 1) {
         {
             base::UnkRefPtrMember ref = fn_7100353be8(&link.callbacks);
-            fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&link.owner),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_710031d208(reinterpret_cast<base::CountedRef*>(&link.owner),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

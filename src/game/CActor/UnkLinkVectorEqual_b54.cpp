@@ -3,7 +3,7 @@
 // with fn_710023b580 and fn_7100234f78. A link whose state (+0x30) is 1 is resolved first and its
 // state set to 2; links are equal when their handles' targets (+0x10) are. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkLinkHandle_b54a1.h"
 #include "game_s2/WeakHandle.h"
@@ -20,8 +20,8 @@ struct UnkLink_b54a1 {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(key);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&handle),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&handle),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

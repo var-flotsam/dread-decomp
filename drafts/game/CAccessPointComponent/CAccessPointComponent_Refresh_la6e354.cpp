@@ -2,7 +2,7 @@
 // current id from the scenario's blackboard section, falls back to the default entry when the id is not in
 // the component's table, then freezes each link's door lock state from the blackboard. Names and layouts
 // are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
@@ -191,8 +191,8 @@ void fn_7100a6e354(UnkAccessPoint_la6e354* self) {
         if (link->state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(link->source);
-                fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&link->handle),
-                              reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(reinterpret_cast<base::CountedRef*>(&link->handle),
+                              reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             link->state = 2;
         }

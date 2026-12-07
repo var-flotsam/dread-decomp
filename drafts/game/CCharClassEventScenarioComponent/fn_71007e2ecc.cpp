@@ -2,7 +2,7 @@
 // mode. For each linked actor whose timer is not already in that mode (unless forced), it looks up the
 // actor's animation for the mode in the entry's id lists (grown on demand) and gives the timer a random
 // phase within that animation's length and a random delay. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
@@ -65,7 +65,7 @@ struct UnkScenarioLink_l7e2ecc {
     u8 pad_0x0[0x8];
     u8 source[0x28];  // 0x8
     u32 state;        // 0x30
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 };
 
 struct UnkScenarioAnim_l7e2ecc {
@@ -130,7 +130,7 @@ void fn_71007e2ecc(UnkEventScenario_l7e2ecc* self, u32 mode, bool force, f32 pha
         if (link->state == 1) {
             {
                 UnkRefPtr reference = fn_710023b580(link->source);
-                fn_7100234f78(&link->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+                fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&reference));
             }
             link->state = 2;
         }

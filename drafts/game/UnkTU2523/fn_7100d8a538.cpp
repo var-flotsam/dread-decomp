@@ -2,7 +2,7 @@
 // g_unk_7101a33fa0, holding a counted reference to a weak handle) refer to the target of a weak handle:
 // it builds a resolved link to the target and moves it in. Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
@@ -45,8 +45,8 @@ struct UnkLink_ld8a538 : UnkLinkBase_ld8a538 {
     }
     UnkLink_ld8a538& operator=(UnkLink_ld8a538&& other) {
         UnkErasedVector* from = &other.callbacks;
-        fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&handle),
-                      reinterpret_cast<const base::UnkRefHandle*>(&other.handle));
+        fn_710031d208(reinterpret_cast<base::CountedRef*>(&handle),
+                      reinterpret_cast<const base::CountedRef*>(&other.handle));
         state = other.state;
         fn_710023b29c(&callbacks, from);
         other.state = 0;

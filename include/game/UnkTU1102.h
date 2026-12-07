@@ -4,7 +4,7 @@
 // 0x71006e5f24-0x71006ebf9c). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "types.h"
 
 struct UnkTgmRefVector_b205;
@@ -20,7 +20,7 @@ void* fn_71006eb1f0(void* h);
 void fn_71006ea824(UnkXParasiteAI* self, UnkActor* target);
 void fn_71006e9fcc(UnkXParasiteAI* self, UnkActor* target);  // src/game/UnkTU1102/UnkTU1102_Parasite_ovb0252.cpp
 extern base::global::CStrId g_unk_717270b8e0 __attribute__((visibility("hidden")));
-// Another copy of the handle assignment (base/UnkRefHandle.h), the one this unit's callback sets use.
-base::UnkRefHandle* fn_71006eb8cc(base::UnkRefHandle* self, const base::UnkRefHandle* other);
+// Another copy of the handle assignment (base/CountedRef.h), the one this unit's callback sets use.
+base::CountedRef* fn_71006eb8cc(base::CountedRef* self, const base::CountedRef* other);
 void fn_71006ebe54(UnkRefPtrList_b50* list, u32 capacity);
 UnkTgmRefVector_b205* fn_71006e9fb4();

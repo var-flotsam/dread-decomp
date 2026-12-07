@@ -5,7 +5,7 @@
 // and the handle assignment (fn_7101052314) are this unit's copies of fn_7100353be8 and
 // fn_710031d208. Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLogicCamera.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
@@ -16,7 +16,7 @@ using base::reflection::UnkReflValue;
 
 struct UnkEnumType;
 UnkEnumType* fn_71010510b4();
-base::UnkRefHandle* fn_7101052314(base::UnkRefHandle* self, const base::UnkRefHandle* other);
+base::CountedRef* fn_7101052314(base::CountedRef* self, const base::CountedRef* other);
 
 struct UnkCountedCamera_ovb0070 : base::UnkRefCounted {
     void* field_0x10;
@@ -37,14 +37,14 @@ struct UnkCameraHolder_ovb0070 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 UnkReflValue fn_7101052e7c(UnkCameraHolder_ovb0070* holder) {
     if (holder->state == 1) {
         {
             UnkCameraRef_ovb0070 fresh = fn_7101052a30(holder->source);
-            fn_7101052314(&holder->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_7101052314(&holder->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         holder->state = 2;
     }
@@ -64,7 +64,7 @@ UnkReflValue fn_7101052e7c(UnkCameraHolder_ovb0070* holder) {
 }
 
 struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     // The copy resolves its own handle from the source.
     UnkCameraCallbackSet_ovb0070_ovb0070(const UnkCameraCallbackSet_ovb0070_ovb0070& other)
@@ -74,7 +74,7 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
         if (state == 1) {
             {
                 UnkCameraRef_ovb0070 fresh = fn_7101052a30(&callbacks);
-                fn_7101052314(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7101052314(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkCountedCamera_ovb0070*>(handle.ptr)->field_0x10)
                 state = 2;

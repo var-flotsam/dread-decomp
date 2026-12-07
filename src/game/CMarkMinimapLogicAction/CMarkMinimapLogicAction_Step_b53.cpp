@@ -4,7 +4,7 @@
 // src/game/CTutoExitLogicAction/CTutoExitLogicAction_b47.cpp), and hands the +0x30 object of each
 // referenced actor's tracked component to the world (game manager +0x2228): the first through
 // fn_7100e950b4, the second through fn_7100e95038. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkGameManager.h"
@@ -24,14 +24,14 @@ struct UnkMarkMinimapRef_b53 {
     u8 source[0x28];
     u32 state;
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     // The referenced actor's tracked component's +0x30 object, or null.
     void* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }
