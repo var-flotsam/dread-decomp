@@ -1259,7 +1259,7 @@ address,size,name,name_source,subsystem,status
 0x7101153818,48,fn_7101153818,unknown,game/components?,O
 0x7101153848,68,fn_7101153848,unknown,game/components?,O
 0x710115388c,256,fn_710115388c,unknown,game/components?,O
-0x710115398c,16,fn_710115398c,unknown,game/components?,U
+0x710115398c,16,fn_710115398c,unknown,game/components?,O
 0x710115399c,516,fn_710115399c,unknown,game/components?,O
 0x7101153ba0,204,fn_7101153ba0,unknown,game/components?,O
 0x7101153c6c,268,fn_7101153c6c,unknown,game/components?,O

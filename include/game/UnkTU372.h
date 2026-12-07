@@ -15,3 +15,4 @@ void fn_71002b4538(UnkLinkList* list, UnkLinkList** slot);
 void fn_71002b3114(UnkNavMeshItem* self, UnkNavMeshItem* other);
 void fn_71002b3328(UnkNavMeshItem* self);
 UnkQueryObj* fn_71002b37d8(void* tile);
+bool fn_71002b3c98(void* object);

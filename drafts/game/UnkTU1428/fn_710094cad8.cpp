@@ -12,6 +12,7 @@
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
+#include "game/UnkTU811.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -209,7 +210,6 @@ struct UnkWeakTarget;
 struct UnkArg_l0dcab0;
 struct UnkBreakableTile;
 struct UnkQueryObj;
-void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
 bool fn_71009790e8(UnkCharacterMovementSlots_b45a2* self, UnkMovementLinkTarget_b45a2** link);
 void fn_7100979144(UnkCharacterMovement_ovb0021* self, UnkWeakTarget* target, f32 time);
 u32 fn_71010dcab0(void*, UnkArg_l0dcab0* arg);
