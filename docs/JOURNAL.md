@@ -90,7 +90,14 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A layout that replaces a padding array frees no function while any placeholder stays in reach: after `CWeaponMovement`'s own bytes were laid out its 218 functions stopped at the base's `CMovementComponent: pad_0x3d`, and after that base's layout at the type of one of its members (`UnkXform`, then `field_0x100`). Lay out the base first, and name every type a new member brings (session log, #1023, #1025, #1028).
 - New value types from those layouts: `DamageRequest` (0x100 bytes, unit 1370, a virtual destructor; 43 typed placeholders left), `WeaponHit`, `CameraView` (position, direction, fov), `CollisionHit` (0x48-byte hit record with two weak handle references); `CCameraCtrl`'s possess and unpossess callback sets are `base::DeferredSet<base::DeferredCallback<CCameraCtrl*>>` (session log, #1023, #1024, #1025).
 - `base::DeferredSet` and `base::DeferredCallback` (formerly `Unk...`, inferred): the call loops lock the set and call each callback last first, dropping one that returns non-zero; `Add` and `Remove` go to pending lists while locked; a callback's first word is the set that holds it (`owner`), cleared on destroy and reset on move. A rename the generators spell (`tools/gen_clones.py`) is regenerated with them (session log, #1027).
-- A virtual slot's role is read from the overriding instances in each vtable of the family (`GameBBPropDef`: slots 0 and 1 are the destructors, 0x20 to 0x40 four getters); a member every base constructor sets to its own constant, with no reader, does not take the enum of the values passed elsewhere (`CBehavior::status` keeps its integer) (session log, #1026).
+- A virtual slot's role is read from the overriding instances in each vtable of the family (`GameBBPropDef`: slots 0 and 1 are the destructors, 0x20 to 0x40 four getters); a member every base constructor sets to its own constant, with no reader, does not take the enum of the values passed elsewhere (`CBehavior::status` kept its integer in #1026; superseded by #1039, next lines) (session log, #1026).
+- `behaviortree::CBehavior`'s +0x28 is `kind`, an inferred `behaviortree::BehaviorKind` (Decorator 2, BaseCondition 3, BaseAction 4, Composite 6, Behavior 7, each named for the constructor that stores it), not `status` and not `SStatus::Enum`: no reader of the word is known, so the header and the member's note say that and not that none exists. The name `status` failed the fourth read (#1036) because it claimed more than its evidence showed; `include/game/UnkBehaviorTree.h` still calls the word `field_0x28` (session log, #1036, #1039).
+- Reflected enums are declared from the game's own value registrations: `data/reflection_enum_values.csv` (`enum,value,name`, all 238 named enums, written by `tools/gen_types.py` with the parser `gen_clones.registered_values`) is the one source; the underlying type is the one the descriptor's `underlying()` returns (208 `s32`, 30 `u32`), not a hardcoded `u32`; each enum is a header of its own under `include/reflected/` or sits in its declared host's body. Eight enums stay opaque behind hand-written `: u32` declarations that generated units also include (`gen_classes.hand_enum_bases()` finds them) and 51 nested in undeclared classes keep forward declarations. Run `hand_enum_bases()` before changing an enum's spelling in generated code (session log, #1031, #1036, #1041).
+- A reflected class nested in another (`X::Y`, the `CTunable*` pairs) is declared as `class Y;` in X's body and defined in `include/reflected/X/Y.h` as `class X::Y`, which includes X's header; no header carries an address. A declared class's statics (`refl_fields_added`, `refl_tunable`, `refl_RegisterTunable`) are declared at the unit's scope with asm labels, not in a namespace of the class's name (an unnamed namespace would give them internal linkage). A deprecated field line (offset `0xffffffff`) no longer keeps its class in the namespace form. A field class held by value takes its getter from the declared class (`with_declared_field_classes`), so such a class needs no `data/class_scope.csv` hold-back (session log, #1030, #1031, #1033, #1042).
+- Two generator changes together can declare classes neither declares alone: after merging main into a generator branch, regenerate and run `gen_classes.py --check` (#1033's description records two more classes declared once #1032 was merged in). `verify.py --regen` needs `gen_types` in its list when classes become declared, or their pointer-type getters' named forms fall out of `data/functions` and those functions fall to `U`; a regenerate on Windows can rewrite `src/reflection_types/` with line endings only, restored from HEAD (session log, #1033, #1035, #1038, #1040).
+- Turning a pad into typed `field_0x..` members frees no function: a placeholder member holds a function in `reflection-open` exactly as a pad does (`CCharClassAttack`'s six pads, #1038; `CCharClassWeaponMovement`'s two, #1040, each left one or more `field_0x..`). Naming `CAttack::field_0x14` (`waiting_for_track`, #1034) freed 8 functions, not the hundreds expected, because each of the 41 declared subclasses has its own `pad_0x28`. `CAttack`'s slot 13 is the over-check the attack component's update polls; `fn_7100360b84` (CAttack's start check) reads nearly all of `CCharClassAttack`; `fn_7100d4bc00` parses a collision-layer name list into a mask; properties registered through invokers (offset `0xffffffff` in `reflection_fields.csv`) are placed from their getter invoker's returned address (session log, #1032, #1034, #1038, #1040).
+- The fifth read of `reflection-declared` passed, 20 of 20 (seed 2026120605, population 9,152, generator commit 2dec55205c06), after #1039 and #1041 fixed the fourth's two failures. Under a stricter reading `CBehavior::kind` (constants only constructors write) would have to be a documented unknown (14 of 20), and every generated `src/reflection/` file's opening comment still describes the namespace form, untrue for declared classes: fix in `tools/gen_reflection.py` (session log, #1044).
+- A hand-written source that reads a generated member through a view of another type must read every use through the same accessor: a mix of the member's own type and the view lets the compiler fold the field's address once and changes the loads (`CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider`, #1032). `base::global::UnkNameHash` is now `PrecomputedHash`, the tag that selects `CName(tag, u64 h)` (#1037) (session log).
 
 **Transform nodes and math**
 - `UnkXform` layout (4x4 matrix, angle 0x40, scale 0x4c, flags 0x58); the same memory viewed through two struct paths defeats alias analysis, so use one view per function: [hubs batch 2](JOURNAL_through_2026-11-22.md#slice-1-hubs-batch-2).
@@ -317,7 +324,550 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through d4745aaa47909b1d8a6b48b3e60e5e820329377e -->
+<!-- journal_sync: through 802fe3add58e80c97b0d5bd588346608fa1fec0f -->
+
+**Record the fifth 2026-12-06 read of reflection-declared: pass, 20 of 20 (#1044, 2026-12-06).**
+
+Records one independent sampled read of the `reflection-declared` sub-family in `data/family_reads.csv` (seed 2026120605, generator commit 2dec55205c06). Nothing else changes.
+
+**Verdict: pass, 20 of 20** under the primary reading (`tools/refl_families.py`'s reach: the function's own text, the class and its whole base chain, members held by value transitively, the types a declaration names, inline code the text names or implies). Population: 9,152 functions.
+
+The previous read (seed 2026120604) failed on two shared pieces. Both are fixed:
+- The opaque reflected enums: `EFXType` and `ELinkType` are now generated with every registered value (`include/reflected/EFXType.h`, `ELinkType.h`), and nested enums get their values in the host class (`IPath::EType`, reached by `IPath::refl_Equals`).
+- `behaviortree::CBehavior`'s member at 0x28 is now `kind`, of type `behaviortree::BehaviorKind` (`include/game/behaviortree/BehaviorKind.h`). Its enumerators are the five base classes whose constructors store them. The comment states that evidence, that no reader is known, and why the values are not `SStatus::Enum`'s.
+
+### The sample
+
+| File | Function | Verdict | Note |
+|---|---|---|---|
+| CCharClassFXCrazyTrack.cpp | refl_AddAttributes | pass | two named attributes; CTrack's cls/start/end |
+| CCharClassHangableGrappleSurfaceComponent.cpp | refl_CopyAssign | pass | chain to CActorComponentDef clean; field_0x21 documented |
+| ICharClassFXSetAutoManagedEvent.cpp | refl_GetClass | pass | CEvent's TEventPropsFlags; CStrId member |
+| CCharClassIgnoreHangTrack.cpp | refl_Equals | pass | memberless track |
+| CCharClassCooldownXBossWeakPointLifeComponent.cpp | CClass::CClass<…::refl_Description> | pass | CDamageSourceFactor by value, all f32 |
+| CCharClassEmmyVisionConeOnTrack.cpp | refl_Equals | pass | memberless track |
+| CShowPopUpCompositionLogicAction.cpp | refl_Destroy | pass | CRntVector<CStrId> member; CTriggerLogicAction's entity |
+| CCharClassCrazyTrack.cpp | refl_GetClass | pass | memberless track |
+| CCharClassMagnetHuskSetBreakableEvent.cpp | refl_AddAttributes | pass | CName member; its PrecomputedHash tag commented as ours |
+| CCharClassIgnoreMorphballTrack.cpp | refl_AddFields | pass | empty |
+| behaviortree_CTimeBetweenImpactsGreaterThan.cpp | refl_AddAttributes | pass | empty; CBaseCondition's SStatus::Enum members, CBehavior::kind |
+| CCharClassScourgeExtendTongueTrack.cpp | refl_GetClass | pass | memberless track |
+| behaviortree_CIdleAction.cpp | refl_GetClass | pass | bool member; CBehavior::kind |
+| CCharClassAlternativeActionPlayEvent.cpp | refl_AddFields | pass | three fields by offsetof, named defaults |
+| IPath.cpp | refl_Equals | pass | root; nested EType with values |
+| behaviortree_CFollowRouteAction.cpp | CClass::CClass<…::refl_Description> | pass | through CBaseAction |
+| behaviortree_CDaivoEnoughAttackSpaceCondition.cpp | refl_CopyAssign | pass | through CBaseCondition |
+| behaviortree_CEmmyStateAction.cpp | refl_AddAttributes | pass | empty; abstract |
+| CCharClassAllowSlowDownDutingGrabTrack.cpp | refl_Hash | pass | memberless track |
+| behaviortree_CKreepStoreHomePosAction.cpp | refl_GetClass | pass | through CBaseAction |
+
+15 of the 20 reach documented unknowns: IAllocator's five slots and BlockPool's overrides; 9 of them also reach `CVariable::field_0xa9` and `CFunction::field_0xb1`/`vf_0x20`; 2 reach `CActorComponentDef::field_0x21`. Each has its comment, and none fails a function.
+
+### Readings another reader could take
+
+- **Primary (20 of 20):** what the rule's reach takes in, judged by CLAUDE.md's test.
+- **14 of 20** if a member that only constructors write and nothing reads must be a documented unknown. On that reading `CBehavior::kind`, reached by the 6 behaviour-tree functions, fails, since `CActorComponentDef::field_0x21` (a constant `true`, also never read) is treated that way. I judged distinct constants per class a meaning that supports the name and the enumerators. A fix on that reading would make `kind` a documented unknown in `data/class_members.csv` and `data/documented_unknowns.csv` (and drop `BehaviorKind.h`) until a reader turns up.
+- **0 of 20** if a generated source's own header comment counts against its functions. Every `src/reflection/` file opens with a comment saying each class's functions sit in a namespace of its name, with a getter and `T::refl_InitClass`. For the declared form this is untrue: the functions are the class's static members, and the descriptor constructor is `CClass::CClass<T::refl_Description>`. The comment is outside each function's own text, so I did not count it. Fix: `tools/gen_reflection.py` should write a header comment for the declared form.
+- **20 of 20** if a member counts only where the function's code touches it.
+
+### Noted, not counted
+
+- `behaviortree::SStatus` is written as a namespace holding `enum class Enum`.
+- `StringPoolStorage`'s aligned storage.
+- The generated headers' line about `pad_` arrays, present even where a class has none.
+- Comments that name address-form functions or `Unk` paths in `ComponentFunction.h`, `ComponentMessage.h`, `CRntFile.h` and `StrIdVector.h` (comments only).
+- In the sampled files, outside the sampled functions: an `asm` label and a bare-offset `AddReflectedField` in `CShowPopUpCompositionLogicAction::refl_AddFields`, and `unk_statics` padding in the `CKreepStoreHomePosAction` source. These are other functions of those files, in other sub-families.
+
+**Briefs K to O for the Duet credit ending 2026-12-08 (#1043, 2026-12-06).**
+
+Five briefs for the Duet credit that ends at 08:00 US Eastern on 2026-12-08, $340 of the $360 available. Each is a job the CI `check` can prove without the game files.
+
+| Brief | Cap | Job |
+|---|---|---|
+| K | $110 | `UnkVec3f` becomes `base::math::CVector3D`; `UnkMatrix44` and `UnkCopyMatrix` get a sourced or inferred name |
+| L | $50 | hand-written enum declarations take the base and values their descriptors state (after #1041) |
+| M | $90 | second pass on type names defined in more than one file (234 today, 117 with different texts) |
+| N | $60 | `UnkRefHandle`, `UnkErasedVector`, `UnkGameLinkBase` and the two steering forms in `CGameLink.h` |
+| O | $30 | `tools/refl_families.py` stops charging a function for a same-named declaration it does not use |
+
+K, M and N edit hand-written headers and sources, so each brief tells its session to merge `origin/main` before every pull request and to leave the other briefs' type names alone; their pull requests are merged one at a time. No session merges anything or runs a reflection generator: each lists what the maintainer regenerates.
+
+Docs only: `briefs/` and its index.
+
+**Take a declared field class's getter from the class; declare classes held by value (#1042, 2026-12-06).**
+
+This PR stacks on #1041, which is merged. It declares the classes that are held by value in other classes.
+
+**Field class getters come from the declared class.** For a field whose type is a reflected class T (`DREAD_REFLECTED_CLASS_FIELD(T, ...)`), `tools/gen_reflection.py` used to declare T's getter as `namespace T { const base::reflection::CClass* refl_GetClass(); }`. That line clashes with `reflected/T.h` in any unit that also sees the class. The final pass now handles this in `with_declared_field_classes`: once `tools/gen_classes.py` declares T, the pass drops the line and includes T's header.
+
+**The clash model reads field classes the same way.** `tools/gen_classes.py` treats a unit's field classes as follows:
+
+- `Unit.fields` is read from `DREAD_REFLECTED_CLASS_FIELD` lines.
+- A field class that is not declared opens its namespace.
+- A declared field class is included, along with its bases and hosts.
+
+**Data.**
+
+- `data/class_member_types.csv` gets back its rows for:
+  - `CDamageSourceFactor` (0x70)
+  - `CEmmyConfiguration` (0x200)
+  - `CEnemyMovementWalkingAnims` (0x40)
+
+  They are declared in `reflected/<T>.h`, with sizes from `data/reflection_types.csv`.
+- The seven `CCharClassEmmy{Cave,Forest,Lab,Magma,Proto,Sanc,Shipyard}AIComponent` rows leave `data/class_scope.csv`.
+
+**Result.** 39 more classes are declared: `gen_classes.py --rule` goes from 1800 to 1839 of 2355. These include:
+
+- the seven E.M.M.I. AI components and their nested `CTunableEmmy*AIComponent` classes;
+- the life components that hold a `CDamageSourceFactor`;
+- the swarm controllers;
+- the shoot activators.
+
+**Functions edited:** only generated sources. 69 files in `src/reflection/` changed:
+
+- the newly declared classes' sources moved to the declared form;
+- elsewhere, a field class's namespace getter line became an include of its header.
+
+Check: `O 96405 -> 96405`, `O 96405, m 567, M 342, W 1`, with no `REGRESSION`, `DUPLICATE` or `RELOC` line.
+
+**Tests:** `FieldClasses` in `tools/tests/test_gen_classes.py` covers `with_declared_field_classes`, `CLASS_FIELD`, `FIELD_GETTER` and the clash model.
+
+**Declare reflected enums with their registered values and descriptor types (#1041, 2026-12-06).**
+
+Reflected enums are now declared once, from the game's own registrations, with their enumerators, their values and the underlying type their descriptors state.
+
+**Values.** `tools/gen_types.py` finds each named enum's value-registration function: the function its static initialiser passes to the enum constructor together with the type object. It reads the function's `(name, value)` calls with the parser `tools/gen_clones.py` already used for the value-registration clones. That parser is now `gen_clones.registered_values`, and the clones are unchanged. The result is written to a new table, `data/reflection_enum_values.csv` (`enum,value,name`). All 238 named enum descriptors have exactly one readable registration, so all 238 carry values. None is a hand list.
+
+**Underlying type.** `enum_declaration` no longer hardcodes `: u32`. It takes the type each descriptor's `underlying()` returns:
+
+- `refl_GetType<int>` is spelled `s32`.
+- `refl_GetType<unsigned int>` is spelled `u32`.
+
+The count is 208 `s32` and 30 `u32`. Forward declarations in `src/reflection/` and `src/reflection_types/` now use the descriptor's type.
+
+**Declarations.** `tools/gen_classes.py` declares the enums in two places:
+
+- **Namespace scope.** Each enum not nested in a reflected class gets a header of its own, `include/reflected/<path>.h`. There are 135. These enums are member types without a row in `data/class_member_types.csv`.
+- **Nested in a declared class.** Each enum is declared, with its enumerators, in the class's body. There are 44, in 40 classes. Before this change a class declared only the nested enums that `src/reflection/` or its own fields named. It now declares every reflected enum of its scope, which adds 14 enums in 13 classes.
+
+The following give way to the generated declarations:
+
+- the 57 opaque enum rows of `data/class_member_types.csv`;
+- the `behaviortree::SStatus::Enum` row;
+- `include/game/behaviortree/SStatus.h`, now `reflected/behaviortree/SStatus/Enum.h` with the same values, `u32` as its descriptor says. The comment in `game/behaviortree/BehaviorKind.h` that pointed at the old path now names the new one.
+
+**Identifier rule** (stated in each header's comment): each enumerator is the name registered for it, as written. An enum with a name that cannot be one (not an identifier, a keyword, a reserved name, a repeat) is not given its values. No enum hits the rule. The keyword check covers C++ keywords only, so `None` (used by `SStatus::Enum`) stays as written.
+
+**Seven more classes are declared** as a side effect: their only undeclared member types were enums. `gen_classes.py --rule` goes from 1793 to 1800 of 2355. The seven are:
+
+- `CAIManager::CTunableAIManager`
+- `CCharClassAnimationComponent`
+- `CCharClassTweakMagnetJumpSurfaceTypeTrack`
+- `CPerceptionModifierLogicAction`
+- `CSubareaTransitionTypeLogicAction`
+- `behaviortree::CFloatCondition`
+- `behaviortree::CSwitchBetweenAIModesAction`
+
+Their reflection sources moved to the declared form.
+
+**Functions edited:** only generated sources:
+
+- 23 files in `src/reflection/`: the seven classes above, plus forward declarations whose base changed from `u32` to `s32`;
+- 5 files in `src/reflection_types/`.
+
+No hand-written function changed. Check: `O 96405 -> 96405`, `O 96405, m 567, M 342, W 1`, no `REGRESSION`, `DUPLICATE` or `RELOC` line.
+
+**Describe CCharClassWeaponMovement's members (two pads) (#1040, 2026-12-06).**
+
+`CCharClassWeaponMovement` loses its two `pad_` arrays (`pad_0x64` of 0x68 bytes and `pad_0xd8` of 0xc bytes). Six rows in `data/class_members.csv` describe the bytes, and the regenerated `include/reflected/CCharClassWeaponMovement.h` follows from them. No source, draft or function status changes.
+
+This branch is built on #1038 (`CCharClassAttack`), so its diff includes that pull request's commit until #1038 merges. It also merges main as of #1039.
+
+**Describe CCharClassAttack's unreflected members (six pads) (#1038, 2026-12-06).** `CCharClassAttack` (the base of every attack's character class) loses its six `pad_` arrays (109 bytes). Twenty-two rows in `data/class_members.csv` describe the bytes, and the regenerated `include/reflected/CCharClassAttack.h` follows from them. Nothing else changes: no source, draft or function status.
+
+**Name CBehavior's +0x28 kind (inferred BehaviorKind enum); reword CAttack::owner's note (#1039, 2026-12-06).**
+
+Fixes the member name the independent read of `reflection-declared` (#1036) failed: `behaviortree::CBehavior::status` at +0x28. It is now `kind`, typed `behaviortree::BehaviorKind`, an inferred enum in a header of its own (`include/game/behaviortree/BehaviorKind.h`) with a spelling row in `data/class_member_types.csv`. Choice (b) of the brief: a constant set once per class kind, with no known reader. No function's bytes change (no source or draft named the member); check: O 96405, m 567, M 342, W 1, no REGRESSION, DUPLICATE or RELOC line.
+
+### Evidence (all re-read this session)
+
+- **The five constructors** (Ghidra decompilation through `tools/ghidra/decompile.py`, read only): CBehavior's 0x7100394a88 zeroes +0x10 to +0x20 and stores 7 at +0x28. CDecorator's 0x71003a4c38, CBaseCondition's 0x71003944e8, CBaseAction's 0x7100393e68 and CComposite's 0x710039618c each call it first and then store 2, 3, 4 and 6 at +0x28. So the last store, the most derived base's, is the one that stays.
+- **Other writers.** I scanned main's instructions with a throwaway script (capstone over the dump, kept outside the repository). It followed calls upward from those five constructors to every derived constructor whose first call is a constructor of the set and which stores a vtable, 175 in all, including the `refl_Construct`s. None of them stores another value at +0x28. The one wide store found, CSetCrazyEndAnimAction's `refl_Construct` (0x71003710d0), zeroes the object before it runs the constructor chain, which then stores 4. Leaves store neither 1 nor 5.
+- **Readers.** The same script collected the vtables those constructors store (195; a few belong to other classes the constructors also load) and every function in them (1056). No 32-bit load of +0x28 goes through `this`. The other 32-bit loads at +0x28 inside those functions read the result of fn_710002614c, a transform-like struct, not a node. The 64-bit accesses at +0x28 are vtable slot loads. In the tree's own functions, fn_71003aa8e0's +0x28 is the tree's pending-list head, not a node's member. CBehavior_AdvanceStatus (0x7100394b30) takes the status in its argument and returns the new one. It never touches the node's +0x28.
+- **Compared with `behaviortree::SStatus::Enum`** (None 0 to Aborted 7, Count 8). Read as statuses, the constants would make every new condition Aborting, every new action Suspended, every new composite Failed and a bare node Aborted. 7 is the enum's last real value, but nothing uses the word as a status. The tree carries statuses in arguments and pending entries. CBaseCondition's own reflected status members (+0x30, +0x34) start at 5 and 6, Success and Failed. So this word is not typed `SStatus::Enum`.
+- **Enumerators** are named for the class whose constructor stores each value: Decorator 2, BaseCondition 3, BaseAction 4, Composite 6, Behavior 7. Values with no known setter get none. The type carries no `C` or `E` prefix, because neither its name nor the type is Mercury's.
+
+Scope of the reader search: the constructors, the functions in their vtables and the tree's unit. A reader elsewhere that reaches a node through another pointer would not have been seen. The header and the member's note say "no reader is known", not "none exists".
+
+### Small fixes
+
+- `include/game/AnimTime.h`: its comment points at `src/game/UnkAnimTime.cpp`. That file exists, holds fn_7100b8deec and fn_7100b8dff0, and `tools/tu_map.py` puts them in unit 1730 as the comment says. Nothing to correct; left unchanged.
+- `CAttack::owner` (`data/class_members.csv`, regenerated into `include/reflected/CAttack.h`): the note now says hand-written sources read the owner through the `OwnerActor` view in `game/CAttack.h`. The placeholder type behind that view is no longer named. 18 sources and drafts use `OwnerActor`.
+- `include/base/global/CFilePathStrId.h`'s `fn_710001a270`: the file-path id's out-of-line constructor from a CRntString. It is matched (O) in `src/base/global/CFilePathStrId.cpp`, and about 30 sources and 15 drafts call it through this header, so this is the one declaration they use. Left as it is.
+
+### Left
+
+- `include/game/UnkBehaviorTree.h`'s placeholder node struct still calls the same word `field_0x28`. It is a separate placeholder view used by the hand-written action and condition sources. Moving those sources onto the reflected class is its own change.
+- `docs/reviews/2026-12-01/followups.md` and the journal still describe `CBehavior::status` as settled with its integer type (#1026). This change supersedes that; the merging session's docs round can note it.
+
+Gates run: verify with gen_fields, gen_classes, gen_reflection and gen_types (PASS, after merging main at 461bc3fd4); `gen_classes.py --check`; `decl_check.py --strict --base origin/main`; `struct_check.py --base origin/main`; `fakematch.py --unset --strict`; `documented_unknowns.py --check`; `rename.py --check`; `equiv_test.py --prune --write` (0 rows taken out); `drafts.py build-check --base origin/main` (0 broken); the tool tests (2530 OK).
+
+**Rename the CName hash tag type UnkNameHash to PrecomputedHash (#1037, 2026-12-06).**
+
+Renames the placeholder tag type `base::global::UnkNameHash` to `base::global::PrecomputedHash`. It is the only placeholder in reach of the reflected `CName` default values, so this takes the `Unk` name out of about 100 generated reflection functions' text.
+
+**What the type is.** An empty tag type whose only use is to select the constructor `CName(tag, u64 h)`, which stores an already-computed hash. The other constructor, `CName(const char*)`, computes the hash with `StringCrc64`. Every caller passes a ready value: the reflected default values (`0xffffffffffffffff`), the two writers that pass a pooled string's key (`name.data->Key()`), and the blend-space reader (`-1`). Sibling tags in `CStrId.h` (`StrIdInline`, `BuiltOutOfLine`) are plain noun phrases with no `C` prefix or `Tag` suffix; the new name follows that. The name is inferred and ours, not the game's; the header comment says so.
+
+**Files touched (9).**
+- `include/base/global/CName.h`: the type, its constructor, the comment.
+- `src/base/animation/CBlendSpaceResource/CBlendSpaceResource_ReadValue_l00fbb0.cpp`, `src/game/UnkTU90/UnkTU90_Name_l0edb4c.cpp`, `drafts/game/UnkTU90/fn_71000ed2b8.cpp`: uses.
+- `tools/refl_attrs.py` (the one emitted expression) and `tools/tests/test_refl_attrs.py` (its assertion), with the maintainer's OK for exactly those two lines.
+- `src/reflection/CCharClassSetCutsceneActorVolumeOverrideEvent.cpp`, `CCutSceneDef.cpp`, `CShotLaunchConfig.cpp`: regenerated by `gen_reflection`, not edited by hand.
+
+**No code changed.** The word-level diff against `origin/main` shows only the type's name and the header comment. `verify.py --regen gen_classes,gen_reflection,gen_types`: PASS, check summary `O 96405, m 567, M 342, W 1`, 0 regressions, no `data/functions` row changed. Also green: `gen_classes --check`, `decl_check --strict --base origin/main`, `struct_check --base origin/main`, `fakematch --unset --strict`, `rename --check`, the full tool tests (2530), and the drafts build check (breaks 0, repairs 0).
+
+**Leftover, separate.** `src/game/CAbilityEnergyWave/fn_7100305088.cpp` defines its own, unrelated global-namespace `struct UnkNameHash` (a 64-bit hash value built from a string out of line, `fn_710006663c`). It is a different type and keeps its `Unk` name for now.
+
+**Fourth 2026-12-06 reflection-declared read: fail, 18 of 20 (opaque enums with known values; CBehavior::status) (#1036, 2026-12-06).**
+
+One sampled read of the `reflection-declared` sub-family, recorded as one row of `data/family_reads.csv`. No other file
+changes.
+
+- **Verdict: fail, 18 of 20** on the strict reading (seed 2026120604, population 8,813, generator commit
+  da4425280f4f, the first read since #1030 to #1035).
+- 19 of 20 if an opaque enum fails only where `data/` itself records its values. 20 of 20 if a member counts only
+  where the function's code touches it.
+- The reader is an independent subagent that wrote none of this code.
+
+**Spell 63 reflected member types so more classes reach the declared form (#1035, 2026-12-06).**
+
+This PR spells 63 reflected member types in `data/class_member_types.csv` and adds the small headers that spell them. With these spellings, more reflected classes get a generated class header (`include/reflected/`), and their `src/reflection/` sources are converted to the declared form. Data and headers only: no generator is edited. `verify.py --regen gen_fields,gen_classes,gen_reflection,gen_types` passes with O 96405, m 567, M 342, W 1, no REGRESSION, DUPLICATE or RELOC.
+
+### Types spelled, with the evidence for each
+
+- **`base::global::CRntVector<std::unique_ptr<CAttackPreset>>`** (0x28): `include/game/AttackPresetVector.h`.
+  - It is CCharClassAttack's `tPresets`. Its type object is the one `CAttackPreset_InitStatics` builds under that name.
+  - A member needs only the name of `CAttackPreset`; its layout is in `reflected/CAttackPreset.h`.
+- **`behaviortree::SStatus::Enum`** (4 bytes): `include/game/behaviortree/SStatus.h`.
+  - The enumerators and their values (None 0 through Count 8) come from the generated clone in `src/clones/clones_01.cpp` that registers each name with its value.
+  - The size comes from the spacing of `behaviortree::CBaseCondition`'s fields.
+  - The namespace form matches the opaque declarations the project already had.
+- **`base::global::CPooledList<GUI::CDisplayObject*>`** (0x70): `include/base/global/CPooledList.h` and `include/game/GUI/DisplayObjectList.h`. The header lays out only what its evidence shows:
+  - The size comes from the CollectionTypeDescription in `src/reflection_types/collection_types_00.cpp`.
+  - Slot 0 of the virtual table is the destroy slot, which the type's destroy function calls.
+  - The count at +8 is what the count slot reads.
+  - Head at +0x10 and nodes with `next` at +8 come from the at/find slots.
+  - The allocator at +0x20 and the tail at +0x18 come from the clear function. It is matched in `src/game_s1/` and frees through the allocator before zeroing count, head and tail.
+  - The rest is `field_0x28`.
+- **`base::global::CName`** (8): a row pointing at the existing `base/global/CName.h`.
+- **`CGameLink<CActor>`, `CGameLink<CEntity>`** (0x40) and **their `CRntVector`s** (0x28): `include/game/GameLinkVector.h`, using the existing `game/CGameLink.h`.
+  - Links lie 0x40 apart (CCentralUnitComponent's consecutive links).
+  - Vectors lie 0x28 apart (CCentralUnitComponent; CDemolitionBlockComponent's `vObjsToEnable`/`vObjsToDisable`).
+- **55 namespace-scope or top-level reflected enums**: opaque rows at 4 bytes, each declared the way `src/reflection_types/` declares it (`gen_types.py`, `enum_declaration`). Each row's note names the fields that use the enum.
+
+### What was left, and why
+
+- **`CDamageSourceFactor`, `CEmmyConfiguration` and `CEnemyMovementWalkingAnims`** (reflected classes held by value) were spelled and then taken back out.
+  - Every class that holds one of them builds its reflection source with the field class's getter declared in a namespace of that class's name. That clashes with the class in `reflected/<T>.h`.
+  - The first case was CCharClassSwarmControllerComponent. After main's nested-class support, the life components and the E.M.M.I. tunables hit it too: 11 sources failed to build.
+  - Fixing this needs `gen_reflection.py` to take a declared field class's getter from the class. That is a generator change, outside this PR.
+- **The seven E.M.M.I. AI subclasses** (`CCharClassEmmy{Cave,Forest,Lab,Magma,Proto,Sanc,Shipyard}AIComponent`) are held back in `data/class_scope.csv`, with the reason in each row.
+  - With these spellings they reach the declared form, but their nested `CTunable…` classes keep the namespace form, because their `rConfig` is a `CEmmyConfiguration`.
+  - That opens a namespace of the outer class's name, which the rule does not catch, and the sources do not build.
+- Types nested in a class with no header were not attempted (another worker's scope).
+- The optional step 8 (CRntVector of a reflected class whose element has a header) was not reached.
+
+### Sub-family table (`tools/refl_families.py --version 2.1.0`)
+
+Before, at the branch point (d4745aaa4):
+
+| Sub-family | Functions | Bytes |
+|---|---|---|
+| reflection-declared | 7,562 | 903,816 |
+| reflection-open | 3,018 | 344,372 |
+| reflection-functions | 80 | 189,236 |
+| reflection-undeclared | 11,560 | 1,934,000 |
+| reflection-other | 3,870 | 1,192,472 |
+| all | 26,090 | 4,563,896 |
+
+After this branch's spellings on that same base (before merging main):
+
+| Sub-family | Functions | Bytes |
+|---|---|---|
+| reflection-declared | 8,350 | 966,140 |
+| reflection-open | 4,528 | 563,096 |
+| reflection-functions | 96 | 209,388 |
+| reflection-undeclared | 9,246 | 1,632,800 |
+| reflection-other | 3,987 | 1,194,084 |
+| all | 26,207 | 4,565,508 |
+
+At this head (merged with main through #1033):
+
+| Sub-family | Functions | Bytes | Share |
+|---|---|---|---|
+| reflection-declared | 8,813 | 1,003,688 | 21.98% |
+| reflection-open | 7,711 | 1,002,136 | 21.95% |
+| reflection-functions | 132 | 414,060 | 9.07% |
+| reflection-undeclared | 5,564 | 951,540 | 20.84% |
+| reflection-other | 3,996 | 1,194,208 | 26.16% |
+| all | 26,216 | 4,565,632 | |
+
+On the base alone, these spellings moved 2,314 functions out of reflection-undeclared. `gen_classes --rule` went from 1,178 to 1,421 passing classes, and its "member type has no declaration" count fell from 537 to 242. With main's nested-class work, further classes become declared through these rows: CAttack's subclasses and their tunables, the usable components, `GUI::CHUD`. The figures at this head mix both.
+
+Most of the newly declared functions land in reflection-open. The first placeholders that keep them there:
+- CCharClassAttack's `pad_0x48`
+- CMovementComponent's `field_0x100`
+- CDisplayObject's `pad_0x10`
+- CGameLink's `UnkGameLinkBase`
+- CName's `UnkNameHash`
+- CCharClassAIComponent's `field_0x15c`
+- CBaseTriggerComponent's `pad_0x80`
+
+### Gates
+
+All on the final head:
+- `decl_check --strict --base origin/main`: PASS
+- `struct_check --base origin/main`: PASS
+- `fakematch --unset --strict`: 5 reads, all marked as the original's own
+- `documented_unknowns --check`: OK
+- `rename --check`: 0 problems
+- `drafts build-check --base origin/main`: breaks 0, 39 broken on both sides
+- tool tests: 2530 OK
+
+### Reusable
+
+- When `verify.py` regenerates newly declared classes, pass `gen_types` in `--regen` too. It runs `gen_functions_csv`, which writes the named forms of their pointer-type getters and constructors into `data/functions`. Without it those functions fall to U.
+- A reflected class held by value cannot be spelled yet: see "What was left" above.
+
+**Declare reflected classes nested in a reflected class (the CTunable* classes) and their hosts (#1033, 2026-12-06).**
+
+This PR declares the reflected `CTunable*` classes and the classes they are nested in. Before it, a `CTunable*` class's statics opened a namespace of its class's name, and so did a nested class's own block. Both kept the class and its host in the namespace form. This is the third of the stacked generator changes, after #1030 and #1031.
+
+**`tools/gen_classes.py`**
+
+- **Where a nested class goes.** A reflected class nested in another reflected class, `X::Y`, is declared in X's body as `class Y;`. It is defined in a header of its own, `include/reflected/X/Y.h`, as `class X::Y : public P { ... };`.
+  - That header includes X's header, because C++ needs the complete host before `class X::Y`.
+  - Defining Y in X's body instead would put two generated classes in one header. It would also make the host's header depend on the nested class's base and member types.
+  - No header carries an address.
+- **The host and its nested classes are selected together.** The new `deps` gives a class's bases and the classes it is nested in. `problems`, `declared`, the hand-written check, the virtual-table check and the clash check use it where they used the base chain.
+  - A host stays out while src/reflection/ names a type nested in it that is neither a reflected enum nor a reflected class.
+  - A nested class that is left out keeps its block in the namespace form, which opens the host's namespace. The clash check then leaves the host out too.
+  - A class in a namespace that carries a reflected class's name, without being nested in that class, stays out with its own reason.
+- **The clash model reads the statics lines apart** (`STATICS_LINE`). They open the class's namespace only while the class keeps the namespace form.
+
+**`tools/gen_reflection.py`**
+
+- **Statics of a declared class.** `class_statics_by_name` declares a declared class's statics (`refl_fields_added`, `refl_tunable`, `refl_RegisterTunable`) at the unit's scope, by their labels. Each one is an extern declaration with its asm label, so the bytes do not change. The members' bodies find them by name, and no namespace of the class's name is opened.
+  - Not an unnamed namespace: that gives an extern declaration internal linkage.
+  - Not a separate named namespace: every use would then need a qualified name or a using-directive.
+  - Two declared classes with statics of one name in one unit keep the address form. That happens once, in `CGameManager_CTunableGameManager.cpp`.
+- **`declared_chains`** uses `deps`, so a unit that includes a nested class's header sees its host.
+
+No new macro, and `tools/refl_families.py` is unchanged.
+
+### Results
+
+- **Headers.** 133 new headers in `include/reflected/`. No existing header changed.
+  - 43 hosts, each with its nested `CTunable*` class (86 headers).
+  - 20 `CTunable*` classes nested in a name that is not a reflected class, for example `CGameManager::CTunableGameManager` and `sound::CMusicManager::CTunableMusicManager`. These are the classes a unit used to open a namespace for.
+  - 27 classes derived from those hosts, for example `CEnemyLifeComponent`'s subclasses.
+- **Matching.** `verify.py` with `gen_fields,gen_classes,gen_reflection` regenerated passes. `check.py`: O 96405, m 567, M 342, W 1. No regression.
+- **Sub-families.** `tools/refl_families.py --version 2.1.0`, compared with the figures #1031 reported after its change:
+
+| Sub-family | Before | After |
+|---|---|---|
+| `reflection-declared` | 7,727 fns, 922,236 B | 8,017 fns, 940,668 B |
+| `reflection-open` | 3,210 fns, 368,892 B | 4,314 fns, 575,216 B |
+| `reflection-functions` | 87 fns, 210,224 B | 110 fns, 320,740 B |
+| `reflection-undeclared` | 11,196 fns, 1,870,072 B | 9,779 fns, 1,534,800 B |
+| `reflection-other` | 3,870 fns | 3,870 fns |
+
+1,417 functions leave `reflection-undeclared`:
+
+- 290 go to `reflection-declared`.
+- 1,104 go to `reflection-open`. A `CTunable*` class's `refl_AddFields` is open on its statics' asm labels and on the tunable manager's placeholders (`UnkTunableGroup`, `g_unk_` of `TunableManager`). The hosts' functions are mostly open on the `pad_` and `field_` members of their own and their bases' layouts.
+- 23 go to `reflection-functions`.
+
+**The tunable objects.** src/reflection/ names 174 tunable objects (`refl_tunable`), and none has a definition elsewhere in the tree. All are only referenced, and they stay so, by their labels.
+
+### Still blocked
+
+157 hosts have only `CTunable*` classes nested in them. 43 are declared now. The other 114 are blocked by:
+
+| Blocked by | Hosts |
+|---|---|
+| a base's member type `base::global::CRntVector<std::unique_ptr<CAttackPreset>>` (`CCharClassAttack::tPresets`) | 47 |
+| a hand-written source defines a type of the host's name | 30 |
+| another member type with no declaration here (`CGameLink<...>`, `CCharClass...Attack`, `CDamageSourceFactor` and others) | 27 |
+| the nested class is itself left out, and its namespace-form block opens the host's namespace (for example `CCharClassEmmyCaveAIComponent`) | 7 |
+| src/reflection/ names an `S*` type nested in the host (`CCharClassRodotukAIComponent::SAbsorbConfig`, `CTriggerComponent::SActivationCondition`) | 2 |
+| the root's virtual table is not shown (`base::snd::CSoundSystem`) | 1 |
+
+The 8 hosts with other nested reflected classes stay out too, on member types, an `S*` nested name, or a unit that opens their namespace.
+
+Left for later:
+
+- the nested `S*`/`T*` structs;
+- the one-offs (`CSection`, `FloatingEntitiesInfo`, `CClass`, `CCollectionType`, `CPointerType`).
+
+**Not done: the enum underlying type.** An enum nested in a class is spelled `: s32` in its host's header when its descriptor says `int`. A unit's forward declaration still says `: u32` (`gen_types.enum_declaration`). This is not small to fix:
+
+- `enum_declaration` has three call sites across `gen_types.py` and `gen_reflection.py`.
+- The forward declarations in src/reflection_types/ are what the enum's value operations are compiled against. Changing the underlying type there needs `gen_types` in the regeneration and a byte check of every enum's operations.
+
+Where a unit sees the host, the forward declaration is dropped (#1031), so the two spellings never meet in one unit.
+
+### Checks run
+
+- the tool tests (2530);
+- `decl_check.py --strict --base origin/main`;
+- `struct_check.py --base origin/main`;
+- `fakematch.py --unset --strict`;
+- `documented_unknowns.py --check`;
+- `rename.py --check`;
+- `drafts.py build-check --base origin/main --jobs 4`: breaks 0;
+- `gen_classes.py --check`: clean after regeneration.
+
+**Name CAttack's +0x14 waiting_for_track (#1034, 2026-12-06).** CAttack's last placeholder, the bool at +0x14, gets an inferred name: `waiting_for_track`. Only `data/class_members.csv` and the checks in `include/game/UnkAttack.h` change; the regenerated `include/reflected/CAttack.h` follows from the data. `UnkAttackBase`'s `pad_0x10` now has a check that it covers `elapsed_time` and `waiting_for_track`.
+
+**Generate CAttack's layout from data and declare 41 of its subclasses (#1032, 2026-12-06).**
+
+CAttack's layout now lives in data instead of the hand-written header. `tools/gen_classes.py` writes `include/reflected/CAttack.h` from it, and that unblocks part of the CAttack subclass tree in `src/reflection/`.
+
+- `data/class_members.csv` has five CAttack rows, which declare every byte of its 0x28.
+- `data/class_methods.csv` has two rows:
+  - a `vtable` row for 0x7101a24060;
+  - a `dtor` row for fn_71003606c0, which is empty.
+- `data/class_member_types.csv` adds the spelling `CCharClassAttack*`, with a forward declaration.
+- `include/game/CAttack.h` no longer defines the struct; it includes the generated header. It still holds what the generated header cannot:
+  - the shared helpers and the listener and counted-reference types;
+  - the address-named vtable declaration, which the hand copy constructors use (precedent: `include/game/CCooldownXBossFireBallDef.h`);
+  - `OwnerActor()`, which gives the hand-written sources their `UnkActor` view of the owner.
+- `include/game/UnkAttack.h` checks its offsets against the new member names.
+- 13 hand-written sources and 5 drafts read the members under their new names. Each `field_0x8` use became `OwnerActor(self)`, and the two `field_0x20` uses became `char_class`.
+
+One source needed care. `CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider` (0x710043bc98) lost its match when one of its reads went through `self->owner` (`CEntity*`) and the others through `OwnerActor(self)`. With the two types, the compiler folded the field address once and used a pre-indexed load. Reading every use through `OwnerActor(self)` matches again.
+
+**Declare reflected classes with nested enums, the enums in the class body (#1031, 2026-12-06).**
+
+A reflected class that `src/reflection/` names an enum nested in (`X::EFoo`) is no longer left out of `include/reflected/`. Its header declares the enum in the class body, and the class's reflection functions are written in the declared form. Nothing opens `namespace X` any more for these classes. This covers one nesting shape, enums. The other shapes are listed below.
+
+How it works. Everything comes from tracked data, with no list kept in code:
+
+- **Which enums.** A nested name is an enum when `src/reflection_types/` has an `EnumTypeDescription<X::E>` for it. Its underlying type is the one that description's `underlying()` getter returns, read from the getter's name in `data/functions/` (`refl_GetType<int>` gives `s32`, `refl_GetType<unsigned int>` gives `u32`). The enum is declared opaque (`enum class E : s32;`) because the data records no values.
+- **What the header declares.** It declares the enums nested in the class that `src/reflection/` names. It also declares those that the class's own reflected fields have as their type, and such a field is then spelled by the enum's short name (`EAbortAnalogAimInput eAbortAnalogAimInput;`).
+- **Which classes stay out.** A class that `src/reflection/` names any other nested type in is still left out, as before. The reason now names the first such type.
+- **Units that see the class.** The clash check counts a forward declaration `namespace X { enum class E : u32; }` as opening X, unless X's header declares E. `tools/gen_reflection.py` drops that line from a unit that sees the class. In this regeneration no unit needed the drop: every unit that forward-declares one of these enums sees no new class. The drop is covered by tests only.
+
+Functions edited:
+
+- `tools/gen_classes.py`
+  - new: `reflected_enums`, `nested_enums`, `declared_nested`, and the patterns `ENUM_FORWARD`, `ENUM_DESCRIPTION`, `UNDERLYING_GETTER`, `NESTED_ENUM`
+  - changed: `member_type` (new `owner` argument), `children_aligned_after` and `layout` (pass the owner), `class_lines` and `header` (new `enums` argument), `Unit` (new `enums` field), `reflection_blocks` (its third value is now `{class: nested names}`, and it reads the enum forward declarations), `clashes` (new `nested` argument), `own_problems`, `selected`, `main`
+- `tools/gen_reflection.py`
+  - new: `included_classes`, `without_nested_declarations`, `declared_nested`, `ENUM_FORWARD`
+  - changed: `with_declared_classes` (new `nested` argument), `declared_classes` (returns the nested enums too), and the per-unit pass in `main` that applies `with_declared_parents`
+- `tools/tests/test_gen_classes.py`: new `NestedEnums` tests
+
+Not edited: `tools/dread/declared_class.py`, the reflection macro header, `tools/refl_families.py`, `tools/gen_fields.py`. There is no new class macro.
+
+Regenerated through `tools/verify.py --regen gen_fields,gen_classes,gen_reflection`: `O 96405, m 567, M 342, W 1`, regressions 0, no `DUPLICATE` or `RELOC` line, no `data/functions` row changed. Afterwards `gen_classes.py --check` is clean (the output is stable).
+
+### Classes newly declared (31)
+
+The diff is 31 new headers and those 31 classes' units. No already-declared class's header or source changes.
+
+`CBeamDoorLifeComponent`, `CCharClassAnalogAimActionTrack`, `CCharClassAnalogAimTrack`, `CCharClassCanRetractTrack`, `CCharClassImpactedTrack`, `CCharClassMagnetCeiling45DownToRunTrack`, `CCharClassMagnetCeiling45UpToRunTrack`, `CCharClassOverrideMovementTransitionTrack`, `CCharClassRelaxShotEndActionTrack`, `CCharClassSetCameraNearEvent`, `CCharClassShakernautInitAttackTrack`, `CCharClassToCrouchTrack`, `CCharClassToRelaxTrack`, `CCharClassToRunNearWallTrack`, `CCharClassToRunTrack`, `CCharClassToStateTrack`, `CCharClassTweakBackInitTrack`, `CCharClassTweakFrontInitTrack`, `CDoorShieldLifeComponent`, `CEmmyStateOverrideLogicAction`, `CEscapeSequenceExplosionComponent`, `CForcedMovementAreaComponent`, `CGrabComponent`, `CInterpolationComponent`, `CMeleeComponent`, `CRinkaUnitComponent`, `CTimelineComponent`, `IPath`, `animtree::CAnimatedNodeDef`, `behaviortree::CParallel`, `navmesh::SNavMeshPath`.
+
+`gen_classes.py --rule` goes from 1189 to 1220 of 2355 classes passing. The reason "src/reflection/ names a type nested in it" falls from 254 to 215 classes. Some classes the change unblocks now stop at a later reason: "a member type has no declaration here" goes from 537 to 544.
+
+### Sub-families (`tools/refl_families.py --version 2.1.0`, on top of #1030)
+
+| Sub-family | Before (after #1030) | After |
+|---|---|---|
+| `reflection-declared` | 7,580 fns, 905,456 B | 7,727 fns, 922,236 B |
+| `reflection-open` | 3,095 fns, 353,760 B | 3,210 fns, 368,892 B |
+| `reflection-functions` | 85 fns, 208,068 B | 87 fns, 210,224 B |
+| `reflection-undeclared` | 11,460 fns, 1,904,140 B | 11,196 fns, 1,870,072 B |
+| `reflection-other` | 3,870 fns | 3,870 fns |
+
+264 functions leave `reflection-undeclared`:
+
+- 147 go to `reflection-declared`, for example the whole of `CCharClassAnalogAimTrack`.
+- 115 go to `reflection-open`. The `pad_` arrays of the class or its bases hold them there, for example `CGrabComponent`'s `pad_0x3d` and `pad_0xc8`.
+- 2 go to `reflection-functions`.
+
+### Shapes not handled yet
+
+These are counted on this branch. Classes whose own first reason is a nested name: 182.
+
+| Nested names left | Classes |
+|---|---|
+| only a nested reflected `CTunable*` class | 155 |
+| a nested reflected class other than `CTunable*` | 7 |
+| a nested `S*` struct (not a reflected class) | 5 |
+| `S*` and `T*` | 4 |
+| a `T*` typedef or collection | 3 |
+| a mix with a `CTunable*` or another reflected class | 3 |
+| one each: `CSection`, `FloatingEntitiesInfo`, `CClass`, `CCollectionType`, `CPointerType` | 5 |
+
+Also still left out: 171 classes nested in another reflected class, and 20 classes that a unit opens a namespace of.
+
+**Tried and not kept.** I tried declaring a nested reflected class in its host (`class CTunableX;`) and leaving the nested class's reflection functions in the namespace form. It frees no class, so it is not in this PR. On this tree, none of the 165 hosts with a nested reflected class passed the rule after that change. The ones not stopped by a member spelling (for example `base::global::CRntVector<std::unique_ptr<CAttackPreset>>`, 47 hosts) or by a hand-written definition (30) were left out because a unit opened their namespace. In the cases I looked at, that unit is the one shared by the host and its `CTunable*`, so the unit both sees the host and opens `namespace X::CTunableX`.
+
+The `CTunable*` pair needs the nested class declared, with its own header defining `class X::CTunableX : public base::tunable::CTunable`. Its reflection functions would then be written as that class's members. The statics `refl_fields_added`, `refl_tunable` and `refl_RegisterTunable` are declared today in `namespace X::CTunableX` with labels on the original's objects. They need a form that opens no namespace. That choice of form is the next step's design question.
+
+### Notes for a reader
+
+- The enums use the underlying type their descriptor states. Of the two `IPath` and `CCharClassAnalogAimTrack` enums I read, both are `s32`. Units that do not see the class still forward-declare the same enum as `: u32` in the namespace form, which is what `gen_types.enum_declaration` writes. The names mangle the same, so no symbol or byte changes.
+- An enum is declared in a class whenever `src/reflection/` names it there, even if none of the class's own members uses it. `IPath::EType`, for example, is named by `CAIComponent`'s field `ePathType`.
+
+### Gates
+
+These pass:
+
+- tool tests (`python -m unittest discover -s tools/tests -t .`)
+- `gen_commands.py --check`
+- `decl_check.py --strict --base origin/main`
+- `struct_check.py --base origin/main`
+- `fakematch.py --unset --strict`
+- `documented_unknowns.py --check`
+- `rename.py --check`
+
+`drafts.py build-check --base origin/main` breaks 0 drafts.
+
+**Declare reflected classes whose blocks register deprecated fields (#1030, 2026-12-06).**
+
+A reflected class whose block registers a deprecated field now converts to the declared form.
+
+- `tools/dread/declared_class.py`, `declared_class_block`: a field line whose offset is `0xffffffff` (a `(DeprecatedVar, true)` field, which has no storage, so `tools/gen_classes.py`'s `tables()` declares no member for it) is kept as it is, instead of keeping the whole class in the namespace form. Every other field line still has to name a member at its offset. New constant `NO_STORAGE`. No other function changed; `tools/gen_classes.py` is untouched.
+- Test: `tools/tests/test_gen_classes.py`, `DeclaredClassPass.test_a_deprecated_field_keeps_its_line` (the line stays, the class converts, and any other offset that is not a member's still keeps the namespace form).
+
+Regenerated through `tools/verify.py --regen gen_fields,gen_classes,gen_reflection`: `O 96405, m 567, M 342, W 1`, regressions 0, no `DUPLICATE` or `RELOC` line, no `data/functions` row changed.
+
+### Classes newly declared (11)
+
+`CCharClassBaseBigFistAIComponent`, `CCharClassBossAIComponent`, `CCharClassHideMessageEvent`, `CCharClassHydrogigaZiplineComponent`, `CLogicCamera`, `CPickableItemComponent`, `CPickableSpringBallComponent`, `CPickableSuitComponent`, `CVideoManagerComponent`, `GUI::CLabel`, `GUI::CSprite`. The diff is 11 new headers under `include/reflected/` and those 11 classes' units in `src/reflection/`; no already-declared class's header or source changes (`git diff --stat` touches only those files and the tool and its test).
+
+`gen_classes.py --rule` after the change: 1189 of 2355 classes pass; 29 are still left out because their reflection source does not convert (other reasons than deprecated fields).
+
+### Sub-families (`tools/refl_families.py --version 2.1.0`)
+
+| Sub-family | Before | After |
+|---|---|---|
+| `reflection-declared` | 7,562 fns, 903,816 B | 7,580 fns, 905,456 B |
+| `reflection-open` | 3,018 fns, 344,372 B | 3,095 fns, 353,760 B |
+| `reflection-functions` | 80 fns, 189,236 B | 85 fns, 208,068 B |
+| `reflection-undeclared` | 11,560 fns, 1,934,000 B | 11,460 fns, 1,904,140 B |
+| `reflection-other` | 3,870 fns | 3,870 fns |
+
+100 functions left `reflection-undeclared`: 18 to `reflection-declared`, 77 to `reflection-open` (held by the `pad_` arrays of the classes and their bases, e.g. `CPickableSuitComponent` and `CPickableItemComponent`), 5 to `reflection-functions` (`DREAD_REFLECTED_FUNCTION_OF`).
+
+The read-only survey before this work estimated 12 classes and 112 functions freed by this alone; the regenerated tree frees 11 classes and 100 functions.
+
+### Gates
+
+Tool tests (`python -m unittest discover -s tools/tests -t .`) pass; `decl_check.py --strict --base origin/main`, `struct_check.py --base origin/main`, `fakematch.py --unset --strict`, `documented_unknowns.py --check`, `rename.py --check` pass; `drafts.py build-check --base origin/main`: breaks 0 drafts.
 
 **Rename UnkXform to Transform (#1028, 2026-12-06).**
 
