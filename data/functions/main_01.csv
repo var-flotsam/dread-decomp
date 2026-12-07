@@ -3727,14 +3727,14 @@ address,size,name,name_source,subsystem,status
 0x71001b7bb8,456,fn_71001b7bb8,unknown,unknown,U
 0x71001b7d80,308,fn_71001b7d80,unknown,game?,m
 0x71001b7eb4,484,fn_71001b7eb4,unknown,engine/reflection?,m
-0x71001b8098,420,fn_71001b8098,unknown,unknown,U
+0x71001b8098,420,fn_71001b8098,unknown,unknown,m
 0x71001b823c,444,fn_71001b823c,unknown,unknown,O
 0x71001b83f8,7024,fn_71001b83f8,unknown,unknown,M
 0x71001b9f68,544,fn_71001b9f68,unknown,unknown,U
 0x71001ba188,492,fn_71001ba188,unknown,unknown,O
 0x71001ba374,1264,fn_71001ba374,unknown,engine/reflection?,U
 0x71001ba864,284,fn_71001ba864,unknown,unknown,O
-0x71001ba980,412,fn_71001ba980,unknown,unknown,U
+0x71001ba980,412,fn_71001ba980,unknown,unknown,m
 0x71001bab1c,20,fn_71001bab1c,unknown,unknown,O
 0x71001bab30,500,fn_71001bab30,unknown,unknown,m
 0x71001bad24,1192,fn_71001bad24,unknown,unknown,U

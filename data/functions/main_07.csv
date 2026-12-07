@@ -4630,10 +4630,10 @@ address,size,name,name_source,subsystem,status
 0x71007da5dc,340,fn_71007da5dc,unknown,game?,O
 0x71007da730,508,fn_71007da730,unknown,game?,O
 0x71007da92c,352,fn_71007da92c,unknown,game?,O
-0x71007daa8c,560,fn_71007daa8c,unknown,game?,U
+0x71007daa8c,560,fn_71007daa8c,unknown,game?,O
 0x71007dacbc,584,UpdateCountdownCameraShake,inferred,game?,O
 0x71007daf04,336,TriggerCountdownStagesByElapsedShare,inferred,game?,O
-0x71007db054,604,fn_71007db054,unknown,game?,U
+0x71007db054,604,fn_71007db054,unknown,game?,O
 0x71007db2b0,216,fn_71007db2b0,unknown,game?,O
 0x71007db388,28,fn_71007db388,unknown,game?,O
 0x71007db3a4,132,fn_71007db3a4,unknown,game?,O

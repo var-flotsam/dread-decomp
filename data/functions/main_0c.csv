@@ -4522,7 +4522,7 @@ address,size,name,name_source,subsystem,status
 0x7100c8eecc,140,fn_7100c8eecc,unknown,unknown,O
 0x7100c8ef58,48,fn_7100c8ef58,unknown,game/cutscene?,O
 0x7100c8ef88,164,fn_7100c8ef88,unknown,unknown,O
-0x7100c8f02c,468,fn_7100c8f02c,unknown,game/cutscene?,U
+0x7100c8f02c,468,fn_7100c8f02c,unknown,game/cutscene?,m
 0x7100c8f200,800,fn_7100c8f200,unknown,game/cutscene?,U
 0x7100c8f520,12,fn_7100c8f520,unknown,unknown,O
 0x7100c8f52c,24,fn_7100c8f52c,unknown,unknown,O

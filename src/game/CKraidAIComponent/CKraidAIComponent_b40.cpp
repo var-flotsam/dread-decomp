@@ -14,6 +14,8 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CKraidAcidBlobsMovementComponent.h"
+#include "game/CKraidNailMovementComponent.h"
 #include "game/UnkCallback_kr.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2730.h"
@@ -101,10 +103,6 @@ extern const u64 g_unk_710164a260[];
 extern const u64 g_unk_710164a268[];
 extern const u64 g_unk_710164a270[];
 extern const u64 g_unk_710164a278[];
-UnkList_kr* fn_710060694c();
-UnkList_kr* fn_7100604664();
-void fn_7100606964(void* object);
-void fn_7100604cc0(void* object);
 
 static inline void ForEach_kr(UnkList_kr* list, void (*fn)(void*)) {
     for (UnkCounted_b40 **it = list->data, **end = list->data + list->count; it != end; ++it)

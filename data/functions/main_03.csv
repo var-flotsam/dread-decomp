@@ -764,7 +764,7 @@ address,size,name,name_source,subsystem,status
 0x710033a66c,2112,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_AddFields,reflection,game,O
 0x710033aeac,388,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_InitClass,reflection,game,O
 0x710033b030,696,fn_710033b030,unknown,game?,O
-0x710033b2e8,956,fn_710033b2e8,unknown,game?,U
+0x710033b2e8,956,fn_710033b2e8,unknown,game?,O
 0x710033b6a4,128,fn_710033b6a4,unknown,game?,O
 0x710033b724,4,fn_710033b724,unknown,game?,O
 0x710033b728,156,fn_710033b728,unknown,game?,O

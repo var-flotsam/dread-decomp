@@ -9,6 +9,7 @@
 #include "game/UnkCutSceneRecord_lc8bec8.h"
 #include "types.h"
 
+struct UnkElemA0_b42a3;
 struct UnkCutSceneTable_lc886c0;
 struct UnkElem40_b42a3;
 struct UnkFXPathEntry_b0068;
@@ -94,3 +95,4 @@ void fn_7100c8c210(base::global::CRntVector<UnkFXPathEntry_b0068>* self, u32 cap
 extern const base::reflection::CType g_unk_7172794d40 __attribute__((visibility("hidden")));
 void fn_7100c8b894(UnkElem40Array_b42a3* self, const UnkElem40_b42a3* value);
 void fn_7100c88920(UnkCutSceneTable_lc886c0* self);
+void fn_7100c8bba4(UnkElemA0_b42a3* self, const UnkElemA0_b42a3* other);  // the element's copy constructor
