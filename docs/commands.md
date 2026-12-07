@@ -279,6 +279,17 @@ python tools/gen_vtable_addresses.py --version 2.1.0           # derive and repo
 python tools/gen_vtable_addresses.py --version 2.1.0 --write   # also write data/vtable_addresses.csv
 ```
 
+### `tools/gen_vtable_classes.py`
+
+Which class each virtual table belongs to, by evidence in the binary: data/vtable_classes.csv.
+
+```sh
+python tools/gen_vtable_classes.py --version 2.1.0             # derive and report; writes nothing
+python tools/gen_vtable_classes.py --version 2.1.0 --write     # also write data/vtable_classes.csv
+python tools/gen_vtable_classes.py --version 2.1.0 --check     # exit 1 if the file is not what this derives
+python tools/gen_vtable_classes.py --version 2.1.0 --function 7100490d14
+```
+
 ## Matching
 
 ### `tools/trymatch.py`

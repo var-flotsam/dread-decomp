@@ -30,9 +30,12 @@ public:
     struct refl_Description;
     ~CCharClassSwarmControllerComponent() override;
     bool bIsWater;  // 0x58
-    u8 pad_0x59[0x17];
+    f32 fMinTimeInNode = 2.0f;  // 0x5c: the reflected property fMinTimeInNode's storage (the name is the property's)
+    f32 fTimeInNodeRandomness = 0.0f;  // 0x60: the reflected property fTimeInNodeRandomness's storage (the name is the property's)
+    f32 fTargetChangeProbability = 0.01f;  // 0x64: the reflected property fTargetChangeProbability's storage (the name is the property's)
+    s32 iMaxChangingTargetSimul = 3;  // 0x68: the reflected property iMaxChangingTargetSimul's storage (the name is the property's)
     base::global::CStrId sIndividualLife;  // 0x70
-    u8 pad_0x78[0x4];
+    f32 fAttackPathOffset;  // 0x78: the reflected property fAttackPathOffset's storage (the name is the property's)
     f32 fShakeAmplitude;  // 0x7c
     f32 fShakeSpeed;  // 0x80
     s32 iMinHitsForLargeImpact;  // 0x84
@@ -54,10 +57,11 @@ public:
     f32 fMissileMaxRepelDistance;  // 0xc4
     f32 fMinStunTime;  // 0xc8
     f32 fMaxStunTime;  // 0xcc
-    u8 pad_0xd0[0x4];
+    // Documented unknown: zeroed by the constructor and never read or written again in the binary as far as the search reached (data/documented_unknowns.csv)
+    u32 field_0xd0 = 0;  // 0xd0
     bool bWantsMigration;  // 0xd4
     f32 fMaxDistToMigrate;  // 0xd8
-    u8 pad_0xdc[0x4];
+    f32 max_dist_to_migrate_sq;  // 0xdc: fMaxDistToMigrate squared, worked out when the definition is loaded (the name is inferred)
     f32 fMigrationCheckMinTime;  // 0xe0
     f32 fMigrationCheckMaxTime;  // 0xe4
     f32 fDefaultDiversionTimer;  // 0xe8
@@ -86,7 +90,12 @@ static_assert(sizeof(CCharClassSwarmControllerComponent) == 0x430, "CCharClassSw
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassSwarmControllerComponent, bIsWater) == 0x58, "CCharClassSwarmControllerComponent::bIsWater");
+static_assert(offsetof(CCharClassSwarmControllerComponent, fMinTimeInNode) == 0x5c, "CCharClassSwarmControllerComponent::fMinTimeInNode");
+static_assert(offsetof(CCharClassSwarmControllerComponent, fTimeInNodeRandomness) == 0x60, "CCharClassSwarmControllerComponent::fTimeInNodeRandomness");
+static_assert(offsetof(CCharClassSwarmControllerComponent, fTargetChangeProbability) == 0x64, "CCharClassSwarmControllerComponent::fTargetChangeProbability");
+static_assert(offsetof(CCharClassSwarmControllerComponent, iMaxChangingTargetSimul) == 0x68, "CCharClassSwarmControllerComponent::iMaxChangingTargetSimul");
 static_assert(offsetof(CCharClassSwarmControllerComponent, sIndividualLife) == 0x70, "CCharClassSwarmControllerComponent::sIndividualLife");
+static_assert(offsetof(CCharClassSwarmControllerComponent, fAttackPathOffset) == 0x78, "CCharClassSwarmControllerComponent::fAttackPathOffset");
 static_assert(offsetof(CCharClassSwarmControllerComponent, fShakeAmplitude) == 0x7c, "CCharClassSwarmControllerComponent::fShakeAmplitude");
 static_assert(offsetof(CCharClassSwarmControllerComponent, fShakeSpeed) == 0x80, "CCharClassSwarmControllerComponent::fShakeSpeed");
 static_assert(offsetof(CCharClassSwarmControllerComponent, iMinHitsForLargeImpact) == 0x84, "CCharClassSwarmControllerComponent::iMinHitsForLargeImpact");
@@ -110,6 +119,7 @@ static_assert(offsetof(CCharClassSwarmControllerComponent, fMinStunTime) == 0xc8
 static_assert(offsetof(CCharClassSwarmControllerComponent, fMaxStunTime) == 0xcc, "CCharClassSwarmControllerComponent::fMaxStunTime");
 static_assert(offsetof(CCharClassSwarmControllerComponent, bWantsMigration) == 0xd4, "CCharClassSwarmControllerComponent::bWantsMigration");
 static_assert(offsetof(CCharClassSwarmControllerComponent, fMaxDistToMigrate) == 0xd8, "CCharClassSwarmControllerComponent::fMaxDistToMigrate");
+static_assert(offsetof(CCharClassSwarmControllerComponent, max_dist_to_migrate_sq) == 0xdc, "CCharClassSwarmControllerComponent::max_dist_to_migrate_sq");
 static_assert(offsetof(CCharClassSwarmControllerComponent, fMigrationCheckMinTime) == 0xe0, "CCharClassSwarmControllerComponent::fMigrationCheckMinTime");
 static_assert(offsetof(CCharClassSwarmControllerComponent, fMigrationCheckMaxTime) == 0xe4, "CCharClassSwarmControllerComponent::fMigrationCheckMaxTime");
 static_assert(offsetof(CCharClassSwarmControllerComponent, fDefaultDiversionTimer) == 0xe8, "CCharClassSwarmControllerComponent::fDefaultDiversionTimer");

@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CCharClassItemLifeComponent.h"
+#include "base/math/CVector4D.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -26,6 +27,32 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassDoorLifeComponent() override;
-    u8 pad_0x11c[0x34];
+    bool closes_automatically = true;  // 0x11c: whether the door closes by itself after it opens (the name is inferred)
+    f32 fMinTimeClosed = 0.0f;  // 0x120: the reflected property fMinTimeClosed's storage (the name is the property's)
+    f32 fMaxDistanceOpened = 300.0f;  // 0x124: the reflected property fMaxDistanceOpened's storage (the name is the property's)
+    bool bUsesPresenceDetection = false;  // 0x128: the reflected property bUsesPresenceDetection's storage (the name is the property's)
+    bool bPresenceOpenEnabled = false;  // 0x129: the reflected property bPresenceOpenEnabled's storage (the name is the property's)
+    bool bUseDoorLockOnLocked = false;  // 0x12a: the reflected property bUseDoorLockOnLocked's storage (the name is the property's)
+    bool bVerticalDimensionInFrustum = false;  // 0x12b: the reflected property bVerticalDimensionInFrustum's storage (the name is the property's)
+    bool bHorizontalDimensionInFrustum = false;  // 0x12c: the reflected property bHorizontalDimensionInFrustum's storage (the name is the property's)
+    bool bUseHeatDeviceActivation = false;  // 0x12d: the reflected property bUseHeatDeviceActivation's storage (the name is the property's)
+    bool bStartOpened = false;  // 0x12e: the reflected property bStartOpened's storage (the name is the property's)
+    base::math::CVector4D vDefaultLightColor;  // 0x130: the reflected property vDefaultLightColor's storage (the name is the property's)
+    base::math::CVector4D vBlockLightColor;  // 0x140: the reflected property vBlockLightColor's storage (the name is the property's)
 };
 static_assert(sizeof(CCharClassDoorLifeComponent) == 0x150, "CCharClassDoorLifeComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassDoorLifeComponent, closes_automatically) == 0x11c, "CCharClassDoorLifeComponent::closes_automatically");
+static_assert(offsetof(CCharClassDoorLifeComponent, fMinTimeClosed) == 0x120, "CCharClassDoorLifeComponent::fMinTimeClosed");
+static_assert(offsetof(CCharClassDoorLifeComponent, fMaxDistanceOpened) == 0x124, "CCharClassDoorLifeComponent::fMaxDistanceOpened");
+static_assert(offsetof(CCharClassDoorLifeComponent, bUsesPresenceDetection) == 0x128, "CCharClassDoorLifeComponent::bUsesPresenceDetection");
+static_assert(offsetof(CCharClassDoorLifeComponent, bPresenceOpenEnabled) == 0x129, "CCharClassDoorLifeComponent::bPresenceOpenEnabled");
+static_assert(offsetof(CCharClassDoorLifeComponent, bUseDoorLockOnLocked) == 0x12a, "CCharClassDoorLifeComponent::bUseDoorLockOnLocked");
+static_assert(offsetof(CCharClassDoorLifeComponent, bVerticalDimensionInFrustum) == 0x12b, "CCharClassDoorLifeComponent::bVerticalDimensionInFrustum");
+static_assert(offsetof(CCharClassDoorLifeComponent, bHorizontalDimensionInFrustum) == 0x12c, "CCharClassDoorLifeComponent::bHorizontalDimensionInFrustum");
+static_assert(offsetof(CCharClassDoorLifeComponent, bUseHeatDeviceActivation) == 0x12d, "CCharClassDoorLifeComponent::bUseHeatDeviceActivation");
+static_assert(offsetof(CCharClassDoorLifeComponent, bStartOpened) == 0x12e, "CCharClassDoorLifeComponent::bStartOpened");
+static_assert(offsetof(CCharClassDoorLifeComponent, vDefaultLightColor) == 0x130, "CCharClassDoorLifeComponent::vDefaultLightColor");
+static_assert(offsetof(CCharClassDoorLifeComponent, vBlockLightColor) == 0x140, "CCharClassDoorLifeComponent::vBlockLightColor");
+#pragma GCC diagnostic pop
