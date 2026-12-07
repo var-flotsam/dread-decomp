@@ -2,11 +2,14 @@
 
 // How a reflected class is described in src/reflection/ (tools/gen_reflection.py writes these).
 //
-// The game's classes aren't declared to those sources, so each class's reflection functions live in a
-// namespace with the class's own name: `namespace CActor { const CClass* refl_GetClass(); }`. A
-// namespace and a class mangle the same way, so these are the symbols the class's own static members
-// would be, and the names data/functions/ gives them (T::refl_GetClass, T::refl_Equals, ...). A use
-// looks like this:
+// A generated source has its classes in one of three forms: all declared (each class is declared in a
+// header under include/reflected/ and its reflection functions are its static members, see
+// DREAD_REFLECTED_DECLARED_CLASS below), all in the namespace form, or both. In the namespace form the
+// class isn't declared to the source, so its reflection functions live in a namespace with the class's
+// own name: `namespace CActor { const CClass* refl_GetClass(); }`. A namespace and a class mangle the
+// same way, so these are the symbols the class's own static members would be, and the names
+// data/functions/ gives them (T::refl_GetClass, T::refl_Equals, ...). A namespace-form use looks like
+// this:
 //
 //     namespace CAIAimAction {
 //     bool refl_Equals(const void* a, const void* b) { return a == b; }
@@ -74,7 +77,8 @@ inline void DestroyDestructorFirst(void* obj) {
 
 }  // namespace base::reflection
 
-// The class getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass) of T; PARENT is
+// The class getter (T::refl_GetClass) and descriptor constructor (CClass's constructor for
+// T::refl_Description, which data/functions/ names T::refl_InitClass) of T; PARENT is
 // the parent class. T is a namespace holding the class's reflection functions (the macros below that
 // open `namespace T`) or a declared class with them as static members (DREAD_REFLECTED_DECLARED_CLASS);
 // either way T::refl_Description and the functions it names (T::refl_AddAttributes, ...) are found in T.
@@ -130,7 +134,7 @@ inline void DestroyDestructorFirst(void* obj) {
     }                                                                                                   \
     DREAD_REFL_GETTER_BODY_(T, base::global::CStrId(base::global::StrIdInline{}, #T, true), nullptr)
 
-// Only the descriptor constructor (T::refl_InitClass), for a class whose getter isn't generated. T may
+// Only the descriptor constructor (CClass's constructor for T::refl_Description), for a class whose getter isn't generated. T may
 // be a template instance with commas in its arguments.
 #define DREAD_REFLECTED_DESCRIPTOR(...)                                                                 \
     template base::reflection::CClass::CClass(const base::global::CStrId&,                             \
