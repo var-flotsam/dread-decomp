@@ -82,13 +82,13 @@ struct UnkLeapAI_l108280 {
 // ---- the collision-tree segment query (as src/game/UnkTU1501/UnkTU1501_FloorProbe_l9ee384.cpp spells it) ----
 
 struct UnkHitRef_l108280 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l108280() : ptr(nullptr) {}
     ~UnkHitRef_l108280() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

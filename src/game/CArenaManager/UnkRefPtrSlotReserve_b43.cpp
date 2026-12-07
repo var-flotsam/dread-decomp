@@ -7,23 +7,23 @@
 
 struct RefSlot_b43a3 {
     union {
-        base::UnkRefCounted* ptr;
+        base::RefCounted* ptr;
     };
 
-    void Assign(base::UnkRefCounted* p) {
+    void Assign(base::RefCounted* p) {
         if (p) {
             ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
     }
     void Release() {
-        if (base::UnkRefCounted* old = ptr) {
+        if (base::RefCounted* old = ptr) {
             if (--old->ref_count == 0)
-                delete old;
+                old->Delete();
         }
     }
 };

@@ -24,8 +24,8 @@
 #include "types.h"
 #include "game/UnkBossAIComponent.h"
 
-// The handle the component refers to (base::UnkRefCounted's layout); its target is at +0x10.
-struct UnkCounted_b40 : base::UnkRefCounted {
+// The handle the component refers to (base::RefCounted's layout); its target is at +0x10.
+struct UnkCounted_b40 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

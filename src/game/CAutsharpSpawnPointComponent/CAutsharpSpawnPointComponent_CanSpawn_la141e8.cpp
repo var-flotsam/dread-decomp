@@ -33,7 +33,7 @@ struct UnkAutsharpTracker_la141e8 {
 };
 
 // What the link handle refers to: a counted reference to the linked object.
-struct UnkAutsharpLinkRef_la141e8 : base::UnkRefCounted {
+struct UnkAutsharpLinkRef_la141e8 : base::RefCounted {
     void* object;  // 0x10
 };
 
@@ -62,7 +62,7 @@ static inline UnkTracker* LinkedTracker(UnkAutsharpSpawn_la141e8* self) {
         }
         self->link_state = 2;
     }
-    base::UnkRefCounted* ref = self->link.ptr;
+    base::RefCounted* ref = self->link.ptr;
     return fn_710028aca8(ref ? static_cast<UnkAutsharpLinkRef_la141e8*>(ref)->object : nullptr);
 }
 

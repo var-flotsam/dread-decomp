@@ -64,6 +64,6 @@ void fn_710048e5b4(UnkChozoWarriorAI_l498ff0* self) {
             parasite->field_0x146e9 = true;
         }
         if (--handle->ref_count == 0)
-            delete handle;
+            handle->Delete();
     }
 }

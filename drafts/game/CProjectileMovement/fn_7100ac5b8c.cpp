@@ -63,11 +63,11 @@ struct UnkContactEntity {
     UnkContactShape* shape;  // 0x158
 };
 
-struct UnkContactObject : base::UnkRefCounted {
+struct UnkContactObject : base::RefCounted {
     UnkContactEntity* entity;  // 0x10
 };
 
-struct UnkContactTarget : base::UnkRefCounted {
+struct UnkContactTarget : base::RefCounted {
     void* target;  // 0x10
 };
 
@@ -83,7 +83,7 @@ struct UnkContactRef : base::CountedRef {
     }
     ~UnkContactRef() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

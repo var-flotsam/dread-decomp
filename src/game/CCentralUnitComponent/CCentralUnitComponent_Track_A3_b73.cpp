@@ -12,8 +12,8 @@
 
 using UnkRef = base::UnkRefPtrMember;
 
-// The slot's weak handle (base::UnkRefCounted's layout); its target is at +0x10.
-struct UnkCentralUnitTarget_A3_b73 : base::UnkRefCounted {
+// The slot's weak handle (base::RefCounted's layout); its target is at +0x10.
+struct UnkCentralUnitTarget_A3_b73 : base::RefCounted {
     void* field_0x10;
 };
 

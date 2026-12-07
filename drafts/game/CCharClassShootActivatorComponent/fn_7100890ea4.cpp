@@ -29,7 +29,7 @@ struct UnkShootActivatorValue_b48 {
 };
 
 // The object the handle at +0x568 refers to: the actor it names at +0x10.
-struct UnkShootActivatorTarget_l890ea4 : base::UnkRefCounted {
+struct UnkShootActivatorTarget_l890ea4 : base::RefCounted {
     UnkActor* actor;
 };
 

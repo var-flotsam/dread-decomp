@@ -35,7 +35,7 @@ struct UnkCentralUnitActor_l77561c {
     StringPoolEntry* name;
 };
 
-struct UnkCentralUnitTarget_l77561c : base::UnkRefCounted {
+struct UnkCentralUnitTarget_l77561c : base::RefCounted {
     UnkCentralUnitActor_l77561c* actor;
 };
 

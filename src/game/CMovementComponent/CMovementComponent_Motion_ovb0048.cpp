@@ -145,12 +145,12 @@ struct UnkStruct_71007142e8;
 
 // A reference to a counted object, assigned out of line (fn_71002a5d1c).
 struct UnkSlot_ovb0048 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkSlot_ovb0048() : ptr(nullptr) {}
     ~UnkSlot_ovb0048() {
         if (auto* held = ptr; held && --held->ref_count == 0)
-            delete held;
+            held->Delete();
     }
 
     UnkSlot_ovb0048& operator=(const UnkSlot_ovb0048& other) {

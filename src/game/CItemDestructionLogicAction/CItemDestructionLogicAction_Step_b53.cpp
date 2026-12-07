@@ -30,7 +30,7 @@ base::reflection::refl_FindTyped<UnkRefl_fn_7100a58d88>(void*);
 void fn_7100c95134();  // the list callback
 void fn_7100cab228(void* component, void* action);
 
-static inline void* Actor(base::UnkRefCounted* target) {
+static inline void* Actor(base::RefCounted* target) {
     return *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10);
 }
 
@@ -74,7 +74,7 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
         }
         self->state1 = 2;
     }
-    if (base::UnkRefCounted* target = self->handle1.ptr) {
+    if (base::RefCounted* target = self->handle1.ptr) {
         if (Actor(target)) {
             // the actor pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));
@@ -93,7 +93,7 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
         }
         self->state2 = 2;
     }
-    if (base::UnkRefCounted* target = self->handle2.ptr) {
+    if (base::RefCounted* target = self->handle2.ptr) {
         if (Actor(target)) {
             // the actor pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));

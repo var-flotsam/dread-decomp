@@ -68,7 +68,7 @@ struct UnkMagnetMachine_l91f3a8 {
 };
 
 // What the rail handle refers to: a counted reference to the rail's object.
-struct UnkMagnetRailRef_l91f3a8 : base::UnkRefCounted {
+struct UnkMagnetRailRef_l91f3a8 : base::RefCounted {
     void* object;  // 0x10
 };
 
@@ -111,7 +111,7 @@ static inline void* RailObject(UnkMagnetSlidingBlock_l91f3a8* self) {
         }
         self->rail_state = 2;
     }
-    if (base::UnkRefCounted* ref = self->rail.ptr)
+    if (base::RefCounted* ref = self->rail.ptr)
         return static_cast<UnkMagnetRailRef_l91f3a8*>(ref)->object;
     return nullptr;
 }

@@ -60,7 +60,7 @@ struct UnkAutofocusTunable_afc {
 struct UnkEmmyActor_afc;
 void fn_7100540810(UnkEmmyActor_afc* actor, bool on);
 
-struct UnkEmmyEntry_afc : base::UnkRefCounted {
+struct UnkEmmyEntry_afc : base::RefCounted {
     u8 pad_0xc[4];
     UnkEmmyActor_afc* actor;  // 0x10
 };

@@ -12,7 +12,7 @@ using base::reflection::UnkReflValue;
 struct UnkEnumType;
 UnkEnumType* fn_7100229688();
 
-struct UnkCountedActor_b52 : base::UnkRefCounted {
+struct UnkCountedActor_b52 : base::RefCounted {
     void* field_0x10;
 };
 
@@ -20,7 +20,7 @@ struct UnkActorRef_b52 {
     UnkCountedActor_b52* ptr;
     ~UnkActorRef_b52() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

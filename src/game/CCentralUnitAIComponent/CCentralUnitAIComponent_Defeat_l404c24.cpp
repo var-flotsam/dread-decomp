@@ -74,7 +74,7 @@ struct UnkCentralOwner_l404c24 {
     UnkStruct_710024fa0c* field_0x2a0;
 };
 
-struct UnkCentralCounted_l404c24 : base::UnkRefCounted {
+struct UnkCentralCounted_l404c24 : base::RefCounted {
     void* target;  // 0x10
 };
 

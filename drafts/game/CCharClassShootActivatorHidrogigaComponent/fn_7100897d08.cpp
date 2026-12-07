@@ -44,7 +44,7 @@ struct UnkBossHolder_l897d08 {
 };
 
 // The linked object the handle refers to; its id is read atomically.
-struct UnkLinked_l897d08 : base::UnkRefCounted {
+struct UnkLinked_l897d08 : base::RefCounted {
     u64 id;  // 0x10
 
     u64 Id() const { return __atomic_load_n(&id, __ATOMIC_RELAXED); }

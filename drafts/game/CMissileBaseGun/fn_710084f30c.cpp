@@ -28,13 +28,13 @@ struct UnkIdTableSlot_l84f30c {
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkRef_l84f30c {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkRef_l84f30c() : ptr(nullptr) {}
     ~UnkRef_l84f30c() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

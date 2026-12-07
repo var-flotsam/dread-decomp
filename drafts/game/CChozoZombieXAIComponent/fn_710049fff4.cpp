@@ -17,13 +17,13 @@ using base::math::CVector3D;
 
 // A hit object, released through its vtable when its count drops to zero.
 struct UnkHitRef_l49fff4 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l49fff4() : ptr(nullptr) {}
     ~UnkHitRef_l49fff4() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

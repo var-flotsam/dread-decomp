@@ -93,13 +93,13 @@ struct UnkSniperTarget_l3d49f0 {
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkHitRef_l3d49f0 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l3d49f0() : ptr(nullptr) {}
     ~UnkHitRef_l3d49f0() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

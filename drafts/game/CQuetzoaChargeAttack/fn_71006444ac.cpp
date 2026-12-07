@@ -63,7 +63,7 @@ struct UnkChargeCollider_6444ac {
     virtual u32 Flags();
 };
 
-struct UnkChargeHitObject_6444ac : base::UnkRefCounted {
+struct UnkChargeHitObject_6444ac : base::RefCounted {
     UnkChargeCollider_6444ac* collider;
 };
 
@@ -74,7 +74,7 @@ struct UnkChargeHitRef_6444ac {
     ~UnkChargeHitRef_6444ac() {
         if (UnkChargeHitObject_6444ac* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

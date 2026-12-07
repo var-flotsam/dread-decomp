@@ -17,13 +17,13 @@ bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, co
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkHitRef_l59562c {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l59562c() : ptr(nullptr) {}
     ~UnkHitRef_l59562c() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRef_l59562c& operator=(const UnkHitRef_l59562c& other) {
