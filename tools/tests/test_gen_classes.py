@@ -495,8 +495,10 @@ class NestedEnums(unittest.TestCase):
     def test_declared_in_the_class(self):
         fields = {**FIELDS, "CLeaf": [(0x1c, "bOn", "bool"), (0x20, "eKind", "CLeaf::EKind")]}
         enums = gc.nested_enums("CLeaf", {"CLeaf": {"EMode"}}, fields)
-        self.assertEqual(enums, {"EKind": "s32", "EMode": "u32"})  # named by a source, or a field's type
-        self.assertEqual(gc.nested_enums("CLeaf", {"CLeaf": {"CInner"}}, FIELDS), {})  # not an enum
+        self.assertEqual(enums, {"EKind": "s32", "EMode": "u32"})
+        # every reflected enum of its scope, whether or not a source or a field names it; a class is not an enum
+        self.assertEqual(gc.nested_enums("CLeaf", {"CLeaf": {"CInner"}}, FIELDS), {"EKind": "s32", "EMode": "u32"})
+        self.assertEqual(gc.nested_enums("CNone", {}, FIELDS), {})
         lines, _ = gc.class_lines("CLeaf", TYPES, fields, enums=enums)
         self.assertEqual(lines[1:5], ["public:", lines[2], lines[3], "    enum class EKind : s32;"])
         self.assertIn("    enum class EMode : u32;", lines)

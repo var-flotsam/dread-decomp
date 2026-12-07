@@ -809,11 +809,13 @@ def wrap_comment(lines: list[str], width: int = 120) -> list[str]:
 
 def nested_enums(name: str, outer: dict[str, set[str]], fields: dict,
                  enums: dict[str, str] | None = None) -> dict[str, str]:
-    """{enum: its underlying type's spelling} of the enums nested in class `name` that its header declares: those
-    src/reflection/ names (`outer`, reflection_blocks()) and those its own reflected fields have as their type."""
+    """{enum: its underlying type's spelling} of the enums nested in class `name` that its header declares: every
+    reflected enum (reflected_enums) of its scope, whether or not src/reflection/ (`outer`, reflection_blocks()) or
+    its own reflected fields name it."""
     enums = reflected_enums() if enums is None else enums
     names = set(outer.get(name, ())) | {t.rpartition("::")[2] for _, _, t in fields.get(name, [])
                                         if t.rpartition("::")[0] == name}
+    names |= {e.rpartition("::")[2] for e in enums if e.rpartition("::")[0] == name}
     return {n: enums[f"{name}::{n}"] for n in sorted(names) if f"{name}::{n}" in enums}
 
 

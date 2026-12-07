@@ -11,6 +11,27 @@
 
 class CAutsniperShootAttack : public CAttack {
 public:
+    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
+    // and values their value registrations give them, in that order (data/reflection_enum_values.csv): each enumerator
+    // is the name registered for it, as written; an enum with a name that cannot be one (not an identifier, a keyword,
+    // a reserved name, a repeat) is not given its values.
+    enum class EAutsniperState : s32 {
+        InMovementState = 0,
+        InIdleState = 1,
+        InFrozenState = 2,
+        Invalid = 0x7fffffff,
+    };
+    enum class ELaserState : s32 {
+        WaitState = 0,
+        ChargeState = 1,
+        PrepareToShootState = 2,
+        CrazyBeforeShootState = 3,
+        BeforeShootState = 4,
+        ShootState = 5,
+        AfterShootState = 6,
+        RelocateCannonAndFinish = 7,
+        Invalid = 0x7fffffff,
+    };
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
     static const base::reflection::CClass* refl_GetClass();
     static void refl_AddAttributes(base::reflection::CClass* cls);
