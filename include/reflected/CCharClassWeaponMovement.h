@@ -31,7 +31,7 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassWeaponMovement() override;
-    bool can_be_meleed = false;  // 0x64: whether the owner's melee lands on the projectile (the name is inferred)
+    bool can_be_meleed = false;  // 0x64: whether an attacker's melee hit lands on the projectile (the name is inferred)
     base::global::CRntString sDamageID;  // 0x68: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
     base::global::CRntString sDamageSource;  // 0x98: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
     u32 damage_source_mask = 0;  // 0xc8: the damage kinds of sDamageSource, as bits (the name is inferred)
