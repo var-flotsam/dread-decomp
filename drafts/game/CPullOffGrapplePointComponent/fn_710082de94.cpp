@@ -5,7 +5,7 @@
 // are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CGrapplePointComponent.h"
@@ -76,14 +76,14 @@ struct UnkPullOffGrapplePoint_l82de94 {
     u8 pad_0xb8[0xd0 - 0xb8];
     u8 source[0x28];        // 0xd0
     s32 state;              // 0xf8
-    base::UnkRefHandle link;  // 0x100
+    base::CountedRef link;  // 0x100
 
     // The link's handle, resolved from the source on first use (state 1 -> 2).
-    base::UnkRefHandle* Link() {
+    base::CountedRef* Link() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fetched = fn_7100353be8(source);
-                fn_710031d208(&link, reinterpret_cast<base::UnkRefHandle*>(&fetched));
+                fn_710031d208(&link, reinterpret_cast<base::CountedRef*>(&fetched));
             }
             state = 2;
         }
@@ -112,7 +112,7 @@ void fn_710082de94(UnkPullOffGrapplePoint_l82de94* self, CBlackboard* blackboard
         if (self->state == 1) {
             {
                 base::UnkRefPtrMember fetched = fn_7100353be8(self->source);
-                fn_710031d208(&self->link, reinterpret_cast<base::UnkRefHandle*>(&fetched));
+                fn_710031d208(&self->link, reinterpret_cast<base::CountedRef*>(&fetched));
             }
             self->state = 2;
         }

@@ -4,7 +4,7 @@
 // While its +0x14908 flag (+0x50d) is set and the owner passes fn_7100d7b184 outside a CBoss* state of
 // its animation (+0x220), slot 0x810 must agree too; the answer is then slot 0x7c8. Names and layouts
 // are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
@@ -43,7 +43,7 @@ struct UnkBossAICanAct_b49 {
     u8 field_0x14730[0x28];
     u32 state;
     u8 pad_0x1475c[4];
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     u8 pad_0x14768[0x1a0];
     UnkBossSettings_b49* settings;
 
@@ -56,7 +56,7 @@ bool fn_71003ad694(UnkBossAICanAct_b49* self) {
     if (self->state == 1) {
         {
             UnkRefPtr reference = fn_710023b580(self->field_0x14730);
-            fn_7100234f78(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->state = 2;
     }

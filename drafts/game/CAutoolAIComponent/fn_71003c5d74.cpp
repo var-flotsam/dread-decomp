@@ -1,7 +1,7 @@
 // CAutoolAIComponent's unit (tools/tu_map.py unit 570): after the base step, when the owner has a partner
 // with a smart object, places the owner at the partner's first link target (its translation, then its
 // angles) and records the smart object's value. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackSet_7101a20950.h"
@@ -98,8 +98,8 @@ static inline UnkAutoolLinkHandle_l3c5d74* AutoolLinkHandle_l3c5d74(UnkCallbackS
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link.owner),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link.owner),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

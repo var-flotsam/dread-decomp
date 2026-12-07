@@ -6,6 +6,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkBossCameraCtrl.h"
 #include "game/UnkCameraCtrl.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
@@ -17,11 +18,6 @@ struct UnkObject_7100430830 {
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkObject_7100430830*)>(vtable[0])(this); }
 };
 
-// The camera controller once it tests as a CBossCameraCtrl (fn_710074eca8): the field written here.
-struct UnkBossCameraCtrl : UnkCameraCtrl {
-    u8 pad_0x28[0x31c];
-    f32 field_0x344;
-};
 static_assert(sizeof(UnkCameraCtrl) == 0x28, "UnkCameraCtrl placeholder layout");
 
 struct UnkOwner_430830 {

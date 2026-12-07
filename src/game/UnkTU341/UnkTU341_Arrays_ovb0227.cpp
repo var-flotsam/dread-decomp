@@ -6,7 +6,7 @@
 // (fn_7100228ca0). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/ReflectedAttributes.h"

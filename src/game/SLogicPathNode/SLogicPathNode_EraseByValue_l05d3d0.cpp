@@ -2,24 +2,8 @@
 // array of 0x20-byte polymorphic path points (destroy it, move the later ones down one), answering a status
 // {0, 0, 2, 1}. Names and layouts are placeholders.
 #include "game/SLogicPathNode.h"
+#include "game/UnkPathPointVec.h"
 #include "types.h"
-
-struct UnkPathPointE {
-    void** vtable;
-    u32 field_0x8;
-    u32 field_0xc;
-    u64 field_0x10;
-    u32 field_0x18;
-    u8 pad_0x1c[0x4];
-
-    void Destroy() { reinterpret_cast<void (*)(UnkPathPointE*)>(vtable[1])(this); }
-};
-
-struct UnkPathPointVec {
-    u8 pad_0x0[0x8];
-    UnkPathPointE* data;
-    u32 count;
-};
 
 struct UnkPathOwner {
     u8 pad_0x0[0x8];

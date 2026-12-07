@@ -3,8 +3,8 @@
 // fn_710089566c. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassShootActivatorComponent.h"
@@ -15,7 +15,7 @@ using base::global::CStrId;
 // A callback set's base: an owned array of callbacks and a count.
 struct UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a20998
     virtual void vf0();
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkShootSetBase_l8959d4() : field_0x30(0) {}
@@ -24,7 +24,7 @@ struct UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a20998
 // A callback set with the refcounted owner it belongs to.
 struct UnkShootSet_l8959d4 : UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a33fa0
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkShootSet_l8959d4(UnkShootSet_l8959d4&& other);  // fn_71007b1928
     UnkShootSet_l8959d4(const UnkShootSet_l8959d4& other) {

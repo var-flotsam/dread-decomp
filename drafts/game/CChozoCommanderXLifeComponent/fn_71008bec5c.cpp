@@ -2,7 +2,7 @@
 // player's object; on another it records the property, sends the "#MLOG_DEFEAT_BOSS_COMMANDER_X" message, hands
 // control back to the player and reports the boss's defeat records. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -108,7 +108,7 @@ struct UnkCommanderLife_l8bec5c {
     u8 items[0x28];  // 0x2f8
     u32 state;       // 0x320
     u32 pad_0x324;
-    base::UnkRefHandle handle;  // 0x328
+    base::CountedRef handle;  // 0x328
 };
 static_assert(__builtin_offsetof(UnkCommanderLife_l8bec5c, handle) == 0x328, "layout");
 
@@ -158,7 +158,7 @@ u32 fn_71008bec5c(UnkCommanderLife_l8bec5c* self, UnkEvent_l8bec5c* event) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->items);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

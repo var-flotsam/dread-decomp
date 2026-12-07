@@ -2,7 +2,7 @@
 // resolved handles (the shape of CMagmaKraidScenarioControllerComponent_b45.cpp's fn_710091793c): the
 // first at +0x78 (source +0x48, state +0x70), the second at +0xb8 (source +0x88, state +0xb0), whose
 // object fn_7100917acc turns into the scenario's Kraid. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
 #include "base/UnkDestructors.h"
@@ -29,14 +29,14 @@ struct UnkLazyHandle_b47 {
     u8 source[0x28];
     u32 state;
     u32 pad;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     // Resolves the handle first; whether it names an object.
     bool Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

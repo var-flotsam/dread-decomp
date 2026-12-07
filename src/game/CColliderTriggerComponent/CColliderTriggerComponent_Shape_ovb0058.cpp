@@ -1,7 +1,7 @@
 // CColliderTriggerComponent's unit (tools/tu_map.py unit 1564): rebuilding the trigger's collider from the
 // logic shape of the actor it refers to (fn_7100a4c38c, fn_7100a4c444) and reading the box size
 // (fn_7100a4c780). Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -32,7 +32,7 @@ struct UnkColliderTriggerRef_b0058 {
     u8 source[0x30 - 0x8];  // 0x430
     s32 state;  // 0x458
     u8 pad_0x45c[4];
-    base::UnkRefHandle handle;  // 0x460
+    base::CountedRef handle;  // 0x460
 };
 
 // The trigger's collider: created by the collision manager, then configured through its vtable.
@@ -113,7 +113,7 @@ void fn_7100a4c38c(UnkColliderTrigger_b0058* self) {
     case 1: {
         {
             UnkRefPtr resolved = fn_710023b580(ref.source);
-            fn_7100234f78(&ref.handle, reinterpret_cast<base::UnkRefHandle*>(&resolved));
+            fn_7100234f78(&ref.handle, reinterpret_cast<base::CountedRef*>(&resolved));
         }
         ref.state = 2;
         [[fallthrough]];

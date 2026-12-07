@@ -2,7 +2,7 @@
 // CActor's unit: reads the object behind the lazily resolved handle at +0x38 of the holder (source
 // +0x8, state +0x30) as a reflected value of the type fn_7100229688 describes, holding a counted
 // reference to it. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
@@ -29,14 +29,14 @@ struct UnkActorHolder_b52 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 UnkReflValue fn_710023b068(UnkActorHolder_b52* holder) {
     if (holder->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(holder->source);
-            fn_7100234f78(&holder->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_7100234f78(&holder->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         holder->state = 2;
     }

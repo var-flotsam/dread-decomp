@@ -1,7 +1,7 @@
 // CHecathonAIComponent's unit (unit 865): after the behaviour-tree base update the owner is added to the AI
 // manager's set at +0x2b8, weak handles to what fn_7100382150 finds for the two links' actors are kept, then
 // the state is reset from the tunable and the attack is reset. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCharClassHecathonAIComponent.h"
 #include "game/UnkBehaviorTree.h"
 #include "game/UnkManager_71726af468.h"
@@ -35,13 +35,13 @@ struct UnkHecathonLink_l5a9a04 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     WeakHandle* Handle() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

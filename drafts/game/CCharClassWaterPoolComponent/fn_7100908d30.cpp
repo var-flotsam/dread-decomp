@@ -4,7 +4,7 @@
 #include <string>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
@@ -36,14 +36,14 @@ struct UnkHolderEntry_l908d30 {
     u8 key[0x28];  // 0x8
     u32 state;     // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
     u8 pad_0x40[0x8];
 
     UnkHolderRef_l908d30* Resolve() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fetched = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fetched));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fetched));
             }
             state = 2;
         }

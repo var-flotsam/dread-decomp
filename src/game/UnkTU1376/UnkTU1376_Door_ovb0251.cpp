@@ -10,7 +10,7 @@
 
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/color/CColor4F.h"
 #include "base/global/CStrId.h"
@@ -76,8 +76,8 @@ static inline void ResolveHandle_b0251(void* door, u32 state_off, u32 source_off
     if (*state == 1) {
         {
             UnkRef r = fn_7100353be8(static_cast<u8*>(door) + source_off);
-            fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(static_cast<u8*>(door) + handle_off),
-                          reinterpret_cast<const base::UnkRefHandle*>(&r));
+            fn_710031d208(reinterpret_cast<base::CountedRef*>(static_cast<u8*>(door) + handle_off),
+                          reinterpret_cast<const base::CountedRef*>(&r));
         }
         *state = 2;
     }

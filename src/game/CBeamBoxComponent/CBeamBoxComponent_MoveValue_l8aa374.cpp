@@ -2,8 +2,8 @@
 // or refers to into another, for an array of callback sets each with a string id.
 // Names and layouts are placeholders.
 #include "base/UnkCollectionIter.h"
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCallbackBase.h"
 #include "types.h"
@@ -34,7 +34,7 @@ struct UnkMovedStrId_l8aa374 : CStrId {
 // A callback set with the refcounted owner it belongs to.
 struct UnkCallbackSet_l8aa374 : UnkCallbackBase {
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkCallbackSet_l8aa374& operator=(UnkCallbackSet_l8aa374&& other) {
         fn_710031d208(&owner, &other.owner);

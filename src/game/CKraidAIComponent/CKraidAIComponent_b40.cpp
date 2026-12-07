@@ -10,7 +10,7 @@
 // list fn_71009526a4 is a CKraidSpikeMovablePlatformComponent. fn_71005fbdb0: initialisation; runs the
 // base step, keeps the owner's object at 0x14a30 when it is a CCharClassKraidAIComponent, and registers
 // eight embedded entries in the list at 0x1618, each initialised from its part of that object.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -44,7 +44,7 @@ struct UnkLazyHandle_kr {
     u8 source[0x28];
     u32 state;
     u32 pad_0x2c;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     u8 pad_0x38[0x8];
 };
 
@@ -59,7 +59,7 @@ static inline bool Names_kr(UnkLazyHandle_kr* h, void* owner, u32 skip) {
     if (h->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(h->source);
-            fn_710031d208(&h->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&h->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         h->state = 2;
     }

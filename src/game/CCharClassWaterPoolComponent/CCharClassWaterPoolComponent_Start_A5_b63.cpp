@@ -4,7 +4,7 @@
 // handle and passes what each names to fn_71007e6778, then raises +0xd48. Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCharClassSteamJetComponent.h"
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineCalls.h"
@@ -29,7 +29,7 @@ struct UnkWaterEntry_A5_b63 {
     u8 source[0x28];
     u32 state;  // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
     u8 pad_0x40[0x8];
 };
 
@@ -54,7 +54,7 @@ struct UnkWaterPool_A5_b63 {
 // Takes the handle's value from the source (state 1 -> 2).
 static inline void Resolve_A5_b63(UnkWaterEntry_A5_b63* entry) {
     UnkRef fresh = fn_7100353be8(entry->source);
-    fn_710031d208(&entry->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+    fn_710031d208(&entry->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
 }
 
 void fn_7100909f84(UnkWaterPool_A5_b63* self, bool second) {

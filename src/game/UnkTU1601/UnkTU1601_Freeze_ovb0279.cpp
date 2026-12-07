@@ -4,7 +4,7 @@
 // scenario's blackboard section (the name looked up in the key list at +0x4d8, count +0x4e0, values at
 // +0x4d0, as in CElevatorUsableComponent_b48.cpp) and runs fn_7100a925a0 or fn_7100a92424 by it, then
 // sets the two render parameters. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CBlackboard.h"
@@ -55,8 +55,8 @@ bool fn_7100a928ec(UnkThermalDevice_b0279* self, bool frozen) {
             if (link->state == 1) {
                 {
                     base::UnkRefPtrMember fresh = fn_7100353be8(link->source);
-                    fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&link->handle),
-                                  reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                    fn_710031d208(reinterpret_cast<base::CountedRef*>(&link->handle),
+                                  reinterpret_cast<const base::CountedRef*>(&fresh));
                 }
                 link->state = 2;
             }

@@ -14,6 +14,7 @@
 #include "game/UnkRenderManager.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkZiplineLink_b49.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -21,10 +22,6 @@ using base::reflection::CClass;
 
 struct UnkCooldownXBossAttack_b62a2;
 struct UnkLaserBite_b59;
-// Typed as CHydrogigaZiplineRailComponent_b49.cpp declares it (one signature per symbol).
-struct UnkZiplineLink_b49 {
-    u8 pad_0x0[0x40];
-};
 struct UnkZiplineLinkTarget_b49;
 struct UnkCarpetAI_b62a2;
 void fn_71004d4a28(UnkCarpetAI_b62a2* ai);

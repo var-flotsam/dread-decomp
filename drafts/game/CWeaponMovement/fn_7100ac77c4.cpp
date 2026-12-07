@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <new>
 
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU357.h"
 #include "../../../src/game_s7/UnkIter.h"
@@ -19,7 +19,7 @@ struct UnkShotSource_lac77c4 : base::UnkRefCounted {
 
 // The counted reference a shot holds; assigned through the shared handle assignment.
 struct UnkShotRef_lac77c4 {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     UnkShotRef_lac77c4() { handle.ptr = nullptr; }
     UnkShotRef_lac77c4& operator=(const UnkShotRef_lac77c4& other) {

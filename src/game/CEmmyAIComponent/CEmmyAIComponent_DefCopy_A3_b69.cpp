@@ -4,8 +4,8 @@
 // the list vtable 0x7101a20950, the other's owner reference, its u32 and a copy of its callables
 // (fn_710023b29c). Names are placeholders.
 #include "base/UnkCloneRecords.h"
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CEmmyOverrideDeathPositionDef.h"
 #include "game/UnkObject_0x100.h"
@@ -27,12 +27,12 @@ struct UnkDefListVt_A3_b69 {
 };
 
 struct UnkDefListBase_A3_b69 : UnkDefListVt_A3_b69 {
-    UnkOwnedErasedVector callables;
+    OwnedErasedValueVector callables;
     u32 field_0x30 = 0;
 };
 
 struct UnkDefList_A3_b69 : UnkDefListBase_A3_b69 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkDefList_A3_b69(const UnkDefList_A3_b69& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a20950) + 0x10;

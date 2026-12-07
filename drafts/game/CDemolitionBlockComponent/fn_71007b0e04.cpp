@@ -2,8 +2,8 @@
 // GrowAt: the set at an index, growing the array up to it (moving the sets with fn_71007b1928) and
 // default-constructing the new ones when it may grow and the index is past the end. Names and layouts are
 // placeholders.
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDemolitionBlockComponent.h"
@@ -12,14 +12,14 @@
 
 struct UnkDemolitionSetBase_l7b0e04 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkDemolitionSetBase_l7b0e04() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
 };
 
 struct UnkDemolitionSet_l7b0e04 : UnkDemolitionSetBase_l7b0e04 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkDemolitionSet_l7b0e04() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

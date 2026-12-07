@@ -3,7 +3,7 @@
 // the player's actor can be seen from the target's, aims the owner at it. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -63,13 +63,13 @@ struct UnkLink_l557ae4 {
     u8 pad_0x0[0x28];
     u32 state;  // 0x28
     u8 pad_0x2c[4];
-    base::UnkRefHandle handle;  // 0x30
+    base::CountedRef handle;  // 0x30
 
     void Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(this);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

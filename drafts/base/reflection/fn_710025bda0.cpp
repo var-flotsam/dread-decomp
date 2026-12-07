@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCallbackSet_7101a20950.h"
@@ -46,8 +46,8 @@ struct UnkLink_l25bda0 {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(member);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&target),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&target),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

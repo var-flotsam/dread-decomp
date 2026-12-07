@@ -4,7 +4,7 @@
 // the empty id (fn_71008910a0), resolves the handle at +0x568 once (state +0x560) and gives the object it
 // names the key g_unk_710164aed0 (fn_7100d7c828). Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassShootActivatorComponent.h"
@@ -46,7 +46,7 @@ struct UnkShootActivator_l890ea4 {
     u8 source[0x28];  // 0x538
     u32 state;        // 0x560
     u32 pad_0x564;
-    base::UnkRefHandle handle;  // 0x568
+    base::CountedRef handle;  // 0x568
 };
 
 // Activates the entities listed under `name` (fn_71008910a0, mode 1).
@@ -78,7 +78,7 @@ void fn_7100890ea4(UnkShootActivator_l890ea4* self, CBlackboard* blackboard) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

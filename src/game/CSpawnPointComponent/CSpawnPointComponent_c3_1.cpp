@@ -2,7 +2,7 @@
 // CRntVector<CGameLink<CActor>>, the type of the component's tXCellTransformTargets and
 // tDynamicSpawnPositions). Each link is resolved first (game/CGameLink.h); links are equal when their
 // targets are. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CBatalloonAIComponent.h"
 #include "game/CGameLink.h"
@@ -18,7 +18,7 @@ static CActor* Get(CGameLink<CActor>& link) {
     if (link.state == 1) {
         {
             UnkRef_c3 ref = fn_71003df480(&link.callbacks);
-            fn_71006eb8cc(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_71006eb8cc(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;
     }

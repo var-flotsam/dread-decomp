@@ -3,16 +3,11 @@
 // inverse from the width and height words. Names are placeholders.
 #include <new>
 
+#include <nn/mem.h>
+
 #include "base/UnkAtExit.h"
 #include "game/malloc.h"
 #include "types.h"
-
-namespace nn::mem {
-class StandardAllocator {
-public:
-    StandardAllocator();
-};
-}  // namespace nn::mem
 
 void fn_71001322a0(void* self);
 extern u32 g_unk_7101a1be18;

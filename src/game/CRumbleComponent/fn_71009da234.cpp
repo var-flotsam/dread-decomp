@@ -12,21 +12,13 @@
 #include "game/UnkRumbleEntry_ovb0083.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
+#include "game/UnkRumbleComponent_l9da364.h"
 
 using base::input::UnkRumbleManager;
 
 static_assert(sizeof(UnkRumbleEntry_ovb0083) == 0x68, "UnkRumbleEntry_ovb0083 layout");
 
-using UnkRumbleEntries_ovb0083 = base::global::CRntVector<UnkRumbleEntry_ovb0083>;
-
 struct UnkRumbleOwner_l9da364;
-
-struct UnkRumbleComponent_l9da364 {
-    u8 pad_0x0[0x30];
-    UnkRumbleOwner_l9da364* owner;  // 0x30
-    u8 pad_0x38[0x48 - 0x38];
-    UnkRumbleEntries_ovb0083 entries;  // 0x48
-};
 
 void fn_71009dc0cc(UnkRumbleEntries_ovb0083* self, u32 index);
 void CRumbleComponent_UpdateRumblePositions(UnkRumbleComponent_l9da364* self);

@@ -9,6 +9,7 @@
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBombMovement.h"
+#include "game/UnkFanBombList_ovb0122.h"
 #include "types.h"
 
 using base::reflection::ReflectedObject;
@@ -51,16 +52,6 @@ struct UnkFanBomb_ovb0122 {
     bool field_0x488;
 };
 static_assert(__builtin_offsetof(UnkFanBomb_ovb0122, field_0x488) == 0x488, "layout");
-
-struct UnkFanBombEntry_ovb0122 {
-    u8 pad_0x0[0x10];
-    ReflectedObject* movement;  // 0x10
-};
-
-struct UnkFanBombList_ovb0122 {
-    UnkFanBombEntry_ovb0122** data;
-    u32 count;
-};
 
 struct UnkFanNode_ovb0122 {
     UnkFanBomb_ovb0122* bomb;

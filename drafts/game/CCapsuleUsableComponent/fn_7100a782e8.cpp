@@ -5,7 +5,7 @@
 // switched on. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -40,13 +40,13 @@ struct UnkCapsuleList_la782e8 {
     void** vtable;
     u8 source[0x28];  // 0x8: what the owner is looked up from
     u32 state;        // 0x30
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
 
     UnkCapsuleOwner_la782e8* Owner() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember found = fn_7100353be8(source);
-                fn_710031d208(&owner, reinterpret_cast<base::UnkRefHandle*>(&found));
+                fn_710031d208(&owner, reinterpret_cast<base::CountedRef*>(&found));
             }
             state = 2;
         }

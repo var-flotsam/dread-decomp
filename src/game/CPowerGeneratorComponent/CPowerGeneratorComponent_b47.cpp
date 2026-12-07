@@ -3,7 +3,7 @@
 // after; the shape of CMagmaKraidScenarioControllerComponent_b45.cpp's fn_710091793c) and clears the
 // byte at +0x568 of what fn_7100a7eba0 finds for the object the handle names. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
 #include "types.h"
@@ -28,7 +28,7 @@ struct UnkPowerGenerator_b47 {
     u8 source[0x28];
     u32 state;
     u32 pad_0xec;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     u8 pad_0xf8[0x138 - 0xf8];
     bool field_0x138;
 };
@@ -39,7 +39,7 @@ void CPowerGeneratorComponent_ClearUsableTargetFlagUnlessUsed(UnkPowerGenerator_
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }
@@ -56,7 +56,7 @@ void fn_7100a7f0c4(UnkPowerGenerator_b47* self, bool value) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

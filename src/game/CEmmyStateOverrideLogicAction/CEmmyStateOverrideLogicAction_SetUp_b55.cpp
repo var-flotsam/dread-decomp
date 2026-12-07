@@ -6,7 +6,7 @@
 // fn_7100c0f988 track, the flag is clear and vtable slot 0x7d8 says no, calls fn_7100541dc8(0) and sets
 // the flag. Names and layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkAnimationComponent.h"
@@ -33,7 +33,7 @@ struct UnkEmmyEntry_b55 : base::UnkRefCounted {
 };
 
 struct __attribute__((packed, aligned(4))) UnkEmmyEntryPtr_b55 {
-    base::UnkRefHandle h;
+    base::CountedRef h;
 };
 
 template <u32 N>

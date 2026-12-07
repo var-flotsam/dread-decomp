@@ -4,7 +4,7 @@
 // full scale and sends the linked part to state 2. Names and layouts are placeholders.
 #include "../../../src/game/UnkSmRequest_A5_b73.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -37,7 +37,7 @@ struct UnkShooterAI_l89754c {
     u8 source[0x28];  // 0xb0
     u32 state;        // 0xd8
     u8 pad_0xdc[0x4];
-    base::UnkRefHandle handle;  // 0xe0
+    base::CountedRef handle;  // 0xe0
     u8 pad_0xe8[0x168 - 0xe8];
     f32 field_0x168;
 };
@@ -86,13 +86,13 @@ struct UnkLazyRef_l89754c {
     u8 source[0x28];
     u32 state;
     u8 pad_0x2c[0x4];
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     void* Object() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }
@@ -235,7 +235,7 @@ void fn_710089754c(UnkHydrogigaShooter_l89754c* self, f32 dt) {
         if (owner_ai->state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(owner_ai->source);
-                fn_710031d208(&owner_ai->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&owner_ai->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             owner_ai->state = 2;
         }

@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "base/UnkMatrix44.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -33,7 +33,7 @@ struct UnkCaterzillaTargetRef_ovb0054 {
     UnkCaterzillaActor_ovb0054* actor;  // 0x10
 };
 
-// A counted reference to the actor's weak handle (a base::UnkRefHandle).
+// A counted reference to the actor's weak handle (a base::CountedRef).
 struct UnkTargetHandle_la16c50 {
     UnkCaterzillaTargetRef_ovb0054* ptr;
 };
@@ -50,8 +50,8 @@ struct UnkSegmentLink_la16c50 {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(property);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&target),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&target),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

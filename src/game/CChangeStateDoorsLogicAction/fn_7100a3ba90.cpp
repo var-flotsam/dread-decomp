@@ -1,6 +1,6 @@
 #include "types.h"
 #include "base/UnkCallbackSet.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChangeStateDoorsLogicAction.h"
@@ -21,7 +21,7 @@ struct Unk0_7100a3ba90 {
 // src/game/CCharClassWaterPoolComponent/fn_710090d1bc.cpp.
 struct UnkSetElem_7100a3ba90 {
     void* vtable;                 // 0x0
-    UnkErasedVector field_0x8;    // 0x8
+    ErasedValueVector field_0x8;    // 0x8
     u32 field_0x30;               // 0x30
     Unk0_7100a3ba90* field_0x38;  // 0x38
     u32 field_0x40;               // 0x40

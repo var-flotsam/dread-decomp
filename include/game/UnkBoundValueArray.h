@@ -3,12 +3,12 @@
 // UnkBoundValueArray: one definition for the 4 sources that each wrote it out. Name and layout are placeholders.
 #include <new>
 #include "base/UnkAssignedString.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkValueFlag.h"
 #include "base/UnkValueString.h"
 #include "base/UnkValues2.h"

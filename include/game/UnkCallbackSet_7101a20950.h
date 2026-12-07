@@ -5,7 +5,7 @@
 // the layout under other vtables (game/UnkCallbackBase.h); one placeholder name for both would give
 // their constructors and vtables two addresses (tools/port_addresses.py). Names are placeholders.
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "game/UnkCallbackBase.h"
 
 struct UnkCallbackSet_7101a20950 : UnkCallbackBase {

@@ -2,7 +2,7 @@
 // callback set at +0x20 (its vtable, the counted owner at +0x58 dropped, the base vtable, then the owned
 // array of type-erased callbacks at +0x28); fn_71007ce2ec also frees the object. Names and layouts are
 // placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "game/CXParasiteStayOnPlaceBehavior.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -10,7 +10,7 @@
 
 struct UnkCallbackSet_b49a3 {
     void** vtable;  // 0x20
-    UnkOwnedErasedVector callbacks;  // 0x28
+    OwnedErasedValueVector callbacks;  // 0x28
     u32 field_0x50;
     UnkRefObject* owner;  // 0x58
 };

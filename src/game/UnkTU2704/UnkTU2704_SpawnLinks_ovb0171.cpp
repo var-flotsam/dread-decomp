@@ -22,9 +22,9 @@
 #include "base/reflection/CClass.h"
 #include <new>
 #include "game/UnkBroadphaseObject.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkCollectionIter.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkHashStream.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -132,11 +132,11 @@ struct UnkCameraHolder_ovb0171 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     // The copy resolves its own handle from the source.
     UnkCameraCallbackSet_ovb0171(const UnkCameraCallbackSet_ovb0171& other)
@@ -146,7 +146,7 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
         if (state == 1) {
             {
                 UnkRef_c3 fresh = fn_71003df480(&callbacks);
-                fn_71006eb8cc(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_71006eb8cc(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkCountedCamera_ovb0171*>(handle.ptr)->field_0x10)
                 state = 2;
@@ -162,7 +162,7 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
     UnkCameraCallbackSet_ovb0171& operator=(UnkCameraCallbackSet_ovb0171&& other) {
         fn_71006eb8cc(&handle, &other.handle);
         state = other.state;
-        UnkErasedVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.callbacks;
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);
@@ -189,7 +189,7 @@ static inline void* ResolvedTarget(UnkCameraCallbackSet_ovb0171* set) {
     if (set->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(&set->callbacks);
-            fn_71006eb8cc(&set->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_71006eb8cc(&set->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         set->state = 2;
     }

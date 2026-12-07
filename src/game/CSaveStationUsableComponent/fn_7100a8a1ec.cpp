@@ -19,17 +19,11 @@
 #include "game/sound/CMusicManager/CTunableMusicManager.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+#include "game/UnkMusicMode.h"
 
 using base::global::CRntString;
 
 struct UnkMgr_0xf18;
-
-
-// A mode word passed by address (the word after it is not set).
-struct UnkMusicMode {
-    u32 kind;
-    u32 field_0x4;
-};
 
 // The game manager's current mode name.
 struct UnkSaveStationManager_la8a1ec {

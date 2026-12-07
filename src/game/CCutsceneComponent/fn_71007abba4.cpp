@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCutsceneComponent.h"
@@ -55,7 +55,7 @@ public:
         field_0x68 = 0;
     }
 
-    UnkErasedVector values;  // built field by field (base::global::CRntVector's constructor doesn't match)
+    ErasedValueVector values;  // built field by field (base::global::CRntVector's constructor doesn't match)
     u32 field_0x68;
 };
 
@@ -70,7 +70,7 @@ public:
         fn_710023b29c(&values, &o.values);
     }
 
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 class UnkStruct_71007abba4 {

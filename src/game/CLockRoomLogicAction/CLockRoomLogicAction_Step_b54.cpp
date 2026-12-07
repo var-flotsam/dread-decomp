@@ -7,7 +7,7 @@
 // hands it the array at +0x58 (fn_7100a6e01c). Finally it passes the target's +0x30 to
 // fn_710013ffbc with that array. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CTriggerLogicAction.h"
@@ -46,13 +46,13 @@ struct UnkLockRoomLazyRef_b54 {
     u8 source[0x28];  // 0x8
     u32 state;        // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     void* Get() {
         if (state == 1) {
             {
                 UnkRef h = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<base::UnkRefHandle*>(&h));
+                fn_710031d208(&handle, reinterpret_cast<base::CountedRef*>(&h));
             }
             state = 2;
         }

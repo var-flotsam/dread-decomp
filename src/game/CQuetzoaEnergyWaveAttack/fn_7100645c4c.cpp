@@ -10,6 +10,7 @@
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkActor.h"
+#include "game/UnkEnergyWaveAttack_ovb0102.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU344.h"
 #include "types.h"
@@ -28,17 +29,6 @@ struct UnkRefl_fn_7100646190;
 template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100646190>(void*);
-
-struct UnkVec3_ovb0102 {
-    f32 x, y, z;
-};
-
-struct UnkEnergyWaveAttack_ovb0102 {
-    void** vtable;
-    UnkActor* owner;  // +0x8
-    u8 pad_0x10[0x20];
-    UnkVec3_ovb0102 dir;  // +0x30
-};
 
 // Whether the wave can travel from `pos` along `dir`.
 

@@ -5,7 +5,7 @@
 // to its end angle, resolves the linked object once and registers in its list, and enables the collision.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBlackboard.h"
@@ -82,7 +82,7 @@ struct UnkRotationalPlatform_l9d83b8 {
     u8 link[0x28];  // 0x50
     u32 link_state;  // 0x78
     u8 pad_0x7c[0x4];
-    base::UnkRefHandle linked;  // 0x80
+    base::CountedRef linked;  // 0x80
     bool field_0x88;
     bool field_0x89;
     u8 pad_0x8a[0x2];
@@ -104,7 +104,7 @@ struct UnkRotationalPlatformTarget_l9d83b8 : base::UnkRefCounted {
 };
 
 // The object the link stands for, or null while the link is unresolved.
-static inline void* LinkedObject(const base::UnkRefHandle* handle) {
+static inline void* LinkedObject(const base::CountedRef* handle) {
     auto* target = static_cast<UnkRotationalPlatformTarget_l9d83b8*>(handle->ptr);
     return target ? target->object : nullptr;
 }
@@ -169,7 +169,7 @@ void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
     if (self->link_state == 1) {
         {
             base::UnkRefPtrMember reference = fn_7100353be8(self->link);
-            fn_710031d208(&self->linked, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_710031d208(&self->linked, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->link_state = 2;
     }

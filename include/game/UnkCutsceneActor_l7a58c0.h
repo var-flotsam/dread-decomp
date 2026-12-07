@@ -1,7 +1,7 @@
 #pragma once
 
 // UnkCutsceneActor_l7a58c0: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "types.h"
 
 struct UnkCutsceneActor_l7a58c0 {

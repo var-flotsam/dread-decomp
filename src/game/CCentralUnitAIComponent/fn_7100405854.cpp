@@ -3,8 +3,8 @@
 // (fn_7100405ba0) that passes its slot 0x168 check, and either has no part or the tunable allows
 // simultaneous Rinkas, the unit gets the value at +0x14730 (fn_710065ff7c). Otherwise the part's AI
 // component (fn_7100405c7c) is asked (fn_71003fc314). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
@@ -52,7 +52,7 @@ struct UnkCentralUnitLinkTarget_l405854 : base::UnkRefCounted {
     UnkCentralUnitActor_l405854* actor;  // 0x10
 };
 
-struct UnkCentralUnitLinkHandle_l405854 : base::UnkRefHandle {
+struct UnkCentralUnitLinkHandle_l405854 : base::CountedRef {
     ~UnkCentralUnitLinkHandle_l405854() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
@@ -63,7 +63,7 @@ struct UnkCentralUnitLinkHandle_l405854 : base::UnkRefHandle {
 
 struct UnkCentralUnitLinkBase_l405854 {
     char* vtable;
-    UnkOwnedErasedVector key;  // 0x8
+    OwnedErasedValueVector key;  // 0x8
     u32 state;                 // 0x30
 
     UnkCentralUnitLinkBase_l405854() : state(0) {}
@@ -87,7 +87,7 @@ struct UnkCentralUnitLink_l405854 : UnkCentralUnitLinkBase_l405854 {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(&key);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

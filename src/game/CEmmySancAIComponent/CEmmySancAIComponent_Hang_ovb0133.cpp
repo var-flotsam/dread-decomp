@@ -4,7 +4,7 @@
 // +0x2a700 (64-byte entries; resolved first in state 1 through fn_710023b580, as
 // src/game/CBossAIComponent/CBossAIComponent_CanAct_b49.cpp) must hold a target whose +0x30 is that
 // state's (fn_71009ad440). Otherwise fn_7100552314 answers. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkActor.h"
 #include "game_s2/WeakHandle.h"
@@ -42,7 +42,7 @@ struct UnkSancLink_ovb0133 {
     u8 field_0x8[0x28];
     u32 state;  // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 };
 
 struct UnkSancLinks_ovb0133 {
@@ -93,7 +93,7 @@ static inline bool HangsOnLink(UnkEmmySancAI_ovb0133* self) {
                     if (link->state == 1) {
                         {
                             UnkRefPtr reference = fn_710023b580(link->field_0x8);
-                            fn_7100234f78(&link->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+                            fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&reference));
                         }
                         link->state = 2;
                     }

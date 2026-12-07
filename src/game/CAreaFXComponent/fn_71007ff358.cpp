@@ -5,6 +5,7 @@
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU127.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2729.h"
@@ -29,11 +30,6 @@ struct UnkAreaFXName_l7ff358 {
     u8 unk_0x0[0x10];
     char text[0x34];
     u32 field_0x44;
-};
-
-// The type id the entry is looked up under.
-struct alignas(8) UnkPowerUpLifeType_b52 {
-    u32 id;
 };
 
 struct UnkAreaFXRect_l7ff358 {

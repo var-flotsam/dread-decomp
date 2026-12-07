@@ -3,8 +3,8 @@
 // (src/game/CCharClassShootActivatorComponent/UnkEntryVector_Clear_A4_b73.cpp, whose layouts are copied here):
 // destroys every entry, then frees the buffer. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -12,9 +12,9 @@
 
 struct UnkClearEntry_A4_b75 {
     void* vtable;
-    UnkErasedVector list;  // 0x8
+    ErasedValueVector list;  // 0x8
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
     inline void Destroy() {
@@ -25,7 +25,7 @@ struct UnkClearEntry_A4_b75 {
                 delete p;
         }
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
-        reinterpret_cast<UnkOwnedErasedVector*>(&list)->~UnkOwnedErasedVector();
+        reinterpret_cast<OwnedErasedValueVector*>(&list)->~OwnedErasedValueVector();
     }
 };
 static_assert(sizeof(UnkClearEntry_A4_b75) == 0x48, "layout");

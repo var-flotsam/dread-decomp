@@ -5,8 +5,8 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDemolitionBlockComponent.h"
@@ -15,20 +15,20 @@
 
 struct UnkDemolitionHolderBase_ovb0112 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30
 
     UnkDemolitionHolderBase_ovb0112() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), state(0) {}
 };
 
 struct UnkDemolitionHolder_ovb0112 : UnkDemolitionHolderBase_ovb0112 {
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     inline UnkDemolitionHolder_ovb0112(UnkDemolitionHolder_ovb0112& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);
-        UnkErasedVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.callbacks;
         state = other.state;
         fn_710023b29c(&callbacks, from);
         other.state = 0;

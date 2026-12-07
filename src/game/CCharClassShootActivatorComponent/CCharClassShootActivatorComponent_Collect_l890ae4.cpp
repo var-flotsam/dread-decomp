@@ -2,7 +2,7 @@
 // set, caches a pointer from the owner's model, resolves both link lists and collects each linked actor's
 // target into the matching array, then notifies itself. Names and layouts are placeholders.
 #include "base/DeferredSet.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CItemLifeComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
@@ -110,8 +110,8 @@ static inline UnkShootLink_l890ae4* ResolvedLink(UnkShootLinks_l890ae4& links, u
     if (link->state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(link->member);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link->target),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link->target),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link->state = 2;
     }

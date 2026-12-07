@@ -6,16 +6,16 @@
 // is g_unk_7101cb2880. Its move is fn_710111fd80, its append fn_7101131b98, its insert fn_7101131ea8. Other
 // views of it remain in src/game/UnkTU2704/UnkTU2704_SpawnLinks_ovb0171.cpp and
 // src/game/CSpawnGroupComponent/CSpawnGroupComponent_Holders_ovb0065.cpp. Names and layout are placeholders.
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU2704.h"
 #include "types.h"
 
 struct UnkSpawnHolder {
     virtual ~UnkSpawnHolder();
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30
-    base::UnkRefHandle handle;       // 0x38
+    base::CountedRef handle;       // 0x38
 
     // Makes this (just constructed) a copy of `other`.
     void CopyFrom(const UnkSpawnHolder& other) {

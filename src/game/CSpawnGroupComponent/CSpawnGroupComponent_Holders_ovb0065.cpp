@@ -5,8 +5,8 @@
 #include <new>
 #include "base/UnkVtableList.h"
 
-#include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/ErasedValueVector.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -70,7 +70,7 @@ struct UnkSpawnHolder_ovb0065 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 // Resolves the handle from its source on first use.
@@ -78,7 +78,7 @@ static inline void Resolve(UnkSpawnHolder_ovb0065* holder) {
     if (holder->state == 1) {
         {
             UnkRef_c3 fresh = fn_71003df480(holder->source);
-            fn_71006eb8cc(&holder->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_71006eb8cc(&holder->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         holder->state = 2;
     }
@@ -545,20 +545,20 @@ void fn_710111c470(UnkSpawnGroupEach_ovb0065* self, UnkSpawnEachFn_ovb0065 fn) {
 
 struct UnkSpawnHolderBase_ovb0065 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30
 
     UnkSpawnHolderBase_ovb0065() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), state(0) {}
 };
 
 struct UnkSpawnHolderMoved_ovb0065 : UnkSpawnHolderBase_ovb0065 {
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     inline UnkSpawnHolderMoved_ovb0065(UnkSpawnHolderMoved_ovb0065& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101cb2880) + 0x10;
         handle.ptr = nullptr;
         handle.Set(other.handle.ptr);
-        UnkErasedVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.callbacks;
         state = other.state;
         fn_710023b29c(&callbacks, from);
         other.state = 0;

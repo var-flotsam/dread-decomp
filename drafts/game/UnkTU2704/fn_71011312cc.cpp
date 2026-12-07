@@ -1,6 +1,6 @@
 // CSpawnPointComponent's unit (tools/tu_map.py unit 2704): the move constructor of the cached (index, element)
 // value of a callback set iterator; the element's move constructor is inlined. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "game/UnkCallbackBase.h"
 #include <new>
 
