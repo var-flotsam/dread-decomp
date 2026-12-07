@@ -4,7 +4,7 @@
 // fn_7100a683a4 component (slot +0x90); then resolves the second (source +0x58 through fn_710023b580, state
 // +0x80, handle +0x88) and hands itself to the target's fn_7100a58d88 component (fn_7100cab228). The shape
 // of src/game/CFreeAimTutoLogicAction/CFreeAimTutoLogicAction_b53.cpp. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU437.h"
@@ -56,12 +56,12 @@ struct UnkItemDestructionAction_b53 {
     u8 source1[0x28];  // 0x18
     u32 state1;        // 0x40
     u8 pad_0x44[4];
-    base::UnkRefHandle handle1;  // 0x48
+    base::CountedRef handle1;  // 0x48
     u8 pad_0x50[0x8];
     u8 source2[0x28];  // 0x58
     u32 state2;        // 0x80
     u8 pad_0x84[4];
-    base::UnkRefHandle handle2;          // 0x88
+    base::CountedRef handle2;          // 0x88
     UnkItemDestructionListReg_b53 reg;  // 0x90
 };
 
@@ -70,7 +70,7 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
     if (self->state1 == 1) {
         {
             UnkRef handle = fn_7100353be8(self->source1);
-            fn_710031d208(&self->handle1, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->handle1, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state1 = 2;
     }
@@ -89,7 +89,7 @@ void CItemDestructionLogicAction_RegisterWithItemAndObserver(UnkItemDestructionA
     if (self->state2 == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(self->source2);
-            fn_7100234f78(&self->handle2, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_7100234f78(&self->handle2, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state2 = 2;
     }

@@ -3,7 +3,7 @@
 // copied as a block, then the handle at +0x58, the word at +0x50 and the array at +0x28 are
 // assigned. Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "types.h"
 
 struct UnkStayOnPlaceParams {
@@ -14,11 +14,11 @@ struct UnkStayOnPlaceParams {
     u8 pad_0x20[0x8];
     UnkErasedVector field_0x28;
     u32 field_0x50;
-    base::UnkRefHandle field_0x58;
+    base::CountedRef field_0x58;
 
     UnkStayOnPlaceParams& operator=(const UnkStayOnPlaceParams& other) {
         if (this != &other) {
-            const base::UnkRefHandle* handle = &other.field_0x58;
+            const base::CountedRef* handle = &other.field_0x58;
             field_0x8 = other.field_0x8;
             fn_7100234f78(&field_0x58, handle);
             field_0x50 = other.field_0x50;

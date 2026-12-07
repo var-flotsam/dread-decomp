@@ -46,7 +46,7 @@ struct UnkBossLinkSource_l3acb5c {
         if (link.state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(&link.callbacks);
-                fn_7100234f78(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             link.state = 2;
         }

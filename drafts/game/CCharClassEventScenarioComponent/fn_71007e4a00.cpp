@@ -1,7 +1,7 @@
 // CCharClassEventScenarioComponent's unit (1251): for each of the links at +0x108, takes a copy of it,
 // resolves the copy, and enables or disables the linked entity (fn_7100232864). Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkTU341.h"
@@ -24,8 +24,8 @@ inline UnkScenarioLinkHandle_l7e4a00* ResolveScenarioLink_l7e4a00(UnkCallbackSet
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link.owner),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link.owner),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

@@ -17,7 +17,7 @@
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
 #include "base/math/Matrix44.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
@@ -173,19 +173,19 @@ struct UnkCloneOwnerVec {
 // traits' vtable), or null (fn_7100234f78 and its identical copies).
 namespace base {
 template <class Tag> struct UnkRefSlotTraits;  // vtable(): the vtable of the handles created
-// The slot, UnkRefHandle, is in base/UnkRefHandle.h.
+// The slot, CountedRef, is in base/CountedRef.h.
 struct UnkRefSource {
     virtual void vf_0x0(); virtual void vf_0x8(); virtual void vf_0x10(); virtual void vf_0x18(); virtual void vf_0x20();
-    virtual UnkRefHandle* vf_0x28();
+    virtual CountedRef* vf_0x28();
 };
 template <class Tag>
-UnkRefHandle* refl_AssignHandle(UnkRefHandle* self, const UnkRefHandle* other) {
+CountedRef* refl_AssignHandle(CountedRef* self, const CountedRef* other) {
     if (self == other)
         return self;
     UnkRefCounted* h = nullptr;
     if (UnkRefCounted* obj = other->ptr) {
         if (UnkRefSource* src = *reinterpret_cast<UnkRefSource**>(reinterpret_cast<char*>(obj) + 0x10)) {
-            if (UnkRefHandle* slot = src->vf_0x28()) {
+            if (CountedRef* slot = src->vf_0x28()) {
                 h = slot->ptr;
                 if (!h) {
                     char* n = static_cast<char*>(AllocateObject(0x18, 0x3e));
@@ -758,10 +758,10 @@ void refl_IterValueAssign(UnkIterValue<T, K>* self, const UnkIterValue<T, K>* ot
 namespace base {
 
 template <class Tag>
-void refl_AssignHandleFromSource(UnkRefHandle* self, const char* holder) {
+void refl_AssignHandleFromSource(CountedRef* self, const char* holder) {
     UnkRefCounted* h = nullptr;
     if (UnkRefSource* src = *reinterpret_cast<UnkRefSource* const*>(holder + 8)) {
-        if (UnkRefHandle* slot = src->vf_0x28()) {
+        if (CountedRef* slot = src->vf_0x28()) {
             h = slot->ptr;
             if (!h) {
                 char* n = static_cast<char*>(AllocateObject(0x18, 0x3e));
@@ -2148,7 +2148,7 @@ void refl_StrIdDtorAt(char* self) {
 // Copy-constructs a refcounted handle: null, then Set (fn_7100234e38 and its identical copies).
 namespace base {
 template <class Tag>
-void refl_RefHandleCopyCtor(UnkRefHandle* self, const UnkRefHandle* other) {
+void refl_RefHandleCopyCtor(CountedRef* self, const CountedRef* other) {
     self->ptr = nullptr;
     self->Set(other->ptr);
 }

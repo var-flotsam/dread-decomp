@@ -2,7 +2,7 @@
 // mode 6, resets every linked door lock and opens the unit's own door (or its central door's stay-opened
 // state). Names and layouts are placeholders.
 #include "base/DeferredSet.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU1176.h"
@@ -29,13 +29,13 @@ struct UnkEntityLink_l775fe0 {
     u8 key[0x28];                    // 0x8
     u32 state;                       // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;       // 0x38: an UnkLinkHandle_l775fe0
+    base::CountedRef handle;       // 0x38: an UnkLinkHandle_l775fe0
 
     void Resolve() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

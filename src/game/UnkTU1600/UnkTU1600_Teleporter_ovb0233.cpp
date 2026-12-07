@@ -4,7 +4,7 @@
 // handler that takes the object's handle and sets a blackboard flag (fn_7100a8e9b4). Names and layouts
 // are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityShinespark.h"
@@ -133,7 +133,7 @@ struct UnkTeleporter_b0233 {
     u8 field_0x598[0x28];
     u32 state;  // 0x5c0
     u8 pad_0x5c4[4];
-    base::UnkRefHandle target;  // 0x5c8
+    base::CountedRef target;  // 0x5c8
 };
 
 u32 fn_7100a8f448(UnkTeleporter_b0233* self, bool flag) {
@@ -146,7 +146,7 @@ u32 fn_7100a8f448(UnkTeleporter_b0233* self, bool flag) {
         if (self->state == 1) {
             {
                 UnkRef handle = fn_7100353be8(self->field_0x598);
-                fn_710031d208(&self->target, reinterpret_cast<base::UnkRefHandle*>(&handle));
+                fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(&handle));
             }
             self->state = 2;
         }
@@ -197,7 +197,7 @@ struct UnkTeleporterHandlesVtable_b0233 {
 struct UnkTeleporterHandles_b0233 {
     UnkTeleporterHandlesVtable_b0233* vtable;
     u8 pad_0x8[0xe0];
-    base::UnkRefHandle handle;  // 0xe8
+    base::CountedRef handle;  // 0xe8
 };
 
 bool fn_7100a8e9b4(UnkTeleporterHandles_b0233* self, UnkTeleporterObject_b0233* object) {

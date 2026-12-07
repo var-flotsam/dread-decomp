@@ -1,6 +1,6 @@
 // Move assignment (returns this) of a record: plain fields are copied, the string id at 0x40 is
 // released and taken over (the source ends up empty) and the reference-counted pointer at 0x48 is assigned.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "types.h"
@@ -21,7 +21,7 @@ struct UnkMovedRecord {
     u32 field_0x34;
     u32 field_0x38;
     UnkStrIdTwoStep field_0x40;
-    base::UnkRefHandle field_0x48;
+    base::CountedRef field_0x48;
     u32 field_0x50;
     u32 field_0x54;
     u32 field_0x58;

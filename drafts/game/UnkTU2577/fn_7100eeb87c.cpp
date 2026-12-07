@@ -2,7 +2,7 @@
 // manager keeps under the object's id (dropping the empty ones), then refreshes the object's entries in
 // the scenario's first layer. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAISmartObjectComponent.h"
@@ -76,7 +76,7 @@ struct UnkLayerEntry_eb87c {
     u8 pad_0x0[0x8];
     u8 member[0x28];  // 0x8, the property read for the actor
     u32 state;        // 0x30
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 };
 static_assert(sizeof(UnkLayerEntry_eb87c) == 0x40, "UnkLayerEntry_eb87c layout");
 
@@ -128,7 +128,7 @@ void fn_7100eeb87c(UnkSubAreaMgr_eb87c* self, UnkSceneObject_eb87c* object, UnkI
     for (UnkLayerEntry_eb87c* e = entries->data, *end = e + entries->count; e != end; ++e) {
         if (e->state == 1) {
             UnkRefPtr actor = fn_710023b580(e->member);
-            fn_7100234f78(&e->handle, reinterpret_cast<const base::UnkRefHandle*>(&actor));
+            fn_7100234f78(&e->handle, reinterpret_cast<const base::CountedRef*>(&actor));
             e->state = 2;
         }
         if (UnkWeakTarget_eb87c* target = reinterpret_cast<UnkWeakTarget_eb87c*>(e->handle.ptr)) {

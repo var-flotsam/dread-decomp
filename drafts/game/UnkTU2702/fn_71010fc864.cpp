@@ -3,7 +3,7 @@
 // its navigation or logic path, in increasing x. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/math/UnkSegment2D.h"
@@ -67,7 +67,7 @@ struct UnkSelf_l0fc864 {
     u8 logic_path_ref[0x28];  // 0x1358, the reflected reference to the logic path's actor
     u32 logic_path_state;     // 0x1380, 1 until the reference is resolved
     u8 pad_0x1384[4];
-    base::UnkRefHandle logic_path;  // 0x1388
+    base::CountedRef logic_path;  // 0x1388
     u8 pad_0x1390[0x30];
     f32 start_offset;  // 0x13c0
     f32 end_offset;    // 0x13c4
@@ -133,7 +133,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
             if (self->logic_path_state == 1) {
                 {
                     UnkRefPtr ref = fn_710023b580(self->logic_path_ref);
-                    fn_7100234f78(&self->logic_path, reinterpret_cast<base::UnkRefHandle*>(&ref));
+                    fn_7100234f78(&self->logic_path, reinterpret_cast<base::CountedRef*>(&ref));
                 }
                 self->logic_path_state = 2;
             }

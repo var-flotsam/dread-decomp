@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_710111bd1c drops an actor from the group:
 // from its targets (+0x90, one fewer counted at +0x198) and then notifies (fn_710111bb74), or else from
 // its objects (+0x40), or, held in neither, only notifies. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU432.h"
 #include "types.h"
@@ -21,12 +21,12 @@ struct UnkSpawnRef_l11bd1c : base::UnkRefCounted {
     UnkSpawnActor_ovb0065* actor;
 };
 
-static inline UnkSpawnActor_ovb0065* ActorOf(const base::UnkRefHandle& ref) {
+static inline UnkSpawnActor_ovb0065* ActorOf(const base::CountedRef& ref) {
     return ref.ptr ? static_cast<UnkSpawnRef_l11bd1c*>(ref.ptr)->actor : nullptr;
 }
 
 // Keeps the first n references: drops the ones after them, or adds empty ones.
-static inline void Resize(CRntVector<base::UnkRefHandle>& refs, u32 n) {
+static inline void Resize(CRntVector<base::CountedRef>& refs, u32 n) {
     if (n >= refs.count) {
         fn_710031da18(reinterpret_cast<UnkSlotArray<UnkTag_710031da18>*>(&refs), n);
         for (u32 i = refs.count; i < n; ++i)
@@ -44,9 +44,9 @@ static inline void Resize(CRntVector<base::UnkRefHandle>& refs, u32 n) {
 }
 
 // Removes the reference to `actor`, moving the last one into its place.
-static inline bool Remove(CRntVector<base::UnkRefHandle>& refs, UnkSpawnActor_ovb0065* actor) {
-    base::UnkRefHandle* it = refs.data;
-    base::UnkRefHandle* end = it + refs.count;
+static inline bool Remove(CRntVector<base::CountedRef>& refs, UnkSpawnActor_ovb0065* actor) {
+    base::CountedRef* it = refs.data;
+    base::CountedRef* end = it + refs.count;
     for (; it != end; ++it) {
         if (UnkSpawnActor_ovb0065* held = ActorOf(*it)) {
             if (held == actor)
@@ -55,7 +55,7 @@ static inline bool Remove(CRntVector<base::UnkRefHandle>& refs, UnkSpawnActor_ov
     }
     if (it == end)
         return false;
-    base::UnkRefHandle* last = end - 1;
+    base::CountedRef* last = end - 1;
     if (it != last)
         fn_710031d208(it, last);
     Resize(refs, refs.count - 1);
@@ -64,9 +64,9 @@ static inline bool Remove(CRntVector<base::UnkRefHandle>& refs, UnkSpawnActor_ov
 
 struct UnkSpawnGroupRemove_l11bd1c {
     u8 pad_0x0[0x40];
-    CRntVector<base::UnkRefHandle> objects;  // 0x40
+    CRntVector<base::CountedRef> objects;  // 0x40
     u8 pad_0x68[0x28];
-    CRntVector<base::UnkRefHandle> targets;  // 0x90
+    CRntVector<base::CountedRef> targets;  // 0x90
     u8 pad_0xb8[0xe0];
     s32 target_count;  // 0x198
 };

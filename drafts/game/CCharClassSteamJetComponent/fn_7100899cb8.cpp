@@ -2,7 +2,7 @@
 // section; when it is set and the jet's actor is linked, starts the actor's effects, enables the other linked
 // actor and turns its collision on; when it is clear, notifies the jet's actor. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBlackboard.h"
@@ -79,13 +79,13 @@ struct UnkSteamJetEnd_l899cb8 {
     u8 source[0x28];  // 0x8
     s32 state;        // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle target;  // 0x38
+    base::CountedRef target;  // 0x38
 
     UnkSteamJetEndTarget_l899cb8* Target() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(source);
-                fn_710031d208(&target, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(&target, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }

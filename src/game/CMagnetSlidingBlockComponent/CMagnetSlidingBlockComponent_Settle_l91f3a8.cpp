@@ -1,7 +1,7 @@
 // CMagnetSlidingBlockComponent's unit (tools/tu_map.py 1412): the step after a slide state ends. From state 2 the
 // machine goes to 1; from 4, or from 3 once the glow has reached its target (or +0x340 is set), a used-up block
 // adds its key and (from 4) darkens its rail, otherwise the machine goes to 5. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CMagnetSlidingBlockComponent.h"
 #include "game/CMagnetSlidingBlockRailComponent.h"
@@ -94,7 +94,7 @@ struct UnkMagnetSlidingBlock_l91f3a8 {
     u8 rail_source[0x28];  // 0x430
     s32 rail_state;        // 0x458
     u8 pad_0x45c[0x4];
-    base::UnkRefHandle rail;  // 0x460
+    base::CountedRef rail;  // 0x460
 };
 static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91f3a8, machine) == 0x280, "layout");
 static_assert(__builtin_offsetof(UnkMagnetSlidingBlock_l91f3a8, machine.pending) == 0x324, "layout");
@@ -107,7 +107,7 @@ static inline void* RailObject(UnkMagnetSlidingBlock_l91f3a8* self) {
     if (self->rail_state == 1) {
         {
             base::UnkRefPtrMember fetched = fn_7100353be8(self->rail_source);
-            fn_710031d208(&self->rail, reinterpret_cast<const base::UnkRefHandle*>(&fetched));
+            fn_710031d208(&self->rail, reinterpret_cast<const base::CountedRef*>(&fetched));
         }
         self->rail_state = 2;
     }

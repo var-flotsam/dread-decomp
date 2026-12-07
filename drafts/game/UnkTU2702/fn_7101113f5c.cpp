@@ -4,15 +4,15 @@
 #include <new>
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkCallbackSetVector.h"
 #include "types.h"
 
 // The element's move assignment: shares the owner, copies the callbacks and empties the source,
 // then copies the word.
 inline void MoveAssign(UnkCallbackSetElem& dst, UnkCallbackSetElem& src) {
-    fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&dst.set.owner),
-                  reinterpret_cast<const base::UnkRefHandle*>(&src.set.owner));
+    fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.set.owner),
+                  reinterpret_cast<const base::CountedRef*>(&src.set.owner));
     UnkErasedVector* list = &src.set.callbacks;
     dst.set.field_0x30 = src.set.field_0x30;
     fn_710023b29c(&dst.set.callbacks, list);

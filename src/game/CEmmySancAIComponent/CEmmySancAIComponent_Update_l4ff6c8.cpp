@@ -4,7 +4,7 @@
 // "OverridenTimeOutOfCameraToEndChase" is set or cleared by the test, then the base update runs.
 // Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkGuiRoot.h"
@@ -74,7 +74,7 @@ struct UnkSancChaseZone_l4ff6c8 {
     u8 source[0x28];  // 0x10
     s32 state;        // 0x38
     u8 pad_0x3c[4];
-    base::UnkRefHandle handle;  // 0x40
+    base::CountedRef handle;  // 0x40
 
 };
 
@@ -98,7 +98,7 @@ static bool InChaseZone(UnkSancAI_l4ff6c8* self) {
     if (zone.state == 1) {
         {
             UnkRefPtr reference = fn_710023b580(zone.source);
-            fn_7100234f78(&zone.handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&zone.handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         zone.state = 2;
     }

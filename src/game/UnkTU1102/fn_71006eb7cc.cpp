@@ -2,7 +2,7 @@
 // table at +0x14740). Of the entries whose holder passes fn_710112a3bc and has an actor, it returns a counted
 // reference to the one whose actor is farthest from the actor fn_7100d7c990 gives for the owner, or nothing.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1102.h"
@@ -33,7 +33,7 @@ UnkXParasiteResult_b0252 XParasiteAI_FindFarthestEntry(UnkXParasiteAI* self) {
             CVector3D b = Pos(other);
             f32 d2 = DistanceSq(a, b);
             if (d2 > best) {
-                fn_71006eb8cc(reinterpret_cast<base::UnkRefHandle*>(&result), reinterpret_cast<const base::UnkRefHandle*>(it));
+                fn_71006eb8cc(reinterpret_cast<base::CountedRef*>(&result), reinterpret_cast<const base::CountedRef*>(it));
                 best = d2;
             }
         }

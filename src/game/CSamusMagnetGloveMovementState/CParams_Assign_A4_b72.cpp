@@ -2,7 +2,7 @@
 // shaped as CSamusHangMovementState's (src/game/CSamusHangMovementState/CParams/fn_71009a3048.cpp): the vtable is
 // kept, the base's fields copied as one block, the segment at +0x64 (fn_7100125b44), the handle at +0x80
 // (fn_710031d208) and the slot at +0x88 (fn_71002a5d1c) assigned out of line. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU365.h"
@@ -59,7 +59,7 @@ struct UnkMagnetParams_A4_b72 : UnkMagnetRecordBase_A4_b72 {
     u32 field_0x60;
     UnkSub_0x14_A4_b72 field_0x64;
     u32 field_0x78;
-    base::UnkRefHandle field_0x80;
+    base::CountedRef field_0x80;
     UnkSlot_A4_b72 field_0x88;
     u32 field_0x90;
     u32 field_0x94;

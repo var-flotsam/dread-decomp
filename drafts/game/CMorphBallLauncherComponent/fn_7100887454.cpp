@@ -2,7 +2,7 @@
 // a flag, enables its input and an ability, sends the owner animations their start requests and then, when
 // the launched target is not yet usable, sends more. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CAnimationComponent.h"
@@ -37,7 +37,7 @@ struct UnkLauncher_l887454 {
     u8 source[0x28];  // 0x2c0
     s32 state;        // 0x2e8
     u8 pad_0x2ec[4];
-    base::UnkRefHandle handle;  // 0x2f0
+    base::CountedRef handle;  // 0x2f0
     base::global::StringPoolEntry* id;  // 0x2f8
     bool field_0x300;
     u8 pad_0x301[7];
@@ -100,7 +100,7 @@ static void Refresh(UnkLauncher_l887454* self) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

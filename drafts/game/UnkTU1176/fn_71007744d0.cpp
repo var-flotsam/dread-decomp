@@ -2,7 +2,7 @@
 // binds the linked spawn point's entity and its Emmy AI, places the entity at the tracked object, stores the
 // unit's state in the blackboard, tells the script and unlocks the linked door locks in mode 1. Names and
 // layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -45,13 +45,13 @@ struct UnkEntityLink_l7744d0 {
     u8 key[0x28];  // 0x8
     u32 state;     // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     void Resolve() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember ref = fn_7100353be8(key);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
@@ -119,7 +119,7 @@ struct UnkCentralUnit_l7744d0 {
     UnkEntityLink_l7744d0* locks;  // 0x640
     u32 lock_count;                // 0x648
     u8 pad_0x64c[0x6d8 - 0x64c];
-    base::UnkRefHandle emmy;  // 0x6d8
+    base::CountedRef emmy;  // 0x6d8
     UnkLinkList* list;        // 0x6e0
     void* object_0x6e8;
     void (*function_0x6f0)();
@@ -169,7 +169,7 @@ void fn_71007744d0(UnkCentralUnit_l7744d0* self, s32 mode) {
     if (self->spawn.state == 1) {
         {
             base::UnkRefPtrMember ref = fn_7100353be8(self->spawn.key);
-            fn_710031d208(&self->spawn.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_710031d208(&self->spawn.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         self->spawn.state = 2;
     }

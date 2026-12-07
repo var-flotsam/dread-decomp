@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassShootActivatorComponent.h"
@@ -24,7 +24,7 @@ struct UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a20998
 // A callback set with the refcounted owner it belongs to.
 struct UnkShootSet_l8959d4 : UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a33fa0
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkShootSet_l8959d4(UnkShootSet_l8959d4&& other);  // fn_71007b1928
     UnkShootSet_l8959d4(const UnkShootSet_l8959d4& other) {

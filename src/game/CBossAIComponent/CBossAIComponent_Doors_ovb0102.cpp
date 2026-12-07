@@ -2,7 +2,7 @@
 // door-lock entries (fn_71003b0c4c) and the walks over those entries that notify or lock the doors,
 // the colour-slot timer and its update, the active/inactive timers that hand the camera back, the
 // slot blink and the death handling. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
@@ -436,7 +436,7 @@ struct UnkBossDeathAI_ovb0102 {
     u8 field_0x14960[0x28];
     u32 state;  // +0x14988
     u8 pad_0x1498c[4];
-    base::UnkRefHandle handle;  // +0x14990
+    base::CountedRef handle;  // +0x14990
     bool bSaveGameOnAfterDead;
 };
 static_assert(__builtin_offsetof(UnkBossDeathAI_ovb0102, bSaveGameOnAfterDead) == 0x14998, "layout");
@@ -449,7 +449,7 @@ static inline UnkBossDeathTargetHolder_ovb0102* Holder(UnkBossDeathAI_ovb0102* s
     if (self->state == 1) {
         {
             UnkRefPtr reference = fn_710023b580(self->field_0x14960);
-            fn_7100234f78(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->state = 2;
     }

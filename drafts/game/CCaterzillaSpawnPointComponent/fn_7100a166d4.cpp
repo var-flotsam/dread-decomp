@@ -2,7 +2,7 @@
 // the base check, a pending spawn answers by whether the point is enabled; otherwise the owner or the linked
 // spawn point's owner must be usable, and then the owner or one of the linked entities. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -49,8 +49,8 @@ inline ReflectedObject* CaterzillaLinkEntity_la166d4(UnkCallbackSet_7101a20950& 
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link.owner),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link.owner),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

@@ -9,7 +9,7 @@
 // parts at +0x8 are inline, or behind pointers there when its kind (+0x88) is 2; each part copies its
 // handle (+0x38), word (+0x30) and array (+0x8).
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkEntry_cu.h"
@@ -95,10 +95,10 @@ struct UnkPart_cu {
     UnkErasedVector field_0x8;
     u8 pad_0x8[0x28 - sizeof(UnkErasedVector)];
     u32 field_0x30;
-    base::UnkRefHandle field_0x38;
+    base::CountedRef field_0x38;
 
     void Assign(const UnkPart_cu& other) {
-        const base::UnkRefHandle* handle = &other.field_0x38;
+        const base::CountedRef* handle = &other.field_0x38;
         fn_7100234f78(&field_0x38, handle);
         field_0x30 = other.field_0x30;
         fn_710023b29c(&field_0x8, &other.field_0x8);

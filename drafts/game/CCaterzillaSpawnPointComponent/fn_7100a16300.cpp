@@ -1,7 +1,7 @@
 // CCaterzillaSpawnPointComponent unit (tools/tu_map.py unit 1527). fn_7100a16300: after the base spawn
 // point's step, resets the wave state and resolves the linked spawn point (wpSpawnPointLinked); by the
 // spawn order, one of the pair leads and the other follows. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CGameLink.h"
 #include "game/CSpawnPointComponent.h"
@@ -76,7 +76,7 @@ void fn_7100a16300(UnkCaterzillaSpawnPoint_la16300* self) {
     if (link.state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;
     }

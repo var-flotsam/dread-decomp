@@ -2,7 +2,7 @@
 // collider from a logic shape, a margin test against the collider's box, and the copy-assignment of
 // its weak-reference records. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
@@ -67,7 +67,7 @@ struct UnkBaseTriggerRef {
     u8 source[0x30 - 0x8];  // 0x9d8
     s32 state;              // 0xa00
     u8 pad_0xa04[4];
-    base::UnkRefHandle handle;  // 0xa08
+    base::CountedRef handle;  // 0xa08
 };
 
 struct UnkBaseTrigger {
@@ -143,7 +143,7 @@ void fn_7100a46e9c(UnkBaseTrigger* self) {
     case 1: {
         {
             UnkRefPtr resolved = fn_710023b580(ref.source);
-            fn_7100234f78(&ref.handle, reinterpret_cast<base::UnkRefHandle*>(&resolved));
+            fn_7100234f78(&ref.handle, reinterpret_cast<base::CountedRef*>(&resolved));
         }
         ref.state = 2;
         [[fallthrough]];

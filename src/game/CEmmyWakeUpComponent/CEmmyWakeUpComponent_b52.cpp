@@ -5,7 +5,7 @@
 // actor it names is a central unit (fn_71007d74b0), calls its vtable slot 0x128 and clears the state of
 // the entity at +0x30 (fn_7100232864); it returns false then, true otherwise. Names and layouts are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -36,7 +36,7 @@ struct UnkEmmyWakeUpComponent_b52 {
     u8 source[0x28];  // 0x88
     u32 state;        // 0xb0
     u32 pad_0xb4;
-    base::UnkRefHandle handle;  // 0xb8
+    base::CountedRef handle;  // 0xb8
 };
 
 typedef void (*UnkEmmyWakeUpCall)(UnkCentralUnitProto* unit);
@@ -46,7 +46,7 @@ static inline void* GetWakeUpActor(UnkEmmyWakeUpComponent_b52* self) {
     if (self->state == 1) {
         {
             UnkRefPtr reference = fn_710023b580(self->source);
-            fn_7100234f78(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->state = 2;
     }

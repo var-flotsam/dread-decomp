@@ -1,7 +1,7 @@
 // CCharClassSteamJetComponent unit (tools/tu_map.py): the steam jet's update. After a start delay it sets the
 // jet up once, then cycles between blowing and stopping (timers +0xbf8, +0xc00), scaling the jet's piece by the
 // fade, and while growing (+0xc98) eases its size in over +0xc88 seconds. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/UnkSwitchObject.h"
 #include "game/UnkTU285.h"
@@ -59,7 +59,7 @@ struct UnkSteamJet_l89e7c0 {
     u8 target_source[0x28];  // 0xc18
     u32 target_state;        // 0xc40
     u32 pad_0xc44;
-    base::UnkRefHandle target;  // 0xc48
+    base::CountedRef target;  // 0xc48
     u8 pad_0xc50[0xc58 - 0xc50];
     UnkSteamJetPiece_l89e7c0* piece;  // 0xc58
     UnkSteamJetPiece_l89e7c0* idle;   // 0xc60
@@ -90,7 +90,7 @@ static inline void ResolveTarget(UnkSteamJet_l89e7c0* self) {
     if (self->target_state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(self->target_source);
-            fn_7100234f78(&self->target, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&self->target, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         self->target_state = 2;
     }

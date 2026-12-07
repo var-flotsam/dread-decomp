@@ -5,7 +5,7 @@
 // array's fields, leaving it empty (the old buffer is not freed). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
@@ -17,7 +17,7 @@ struct UnkClearEntry_A4_b73 {
     void* vtable;
     UnkErasedVector list;  // 0x8
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
     inline void Destroy() {
@@ -107,7 +107,7 @@ struct UnkPushEntry_A4_b73 {
     u32 list_flags;
     base::IAllocator* list_allocator;
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
     UnkPushEntry_A4_b73(const UnkPushEntry_A4_b73& o) : id(o.id) {}

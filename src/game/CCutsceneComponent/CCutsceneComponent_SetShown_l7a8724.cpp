@@ -2,7 +2,7 @@
 // entry's link refuses (vf_0x20), and only when the place is the list's current one, records the flag (growing the
 // per-place flags) and, once the link resolves to an actor, shows or hides it. Names and layouts are placeholders.
 #include "base/UnkErasedVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCutsceneComponent.h"
@@ -28,7 +28,7 @@ static_assert(sizeof(UnkActorLink_l7a58c0) == 0x40, "layout");
 
 static_assert(__builtin_offsetof(UnkCutsceneEntry_l7a58c0, field_0x81) == 0x81, "layout");
 
-static inline UnkCutsceneActor_l7a58c0* Actor(const base::UnkRefHandle& handle) {
+static inline UnkCutsceneActor_l7a58c0* Actor(const base::CountedRef& handle) {
     if (base::UnkRefCounted* p = handle.ptr)
         return static_cast<UnkActorRef_l7a58c0*>(p)->actor;
     return nullptr;
@@ -63,7 +63,7 @@ static inline UnkCutsceneActor_l7a58c0* ResolvedActor(UnkActorLink_l7a58c0* link
     if (link->state == 1) {
         {
             UnkRefPtr fresh = fn_710023b580(&link->source);
-            fn_7100234f78(&link->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         link->state = 2;
     }

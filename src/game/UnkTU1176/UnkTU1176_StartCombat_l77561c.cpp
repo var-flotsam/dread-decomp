@@ -4,7 +4,7 @@
 // target's name (and the id at +0x9b0 when it is not empty), then requests state 3 ("none" 8). Names and
 // layouts are placeholders.
 #include "../UnkSmRequest_A5_b73.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
@@ -48,7 +48,7 @@ struct UnkCentralUnitProto_l77561c {
     u8 source[0x28];
     u32 state;
     u8 pad_0x9a4[4];
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     StringPoolEntry* combat_id;
 
     // The target behind the actor reference, resolving it first in state 1.
@@ -56,7 +56,7 @@ struct UnkCentralUnitProto_l77561c {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

@@ -95,7 +95,7 @@ struct CSpawnPointComponent : UnkBaseComponent {
             {
                 UnkRefPtr ref = fn_710023b580(&link.callbacks);
                 // The reference's pointer is the handle's.
-                fn_7100234f78(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             link.state = 2;
         }

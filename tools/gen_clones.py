@@ -2762,7 +2762,7 @@ KINDS = {
     "iter_value_from_ref": Kind(0x71000C3B5C, "base/UnkCollectionIter.h", lambda tag, ins: iter_value_from_ref(tag, ins),
                                 exact=False),
     "ref_handle_copy_ctor": Kind(0x7100234E38, "base/UnkCloneHelpers.h", lambda tag, _: (
-        f"template void base::refl_RefHandleCopyCtor<{tag}>(base::UnkRefHandle*, const base::UnkRefHandle*);")),
+        f"template void base::refl_RefHandleCopyCtor<{tag}>(base::CountedRef*, const base::CountedRef*);")),
     "iter_value_destroy_key16": Kind(None, "base/UnkCollectionIter.h", lambda tag, _: None, scan=iter_value_destroy_key16),
     "vector_clear_dtor": Kind(None, "base/global/CRntVector.h", lambda tag, _: None, scan=vector_clear_dtor),
     "iter_value_destroy_refptr": Kind(None, "base/UnkCollectionIter.h", lambda tag, _: None,
@@ -2879,7 +2879,7 @@ KINDS = {
         "extern char g_unk_7101a209e0[];\n"
         f"template <> struct base::UnkRefSlotTraits<{tag}> {{\n"
         "    static char* vtable() { return g_unk_7101a209e0; }\n};\n"
-        f"template base::UnkRefHandle* base::refl_AssignHandle<{tag}>(base::UnkRefHandle*, const base::UnkRefHandle*);")),
+        f"template base::CountedRef* base::refl_AssignHandle<{tag}>(base::CountedRef*, const base::CountedRef*);")),
     "counted_deferred_add": Kind(0x71008415D8, "base/UnkCloneHelpers.h", lambda tag, _: (
         f"template void base::refl_CountedDeferredAdd(base::UnkCountedDeferredSet<{tag}>*, {tag}*);")),
     "strid_hash_erase": Kind(0x7100121358, "base/UnkCloneHelpers.h", lambda tag, _: (
@@ -2940,7 +2940,7 @@ KINDS = {
         "extern char g_unk_7101a209e0[];\n"
         f"template <> struct base::UnkRefSlotTraits<{tag}> {{\n"
         "    static char* vtable() { return g_unk_7101a209e0; }\n};\n"
-        f"template void base::refl_AssignHandleFromSource<{tag}>(base::UnkRefHandle*, const char*);")),
+        f"template void base::refl_AssignHandleFromSource<{tag}>(base::CountedRef*, const char*);")),
     "iter_value_move_from_owner_vec": Kind(0x71004A8728, "base/UnkCloneHelpers.h", lambda tag, _: (
         f"template base::UnkIterValue<base::global::CRntVector<UnkCloneOwner<{tag}>>, u32>& base::refl_IterValueMoveFrom("
         f"base::UnkIterValue<base::global::CRntVector<UnkCloneOwner<{tag}>>, u32>*, "

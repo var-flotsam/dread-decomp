@@ -3,7 +3,7 @@
 // the pull-off timeline on the owner and listens for its end, and leaves the owner without a timeline state
 // when neither pull-off id is known to it. Names and layouts are placeholders.
 #include "base/math/Matrix44.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCollisionComponent.h"
@@ -73,7 +73,7 @@ struct UnkPullOffGrapplePoint_l82e2b8 {
     u8 source[0x28];              // 0xd0
     u32 state;                    // 0xf8
     u32 pad_0xfc;
-    base::UnkRefHandle attached;  // 0x100
+    base::CountedRef attached;  // 0x100
     UnkPullOffIds_l82e2b8* ids;   // 0x108
     UnkPullOffListener_l82e2b8 listener;  // 0x110
 
@@ -89,7 +89,7 @@ static inline void Resolve(UnkPullOffGrapplePoint_l82e2b8* self) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->attached, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->attached, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

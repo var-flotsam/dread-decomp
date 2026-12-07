@@ -4,7 +4,7 @@
 // tunable bounds and sends the camera its start request. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAbilityGhostAura.h"
@@ -105,8 +105,8 @@ struct UnkCooldownXEntityRef_l4d1548 {
         if (status == 1) {
             {
                 base::UnkRefPtrMember resolved = fn_7100353be8(source);
-                fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&entity),
-                              reinterpret_cast<const base::UnkRefHandle*>(&resolved));
+                fn_710031d208(reinterpret_cast<base::CountedRef*>(&entity),
+                              reinterpret_cast<const base::CountedRef*>(&resolved));
             }
             status = 2;
         }

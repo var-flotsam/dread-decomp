@@ -14,7 +14,7 @@
 
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
@@ -193,14 +193,14 @@ struct UnkCaterzillaLink_ovb0054 {
     u8 property[0x28];  // 0x8, a reflected property naming the actor
     u32 state;          // 0x30
     u8 pad_0x34[0x4];
-    UnkCaterzillaTargetRef_ovb0054* target;  // 0x38, a base::UnkRefHandle
+    UnkCaterzillaTargetRef_ovb0054* target;  // 0x38, a base::CountedRef
 
     UnkCaterzillaTargetRef_ovb0054* Target() {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(property);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&target),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&target),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
