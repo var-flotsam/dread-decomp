@@ -101,7 +101,7 @@ void fn_7100ad2fb0(ErasedValueVector* self, const ErasedValueVector* other) {
     self->count = 0;
     self->capacity = 0;
     self->step = other->step;
-    self->field_0x14 = other->field_0x14;
+    self->grow_on_access = other->grow_on_access;
     self->flags = other->flags;
     self->allocator = other->allocator;
 
@@ -185,7 +185,7 @@ void ConstructValueArrayFromSeparatedText(ErasedValueVector* self, const CRntStr
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;
-    self->field_0x14 = true;
+    self->grow_on_access = true;
     self->flags = 0xf;
     self->allocator = GetDefaultAllocator();
     u32 length = text->length;
