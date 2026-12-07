@@ -5392,7 +5392,7 @@ address,size,name,name_source,subsystem,status
 0x71004dfb6c,8,CDaivoAIComponent::refl_Equals,reflection,game/ai,O
 0x71004dfb74,8,CDaivoAIComponent::refl_Hash,reflection,game/ai,O
 0x71004dfb7c,28,CDaivoAIComponent::refl_TypeOf,reflection,game/ai,O
-0x71004dfb98,308,CDaivoAIComponent::refl_Construct,reflection,game/ai,U
+0x71004dfb98,308,CDaivoAIComponent::refl_Construct,reflection,game/ai,O
 0x71004dfccc,12,CDaivoAIComponent::refl_Destroy,reflection,game/ai,O
 0x71004dfce0,160,fn_71004dfce0,unknown,game/ai?,O
 0x71004dfd80,4,CCharClassDaivoSwarmControllerComponent::refl_AddAttributes,reflection,game/characters,O

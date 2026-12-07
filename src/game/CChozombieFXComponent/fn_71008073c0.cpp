@@ -3,10 +3,10 @@
 // component's handler runs. Names and layouts are placeholders.
 #include <new>
 
+#include "base/FixedVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CComponent.h"
-#include "game/UnkFixedVector_l808234.h"
 #include "game/UnkModel.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU315.h"
@@ -41,7 +41,7 @@ static_assert(sizeof(UnkChozombieTrail_l8073c0) == 0x40, "trail size");
 
 struct UnkChozombieFX_l8073c0 {
     u8 pad_0x0[0x50];
-    UnkFixedVector_l808234<UnkChozombieTrail_l8073c0, 10> trails;  // 0x50
+    base::FixedVector<UnkChozombieTrail_l8073c0, 10> trails;  // 0x50
 };
 
 // The model's scene node (its base at +0x8).

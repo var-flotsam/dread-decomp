@@ -1501,7 +1501,7 @@ address,size,name,name_source,subsystem,status
 0x7100e56014,56,fn_7100e56014,unknown,engine/reflection?,O
 0x7100e5604c,8,"base::reflection::CollectionTypeMapper<base::global::CRntSmallDictionary<base::global::CStrId, SGeoData>>::Count",reflection,engine/reflection,O
 0x7100e56054,4,fn_7100e56054,unknown,engine/reflection?,O
-0x7100e56058,400,fn_7100e56058,unknown,engine/reflection?,U
+0x7100e56058,400,fn_7100e56058,unknown,engine/reflection?,O
 0x7100e561e8,4,fn_7100e561e8,unknown,engine/reflection?,O
 0x7100e561ec,124,fn_7100e561ec,unknown,engine/reflection?,O
 0x7100e56268,20,fn_7100e56268,unknown,engine/reflection?,O

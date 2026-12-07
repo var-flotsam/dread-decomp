@@ -5122,7 +5122,7 @@ address,size,name,name_source,subsystem,status
 0x71006d387c,8,CCharClassTakumakuAIComponent::refl_Equals,reflection,game/characters,O
 0x71006d3884,8,CCharClassTakumakuAIComponent::refl_Hash,reflection,game/characters,O
 0x71006d388c,28,CCharClassTakumakuAIComponent::refl_TypeOf,reflection,game/characters,O
-0x71006d38a8,148,CCharClassTakumakuAIComponent::refl_Construct,reflection,game/characters,U
+0x71006d38a8,148,CCharClassTakumakuAIComponent::refl_Construct,reflection,game/characters,O
 0x71006d393c,12,CCharClassTakumakuAIComponent::refl_Destroy,reflection,game/characters,O
 0x71006d3948,20,base::reflection::ValueOps<CCharClassTakumakuAIComponent::ESubspecies>::Equals,reflection,engine/reflection,O
 0x71006d395c,8,base::reflection::ValueOps<CCharClassTakumakuAIComponent::ESubspecies>::Hash,reflection,engine/reflection,O

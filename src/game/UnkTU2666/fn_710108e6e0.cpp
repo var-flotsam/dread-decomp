@@ -59,7 +59,7 @@ struct UnkPreset_l08e6e0 {
                 fn_710001737c(r);
         }
     }
-    UnkStrIdPathResource* Resource() { return reinterpret_cast<UnkStrIdPathResource*>(this); }
+    base::core::CAssetLink* Resource() { return reinterpret_cast<base::core::CAssetLink*>(this); }
     bool IsSet() const {
         return id.data != &g_string_pool->empty && path.data != &g_file_path_pool->empty;
     }

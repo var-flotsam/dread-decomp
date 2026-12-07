@@ -28,7 +28,7 @@ struct UnkDropSharedPtr_ovb0046 {
 };
 
 struct UnkDropPath_ovb0046 {
-    UnkStrIdPathResource value;
+    base::core::CAssetLink value;
     ~UnkDropPath_ovb0046() {
         fn_7100027044(&value);
         if (UnkCountedResource* r = value.resource) {

@@ -4,4 +4,8 @@
 // 0x71001b4aac-0x71001b76ec). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "types.h"
+
+struct UnkBillboard;
+
 void fn_71001b7128(void* target, void* resource, u32 index);
+void fn_71001b4de8(UnkBillboard* self);

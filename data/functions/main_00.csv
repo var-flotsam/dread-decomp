@@ -5613,7 +5613,7 @@ address,size,name,name_source,subsystem,status
 0x71000ee9fc,232,fn_71000ee9fc,unknown,engine/reflection?,O
 0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,U
 0x71000eed30,332,fn_71000eed30,unknown,engine/reflection?,O
-0x71000eee7c,264,fn_71000eee7c,unknown,engine/reflection?,U
+0x71000eee7c,264,fn_71000eee7c,unknown,engine/reflection?,m
 0x71000eef84,212,fn_71000eef84,unknown,engine/reflection?,O
 0x71000ef058,428,fn_71000ef058,unknown,engine/reflection?,O
 0x71000ef204,384,base::reflection::refl_InitType<base::serialization::EDeserializeCollectionElementMode>,reflection,engine/reflection,O

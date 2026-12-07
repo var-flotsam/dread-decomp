@@ -4,6 +4,7 @@
 // method's result. Names and layouts are placeholders.
 #include <new>
 
+#include "base/FixedVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
@@ -28,36 +29,6 @@ void fn_71001494f8(void* slot, u32 kind, u32 mode, CFilePathStrId* path, u32 fla
 // The component's own model's path (a static of this unit).
 __attribute__((visibility("hidden"))) extern CFilePathStrId g_unk_7172722260;
 
-// A vector with a fixed capacity, its elements stored in place after the count.
-template <class T, u32 N>
-struct UnkFixedVector_l808234 {
-    u32 count;
-    u8 storage[sizeof(T) * N];
-
-    UnkFixedVector_l808234() : count(0) {}
-
-    T* items() { return reinterpret_cast<T*>(storage); }
-
-    // The element at `i`, default-constructing the ones up to it when the vector is shorter.
-    T& At(u32 i) {
-        u32 n = i + 1;
-        if (n > count) {
-            for (u32 j = count; j < n; ++j)
-                new (&items()[j]) T();
-            count = n;
-        }
-        return items()[i];
-    }
-
-    void Clear() {
-        for (u32 i = 0; i < count; ++i)
-            items()[i].~T();
-        count = 0;
-    }
-
-    ~UnkFixedVector_l808234() { Clear(); }
-};
-
 struct UnkPlanktonPoint_l808234 {
     u8 data[0xc];
 };
@@ -69,7 +40,7 @@ struct UnkPlanktonEmitter_l808234 {
     u32 field_0x14;  // unset in the original
     UnkModel* model = nullptr;  // 0x18
     u64 field_0x20 = 0;
-    UnkFixedVector_l808234<UnkPlanktonPoint_l808234, 34> points;  // 0x28
+    base::FixedVector<UnkPlanktonPoint_l808234, 34> points;  // 0x28
     u32 field_0x1c4 = 0;
     bool field_0x1c8 = false;
     bool field_0x1c9 = false;
@@ -96,7 +67,7 @@ struct UnkPlanktonFX_l80ca2c {
     ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x30];
     CFilePathStrId path_0x48;
-    UnkFixedVector_l808234<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
+    base::FixedVector<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
     u8 pad_0x1274[0x4c];
     UnkModel* model;  // 0x12c0
 };

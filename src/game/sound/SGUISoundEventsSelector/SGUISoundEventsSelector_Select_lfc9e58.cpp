@@ -6,7 +6,7 @@
 #include "game/UnkTU32.h"
 #include "types.h"
 
-struct UnkStrIdPathResource;
+namespace base::core { class CAssetLink; }
 struct UnkIdPair;
 
 
@@ -105,8 +105,8 @@ UnkSoundEventRecord fn_7100fc9e58(UnkSelector* self, const u64& key, const UnkSo
             if (record == &candidate->values[candidate->count])
                 continue;
             best.score = score;
-            fn_7100027118(reinterpret_cast<UnkStrIdPathResource*>(&best.record),
-                          reinterpret_cast<UnkStrIdPathResource*>(record));
+            fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(&best.record),
+                          reinterpret_cast<base::core::CAssetLink*>(record));
         }
     }
     return best.record;

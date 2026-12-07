@@ -70,9 +70,9 @@ struct CDrop {
     u8 mode : 2;
     u8 field_0x49c_2 : 6;
     // Its three models (fn_7100e2a034 and fn_7100e2a734 point them at paths), released with fn_7100026f70.
-    UnkStrIdPathResource field_0x4a0;
-    UnkStrIdPathResource field_0x4b8;
-    UnkStrIdPathResource field_0x4d0;
+    base::core::CAssetLink field_0x4a0;
+    base::core::CAssetLink field_0x4b8;
+    base::core::CAssetLink field_0x4d0;
     bool field_0x4e8;
 
     // Vtable slot 0x38, called once the drop is filled in.

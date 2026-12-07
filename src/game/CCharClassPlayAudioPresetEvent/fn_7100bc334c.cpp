@@ -26,7 +26,7 @@ struct UnkPathRefBase {
 
     __attribute__((always_inline)) ~UnkPathRefBase() {
         vtable = Vtable + 0x10;
-        fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&b));
+        fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&b));
     }
 };
 
