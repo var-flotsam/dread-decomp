@@ -19,6 +19,7 @@
 #include "game/sound/SGUISoundEventsSelector.h"
 #include "game/UnkTU2564.h"
 #include "types.h"
+#include "game/UnkMapNameId.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
@@ -27,25 +28,6 @@ using base::global::StringPoolEntry;
 struct UnkStateKey;
 struct UnkEnumType;
 extern UnkEnumType g_unk_71729f0240;
-
-// The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
-// and is released like a CStrId.
-struct UnkMapNameId {
-    StringPoolEntry* data;
-
-    UnkMapNameId() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkMapNameId() { reinterpret_cast<CStrId*>(this)->Reset(); }
-    // Releases the string held and takes the one `id` holds, leaving `id` empty.
-    UnkMapNameId& operator=(CStrId&& id) {
-        reinterpret_cast<CStrId*>(this)->ReleaseAndTake(id);
-        return *this;
-    }
-};
 
 UnkMapNameId CGlobalMapComposition_GetMapNameIdForId(const CStrId& scenario) {
     UnkMapNameId result;

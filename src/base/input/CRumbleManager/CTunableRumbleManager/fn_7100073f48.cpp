@@ -9,43 +9,14 @@
 #include "game/UnkTU50.h"
 #include "game/operator_new.h"
 #include "types.h"
+#include "game/UnkHandleTarget.h"
+#include "base/UnkFileHashMap.h"
 
 struct UnkRumbleManager;
 
 using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
 
-struct UnkFileHashNode {
-    FileKey key;
-    u8 unk_0x8[0x8];
-    // Union members: the original reloads them after each link store.
-    union {
-        UnkFileHashNode* next;  // list order
-    };
-    union {
-        UnkFileHashNode* prev;
-    };
-    UnkFileHashNode* chain;  // bucket chain
-};
-
-struct UnkFileHashMap {
-    base::IAllocator* allocator;
-    u32 field_0x8;
-    u32 count;
-    UnkFileHashNode** buckets;
-    u32 field_0x18;
-    u32 bucket_count;
-    u8 unk_0x20[0x18];
-    UnkFileHashNode* tail;
-    UnkFileHashNode* head;
-};
-
 void* fn_71000741d4(UnkFileHashMap* m, const FileKey* key);
-
-// A handle to a playing rumble: current while the target's serial is the handle's.
-struct UnkHandleTarget {
-    void* field_0x0;
-    u64 field_0x8;
-};
 
 // A loaded rumble file: its resource and its path (the cache's key).
 struct UnkRumbleFile_l073f48 {

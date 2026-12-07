@@ -3,33 +3,9 @@
 // Erase unlinks the node for `key` from its bucket chain and the list, releases the key and frees the
 // node, returning the next node in list order. Names and fields are placeholders.
 #include "base/UnkCloneHelpers.h"
+#include "base/UnkFileHashMap.h"
 
 using FileKey = base::UnkStrIdMemberOf<g_file_path_pool>;
-
-struct UnkFileHashNode {
-    FileKey key;
-    u8 unk_0x8[0x8];
-    // Union members: the original reloads them after each link store.
-    union {
-        UnkFileHashNode* next;  // list order
-    };
-    union {
-        UnkFileHashNode* prev;
-    };
-    UnkFileHashNode* chain;  // bucket chain
-};
-
-struct UnkFileHashMap {
-    base::IAllocator* allocator;
-    u32 field_0x8;
-    u32 count;
-    UnkFileHashNode** buckets;
-    u32 field_0x18;
-    u32 bucket_count;
-    u8 unk_0x20[0x18];
-    UnkFileHashNode* tail;
-    UnkFileHashNode* head;
-};
 
 static inline UnkFileHashNode* Erase(UnkFileHashMap* m, const FileKey* key) {
     using Node = UnkFileHashNode;

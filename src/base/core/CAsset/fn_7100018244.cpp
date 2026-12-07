@@ -5,26 +5,12 @@
 
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "base/UnkPathIdPairMap_b45a1.h"
 #include "types.h"
 
 using base::global::StrIdBase;
 using base::global::StringPoolEntry;
 using base::global::StringPool;
-
-struct UnkIdPathValue_b45a1 {
-    StringPoolEntry* id;
-    StringPoolEntry* path;
-};
-
-struct UnkPathIdPairMap_b45a1 {
-    UnkIdPathValue_b45a1* values;
-    StringPoolEntry** keys;
-    u32 count;
-    u32 capacity;
-    u32 step;
-    u32 flags;
-    base::IAllocator* allocator;
-};
 
 // A string id of the given pool as the map moves it: a move takes the string and leaves the
 // pool's empty one; the destructor releases it.
