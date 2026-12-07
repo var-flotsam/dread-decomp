@@ -232,6 +232,58 @@ class Definitions(unittest.TestCase):
                 self.assertEqual(gen_lift.defined_outside(Path(tmp) / "src" / "lifted"),
                                  {0x710000051C, 0x7100000600, 0x7100001714})
 
+    def test_generated_definitions_under_listed_names(self):
+        """A generator defines a function under the name data/functions/ gives it, with no address in the text
+        (a reflection role name, T::refl_Construct): in a generated directory it counts as defined, whether
+        written qualified (the declared form), inside a namespace of the class's name (the namespace form) or
+        by a getter macro; a declaration, a hand-written source and a name the list doesn't hold do not."""
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            gen = Path(tmp) / "src" / "reflection"
+            gen.mkdir(parents=True)
+            (gen / "a.cpp").write_text(
+                "void CFoo::refl_Construct(void* obj) {}\n"                         # declared form
+                "void CFoo::refl_Destroy(void* obj);\n"                              # a declaration only
+                "namespace CBar {\n"
+                "s32 refl_Hash() { return -1; }\n"                                    # namespace form
+                "void refl_AddFields(CClass* cls) {\n    Other(cls);\n}\n"
+                "void refl_Construct(void* obj);\n"                                   # declared, not defined
+                "}  // namespace CBar\n"
+                "namespace CQux { const CClass* refl_GetClass(); }\n"                 # a one-line declaration
+                "DREAD_REFLECTED_CLASS(CBar, CFoo);\n"                                # getter and descriptor
+                "DREAD_REFLECTED_DESCRIPTOR(CBaz);\n"
+                "void CUnlisted::refl_Construct(void* obj) {}\n", encoding="utf-8")
+            hand = Path(tmp) / "src" / "game"
+            hand.mkdir(parents=True)
+            (hand / "b.cpp").write_text("void CHand::refl_Construct(void* obj) {}\n", encoding="utf-8")
+            listed = {"CFoo::refl_Construct": 0x7100000010, "CFoo::refl_Destroy": 0x7100000020,
+                      "CBar::refl_Hash": 0x7100000030, "CBar::refl_AddFields": 0x7100000040,
+                      "CBar::refl_Construct": 0x7100000050, "CQux::refl_GetClass": 0x7100000060,
+                      "CBar::refl_GetClass": 0x7100000070, "CBar::refl_InitClass": 0x7100000080,
+                      "CBaz::refl_InitClass": 0x7100000090, "CHand::refl_Construct": 0x71000000a0,
+                      "refl_Hash": 0x71000000b0}
+            with mock.patch.object(gen_lift, "ROOT", Path(tmp)), mock.patch.object(gen_lift, "_MAPPED_NAMES", {}), \
+                    mock.patch.object(gen_lift, "_LISTED_NAMES", listed):
+                self.assertEqual(gen_lift.defined_outside(Path(tmp) / "src" / "lifted"),
+                                 {0x7100000010, 0x7100000030, 0x7100000040, 0x7100000070, 0x7100000080,
+                                  0x7100000090})
+
+    def test_listed_names_leave_out_placeholders_and_shared_names(self):
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp) / "data" / "functions"
+            d.mkdir(parents=True)
+            (d / "main_00.csv").write_text(
+                "address,size,name,name_source,subsystem,status\n"
+                "0x7100000010,4,CFoo::refl_Hash,reflection,game,O\n"
+                "0x7100000020,4,fn_7100000020,unknown,game,U\n"
+                "0x7100000030,4,Twice,inferred,game,U\n"
+                "0x7100000040,4,Twice,inferred,game,U\n", encoding="utf-8")
+            with mock.patch.object(gen_lift, "ROOT", Path(tmp)), mock.patch.object(gen_lift, "_LISTED_NAMES", None):
+                self.assertEqual(gen_lift.listed_names(), {"CFoo::refl_Hash": 0x7100000010})
+
 
 if __name__ == "__main__":
     unittest.main()
