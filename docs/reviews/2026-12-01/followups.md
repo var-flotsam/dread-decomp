@@ -180,7 +180,7 @@ their files still existing.
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
   #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
 - **Reflection blockers:** as of 2026-12-06 after #1043, items (ac), (bh), (bl), (bm) and (bn)
-  (`reflection-declared` failed its fourth read, #1036; a fifth is running).
+  (`reflection-declared` failed its fourth read, #1036, and passed the fifth, #1044).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
@@ -480,8 +480,8 @@ their files still existing.
     **Since (#1030 to #1043):** `tools/refl_families.py --version 2.1.0` on `main` after #1043:
     `reflection-declared` 9,152 functions (1,037,972 bytes), `reflection-open` 7,881 (1,034,732),
     `reflection-functions` 135 (433,900), `reflection-undeclared` 5,052 (864,820), `reflection-other` 3,996
-    (1,194,208); 26,216 in all. The fourth read failed (item (bn)), so `reflection-declared` no longer counts
-    toward the headline: **18.62%** (`progress.py --quality`). Items (bl), (bm).
+    (1,194,208); 26,216 in all. The fourth read failed and the fifth passed (item (bn)); headline: see the
+    handoff's progress block (`progress.py --quality`). Items (bl), (bm).
     **Since (#1023 to #1028): no change in the counts.** Three layouts and two renames moved the first
     placeholder in reach of the large groups without freeing any function (item (bh)); `reflection-declared`
     stays 7,562 and `reflection-open` 3,018 (each pull request's census, before and after). No commit touched
@@ -887,11 +887,25 @@ their files still existing.
     (2) `behaviortree::CBehavior::status`, a name its own evidence did not support, reaching every behaviour-tree
     class. **Fixes:** #1039 (the member is now `kind`, type `behaviortree::BehaviorKind`, inferred; this
     replaces #1026's note, item (aw)) and #1041 (all 238 named enums declared with registered values and
-    descriptor types: `data/reflection_enum_values.csv`; 208 `s32`, 30 `u32`). A **fifth read (seed
-    2026120605) is running on the tree after #1042; its pull request records the verdict.** Until a read passes,
-    `reflection-declared` does not count toward the headline (`progress.py --quality` now prints it as read and
-    failed). The generators changed after #1036 (#1041: `gen_types.py`, `gen_classes.py`, `gen_clones.py`; #1042:
-    `gen_reflection.py`, `gen_classes.py`), so an older pass would be stale by rule anyway. Close calls #1036 did not count: `CFilePathStrId.h` also
+    descriptor types: `data/reflection_enum_values.csv`; 208 `s32`, 30 `u32`). **The fifth read passed
+    (#1044): 20 of 20, seed 2026120605, population 9,152, generator commit 2dec55205c06** (an independent
+    subagent; the tree after #1042). It judged both fixes sound. **Other readings it gives:** 14 of 20 if a
+    member that only constructors write and nothing reads must be a documented unknown (`CBehavior::kind`,
+    reached by 6 of the 20, would fail, as `CActorComponentDef::field_0x21` is treated); 0 of 20 if a generated
+    source's own header comment counts against its functions; 20 of 20 if a member counts only where the
+    function's code touches it. **Open from it, not counted by the reader:** (a) every `src/reflection/`
+    file's opening comment says each class's functions sit in a namespace of its name with a getter and
+    `T::refl_InitClass`, which is untrue for declared classes (their functions are the class's static members and
+    the descriptor constructor is `CClass::CClass<T::refl_Description>`); the fix belongs in
+    `tools/gen_reflection.py`, which also makes the pass stale by rule, so batch it with other generator changes.
+    (b) The stricter reading above: a fix would make `kind` a documented unknown in `data/class_members.csv` and
+    `data/documented_unknowns.csv` and drop `BehaviorKind.h` until a reader turns up (a call for the owner or the
+    coordinator; #1044 judged distinct constants per class a meaning that supports the name). Its other notes:
+    `behaviortree::SStatus` is a namespace holding `enum class Enum`; `StringPoolStorage`'s aligned storage; the
+    generated headers' line about `pad_` arrays, present where a class has none; comments naming address-form
+    functions or `Unk` paths in `ComponentFunction.h`, `ComponentMessage.h`, `CRntFile.h`, `StrIdVector.h`.
+    `reflection-declared` counts toward the headline again while no generator commit follows 2dec55205c06
+    (`progress.py --quality`). Close calls #1036 did not count: `CFilePathStrId.h` also
     declares `fn_710001a270` (not reached), `AnimTime.h`'s comment names `src/game/UnkAnimTime.cpp` and unit 1730,
     `StringPoolStorage`'s aligned storage; #1039 looked at the first two and left both (the function is matched
     and about 30 sources and 15 drafts call it through that header; the file and unit exist).

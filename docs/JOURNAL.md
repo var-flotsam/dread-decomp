@@ -96,6 +96,7 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 - A reflected class nested in another (`X::Y`, the `CTunable*` pairs) is declared as `class Y;` in X's body and defined in `include/reflected/X/Y.h` as `class X::Y`, which includes X's header; no header carries an address. A declared class's statics (`refl_fields_added`, `refl_tunable`, `refl_RegisterTunable`) are declared at the unit's scope with asm labels, not in a namespace of the class's name (an unnamed namespace would give them internal linkage). A deprecated field line (offset `0xffffffff`) no longer keeps its class in the namespace form. A field class held by value takes its getter from the declared class (`with_declared_field_classes`), so such a class needs no `data/class_scope.csv` hold-back (session log, #1030, #1031, #1033, #1042).
 - Two generator changes together can declare classes neither declares alone: after merging main into a generator branch, regenerate and run `gen_classes.py --check` (#1033's description records two more classes declared once #1032 was merged in). `verify.py --regen` needs `gen_types` in its list when classes become declared, or their pointer-type getters' named forms fall out of `data/functions` and those functions fall to `U`; a regenerate on Windows can rewrite `src/reflection_types/` with line endings only, restored from HEAD (session log, #1033, #1035, #1038, #1040).
 - Turning a pad into typed `field_0x..` members frees no function: a placeholder member holds a function in `reflection-open` exactly as a pad does (`CCharClassAttack`'s six pads, #1038; `CCharClassWeaponMovement`'s two, #1040, each left one or more `field_0x..`). Naming `CAttack::field_0x14` (`waiting_for_track`, #1034) freed 8 functions, not the hundreds expected, because each of the 41 declared subclasses has its own `pad_0x28`. `CAttack`'s slot 13 is the over-check the attack component's update polls; `fn_7100360b84` (CAttack's start check) reads nearly all of `CCharClassAttack`; `fn_7100d4bc00` parses a collision-layer name list into a mask; properties registered through invokers (offset `0xffffffff` in `reflection_fields.csv`) are placed from their getter invoker's returned address (session log, #1032, #1034, #1038, #1040).
+- The fifth read of `reflection-declared` passed, 20 of 20 (seed 2026120605, population 9,152, generator commit 2dec55205c06), after #1039 and #1041 fixed the fourth's two failures. Under a stricter reading `CBehavior::kind` (constants only constructors write) would have to be a documented unknown (14 of 20), and every generated `src/reflection/` file's opening comment still describes the namespace form, untrue for declared classes: fix in `tools/gen_reflection.py` (session log, #1044).
 - A hand-written source that reads a generated member through a view of another type must read every use through the same accessor: a mix of the member's own type and the view lets the compiler fold the field's address once and changes the loads (`CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider`, #1032). `base::global::UnkNameHash` is now `PrecomputedHash`, the tag that selects `CName(tag, u64 h)` (#1037) (session log).
 
 **Transform nodes and math**
@@ -323,7 +324,59 @@ log, or a "work log item", whose entry is not in this file means the same sectio
 
 ## Session log (newest first)
 
-<!-- journal_sync: through 12f61eff917ac89ccdcf40db52517017e23ef764 -->
+<!-- journal_sync: through 802fe3add58e80c97b0d5bd588346608fa1fec0f -->
+
+**Record the fifth 2026-12-06 read of reflection-declared: pass, 20 of 20 (#1044, 2026-12-06).**
+
+Records one independent sampled read of the `reflection-declared` sub-family in `data/family_reads.csv` (seed 2026120605, generator commit 2dec55205c06). Nothing else changes.
+
+**Verdict: pass, 20 of 20** under the primary reading (`tools/refl_families.py`'s reach: the function's own text, the class and its whole base chain, members held by value transitively, the types a declaration names, inline code the text names or implies). Population: 9,152 functions.
+
+The previous read (seed 2026120604) failed on two shared pieces. Both are fixed:
+- The opaque reflected enums: `EFXType` and `ELinkType` are now generated with every registered value (`include/reflected/EFXType.h`, `ELinkType.h`), and nested enums get their values in the host class (`IPath::EType`, reached by `IPath::refl_Equals`).
+- `behaviortree::CBehavior`'s member at 0x28 is now `kind`, of type `behaviortree::BehaviorKind` (`include/game/behaviortree/BehaviorKind.h`). Its enumerators are the five base classes whose constructors store them. The comment states that evidence, that no reader is known, and why the values are not `SStatus::Enum`'s.
+
+### The sample
+
+| File | Function | Verdict | Note |
+|---|---|---|---|
+| CCharClassFXCrazyTrack.cpp | refl_AddAttributes | pass | two named attributes; CTrack's cls/start/end |
+| CCharClassHangableGrappleSurfaceComponent.cpp | refl_CopyAssign | pass | chain to CActorComponentDef clean; field_0x21 documented |
+| ICharClassFXSetAutoManagedEvent.cpp | refl_GetClass | pass | CEvent's TEventPropsFlags; CStrId member |
+| CCharClassIgnoreHangTrack.cpp | refl_Equals | pass | memberless track |
+| CCharClassCooldownXBossWeakPointLifeComponent.cpp | CClass::CClass<…::refl_Description> | pass | CDamageSourceFactor by value, all f32 |
+| CCharClassEmmyVisionConeOnTrack.cpp | refl_Equals | pass | memberless track |
+| CShowPopUpCompositionLogicAction.cpp | refl_Destroy | pass | CRntVector<CStrId> member; CTriggerLogicAction's entity |
+| CCharClassCrazyTrack.cpp | refl_GetClass | pass | memberless track |
+| CCharClassMagnetHuskSetBreakableEvent.cpp | refl_AddAttributes | pass | CName member; its PrecomputedHash tag commented as ours |
+| CCharClassIgnoreMorphballTrack.cpp | refl_AddFields | pass | empty |
+| behaviortree_CTimeBetweenImpactsGreaterThan.cpp | refl_AddAttributes | pass | empty; CBaseCondition's SStatus::Enum members, CBehavior::kind |
+| CCharClassScourgeExtendTongueTrack.cpp | refl_GetClass | pass | memberless track |
+| behaviortree_CIdleAction.cpp | refl_GetClass | pass | bool member; CBehavior::kind |
+| CCharClassAlternativeActionPlayEvent.cpp | refl_AddFields | pass | three fields by offsetof, named defaults |
+| IPath.cpp | refl_Equals | pass | root; nested EType with values |
+| behaviortree_CFollowRouteAction.cpp | CClass::CClass<…::refl_Description> | pass | through CBaseAction |
+| behaviortree_CDaivoEnoughAttackSpaceCondition.cpp | refl_CopyAssign | pass | through CBaseCondition |
+| behaviortree_CEmmyStateAction.cpp | refl_AddAttributes | pass | empty; abstract |
+| CCharClassAllowSlowDownDutingGrabTrack.cpp | refl_Hash | pass | memberless track |
+| behaviortree_CKreepStoreHomePosAction.cpp | refl_GetClass | pass | through CBaseAction |
+
+15 of the 20 reach documented unknowns: IAllocator's five slots and BlockPool's overrides; 9 of them also reach `CVariable::field_0xa9` and `CFunction::field_0xb1`/`vf_0x20`; 2 reach `CActorComponentDef::field_0x21`. Each has its comment, and none fails a function.
+
+### Readings another reader could take
+
+- **Primary (20 of 20):** what the rule's reach takes in, judged by CLAUDE.md's test.
+- **14 of 20** if a member that only constructors write and nothing reads must be a documented unknown. On that reading `CBehavior::kind`, reached by the 6 behaviour-tree functions, fails, since `CActorComponentDef::field_0x21` (a constant `true`, also never read) is treated that way. I judged distinct constants per class a meaning that supports the name and the enumerators. A fix on that reading would make `kind` a documented unknown in `data/class_members.csv` and `data/documented_unknowns.csv` (and drop `BehaviorKind.h`) until a reader turns up.
+- **0 of 20** if a generated source's own header comment counts against its functions. Every `src/reflection/` file opens with a comment saying each class's functions sit in a namespace of its name, with a getter and `T::refl_InitClass`. For the declared form this is untrue: the functions are the class's static members, and the descriptor constructor is `CClass::CClass<T::refl_Description>`. The comment is outside each function's own text, so I did not count it. Fix: `tools/gen_reflection.py` should write a header comment for the declared form.
+- **20 of 20** if a member counts only where the function's code touches it.
+
+### Noted, not counted
+
+- `behaviortree::SStatus` is written as a namespace holding `enum class Enum`.
+- `StringPoolStorage`'s aligned storage.
+- The generated headers' line about `pad_` arrays, present even where a class has none.
+- Comments that name address-form functions or `Unk` paths in `ComponentFunction.h`, `ComponentMessage.h`, `CRntFile.h` and `StrIdVector.h` (comments only).
+- In the sampled files, outside the sampled functions: an `asm` label and a bare-offset `AddReflectedField` in `CShowPopUpCompositionLogicAction::refl_AddFields`, and `unk_statics` padding in the `CKreepStoreHomePosAction` source. These are other functions of those files, in other sub-families.
 
 **Briefs K to O for the Duet credit ending 2026-12-08 (#1043, 2026-12-06).**
 
