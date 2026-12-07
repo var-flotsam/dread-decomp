@@ -8,7 +8,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -255,13 +255,13 @@ struct UnkSetElem_b0220 {
     u32 list_flags;
     base::IAllocator* list_allocator;
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
 
     ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
 
     // The assignment moves from `other`: its list is emptied and its owner released.
     void MoveAssign(UnkSetElem_b0220& other) {
-        base::UnkRefHandle* src = &other.owner;
+        base::CountedRef* src = &other.owner;
         fn_710031d208(&owner, src);
         ErasedValueVector* list = other.List();
         field_0x30 = other.field_0x30;
@@ -317,14 +317,14 @@ struct UnkHandleSource_b0220 {
     void* vtable;
     u8 items[0x28];             // 0x8
     u32 state;                  // 0x30
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     // The handle, resolved from the source once (state 1 becomes 2).
     void Resolve() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(&items);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

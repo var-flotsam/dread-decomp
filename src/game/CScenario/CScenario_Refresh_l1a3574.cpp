@@ -1,7 +1,7 @@
 // CScenario unit: for the layer `index` of a scenario, finds the entry stored under `*key`, walks its links
 // from the last to the first, resolves each pending link to an actor and, for every live one, takes it off
 // the scenario's lists and registers it with the game manager. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection.h"
 #include "game/CScenario.h"
 #include "game/UnkGameManager.h"
@@ -90,8 +90,8 @@ u64 fn_71011a3574(UnkScenarioLayer_l1a3574* layers, u32 index, UnkScenarioKey_l1
         if (link->state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(link->member);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link->target),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link->target),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             link->state = 2;
         }

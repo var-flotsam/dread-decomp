@@ -3,7 +3,7 @@
 // unless an equal element is already there, then clears a flag pair. Names and layouts are
 // placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/UnkCallbackSetVector.h"
 #include "game/UnkTU2702.h"
@@ -21,8 +21,8 @@ static_assert(__builtin_offsetof(UnkAIObject_l0f9e2c, field_0x13d0) == 0x13d0, "
 
 // The set's copy assignment: shares the owner and copies the count and the callbacks.
 inline void AssignSet(UnkCallbackSet_7101a20950& dst, const UnkCallbackSet_7101a20950& src) {
-    fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&dst.owner),
-                  reinterpret_cast<const base::UnkRefHandle*>(&src.owner));
+    fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.owner),
+                  reinterpret_cast<const base::CountedRef*>(&src.owner));
     dst.field_0x30 = src.field_0x30;
     fn_710023b29c(&dst.callbacks, &src.callbacks);
 }

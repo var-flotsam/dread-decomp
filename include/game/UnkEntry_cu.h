@@ -2,7 +2,7 @@
 
 // UnkEntry_cu: one definition for the 2 sources that each wrote it out. Name and layout are placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU1176.h"

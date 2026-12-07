@@ -5,7 +5,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
@@ -15,7 +15,7 @@ struct UnkDoorCallbackSet_la3b0c4 {
     void** vtable;
     ErasedValueVector callbacks;  // 0x8
     u32 state;                  // 0x30
-    base::UnkRefHandle owner;   // 0x38
+    base::CountedRef owner;   // 0x38
 
     // Constructs this as a copy of `other`.
     void ConstructFrom(const UnkDoorCallbackSet_la3b0c4& other) {

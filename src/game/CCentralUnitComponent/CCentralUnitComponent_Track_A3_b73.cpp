@@ -3,7 +3,7 @@
 // state 2; then, when the slot's target is `other` and that object tracks something (+0x220), re-hooks the
 // link at +0x768 (handle at +0x780) to it, as src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp
 // without setting the callback. Returns 1. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU437.h"
@@ -22,7 +22,7 @@ struct UnkCentralUnitTrack_A3_b73 {
     u8 field_0x440[0x28];
     u32 state;  // 0x468
     u8 pad_0x46c[4];
-    base::UnkRefHandle target;  // 0x470
+    base::CountedRef target;  // 0x470
     u8 pad_0x478[0x768 - 0x478];
     u8 link[0x18];           // 0x768
     UnkWeakRef handle;   // 0x780
@@ -32,7 +32,7 @@ u32 fn_7100773b74(UnkCentralUnitTrack_A3_b73* self, void* other) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->field_0x440);
-            fn_710031d208(&self->target, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state = 2;
     }

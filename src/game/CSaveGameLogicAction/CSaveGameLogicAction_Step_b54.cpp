@@ -6,7 +6,7 @@
 // (+0x10) through fn_7100dfaf88, in mode 0 through fn_7100dfd174 with 1 and an empty pair. Same reads as
 // src/game/CSaveSnapshotToCheckpointLogicAction/CSaveSnapshotToCheckpointLogicAction_Step_b53.cpp.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
@@ -54,14 +54,14 @@ struct UnkSaveGameAction_b54 {
     u8 source[0x28];                 // 0x28
     u32 state;                       // 0x50
     u8 pad_0x54[4];
-    base::UnkRefHandle handle;  // 0x58
+    base::CountedRef handle;  // 0x58
     bool flag;                  // 0x60
 
     const char* TargetName() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

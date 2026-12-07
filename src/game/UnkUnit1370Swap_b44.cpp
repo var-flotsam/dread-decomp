@@ -2,7 +2,7 @@
 // +0x60 and +0x98, the two refcounted handles at +0x8 and +0x10 (through fn_710031d208 and a
 // counted copy), the vectors at +0x78 and +0x84, and the weight at +0x90 becomes 1 - weight. Names
 // and layout are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "types.h"
 
 // A counted reference; the destructor decrements and tests in one step.
@@ -28,8 +28,8 @@ struct UnkBlendVec3_b44a2 {
 
 struct UnkBlend_b44a2 {
     u8 pad_0x0[0x8];
-    base::UnkRefHandle field_0x8;
-    base::UnkRefHandle field_0x10;
+    base::CountedRef field_0x8;
+    base::CountedRef field_0x10;
     u8 pad_0x18[0x48];
     u64 field_0x60;
     u8 pad_0x68[0x10];
@@ -45,8 +45,8 @@ void fn_71008c16e0(UnkBlend_b44a2* self) {
     self->field_0x60 = self->field_0x98;
     self->field_0x98 = w;
     {
-        base::UnkRefHandle* a = &self->field_0x8;
-        base::UnkRefHandle* b = &self->field_0x10;
+        base::CountedRef* a = &self->field_0x8;
+        base::CountedRef* b = &self->field_0x10;
         UnkRef_b44a2 old;
         old.ptr = nullptr;
         if (base::UnkRefCounted* p = b->ptr) {
@@ -54,7 +54,7 @@ void fn_71008c16e0(UnkBlend_b44a2* self) {
             old.ptr = p;
         }
         fn_710031d208(b, a);
-        fn_710031d208(a, reinterpret_cast<const base::UnkRefHandle*>(&old));
+        fn_710031d208(a, reinterpret_cast<const base::CountedRef*>(&old));
     }
     UnkBlendVec3_b44a2 v = self->field_0x78;
     self->field_0x78 = self->field_0x84;

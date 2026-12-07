@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -27,7 +27,7 @@ struct UnkBeamSetBase_l8aba1c {
 // A callback set with the refcounted owner it belongs to; its move constructor is out of line
 // (fn_71007b1928).
 struct UnkBeamSet_l8aba1c : UnkBeamSetBase_l8aba1c {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkBeamSet_l8aba1c(const UnkBeamSet_l8aba1c& other) {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

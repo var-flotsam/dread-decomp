@@ -10,7 +10,7 @@
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkValueFlag.h"
 #include "base/UnkValueString.h"
 #include "base/UnkValues2.h"
@@ -199,10 +199,10 @@ struct UnkCallbackSet {
     void* vtable;
     ErasedValueVector callbacks;
     u32 field_0x30;
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     __attribute__((always_inline)) UnkCallbackSet& operator=(const UnkCallbackSet& other) {
-        const base::UnkRefHandle* from = &other.owner;
+        const base::CountedRef* from = &other.owner;
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
         fn_710023b29c(&callbacks, &other.callbacks);

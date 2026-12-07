@@ -3,7 +3,7 @@
 // object (fn_7100405ba0), passes its slot 0x168 check and either has no part or the tunable allows
 // simultaneous Rinkas, hands the shot object the value at +0x14730 and `value` (fn_710066008c).
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CRntVector.h"
 #include "game/CAISmartObjectComponent.h"
@@ -58,8 +58,8 @@ inline void* CentralUnitLinkTarget_l405d58(UnkCallbackSet_7101a20950& link) {
     if (link.field_0x30 == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&link.owner),
-                          reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(reinterpret_cast<base::CountedRef*>(&link.owner),
+                          reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.field_0x30 = 2;
     }

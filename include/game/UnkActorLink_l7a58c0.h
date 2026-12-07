@@ -1,7 +1,7 @@
 #pragma once
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 
 // A lazily resolved reference to an actor: the reflected value naming it, the state (1: not yet resolved,
 // 2: resolved) and the handle.
@@ -14,5 +14,5 @@ struct UnkActorLink_l7a58c0 {
     ErasedValueVector source;     // 0x8
     u32 state;                  // 0x30
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 };

@@ -2,7 +2,7 @@
 // pointer, the callback-set array's push of a copy and its copy and move "set at index" slots, and the component's
 // destructor. Names and layouts are placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CChangeStateDoorsLogicAction.h"
@@ -233,7 +233,7 @@ struct UnkThermalValue_b0237 {
     u8 list[0x28];  // 0x8, an ErasedValueVector
     u32 field_0x30;
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
     u32 field_0x40;
 };
 static_assert(__builtin_offsetof(UnkThermalValue_b0237, field_0x40) == 0x40, "UnkThermalValue_b0237 layout");
@@ -263,7 +263,7 @@ UnkThermalSlot_b0237* fn_7100a94ac4(UnkThermalSlot_b0237* self, UnkThermalSlot_b
     *ThermalFirst(self) = value;
     UnkThermalValue_b0237* src = ThermalSecond(other);
     UnkThermalValue_b0237* dst = ThermalSecond(self);
-    const base::UnkRefHandle* src_handle = &src->handle;
+    const base::CountedRef* src_handle = &src->handle;
     fn_710031d208(&dst->handle, src_handle);
     dst->field_0x30 = src->field_0x30;
     fn_710023b29c(reinterpret_cast<ErasedValueVector*>(dst->list), reinterpret_cast<ErasedValueVector*>(src->list));
@@ -286,7 +286,7 @@ struct UnkSetElem_b0237 {
     u32 list_flags;
     base::IAllocator* list_allocator;
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     u32 field_0x40;
 
     ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
@@ -339,7 +339,7 @@ struct UnkSetVector_b0237 {
 void fn_7100a9514c(UnkSetVector_b0237* self, const u32* index, const UnkSetElem_b0237* value) {
     u32 i = *index;
     self->GrowTo(i);
-    const base::UnkRefHandle* src = &value->owner;
+    const base::CountedRef* src = &value->owner;
     UnkSetElem_b0237* e = &self->data[i];
     fn_710031d208(&e->owner, src);
     e->field_0x30 = value->field_0x30;
@@ -352,7 +352,7 @@ void fn_7100a952b8(UnkSetVector_b0237* self, const u32* index, UnkSetElem_b0237*
     u32 i = *index;
     self->GrowTo(i);
     UnkSetElem_b0237* data = self->data;
-    const base::UnkRefHandle* src = &value->owner;
+    const base::CountedRef* src = &value->owner;
     UnkSetElem_b0237* e = &data[i];
     fn_710031d208(&e->owner, src);
     ErasedValueVector* list = value->List();

@@ -5,7 +5,7 @@
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
@@ -39,7 +39,7 @@ struct UnkShootSetBase_l890010 {  // vtable g_unk_7101a20998
 // A callback set with the refcounted owner it belongs to.
 struct UnkShootSet_l890010 : UnkShootSetBase_l890010 {  // vtable g_unk_7101a33fa0
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     ~UnkShootSet_l890010() {
         if (base::UnkRefCounted* p = owner.ptr) {

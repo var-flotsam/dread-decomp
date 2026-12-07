@@ -8,7 +8,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -27,7 +27,7 @@ struct UnkGrowSetBase_ovb0126 {
 };
 
 struct UnkGrowSet_ovb0126 : UnkGrowSetBase_ovb0126 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkGrowSet_ovb0126() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

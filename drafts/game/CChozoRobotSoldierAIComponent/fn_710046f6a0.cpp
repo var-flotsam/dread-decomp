@@ -193,7 +193,7 @@ void fn_710046f6a0(UnkChozoRobotSoldierAI_l46f6a0* self) {
         if (link->state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(&link->callbacks);
-                fn_7100234f78(&link->handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(&link->handle, reinterpret_cast<const base::CountedRef*>(&ref));
             }
             link->state = 2;
         }

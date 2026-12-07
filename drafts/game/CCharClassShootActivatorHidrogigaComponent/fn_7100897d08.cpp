@@ -3,7 +3,7 @@
 // flags hold any of 0x08000400) up to the maximum (+0x4b0; 99% of it while the Hydrogiga's state is not 2),
 // when both the owner's and the linked object's entries are found and neither is busy; then plays the
 // charge timeline and notifies itself (vtable slot 0x1f0). Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -136,7 +136,7 @@ struct UnkHidrogigaActivator_l897d08 {
     u8 source[0x28];  // 0x588
     u32 state;  // 0x5b0
     u8 pad_0x5b4[4];
-    base::UnkRefHandle link;  // 0x5b8
+    base::CountedRef link;  // 0x5b8
     u8 pad_0x5c0[0x42];
     bool enabled;  // 0x602
 };
@@ -174,7 +174,7 @@ bool fn_7100897d08(UnkHidrogigaActivator_l897d08* self, UnkShot_l897d08* shot) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->source);
-            fn_710031d208(&self->link, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->link, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state = 2;
     }

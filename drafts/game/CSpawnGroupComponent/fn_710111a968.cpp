@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CSpawnGroupComponent.h"
 #include "game/UnkSpawnHolder.h"
@@ -22,7 +22,7 @@ struct UnkSpawnHolderBase_l11a968 {
 };
 
 struct UnkSpawnHolderEmpty_l11a968 : UnkSpawnHolderBase_l11a968 {
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     UnkSpawnHolderEmpty_l11a968() {
         vtable = &g_unk_7101cb2880[2];

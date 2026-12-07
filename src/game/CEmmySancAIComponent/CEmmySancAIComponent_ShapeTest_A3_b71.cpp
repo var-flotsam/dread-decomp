@@ -4,7 +4,7 @@
 // (fn_710023b580, as src/game/CBossAIComponent/fn_71003b0160.cpp) and the state moves to 2. Names and
 // layouts are placeholders. The original reads the actor twice; a relaxed atomic load (a plain ldr) keeps
 // the second read.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -55,7 +55,7 @@ struct UnkSancShapeComp_A3_b71 {
     u8 field_0x2a778[0x28];
     u32 state;
     u8 pad_0x2a7a4[4];
-    base::UnkRefHandle holder;
+    base::CountedRef holder;
 };
 
 struct UnkSancTunable_A3_b71 {
@@ -72,7 +72,7 @@ void CEmmySancAIComponent_WriteTunableIfOutsidePhase2HeatShape(UnkSancShapeComp_
     if (self->state == 1) {
         {
             UnkRefPtr reference = fn_710023b580(self->field_0x2a778);
-            fn_7100234f78(&self->holder, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->holder, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->state = 2;
     }

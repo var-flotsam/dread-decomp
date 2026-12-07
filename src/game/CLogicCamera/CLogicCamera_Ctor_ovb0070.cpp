@@ -2,7 +2,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"
 #include "game/CLogicCamera.h"
@@ -99,7 +99,7 @@ struct UnkCameraCallbackBase_ovb0070_0105263c : UnkCameraVtable_ovb0070 {
 
 // The callback set at the camera's +0x38 handle.
 struct UnkCameraCallbackSet_ovb0070 : UnkCameraCallbackBase_ovb0070_0105263c {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     // The move constructor (fn_7101052fd4): an empty set takes the other's owner, state and
     // callbacks; the other is left empty.

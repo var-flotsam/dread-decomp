@@ -4,7 +4,7 @@
 // and requests state 1 from the two state machines (+0x5e8, "none" 5; +0x100, "none" 8). Names and layouts are
 // placeholders.
 #include "../UnkSmRequest_A5_b73.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CAccessPointCommanderComponent.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"
@@ -48,7 +48,7 @@ struct UnkCommander_A5_b76 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x9d4;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
     bool started;
     u8 pad_0x9e1[0xa1c - 0x9e1];
     f32 field_0xa1c;
@@ -70,7 +70,7 @@ void fn_7100a6ab44(UnkCommander_A5_b76* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

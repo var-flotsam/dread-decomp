@@ -10,7 +10,7 @@
 // (fn_710021a0b4), the player's aim object (+0x2b0) gets the neutral colours (fn_71003440dc) and the
 // lazily created central-unit registry g_unk_71726bee10 is told (fn_7100ddbb7c). Names and layouts
 // are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/CVector4D.h"
@@ -66,7 +66,7 @@ struct UnkEmmyEntry_afc : base::UnkRefCounted {
 };
 
 struct __attribute__((packed, aligned(4))) UnkEmmyEntryPtr_afc {
-    base::UnkRefHandle h;
+    base::CountedRef h;
 };
 
 struct UnkEmmyList_afc {

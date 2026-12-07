@@ -3,7 +3,7 @@
 // for it in the table's second array (12 bytes per entry). Entries in state 1 are first reset: their
 // handle is replaced by a fresh one and the state becomes 2. When no entry is found the result is
 // the default value.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -17,7 +17,7 @@ struct UnkEntry_7100473a08 {
     u8 field_0x8[0x28];
     u32 state;
     u32 pad_0x34;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 static_assert(sizeof(UnkEntry_7100473a08) == 0x40, "UnkEntry_7100473a08 layout");
 
@@ -49,7 +49,7 @@ UnkValue fn_7100473a08(UnkSelf_7100473a08* self, void* owner) {
             {
                 UnkRefPtr fresh = fn_710023b580(entry->field_0x8);
                 // The reference's pointer is the handle's.
-                fn_7100234f78(&entry->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&entry->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             entry->state = 2;
         }

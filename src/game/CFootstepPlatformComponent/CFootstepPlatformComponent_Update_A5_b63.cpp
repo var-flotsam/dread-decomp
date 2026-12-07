@@ -5,7 +5,7 @@
 // statics' collision objects by which side of the owner (x, +0x44) the named object stands. Names and layouts
 // are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CAutoolAIComponent.h"
 #include "game/CFootstepPlatformComponent.h"
 #include "game/UnkActor.h"
@@ -46,14 +46,14 @@ struct UnkFootstepPlatform_A5_b63 {
     u8 source[0x28];  // 0x50
     u32 state;        // 0x78
     u32 pad_0x7c;
-    base::UnkRefHandle handle;  // 0x80
+    base::CountedRef handle;  // 0x80
 };
 
 static inline void Resolve_A5_b63(UnkFootstepPlatform_A5_b63* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

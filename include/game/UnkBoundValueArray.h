@@ -8,7 +8,7 @@
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
 #include "base/UnkHandleObj.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkValueFlag.h"
 #include "base/UnkValueString.h"
 #include "base/UnkValues2.h"

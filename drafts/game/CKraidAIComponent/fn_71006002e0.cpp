@@ -4,7 +4,7 @@
 // takes the resolved target, unlinks again and runs the stage 2 activation script.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkManager_71726af468.h"
@@ -33,13 +33,13 @@ struct UnkKraidMessage_l6002e0 {
 struct UnkLazyRef_l6002e0 {
     u8 source[0x28];
     s32 state;  // 0x28: 1 until fetched, then 2
-    base::UnkRefHandle handle;  // 0x30
+    base::CountedRef handle;  // 0x30
 
     UnkWeakTarget* Target() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fetched = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<base::UnkRefHandle*>(&fetched));
+                fn_710031d208(&handle, reinterpret_cast<base::CountedRef*>(&fetched));
             }
             state = 2;
         }

@@ -4,7 +4,7 @@
 // +0x30 object's part with 1; runs the unit's update with -1; then, in mode 1 (+0x3f0), calls the scenario's
 // "OnProtoEmmyWalkThroughCentralUnitDoor" script function, else sets the entity at +0x6d8 (its +0x10)
 // active. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDoorCentralUnitLifeComponent.h"
 #include "game/UnkTU1176.h"
@@ -45,7 +45,7 @@ struct UnkCentralUnit_b46a2 {
     u8 field_0x500[0x28];
     u32 state;
     u8 pad_0x52c[4];
-    base::UnkRefHandle target;
+    base::CountedRef target;
     u8 pad_0x538[0x6d8 - 0x538];
     UnkCentralUnitLink_b46a2* link;
 };
@@ -54,7 +54,7 @@ u32 fn_7100776248(UnkCentralUnit_b46a2* self) {
     if (self->state == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->field_0x500);
-            fn_710031d208(&self->target, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&self->target, reinterpret_cast<base::CountedRef*>(&handle));
         }
         self->state = 2;
     }

@@ -5,7 +5,7 @@
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCharClassShootActivatorComponent.h"
@@ -21,7 +21,7 @@ using base::global::StringPool;
 
 struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkCallbackSet_7101a20950_011141e8& operator=(UnkCallbackSet_7101a20950_011141e8&& other) {
         fn_710031d208(&owner, &other.owner);
@@ -47,7 +47,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
     UnkCallbackSet_7101a20950_011141e8(UnkCallbackSet_7101a20950_011141e8&& other);  // fn_71002458a4
 
     UnkCallbackSet_7101a20950_011141e8& operator=(const UnkCallbackSet_7101a20950_011141e8& other) {
-        const base::UnkRefHandle* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
+        const base::CountedRef* from = &other.owner;  // evaluated first, as `owner = other.owner` would be
         fn_710031d208(&owner, from);
         field_0x30 = other.field_0x30;
         fn_710023b29c(&callbacks, &other.callbacks);

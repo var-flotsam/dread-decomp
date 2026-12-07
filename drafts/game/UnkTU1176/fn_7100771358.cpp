@@ -1,7 +1,7 @@
 // UnkTU1176 (central unit): reads the saved state id from the scenario's blackboard section and puts the
 // unit's state machine in that state (2, 5, 6 or 7); state 5 also relinks the unit's target. Names and
 // layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -102,7 +102,7 @@ struct UnkCentralUnit_l771358 {
     u8 source[0x28];  // 0x500
     u32 link_state;   // 0x528
     u8 pad_0x52c[4];
-    base::UnkRefHandle link;  // 0x530
+    base::CountedRef link;  // 0x530
     u8 pad_0x538[0x720 - 0x538];
     UnkLinkList* list_slot;  // 0x720
     u8 pad_0x728[0x7a0 - 0x728];
@@ -113,7 +113,7 @@ struct UnkCentralUnit_l771358 {
     void RefreshLink() {
         if (link_state == 1) {
             base::UnkRefPtrMember handle = fn_7100353be8(source);
-            fn_710031d208(&link, reinterpret_cast<const base::UnkRefHandle*>(&handle));
+            fn_710031d208(&link, reinterpret_cast<const base::CountedRef*>(&handle));
             link_state = 2;
         }
     }

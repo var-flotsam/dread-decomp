@@ -3,7 +3,7 @@
 // state +0x15e68; right: +0x15eb0, source +0x15e80, state +0x15ea8; the shape of
 // fn_7100452608.cpp), chosen by which side of the commander's owner (+0x18) the player stands on, after
 // clearing the found object's flag (+0x521 of +0x200). Returns 1. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCutsceneComponent.h"
 #include "game/UnkGameManager.h"
@@ -24,13 +24,13 @@ struct UnkLazySide_b49 {
     u8 source[0x28];
     u32 state;
     u32 pad;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     void* Object() {
         if (state == 1) {
             {
                 UnkRef fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

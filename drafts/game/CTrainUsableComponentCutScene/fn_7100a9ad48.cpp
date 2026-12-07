@@ -7,7 +7,7 @@
 #include "../../../src/game/UnkSmRequest_A5_b73.h"
 #include "game/AnimTime.h"
 #include "game/CAbilityGhostAura.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkGameManager.h"
@@ -158,8 +158,8 @@ bool fn_7100a9ad48(UnkTrain_la9ad48* self, UnkTrainUser_la9ad48* user, const cha
     if (self->phase == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(self->field_0x578);
-            fn_710031d208(reinterpret_cast<base::UnkRefHandle*>(&self->link),
-                          reinterpret_cast<const base::UnkRefHandle*>(&handle));
+            fn_710031d208(reinterpret_cast<base::CountedRef*>(&self->link),
+                          reinterpret_cast<const base::CountedRef*>(&handle));
         }
         self->phase = 2;
     }

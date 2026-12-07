@@ -6,7 +6,7 @@
 // CSPRTutoLogicAction-like object at +0xa0 (its references at +0x10 and +0x50), which runs its own step
 // (fn_7100a53778). Names and layouts are placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEmmyWakeUpComponent.h"
 #include "game/UnkTU811.h"
@@ -34,20 +34,20 @@ struct UnkSPBTutoRef_b53 {
     ErasedValueVector source;  // 0x8
     u32 state;               // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     base::UnkRefCounted* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(&source);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }
         return handle.ptr;
     }
     void CopyFrom(UnkSPBTutoRef_b53& other) {
-        const base::UnkRefHandle* from = &other.handle;
+        const base::CountedRef* from = &other.handle;
         fn_7100234f78(&handle, from);
         state = other.state;
         fn_710023b29c(&source, &other.source);

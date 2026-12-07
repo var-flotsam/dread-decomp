@@ -3,7 +3,7 @@
 // is 1 (hands it to the sink at +0x5e0, releases the reference and moves to state 2), then walks the
 // record's entries (when its object at +0x30 answers 0x10 to vtable slot 0x18) calling
 // fn_7100116de0 on each until one reports true.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkTU108.h"
 #include "game/UnkTU365.h"
 #include "game_s2/UnkTarget.h"
@@ -34,7 +34,7 @@ struct UnkRecord_5528fc {
     u8 field_0x5b0[0x28];
     s32 field_0x5d8;
     u8 pad_0x5dc[4];
-    base::UnkRefHandle field_0x5e0;
+    base::CountedRef field_0x5e0;
 };
 
 struct UnkRoot_5528fc {
@@ -58,7 +58,7 @@ bool fn_71005528fc(UnkSelf_71005528fc* self, void* arg) {
         {
             UnkRefPtr ref = fn_710023b580(record->field_0x5b0);
             // The reference's pointer is the handle's.
-            fn_7100234f78(&record->field_0x5e0, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&record->field_0x5e0, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         record->field_0x5d8 = 2;
     }

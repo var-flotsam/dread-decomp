@@ -4,7 +4,7 @@
 // default-constructed (an empty callback list, scale -1.0f); then the entry at the index is assigned from the given
 // one. Names and layouts are placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CCharClassWaterPoolComponent.h"
@@ -21,7 +21,7 @@ struct UnkSetElem_A4_b72 {
     u32 list_flags;
     base::IAllocator* list_allocator;
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     f32 field_0x40;
 
     ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
@@ -76,7 +76,7 @@ struct UnkSetVector_A4_b72 {
 void fn_710090ca8c(UnkSetVector_A4_b72* self, const u32* index, const UnkSetElem_A4_b72* value) {
     u32 i = *index;
     self->GrowTo(i);
-    const base::UnkRefHandle* src = &value->owner;
+    const base::CountedRef* src = &value->owner;
     UnkSetElem_A4_b72* e = &self->data[i];
     fn_710031d208(&e->owner, src);
     e->field_0x30 = value->field_0x30;
@@ -89,7 +89,7 @@ void fn_710090cc04(UnkSetVector_A4_b72* self, const u32* index, UnkSetElem_A4_b7
     u32 i = *index;
     self->GrowTo(i);
     UnkSetElem_A4_b72* data = self->data;
-    const base::UnkRefHandle* src = &value->owner;
+    const base::CountedRef* src = &value->owner;
     UnkSetElem_A4_b72* e = &data[i];
     fn_710031d208(&e->owner, src);
     ErasedValueVector* list = value->List();

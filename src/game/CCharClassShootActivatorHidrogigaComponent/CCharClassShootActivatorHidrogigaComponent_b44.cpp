@@ -4,7 +4,7 @@
 // src/game/CKraidAIComponent/CKraidAIComponent_b40.cpp), then, when the handle names an object,
 // passes that object's component (fn_7100897b0c) to fn_71008a1598 with true. Names and layout are
 // placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCharClassShootActivatorHidrogigaComponent.h"
 #include "base/UnkDestructors.h"
 #include "game/UnkTU437.h"
@@ -30,14 +30,14 @@ struct UnkHidrogigaActivator_b44a2 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x5f4;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 void fn_7100897458(UnkHidrogigaActivator_b44a2* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

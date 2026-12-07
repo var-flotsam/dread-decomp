@@ -7,7 +7,7 @@
 
 #include "base/ErasedValueVector.h"
 #include "base/UnkMatrix44.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
@@ -235,7 +235,7 @@ void fn_71003f78cc(UnkCaterzillaAI_l3f78cc* self, f32 dt) {
     if (link.state == 1) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
-            fn_7100234f78(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;
     }

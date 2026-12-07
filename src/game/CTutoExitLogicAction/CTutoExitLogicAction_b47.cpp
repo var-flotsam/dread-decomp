@@ -2,7 +2,7 @@
 // +8 off, resolves the lazily resolved handle at +0x48 (source at +0x18; state at +0x40 is 1 until the
 // handle takes its value and 2 after; the shape of CMagmaKraidScenarioControllerComponent_b45.cpp's
 // fn_710091793c) and switches the entity the handle names off too. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CTriggerLogicAction.h"
 #include "game/UnkTU341.h"
 #include "base/UnkDestructors.h"
@@ -27,7 +27,7 @@ struct UnkTutoExitAction_b47 {
     u8 source[0x28];
     u32 state;
     u32 pad_0x44;
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 };
 
 void fn_7100a597f4(UnkTutoExitAction_b47* self) {
@@ -36,7 +36,7 @@ void fn_7100a597f4(UnkTutoExitAction_b47* self) {
     if (self->state == 1) {
         {
             UnkRef fresh = fn_7100353be8(self->source);
-            fn_710031d208(&self->handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+            fn_710031d208(&self->handle, reinterpret_cast<const base::CountedRef*>(&fresh));
         }
         self->state = 2;
     }

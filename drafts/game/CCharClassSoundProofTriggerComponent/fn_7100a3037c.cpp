@@ -3,7 +3,7 @@
 // by the flag at +0xaf5, is not) among the trigger's links and has an audio component (+0x2b8) gets its
 // sound groups muffled or restored. Names and layouts are placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -51,7 +51,7 @@ struct UnkSoundProofLinkBase_la3037c {
 // A link to an object of the scene (game/CGameLink.h).
 struct UnkSoundProofLink_la3037c : UnkSoundProofLinkBase_la3037c {
     u32 pad_0x34;
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     ~UnkSoundProofLink_la3037c() {
         vtable = &g_unk_7101a20950[2];

@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CActorComponent.h"
 #include "game/CCharClassSteamJetComponent.h"
@@ -103,7 +103,7 @@ static inline CActor* Target(CGameLink<CActor>& link) {
     if (link.state == 1) {
         {
             base::UnkRefPtrMember handle = fn_7100353be8(&link.callbacks);
-            fn_710031d208(&link.handle, reinterpret_cast<base::UnkRefHandle*>(&handle));
+            fn_710031d208(&link.handle, reinterpret_cast<base::CountedRef*>(&handle));
         }
         link.state = 2;
     }

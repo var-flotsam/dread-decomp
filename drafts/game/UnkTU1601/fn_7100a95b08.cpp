@@ -5,7 +5,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CDemolitionBlockComponent.h"
 #include "game/UnkTU1601.h"
 #include "types.h"
@@ -22,7 +22,7 @@ struct UnkSetBase_la95b08 {  // vtable g_unk_7101a20998
 // (fn_71007b1928).
 struct UnkSet_la95b08 : UnkSetBase_la95b08 {  // vtable g_unk_7101a33fa0
     virtual void vf8();
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkSet_la95b08(const UnkSet_la95b08& other) {
         owner.ptr = nullptr;

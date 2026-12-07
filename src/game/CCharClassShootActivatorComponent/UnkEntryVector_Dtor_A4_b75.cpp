@@ -4,7 +4,7 @@
 // destroys every entry, then frees the buffer. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
 #include "types.h"
@@ -14,7 +14,7 @@ struct UnkClearEntry_A4_b75 {
     void* vtable;
     ErasedValueVector list;  // 0x8
     u32 field_0x30;
-    base::UnkRefHandle owner;  // 0x38
+    base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
 
     inline void Destroy() {

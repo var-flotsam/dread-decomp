@@ -2,7 +2,7 @@
 // actor: sends its animation an action, re-hooks the listeners and sets the jet's timing, then marks the actor's
 // timeline, nav mesh item and water target. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAbilityGhostAura.h"
@@ -43,13 +43,13 @@ struct UnkSteamJetLink_l89aa8c {
     u8 source[0x28];  // 0x8
     u32 state;        // 0x30
     u8 pad_0x34[4];
-    base::UnkRefHandle handle;  // 0x38
+    base::CountedRef handle;  // 0x38
 
     WeakHandle* Handle() {
         if (state == 1) {
             {
                 base::UnkRefPtrMember fresh = fn_7100353be8(source);
-                fn_710031d208(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_710031d208(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             state = 2;
         }

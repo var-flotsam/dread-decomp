@@ -4,7 +4,7 @@
 #include <new>
 
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -22,7 +22,7 @@ struct UnkBeamSetBase_l8a84e4 {
 };
 
 struct UnkBeamSet_l8a84e4 : UnkBeamSetBase_l8a84e4 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkBeamSet_l8a84e4() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

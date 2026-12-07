@@ -7,7 +7,7 @@
 #include "base/UnkCountedResource.h"
 #include "base/ErasedValueVector.h"
 #include "base/UnkParallelFind.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/UnkSList.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
@@ -1223,8 +1223,8 @@ struct UnkLink_7100245c4c {
         if (state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(key);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&handle),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&handle),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             state = 2;
         }
@@ -1332,8 +1332,8 @@ static_assert(sizeof(UnkIterValue_7100245dfc) == 0x50, "UnkIterValue_7100245dfc 
 // The set's move assignment: shares the owner, takes the flag and the callbacks, and leaves the
 // source empty.
 static inline void MoveAssign(UnkCallbackSet_7101a20950& dst, UnkCallbackSet_7101a20950& src) {
-    base::UnkRefHandle* handle = reinterpret_cast<base::UnkRefHandle*>(&src.owner);
-    fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&dst.owner), handle);
+    base::CountedRef* handle = reinterpret_cast<base::CountedRef*>(&src.owner);
+    fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.owner), handle);
     dst.field_0x30 = src.field_0x30;
     ErasedValueVector* callbacks = &src.callbacks;
     fn_710023b29c(&dst.callbacks, callbacks);
@@ -1366,7 +1366,7 @@ struct UnkCountedLink_b0226 : base::UnkRefCounted {
 };
 
 struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
-    base::UnkRefHandle handle;
+    base::CountedRef handle;
 
     // The copy resolves its own handle from the source.
     UnkLinkCallbackSet_b0226(const UnkLinkCallbackSet_b0226& other) : UnkCameraCallbackBase_ovb0070(other) {
@@ -1375,7 +1375,7 @@ struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(&callbacks);
-                fn_7100234f78(&handle, reinterpret_cast<const base::UnkRefHandle*>(&fresh));
+                fn_7100234f78(&handle, reinterpret_cast<const base::CountedRef*>(&fresh));
             }
             if (handle.ptr && static_cast<UnkCountedLink_b0226*>(handle.ptr)->field_0x10)
                 state = 2;

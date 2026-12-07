@@ -4,7 +4,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU1370.h"
 #include "types.h"
@@ -21,8 +21,8 @@ struct UnkPair_l8c1090 {
 
 struct UnkDamageRequest_l8c1090 {
     void** vtable;
-    base::UnkRefHandle field_0x8;
-    base::UnkRefHandle field_0x10;
+    base::CountedRef field_0x8;
+    base::CountedRef field_0x10;
     bool field_0x18;
     u32 field_0x1c;
     bool field_0x20;

@@ -11,7 +11,7 @@
 #include "game/CAbilityShinespark.h"
 #include "game/CCoreXAIComponent.h"
 #include "game/CInputComponent.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/UnkActor.h"
 #include "game/UnkTimelineComponent.h"
 #include "game/UnkTU1730.h"
@@ -212,8 +212,8 @@ void fn_71008c7e54(UnkDemolitionLife_l8c7e54* self, s32 state, void* info) {
         if (self->link_state == 1) {
             {
                 UnkRefPtr ref = fn_710023b580(self->link_callbacks);
-                fn_7100234f78(reinterpret_cast<base::UnkRefHandle*>(&self->link_handle),
-                              reinterpret_cast<const base::UnkRefHandle*>(&ref));
+                fn_7100234f78(reinterpret_cast<base::CountedRef*>(&self->link_handle),
+                              reinterpret_cast<const base::CountedRef*>(&ref));
             }
             self->link_state = 2;
         }

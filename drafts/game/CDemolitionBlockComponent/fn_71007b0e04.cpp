@@ -3,7 +3,7 @@
 // default-constructing the new ones when it may grow and the index is past the end. Names and layouts are
 // placeholders.
 #include "base/ErasedValueVector.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/CDemolitionBlockComponent.h"
@@ -19,7 +19,7 @@ struct UnkDemolitionSetBase_l7b0e04 {
 };
 
 struct UnkDemolitionSet_l7b0e04 : UnkDemolitionSetBase_l7b0e04 {
-    base::UnkRefHandle owner;
+    base::CountedRef owner;
 
     UnkDemolitionSet_l7b0e04() {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;

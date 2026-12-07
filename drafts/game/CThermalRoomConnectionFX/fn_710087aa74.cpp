@@ -3,7 +3,7 @@
 // (+0x108), with the owner's component at +0x2e8 (+0x118), clearing the flags at +0x121 and +0x123 once both
 // of a pair are alive; from the second, its object (+0x110), whose state then shows or hides the owner's
 // effect. Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/CCollisionMaterialCacheComponent.h"
 #include "game/CGameLink.h"
@@ -57,7 +57,7 @@ static inline void Resolve(CGameLink<UnkWeakTarget>& link) {
         {
             UnkRefPtr ref = fn_710023b580(&link.callbacks);
             // The reference's pointer is the handle's.
-            fn_7100234f78(&link.handle, reinterpret_cast<const base::UnkRefHandle*>(&ref));
+            fn_7100234f78(&link.handle, reinterpret_cast<const base::CountedRef*>(&ref));
         }
         link.state = 2;
     }

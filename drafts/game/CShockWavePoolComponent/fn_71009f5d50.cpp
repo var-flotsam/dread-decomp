@@ -1,7 +1,7 @@
 // CShockWavePoolComponent's unit (tools/tu_map.py, unit 1506): the copy-assignment of a shock wave's
 // settings: the damage block, words, string ids, file paths, a string, a handle, vectors and a segment.
 // Names and layouts are placeholders.
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -62,7 +62,7 @@ struct UnkShockWaveDef_l9f5d50 {
     CFilePathStrId field_0x148;
     CFilePathStrId field_0x150;
     CRntString field_0x158;
-    base::UnkRefHandle field_0x188;
+    base::CountedRef field_0x188;
     bool field_0x190;
     base::math::CVector4D field_0x194;
     UnkShockWavePair_l9f5d50 field_0x1a4;

@@ -3,7 +3,7 @@
 // places the actor it spawned at the owner's position, notifying a CCoreXAIComponent on it. Names and layouts
 // are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkRefHandle.h"
+#include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -69,7 +69,7 @@ struct UnkQuetzoaXAI_l63fbec {
     u8 link[0x28];  // 0x14b90
     u32 link_state;  // 0x14bb8
     u8 pad_0x14bbc[4];
-    base::UnkRefHandle spawn_handle;  // 0x14bc0
+    base::CountedRef spawn_handle;  // 0x14bc0
 };
 
 struct UnkMlogMessage_b42a1;
@@ -91,7 +91,7 @@ void fn_710063fbec(UnkQuetzoaXAI_l63fbec* self, void* arg) {
         {
             UnkRefPtr reference = fn_710023b580(self->link);
             // The reference's pointer is the handle's.
-            fn_7100234f78(&self->spawn_handle, reinterpret_cast<const base::UnkRefHandle*>(&reference));
+            fn_7100234f78(&self->spawn_handle, reinterpret_cast<const base::CountedRef*>(&reference));
         }
         self->link_state = 2;
     }
