@@ -3653,7 +3653,7 @@ address,size,name,name_source,subsystem,status
 0x71001b15b4,196,fn_71001b15b4,unknown,msapi?,O
 0x71001b1680,940,fn_71001b1680,unknown,msapi?,O
 0x71001b1a30,340,fn_71001b1a30,unknown,msapi?,U
-0x71001b1b90,504,fn_71001b1b90,unknown,msapi?,U
+0x71001b1b90,504,fn_71001b1b90,unknown,msapi?,O
 0x71001b1d88,20,fn_71001b1d88,unknown,msapi?,O
 0x71001b1d9c,52,fn_71001b1d9c,unknown,msapi?,O
 0x71001b1dd0,2520,fn_71001b1dd0,unknown,msapi?,m

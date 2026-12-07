@@ -85,7 +85,7 @@ address,size,name,name_source,subsystem,status
 0x7100303484,1164,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_AddFields,reflection,game,O
 0x7100303910,388,CAbilityEnergyWave::CTunableAbilityEnergyWave::refl_InitClass,reflection,game,O
 0x7100303a94,696,fn_7100303a94,unknown,game?,O
-0x7100303d4c,992,fn_7100303d4c,unknown,game?,U
+0x7100303d4c,992,fn_7100303d4c,unknown,game?,O
 0x710030412c,8,fn_710030412c,unknown,game?,O
 0x7100304134,4,fn_7100304134,unknown,game?,O
 0x7100304138,4,fn_7100304138,unknown,game?,O
@@ -774,7 +774,7 @@ address,size,name,name_source,subsystem,status
 0x710033bd64,512,fn_710033bd64,unknown,game?,O
 0x710033bf64,524,CAbilitySpeedBooster_UpdateModelTint,inferred,game?,O
 0x710033c170,4,fn_710033c170,unknown,game?,O
-0x710033c174,368,fn_710033c174,unknown,game?,U
+0x710033c174,368,fn_710033c174,unknown,game?,O
 0x710033c2e4,108,fn_710033c2e4,unknown,game?,O
 0x710033c350,380,fn_710033c350,unknown,game?,O
 0x710033c4cc,52,fn_710033c4cc,unknown,game?,O

@@ -2769,7 +2769,7 @@ address,size,name,name_source,subsystem,status
 0x710099245c,712,fn_710099245c,unknown,game/player?,U
 0x7100992724,376,fn_7100992724,unknown,game/player?,O
 0x710099289c,192,fn_710099289c,unknown,game/player?,O
-0x710099295c,688,fn_710099295c,unknown,game/player?,U
+0x710099295c,688,fn_710099295c,unknown,game/player?,O
 0x7100992c0c,1512,fn_7100992c0c,unknown,game/player?,O
 0x71009931f4,488,fn_71009931f4,unknown,game/player?,m
 0x71009933dc,3444,fn_71009933dc,unknown,game/player?,U
