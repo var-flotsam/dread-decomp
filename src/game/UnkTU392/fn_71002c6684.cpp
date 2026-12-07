@@ -22,7 +22,7 @@ struct UnkRecordRef_l2c6684 {
                 ++p->ref_count;
             base::UnkRefCounted* old = ptr;
             if (old && --old->ref_count == 0)
-                delete old;
+                old->Delete();
             ptr = p;
         }
     }

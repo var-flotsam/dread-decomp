@@ -260,7 +260,7 @@ struct UnkRef {
     UnkCountedCentral_b0230* ptr;
     ~UnkRef() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

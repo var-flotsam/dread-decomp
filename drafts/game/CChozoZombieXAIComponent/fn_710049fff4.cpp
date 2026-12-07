@@ -23,7 +23,7 @@ struct UnkHitRef_l49fff4 {
     ~UnkHitRef_l49fff4() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

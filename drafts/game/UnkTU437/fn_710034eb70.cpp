@@ -210,7 +210,7 @@ void fn_710034eb70(UnkAim_l34eb70* self, f32 dt) {
     fn_710031d208(&self->target, &self->next_target);
     if (base::UnkRefCounted* p = self->next_target.ptr) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
         self->next_target.ptr = nullptr;
     }
     self->held.Clear();

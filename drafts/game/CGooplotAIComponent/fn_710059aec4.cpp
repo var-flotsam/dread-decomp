@@ -34,7 +34,7 @@ struct UnkHitRef_l9ee384 {
     ~UnkHitRef_l9ee384() {
         if (UnkHitObject_l9ee384* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRef_l9ee384& operator=(const UnkHitRef_l9ee384& other) {

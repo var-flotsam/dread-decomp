@@ -83,7 +83,7 @@ struct UnkContactRef : base::CountedRef {
     }
     ~UnkContactRef() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

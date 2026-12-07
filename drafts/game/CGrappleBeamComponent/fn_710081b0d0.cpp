@@ -24,7 +24,7 @@ struct UnkHitRefA_ovb0198u {
     ~UnkHitRefA_ovb0198u() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRefA_ovb0198u& operator=(const UnkHitRefA_ovb0198u& other) {
@@ -37,7 +37,7 @@ struct UnkHitRefA_ovb0198u {
                 ++p->ref_count;
             if (base::UnkRefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
@@ -51,7 +51,7 @@ struct UnkHitRefB_ovb0198u {
     ~UnkHitRefB_ovb0198u() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRefB_ovb0198u& operator=(const UnkHitRefB_ovb0198u& other) {
@@ -64,7 +64,7 @@ struct UnkHitRefB_ovb0198u {
                 ++p->ref_count;
             if (base::UnkRefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }

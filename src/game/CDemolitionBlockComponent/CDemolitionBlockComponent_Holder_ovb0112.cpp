@@ -35,7 +35,7 @@ struct UnkDemolitionHolder_ovb0112 : UnkDemolitionHolderBase_ovb0112 {
         fn_7100ad3588(&other.callbacks);
         if (base::UnkRefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.handle.ptr = nullptr;
         }
     }

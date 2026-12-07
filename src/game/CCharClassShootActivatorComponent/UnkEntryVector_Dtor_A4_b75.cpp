@@ -22,7 +22,7 @@ struct UnkClearEntry_A4_b75 {
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         if (base::UnkRefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
         reinterpret_cast<OwnedErasedValueVector*>(&list)->~OwnedErasedValueVector();

@@ -18,7 +18,7 @@ struct RefSlot_b42a1 {
             ++p->ref_count;
             if (base::UnkRefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
@@ -26,7 +26,7 @@ struct RefSlot_b42a1 {
     void Release() {
         if (base::UnkRefCounted* old = ptr) {
             if (--old->ref_count == 0)
-                delete old;
+                old->Delete();
         }
     }
 };

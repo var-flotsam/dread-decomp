@@ -33,7 +33,7 @@ struct UnkDredhedHitRef_l4e7c68 {
     ~UnkDredhedHitRef_l4e7c68() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

@@ -10,7 +10,7 @@ struct UnkRef_b44a2 {
     base::UnkRefCounted* ptr;
     ~UnkRef_b44a2() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

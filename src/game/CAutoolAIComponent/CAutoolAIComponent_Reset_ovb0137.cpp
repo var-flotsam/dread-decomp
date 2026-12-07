@@ -125,7 +125,7 @@ struct UnkAutoolRefSlot_ovb0137 {
             ++p->ref_count;
             if (base::UnkRefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
@@ -133,7 +133,7 @@ struct UnkAutoolRefSlot_ovb0137 {
     void Release() {
         if (base::UnkRefCounted* old = ptr) {
             if (--old->ref_count == 0)
-                delete old;
+                old->Delete();
         }
     }
 };

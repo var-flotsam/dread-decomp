@@ -371,7 +371,7 @@ struct UnkDoorHandles_b0251 {
 static inline void Drop_b0251(UnkDoorHandle_b0251* handle) {
     if (UnkDoorCounted_b0251* held = handle->ptr) {
         if (--held->ref_count == 0)
-            delete held;
+            held->Delete();
         handle->ptr = nullptr;
     }
 }

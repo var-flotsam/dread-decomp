@@ -270,7 +270,7 @@ struct UnkSetElem_b0220 {
         fn_7100ad3588(list);
         if (base::UnkRefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.owner.ptr = nullptr;
         }
     }

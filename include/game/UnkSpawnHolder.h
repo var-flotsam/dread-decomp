@@ -26,7 +26,7 @@ struct UnkSpawnHolder {
             ++p->ref_count;
             if (base::UnkRefCounted* old = handle.ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             handle.ptr = p;
         }

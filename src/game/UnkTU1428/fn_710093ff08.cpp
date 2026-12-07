@@ -26,7 +26,7 @@ struct UnkDropRef_l93ff08 {
     ~UnkDropRef_l93ff08() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkDropRef_l93ff08& operator=(const UnkDropRef_l93ff08& other) {

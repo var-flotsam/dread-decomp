@@ -44,7 +44,7 @@ struct UnkShootSet_l890010 : UnkShootSetBase_l890010 {  // vtable g_unk_7101a33f
     ~UnkShootSet_l890010() {
         if (base::UnkRefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

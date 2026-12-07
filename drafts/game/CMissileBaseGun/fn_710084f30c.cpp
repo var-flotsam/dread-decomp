@@ -34,7 +34,7 @@ struct UnkRef_l84f30c {
     ~UnkRef_l84f30c() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

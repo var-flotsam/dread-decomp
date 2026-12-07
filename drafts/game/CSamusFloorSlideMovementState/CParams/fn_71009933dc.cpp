@@ -32,7 +32,7 @@ struct UnkSlideHitRef_l9933dc {
     ~UnkSlideHitRef_l9933dc() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

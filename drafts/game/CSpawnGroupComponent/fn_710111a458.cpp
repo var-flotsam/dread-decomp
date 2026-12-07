@@ -105,7 +105,7 @@ static inline void ReleaseAll(base::global::CRntVector<base::UnkRefPtrMember>& r
         if (base::UnkRefCounted* p = refs.data[i].ptr) {
             s32& count = p->ref_count;
             if (--count == 0)
-                delete p;
+                p->Delete();
         }
     }
     refs.count = 0;

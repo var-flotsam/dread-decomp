@@ -26,7 +26,7 @@ struct UnkCameraRef_ovb0070 {
     UnkCountedCamera_ovb0070* ptr;
     ~UnkCameraRef_ovb0070() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 
@@ -84,7 +84,7 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
         vtable = &g_unk_7101cac850[2];
         if (base::UnkRefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkCameraCallbackSet_ovb0070_ovb0070& operator=(UnkCameraCallbackSet_ovb0070_ovb0070&& other) {
@@ -96,7 +96,7 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
         fn_7100ad3588(from);
         if (base::UnkRefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.handle.ptr = nullptr;
         }
         return *this;

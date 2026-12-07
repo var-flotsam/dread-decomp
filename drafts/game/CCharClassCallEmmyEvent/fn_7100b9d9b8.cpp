@@ -46,7 +46,7 @@ struct UnkEmmyEntryList_b55 {
         for (u64 i = 0; i < count; ++i) {
             base::UnkRefCounted* p = items[i].h.ptr;
             if (p && --p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

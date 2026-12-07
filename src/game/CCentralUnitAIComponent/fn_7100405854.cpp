@@ -56,7 +56,7 @@ struct UnkCentralUnitLinkHandle_l405854 : base::CountedRef {
     ~UnkCentralUnitLinkHandle_l405854() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

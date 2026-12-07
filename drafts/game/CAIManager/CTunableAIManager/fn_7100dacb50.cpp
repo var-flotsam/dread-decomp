@@ -33,7 +33,7 @@ struct UnkRefHold_ldacb50 {
     }
     ~UnkRefHold_ldacb50() {
         if (ref.ptr && --ref.ptr->ref_count == 0)
-            delete ref.ptr;
+            ref.ptr->Delete();
     }
 };
 
@@ -65,7 +65,7 @@ struct UnkSlotList_ldacb50 {
             for (u64 i = n; i < count; ++i) {
                 if (UnkRefCounted* p = items()[i].ptr) {
                     if (--p->ref_count == 0)
-                        delete p;
+                        p->Delete();
                 }
             }
         }

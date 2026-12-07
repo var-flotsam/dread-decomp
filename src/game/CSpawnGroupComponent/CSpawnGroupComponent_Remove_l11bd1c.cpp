@@ -36,7 +36,7 @@ static inline void Resize(CRntVector<base::CountedRef>& refs, u32 n) {
             if (base::UnkRefCounted* p = refs.data[i].ptr) {
                 s32& count = p->ref_count;
                 if (--count == 0)
-                    delete p;
+                    p->Delete();
             }
         }
     }

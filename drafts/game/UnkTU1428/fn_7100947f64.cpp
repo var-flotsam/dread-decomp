@@ -21,7 +21,7 @@ struct UnkContactRef_l947f64 {
     ~UnkContactRef_l947f64() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

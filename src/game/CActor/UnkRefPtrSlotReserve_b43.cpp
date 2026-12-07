@@ -16,6 +16,11 @@ struct UnkRefCounted30_b43a2 {
     s32 ref_count;
 };
 
+// How each object type goes when its last count drops: the counted objects through their Delete slot,
+// fn_710095025c's through its virtual destructor.
+static inline void DeleteObject(base::UnkRefCounted* p) { p->Delete(); }
+static inline void DeleteObject(UnkRefCounted30_b43a2* p) { delete p; }
+
 template <class Obj>
 struct RefSlot_b43a2 {
     union {
@@ -27,7 +32,7 @@ struct RefSlot_b43a2 {
             ++p->ref_count;
             if (Obj* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    DeleteObject(old);
             }
             ptr = p;
         }
@@ -35,7 +40,7 @@ struct RefSlot_b43a2 {
     void Release() {
         if (Obj* old = ptr) {
             if (--old->ref_count == 0)
-                delete old;
+                DeleteObject(old);
         }
     }
 };

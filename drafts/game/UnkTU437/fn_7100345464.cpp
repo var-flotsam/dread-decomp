@@ -35,7 +35,7 @@ struct UnkHitRef_l345464 {
     ~UnkHitRef_l345464() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

@@ -20,7 +20,7 @@ struct UnkActorRef_b52 {
     UnkCountedActor_b52* ptr;
     ~UnkActorRef_b52() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

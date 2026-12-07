@@ -28,7 +28,7 @@ struct UnkHitRef_l6f201c {
     ~UnkHitRef_l6f201c() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRef_l6f201c& operator=(const UnkHitRef_l6f201c& other) {

@@ -44,7 +44,7 @@ struct UnkCallbackSet_l8aa374 : UnkCallbackBase {
         fn_7100ad3588(&other.callbacks);
         if (base::UnkRefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.owner.ptr = nullptr;
         }
         return *this;

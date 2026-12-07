@@ -34,7 +34,7 @@ struct UnkDoorCallbackSet_la3b0c4 {
             ++p->ref_count;
             if (base::UnkRefCounted* old = owner.ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             owner.ptr = p;
         }

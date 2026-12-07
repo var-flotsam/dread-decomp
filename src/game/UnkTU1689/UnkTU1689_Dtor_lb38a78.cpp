@@ -200,7 +200,7 @@ void fn_7100b38a78(UnkMapMenuController_lb38a78* self) {
     for (u64 i = 0; i < self->ref_count; ++i)
         if (UnkRefCounted* p = self->refs[i])
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
     self->ref_count = 0;
     self->field_0x268.~UnkRefPtrMember();
     self->field_0x258.~UnkRefPtrMember();

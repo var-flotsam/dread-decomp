@@ -31,7 +31,7 @@ struct UnkJumpRef_l94a4c8 {
     ~UnkJumpRef_l94a4c8() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

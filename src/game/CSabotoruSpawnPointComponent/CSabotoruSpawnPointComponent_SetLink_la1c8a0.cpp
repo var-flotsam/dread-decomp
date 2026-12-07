@@ -44,7 +44,7 @@ struct UnkLink_la1c8a0 : UnkLinkBase_la1c8a0 {
             ++p->ref_count;
             if (base::UnkRefCounted* old = owner.handle.ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             owner.handle.ptr = p;
         }
@@ -55,7 +55,7 @@ struct UnkLink_la1c8a0 : UnkLinkBase_la1c8a0 {
         vtable = &g_unk_7101a20950[2];
         if (base::UnkRefCounted* p = owner.handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkLink_la1c8a0& operator=(const UnkLink_la1c8a0& other) {

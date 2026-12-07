@@ -58,7 +58,7 @@ struct UnkHitRef_l98d034 {
     ~UnkHitRef_l98d034() {
         if (UnkHitObject_l98d034* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

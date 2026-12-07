@@ -43,7 +43,7 @@ struct CGameLink : CBaseGameLink {  // vtable g_unk_7101a20950
     virtual ~CGameLink() {
         if (base::UnkRefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 

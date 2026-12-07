@@ -22,7 +22,7 @@ inline void ClearRefs(UnkShakArray_A4_b71* a) {
     for (UnkShakRecord_A4_b71 *it = a->data, *end = a->data + a->count; it != end; ++it) {
         if (base::UnkRefCounted* p = it->ref) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             it->ref = nullptr;
         }
     }

@@ -61,7 +61,7 @@ struct UnkHitRef_l3d7c70 {
     ~UnkHitRef_l3d7c70() {
         if (UnkHitObject_l3d7c70* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

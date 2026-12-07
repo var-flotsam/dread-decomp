@@ -43,7 +43,7 @@ static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887074, field_0x318) == 0
 static inline void Release(UnkRefCounted*& ref) {
     if (ref) {
         if (--ref->ref_count == 0)
-            delete ref;
+            ref->Delete();
         ref = nullptr;
     }
 }

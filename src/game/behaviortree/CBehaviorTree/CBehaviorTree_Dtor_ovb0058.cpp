@@ -56,7 +56,7 @@ struct UnkCameraCtrl_ovb0049;
 void fn_71003aa538(UnkBehaviorTree_b0058* self) {
     self->vtable = g_unk_7101a29398 + 0x10;
     if (self->field_0x88) {
-        delete self->field_0x88;
+        self->field_0x88->Delete();
         self->field_0x88 = nullptr;
     }
     self->path.~UnkStrIdMemberOf();

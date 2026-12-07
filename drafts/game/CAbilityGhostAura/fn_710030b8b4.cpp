@@ -26,7 +26,7 @@ struct UnkHitRef_l30b8b4 {
     ~UnkHitRef_l30b8b4() {
         if (UnkHitObject_l30b8b4* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

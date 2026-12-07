@@ -74,7 +74,7 @@ struct UnkChargeHitRef_6444ac {
     ~UnkChargeHitRef_6444ac() {
         if (UnkChargeHitObject_6444ac* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

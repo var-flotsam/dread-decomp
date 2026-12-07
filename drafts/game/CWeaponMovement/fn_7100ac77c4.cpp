@@ -29,7 +29,7 @@ struct UnkShotRef_lac77c4 {
     ~UnkShotRef_lac77c4() {
         if (base::UnkRefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkShotSource_lac77c4* Get() const { return static_cast<UnkShotSource_lac77c4*>(handle.ptr); }

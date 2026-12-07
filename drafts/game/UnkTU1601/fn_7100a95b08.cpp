@@ -33,7 +33,7 @@ struct UnkSet_la95b08 : UnkSetBase_la95b08 {  // vtable g_unk_7101a33fa0
     ~UnkSet_la95b08() {
         if (base::UnkRefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

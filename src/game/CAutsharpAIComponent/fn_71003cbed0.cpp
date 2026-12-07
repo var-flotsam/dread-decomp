@@ -95,7 +95,7 @@ struct UnkHitRef_l3cbed0 {
     ~UnkHitRef_l3cbed0() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

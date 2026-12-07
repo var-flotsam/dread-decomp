@@ -61,7 +61,7 @@ struct UnkRef_ovb0065 {
     UnkCountedSpawn_ovb0065* ptr;
     ~UnkRef_ovb0065() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 
@@ -565,7 +565,7 @@ struct UnkSpawnHolderMoved_ovb0065 : UnkSpawnHolderBase_ovb0065 {
         fn_7100ad3588(&other.callbacks);
         if (base::UnkRefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.handle.ptr = nullptr;
         }
     }

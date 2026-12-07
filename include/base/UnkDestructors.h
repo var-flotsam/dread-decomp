@@ -80,10 +80,14 @@ struct UnkStrIdMemberOf {
 };
 using UnkStrIdMember = UnkStrIdMemberOf<g_string_pool>;
 
-// An intrusively refcounted object (count at +8), deleted through its vtable.
+// An intrusively refcounted object (count at +8). Its vtable (0x7101a20a08, the base of the weak handle's
+// 0x7101a209e0 and of every other class whose slot 2 is 0x710023de64) has the destructor at slot 0, the
+// deleting destructor at slot 1 and Delete at slot 2. Whoever drops the last count calls Delete.
 struct UnkRefCounted {
-    virtual void vf_0x0();
     virtual ~UnkRefCounted();
+    // Deletes the object: `delete this` (0x710023de64, a null-checked call of slot 1, shared by every
+    // derived class). The name is inferred.
+    virtual void Delete();
     s32 ref_count;
 };
 
@@ -93,7 +97,7 @@ struct UnkRefPtrMember {
     ~UnkRefPtrMember() {
         if (UnkRefCounted* p = ptr)
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
     }
 };
 

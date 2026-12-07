@@ -19,7 +19,7 @@ struct UnkHitRef_l30dda8 {
     ~UnkHitRef_l30dda8() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

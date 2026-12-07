@@ -22,7 +22,7 @@ struct UnkProbeRef_l9488d8 {
     ~UnkProbeRef_l9488d8() {
         if (UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     void Set(UnkRefCounted* p) {
@@ -31,7 +31,7 @@ struct UnkProbeRef_l9488d8 {
                 ++p->ref_count;
             if (UnkRefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }

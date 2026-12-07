@@ -26,7 +26,7 @@ struct UnkOwnedSet_ld87d90 {
             ++p->ref_count;
             if (base::UnkRefCounted* old = owner.ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             owner.ptr = p;
         }

@@ -33,7 +33,7 @@ struct UnkRefCU {
     UnkCountedCU* ptr;
     ~UnkRefCU() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 UnkRefCU fn_7100353be8(void* from);

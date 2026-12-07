@@ -130,7 +130,7 @@ void fn_7100e14d74(UnkArenaEntry_ovb0108* self, UnkGameManagerSub_0x608* owner, 
         fn_7101119a50(timer->field_0x10);
         if (base::UnkRefCounted* p = self->field_0x38.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             self->field_0x38.ptr = nullptr;
         }
     }

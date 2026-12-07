@@ -46,7 +46,7 @@ struct UnkRefPtr_ovb0095 {
     ~UnkRefPtr_ovb0095() {
         if (base::UnkRefCounted* held = ptr) {
             if (--held->ref_count == 0)
-                delete held;
+                held->Delete();
             ptr = nullptr;
         }
     }

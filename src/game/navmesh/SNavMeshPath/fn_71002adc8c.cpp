@@ -31,7 +31,7 @@ struct UnkRefPtr_71002adc8c {
     void Reset() {
         if (base::UnkRefCounted* held = ptr) {
             if (--held->ref_count == 0)
-                delete held;
+                held->Delete();
             ptr = nullptr;
         }
     }

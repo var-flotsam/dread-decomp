@@ -23,7 +23,7 @@ struct CountedRef {
                 ++p->ref_count;
             if (UnkRefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }

@@ -107,7 +107,7 @@ struct UnkHitRef_l573a60 {
     ~UnkHitRef_l573a60() {
         if (UnkHitObject_l573a60* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

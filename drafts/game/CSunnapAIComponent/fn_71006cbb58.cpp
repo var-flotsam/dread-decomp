@@ -41,7 +41,7 @@ struct UnkAimRef_l6cbb58 {
     ~UnkAimRef_l6cbb58() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

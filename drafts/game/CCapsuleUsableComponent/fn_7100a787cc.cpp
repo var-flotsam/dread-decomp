@@ -28,7 +28,7 @@ struct UnkRef {
     UnkCapsuleCounted_la787cc* ptr;
     ~UnkRef() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

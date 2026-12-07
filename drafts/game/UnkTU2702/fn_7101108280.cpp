@@ -88,7 +88,7 @@ struct UnkHitRef_l108280 {
     ~UnkHitRef_l108280() {
         if (base::UnkRefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };
