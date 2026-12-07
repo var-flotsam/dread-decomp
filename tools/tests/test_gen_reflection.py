@@ -786,5 +786,50 @@ class LocalPointersByType(unittest.TestCase):
         self.assertIn(f"template const base::reflection::CType* base::reflection::PointerType<{name}>::Get();", out)
 
 
+STP_FRAME, MOV_FRAME, LDP_FRAME = 0xA9BF7BFD, 0x910003FD, 0xA8C17BFD
+
+
+def dynamic_class(pc: int, getter: int, descriptor: int) -> bytes:
+    """`return refl_GetClass();` in the getter's unit: the call, then the descriptor's address."""
+    return words(STP_FRAME, MOV_FRAME, bl(pc + 8, getter), adrp(0, pc + 12, descriptor),
+                 add(0, 0, descriptor & 0xFFF), LDP_FRAME, RET)
+
+
+class DynamicClass(unittest.TestCase):
+    GETTER, OTHER_GETTER = 0x7100000100, 0x7100000200
+    DESC, OTHER_DESC = 0x7101000138, 0x7101000270
+    DESCRIPTORS = {GETTER: ("CFoo", DESC), OTHER_GETTER: ("CBar", OTHER_DESC)}
+
+    def test_named_from_the_getter_it_calls(self):
+        orig = FakeOriginal({0x7100000400: dynamic_class(0x7100000400, self.GETTER, self.DESC)})
+        self.assertEqual(gr.dynamic_class_names(orig, self.DESCRIPTORS),
+                         {0x7100000400: "CFoo::refl_GetDynamicClass"})
+
+    def test_another_class_descriptor_or_an_unknown_callee_is_not(self):
+        orig = FakeOriginal({0x7100000400: dynamic_class(0x7100000400, self.GETTER, self.OTHER_DESC),
+                             0x7100000500: dynamic_class(0x7100000500, 0x7100000300, self.DESC)})
+        self.assertEqual(gr.dynamic_class_names(orig, self.DESCRIPTORS), {})
+
+    def test_two_candidates_name_neither_unless_one_is_named(self):
+        """A class's refl_TypeOf can have the same code: one already named leaves the other."""
+        orig = FakeOriginal({0x7100000400: dynamic_class(0x7100000400, self.GETTER, self.DESC),
+                             0x7100000500: dynamic_class(0x7100000500, self.GETTER, self.DESC)})
+        self.assertEqual(gr.dynamic_class_names(orig, self.DESCRIPTORS), {})
+        self.assertEqual(gr.dynamic_class_names(orig, self.DESCRIPTORS, {0x7100000500}),
+                         {0x7100000400: "CFoo::refl_GetDynamicClass"})
+
+    def test_defined_after_a_declared_getter(self):
+        text = ("DREAD_REFLECTED_DECLARED_CLASS(CFoo, CBase);\n"
+                "DREAD_REFLECTED_DECLARED_ROOT_CLASS(CBase);\n"
+                "DREAD_REFLECTED_CLASS(CBar, CBase);\n")
+        out = gr.with_dynamic_class_overrides(text, frozenset({"CFoo", "CBar"}))
+        self.assertEqual(out, "DREAD_REFLECTED_DECLARED_CLASS(CFoo, CBase);\n"
+                              "const base::reflection::CClass* CFoo::refl_GetDynamicClass() const "
+                              "{ return refl_GetClass(); }\n"
+                              "DREAD_REFLECTED_DECLARED_ROOT_CLASS(CBase);\n"
+                              "DREAD_REFLECTED_CLASS(CBar, CBase);\n")
+        self.assertEqual(gr.with_dynamic_class_overrides(out, frozenset({"CFoo", "CBar"})), out)
+
+
 if __name__ == "__main__":
     unittest.main()
