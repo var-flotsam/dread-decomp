@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "base/global/CStrId.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/AttackPresetVector.h"
 #include "types.h"
@@ -31,9 +32,17 @@ public:
     base::global::CStrId sName;  // 0x38
     f32 fMinDistance;  // 0x40
     f32 fMaxDistance;  // 0x44
-    u8 pad_0x48[0x4];
+    s32 field_0x48 = 0;  // 0x48: a three-way condition on the target: 0 ignores it, 1 refuses the attack when fn_71010d0e38 holds, 2 when it does not; the values' names are not known
     bool bCheckInFrustum;  // 0x4c
-    u8 pad_0x4d[0x2c];
+    f32 field_0x50 = 0.4f;  // 0x50
+    bool field_0x54 = false;  // 0x54
+    s32 field_0x58 = 0;  // 0x58: which of the slot's tests to run (0: none)
+    u32 field_0x5c = 3;  // 0x5c
+    base::math::CVector2D field_0x60 = {};  // 0x60
+    base::math::CVector2D field_0x68 = {};  // 0x68
+    f32 field_0x70 = -1.0f;  // 0x70
+    u32 field_0x74 = 0;  // 0x74: bit flags; what each bit stands for is not named
+    bool field_0x78 = true;  // 0x78
     bool bCheckTargetReachable;  // 0x79
     bool bCheckTargetOnFloor;  // 0x7a
     bool bCheckTargetDetected;  // 0x7b
@@ -43,19 +52,27 @@ public:
     bool bFreezeEndsAttack;  // 0x7f
     base::global::CStrId sCancelAttackAnim;  // 0x80
     base::global::CStrId sAttackOnEndTimeline;  // 0x88
-    u8 pad_0x90[0x10];
+    f32 field_0x90 = -1.0f;  // 0x90
+    f32 field_0x94 = -1.0f;  // 0x94
+    f32 field_0x98 = -1.0f;  // 0x98
+    f32 field_0x9c = -1.0f;  // 0x9c
     f32 fMinTimeBossInCombatToAttack;  // 0xa0
     s32 iMaxToRepeat;  // 0xa4
     s32 iMaxWithoutLaunch;  // 0xa8
     bool bCheckViewDirection;  // 0xac
     bool bCheckNotViewDirection;  // 0xad
-    u8 pad_0xae[0x22];
+    u32 field_0xb0 = 0;  // 0xb0: bit flags; what each bit stands for is not named
+    bool field_0xb4 = false;  // 0xb4
+    f32 field_0xb8 = -1.0f;  // 0xb8
+    f32 field_0xbc = -1.0f;  // 0xbc
+    bool field_0xc0 = true;  // 0xc0
+    base::global::CStrId field_0xc8;  // 0xc8
     f32 fMinTimeToReachDesiredAttackPos;  // 0xd0
     f32 fChaseCenterDistance;  // 0xd4
-    u8 pad_0xd8[0x4];
+    bool field_0xd8 = true;  // 0xd8
     f32 fTimeSinceLastFrozen;  // 0xdc
     bool bCheckInSubarea;  // 0xe0
-    u8 pad_0xe1[0x7];
+    f32 max_target_height = -1.0f;  // 0xe4: how far above the owner the target may be (negative: no limit; the name is inferred)
     f32 fMinTimeSinceLastGrab;  // 0xe8
 };
 static_assert(sizeof(CCharClassAttack) == 0xf0, "CCharClassAttack size");
@@ -66,7 +83,17 @@ static_assert(offsetof(CCharClassAttack, sAttackAnim) == 0x30, "CCharClassAttack
 static_assert(offsetof(CCharClassAttack, sName) == 0x38, "CCharClassAttack::sName");
 static_assert(offsetof(CCharClassAttack, fMinDistance) == 0x40, "CCharClassAttack::fMinDistance");
 static_assert(offsetof(CCharClassAttack, fMaxDistance) == 0x44, "CCharClassAttack::fMaxDistance");
+static_assert(offsetof(CCharClassAttack, field_0x48) == 0x48, "CCharClassAttack::field_0x48");
 static_assert(offsetof(CCharClassAttack, bCheckInFrustum) == 0x4c, "CCharClassAttack::bCheckInFrustum");
+static_assert(offsetof(CCharClassAttack, field_0x50) == 0x50, "CCharClassAttack::field_0x50");
+static_assert(offsetof(CCharClassAttack, field_0x54) == 0x54, "CCharClassAttack::field_0x54");
+static_assert(offsetof(CCharClassAttack, field_0x58) == 0x58, "CCharClassAttack::field_0x58");
+static_assert(offsetof(CCharClassAttack, field_0x5c) == 0x5c, "CCharClassAttack::field_0x5c");
+static_assert(offsetof(CCharClassAttack, field_0x60) == 0x60, "CCharClassAttack::field_0x60");
+static_assert(offsetof(CCharClassAttack, field_0x68) == 0x68, "CCharClassAttack::field_0x68");
+static_assert(offsetof(CCharClassAttack, field_0x70) == 0x70, "CCharClassAttack::field_0x70");
+static_assert(offsetof(CCharClassAttack, field_0x74) == 0x74, "CCharClassAttack::field_0x74");
+static_assert(offsetof(CCharClassAttack, field_0x78) == 0x78, "CCharClassAttack::field_0x78");
 static_assert(offsetof(CCharClassAttack, bCheckTargetReachable) == 0x79, "CCharClassAttack::bCheckTargetReachable");
 static_assert(offsetof(CCharClassAttack, bCheckTargetOnFloor) == 0x7a, "CCharClassAttack::bCheckTargetOnFloor");
 static_assert(offsetof(CCharClassAttack, bCheckTargetDetected) == 0x7b, "CCharClassAttack::bCheckTargetDetected");
@@ -76,14 +103,26 @@ static_assert(offsetof(CCharClassAttack, bUpdateAttackWhileFrozen) == 0x7e, "CCh
 static_assert(offsetof(CCharClassAttack, bFreezeEndsAttack) == 0x7f, "CCharClassAttack::bFreezeEndsAttack");
 static_assert(offsetof(CCharClassAttack, sCancelAttackAnim) == 0x80, "CCharClassAttack::sCancelAttackAnim");
 static_assert(offsetof(CCharClassAttack, sAttackOnEndTimeline) == 0x88, "CCharClassAttack::sAttackOnEndTimeline");
+static_assert(offsetof(CCharClassAttack, field_0x90) == 0x90, "CCharClassAttack::field_0x90");
+static_assert(offsetof(CCharClassAttack, field_0x94) == 0x94, "CCharClassAttack::field_0x94");
+static_assert(offsetof(CCharClassAttack, field_0x98) == 0x98, "CCharClassAttack::field_0x98");
+static_assert(offsetof(CCharClassAttack, field_0x9c) == 0x9c, "CCharClassAttack::field_0x9c");
 static_assert(offsetof(CCharClassAttack, fMinTimeBossInCombatToAttack) == 0xa0, "CCharClassAttack::fMinTimeBossInCombatToAttack");
 static_assert(offsetof(CCharClassAttack, iMaxToRepeat) == 0xa4, "CCharClassAttack::iMaxToRepeat");
 static_assert(offsetof(CCharClassAttack, iMaxWithoutLaunch) == 0xa8, "CCharClassAttack::iMaxWithoutLaunch");
 static_assert(offsetof(CCharClassAttack, bCheckViewDirection) == 0xac, "CCharClassAttack::bCheckViewDirection");
 static_assert(offsetof(CCharClassAttack, bCheckNotViewDirection) == 0xad, "CCharClassAttack::bCheckNotViewDirection");
+static_assert(offsetof(CCharClassAttack, field_0xb0) == 0xb0, "CCharClassAttack::field_0xb0");
+static_assert(offsetof(CCharClassAttack, field_0xb4) == 0xb4, "CCharClassAttack::field_0xb4");
+static_assert(offsetof(CCharClassAttack, field_0xb8) == 0xb8, "CCharClassAttack::field_0xb8");
+static_assert(offsetof(CCharClassAttack, field_0xbc) == 0xbc, "CCharClassAttack::field_0xbc");
+static_assert(offsetof(CCharClassAttack, field_0xc0) == 0xc0, "CCharClassAttack::field_0xc0");
+static_assert(offsetof(CCharClassAttack, field_0xc8) == 0xc8, "CCharClassAttack::field_0xc8");
 static_assert(offsetof(CCharClassAttack, fMinTimeToReachDesiredAttackPos) == 0xd0, "CCharClassAttack::fMinTimeToReachDesiredAttackPos");
 static_assert(offsetof(CCharClassAttack, fChaseCenterDistance) == 0xd4, "CCharClassAttack::fChaseCenterDistance");
+static_assert(offsetof(CCharClassAttack, field_0xd8) == 0xd8, "CCharClassAttack::field_0xd8");
 static_assert(offsetof(CCharClassAttack, fTimeSinceLastFrozen) == 0xdc, "CCharClassAttack::fTimeSinceLastFrozen");
 static_assert(offsetof(CCharClassAttack, bCheckInSubarea) == 0xe0, "CCharClassAttack::bCheckInSubarea");
+static_assert(offsetof(CCharClassAttack, max_target_height) == 0xe4, "CCharClassAttack::max_target_height");
 static_assert(offsetof(CCharClassAttack, fMinTimeSinceLastGrab) == 0xe8, "CCharClassAttack::fMinTimeSinceLastGrab");
 #pragma GCC diagnostic pop
