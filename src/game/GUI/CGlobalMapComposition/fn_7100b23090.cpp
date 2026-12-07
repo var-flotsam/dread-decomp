@@ -3,30 +3,12 @@
 // Names and layouts are placeholders.
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
+#include "game/UnkMapNameId.h"
 #include "game/UnkTU0.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::global::StringPoolEntry;
-
-// The id the lookup returns: starts as the pool's empty entry (making the pool if there is none yet)
-// and is released like a CStrId.
-struct UnkMapNameId {
-    StringPoolEntry* data;
-
-    UnkMapNameId() {
-        data = nullptr;
-        if (!g_string_pool)
-            base::global::EnsureStringPool();
-        data = &g_string_pool->empty;
-    }
-    ~UnkMapNameId() { reinterpret_cast<CStrId*>(this)->Reset(); }
-    // Releases the string held and takes the one `id` holds, leaving `id` empty.
-    UnkMapNameId& operator=(CStrId&& id) {
-        reinterpret_cast<CStrId*>(this)->ReleaseAndTake(id);
-        return *this;
-    }
-};
 
 // Whether the id's text contains `str` (an empty id's does not); reading it counts a read of the id.
 static inline bool NameHas(const CStrId& id, const char* str) {
