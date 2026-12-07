@@ -3,7 +3,7 @@
 // and, when there is one, applies the track to it with the weight at +0x18 (fn_7100013be4 ->
 // fn_7100012b60). Names and layouts are placeholders.
 #include "base/UnkAnimTrack_b67a1.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU20.h"
 #include "game/UnkTU23.h"
 #include "types.h"
@@ -31,7 +31,7 @@ void fn_7100013be4(UnkAnimInstance_b67a1* self, void* matrices) {
     UnkAnimTrackList_b67a1* list = self->resource->tracks;
     for (s32 i = 0; i < list->count; ++i) {
         UnkAnimTrack_b67a1* track = &list->tracks[i];
-        if (UnkMatrix44* m = fn_7100015508(matrices, track->id))
+        if (base::math::Matrix44* m = fn_7100015508(matrices, track->id))
             EvaluateAnimTrackMatrixAtTime(m, track, self->weight);
     }
 }

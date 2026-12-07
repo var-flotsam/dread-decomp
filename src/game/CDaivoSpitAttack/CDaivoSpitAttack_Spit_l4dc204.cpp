@@ -3,7 +3,7 @@
 // facing, sets its movement going, hands its controller three of the AI component's tracked parts, adds it
 // to the game manager's list and launches it from there. The attack is marked done (+0x88) either way.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -146,13 +146,13 @@ void fn_71004dc204(UnkDaivoSpitAttack_l4dc204* self) {
     fn_710117364c(OwnerActor(self)->field_0x228, &g_unk_7101649be0,
                   reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
     position.z = 0.0f;
-    const UnkMatrix44* xform = reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38);
-    const UnkMatrix44& m = fn_710002614c(xform);
+    const base::math::Matrix44* xform = reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38);
+    const base::math::Matrix44& m = fn_710002614c(xform);
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];
     CVector3D forward = {fx, fy, fz};
-    const UnkMatrix44& n = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38));
+    const base::math::Matrix44& n = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38));
     f32 sx = n.m[1];
     f32 sy = n.m[5];
     CVector3D side = {sx, sy, 0.0f};

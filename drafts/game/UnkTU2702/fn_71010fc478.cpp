@@ -1,12 +1,12 @@
 // Unit 2702 (hint CAIComponent): the mirror of fn_71010fc39c. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 struct UnkPathOwner_l0fc478 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkPathPoint_l0fc478 {
@@ -52,7 +52,7 @@ static inline f32 LastX_l0fc478(const UnkPathSelf_l0fc478* self) {
 
 bool fn_71010fc478(void* ai, f32* out) {
     UnkPathSelf_l0fc478* self = reinterpret_cast<UnkPathSelf_l0fc478*>(ai);
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     if (m.m[2] > 0) {
         if (self->count == self->Open())
             return false;

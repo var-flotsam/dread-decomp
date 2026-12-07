@@ -3,7 +3,7 @@
 // its movement and hands it a kind-5 parameter block, then releases the colliders. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -206,7 +206,7 @@ void fn_7100801b78(UnkAreaFXComponent_l801b78* self, bool flag) {
             UnkVec3f forward(dir, 0.0f, 0.0f);
             self->owner->xform.GetMatrix();
             UnkVec3f right = -Cross(forward, up);
-            UnkMatrix44 m;
+            base::math::Matrix44 m;
             {
                 UnkVec3f pos = self->owner->xform.GetTranslation();
                 fn_71000769f0(&m, &right, &up, &forward, &pos);

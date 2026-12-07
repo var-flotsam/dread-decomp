@@ -4,7 +4,7 @@
 // +0xc30. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU2509.h"
@@ -30,7 +30,7 @@ struct UnkBox2D {
 // An axis-aligned box shape (0xc0 bytes): its transform follows the vtable.
 struct UnkBoxShape_l763fc0 {
     void* vtable;
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     u8 pad_0x48[0x78];
 };
 static_assert(sizeof(UnkBoxShape_l763fc0) == 0xc0, "");
@@ -144,9 +144,9 @@ static inline UnkShape* AsShape(UnkBoundaryCollider_l763fc0* collider) {
 }
 
 // Tests one collider (the object and its transform) against another.
-static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* owner, const UnkMatrix44& transform,
-                                     void* other_owner, const UnkMatrix44& other_transform) {
-    return fn_7100d51368(tester, owner, const_cast<UnkMatrix44*>(&transform), other_owner, other_transform,
+static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* owner, const base::math::Matrix44& transform,
+                                     void* other_owner, const base::math::Matrix44& other_transform) {
+    return fn_7100d51368(tester, owner, const_cast<base::math::Matrix44*>(&transform), other_owner, other_transform,
                          nullptr, 1);
 }
 

@@ -6,7 +6,7 @@
 #include "game/UnkGameManagerIdTable.h"
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCountedResource.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -36,7 +36,7 @@ void fn_71001435f0(UnkModel* model, const UnkVec3f* scale);
 void* fn_7100141f1c(UnkPoolMap_b0252* map, UnkCountedResource* resource, UnkResourceHolder_b0252** out,
                    UnkTaggedSubArg* name);
 s32 fn_71001c14fc(UnkBoneOwner* self, const u64& key);
-bool fn_71001c1c70(UnkBoneOwner* self, u32 index, UnkMatrix44* out);
+bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out);
 
 // The scale a model gets when the component has no settings object.
 __attribute__((visibility("hidden"))) extern const f32 g_unk_710164b290;
@@ -125,7 +125,7 @@ static inline void SetFlag(UnkModelInstance_l938fcc* model, bool flag) {
     base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(reinterpret_cast<char*>(model->skeleton), flag);
 }
 
-static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     for (int i = 0; i < 16; ++i)
         m->m[i] = 0.0f;
     for (int i = 3; i >= 0; --i)
@@ -173,7 +173,7 @@ bool fn_7100938fcc(UnkMultiModel_A5_b67* component, UnkModelEntry_A5_b67* modelE
         fn_71001436a0(AsModel(self->model), fn_71009f1988(self));
         s32 bone = FindBone(self->model, GameManagerIdTable().field_0xd18.data->Key());
         if (bone != -1) {
-            UnkMatrix44 matrix;
+            base::math::Matrix44 matrix;
             SetIdentity(&matrix);
             fn_71001c1c70(Bones(self->model), bone, &matrix);
             self->height = -matrix.m[7];

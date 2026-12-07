@@ -5,7 +5,7 @@
 // are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -34,7 +34,7 @@ typedef base::global::CRntVector<UnkPathPoint_l641570> UnkPathPoints_l641570;
 
 struct UnkQuetzoaActor_l641570 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38: the position is its translation (0x44, 0x54, 0x64)
+    base::math::Matrix44 transform;  // 0x38: the position is its translation (0x44, 0x54, 0x64)
 
     UnkPathPoint_l641570 Position() const {
         return UnkPathPoint_l641570(transform.m[3], transform.m[7], transform.m[11]);
@@ -106,7 +106,7 @@ void fn_7100641570(UnkQuetzoaProjectile_l641570* self) {
                                     self->target_pos.z - from.z};
     f32 side = base::math::Normalized(to_target).x;
     UnkQuetzoaTargetRef_l641570* target = self->target;
-    const UnkMatrix44& m = fn_710002614c(&(target ? target->actor : nullptr)->transform);
+    const base::math::Matrix44& m = fn_710002614c(&(target ? target->actor : nullptr)->transform);
     if (Sign(m.m[2]) != Sign(side)) {
         UnkPathPoint_l641570 detour(ahead.x + 0.0f, ahead.y + Sign(self->dir.y) * 100.0f, ahead.z + 0.0f);
         AddPoint(&self->points, detour);

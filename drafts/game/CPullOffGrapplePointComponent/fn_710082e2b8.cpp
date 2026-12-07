@@ -2,7 +2,7 @@
 // the base handler, when pulled it reports to the game blackboard, sets the attached part's weight to 1, plays
 // the pull-off timeline on the owner and listens for its end, and leaves the owner without a timeline state
 // when neither pull-off id is known to it. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CBlackboard.h"
@@ -56,7 +56,7 @@ struct UnkPullOffListener_l82e2b8 {
 
 struct UnkPullOffOwner_l82e2b8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38 (the Transform of game/UnkXformNode.h)
+    base::math::Matrix44 transform;  // 0x38 (the Transform of game/UnkXformNode.h)
     u8 pad_0x78[0x2a0 - 0x78];
     UnkStruct_7100861148* collision;  // 0x2a0
     u8 pad_0x2a8[0x2e8 - 0x2a8];

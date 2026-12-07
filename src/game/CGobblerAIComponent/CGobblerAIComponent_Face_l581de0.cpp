@@ -3,7 +3,7 @@
 // owner looks to (fn_71008db24c or fn_71008db440, then fn_71008d498c), its second link's (+0x3f8) model shows
 // the flag for that side and hides the other, and the owner's model (+0x228) hides both. Then fn_7100581f88.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CBossAIComponent.h"
@@ -37,7 +37,7 @@ struct UnkGobblerSlot_l581de0 {
 
 struct UnkGobblerOwner_l581de0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1b0];
     UnkFlagTarget* model;  // 0x228
     u8 pad_0x230[0x168];

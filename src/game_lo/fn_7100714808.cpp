@@ -2,17 +2,17 @@
 // flags) it is replaced by the other (fn_7100714604). Otherwise the matrices are multiplied,
 // the flags merged, and the position either becomes the weighted average (mode 1, weights
 // summed) or the product's translation divided by the larger weight.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU1141.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
-// The matrix (base/UnkMatrix44.h) with this file's element-by-element copy: with the real type's
+// The matrix (base/math/Matrix44.h) with this file's element-by-element copy: with the real type's
 // plain copy the function no longer resembles the original.
-struct UnkMatrix44_7100714808 : UnkMatrix44 {
-    UnkMatrix44_7100714808(const UnkMatrix44& o) {
+struct UnkMatrix44_7100714808 : base::math::Matrix44 {
+    UnkMatrix44_7100714808(const base::math::Matrix44& o) {
         for (s32 i = 0; i < 16; ++i)
             m[i] = o.m[i];
     }
@@ -33,7 +33,7 @@ struct UnkXform_7100714808 {
     f32 field_0x40[6];
     u32 field_0x58;
 
-    explicit UnkXform_7100714808(const UnkMatrix44& mat) : m(mat) {
+    explicit UnkXform_7100714808(const base::math::Matrix44& mat) : m(mat) {
         for (s32 i = 0; i < 6; ++i)
             field_0x40[i] = 0.0f;
         field_0x58 = 8;
@@ -65,9 +65,9 @@ void fn_7100714808(UnkWeighted_7100714808* self, const UnkWeighted_7100714808* o
         fn_7100714604(self, other);
         return;
     }
-    const UnkMatrix44& a = fn_710002614c(&self->xform.m);
-    const UnkMatrix44& b = fn_710002614c(&other->xform.m);
-    UnkMatrix44 prod = fn_71000127c8(a, b);
+    const base::math::Matrix44& a = fn_710002614c(&self->xform.m);
+    const base::math::Matrix44& b = fn_710002614c(&other->xform.m);
+    base::math::Matrix44 prod = fn_71000127c8(a, b);
     self->xform = UnkXform_7100714808(prod);
     self->flags = self->flags | other->flags;
     f32 w0 = self->weight;

@@ -6,7 +6,7 @@
 // result goes to fn_7100714700 with the number of frames between the two times. Names and layouts
 // are placeholders.
 // Holds fn_7100b8b3bc.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkTU1728.h"
 #include "game/UnkTimeline.h"
@@ -36,7 +36,7 @@ struct UnkMotionSource {
     virtual void vf_0x20();
     virtual void vf_0x28();
     virtual void vf_0x30();
-    virtual bool vf_0x38(f32 from, f32 to, UnkMatrix44* out, bool first, bool second);
+    virtual bool vf_0x38(f32 from, f32 to, base::math::Matrix44* out, bool first, bool second);
 };
 
 // A motion track: the span of the timeline it covers, the span of its source's time it maps it
@@ -67,7 +67,7 @@ struct UnkMotionMode {
     UnkMotionMode(const UnkMotionMode& other) : bits(other.bits) {}
 };
 
-void fn_7100714700(f32 frames, void* target, const UnkMatrix44* motion, const UnkMotionMode* mode);
+void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, const UnkMotionMode* mode);
 
 static inline f32 Clamp(f32 x, f32 lo, f32 hi) {
     return x <= lo ? lo : (x >= hi ? hi : x);
@@ -113,9 +113,9 @@ void fn_7100b8b3bc(UnkTimeline* self, void* target, UnkMotionTracks* tracks, con
     bool second = (f & 4) && (m & 2);
     if (!first && !second)
         return;
-    UnkMatrix44 motion = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
+    base::math::Matrix44 motion = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
                           0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    UnkMatrix44 step;
+    base::math::Matrix44 step;
     bool any = false;
     f32 t = from;
     UnkMotionTrack* end = tracks->data + tracks->count;
@@ -151,7 +151,7 @@ void fn_7100b8b3bc(UnkTimeline* self, void* target, UnkMotionTracks* tracks, con
                     step.m[11] = k * z * step.m[11];
                 }
             }
-            UnkCopyMatrix(&motion, fn_71000127c8(motion, step));
+            base::math::CopyMatrix(&motion, fn_71000127c8(motion, step));
             any = true;
         }
         t = track->end;

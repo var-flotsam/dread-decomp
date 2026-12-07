@@ -2,7 +2,7 @@
 // component's velocity, replaces it with the speed from the object at +0x146c8 (vf_0xb0) along the
 // third column of the owner's matrix and starts the movement with it (fn_71010d08d4).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
 #include "types.h"
@@ -53,7 +53,7 @@ void fn_71006cd8bc(UnkSwifterAI* self, f32 dt) {
     v[1] = movement->velocity_y;
     v[2] = movement->velocity_z;
     f32 speed = drive->speed->Speed(owner);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 x = speed * m.m[2];
     f32 y = speed * m.m[6];
     f32 z = speed * m.m[10];

@@ -1,7 +1,7 @@
 // CAIComponent unit (tools/tu_map.py unit 2702): picks one of two ids of the reflection id table for the
 // side a direction points to: by the sign of its x, or, in mode 2 when the owner's check (fn_71010cc3a4)
 // says 1, by its cross product with the owner's transform. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -12,7 +12,7 @@ using base::global::CStrId;
 
 struct UnkSideOwner_l109858 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
     void* field_0x218;
 };
@@ -38,7 +38,7 @@ static inline const CStrId& Id_l109858(u32 index) {
 CStrId fn_7101109858(UnkSideAI_l109858* self, const f32* dir) {
     CStrId side(base::global::StrIdInline(), nullptr, false);
     if (self->data->mode == 2 && fn_71010cc3a4(self->owner->field_0x218) == 1) {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         f32 ax = m.m[1];
         f32 ay = m.m[5];
         f32 across = ay * dir[0];

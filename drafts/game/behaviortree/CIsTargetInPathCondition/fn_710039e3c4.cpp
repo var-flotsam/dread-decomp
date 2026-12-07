@@ -2,7 +2,7 @@
 // from the target hits ground near enough to the AI's area, and (when asked) the two do not face the same way.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -109,8 +109,8 @@ static inline CVector3D Add(const CVector3D& a, const CVector3D& b) {
     return r;
 }
 
-static inline const UnkMatrix44& Transform(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Transform(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 bool fn_710039e3c4(UnkIsTargetInPath_itp* self) {
@@ -141,11 +141,11 @@ bool fn_710039e3c4(UnkIsTargetInPath_itp* self) {
 
     if (self->check_facing && target && target->field_0x208 && fn_71009e12d0(target->field_0x208) &&
         self->actor->field_0x54 < target->field_0x54) {
-        const UnkMatrix44& own = Transform(self->actor);
+        const base::math::Matrix44& own = Transform(self->actor);
         f32 x = own.m[2];
         f32 y = own.m[6];
         f32 z = own.m[10];
-        const UnkMatrix44& other = Transform(target);
+        const base::math::Matrix44& other = Transform(target);
         f32 ox = other.m[2];
         f32 oy = other.m[6];
         f32 oz = other.m[10];

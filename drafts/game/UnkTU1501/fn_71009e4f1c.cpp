@@ -3,7 +3,7 @@
 // it starts a 0.1 s timer (+0x5450) with that direction (+0x5454). Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -12,7 +12,7 @@ using base::math::CVector3D;
 
 struct UnkActor_l9e4f1c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 
     f32 X() const { return transform.m[3]; }
     f32 Y() const { return transform.m[7]; }

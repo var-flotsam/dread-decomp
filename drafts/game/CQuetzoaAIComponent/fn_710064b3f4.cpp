@@ -4,7 +4,7 @@
 // animation and sets "bIsDodging" on the blackboard. Returns whether the dodge started.
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -75,7 +75,7 @@ static inline f32 Sign(f32 x) {
 
 // The sign of the owner's facing: the x of its matrix's third column.
 static inline f32 Facing(UnkActor* owner) {
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     return Sign(m.m[2]);
 }
 

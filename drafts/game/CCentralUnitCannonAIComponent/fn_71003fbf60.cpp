@@ -2,7 +2,7 @@
 // keeps the owner's heading (atan2 of two entries of its matrix) three times from +0x146b8, asks the state
 // machine at +0x14978 for state 1 and clears the flag at +0x146d0. Names and layouts are placeholders.
 #include <math.h>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkStateMachineFind.h"
 #include "types.h"
 
@@ -89,7 +89,7 @@ static inline void RequestState_l3fbf60(UnkSmMachine_b61* self, u32 id) {
 
 struct UnkCannonOwner_l3fbf60 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkCannonAI_l3fbf60 {
@@ -107,7 +107,7 @@ static_assert(__builtin_offsetof(UnkCannonAI_l3fbf60, machine) == 0x14978, "layo
 
 void fn_71003fbf60(UnkCannonAI_l3fbf60* self) {
     fn_71010fa290(reinterpret_cast<char*>(self));
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 x = m.m[1];
     f32 y = m.m[5];
     f32 heading = atan2f(y, x);

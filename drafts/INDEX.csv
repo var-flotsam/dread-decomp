@@ -56,7 +56,7 @@ address,size,file,difference,similarity,differing_instructions,from,note
 0x7100077ce8,1160,drafts/game/UnkTU54/fn_7100077ce8.cpp,control flow,22.8,219,lean-r2ki,control flow: 5 fewer insns; axis-sign switch block layout; axis selection branches differ
 0x710007839c,1176,drafts/game/UnkTU54/fn_710007839c.cpp,operations,2.4,283,v2b-rejudge,declared void where the original's callers read a result; so the result goes uncompared (equiv_test rules 4: inconclusive; was behaves)
 0x7100078834,752,drafts/game/UnkTU54/fn_7100078834.cpp,operations,0.5,178,lean-oc1,frame: original saves x26/x27 and keeps scale and 1.0 in w24-w27; vector locals sit below the four matrix slot
-0x71000797b4,592,drafts/game/UnkTU54/fn_71000797b4.cpp,operations,46.3,79,lean-oc1,one extra instruction after the second sqrtf; float registers; return type UnkMatrix44 vs caller decl UnkMatri
+0x71000797b4,592,drafts/game/UnkTU54/fn_71000797b4.cpp,operations,46.3,79,lean-oc1,one extra instruction after the second sqrtf; float registers; return type base::math::Matrix44 vs caller decl UnkMatri
 0x7100079de0,136,drafts/game/UnkTU54/fn_7100079de0.cpp,operations,2.9,32,v6-gate,back from src/ (V6; equiv_test RULES 10): verdict fail: its result differs from the original's on tested inputs (the fourth float; w in s3); not to be promoted unchanged
 0x710007a450,460,drafts/game/UnkTU54/fn_710007a450.cpp,operations,37.4,71,lean-callee1,x20/x21 swapped for the two pointers; all-angles branch one instruction short; 39.1 only with a negated-sum st
 0x710007c610,252,drafts/game/UnkTU56/fn_710007c610.cpp,operations,61.9,22,lean-b6,Clang sinks/merges the data and size stores (stp) where the original keeps the data store per branch and size

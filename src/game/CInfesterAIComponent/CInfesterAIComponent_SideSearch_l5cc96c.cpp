@@ -3,7 +3,7 @@
 // point of the path it finds. Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -43,7 +43,7 @@ struct UnkInfesterAI_l5cc96c {
 
 struct UnkInfesterOwner_l5cc96c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
@@ -59,7 +59,7 @@ static inline CVector3D UnkTranslation(const UnkActor* actor) {
 }
 
 // The third column of a transform: the direction it faces.
-static inline CVector3D UnkAxisZ(const UnkMatrix44& m) {
+static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -106,7 +106,7 @@ UnkVec2f_A5 fn_71005cc96c(UnkInfesterSelf_l5cc96c* self, u32* forward) {
     fn_710007b430(&to, &target_pos);
     CVector2D dir;
     fn_710007b430(&dir, &movement->dir);
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     CVector2D facing;
     CVector3D axis = UnkAxisZ(m);
     fn_710007b430(&facing, &axis);

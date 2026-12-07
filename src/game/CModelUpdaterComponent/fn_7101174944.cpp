@@ -67,9 +67,9 @@ bool fn_710117364c(char* self, const void* name, u32* out) {
 
 // The same by id (the bone owner's lookup fn_71001c1920), next door.
 struct UnkBoneOwner;
-struct UnkMatrix44;
-bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, UnkMatrix44* out);
+namespace base::math { struct Matrix44; }
+bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out);
 
 bool CModelUpdaterComponent_TryGetEntryTranslationById(char* self, const u64* id, u32* out) {
-    return Translation<UnkBoneOwner, u64, UnkMatrix44, GetScaledBoneChainMatrixById>(self, id, out);
+    return Translation<UnkBoneOwner, u64, base::math::Matrix44, GetScaledBoneChainMatrixById>(self, id, out);
 }

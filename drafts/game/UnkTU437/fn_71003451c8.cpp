@@ -3,7 +3,7 @@
 // movement aims), pushed 90 units along the aim direction when the segment from the owner is blocked. Names and
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/CountedRef.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
@@ -26,7 +26,7 @@ UnkVec3f fn_71009737e8(UnkUnit1444_ovb0177* self);
 
 struct UnkAimActor_l3451c8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     UnkVec3f Position() const { return UnkVec3f(transform.m[3], transform.m[7], transform.m[11]); }
 };
 
@@ -40,7 +40,7 @@ struct UnkAimMovement_l3451c8 {
 
 struct UnkAimTarget_l3451c8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     u8 pad_0x78[0x218 - 0x78];
     UnkAimMovement_l3451c8* movement;
     UnkVec3f Position() const { return UnkVec3f(transform.m[3], transform.m[7], transform.m[11]); }
@@ -138,7 +138,7 @@ bool fn_71003451c8(UnkAimOwner_l3451c8* self, UnkVec3f* out) {
                     UnkVec3f dir = fn_71009737e8(reinterpret_cast<UnkUnit1444_ovb0177*>((fn_71010cc3a4(movement) == 4 ? state : nullptr)));
                     Push(aim, dir.x, dir.y, dir.z, 90.0f);
                 } else {
-                    const UnkMatrix44& m = fn_710002614c(&self->actor->transform);
+                    const base::math::Matrix44& m = fn_710002614c(&self->actor->transform);
                     Push(aim, m.m[1], m.m[5], m.m[9], 90.0f);
                 }
                 from = self->actor->Position();

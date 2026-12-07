@@ -1042,7 +1042,7 @@ def set_matrix(orig, addr, tag, insns):
     return "\n".join([f'extern u32 g_unk_{g:x} __attribute__((visibility("hidden")));',
                       f"template <> struct base::UnkSetMatrixTraits<{tag}> {{",
                       f"    static u32 mask() {{ return g_unk_{g:x}; }}", "};",
-                      f"template void base::refl_SetMatrix<{tag}, {order}>(char*, const UnkMatrix44*);"])
+                      f"template void base::refl_SetMatrix<{tag}, {order}>(char*, const base::math::Matrix44*);"])
 
 
 def value_map_insert(orig, addr, tag, insns):

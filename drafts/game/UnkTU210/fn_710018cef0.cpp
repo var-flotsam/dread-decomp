@@ -61,7 +61,7 @@ struct UnkEmitter_18cef0 {
     u32 count;
     u32* indices;
     u8 pad_0x3a0[0x50];
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     u8 pad_0x430[0xa];
     bool field_0x43a;
 };

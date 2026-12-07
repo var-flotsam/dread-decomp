@@ -5,7 +5,7 @@
 // owner's animation. The request is stored in the reflected value the caller passed. Names and layouts are
 // placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -107,7 +107,7 @@ struct UnkMoveStep_l97f71c {
 // What the step writes: a matrix and a transform.
 struct UnkMoveTarget_l97f71c {
     u8 pad_0x0[0x78];
-    UnkMatrix44 matrix;  // 0x78
+    base::math::Matrix44 matrix;  // 0x78
     Transform xform;      // 0xb8
 };
 static_assert(__builtin_offsetof(UnkMoveTarget_l97f71c, xform) == 0xb8, "layout");
@@ -153,7 +153,7 @@ void fn_710097f71c(UnkUnit1452_b56* object, void* arg, UnkReflValue* value) {
     UnkStruct_710117af10* animation = owner->animation;
     UnkOwnerState_l97f71c* state = owner->state;
 
-    UnkMatrix44& m = target->matrix;
+    base::math::Matrix44& m = target->matrix;
     for (s32 i = 0; i < 16; i++)
         m.m[i] = 0.0f;
     m.m[15] = 1.0f;
@@ -166,7 +166,7 @@ void fn_710097f71c(UnkUnit1452_b56* object, void* arg, UnkReflValue* value) {
     if (movement->moving) {
         UnkStateParams_l97f71c params(g_unk_7101a22ce8 + 0x10);
         params.transition.flags |= 1;
-        const UnkMatrix44& orientation = owner->xform.GetMatrix();
+        const base::math::Matrix44& orientation = owner->xform.GetMatrix();
         if (self->mode == 2) {
             const char* ids = reinterpret_cast<const char*>(&GameManagerIdTable());
             const UnkOwnerState_l97f71c& st = *state;

@@ -2,7 +2,7 @@
 // manager says not to (fn_7100deabe4), the collider is built from the owner's shape when there is none yet,
 // every entry with a random range draws its number when it has none, the timers and the per-actor values are
 // reset, and the scenario is started (fn_71007e2ecc, then fn_71007e35fc). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CBlackboard.h"
 #include "game/CCharClassEventScenarioComponent.h"
@@ -14,11 +14,11 @@
 extern "C" int rand();
 
 struct UnkEventScenario_ovb0097;
-void fn_71007e4328(UnkEventScenario_ovb0097* self, void* shape, const UnkMatrix44* transform);
+void fn_71007e4328(UnkEventScenario_ovb0097* self, void* shape, const base::math::Matrix44* transform);
 
 struct UnkScenarioActor_l7e2a88 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkScenarioTracker_l7e2a88 {

@@ -3,7 +3,7 @@
 // owner's node (flag +0x64) or a line of two or four bombs across the Goliath's area, and keeps their
 // weak handles in the list at +0x38. Names and layouts are placeholders.
 #include <new>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -155,8 +155,8 @@ static inline const T* AddressOf(const T& value) {
     return &value;
 }
 
-static inline const UnkMatrix44* Transform(UnkActor* actor) {
-    return reinterpret_cast<const UnkMatrix44*>(actor->field_0x38);
+static inline const base::math::Matrix44* Transform(UnkActor* actor) {
+    return reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
 }
 
 // A counted reference to a weak handle.
@@ -249,7 +249,7 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
 
     UnkActor* owner = self->owner;
     UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    UnkMatrix44 node;
+    base::math::Matrix44 node;
     for (s32 i = 0; i < 16; ++i)
         node.m[i] = 0.0f;
     node.m[15] = 1.0f;

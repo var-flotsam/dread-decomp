@@ -11,7 +11,7 @@
 #include "base/math/UnkOneVector3.h"
 #include "base/reflection/UnkReflValue.h"
 #include "base/global/CFilePathStrId.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/CActorComponent.h"
 #include "game/CComponent.h"
@@ -76,7 +76,7 @@ struct UnkFxHandle_ovb0103 {
     virtual void vf_0x150();
     virtual void vf_0x158();
     virtual void vf_0x160();
-    virtual void vf_0x168(void* node, const UnkMatrix44* m, u32 a, s32 b);
+    virtual void vf_0x168(void* node, const base::math::Matrix44* m, u32 a, s32 b);
     virtual void vf_0x170();
 };
 
@@ -334,7 +334,7 @@ void fn_7100811f28(UnkStandaloneFx* fx) {
     if (!self->handle)
         return;
     u8* raw = reinterpret_cast<u8*>(self);
-    UnkMatrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(raw + 0x10), *reinterpret_cast<const UnkVec3f*>(raw + 0x1c),
+    base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(raw + 0x10), *reinterpret_cast<const UnkVec3f*>(raw + 0x1c),
                                   reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
     self->handle->vf_0x170();
     self->handle->vf_0x168(self->desc->node ? self->desc->node + 0x10 : nullptr, &m, 0, -1);

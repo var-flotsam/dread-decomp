@@ -2,7 +2,7 @@
 // the owner's life must be positive and, for a Chozo Warrior AI, it must be far enough from the reach, facing the
 // walls and not in the way of the target. `arg` and `mode` reach the base untouched in the original. Names and layouts
 // are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -40,8 +40,8 @@ static inline CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 bool CChozoWarriorGlaiveWalljumpAttack_CanStart(UnkWalljumpAttack* self, void* arg, u32 mode) {
@@ -83,7 +83,7 @@ bool CChozoWarriorGlaiveWalljumpAttack_CanStart(UnkWalljumpAttack* self, void* a
         d.z *= inv;
         d.y *= inv;
         d.x *= inv;
-        const UnkMatrix44& m = Matrix(self->owner);
+        const base::math::Matrix44& m = Matrix(self->owner);
         f32 mx = m.m[2];
         f32 my = m.m[6];
         f32 mz = m.m[10];

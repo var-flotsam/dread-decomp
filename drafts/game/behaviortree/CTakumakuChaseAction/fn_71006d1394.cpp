@@ -2,7 +2,7 @@
 // projects the actor and its target onto the AI's current path segment and, by how far apart they are, has the
 // navigation go to a point short of the target, turn on the spot, or back off and play a turn. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
@@ -270,7 +270,7 @@ s32 fn_71006d1394(UnkTakumakuChase_l6d1394* self) {
     dir.y = 0.0f;
     dir.z = to.z - from.z;
     f32 distance = __builtin_fabsf(to.x - from.x);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     f32 facing = dir.x * m.m[2] + dir.y * m.m[6] + dir.z * m.m[10];
 
     if (distance > far_distance && facing > 0.001f) {

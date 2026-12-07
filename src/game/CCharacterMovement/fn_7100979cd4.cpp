@@ -2,7 +2,7 @@
 // (optionally adjusted by vf_0x300) is probed along the owner's backward direction (fn_7100ebfa7c), 4000
 // long, as wide as the collider's half extent; the hit found is returned, an empty one otherwise.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CCharClassAIComponent.h"
@@ -49,7 +49,7 @@ struct UnkProbeNavSource_l979cd4 {
 
 struct UnkProbeOwner_l979cd4 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x240 - 0x78];
     UnkProbeNavSource_l979cd4* nav;  // 0x240
 };
@@ -101,7 +101,7 @@ UnkNavMeshHit fn_7100979cd4(UnkProbeMovement_l979cd4* self, const CVector3D* pos
 
     CVector2D dir;
     {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
         f32 x = -m.m[1];
         f32 y = -m.m[5];
         f32 z = -m.m[9];

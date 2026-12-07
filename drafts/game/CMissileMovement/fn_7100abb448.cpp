@@ -1,7 +1,7 @@
 // CMissileMovement unit (tools/tu_map.py unit 1618): handles a missile's contact against one collider. With no
 // sound player object it defers to fn_7100ac4fcc; otherwise it builds one hit record (where the missile meets
 // the object's sphere) and hands it to fn_7100ac5b8c. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CDroppableComponent.h"
@@ -177,7 +177,7 @@ bool fn_7100abb448(UnkMissileMovement_labb448* self, const UnkVec3_labb448* from
             Refresh(obj);
         f32 radius = (obj->top - obj->bottom) * 0.5f;
         f32 radius_sq = radius * radius;
-        UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(obj));
+        base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(obj));
         UnkVec3_labb448 center(m.m[3], m.m[7], m.m[11]);
         UnkWeakRef_lab73c0 handle(HandleOf(obj));
 

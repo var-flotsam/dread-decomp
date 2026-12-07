@@ -3,7 +3,7 @@
 // that replaces the first when the owner's direction is positive), when the global manager's
 // camera controller is a boss camera: its fixed 3.0 is written to the controller's 0x344. The z extent
 // is clamped to include 0.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkBossCameraCtrl.h"
@@ -61,7 +61,7 @@ void fn_7100430830(UnkSelf_7100430830* self, UnkBox_430830* box) {
     static_cast<UnkBossCameraCtrl*>(camera)->field_0x344 = 3.0f;
     f32 low = region[0];
     f32 high = region[1];
-    if (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38)).m[2] > 0.0f)
+    if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38)).m[2] > 0.0f)
         low = region[2];
     f32 min_x = box->field_0x0 < low ? box->field_0x0 : low;
     f32 min_y = box->field_0x4 < high ? box->field_0x4 : high;

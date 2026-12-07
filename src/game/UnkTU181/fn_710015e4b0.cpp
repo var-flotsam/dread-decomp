@@ -36,7 +36,7 @@ static inline u32 Min(u32 x, u32 y) {
 }
 
 // NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_710015e4b0(void* state, u32 stage, u64 location, u32 count, u32 a, const UnkMatrix44* values, u32 b) {
+void fn_710015e4b0(void* state, u32 stage, u64 location, u32 count, u32 a, const base::math::Matrix44* values, u32 b) {
     UnkGfxStagePrograms* stages = static_cast<UnkGfxStagePrograms*>(state);
     if (!stages || !location)
         return;

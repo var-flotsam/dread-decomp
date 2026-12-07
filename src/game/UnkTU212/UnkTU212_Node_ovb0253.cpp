@@ -1,6 +1,6 @@
 // Unit 212 (a node with a transform and an id list, no reliable name): its default and move
 // constructors, and the refresh of its matrices from the parent's. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "types.h"
@@ -8,7 +8,7 @@
 using base::global::CStrId;
 
 // Zeroed, then the diagonal set in reverse (the order the original stores).
-static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     for (u32 i = 0; i < 16; ++i)
         m->m[i] = 0.0f;
     m->m[15] = 1.0f;
@@ -21,7 +21,7 @@ struct UnkNode_b0253 {
     u64 field_0x0;   // 0x0
     u64 field_0x8;   // 0x8
     u64 field_0x10;  // 0x10
-    UnkMatrix44 matrix;  // 0x18
+    base::math::Matrix44 matrix;  // 0x18
     void* field_0x58;  // 0x58
     void* field_0x60;  // 0x60
     CStrId id;  // 0x68
@@ -70,29 +70,29 @@ void fn_7100194ba4(UnkNode_b0253* self, UnkNode_b0253* other) {
 
 struct UnkXformOwner_b0253 {
     u8 pad_0x0[0x18];
-    UnkMatrix44 matrix;  // 0x18
+    base::math::Matrix44 matrix;  // 0x18
 };
 
 struct UnkXformNode_b0253 {
     UnkXformOwner_b0253* parent;  // 0x0
     u8 pad_0x8[0x8];
-    const UnkMatrix44* local;  // 0x10
-    UnkMatrix44 matrix;  // 0x18
+    const base::math::Matrix44* local;  // 0x10
+    base::math::Matrix44 matrix;  // 0x18
     u8 pad_0x58[0x0];
-    const UnkMatrix44* other;  // 0x58
-    UnkMatrix44* out;  // 0x60
+    const base::math::Matrix44* other;  // 0x58
+    base::math::Matrix44* out;  // 0x60
 };
 static_assert(__builtin_offsetof(UnkXformNode_b0253, out) == 0x60, "UnkXformNode_b0253 layout");
 
 void fn_7100195114(UnkXformNode_b0253* self) {
     if (self->parent) {
-        UnkMatrix44 m = fn_71000127c8(self->parent->matrix, *self->local);
-        UnkCopyMatrix(&self->matrix, m);
+        base::math::Matrix44 m = fn_71000127c8(self->parent->matrix, *self->local);
+        base::math::CopyMatrix(&self->matrix, m);
     } else {
-        UnkCopyMatrix(&self->matrix, *self->local);
+        base::math::CopyMatrix(&self->matrix, *self->local);
     }
     if (self->out) {
-        UnkMatrix44 m = fn_71000127c8(self->matrix, *self->other);
-        UnkCopyMatrix(self->out, m);
+        base::math::Matrix44 m = fn_71000127c8(self->matrix, *self->other);
+        base::math::CopyMatrix(self->out, m);
     }
 }

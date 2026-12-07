@@ -4,7 +4,7 @@
 // (fn_7100219e64). Creating (fn_7100936da0): with a model path (+0x48) and no instance yet, the game
 // manager's model for the path (fn_7100e04a54) is instanced at that matrix (fn_7100219dd0) and shown
 // as fn_71009f1988 says (fn_7100219e58). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "game/CSceneComponent.h"
 #include "game/UnkGameManager.h"
@@ -39,7 +39,7 @@ void fn_710093704c(UnkModelInstanceComponent_mic* self) {
         return;
     Transform xform(self->owner->xform);
     xform.SetScale(self->scale);
-    const UnkMatrix44& matrix = xform.GetMatrix();
+    const base::math::Matrix44& matrix = xform.GetMatrix();
     fn_7100219e64(g_unk_7101d47300, self->instance, &matrix);
 }
 
@@ -53,8 +53,8 @@ void fn_7100936da0(UnkModelInstanceComponent_mic* self) {
         return;
     Transform xform(self->owner->xform);
     xform.SetScale(self->scale);
-    UnkMatrix44 matrix;
-    UnkCopyMatrix(&matrix, xform.GetMatrix());
+    base::math::Matrix44 matrix;
+    base::math::CopyMatrix(&matrix, xform.GetMatrix());
     fn_7100219dd0(g_unk_7101d47300, model, &matrix, 0, 1, &self->instance, 0);
     fn_7100219e58(g_unk_7101d47300, self->instance, fn_71009f1988(self));
 }

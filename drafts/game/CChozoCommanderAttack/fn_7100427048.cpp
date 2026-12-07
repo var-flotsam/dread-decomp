@@ -4,7 +4,7 @@
 // and stretched to it with the given width. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkAssignedSlot.h"
@@ -162,7 +162,7 @@ struct UnkCommanderAttack_l427048 {
 };
 
 // The model node named by an id: its transform, when the model has it.
-static inline bool FindNode(UnkEntity* model, const CStrId& name, UnkMatrix44* out) {
+static inline bool FindNode(UnkEntity* model, const CStrId& name, base::math::Matrix44* out) {
     u64 key = name.data->Key();
     return fn_71011735e8(model, &key, out, 0);
 }
@@ -173,7 +173,7 @@ void fn_7100427048(UnkCommanderAttack_l427048* self, f32 unused, f32 width, void
         return;
     UnkEntity* model = self->owner->model;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-    UnkMatrix44 node = {};
+    base::math::Matrix44 node = {};
     node.m[15] = 1.0f;
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;

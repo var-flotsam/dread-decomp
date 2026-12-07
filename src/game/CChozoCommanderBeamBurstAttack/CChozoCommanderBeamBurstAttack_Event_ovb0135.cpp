@@ -5,7 +5,7 @@
 // drops the weak handle at +0xa0 after unlinking +0x88 from its target, marks itself fired (+0xa8) and
 // keeps the event's value (+0x64 of its +0x8). Returns true. Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
@@ -234,7 +234,7 @@ void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* po
     UnkEntity* entity = self->owner->entity;
     if (!model || !entity)
         return;
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

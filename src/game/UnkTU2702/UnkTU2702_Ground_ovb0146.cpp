@@ -1,7 +1,7 @@
 // Unit 2702 (hint CAIComponent): an AI component probes the ground below its owner. When the probe finds
 // nothing the hit is filled in by hand (the owner's own shape, a point one extent below it along its
 // up axis) before it is handed to the movement. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkWeakRefAt.h"
 #include "game_s2/WeakHandle.h"
@@ -82,7 +82,7 @@ void fn_7101110030(UnkGroundAI_ovb0146* self) {
     f32 px = owner->x, py = owner->y, pz = owner->z;
     u32 mask = movement->mask;
     UnkVec3f pos(px, py, pz);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&owner->xform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform));
     UnkVec3f dir(-m.m[1], -m.m[5], -m.m[9]);
     if (!fn_7100977e50(probe, 1.0f, 50.0f, 3.4028235e38f, 0.0f, mask, reinterpret_cast<CVector3D*>(&pos), nullptr,
                        reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<CVector3D*>(&dir))) {
@@ -90,17 +90,17 @@ void fn_7101110030(UnkGroundAI_ovb0146* self) {
         SetWeakRefAt0ToObjectHandle(reinterpret_cast<UnkWeakRefAt<0>*>(&hit), reinterpret_cast<UnkWeakTarget*>(shape));
         UnkGroundOwner_ovb0146* o = self->owner;
         f32 x = o->x, y = o->y, z = o->z;
-        const UnkMatrix44& m1 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&o->xform));
+        const base::math::Matrix44& m1 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&o->xform));
         f32 ux = m1.m[1], uy = m1.m[5], uz = m1.m[9];
         f32 extent = fn_7100977b20(self->owner->movement);
         x -= ux * extent;
         y -= uy * extent;
         z -= uz * extent;
-        const UnkMatrix44& m2 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->owner->xform));
+        const base::math::Matrix44& m2 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->xform));
         u32 nx = *reinterpret_cast<const u32*>(&m2.m[1]);
         u32 ny = *reinterpret_cast<const u32*>(&m2.m[5]);
         u32 nz = *reinterpret_cast<const u32*>(&m2.m[9]);
-        const UnkMatrix44& m3 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->owner->xform));
+        const base::math::Matrix44& m3 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->xform));
         f32 dx = -m3.m[1], dy = -m3.m[5], dz = -m3.m[9];
         hit.id = -1;
         hit.values[0] = x;

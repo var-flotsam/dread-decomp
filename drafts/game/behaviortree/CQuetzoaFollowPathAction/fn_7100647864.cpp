@@ -3,7 +3,7 @@
 // path's two points, a side from the owner's facing), remembers the owner's velocity (+0x3c) and hands a
 // path request to the navigation; otherwise it runs the plain update (fn_710064755c). Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -64,7 +64,7 @@ struct UnkBody_l647864 {
 
 struct UnkOwner_l647864 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     f32 pad_0x78[0];
     u8 pad_0x78b[0x1f0 - 0x78];
     UnkBody_l647864* body;  // 0x1f0
@@ -196,7 +196,7 @@ u32 fn_7100647864(UnkQuetzoaFollow_l647864* self) {
     f32 fromX = record->state->from_x;
     f32 fromY = record->state->from_y;
     UnkBody_l647864* body = self->owner->body;
-    const UnkMatrix44& xform = fn_710002614c(&self->owner->xform);
+    const base::math::Matrix44& xform = fn_710002614c(&self->owner->xform);
     CVector3D axis = {xform.m[2], xform.m[6], xform.m[10]};
     CVector2D facing;
     fn_710007b430(&facing, &axis);

@@ -2,7 +2,7 @@
 // a freeze count up to the definition's limit and tint the actor's slots; the update (fn_71007f46e8) runs
 // a delay and a time down and thaws; the definition's parts get one object each (fn_71007f4170,
 // fn_71007f4514), handed back to the lazily created manager on thawing. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -211,8 +211,8 @@ void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0
     for (u64 i = 0; i < def->partCount; ++i) {
         if (!fn_71007f4d8c(&self->objects, i))
             continue;
-        UnkMatrix44 m;
-        UnkCopyMatrix(&m, fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38)));
+        base::math::Matrix44 m;
+        base::math::CopyMatrix(&m, fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38)));
         {
             UnkEntity* entity = static_cast<UnkEntity*>(self->actor->field_0x228);
             u64 key = static_cast<UnkFrostbitePart_ovb0114*>(def->parts[i])->name->key;

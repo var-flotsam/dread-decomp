@@ -3,7 +3,7 @@
 // aim, plays the shooting layers on the owner's character class and sends it a zero, tells an autsniper AI
 // it shoots, then enters state 1 (fn_71003d3cf8) and records whether the owner's movement sits on a wall.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -98,7 +98,7 @@ void fn_71003d3a74(UnkAutsniperShoot_l3d3a74* self) {
     self->field_0x54 = 0;
     fn_710117364c(self->owner->model, reinterpret_cast<const u64*>(&g_unk_71016492a8),
                   reinterpret_cast<UnkGrappleAnswer_b50*>(self->answer));
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->transform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];

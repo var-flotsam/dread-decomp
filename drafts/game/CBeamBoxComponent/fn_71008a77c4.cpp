@@ -5,7 +5,7 @@
 #include <math.h>
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -118,7 +118,7 @@ struct UnkBeamCollider_l8a77c4 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual s32 vf_0x18();  // the shape kind; 4 is a 2D box
-    UnkMatrix44 transform;  // 0x8
+    base::math::Matrix44 transform;  // 0x8
     u8 pad_0x48[0xa8 - 0x48];
     f32 min_x;  // 0xa8
     f32 min_y;
@@ -134,7 +134,7 @@ struct UnkBeamCollisionObject_l8a77c4 {
 // A collision shape built from a 2D box (fn_7100d5e1f8) and destroyed by fn_7100d5e2c8.
 struct UnkBeamShape_l8a77c4 {
     void** vtable;
-    UnkMatrix44 transform;  // 0x8
+    base::math::Matrix44 transform;  // 0x8
     u8 pad_0x48[0xc0 - 0x48];
 
     void Update() { reinterpret_cast<void (*)(UnkBeamShape_l8a77c4*)>(vtable[0x80 / 8])(this); }
@@ -335,7 +335,7 @@ bool fn_71008a77c4(UnkBeamBoxComponent_l8a77c4* self, UnkBeamHitMessage_l8a77c4*
                                 cx + (box->max_x - cx) * 0.99f, cy + (box->max_y - cy) * 0.99f);
                 fn_7100d5e1f8(reinterpret_cast<UnkCollisionShape*>(&shape), &shrunk);
             }
-            UnkCopyMatrix(&shape.transform, box->transform);
+            base::math::CopyMatrix(&shape.transform, box->transform);
             shape.Update();
             {
                 UnkBeamHitList_l8a77c4 hits;

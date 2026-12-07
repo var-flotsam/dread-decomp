@@ -436,7 +436,7 @@ struct UnkEntityCollided {
 UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self) {
     if (!self->collider || fn_71010cc3a4(self->collider) != 3) {
         if (UnkShape* shape = fn_7100976588(static_cast<UnkFlagged*>(self->collider))) {
-            UnkMatrix44 m = fn_7100d36a2c(shape);
+            base::math::Matrix44 m = fn_7100d36a2c(shape);
             return UnkVec3f(m.m[3], m.m[7], m.m[11]);
         }
     }

@@ -1,7 +1,7 @@
 // Unit 437 (tools/tu_map.py, CAimComponent by its hint): which aim mode the owner is in, from a forced-aim
 // track, the aim angle against the tuned limits and the gun's state; sets the two out-flags on the way.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -96,7 +96,7 @@ struct UnkAimCurrentGun_l34e490 {
 
 struct UnkAimOwner_l34e490 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x208 - 0x78];
     UnkAimBody_l34e490* body;  // 0x208
     u8 pad_0x210[0x220 - 0x210];
@@ -207,7 +207,7 @@ static inline u32 AimMode(UnkAimComponent_l34e490* self, bool* locked, bool* ble
     const UnkAimLimits_l34e490& limits = AimLimits();
     u32 mode;
     if (grounded && !InState2(self)) {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         CVector3D facing = {m.m[2], m.m[6], m.m[10]};
         CVector2D flat;
         fn_710007b430(&flat, &facing);

@@ -1,7 +1,7 @@
 // CCharClassBaseTriggerComponent unit (tools/tu_map.py): the trigger's constructors, rebuilding its
 // collider from a logic shape, a margin test against the collider's box, and the copy-assignment of
 // its weak-reference records. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -44,7 +44,7 @@ struct UnkBaseTriggerCollider {
     virtual void vf_0x60(u32 value);
     virtual void vf_0x68();
     virtual void vf_0x70();
-    virtual void vf_0x78(const UnkMatrix44& transform);
+    virtual void vf_0x78(const base::math::Matrix44& transform);
 };
 
 // The actor's logic shape (the "LOGICSHAPE" component fn_7100a48b60 finds) as seen here.
@@ -57,7 +57,7 @@ struct UnkBaseTriggerLogicShape {
 struct UnkBaseTriggerActor {
     u8 pad_0x0[0x30];
     base::global::CStrId name;  // 0x30
-    UnkMatrix44 transform;      // 0x38 (passed by address only)
+    base::math::Matrix44 transform;      // 0x38 (passed by address only)
 };
 
 // The trigger's logic-shape reference (+0x9d0): the property it is read from (+0x9d8), whether it
@@ -105,7 +105,7 @@ static inline UnkManager_7100863a8c* Manager() {
 // Hands the old collider back to the manager, has it create a new one named after the actor and
 // sets it up with `shape` (placed at `transform` when the game manager allows it); `swept` picks
 // the shape setter.
-void fn_7100a48c3c(UnkBaseTrigger* self, void* shape, const UnkMatrix44* transform, bool swept, u32 value) {
+void fn_7100a48c3c(UnkBaseTrigger* self, void* shape, const base::math::Matrix44* transform, bool swept, u32 value) {
     if (self->collider) {
         fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(self->collider));
         self->collider = nullptr;

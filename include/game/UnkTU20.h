@@ -6,5 +6,5 @@
 #include "types.h"
 
 struct UnkAnimTrack_b67a1;
-struct UnkMatrix44;
-void EvaluateAnimTrackMatrixAtTime(UnkMatrix44* out, const UnkAnimTrack_b67a1* track, f32 t);
+namespace base::math { struct Matrix44; }
+void EvaluateAnimTrackMatrixAtTime(base::math::Matrix44* out, const UnkAnimTrack_b67a1* track, f32 t);

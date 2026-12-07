@@ -4,7 +4,7 @@
 // the owner is not walking on a valid cell. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
@@ -67,7 +67,7 @@ struct UnkMovement_l550644 {
 
 struct UnkOwner_l550644 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f8 - 0x78];
     UnkTracked_l550644* tracked;  // 0x1f8
     u8 pad_0x200[0x18];
@@ -170,7 +170,7 @@ bool fn_7100550644(UnkEmmyAI_l550644* self, f32* out) {
 
     CVector2D facing;
     {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         CVector3D facing3 = {m.m[2], m.m[6], m.m[10]};
         fn_710007b430(&facing, &facing3);
     }

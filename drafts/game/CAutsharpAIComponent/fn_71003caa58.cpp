@@ -198,7 +198,7 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
     const UnkVec3f& facing = self->field_0x14760;
 
     // Ground under the Autsharp, and ground a step ahead: no ledge.
-    const UnkMatrix44& m = self->owner->xform.GetMatrix();
+    const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     CVector2D here = {pos.x, pos.y};
     CVector2D below = {pos.x - radius * 1.1f * m.m[1], pos.y - radius * 1.1f * m.m[5]};
     UnkHitSegment_b0117 down(here, below);
@@ -207,7 +207,7 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&down), &ground, 2)) {
         CVector3D now = Position_l3caa58(self->owner);
         pos = UnkVec3f(now.x + facing.x * 50.0f, now.y + facing.y * 50.0f, now.z + facing.z * 50.0f);
-        const UnkMatrix44& n = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& n = self->owner->xform.GetMatrix();
         CVector2D ahead = {pos.x, pos.y};
         CVector2D ahead_below = {pos.x - radius * 1.1f * n.m[1], pos.y - radius * 1.1f * n.m[5]};
         UnkHitSegment_b0117 ahead_down(ahead, ahead_below);
@@ -218,7 +218,7 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
 
     // Probe the floor below, forward and back along the facing.
     {
-        const UnkMatrix44& n = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& n = self->owner->xform.GetMatrix();
         CVector2D base = {pos.x - radius * 1.1f * n.m[1], pos.y - radius * 1.1f * n.m[5]};
         CVector2D span = {facing.x * 200.0f, facing.y * 200.0f};
         CVector2D front_end = {base.x + span.x, base.y + span.y};
@@ -233,7 +233,7 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
             CVector3D a = {front_hit.hit.point.x, front_hit.hit.point.y, front_hit.hit.point.z};
             CVector3D b = {back_hit.hit.point.x, back_hit.hit.point.y, back_hit.hit.point.z};
             CVector3D now = Position_l3caa58(self->owner);
-            const UnkMatrix44& k = self->owner->xform.GetMatrix();
+            const base::math::Matrix44& k = self->owner->xform.GetMatrix();
             f32 fx = now.x - radius * 1.1f * k.m[1] - a.x;
             f32 fy = now.y - radius * 1.1f * k.m[5] - a.y;
             f32 fz = now.z - radius * 1.1f * k.m[9] - a.z;

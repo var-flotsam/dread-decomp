@@ -2,7 +2,7 @@
 // empty and the target must be in front of the owner, or the owner's movement must allow it.
 // Names and layouts are placeholders.
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 
 struct UnkPowerPulse_l438a44 {
@@ -37,7 +37,7 @@ bool fn_7100438a44(UnkPowerPulse_l438a44* self) {
     f32 dx = t.x - o.x;
     f32 dy = t.y - o.y;
     f32 dz = t.z - o.z;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     bool ahead = dx * m.m[2] + dy * m.m[6] + dz * m.m[10] >= 0.0f;
     u32 front = ahead;
     asm("" : "+r"(front));

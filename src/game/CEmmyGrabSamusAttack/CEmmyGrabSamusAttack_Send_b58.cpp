@@ -5,7 +5,7 @@
 // UnkSpitSend_974c, src/game/UnkNamedSend_b54.h) whose hash depends on the AI's state at +0x29ef0 (0 or
 // 1). Then hands the owner's position and the third column of its matrix to fn_7100daeb50 of the
 // E.M.M.I. registry. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIManager/CTunableAIManager.h"
@@ -54,7 +54,7 @@ static inline const UnkGrabVec_b58a3* Addr_b58a3(const UnkGrabVec_b58a3& v) {
     return &v;
 }
 
-static inline UnkGrabVec_b58a3 Dir_b58a3(const UnkMatrix44& m) {
+static inline UnkGrabVec_b58a3 Dir_b58a3(const base::math::Matrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
@@ -100,5 +100,5 @@ void fn_7100507a28(UnkGrabAttack_b58a3* self) {
     }
     UnkActor* owner = self->owner;
     fn_7100daeb50(g_unk_71726af0a8, 1, Addr_b58a3(Pos_b58a3(owner)),
-                  Addr_b58a3(Dir_b58a3(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)))));
+                  Addr_b58a3(Dir_b58a3(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)))));
 }

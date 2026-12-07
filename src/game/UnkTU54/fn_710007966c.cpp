@@ -12,8 +12,8 @@ inline UnkVec3f Normalized(const UnkVec3f& v) {
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkMatrix44 fn_710007966c(const void* value, f32 angle) {
-    UnkMatrix44 r;
+base::math::Matrix44 fn_710007966c(const void* value, f32 angle) {
+    base::math::Matrix44 r;
     UnkVec3f axis = Normalized(*static_cast<const UnkVec3f*>(value));
     f32 x = axis.x;
     f32 y = axis.y;

@@ -4,7 +4,7 @@
 // and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -122,7 +122,7 @@ void fn_710049a34c(UnkChozoWarriorAI_l49a34c* self, void* arg, UnkChozoWarriorHi
     f32 origin_x = owner->field_0x44;
     f32 origin_y = owner->field_0x54;
     f32 origin_z = owner->field_0x64;
-    UnkMatrix44 joint;
+    base::math::Matrix44 joint;
     for (u32 i = 0; i < 16; ++i)
         joint.m[i] = 0.0f;
     joint.m[15] = 1.0f;

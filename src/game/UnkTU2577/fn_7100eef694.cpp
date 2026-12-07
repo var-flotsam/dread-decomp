@@ -3,7 +3,7 @@
 // in the game manager, its logic shape component is found (fn_7100a48b60), and the player's shape
 // (fn_7100976588 of the player's field at +0x1f8) is tested against it with the shape tester (created on first
 // use) with the identity transform. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"

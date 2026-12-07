@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CGooplotJumpAttack.h"
@@ -39,7 +39,7 @@ struct UnkGooplotCollider {
     virtual void vf_0x58();
     virtual void vf_0x60();
     virtual void vf_0x68();
-    virtual const UnkMatrix44& vf_0x70();
+    virtual const base::math::Matrix44& vf_0x70();
     u8 pad_0x8[0x150];
     UnkShape* shape;  // 0x158
 };
@@ -51,7 +51,7 @@ struct UnkGooplotLayers {
 
 struct UnkGooplotActor {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38: translation at m[3], m[7], m[11]
+    base::math::Matrix44 transform;  // 0x38: translation at m[3], m[7], m[11]
     u8 pad_0x78[0x210 - 0x78];
     void* field_0x210;
     UnkGooplotLayers* layers;  // 0x218
@@ -87,7 +87,7 @@ static inline void Divide(CVector3D* v, f32 d) {
 }
 
 // Sweeps `shape` along `dir` (flattened into `flat`) scaled by `distance` (into `delta`).
-static inline bool Sweep(UnkTree* tree, u32 mask, UnkShape* shape, const UnkMatrix44& xf, const CVector3D* dir,
+static inline bool Sweep(UnkTree* tree, u32 mask, UnkShape* shape, const base::math::Matrix44& xf, const CVector3D* dir,
                          f32 distance, CVector2D* flat, CVector2D* delta) {
     fn_710007b430(flat, dir);
     delta->x = flat->x * distance;
@@ -125,7 +125,7 @@ bool fn_710059462c(UnkGooplotJumpAttack* self, CVector3D* dir) {
         dir->z = 0.0f;
         Divide(dir, distance);
         UnkShape* shape = own->shape;
-        const UnkMatrix44& xf = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& xf = fn_710002614c(&self->owner->transform);
         if (!Sweep(tree, mask, shape, xf, dir, distance - 16.0f, &flat, &delta))
             return true;
 
@@ -137,18 +137,18 @@ bool fn_710059462c(UnkGooplotJumpAttack* self, CVector3D* dir) {
         if (!Sweep(tree, mask, shape, xf, dir, distance, &flat, &delta))
             return true;
     } else {
-        const UnkMatrix44& body = body_collider->vf_0x70();
+        const base::math::Matrix44& body = body_collider->vf_0x70();
         dir->z = 0.0f;
         dir->x = body.m[3] - from.x;
         dir->y = body.m[7] - from.y;
         f32 distance = Length(*dir);
         Divide(dir, distance);
         UnkShape* shape = own->shape;
-        const UnkMatrix44& xf = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& xf = fn_710002614c(&self->owner->transform);
         if (!Sweep(tree, mask, shape, xf, dir, distance - 16.0f, &flat, &delta))
             return true;
 
-        const UnkMatrix44& chest_xf = chest_collider->vf_0x70();
+        const base::math::Matrix44& chest_xf = chest_collider->vf_0x70();
         dir->x = chest_xf.m[3] - from.x;
         dir->y = chest_xf.m[7] - from.y;
         dir->z = 0.0f;
@@ -157,7 +157,7 @@ bool fn_710059462c(UnkGooplotJumpAttack* self, CVector3D* dir) {
         if (!Sweep(tree, mask, shape, xf, dir, distance, &flat, &delta))
             return true;
 
-        const UnkMatrix44& leg_xf = leg_collider->vf_0x70();
+        const base::math::Matrix44& leg_xf = leg_collider->vf_0x70();
         dir->x = leg_xf.m[3] - from.x;
         dir->y = leg_xf.m[7] - from.y;
         dir->z = 0.0f;

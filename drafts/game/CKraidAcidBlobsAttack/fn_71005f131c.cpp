@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -160,7 +160,7 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
     // Where the blob leaves from: the model's point when it has one, else the owner's position.
     UnkActor* owner = self->owner;
     UnkVec3f from(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    UnkMatrix44 point = {};
+    base::math::Matrix44 point = {};
     point.m[15] = 1.0f;
     point.m[10] = 1.0f;
     point.m[5] = 1.0f;
@@ -197,7 +197,7 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
     f32 launch = sqrtf(fabsf(num / (c * (c * (rise * -2.0f)))));
 
     UnkVec3f dir = RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), angle);
-    if (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2] < 0.0f)
+    if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2] < 0.0f)
         dir.x = -dir.x;
     f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
     dir.x *= inv;

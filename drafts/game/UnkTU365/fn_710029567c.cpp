@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
@@ -171,7 +171,7 @@ static inline void PushBack(UnkNavLinkList_l29567c* list, UnkNavLink_l29567c* li
 void fn_710029567c(void* self, UnkNavArea_l29567c* area, const UnkNavPolyline_l29567c* line,
                    UnkNavLinkList_l29567c* links) {
     UnkNavShape_l29567c* shape = area->shape;
-    UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(area));
+    base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(area));
     if (!shape || shape->vf_0x18() != 0x10)
         return;
 
@@ -206,7 +206,7 @@ void fn_710029567c(void* self, UnkNavArea_l29567c* area, const UnkNavPolyline_l2
         UnkSegmentShape segShape;
         fn_7100d693ac(&segShape, &longer);
         UnkColliderResult result =
-            fn_7100d51368(Tester(), shape, &transform, &segShape, reinterpret_cast<const UnkMatrix44&>(segShape.data[8]),
+            fn_7100d51368(Tester(), shape, &transform, &segShape, reinterpret_cast<const base::math::Matrix44&>(segShape.data[8]),
                           reinterpret_cast<UnkShapeFilter_ovb0107*>(&hits), 0);
 
         UnkNavPolyline_l29567c* startPolygon = nullptr;

@@ -1,7 +1,7 @@
 // behaviortree::CQuetzoaFollowInPathAction's unit (tools/tu_map.py, unit 969): runs the node. Before the path is
 // followed it only turns the owner to face the target; while following, it keeps a timer of how long the owner
 // has faced one way and hands the navigation object the path's next point. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -158,7 +158,7 @@ struct UnkPathFollower_l646b48 {
 
 struct UnkQuetzoaOwner_l646b48 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     UnkPathFollower_l646b48* pathFollower;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];

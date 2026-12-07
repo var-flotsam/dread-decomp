@@ -7,7 +7,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
@@ -95,7 +95,7 @@ bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
     if (!(request->x == -1.0f && request->y == -1.0f) && object->field_0x68 > 0.5f)
         return false;
 
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38));
     UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
     UnkVec3f dir = forward;
     UnkVec3f from = Position(OwnerActor(self));

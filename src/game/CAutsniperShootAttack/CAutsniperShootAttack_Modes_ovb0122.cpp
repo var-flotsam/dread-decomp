@@ -3,7 +3,7 @@
 // the animation key 0xf4061ff25a2163d6 is set on the owner's animation component and the aim sound is
 // stopped). Names and layouts are placeholders.
 #include "base/math/UnkZeroVector3.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -49,7 +49,7 @@ static_assert(__builtin_offsetof(UnkAutsniperMovement_ovb0122, field_0xa0c) == 0
 
 struct UnkAutsniperOwner_ovb0122 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x178];
     ReflectedObject* movement;  // 0x1f0, a CEnemyMovement
     u8 pad_0x1f8[0x20];
@@ -208,7 +208,7 @@ void fn_71003d3df0(UnkAutsniperShootAttack_ovb0122* self, f32 dt) {
         return;
     }
     if (!fn_71010cab0c(movement)) {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         f32 x = m.m[2];
         f32 y = m.m[6];
         f32 z = m.m[10];

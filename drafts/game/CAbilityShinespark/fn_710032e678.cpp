@@ -5,7 +5,7 @@
 
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU109.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -56,7 +56,7 @@ struct UnkShape_32e678 {
     virtual void vf_0x58();
     virtual void vf_0x60();
     virtual void vf_0x68();
-    virtual const UnkMatrix44* GetTransform();
+    virtual const base::math::Matrix44* GetTransform();
     u8 pad_0x8[0x150];
     UnkPolygons_32e678* polygons;  // 0x158
 };
@@ -91,7 +91,7 @@ struct XY : CVector2D {
     explicit XY(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-static inline UnkVec3f Translation(const UnkMatrix44& m) { return UnkVec3f(m.m[3], m.m[7], m.m[11]); }
+static inline UnkVec3f Translation(const base::math::Matrix44& m) { return UnkVec3f(m.m[3], m.m[7], m.m[11]); }
 
 static inline bool IsNear(f32 a, f32 b) {
     const f32 eps = 0.001f;

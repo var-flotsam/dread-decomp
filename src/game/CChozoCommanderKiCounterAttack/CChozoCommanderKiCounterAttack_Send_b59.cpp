@@ -4,7 +4,7 @@
 // the actor), the actor faces the other way and their x distance is within +0x100 of the tunables at
 // +0x50, sends the actor's class a request (descriptors as UnkSpitSend) and sets the flags at +0x58 and
 // +0x5b. Returns false. Names are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CMeleeComponent.h"
 #include "game/UnkActor.h"
 #include "../../game_s2/UnkSpitSend.h"
@@ -30,7 +30,7 @@ static inline f32 Sign_b59(f32 x) {
 }
 
 static inline f32 FacingSign_b59(const u8* xform) {
-    return Sign_b59(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(xform)).m[2]);
+    return Sign_b59(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(xform)).m[2]);
 }
 
 bool fn_710042f570(UnkKiCounter_b59* self, UnkActor* actor) {

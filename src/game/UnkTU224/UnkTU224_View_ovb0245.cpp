@@ -1,7 +1,7 @@
 // Unit 224 (tools/tu_map.py, no class hint): the view's matrix, rebuilt on first use from its position and scale
 // (fn_710019d920, which also sets the aspect ratio of the size it is given), and the growth of an array of two-word
 // elements to hold an index (fn_710019cf9c). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkSize_ovb0245.h"
 #include "game/UnkTU178.h"
@@ -12,11 +12,11 @@
 
 static_assert(__builtin_offsetof(UnkView_ovb0245, matrix_valid) == 0x1ac, "layout");
 
-UnkMatrix44* fn_710019d920(UnkView_ovb0245* self, UnkSize_ovb0245* size) {
+base::math::Matrix44* fn_710019d920(UnkView_ovb0245* self, UnkSize_ovb0245* size) {
     if (!self->matrix_valid) {
         self->matrix_valid = 1;
-        UnkMatrix44 m = fn_71000791a8(self->position, UnkVec3f(0.0f, 0.0f, 0.0f), self->scale);
-        UnkCopyMatrix(&self->matrix, m);
+        base::math::Matrix44 m = fn_71000791a8(self->position, UnkVec3f(0.0f, 0.0f, 0.0f), self->scale);
+        base::math::CopyMatrix(&self->matrix, m);
         fn_710015bf40(&self->matrix, (f32)size->width / (f32)size->height);
     }
     return &self->matrix;

@@ -6,13 +6,13 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-struct UnkMatrix44;
+namespace base::math { struct Matrix44; }
 
 struct UnkBillboardDrawableEntry {
     f32* matrices;  // 0x0: 12 floats per slot
     u8 pad_0x8[8];
     u32 count;  // 0x10
-    const UnkMatrix44** sources;  // 0x18
+    const base::math::Matrix44** sources;  // 0x18
     u8 pad_0x20[8];
 };
 static_assert(sizeof(UnkBillboardDrawableEntry) == 0x28, "UnkBillboardDrawableEntry placeholder layout");

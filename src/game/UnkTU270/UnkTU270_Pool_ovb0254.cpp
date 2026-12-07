@@ -6,7 +6,7 @@
 // are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkBoundsItem.h"
 #include "game/UnkBoundsList.h"
@@ -55,7 +55,7 @@ static_assert(sizeof(UnkTreeNode_ovb0254) == 0x40, "node layout");
 // One pool entry (0xe0 bytes): its first word is the object it stands for (and the sort key).
 struct UnkPoolEntry_ovb0254 {
     u64 field_0x0;
-    UnkMatrix44 matrix;  // 0x8
+    base::math::Matrix44 matrix;  // 0x8
     UnkSphere sphere;    // 0x48
     UnkPoolBox box;      // 0x98
     s32 cellMin[3];      // 0xb8

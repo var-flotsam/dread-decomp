@@ -2,7 +2,7 @@
 // 150 ahead of the owner's model point 0x5593c6788b4efe5b (fn_71011735e8), and, unless the attack's flag
 // at +0x34 is set, not in the floor-slide character class. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CModelUpdaterComponent.h"
@@ -151,13 +151,13 @@ struct UnkCollisionShape {
 };
 
 // Builds the shape for a box under a transform.
-void fn_7100d5e260(UnkCollisionShape* self, const UnkMatrix44* transform, const UnkBox2D* box);
+void fn_7100d5e260(UnkCollisionShape* self, const base::math::Matrix44* transform, const UnkBox2D* box);
 
 // The shape built for a box under a transform, destroyed with it.
 struct UnkDredhedBoxShape_l4e59e0 {
     UnkCollisionShape shape;
 
-    UnkDredhedBoxShape_l4e59e0(const UnkMatrix44* transform, const UnkBox2D* box) {
+    UnkDredhedBoxShape_l4e59e0(const base::math::Matrix44* transform, const UnkBox2D* box) {
         fn_7100d5e260(&shape, transform, box);
     }
     ~UnkDredhedBoxShape_l4e59e0() { fn_7100d5e2c8(&shape); }
@@ -184,7 +184,7 @@ static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
-static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     for (s32 i = 0; i < 16; i++)
         m->m[i] = 0.0f;
     m->m[15] = 1.0f;
@@ -194,7 +194,7 @@ static inline void SetIdentity(UnkMatrix44* m) {
 }
 
 bool fn_71004e59e0(UnkDredhedDiveAttack_l4e59e0* self) {
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     SetIdentity(&transform);
     u64 point = 0x5593c6788b4efe5bull;
     fn_71011735e8(static_cast<UnkEntity*>(self->owner->field_0x228), &point, &transform, 0);
@@ -205,9 +205,9 @@ bool fn_71004e59e0(UnkDredhedDiveAttack_l4e59e0* self) {
         CVector3D position = {transform.m[3], transform.m[7], transform.m[11]};
         fn_710007b430(&center, &position);
     }
-    UnkCopyMatrix(&transform, g_unk_7101a1a680);
+    base::math::CopyMatrix(&transform, g_unk_7101a1a680);
 
-    const UnkMatrix44& facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     center.x += Sign(facing.m[2]) * 150.0f;
     UnkBox2D box(center.x - 150.0f, center.y - 25.0f, center.x + 150.0f, center.y + 25.0f);
     UnkDredhedBoxShape_l4e59e0 shape(&transform, &box);

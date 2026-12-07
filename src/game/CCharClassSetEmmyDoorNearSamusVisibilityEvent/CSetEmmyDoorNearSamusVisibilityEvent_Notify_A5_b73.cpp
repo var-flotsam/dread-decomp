@@ -1,7 +1,7 @@
 // CCharClassSetEmmyDoorNearSamusVisibilityEvent unit (tools/tu_map.py, unit 1849): hands the actor's position
 // and the third column of its matrix to the E.M.M.I. registry (fn_7100daeb50) with the event's kind (+0xc), as
 // src/game/CEmmyGrabSamusAttack/CEmmyGrabSamusAttack_Send_b58.cpp does. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/UnkActor.h"
@@ -14,7 +14,7 @@ static inline const UnkGrabVec_b58a3* Addr_A5_b73(const UnkGrabVec_b58a3& v) {
     return &v;
 }
 
-static inline UnkGrabVec_b58a3 Dir_A5_b73(const UnkMatrix44& m) {
+static inline UnkGrabVec_b58a3 Dir_A5_b73(const base::math::Matrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
@@ -32,5 +32,5 @@ void CCharClassSetEmmyDoorNearSamusVisibilityEvent_SubmitVisibilityAtActorPositi
     if (!a)
         return;
     fn_7100daeb50(g_unk_71726af0a8, self->kind, Addr_A5_b73(Pos_A5_b73(a)),
-                  Addr_A5_b73(Dir_A5_b73(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(a->field_0x38)))));
+                  Addr_A5_b73(Dir_A5_b73(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(a->field_0x38)))));
 }

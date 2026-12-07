@@ -2,7 +2,7 @@
 // the vtable, the fields and name id taken over (the source's id left empty), the boxes and transforms copied,
 // and the handler list copied node by node; the source's two handles are cleared last.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -72,8 +72,8 @@ struct UnkBroadphaseObject_ld3678c {
     bool field_0x69;
     bool field_0x6a;
     bool field_0x6b;
-    UnkMatrix44 xform;       // 0x6c
-    UnkMatrix44 prev_xform;  // 0xac
+    base::math::Matrix44 xform;       // 0x6c
+    base::math::Matrix44 prev_xform;  // 0xac
     u8 pad_0xec[4];
     UnkHandlerList_ld3678c handlers;  // 0xf0
     bool busy;                        // 0x120
@@ -106,8 +106,8 @@ void fn_7100d3678c(UnkBroadphaseObject_ld3678c* self, UnkBroadphaseObject_ld3678
     self->field_0x69 = other->field_0x69;
     self->field_0x6a = other->field_0x6a;
     self->field_0x6b = other->field_0x6b;
-    UnkCopyMatrix(&self->xform, other->xform);
-    UnkCopyMatrix(&self->prev_xform, other->prev_xform);
+    base::math::CopyMatrix(&self->xform, other->xform);
+    base::math::CopyMatrix(&self->prev_xform, other->prev_xform);
 
     // The handler list is copied, not taken over.
     new (&self->handlers) UnkHandlerList_ld3678c(other->handlers);

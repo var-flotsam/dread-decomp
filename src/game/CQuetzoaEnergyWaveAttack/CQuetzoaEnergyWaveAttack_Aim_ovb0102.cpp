@@ -4,7 +4,7 @@
 // direction when fn_71006457c4 allows it. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
@@ -54,7 +54,7 @@ static inline void Offset(UnkVec3_ovb0102* pos, const f32* facing) {
 }
 
 static inline f32 Facing(UnkActor* owner) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
 }
 
 // Starts the wave: the owner's +0x298 sub-object gets a kind-5 parameter block, and the wave aims

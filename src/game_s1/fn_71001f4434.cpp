@@ -6,7 +6,7 @@
 
 struct UnkXformModel {
     u8 pad_0x0[0x28];
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
 };
 
 void fn_71001f4434(UnkXformNode* self, const UnkVec3f* v) {
@@ -15,7 +15,7 @@ void fn_71001f4434(UnkXformNode* self, const UnkVec3f* v) {
         x->SetTranslation(*v);
         fn_7100216978(UnkXformNodeSphere(self), v);
         UnkXformTarget* target = self->target_0x108;
-        const UnkMatrix44& m = x->GetMatrix();
-        UnkCopyMatrix(&static_cast<UnkXformModel*>(target->field_0x78)->matrix, m);
+        const base::math::Matrix44& m = x->GetMatrix();
+        base::math::CopyMatrix(&static_cast<UnkXformModel*>(target->field_0x78)->matrix, m);
     }
 }

@@ -2,7 +2,7 @@
 // shock wave description (fn_71009f35b0) is filled from the attack's tunables, the owner's position and
 // facing, and the effect and damage the AI component's mode picks, then spawned for the owner
 // (fn_71009f51f8) and destroyed. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/CClass.h"
@@ -126,7 +126,7 @@ void fn_71004697e8(CAttack* self) {
     desc.position = position;
     desc.field_0x130 = field_0x30;
     desc.field_0x134 = field_0x34;
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
     f32 angle = facing > -0.001f ? 1.5707964f : -1.5707964f;
     desc.kind = 1;
     desc.angle = angle;

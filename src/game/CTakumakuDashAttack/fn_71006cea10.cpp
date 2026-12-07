@@ -3,7 +3,7 @@
 // animation (+0x220) through the link at +0x40, then faces the owner's navigation (+0x298) and movement
 // (+0x218) along one of two constant directions (mirrored when the dash animation is a turn track).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
@@ -162,7 +162,7 @@ void fn_71006cea10(UnkTakumakuInit_l6cea10* self) {
     self->field_0x74 = false;
     self->started = false;
     self->field_0x76 = false;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     UnkTakumakuDir_b58 dir = m.m[2] >= 0.0f ? g_unk_710164a7a0 : g_unk_710164a7ac;
     u8* entry = static_cast<u8*>(
         fn_7101176d34(static_cast<UnkStruct_7101176ea8*>(animation), (*self->vf_0xb0())->key));

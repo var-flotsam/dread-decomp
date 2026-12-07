@@ -3,7 +3,7 @@
 // matrix (flipped, with the angles' y, when the attack's animation is a turn track), hands it to the owner's
 // facing (+0x298) and effect sink (+0x218), drops the handle at +0xe0 and aims. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
@@ -134,7 +134,7 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
     }
     UnkVec3f angles = self->owner->xform.GetAngle();
 
-    const UnkMatrix44& m = self->owner->xform.GetMatrix();
+    const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     UnkVec3f dir = m.m[2] >= 0.0f ? g_unk_710164a740 : g_unk_710164a74c;
     u64 key = reinterpret_cast<const UnkStringKey_l6c0b98*>(self->AnimationName()->data)->key;
     u8* entry = static_cast<u8*>(fn_7101176d34(animation, reinterpret_cast<void*>(key)));

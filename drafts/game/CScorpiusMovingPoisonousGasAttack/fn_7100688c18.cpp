@@ -1,7 +1,7 @@
 #include "types.h"
 #include "base/UnkCloneHelpers.h"
 #include "base/math/CVector.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 
 struct UnkPath_7100688c18 {
     u8 pad_0x0[0x68];
@@ -13,7 +13,7 @@ struct UnkPath_7100688c18 {
 
 struct UnkOwner_7100688c18 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;             // 0x38
+    base::math::Matrix44 field_0x38;             // 0x38
     u8 pad_0x78[0x1c8];
     UnkPath_7100688c18* field_0x240;    // 0x240
 };

@@ -4,7 +4,7 @@
 // manager when it crosses the 0.75 mark of the forward axis, pulls the position toward the line of sight within
 // the tunable's angle, and when the blend is over and a switch is pending tells the camera holder. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
@@ -47,7 +47,7 @@ struct UnkAutofocusCamera_l722ab8 {
 
 struct UnkAutofocusPlayer_l722ab8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x2b0 - 0x78];
     void* aim;  // 0x2b0
 };
@@ -119,7 +119,7 @@ void fn_7100722ab8(UnkAutofocusCtrl_l722ab8* self, f32 dt) {
         CVector3D pos = {player->xform.m[3], player->xform.m[7], player->xform.m[11]};
         if (player->aim) {
             f32 reach = fn_7100345464(player->aim, 0);
-            const UnkMatrix44& m = fn_710002614c(&player->xform);
+            const base::math::Matrix44& m = fn_710002614c(&player->xform);
             pos.x = reach * m.m[2] + pos.x;
             pos.y = reach * m.m[6] + pos.y;
             pos.z = reach * m.m[10] + pos.z;

@@ -2,7 +2,7 @@
 // request. After the base step, when the owner's target is this soldier's own part, the request takes the
 // owner's facing; it is marked (+0xc8) and, for a charged shot, gets the charged (or elite) damage name and
 // tunable value. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkTU1370.h"
@@ -19,7 +19,7 @@ struct UnkRobotSoldierTarget_l4712bc {
 
 struct UnkRobotSoldierOwner_l4712bc {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x200];
     UnkRobotSoldierTarget_l4712bc* targeting;  // 0x278
 };
@@ -66,7 +66,7 @@ void CChozoRobotSoldierAIComponent_ApplyChargedCannonShotDamageToRequest(UnkRobo
         void* target = targeting->target;
         if (target && target == self->part) {
             request->flags[0] = 1;
-            const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+            const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
             f32 x = m.m[2];
             f32 y = m.m[6];
             f32 z = m.m[10];

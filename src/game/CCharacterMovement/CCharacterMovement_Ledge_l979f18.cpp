@@ -2,7 +2,7 @@
 // +0x1f8) and, when its edge faces down enough, fills the two requested results: from one of the lists at
 // +0x428/+0x4d8/+0x588/+0x638 by the owner's facing when `use_lists` is set and the list is not empty,
 // otherwise by the probe fn_710097a1fc. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
@@ -50,7 +50,7 @@ struct UnkCharacterMovement_l979f18 {
     UnkNavList_l979f18 above_a;  // 0x588
     UnkNavList_l979f18 above_b;  // 0x638
 
-    f32 Facing() { return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2]; }
+    f32 Facing() { return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2]; }
 };
 static_assert(__builtin_offsetof(UnkCharacterMovement_l979f18, above_b) == 0x638, "layout");
 

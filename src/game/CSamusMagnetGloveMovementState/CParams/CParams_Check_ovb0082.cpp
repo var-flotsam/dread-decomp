@@ -1,7 +1,7 @@
 // In the CSamusMagnetGloveMovementState::CParams unit: fn_71009a6310 decides whether a magnet surface can be
 // grabbed: fast enough, accepted by fn_71009a64cc, facing it, the input pushing towards it and enough time since
 // the last grab (unless it is the same surface again). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
@@ -58,7 +58,7 @@ struct UnkMagnetMovement_ovb0082 {
 
 struct UnkMagnetActor_ovb0082 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;
+    base::math::Matrix44 xform;
 };
 
 struct UnkMagnetCheckState_ovb0082 {
@@ -82,7 +82,7 @@ bool fn_71009a6310(UnkMagnetCheckState_ovb0082* self, f32 x, f32 y, f32 speed, c
     if (req->field_0x48 == 0) {
         CVector3D fwd;
         if (self->movement->vf_0x3b0()) {
-            const UnkMatrix44& m = fn_710002614c(&self->actor->xform);
+            const base::math::Matrix44& m = fn_710002614c(&self->actor->xform);
             fwd = {m.m[2], m.m[6], m.m[10]};
         } else {
             fwd = self->movement->dir;

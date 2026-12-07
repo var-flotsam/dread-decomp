@@ -6,7 +6,7 @@
 // placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
@@ -116,7 +116,7 @@ bool fn_7100645a08(UnkEnergyWaveAttack_ovb0102* self, void* arg, u32 mode) {
     f32 x = owner->field_0x44;
     f32 y = owner->field_0x54;
     f32 z = owner->field_0x64;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     UnkVec3_ovb0102 dir = {m.m[2], m.m[6], m.m[10]};
     UnkVec3_ovb0102 pos;
     pos.x = x;

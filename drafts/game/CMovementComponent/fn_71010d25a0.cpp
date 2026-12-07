@@ -1,7 +1,7 @@
 // CMovementComponent (unit 2688): this frame's root rotation, from the animation's two root poses or
 // from turning the transform toward the angle the component wants, and the facing it leaves.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -40,7 +40,7 @@ struct UnkRotationMovement_l0d25a0 {
 
 // A root pose: its transform, and bit 2 of `flags` when it holds a rotation.
 struct UnkRootPose_l0d25a0 {
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     u8 pad_0x40[0x1c];
     u8 flags;  // 0x5c
     u8 pad_0x5d[0x13];
@@ -54,11 +54,11 @@ struct UnkRootPoses_l0d25a0 {
 
 static const u64 kRootRotationKey = 0xf4061ff25a2163d6;
 
-static inline const UnkMatrix44* PoseRotation(const UnkRootPose_l0d25a0& pose) {
+static inline const base::math::Matrix44* PoseRotation(const UnkRootPose_l0d25a0& pose) {
     return (pose.flags & 4) ? &fn_710002614c(&pose.matrix) : nullptr;
 }
 
-static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     for (u32 i = 0; i < 16; i++)
         m->m[i] = 0.0f;
     m->m[15] = 1.0f;
@@ -70,12 +70,12 @@ static inline void SetIdentity(UnkMatrix44* m) {
 // Concatenates the rest of this frame's rotation onto `rotation`: the first root pose, or the turn
 // from the transform's angle toward the one the component wants (identity when there is none to
 // make). False when nothing was concatenated.
-static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkMatrix44* first,
-                                UnkAnimationComponent* animation, Transform* xform, UnkMatrix44* rotation) {
-    UnkMatrix44 inverse;
-    UnkMatrix44 turn;
-    const UnkMatrix44* lhs;
-    const UnkMatrix44* rhs;
+static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const base::math::Matrix44* first,
+                                UnkAnimationComponent* animation, Transform* xform, base::math::Matrix44* rotation) {
+    base::math::Matrix44 inverse;
+    base::math::Matrix44 turn;
+    const base::math::Matrix44* lhs;
+    const base::math::Matrix44* rhs;
     UnkAnimationComponent* current = self->owner->animation;
     bool held = current && fn_7101179c3c(current, kRootRotationKey) && fn_7101179d00(current);
     if (!held && first) {
@@ -94,8 +94,8 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
             SetIdentity(rotation);
             return false;
         }
-        UnkMatrix44 current_rotation;
-        UnkCopyMatrix(&current_rotation, xform->GetMatrix());
+        base::math::Matrix44 current_rotation;
+        base::math::CopyMatrix(&current_rotation, xform->GetMatrix());
         current_rotation.m[3] = 0.0f;
         current_rotation.m[7] = 0.0f;
         current_rotation.m[11] = 0.0f;
@@ -104,20 +104,20 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
         lhs = &inverse;
         rhs = &turn;
     }
-    UnkCopyMatrix(rotation, fn_71000127c8(*lhs, *rhs));
+    base::math::CopyMatrix(rotation, fn_71000127c8(*lhs, *rhs));
     return true;
 }
 
 void fn_71010d25a0(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkRootPoses_l0d25a0* poses,
-                   Transform* xform, UnkMatrix44* rotation, UnkVec3f* facing) {
-    const UnkMatrix44* second = PoseRotation(poses->second);
-    const UnkMatrix44* first = PoseRotation(poses->first);
+                   Transform* xform, base::math::Matrix44* rotation, UnkVec3f* facing) {
+    const base::math::Matrix44* second = PoseRotation(poses->second);
+    const base::math::Matrix44* first = PoseRotation(poses->first);
     UnkAnimationComponent* animation = self->owner->animation;
 
     bool compose = false;
     if (second && (self->vtable->vf_0x170(self) ||
                    (first && animation && !fn_7101179c3c(animation, kRootRotationKey)))) {
-        UnkCopyMatrix(rotation, fn_71000127c8(*rotation, *second));
+        base::math::CopyMatrix(rotation, fn_71000127c8(*rotation, *second));
         compose = true;
     }
 
@@ -126,7 +126,7 @@ void fn_71010d25a0(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkRootPoses
 
     if (compose) {
         Transform world(fn_71000127c8(xform->GetMatrix(), *rotation));
-        const UnkMatrix44& m = world.GetMatrix();
+        const base::math::Matrix44& m = world.GetMatrix();
         *facing = UnkVec3f(m.m[2], m.m[6], m.m[10]);
     } else {
         *facing = self->vtable->vf_0x210(self);

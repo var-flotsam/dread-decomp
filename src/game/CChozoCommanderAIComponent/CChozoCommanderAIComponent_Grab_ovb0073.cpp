@@ -2,7 +2,7 @@
 // lazily created manager g_unk_71726af468 (fn_71004530fc), its bounds grown around the listed
 // entries (fn_7100455554), the end of its grab (fn_7100454fc8) and the push of its target along its
 // facing (fn_7100450ef0). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -221,7 +221,7 @@ void fn_7100450ef0(UnkCommanderPush_ovb0073* self, f32 dt) {
             pos.z = z;
             UnkActor* actor = self->actor;
             f32 x = actor->field_0x44;
-            f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)).m[2];
+            f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38)).m[2];
             pos.x = x + (f32)((facing > 0.0f) - (facing < 0.0f)) * 250.0f;
             f32 current = target->field_0x44;
             f32 step = pos.x - current;

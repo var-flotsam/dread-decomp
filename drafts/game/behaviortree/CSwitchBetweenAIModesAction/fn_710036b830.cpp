@@ -3,7 +3,7 @@
 // otherwise it picks the turn direction towards the target, plays the track named by the id (+0x70), and on
 // success tells the owner's two components which way it turns. Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -100,7 +100,7 @@ static inline CVector3D Direction(const CVector3D& to, const CVector3D& from) {
 }
 
 static inline f32 TurnSign(UnkActor* owner) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&owner->field_0x38)).m[2] > 0 ? 1.0f : -1.0f;
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->field_0x38)).m[2] > 0 ? 1.0f : -1.0f;
 }
 
 u32 fn_710036b830(UnkSwitchModes_l36b830* self) {

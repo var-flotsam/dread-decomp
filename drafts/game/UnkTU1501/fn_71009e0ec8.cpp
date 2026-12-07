@@ -3,7 +3,7 @@
 // Unit 1501 (near CSamusMovement): casts the movement's collision shape downwards from a point
 // 5 units above the given position and returns where it lands, with optional hit details.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -91,7 +91,7 @@ struct UnkCastResult {
 struct UnkCastShape;
 struct UnkCastShapeVt {
     void* pad_0x0[0x70 / 8];
-    const UnkMatrix44* (*vf_0x70)(UnkCastShape* self);
+    const base::math::Matrix44* (*vf_0x70)(UnkCastShape* self);
 };
 struct UnkCastShape {
     UnkCastShapeVt* vt;
@@ -127,8 +127,8 @@ UnkVec3f fn_71009e0ec8(UnkCastMover* self, const UnkVec3f* pos, f32 depth, u8* o
         shape = (UnkCastShape*)fn_7100976588((UnkFlagged*)self);
     }
 
-    UnkMatrix44 xf;
-    UnkCopyMatrix(&xf, *shape->vt->vf_0x70(shape));
+    base::math::Matrix44 xf;
+    base::math::CopyMatrix(&xf, *shape->vt->vf_0x70(shape));
     UnkVec3f origin = Origin(*pos);
     xf.m[3] = origin.x;
     xf.m[7] = origin.y;

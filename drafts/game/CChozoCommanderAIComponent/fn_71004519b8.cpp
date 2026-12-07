@@ -5,7 +5,7 @@
 // factor and capped so the commander keeps its ground, and a hit that drops it below the stage line
 // makes it and its target play the stage-change request. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAIAttackComponent.h"
@@ -51,7 +51,7 @@ struct UnkStageLimits_l4519b8 {
 
 struct UnkCommanderOwner_l4519b8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x140];
     UnkCommanderGround_l4519b8* ground;  // 0x1b8
     u8 pad_0x1c0[0x60];
@@ -69,8 +69,8 @@ static_assert(__builtin_offsetof(UnkCommanderOwner_l4519b8, timeline) == 0x2e8, 
 struct UnkHitSource_l4519b8 {
     void** vtable;
 
-    const UnkMatrix44* vf_0x70() {
-        return reinterpret_cast<const UnkMatrix44* (*)(UnkHitSource_l4519b8*)>(vtable[0x70 / 8])(this);
+    const base::math::Matrix44* vf_0x70() {
+        return reinterpret_cast<const base::math::Matrix44* (*)(UnkHitSource_l4519b8*)>(vtable[0x70 / 8])(this);
     }
 };
 
@@ -130,7 +130,7 @@ static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, entry_0x157f0) == 0x157
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, grabbing) == 0x15d70, "");
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, hit_pos) == 0x15ee8, "");
 
-static inline UnkVec3f Translation(const UnkMatrix44& m) {
+static inline UnkVec3f Translation(const base::math::Matrix44& m) {
     return UnkVec3f(m.m[3], m.m[7], m.m[11]);
 }
 
@@ -179,7 +179,7 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
                     UnkVec3f* pos = &self->hit_pos;
                     *pos = Translation(self->owner->transform);
                     if (hit->source) {
-                        UnkMatrix44 inverse = fn_7100078314(&fn_710002614c(&self->owner->transform));
+                        base::math::Matrix44 inverse = fn_7100078314(&fn_710002614c(&self->owner->transform));
                         UnkVec3f at = Translation(*hit->source->vf_0x70());
                         *pos = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &at);
                     }

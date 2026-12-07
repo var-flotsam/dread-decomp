@@ -133,7 +133,7 @@ void fn_71006adda8(UnkShakernautAI_l6adda8* self) {
     for (UnkShakernautSlot_l6adda8& slot : self->slots_b)
         slot.timer = -1.0f;
 
-    const UnkMatrix44& m = self->owner->xform.GetMatrix();
+    const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     UnkVec3f dir(m.m[2], m.m[6], m.m[10]);
     fn_710007b444(self->facing, reinterpret_cast<const UnkVec3*>(&dir));
     fn_71006ad858(self);

@@ -71,7 +71,7 @@ struct UnkRenderEntry_b0247 {
     u8 pad_0x0[0x8];
     UnkRenderCmd_b0247* cmd;  // 0x8
     u8 pad_0x10[0x20];
-    const UnkMatrix44* field_0x30;
+    const base::math::Matrix44* field_0x30;
 };
 
 struct UnkGfx258_b0247 {
@@ -81,7 +81,7 @@ struct UnkGfx258_b0247 {
     u8 pad_0x317a9a0[0x317aa08 - 0x317a9a0];
     s32 field_0x317aa08[4];
     u8 pad_0x317aa18[0x317ab28 - 0x317aa18];
-    const UnkMatrix44* field_0x317ab28;
+    const base::math::Matrix44* field_0x317ab28;
     u8 pad_0x317ab30[0x317acc0 - 0x317ab30];
     UnkRenderItem_b0247* field_0x317acc0;
     u8 pad_0x317acc8[0x317add0 - 0x317acc8];

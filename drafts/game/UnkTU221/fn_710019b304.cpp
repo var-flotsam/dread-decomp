@@ -1,6 +1,6 @@
 // Unit 221: copies every entry's source matrices into its 3x4 matrices, moved by the drawable's offset
 // when flag bit 2 is set (fn_710019b184 does one). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkBillboardDrawable.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -8,8 +8,8 @@
 
 // Copies source `part` of `entry` into its matrix slot, moved by `offset`.
 inline void MoveSlot(UnkBillboardDrawableEntry* entry, u32 part, const UnkVec3f& offset) {
-    UnkMatrix44 local;
-    UnkCopyMatrix(&local, *entry->sources[part]);
+    base::math::Matrix44 local;
+    base::math::CopyMatrix(&local, *entry->sources[part]);
     UnkVec3f d = TransformDirectionByMatrix3x3(local, offset);
     f32 dx = d.x, dy = d.y, dz = d.z;
     local.m[3] = dx + local.m[3];

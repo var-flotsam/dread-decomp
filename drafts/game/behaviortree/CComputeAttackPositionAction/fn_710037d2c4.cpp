@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -127,7 +127,7 @@ inline void ComputePosition(UnkComputeAttackPosition_l37d2c4* self) {
     fn_710007b430(&to, &to_pos);
     CVector2D toward;
     fn_710007b430(&toward, &movement->pos);
-    const UnkMatrix44& mtx = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+    const base::math::Matrix44& mtx = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     CVector2D dir;
     CVector3D forward = {mtx.m[2], mtx.m[6], mtx.m[10]};
     fn_710007b430(&dir, &forward);

@@ -1,7 +1,7 @@
 // CShakernautAIComponent (unit 1047): whether the way to a target is clear. Builds a frame facing the
 // target, asks fn_71006afc28 for a pose, then sweeps the shape from 50 units behind that pose and reports
 // clear when nothing is hit or the hit belongs to the owner itself. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -96,10 +96,10 @@ static_assert(__builtin_offsetof(UnkHit_af8ec, found) == 0x50, "found");
 __attribute__((visibility("hidden"))) extern UnkVec3f g_unk_710164a698;
 __attribute__((visibility("hidden"))) extern UnkVec3f g_unk_710164a6a4;
 
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
-void fn_71006afc28(UnkShakernaut_af8ec* self, const UnkMatrix44* frame, const CVector3D* target, f32* angle,
-                   UnkMatrix44* pose, bool* reachable);
+void fn_71006afc28(UnkShakernaut_af8ec* self, const base::math::Matrix44* frame, const CVector3D* target, f32* angle,
+                   base::math::Matrix44* pose, bool* reachable);
 
 inline UnkVec3f Cross_af8ec(const UnkVec3f& a, const UnkVec3f& b) {
     UnkVec3f r;
@@ -109,8 +109,8 @@ inline UnkVec3f Cross_af8ec(const UnkVec3f& a, const UnkVec3f& b) {
     return r;
 }
 
-inline UnkMatrix44 Identity_af8ec() {
-    UnkMatrix44 m = {{
+inline base::math::Matrix44 Identity_af8ec() {
+    base::math::Matrix44 m = {{
         1.0f, 0.0f, 0.0f, 0.0f,
         0.0f, 1.0f, 0.0f, 0.0f,
         0.0f, 0.0f, 1.0f, 0.0f,
@@ -132,11 +132,11 @@ bool fn_71006af8ec(UnkShakernaut_af8ec* self, const CVector3D* from, const CVect
     UnkVec3f forward = to->x > from->x ? g_unk_710164a698 : g_unk_710164a6a4;
     UnkVec3f up(0.0f, 1.0f, 0.0f);
     UnkVec3f side = Cross_af8ec(up, forward);
-    UnkMatrix44 frame;
+    base::math::Matrix44 frame;
     fn_71000769f0(&frame, &side, &up, &forward, from);
 
     f32 angle;
-    UnkMatrix44 pose = Identity_af8ec();
+    base::math::Matrix44 pose = Identity_af8ec();
     fn_71006afc28(self, &frame, to, &angle, &pose, reachable);
     if (!*reachable)
         return false;
@@ -153,7 +153,7 @@ bool fn_71006af8ec(UnkShakernaut_af8ec* self, const CVector3D* from, const CVect
         offset.z = to->z - start.z;
         fn_710007b430(&delta, &offset);
     }
-    UnkMatrix44 xf = Identity_af8ec();
+    base::math::Matrix44 xf = Identity_af8ec();
     xf.m[3] = start.x;
     xf.m[11] = start.z;
     xf.m[7] = start.y;

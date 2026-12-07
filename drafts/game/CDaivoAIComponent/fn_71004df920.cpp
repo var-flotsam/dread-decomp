@@ -4,7 +4,7 @@
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
 #include "game/UnkTU341.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkGrappleAnswer_b50.h"
 
 struct Unk2_71004df920 {
@@ -20,7 +20,7 @@ struct Unk3_71004df920 {
 
 struct Unk0_71004df920 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;  // 0x38
+    base::math::Matrix44 field_0x38;  // 0x38
     u8 pad_0x78[0x1b0];
     void* field_0x228;  // 0x228
 };
@@ -62,9 +62,9 @@ bool fn_71004df920(UnkDaivoAIComponent_71004df920* self) {
     fn_710117364c(self->field_0x30->field_0x228, &g_unk_7101649be0, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
     pos.field_0x8 = 0.0f;
 
-    const UnkMatrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
+    const base::math::Matrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
     Unk3_71004df920 dir = {m.m[2], m.m[6], m.m[10]};
-    const UnkMatrix44& m2 = fn_710002614c(&self->field_0x30->field_0x38);
+    const base::math::Matrix44& m2 = fn_710002614c(&self->field_0x30->field_0x38);
     Unk3_71004df920 up = {m2.m[1], m2.m[5], 0.0f};
     dir.field_0x8 = 0.0f;
 

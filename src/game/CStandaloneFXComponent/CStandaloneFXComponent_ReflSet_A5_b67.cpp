@@ -2,7 +2,7 @@
 // from the argument); when the effect at +0x38 exists it rebuilds the transform from the position, the angles at
 // +0x1c and the unit scale (fn_71000791a8, g_unk_71016477a8), then passes it to the effect (vf_0x170, vf_0x168).
 // fn_710081541c is the same for the angles. Answers the empty status {0, 0, 2, 1}. Names are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkOneVector3.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkReflValue.h"
@@ -63,7 +63,7 @@ struct UnkFx_A5_b67 {
     virtual void vf_0x150();
     virtual void vf_0x158();
     virtual void vf_0x160();
-    virtual void vf_0x168(void* node, const UnkMatrix44* m, u32 a, s32 b);
+    virtual void vf_0x168(void* node, const base::math::Matrix44* m, u32 a, s32 b);
     virtual void vf_0x170();
 };
 
@@ -84,7 +84,7 @@ UnkReflValue fn_7100815304(void*, char* obj, UnkReflValue* const* args) {
     self->pos[1] = v[1];
     self->pos[2] = v[2];
     if (self->fx) {
-        UnkMatrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
+        base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
                                       reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
         self->fx->vf_0x170();
         self->fx->vf_0x168(self->owner->node ? self->owner->node + 0x10 : nullptr, &m, 0, -1);
@@ -101,7 +101,7 @@ UnkReflValue fn_710081541c(void*, char* obj, UnkReflValue* const* args) {
     angle[1] = v[1];
     angle[2] = v[2];
     if (self->fx) {
-        UnkMatrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
+        base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
                                       reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
         self->fx->vf_0x170();
         self->fx->vf_0x168(self->owner->node ? self->owner->node + 0x10 : nullptr, &m, 0, -1);

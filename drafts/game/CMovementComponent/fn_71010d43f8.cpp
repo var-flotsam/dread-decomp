@@ -1,7 +1,7 @@
 // CMovementComponent unit: the height speed that takes `from` (moved by the motion the timeline gives over its
 // whole length, through `m`) to the height `to_y` over the motion's time (at most max_time); the result keeps its
 // default (zero velocity, unit scale, zero time) when the motion has no time. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkMotionRule.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTU1728.h"
@@ -38,9 +38,9 @@ struct UnkStepResult_l0d43f8 {
     }
 };
 
-UnkVec3f fn_7100714d78(const Transform* self, const UnkMatrix44* m);
+UnkVec3f fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
 
-UnkStepResult_l0d43f8 fn_71010d43f8(void* self, UnkTimeline* timeline, const UnkVec3f* from, const UnkMatrix44* m,
+UnkStepResult_l0d43f8 fn_71010d43f8(void* self, UnkTimeline* timeline, const UnkVec3f* from, const base::math::Matrix44* m,
                                     f32 to_y, f32 max_time) {
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);

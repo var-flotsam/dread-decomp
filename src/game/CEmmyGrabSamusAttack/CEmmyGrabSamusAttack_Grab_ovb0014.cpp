@@ -17,7 +17,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -142,7 +142,7 @@ static inline UnkGrabVec_b58a3 Pos(const UnkActor* a) {
     return {a->field_0x44, a->field_0x54, a->field_0x64};
 }
 
-static inline UnkGrabVec_b58a3 Dir(const UnkMatrix44& m) {
+static inline UnkGrabVec_b58a3 Dir(const base::math::Matrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
@@ -150,7 +150,7 @@ void fn_710050ef1c(UnkGrabAttack3_ovb0014* self) {
     ResetAndSend(reinterpret_cast<UnkGrabAttack_ovb0014*>(self));
     UnkActor* owner = self->owner;
     fn_7100daeb50(g_unk_71726af0a8, 1, Addr(Pos(owner)),
-                  Addr(Dir(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)))));
+                  Addr(Dir(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)))));
     fn_710050d150(reinterpret_cast<UnkGrabAttack_A3_b68*>(self));
     self->field_0x6b0 = true;
 }
@@ -372,7 +372,7 @@ struct UnkGrappleAnswer_b50;
 
 struct UnkGrabOwner_ovb0014 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x228 - 0x78];
     void* field_0x228;
 };
@@ -399,7 +399,7 @@ static inline const CVector3D* Addr(const CVector3D& v) {
 }
 
 // The third column of a transform's matrix.
-static inline CVector3D Forward(const UnkMatrix44& m) {
+static inline CVector3D Forward(const base::math::Matrix44& m) {
     return {m.m[2], m.m[6], m.m[10]};
 }
 
@@ -447,7 +447,7 @@ struct UnkScreenInfo_ovb0014 {
 
 struct UnkCameraTarget_ovb0014 {
     u8 pad_0x0[0x20];
-    UnkMatrix44 transform;  // 0x20
+    base::math::Matrix44 transform;  // 0x20
 };
 
 struct UnkCamera_ovb0014 {
@@ -490,14 +490,14 @@ void fn_710050a1b0(UnkStruct_710050f26c* attack) {
     // Both effects at that point, facing the camera, at the camera's scale.
     if (UnkSceneObject* effect = self->field_0x6f0) {
         UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(
-            &static_cast<const UnkMatrix44&>(fn_7100078314(&camera->field_0x170->transform))));
+            &static_cast<const base::math::Matrix44&>(fn_7100078314(&camera->field_0x170->transform))));
         fn_7100149474(effect, &angle);
         fn_7100149460(self->field_0x6f0, &position);
         fn_7100149488(self->field_0x6f0, Addr(UnkVec3f(camera->field_0x84, camera->field_0x84, camera->field_0x84)));
     }
     if (UnkSceneObject* effect = self->field_0x6f8) {
         UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(
-            &static_cast<const UnkMatrix44&>(fn_7100078314(&camera->field_0x170->transform))));
+            &static_cast<const base::math::Matrix44&>(fn_7100078314(&camera->field_0x170->transform))));
         fn_7100149474(effect, &angle);
         fn_7100149460(self->field_0x6f8, &position);
         fn_7100149488(self->field_0x6f8, Addr(UnkVec3f(camera->field_0x84, camera->field_0x84, camera->field_0x84)));

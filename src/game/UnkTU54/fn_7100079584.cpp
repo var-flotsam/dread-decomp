@@ -1,14 +1,14 @@
 // Unit 54: builds the rotation matrix about a unit axis by an angle. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"
 
 using base::math::CVector3D;
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100079584(const CVector3D* axis, UnkMatrix44* out, f32 angle) {
+void fn_7100079584(const CVector3D* axis, base::math::Matrix44* out, f32 angle) {
     f32 s = sinf(angle);
     f32 c = cosf(angle);
     f32 t = 1.0f - c;

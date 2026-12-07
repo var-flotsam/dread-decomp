@@ -7,7 +7,7 @@
 #include "game/UnkTU221.h"
 #include "game/UnkTU252.h"
 #include "types.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 
 struct UnkPassOwner252;
 struct UnkSlotArray252;

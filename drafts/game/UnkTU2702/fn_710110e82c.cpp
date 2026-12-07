@@ -2,7 +2,7 @@
 // attack's kind (left or right, up or down, away from or towards its target) keeping its up axis, then
 // sends the animation value 2 (hooking the callback fn_71004db7f8 to the tracked object when it is
 // taken) and sets the timeline value. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -22,7 +22,7 @@ using base::math::CVector3D;
 struct UnkTU2553Manager_le023e8;
 struct UnkTU2553ListedObject;
 void fn_7100e023e8(UnkTU2553Manager_le023e8* self, UnkTU2553ListedObject* obj);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 void fn_71004db7f8();
 
 extern const CVector3D g_unk_710164cf5c __attribute__((visibility("hidden")));  // the origin
@@ -66,13 +66,13 @@ struct UnkSelf_l10e82c {
 static_assert(__builtin_offsetof(UnkSelf_l10e82c, attack) == 0x1610, "UnkSelf_l10e82c layout");
 static_assert(__builtin_offsetof(UnkSelf_l10e82c, link) == 0x14498, "UnkSelf_l10e82c layout");
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 // Column `i` of the actor's matrix: its axis i.
 static inline void GetAxis(UnkActor* actor, int i, UnkVec3f* out) {
-    const UnkMatrix44& m = Matrix(actor);
+    const base::math::Matrix44& m = Matrix(actor);
     *out = UnkVec3f(m.m[i], m.m[4 + i], m.m[8 + i]);
 }
 
@@ -130,7 +130,7 @@ void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
 
     UnkVec3f right = Cross(up, forward);
     forward = Cross(right, up);
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     fn_71000769f0(&m, &right, &up, &forward, &g_unk_710164cf5c);
     UnkActor* owner = self->owner;
     UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));

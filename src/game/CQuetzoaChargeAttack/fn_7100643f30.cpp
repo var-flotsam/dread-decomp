@@ -4,7 +4,7 @@
 // between 70 degrees below and 20 degrees above the facing side. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
 #include "game/UnkXformNode.h"
@@ -41,7 +41,7 @@ void fn_7100643f30(UnkQuetzoaChargeAttack_l643f30* self) {
     if (!nav)
         return;
     self->origin = Position(owner);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
     UnkVec3f dir = forward;
     if (UnkActor* target = fn_7100d7c990(self->owner)) {

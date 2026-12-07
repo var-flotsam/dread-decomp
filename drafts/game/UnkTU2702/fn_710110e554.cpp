@@ -1,7 +1,7 @@
 // Unit 2702 (CAIComponent?): follows the owner's anchor: the position comes from the owner (or the
 // named shape's frame plus an offset), and while following, the owner is moved towards its target.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CModelUpdaterComponent.h"
@@ -77,7 +77,7 @@ static inline CVector3D PosOf(const UnkAIFollowOwner* owner) {
     return v;
 }
 
-static inline CVector3D TranslationOf(const UnkMatrix44& m) {
+static inline CVector3D TranslationOf(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[3];
     v.y = m.m[7];
@@ -90,7 +90,7 @@ static inline bool NearZero(f32 v) {
 }
 
 // The frame of the shape named `shape`, found through its hash.
-static inline bool FindShape(UnkEntity* shapes, base::global::StringPoolEntry* shape, UnkMatrix44* frame) {
+static inline bool FindShape(UnkEntity* shapes, base::global::StringPoolEntry* shape, base::math::Matrix44* frame) {
     u64 key = reinterpret_cast<UnkAIFollowName*>(shape)->hash;
     return fn_71011735e8(shapes, &key, frame, 0);
 }
@@ -109,7 +109,7 @@ void fn_710110e554(UnkStartSelf_i* component) {
         UnkAIFollowAnchor* anchor = self->anchor;
         base::global::StringPoolEntry* shape = anchor->shape;
         if (shape != &g_string_pool->empty) {
-            UnkMatrix44 frame;
+            base::math::Matrix44 frame;
             for (u32 i = 0; i < 16; ++i)
                 frame.m[i] = 0.0f;
             frame.m[15] = 1.0f;

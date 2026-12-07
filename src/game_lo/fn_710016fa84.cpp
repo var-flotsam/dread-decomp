@@ -2,7 +2,7 @@
 // up vector (columns 0/1, re-orthogonalised with cross products) or from fixed unit axes.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 
 using base::math::CVector3D;
@@ -16,8 +16,8 @@ struct UnkOwner_710016fa84 {
 extern const CVector3D unk_71016481b0 __attribute__((visibility("hidden")));
 extern const CVector3D unk_71016481bc __attribute__((visibility("hidden")));
 
-void MakeZRotationMatrix(f32 angle, UnkMatrix44* out);
-void fn_7100079584(const CVector3D* axis, UnkMatrix44* out, f32 angle);
+void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
+void fn_7100079584(const CVector3D* axis, base::math::Matrix44* out, f32 angle);
 void fn_710007a620(const CVector3D* axis, const CVector3D* rot, CVector3D* out);
 
 static inline void Cross(CVector3D* out_, const CVector3D* a_, const CVector3D* b_) {
@@ -31,7 +31,7 @@ static inline void Cross(CVector3D* out_, const CVector3D* a_, const CVector3D* 
 
 // Fills the rotation matrix around the up vector, if this owner uses one.
 static inline bool BuildMatrix(const UnkOwner_710016fa84* self, const CVector3D* up,
-                               const CVector3D* rot, UnkMatrix44* m) {
+                               const CVector3D* rot, base::math::Matrix44* m) {
     if (self->field_0x438 && self->field_0x439) {
         f32 angle = rot->z;
         if (up->z < -0.8f)
@@ -50,7 +50,7 @@ static inline bool BuildMatrix(const UnkOwner_710016fa84* self, const CVector3D*
 void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot,
                    CVector3D* side, CVector3D* fwd) {
     {
-        UnkMatrix44 m;
+        base::math::Matrix44 m;
         if (BuildMatrix(self, up, rot, &m)) {
             if (self->field_0x438) {
                 side->x = m.m[1];

@@ -1,7 +1,7 @@
 // CDropterDiveAttack's unit: switches the attack to a new state (+0x64), sending the owner's character class
 // the animation action of that state; the states with a direction (1, 2) also hand the owner's movement block
 // a kind-5 parameter block. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1730.h"
 #include "game_s2/UnkParams.h"
@@ -112,7 +112,7 @@ void fn_71004e9b20(UnkDiveAttack_l4e9b20* self, u32 state, bool onlyIfChanged) {
         {
             UnkDiveAI_l4e9b20* ai = static_cast<UnkDiveAI_l4e9b20*>(self->owner->field_0x240);
             ai->vtable->field_0x518(ai);
-            f32 vz = (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->owner->field_0x38))).m[2];
+            f32 vz = (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->field_0x38))).m[2];
             params.xy.x = (vz > 0.0f) - (vz < 0.0f);
         }
         params.xy.y = 0.0f;

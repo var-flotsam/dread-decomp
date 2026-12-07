@@ -6,7 +6,7 @@
 // 0xd8) a quarter turn by the sign of the other actor's facing. Messages without 0x240 whose flags miss
 // 0x2800041c, or arrive while +0x14bc8 is clear, answer 2. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CBossAIComponent.h"
 #include "game/CEnemyMovement.h"
@@ -81,7 +81,7 @@ u32 fn_710063f944(UnkQuetzoaXAI_b58* self, UnkQuetzoaXMessage_b58* msg) {
             CAnimationComponent_SendActionToTrack(anim, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &mode, &g_action_blend_time_default, &g_anim_time_ref_start,
                           &mask);
             UnkQuetzoaXOwner_b58* turner = reinterpret_cast<UnkQuetzoaXOwner_b58*>(self->owner);
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(other->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(other->field_0x38));
             f32 yaw = m.m[2] >= 0.0f ? -1.5707964f : 1.5707964f;
             CVector3D angles;
             angles.x = 0.0f;

@@ -3,7 +3,7 @@
 // to state 2 ("none" is 4), stops the owner's boost animation and records whether the owner faces forward
 // (+0x3a0), and, unless fn_7100df5a4c says otherwise, clears two timeline keys. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -136,7 +136,7 @@ void fn_710033cf48(UnkSpeedBooster_l33cf48* self, s32 kind) {
             }
             fn_710117662c(static_cast<UnkActorTarget*>(animation), 2, 0, true, true, 0.0f);
         }
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
         self->facing = m.m[2] > 0.0f;
     }
     if (!keep) {

@@ -134,7 +134,7 @@ struct UnkDirParams_l3c8e70 {
 void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     self->state = 0;
-    const UnkMatrix44& m = self->owner->xform.GetMatrix();
+    const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     self->facing = UnkVec3f(m.m[2], m.m[6], m.m[10]);
     self->facing_right = self->facing.x >= 0.0f;
     self->field_0x1472c = self->tuning->field_0x53c;
@@ -167,7 +167,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
         params.field_0x3b = 0;
         params.field_0x3d = 0;
         params.field_0x34 = 5;
-        const UnkMatrix44& n = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& n = self->owner->xform.GetMatrix();
         params.dir.value = UnkVec3f(n.m[2], n.m[6], n.m[10]);
         params.dir.set = true;
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);

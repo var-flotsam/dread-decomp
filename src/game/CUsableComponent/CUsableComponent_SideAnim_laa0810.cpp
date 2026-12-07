@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "../../game_aca57c/UnkBufferString.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/global/timeline/CEvent.h"
@@ -85,7 +85,7 @@ void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, 
     auto& sides = reinterpret_cast<UnkUsableSides_laa0810&>(g_unk_71727531f0);
     if (distance > sides.min_distance) {
         f32 offset = x - player->field_0x44;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(player->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->field_0x38));
         // The player's facing: the offset along x against the transform's third column.
         UnkUsableVec_laa0810 forward = {m.m[2], m.m[6], m.m[10]};
         UnkUsableVec_laa0810 to_owner = {offset, 0.0f, 0.0f};

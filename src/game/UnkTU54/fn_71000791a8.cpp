@@ -2,13 +2,13 @@
 // times rotation times scale). Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-static inline UnkMatrix44 Translation(UnkVec3f t) {
-    UnkMatrix44 r;
+static inline base::math::Matrix44 Translation(UnkVec3f t) {
+    base::math::Matrix44 r;
     for (int i = 0; i < 16; i++) r.m[i] = 0.0f;
     r.m[15] = 1.0f;
     r.m[10] = 1.0f;
@@ -20,7 +20,7 @@ static inline UnkMatrix44 Translation(UnkVec3f t) {
     return r;
 }
 
-static inline UnkMatrix44 Rotation(const UnkVec3f& angle) {
+static inline base::math::Matrix44 Rotation(const UnkVec3f& angle) {
     f32 a = angle.x, b = angle.y, c = angle.z;
     f32 m0, m1, m2, m4, m5, m6, m8, m9, m10;
     if (fabsf(a) > 0.0001f || fabsf(b) > 0.0001f || fabsf(c) > 0.0001f) {
@@ -52,7 +52,7 @@ static inline UnkMatrix44 Rotation(const UnkVec3f& angle) {
         m9 = 0.0f;
         m10 = 1.0f;
     }
-    UnkMatrix44 r;
+    base::math::Matrix44 r;
     r.m[0] = m0;
     r.m[1] = m1;
     r.m[2] = m2;
@@ -72,8 +72,8 @@ static inline UnkMatrix44 Rotation(const UnkVec3f& angle) {
     return r;
 }
 
-static inline UnkMatrix44 Scaling(const UnkVec3f& s) {
-    UnkMatrix44 r;
+static inline base::math::Matrix44 Scaling(const UnkVec3f& s) {
+    base::math::Matrix44 r;
     for (int i = 0; i < 16; i++) r.m[i] = 0.0f;
     r.m[0] = s.x;
     r.m[5] = s.y;
@@ -83,6 +83,6 @@ static inline UnkMatrix44 Scaling(const UnkVec3f& s) {
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkMatrix44 fn_71000791a8(const UnkVec3f& translation, const UnkVec3f& angle, const UnkVec3f& scale) {
+base::math::Matrix44 fn_71000791a8(const UnkVec3f& translation, const UnkVec3f& angle, const UnkVec3f& scale) {
     return fn_71000127c8(fn_71000127c8(Translation(translation), Rotation(angle)), Scaling(scale));
 }

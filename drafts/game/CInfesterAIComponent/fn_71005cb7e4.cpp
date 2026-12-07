@@ -1,7 +1,7 @@
 // CInfesterAIComponent's unit (tools/tu_map.py, unit 892): fn_71005cb7e4 spawns the AI's projectile, a
 // "fulmitebellymine" or an "infesterball", places it at the owner's spawn point (or the owner's position) and
 // hands the owner to the projectile's AI component. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -101,7 +101,7 @@ void fn_71005cb7e4(UnkInfesterSpitAI_l5cb7e4* self, bool mine) {
     spit->field_0x9 = true;
 
     CVector3D pos = UnkTranslation(self->owner);
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     for (u32 i = 0; i < 16; ++i)
         m.m[i] = 0.0f;
     m.m[15] = 1.0f;

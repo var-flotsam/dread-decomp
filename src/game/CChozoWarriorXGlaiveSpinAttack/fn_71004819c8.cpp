@@ -4,7 +4,7 @@
 // (kind 5) pointing back along its facing, and the turn track is sent instead. Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
@@ -67,8 +67,8 @@ static_assert(__builtin_offsetof(UnkSpinParams_l4819c8, kind) == 0x34, "layout")
 
 static const u64 kKind = 0xf4061ff25a2163d6;
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
@@ -83,7 +83,7 @@ bool fn_71004819c8(UnkSpinAttack_l4819c8* self, const UnkSpinEvent_l4819c8* even
     if (!target || !self->owner->field_0x220)
         return true;
 
-    const UnkMatrix44& m = Matrix(self->owner);
+    const base::math::Matrix44& m = Matrix(self->owner);
     const UnkSpinSide_l4819c8* side =
         target->field_0x44 > self->owner->field_0x44 ? &g_unk_7101649850 : &g_unk_710164985c;
     f32 fx = m.m[2];
@@ -114,7 +114,7 @@ bool fn_71004819c8(UnkSpinAttack_l4819c8* self, const UnkSpinEvent_l4819c8* even
             params.kind = 5;
             params.field_0x18 = 0;
             params.field_0x1c = true;
-            const UnkMatrix44& facing = Matrix(self->owner);
+            const base::math::Matrix44& facing = Matrix(self->owner);
             f32 bx = -facing.m[2];
             f32 by = -facing.m[6];
             f32 bz = -facing.m[10];

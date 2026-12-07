@@ -6,7 +6,7 @@
 
 struct UnkScaledModel_l1f47ac {
     u8 pad_0x0[0x28];
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
 };
 
 struct UnkSphereXformNode_l1f47ac {
@@ -34,8 +34,8 @@ void fn_71001f47ac(UnkSphereXformNode_l1f47ac* self, const UnkVec3f* v) {
         f32 oldMax = MaxScale(x->GetScale());
         x->SetScale(*v);
         UnkXformTarget* target = self->target;
-        const UnkMatrix44& m = x->GetMatrix();
-        UnkCopyMatrix(&static_cast<UnkScaledModel_l1f47ac*>(target->field_0x78)->matrix, m);
+        const base::math::Matrix44& m = x->GetMatrix();
+        base::math::CopyMatrix(&static_cast<UnkScaledModel_l1f47ac*>(target->field_0x78)->matrix, m);
         f32 radius = self->sphere.radius;
         fn_710021693c(&self->sphere, radius * (MaxScale(x->GetScale()) / oldMax));
     }

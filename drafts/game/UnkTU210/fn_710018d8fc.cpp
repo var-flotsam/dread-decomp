@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
@@ -65,7 +65,7 @@ struct UnkQuadEmitter_18f654 {
     u32 count;     // 0x390
     u32* indices;  // 0x398
     u8 pad_0x3a0[0x50];
-    UnkMatrix44 transform;  // 0x3f0
+    base::math::Matrix44 transform;  // 0x3f0
     u8 pad_0x430[0xa];
     bool worldSpace;  // 0x43a
 };

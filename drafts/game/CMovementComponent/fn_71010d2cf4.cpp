@@ -4,14 +4,14 @@
 // answers fn_71007ea32c. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 void* fn_71007ea32c(void* actor);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 __attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164ceb8;
 
 struct UnkMovement_l0d2cf4 {
@@ -22,12 +22,12 @@ struct UnkMovement_l0d2cf4 {
 };
 
 // A column of the rotation part of a row-major matrix.
-inline UnkVec3f Column(const UnkMatrix44& m, int i) {
+inline UnkVec3f Column(const base::math::Matrix44& m, int i) {
     return UnkVec3f(m.m[i], m.m[4 + i], m.m[8 + i]);
 }
 
 UnkVec3f fn_71010d2cf4(UnkMovement_l0d2cf4* self, const UnkVec3f* angles) {
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(*angles));
+    base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(*angles));
     UnkVec3f up = self->up;
     UnkVec3f forward = Column(rotation, 1);
     UnkVec3f side = Cross(forward, up);
@@ -43,7 +43,7 @@ UnkVec3f fn_71010d2cf4(UnkMovement_l0d2cf4* self, const UnkVec3f* angles) {
             forward = Cross(up, side);
         }
     }
-    UnkMatrix44 basis;
+    base::math::Matrix44 basis;
     fn_71000769f0(&basis, &side, &forward, &up, &g_unk_710164ceb8);
     return fn_7100079b18(reinterpret_cast<Transform*>(&basis), angles->z);
 }

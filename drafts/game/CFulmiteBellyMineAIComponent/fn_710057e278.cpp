@@ -2,7 +2,7 @@
 // (normal along the owner's up axis) or a wall edge facing the mine's direction starts a climb onto it, unless
 // the contact is where the last one of that kind was; then the base handling, the climbing flag on the
 // component and the follow-up. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "types.h"
@@ -56,7 +56,7 @@ struct UnkMineContact_l57e278 {
 
 struct UnkMineOwner_l57e278 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkMineComponent_l57e278 {
@@ -91,7 +91,7 @@ static inline bool IsAt(const UnkMineSpot_l57e278& spot, const CVector2D& p) {
 }
 
 // A vector's part along the transform's second column.
-static inline f32 UpDot(const CVector3D& v, const UnkMatrix44& m) {
+static inline f32 UpDot(const CVector3D& v, const base::math::Matrix44& m) {
     return v.x * m.m[1] + v.y * m.m[5] + v.z * m.m[9];
 }
 

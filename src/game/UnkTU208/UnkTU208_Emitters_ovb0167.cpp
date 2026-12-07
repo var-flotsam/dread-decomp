@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU208.h"
 #include "game/UnkTU54.h"
@@ -372,7 +372,7 @@ static inline void Update(UnkFrameUpdater_ovb0167* self, u32 id) {
         angles->values[id] = UnkVec3f(old.x + delta.x, old.y + delta.y, old.z + delta.z);
     }
     UnkVec3Target_ovb0167* velocities = self->velocities;
-    velocities->values[id] = TransformDirectionByMatrix3x3(*static_cast<const UnkMatrix44*>(frame), *velocity);
+    velocities->values[id] = TransformDirectionByMatrix3x3(*static_cast<const base::math::Matrix44*>(frame), *velocity);
 }
 
 void fn_710016c1c8(UnkFrameUpdater_ovb0167* self, u32 id) {

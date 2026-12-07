@@ -3,7 +3,7 @@
 // override track names (or "MELEE_COUNTER") and the "diss" effect. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -54,7 +54,7 @@ struct UnkMeleeCameraCtrl_l49a664 {
 static_assert(__builtin_offsetof(UnkMeleeCameraCtrl_l49a664, field_0x308) == 0x308, "");
 
 // The transform's z axis, normalised.
-static inline CVector3D Forward(const UnkMatrix44& m) {
+static inline CVector3D Forward(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -68,7 +68,7 @@ static inline CVector3D Forward(const UnkMatrix44& m) {
 
 struct UnkChozoWarriorOwner_l49a664 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x220 - 0x78];
     UnkAnimationComponent* animation;  // 0x220
 };

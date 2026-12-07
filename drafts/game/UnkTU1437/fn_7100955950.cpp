@@ -3,7 +3,7 @@
 // between the front and back sets, a tweak track of the matching class may fill the request, and
 // otherwise one of the named animations is taken. `state` remembers the side (1, 2 front, 3 back).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
@@ -92,7 +92,7 @@ struct UnkTurnActorPart {
 
 struct UnkTurnActor {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1a0];
     UnkTurnSource* turn;               // 0x218
     UnkAnimationComponent* animation;  // 0x220
@@ -176,7 +176,7 @@ void fn_7100955950(UnkTurnOwner* self, u32* state, UnkTurnRequest* out, bool kee
             f32 x = source->dir_x;
             f32 y = source->dir_y;
             f32 z = source->dir_z;
-            const UnkMatrix44& m = fn_710002614c(&self->actor->transform);
+            const base::math::Matrix44& m = fn_710002614c(&self->actor->transform);
             f32 facing = x * m.m[2] + y * m.m[6] + z * m.m[10];
             if (!(facing >= 0.0f)) {
                 UnkTrackQuery query = {fn_7100c56928(), nullptr, -1.0f};

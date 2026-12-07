@@ -2,7 +2,7 @@
 // a polygon edge it can climb hands the contact to the owner's movement sink, a kind-4 shape turns it round
 // (state 3); the base handler runs last. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CAutsharpAIComponent.h"
@@ -179,7 +179,7 @@ static inline bool IsAtTarget(UnkAutsharpAI_l3cbed0* self, UnkContact_l3cbed0* c
 
 // The owner's up axis (the matrix's second column).
 static inline CVector3D UpAxis(UnkAutsharpOwner_l3cbed0* owner) {
-    const UnkMatrix44& m = owner->xform.GetMatrix();
+    const base::math::Matrix44& m = owner->xform.GetMatrix();
     CVector3D up = {m.m[1], m.m[5], m.m[9]};
     return up;
 }

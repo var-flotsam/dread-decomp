@@ -1,7 +1,7 @@
 // CChozoRobotSoldierAIComponent unit: the direction the robot soldier should turn to face, from the first
 // path point off its own x (or else its target's direction); false when it already faces that way.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -42,7 +42,7 @@ struct UnkTargetInfo_l474760 {
 
 struct UnkActor_l474760 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x178];
     UnkTargetInfo_l474760* target;  // 0x1f0
     u8 pad_0x1f8[0x48];
@@ -64,7 +64,7 @@ static inline f32 Sign_l474760(f32 v) {
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_7100474760(UnkSoldierAI_l474760* self, CVector3D* out) {
-    const UnkMatrix44& world = fn_710002614c(&self->actor->transform);
+    const base::math::Matrix44& world = fn_710002614c(&self->actor->transform);
     f32 x = world.m[2];
     f32 y = world.m[6];
     f32 z = world.m[10];

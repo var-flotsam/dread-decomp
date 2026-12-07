@@ -2,7 +2,7 @@
 // collision shape in a ring of 100 records (+0x27724). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharacterMovement.h"
 #include "types.h"
@@ -15,16 +15,16 @@ void fn_7100569e58(UnkMatrixRecord* self);
 // A transform and a name. An empty one (an identity matrix and the empty id) is built in place out of
 // line, by fn_7100569e58.
 struct UnkPoseRecord_l5455e8 {
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     CStrId name;  // 0x40
 
     // Builds a record in the storage at `slot`: the matrix word by word, then the name.
-    static void Construct(UnkPoseRecord_l5455e8* slot, const UnkMatrix44& m, const CStrId& id) {
-        UnkCopyMatrix(&slot->matrix, m);
+    static void Construct(UnkPoseRecord_l5455e8* slot, const base::math::Matrix44& m, const CStrId& id) {
+        base::math::CopyMatrix(&slot->matrix, m);
         new (&slot->name) CStrId(id);
     }
-    void Set(const UnkMatrix44& m, const CStrId& id) {
-        UnkCopyMatrix(&matrix, m);
+    void Set(const base::math::Matrix44& m, const CStrId& id) {
+        base::math::CopyMatrix(&matrix, m);
         name = id;
     }
 };
@@ -37,7 +37,7 @@ struct UnkShapeView_l5455e8 {
 
 struct UnkEntity_l5455e8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
     UnkFlagged* collision;  // 0x218
 };
@@ -69,7 +69,7 @@ static inline UnkPoseRecord_l5455e8& PoseAt(UnkEmmyAI_l5455e8* self, u32 index) 
     return self->poses[index];
 }
 
-static inline void AddPose(UnkEmmyAI_l5455e8* self, const UnkMatrix44& matrix, const CStrId& name) {
+static inline void AddPose(UnkEmmyAI_l5455e8* self, const base::math::Matrix44& matrix, const CStrId& name) {
     if (self->last_pose == -1) {
         ClearPoses(self);
         UnkPoseRecord_l5455e8::Construct(&self->poses[self->pose_count], matrix, name);
@@ -92,8 +92,8 @@ bool fn_71005455e8(UnkEmmyAI_l5455e8* self) {
     UnkShapeView_l5455e8* shape = reinterpret_cast<UnkShapeView_l5455e8*>(fn_7100976588(collision));
     if (!shape)
         return false;
-    UnkMatrix44 matrix;
-    UnkCopyMatrix(&matrix, fn_710002614c(&self->entity->transform));
+    base::math::Matrix44 matrix;
+    base::math::CopyMatrix(&matrix, fn_710002614c(&self->entity->transform));
     CStrId name(shape->name);
     AddPose(self, matrix, name);
     return true;

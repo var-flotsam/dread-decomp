@@ -16,7 +16,7 @@
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/UnkHashStream.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -1935,10 +1935,10 @@ template <class Tag>
 struct UnkSetMatrixTraits;  // mask(): the global the flags are cleared with
 
 template <class Tag, bool CurFirst>
-void refl_SetMatrix(char* self, const UnkMatrix44* m) {
-    UnkMatrix44* cur = reinterpret_cast<UnkMatrix44*>(self + 0x18);
-    const UnkMatrix44* now = &fn_710002614c(cur);
-    if ((CurFirst ? __builtin_memcmp(now, m, sizeof(UnkMatrix44)) : __builtin_memcmp(m, now, sizeof(UnkMatrix44))) == 0)
+void refl_SetMatrix(char* self, const base::math::Matrix44* m) {
+    base::math::Matrix44* cur = reinterpret_cast<base::math::Matrix44*>(self + 0x18);
+    const base::math::Matrix44* now = &fn_710002614c(cur);
+    if ((CurFirst ? __builtin_memcmp(now, m, sizeof(base::math::Matrix44)) : __builtin_memcmp(m, now, sizeof(base::math::Matrix44))) == 0)
         return;
     for (int i = 0; i < 16; ++i)
         cur->m[i] = m->m[i];

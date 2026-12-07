@@ -14,7 +14,7 @@ struct UnkBillboardDrawableSlot {
     u32 field_0x8;
     s32 field_0xc;
     u32 count;  // 0x10
-    const UnkMatrix44** sources;  // 0x18
+    const base::math::Matrix44** sources;  // 0x18
     u32 field_0x20;
 
     UnkBillboardDrawableSlot()
@@ -71,7 +71,7 @@ void fn_710019a4e8(UnkBillboardDrawable* drawable, u32 a, u32 slotCount) {
     for (u32 i = 0; i < self->count; i++) {
         self->entries[i].field_0x20 = 0;
         self->entries[i].count = 1;
-        self->entries[i].sources = static_cast<const UnkMatrix44**>(AllocateArray(sizeof(UnkMatrix44*), 0x1e));
+        self->entries[i].sources = static_cast<const base::math::Matrix44**>(AllocateArray(sizeof(base::math::Matrix44*), 0x1e));
         self->entries[i].matrices = static_cast<f32*>(GetDefaultAllocator()->Allocate(12 * sizeof(f32), 8, 0x32));
         self->entries[i].sources[0] = nullptr;
     }

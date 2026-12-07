@@ -18,7 +18,7 @@
 #include "types.h"
 #include "base/math/CVector.h"
 #include "game/UnkAIComponent.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkAnimationComponent.h"
@@ -276,7 +276,7 @@ void fn_710096aadc(UnkRecord_aadc* out, UnkCapture_aadc* capture) {
     if (!*capture->found) {
         UnkHit_aadc hit;
         UnkEntity_710096aadc* entity = reinterpret_cast<UnkEntity_710096aadc*>(context->entity);
-        const UnkMatrix44& m = entity->field_0x38.GetMatrix();
+        const base::math::Matrix44& m = entity->field_0x38.GetMatrix();
         UnkVec3f dir(-m.m[1], -m.m[5], -m.m[9]);
         UnkVec3f pos = fn_7100d7c7a0(context->entity);
         if (context->movement) {

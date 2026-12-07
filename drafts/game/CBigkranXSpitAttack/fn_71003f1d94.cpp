@@ -2,7 +2,7 @@
 // "the target's position"; it is then offset by the target's state and by the spit origin.
 // Names and layouts are placeholders.
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -81,8 +81,8 @@ UnkVec3f fn_71003f1d94(UnkSpitAttack* self, bool keepOffset) {
         const UnkSpitOffset& offset = self->field_0x28->field_0x148[self->field_0xe8];
         f32 ox = offset.x;
         f32 oy = offset.y;
-        const UnkMatrix44& m =
-            fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38));
+        const base::math::Matrix44& m =
+            fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38));
         r.x = x + (m.m[2] > 0.0f ? ox : -ox);
         r.y = oy + y;
     }

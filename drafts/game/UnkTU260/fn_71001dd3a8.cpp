@@ -1,7 +1,7 @@
 // Unit 260 (render passes): a temporal pass that rotates its three history targets, downsamples and
 // blurs two targets in two directions, then resolves into the new history slot with the inverse view and
 // projection matrices bound. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkBindList_b0237.h"
@@ -26,14 +26,14 @@ void fn_710015c3f0(UnkBoundTarget* target);
 void fn_710015c420(void* object, u32* w, u32* h);
 void fn_710014cfb4(UnkSetupSub_b0237* sub, u32 a, f32* v);
 void fn_710014cff0(UnkSetupSub_b0237* sub, void* a, void* b, u32 c);
-void fn_710015bef0(UnkMatrix44* m, f32 v);
+void fn_710015bef0(base::math::Matrix44* m, f32 v);
 void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
 
 // The camera the pass reads its matrices from.
 struct UnkCamera_1dd3a8 {
     u8 pad_0x0[0x20];
-    UnkMatrix44 view;  // 0x20
-    UnkMatrix44 projection;  // 0x60
+    base::math::Matrix44 view;  // 0x20
+    base::math::Matrix44 projection;  // 0x60
     u8 pad_0xa0[0xc];
     f32 field_0xac;  // 0xac
     bool field_0xb0;  // 0xb0
@@ -153,17 +153,17 @@ void fn_71001dd3a8(UnkRenderOwner_1dd3a8* self) {
 
     static CStrId s_proj_inv("g_mProjInv", true);
     static CStrId s_view_inv("g_mViewInv", true);
-    UnkMatrix44 projection;
-    UnkMatrix44 view;
-    UnkCopyMatrix(&projection, self->camera_holder->camera->projection);
-    UnkCopyMatrix(&view, self->camera_holder->camera->view);
+    base::math::Matrix44 projection;
+    base::math::Matrix44 view;
+    base::math::CopyMatrix(&projection, self->camera_holder->camera->projection);
+    base::math::CopyMatrix(&view, self->camera_holder->camera->view);
     fn_710015bef0(&view, self->camera_holder->camera->field_0xac);
     fn_710015bf00(self->camera_holder->camera->field_0xb0, reinterpret_cast<UnkFlipState_b0151*>(&projection));
-    UnkMatrix44 projection_inv;
-    UnkCopyMatrix(&projection_inv, projection);
+    base::math::Matrix44 projection_inv;
+    base::math::CopyMatrix(&projection_inv, projection);
     fn_710007839c(&projection_inv);
-    UnkMatrix44 view_inv;
-    UnkCopyMatrix(&view_inv, view);
+    base::math::Matrix44 view_inv;
+    base::math::CopyMatrix(&view_inv, view);
     fn_710007839c(&view_inv);
     fn_710014cff0(sub, &s_view_inv, &view_inv, 1);
     fn_710014cff0(sub, &s_proj_inv, &projection_inv, 1);

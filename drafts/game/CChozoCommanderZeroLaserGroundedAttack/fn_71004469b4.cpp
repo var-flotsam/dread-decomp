@@ -2,7 +2,7 @@
 // bomb gun (+0x70), then steps the five states at +0x58 (aim, approach, turn, laser, wait), sending the owner's
 // character class (+0x220) the matching requests; ends with the base update. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -234,7 +234,7 @@ void fn_71004469b4(UnkLaserAttack_l4469b4* self, f32 dt) {
             self->timer = 0.0f;
             bool right = AsF32(self->field_0x64) >= owner->field_0x44;
             f32 dir = right ? 1.0f : -1.0f;
-            if (Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2]) == Sign(dir)) {
+            if (Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2]) == Sign(dir)) {
                 self->state = 3;
                 SendMode(cls, 0xf261f65c993c5792, 0xf4061ff25a2163d6, 1, mode_laser, mask_laser);
             } else {

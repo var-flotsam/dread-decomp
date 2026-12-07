@@ -3,7 +3,7 @@
 // sub-object a nine under the hash at +0x14b40 (refl_EmitU32 written out, for its stack slots), turns the owner a quarter turn away from
 // the side it faces (vtable slot 0xd8 with the angles (0, +-pi/2, 0)) and sets the counter at +0x149cc
 // to 3. Names are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CChozoWarriorAIComponent.h"
@@ -45,7 +45,7 @@ void fn_71004994f4(UnkWarriorTurn_b58* self) {
         arg.id = base::reflection::UnkReflTypeId<base::reflection::UnkReflTypeIdTag>::id();
         CAnimationComponent_SendActionToTrack(target, hash, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default, &g_anim_time_ref_start, &arg);
         UnkWarriorTurnOwner_b58* o = self->owner;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
         f32 y = m.m[2] >= 0.0f ? -1.5707964f : 1.5707964f;
         angles.x = 0.0f;
         angles.z = 0.0f;

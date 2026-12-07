@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit: as the range update next to it (the horizontal range at +0x14cf0 from the first
 // and last path point, widened by two tunables), then hands the range out through two pointers; always true.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CCharClassScorpiusAIComponent.h"
 #include "game/UnkTUProperty.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -19,7 +19,7 @@ struct UnkScorpiusTunables_l697834 {
 
 struct UnkScorpiusOwner_l697834 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
 };
 
 struct UnkScorpiusAI_l697834 {

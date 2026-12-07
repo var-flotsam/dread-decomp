@@ -1,7 +1,7 @@
 // CCameraBoundaryCtrl unit: probes the boundary box's four sides with eight rays (four vertical, four
 // horizontal) against the owner's collision shape and writes into out how far the box must move to clear
 // what the rays hit, by which corner or sides were hit. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -114,7 +114,7 @@ static inline f32 Abs(f32 v) {
 struct UnkRayQuery_l7659f8 {
     UnkShapeTester_A5_b68* tester;
     UnkShape* shape;
-    const UnkMatrix44* placement;
+    const base::math::Matrix44* placement;
     UnkRayBox_l7659f8* box;
     UnkRayHit_l7659f8* hit;
 };
@@ -173,7 +173,7 @@ void fn_71007659f8(UnkCameraBoundary_l7659f8* self, CVector3D* out, s32 axes) {
     UnkShape* shape = self->owner->entity->collider->shape->collection;
     UnkShapeTester_A5_b68* tester = GetTester_l7659f8();
     UnkBoundaryCollider_l7659f8* collider = self->owner->entity->collider;
-    UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider ? collider->shape : nullptr));
+    base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider ? collider->shape : nullptr));
     UnkRayHit_l7659f8 hit;
     UnkRayBox_l7659f8 box = {};
     const UnkRayQuery_l7659f8 q = {tester, shape, &m, &box, &hit};

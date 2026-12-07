@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -20,7 +20,7 @@ using base::math::CVector3D;
 struct UnkEnemyMovement_b45a2;
 f32 CCharClassEnemyMovement_GetAngularSpeed(UnkEnemyMovement_b45a2* self, UnkActor* actor);
 void* fn_71007ea32c(void* actor);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 extern const CVector3D g_unk_710164ceac __attribute__((visibility("hidden")));
 
 struct UnkEnemyClass_l0cd7ec {
@@ -75,7 +75,7 @@ static inline bool Differs(f32 a, f32 b, f32 epsilon) {
     return !(a + epsilon >= b) || !(a + -epsilon <= b);
 }
 
-static inline UnkVec3f Column(const UnkMatrix44& m, int i) {
+static inline UnkVec3f Column(const base::math::Matrix44& m, int i) {
     return UnkVec3f(m.m[i], m.m[4 + i], m.m[8 + i]);
 }
 
@@ -84,7 +84,7 @@ UnkVec3f fn_71010cd7ec(UnkEnemyMovement_l0cd7ec* self, const UnkVec3f* current, 
     if (fn_71007ea32c(self->owner) && !fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)))
         return fn_71010d2cf4(self, current, dt);
 
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(self->angles));
+    base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(self->angles));
     UnkAnimationComponent* animation = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);
     if (self->char_class->turn_track && animation && !fn_710117b348(animation, CCharClassIgnoreRotateWhenMovingTrack::refl_GetClass()))
         return self->angles;
@@ -94,7 +94,7 @@ UnkVec3f fn_71010cd7ec(UnkEnemyMovement_l0cd7ec* self, const UnkVec3f* current, 
     up = Column(rotation, 1);
     UnkVec3f right = Cross(up, forward);
 
-    const UnkMatrix44& world = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& world = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 angle = AngleBetween(Column(world, 2), self->direction);
     f32 step = CCharClassEnemyMovement_GetAngularSpeed(reinterpret_cast<UnkEnemyMovement_b45a2*>(self->char_class), self->owner) * dt / angle;
     step = step < 1.0f ? step : 1.0f;
@@ -116,8 +116,8 @@ UnkVec3f fn_71010cd7ec(UnkEnemyMovement_l0cd7ec* self, const UnkVec3f* current, 
     }
     right = Cross(up, forward);
 
-    UnkMatrix44 target;
+    base::math::Matrix44 target;
     fn_71000769f0(&target, &right, &up, &forward, &g_unk_710164ceac);
-    UnkMatrix44 blended = fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(&rotation), &target, step);
+    base::math::Matrix44 blended = fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(&rotation), &target, step);
     return fn_7100079b18(reinterpret_cast<Transform*>(&blended), current->z);
 }

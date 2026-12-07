@@ -5,7 +5,7 @@
 // placing a record's object, 2D bounds and the overlap visitor. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkTunableLine.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CRntString.h"
@@ -723,7 +723,7 @@ struct UnkCollisionPlaced_ovb0107 {
     virtual void vf_0x60();
     virtual void vf_0x68();
     virtual void vf_0x70();
-    virtual void vf_0x78(const UnkMatrix44* transform);
+    virtual void vf_0x78(const base::math::Matrix44* transform);
 };
 
 struct UnkPlacedRecord_ovb0107 {
@@ -739,7 +739,7 @@ struct UnkPlacedRecord_ovb0107 {
 
 struct UnkPlacedOwner_ovb0107 {
     u8 unk_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 unk_0x78[0x1b0];
     UnkEntity* shape;  // 0x228
 };
@@ -766,7 +766,7 @@ void fn_7100862278(UnkCollisionComponent_Place_ovb0107* self, UnkPlacedRecord_ov
         UnkEntity* shape = self->owner->shape;
         if (!shape)
             goto done;
-        UnkMatrix44 transform;
+        base::math::Matrix44 transform;
         {
             u64 key = record->node.data->Key();
             if (!fn_71011735e8(shape, &key, &transform, 0))

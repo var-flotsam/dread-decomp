@@ -4,7 +4,7 @@
 // animation layer, sends the matching action to the owner's animation and hands the movement a
 // direction parameter block. It finishes with the timers and fn_7100513898. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -165,12 +165,12 @@ void fn_7100511f04(UnkEmmyChaseAction_l512b94* self, u32 a, bool b, f32 time) {
                 params.field_0x10.has = false;
                 params.vtable = g_unk_7101a24db8 + 2;
                 params.kind = 1;
-                const UnkMatrix44& m1 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+                const base::math::Matrix44& m1 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
                 params.field_0x28[0].value = -m1.m[2];
                 params.field_0x28[1].value = -m1.m[6];
                 params.field_0x28[2].value = -m1.m[10];
                 params.field_0x28[0].has = true;
-                const UnkMatrix44& m2 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+                const base::math::Matrix44& m2 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
                 params.field_0x18[0].value = -m2.m[2];
                 params.field_0x18[1].value = -m2.m[6];
                 params.field_0x18[2].value = -m2.m[10];

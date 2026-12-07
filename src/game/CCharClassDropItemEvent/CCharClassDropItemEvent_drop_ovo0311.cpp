@@ -4,7 +4,7 @@
 // has it, and handed on with the AI component's own position (+0x15dc); otherwise the item is
 // dropped through fn_71007c1fb0 unless the character class has the ignore track. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -74,7 +74,7 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
                 UnkEntity* shape = static_cast<UnkEntity*>(event->actor->field_0x228);
                 bool isDrop = fn_710009d50c(reinterpret_cast<ReflectedObject*>(node)->refl_GetDynamicClass(), fn_71007be344());
                 if (shape && isDrop && node->field_0xe8 != &g_string_pool->empty) {
-                    UnkMatrix44 m = {};
+                    base::math::Matrix44 m = {};
                     m.m[15] = 1.0f;
                     m.m[10] = 1.0f;
                     m.m[5] = 1.0f;

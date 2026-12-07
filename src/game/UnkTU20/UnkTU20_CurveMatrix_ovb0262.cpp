@@ -21,12 +21,12 @@ static inline f32 Channel(UnkChannelSet_ovb0262p* self, u32 index, f32 t) {
 
 struct UnkAnimTrack_b67a1;
 
-void EvaluateAnimTrackMatrixAtTime(UnkMatrix44* out, const UnkAnimTrack_b67a1* track, f32 t) {
+void EvaluateAnimTrackMatrixAtTime(base::math::Matrix44* out, const UnkAnimTrack_b67a1* track, f32 t) {
     UnkChannelSet_ovb0262p* self = const_cast<UnkChannelSet_ovb0262p*>(reinterpret_cast<const UnkChannelSet_ovb0262p*>(track));
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     UnkVec3f translation(Channel(self, 0, t), Channel(self, 1, t), Channel(self, 2, t));
     UnkVec3f angle(Channel(self, 3, t), Channel(self, 4, t), Channel(self, 5, t));
     UnkVec3f scale(Channel(self, 6, t), Channel(self, 7, t), Channel(self, 8, t));
-    new (&m) UnkMatrix44(fn_71000791a8(translation, angle, scale));
-    UnkCopyMatrix(out, m);
+    new (&m) base::math::Matrix44(fn_71000791a8(translation, angle, scale));
+    base::math::CopyMatrix(out, m);
 }

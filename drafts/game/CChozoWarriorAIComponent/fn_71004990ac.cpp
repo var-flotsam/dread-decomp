@@ -7,7 +7,7 @@
 
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -59,7 +59,7 @@ struct UnkGrappleTrackRecord_l4990ac {
 
 struct UnkChozoWarriorOwner_l4990ac {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38 (its translation column at +0x44, +0x54, +0x64)
+    base::math::Matrix44 transform;  // 0x38 (its translation column at +0x44, +0x54, +0x64)
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x50];
@@ -147,7 +147,7 @@ static inline bool TargetBehind(UnkChozoWarriorAI_l4990ac* self, UnkActor* targe
     f32 dx = d.x * inv;
     f32 dy = d.y * inv;
     f32 dz = d.z * inv;
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];

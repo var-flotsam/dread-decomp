@@ -159,7 +159,7 @@ u32 fn_71003e3ab4(UnkBigFistChangeToFlee_l3e3ab4* self) {
         params.field_0x3d = 0;
         params.field_0x18 = 0;
         params.field_0x1c = 1;
-        const UnkMatrix44& m = owner->xform.GetMatrix();
+        const base::math::Matrix44& m = owner->xform.GetMatrix();
         params.dir.value = m.m[2] > 0.0f ? g_unk_7101649308 : g_unk_7101649314;
         params.dir.set = true;
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);

@@ -1,14 +1,14 @@
 // CDredhedAIComponent unit (tools/tu_map.py): the hit handler. After the base handler, a hit from the
 // side the owner faces is ignored; otherwise it is accepted (answer 2) unless the owner is frozen.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 struct UnkDredhedActor_l4e78b8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x2c8 - 0x78];
     UnkFrostbiteComponent* frozen;  // 0x2c8
 };

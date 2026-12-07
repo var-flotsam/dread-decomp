@@ -2,7 +2,7 @@
 // reports the first state, the position is moved by -75 on y if the owner is below it on y and the
 // object's matrix points toward it, or by 50 along the matrix's x column when the two matrices
 // differ; otherwise y is raised by 6. Returns false when there is no object.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkHelper.h"
 #include "game/UnkTU1501.h"
@@ -43,7 +43,7 @@ struct UnkSelf_710046514c {
 
 // The matrix of the transform at +0x38 of an actor (fn_710002614c), as its 16 floats.
 static inline const f32* Matrix(const u8* xform) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(xform)).m;
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(xform)).m;
 }
 
 static inline f32 AsF32(u32 bits) {

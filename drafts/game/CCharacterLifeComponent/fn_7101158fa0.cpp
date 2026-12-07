@@ -3,7 +3,7 @@
 // yaw of plus or minus a quarter turn. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -143,7 +143,7 @@ UnkVec3f fn_7101158fa0(UnkLifeComponent_l158fa0* self, UnkLifeHit_l158fa0* hit) 
 
     if (!hit->Attacker()) {
         // No attacker: face along the owner's own x axis.
-        const UnkMatrix44& m = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         f32 side = m.m[2] + m.m[6] * 0.0f + m.m[10] * 0.0f;
         Face_l158fa0(result, !(side > 0.0f));
         return result;

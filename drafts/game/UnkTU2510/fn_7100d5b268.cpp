@@ -1,6 +1,6 @@
 // Unit 2510: queries a collision tree along the segment between two 3D points (flattened to 2D) and,
 // when the query reports a hit, copies the hit's track out. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU2510.h"
@@ -76,8 +76,8 @@ struct UnkTreeHit_ld5b268 {
     ~UnkTreeHit_ld5b268() { vtable = g_unk_7101a20ed8 + 2; }
 };
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;
@@ -101,7 +101,7 @@ bool fn_7100d5b268(UnkTree* tree, u32 mask, const base::math::CVector3D* from, c
     bool hit;
     {
         UnkTreeHit_ld5b268 result(from);
-        UnkMatrix44 identity;
+        base::math::Matrix44 identity;
         SetIdentity(&identity);
         hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&shape),
                             reinterpret_cast<const UnkMtx44*>(&identity), &result, 0);

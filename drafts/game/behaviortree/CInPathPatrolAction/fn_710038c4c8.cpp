@@ -4,7 +4,7 @@
 #include <math.h>
 
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -181,7 +181,7 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
     if (self->field_0x30->field_0x1610->mode == 2) {
         UnkActor* owner = self->owner;
         CVector2D start = {owner->field_0x44, owner->field_0x54};
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
         owner = self->owner;
         f32 reach = owner->field_0x37c + 50.0f;
         CVector2D end = {start.x - m.m[1] * reach, start.y - m.m[5] * reach};

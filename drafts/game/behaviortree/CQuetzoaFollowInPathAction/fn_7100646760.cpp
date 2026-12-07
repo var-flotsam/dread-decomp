@@ -1,7 +1,7 @@
 // behaviortree::CQuetzoaFollowInPathAction's unit (tools/tu_map.py, unit 969): the action's start. It resets its
 // distance and facing, then, unless the Quetzoa AI is already following, hands the owner's navigation a goto-point
 // request towards where the AI puts the owner's position. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkXformNode.h"

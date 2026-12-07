@@ -3,7 +3,7 @@
 // target keeps the frames (+0x6c), the per-frame translation (the matrix's last column divided by the
 // frames with mode bit 1, else the zero vector; +0x60), the matrix (+0x0), the mode (+0x5c) and a
 // flag 8 in its flags (+0x58), minus the bits of g_unk_717270ec80's first word. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "game/UnkTU1141.h"
 #include "game/UnkTUInit.h"
@@ -15,7 +15,7 @@ using base::math::CVector3D;
 struct UnkMotionMode;
 
 struct UnkMotionTarget_b42 {
-    UnkMatrix44 matrix;  // 0x0
+    base::math::Matrix44 matrix;  // 0x0
     u8 pad_0x40[0x18];
     u32 flags;  // 0x58
     u32 mode;  // 0x5c
@@ -23,12 +23,12 @@ struct UnkMotionTarget_b42 {
     f32 frames;  // 0x6c
 };
 
-static inline CVector3D Step_b42(f32 frames, const UnkMatrix44* motion) {
+static inline CVector3D Step_b42(f32 frames, const base::math::Matrix44* motion) {
     f32 inv = 1.0f / frames;
     return {inv * motion->m[3], inv * motion->m[7], inv * motion->m[11]};
 }
 
-void fn_7100714700(f32 frames, void* target, const UnkMatrix44* motion, const UnkMotionMode* mode) {
+void fn_7100714700(f32 frames, void* target, const base::math::Matrix44* motion, const UnkMotionMode* mode) {
     UnkMotionTarget_b42* self = static_cast<UnkMotionTarget_b42*>(target);
     const u32* bits = reinterpret_cast<const u32*>(mode);
     if (!(frames > 0.0f) || *bits == 0)
@@ -46,7 +46,7 @@ void fn_7100714700(f32 frames, void* target, const UnkMatrix44* motion, const Un
     out[0] = w[0];
     out[1] = w[1];
     out[2] = w[2];
-    UnkCopyMatrix(&self->matrix, *motion);
+    base::math::CopyMatrix(&self->matrix, *motion);
     self->flags = (self->flags | 8) & ~g_unk_717270ec80.field_0x0;
     self->mode = *bits;
 }

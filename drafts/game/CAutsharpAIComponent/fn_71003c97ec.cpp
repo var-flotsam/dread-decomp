@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -63,7 +63,7 @@ struct UnkAutsharpMovement_l3c97ec {
 // The owner as this unit reads it (UnkActor, with the collision container at +0x2a0).
 struct UnkAutsharpOwner_l3c97ec {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38, the transform
+    base::math::Matrix44 xform;  // 0x38, the transform
     u8 pad_0x78[0x1a0];
     UnkAutsharpMovement_l3c97ec* movement;  // 0x218
     u8 pad_0x220[0x80];
@@ -144,7 +144,7 @@ void fn_71003c97ec(UnkAutsharpAI_l3c97ec* self) {
     }
     CVector2D heading;
     fn_710007b430(&heading, &movement->heading);
-    const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
     CVector2D facing;
     {
         CVector3D dir = {m.m[2], m.m[6], m.m[10]};

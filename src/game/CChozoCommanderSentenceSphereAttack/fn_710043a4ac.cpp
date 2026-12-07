@@ -3,7 +3,7 @@
 // target is hit, otherwise towards the first wall between). Names and layouts are placeholders.
 #include <math.h>
 #include <stdlib.h>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -220,8 +220,8 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     UnkActor* owner = self->owner;
     self->spawned = true;
     UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
-    UnkMatrix44 hand;
+    fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
+    base::math::Matrix44 hand;
     for (int i = 0; i < 16; i++)
         hand.m[i] = 0.0f;
     hand.m[15] = 1.0f;

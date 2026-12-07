@@ -2,7 +2,7 @@
 // counted and may start the mask attack before the base handler answers; any other hit costs health, then
 // the owner's timeline plays the ids for the part hit. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -216,7 +216,7 @@ u32 fn_7100696f04(UnkScorpiusAI_l696f04* self, UnkScorpiusEvent_l696f04* event) 
             return 2;
         if (!(*name == g_unk_71727041f0)) {
             UnkCollisionObject* body = fn_7100864194(self->owner->collision, &g_unk_71727041f0);
-            UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(body));
+            base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(body));
             f32 dx = event->x - transform.m[3];
             f32 dy = event->y - transform.m[7];
             f32 dz = event->z - transform.m[11];

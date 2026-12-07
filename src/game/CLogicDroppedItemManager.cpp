@@ -6,7 +6,7 @@
 // placeholders.
 // Holds fn_7100e2d39c (the update) and fn_7100e2d93c (a segment test against the collision
 // world).
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/math/UnkZeroVector3.h"
@@ -135,8 +135,8 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;
@@ -163,7 +163,7 @@ bool fn_7100e2d93c(void* self, const base::math::CVector2D* a, const base::math:
     {
         UnkDropHitList hits;
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-        UnkMatrix44 identity;
+        base::math::Matrix44 identity;
         SetIdentity(&identity);
         QueryCollisionTreeForTransformedShapeOverlaps(tree, 1, reinterpret_cast<UnkShape*>(&shape), reinterpret_cast<const UnkMtx44*>(&identity),
                       &hits, 0);
@@ -192,7 +192,7 @@ bool fn_71007bae10(void* self, const base::math::CVector2D* a, const base::math:
     {
         UnkDropHitList hits;
         UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-        UnkMatrix44 identity;
+        base::math::Matrix44 identity;
         SetIdentity(&identity);
         QueryCollisionTreeForTransformedShapeOverlaps(tree, 1, reinterpret_cast<UnkShape*>(&shape), reinterpret_cast<const UnkMtx44*>(&identity),
                       &hits, 0);

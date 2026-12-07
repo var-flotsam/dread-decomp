@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
 #include "game/CEnemyMovement.h"
@@ -75,7 +75,7 @@ bool fn_710054ead0(UnkEmmyAI_l54ead0* self) {
         return true;
 
     UnkVec3_l54ead0 dir = delta / dist;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     UnkVec3_l54ead0 forward = {m.m[2], m.m[6], m.m[10]};
     if (!(Dot(dir, forward) > 0.3f))
         return true;

@@ -2,7 +2,7 @@
 // fn_7100079c60 builds from the owner's up axis (column 1 of its matrix, fn_710002614c on +0x38) and its
 // side axis (column 0) scaled by the negated side (+0x54), orthonormalised by fn_7100077bbc. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -10,7 +10,7 @@
 
 struct UnkSmartObjectOwner_ovb0069 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkSmartObjectComponent_ovb0069 {
@@ -21,12 +21,12 @@ struct UnkSmartObjectComponent_ovb0069 {
 };
 
 static inline UnkVec3f Up(UnkSmartObjectComponent_ovb0069* self) {
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     return UnkVec3f(m.m[1], m.m[5], m.m[9]);
 }
 
 static inline UnkVec3f Side(UnkSmartObjectComponent_ovb0069* self) {
-    const UnkMatrix44& n = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& n = fn_710002614c(&self->owner->transform);
     f32 s = static_cast<f32>(-self->side);
     return UnkVec3f(n.m[0] * s, n.m[4] * s, n.m[8] * s);
 }

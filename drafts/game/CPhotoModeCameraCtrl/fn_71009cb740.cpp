@@ -83,7 +83,7 @@ void fn_71009cb740(UnkPhotoModeUpdate_l9cb740* self) {
     f32 clamped = v >= hi ? hi : v;
     f32 step = v <= lo ? lo : clamped;
 
-    UnkMatrix44 rot;
+    base::math::Matrix44 rot;
     UnkVec3f rotated;
     UnkVec3f dir = self->dir;
     UnkVec3f right = Unit(dir.y * 0.0f - dir.z, dir.z * 0.0f - dir.x * 0.0f, dir.x - dir.y * 0.0f);

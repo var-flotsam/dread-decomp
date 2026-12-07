@@ -2,7 +2,7 @@
 // An owner facing a side of the commander's range (+0x15d1c, ends at +0 and +8) closer to that end than the
 // attack's distance (+0x10c of its definition) targets its own position moved by that distance away from
 // the end; otherwise the ground attack's choice (fn_710042bb48) decides. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"
@@ -44,7 +44,7 @@ bool CChozoCommanderPowerPulseAttack_GetAttackPosKeepingMinDistToWall(UnkPulseAt
     UnkPulseRange_l439bd8* range = &reinterpret_cast<UnkPulseAI_l439bd8*>(commander)->range;
     UnkActor* owner = self->owner;
     f32 x = owner->field_0x44;
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
     if (facing < 0.0f && x - range->left < self->def->distance) {
         owner = self->owner;
         *out = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);

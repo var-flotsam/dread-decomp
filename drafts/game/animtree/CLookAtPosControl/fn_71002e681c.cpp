@@ -2,7 +2,7 @@
 // second, snapping when within a unit), is kept inside the control's yaw limits and turned by its roll
 // about the node's facing, and the node's look-at matrix from the bone's position to it is applied.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -17,8 +17,8 @@ UnkNodeOwner_ovb0138* fn_71002dbb7c(UnkAnimatedNode_ovb0138* self);
 struct UnkLookAtPosControl_l2e681c;
 
 // The look-at matrix from `eye` toward `target`, the two axes chosen by `forward` and `up`.
-void fn_7100077ce8(UnkMatrix44* out, const UnkVec3f* eye, const UnkVec3f* target, u32 forward, u32 up);
-void fn_71002e28d0(UnkLookAtPosControl_l2e681c* self, const UnkMatrix44* matrix);
+void fn_7100077ce8(base::math::Matrix44* out, const UnkVec3f* eye, const UnkVec3f* target, u32 forward, u32 up);
+void fn_71002e28d0(UnkLookAtPosControl_l2e681c* self, const base::math::Matrix44* matrix);
 
 struct UnkLookAtOwner_l2e681c {
     u8 pad_0x0[0x38];
@@ -49,7 +49,7 @@ static inline UnkLookAtOwner_l2e681c* OwnerOf(UnkLookAtPosControl_l2e681c* self)
 }
 
 void fn_71002e681c(UnkLookAtPosControl_l2e681c* self, f32 dt) {
-    UnkMatrix44 bone = {};
+    base::math::Matrix44 bone = {};
     bone.m[15] = 1.0f;
     bone.m[10] = 1.0f;
     bone.m[5] = 1.0f;

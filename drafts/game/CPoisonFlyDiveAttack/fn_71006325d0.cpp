@@ -3,7 +3,7 @@
 // dive (state 6) once the owner is within 100 of the point at +0x3c or fn_71006328c0 says so, and
 // otherwise looks for a new target; 6 faces the side the owner's matrix points to. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
@@ -140,7 +140,7 @@ void fn_71006325d0(UnkPoisonFlyDive_l6325d0* self, f32 dt) {
         break;
     }
     case 6: {
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         Face(self, m.m[2] > 0.0f ? g_unk_710164a35c : g_unk_710164a368);
         break;
     }

@@ -4,7 +4,7 @@
 #include <math.h>
 #include "../../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -157,7 +157,7 @@ static_assert(__builtin_offsetof(UnkSlideGround_l9933dc, up) == 0x154, "layout")
 
 struct UnkSlideOwner_l9933dc {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x180];
     UnkSlideGround_l9933dc* ground;  // 0x1f8
     UnkPlayerMovementCache* movement;  // 0x200

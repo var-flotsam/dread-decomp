@@ -1,7 +1,7 @@
 // Unit 1518 (no reliable name): a placer that puts its model at a position from its virtual accessor
 // (fn_7100a0eb24), and one that tints the slots of an owner and writes a position/alpha vector into its
 // target block (fn_7100a0ebf4). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkMatrix44_7100078c9c.h"
@@ -31,7 +31,7 @@ void fn_7100a0eb24(UnkModelPlacer_b0211* self) {
     u64 model = self->model;
     UnkVec2Result_b0211 pos = self->vf_0x0();
     UnkMatrix44_7100078c9c m = BuildTranslationMatrixFromVec3(UnkVec3f(pos.x, pos.y, 0.0f));
-    fn_7100219dd0(manager, model, reinterpret_cast<const UnkMatrix44*>(&m), 1, 1, &self->instance, 0);
+    fn_7100219dd0(manager, model, reinterpret_cast<const base::math::Matrix44*>(&m), 1, 1, &self->instance, 0);
 }
 
 using base::math::CVector4D;

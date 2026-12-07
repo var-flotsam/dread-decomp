@@ -2,7 +2,7 @@
 // and 6) and the movement allows it (fn_71010d15ac), sweeps a box the size of the slide up from the bottom of
 // the body; a hit on a surface that is not a floor and that the movement heads into ends the slide (state 6,
 // blend 0). In state 6 the pose is blended by +0x1f0. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU365.h"
@@ -128,11 +128,11 @@ struct UnkCeilingAnchor_l99245c {
 };
 
 void fn_71009b1e08(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkCeilingAnchor_l99245c* anchor, void* a4,
-                   UnkMatrix44* pose);
+                   base::math::Matrix44* pose);
 bool fn_71010d15ac(UnkCeilingMovement_l99245c* movement);
 
 void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkCeilingAnchor_l99245c* anchor, void* a4,
-                   UnkMatrix44* pose) {
+                   base::math::Matrix44* pose) {
     fn_71009b1e08(self, a1, a2, anchor, a4, pose);
     if (self->state != 5 && self->state != 6)
         return;

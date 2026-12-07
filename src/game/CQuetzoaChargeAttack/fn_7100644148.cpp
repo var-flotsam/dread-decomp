@@ -3,7 +3,7 @@
 // decides whether to stop charging (fn_7100644780). Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -70,7 +70,7 @@ static inline UnkChargeVec_l644148 Position(const UnkActor* actor) {
 }
 
 static inline UnkChargeVec_l644148 Forward(const UnkActor* actor) {
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     UnkChargeVec_l644148 dir = {m.m[2], m.m[6], m.m[10]};
     return dir;
 }

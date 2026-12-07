@@ -1,7 +1,7 @@
 // CChozoWarriorAttack's unit (tools/tu_map.py unit 728): while the CCharClassChozoWarriorEnableGlaiveTrack
 // holds, sweeps the glaive's collider (a 2D polygon collection, created on first use) over the triangle
 // between the hand, the glaive's tip now and its tip last time. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -89,7 +89,7 @@ static inline void AddPoint(UnkTileOutline* outline, UnkTilePoint& point, CVecto
 }
 
 // The glaive's tip: `length` along the hand's -y axis, through the hand's matrix `m`.
-static inline UnkVec3f TipOf(const UnkMatrix44& m, f32 length) {
+static inline UnkVec3f TipOf(const base::math::Matrix44& m, f32 length) {
     UnkVec3f along(0.0f, -length, 0.0f);
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &along);
 }
@@ -111,7 +111,7 @@ void CChozoWarriorAttack_UpdateSweptTriangleCollider(UnkChozoWarriorAttack_l4936
         return;
     }
 
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

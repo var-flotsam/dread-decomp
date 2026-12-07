@@ -1,7 +1,7 @@
 // CScourgeAIComponent's unit (tools/tu_map.py): passes the owner's (+0x30) position and two axes of
 // its transform matrix (fn_710002614c; the third and the second column) on to fn_710069f728 with
 // the two arguments. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "types.h"
@@ -24,7 +24,7 @@ static inline CVector3D Position_b66a4(const UnkActor* a) {
     return v;
 }
 
-static inline CVector3D Column_b66a4(const UnkMatrix44& m, int i) {
+static inline CVector3D Column_b66a4(const base::math::Matrix44& m, int i) {
     CVector3D v;
     v.x = m.m[i];
     v.y = m.m[4 + i];
@@ -32,8 +32,8 @@ static inline CVector3D Column_b66a4(const UnkMatrix44& m, int i) {
     return v;
 }
 
-static inline const UnkMatrix44& Matrix_b66a4(UnkActor* a) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(a->field_0x38));
+static inline const base::math::Matrix44& Matrix_b66a4(UnkActor* a) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(a->field_0x38));
 }
 
 bool fn_710069f680(UnkScourgeAI_b66a4* self, void* a, void* b) {

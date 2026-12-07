@@ -1,7 +1,7 @@
 // CCentralUnitCannonAIComponent's unit (tools/tu_map.py): spawns the cannon's beam actor and places it at the
 // owner's muzzle (the model's node when found, else the owner's position facing its z axis), then aims its
 // movement component (when it is a CCharClassCentralUnitCannonBeamMovementComponent). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -79,9 +79,9 @@ bool fn_71003fd9fc(UnkCannonAI_l3fd9fc* self) {
 
     UnkActor* owner = self->owner;
     UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    const UnkMatrix44& xform = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& xform = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     UnkVec3f dir(xform.m[2], xform.m[6], xform.m[10]);
-    UnkMatrix44 muzzle = {};
+    base::math::Matrix44 muzzle = {};
     muzzle.m[15] = 1.0f;
     muzzle.m[10] = 1.0f;
     muzzle.m[5] = 1.0f;

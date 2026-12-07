@@ -5,15 +5,15 @@
 #include <math.h>
 #include "base/UnkAim.h"
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkMatrix44 fn_7100078d1c(f32 angle) {
+base::math::Matrix44 fn_7100078d1c(f32 angle) {
     f32 s = sinf(angle);
     f32 c = cosf(angle);
-    UnkMatrix44 r = {};
+    base::math::Matrix44 r = {};
     r.m[5] = 1.0f;
     r.m[0] = c;
     r.m[2] = s;
