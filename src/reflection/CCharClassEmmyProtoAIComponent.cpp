@@ -9,64 +9,59 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassEmmyProtoAIComponent.h"
+#include "reflected/CCharClassEmmyProtoAIComponent/CTunableEmmyProtoAIComponent.h"
+#include "reflected/CEmmyConfiguration.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassEmmyProtoAIComponent
-namespace CCharClassEmmyProtoAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x620;
+void CCharClassEmmyProtoAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEmmyProtoAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassEmmyProtoAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEmmyProtoAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEmmyProtoAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassEmmyProtoAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEmmyProtoAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassEmmyProtoAIComponent*>(obj)->~CCharClassEmmyProtoAIComponent(); }
+struct CCharClassEmmyProtoAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassEmmyProtoAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassEmmyProtoAIComponent
-DREAD_REFLECTED_CLASS(CCharClassEmmyProtoAIComponent, CCharClassEmmyAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyProtoAIComponent, CCharClassEmmyAIComponent);
 
 // CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent
-namespace CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent { extern bool refl_fields_added asm("g_unk_71726dceb8"); }
-namespace CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726dcc88"); }
-namespace CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f9e58"); }
-namespace CEmmyConfiguration { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726dceb8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726dcc88");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_71004f9e58");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", 0x28);
-    DREAD_REFLECTED_FIELD(f32, "fGrabTutoCameraDistance", 0x228, (DefaultValue, 120.0f), (ShowInConfig, true), (Description, "Grab tuto camera distance"), (MinValue, 50.0f), (MaxValue, 500.0f), (ControlFloatStep, 5.0f), (InternalTag, "Emmy|Common"));
+    DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyProtoAIComponent, rConfig));
+    DREAD_REFLECTED_FIELD(f32, "fGrabTutoCameraDistance", offsetof(CTunableEmmyProtoAIComponent, fGrabTutoCameraDistance), (DefaultValue, 120.0f), (ShowInConfig, true), (Description, "Grab tuto camera distance"), (MinValue, 50.0f), (MaxValue, 500.0f), (ControlFloatStep, 5.0f), (InternalTag, "Emmy|Common"));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x230;
+bool CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableEmmyProtoAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_Destroy(void* obj) { static_cast<CTunableEmmyProtoAIComponent*>(obj)->~CTunableEmmyProtoAIComponent(); }
+void* CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableEmmyProtoAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -77,5 +72,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyProtoAIComponent::CTunableEmmyProtoAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

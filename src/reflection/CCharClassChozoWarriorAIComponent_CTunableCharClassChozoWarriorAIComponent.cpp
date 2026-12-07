@@ -9,6 +9,9 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoWarriorDeflectorShieldAttack.h"
+#include "reflected/CCharClassChozoWarriorGlaiveSpinAttack.h"
+#include "reflected/CCharClassChozoWarriorGlaiveWalljumpAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -64,9 +67,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoWarriorAIComponent::CTunableCharClassChozoWarriorAIComponent, base::tunable::CTunable);
 
 // CCharClassChozoWarriorAIComponent
-namespace CCharClassChozoWarriorDeflectorShieldAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorGlaiveSpinAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoWarriorGlaiveWalljumpAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassChozoWarriorAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

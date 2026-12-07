@@ -9,6 +9,7 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassAutclastChargeAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -73,7 +74,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassAutclastAIComponent::CTunableCharClassAutclastAIComponent, base::tunable::CTunable);
 
 // CCharClassAutclastAIComponent
-namespace CCharClassAutclastChargeAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassAutclastAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

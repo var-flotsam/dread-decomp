@@ -10,6 +10,15 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassScorpiusDefensiveSpikeBallPrickAttack.h"
+#include "reflected/CCharClassScorpiusDraggedBallPrickAttack.h"
+#include "reflected/CCharClassScorpiusMovingPoisonousGasAttack.h"
+#include "reflected/CCharClassScorpiusPoisonousGasAttack.h"
+#include "reflected/CCharClassScorpiusPoisonousSpitAttack.h"
+#include "reflected/CCharClassScorpiusSpikeBallPrickAttack.h"
+#include "reflected/CCharClassScorpiusTailSmashAttack.h"
+#include "reflected/CCharClassScorpiusWhiplashAttack.h"
+#include "reflected/CDamageSourceFactor.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -75,15 +84,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassScorpiusAIComponent::CTunableCharClassScorpiusAIComponent, base::tunable::CTunable);
 
 // CCharClassScorpiusAIComponent
-namespace CCharClassScorpiusDefensiveSpikeBallPrickAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusDraggedBallPrickAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusMovingPoisonousGasAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusPoisonousGasAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusPoisonousSpitAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusSpikeBallPrickAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusTailSmashAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassScorpiusWhiplashAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassScorpiusAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

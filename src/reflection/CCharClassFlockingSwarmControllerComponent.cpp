@@ -8,51 +8,48 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassFlockingSwarmControllerComponent.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassFlockingSwarmControllerComponent
-namespace CCharClassFlockingSwarmControllerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fContaimentDist", 0x430, (DefaultValue, 190.0f), (Description, "Defeated Enemy class"));
-    DREAD_REFLECTED_FIELD_OF("CCharClassFlockingSwarmControllerComponent::SRotationMode", "eRotationMode", 0x434, (DefaultValue, 1), (Description, "Rotation mode"));
-    DREAD_REFLECTED_FIELD(f32, "fMaxAngularSpeed", 0x438, (DefaultValue, 9.424778f), (Description, "Maximum angular speed in radians/s"));
-    DREAD_REFLECTED_FIELD(f32, "fCohesion", 0x43c, (DefaultValue, 1.0f), (Description, "Cohesion"));
-    DREAD_REFLECTED_FIELD(f32, "fSeparationFactor", 0x444, (DefaultValue, 0.5f), (Description, "Separation factor"));
-    DREAD_REFLECTED_FIELD(f32, "fSeparation", 0x440, (DefaultValue, 2.0f), (Description, "Separation"));
-    DREAD_REFLECTED_FIELD(f32, "fToTarget", 0x448, (DefaultValue, 1.5f), (Description, "To target"));
-    DREAD_REFLECTED_FIELD(f32, "fContainment", 0x44c, (DefaultValue, 2.0f), (Description, "Containment"));
-    DREAD_REFLECTED_FIELD(bool, "bAllowSharpTurns", 0x450, (DefaultValue, false), (Description, "Allow sharp turns"));
-    DREAD_REFLECTED_FIELD(bool, "bCanFollowTarget", 0x451, (DefaultValue, false), (Description, "Can follow target"));
-    DREAD_REFLECTED_FIELD(f32, "fPreferredRadius", 0x454, (DefaultValue, 100.0f), (Description, "Preferred radius when pursuing target"));
-    DREAD_REFLECTED_FIELD(f32, "fMinRadius", 0x458, (DefaultValue, 49.0f), (Description, "Min radius allowed to generate path towards target"));
-    DREAD_REFLECTED_FIELD(f32, "fPursuitSpeed", 0x45c, (DefaultValue, 400.0f), (Description, "Speed while chasing the target"));
-    DREAD_REFLECTED_FIELD(f32, "fRecoverySpeed", 0x464, (DefaultValue, 150.0f), (Description, "Speed while chasing the target"));
-    DREAD_REFLECTED_FIELD(f32, "fAttackSpeed", 0x460, (DefaultValue, 1500.0f), (Description, "Speed while charging the target"));
-    DREAD_REFLECTED_FIELD(f32, "fBillboardScale", 0x468, (DefaultValue, 1.0f), (Description, "Individual billboard scale"));
-    DREAD_REFLECTED_FIELD(bool, "bForceAllowTurn", 0x470, (DefaultValue, false), (Description, "Should turn even while attacking"));
-    DREAD_REFLECTED_FIELD(f32, "fHareDistance", 0x46c, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxQueueSize", 0x474, (DefaultValue, -1.0f), (Description, "Max length of the queue of swarms at the initial placement. Use a negative value to ignore this limitation"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassFlockingSwarmControllerComponent::refl_AddAttributes(CClass*) {}
+void CCharClassFlockingSwarmControllerComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fContaimentDist", offsetof(CCharClassFlockingSwarmControllerComponent, fContaimentDist), (DefaultValue, 190.0f), (Description, "Defeated Enemy class"));
+    DREAD_REFLECTED_FIELD_OF("CCharClassFlockingSwarmControllerComponent::SRotationMode", "eRotationMode", offsetof(CCharClassFlockingSwarmControllerComponent, eRotationMode), (DefaultValue, 1), (Description, "Rotation mode"));
+    DREAD_REFLECTED_FIELD(f32, "fMaxAngularSpeed", offsetof(CCharClassFlockingSwarmControllerComponent, fMaxAngularSpeed), (DefaultValue, 9.424778f), (Description, "Maximum angular speed in radians/s"));
+    DREAD_REFLECTED_FIELD(f32, "fCohesion", offsetof(CCharClassFlockingSwarmControllerComponent, fCohesion), (DefaultValue, 1.0f), (Description, "Cohesion"));
+    DREAD_REFLECTED_FIELD(f32, "fSeparationFactor", offsetof(CCharClassFlockingSwarmControllerComponent, fSeparationFactor), (DefaultValue, 0.5f), (Description, "Separation factor"));
+    DREAD_REFLECTED_FIELD(f32, "fSeparation", offsetof(CCharClassFlockingSwarmControllerComponent, fSeparation), (DefaultValue, 2.0f), (Description, "Separation"));
+    DREAD_REFLECTED_FIELD(f32, "fToTarget", offsetof(CCharClassFlockingSwarmControllerComponent, fToTarget), (DefaultValue, 1.5f), (Description, "To target"));
+    DREAD_REFLECTED_FIELD(f32, "fContainment", offsetof(CCharClassFlockingSwarmControllerComponent, fContainment), (DefaultValue, 2.0f), (Description, "Containment"));
+    DREAD_REFLECTED_FIELD(bool, "bAllowSharpTurns", offsetof(CCharClassFlockingSwarmControllerComponent, bAllowSharpTurns), (DefaultValue, false), (Description, "Allow sharp turns"));
+    DREAD_REFLECTED_FIELD(bool, "bCanFollowTarget", offsetof(CCharClassFlockingSwarmControllerComponent, bCanFollowTarget), (DefaultValue, false), (Description, "Can follow target"));
+    DREAD_REFLECTED_FIELD(f32, "fPreferredRadius", offsetof(CCharClassFlockingSwarmControllerComponent, fPreferredRadius), (DefaultValue, 100.0f), (Description, "Preferred radius when pursuing target"));
+    DREAD_REFLECTED_FIELD(f32, "fMinRadius", offsetof(CCharClassFlockingSwarmControllerComponent, fMinRadius), (DefaultValue, 49.0f), (Description, "Min radius allowed to generate path towards target"));
+    DREAD_REFLECTED_FIELD(f32, "fPursuitSpeed", offsetof(CCharClassFlockingSwarmControllerComponent, fPursuitSpeed), (DefaultValue, 400.0f), (Description, "Speed while chasing the target"));
+    DREAD_REFLECTED_FIELD(f32, "fRecoverySpeed", offsetof(CCharClassFlockingSwarmControllerComponent, fRecoverySpeed), (DefaultValue, 150.0f), (Description, "Speed while chasing the target"));
+    DREAD_REFLECTED_FIELD(f32, "fAttackSpeed", offsetof(CCharClassFlockingSwarmControllerComponent, fAttackSpeed), (DefaultValue, 1500.0f), (Description, "Speed while charging the target"));
+    DREAD_REFLECTED_FIELD(f32, "fBillboardScale", offsetof(CCharClassFlockingSwarmControllerComponent, fBillboardScale), (DefaultValue, 1.0f), (Description, "Individual billboard scale"));
+    DREAD_REFLECTED_FIELD(bool, "bForceAllowTurn", offsetof(CCharClassFlockingSwarmControllerComponent, bForceAllowTurn), (DefaultValue, false), (Description, "Should turn even while attacking"));
+    DREAD_REFLECTED_FIELD(f32, "fHareDistance", offsetof(CCharClassFlockingSwarmControllerComponent, fHareDistance), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxQueueSize", offsetof(CCharClassFlockingSwarmControllerComponent, fMaxQueueSize), (DefaultValue, -1.0f), (Description, "Max length of the queue of swarms at the initial placement. Use a negative value to ignore this limitation"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x478;
+bool CCharClassFlockingSwarmControllerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassFlockingSwarmControllerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassFlockingSwarmControllerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassFlockingSwarmControllerComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassFlockingSwarmControllerComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassFlockingSwarmControllerComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassFlockingSwarmControllerComponent::refl_Destroy(void* obj) { static_cast<CCharClassFlockingSwarmControllerComponent*>(obj)->~CCharClassFlockingSwarmControllerComponent(); }
+void* CCharClassFlockingSwarmControllerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassFlockingSwarmControllerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassFlockingSwarmControllerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassFlockingSwarmControllerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -63,5 +60,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassFlockingSwarmControllerComponent
-DREAD_REFLECTED_CLASS(CCharClassFlockingSwarmControllerComponent, CCharClassSwarmControllerComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassFlockingSwarmControllerComponent, CCharClassSwarmControllerComponent);
+#pragma GCC diagnostic pop

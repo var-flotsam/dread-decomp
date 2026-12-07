@@ -15,11 +15,10 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassShootActivatorComponent.h"
 class CActor;
 template <class> class CGameLink;
 namespace base::global { template <class> class CRntVector; }
@@ -72,23 +71,23 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CShootActivatorComponent::CTunableShootActivatorComponent, base::tunable::CTunable);
 
 // CCharClassShootActivatorComponent
-namespace CCharClassShootActivatorComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fActivationTime", 0x11c, (DefaultValue, 2.0f), (Description, "Default damage"));
-    DREAD_REFLECTED_FIELD(f32, "fTimePerShot", 0x120, (DefaultValue, 0.3f), (Description, "Time loaded Per Shot"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassShootActivatorComponent::refl_AddAttributes(CClass*) {}
+void CCharClassShootActivatorComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fActivationTime", offsetof(CCharClassShootActivatorComponent, fActivationTime), (DefaultValue, 2.0f), (Description, "Default damage"));
+    DREAD_REFLECTED_FIELD(f32, "fTimePerShot", offsetof(CCharClassShootActivatorComponent, fTimePerShot), (DefaultValue, 0.3f), (Description, "Time loaded Per Shot"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x128;
+bool CCharClassShootActivatorComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassShootActivatorComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassShootActivatorComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassShootActivatorComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassShootActivatorComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassShootActivatorComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassShootActivatorComponent::refl_Destroy(void* obj) { static_cast<CCharClassShootActivatorComponent*>(obj)->~CCharClassShootActivatorComponent(); }
+void* CCharClassShootActivatorComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassShootActivatorComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassShootActivatorComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassShootActivatorComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -99,8 +98,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassShootActivatorComponent
-DREAD_REFLECTED_CLASS(CCharClassShootActivatorComponent, CCharClassItemLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassShootActivatorComponent, CCharClassItemLifeComponent);
+#pragma GCC diagnostic pop
 
 // CShootActivatorComponent
 namespace CShootActivatorComponent {

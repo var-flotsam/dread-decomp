@@ -10,6 +10,7 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassPoisonFlyDiveAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -74,7 +75,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassPoisonFlyAIComponent::CTunableCharClassPoisonFlyAIComponent, base::tunable::CTunable);
 
 // CCharClassPoisonFlyAIComponent
-namespace CCharClassPoisonFlyDiveAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassPoisonFlyAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

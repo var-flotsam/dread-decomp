@@ -7,37 +7,34 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassBasicLifeComponent.h"
+#include "reflected/CDamageSourceFactor.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBasicLifeComponent
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassBasicLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", 0xa8);
-    DREAD_REFLECTED_FIELD(bool, "bDestroyOnDead", 0x118, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fInitialDamageFactor", 0x11c, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fInitialDamageFactorTime", 0x120, (DefaultValue, -1.0f));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassBasicLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassBasicLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", offsetof(CCharClassBasicLifeComponent, oDamageSourceFactor));
+    DREAD_REFLECTED_FIELD(bool, "bDestroyOnDead", offsetof(CCharClassBasicLifeComponent, bDestroyOnDead), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fInitialDamageFactor", offsetof(CCharClassBasicLifeComponent, fInitialDamageFactor), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fInitialDamageFactorTime", offsetof(CCharClassBasicLifeComponent, fInitialDamageFactorTime), (DefaultValue, -1.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x128;
+bool CCharClassBasicLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassBasicLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassBasicLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassBasicLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassBasicLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassBasicLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassBasicLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassBasicLifeComponent*>(obj)->~CCharClassBasicLifeComponent(); }
+void* CCharClassBasicLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassBasicLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassBasicLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassBasicLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,5 +45,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassBasicLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassBasicLifeComponent, CCharClassLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassBasicLifeComponent, CCharClassLifeComponent);
+#pragma GCC diagnostic pop

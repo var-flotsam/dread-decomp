@@ -577,6 +577,34 @@ class NestedEnums(unittest.TestCase):
                                                         {"CLeaf": {"EMode"}}), text)
 
 
+class FieldClasses(unittest.TestCase):
+    """A reflected field of a class type takes the class's getter from the class once it is declared."""
+    TEXT = ('#include "types.h"\n'
+            "namespace CLeaf { const base::reflection::CClass* refl_GetClass(); }\n"
+            "namespace COther { const base::reflection::CClass* refl_GetClass(); }\n"
+            'DREAD_REFLECTED_CLASS_FIELD(CLeaf, "oLeaf", 0x10);\nDREAD_REFLECTED_CLASS_FIELD(COther, "oOther", 0x20);\n')
+
+    def test_declared_field_class_getter_from_its_header(self):
+        out = gr.with_declared_field_classes(self.TEXT, {"CLeaf": "reflected/CLeaf.h"})
+        self.assertNotIn("namespace CLeaf {", out)
+        self.assertIn('#include "types.h"\n#include "reflected/CLeaf.h"\n', out)
+        self.assertIn("namespace COther { const base::reflection::CClass* refl_GetClass(); }", out)  # not declared
+        self.assertEqual(gr.with_declared_field_classes(self.TEXT, {}), self.TEXT)
+
+    def test_read_from_a_unit_and_clashes(self):
+        self.assertEqual(set(gc.CLASS_FIELD.findall(self.TEXT)), {"CLeaf", "COther"})
+        self.assertEqual(gc.FIELD_GETTER.findall(self.TEXT), ["CLeaf", "COther"])
+        classes = {"base::core::CRoot", "CMid", "CLeaf"}
+        # a declared field class is included: a namespace of its name elsewhere in the unit clashes with it
+        unit = gc.Unit("u.cpp", set(), {}, {"CLeaf"}, fields={"CLeaf"})
+        self.assertEqual(gc.clashes(classes, TYPES, [unit]), {"CLeaf": "u.cpp"})
+        self.assertEqual(gc.clashes(classes, TYPES, [gc.Unit("u.cpp", set(), {}, set(), fields={"CLeaf"})]), {})
+        # one that is not declared opens its namespace, which clashes where the unit sees a class of that name
+        unit = gc.Unit("u.cpp", {"CLeaf"}, {}, set(), fields={"CMid"})
+        self.assertEqual(gc.clashes(classes, TYPES, [unit]), {})
+        self.assertEqual(gc.clashes({"base::core::CRoot", "CLeaf"}, TYPES, [unit]), {"CMid": "u.cpp"})
+
+
 class NestedClasses(unittest.TestCase):
     """A reflected class nested in another (a CTunable* class in its host) is declared in its host's body and
     defined in a header of its own; its statics go to the unit's scope."""

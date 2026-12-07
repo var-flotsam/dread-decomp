@@ -9,6 +9,11 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoRobotSoldierDashSlashAttack.h"
+#include "reflected/CCharClassChozoRobotSoldierDisruptionFieldAttack.h"
+#include "reflected/CCharClassChozoRobotSoldierUppercutAttack.h"
+#include "reflected/CDamageSourceFactor.h"
+#include "reflected/CEnemyMovementWalkingAnims.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -72,11 +77,6 @@ DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoRobotSoldierAIComponen
 
 // CCharClassChozoRobotSoldierAIComponent
 namespace CCharClassChozoRobotSoldierCannonShotAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoRobotSoldierDashSlashAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoRobotSoldierDisruptionFieldAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoRobotSoldierUppercutAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
-namespace CEnemyMovementWalkingAnims { const base::reflection::CClass* refl_GetClass(); }
 namespace querysystem::CQuerySystemDef { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassChozoRobotSoldierAIComponent {
 void refl_AddAttributes(CClass*) {}

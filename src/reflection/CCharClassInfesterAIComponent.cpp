@@ -8,6 +8,8 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassInfesterReloadAttack.h"
+#include "reflected/CCharClassInfesterShootAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -19,8 +21,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassInfesterAIComponent
-namespace CCharClassInfesterReloadAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassInfesterShootAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassInfesterAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
