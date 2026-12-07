@@ -694,6 +694,25 @@ def unjudged_minors(table: dict[int, dict], statuses: dict[str, str]) -> list[st
     return sorted((a for a, s in statuses.items() if s == "m" and int(a, 16) not in table), key=lambda a: int(a, 16))
 
 
+def summary_counts(results: dict, rows: dict) -> tuple[dict[str, int], dict[str, int]]:
+    """The summary line's O/m/M/W counts, as tools/progress.py counts them: a function whose row of
+    data/functions/ has status L (library; `--update` never rewrites it) is left out and counted apart. An
+    address with no row counts. Returns (counted, library), each keyed by status letter."""
+    counted = dict.fromkeys("OmMW", 0)
+    library = dict.fromkeys("OmMW", 0)
+    for addr, v in results.items():
+        into = library if rows.get(addr, {}).get("status") == "L" else counted
+        if v[0] in into:
+            into[v[0]] += 1
+    return counted, library
+
+
+def library_clause(library: dict[str, int]) -> str:
+    """The text appended to the summary line for the library rows left out of it ('' when there are none)."""
+    shown = [f"{k} {n}" for k, n in library.items() if n]
+    return f" (library rows, not counted: {', '.join(shown)})" if shown else ""
+
+
 def stale_notes(statuses: dict[str, str], marked: dict[str, tuple[str, str]]) -> list[tuple[str, str, str]]:
     """(address, kind, file) of each function that matches (O) yet still carries a `// NON_MATCHING(<kind>)` note
     (`marked`: address -> (kind, file of the definition)): a note the match made stale, which the source then
@@ -968,8 +987,9 @@ def run(args: argparse.Namespace) -> int:
                 print(f"U  {addr}  {'':>6}  {row['name']}  REGRESSION (was O, no source defines it: a name "
                       "check.py cannot resolve? tools/rename.py)")
                 regressions += 1
-    counts = {s: sum(1 for v in results.values() if v[0] == s) for s in "OmMW"}
-    print(f"{len(results)} functions in src/: " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    counts, library = summary_counts(results, rows)
+    print(f"{len(results)} functions in src/: " + ", ".join(f"{k} {v}" for k, v in counts.items())
+          + library_clause(library))
     if not args.no_reloc:
         def kinds(c):
             return ", ".join(f"{k} {v}" for k, v in sorted(c.items(), key=lambda kv: -kv[1]))
