@@ -116,8 +116,6 @@ void fn_710109c64c(UnkLuaScratchStack* stack) {
     stack->count = 0;
 }
 
-s32 fn_710109d450(const char* format, ...);
-
 extern char g_unk_7172a01d68[0x400] __attribute__((visibility("hidden")));
 
 s32 fn_710109d450(const char* format, ...) {

@@ -16,6 +16,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflTypedPtr.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/UnkTU69.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -28,7 +29,6 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 extern void* g_unk_7101a1b540[];  // CType's vtable
-const AttributeKey& fn_71000905e0();  // "AssetHash"
 
 namespace {
 // The type's virtual interface as far as it is used here: slot 0x30 lists the types it refers to,

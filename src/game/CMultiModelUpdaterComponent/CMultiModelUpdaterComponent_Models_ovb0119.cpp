@@ -72,7 +72,7 @@ void fn_7100939678(UnkModelMap_b0119* self, u32 capacity) {
         UnkModelValue_b0119* dst = values;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
             fn_7100939804(dst, src);
-            fn_7100938dec(reinterpret_cast<UnkStrIdPathResource*>(src));
+            fn_7100938dec(reinterpret_cast<base::core::CAssetLink*>(src));
         }
         self->allocator->Free(self->values);
     }

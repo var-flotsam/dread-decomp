@@ -10,9 +10,9 @@ static inline void Drop(UnkCountedResource* r) {
         fn_710001737c(r);
 }
 
-void fn_7100027044(UnkStrIdPathResource* self) {
-    self->ids.id.~UnkStrIdMemberOf();
-    self->ids.path.~UnkStrIdMemberOf();
+void fn_7100027044(base::core::CAssetLink* self) {
+    self->ids.id.~CStrId();
+    self->ids.path.~CFilePathStrId();
     if (UnkCountedResource* r = self->resource) {
         Drop(r);
         self->resource = nullptr;
@@ -23,10 +23,10 @@ void fn_7100027044(UnkStrIdPathResource* self) {
 struct UnkIdPair;
 
 void fn_7100026f70(UnkIdPair* pair) {
-    UnkStrIdPathResource* self = reinterpret_cast<UnkStrIdPathResource*>(pair);
+    base::core::CAssetLink* self = reinterpret_cast<base::core::CAssetLink*>(pair);
     fn_7100027044(self);
     if (UnkCountedResource* r = self->resource)
         Drop(r);
-    self->ids.path.~UnkStrIdMemberOf();
-    self->ids.id.~UnkStrIdMemberOf();
+    self->ids.path.~CFilePathStrId();
+    self->ids.id.~CStrId();
 }

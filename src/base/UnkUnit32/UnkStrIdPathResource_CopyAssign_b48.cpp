@@ -5,14 +5,14 @@
 #include "game/UnkTU32.h"
 #include "types.h"
 
-struct UnkStrIdPathResource;
+namespace base::core { class CAssetLink; }
 struct UnkIdPair;
 
 UnkStrIdPathRecord_b48* CopyAssignAssetLink(UnkStrIdPathRecord_b48* self, const UnkStrIdPathRecord_b48* other) {
     if (self != other) {
         UnkStrIdPathRecord_b48 tmp;
         fn_7100027464(&tmp, other);
-        fn_7100027118(reinterpret_cast<UnkStrIdPathResource*>(self), reinterpret_cast<UnkStrIdPathResource*>(&tmp));
+        fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(self), reinterpret_cast<base::core::CAssetLink*>(&tmp));
         fn_7100026f70(reinterpret_cast<UnkIdPair*>(&tmp));
     }
     return self;

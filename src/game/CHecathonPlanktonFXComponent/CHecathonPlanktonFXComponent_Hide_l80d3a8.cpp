@@ -3,10 +3,10 @@
 // turned off, then the base component's handler runs. Names and layouts are placeholders.
 #include <new>
 
+#include "base/FixedVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CComponent.h"
-#include "game/UnkFixedVector_l808234.h"
 #include "game/UnkPlanktonEmitter_l808234.h"
 #include "game/UnkPlanktonFX_l808234.h"
 #include "game/UnkPlanktonPoint_l808234.h"

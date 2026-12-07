@@ -6,6 +6,8 @@
 
 #include "base/UnkResKey.h"
 #include "base/global/CRntDictionary.h"
+#include "game/UnkTU126.h"
+#include "game/UnkTU243.h"
 #include "types.h"
 
 // A holder's assignment from a resource known to be there.
@@ -39,11 +41,8 @@ bool fn_710072a000(UnkResHolder2* self, const UnkResKey* key) {
 // also through `out` when given.
 struct UnkTaggedWidgetObject;
 struct UnkWidgetArg;
-void fn_71001431ec(UnkTaggedWidgetObject* self, UnkWidgetArg* arg);
 struct UnkTaggedObject;
-void fn_7100143244(UnkTaggedObject* self);
 struct UnkBillboard;
-void fn_71001b4de8(UnkBillboard* self);
 
 struct UnkBillboardObject_ovb0113 {
     u8 pad_0x0[0x120];

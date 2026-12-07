@@ -4,11 +4,11 @@
 // node; the variant is reset (state 1 holds an object destroyed out of line, state 2 a pair of
 // pointers) and, when there is a node, takes state 2 with the node and its payload at +8. Names and
 // layouts are placeholders.
+#include "game/CAccessPointComponent.h"
 #include "types.h"
 
 // Signatures as src/game/CChangeStageNavMeshItemComponent/fn_71009ba4ac.cpp defines them.
 struct UnkNamedIds;
-void fn_7100a72af4(UnkNamedIds* self);
 void fn_7100a73894(UnkNamedIds* self);
 
 struct UnkListNode_b43a2 {

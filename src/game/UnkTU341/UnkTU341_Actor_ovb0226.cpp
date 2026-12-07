@@ -762,7 +762,7 @@ struct UnkPathRes_7100231e80 {
     UnkShared54Ptr resource;  // 0x10
 
     __attribute__((always_inline)) ~UnkPathRes_7100231e80() {
-        fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(this));
+        fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(this));
     }
 };
 
@@ -1023,7 +1023,7 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkKeyedStrIdMapA_ovb0062;
-void SetStrIdPathResourceFromResource(UnkStrIdPathResource* self, UnkCountedResource* resource);
+void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, UnkCountedResource* resource);
 
 struct UnkActor_7100232160;
 struct UnkEntryDef_7100232160 {
@@ -1122,7 +1122,7 @@ struct UnkActor_7100232160 {
     virtual void vf_0x118();
     virtual void vf_0x120(UnkEntryComponent_7100232160*);
     u8 pad_0x8[0x10];
-    UnkStrIdPathResource path_res;  // 0x18
+    base::core::CAssetLink path_res;  // 0x18
     CStrId name;                    // 0x30
     u8 pad_0x38[0x68];
     UnkEntryComponent_7100232160** values;  // 0xa0

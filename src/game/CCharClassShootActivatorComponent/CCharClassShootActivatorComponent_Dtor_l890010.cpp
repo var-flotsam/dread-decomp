@@ -68,7 +68,7 @@ struct UnkShootActivator_l890010 {
     void* callback;
     u64 field_0x440;
     u64 field_0x448;
-    UnkStrIdPathResource field_0x450;
+    base::core::CAssetLink field_0x450;
     u64 field_0x468;
     s64 field_0x470;
     UnkShootIdList_l890010 list;  // 0x478
@@ -103,13 +103,13 @@ void fn_7100890010(UnkShootActivatorBase_b54* self_) {
     self->field_0x4d0.~UnkStrIdMemberOf();
     self->list.table.~UnkOwnedStrIdTable();
     self->list.id.~UnkStrIdMemberOf();
-    UnkStrIdPathResource* path = &self->field_0x450;
+    base::core::CAssetLink* path = &self->field_0x450;
     fn_7100027044(path);
     if (UnkCountedResource* p = path->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);
-    path->ids.path.~UnkStrIdMemberOf();
-    path->ids.id.~UnkStrIdMemberOf();
+    path->ids.path.~CFilePathStrId();
+    path->ids.id.~CStrId();
     if (self->field_0x428) {
         fn_71004f3ea4(self->field_0x428, &self->field_0x428);
         self->field_0x428 = nullptr;

@@ -26,3 +26,4 @@ extern char g_unk_7101aa85b0[];
 extern char g_unk_7101aa8660[];
 base::math::Matrix44 fn_7100d36a2c(UnkShape* shape);
 void fn_7100d43e70(UnkPtrArrays_ovb0034* self, const UnkPtrArray_ovb0034* value);
+void fn_7100d36e24(UnkTriggerCollider_b0058* self, void* shape);

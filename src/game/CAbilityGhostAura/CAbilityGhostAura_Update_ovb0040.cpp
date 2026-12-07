@@ -328,7 +328,6 @@ void fn_710031410c(UnkGhostAura_b0040* self) {
 struct UnkNode;
 struct UnkGhostAuraBase_b0040;
 
-void fn_71002f8414(UnkGhostAuraBase_b0040* self);
 void fn_7100314d94(void* self);
 
 template <class T>

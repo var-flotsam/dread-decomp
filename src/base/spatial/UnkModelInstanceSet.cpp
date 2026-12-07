@@ -80,7 +80,7 @@ using UnkInstanceSet = base::global::CRntDictionary<u64, u64>;
 // The pool's creator for these instances (like fn_7100149930, fn_71006cae2c and fn_7100a0feac for
 // its other objects): an instance named `name` drawing `resource` (also given to its node, which is
 // then updated), added to the pool's set and returned, also through `out` when given.
-UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, UnkCountedResource* resource, UnkModelInstance** out,
+UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, base::core::CAsset* resource, UnkModelInstance** out,
                                 const base::global::CStrId* name) {
     UnkInstanceSet* set = reinterpret_cast<UnkInstanceSet*>(pool);
     auto* instance = static_cast<UnkModelInstance*>(AllocateObject(sizeof(UnkModelInstance), 0x38));

@@ -19,7 +19,6 @@ struct UnkMoveSlot_0xb0;
 
 void fn_710024f694(void* self);
 void fn_71007787c8(char* self);
-void fn_71000309ac(UnkMoveSlot_0xb0* self);
 
 extern void* g_unk_7101a6ec78[];
 extern char g_unk_7101a6eed8[];

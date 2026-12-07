@@ -32,7 +32,7 @@ struct UnkBillboardManager_e2a734 {
 static inline CRntString operator+(const CRntString& a, const CRntString& b) { return CRntString_Concat(&a, &b); }
 
 // Points a drop's model record at the ids parsed from a path (the path is built first).
-static inline void LoadPath(const CRntString& path, UnkStrIdPathResource* model) {
+static inline void LoadPath(const CRntString& path, base::core::CAssetLink* model) {
     fn_71000267f8(model, UnkPathIdsFromText(path).ids);
 }
 

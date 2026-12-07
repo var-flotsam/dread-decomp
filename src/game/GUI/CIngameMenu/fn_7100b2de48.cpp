@@ -940,7 +940,7 @@ struct UnkIdPairValue_b2de48 {
 
 // fn_71000267f8 on the id pair: the pair is the ids and the resource, the value the ids alone.
 static inline void AssignIds(UnkIdPair* pair, const UnkIdPairValue_b2de48& value) {
-    fn_71000267f8(reinterpret_cast<UnkStrIdPathResource*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
+    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(pair), reinterpret_cast<const UnkStrIdPathPair&>(value));
 }
 void fn_71011d931c(UnkMenuStates* self);
 void CIngameMenu_BuildStateTable(UnkMenuStates* self);

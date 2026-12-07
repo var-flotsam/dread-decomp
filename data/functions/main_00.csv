@@ -2415,7 +2415,7 @@ address,size,name,name_source,subsystem,status
 0x710008ef70,1040,fn_710008ef70,unknown,engine/reflection?,U
 0x710008f380,4,fn_710008f380,unknown,unknown,O
 0x710008f390,20,fn_710008f390,unknown,engine/reflection?,O
-0x710008f3b0,1392,fn_710008f3b0,unknown,engine/reflection?,U
+0x710008f3b0,1392,fn_710008f3b0,unknown,engine/reflection?,O
 0x710008f920,264,base::reflection::attr::Name,inferred,unknown,O
 0x710008fa30,260,base::reflection::attr::UniqueId,inferred,game?,O
 0x710008fb40,260,base::reflection::attr::DeleteElement,inferred,unknown,O
@@ -5613,7 +5613,7 @@ address,size,name,name_source,subsystem,status
 0x71000ee9fc,232,fn_71000ee9fc,unknown,engine/reflection?,O
 0x71000eeae4,588,fn_71000eeae4,unknown,engine/reflection?,U
 0x71000eed30,332,fn_71000eed30,unknown,engine/reflection?,O
-0x71000eee7c,264,fn_71000eee7c,unknown,engine/reflection?,U
+0x71000eee7c,264,fn_71000eee7c,unknown,engine/reflection?,m
 0x71000eef84,212,fn_71000eef84,unknown,engine/reflection?,O
 0x71000ef058,428,fn_71000ef058,unknown,engine/reflection?,O
 0x71000ef204,384,base::reflection::refl_InitType<base::serialization::EDeserializeCollectionElementMode>,reflection,engine/reflection,O
@@ -5698,7 +5698,7 @@ address,size,name,name_source,subsystem,status
 0x71000f36f8,112,fn_71000f36f8,unknown,engine/base?,O
 0x71000f3768,128,fn_71000f3768,unknown,engine/base?,O
 0x71000f37e8,212,fn_71000f37e8,unknown,engine/base?,U
-0x71000f38bc,748,fn_71000f38bc,unknown,engine/base?,U
+0x71000f38bc,748,fn_71000f38bc,unknown,engine/base?,m
 0x71000f3ba8,36,fn_71000f3ba8,unknown,engine/base?,O
 0x71000f3bcc,160,fn_71000f3bcc,unknown,engine/base?,O
 0x71000f3c6c,16,fn_71000f3c6c,unknown,engine/base?,O

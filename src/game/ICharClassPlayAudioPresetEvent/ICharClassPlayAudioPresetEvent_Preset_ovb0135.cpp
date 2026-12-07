@@ -16,7 +16,7 @@ using base::global::CStrId;
 struct UnkAudioPresetEvent_ovb0135 {
     u8 pad_0x0[0x10];
     CStrId name;                // 0x10
-    UnkStrIdPathResource path;  // 0x18
+    base::core::CAssetLink path;  // 0x18
 };
 
 void fn_7100beeadc(UnkAudioPresetEvent_ovb0135* self, const CStrId* name) {

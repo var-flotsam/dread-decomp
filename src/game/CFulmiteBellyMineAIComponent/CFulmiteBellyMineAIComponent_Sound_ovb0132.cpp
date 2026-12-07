@@ -58,7 +58,7 @@ struct UnkMineSoundRecord_ovb0132 {
         fn_7100027464(reinterpret_cast<UnkStrIdPathRecord_b48*>(this), other);
     }
     inline ~UnkMineSoundRecord_ovb0132() {
-        fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(this));
+        fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(this));
     }
 };
 

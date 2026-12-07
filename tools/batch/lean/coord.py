@@ -15,10 +15,13 @@
                           file last graded; the outcome is the last run's grade), printed as RECOVERED; one try.py
                           never counted is requeued once (REQUEUED), then finished as failed (GAVE UP). Without
                           --ended a running job is left alone, as before (a worker may still be at work)
-  coord.py land           grade every match again, check its declarations against the tree and `git add` it;
+  coord.py land [--tag T] grade every match again, check its declarations against the tree and `git add` it;
                           a file that does not match any more becomes a draft. The landed function's old draft
                           (file and drafts/INDEX.csv row) is removed and staged with it (drafts.py absorb).
-                          Commits nothing. Refuses (exit 1,
+                          Commits nothing. A match the declaration check names, or whose file was moved to drafts/
+                          (a row there), is `held` (with its reason), not `failed`; stats counts it apart. An entry
+                          an earlier run of a continued queue handled (`landed_by` another tag, or a function the
+                          function list says src/ defines) is skipped, one SKIP line each. Refuses (exit 1,
                           naming the file) when a verifier file differs from the hash prepare.py recorded in
                           config.json or from the committed version (verifiers.py)
   coord.py file --tag T   every function that did not match goes to drafts/ with a graded row of
@@ -30,7 +33,9 @@
                           row's grade is kept in the queue (`filed`) and is the one stats and usage.py count: a
                           worker whose budget was spent may leave a final text try.py never graded. A row whose
                           filed grade is not the worker's recorded outcome is printed (FILED GRADE DIFFERS). A
-                          draft keeps the worker's file name when it is named for its unit (drafts.py add)
+                          draft keeps the worker's file name when it is named for its unit (drafts.py add).
+                          An entry another run already filed (`filed_by` another tag) or whose function src/
+                          already defines (function list) is skipped, one SKIP line each
   coord.py stats          counts by outcome, tier and model (a filed draft by its filed grade); per-tier match
                           rates; the attempt each match came on (try.py's count; "after the budget" for a
                           filed match), which is what the attempt budget is set from
@@ -324,43 +329,101 @@ def stop_line(q, cfg=None, jobs=None):
             + "".join(f"\n  {x}" for x in usage.beside_the_line(s)))
 
 
-def land(q):
+TREE_DONE = ("O", "m", "M")   # function-list statuses of a function defined in src/
+
+
+def tree_status():
+    """{address: status} of the function list (data/functions), the tree's own record of what src/ defines."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from dread import functions as function_list
+    return {int(r["address"], 16): r["status"] for r in function_list.rows()}
+
+
+def draft_addresses():
+    """The addresses that have a row in drafts/INDEX.csv."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import drafts
+    drafts.init(VERSION)
+    return {int(r["address"], 16) for r in drafts.read_index()}
+
+
+def earlier_run(e, marker, tag, tree):
+    """Why an earlier run already handled queue entry e (a line for SKIP), or None. A queue continued by a second
+    run keeps the first run's entries: `marker` ("landed_by" or "filed_by") is what land or file recorded, honoured
+    when it names another run than `tag`; the function list (`tree`) is the fallback for a queue written before the
+    markers: a function already defined in src/ is never moved back to drafts/. prepare.py --from-src entries
+    (`in_src`) are in src/ by design and are never skipped here."""
+    if e.get("in_src"):
+        return None
+    if marker in e and e[marker] != (tag or ""):
+        return f"{marker.replace('_by', '')} by run '{e[marker]}'"
+    status = tree.get(int(e["addr"], 16))
+    if status in TREE_DONE:
+        return f"already defined in src/ (status {status})"
+    return None
+
+
+def land(q, tag=None, tree=None):
     """Grade again every file a worker reported as a match; stage the ones that still are and whose
     declarations fit the tree. Refused, with nothing graded or staged, when a verifier file (verifiers.py) is not as
-    prepare.py recorded it or not as committed."""
+    prepare.py recorded it or not as committed. An entry an earlier run already landed is skipped (`earlier_run`);
+    a match whose file is gone because it was moved to drafts/ (a row there) is `held`, with the reason, and so is
+    one the declaration check names."""
     refused = verifiers.refusal(CFG, ROOT)
     if refused:
         print(refused)
         return 1
-    ok = []
+    tree = tree_status() if tree is None else tree
+    drafted = None
+    ok, entries = [], {}
     for e in q:
         last = e["attempts"][-1] if e["attempts"] else {}
         f = last.get("file")
-        if e["status"] != "matched" or not f:
+        if e["status"] not in ("matched", "held") or not f:
+            continue
+        why = earlier_run(e, "landed_by", tag, tree)
+        if why:
+            print(f"SKIP 0x{e['addr']}: {why}; not landed again")
             continue
         if not (ROOT / f).exists():
-            print("MISSING", f)
-            e["status"] = "failed"
+            drafted = draft_addresses() if drafted is None else drafted
+            if int(e["addr"], 16) in drafted:
+                e["status"], e["held"] = "held", "moved to drafts/ (a row of drafts/INDEX.csv)"
+                print(f"SKIP 0x{e['addr']}: held, its text is in drafts/ ({f} is not in src/)")
+            else:
+                print("MISSING", f)
+                e["status"] = "failed"
             continue
         r = subprocess.run([PY, str(KIT / "try.py"), f], cwd=ROOT, capture_output=True, text=True)
         if r.returncode == 0 and "RELOC" not in r.stdout:
             ok.append(f)
+            entries[f] = e
+            e["status"] = "matched"   # a held match whose file is back in src/ and still matches
+            e.pop("held", None)
             last["regraded"] = True   # a rebuilt (RECOVERED) match counts as matched from here (usage.summary)
         else:
             print("NOT A MATCH NOW (it will be filed as a draft):", f, r.stdout.strip().splitlines()[0:1])
             e["status"], last["outcome"] = "failed", "differs"
-    save(q)
     if not ok:
+        save(q)
         print("no matches to land")
         return 0
     d = subprocess.run([PY, str(KIT / "declfile.py"), *ok], cwd=ROOT, capture_output=True, text=True)
     print(d.stdout.strip() or d.stderr[-500:])
     if d.returncode != 0:
+        for f, e in entries.items():   # held, not failed: the match is right, its declarations are not
+            lines = [x for x in d.stdout.splitlines() if f in x]
+            if lines:
+                e["status"], e["held"] = "held", "declarations: " + lines[0].strip()[:200]
+        save(q)
         print("declaration problems: fix them in those files (include the header, or copy the listed signature) and "
-              "run `coord.py land` again; a match you cannot fix waits in drafts/:\n"
+              "run `coord.py land` again; a match you cannot fix waits in drafts/ (its entry is `held`):\n"
               f"  python tools/drafts.py --version {VERSION} add FILE ADDR --from TAG --note \"matches; held: ...\" --remove")
         return 1
     subprocess.run(["git", "add", *ok], cwd=ROOT, check=True)
+    for e in entries.values():
+        e["landed_by"] = tag or ""
+    save(q)
     print(f"{len(ok)} matching files staged; nothing is committed")
     return retire_drafts(q, ok)
 
@@ -415,15 +478,20 @@ def own_draft(e, rel):
     return path, None
 
 
-def file_drafts(q, tag):
+def file_drafts(q, tag, tree=None):
     sys.path.insert(0, str(ROOT / "tools"))
     import drafts
     drafts.init(VERSION)
     rows = drafts.read_index()
     by_address = {int(r["address"], 16): r for r in rows}
+    tree = tree_status() if tree is None else tree
     registers, filed, failed = [], 0, 0
     for e in q:
         if e["status"] not in ("registers", "failed") or not e["attempts"]:
+            continue
+        why = earlier_run(e, "filed_by", tag, tree)
+        if why:
+            print(f"SKIP 0x{e['addr']}: {why}; not filed again")
             continue
         if e.get("in_src"):   # prepare.py --from-src: the function stays in src/ as committed; never a draft
             print(f"IN SRC 0x{e['addr']}: left in src/, not filed ({e['status']}); restore its committed text")
@@ -453,6 +521,8 @@ def file_drafts(q, tag):
                 staged.unlink()
         if not ok:
             failed += 1
+        else:
+            e["filed_by"] = tag   # a later run of this queue leaves it alone
         if row is None:
             continue
         by_address[address] = row
@@ -555,6 +625,9 @@ def stats(q):
              if "filed" in e and e["attempts"] and usage.status_of(e) != e["status"]}
     extra = {"filed_grade_differs": moved, "status_with_filed_grades": Counter(usage.status_of(e) for e in q)} \
         if moved else {}
+    held = {f"0x{e['addr']}": e.get("held", "") for e in q if e["status"] == "held"}
+    if held:   # matches land held back, counted apart from `failed`
+        extra["held"] = held
     print(json.dumps({"status": st, "attempts": {f"{m}/{o}": c for (m, o), c in att.items()},
                       "tiers": tiers, **attempt_stats(q), **extra}, default=dict))
 
@@ -593,7 +666,7 @@ def main():
     elif cmd == "stats":
         stats(q)
     elif cmd == "land":
-        return land(q)
+        return land(q, sys.argv[sys.argv.index("--tag") + 1] if "--tag" in sys.argv else None)
     elif cmd == "file":
         code = file_drafts(q, sys.argv[sys.argv.index("--tag") + 1])
         save(q)   # each filed row's grade (`filed`), which stats and usage.py count

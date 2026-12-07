@@ -6,6 +6,7 @@
 
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
+#include "game/UnkAIJ_b0144.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
@@ -342,15 +343,7 @@ bool fn_7101112070(UnkAII_b0144* self, base::math::Vector3* out) {
 // ---- Picking the next mode from a random roll
 
 extern "C" int rand();
-struct UnkAIJ_b0144;
 void fn_71010ff6f4(UnkAIJ_b0144* self, u32 mode);
-
-struct UnkAIJ_b0144 {
-    u8 pad_0x0[0x14570];
-    u32 mode;      // 0x14570
-    u32 previous;  // 0x14574
-};
-static_assert(__builtin_offsetof(UnkAIJ_b0144, mode) == 0x14570, "layout");
 
 void fn_71010ff5e4(UnkAIJ_b0144* self) {
     f32 roll = static_cast<f32>(static_cast<f64>(rand() & 0x7fff) * 0x1.0002000400080p-15) + 0.0f;

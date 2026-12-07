@@ -334,7 +334,7 @@ address,size,name,name_source,subsystem,status
 0x7100f13a9c,8,fn_7100f13a9c,unknown,engine/reflection?,O
 0x7100f13aa4,556,fn_7100f13aa4,unknown,engine/reflection?,O
 0x7100f13cd0,4,fn_7100f13cd0,unknown,engine/reflection?,O
-0x7100f13cd4,344,fn_7100f13cd4,unknown,engine/reflection?,U
+0x7100f13cd4,344,fn_7100f13cd4,unknown,engine/reflection?,O
 0x7100f13e2c,28,fn_7100f13e2c,unknown,engine/reflection?,O
 0x7100f13e48,4,fn_7100f13e48,unknown,engine/reflection?,O
 0x7100f13e4c,4,fn_7100f13e4c,unknown,engine/reflection?,O
@@ -3540,7 +3540,7 @@ address,size,name,name_source,subsystem,status
 0x7100f84368,96,fn_7100f84368,unknown,unknown,O
 0x7100f843c8,16,fn_7100f843c8,unknown,unknown,O
 0x7100f843d8,16,fn_7100f843d8,unknown,unknown,O
-0x7100f843e8,256,fn_7100f843e8,unknown,unknown,U
+0x7100f843e8,256,fn_7100f843e8,unknown,unknown,m
 0x7100f844e8,16,fn_7100f844e8,unknown,unknown,O
 0x7100f844f8,36,fn_7100f844f8,unknown,unknown,O
 0x7100f8451c,152,fn_7100f8451c,unknown,unknown,O
@@ -3917,7 +3917,7 @@ address,size,name,name_source,subsystem,status
 0x7100f947b0,504,fn_7100f947b0,unknown,engine/reflection?,O
 0x7100f949a8,204,fn_7100f949a8,unknown,engine/reflection?,O
 0x7100f94a74,112,fn_7100f94a74,unknown,engine/reflection?,O
-0x7100f94ae4,552,fn_7100f94ae4,unknown,unknown,U
+0x7100f94ae4,552,fn_7100f94ae4,unknown,unknown,O
 0x7100f94d0c,376,fn_7100f94d0c,unknown,unknown,O
 0x7100f94e84,364,base::reflection::refl_InitType<CEnvironmentSoundPresets const*>,reflection,engine/reflection,O
 0x7100f94ff0,96,fn_7100f94ff0,unknown,engine/reflection?,O
@@ -4294,7 +4294,7 @@ address,size,name,name_source,subsystem,status
 0x7100fa0670,112,fn_7100fa0670,unknown,unknown,O
 0x7100fa06e0,4,fn_7100fa06e0,unknown,unknown,O
 0x7100fa06e4,16,fn_7100fa06e4,unknown,unknown,O
-0x7100fa06f4,200,fn_7100fa06f4,unknown,unknown,U
+0x7100fa06f4,200,fn_7100fa06f4,unknown,unknown,O
 0x7100fa07bc,12,"base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CSubareaCharclassGroup, std::__1::default_delete<CSubareaCharclassGroup>>>>::At",reflection,engine/reflection,O
 0x7100fa07c8,36,"base::reflection::CollectionTypeMapper<base::global::CRntVector<std::__1::unique_ptr<CSubareaCharclassGroup, std::__1::default_delete<CSubareaCharclassGroup>>>>::Find",reflection,engine/reflection,O
 0x7100fa07ec,4,fn_7100fa07ec,unknown,unknown,O
@@ -4644,7 +4644,7 @@ address,size,name,name_source,subsystem,status
 0x7100fb0b38,8,fn_7100fb0b38,unknown,engine/reflection?,O
 0x7100fb0b40,88,fn_7100fb0b40,unknown,engine/reflection?,O
 0x7100fb0b98,128,fn_7100fb0b98,unknown,engine/reflection?,O
-0x7100fb0c18,288,fn_7100fb0c18,unknown,engine/reflection?,U
+0x7100fb0c18,288,fn_7100fb0c18,unknown,engine/reflection?,m
 0x7100fb0d38,48,fn_7100fb0d38,unknown,engine/reflection?,O
 0x7100fb0d68,272,fn_7100fb0d68,unknown,engine/reflection?,O
 0x7100fb0e78,80,fn_7100fb0e78,unknown,engine/reflection?,O

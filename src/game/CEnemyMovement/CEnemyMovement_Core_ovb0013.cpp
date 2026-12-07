@@ -38,7 +38,8 @@ struct UnkUnit1441;
 struct UnkUnit1443;
 struct UnkUnit1436;
 void fn_7100975d8c(void* self);
-void fn_7100969ff4(void* self, u32 kind);
+struct UnkObject_l969ff4;
+void fn_7100969ff4(UnkObject_l969ff4* self, u32 arg);
 void fn_710096939c(UnkUnit1441* self, u32 arg);
 void fn_710097061c(UnkUnit1443* self, u32 arg);
 void fn_71009714bc(void* self, u32 kind);
@@ -151,7 +152,7 @@ void fn_71010c7920(UnkEnemyMovement_t* self) {
     new (&self->vectors.lists[2]) base::global::CRntVector<void*>(0xf);
     self->field_0x830 = 0;
     self->machine.Init(&g_unk_7101cb0688[2]);
-    fn_7100969ff4(self->field_0x8e8, 1);
+    fn_7100969ff4(reinterpret_cast<UnkObject_l969ff4*>(self->field_0x8e8), 1);
     fn_710096939c(reinterpret_cast<UnkUnit1441*>(self->field_0x15b0), 2);
     fn_710097061c(reinterpret_cast<UnkUnit1443*>(self->field_0x16d0), 3);
     fn_71009714bc(self->field_0x17a0, 4);

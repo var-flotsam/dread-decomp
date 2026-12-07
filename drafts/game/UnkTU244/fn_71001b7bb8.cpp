@@ -4,7 +4,6 @@
 
 struct UnkUnit282Element;
 struct UnkLookAtView;
-void fn_71001b7eb4(UnkLookAtView* view);
 
 // The part of the view this function sets (the object fn_71001b7eb4 rebuilds).
 struct UnkView_71001b7bb8 {

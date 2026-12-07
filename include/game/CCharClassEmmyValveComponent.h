@@ -11,3 +11,5 @@ struct UnkSmBase_b60;
 bool fn_71007b3318(UnkSmBase_b60*);
 extern UnkProperty g_unk_717271a210;  // "Disabled".
 extern const base::global::CStrId g_unk_717271a2c0 __attribute__((visibility("hidden")));
+extern char g_unk_7101a70560[];
+extern char g_unk_7101a707e0[];

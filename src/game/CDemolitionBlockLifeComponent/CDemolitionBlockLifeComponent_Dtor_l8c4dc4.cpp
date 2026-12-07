@@ -70,7 +70,7 @@ struct UnkDemolitionWeakKind_l8c4dc4 {
 };
 
 // Releases an id and path pair with its resource (fn_7100026f70).
-static inline void ReleasePath(UnkStrIdPathResource* path) {
+static inline void ReleasePath(base::core::CAssetLink* path) {
     fn_7100026f70(reinterpret_cast<UnkIdPair*>(path));
 }
 
@@ -80,9 +80,9 @@ struct UnkDemolitionBlockLife_l8c4dc4 {
     base::UnkStrIdMember name;              // 0x260
     UnkOwnedStrIdTable table;               // 0x268
     u8 pad_0x290[0x8];
-    UnkStrIdPathResource path_0x298;
-    UnkStrIdPathResource path_0x2b0;
-    UnkStrIdPathResource path_0x2c8;
+    base::core::CAssetLink path_0x298;
+    base::core::CAssetLink path_0x2b0;
+    base::core::CAssetLink path_0x2c8;
     u8 pad_0x2e0[0x30];
     UnkDemolitionListener_l8c4dc4<UnkDemolitionTimelineKind_l8c4dc4> listener_0x310;
     UnkDemolitionListener_l8c4dc4<UnkDemolitionWeakKind_l8c4dc4> listener_0x330;

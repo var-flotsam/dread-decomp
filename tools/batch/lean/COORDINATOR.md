@@ -90,9 +90,18 @@ or `differs`. Everything but a match is in
 
 ## After the workers
 
-5. **Matches.** `PY tools/batch/lean/coord.py land --ended` (once every worker is back: step 4) grades each again, checks its declarations against the
+   **Continuing a queue.** A second run may keep `build/lean/queue.json` after the first run's pull request
+   merged (a new branch in the same worktree; the verifier hashes unchanged). Give `land` and `file` the run's tag
+   (`land --tag <run>`, `file --tag <run>`): each records it in the entry (`landed_by`, `filed_by`) and leaves
+   alone an entry another tag recorded. A queue written before the markers is protected by the function list: an
+   entry whose function is already `O`, `m` or `M` there (defined in `src/`) is skipped. Each skip prints one
+   `SKIP 0x<addr>: ...` line; nothing of the earlier run is moved back to `drafts/`. Merge `origin/main` first, so
+   the function list shows what the earlier run landed.
+5. **Matches.** `PY tools/batch/lean/coord.py land --tag <run> --ended` (once every worker is back: step 4) grades each again, checks its declarations against the
    tree and stages it (or refuses, staging nothing, when a verifier file changed: step 2). Fix what it lists (include the header, or copy the listed signature); a match you
-   cannot fix waits in `drafts/` (the command it prints). The landed function's old draft and its row of
+   cannot fix waits in `drafts/` (the command it prints); `land` records a match it holds back for its
+   declarations, or whose file you moved to `drafts/`, as `held` with the reason (`stats` counts it apart from
+   `failed`), and grades a held one again on the next `land`. The landed function's old draft and its row of
    `drafts/INDEX.csv` are removed and staged with it (`drafts.py absorb`); a draft it could not retire is named.
 6. **Everything else becomes a draft.** `PY tools/batch/lean/coord.py file --tag <run> --ended` files each non-match
    under `drafts/` with a graded row of `drafts/INDEX.csv` and lists the registers-only ones in
