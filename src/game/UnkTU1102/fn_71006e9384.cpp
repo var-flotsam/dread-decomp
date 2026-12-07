@@ -11,19 +11,12 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTypedValue.h"
 #include "game/UnkXParasiteAI.h"
+#include "game/UnkXParasiteMode_A3_b75.h"
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
 using base::math::CVector3D;
-
-// As src/game/CXParasiteAIComponent/CXParasiteAIComponent_Flee_A3_b75.cpp defines it.
-struct UnkXParasiteMode_A3_b75 {
-    u32 kind;
-    u32 unk_0x4;
-    u64 unk_0x8;
-};
-
 
 // The blackboard properties: the owner's position (a CVector3D) and a flag (a bool).
 extern u8 g_unk_717270b8b8[] __attribute__((visibility("hidden")));
