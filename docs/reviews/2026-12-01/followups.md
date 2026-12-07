@@ -180,7 +180,7 @@ their files still existing.
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
   #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
 - **Reflection blockers:** as of 2026-12-06 after #1043, items (ac), (bh), (bl), (bm) and (bn)
-  (`reflection-declared` failed its fourth read, #1036, and passed the fifth, #1044).
+  (`reflection-declared` failed its fourth read, #1036, and passed the fifth, #1044, and the sixth, #1059).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
@@ -477,6 +477,12 @@ their files still existing.
     remaining placeholders gate 84, item (bb)), `CCameraCtrl: pad_0x11` (68) and `CBaseTriggerComponent:
     pad_0x80` (56). Documented-unknown rows: 10 (#1020). Open points from the readers: items (aw) to (ba); the
     process lesson: item (bg).
+    **Since (#1046 to #1059):** `tools/refl_families.py --version 2.1.0`: `reflection-declared` 9,285 functions
+    (1,046,884 bytes), `reflection-open` 7,748 (1,025,820), `reflection-functions` 135 (433,900),
+    `reflection-undeclared` 5,052 (864,820), `reflection-other` 3,996 (1,194,208); 26,216 in all. #1057
+    gives these as the change from the previous handoff's 9,152 and 7,881 (declared +133, open -133), after both
+    #1053's rule change (about 121 moved, by its own count from tracked files) and #1057's eight enums; the split
+    between the two is not stated in either description. #1058's rename moved none. Items (bu), (bm).
     **Since (#1030 to #1043):** `tools/refl_families.py --version 2.1.0` on `main` after #1043:
     `reflection-declared` 9,152 functions (1,037,972 bytes), `reflection-open` 7,881 (1,034,732),
     `reflection-functions` 135 (433,900), `reflection-undeclared` 5,052 (864,820), `reflection-other` 3,996
@@ -631,6 +637,18 @@ their files still existing.
     `DECOMP_PATHS` in `.github/workflows/check-local.yml`, because a tool test requires it; it widens what
     triggers `check`. (20) Briefs K to O (#1043) were written for the Duet credit ending 2026-12-08 08:00 US
     Eastern, $340 of $360.
+    **And of the round #1046 to #1059 (the coordinator's calls, made without the owner; not decisions; no
+    description records them):** (21) #1055 was taken over locally and closed without merging, and its vector
+    given a name of its own in a separate pull request (#1058, item (br)). (22) That type was named
+    `base::math::Vector3` (inferred) rather than left as the placeholder `UnkVec3f`. (23) A merge of `main`
+    was pushed to a cloud session's branches, as for #1040, for #1050: GitHub reported a conflict where a local
+    merge was clean, and the result differed from `main` by the pull request's own three files. (24) #1046,
+    #1050 and #1053 were merged with `check` skipped on the final head, because CI reported that a check with
+    these exact inputs had already passed. (25) #1059 and #1044 were merged with `check` skipped, their only
+    file being `data/family_reads.csv`. (26) #1053, a rule change to `tools/refl_families.py`, was merged as an
+    ordinary pull request, and a fresh read followed (#1059). (27) Two prose edits under `tools/`
+    (`tools/batch/tips.md` and a docstring in `tools/decl_plan.py`, the old type name's spelling only) were
+    authorised in #1058.
   - (am) **Open, from #969, #972 and #982 (a class batch):** `base::UnkDefaultAllocator` and
     `base::UnkSubAllocator` (`include/base/UnkDefaultAllocator.h`) still do not derive from `IAllocator`. The
     batch: rename the `vf_0x..` calls in `src/base/UnkDefaultAllocator.cpp`, `UnkSubAllocator.cpp` and
@@ -909,6 +927,21 @@ their files still existing.
     declares `fn_710001a270` (not reached), `AnimTime.h`'s comment names `src/game/UnkAnimTime.cpp` and unit 1730,
     `StringPoolStorage`'s aligned storage; #1039 looked at the first two and left both (the function is matched
     and about 30 sources and 15 drafts call it through that header; the file and unit exist).
+    **The sixth read passed (#1059): 20 of 20, seed 2026120701, population 9,285, generator commit
+    242fd480a393**, the first since #1053 changed `tools/refl_families.py` (item (bu)). Its other readings: 0 of 20
+    if comments that describe the old namespace form count against a function (the file comment of every
+    `src/reflection/` file and the comment above `DREAD_REFL_GETTER_BODY_` in `include/base/reflection/
+    ReflectedClass.h`, in reach of every `refl_GetClass` and descriptor constructor; the fifth reader noted the
+    same without counting it; open point (a) above, **the fix in `tools/gen_reflection.py` is in progress as a
+    separate pull request**); 19 of 20 if a placeholder anywhere in the source file counts
+    (`CCharClassMushroomPlatformComponent::refl_MoveAssign` shares its file with `CMushroomPlatformComponent`,
+    whose header has `pad_0x240`, `pad_0x3f8` and `pad_0x470`; its own text does not reach that class); 2 of 20
+    if `StringPoolStorage`'s aligned byte storage counts (18 of the 20 reach it through `CStrId`); 20 of 20 if a
+    member counts only where the function's code touches it. 18 of the 20 reach documented unknowns, each with
+    its comment and row. None reaches `CountedRef`, `ErasedValueVector`, `CBaseGameLink`, `Matrix44` or `Vector3`
+    or the eight newly valued enums. The reader judged the inferred names on their headers: `Vector3`'s
+    word-by-word copies cast `this` to a `may_alias` `u32` array, a form a strict reader would question;
+    `ErasedValueOps` still has `void* field_0x0[6]` and `ErasedValueVector` has `bool field_0x14`.
   - (bo) **Process, lessons of the round #1030 to #1043 (from the pull requests' own "Reusable" sections and
     descriptions):** (i) after merging main into a generator branch, regenerate and run `gen_classes.py
     --check`: two changes together can declare classes neither declares alone (#1033's description records two
@@ -925,7 +958,7 @@ their files still existing.
     still opaque at namespace scope behind hand-written `: u32` declarations that generated units also include
     (`ELOSMode`, `ELOSCheckLevel`, `EInFrustumMode`, `EDamageType`, `EDamageStrength`, `EForcedDamageMode`,
     `base::serialization::EPersistence`, `gameeditor::EEditorModeDataFlow`; brief L, #1043, takes the
-    hand-written declarations), 51 nested in undeclared classes, and hand-written forward declarations that no
+    hand-written declarations; **the eight are declared with their values since #1057**), 51 nested in undeclared classes, and hand-written forward declarations that no
     generated unit reaches still say `u32` (`EFXType`, `ELinkType` in `game/UnkTU2526.h`,
     `CCharClassToStateTrack::EMaintainFrameMode` in `src/base/reflection/fn_7100b04900.cpp`) (#1041).
     **Nested shapes:** #1033 left the nested `S*` and `T*` structs and the one-offs; #1031's table of shapes
@@ -939,7 +972,83 @@ their files still existing.
     one file: 234 today, 117 with different texts), N (`UnkRefHandle`, `UnkErasedVector`, `UnkGameLinkBase` and
     the two steering forms in `CGameLink.h`), O (`tools/refl_families.py` stops charging a function for a
     same-named declaration it does not use); K, M and N edit hand-written files, so each merges `origin/main`
-    before every pull request and the maintainer regenerates what the sessions do not.
+    before every pull request and the maintainer regenerates what the sessions do not. **Settled by #1046 to
+    #1059** (items (bq) to (bv)): the briefs are retired in `briefs/README.md`, and the eight opaque enums are
+    declared (#1057).
+  - (bq) **Done, the Duet credit of 2026-12-06 and 2026-12-07 (briefs K to O, #1043), pull request by pull
+    request (each as its description states it):** **K** (vector and matrix names): #1055 (`UnkVec3f` folded
+    into `base::math::CVector3D`) was closed without merging, item (br); #1056 named `UnkMatrix44` and
+    `UnkCopyMatrix` `base::math::Matrix44` and `CopyMatrix` (inferred, no source names it; bytes compared with
+    the system Clang 18 over 307 sources, `check` the proof of record). **L** (enum bases): #1051 gave 204
+    hand-written declarations of 179 reflected enums the descriptors' `s32` with no byte change and left eight
+    enums (24 declarations) for the regenerate. **M** (type names defined in more than one file): #1046, #1048
+    and #1052 moved 35, 34 and 28 same-text definitions to one header each; #1054 included the SDK header in
+    `malloc_init_ovb0042.cpp` and listed the layout disagreements, item (bt). `struct_check.py` now reads 136
+    names in more than one file, 20 with the same text everywhere and 116 with different texts (61 with a
+    function body in one file); it read 234, 117, 117 before the batches. **N** (handle and link names): #1047
+    named `base::UnkRefHandle` `base::CountedRef` (inferred); #1049 named the type-erased array and its parts
+    `ErasedValueVector`, `OwnedErasedValueVector`, `ErasedValue` and `ErasedValueOps` (inferred; kept a plain
+    struct, not `CRntVector<ErasedValue>`, because `CRntVector`'s default member initialisers would change the
+    constructors that build it field by field); #1050 named `UnkGameLinkBase` `CBaseGameLink` (reflection's name)
+    and removed both steering unions, item (bs). **O** (`refl_families.py`): #1053, item (bu). **Local
+    follow-ups:** #1057 regenerated `src/clones/` (it spells `base::CountedRef` and `base::math::Matrix44`, so
+    the two aliases `UnkRefHandle` and `UnkMatrix44` are gone) and declared the eight enums with their registered
+    values (their 24 hand-written declarations went to `s32`; six `data/class_member_types.csv` rows removed; no
+    byte change, `verify.py` PASS with `O 96405 -> 96405`); #1058 named the second three-float vector
+    `base::math::Vector3`, item (br), and the sub-family table did not move. Naming `UnkVec3f` freed no
+    reflection function, so the open survey's estimate for that cluster (about 489, `CMovementComponent` and
+    `CollisionHit`; item (bm)) depends on the other names in it, the coordinator's account.
+  - (br) **Finding: two three-float vector types, not one (#1055's closing comment, #1058).** (1)
+    `base::math::CVector3D` is trivially copied: eight compiler-generated copy, move and assignment operators
+    of reflected structures that hold one (`CCooldownXBossLavaDropsMovementDef`,
+    `KeyElementValue<TBigkranXSpitLaunchPattern>`, `CSamusMagnetGloveMovementState::CParams`,
+    `minimap::CAnimatedValue::SAnimConfig`) match with a trivially copied member and fail with a user-provided
+    word-by-word copy, and no source rewrite changes the compiler's operators. (2) The type #1055 renamed away
+    needs its word-by-word copy: a trivial copy with an empty destructor breaks functions written against it
+    (two of three in `src/game/UnkXformAngles.cpp`) and changes 273 files. (3) `src/game/UnkCollisionContacts.cpp`
+    (six functions) fits neither single definition; only both types side by side reproduce it. On #1055's head
+    merged with `main`, `check` showed 47 functions losing their match and 10 equivalence verdicts going stale.
+    So `main` had the design right; the second type is `base::math::Vector3` in `include/base/math/Vector3.h`
+    (inferred, so no `C` prefix; the header comment records the three pieces of evidence, and `CVector.h` points
+    to it). Other names that start with the old one (`UnkVec3fR`, `UnkVec3f_<suffix>`, `UnkVec3fCopy_ovb0032`,
+    `UnkVec3fOps.h`, `UnkVec3fVector`) are untouched. About 50 files define their own placeholder matrix or 2D or
+    4D vector types (the coordinator's count) that could be folded into the named ones.
+  - (bs) **Finding: a steering form recorded as needed can be retested cheaply (#1050).** Both one-member unions
+    (around `CountedRef::ptr` and around `ErasedValue::ops`) had comments saying the original reloads the pointer
+    after the count increment and reloads the array's fields after storing the table pointer. Made plain
+    members, `check` on that head diffed all 10,264 objects with no `REGRESSION`, `DUPLICATE` or build failure and
+    `data/functions/` came out unchanged: CI's `check` is enough proof, so a form's removal can be tried when its
+    type is next touched. No new steering form was added. `fakematch.py`'s union count moves at its next run.
+  - (bt) **Open: the layout disagreements of #1054.** Its step 3 table lists the types two or more files describe
+    differently (from `UnkAtkLoaderObject_b0148` to `template UnkContactBuffer`), each with the
+    offset and the two readings; **#1054 is the worklist, not copied here.** Merging any of them would mean
+    guessing which file is right, so none was merged. Renaming the generic placeholders (`UnkSelf`, `UnkOwner`,
+    `UnkNode`, `UnkEffect`, `UnkGraphicsSystem`) broke a compile or `decl_check` every time and was backed out:
+    each file's copy goes to a function a header declares with the shared name, so they are one type seen
+    differently. The same-text names left after #1046, #1048 and #1052 (20, each with its reason, in #1052's
+    description) and the 61 with a function body in one file stay. `nn::mem::StandardAllocator` stays defined in
+    `src/engine/SystemStartup.cpp` on purpose (the SDK header's `Initialize` takes `size_t` where the file has
+    `u64`).
+  - (bu) **Open: the rule change of #1053 is untested by a read.** #1053 made `tools/refl_families.py` look a
+    name up for what the text means by it; a charge the text does not decide is marked `(by bare name)` in
+    `--why` (40 open functions had such a first charge by its count from tracked files). About 121 of 9,285
+    functions moved from `reflection-open` to `reflection-declared`. The sixth read (#1059) found that none of
+    its 20 sampled functions is in the family only because of the new lookup (it ran the old rule on today's
+    tree, in memory: all 20 are declared under the old rule too), so those cases are untested by a read and a
+    random sample of 20 is expected to hold fewer than one. **Open: a targeted read of functions the rule change
+    moved** (the functions in the old rule's `reflection-open` and the new rule's `reflection-declared`). The sixth reader's other readings are in item (bn).
+  - (bv) **Leftovers of #1046 to #1059:** `data/names.csv` descriptions still mention the old type names
+    (`UnkRefHandle`, `UnkErasedVector`, `UnkMatrix44`, `UnkVec3f`; changed only through `tools/rename.py`);
+    `ErasedValueOps::field_0x0[6]` and `ErasedValueVector::field_0x14` keep their placeholders (nothing reads
+    the first through this type, and the second sits where `CRntVector` keeps `grow_on_access`); `game_s2/
+    WeakHandle.h`'s `UnkRefPtr` looks like the same counted reference as `base::CountedRef` (#1047; merging the
+    two is a separate change); `UnkCallbackIdList` (anonymous namespace) and the `UnkValueHolder` template (a
+    name shared with a struct) stay (#1046); the type-name conflicts left after brief M, for the reasons #1052
+    and #1054 give; `drafts/game/UnkTU1376/fn_71008d1e1c.cpp` and `fn_71008d5200.cpp` still declare
+    `CDoorLifeComponent::SState : u32` (#1051); `EXCellSpawnPositionMode` and `EDynamicSpawnPositionMode` are
+    empty unscoped enums (filling both would declare `CSpawnPointComponent::Invalid` twice; #1051);
+    `hand_enum_bases()` reads `EAttributeTarget` as a global enum (#1051). The `O` counts are still not
+    reconciled: the function list holds 96,389 `O` and `check.py`'s summary reads 96,405 (#1057, #1058).
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
