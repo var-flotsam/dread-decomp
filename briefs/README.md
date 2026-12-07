@@ -12,12 +12,7 @@ A brief is removed once its job has landed or has been taken over elsewhere; its
 | `H_unprefixed_name_read.md` | $30 | nothing |
 | `I_overnight_name_read.md` | $25 | nothing |
 | `J_equiv_digest_type_renames.md` | $25 | nothing; the maintainer merges it after a run with the game files |
-| `K_vector_matrix_type_names.md` | $110 | nothing |
-| `L_enum_bases.md` | $50 | nothing |
-| `M_type_name_conflicts_2.md` | $90 | nothing; leaves K's and N's type names alone |
-| `N_handle_and_link_names.md` | $60 | nothing; leaves K's type names alone |
-| `O_refl_families_lookups.md` | $30 | nothing |
 
-K to O are the briefs for the credit that ends at 08:00 US Eastern on 2026-12-08 ($340 of $360; the rest is held back for a session that needs a second pass). K, M and N all edit hand-written headers and sources, so each merges `origin/main` before every pull request and the maintainer merges their pull requests one at a time. E to J are from earlier credits; their deadlines have passed.
+E to J are from earlier credits; their deadlines have passed.
 
-Retired: A2 (reflection compatibility sweep) was taken over by a local worker after its pull requests failed the byte check; C (first-draft tooling) landed as PRs #716, #732 and #736.
+Retired: A2 (reflection compatibility sweep) was taken over by a local worker after its pull requests failed the byte check; C (first-draft tooling) landed as PRs #716, #732 and #736. K to O, the briefs for the Duet credit of 2026-12-06 and 2026-12-07 (#1043), landed or were taken over: K (vector and matrix names: #1055 closed without merging, `Matrix44` in #1056, the vector taken over locally as #1058), L (enum bases: #1051, then #1057), M (type names defined in more than one file: #1046, #1048, #1052, #1054), N (handle and link names: #1047, #1049, #1050), O (`refl_families.py` lookups: #1053).
