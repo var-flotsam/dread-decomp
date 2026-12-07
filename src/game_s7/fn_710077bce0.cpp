@@ -57,7 +57,7 @@ extern TypeConverter g_unk_7172714368;
 extern TypeConverter g_unk_7172714388;
 void fn_7100777950(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710077795c(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CCentralUnitComponent { enum class ECentralUnitMode : u32; }
+namespace CCentralUnitComponent { enum class ECentralUnitMode : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCentralUnitComponent::ECentralUnitMode, UnkEnumType>::object asm("g_unk_7172714248");
 extern char g_unk_7172714360[];
 void fn_710076bb6c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

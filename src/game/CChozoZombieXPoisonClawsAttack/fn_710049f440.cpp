@@ -14,7 +14,7 @@ struct UnkStatics_710049f440 {
 };
 extern UnkStatics_710049f440 g_unk_71726d16e8 __attribute__((visibility("hidden")));
 extern char g_unk_71726d1580[];
-namespace CChozoZombieXPoisonClawsAttack { enum class EState : u32; }
+namespace CChozoZombieXPoisonClawsAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CChozoZombieXPoisonClawsAttack::EState, UnkEnumType>::object asm("g_unk_71726d1588");
 void fn_710049e34c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710049e0e0();

@@ -24,11 +24,11 @@ void fn_7100e1b604(void* dst, const void* src) __attribute__((visibility("hidden
 extern char g_unk_71727c0cd8;
 extern char g_unk_71727c0e10;
 extern char g_unk_71727c0f70;
-enum class ETooltipCond : u32;
+enum class ETooltipCond : s32;
 template <> UnkReflType base::reflection::TypeObject<ETooltipCond, UnkReflType>::object asm("g_unk_71727c0bc0");
 struct TTooltipConditions;
 template <> UnkReflType base::reflection::TypeObject<TTooltipConditions, UnkReflType>::object asm("g_unk_71727c0d20");
-enum class ETooltipType : u32;
+enum class ETooltipType : s32;
 template <> UnkReflType base::reflection::TypeObject<ETooltipType, UnkReflType>::object asm("g_unk_71727c0e58");
 extern UnkTUHeader g_unk_71727c0fb8 __attribute__((visibility("hidden")));
 void fn_7100e177ec(UnkReflType* self, const base::global::CStrId& name, void* extra);

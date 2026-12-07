@@ -22,7 +22,7 @@ static inline UnkEnumInfo* TypeOf() {
     return reinterpret_cast<UnkEnumInfo*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
-namespace base::animation { enum class EBlendFunction : u32; }
+namespace base::animation { enum class EBlendFunction : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::animation::EBlendFunction, UnkEnumInfo>::object asm("g_unk_7101d4d5d0");
 extern u8 g_unk_7101d4d6e8[];
 extern base::reflection::TypeConverter g_unk_7101d4d6f0;

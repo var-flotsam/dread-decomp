@@ -15,7 +15,7 @@ void fn_7100daf1cc();
 void fn_7100db2038(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100db2044(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727bc988;
-enum class EAmiibo : u32;
+enum class EAmiibo : s32;
 template <> UnkReflType base::reflection::TypeObject<EAmiibo, UnkReflType>::object asm("g_unk_71727bc870");
 extern UnkTUHeader g_unk_71727bc9d0 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727bc990;

@@ -11,7 +11,7 @@ struct UnkStatics_71007c83f0 {
     u8 field_0x20[8];
 };
 extern UnkStatics_71007c83f0 g_unk_717271bc38 __attribute__((visibility("hidden")));
-namespace SDropProbabilities { enum class SDir : u32; }
+namespace SDropProbabilities { enum class SDir : s32; }
 template <> UnkEnumType base::reflection::TypeObject<SDropProbabilities::SDir, UnkEnumType>::object asm("g_unk_717271b970");
 void fn_71007c62d4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007c5e88();
@@ -20,7 +20,7 @@ extern TypeConverter g_unk_717271ba90;
 extern TypeConverter g_unk_717271bab0;
 void fn_71007c7e70(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71007c7e7c(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace SDropProbabilities { enum class SType : u32; }
+namespace SDropProbabilities { enum class SType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<SDropProbabilities::SType, UnkEnumType>::object asm("g_unk_717271bad0");
 void fn_71007c6600(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71007c6454();

@@ -16,9 +16,9 @@
 using namespace unk_static_init;
 using base::global::CRntString;
 #include "base/reflection/TypeObject.h"
-namespace SLoadScenarioRequest { enum class EMode : u32; }
+namespace SLoadScenarioRequest { enum class EMode : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLoadScenarioRequest::EMode>::object asm("g_unk_71727be938");
-enum class EDifficultyMode : u32;
+enum class EDifficultyMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EDifficultyMode>::object asm("g_unk_71727bea58");
 
 struct UnkStatics_le06590 {

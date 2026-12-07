@@ -10,11 +10,11 @@ using namespace unk_static_init;
 extern UnkStatics_710035d230 g_unk_717274bb60 __attribute__((visibility("hidden")));
 extern UnkStatics_710035d230 g_unk_7172744b00 __attribute__((visibility("hidden")));
 extern UnkStatics_710035d230 g_unk_7172744158 __attribute__((visibility("hidden")));
-namespace navmesh { enum class ENavMeshGroup : u32; }
+namespace navmesh { enum class ENavMeshGroup : s32; }
 template <> UnkEnumType base::reflection::TypeObject<navmesh::ENavMeshGroup, UnkEnumType>::object asm("g_unk_717274b898");
-enum class ECaterzillaSpawnPointDir : u32;
+enum class ECaterzillaSpawnPointDir : s32;
 template <> UnkEnumType base::reflection::TypeObject<ECaterzillaSpawnPointDir, UnkEnumType>::object asm("g_unk_7172744838");
-enum class ESwifterSpawnGroupDirection : u32;
+enum class ESwifterSpawnGroupDirection : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESwifterSpawnGroupDirection, UnkEnumType>::object asm("g_unk_7172743e90");
 void fn_710035c5fc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a4e400();
@@ -35,11 +35,11 @@ void fn_7100a13384(void* dst, const void* src) __attribute__((visibility("hidden
 void fn_7100a4f4c8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a17934(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100a13390(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CForbiddenEdgesLogicAction { enum class EState : u32; }
+namespace CForbiddenEdgesLogicAction { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CForbiddenEdgesLogicAction::EState, UnkEnumType>::object asm("g_unk_717274b9f8");
-enum class ECaterzillaSpawnPointOrder : u32;
+enum class ECaterzillaSpawnPointOrder : s32;
 template <> UnkEnumType base::reflection::TypeObject<ECaterzillaSpawnPointOrder, UnkEnumType>::object asm("g_unk_7172744998");
-enum class ESwifterSpawnGroupSpawnMode : u32;
+enum class ESwifterSpawnGroupSpawnMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESwifterSpawnGroupSpawnMode, UnkEnumType>::object asm("g_unk_7172743ff0");
 void fn_710035c9e8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100a4e7ec();

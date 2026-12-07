@@ -17,7 +17,7 @@ struct UnkStatics_71006b6e50 {
 };
 extern UnkStatics_71006b6e50 g_unk_7172706920 __attribute__((visibility("hidden")));
 extern char g_unk_71727067b8[];
-namespace CShelmitPlasmaRayAttack { enum class EAttackState : u32; }
+namespace CShelmitPlasmaRayAttack { enum class EAttackState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CShelmitPlasmaRayAttack::EAttackState, UnkEnumType>::object asm("g_unk_71727067c0");
 void fn_71006b36bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006b31b0();

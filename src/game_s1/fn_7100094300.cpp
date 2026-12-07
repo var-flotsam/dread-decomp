@@ -10,7 +10,7 @@
 
 using base::global::CStrId;
 
-namespace base::reflection { enum class EAttributeTarget : u32; }
+namespace base::reflection { enum class EAttributeTarget : s32; }
 template <> u8 base::reflection::TypeObject<base::reflection::EAttributeTarget, u8[]>::object[] asm("g_unk_7101d5a038");
 extern u8 g_unk_7101d5a150[];
 

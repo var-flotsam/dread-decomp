@@ -8,7 +8,7 @@
 #include "game/UnkTU2201.h"
 #include "game/UnkTU32.h"
 #include "base/reflection/TypeObject.h"
-namespace cutscene { enum class ETakePlayMode : u32; }
+namespace cutscene { enum class ETakePlayMode : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<cutscene::ETakePlayMode>::object asm("g_unk_7172794fb0");
 
 struct UnkIdTypePair;

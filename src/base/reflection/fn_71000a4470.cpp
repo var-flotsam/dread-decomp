@@ -13,7 +13,7 @@
 using base::global::CStrId;
 
 extern CStrId g_unk_7101d5bdb0[2] HIDDEN;
-enum class EExecutionReturnValue : u32;
+enum class EExecutionReturnValue : s32;
 template <> u8 base::reflection::TypeObject<EExecutionReturnValue, u8[]>::object[] asm("g_unk_7101d5b720");
 extern u8 g_unk_7101d5b838[];
 void fn_71000a2184(void*);

@@ -10,7 +10,7 @@
 
 using base::global::CStrId;
 
-namespace base::reflection { enum class ECollectionAccessMode : u32; }
+namespace base::reflection { enum class ECollectionAccessMode : s32; }
 template <> u8 base::reflection::TypeObject<base::reflection::ECollectionAccessMode, u8[]>::object[] asm("g_unk_7101d5a330");
 extern u8 g_unk_7101d5a448[];
 

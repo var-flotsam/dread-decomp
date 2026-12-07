@@ -20,9 +20,9 @@ void fn_7100c93c60(void* dst, const void* src) __attribute__((visibility("hidden
 void fn_7100c93c6c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727950c8;
 extern char g_unk_7172795228;
-namespace cutscene { enum class ETakePlayMode : u32; }
+namespace cutscene { enum class ETakePlayMode : s32; }
 template <> UnkReflType base::reflection::TypeObject<cutscene::ETakePlayMode, UnkReflType>::object asm("g_unk_7172794fb0");
-namespace cutscene { enum class EDevelopmentState : u32; }
+namespace cutscene { enum class EDevelopmentState : s32; }
 template <> UnkReflType base::reflection::TypeObject<cutscene::EDevelopmentState, UnkReflType>::object asm("g_unk_7172795110");
 extern UnkTUHeader g_unk_7172795270 __attribute__((visibility("hidden")));
 extern base::reflection::TypeConverter g_unk_71727950d0;

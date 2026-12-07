@@ -21,7 +21,7 @@ static inline UnkEnumInfo* TypeOf() {
     return reinterpret_cast<UnkEnumInfo*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
-namespace base::snd { enum class ESoundGroupIds : u32; }
+namespace base::snd { enum class ESoundGroupIds : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::snd::ESoundGroupIds, UnkEnumInfo>::object asm("g_unk_7108b6c488");
 extern u8 g_unk_7108b6c5a0[];
 extern base::reflection::TypeConverter g_unk_7108b6c5a8;

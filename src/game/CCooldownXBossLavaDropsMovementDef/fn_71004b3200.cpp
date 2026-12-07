@@ -25,7 +25,7 @@ extern UnkStatics_71004b3200 g_unk_71726d4d68 __attribute__((visibility("hidden"
 extern char g_unk_71726d37b0[];
 extern UnkTunable g_unk_71726d37b8;
 extern void* g_unk_7101a3e130[];
-enum class ELavaDropArm : u32;
+enum class ELavaDropArm : s32;
 template <> UnkEnumType base::reflection::TypeObject<ELavaDropArm, UnkEnumType>::object asm("g_unk_71726d37e8");
 void fn_71004aacc0(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004aaab4();
@@ -34,7 +34,7 @@ extern TypeConverter g_unk_71726d3908;
 extern TypeConverter g_unk_71726d3928;
 void fn_71004ae9cc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71004ae9d8(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class ELavaDropArmPos : u32;
+enum class ELavaDropArmPos : s32;
 template <> UnkEnumType base::reflection::TypeObject<ELavaDropArmPos, UnkEnumType>::object asm("g_unk_71726d3948");
 void fn_71004aaf8c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71004aae40();

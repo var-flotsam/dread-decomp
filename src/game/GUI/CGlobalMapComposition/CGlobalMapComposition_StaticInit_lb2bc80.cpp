@@ -46,7 +46,7 @@ extern UnkStatics_7100b2bc80 g_unk_7172762d04 __attribute__((visibility("hidden"
 extern UnkBufferParam g_unk_7172762b18;
 void fn_71001d81bc(UnkMapFadeTimes* self);
 extern char g_unk_7172762b98[];
-namespace GUI::CGlobalMapComposition { enum class SState : u32; }
+namespace GUI::CGlobalMapComposition { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<GUI::CGlobalMapComposition::SState, UnkEnumType>::object asm("g_unk_7172762ba0");
 void fn_7100b2390c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100b235e0();

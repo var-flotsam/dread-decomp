@@ -28,7 +28,7 @@ struct UnkSamusMagnetGloveTU {
 
 extern UnkSamusMagnetGloveTU g_unk_717273c6b8 __attribute__((visibility("hidden")));
 extern char g_unk_717273c4e0;
-namespace CSamusMagnetGloveMovementState { enum class ESurfaceType : u32; }
+namespace CSamusMagnetGloveMovementState { enum class ESurfaceType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CSamusMagnetGloveMovementState::ESurfaceType>::object asm("g_unk_717273c4e8");
 void fn_71009a4b9c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);
 void fn_71009a49f0(void* e);  // src/clones/clones_03.cpp

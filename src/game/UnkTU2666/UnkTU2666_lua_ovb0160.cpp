@@ -56,7 +56,7 @@ using base::reflection::ReflectedObject;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 #include "base/reflection/TypeObject.h"
-namespace base::serialization { enum class EDeserializeCollectionElementMode : u32; }
+namespace base::serialization { enum class EDeserializeCollectionElementMode : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EDeserializeCollectionElementMode>::object asm("g_unk_7101d67c10");
 
 struct lua_State;

@@ -443,7 +443,7 @@ struct UnkUnit2186Object;
 struct UnkLightingComponent2;
 extern u64 g_unk_710164b098 __attribute__((visibility("hidden")));
 struct UnkEnumType;
-namespace CDoorLifeComponent { enum class SState : u32; }
+namespace CDoorLifeComponent { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
 
 struct UnkDoorOwner7_b0251 {

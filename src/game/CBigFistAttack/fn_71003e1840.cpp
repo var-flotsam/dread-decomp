@@ -17,7 +17,7 @@ struct UnkStatics_71003e1840 {
     u8 field_0x50[8];
 };
 extern UnkStatics_71003e1840 g_unk_71726c0518 __attribute__((visibility("hidden")));
-namespace CBigFistAttack { enum class EBigFistAttackState : u32; }
+namespace CBigFistAttack { enum class EBigFistAttackState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CBigFistAttack::EBigFistAttackState, UnkEnumType>::object asm("g_unk_71726c03b0");
 void fn_71003e045c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003e0250();

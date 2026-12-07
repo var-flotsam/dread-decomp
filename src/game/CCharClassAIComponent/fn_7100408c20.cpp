@@ -20,11 +20,11 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::UnkTunable;
 #include "base/reflection/TypeObject.h"
-enum class ECutPathMode : u32;
+enum class ECutPathMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ECutPathMode>::object asm("g_unk_71726b1db0");
-enum class EXpawnAngPolicy : u32;
+enum class EXpawnAngPolicy : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EXpawnAngPolicy>::object asm("g_unk_71726b1f10");
-enum class ENavigablePathType : u32;
+enum class ENavigablePathType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ENavigablePathType>::object asm("g_unk_717270c618");
 enum class EInFrustumMode : u32;
 template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_unk_71727952a8");

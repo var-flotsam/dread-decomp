@@ -13,7 +13,7 @@ struct UnkStatics_71006d39c0 {
 };
 extern UnkStatics_71006d39c0 g_unk_71727099c8 __attribute__((visibility("hidden")));
 extern char g_unk_7172709860[];
-namespace CCharClassTakumakuAIComponent { enum class ESubspecies : u32; }
+namespace CCharClassTakumakuAIComponent { enum class ESubspecies : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassTakumakuAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_7172709868");
 void fn_71006d3360(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006d31b4();

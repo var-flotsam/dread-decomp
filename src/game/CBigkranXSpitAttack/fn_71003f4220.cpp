@@ -16,7 +16,7 @@ struct UnkStatics_71003f4220 {
 };
 extern UnkStatics_71003f4220 g_unk_71726c2868 __attribute__((visibility("hidden")));
 extern char g_unk_71726c26f0[];
-namespace CBigkranXSpitAttack { enum class EState : u32; }
+namespace CBigkranXSpitAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CBigkranXSpitAttack::EState, UnkEnumType>::object asm("g_unk_71726c26f8");
 void fn_71003f127c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003f1070();
