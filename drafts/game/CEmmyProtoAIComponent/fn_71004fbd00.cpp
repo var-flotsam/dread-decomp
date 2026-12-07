@@ -3,7 +3,7 @@
 // sound) when the player is close, ends the tutorial when the player has got past, and counts down the
 // push cooldown. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -280,7 +280,7 @@ void fn_71004fbd00(UnkEmmyProtoAI_l4fbd00* self, f32 dt) {
                 base::math::CVector3D target_pos = TargetOf(self->owner)->Position();
                 f32 x = pos.x;
                 f32 target_x = target_pos.x;
-                const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(target->transform));
+                const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->transform));
                 bool passed = (m.m[2] < 0.0f && x > target_x) || (m.m[2] > 0.0f && x < target_x);
                 if (passed && __builtin_fabsf(x - target_x) > g_unk_71726dcc88->pass_distance) {
                     fn_71004fb4ec(self, false);

@@ -2,7 +2,7 @@
 // Warrior AI owner the base check must pass, the AI's flag at +0x14999 be set, the distance it reads
 // (by facing) exceed the limit at +0x4c, the target lie ahead and the AI's fn_710049cbd8 be false.
 // `arg` and `mode` reach the base untouched in the original. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -36,8 +36,8 @@ static inline CVector3D Pos(const UnkActor* actor) {
     return {actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 // The Chozo Warrior's own conditions.
@@ -63,7 +63,7 @@ static inline bool CanDeflect(UnkDeflectorAttack* self, UnkDeflectorWarriorAI* a
     d.z *= inv;
     d.y *= inv;
     d.x *= inv;
-    const UnkMatrix44& m = Matrix(self->owner);
+    const base::math::Matrix44& m = Matrix(self->owner);
     f32 mx = m.m[2];
     f32 my = m.m[6];
     f32 mz = m.m[10];

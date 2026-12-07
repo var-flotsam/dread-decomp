@@ -3,7 +3,7 @@
 #include <new>
 
 #include "base/UnkFreedVectorPair.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU2564.h"
@@ -29,7 +29,7 @@ struct UnkMinimapIconOut {
 
 struct UnkMinimapIconObj {
     u8 unk_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
 };
 
 struct UnkMinimapIconKind {
@@ -51,7 +51,7 @@ void fn_7100e3cee0(UnkMinimapIconSelf* self, UnkMinimapIconOut* out) {
     u32 vc = *(u32*)(self->obj + 0x64);
     UnkVec3 v = {va, vb, vc};
     fn_710007b444(out, &v);
-    f32 z = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->obj + 0x38)).m[2];
+    f32 z = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->obj + 0x38)).m[2];
     bool neg = z < 0.0f;
     f32 x = out->x;
     f32 y = out->y;

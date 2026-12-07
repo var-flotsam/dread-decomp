@@ -1,7 +1,7 @@
 // CScorpiusPoisonousGasAttack's unit (tools/tu_map.py): whether the actor is within the tunable
 // radius (g_unk_7172702030, +0x30) of the end of the Scorpius AI's path it faces: its last point when
 // the actor's matrix entry m[2] is positive, else its first, in 2D. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -43,7 +43,7 @@ bool fn_7100689c0c(CAttack* self) {
         return false;
     CVector2D first = {ai->points[0].x, ai->points[0].y};
     CVector2D end = {ai->points[last].x, ai->points[last].y};
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(OwnerActor(self)->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38)).m[2];
     CVector2D here;
     f32 radius = g_unk_7172702030.radius;
     UnkActor* actor = OwnerActor(self);

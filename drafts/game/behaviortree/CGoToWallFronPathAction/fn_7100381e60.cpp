@@ -4,7 +4,7 @@
 // collision tree, and on a hit the owner's navigation is sent to go to the hit point. Names and layouts are
 // placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -209,7 +209,7 @@ struct UnkGoToAI_l381e60 {
 
 struct UnkGoToActor_l381e60 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1c8];
     UnkGoToAI_l381e60* ai;  // 0x240
 };
@@ -235,7 +235,7 @@ void fn_7100381e60(UnkGoToWallFrontPathAction_l381e60* self) {
     base::math::CVector3D from = path->Point(path->vf_0x28() - 2);
 
     // From the second-to-last point to 1000 units past the last one along the owner's facing.
-    const UnkMatrix44& m = fn_710002614c(&self->actor->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->actor->transform);
     CVector2D start = {from.x, from.y};
     CVector2D facing = {m.m[2], m.m[6]};
     CVector2D reach = {facing.x * 1000.0f, facing.y * 1000.0f};

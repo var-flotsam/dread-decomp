@@ -5,7 +5,7 @@
 // (+0x218) to the owner's up axis (matrix column 1), sends it a parameter block whose two vectors are
 // the object's own direction (vtable slot 0x370), and clears the object's flag at +0x1a08. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntString.h"
 #include "game/CEnemyMovement.h"
@@ -139,7 +139,7 @@ struct UnkEffectParams_b0269 {
 
 struct UnkEffectOwner_b0269 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1a0];
     UnkEffectObject_b0269* effect;  // 0x218
 };
@@ -155,7 +155,7 @@ void fn_710110fec0(UnkEffectAI_b0269* self) {
     UnkEffectObject_b0269* effect = self->owner->effect;
     if (!effect)
         return;
-    const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
     base::math::CVector3D up(m.m[1], m.m[5], m.m[9]);
     fn_71010cb518(effect, &up);
     UnkEffectParams_b0269 params;

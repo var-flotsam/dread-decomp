@@ -6,7 +6,7 @@
 // Holds fn_7100ed6c08 (the update) and fn_7100ed5a04 (the shots' audio presets).
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/global/CRntVector.h"
 #include "base/animation/CBlendSpaceResource.h"
@@ -100,7 +100,7 @@ void fn_7100ed7270(UnkShotManager* self, f32 dt);
 
 // Shows the render instance at `(*instances)[n]` at `m` (creating it from `model` the first time)
 // and remembers it for hiding on the next update.
-static inline void ShowInstance(u64& instance, u64** instances, u32 n, const u64* model, const UnkMatrix44* m) {
+static inline void ShowInstance(u64& instance, u64** instances, u32 n, const u64* model, const base::math::Matrix44* m) {
     instance = (*instances)[n];
     if (instance) {
         fn_7100219e64(g_unk_7101d47300, instance, m);
@@ -163,14 +163,14 @@ void fn_7100ed6c08(UnkShotManager* self, f32 dt) {
                     base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
                     UnkShotModel* model = &self->field_0x88[type][variant];
                     fn_7100ecfa10(model, &pos, &angle, &scale, shot->field_0x170, false);
-                    UnkMatrix44 m = fn_71000791a8(pos, angle, scale);
+                    base::math::Matrix44 m = fn_71000791a8(pos, angle, scale);
                     if (self->field_0x1a0[type][variant][0]) {
                         u64 instance;
                         ShowInstance(instance, &self->field_0x1a0[type][variant][0], n, &self->field_0x100[type][variant],
                                      &m);
                         if (fn_7100ecfa84(model)) {
                             fn_7100ecfa10(model, &pos, &angle, &scale, shot->field_0x170, true);
-                            UnkCopyMatrix(&m, fn_71000791a8(pos, angle, scale));
+                            base::math::CopyMatrix(&m, fn_71000791a8(pos, angle, scale));
                             ShowInstance(instance, &self->field_0x1a0[type][variant][1], n,
                                          &self->field_0x150[type][variant], &m);
                         }

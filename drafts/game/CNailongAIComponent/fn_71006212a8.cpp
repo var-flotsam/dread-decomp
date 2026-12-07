@@ -4,7 +4,7 @@
 // placeholders.
 #include <math.h>
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -96,7 +96,7 @@ struct UnkNailongAI_l6212a8;
 
 struct UnkNailongOwner_l6212a8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     UnkNailongMovement_l6212a8* movement;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];

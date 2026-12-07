@@ -3,7 +3,7 @@
 // else the "_turn" variant, starting it from what is left of the current track's first 12 units.
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CName.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -44,7 +44,7 @@ bool fn_71004fc9c4(UnkEmmyProtoAI_l4fc9c4* self) {
         start.value = !(t <= 12.0f) ? 0.0f : 12.0f - t;
     }
 
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 dx = target->field_0x44 - self->owner->field_0x44;
     f32 side = (dx > 0.0f) - (dx < 0.0f);
     f32 facing = m.m[2];

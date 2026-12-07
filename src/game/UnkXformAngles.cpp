@@ -130,7 +130,7 @@ void fn_7100077038(const Transform* x, base::math::CVector3D* a, base::math::CVe
 }
 
 // A point transformed by a matrix (its rows with the translation in the fourth column).
-base::math::CVector3D fn_7100077c70(const UnkMatrix44& m, const base::math::CVector3D& v) {
+base::math::CVector3D fn_7100077c70(const base::math::Matrix44& m, const base::math::CVector3D& v) {
     base::math::CVector3D r;
     r.x = v.x * m.m[0] + v.y * m.m[1] + v.z * m.m[2] + m.m[3];
     r.y = v.x * m.m[4] + v.y * m.m[5] + v.z * m.m[6] + m.m[7];

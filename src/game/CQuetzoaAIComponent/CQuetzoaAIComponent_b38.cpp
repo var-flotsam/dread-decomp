@@ -1,7 +1,7 @@
 // CQuetzoaAIComponent: after the base step, sends the owner's target object (+0x298) a query whose
 // direction is +1 or -1 along x, the sign of the third element of the owner's matrix.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2702.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -46,7 +46,7 @@ void fn_710064a838(UnkQuetzoaAIComponent* self, void* arg) {
     if (!target)
         return;
     UnkQuery_64a838 query;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     query.field_0x8 = m.m[2] >= 0.0f ? 1.0f : -1.0f;
     query.field_0xc = 0;
     query.field_0x10 = 0;

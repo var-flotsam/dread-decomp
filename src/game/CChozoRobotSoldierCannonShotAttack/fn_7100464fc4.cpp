@@ -3,7 +3,7 @@
 // (fn_710046514c) and, when the owner's AI component has a navigation object, hands it a kind-5 request
 // facing back along the owner's z axis (or the view direction). Then resets both timers. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAIComponent.h"
 #include "game/UnkAttack.h"
@@ -102,7 +102,7 @@ f32 fn_710046534c(UnkCannonShot_l464fc4* self);
 
 // The way the owner's z axis points back.
 static inline base::math::CVector3D Back(UnkCannonShot_l464fc4* self) {
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->xform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
     return base::math::CVector3D(-m.m[2], -m.m[6], -m.m[10]);
 }
 

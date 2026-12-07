@@ -2,7 +2,7 @@
 // follows a model joint with the owner while the wave runs, moves the owner outward and ends it at the
 // limits, spawns a ring of effects along the wave as it grows, and counts the cooldown down. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -105,7 +105,7 @@ void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
         UnkShockFxHost_l9f4080* host = nullptr;
         if ((self->followPos || self->followAngle) && self->holder && (host = self->holder->host) && host->model) {
             u64 key = self->joint.data->Key();
-            UnkMatrix44 matrix;
+            base::math::Matrix44 matrix;
             for (int k = 0; k < 16; ++k)
                 matrix.m[k] = 0.0f;
             matrix.m[15] = 1.0f;

@@ -4,7 +4,7 @@
 // AI's candidate offsets (+0x14770, up to five) is tried: a box placed by the pose for its angle (one of two
 // debug-grown pose tables, by the character class's flag 2), turned half a turn and moved to the owner, must
 // hit the tree; the first one that does is kept at +0x1479c. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -20,7 +20,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-UnkMatrix44 fn_7100078e54(f32 a, f32 b, f32 c);
+base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 
 struct UnkObsydomithonAttack;
 f32 fn_7100629368(UnkObsydomithonAttack* self);
@@ -33,7 +33,7 @@ bool CObsydomithonAIComponent_GetAngleToTargetWithOffset(UnkObsydomithonAI_b69a4
 // A pose: a key and its matrix.
 struct UnkPose_l628c0c {
     u32 key;
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
 
     UnkPose_l628c0c() : key(0) {
         for (u32 i = 0; i < 16; ++i)
@@ -142,13 +142,13 @@ struct UnkBoxDesc_l628c0c {
 };
 
 struct UnkHitBox_l628c0c;
-void fn_7100d683c0(UnkHitBox_l628c0c* self, const UnkMatrix44* pose, const UnkBoxDesc_l628c0c* desc);
+void fn_7100d683c0(UnkHitBox_l628c0c* self, const base::math::Matrix44* pose, const UnkBoxDesc_l628c0c* desc);
 void fn_7100d6845c(UnkHitBox_l628c0c* self);
 
 struct UnkHitBox_l628c0c {
     u8 body[0xe8];
 
-    UnkHitBox_l628c0c(const UnkMatrix44* pose, const UnkBoxDesc_l628c0c* desc) { fn_7100d683c0(this, pose, desc); }
+    UnkHitBox_l628c0c(const base::math::Matrix44* pose, const UnkBoxDesc_l628c0c* desc) { fn_7100d683c0(this, pose, desc); }
     ~UnkHitBox_l628c0c() { fn_7100d6845c(this); }
 };
 
@@ -205,12 +205,12 @@ bool fn_7100628c0c(UnkObsydomithonAttack_l628c0c* self, void* arg, u32 mode) {
         if (!CObsydomithonAIComponent_GetAngleToTargetWithOffset(reinterpret_cast<UnkObsydomithonAI_b69a4*>(ai),
                            reinterpret_cast<const UnkVec2_b69a4*>(&offset), &angle))
             continue;
-        UnkMatrix44 pose = g_unk_7101a1a680;
+        base::math::Matrix44 pose = g_unk_7101a1a680;
         u32 index = static_cast<s32>(__builtin_roundf(angle));
         auto* char_class = static_cast<UnkAnimFlagsHolder_b47a3*>(self->owner->field_0x220);
         const UnkPose_l628c0c& entry =
             fn_7101178524(char_class, 2) ? g_unk_71726f8e38.At(index) : g_unk_71726f8e60.At(index);
-        UnkCopyMatrix(&pose, entry.matrix);
+        base::math::CopyMatrix(&pose, entry.matrix);
         pose = fn_71000127c8(fn_7100078e54(0.0f, 3.14159274f, 0.0f), pose);
         const UnkActor* owner = self->owner;
         CVector3D center;

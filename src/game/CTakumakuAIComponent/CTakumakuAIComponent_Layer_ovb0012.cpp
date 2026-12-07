@@ -3,7 +3,7 @@
 // animation's motion (fn_71006d4fdc). Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -127,7 +127,7 @@ void fn_71006d5990(UnkTakumakuAI3_b0012* self, s32 event, void* arg, CStrId* out
         f32 dx = tx - ax;
         f32 dy = ty - ay;
         f32 dz = tz - az;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
         f32 fx = m.m[2];
         f32 fy = m.m[6];
         f32 fz = m.m[10];

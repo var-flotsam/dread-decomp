@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CGooplotAIComponent.h"
@@ -39,11 +39,11 @@ void fn_7100596914(UnkGooplotUndoJump_l596914* self) {
     self->dir = fn_710059b7ec(static_cast<UnkGooplotAI*>(owner->field_0x240));
     fn_7100594d5c(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), 1);
 
-    const UnkMatrix44& up_m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& up_m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 ux = up_m.m[1];
     f32 uy = up_m.m[5];
     f32 uz = up_m.m[9];
-    const UnkMatrix44& fwd_m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& fwd_m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 fx = fwd_m.m[2];
     f32 fy = fwd_m.m[6];
     f32 fz = fwd_m.m[10];

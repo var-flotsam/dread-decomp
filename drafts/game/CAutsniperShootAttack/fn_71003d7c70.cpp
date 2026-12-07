@@ -7,7 +7,7 @@
 #include <string.h>
 
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -163,7 +163,7 @@ static inline CVector2D Project(const CVector3D& v) {
 UnkAimPoint_l3d7c70 fn_71003d7c70(UnkSniperShootAttack_l3d7c70* self, bool* hit_body, CVector2D* out_dir) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
 
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     fn_71011735e8(static_cast<UnkEntity*>(self->owner->field_0x228), g_unk_71016492a8, &m, 0);
     CVector3D up = Normalized(m.m[1], m.m[5], m.m[9]);
     CVector3D dir = Normalized(self->target.x - self->start.x, self->target.y - self->start.y,

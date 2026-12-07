@@ -2,7 +2,7 @@
 // update: resets its state block (+0x146c8), turns the owner, picks the facing from the carrier's (+0x146f0)
 // transform, and sends the facing to the owner's +0x298 and its effect sink. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
@@ -119,8 +119,8 @@ static inline void SetRotation(UnkActor* actor, const CVector3D* angles, bool no
     reinterpret_cast<void (*)(UnkActor*, const CVector3D*, bool)>(actor->vtable[0xd8 / 8])(actor, angles, now);
 }
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 static inline bool IsNearZero(f32 v, f32 eps) {

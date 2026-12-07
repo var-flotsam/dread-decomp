@@ -7,7 +7,7 @@
 
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CAutclastChargeAttack.h"
 #include "game/UnkActor.h"
@@ -77,7 +77,7 @@ void fn_7100663780(UnkRockDiverAI_l663780* self, UnkRockDiverHit_l663780* hit) {
     f32 nx = -hit->normal.x;
     f32 ny = -hit->normal.y;
     f32 nz = -hit->normal.z;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];
@@ -91,7 +91,7 @@ void fn_7100663780(UnkRockDiverAI_l663780* self, UnkRockDiverHit_l663780* hit) {
     else
         angle = acosf(cosine) * 57.29578f;
 
-    const UnkMatrix44& side = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& side = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 sx = side.m[1];
     f32 sy = side.m[5];
     f32 sz = side.m[9];

@@ -90,7 +90,7 @@ void fn_710016f818(UnkEmitter_l16f818* self, u32 n, const UnkSpawnVolume* volume
             self->listeners[i]->vf_0x10(particle);
         if (volume && self->field_0x108.data) {
             self->field_0x108.data[particle] = TransformDirectionByMatrix3x3(
-                reinterpret_cast<const UnkMatrix44&>(volume->matrix), self->field_0x108.data[particle]);
+                reinterpret_cast<const base::math::Matrix44&>(volume->matrix), self->field_0x108.data[particle]);
         }
     }
 }

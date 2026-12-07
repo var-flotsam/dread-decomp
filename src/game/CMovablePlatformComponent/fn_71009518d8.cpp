@@ -1,7 +1,7 @@
 // CMovablePlatformComponent unit: before the platform moves by `delta`, sweeps its collider one step
 // against the player's shape; returns false (and in `out` the move cut short at the hit) when the player is
 // in the way, true otherwise. `out` starts as the full move. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -176,9 +176,9 @@ struct UnkOffset_d5925c {
 };
 
 // The pair test of the two shapes at their transforms, the first one moved by `offset`.
-static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, UnkShape* a, UnkMatrix44* ta, UnkShape* b,
-                                      const UnkMatrix44& tb, UnkOffset_d5925c offset, UnkSweepHit_l9518d8* hit) {
-    return fn_7100d541c0(tester, a, ta, b, const_cast<UnkMatrix44*>(&tb), &offset, hit, false);
+static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, UnkShape* a, base::math::Matrix44* ta, UnkShape* b,
+                                      const base::math::Matrix44& tb, UnkOffset_d5925c offset, UnkSweepHit_l9518d8* hit) {
+    return fn_7100d541c0(tester, a, ta, b, const_cast<base::math::Matrix44*>(&tb), &offset, hit, false);
 }
 
 static inline bool NearZero(f32 v) {
@@ -213,7 +213,7 @@ bool fn_71009518d8(UnkMovablePlatform_l9518d8* self, const CVector3D* delta, CVe
         CVector2D move;
         fn_710007b430(&move, delta);
         UnkSweepHit_l9518d8 hit;
-        UnkMatrix44 from = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
+        base::math::Matrix44 from = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
         from.m[3] -= dir.x;
         from.m[7] -= dir.y;
         from.m[11] -= dir.z;

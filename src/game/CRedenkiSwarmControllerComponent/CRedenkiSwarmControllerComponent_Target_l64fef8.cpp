@@ -2,7 +2,7 @@
 // The player's position (the owner's without a player), lowered while the player is in state 6, or,
 // outside the swarm's area or off a walkable navmesh cell, the position of the player's "damage" collider.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CRedenkiSwarmControllerComponent.h"
@@ -108,7 +108,7 @@ UnkVec3Result fn_710064fef8(UnkSwarmHold_b66a4* self) {
             UnkCollisionContainer* collision = player->collision;
             UnkCollisionObject* collider = fn_71008640a4(collision, &GameManagerIdTable().field_0x1650);
             if (collider) {
-                UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
+                base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
                 pos = UnkVec3Result(m.m[3], m.m[7], m.m[11]);
             }
         }

@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -152,7 +152,7 @@ void fn_71006db88c(UnkVulkranAI_l6db88c* self) {
         params.field_0x3b = 0;
         params.field_0x3d = 0;
         params.field_0x34 = 5;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->xform));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
         f32 x = m.m[2];
         f32 y = m.m[6];
         f32 z = m.m[10];

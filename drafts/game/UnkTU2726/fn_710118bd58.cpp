@@ -8,7 +8,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkPlayer.h"
@@ -23,7 +23,7 @@ struct Unk1_710118bd58 {
     u32 field_0x260;  // 0x260
     f32 field_0x264;  // 0x264
     f32 field_0x268;  // 0x268
-    UnkMatrix44 field_0x26c;  // 0x26c
+    base::math::Matrix44 field_0x26c;  // 0x26c
 };
 
 struct UnkEnvManager_710118bd58 {
@@ -68,11 +68,11 @@ void fn_710118bd58(Unk1_710118bd58* self) {
 
     Unk2_710118bd58* player = reinterpret_cast<Unk2_710118bd58*>(fn_7100dec788(g_unk_7101d47310));
     Transform* xform = &player->field_0x38;
-    const UnkMatrix44& matrix = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(xform));
+    const base::math::Matrix44& matrix = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(xform));
     self->field_0x268 = static_cast<f32>(Sign_710118bd58(matrix.m[2])) * 1.5707964f;
     {
         base::math::CVector3D angle = xform->GetAngle();
-        UnkMatrix44 rotation = fn_7100078fc8(angle);
-        UnkCopyMatrix(&self->field_0x26c, rotation);
+        base::math::Matrix44 rotation = fn_7100078fc8(angle);
+        base::math::CopyMatrix(&self->field_0x26c, rotation);
     }
 }

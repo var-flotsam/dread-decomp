@@ -1,7 +1,7 @@
 // Unit 54 (tools/tu_map.py): blends two transforms by `weight`: each is split into translation,
 // rotation (a quaternion) and scale, translation and scale are interpolated linearly and the
 // rotations normalized-linearly, and the parts are put back together. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -16,7 +16,7 @@ struct UnkPaddedVec3 {
 };
 
 // Splits a transform matrix into translation, rotation and scale.
-void fn_7100077620(const UnkMatrix44* m, UnkPaddedVec3* translation,
+void fn_7100077620(const base::math::Matrix44* m, UnkPaddedVec3* translation,
                    base::math::CVector4D* rotation, UnkPaddedVec3* scale);
 
 inline base::math::CVector3D LerpVec3(const UnkPaddedVec3& a, const UnkPaddedVec3& b, f32 t) {
@@ -27,8 +27,8 @@ inline base::math::CVector3D LerpVec3(const UnkPaddedVec3& a, const UnkPaddedVec
 }
 
 
-inline UnkMatrix44 TranslationMatrix(const base::math::CVector3D& t) {
-    UnkMatrix44 m;
+inline base::math::Matrix44 TranslationMatrix(const base::math::CVector3D& t) {
+    base::math::Matrix44 m;
     m.m[0] = 1.0f;
     m.m[1] = 0.0f;
     m.m[2] = 0.0f;
@@ -48,8 +48,8 @@ inline UnkMatrix44 TranslationMatrix(const base::math::CVector3D& t) {
     return m;
 }
 
-inline UnkMatrix44 RotationMatrix(const base::math::CVector4D& q) {
-    UnkMatrix44 m;
+inline base::math::Matrix44 RotationMatrix(const base::math::CVector4D& q) {
+    base::math::Matrix44 m;
     m.m[0] = 1.0f - 2.0f * (q.y * q.y + q.z * q.z);
     m.m[1] = 2.0f * (q.x * q.y - q.z * q.w);
     m.m[2] = 2.0f * (q.x * q.z + q.y * q.w);
@@ -69,8 +69,8 @@ inline UnkMatrix44 RotationMatrix(const base::math::CVector4D& q) {
     return m;
 }
 
-inline UnkMatrix44 ScaleMatrix(const base::math::CVector3D& s) {
-    UnkMatrix44 m;
+inline base::math::Matrix44 ScaleMatrix(const base::math::CVector3D& s) {
+    base::math::Matrix44 m;
     m.m[0] = s.x;
     m.m[1] = 0.0f;
     m.m[2] = 0.0f;
@@ -90,7 +90,7 @@ inline UnkMatrix44 ScaleMatrix(const base::math::CVector3D& s) {
     return m;
 }
 
-UnkMatrix44 fn_7100078834(const UnkKeyedEntry* entry, const UnkMatrix44* matrix, f32 weight) {
+base::math::Matrix44 fn_7100078834(const UnkKeyedEntry* entry, const base::math::Matrix44* matrix, f32 weight) {
     UnkPaddedVec3 fromTranslation;
     UnkPaddedVec3 toTranslation;
     base::math::UnkVector4D fromRotation;
@@ -98,7 +98,7 @@ UnkMatrix44 fn_7100078834(const UnkKeyedEntry* entry, const UnkMatrix44* matrix,
     base::math::UnkVector4D rotation;
     UnkPaddedVec3 fromScale;
     UnkPaddedVec3 toScale;
-    fn_7100077620((const UnkMatrix44*)entry, &fromTranslation, &fromRotation, &fromScale);
+    fn_7100077620((const base::math::Matrix44*)entry, &fromTranslation, &fromRotation, &fromScale);
     fn_7100077620(matrix, &toTranslation, &toRotation, &toScale);
 
     base::math::CVector3D translation = LerpVec3(fromTranslation, toTranslation, weight);
@@ -114,6 +114,6 @@ UnkMatrix44 fn_7100078834(const UnkKeyedEntry* entry, const UnkMatrix44* matrix,
 
     base::math::CVector3D scale = LerpVec3(fromScale, toScale, weight);
 
-    UnkMatrix44 transform = fn_71000127c8(TranslationMatrix(translation), RotationMatrix(rotation));
+    base::math::Matrix44 transform = fn_71000127c8(TranslationMatrix(translation), RotationMatrix(rotation));
     return fn_71000127c8(transform, ScaleMatrix(scale));
 }

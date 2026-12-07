@@ -3,7 +3,7 @@
 // the owner (slowed with the player's slow motion), updates the tracks and the blend, and when the
 // mode asks for it places the owner on the root track's motion; then notes whether that track's timer
 // runs. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -81,7 +81,7 @@ struct UnkAnimPlacer_l178f24 {
 
 struct UnkAnimOwner_l178f24 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x18];
     u32 flags;  // 0x90
     u8 pad_0x94[0x1f0 - 0x94];
@@ -127,7 +127,7 @@ struct UnkAnimationComponent_l178f24 {
     u8 blend[0x70];         // 0x108
     u8 field_0x178[0x70];   // 0x178
     u8 field_0x1e8[0x70];   // 0x1e8
-    UnkMatrix44 xform;      // 0x258
+    base::math::Matrix44 xform;      // 0x258
     u8 pad_0x298[0x1c];
     f32 name_timer;         // 0x2b4
     CStrId action_sets;     // 0x2b8
@@ -226,7 +226,7 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
             if (it != self->tracks->field_0xc8.End() && *it) {
                 UnkTrack* track = (*it)->field_0x70;
                 if (track && fn_710070d4e8(track)) {
-                    UnkMatrix44 motion = {};
+                    base::math::Matrix44 motion = {};
                     motion.m[15] = 1.0f;
                     motion.m[10] = 1.0f;
                     motion.m[5] = 1.0f;
@@ -235,7 +235,7 @@ void fn_7101178f24(UnkAnimationComponent_l178f24* self, f32 dt) {
                                   reinterpret_cast<UnkIdTableSlots_l178f24*>(&GameManagerIdTable())->field_0xd50.data->Key(),
                                   reinterpret_cast<UnkMtx44_b46a2*>(&motion), 2, fn_710070d89c(track));
                     UnkAnimOwner_l178f24* owner = self->owner;
-                    UnkCopyMatrix(&owner->transform, fn_71000127c8(fn_710002614c(&self->xform), motion));
+                    base::math::CopyMatrix(&owner->transform, fn_71000127c8(fn_710002614c(&self->xform), motion));
                     owner->flags = (owner->flags | 8) & ~g_unk_7172a0ae60;
                     owner->field_0x3c0 = true;
                     owner->field_0x3b0 = true;

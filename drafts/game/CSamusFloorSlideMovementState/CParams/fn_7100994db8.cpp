@@ -5,7 +5,7 @@
 // state with the push, under the game id table's id at +0xfd0 unless `keep` is set. Names and layouts are
 // placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -72,7 +72,7 @@ static_assert(sizeof(UnkDashParams_l994db8) == 0x48, "layout");
 
 struct UnkDashOwner_l994db8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* animation;  // 0x220
 };

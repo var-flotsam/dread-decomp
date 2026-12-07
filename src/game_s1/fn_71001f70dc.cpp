@@ -12,10 +12,10 @@ extern u32 g_unk_716e598d38 __attribute__((visibility("hidden")));
 
 // DirtyFirst: marks the node dirty before the copy, and compares in the other operand order.
 template <bool DirtyFirst>
-static inline void SetMatrixAndTranslation(UnkXformNode* self, const UnkMatrix44* m, const u32& mask) {
+static inline void SetMatrixAndTranslation(UnkXformNode* self, const base::math::Matrix44* m, const u32& mask) {
     Transform* x = self->Xform();
-    const UnkMatrix44* cur = &x->GetMatrix();
-    if ((DirtyFirst ? __builtin_memcmp(m, cur, sizeof(UnkMatrix44)) : __builtin_memcmp(cur, m, sizeof(UnkMatrix44))) == 0)
+    const base::math::Matrix44* cur = &x->GetMatrix();
+    if ((DirtyFirst ? __builtin_memcmp(m, cur, sizeof(base::math::Matrix44)) : __builtin_memcmp(cur, m, sizeof(base::math::Matrix44))) == 0)
         return;
     if (DirtyFirst)
         self->dirty_0xfa = 1;
@@ -28,18 +28,18 @@ static inline void SetMatrixAndTranslation(UnkXformNode* self, const UnkMatrix44
     fn_7100216978(UnkXformNodeSphere(self), &t);
 }
 
-void fn_71001f70dc(UnkXformNode* self, const UnkMatrix44* m) {
+void fn_71001f70dc(UnkXformNode* self, const base::math::Matrix44* m) {
     SetMatrixAndTranslation<false>(self, m, g_unk_716e597848);
 }
 
-void fn_71001fb650(UnkXformNode* self, const UnkMatrix44* m) {
+void fn_71001fb650(UnkXformNode* self, const base::math::Matrix44* m) {
     SetMatrixAndTranslation<false>(self, m, g_unk_716e597ea8);
 }
 
-void fn_7100207d58(UnkXformNode* self, const UnkMatrix44* m) {
+void fn_7100207d58(UnkXformNode* self, const base::math::Matrix44* m) {
     SetMatrixAndTranslation<false>(self, m, g_unk_716e598d20);
 }
 
-void fn_7100209120(UnkXformNode* self, const UnkMatrix44* m) {
+void fn_7100209120(UnkXformNode* self, const base::math::Matrix44* m) {
     SetMatrixAndTranslation<true>(self, m, g_unk_716e598d38);
 }

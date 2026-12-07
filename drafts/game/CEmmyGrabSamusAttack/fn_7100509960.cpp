@@ -1,7 +1,7 @@
 // CEmmyGrabSamusAttack's unit: the attack's update. Base update, the grab state machine stepped with the time
 // scaled by the owner's rate, the owner and the player pulled towards the grab point, and the grab effect kept
 // on the model's point while the player's flag holds. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -40,7 +40,7 @@ struct UnkGrabModelData_l509960 {
 struct UnkGrabActor_l509960 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* field_0x220;
     UnkGrabModelData_l509960* field_0x228;
@@ -49,7 +49,7 @@ struct UnkGrabActor_l509960 {
 
     void Commit() {
         u32 flags = 1;
-        typedef void (*Fn)(UnkGrabActor_l509960*, UnkMatrix44*, u32*);
+        typedef void (*Fn)(UnkGrabActor_l509960*, base::math::Matrix44*, u32*);
         reinterpret_cast<Fn>(vtable[0x118 / 8])(this, &transform, &flags);
         field_0x3b0 = true;
     }
@@ -272,7 +272,7 @@ static inline void UpdateEffect(UnkGrabAttack_l509960* self) {
             return;
     }
 
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

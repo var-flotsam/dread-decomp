@@ -6,7 +6,7 @@
 #include <new>
 
 #include "base/UnkErasedVector.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
@@ -109,7 +109,7 @@ struct UnkCaterzillaMover_l3f78cc {
 
 struct UnkCaterzillaOwner_l3f78cc {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1b8 - 0x78];
     UnkCaterzillaOwnerState_l3f78cc* field_0x1b8;
     u8 pad_0x1c0[0x218 - 0x1c0];
@@ -164,12 +164,12 @@ static inline CVector3D Position(UnkCaterzillaOwner_l3f78cc* owner) {
 }
 
 static inline CVector3D Front(UnkCaterzillaOwner_l3f78cc* owner) {
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     return CVector3D{m.m[2], m.m[6], m.m[10]};
 }
 
 static inline CVector3D Up(UnkCaterzillaOwner_l3f78cc* owner) {
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     return CVector3D{m.m[1], m.m[5], m.m[9]};
 }
 

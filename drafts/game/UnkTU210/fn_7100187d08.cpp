@@ -53,7 +53,7 @@ struct UnkEmitter_l187d08 {
     u8 pad_0x394[4];
     u32* indices;  // 0x398
     u8 pad_0x3a0[0x3f0 - 0x3a0];
-    UnkMatrix44 matrix;  // 0x3f0
+    base::math::Matrix44 matrix;  // 0x3f0
     u8 pad_0x430[0xa];
     bool field_0x43a;
 };

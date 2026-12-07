@@ -2,14 +2,14 @@
 // identity when all angles are tiny). Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkMatrix44 fn_71000793c0(const base::math::CVector3D& translation, const base::math::CVector3D& angle) {
+base::math::Matrix44 fn_71000793c0(const base::math::CVector3D& translation, const base::math::CVector3D& angle) {
     base::math::CVector3D t = translation;
-    UnkMatrix44 move;
+    base::math::Matrix44 move;
     for (int i = 0; i < 16; i++) move.m[i] = 0.0f;
     move.m[15] = 1.0f;
     move.m[10] = 1.0f;
@@ -50,7 +50,7 @@ UnkMatrix44 fn_71000793c0(const base::math::CVector3D& translation, const base::
         m9 = 0.0f;
         m10 = 1.0f;
     }
-    UnkMatrix44 rotation;
+    base::math::Matrix44 rotation;
     rotation.m[15] = 1.0f;
     rotation.m[0] = m0;
     rotation.m[1] = m1;

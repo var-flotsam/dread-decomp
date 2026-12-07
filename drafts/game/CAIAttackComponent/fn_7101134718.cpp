@@ -3,7 +3,7 @@
 // for a hit that asks for it, moved onto the target's height), else upright along its own facing. A move is
 // swept through the collision world first and stops short of what it would hit. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -24,8 +24,8 @@
 using base::reflection::ReflectedObject;
 
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
-base::math::CVector3D RotateVec3ByAngles(const base::math::CVector3D& v, const UnkMatrix44& m);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+base::math::CVector3D RotateVec3ByAngles(const base::math::CVector3D& v, const base::math::Matrix44& m);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 
 struct UnkMatrix44_7100078c9c {
     f32 m[16];
@@ -124,8 +124,8 @@ static inline bool Near(f32 a, f32 b) {
     return a - 0.001f <= b && a + 0.001f >= b;
 }
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;
@@ -230,7 +230,7 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
     UnkTurnOwner_l134718* owner = self->owner;
     base::math::CVector3D pos = owner->xform.GetTranslation();
     base::math::CVector3D angle = owner->xform.GetAngle();
-    base::math::CVector3D forward = RotateVec3ByAngles(g_unk_710164cfb8, *reinterpret_cast<const UnkMatrix44*>(&angle));
+    base::math::CVector3D forward = RotateVec3ByAngles(g_unk_710164cfb8, *reinterpret_cast<const base::math::Matrix44*>(&angle));
     base::math::CVector3D moved = pos;
     base::math::CVector3D turned;
     if (hit) {
@@ -239,7 +239,7 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
         if (hit->to_target_height) {
             if (target->movement)
                 target->movement->vf_0x198(&moved, nullptr, nullptr, 1000.0f);
-            UnkMatrix44 m;
+            base::math::Matrix44 m;
             SetIdentity(&m);
             anim = self->owner->anim;
             if (fn_7101179de0(static_cast<UnkAnimActionSetsOwner*>(anim), reinterpret_cast<void*>(id), TurnKey(),
@@ -253,13 +253,13 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
         turned = angle;
         UnkTurnVec_l134718 fwd(forward.x, forward.y, 0.0f);
         if (fwd.LengthSq() > 1.1920929e-07f) {
-            base::math::CVector3D up3 = RotateVec3ByAngles(g_unk_710164cfd0, *reinterpret_cast<const UnkMatrix44*>(&angle));
+            base::math::CVector3D up3 = RotateVec3ByAngles(g_unk_710164cfd0, *reinterpret_cast<const base::math::Matrix44*>(&angle));
             UnkTurnVec_l134718 up(up3.x, up3.y, 0.0f);
             if (up.LengthSq() != 0.0f) {
                 UnkTurnVec_l134718 f = fwd.Normalized();
                 UnkTurnVec_l134718 u = up.Normalized();
                 UnkTurnVec_l134718 side = Cross(u, f);
-                UnkMatrix44 basis;
+                base::math::Matrix44 basis;
                 fn_71000769f0(&basis, &side, &u, &f, &g_unk_710164cfc4);
                 turned = fn_7100079b18(reinterpret_cast<Transform*>(&basis), angle.z);
             }

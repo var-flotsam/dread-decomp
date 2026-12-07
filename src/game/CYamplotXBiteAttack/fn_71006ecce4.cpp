@@ -5,7 +5,7 @@
 
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -58,7 +58,7 @@ struct UnkBiteAI_l6ecce4 {
 
 struct UnkBiteOwner_l6ecce4 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x240 - 0x1f8];
@@ -81,7 +81,7 @@ struct UnkBiteString_l6ecce4 {
     CRntString* Str() { return reinterpret_cast<CRntString*>(storage); }
 };
 
-static inline CVector3D Translation(const UnkMatrix44& m) {
+static inline CVector3D Translation(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[3];
     v.y = m.m[7];
@@ -90,7 +90,7 @@ static inline CVector3D Translation(const UnkMatrix44& m) {
 }
 
 // The third column of a transform: the direction it faces.
-static inline CVector3D AxisZ(const UnkMatrix44& m) {
+static inline CVector3D AxisZ(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];

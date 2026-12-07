@@ -1,7 +1,7 @@
 // Unit 2510 (collision world): one collider against a shape swept by a 2D offset. Nothing when the
 // collider's bounds miss the sweep's or the offset is zero; otherwise the shape tester runs the sweep,
 // through the caller's filter when one is given. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCollider.h"
 #include "game/UnkShapeFilter_590ac.h"
@@ -51,10 +51,10 @@ struct UnkSweepBox_595a4 {
 
 // The pair test of shape `a` (placed by `ta`) and shape `b` (placed by `tb`), with the sweep's offset handed over
 // as a copy and the filter.
-static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, void* a, void* ta, void* b, const UnkMatrix44& tb,
+static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, void* a, void* ta, void* b, const base::math::Matrix44& tb,
                                       UnkSweepDelta_595a4 delta, UnkShapeFilter_590ac* filter, bool flag) {
     return fn_7100d541c0(tester, static_cast<UnkShape*>(a), ta, static_cast<UnkShape*>(b),
-                         const_cast<UnkMatrix44*>(&tb), &delta, filter, flag);
+                         const_cast<base::math::Matrix44*>(&tb), &delta, filter, flag);
 }
 
 UnkColliderResult fn_7100d595a4(void* a, void* b, UnkCollider* collider, void* c, void* d, void* e, bool flag) {

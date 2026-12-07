@@ -1,7 +1,7 @@
 // CQuetzoaXMultiTargetAttack's unit (tools/tu_map.py unit 960): launches one multi-target projectile. It
 // spawns the projectile's actor definition, aims it from the launch node towards the target, turned by the
 // projectile's spread angle (alternating sides), and starts its movement. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -27,7 +27,7 @@ __attribute__((visibility("hidden"))) extern const u8 g_unk_710164a398[];  // th
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726fa878;      // the projectile's definition
 
 void* fn_710063df28(void* owner);  // refl_FindTyped of "MOVEMENT".
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 
 struct UnkActorDefName_l63d920 {
     u8 pad_0x0[0x10];
@@ -84,7 +84,7 @@ inline f32 DegToRad(f32 deg) {
 void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
     UnkActor* owner = self->owner;
     base::math::CVector3D origin(owner->field_0x44, owner->field_0x54, 0.0f);
-    UnkMatrix44 node = {};
+    base::math::Matrix44 node = {};
     node.m[15] = 1.0f;
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;
@@ -98,9 +98,9 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
     base::math::CVector3D target_pos;
     target_pos = reinterpret_cast<const Transform*>(target->field_0x38)->GetTranslation();
     base::math::CVector3D dir = target_pos - origin;
-    const UnkMatrix44& facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     if (SignOf(facing.m[2]) != SignOf(dir.x)) {
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         dir = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     }
     dir.z = 0.0f;
@@ -137,7 +137,7 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
 
     base::math::CVector3D right = Normalized(Cross(base::math::CVector3D(0.0f, 1.0f, 0.0f), aim));
     base::math::CVector3D up = Normalized(Cross(aim, right));
-    UnkMatrix44 basis;
+    base::math::Matrix44 basis;
     fn_71000769f0(&basis, &right, &up, &aim, g_unk_710164a398);
     base::math::CVector3D angles = fn_7100076acc(reinterpret_cast<const Transform*>(&basis));
     SetAngles(projectile, &angles, true);

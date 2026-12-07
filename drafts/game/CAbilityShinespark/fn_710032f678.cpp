@@ -3,7 +3,7 @@
 // split by whether it points along the actor's facing. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAbilityShinespark.h"
 #include "game/UnkTU1501.h"
 #include "types.h"
@@ -40,7 +40,7 @@ struct UnkMover_l32f678 {
 };
 struct UnkActor_l32f678 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f8 - 0x78];
     UnkFacing_l32f678* field_0x1f8;
     u8 pad_0x200[0x8];

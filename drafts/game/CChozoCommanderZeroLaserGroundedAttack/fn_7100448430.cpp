@@ -2,7 +2,7 @@
 // kind of the object the event names, it sets the attack's state (+0x58) and sends the owner's animation
 // the matching action, turning the owner toward the target first when needed. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -117,7 +117,7 @@ bool fn_7100448430(UnkZeroLaserAttack_l448430* self, UnkEvent_l448430* event) {
         }
         bool right = !(self->owner->field_0x44 > self->target_x);
         f32 dir = right ? 1.0f : -1.0f;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         s32 facing = (m.m[2] > 0.0f) - (m.m[2] < 0.0f);
         s32 wanted = right - (dir < 0.0f);
         if ((f32)facing == (f32)wanted) {

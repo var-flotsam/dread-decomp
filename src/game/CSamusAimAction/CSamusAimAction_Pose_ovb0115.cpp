@@ -1,7 +1,7 @@
 // CSamusAimAction's unit (tools/tu_map.py unit 2209): while the animation (+0xb0, its type's hash at +0x30) is one
 // of two aim animations, the blend space at +0xc0 (a base::animation::CBlendSpace1D) is posed (fn_71000121b0)
 // with an identity matrix and the arguments passed on. Always true. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "types.h"
@@ -26,7 +26,7 @@ struct UnkSamusAimAction_ovb0115 {
     UnkAimBlendSpace_ovb0115* blend;  // 0xc0
 };
 
-void fn_71000121b0(UnkAimBlendSpace_ovb0115* blend, void* a, const UnkMatrix44* m, void* b, void* c, void* d,
+void fn_71000121b0(UnkAimBlendSpace_ovb0115* blend, void* a, const base::math::Matrix44* m, void* b, void* c, void* d,
                    bool flag);
 
 bool fn_7100c9adbc(UnkSamusAimAction_ovb0115* self, void* a, void* b, void* c, void* d, bool flag) {
@@ -34,7 +34,7 @@ bool fn_7100c9adbc(UnkSamusAimAction_ovb0115* self, void* a, void* b, void* c, v
     if (hash == 0x56ffaa4887b8e2e8ull || hash == 0x46cb3337bfed7326ull) {
         UnkAimBlendSpace_ovb0115* blend = self->blend;
         if (blend && fn_710009d50c(blend->GetClass(), fn_71000062ac())) {
-            UnkMatrix44 m = {};
+            base::math::Matrix44 m = {};
             m.m[15] = 1.0f;
             m.m[10] = 1.0f;
             m.m[5] = 1.0f;

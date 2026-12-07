@@ -5,7 +5,7 @@
 // - fn_71003dace0: sets the mover's velocity along the owner's x axis.
 // - fn_71003db6e0: on a state change from 2 to 1, raises a flag of the owner's object at +0x240.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkBehaviorTree.h"
@@ -64,7 +64,7 @@ struct UnkAutsniperFlags_ovb0003 {
 
 struct UnkAutsniperOwner_ovb0003 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1a8];
     void* field_0x220;
     UnkAutsniperTarget_ovb0003* field_0x228;
@@ -88,7 +88,7 @@ void fn_71003dace0(UnkAutsniperAI_ovb0003* self);
 using base::math::CVector3D;
 
 // The matrix's column `i` as a vector.
-static inline CVector3D Column(const UnkMatrix44& m, s32 i) { return {m.m[i], m.m[i + 4], m.m[i + 8]}; }
+static inline CVector3D Column(const base::math::Matrix44& m, s32 i) { return {m.m[i], m.m[i + 4], m.m[i + 8]}; }
 
 static inline f32 Lerp(f32 from, f32 to, f32 t) {
     if (t >= 1.0f)
@@ -136,14 +136,14 @@ void fn_71003dace0(UnkAutsniperAI_ovb0003* self) {
     base::math::CVector4D velocity = {0.0f, 0.0f, 0.0f, 0.0f};
     UnkKraidCreatureVec v = fn_7100d7be08(owner);
     if (v.x * v.x + v.y * v.y + v.z * v.z > 1.0f) {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         CVector3D axis = Column(m, 2);
         f32 d = axis.x * v.x + axis.y * v.y + axis.z * v.z;
         f32 speed = self->blend.params->speed;
         velocity.x = speed;
         if (!(d >= 0.0f))
             velocity.x = -speed;
-        const UnkMatrix44& m2 = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m2 = fn_710002614c(&self->owner->transform);
         if (Dot(Column(m2, 0), {0.0f, 0.0f, 1.0f}) >= 0.0f)
             velocity.x = -velocity.x;
     }

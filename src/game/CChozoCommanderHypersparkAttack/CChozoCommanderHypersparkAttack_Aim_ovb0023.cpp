@@ -6,7 +6,7 @@
 // fn_710042c9e0: whether the target (fn_7100d7c990) is on the side the owner faces, its position led
 // by its velocity or, while the player's ability is in states 3 to 6, offset by its reach.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CAnimationComponent.h"
 #include "game/CChozoCommanderGroundAttack.h"
@@ -48,7 +48,7 @@ void CChozoCommanderHypersparkAttack_GetDirection(UnkHypersparkAttack_ovb0023* s
     if ((self->field_0x58 | 2) == 3) {
         *out = base::math::CVector3D(0.0f, 1.0f, 0.0f);
     } else {
-        const UnkMatrix44& m = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         *out = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     }
 }
@@ -125,7 +125,7 @@ bool CChozoCommanderHypersparkAttack_CanStart(UnkHypersparkAttack3_ovb0023* self
     UnkHypersparkAbility_ovb0023* ability =
         reinterpret_cast<UnkHypersparkAbility_ovb0023*>(fn_7100df554c(g_unk_7101d47310));
     if (ability && fn_7100309568(reinterpret_cast<UnkAbility*>(ability)) - 3 < 4) {
-        f32 side = Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(target->field_0x38)).m[2]);
+        f32 side = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->field_0x38)).m[2]);
         if (ability->field_0x438 != 1)
             side = -side;
         f32 base = target->field_0x44;
@@ -133,5 +133,5 @@ bool CChozoCommanderHypersparkAttack_CanStart(UnkHypersparkAttack3_ovb0023* self
     }
     UnkActor* owner = self->owner;
     x -= owner->field_0x44;
-    return Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2]) == Sign(x);
+    return Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2]) == Sign(x);
 }

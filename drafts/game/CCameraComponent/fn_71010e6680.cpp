@@ -1,7 +1,7 @@
 // Unit 2691 (camera component): casts from a point to the left and right along the camera area's collision
 // shape and reports the width between the two hits and the room ahead and behind in the facing direction.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityGhostAura.h"
@@ -70,7 +70,7 @@ struct UnkCamera_l0e6680 {
 };
 
 static inline UnkFlags Cast(UnkShapeTester_A5_b68* tester, const UnkRay_l0e6680& ray, UnkShape* shape,
-                            const UnkMatrix44& xf, UnkRayHit_l0e6680* hit) {
+                            const base::math::Matrix44& xf, UnkRayHit_l0e6680* hit) {
     return fn_7100d56604(reinterpret_cast<UnkWorld*>(tester), reinterpret_cast<const UnkQueryBox*>(&ray), shape,
                          reinterpret_cast<const UnkMtx34*>(&xf), hit, 2);
 }
@@ -88,7 +88,7 @@ bool fn_71010e6680(UnkCamera_l0e6680* self, const CVector3D* position, const f32
     fn_710007b430(&pos, position);
     UnkShape* shape = collider->shape;
     UnkShapeTester_A5_b68* tester = Tester();
-    UnkMatrix44 xf = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
+    base::math::Matrix44 xf = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
 
     UnkRay_l0e6680 left(pos, -100000.0f);
     UnkRayHit_l0e6680 leftHit;

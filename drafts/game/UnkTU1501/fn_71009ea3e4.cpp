@@ -1,7 +1,7 @@
 // CSamusMovement's unit (unit 1501): while moving sideways faster than a small threshold, casts the
 // movement's capsule from the actor's position along the facing and tells whether it may run along a
 // wall it would meet. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkActor.h"
@@ -159,7 +159,7 @@ bool fn_71009ea3e4(UnkSamusMove_b50a5* move, f32 speed) {
     if (query.result)
         distance = reinterpret_cast<UnkRunNearWallTrack_l9ea3e4*>(query.result)->distance;
 
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38)).m[2];
     f32 sign = (facing > 0.0f) - (facing < 0.0f);
     base::math::CVector3D dir(sign, sign * 0.0f, sign * 0.0f);
 

@@ -3,7 +3,7 @@
 // id table's id at +0xd58), keeps the first hit in `hit` (or clears it on a miss), and places the effect at
 // the node, turned towards the hit point or the segment's end. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CModelUpdaterComponent.h"
@@ -204,7 +204,7 @@ inline void ReleaseRef_l4294d8(Ref& ref) {
 }
 
 // The translation of a transform.
-inline void GetTranslation_l4294d8(const UnkMatrix44& m, base::math::CVector3D& out) {
+inline void GetTranslation_l4294d8(const base::math::Matrix44& m, base::math::CVector3D& out) {
     out = base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
@@ -231,7 +231,7 @@ void fn_71004294d8(UnkBeamAim_l4294d8* self, UnkCollisionHit_ovb0198u* hit) {
     UnkEntity* entity = self->owner->entity;
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
 
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

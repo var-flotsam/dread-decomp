@@ -6,7 +6,7 @@
 // the weights again and sends a request (UnkSpitSend). Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
@@ -81,8 +81,8 @@ static inline bool AimAngle(UnkActor* owner, const UnkAimQuery_l6cbb58& query, f
     f32 nx = dx * inv;
     f32 ny = dy * inv;
     f32 nz = dz * inv;
-    const UnkMatrix44* xform = reinterpret_cast<const UnkMatrix44*>(&owner->field_0x38);
-    const UnkMatrix44& m = fn_710002614c(xform);
+    const base::math::Matrix44* xform = reinterpret_cast<const base::math::Matrix44*>(&owner->field_0x38);
+    const base::math::Matrix44& m = fn_710002614c(xform);
     f32 ax = m.m[1];
     f32 ay = m.m[5];
     f32 az = m.m[9];
@@ -96,7 +96,7 @@ static inline bool AimAngle(UnkActor* owner, const UnkAimQuery_l6cbb58& query, f
         angle = acosf(cosine);
     if (!(angle <= 1.57079637f))
         return false;
-    const UnkMatrix44& m2 = fn_710002614c(xform);
+    const base::math::Matrix44& m2 = fn_710002614c(xform);
     f32 side = nx * m2.m[2] + ny * m2.m[6] + nz * m2.m[10];
     *angle_out = angle;
     *sign_out = static_cast<f32>((side > 0.0f) - (side < 0.0f));

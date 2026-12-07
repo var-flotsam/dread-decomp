@@ -3,7 +3,7 @@
 // and z, and 4 to 6 for the same axes negated. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "types.h"
 
@@ -26,7 +26,7 @@ static inline bool Unsign(s32& axis) {
     }
 }
 
-void fn_7100077ce8(UnkMatrix44* out, const CVector3D* from, const CVector3D* to, s32 aimAxis, s32 upAxis) {
+void fn_7100077ce8(base::math::Matrix44* out, const CVector3D* from, const CVector3D* to, s32 aimAxis, s32 upAxis) {
     CVector3D origin = *from;
     CVector3D target = *to;
     CVector3D dir = target - origin;

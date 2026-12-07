@@ -8,7 +8,7 @@
 
 struct UnkPoolEntry {
     u8 pad_0x0[0x8];
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     UnkSphere sphere_0x48;
     u8 pad_0x98[0x40];
     u32 field_0xd8;
@@ -20,7 +20,7 @@ bool fn_71001eaf3c(char* self, UnkPoolEntry* entry, Transform* x) {
     char* p = reinterpret_cast<char*>(entry);
     if (self + 0x30d48 > p || self + 0x588048 <= p)
         return false;
-    UnkCopyMatrix(&entry->matrix, *reinterpret_cast<const UnkMatrix44*>(x->m));
+    base::math::CopyMatrix(&entry->matrix, *reinterpret_cast<const base::math::Matrix44*>(x->m));
     {
         base::math::CVector3D t = x->GetTranslation();
         fn_7100216978(&entry->sphere_0x48, &t);

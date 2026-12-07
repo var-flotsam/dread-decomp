@@ -4,7 +4,7 @@
 // (count +0xcd8, slots +0xcdc), whose accessor extends the list with empty slots. fn_7100803490 sets
 // the component up after the base step and loads the model at +0xe70; fn_71008036a8 loads, fn_7100803394
 // shows, fn_71008038cc releases and fn_71008035ec clears them. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/CClass.h"
@@ -148,7 +148,7 @@ void CAreaFXComponent_LoadModels(UnkAreaFXSet_ovb0081* self) {
         fn_71001c0968(self->field_0xcd0->field_0x138, 1);
         const base::math::CVector3D& zero = reinterpret_cast<const base::math::CVector3D&>(g_unk_710164779c);
         for (u64 i = 0; i < 400; ++i) {
-            UnkMatrix44 m = fn_71000791a8(zero, zero, zero);
+            base::math::Matrix44 m = fn_71000791a8(zero, zero, zero);
             fn_7100219dd0(g_unk_7101d47300, reinterpret_cast<u64>(self->field_0xcd0), &m, 0, 1, &self->entries[i], 0);
         }
         return;

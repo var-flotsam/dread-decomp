@@ -3,7 +3,7 @@
 // +0x220 exists: reads a distance from the component (fn_71010fc554 when the owner faces +x, else
 // fn_71010fc5fc) and, unless it exceeds the limit at +0x4c, sends the sub-object a two (refl_EmitU32
 // written out, for its stack slots) and sets the flag. Names are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -41,7 +41,7 @@ void fn_7100494210(UnkDeflector_b58* self, f32 dt) {
     if (!target || self->field_0x48)
         return;
     f32 distance = 0.0f;
-    if (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2] >= 0.0f) {
+    if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2] >= 0.0f) {
         fn_71010fc554(component, &distance);
         if (!(distance <= self->field_0x4c))
             return;

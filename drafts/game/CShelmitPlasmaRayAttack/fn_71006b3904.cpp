@@ -3,7 +3,7 @@
 // with the Shelmit AI present it then picks the first state (1, 2, 7 or 8) from the AI's mode and the target's
 // side, sending the matching action to the class. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityGhostAura.h"
@@ -178,7 +178,7 @@ start:
     self->field_0x70 = 0;
     self->field_0x71 = 0;
     self->field_0x72 = 0;
-    const UnkMatrix44& m = owner->xform.GetMatrix();
+    const base::math::Matrix44& m = owner->xform.GetMatrix();
     self->up.x = m.m[1];
     self->up.y = m.m[5];
     self->up.z = m.m[9];
@@ -216,7 +216,7 @@ start:
             f32 dx = target->field_0x44 - owner->xform.m[0][3];
             f32 dy = target->field_0x54 - owner->xform.m[1][3];
             f32 dz = target->field_0x64 - owner->xform.m[2][3];
-            const UnkMatrix44& fm = owner->xform.GetMatrix();
+            const base::math::Matrix44& fm = owner->xform.GetMatrix();
             f32 d = dx * fm.m[2] + dy * fm.m[6] + dz * fm.m[10];
             b = fn_7101178e6c(static_cast<UnkTakumakuComponent*>(track), 0xc);
             behind = d < 0.0f;
@@ -237,7 +237,7 @@ start:
                                                              &g_action_blend_time_default, &g_anim_time_ref_start, &mask3);
             }
             if (sent) {
-                const UnkMatrix44& m2 = self->owner->xform.GetMatrix();
+                const base::math::Matrix44& m2 = self->owner->xform.GetMatrix();
                 const UnkPlasmaRayKey_l6b3904* key = m2.m[2] >= 0.0f ? &g_unk_710164a6d0 : &g_unk_710164a6dc;
                 u32 k0 = reinterpret_cast<const u32*>(key)[0];
                 u32 k1 = reinterpret_cast<const u32*>(key)[1];

@@ -1,7 +1,7 @@
 // CCharacterMovement (unit 1445): resets a movement state from a set of parameters: the start value,
 // the parameters (kept twice, as given and as current), a zeroed offset and an identity transform.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -72,7 +72,7 @@ struct UnkMoveState_l978aa8 {
     UnkMoveParams_l978aa8 field_0x4;
     base::math::CVector3D field_0x60;
     base::math::CVector3D field_0x6c;
-    UnkMatrix44 field_0x78;
+    base::math::Matrix44 field_0x78;
     UnkMoveParams_l978aa8 field_0xb8;
     bool field_0x114;
     bool field_0x115;
@@ -89,7 +89,7 @@ void fn_7100978aa8(UnkMoveState_l978aa8* self, const UnkMoveSource_l978aa8* sour
     self->field_0x60.z = 0.0f;
     self->field_0x60.y = 0.0f;
     self->field_0x60.x = 0.0f;
-    self->field_0x78 = UnkMatrix44{};
+    self->field_0x78 = base::math::Matrix44{};
     self->field_0x78.m[15] = 1.0f;
     self->field_0x78.m[10] = 1.0f;
     self->field_0x78.m[5] = 1.0f;

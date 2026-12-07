@@ -5,7 +5,7 @@
 // more saved GPR, two fewer saved FP registers) and does not merge the two band compares into one ccmp.
 #include "../../../src/game_5821e4/CAttackDtor.h"
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -151,7 +151,7 @@ bool fn_7100495a84(UnkGlaiveAttack_l495a84* self, const UnkGlaiveEvent_l495a84* 
             break;
         if (!self->owner->field_0x220)
             break;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         f32 fx = m.m[2];
         f32 fy = m.m[6];
         f32 fz = m.m[10];

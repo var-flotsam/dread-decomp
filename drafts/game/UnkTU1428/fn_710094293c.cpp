@@ -5,7 +5,7 @@
 // layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAssignedSlot.h"
@@ -45,7 +45,7 @@ struct UnkBallBone_293c {
         return reinterpret_cast<const base::reflection::CClass* (*)(UnkBallBone_293c*)>(vtable[0])(this);
     }
 };
-void fn_71002e28d0(UnkBallBone_293c* self, const UnkMatrix44* m);
+void fn_71002e28d0(UnkBallBone_293c* self, const base::math::Matrix44* m);
 
 struct UnkBallComponent_293c {
     void** vtable;
@@ -222,7 +222,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
 
     if (!fn_7100df5a4c(g_unk_7101d47310)) {
         UnkBallBone_293c* control = FindBone(self);
-        UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(angles));
+        base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(angles));
         fn_71002e28d0(control, &rotation);
         fn_71002d60c4(reinterpret_cast<UnkLegNode*>(control), 1.0f);
     }

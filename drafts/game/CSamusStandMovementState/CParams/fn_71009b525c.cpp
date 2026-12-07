@@ -3,7 +3,7 @@
 // While a stand-reposition track plays, asks the animation (vtable slot 0x2e8) for its two tracks:
 // unless both are set and under 120, a set first track under 60 gives the rate (60 less its value,
 // against the owner's facing). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CSamusMovementState/CParams.h"
@@ -156,7 +156,7 @@ void fn_71009b525c(UnkStandState_l9b525c* self, const u64* event) {
         return;
     if (first.IsSet() && first.time < 60.0f) {
         f32 left = 60.0f - first.time;
-        f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2];
+        f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2];
         s32 sign = (facing > 0.0f) - (facing < 0.0f);
         self->turn = -(left * sign);
     }

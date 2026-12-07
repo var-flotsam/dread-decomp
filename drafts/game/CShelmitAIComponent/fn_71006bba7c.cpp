@@ -6,7 +6,7 @@
 
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -38,9 +38,9 @@ static inline Transform* Xform(UnkActor* actor) {
 
 // Where an actor is: its model's root node when it has one (its transform read into `m`), otherwise its
 // own translation.
-static inline base::math::CVector3D Position(UnkActor* actor, UnkMatrix44& m) {
+static inline base::math::CVector3D Position(UnkActor* actor, base::math::Matrix44& m) {
     base::math::CVector3D pos = Xform(actor)->GetTranslation();
-    UnkCopyMatrix(&m, g_unk_7101a1a680);
+    base::math::CopyMatrix(&m, g_unk_7101a1a680);
     if (UnkEntity* entity = static_cast<UnkEntity*>(actor->field_0x228)) {
         u64 key = BagKey(0xd58).data->Key();
         if (fn_71011735e8(entity, &key, &m, 0))
@@ -59,7 +59,7 @@ void fn_71006bba7c(UnkShelmitTurnAI_l6bba7c* self, UnkWeakTarget* target) {
     if (!animation || !other)
         return;
 
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     base::math::CVector3D to = Position(other, m);
     base::math::CVector3D from = Position(self->owner, m);
     f32 dx = to.x - from.x;

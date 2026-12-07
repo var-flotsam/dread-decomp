@@ -3,7 +3,7 @@
 // the render manager's layer (inside a resource context naming a second path when one is given), and
 // the new model takes the owner's scale, visibility and a bone's height. Returns whether a model was
 // made. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkResKey.h"
 #include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
@@ -65,7 +65,7 @@ UnkModel* fn_7100ecaa8c(UnkResourceCache_ca4ec* self, const CFilePathStrId* path
 
 struct UnkBoneOwner;
 s32 fn_71001c14fc(UnkBoneOwner* self, const u64* id);
-bool fn_71001c1c70(UnkBoneOwner* self, u32 index, UnkMatrix44* out);
+bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out);
 
 __attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164d0a4;  // the scale of one
 void fn_71001435f0(UnkModel* model, const base::math::CVector3D* scale);
@@ -200,7 +200,7 @@ static inline s32 FindBone(UnkBoneOwner* bones, const CStrId& id) {
     return fn_71001c14fc(bones, &key);
 }
 
-static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     for (int i = 0; i < 16; ++i)
         m->m[i] = 0.0f;
     for (int i = 3; i >= 0; --i)
@@ -252,7 +252,7 @@ bool fn_7101171a08(UnkModelUpdater_ovb0032* updater, const void* path, const CRn
         const CStrId& bone_id = HeightBoneId_l171a08();
         s32 index = FindBone(m->bones, bone_id);
         if (index != -1) {
-            UnkMatrix44 bone;
+            base::math::Matrix44 bone;
             SetIdentity(&bone);
             fn_71001c1c70(self->model->bones, index, &bone);
             self->height = -bone.m[7];

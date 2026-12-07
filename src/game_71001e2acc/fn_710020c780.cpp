@@ -155,7 +155,7 @@ void fn_71002098a4(UnkUpdater_710020c780* self) {
         cast = fn_710009d50c(obj->refl_GetDynamicClass(), fn_71001b122c()) ? obj : nullptr;
     fn_71001c3474(source, cast);
     UnkTransform_71002098a4 t = fn_710007916c(UnkVector3_71002098a4(1.5f, 1.5f, 1.0f));
-    fn_710019c474(self->field_0x108->field_0x78, reinterpret_cast<const UnkMatrix44*>(&t));
+    fn_710019c474(self->field_0x108->field_0x78, reinterpret_cast<const base::math::Matrix44*>(&t));
     fn_710019c564(self->field_0x108->field_0x78, self->field_0x118, self->field_0x11c, self->field_0x120,
                   self->field_0x124);
 }

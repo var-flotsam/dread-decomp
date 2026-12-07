@@ -4,7 +4,7 @@
 // bone control's angle. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -71,7 +71,7 @@ static_assert(__builtin_offsetof(UnkPrevMovement_7aa4, field_0x51a5) == 0x51a5, 
 
 struct UnkMorphBallActor_7aa4 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x208 - 0x78];
     UnkPrevMovement_7aa4* movement;  // 0x208
     u8 pad_0x210[0x220 - 0x210];
@@ -105,7 +105,7 @@ struct UnkBoneControl_7aa4 {
         return reinterpret_cast<const base::reflection::CClass* (*)(UnkBoneControl_7aa4*)>(vtable[0])(this);
     }
 };
-void fn_71002e28d0(UnkBoneControl_7aa4* self, const UnkMatrix44* m);
+void fn_71002e28d0(UnkBoneControl_7aa4* self, const base::math::Matrix44* m);
 
 struct UnkProjected_7aa4 : CVector2D {
     explicit UnkProjected_7aa4(const CVector3D& v) { fn_710007b430(this, &v); }
@@ -134,7 +134,7 @@ inline void ResetBoneControl(UnkMorphBallMovement_7aa4* self) {
         fn_71002d57ac(self->owner->animation->field_0x40, g_unk_71727394b0));
     if (bone && !fn_710009d50c(bone->vf_0x0(), fn_71002e2544()))
         bone = nullptr;
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(angle));
+    base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(angle));
     fn_71002e28d0(bone, &rotation);
     fn_71002d60c4(reinterpret_cast<UnkLegNode*>(bone), 1.0f);
 }
@@ -154,7 +154,7 @@ void fn_7100947aa4(UnkMorphBallMovement_7aa4* self, UnkMorphBallActor_7aa4* acto
                 if (query.result) {
                     const UnkVelocityTweak_7aa4* tweak = reinterpret_cast<UnkVelocityTweak_7aa4*>(query.result);
                     if (tweak->use_facing) {
-                        const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+                        const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
                         v.x = m.m[2];
                         v.y = m.m[6];
                         v.z = m.m[10];

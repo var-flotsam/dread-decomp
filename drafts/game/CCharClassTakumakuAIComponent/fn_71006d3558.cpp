@@ -1,7 +1,7 @@
 // CCharClassTakumakuAIComponent: picks the actor's AI state from its frozen, attack, animation-track
 // (crazy and push tracks) and Takumaku AI components, and the other actor's melee component.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttackComponent.h"
@@ -73,7 +73,7 @@ u32 fn_71006d3558(UnkTakumakuAIState* self, UnkTakumakuActor* actor, UnkTakumaku
             f32 dx = other->field_0x44 - pos.x;
             f32 dy = other->field_0x54 - pos.y;
             f32 dz = other->field_0x64 - pos.z;
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
             f32 dot = dx * m.m[2] + dy * m.m[6] + dz * m.m[10];
             if (!(dot < -0.001f) && !fn_71006d6144(ai))
                 return 2;

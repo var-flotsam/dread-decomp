@@ -3,7 +3,7 @@
 // two animations by whether the target lies on the side the owner faces and sends it with mode 0 (UnkSpitSend,
 // src/game_s2/UnkSpitSend.h). Returns 2 while running, 5 when done. Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkActor.h"
@@ -39,7 +39,7 @@ start:
         return 2;
 
     UnkActor* target = fn_7100d7c990(self->owner);
-    f32 facing = Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2]);
+    f32 facing = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2]);
     f32 side = Sign(target->field_0x44 - self->owner->field_0x44);
     if (facing == side) {
         self->anim = 0x1720955b012a5867;

@@ -3,7 +3,7 @@
 // toward the end placement and ends when the time is up. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/tunable/CTunable.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -191,7 +191,7 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
         field_a = self->field_0x590 + field_a;
         a = base::math::CVector3D(self->offset.x + a.x, self->offset.y + a.y, self->offset.z + a.z);
         b = base::math::CVector3D(self->offset.x + b.x, self->offset.y + b.y, self->offset.z + b.z);
-        UnkMatrix44 rot = fn_7100078fc8(self->angles);
+        base::math::Matrix44 rot = fn_7100078fc8(self->angles);
         a = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &a);
         b = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &b);
         bool add_offset = true;
@@ -206,7 +206,7 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
                     if (self->field_0x510 == *fn_7101177ae8(animation, 0xf4061ff25a2163d6ull)) {
                         if (!fn_710117b348(animation,
                                            CCharClassCameraIgnoreDC_FloorOffsetUpdateTrack::refl_GetClass())) {
-                            UnkMatrix44 m = {};
+                            base::math::Matrix44 m = {};
                             m.m[15] = 1.0f;
                             m.m[10] = 1.0f;
                             m.m[5] = 1.0f;
@@ -234,7 +234,7 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
             b = base::math::CVector3D(self->floor_offset.x + b.x, self->floor_offset.y + b.y, self->floor_offset.z + b.z);
         }
         if (self->owner) {
-            UnkMatrix44 owner_rot = fn_7100078fc8(self->owner->def->angle);
+            base::math::Matrix44 owner_rot = fn_7100078fc8(self->owner->def->angle);
             base::math::CVector3D p = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&owner_rot), &a);
             self->pos = p;
             UnkAnimCamDef_l0e9324* def = self->owner->def;

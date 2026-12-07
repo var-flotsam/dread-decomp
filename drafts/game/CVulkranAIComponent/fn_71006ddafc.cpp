@@ -5,7 +5,7 @@
 // and hands the component its speed, direction and owner. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -40,7 +40,7 @@ CStrId* fn_71006daba0(UnkVulkranParams_l6ddafc* params);
 
 struct UnkVulkranOwner_l6ddafc {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38: the position is its translation
+    base::math::Matrix44 transform;  // 0x38: the position is its translation
 
     base::math::CVector3D Position() const { return base::math::CVector3D(transform.m[3], transform.m[7], transform.m[11]); }
 };
@@ -140,7 +140,7 @@ bool fn_71006ddafc(UnkVulkranAI_l6ddafc* self, f32 speed, f32 angle, f32 field_0
     UnkVulkranOwner_l6ddafc* owner = self->owner;
     base::math::CVector3D pos = owner->Position();
     f32 distance = self->params->spawn_distance;
-    const UnkMatrix44& m = fn_710002614c(&owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->transform);
     base::math::CVector3D ahead(distance * m.m[1], distance * m.m[5], distance * m.m[9]);
     pos.x += ahead.x;
     pos.y += ahead.y;

@@ -2,7 +2,7 @@
 // death direction, then places and turns the death effects of the unit's table (at the death position or
 // at the owner plus an offset), tinting "deathparticles_melee" by the player's best suit.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "game/CFXComponent.h"
@@ -133,7 +133,7 @@ void fn_710110ed94(UnkDeathAI_l10ed94* self) {
     base::math::CVector3D dir = self->direction;
     base::math::CVector3D up(0.0f, 0.0f, 1.0f);
     base::math::CVector3D side = Cross(dir, up);
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     fn_71000769f0(&m, &side, &dir, &up, g_unk_710164cf5c);
     base::math::CVector3D angle = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
 

@@ -4,13 +4,13 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkQuatRet_b0172.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkQuatRet_b0172 MatrixToQuaternion(const UnkMatrix44* mat) {
+UnkQuatRet_b0172 MatrixToQuaternion(const base::math::Matrix44* mat) {
     UnkQuatRet_b0172 q;
     const f32* m = mat->m;
     f32 m00 = m[0], m11 = m[5];

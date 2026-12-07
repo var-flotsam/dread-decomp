@@ -2,7 +2,7 @@
 // into the frame's vertex buffer, with a per-particle texture angle, colour and texture pivot. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkTU210.h"
 #include "game/UnkTU54.h"
@@ -52,7 +52,7 @@ struct UnkEmitter_l176528 {
     u32 count;  // 0x390
     u32* indices;  // 0x398
     u8 pad_0x3a0[0x50];
-    UnkMatrix44 field_0x3f0;
+    base::math::Matrix44 field_0x3f0;
     u8 pad_0x430[0xa];
     bool field_0x43a;
 };

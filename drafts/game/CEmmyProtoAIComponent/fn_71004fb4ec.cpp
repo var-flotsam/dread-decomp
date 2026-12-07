@@ -2,7 +2,7 @@
 // On: closes the tutorial, drops the camera slot at +0xee8 of the id table, pushes the player along its facing
 // and blocks twelve inputs. Off: marks a CEmmyFloorSlideCameraCtrl as done, hooks the game manager, returns to
 // "CAM_Default" with slow motion and a sound fade, and releases the player. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -100,7 +100,7 @@ void fn_71004fb4ec(UnkEmmyProtoAI_l4fb4ec* self, bool on) {
         UnkForcedMovementTarget_A5_b68* movement = player->movement;
         if (!movement || !player->input)
             return;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(player->transform));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
         base::math::CVector3D facing;
         facing.x = m.m[2];
         facing.y = m.m[6];

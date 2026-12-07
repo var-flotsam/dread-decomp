@@ -6,7 +6,7 @@
 #include <string>
 
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/timeline/CEvent.h"
 #include "game/CAutsharpAIComponent.h"
@@ -88,8 +88,8 @@ static inline f32 RandomRange(f32 lo, f32 hi) {
     return r * (hi - lo) + lo;
 }
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
@@ -130,7 +130,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     params.field_0x39 = 0;
     params.field_0x3b = 0;
     params.field_0x3d = 0;
-    const UnkMatrix44& m = Matrix(self->owner);
+    const base::math::Matrix44& m = Matrix(self->owner);
     params.dir.value = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     params.dir.set = true;
     params.scale.value = 1.0f;
@@ -146,7 +146,7 @@ void fn_71006cd5c8(UnkSwifterAI_l6cd5c8* self) {
     move.field_0x3d = 1;
     move.scale.value = 1.0f;
     move.scale.set = true;
-    const UnkMatrix44& n = Matrix(self->owner);
+    const base::math::Matrix44& n = Matrix(self->owner);
     move.dir.value = base::math::CVector3D(n.m[2], n.m[6], n.m[10]);
     move.dir.set = true;
     auto* movement = static_cast<UnkSwifterMovement_l6cd5c8*>(self->owner->field_0x218);

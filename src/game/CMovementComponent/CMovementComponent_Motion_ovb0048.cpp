@@ -6,7 +6,7 @@
 // blend toward a target (fn_71010d432c), the reset from a transform (fn_71010d45b8, fn_71010d2f84)
 // and a sideways vector (fn_71010d252c). Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/CClass.h"
@@ -188,7 +188,7 @@ struct UnkFloorRef_ovb0048 {
 struct alignas(8) UnkMotion_ovb0048 {
     u8 data[0x70];
     UnkMotion_ovb0048() { fn_71007142e8(reinterpret_cast<UnkStruct_71007142e8*>(this)); }
-    const UnkMatrix44& Matrix() const { return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(this)); }
+    const base::math::Matrix44& Matrix() const { return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(this)); }
 };
 
 struct UnkMoveOwner_ovb0048 {
@@ -197,7 +197,7 @@ struct UnkMoveOwner_ovb0048 {
     u8 pad_0x94[0x220 - 0x94];
     UnkAnimationComponent* animation;  // 0x220
 
-    const UnkMatrix44& Matrix() const { return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&xform)); }
+    const base::math::Matrix44& Matrix() const { return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&xform)); }
 };
 
 struct UnkMovement2_ovb0048 {
@@ -215,7 +215,7 @@ void fn_71010d14e4(UnkMovement2_ovb0048* self, const UnkFloorRef_ovb0048* floor,
 }
 
 base::math::CVector3D fn_71010d2b08(UnkMovement2_ovb0048* self) {
-    const UnkMatrix44& m = self->owner->Matrix();
+    const base::math::Matrix44& m = self->owner->Matrix();
     base::math::CVector3D v(m.m[2], m.m[6], m.m[10]);
     if (UnkAnimationComponent* animation = self->owner->animation) {
         UnkMotion_ovb0048 motion;
@@ -229,8 +229,8 @@ void fn_71010d2c5c(UnkMovement2_ovb0048* self, base::math::CVector3D* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     UnkMotion_ovb0048 motion;
     fn_7101179d08(animation, reinterpret_cast<UnkStruct_71007142e8*>(&motion), &g_unk_717270ec68);
-    const UnkMatrix44& a = self->owner->Matrix();
-    UnkMatrix44 r = fn_71000127c8(a, motion.Matrix());
+    const base::math::Matrix44& a = self->owner->Matrix();
+    base::math::Matrix44 r = fn_71000127c8(a, motion.Matrix());
     *out = base::math::CVector3D(r.m[2] >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f);
 }
 
@@ -246,8 +246,8 @@ bool fn_71010d2b9c(UnkMovement2_ovb0048* self, base::math::CVector3D* out) {
         return false;
     UnkMotion_ovb0048 motion;
     fn_7101179d08(animation, reinterpret_cast<UnkStruct_71007142e8*>(&motion), &g_unk_717270ebf0);
-    const UnkMatrix44& a = self->owner->Matrix();
-    UnkMatrix44 r = fn_71000127c8(a, motion.Matrix());
+    const base::math::Matrix44& a = self->owner->Matrix();
+    base::math::Matrix44 r = fn_71000127c8(a, motion.Matrix());
     *out = base::math::CVector3D(r.m[2] >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f);
     return true;
 }
@@ -556,7 +556,7 @@ void CMovementComponent_SetPositionAndAngleFromXform(UnkResetMovement_ovb0048* s
     }
     if (*what & 2) {
         self->angle = xform->GetAngle();
-        const UnkMatrix44& m = xform->GetMatrix();
+        const base::math::Matrix44& m = xform->GetMatrix();
         base::math::CVector3D dir(m.m[2], m.m[6], m.m[10]);
         self->vtable->vf_0x208(self, &dir);
     }
@@ -595,7 +595,7 @@ struct UnkBlendStep_ovb0048 {
 // A transform assigned word by word.
 static inline void AssignXform(const Transform& src, Transform* dst) {
     if (&src != dst) {
-        UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(dst->m), *reinterpret_cast<const UnkMatrix44*>(src.m));
+        base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(dst->m), *reinterpret_cast<const base::math::Matrix44*>(src.m));
         dst->angle = src.angle;
         dst->scale = src.scale;
         dst->flags = src.flags;
@@ -655,7 +655,7 @@ void fn_71010d2f84(UnkResetMovement2_ovb0048* self, bool) {
     self->step = UnkBlendStep_ovb0048();
 }
 
-base::math::CVector3D fn_7100714d78(const Transform* self, const UnkMatrix44* m);
+base::math::CVector3D fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
 
 struct UnkWeightedXform_ovb0048 {
     u8 pad_0x0[0x6c];
@@ -667,7 +667,7 @@ struct UnkBlender_ovb0048;
 // The speed that takes `from` (moved by the motion `target` gives through `m`) to `to` over the
 // motion's time (at most `max_time`).
 UnkBlendStep_ovb0048 fn_71010d432c(UnkBlender_ovb0048* self, f32 max_time, const UnkWeightedXform_ovb0048* target,
-                                   const base::math::CVector3D* from, const UnkMatrix44* m, const base::math::CVector3D* to) {
+                                   const base::math::CVector3D* from, const base::math::Matrix44* m, const base::math::CVector3D* to) {
     UnkBlendStep_ovb0048 r;
     f32 t = target->time;
     if (t > 1.1920929e-7f) {

@@ -3,7 +3,7 @@
 // a side search from it toward the hit must hold. Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -178,7 +178,7 @@ static inline bool CanReachBelow(UnkYamplotXAI_l6f23c0* self, bool ok) {
         fn_710007b430(&to, &query.hit.point);
         CVector2D dir_a;
         fn_710007b430(&dir_a, &movement->field_0x58);
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
         CVector2D dir_b;
         fn_710007b430(&dir_b, &static_cast<const CVector3D&>(CVector3D{m.m[2], m.m[6], m.m[10]}));
         bool found = fn_710035e8d8(follower, &movement->field_0x974, &to, &dir_a, &dir_b, flag, &point, &out7, 0.0f,

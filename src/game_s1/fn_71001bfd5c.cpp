@@ -8,13 +8,13 @@ struct UnkXformFollower {
     u8 pad_0x0[0x20];
     UnkSphere sphere_0x20;
     u8 pad_0x70[0x34];
-    UnkMatrix44 matrix;  // 0xa4
+    base::math::Matrix44 matrix;  // 0xa4
 };
 
 void PassXformTranslationToSphereOnMatrixChange(UnkXformFollower* self, Transform* x) {
-    if (__builtin_memcmp(&x->GetMatrix(), &self->matrix, sizeof(UnkMatrix44)) == 0)
+    if (__builtin_memcmp(&x->GetMatrix(), &self->matrix, sizeof(base::math::Matrix44)) == 0)
         return;
     base::math::CVector3D t = x->GetTranslation();
     fn_7100216978(&self->sphere_0x20, &t);
-    UnkCopyMatrix(&self->matrix, x->GetMatrix());
+    base::math::CopyMatrix(&self->matrix, x->GetMatrix());
 }

@@ -2,7 +2,7 @@
 // identity matrix (g_unk_7101a1a680) in the graphics system and hands over its single item or,
 // without one, the non-null items of a pointer list, first to last, with the last argument set.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkGlobal_710b372a98.h"
 #include "game/UnkTU259.h"
 #include "types.h"
@@ -25,7 +25,7 @@ void fn_71001c47c0(UnkGfxSubmitIdentity* self) {
     UnkGlobal_710b372a98* gfx = g_unk_710b372a98;
     UnkGfxItemPtrList* list = self->list;
     void* single = self->single;
-    *reinterpret_cast<const UnkMatrix44**>(gfx->pad_0x0 + 0x317ab28) = &g_unk_7101a1a680;
+    *reinterpret_cast<const base::math::Matrix44**>(gfx->pad_0x0 + 0x317ab28) = &g_unk_7101a1a680;
     if (single) {
         fn_71001d0638(gfx, single, nullptr, 1);
         return;

@@ -3,7 +3,7 @@
 // from the camera's field of view and the viewport's aspect. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU311.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -14,7 +14,7 @@ struct UnkMat4f {
 
 struct UnkFlipState_b0151;
 
-UnkMatrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far);
+base::math::Matrix44 MakeOrthoProjectionMatrixZeroToOne(f32 left, f32 right, f32 bottom, f32 top, f32 near, f32 far);
 UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
 void fn_710015bf00(bool keep, UnkFlipState_b0151* state);
 void fn_710015bef0(UnkMat4f* m, f32 value);

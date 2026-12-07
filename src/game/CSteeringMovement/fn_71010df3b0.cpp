@@ -1,7 +1,7 @@
 // CSteeringMovement's unit (tools/tu_map.py unit 2690): moves the owner's transform along the steering
 // direction (+0x40) at the speed (+0x7c) for the time step, and marks the transform changed (+0x3b0).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
 struct UnkSteeringVec3_l0df3b0 {
@@ -18,7 +18,7 @@ struct UnkSteeringVec3_l0df3b0 {
 
 struct UnkSteeringOwner_l0df3b0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38: the translation is m[3], m[7], m[11]
+    base::math::Matrix44 xform;  // 0x38: the translation is m[3], m[7], m[11]
     u8 pad_0x78[0x3b0 - 0x78];
     bool xform_changed;  // 0x3b0
 

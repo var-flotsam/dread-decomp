@@ -1,7 +1,7 @@
 // CColliderTriggerComponent unit (tools/tu_map.py unit 1564): collects the entities the trigger's collider
 // overlaps, either through the collision tree or, against the player only, by testing the player's
 // colliders one by one. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -214,7 +214,7 @@ void fn_7100a4bd54(UnkColliderTrigger_a4bd54* self, UnkTriggerOverlapList_a4bd54
                 UnkTriggerContact_a4bd54 contact;
                 UnkShapeTester_A5_b68* tester = Tester();
                 void* ownerA = self->collider->owner;
-                UnkMatrix44 ta = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->collider));
+                base::math::Matrix44 ta = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->collider));
                 UnkColliderResult result =
                     fn_7100d51368(tester, ownerA, &ta, other->owner, fn_7100d36a2c(reinterpret_cast<UnkShape*>(other)),
                                   reinterpret_cast<UnkShapeFilter_ovb0107*>(&contact), 0);

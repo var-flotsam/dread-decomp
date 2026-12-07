@@ -1,7 +1,7 @@
 // CYamplotXAIComponent's unit: whether the owner's collision object is clear of the world: builds a 2D box
 // shape from the object's bounds, placed at its position, and asks the collision tree whether anything
 // overlaps it. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkCollisionRecord.h"
@@ -46,7 +46,7 @@ struct UnkBoundsObject_l6efe18 {
 struct UnkCollisionShape {
     u8 data[0xc0];
 };
-void fn_7100d5e260(UnkCollisionShape* shape, const UnkMatrix44* xf, const UnkBox2_l6efe18* box);
+void fn_7100d5e260(UnkCollisionShape* shape, const base::math::Matrix44* xf, const UnkBox2_l6efe18* box);
 
 struct UnkOwnerSub_l6efe18 {
     u8 pad_0x0[0x3c8];
@@ -65,7 +65,7 @@ struct UnkYamplot_l6efe18 {
     UnkOwner_l6efe18* owner;
 };
 
-static inline void SetIdentity(UnkMatrix44& m) {
+static inline void SetIdentity(base::math::Matrix44& m) {
     for (f32& v : m.m)
         v = 0.0f;
     m.m[15] = 1.0f;
@@ -77,11 +77,11 @@ static inline void SetIdentity(UnkMatrix44& m) {
 bool fn_71006efe18(UnkYamplot_l6efe18* self) {
     UnkCollisionObject* object = fn_71008640a4(self->owner->field_0x2a0, &g_unk_717270c498);
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
-    UnkMatrix44 placement;
+    base::math::Matrix44 placement;
     SetIdentity(placement);
     CVector2D lo, hi;
     {
-        UnkMatrix44 at = fn_7100d36a2c(reinterpret_cast<UnkShape*>(object));
+        base::math::Matrix44 at = fn_7100d36a2c(reinterpret_cast<UnkShape*>(object));
         placement.m[3] = at.m[3];
         placement.m[7] = at.m[7];
         placement.m[11] = at.m[11];
@@ -98,7 +98,7 @@ bool fn_71006efe18(UnkYamplot_l6efe18* self) {
     UnkBox2_l6efe18 box = {lo.x, lo.y, hi.x, hi.y};
     UnkCollisionShape shape;
     fn_7100d5e260(&shape, &placement, &box);
-    UnkMatrix44 identity;
+    base::math::Matrix44 identity;
     SetIdentity(identity);
     bool hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, self->owner->field_0x218->field_0x3c8, reinterpret_cast<UnkShape*>(&shape),
                              reinterpret_cast<const UnkMtx44*>(&identity), nullptr, 0);

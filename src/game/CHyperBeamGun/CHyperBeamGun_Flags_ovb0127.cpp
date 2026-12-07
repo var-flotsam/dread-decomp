@@ -14,7 +14,7 @@
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2562.h"
 #include "types.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkNoArg.h"
 #include "game_s2/WeakHandle.h"
 

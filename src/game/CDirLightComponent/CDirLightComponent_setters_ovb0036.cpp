@@ -4,7 +4,7 @@
 // and, when the angles of the transform of the object at +0x30 moved by more than 0.001 from the ones cached at
 // +0x4c, caches them and points the light's direction (+0x30; dirty flag +0x1b8, then fn_71001bdc3c) along x
 // rotated by them. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
@@ -74,7 +74,7 @@ static inline bool Near_ovb0036(f32 a, f32 b) {
 }
 
 // `v` through the matrix `m` (fn_7100078170).
-static inline base::math::CVector3D Rotate_ovb0036(const UnkMatrix44& m, const base::math::CVector3D& v) {
+static inline base::math::CVector3D Rotate_ovb0036(const base::math::Matrix44& m, const base::math::CVector3D& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 

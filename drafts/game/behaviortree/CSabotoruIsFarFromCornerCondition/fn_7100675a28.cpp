@@ -3,7 +3,7 @@
 // remaining distance (fn_710011958c) runs out. Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -80,7 +80,7 @@ struct UnkSabotoruSpawnHolder_l675a28 {
 
 struct UnkSabotoruOwner_l675a28 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     ReflectedObject* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
@@ -114,7 +114,7 @@ static inline void Assign(CVector3D* out, const CVector3D& v) {
 }
 
 // The third column of a transform: the direction it faces.
-static inline CVector3D UnkAxisZ(const UnkMatrix44& m) {
+static inline CVector3D UnkAxisZ(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -180,7 +180,7 @@ bool fn_7100675a28(UnkFarFromCornerCondition_l675a28* self) {
     fn_710007b430(&to, &corner);
     CVector2D dir;
     fn_710007b430(&dir, &movement->dir);
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     CVector2D ahead;
     CVector3D axis = UnkAxisZ(m);
     fn_710007b430(&ahead, &axis);

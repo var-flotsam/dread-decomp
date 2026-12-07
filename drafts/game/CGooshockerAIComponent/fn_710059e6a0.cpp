@@ -4,7 +4,7 @@
 // with time left (+0x148c8) it runs fn_710059e8e0. Always answers true. Names and layouts are
 // placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
@@ -135,7 +135,7 @@ bool fn_710059e6a0(UnkGooshockerAI_l59e6a0* self, u16 cell) {
                 // A segment ahead of the owner: twice its radius along its matrix's second column.
                 UnkActor* owner = self->owner;
                 CVector2D start = {owner->field_0x44, owner->field_0x54};
-                const UnkMatrix44& xf = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+                const base::math::Matrix44& xf = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
                 owner = self->owner;
                 f32 reach = owner->field_0x37c + owner->field_0x37c;
                 CVector2D end = {start.x - xf.m[1] * reach, start.y - xf.m[5] * reach};

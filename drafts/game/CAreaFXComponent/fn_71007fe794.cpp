@@ -2,7 +2,7 @@
 // playing track's time and action id when its movement is in state 4, else the facing built from the
 // movement's direction, the owner's angles and position, then sets three components' vf_0x98 to zero.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEnemyMovement.h"
@@ -15,7 +15,7 @@
 using base::global::CStrId;
 
 // Builds a matrix from its three axes and its translation.
-void fn_71000769f0(UnkMatrix44* m, const base::math::CVector3D& x, const base::math::CVector3D& y, const base::math::CVector3D& z, const base::math::CVector3D& t);
+void fn_71000769f0(base::math::Matrix44* m, const base::math::CVector3D& x, const base::math::CVector3D& y, const base::math::CVector3D& z, const base::math::CVector3D& t);
 
 struct UnkComponent_e794 {
     virtual void vf_0x0();
@@ -77,7 +77,7 @@ struct UnkAreaFX_e794 {
 static_assert(__builtin_offsetof(UnkAreaFX_e794, pos) == 0x428, "UnkAreaFX_e794 layout");
 
 static inline base::math::CVector3D Up(UnkOwner_e794* owner) {
-    const UnkMatrix44& m = owner->xform.GetMatrix();
+    const base::math::Matrix44& m = owner->xform.GetMatrix();
     return base::math::CVector3D(m.m[1], m.m[5], m.m[9]);
 }
 
@@ -104,7 +104,7 @@ void fn_71007fe794(UnkAreaFX_e794* self) {
         } else if (fn_71010cab0c(movement)) {
             self->has_angle = true;
             base::math::CVector3D direction = movement->direction;
-            UnkMatrix44 frame;
+            base::math::Matrix44 frame;
             fn_71000769f0(&frame, -Cross(direction, Up(self->owner)), Up(self->owner), direction,
                           self->owner->xform.GetTranslation());
             self->angle = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));

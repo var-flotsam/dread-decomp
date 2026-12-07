@@ -1,6 +1,6 @@
 // CCharClassChozoWarriorAIComponent's unit (tools/tu_map.py unit 732): the reaction to a hit
 // (fn_710049770c). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CMeleeComponent.h"
@@ -22,7 +22,7 @@ static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
-static inline f32 FacingSign(const UnkMatrix44* xform) {
+static inline f32 FacingSign(const base::math::Matrix44* xform) {
     return Sign(fn_710002614c(xform).m[2]);
 }
 
@@ -35,8 +35,8 @@ static inline UnkChozoWarriorActorView_ovb0132* View(UnkActor* actor) {
 u32 fn_710049770c(void* component, UnkActor* self, UnkActor* other) {
     if (UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->field_0x220)) {
         if (fn_710117b348(anim, fn_7100ce9338())) {
-            const UnkMatrix44* own_xform = reinterpret_cast<const UnkMatrix44*>(self->field_0x38);
-            const UnkMatrix44* other_xform = reinterpret_cast<const UnkMatrix44*>(other->field_0x38);
+            const base::math::Matrix44* own_xform = reinterpret_cast<const base::math::Matrix44*>(self->field_0x38);
+            const base::math::Matrix44* other_xform = reinterpret_cast<const base::math::Matrix44*>(other->field_0x38);
             f32 side = Sign(other->field_0x44 - self->field_0x44);
             f32 own = FacingSign(own_xform);
             f32 theirs = FacingSign(other_xform);

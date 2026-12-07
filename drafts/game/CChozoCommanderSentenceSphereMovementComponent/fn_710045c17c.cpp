@@ -2,7 +2,7 @@
 // (state 0) the owner sits on the holder's point plus an offset; once the owner's parts are ready it sends its
 // timeline an id and spawns its effect, once; and its height is eased back to zero. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CAutclastChargeAttack.h"
@@ -142,7 +142,7 @@ void fn_710045c17c(UnkSentenceSphere_l45c17c* self, f32 dt) {
 
     if (self->state == 0) {
         base::math::CVector3D position = self->holder->anchor->xform.GetTranslation();
-        UnkMatrix44 m = {};
+        base::math::Matrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;

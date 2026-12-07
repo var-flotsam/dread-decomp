@@ -2,7 +2,7 @@
 // component (its virtual at +0x168) when it moved by more than 0.001, and when the owner's angles moved by as
 // much, points the light's segment along x rotated by them, keeping its length (at least 1). Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CComponent.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
@@ -60,7 +60,7 @@ static inline bool Near(f32 a, f32 b) {
 }
 
 // `v` through the matrix `m`.
-static inline base::math::CVector3D Rotate(const UnkMatrix44& m, const base::math::CVector3D& v) {
+static inline base::math::CVector3D Rotate(const base::math::Matrix44& m, const base::math::CVector3D& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 

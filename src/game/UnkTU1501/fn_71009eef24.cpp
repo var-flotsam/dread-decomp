@@ -3,7 +3,7 @@
 // `from` to `to`, or 0 when either has about no x. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -11,7 +11,7 @@ using base::math::CVector3D;
 
 struct UnkTransformOwner_l9eef24 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkSelf_l9eef24 {
@@ -30,7 +30,7 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 f32 fn_71009eef24(UnkSelf_l9eef24* self, const CVector3D* from, const CVector3D* to) {
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 facingX = m.m[2];
     f32 facingY = m.m[6];
     if (!NotNearZero(facingX))

@@ -2,7 +2,7 @@
 // model updater gives for the id table's anchor id), then back along the sweep's hit normal when its collision
 // shape, swept from the owner to there, hits anything; when the result is not the owner's position the owner
 // is moved there. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/CModelUpdaterComponent.h"
@@ -177,7 +177,7 @@ void fn_71007feb70(UnkAreaFXSelf_l7feb70* self, UnkAreaFXPos_l7feb70* pos) {
     u32 mask = flagged->mask;
     UnkSweepOffset_l7feb70 sweep(Offset_l7feb70(*pos, self->owner->Position()));
     UnkSweepQuery_l7feb70 query;
-    const UnkMatrix44& xf = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->transform));
+    const base::math::Matrix44& xf = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
     if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf),
                       reinterpret_cast<const Vec2*>(&sweep.v), &query, false)) {
         f32 t = fn_7100977b20(flagged);

@@ -3,7 +3,7 @@
 // within 0.01, true if the target is below the owner's top (y plus the +0x37c height) or within 200 on x;
 // otherwise true only when that axis points down and the target is below the top. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -12,8 +12,8 @@ struct UnkHighPositionCondition_l5c9708 {
     UnkActor* owner;  // 0x18
 };
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 bool fn_71005c9708(UnkHighPositionCondition_l5c9708* self) {

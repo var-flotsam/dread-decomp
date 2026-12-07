@@ -2,7 +2,7 @@
 // (fn_7100360b84) the target (fn_7100d7c990) must be on the side the actor faces: the sign of the
 // x offset to it is within 0.1 of the sign of the actor's facing (its matrix's +0x8). Then the Daivo
 // AI component (+0x240) has the last word (fn_71004df920). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
@@ -26,7 +26,7 @@ bool fn_71004dc0d8(CAttack* self, void* arg, u32 mode) {
     if (ok && target) {
         UnkActor* actor = OwnerActor(self);
         f32 x = target->field_0x44;
-        const UnkMatrix44* xf = reinterpret_cast<const UnkMatrix44*>(actor->field_0x38);
+        const base::math::Matrix44* xf = reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
         f32 side = Sign(x - actor->field_0x44);
         f32 facing = Sign(fn_710002614c(xf).m[2]);
         ok = side - 0.1f <= facing && side + 0.1f >= facing;

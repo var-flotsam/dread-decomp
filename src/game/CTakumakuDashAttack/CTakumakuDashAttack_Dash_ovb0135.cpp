@@ -4,7 +4,7 @@
 // requested one at +0x3c, a countdown at +0x60, whether the target is in front (+0x64) and the distance
 // to it (+0x68). Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -149,7 +149,7 @@ void CTakumakuDashAttack_UpdateTargetSideAndState(UnkTakumakuDash_ovb0135* self,
             f32 d = x - pos.x;
             self->distance = d;
             f32 side = Sign(d);
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
             self->in_front = side == Sign(m.m[2]);
         }
     }
@@ -218,7 +218,7 @@ void fn_71006d0244(UnkTakumakuDash_ovb0135* self, const UnkTakumakuId_ovb0135* i
     if (!target)
         return;
     UnkTakumakuQuery_ovb0135 query;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     query.field_0x8 = m.m[2] >= 0.0f ? g_unk_710164a7ac : g_unk_710164a7a0;
     query.field_0x14 = 1;
     fn_71006f4b0c(target, &query, 0);

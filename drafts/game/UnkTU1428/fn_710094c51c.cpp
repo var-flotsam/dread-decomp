@@ -1,7 +1,7 @@
 // CMorphBallMovement's unit (tools/tu_map.py unit 1428): settles the morph ball on a hit. While it moves, its
 // shape is tested against the hit object's along the velocity and a close contact replaces the hit; the ball
 // is placed one radius off the hit and the floor hit is kept. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
@@ -148,10 +148,10 @@ static inline bool Sweep(UnkMorphBall_l94c19c* self, const UnkCollisionHit_l94c1
     UnkShapeTester_A5_b68* tester = Tester();
     UnkFlagged* flagged = reinterpret_cast<UnkFlagged*>(self);
     UnkShape* own = reinterpret_cast<UnkCollider_l94c51c*>(fn_7100976588(flagged))->shape;
-    UnkMatrix44 own_xf = fn_7100d36a2c(fn_7100976588(flagged));
+    base::math::Matrix44 own_xf = fn_7100d36a2c(fn_7100976588(flagged));
     UnkWeakTarget* target = Target(hit);
     UnkShape* other = reinterpret_cast<UnkCollider_l94c51c*>(target)->shape;
-    UnkMatrix44 other_xf = fn_7100d36a2c(reinterpret_cast<UnkShape*>(target));
+    base::math::Matrix44 other_xf = fn_7100d36a2c(reinterpret_cast<UnkShape*>(target));
     base::math::CVector2D offset = step;
     UnkColliderResult result = fn_7100d541c0(tester, own, &own_xf, other, &other_xf, &offset, query, false);
     return result.bits & 1;

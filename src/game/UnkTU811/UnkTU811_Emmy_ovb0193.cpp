@@ -4,7 +4,7 @@
 // fn_710055749c vets two navigation-mesh cells before forwarding to slot 0x568; fn_71005593f0 steps the
 // sound-handle state; fn_71005579b0, fn_71005592ac, fn_7100541e64, fn_710054782c and fn_7100545138 are queries
 // and resets of the AI's state. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -107,12 +107,12 @@ bool fn_71005540d8(UnkPathAI_b0193* self) {
         if (slot->field_0x0 && slot->field_0x0->field_0x10 && slot->field_0x0->field_0x10->field_0x10 == 1 &&
             slot->field_0x8) {
             if (fn_7100707df4(slot->field_0x8 + 0x140, reinterpret_cast<UnkPathPoint_b67a4*>(&point))) {
-                UnkMatrix44 m = fn_7100078fc8(point);
+                base::math::Matrix44 m = fn_7100078fc8(point);
                 dir = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
             }
         }
     }
-    const UnkMatrix44& axes = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->field_0x30->field_0x38));
+    const base::math::Matrix44& axes = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->field_0x30->field_0x38));
     f32 ax = axes.m[2], ay = axes.m[6], az = axes.m[10];
     return ax * dir.x + ay * dir.y + az * dir.z < 0.0f;
 }

@@ -1,12 +1,12 @@
 // Unit 54: builds the rotation matrix of a quaternion (x, y, z, w) into a matrix. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
 struct UnkQuatToMat {
     f32 x, y, z, w;
 };
 
-void fn_7100079ed0(UnkMatrix44* mat, const UnkQuatToMat* q) {
+void fn_7100079ed0(base::math::Matrix44* mat, const UnkQuatToMat* q) {
     f32* m = mat->m;
     for (int i = 0; i < 16; i++) m[i] = 0.0f;
     m[15] = 1.0f;

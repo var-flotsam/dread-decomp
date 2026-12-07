@@ -2,7 +2,7 @@
 // `other`: each of the owner's "collision" colliders, shrunk a little, is swept 100 units that way from 5
 // units behind the owner; it may move unless something hit is not one of the owner's own colliders.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -42,7 +42,7 @@ struct UnkShape_l82ac54 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual s32 vf_0x18();
-    UnkMatrix44 matrix;  // 0x8
+    base::math::Matrix44 matrix;  // 0x8
     u8 pad_0x48[0x60];
     f32 min_x, min_y, max_x, max_y;  // 0xa8
 };
@@ -50,7 +50,7 @@ struct UnkShape_l82ac54 {
 // The box shape built on the stack (0xc0 bytes): slot 0x80 brings it up to date with its transform.
 struct UnkBoxShape_l82ac54 {
     void** vtable;
-    UnkMatrix44 matrix;  // 0x8
+    base::math::Matrix44 matrix;  // 0x8
     u8 pad_0x48[0x78];
 
     void vf_0x80() { reinterpret_cast<void (*)(UnkBoxShape_l82ac54*)>(vtable[0x80 / 8])(this); }
@@ -177,7 +177,7 @@ bool fn_710082ac54(UnkMovableGrapplePoint_l82ac54* self, UnkActor* other) {
                      center_x + (box_shape->max_x - center_x) * 0.99f, center_y + (box_shape->max_y - center_y) * 0.99f);
         UnkBoxShape_l82ac54 shape;
         fn_7100d5e1f8(reinterpret_cast<UnkCollisionShape*>(&shape), &box);
-        UnkCopyMatrix(&shape.matrix, box_shape->matrix);
+        base::math::CopyMatrix(&shape.matrix, box_shape->matrix);
         shape.vf_0x80();
 
         bool blocked = false;

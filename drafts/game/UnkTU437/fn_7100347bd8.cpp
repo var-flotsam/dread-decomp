@@ -2,7 +2,7 @@
 // the angle), the origin (the aim node's position from the animation, the owner's position without one), and
 // the corners and ends of the aim box from the side vector, width and lengths. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -15,7 +15,7 @@
 struct UnkEntity;
 base::math::CVector3D RotateVec3AboutZ(const base::math::CVector3D& v, f32 angle);
 f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
-void fn_7101179e68(UnkAnimationComponent* self, void* entry, u64 key, UnkMatrix44* out, u32 flags, f32 frame);
+void fn_7101179e68(UnkAnimationComponent* self, void* entry, u64 key, base::math::Matrix44* out, u32 flags, f32 frame);
 
 struct UnkAimFrameOwner_l347bd8 {
     u8 pad_0x0[0x38];
@@ -81,7 +81,7 @@ void fn_7100347bd8(UnkAimFrameSelf_l347bd8* self, f32 angle, UnkAimFrame_l347bd8
     UnkAnimationComponent* animation = owner->animation;
     out->origin = owner->xform.GetTranslation();
     if (animation) {
-        UnkMatrix44 m = {};
+        base::math::Matrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;

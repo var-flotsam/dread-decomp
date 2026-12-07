@@ -3,7 +3,7 @@
 // frame, in degrees, under "Angle". Names and layouts are placeholders.
 #include <math.h>
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU54.h"
@@ -19,7 +19,7 @@ struct UnkCommanderBagOwner_l45488c {
 
 struct UnkCommanderOwner_l45488c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1a8];
     UnkCommanderBagOwner_l45488c* bag_owner;  // 0x220
 };
@@ -55,7 +55,7 @@ void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c
         return;
     // The aim direction in the owner's frame: through the inverse of the owner's rotation.
     base::math::CVector3D local = TransformPointByMatrixWithPerspectiveDivide(
-        reinterpret_cast<const UnkMat4f*>(AddressOf(fn_7100078314(reinterpret_cast<const UnkMatrix44*>(
+        reinterpret_cast<const UnkMat4f*>(AddressOf(fn_7100078314(reinterpret_cast<const base::math::Matrix44*>(
             AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(&owner->transform)))))))),
         aim);
     f32 angle = atan2f(local.y, local.z) * 180.0f / 3.14159265358979323846;

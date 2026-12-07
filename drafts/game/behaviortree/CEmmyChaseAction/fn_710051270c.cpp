@@ -1,7 +1,7 @@
 // CEmmyChaseAction unit. fn_710051270c: one chase step: decides whether the E.M.M.I. may chase, runs the
 // chase update, counts the time in its grab mode and, when the target's shape overlaps the box ahead of the
 // E.M.M.I., starts the contact attack. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkVtableList.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -142,7 +142,7 @@ struct UnkStateOwner_l51270c {
 
 struct UnkEmmyOwner_l51270c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38 (a view: the translation sits inside it)
+    base::math::Matrix44 transform;  // 0x38 (a view: the translation sits inside it)
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x18];
@@ -246,7 +246,7 @@ void fn_710051270c(UnkEmmyChaseAction_l51270c* self, f32 dt) {
     }
     CVector2D dir;
     {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         CVector3D forward = {m.m[2], m.m[6], m.m[10]};
         fn_710007b430(&dir, &forward);
     }

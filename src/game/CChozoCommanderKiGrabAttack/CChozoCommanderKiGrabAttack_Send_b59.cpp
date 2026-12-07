@@ -4,7 +4,7 @@
 // sign of the owner's matrix element 2 and, when the actor's x is within half its reach (fn_7100977b90 of
 // its +0x1f8) plus 5 of it, sends the class a request with mode 1 (descriptors as UnkSpitSend). Names are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -43,7 +43,7 @@ void fn_71004331d0(UnkKiGrab_b59* self, f32 dt) {
     f32* heights = commander->field_0x15d1c;
     UnkAIReach reach = fn_7100977b90(actor->field_0x1f8);
     f32 limit = reach.radius * 0.5f + 5.0f;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32* height = m.m[2] > 0.0f ? &heights[2] : heights;
     if (!(__builtin_fabsf(*height - actor->field_0x44) <= limit))
         return;

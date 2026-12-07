@@ -2,7 +2,7 @@
 // (kind 5) at the hit position, turned to the hit direction, and shows the owner's hit effect at that
 // position in the owner's frame. Names and layouts are placeholders.
 #include <math.h>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
@@ -55,7 +55,7 @@ struct UnkHitTarget_l10893c {
 
 struct UnkHitOwner_l10893c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x208];
     void* fx_object;  // 0x280
 };
@@ -107,11 +107,11 @@ void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10
     }
 
     UnkHitOwner_l10893c* owner = self->owner;
-    const UnkMatrix44& m = owner->transform;
+    const base::math::Matrix44& m = owner->transform;
     base::math::CVector3D local(position.x - m.m[3], position.y - m.m[7], position.z - m.m[11]);
     UnkMatrix44Words inverse =
         CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(&owner->transform)));
-    fn_710007839c(reinterpret_cast<UnkMatrix44*>(&inverse));
+    fn_710007839c(reinterpret_cast<base::math::Matrix44*>(&inverse));
     base::math::CVector3D moved = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &local);
     local = moved;
     base::math::CVector3D offset = moved;

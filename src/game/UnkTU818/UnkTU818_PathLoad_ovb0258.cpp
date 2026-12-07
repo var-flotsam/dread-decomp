@@ -1,7 +1,7 @@
 // Unit 818 (no reliable name): a file-path loader that creates two assets on first use, a watch test comparing a
 // progress value with a threshold taken from the owner's class, and an aim update. Names and layouts are placeholders.
 #include <new>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -145,7 +145,7 @@ void fn_71005735b8(UnkAim_b0258y* self, f32 dt) {
     fn_7100573218(self);
     u64 key = 0xe864f8533b15425aull;
     UnkEntity* world = static_cast<UnkEntity*>(self->holder->actor->field_0x228);
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     if (world && fn_71011735e8(world, &key, &m, 0)) {
         base::math::CVector3D scale = fn_7100076cec(reinterpret_cast<Transform*>(&m));
         if (scale.x != 0.0f && scale.y != 0.0f && scale.z != 0.0f)

@@ -2,7 +2,7 @@
 // owner and the collider are raised by 25 (solid) or lowered back, the collider and its companion change mode,
 // the scenario's collision tracker is told, the scene switches one pair of effects off and the other on, and
 // the owner's navigation item is tagged "solid" or "liquid". Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
@@ -68,11 +68,11 @@ struct UnkLiquidPoolCollider_l902624 {
     void vf_0x60(u32 mode) {
         reinterpret_cast<void (*)(UnkLiquidPoolCollider_l902624*, u32)>(vtable[0x60 / 8])(this, mode);
     }
-    const UnkMatrix44* vf_0x70() {
-        return reinterpret_cast<const UnkMatrix44* (*)(UnkLiquidPoolCollider_l902624*)>(vtable[0x70 / 8])(this);
+    const base::math::Matrix44* vf_0x70() {
+        return reinterpret_cast<const base::math::Matrix44* (*)(UnkLiquidPoolCollider_l902624*)>(vtable[0x70 / 8])(this);
     }
-    void vf_0x78(const UnkMatrix44* m) {
-        reinterpret_cast<void (*)(UnkLiquidPoolCollider_l902624*, const UnkMatrix44*)>(vtable[0x78 / 8])(this, m);
+    void vf_0x78(const base::math::Matrix44* m) {
+        reinterpret_cast<void (*)(UnkLiquidPoolCollider_l902624*, const base::math::Matrix44*)>(vtable[0x78 / 8])(this, m);
     }
 
 };
@@ -94,8 +94,8 @@ struct UnkLiquidPoolSolid_l902624 {
 
     // Moves the collider's transform by `d`.
     void MoveColliderBy(const base::math::CVector3D& d) {
-        UnkMatrix44 m;
-        UnkCopyMatrix(&m, *collider->vf_0x70());
+        base::math::Matrix44 m;
+        base::math::CopyMatrix(&m, *collider->vf_0x70());
         m.m[3] += d.x;
         m.m[7] += d.y;
         m.m[11] += d.z;

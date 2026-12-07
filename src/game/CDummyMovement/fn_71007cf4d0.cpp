@@ -2,7 +2,7 @@
 // position and angles, takes the move (vf_0x280 with a target at +0x230, vf_0x288 without), adds the animation's
 // root motion turned into world space, keeps the result above the floor at +0x254 and moves the owner there.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -24,7 +24,7 @@ struct UnkDummyOwner_l7cf4d0 {
 
     // A direction in the owner's space turned into world space.
     base::math::CVector3D ToWorld(const base::math::CVector3D& v) {
-        return TransformDirectionByMatrix3x3(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&xform)), v);
+        return TransformDirectionByMatrix3x3(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&xform)), v);
     }
 };
 static_assert(__builtin_offsetof(UnkDummyOwner_l7cf4d0, moved) == 0x3b0, "layout");

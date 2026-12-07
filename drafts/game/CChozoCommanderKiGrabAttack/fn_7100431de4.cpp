@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "base/UnkAtExit.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -149,7 +149,7 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
     UnkGrabAI_l431de4* ai = self->owner->ai;
     if (ai && fn_710009d50c(ai->vf_0x0(), fn_710044e708())) {
         out->origin.x = ai->limit_min + (ai->limit_max - ai->limit_min) * 0.5f;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->transform));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
         f32 facing = m.m[2];
         s32 sign = (facing > 0.0f) - (facing < 0.0f);
         base::math::CVector3D forward(1.0f, 0.0f, 0.0f);

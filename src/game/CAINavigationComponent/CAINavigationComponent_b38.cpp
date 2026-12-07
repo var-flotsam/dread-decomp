@@ -1,7 +1,7 @@
 // Navigation component handler: when the flags allow it and the current target value holds an
 // object of the expected class with its flag at +0x14 set, sends the navigation target a query
 // whose direction is the third column of the argument's matrix.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
@@ -65,7 +65,7 @@ static inline u32 AsU32(const f32& value) {
     return bits;
 }
 
-void fn_71006f4d84(UnkNavSelf* self, const UnkMatrix44* xform, const u8* flags) {
+void fn_71006f4d84(UnkNavSelf* self, const base::math::Matrix44* xform, const u8* flags) {
     if (!(flags[0] & 2) || !self->state)
         return;
     UnkNavState* state = *self->state;
@@ -81,7 +81,7 @@ void fn_71006f4d84(UnkNavSelf* self, const UnkMatrix44* xform, const u8* flags) 
     if (!value || !value->field_0x14)
         return;
     UnkQuery_b38 query;
-    const UnkMatrix44& m = fn_710002614c(xform);
+    const base::math::Matrix44& m = fn_710002614c(xform);
     u32 x = AsU32(m.m[2]);
     u32 y = AsU32(m.m[6]);
     u32 z = AsU32(m.m[10]);

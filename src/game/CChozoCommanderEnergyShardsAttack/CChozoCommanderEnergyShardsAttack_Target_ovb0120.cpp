@@ -3,7 +3,7 @@
 // +8) gives a middle; an owner past the middle and facing outwards (the z of the matrix's first row)
 // targets halfway to that side's end, at the owner's y; otherwise the ground attack's choice
 // (fn_710042bb48) decides. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoCommanderGroundAttack.h"
@@ -27,7 +27,7 @@ struct UnkShardsAI_ovb0120 {
 
 struct UnkShardsOwner_ovb0120 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38 (its translation x at +0x44)
+    base::math::Matrix44 xform;  // 0x38 (its translation x at +0x44)
     u8 pad_0x78[0x1c8];
     ReflectedObject* ai;  // 0x240
 };

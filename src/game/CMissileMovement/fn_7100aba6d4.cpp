@@ -2,7 +2,7 @@
 // collision component with a record for it, takes the transform of the bone the record names from the
 // component owner's model, moves it to the missile's position, offsets it and hands the result to
 // `target` (slot 0x168). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbilityEnergyWave.h"
@@ -19,7 +19,7 @@
 using base::reflection::ReflectedObject;
 
 u32 fn_71001c14fc(char* self, const void* name);
-UnkMatrix44 fn_71000793c0(const base::math::CVector3D& translation, const base::math::CVector3D& angle);
+base::math::Matrix44 fn_71000793c0(const base::math::CVector3D& translation, const base::math::CVector3D& angle);
 
 struct UnkMissileSoundObject_laba6d4 {
     u8 pad_0x0[0x10];
@@ -53,8 +53,8 @@ struct UnkMissileNameText_laba6d4 {
 
 struct UnkMissileTarget_laba6d4 {
     void** vtable;
-    void vf_0x168(UnkMissileModelData_laba6d4* data, const UnkMatrix44* m, u32 flag, u32 bone) {
-        reinterpret_cast<void (*)(UnkMissileTarget_laba6d4*, UnkMissileModelData_laba6d4*, const UnkMatrix44*, u32,
+    void vf_0x168(UnkMissileModelData_laba6d4* data, const base::math::Matrix44* m, u32 flag, u32 bone) {
+        reinterpret_cast<void (*)(UnkMissileTarget_laba6d4*, UnkMissileModelData_laba6d4*, const base::math::Matrix44*, u32,
                                   u32)>(vtable[0x168 / 8])(this, data, m, flag, bone);
     }
 };
@@ -88,7 +88,7 @@ bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* t
     if (!data)
         return false;
 
-    UnkMatrix44 bone = {};
+    base::math::Matrix44 bone = {};
     bool found;
     bone.m[5] = 1.0f;
     bone.m[15] = 1.0f;
@@ -103,7 +103,7 @@ bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* t
 
     UnkActor* owner = self->owner;
     UnkMatrix44_7100078c9c move = BuildTranslationMatrixFromVec3(base::math::CVector3D(owner->field_0x44, owner->field_0x54, owner->field_0x64));
-    UnkMatrix44 world = fn_71000127c8(fn_7100078314(&bone), reinterpret_cast<const UnkMatrix44&>(move));
+    base::math::Matrix44 world = fn_71000127c8(fn_7100078314(&bone), reinterpret_cast<const base::math::Matrix44&>(move));
     // The bone's index by name, and the translation of the bone's transform at the missile.
     f32 x, y, z;
     u32 index;
@@ -115,7 +115,7 @@ bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* t
         index = fn_71001c14fc(data->resource, &name);
     }
     base::math::CVector3D pos(x + offset->x, y + offset->y, z + offset->z);
-    UnkMatrix44 result = fn_71000793c0(pos, *angle);
+    base::math::Matrix44 result = fn_71000793c0(pos, *angle);
     target->vf_0x168(data, &result, 0, index);
     return false;
 }

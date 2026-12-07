@@ -3,7 +3,7 @@
 // fn_71006b14ec: an impact record takes its point, the target's three values (+0x240, +0x10, +0x728..), and
 // spawns its effect (g_unk_7172706450) at the point, turned half a turn when the transform's z axis points left.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"
@@ -76,7 +76,7 @@ struct UnkShkTarget_ovb0041 {
 
 struct UnkShkXformOwner_ovb0041 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
 };
 struct UnkShkXformRef_ovb0041 {
     u8 pad_0x0[0x10];
@@ -99,7 +99,7 @@ struct UnkShkPoint_ovb0041 {
 
 void SetWeakHandleRefAt0x18(UnkShkImpact_ovb0041* self, UnkShkTarget_ovb0041* target);
 
-static inline CVector3D ColumnZ(const UnkMatrix44& m) {
+static inline CVector3D ColumnZ(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -126,7 +126,7 @@ void fn_71006b14ec(UnkShkImpact_ovb0041* self, const UnkShkPoint_ovb0041* at, vo
     self->field_0x4 = comps->field_0x730;
     UnkShkXformRef_ovb0041* ref = self->xform;
     UnkShkXformOwner_ovb0041* owner = ref ? ref->owner : nullptr;
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     CVector2D flat;
     CVector3D axis = ColumnZ(m);
     fn_710007b430(&flat, &axis);

@@ -3,7 +3,7 @@
 // from its type's model (fn_7100c9ea2c), a tile's four edges (fn_7100ca2ec4), resetting the tiles
 // (fn_7100ca3518) and switching the group on or off (fn_7100ca0b44). Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CBreakableTileGroup.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkQueryObj.h"
@@ -42,7 +42,7 @@ void fn_7100c9e968(UnkQueryObj* self) {
     base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     fn_7100ca0c40(self->field_0x30, self->field_0x0, &pos);
     fn_7100ca0c78(self->field_0x30, self->field_0x0, &pos, &scale);
-    UnkMatrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
+    base::math::Matrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
     fn_7100219e64(g_unk_7101d47300, self->field_0x48, &m);
 }
 
@@ -124,7 +124,7 @@ void fn_7100c9ea2c(UnkQueryObj* self) {
     base::math::CVector3D pos(0.0f, 0.0f, 0.0f);
     base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     fn_7100ca0c40(self->field_0x30, self->field_0x0, &pos);
-    UnkMatrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
+    base::math::Matrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
     fn_7100219dd0(g_unk_7101d47300, model, &m, 1, 1, &self->field_0x48, self->field_0x30->field_0xc8);
 }
 

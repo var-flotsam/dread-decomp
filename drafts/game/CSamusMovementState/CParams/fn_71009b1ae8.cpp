@@ -3,7 +3,7 @@
 // enabled CForcedMovementAreaComponent they overlap (keeping a weak reference to it at +0x160); then hooks the
 // callback fn_71009b3030 (link at +0x168, handle at +0x180) up to the animation. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -56,7 +56,7 @@ void fn_71009b3030();
 
 struct UnkSamusStateOwner_l9b1ae8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x188];
     UnkFlagged* movement;  // 0x200
     u8 pad_0x208[0x18];
@@ -90,8 +90,8 @@ void fn_71009b1ae8(UnkSamusState_l9b1ae8* self, const u64* event) {
     UnkStruct_71007142e8 motion;
     fn_71007142e8(&motion);
     fn_7101179d08(self->owner->animation, &motion, &g_unk_717270ec40);
-    UnkMatrix44 world = fn_71000127c8(fn_710002614c(&self->owner->xform),
-                                      fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&motion)));
+    base::math::Matrix44 world = fn_71000127c8(fn_710002614c(&self->owner->xform),
+                                      fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&motion)));
     f32 x = world.m[3];
     f32 y = world.m[7];
 

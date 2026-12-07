@@ -1,7 +1,7 @@
 // CChozoCommanderTriComboAttack's unit: scales the attack's displacement by how far ahead of the
 // owner its target stands, while one of the combo's animations plays. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/UnkActor.h"
@@ -75,13 +75,13 @@ void fn_710043bdd4(UnkTriComboAttack* self, UnkTriComboDisplacement* displacemen
     if (!animation || !target)
         return;
 
-    f32 facing = Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2]);
+    f32 facing = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2]);
     f32 ahead = (target->field_0x44 - self->owner->field_0x44) * facing;
     if (fn_710117ae38(animation, 0xf2de7855ef1809d2ull, false) ||
         fn_710117ae38(animation, 0x310a576b96c2109full, false)) {
         UnkTriComboAbility* ability = reinterpret_cast<UnkTriComboAbility*>(fn_7100df554c(g_unk_7101d47310));
         if (ability && fn_7100309568(reinterpret_cast<UnkAbility*>(ability)) - 3 < 4) {
-            f32 side = Sign(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(target->field_0x38)).m[2]);
+            f32 side = Sign(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->field_0x38)).m[2]);
             if (ability->field_0x438 != 1)
                 side = -side;
             f32 reach = IsActive(ability) ? ability->field_0x46c : 0.0f;

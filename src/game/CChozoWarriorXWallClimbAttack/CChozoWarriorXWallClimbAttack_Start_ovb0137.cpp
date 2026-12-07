@@ -1,6 +1,6 @@
 // CChozoWarriorXWallClimbAttack's unit (tools/tu_map.py): the attack's start, with a new trail effect (as src/game/CChozoWarriorXSpitMovementComponent/CChozoWarriorXSpitMovementComponent_Launch_ovb0127.cpp creates one).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -66,7 +66,7 @@ void fn_710048cbe8(UnkWallClimbAttack_ovb0137* self) {
             params.field_0x3d = 0;
             params.field_0x38 = 3;
             fn_71010c7e6c(sink, &params, 1);
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner + 0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner + 0x38));
             fn_710049c2f4(ai, -m.m[2]);
         }
     }

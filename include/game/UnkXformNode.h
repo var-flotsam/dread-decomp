@@ -1,7 +1,7 @@
 // Transform node with a 3x4 matrix and lazily cached angles and scale (shared by the setters
 // in src/game_s1/). Flag bits in flags_0x70: 2 angles valid, 4 scale valid, 8 matrix valid.
 #pragma once
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -20,7 +20,7 @@ struct Transform {
     base::math::CVector3D scale;  // 0x4c
     u32 flags;       // 0x58
 
-    inline const UnkMatrix44& GetMatrix();
+    inline const base::math::Matrix44& GetMatrix();
     inline base::math::CVector3D GetTranslation() const;
     inline void SetTranslation(const base::math::CVector3D& v);
     inline base::math::CVector3D GetAngle();
@@ -31,14 +31,14 @@ struct Transform {
     Transform() {}
     // Word by word, matrix included.
     Transform(const Transform& o) {
-        UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(m), *reinterpret_cast<const UnkMatrix44*>(o.m));
+        base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(m), *reinterpret_cast<const base::math::Matrix44*>(o.m));
         angle = o.angle;
         scale = o.scale;
         flags = o.flags;
     }
     // From a matrix alone: angles and scale are derived on first use.
-    Transform(const UnkMatrix44& matrix) {
-        *reinterpret_cast<UnkMatrix44*>(m) = matrix;
+    Transform(const base::math::Matrix44& matrix) {
+        *reinterpret_cast<base::math::Matrix44*>(m) = matrix;
         angle.x = 0.0f;
         angle.y = 0.0f;
         angle.z = 0.0f;
@@ -54,9 +54,9 @@ base::math::CVector3D fn_7100079b18(Transform* x, f32 hint);
 // angle used when the matrix is in gimbal lock.
 void fn_7100077038(const Transform* x, base::math::CVector3D* a, base::math::CVector3D* b, f32 z);
 
-// Out of line: fn_710002614c (base/UnkMatrix44.h) takes the transform through its matrix.
-const UnkMatrix44& Transform::GetMatrix() {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(this));
+// Out of line: fn_710002614c (base/math/Matrix44.h) takes the transform through its matrix.
+const base::math::Matrix44& Transform::GetMatrix() {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(this));
 }
 
 base::math::CVector3D Transform::GetTranslation() const {

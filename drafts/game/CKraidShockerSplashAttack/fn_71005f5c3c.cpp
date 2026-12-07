@@ -2,7 +2,7 @@
 // definition, places it at the owner's splash node (else the owner's position), and gives its movement
 // component a direction 45 degrees up, facing the owner's way, and the launch speed that reaches the
 // player. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -93,7 +93,7 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
     // Where it starts: the splash node when the model has one, else the owner's position.
     UnkActor* owner = self->owner;
     base::math::CVector3D position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    UnkMatrix44 node = {};
+    base::math::Matrix44 node = {};
     node.m[15] = 1.0f;
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;
@@ -103,7 +103,7 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
 
     // 45 degrees up, facing the owner's way.
     base::math::CVector3D direction = RotateVec3AboutZ(base::math::CVector3D(1.0f, 0.0f, 0.0f), 0.7853982f);
-    if (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2] < 0.0f)
+    if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2] < 0.0f)
         direction.x = -direction.x;
     f32 length = sqrtf(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
     f32 inverse = 1.0f / (length + 0.0001f);

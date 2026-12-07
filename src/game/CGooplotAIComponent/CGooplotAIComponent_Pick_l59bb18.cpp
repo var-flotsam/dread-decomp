@@ -2,7 +2,7 @@
 // and marks the result (+0x24, bit 2). In movement states 3 or 2 the movement gets a kind-2 request
 // first; otherwise the animation's kinds 4 and 5 decide, and failing those the side the target is on
 // against which way up the owner is. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAutsharpAIComponent.h"
 #include "game/CEnemyMovement.h"
@@ -71,7 +71,7 @@ bool fn_710059bb18(UnkGooplotPickAI_l59bb18* self, UnkGooplotPick_l59bb18* out) 
         picked = false;
     } else {
         f32 dx = fn_7100d7c990(self->owner)->field_0x44 - self->owner->field_0x44;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         // The owner's up axis (the matrix's second column) along world y.
         f32 axisX = m.m[1], axisY = m.m[5], axisZ = m.m[9];
         f32 up = axisX * 0.0f + axisY * 1.0f + axisZ * 0.0f;

@@ -3,7 +3,7 @@
 // placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -61,7 +61,7 @@ void fn_71001b7eb4(UnkLookAtView* view) {
 
     f32 roll = self->field_0x27e ? self->aim_roll : self->roll;
     if (fabsf(roll) > 0.001f) {
-        UnkMatrix44 rotation = fn_710007966c(&self->dir, -roll);
+        base::math::Matrix44 rotation = fn_710007966c(&self->dir, -roll);
         self->up = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &self->up);
         ux = self->up.x;
         uy = self->up.y;

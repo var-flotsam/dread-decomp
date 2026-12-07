@@ -150,7 +150,7 @@ struct UnkSurfaceCollider_ovb0137 {
 
 struct UnkSurfaceOwner_ovb0137 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 // A position relative to the owner's translation.
@@ -180,7 +180,7 @@ void fn_71009244a4(UnkMagnetSurface_ovb0137* self) {
     UnkSurfaceShape_ovb0137* shape = tracker->shape;
     const UnkMatrix44_7100078c9c& m =
         BuildTranslationMatrixFromVec3(Offset(shape->vf_0x68(), static_cast<UnkSurfaceOwner_ovb0137*>(self->owner)));
-    UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(&shape->transform), reinterpret_cast<const UnkMatrix44&>(m));
+    base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(&shape->transform), reinterpret_cast<const base::math::Matrix44&>(m));
     shape->vf_0x80();
     reinterpret_cast<UnkSurfaceCollider_ovb0137*>(
         fn_71008640a4(reinterpret_cast<UnkCollisionContainer*>(collision), &g_unk_7172737d08.collider))

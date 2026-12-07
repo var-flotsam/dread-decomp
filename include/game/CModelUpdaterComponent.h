@@ -8,7 +8,7 @@
 
 struct UnkModelUpdater_ovb0032;
 struct UnkEntity;
-struct UnkMatrix44;
+namespace base::math { struct Matrix44; }
 struct UnkEnergyWaveFxComp_b49;
 struct UnkFlagTarget;
 struct UnkGrappleAnswer_b50;
@@ -18,7 +18,7 @@ void fn_71011738f8(UnkEnergyWaveFxComp_b49* comp, void* id, u32 flags);
 bool fn_710117364c(void* target, const u64* id, UnkGrappleAnswer_b50* out);
 bool fn_7101173964(void* self);
 extern void* g_unk_7101cb46a0[];
-bool fn_71011735e8(UnkEntity* entity, const void* key, UnkMatrix44* out, u32 flags);
+bool fn_71011735e8(UnkEntity* entity, const void* key, base::math::Matrix44* out, u32 flags);
 void fn_7101171a08(UnkModelUpdater_ovb0032* self, const void* path, const base::global::CRntString* extra);
 extern void* g_unk_7101cb4508[];
 char* fn_71011729a8(char* p0);

@@ -3,7 +3,7 @@
 // against the scenario's collision tree, and the result (never below zero) depends on how far the hit is and on
 // what was hit. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -131,7 +131,7 @@ struct UnkClearanceObject_l345464 {
 
 struct UnkClearanceActor_l345464 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     base::math::CVector3D Position() const { return base::math::CVector3D(transform.m[3], transform.m[7], transform.m[11]); }
 };
 
@@ -141,7 +141,7 @@ struct UnkClearanceOwner_l345464 {
 };
 
 static inline base::math::CVector3D Facing(UnkClearanceActor_l345464* actor) {
-    const UnkMatrix44& m = fn_710002614c(&actor->transform);
+    const base::math::Matrix44& m = fn_710002614c(&actor->transform);
     return base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
 }
 

@@ -1,7 +1,7 @@
 // Unit 2510 (collision world): one collider swept by a 2D offset against another. Nothing when the offset
 // is zero or the area the sweep covers misses the other's bounds; otherwise the shape pair is tested at the
 // two transforms, through the caller's filter when one is given. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU2509.h"
@@ -42,7 +42,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
 struct UnkShape;
 struct UnkCollider;
 struct UnkCollider_A5;
-UnkMatrix44 fn_7100d36ac4(UnkCollider_A5* self);
+base::math::Matrix44 fn_7100d36ac4(UnkCollider_A5* self);
 
 // A shape's bounding box at a transform (its vf_0x28).
 struct UnkShapeBox_d5925c {
@@ -55,7 +55,7 @@ struct UnkBoundedShape_d5925c {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual UnkShapeBox_d5925c GetBounds(const UnkMatrix44* transform);  // vf_0x28
+    virtual UnkShapeBox_d5925c GetBounds(const base::math::Matrix44* transform);  // vf_0x28
 };
 
 // A box projected onto the plane.
@@ -123,8 +123,8 @@ struct UnkOffset_d5925c {
 };
 
 // The pair test of the two shapes at their transforms, offset by the sweep.
-static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, UnkShape* a, UnkMatrix44* ta, UnkShape* b,
-                              UnkMatrix44* tb, UnkOffset_d5925c offset, UnkSweepFilter_d5925c* filter) {
+static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, UnkShape* a, base::math::Matrix44* ta, UnkShape* b,
+                              base::math::Matrix44* tb, UnkOffset_d5925c offset, UnkSweepFilter_d5925c* filter) {
     return fn_7100d541c0(tester, a, ta, b, tb, &offset, filter, false);
 }
 
@@ -134,9 +134,9 @@ UnkColliderResult fn_7100d5925c(UnkCollider* mover, UnkCollider* target, const C
     UnkSweptCollider_d5925c* self = reinterpret_cast<UnkSweptCollider_d5925c*>(mover);
     UnkSweptCollider_d5925c* other = reinterpret_cast<UnkSweptCollider_d5925c*>(target);
     if (delta->x != 0.0f || delta->y != 0.0f) {
-        UnkMatrix44 from = fn_7100d36ac4(reinterpret_cast<UnkCollider_A5*>(self));
-        UnkMatrix44 to;
-        UnkCopyMatrix(&to, from);
+        base::math::Matrix44 from = fn_7100d36ac4(reinterpret_cast<UnkCollider_A5*>(self));
+        base::math::Matrix44 to;
+        base::math::CopyMatrix(&to, from);
         f32 dx = delta->x;
         f32 dy = delta->y;
         to.m[3] = dx + from.m[3];
@@ -160,16 +160,16 @@ UnkColliderResult fn_7100d5925c(UnkCollider* mover, UnkCollider* target, const C
                 UnkSweepFilter_d5925c sweep_filter(other, self, filter);
                 UnkShapeTester_A5_b68* tester = Tester();
                 UnkShape* a = reinterpret_cast<UnkShape*>(self->shape);
-                UnkMatrix44 ta = fn_7100d36ac4(reinterpret_cast<UnkCollider_A5*>(self));
+                base::math::Matrix44 ta = fn_7100d36ac4(reinterpret_cast<UnkCollider_A5*>(self));
                 UnkShape* b = reinterpret_cast<UnkShape*>(other->shape);
-                UnkMatrix44 tb = fn_7100d36a2c(reinterpret_cast<UnkShape*>(other));
+                base::math::Matrix44 tb = fn_7100d36a2c(reinterpret_cast<UnkShape*>(other));
                 return Test(tester, a, &ta, b, &tb, UnkOffset_d5925c(*delta), &sweep_filter);
             }
             UnkShapeTester_A5_b68* tester = Tester();
             UnkShape* a = reinterpret_cast<UnkShape*>(self->shape);
-            UnkMatrix44 ta = fn_7100d36ac4(reinterpret_cast<UnkCollider_A5*>(self));
+            base::math::Matrix44 ta = fn_7100d36ac4(reinterpret_cast<UnkCollider_A5*>(self));
             UnkShape* b = reinterpret_cast<UnkShape*>(other->shape);
-            UnkMatrix44 tb = fn_7100d36a2c(reinterpret_cast<UnkShape*>(other));
+            base::math::Matrix44 tb = fn_7100d36a2c(reinterpret_cast<UnkShape*>(other));
             return Test(tester, a, &ta, b, &tb, UnkOffset_d5925c(*delta), nullptr);
         }
     }

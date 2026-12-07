@@ -9,7 +9,7 @@
 base::math::CVector3D fn_710059b7ec(UnkGooplotAI* self) {
     UnkGooplotPointList& points = self->points;
     if (points.count == 0) {
-        const UnkMatrix44& m = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         return base::math::CVector3D(m.m[1], m.m[5], m.m[9]);
     }
     base::math::CVector3D point = points.tail->value;

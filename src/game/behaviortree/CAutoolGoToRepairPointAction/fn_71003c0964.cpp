@@ -3,7 +3,7 @@
 // owner's (+0x18) transform orientation and requests state 2 (state machine at +0x2d0, "none" 7).
 // Names and layouts are placeholders.
 #include "../../UnkSmRequest_A5_b73.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
@@ -12,7 +12,7 @@ using base::global::CStrId;
 
 struct UnkAutoolOwner_l3c0964 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkAutoolGoToRepairPoint_l3c0964 {
@@ -41,7 +41,7 @@ void fn_71003c0964(UnkAutoolGoToRepairPoint_l3c0964* self) {
         RequestState_A5_b73<15, 7>(&self->machine, 1);
         return;
     }
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 forward = __builtin_fabsf(m.m[2]);
     f32 side = m.m[6];
     if (forward > __builtin_fabsf(side))

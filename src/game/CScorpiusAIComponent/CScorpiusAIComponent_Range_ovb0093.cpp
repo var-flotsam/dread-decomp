@@ -8,7 +8,7 @@
 // at +0x1b8 is 2) sets that layer weight to 1, restarts the tree (fn_710117774c), runs fn_710069409c
 // with g_unk_7172704228 and hands a kind-5 parameter block carrying the owner's z axis to the owner's
 // +0x298 (fn_71006f4b0c). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -33,7 +33,7 @@ struct UnkScorpiusTunables_ovb0093 {
 
 struct UnkScorpiusOwner_ovb0093 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
 };
 
 struct UnkScorpiusAI_ovb0093 {
@@ -104,7 +104,7 @@ struct UnkScorpiusState_ovb0093 {
 
 struct UnkScorpiusOwner3_ovb0093 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x140];
     UnkScorpiusState_ovb0093* field_0x1b8;
     u8 pad_0x1c0[0x60];

@@ -1,6 +1,6 @@
 // Unit 437 (no reliable name; hint 'CAimComponent'): twelve aim helpers, each with its own comment below.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityShinespark.h"
@@ -246,7 +246,7 @@ typedef void (*UnkAimSetSide_ovb0198p)(void* object, const CVector3D* side);
 
 struct UnkAimActor_ovb0198p {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     void* field_0x1f0;
 };
@@ -565,7 +565,7 @@ void fn_710034f374(UnkAimShot_ovb0198v* self) {
     fn_710117b08c(animation, &query);
     if (!query.result)
         return;
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

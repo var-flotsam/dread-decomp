@@ -2,7 +2,7 @@
 // the owner, then, when the owner has a movement, no "ignore ghost aura" track and the ability is idle, starts it
 // (state 2) facing the owner's direction if the gravity suit is owned or the game forces it; otherwise arms the
 // retry delay. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityEnergyWave.h"
@@ -49,7 +49,7 @@ struct UnkGhostAuraSource_l30ba88 {
 
 struct UnkGhostAuraActor_l30ba88 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x160];
     UnkGhostAuraSource_l30ba88* source;  // 0x1d8
     u8 pad_0x1e0[0x28];
@@ -143,7 +143,7 @@ void fn_710030ba88(UnkGhostAura_l30ba88* self, u32 arg) {
         has_suit = fn_71011428bc(player->inventory, ItemId(g_unk_717275a458));  // ITEM_GRAVITY_SUIT
     if (forced || has_suit) {
         fn_71009eaa88(movement);
-        const UnkMatrix44& m = fn_710002614c(&actor->transform);
+        const base::math::Matrix44& m = fn_710002614c(&actor->transform);
         self->dir = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
         if (fn_71009e12d0(movement))
             self->dir = fn_71010d2b08(static_cast<UnkMovement2_ovb0048*>(movement));

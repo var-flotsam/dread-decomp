@@ -4,7 +4,7 @@
 // placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -98,7 +98,7 @@ struct UnkCollider_l550f34 {
     virtual void vf_0x58();
     virtual void vf_0x60();
     virtual void vf_0x68();
-    virtual const UnkMatrix44& vf_0x70();
+    virtual const base::math::Matrix44& vf_0x70();
     u8 pad_0x8[0x158 - 0x8];
     UnkBoundsShape_l550f34* shape;  // 0x158
 };
@@ -205,8 +205,8 @@ UnkSides_l550f34 fn_7100550f34(UnkEmmyAI_l550f34* self) {
         return sides;
 
     auto* collider = reinterpret_cast<UnkCollider_l550f34*>(fn_71008640a4(self->owner->collisions, &g_unk_71726e1f70));
-    UnkMatrix44 xf;
-    UnkCopyMatrix(&xf, collider->vf_0x70());
+    base::math::Matrix44 xf;
+    base::math::CopyMatrix(&xf, collider->vf_0x70());
     UnkBoundsShape_l550f34* bounds = collider->shape;
     UnkBoxShape2D_l550f34 shape(UnkBox2D_l550f34(bounds->vf_0x28(bounds->transform)));
     f32 scale[2] = {2.0f, 0.9f};

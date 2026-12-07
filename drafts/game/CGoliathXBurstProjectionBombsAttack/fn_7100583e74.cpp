@@ -3,7 +3,7 @@
 // of three animation requests; finally hooks fn_71005865c4 up to the owner's animation (+0x220). Names and layouts
 // are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -202,7 +202,7 @@ start:
             if (distance > 250.0f) {
                 u32 field_0x54 = owner->xform.field_0x1c;
                 f32 side = Sign(delta);
-                const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&owner->xform));
+                const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform));
                 f32 facing = Sign(m.m[2]);
                 f32 offset = side == facing ? self->offset_same : self->offset_other;
                 owner = self->owner;
@@ -213,7 +213,7 @@ start:
                     if (side != (f32)Sign(goal - x))
                         goal = x + side * 20.0f;
                     UnkGotoParams_l583e74 params;
-                    const UnkMatrix44& n = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&owner->xform));
+                    const base::math::Matrix44& n = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform));
                     params.dir.x = n.m[2];
                     params.dir.y = n.m[6];
                     params.dir.z = n.m[10];
@@ -247,7 +247,7 @@ start:
             } else {
                 if (distance > 150.0f) {
                     f32 side = Sign(delta);
-                    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&owner->xform));
+                    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform));
                     if (side == (f32)Sign(m.m[2])) {
                         u64 hash = reinterpret_cast<UnkGoliathXAnimName_l583e74*>(g_unk_71726e55b8)->hash;
                         far_mode.id = 1;

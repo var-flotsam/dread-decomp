@@ -1,7 +1,7 @@
 // Unit 437 (aim component): the aim point of an actor's collision object named by its character
 // class (a CCharClassAIComponent), taken from the animation component's attach transform; the
 // given default when there is none. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -47,7 +47,7 @@ static inline const char* Text(const Id& id) {
     return reinterpret_cast<const UnkNameText_l3520bc*>(id.data)->text;
 }
 
-void fn_7101179ed0(UnkAnimationComponent* self, const char* a, const char* b, UnkMatrix44* matrix, u32 flag);
+void fn_7101179ed0(UnkAnimationComponent* self, const char* a, const char* b, base::math::Matrix44* matrix, u32 flag);
 
 base::math::CVector3D fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const base::math::CVector3D* fallback) {
     base::math::CVector3D result = *fallback;
@@ -67,8 +67,8 @@ base::math::CVector3D fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const 
     UnkCollisionRecord* record = CCollisionComponent_FindRecordByObject(collision, object);
     if (!record)
         return result;
-    UnkMatrix44 matrix;
-    UnkCopyMatrix(&matrix, g_unk_7101a1a680);
+    base::math::Matrix44 matrix;
+    base::math::CopyMatrix(&matrix, g_unk_7101a1a680);
     const CStrId* attach = fn_7101177ae8(animation, 0xf4061ff25a2163d6);
     fn_7101179ed0(animation, Text(*attach), Text(record->field_0x10), &matrix, 0);
     result = base::math::CVector3D(matrix.m[3], matrix.m[7], matrix.m[11]);

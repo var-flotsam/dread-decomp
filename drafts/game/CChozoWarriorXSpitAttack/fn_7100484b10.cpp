@@ -4,7 +4,7 @@
 // (when the owner has none yet), turned along the aim and placed at the start in the owner's space.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/global/StrIdInline.h"
 #include "base/math/CVector.h"
@@ -148,8 +148,8 @@ static inline UnkSpitBody_l484b10* AsBox(UnkSpitBody_l484b10* body) {
     return body->Kind() == 0x40 ? body : nullptr;
 }
 
-static inline UnkMatrix44 Identity() {
-    UnkMatrix44 m;
+static inline base::math::Matrix44 Identity() {
+    base::math::Matrix44 m;
     for (u32 i = 0; i < 16; ++i)
         m.m[i] = 0.0f;
     m.m[15] = 1.0f;
@@ -174,7 +174,7 @@ void fn_7100484b10(UnkSpitAttack_l484b10* self) {
             f32 z = target->field_0x64 - self->start.z;
             f32 scale = 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
             self->dir = base::math::CVector3D(x * scale, y * scale, z * scale);
-            UnkMatrix44 mouth = Identity();
+            base::math::Matrix44 mouth = Identity();
             if (fn_71011735e8(self->owner->model, g_unk_7101649880, &mouth, 0)) {
                 self->start = base::math::CVector3D(mouth.m[3], mouth.m[7], mouth.m[11]);
                 self->dir = base::math::CVector3D(mouth.m[0], mouth.m[4], mouth.m[8]);
@@ -215,7 +215,7 @@ void fn_7100484b10(UnkSpitAttack_l484b10* self) {
         UnkSpitBody_l484b10* body = collider->body;
         if (body)
             body = AsBox(body);
-        UnkMatrix44 inverse = fn_7100078314(&self->owner->xform.GetMatrix());
+        base::math::Matrix44 inverse = fn_7100078314(&self->owner->xform.GetMatrix());
         base::math::CVector3D local = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &self->start);
         body->SetPosition(&local);
         collider->vf_0x48();

@@ -3,7 +3,7 @@
 // climb height, it must face the target (or, on a wall, no cutscene may run), the wall must be far enough
 // away, and when the wall is nearer than the reach the AI's current attack must be the glaive spin. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -78,8 +78,8 @@ static inline CVector3D Pos(const UnkWallClimbOwner_l48cde0* owner) {
     return {owner->x, owner->y, owner->z};
 }
 
-static inline const UnkMatrix44& Matrix(UnkWallClimbOwner_l48cde0* owner) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->transform));
+static inline const base::math::Matrix44& Matrix(UnkWallClimbOwner_l48cde0* owner) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->transform));
 }
 
 // Counts a read of the name and gives its key.
@@ -116,7 +116,7 @@ bool fn_710048cde0(UnkWallClimbAttack_l48cde0* self, void* arg, u32 mode) {
         d.z *= inv;
         d.y *= inv;
         d.x *= inv;
-        const UnkMatrix44& m = Matrix(self->owner);
+        const base::math::Matrix44& m = Matrix(self->owner);
         f32 mx = m.m[2];
         f32 my = m.m[6];
         f32 mz = m.m[10];

@@ -1,7 +1,7 @@
 // CAIAimAction's unit: samples a bone of the blend space at +0xc0 (a base::animation::CBlendSpace1D)
 // from `start` to `end` in steps of `step` (fn_7100b8fb48): each sample is the time and the bone's matrix
 // under `parent`, appended to `out`. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkTU23.h"
@@ -27,7 +27,7 @@ struct UnkAimPose_b8fb48 {
 // One sample: the time and the bone's matrix.
 struct UnkAimSample_b8fb48 {
     f32 time;
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
 
     explicit UnkAimSample_b8fb48(f32 t) : matrix() {
         matrix.m[15] = 1.0f;
@@ -49,7 +49,7 @@ void fn_71000152b8(UnkAimPose_b8fb48* pose, u64 bone);
 void fn_710000771c(UnkAimBlendSpace_b8fb48* blend, f32 time, UnkAimPose_b8fb48* pose);
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const UnkMatrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
+void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
                    f32 start, f32 end, f32 step) {
     out->count = 0;
     fn_7100467cc4(out, static_cast<s32>(__builtin_floorf((end - start) / step)) + 1);
@@ -60,9 +60,9 @@ void fn_7100b8fb48(UnkAimAction_b8fb48* self, const UnkMatrix44* parent, const u
     fn_71000152b8(&pose, *bone);
     for (f32 t = start; t <= end; t += step) {
         fn_710000771c(blend, t, &pose);
-        const UnkMatrix44* m = fn_7100015508(&pose, *bone);
+        const base::math::Matrix44* m = fn_7100015508(&pose, *bone);
         UnkAimSample_b8fb48 sample(t);
-        UnkCopyMatrix(&sample.matrix, fn_71000127c8(*parent, m ? *m : g_unk_7101a1a680));
+        base::math::CopyMatrix(&sample.matrix, fn_71000127c8(*parent, m ? *m : g_unk_7101a1a680));
         fn_710062fe68(out, &sample);
     }
 }

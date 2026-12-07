@@ -3,7 +3,7 @@
 // graze track, picks the turn animation for where the target stands and asks the AI (+0x30) to play it;
 // once it plays, hooks fn_71003e35a0 to the owner's character class. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -52,12 +52,12 @@ struct UnkBigFistChangeToCombatAction_l3e2f0c {
     bool triggered;                        // 0x60
 };
 
-static inline const UnkMatrix44& Transform_l3e2f0c(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Transform_l3e2f0c(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 // The transform's third column: where the actor faces.
-static inline base::math::CVector3D Facing_l3e2f0c(const UnkMatrix44& m) {
+static inline base::math::CVector3D Facing_l3e2f0c(const base::math::Matrix44& m) {
     return base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
 }
 

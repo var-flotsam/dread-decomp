@@ -9,7 +9,7 @@
 // g_unk_71726d86f0, g_unk_71726d8700 and four hashes through with their flags; and the collider switch
 // (fn_71004d2cc4) turning the colliders on while the locator g_unk_7101649bb8 is between -400 and 50 high.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -99,7 +99,7 @@ bool fn_71004d4054(UnkCooldownXBossAI_ovb0088* self) {
         return false;
     const base::math::CVector3D& dir = fn_7101178e6c(cls, 5) ? g_unk_7101649b70 : g_unk_7101649b7c;
     f32 facing = (f32)Sign(dir.x);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(target->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->field_0x38));
     return facing != (f32)Sign(m.m[2]);
 }
 
@@ -432,7 +432,7 @@ void fn_71004d2cc4(UnkCooldownXBoundsAI_ovb0088* self) {
     UnkEntity* entity = owner->entity;
     if (!container || !entity)
         return;
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

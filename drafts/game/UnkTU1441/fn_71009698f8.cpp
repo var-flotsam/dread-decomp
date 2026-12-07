@@ -1,7 +1,7 @@
 // Unit 1441: per-frame update of a movement driver. It moves the body, syncs the movement's
 // position and angles, resolves its collision and turns the owner towards a goal facing.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "game/CFrozenComponent.h"
 #include "game/UnkXformNode.h"
@@ -17,7 +17,7 @@ void fn_71010d1e88(UnkMovement3_ovb0048* self, void* a, void* b, f32 t, void* c,
 
 struct UnkOwner_l9698f8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x2c8 - 0x78];
     UnkFrostbiteComponent* frozen;  // 0x2c8
 };

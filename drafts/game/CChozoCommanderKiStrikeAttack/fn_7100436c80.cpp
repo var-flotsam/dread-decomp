@@ -1,7 +1,7 @@
 // CChozoCommanderKiStrikeAttack's unit (tools/tu_map.py): grows a bounding box by the strike's point,
 // taken from the Chozo Commander AI component (one x for each facing) and eased in from the start
 // point over the attack's first 1.2 seconds. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -47,7 +47,7 @@ void fn_7100436c80(UnkKiStrike_l436c80* self, UnkKiStrikeBox_l436c80* box) {
         return;
     UnkKiStrikeAI_l436c80* ai = reinterpret_cast<UnkKiStrikeAI_l436c80*>(obj);
     UnkKiStrikeXY_l436c80 spot = ai->spot;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     if (m.m[2] > 0.0f)
         spot.x = ai->right_x;
     f32 t = self->time / 1.2f;

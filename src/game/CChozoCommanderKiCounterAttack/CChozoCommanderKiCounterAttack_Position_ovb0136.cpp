@@ -1,7 +1,7 @@
 // CChozoCommanderKiCounterAttack's unit (tools/tu_map.py unit 651): fn_710042eea8, the counter position, as
 // the Ki strike's (src/game/CChozoCommanderKiStrikeAttack/CChozoCommanderKiStrikeAttack_Position_ovb0114.cpp)
 // without its distance offset. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -56,7 +56,7 @@ bool fn_710042eea8(UnkKiCounter_ovb0136* self, base::math::CVector3D* out) {
     if (distance >= def->minDistance) {
         if (distance > def->maxDistance)
             distance = def->maxDistance;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         UnkKiCounterVec_ovb0136 back = UnkKiCounterVec_ovb0136{m.m[2], m.m[6], m.m[10]} * distance;
         out->x -= back.x;
         out->y -= back.y;
@@ -71,7 +71,7 @@ bool fn_710042eea8(UnkKiCounter_ovb0136* self, base::math::CVector3D* out) {
     if (!(d >= def->minDistance))
         return false;
     d = d > def->maxDistance ? def->maxDistance : d;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     out->x = targetX + d * Sign(m.m[2]);
     return true;
 }

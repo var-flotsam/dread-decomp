@@ -1,6 +1,6 @@
 // Unit 142 (no reflected class): an object that applies a matrix to a keyed pose entry. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
@@ -13,7 +13,7 @@ struct UnkMatrixApplier_ovb0176 {
     f32 weight;  // 0x8
     u8 pad_0xc[4];
     void* field_0x10;
-    UnkMatrix44 matrix;  // 0x18
+    base::math::Matrix44 matrix;  // 0x18
     u64 key;  // 0x58
     u8 field_0x60[4];
     u8 field_0x64;
@@ -35,12 +35,12 @@ void fn_710014a32c(UnkMatrixApplier_ovb0176* self) {
     self->field_0x65 = 0;
 }
 
-void fn_710014a5c4(UnkMatrixApplier_ovb0176* self, UnkKeyedEntry* entry, const UnkMatrix44* matrix) {
-    UnkMatrix44* out = reinterpret_cast<UnkMatrix44*>(entry);
+void fn_710014a5c4(UnkMatrixApplier_ovb0176* self, UnkKeyedEntry* entry, const base::math::Matrix44* matrix) {
+    base::math::Matrix44* out = reinterpret_cast<base::math::Matrix44*>(entry);
     if (self->weight == 1.0f)
-        UnkCopyMatrix(out, *matrix);
+        base::math::CopyMatrix(out, *matrix);
     else
-        UnkCopyMatrix(out, fn_7100078834(entry, matrix, self->weight));
+        base::math::CopyMatrix(out, fn_7100078834(entry, matrix, self->weight));
 }
 static_assert(__builtin_offsetof(UnkMatrixApplier_ovb0176, matrix) == 0x18, "layout");
 static_assert(__builtin_offsetof(UnkMatrixApplier_ovb0176, field_0x65) == 0x65, "layout");

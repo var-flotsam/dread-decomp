@@ -3,7 +3,7 @@
 // around a followed shape as that shape turns. Names and layouts are placeholders.
 #include <math.h>
 #include "base/global/CStrId.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkBroadphaseObject.h"
 #include "game/UnkCollisionRecord.h"
@@ -146,7 +146,7 @@ void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt) {
 
     UnkBombFollow_laaa1a0* follow = self->follow;
     if (follow && follow->shape) {
-        UnkMatrix44 m = fn_7100d36a2c(follow->shape);
+        base::math::Matrix44 m = fn_7100d36a2c(follow->shape);
         f32 angle = atan2f(m.m[5], m.m[1]);
         f32 prev = self->follow_angle;
         self->follow_angle = angle;

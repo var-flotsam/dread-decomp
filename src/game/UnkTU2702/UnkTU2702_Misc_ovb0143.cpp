@@ -3,7 +3,7 @@
 #include <new>
 
 #include "base/UnkEmptyDtorElem.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -45,7 +45,7 @@ void fn_7101105e24(UnkGuiComponent_b0143* self, bool add, base::global::CStrId* 
 
 struct UnkVecOwner_b0143 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1a0];
     void* field_0x218;
 };
@@ -64,7 +64,7 @@ base::math::CVector3D fn_710110f1c8(UnkVecSelf_b0143* self) {
     UnkVecOwner_b0143* owner = self->owner;
     if (owner->field_0x218)
         return static_cast<UnkVecSource_b0143*>(owner->field_0x218)->vf_0x370();
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     return base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
 }
 

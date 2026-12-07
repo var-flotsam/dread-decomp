@@ -4,7 +4,7 @@
 // turn, or zero without a contact between two circles. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -72,7 +72,7 @@ struct UnkRollBall_l9433ac {
 };
 static_assert(__builtin_offsetof(UnkRollBall_l9433ac, angle) == 0x6f8, "layout");
 
-static inline base::math::CVector3D Translation(const UnkMatrix44& m) {
+static inline base::math::CVector3D Translation(const base::math::Matrix44& m) {
     return base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
@@ -84,7 +84,7 @@ static inline UnkRollShape_l9433ac* AsCircle(UnkRollShape_l9433ac* shape) {
 f32 fn_71009433ac(UnkRollBall_l9433ac* self) {
     f32 result = 0.0f;
     if (self->contact.link && self->contact.link->target) {
-        UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.link->target));
+        base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->contact.link->target));
         f32 angle = atan2f(m.m[5], m.m[1]);
         f32 turn = angle - self->angle;
         self->angle = angle;

@@ -3,7 +3,7 @@
 
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU54.h"
@@ -44,10 +44,10 @@ UnkMatrix44_7100078c9c BuildTranslationMatrixFromVec3(const base::math::CVector3
 
 // The rotation about z by `angle` (radians): the 4x4 identity with cos and sin in the upper-left
 // 2x2 block.
-UnkMatrix44 MakeRotationMatrixZ(f32 angle) {
+base::math::Matrix44 MakeRotationMatrixZ(f32 angle) {
     f32 s = sinf(angle);
     f32 c = cosf(angle);
-    UnkMatrix44 r = {};
+    base::math::Matrix44 r = {};
     r.m[10] = 1.0f;
     r.m[15] = 1.0f;
     r.m[0] = c;

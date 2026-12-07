@@ -32,7 +32,7 @@ struct UnkEmitter_b0253 {
     f32 time;      // 0x10
     f32 field_0x14;  // 0x14
     f32 field_0x18;  // 0x18
-    UnkMatrix44 matrix;  // 0x1c
+    base::math::Matrix44 matrix;  // 0x1c
     base::math::CVector3D translation;  // 0x5c
     base::math::CVector3D field_0x68;   // 0x68
     f32 start;       // 0x74
@@ -53,7 +53,7 @@ void fn_710016e03c(UnkEmitter_b0253* self, UnkEmitterOwner_b0253* owner, const U
     self->time = 0.0f;
     self->field_0x14 = params->duration;
     self->field_0x18 = 0.0f;
-    new (&self->matrix) UnkMatrix44(fn_71000791a8(params->translation, params->angle, base::math::CVector3D(1.0f, 1.0f, 1.0f)));
+    new (&self->matrix) base::math::Matrix44(fn_71000791a8(params->translation, params->angle, base::math::CVector3D(1.0f, 1.0f, 1.0f)));
     self->translation = params->translation;
     self->field_0x68 = params->field_0x38;
     self->start = params->start;

@@ -5,7 +5,7 @@
 // owner's angles. Names and layouts are placeholders.
 #include <stdlib.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityGhostAura.h"
@@ -170,7 +170,7 @@ void fn_71003f1594(UnkSpitStart_l3f1594* self) {
     }
 
     base::math::CVector3D angle = self->owner->xform.GetAngle();
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->owner->xform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->xform));
     base::math::CVector3D facing = m.m[2] >= 0.0f ? g_unk_7101649374 : g_unk_7101649380;
     void* track = fn_7101176d34(animation, self->GetDefinition()->def->track_key);
     if (track &&

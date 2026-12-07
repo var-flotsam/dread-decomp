@@ -13,7 +13,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 
 using base::global::CStrId;
@@ -145,7 +145,7 @@ void CHydrogigaBraidAttack_UpdateCollider(UnkBraidAttack_ovb0132* self) {
     if (!collider)
         return;
     u64 key;
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

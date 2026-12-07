@@ -2,7 +2,7 @@
 // component stores at +0x1780 for what follows the attack: g_unk_71726e55c8 when this attack was the one
 // before the current one, or when the target is ahead and +0x64 is set; otherwise, four times in ten, the
 // definition's id (+0x28, +0x38). Returns 0. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -76,7 +76,7 @@ f32 fn_7100585e38(UnkBombsAttack_l585e38* self) {
     if (ai->count >= 2 && ai->At(ai->count - 2)->attack == self) {
         id = &g_unk_71726e55c8;
     } else {
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         f32 fx = m.m[2];
         f32 fy = m.m[6];
         f32 fz = m.m[10];

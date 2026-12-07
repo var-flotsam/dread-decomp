@@ -2,7 +2,7 @@
 // Takumaku AI component: by whether its target point lies behind the owner's facing when it has one,
 // else by the target's life component, the AI's timer (+0x13d4) and its char class's two flags. The empty
 // id when the owner is not a Takumaku. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -90,7 +90,7 @@ const CStrId* fn_71006ce824(UnkTakumakuDashPick_l6ce824* self) {
         f32 dx = point->x - ox;
         f32 dy = point->y - oy;
         f32 dz = point->z - oz;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
         if (!(dx * m.m[2] + dy * m.m[6] + dz * m.m[10] >= 0.0f))
             return fn_71006d40d8(ai);
     } else {

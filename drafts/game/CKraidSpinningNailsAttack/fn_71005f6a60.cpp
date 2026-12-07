@@ -6,7 +6,7 @@
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -165,7 +165,7 @@ void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
 
     UnkKraidOwner_l5f6a60* owner = self->owner;
     base::math::CVector3D position = owner->xform.GetTranslation();
-    UnkMatrix44 point = {};
+    base::math::Matrix44 point = {};
     point.m[15] = 1.0f;
     point.m[10] = 1.0f;
     point.m[5] = 1.0f;

@@ -1,7 +1,7 @@
 // Unit 1444 of tools/tu_map.py: puts the owner against the wall its stored target names: moves it to the
 // wall's point, turns it to the target's angles (the side axes mirrored when +0x1ff is set) and, unless it
 // already faces that way or is a side enemy, stores the new angles. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -17,8 +17,8 @@ using base::math::CVector3D;
 
 struct UnkUnit1444_o0309;
 base::math::CVector3D fn_7100973658(UnkUnit1444_o0309* self);
-void fn_7100077a60(UnkMatrix44* mat, f32 a, f32 b, f32 c);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_7100077a60(base::math::Matrix44* mat, f32 a, f32 b, f32 c);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 // The origin the facing matrix is built at.
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164b31c;
 
@@ -149,7 +149,7 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
     }
     owner->moved = true;
 
-    UnkMatrix44 rotation;
+    base::math::Matrix44 rotation;
     for (int i = 0; i < 16; ++i)
         rotation.m[i] = 0.0f;
     rotation.m[15] = 1.0f;
@@ -160,7 +160,7 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
 
     bool mirrored = self->mirrored;
     const f32* r = rotation.m;
-    UnkMatrix44 facing;
+    base::math::Matrix44 facing;
     {
         base::math::CVector3D side_axis = Mirror(base::math::CVector3D(r[0], r[4], r[8]), mirrored);
         base::math::CVector3D up_axis(r[1], r[5], r[9]);
@@ -177,7 +177,7 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
     if (!turn) {
         CVector2D up_flat;
         Flatten(&up_flat, base::math::CVector3D(facing.m[1], facing.m[5], facing.m[9]));
-        const UnkMatrix44& current = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& current = self->owner->xform.GetMatrix();
         CVector2D current_flat;
         Flatten(&current_flat, base::math::CVector3D(current.m[1], current.m[5], current.m[9]));
         turn = Dot(up_flat, current_flat) < 0.99f && !self->owner->IsSideEnemy();

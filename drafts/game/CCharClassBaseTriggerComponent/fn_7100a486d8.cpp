@@ -2,7 +2,7 @@
 // collects (up to 64) the active objects of the global list (g_unk_71726af0b0) inside its shape: each object's
 // position is tested and, when it moved enough since the last frame, so is the path it swept (a circle at its
 // last position). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -116,7 +116,7 @@ static inline bool Touches(UnkTriggerComponent_la486d8* self, UnkTriggerable_la4
     UnkLavaDropsShape_A2_b71 swept(&(*it)->prev, 10.0f);
     UnkShapeTester_A5_b68* tester = Tester();
     void* owner = self->shape->owner;
-    UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->shape));
+    base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->shape));
     base::math::CVector2D dir = move;
     return fn_7100d541c0(tester, static_cast<UnkShape*>(owner), &transform, reinterpret_cast<UnkShape*>(&swept),
                          swept.body, &dir, collector, false)

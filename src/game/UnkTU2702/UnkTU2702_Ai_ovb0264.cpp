@@ -3,7 +3,7 @@
 #include <new>
 
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -462,7 +462,7 @@ f32 fn_710110f4f4(UnkSelf_n* self, UnkOther_n* other, u32 a, u32 b, f32* pair, U
         }
         base::math::CVector2D fwd;
         UnkVec3 v;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->xform));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
         u32 mx = reinterpret_cast<const u32*>(&m)[2];
         u32 my = reinterpret_cast<const u32*>(&m)[6];
         u32 mz = reinterpret_cast<const u32*>(&m)[10];
@@ -770,7 +770,7 @@ void fn_7101107e94(UnkFlyAI_z* self, void* arg) {
         params.field_0x34 = 5;
         params.field_0x18 = 0;
         params.field_0x1c = 1;
-        const u32* m = reinterpret_cast<const u32*>(&fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38)));
+        const u32* m = reinterpret_cast<const u32*>(&fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38)));
         u32 a = m[2];
         u32 b = m[6];
         u32 c = m[10];

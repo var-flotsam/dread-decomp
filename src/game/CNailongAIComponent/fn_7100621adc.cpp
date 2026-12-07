@@ -3,7 +3,7 @@
 // four track classes (fn_710117b348), sends the animation component the hit track for where the actor
 // is: in front, behind, above or below the owner (mode 0, UnkSpitSend). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -58,7 +58,7 @@ void fn_7100621adc(UnkNailongHit_l621adc* self, UnkActor* actor) {
     CVector3D owner_pos = Pos(owner);
     CVector3D d = other_pos - owner_pos;
     // How far the actor is along the owner's facing (its z axis).
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     CVector3D facing = {m.m[2], m.m[6], m.m[10]};
     f32 ahead = Dot(d, facing);
     u64 track;

@@ -4,7 +4,7 @@
 // its direction. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -140,7 +140,7 @@ static inline f32 ToRadians(f32 degrees) { return (f32)(degrees * 3.141592653589
 
 // The player's facing axis: the third column of its transform.
 static inline CVector3D Facing(UnkAimPlayer_l722588* player) {
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(player->transform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -165,7 +165,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
     camera->vf_0x48(true, 0.0f);
 
     const auto* tunable = reinterpret_cast<const UnkAutofocusTunable_l722588*>(&g_unk_717270f910);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(player->transform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
     f32 facing = m.m[2];
     CVector3D column = Facing(player);
     if (player->animation)

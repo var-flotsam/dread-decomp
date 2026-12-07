@@ -7,7 +7,7 @@
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkHangableGrappleSurface.h"
 #include "game/UnkPolygonEdgeQuery.h"
 #include "game/logic/collision/CCollider.h"
@@ -63,7 +63,7 @@ static inline UnkPolygonShape_l825258* AsPolygonShape(UnkColliderShape_l825258* 
     return shape->vf_0x18() == 0x10 ? static_cast<UnkPolygonShape_l825258*>(shape) : nullptr;
 }
 
-static inline CVector3D Translation(const UnkMatrix44& m) {
+static inline CVector3D Translation(const base::math::Matrix44& m) {
     return {m.m[3], m.m[7], m.m[11]};
 }
 

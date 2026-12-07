@@ -1,7 +1,7 @@
 // CDredhedDiveAttack's unit: steps the dive's state machine (state at +0x30). The dive state (6) checks
 // that the owner's Dredhed AI is in its dive mode and turns the dive toward the target when the owner
 // does not face it. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -46,7 +46,7 @@ static inline f32 Sign(f32 x) { return (f32)((x > 0.0f) - (x < 0.0f)); }
 
 // True when the owner faces the side its target is on.
 static inline bool FacesTarget(UnkDredhedDiveAttackUpdate* self) {
-    f32 forward = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2];
+    f32 forward = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2];
     f32 side = Sign(fn_7100d7c990(self->owner)->field_0x44 - self->owner->field_0x44);
     f32 facing = Sign(forward);
     return side - 0.1f <= facing && side + 0.1f >= facing;

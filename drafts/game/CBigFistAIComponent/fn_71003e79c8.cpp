@@ -4,7 +4,7 @@
 // grab is about to end. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CAttackComponent.h"
@@ -47,7 +47,7 @@ inline f32 Dot(const UnkBigFistVec_l3e79c8& a, const UnkBigFistVec_l3e79c8& b) {
 
 struct UnkBigFistActor_l3e79c8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38: fn_710002614c gives its matrix
+    base::math::Matrix44 transform;  // 0x38: fn_710002614c gives its matrix
     u8 pad_0x78[0x218 - 0x78];
     void* movement;  // 0x218
     UnkTakumakuComponent* animation;  // 0x220
@@ -98,7 +98,7 @@ void fn_71003e79c8(UnkBigFistAI_l3e79c8* self, f32 dt) {
         if (!self->can_engage) {
             fist.patrol_to_combat = false;
         } else if (self->owner->movement && fn_71010cab0c(self->owner->movement)) {
-            const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+            const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
             UnkBigFistVec_l3e79c8 forward = {m.m[2], m.m[6], m.m[10]};
             if (Dot(forward, target->Pos() - self->owner->Pos()) >= 0.0f) {
                 static CStrId s_anim("patrol_to_combat", true);

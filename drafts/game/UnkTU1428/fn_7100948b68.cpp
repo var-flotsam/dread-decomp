@@ -2,7 +2,7 @@
 // back along a direction from a point, against the collision tree, and gives the closest hit.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
@@ -104,7 +104,7 @@ struct UnkBallMover_l948b68 {
 
 struct UnkBallActor_l948b68 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
 
     CVector3D GetPosition() const { return CVector3D{transform.m[3], transform.m[7], transform.m[11]}; }
 };
@@ -146,8 +146,8 @@ UnkHit_l948b68 fn_7100948b68(UnkBallOwner_l948b68* self, const UnkBallRay_l948b6
     UnkBallShape_l948b68* shape = ball->CloneShape();
     shape->Scale(0.97f);
 
-    UnkMatrix44 xf;
-    UnkCopyMatrix(&xf, fn_710002614c(&self->actor->transform));
+    base::math::Matrix44 xf;
+    base::math::CopyMatrix(&xf, fn_710002614c(&self->actor->transform));
     // The shape sits one radius back from the start of the ray.
     f32 back = ball->radius;
     f32 x = ray->start.x - back * ray->dir.x;

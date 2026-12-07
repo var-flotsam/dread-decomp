@@ -2,7 +2,7 @@
 // its translation, or the transform its model (+0x228) gives for the singleton's id at +0xd60; the side
 // is one of two ids by the sign of the offset along the owner's forward axis. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CModelUpdaterComponent.h"
@@ -31,7 +31,7 @@ CStrId fn_710062e858(UnkObsydomithonAI_l62e858* self, UnkActor* other) {
     UnkActor* owner = self->owner;
     base::math::CVector3D pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     UnkEntity* model = static_cast<UnkEntity*>(owner ? owner->field_0x228 : nullptr);
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;
@@ -45,7 +45,7 @@ CStrId fn_710062e858(UnkObsydomithonAI_l62e858* self, UnkActor* other) {
     f32 dx = pos.x - other->field_0x44;
     f32 dy = pos.y - other->field_0x54;
     f32 dz = pos.z - other->field_0x64;
-    const UnkMatrix44& xform = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& xform = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     if (dx * xform.m[2] + dy * xform.m[6] + dz * xform.m[10] > 0.0f)
         return g_unk_71726f9458;
     return g_unk_71726f9450;

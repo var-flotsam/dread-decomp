@@ -1,7 +1,7 @@
 // CSamusMovement's unit (tools/tu_map.py unit 1501: 0x71009dc3bc-0x71009f16a8).
 // Holds fn_71009e0160: the per-frame update of the legs' override state. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkZeroVector3.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharacterMovement.h"
@@ -93,7 +93,7 @@ static inline UnkAnimationComponent* Anim(const UnkSamusMovement* self) {
     return static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
 }
 
-static inline void Identity(UnkMatrix44* m) {
+static inline void Identity(base::math::Matrix44* m) {
     m->m[0] = 1.0f;
     m->m[1] = 0.0f;
     m->m[2] = 0.0f;
@@ -113,7 +113,7 @@ static inline void Identity(UnkMatrix44* m) {
 }
 
 // The translation column of a matrix.
-static inline base::math::CVector3D Translation(const UnkMatrix44& m) {
+static inline base::math::CVector3D Translation(const base::math::Matrix44& m) {
     return base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
@@ -138,7 +138,7 @@ void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
     }
     bool facing = false;
     if (HasTarget(self)) {
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
         f32 d = Dot(base::math::CVector3D(m.m[2], m.m[6], m.m[10]),
                     base::math::CVector3D(self->field_0x154[0], self->field_0x154[1], self->field_0x154[2]));
         facing = (!(d > 0.1f)) & (d < -0.1f);
@@ -189,13 +189,13 @@ void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
     self->field_0x5328 = 0;
     if (fn_710002fb70(self->timer) && !fn_710117b348(Anim(self), fn_7100c48f18())) {
         UnkEntity* shape = static_cast<UnkEntity*>(self->actor->field_0x228);
-        UnkMatrix44 a;
+        base::math::Matrix44 a;
         Identity(&a);
         {
             u64 key = self->legs[0]->field_0x10->key;
             fn_71011735e8(shape, &key, &a, 0);
         }
-        UnkMatrix44 b;
+        base::math::Matrix44 b;
         Identity(&b);
         {
             u64 key = self->legs[1]->field_0x10->key;

@@ -1,6 +1,6 @@
 // CMovementComponent (unit 2688): adds this frame's root motion, the drive along the component's
 // direction and the decaying push to two accumulated displacements. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -40,7 +40,7 @@ struct UnkRootMotion_l0d2118 {
 
 // A transform with a validity flag: bit 1 of `flags` says it holds root motion.
 struct UnkRootMotionXform_l0d2118 {
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     u8 pad_0x40[0x1c];
     u8 flags;  // 0x5c
 };
@@ -68,14 +68,14 @@ static inline base::math::CVector3D Side(bool flag, const UnkContact_ovb0048* co
 }
 
 // The root motion's translation carried into the frame of `xform`.
-static inline base::math::CVector3D Carried(const UnkMatrix44* motion, const UnkMatrix44* xform) {
+static inline base::math::CVector3D Carried(const base::math::Matrix44* motion, const base::math::Matrix44* xform) {
     base::math::CVector3D translation(motion->m[3], motion->m[7], motion->m[11]);
     return TransformDirectionByMatrix3x3(fn_710002614c(xform), translation);
 }
 
 void fn_71010d2118(UnkRootMotion_l0d2118* self, f32 dt, const UnkRootMotionXform_l0d2118* root,
-                   const UnkMatrix44* xform, base::math::CVector3D* out_moved, base::math::CVector3D* out_turned) {
-    const UnkMatrix44* motion = nullptr;
+                   const base::math::Matrix44* xform, base::math::CVector3D* out_moved, base::math::CVector3D* out_turned) {
+    const base::math::Matrix44* motion = nullptr;
     if (root->flags & 2)
         motion = &fn_710002614c(&root->matrix);
     if (!self->owner->animation)

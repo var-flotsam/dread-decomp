@@ -1,7 +1,7 @@
 // CAnimationNavMeshItemStage unit: fn_71009b8910 is where the stage's animation ends up: the motion of
 // the item's animation (or the default one) over its length, moved by the owner's transform and
 // projected to 2D; the zero point when there is none. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -91,7 +91,7 @@ inline const UnkFlags_l9b8910& UnkFlagsAll_l9b8910() {
 
 // The motion fn_71007142e8 sets up: its matrix first, and whether it moved at +0x5c.
 struct UnkNavMeshMotion_l9b8910 {
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     u8 pad_0x40[0x1c];
     u32 moved;  // 0x5c
     u8 pad_0x60[0x10];
@@ -101,7 +101,7 @@ struct UnkNavMeshMotion_l9b8910 {
 struct UnkNavMeshMatrix_l9b8910 {
     f32 m[16];
 
-    explicit UnkNavMeshMatrix_l9b8910(const UnkMatrix44& src) {
+    explicit UnkNavMeshMatrix_l9b8910(const base::math::Matrix44& src) {
         m[0] = src.m[0];
         m[1] = src.m[1];
         m[2] = src.m[2];
@@ -180,9 +180,9 @@ UnkNavMeshPoint_l9b8910 fn_71009b8910(UnkNavMeshItemStage_l9b8910* self) {
                     fn_7100b8b3bc(timeline, &motion, timeline->tracks, &flags.bits, 0.0f, end);
                 }
                 UnkNavMeshMatrix_l9b8910 world(
-                    fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->object->owner->field_0x38)));
+                    fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->object->owner->field_0x38)));
                 if (motion.moved) {
-                    const UnkMatrix44& m = fn_710002614c(&motion.matrix);
+                    const base::math::Matrix44& m = fn_710002614c(&motion.matrix);
                     pos.x = m.m[3];
                     pos.y = m.m[7];
                     pos.z = m.m[11];

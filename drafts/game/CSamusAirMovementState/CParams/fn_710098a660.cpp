@@ -3,7 +3,7 @@
 // both transforms of the pose at the stored position (shifted by the collider's offset) turned a quarter
 // turn, resets the movement and marks it pending. Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/AnimTime.h"

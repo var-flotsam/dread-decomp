@@ -4,14 +4,14 @@
 // CNailongAIComponent_Facing_A3_b75.cpp). Names and layouts are placeholders.
 #include "game/CAnimationComponent.h"
 #include "types.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkShakernautId.h"
 
 struct UnkShakernautCtrl_b53;
 
 struct UnkNailongFlipOwner_ovb0112 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1a8];
     UnkShakernautCtrl_b53* ctrl;  // 0x220
 };
@@ -27,7 +27,7 @@ struct UnkNailongFlip_ovb0112 {
 static_assert(__builtin_offsetof(UnkNailongFlip_ovb0112, direction) == 0x148dc, "layout");
 
 void CNailongAIComponent_FlipDirectionToOwnerTransform(UnkNailongFlip_ovb0112* self) {
-    const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
     f32 x = m.m[2], y = m.m[6];
     f32 dir = self->direction;
     f32 z = m.m[10];

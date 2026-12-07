@@ -3,7 +3,7 @@
 // beyond `reach` along that axis, and nothing in the collision tree lies between them. Names and layouts are
 // placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -134,7 +134,7 @@ static inline CVector2D Direction(const CVector2D& from, const CVector2D& to) {
 
 // The translation of a collider's matrix.
 static inline void ColliderPos(CVector2D* out, UnkCollisionObject* collider) {
-    UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
+    base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
     UnkSuckVec_l66afd4 pos;
     pos.x = m.m[3];
     pos.y = m.m[7];
@@ -174,7 +174,7 @@ bool fn_710066afd4(UnkSuckAttack* self, void* arg, f32 reach, f32 back, f32 max_
     f32 ox = owner->field_0x44;
     f32 oy = owner->field_0x54;
     f32 oz = owner->field_0x64;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     CVector2D eye;
     {
         f32 x = ox - m.m[1] * back;
@@ -183,7 +183,7 @@ bool fn_710066afd4(UnkSuckAttack* self, void* arg, f32 reach, f32 back, f32 max_
         ToPlane(&eye, CVector3D{x, y, z});
     }
     CVector2D dir = Direction(eye, target_pos);
-    const UnkMatrix44& m2 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m2 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     CVector2D axis;
     {
         f32 x = m2.m[1];

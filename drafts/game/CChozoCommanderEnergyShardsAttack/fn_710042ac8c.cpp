@@ -4,7 +4,7 @@
 // of the commander's range, and its shard is aimed there. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -84,7 +84,7 @@ static inline void SetAngles(UnkActor* actor, const base::math::CVector3D* angle
 
 // The x axis of a rotation matrix (its first column).
 static inline base::math::CVector3D XAxis(const UnkMatrix44Words& rotation) {
-    const UnkMatrix44& m = reinterpret_cast<const UnkMatrix44&>(rotation);
+    const base::math::Matrix44& m = reinterpret_cast<const base::math::Matrix44&>(rotation);
     return base::math::CVector3D(m.m[0], m.m[4], m.m[8]);
 }
 
@@ -118,7 +118,7 @@ void fn_710042ac8c(UnkShardsAttack_42ac8c* self) {
 
     UnkActor* owner = self->owner;
     base::math::CVector3D position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    const UnkMatrix44& xform = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& xform = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     base::math::CVector3D angles = fn_710007a7f0(base::math::CVector3D(xform.m[2], xform.m[6], xform.m[10]));
     // The ends of the commander's range.
     f32 start;
@@ -130,7 +130,7 @@ void fn_710042ac8c(UnkShardsAttack_42ac8c* self) {
     base::math::CVector3D dir(x - position.x, y - position.y, 0.0f - position.z);
     f32 length = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 
-    UnkMatrix44 launch = {};
+    base::math::Matrix44 launch = {};
     launch.m[15] = 1.0f;
     launch.m[10] = 1.0f;
     launch.m[5] = 1.0f;

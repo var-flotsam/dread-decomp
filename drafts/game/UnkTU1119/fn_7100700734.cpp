@@ -4,7 +4,7 @@
 #include <math.h>
 
 #include "base/UnkAtExit.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -44,7 +44,7 @@ struct UnkUnit110Segment {
 bool fn_7100d5bfbc(UnkTree* self, u32 mask, UnkBvhCollider* shape, void* arg, u32 arg2);
 UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* polygons, u32 handle);
 UnkUnit110Vec2 fn_71001261e8(const UnkUnit110Segment* seg, const UnkUnit110Vec2* p);
-UnkColliderResult fn_7100d56604(UnkShapeTester_A5_b68* tester, void* a, void* owner, const UnkMatrix44& transform,
+UnkColliderResult fn_7100d56604(UnkShapeTester_A5_b68* tester, void* a, void* owner, const base::math::Matrix44& transform,
                                 UnkShapeFilter_590ac* filter, u32 flags);
 
 extern void* g_unk_7101a6ba70[];

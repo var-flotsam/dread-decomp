@@ -1,6 +1,6 @@
 // Unit 259 (UnkGraphicsSystem, src/engine/UnkGraphicsSystem.cpp): uploads one draw item's uniforms
 // and its buffer ranges. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "engine/UnkGraphicsSystem.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU177.h"
@@ -70,7 +70,7 @@ void fn_71001d03f8(UnkGraphicsSystem* self, UnkGfxItem_b0155* item, bool upload,
     if (fn_71001aa0b4(self->field_0x317af70, 0, 0xea, &location))
         fn_710015e020(self->field_0x317af68, 0, location, (item->flags >> 1) & 1);
     if (self->field_0x317ade8) {
-        const UnkMatrix44* matrix = reinterpret_cast<const UnkMatrix44*>(self->field_0x317ab28);
+        const base::math::Matrix44* matrix = reinterpret_cast<const base::math::Matrix44*>(self->field_0x317ab28);
         fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ade8, 4, 1, matrix, 1);
     }
     if (upload) {

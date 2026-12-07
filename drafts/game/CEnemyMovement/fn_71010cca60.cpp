@@ -2,7 +2,7 @@
 // animation's anchor points when the state is 4, else from the owner's position) for ground; when none is found
 // it falls back to a nav-mesh probe or starts the fall state.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -22,7 +22,7 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-UnkMatrix44 fn_7100078e54(f32 x, f32 y, f32 z);
+base::math::Matrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 bool fn_710097a664(void* self, void* arg);
 
 struct UnkRefCounted_l0cca60 {
@@ -173,7 +173,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
             if (playing || time < static_cast<f32>(*reinterpret_cast<s32*>(track + 0x24)) * 0.5f) {
                 bool ok;
                 {
-                UnkMatrix44 m = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
+                base::math::Matrix44 m = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
                 m = fn_71000127c8(fn_7100078e54(anchors->a_rot[0], anchors->a_rot[1], anchors->a_rot[2]), m);
                 f32 ux = m.m[1];
                 f32 uy = m.m[5];
@@ -196,7 +196,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
             }
                 if (ok)
                     {
-                UnkMatrix44 m = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
+                base::math::Matrix44 m = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
                 m = fn_71000127c8(fn_7100078e54(anchors->b_rot[0], anchors->b_rot[1], anchors->b_rot[2]), m);
                 f32 ux = m.m[1];
                 f32 uy = m.m[5];
@@ -219,7 +219,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
             }
             } else
                 {
-                UnkMatrix44 m = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
+                base::math::Matrix44 m = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
                 m = fn_71000127c8(fn_7100078e54(anchors->b_rot[0], anchors->b_rot[1], anchors->b_rot[2]), m);
                 f32 ux = m.m[1];
                 f32 uy = m.m[5];

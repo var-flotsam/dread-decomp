@@ -3,7 +3,7 @@
 // muzzle to the aim point and accepts the point when nothing but the owner's target is in the way.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -160,12 +160,12 @@ struct UnkLavaDropsShape_A2_b71 {
 struct UnkSelf;
 struct UnkVec3;
 bool fn_710046514c(UnkSelf* self, UnkVec3* out);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg,
                    bool flag);
 struct UnkCannonShotAttack_l464be8;
-bool fn_7100466d54(UnkCannonShotAttack_l464be8* self, const UnkMatrix44* frame, const CVector3D* aim, f32* out,
-                   UnkMatrix44* muzzle, bool flag);
+bool fn_7100466d54(UnkCannonShotAttack_l464be8* self, const base::math::Matrix44* frame, const CVector3D* aim, f32* out,
+                   base::math::Matrix44* muzzle, bool flag);
 
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_7101649770;  // facing when the aim is ahead
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164977c;  // facing otherwise
@@ -201,8 +201,8 @@ struct UnkCannonHitObject_l464be8 {
     UnkCannonHitEntity_l464be8* entity;  // 0x10
 };
 
-static inline UnkMatrix44 Identity_l464be8() {
-    UnkMatrix44 m;
+static inline base::math::Matrix44 Identity_l464be8() {
+    base::math::Matrix44 m;
     for (f32& v : m.m)
         v = 0.0f;
     m.m[15] = 1.0f;
@@ -238,10 +238,10 @@ bool fn_7100464be8(UnkCannonShotAttack_l464be8* self, const CVector3D* target, C
         up.z = 0.0f;
         CVector3D side = {up.y * front.z - up.z * front.y, up.z * front.x - up.x * front.z,
                           up.x * front.y - up.y * front.x};
-        UnkMatrix44 frame;
+        base::math::Matrix44 frame;
         fn_71000769f0(&frame, &side, &up, &front, target);
         f32 angle;
-        UnkMatrix44 muzzle = Identity_l464be8();
+        base::math::Matrix44 muzzle = Identity_l464be8();
         fn_7100466d54(self, &frame, &aim, &angle, &muzzle, false);
 
         UnkLavaDropsShape_A2_b71 shape(g_unk_7101649758, 20.0f);
@@ -252,7 +252,7 @@ bool fn_7100464be8(UnkCannonShotAttack_l464be8* self, const CVector3D* target, C
             CVector3D move = Sub_l464be8(aim, from);
             fn_710007b430(&delta, &move);
         }
-        UnkMatrix44 start = Identity_l464be8();
+        base::math::Matrix44 start = Identity_l464be8();
         start.m[3] = from.x;
         start.m[7] = from.y;
         start.m[11] = from.z;

@@ -1,7 +1,7 @@
 // CChozoCommanderKiStrikeAttack's unit (tools/tu_map.py): the strike position, from the Chozo Commander AI
 // component's distances (fn_71010fc778, fn_71010fc39c) and the definition's range (+0xf4, +0xf8). Names
 // and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -63,7 +63,7 @@ bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114
     if (distance >= def->minDistance) {
         if (distance > def->maxDistance)
             distance = def->maxDistance;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         Vec3_ovb0114 back = Vec3_ovb0114{m.m[2], m.m[6], m.m[10]} * distance;
         out->x -= back.x;
         out->y -= back.y;
@@ -78,7 +78,7 @@ bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114
     if (!(d >= def->minDistance))
         return false;
     d = d > def->maxDistance ? def->maxDistance : d;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     out->x = targetX + d * Sign(m.m[2]);
     return true;
 }

@@ -2,7 +2,7 @@
 // several parameters, three values from its transform, the table entry for its key in the
 // navmesh manager's current mesh (game/UnkNavMeshManager.h; the manager is created on first
 // use), and two derived pointers.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkNavMeshManager.h"
@@ -123,7 +123,7 @@ void InitNavQueryFromActor(UnkStruct_7100286798* self, UnkActor_7100286798* acto
     self->field_0x15c = src->field_0x238;
     self->field_0x160 = src->field_0xec;
     self->field_0x164 = src->field_0xf0;
-    const UnkMatrix44& t = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->actor->field_0x38));
+    const base::math::Matrix44& t = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->actor->field_0x38));
     u32 a = AsU32(t.m[1]);  // the second column, as bit patterns
     u32 b = AsU32(t.m[5]);
     u32 c = AsU32(t.m[9]);

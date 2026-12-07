@@ -3,7 +3,7 @@
 // whose source's descriptor (+0x8 -> +0x10 -> +0x38) is g_unk_7172703310, the owner's target (+0x298)
 // gets a kind-5 parameter block (game_s2/UnkParams.h) facing along the third column of the owner's
 // matrix. Always answers true. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -75,7 +75,7 @@ bool CScorpiusMovingPoisonousGasAttack_OnEventSendFacingToTarget(UnkGasTrackAtta
                 params.field_0x3b = 0;
                 params.field_0x3d = 0;
                 params.field_0x34 = 5;
-                const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+                const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
                 u32 x = AsU32_b67a4(m.m[2]);
                 u32 y = AsU32_b67a4(m.m[6]);
                 u32 z = AsU32_b67a4(m.m[10]);

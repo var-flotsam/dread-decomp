@@ -1,7 +1,7 @@
 // Unit 2573 (no reliable name): sweeps an attack from one point to another, collects what it touches (or the
 // player's shield object when one is up), sorts the hits by distance and hands each to the attack's hit
 // handlers until one stops it. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -210,7 +210,7 @@ extern void* g_unk_71726af0b0;
 bool fn_7100d5c518(UnkTree* self, u32 mask, const UnkBox* box, void* arg, u32 arg2);
 bool QueryCollisionTreeForTransformedShapeOverlaps(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, void* arg, u16 arg2);
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
-UnkMatrix44 fn_7100d36a2c(UnkShape* shape);
+base::math::Matrix44 fn_7100d36a2c(UnkShape* shape);
 void fn_7100abbd40(UnkSweepHit_lecd1a4* first, UnkSweepHit_lecd1a4* last, UnkSweepCompare_lecd1a4& compare);
 s32 fn_7100ecee50(UnkSweepAttack_lecd1a4* self, void* arg, const Vec3* from, const Vec3* delta, UnkSweepHit_lecd1a4* hit,
                   UnkSweepActor_lecd1a4* actor);
@@ -281,7 +281,7 @@ static inline bool Collect(UnkSweepAttack_lecd1a4* self, const Vec3& from, const
             back = 5.0f;
         else
             back = self->field_0xc == 1 ? 30.0f : 10.0f;
-        UnkMatrix44 xf;
+        base::math::Matrix44 xf;
         __builtin_memset(&xf, 0, sizeof(xf));
         xf.m[15] = 1.0f;
         xf.m[10] = 1.0f;
@@ -311,7 +311,7 @@ static inline bool Collect(UnkSweepAttack_lecd1a4* self, const Vec3& from, const
     if (shield->dirty)
         shield->Refresh();
     f32 width = shield->field_0x48 - shield->field_0x40;
-    UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shield));
+    base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shield));
     Vec3 centre(m.m[3], m.m[7], m.m[11]);
     UnkSweepHandleRef_lecd1a4 ref(GetWeakHandle(reinterpret_cast<UnkWeakTarget*>(shield)));
     f32 half = width * 0.5f;

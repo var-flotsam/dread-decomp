@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
@@ -67,7 +67,7 @@ public:
 
 struct UnkOwner_l9842e4 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
 };
 
 struct UnkActor_l9842e4 {
@@ -131,7 +131,7 @@ UnkAim_l9842e4 fn_71009842e4(UnkSelf_l9842e4* self, const base::math::CVector3D*
     if (self->field_0x3e4 != 0.0f) {
         aim.up = base::math::CVector3D(self->field_0x3e4, 0.0f, 0.0f);
     } else {
-        const UnkMatrix44& m = fn_710002614c(&owner->xform);
+        const base::math::Matrix44& m = fn_710002614c(&owner->xform);
         aim.up = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     }
 

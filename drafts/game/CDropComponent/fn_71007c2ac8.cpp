@@ -1,7 +1,7 @@
 // CDropComponent's unit (tools/tu_map.py): marks which of eight directions around the actor a drop
 // may not take, from the movement's facing and from a side the parameters choose relative to the
 // actor's axes. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -60,7 +60,7 @@ struct UnkDropParams_l7c2ac8 {
     bool narrow;
 };
 
-static inline CVector3D Column(const UnkMatrix44& m, int i) {
+static inline CVector3D Column(const base::math::Matrix44& m, int i) {
     CVector3D v;
     v.x = m.m[i];
     v.y = m.m[i + 4];
@@ -84,12 +84,12 @@ static inline bool IsDoorShield(UnkActor* actor) {
 // The way the actor faces: a door shield looks along its negated x axis, anything else along z.
 static inline CVector3D Forward(UnkActor* actor) {
     if (IsDoorShield(actor))
-        return Negated(Column(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)), 0));
-    return Column(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)), 2);
+        return Negated(Column(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38)), 0));
+    return Column(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38)), 2);
 }
 
 static inline CVector3D Up(UnkActor* actor) {
-    return Column(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)), 1);
+    return Column(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38)), 1);
 }
 
 static inline void Set(CVector2D* out, const CVector3D& v) {

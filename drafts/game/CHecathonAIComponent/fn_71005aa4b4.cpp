@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -154,7 +154,7 @@ void fn_71005aa4b4(UnkHecathonAI_l5aa4b4* self, f32 dt) {
         st.field_0xb8 += dt;
         if (!(st.field_0xb8 >= st.field_0xb4)) {
             base::math::CVector3D angle = self->owner->xform.GetAngle();
-            const UnkMatrix44& m = self->owner->xform.GetMatrix();
+            const base::math::Matrix44& m = self->owner->xform.GetMatrix();
             f32 t = st.field_0xb8 / st.field_0xb4;
             f32 x;
             f32 y;

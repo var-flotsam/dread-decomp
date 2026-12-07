@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py unit 733): picks, of three attack timelines, the one whose
 // travel is nearest the distance to cover, and stores the ratio of that distance to the travel.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CCharacterMovement.h"
@@ -84,8 +84,8 @@ struct UnkChozoWarriorAI_l49c59c {
 };
 static_assert(__builtin_offsetof(UnkChozoWarriorAI_l49c59c, tunables) == 0x149d0, "layout");
 
-static inline const UnkMatrix44* Transform(UnkActor* actor) {
-    return reinterpret_cast<const UnkMatrix44*>(actor->field_0x38);
+static inline const base::math::Matrix44* Transform(UnkActor* actor) {
+    return reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
 }
 
 // The attack's reach past its base position, less half the target's radius.

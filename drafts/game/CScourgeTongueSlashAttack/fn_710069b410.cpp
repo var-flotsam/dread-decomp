@@ -3,7 +3,7 @@
 // animation component, then builds the final outline and hands it to the breakable-tile blocker.
 // Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -57,7 +57,7 @@ static inline CVector3D ActorPosition(const UnkActor* actor) {
 }
 
 static inline CVector3D ActorAxis(const UnkActor* actor, u32 column) {
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     CVector3D v = {m.m[column], m.m[column + 4], m.m[column + 8]};
     return v;
 }

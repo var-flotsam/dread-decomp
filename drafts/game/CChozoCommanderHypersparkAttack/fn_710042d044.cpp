@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -118,7 +118,7 @@ start:
             self->stage = 2;
             if (!self->field_0x68) {
                 f32 side = Sign_l42d044(actor->field_0x44 - self->owner->field_0x44);
-                f32 facing = Sign_l42d044(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2]);
+                f32 facing = Sign_l42d044(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2]);
                 f32 distance = __builtin_fabsf(actor->field_0x44 - self->owner->field_0x44);
                 if (side == facing && distance >= 800.0f)
                     self->field_0x68 = self->field_0x50->field_0x104 >= static_cast<f32>((rand() & 0x7fff) * (1.0 / 32767.0));
@@ -132,7 +132,7 @@ start:
                     auto* mover = reinterpret_cast<UnkHypersparkMover_l42d044*>(other->field_0x200);
                     if (mover && mover->field_0xf9) {
                         f32 edge = other->field_0x44 + (mover->field_0x10c >= 0.0f ? 100.0f : -100.0f);
-                        f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2];
+                        f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2];
                         f32 x = self->owner->field_0x44;
                         if (facing >= 0.0f ? x > edge : x < edge) {
             mode2.id = 1;
@@ -164,7 +164,7 @@ start:
                 f32 dx = actor->field_0x44 - self->owner->field_0x44;
                 f32 dy = actor->field_0x54 - self->owner->field_0x54;
                 f32 dz = actor->field_0x64 - self->owner->field_0x64;
-                const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+                const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
                 if (dx * m.m[2] + dy * m.m[6] + dz * m.m[10] < 0.0f) {
                     if (void* nav = reinterpret_cast<UnkHypersparkActorSlots_l42d044*>(self->owner)->field_0x298) {
                         UnkHypersparkQuery_l42d044 query;

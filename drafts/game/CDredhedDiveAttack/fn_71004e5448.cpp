@@ -4,7 +4,7 @@
 #include <math.h>
 
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -72,7 +72,7 @@ struct UnkDredhedDive_l4e5448 {
     bool field_0x58;
 
     bool IsFacingTarget() {
-        f32 heading = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+        f32 heading = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
         f32 toTarget = fn_7100d7c990(owner)->field_0x44 - owner->field_0x44;
         f32 side = Sign_l4e5448(toTarget);
         f32 facing = Sign_l4e5448(heading);

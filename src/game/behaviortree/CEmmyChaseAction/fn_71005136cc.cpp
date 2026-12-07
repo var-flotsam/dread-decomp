@@ -2,7 +2,7 @@
 // takes the vector from the owner's position to the record's position, picks the third column of
 // the owner's matrix (as bit patterns; negated when it points against that vector) and hands it in
 // a parameter block (kind 5) to fn_71006f4b0c with 0.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -62,7 +62,7 @@ void fn_71005136cc(UnkComponent_5136cc* self) {
         f32 dx = px - ox;
         f32 dy = py - oy;
         f32 dz = pz - oz;
-        const UnkMatrix44& column = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(o->field_0x38));
+        const base::math::Matrix44& column = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(o->field_0x38));
         u32 x = AsU32(column.m[2]);  // the third column, as bit patterns
         u32 y = AsU32(column.m[6]);
         u32 z = AsU32(column.m[10]);

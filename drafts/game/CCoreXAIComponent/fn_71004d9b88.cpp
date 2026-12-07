@@ -3,7 +3,7 @@
 // grows with the angle, and rebuilds the frame from the body's axis. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CComponent.h"
 #include "game/CModelUpdaterComponent.h"
@@ -29,7 +29,7 @@ struct UnkMatrix44Words {
 
 UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 base::math::CVector3D RotateVec3AboutZ(const base::math::CVector3D& v, f32 angle);
-void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
+void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 
 // The name of the model node the AI component follows, and that node's offset.
 struct UnkCoreXNodeName_l4d9b88 {
@@ -128,7 +128,7 @@ void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
             UnkEntity* shape = static_cast<UnkEntity*>(actor->field_0x228);
             bool named = fn_710110f224(ai)->data != &g_string_pool->empty;
             if ((shape != nullptr) & named) {
-                UnkMatrix44 m = {};
+                base::math::Matrix44 m = {};
                 m.m[15] = 1.0f;
                 m.m[10] = 1.0f;
                 m.m[5] = 1.0f;
@@ -193,6 +193,6 @@ void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
     base::math::CVector3D side = Cross(up, *aim);
     *aim = self->owner->body->axis;
     Normalize(*aim);
-    UnkMatrix44 frame;
+    base::math::Matrix44 frame;
     fn_71000769f0(&frame, aim, &side, g_unk_7101649bc0, g_unk_7101649bcc);
 }

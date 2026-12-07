@@ -1,7 +1,7 @@
 // CInfesterBallAIComponent's unit: the rolling ball's collision handler. On a polygon edge it picks a
 // bounce, a turn or a climb by the edge normal, remembering where each last happened; on a kind-4
 // shape it hands over to the death or the end step. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkActor.h"
@@ -159,7 +159,7 @@ static inline u32 HitEdge(UnkInfesterBallAI_l5d0aec* self, UnkInfesterHit_l5d0ae
     Remember(roll.edge_spot, pos);
 
     UnkVec2Result normal = fn_7100125e78(&edge);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 side = normal.x * m.m[1] + normal.y * m.m[5] + 0.0f * m.m[9];
     f32 along = Dot2D(fn_7100125e78(&edge), roll.dir);
     f32 ahead = Dot2D(fn_7100125e78(&edge), roll.dir);

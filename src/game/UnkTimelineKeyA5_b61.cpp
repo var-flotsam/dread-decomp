@@ -6,7 +6,7 @@
 #include "../game_s2/UnkSpitSend.h"
 #include "UnkLeftoverReg.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAutoolAIComponent.h"
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
@@ -146,7 +146,7 @@ extern const u64 g_unk_710164ab10 __attribute__((visibility("hidden")));
 
 struct UnkElectrifyingOwnerA5_b61 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     u8 pad_0x78[0x2e8 - 0x78];
     UnkTimelineComponent* timeline;
 };
@@ -155,7 +155,7 @@ struct UnkElectrifyingAreaA5_b61 {
     u8 pad_0x0[0x30];
     UnkElectrifyingOwnerA5_b61* owner;
     u8 pad_0x38[0x40 - 0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     u8 pad_0x80[0x118 - 0x80];
     void* field_0x118;
 };
@@ -163,7 +163,7 @@ struct UnkElectrifyingAreaA5_b61 {
 void fn_71007d1654(UnkElectrifyingAreaA5_b61* self) {
     fn_71007d17d4(self);
     self->field_0x118 = CElectrifyingAreaComponent_LookUpOwnerObjectEntry(self);
-    UnkCopyMatrix(&self->transform, fn_710002614c(&self->owner->transform));
+    base::math::CopyMatrix(&self->transform, fn_710002614c(&self->owner->transform));
     if (UnkTimelineComponent* timeline = self->owner->timeline)
         SetAll_A5_b61(timeline, &g_unk_710164ab10);
 }

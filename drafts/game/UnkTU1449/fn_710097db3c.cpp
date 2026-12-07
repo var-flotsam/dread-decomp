@@ -2,7 +2,7 @@
 // or a level one (forward or back), plays each motion of the matching list and keeps the one whose
 // reach, scaled to the move, is closest to it; hands out its id, the scale and whether it goes back.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/CAnimationComponent.h"
@@ -40,7 +40,7 @@ extern UnkMotionIds_l97db3c g_unk_717273ada8[2] __attribute__((visibility("hidde
 
 struct UnkOwner_l97db3c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x220 - 0x78];
     UnkStruct_7101176ea8* actions;  // 0x220
 };
@@ -103,7 +103,7 @@ bool fn_710097db3c(UnkSelf_l97db3c* self, base::global::CStrId* out_id, base::ma
     } else {
         if (!IsAbout(__builtin_fabsf(Dot(dir, side)), 1.0f, 0.001f))
             return false;
-        const UnkMatrix44& m = fn_710002614c(&fn_710097f1a8(unit)->transform);
+        const base::math::Matrix44& m = fn_710002614c(&fn_710097f1a8(unit)->transform);
         back = dir.x * m.m[2] + dir.y * m.m[6] + dir.z * m.m[10] < 0.0f;
         list = back ? &g_unk_717273ada8[1] : &g_unk_717273ada8[0];
         f32 x = self->move.x;

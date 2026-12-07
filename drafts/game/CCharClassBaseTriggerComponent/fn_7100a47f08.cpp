@@ -2,7 +2,7 @@
 // world flag only the player is tested; with it, every entity of the scene. An entity counts when one
 // of its collision shapes in the trigger's mask overlaps the trigger's collider (box first, then the
 // shape tester), and is appended with the contact point. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -183,13 +183,13 @@ inline UnkShapeTester_A5_b68* Tester() {
     return tester;
 }
 
-inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* a, const UnkMatrix44& ta, void* b,
-                              const UnkMatrix44& tb, UnkTriggerSink_la47f08* sink) {
-    return fn_7100d51368(tester, a, const_cast<UnkMatrix44*>(&ta), b, tb,
+inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* a, const base::math::Matrix44& ta, void* b,
+                              const base::math::Matrix44& tb, UnkTriggerSink_la47f08* sink) {
+    return fn_7100d51368(tester, a, const_cast<base::math::Matrix44*>(&ta), b, tb,
                          reinterpret_cast<UnkShapeFilter_ovb0107*>(sink), 0);
 }
 
-inline const UnkMatrix44 Transform(UnkTriggerCollider_la47f08* collider) {
+inline const base::math::Matrix44 Transform(UnkTriggerCollider_la47f08* collider) {
     return fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
 }
 

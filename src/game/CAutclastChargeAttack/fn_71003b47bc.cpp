@@ -4,7 +4,7 @@
 // 40), and both of the attack's own checks must pass; then the owner's position, moved to the middle of
 // its cell along the axis it moves on, must have a clear path along its up axis (fn_71003b514c).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"
 #include "game/CAutclastChargeAttack.h"
@@ -25,13 +25,13 @@ bool fn_71003b4c7c(CAttack* self);
 
 extern f32 g_unk_7101a2adf8;
 
-inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 // The matrix's second column: the actor's up axis.
 inline CVector3D UpAxis(UnkActor* actor) {
-    const UnkMatrix44& m = Matrix(actor);
+    const base::math::Matrix44& m = Matrix(actor);
     return CVector3D{m.m[1], m.m[5], m.m[9]};
 }
 
@@ -59,7 +59,7 @@ bool fn_71003b47bc(CAttack* self, void* arg, u32 mode) {
     if (!MovesAlongAxis(OwnerActor(self)))
         return false;
 
-    const UnkMatrix44& m = Matrix(OwnerActor(self));
+    const base::math::Matrix44& m = Matrix(OwnerActor(self));
     f32 coordinate = __builtin_fabsf(m.m[2]) > 0.9 ? OwnerActor(self)->field_0x44 : OwnerActor(self)->field_0x54;
     s32 whole = (s32)coordinate;
     s32 offset = (s32)__builtin_fabsf((f32)whole) % 100 - 40;

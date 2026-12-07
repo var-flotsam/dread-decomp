@@ -2,7 +2,7 @@
 // update: turns the owner to face along the slide when grounded and looking against it, tracks the
 // distance slid since the last frame, runs the slide's helpers and counts down its timers.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CMovementComponent.h"
 #include "game/CSamusFloorSlideMovementState/CParams.h"
@@ -42,7 +42,7 @@ struct UnkSlideOwner_l9931f4 {
     virtual void vf_26();
     virtual void SetRotation(const CVector3D* angles, bool apply);  // 0xd8
     u8 pad_0x8[0x30];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
 };
 
 struct UnkSlideMovement_l9931f4 {
@@ -117,7 +117,7 @@ void fn_710099d738(void* object, void* arg);
 static inline f32 Sign_l9931f4(f32 v) { return (f32)((v > 0.0f) - (v < 0.0f)); }
 
 // How far the transform's z axis points along `v`.
-inline f32 FacingDot(const UnkMatrix44& m, const CVector3D& v) {
+inline f32 FacingDot(const base::math::Matrix44& m, const CVector3D& v) {
     return m.m[2] * v.x + m.m[6] * v.y + m.m[10] * v.z;
 }
 

@@ -5,7 +5,7 @@
 // +0xcc. It leaves its parent and detaches every child; fn_71000257e0 only leaves the parent (with
 // `reset`, after resetting its transform at +0x28 and updating it). fn_710002589c moves a node under another
 // parent, with an optional local matrix at +0x84. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU32.h"
 #include "types.h"
 
@@ -87,7 +87,7 @@ void fn_71000257e0(UnkTransformNode* self, bool reset) {
     Clear(self);
 }
 
-bool fn_7100076a5c(const UnkMatrix44* m);  // whether the matrix is the identity
+bool fn_7100076a5c(const base::math::Matrix44* m);  // whether the matrix is the identity
 
 // Moves the node (the member at `link`) under `target` in `mode`'s slot: it leaves its parent first (its transform
 // reset and updated), then goes first among the new parent's children, keeping `extra` as its local matrix when
@@ -123,12 +123,12 @@ bool fn_710002589c(void* link, UnkLinkTarget127_b66a1* target, u32 mode, void* e
     StoreLink(&parent->first, self);
     if (UnkTransformNode* after = self->next)
         after->prev = self;
-    const UnkMatrix44* matrix = static_cast<const UnkMatrix44*>(extra);
+    const base::math::Matrix44* matrix = static_cast<const base::math::Matrix44*>(extra);
     if (matrix) {
         bool identity = fn_7100076a5c(matrix);
         self->attached = !identity;
         if (__builtin_expect(!identity, 0)) {
-            UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(self->local), *matrix);
+            base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(self->local), *matrix);
             self->slot = slot;
         } else {
             self->slot = slot;

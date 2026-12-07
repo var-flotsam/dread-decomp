@@ -3,7 +3,7 @@
 // path of points the owner's AI follows, the output's value becomes 700. Names and layouts are
 // placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkGameManager.h"
@@ -132,8 +132,8 @@ void fn_710049fff4(UnkZombieX_l49fff4* self, UnkZombieXOut_l49fff4* out) {
         return;
 
     CVector2D from = {target->field_0x44, target->field_0x54};
-    const UnkMatrix44& m =
-        fn_710002614c(reinterpret_cast<const UnkMatrix44*>(fn_7100d7c990(self->owner)->field_0x38));
+    const base::math::Matrix44& m =
+        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(fn_7100d7c990(self->owner)->field_0x38));
     CVector2D up = {m.m[1], m.m[5]};
     UnkSegment_l49fff4 segment(from, CVector2D{from.x - up.x * 800.0f, from.y - up.y * 800.0f});
     UnkSegmentQuery_l49fff4 query(Position(target));

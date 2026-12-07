@@ -1,13 +1,13 @@
 // Unit 54: the matrix of three angles (x, y, z) as a rotation, identity when all are tiny. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "types.h"
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkMatrix44 fn_7100078fc8(const base::math::CVector3D& angles) {
-    UnkMatrix44 r;
+base::math::Matrix44 fn_7100078fc8(const base::math::CVector3D& angles) {
+    base::math::Matrix44 r;
     f32 a = angles.x, b = angles.y, c = angles.z;
     f32 m0, m1, m2, m4, m5, m6, m8, m9, m10;
     if (fabsf(a) > 0.0001f || fabsf(b) > 0.0001f || fabsf(c) > 0.0001f) {

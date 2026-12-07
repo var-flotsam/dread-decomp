@@ -2,7 +2,7 @@
 // the player's shape named `name` (the player's own shape for g_empty_str_id, else the collision object of
 // that name). When the two boxes overlap, the shapes are tested with the shape tester (created on first use)
 // and, on a hit, the contact point goes to `point` when given. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
@@ -99,10 +99,10 @@ static inline UnkShapeTester_A5_b68* Tester() {
 }
 
 // The shape test with both transforms given as matrices.
-static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* owner, const UnkMatrix44& transform,
-                                           void* other, const UnkMatrix44& other_transform,
+static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* owner, const base::math::Matrix44& transform,
+                                           void* other, const base::math::Matrix44& other_transform,
                                            UnkTriggerContact_la4c170* contact) {
-    return fn_7100d51368(tester, owner, const_cast<UnkMatrix44*>(&transform), other, other_transform,
+    return fn_7100d51368(tester, owner, const_cast<base::math::Matrix44*>(&transform), other, other_transform,
                          reinterpret_cast<UnkShapeFilter_ovb0107*>(contact), 0);
 }
 

@@ -3,7 +3,7 @@
 // track to the owner's character class and then to its target's, and points the sound player at the
 // owner's grab collider. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CChozoCommanderAIComponent.h"
@@ -22,7 +22,7 @@ struct UnkScorpiusAI_b69a4;
 
 struct UnkChozoCommanderOwner_l454b90 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38, the transform (fn_710002614c)
+    base::math::Matrix44 xform;  // 0x38, the transform (fn_710002614c)
     u8 pad_0x78[0x218 - 0x78];
     struct UnkSub {
         u8 pad_0x0[0x1c08];

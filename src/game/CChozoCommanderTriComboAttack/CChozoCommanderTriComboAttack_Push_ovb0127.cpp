@@ -2,7 +2,7 @@
 // owner's collider (g_unk_71726c8520 names it) that the owner faces, marks the result (+0x49) and fills
 // in the push: the facing direction (from the owner's matrix, fn_710007b444) and fixed scales. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CAttack.h"
 #include "game/CCollisionComponent.h"
@@ -46,8 +46,8 @@ static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 void CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider(CAttack* self, void* arg, UnkTriComboResult_ovb0127* result) {
@@ -64,7 +64,7 @@ void CChozoCommanderTriComboAttack_FillResultIfTargetOnFacedSideOfCollider(CAtta
     if (Sign(Matrix(OwnerActor(self)).m[2]) != side)
         return;
     result->hit = true;
-    const UnkMatrix44& m = Matrix(OwnerActor(self));
+    const base::math::Matrix44& m = Matrix(OwnerActor(self));
     f32 x = m.m[2];
     f32 y = m.m[6];
     f32 z = m.m[10];

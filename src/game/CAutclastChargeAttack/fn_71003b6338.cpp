@@ -71,7 +71,7 @@ void fn_71003b69b0(UnkAutclastChargeAttack_l3b6338* self);
 void fn_71003b5fb0(UnkAutclastChargeAttack_l3b6338* self, u32 state);
 
 inline CVector3D UpAxis(UnkAutclastOwner_l3b6338* owner) {
-    const UnkMatrix44& m = owner->xform.GetMatrix();
+    const base::math::Matrix44& m = owner->xform.GetMatrix();
     return CVector3D{m.m[1], m.m[5], m.m[9]};
 }
 

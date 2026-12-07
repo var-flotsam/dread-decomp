@@ -1,7 +1,7 @@
 // CCharacterMovement (unit 1445): advances a movement's transform: the start transform times the
 // relative matrix, rescaled to `scale` (or normalized when it is 1), moved by the offset plus
 // velocity * t + acceleration * t^2 / 2. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -13,7 +13,7 @@ struct UnkMoveState_l978c24 {
     f32 field_0x0;  // the elapsed time
     u8 pad_0x4[0x68];
     base::math::CVector3D field_0x6c;  // the offset added to the position
-    UnkMatrix44 field_0x78;  // the relative matrix
+    base::math::Matrix44 field_0x78;  // the relative matrix
     Transform field_0xb8;  // the start transform
 };
 static_assert(__builtin_offsetof(UnkMoveState_l978c24, field_0xb8) == 0xb8, "UnkMoveState_l978c24 layout");
@@ -24,7 +24,7 @@ static inline bool Near(f32 a, f32 b) {
 }
 
 void fn_7100978c24(UnkMoveState_l978c24* self, const base::math::CVector3D* velocity, const base::math::CVector3D* accel, f32 scale) {
-    UnkMatrix44 m = fn_71000127c8(self->field_0xb8.GetMatrix(), self->field_0x78);
+    base::math::Matrix44 m = fn_71000127c8(self->field_0xb8.GetMatrix(), self->field_0x78);
     if (scale == 1.0f) {
         fn_71000774fc(reinterpret_cast<Transform*>(&m));
     } else if (scale > 1e-7f) {
@@ -41,6 +41,6 @@ void fn_7100978c24(UnkMoveState_l978c24* self, const base::math::CVector3D* velo
     m.m[7] = start.y + self->field_0x6c.y + t * velocity->y + t * t * (accel->y * 0.5f);
     m.m[11] = start.z + self->field_0x6c.z + t * velocity->z + t * t * (accel->z * 0.5f);
 
-    UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(self->field_0xb8.m), m);
+    base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(self->field_0xb8.m), m);
     self->field_0xb8.flags = (self->field_0xb8.flags | 8) & ~g_unk_717273a7d0;
 }

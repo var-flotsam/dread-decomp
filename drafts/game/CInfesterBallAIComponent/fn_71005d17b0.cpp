@@ -2,7 +2,7 @@
 // either side of it to tell whether it stands at an edge. The hit and query types are those of
 // src/game/UnkTU1501/UnkTU1501_FloorProbe_l9ee384.cpp. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkAssignedSlot.h"
 #include "game/UnkGameManager.h"
@@ -137,7 +137,7 @@ struct UnkBox;
 
 struct UnkInfesterOwner_l5d17b0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38; its translation is the position
+    base::math::Matrix44 transform;  // 0x38; its translation is the position
     u8 pad_0x78[0x304];
     f32 radius;  // 0x37c
 };
@@ -160,14 +160,14 @@ static inline CVector3D Position(const UnkInfesterOwner_l5d17b0* owner) {
 bool fn_71005d17b0(UnkInfesterBallAI_l5d17b0* self) {
     bool on_edge = false;
     CVector2D pos = {self->owner->transform.m[3], self->owner->transform.m[7]};
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 depth = self->owner->radius + 10.0f;
     UnkSegment_l9ee384 down(pos, CVector2D{pos.x - m.m[1] * depth, pos.y - m.m[5] * depth});
     UnkSegmentQuery_l9ee384 below(Position(self->owner));
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (!fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&down), &below, 2)) {
         CVector2D center = {self->owner->transform.m[3], self->owner->transform.m[7]};
-        const UnkMatrix44& m2 = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m2 = fn_710002614c(&self->owner->transform);
         f32 depth2 = self->owner->radius + 10.0f;
         CVector2D foot = {center.x - m2.m[1] * depth2, center.y - m2.m[5] * depth2};
         CVector2D side = {self->direction.x * 100.0f, self->direction.y * 100.0f};

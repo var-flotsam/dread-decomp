@@ -2,7 +2,7 @@
 // target point it pulls the prey toward the grabbed object, takes the grabbed object's position as the new
 // target when it comes near, and blends its own position toward the prey's (or the prey model's attachment
 // point) by the timer at +0x146fc. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU54.h"
@@ -98,7 +98,7 @@ static inline base::math::CVector3D Lerp(const base::math::CVector3D& from, cons
 }
 
 // The model's attachment matrix, looked up by the attachment's name.
-static inline bool FindAttachment(UnkEntity* entity, UnkXParasiteModel_l6e9aa8* model, UnkMatrix44* out) {
+static inline bool FindAttachment(UnkEntity* entity, UnkXParasiteModel_l6e9aa8* model, base::math::Matrix44* out) {
     u64 key = fn_710110f224(model)->data->Key();
     return fn_71011735e8(entity, &key, out, 0);
 }
@@ -149,7 +149,7 @@ void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
         UnkEntity* entity = body->field_0x228;
         const CStrId* name = fn_710110f224(model);
         if (entity && name->data != &g_string_pool->empty) {
-            UnkMatrix44 attachment = {};
+            base::math::Matrix44 attachment = {};
             attachment.m[15] = 1.0f;
             attachment.m[10] = 1.0f;
             attachment.m[5] = 1.0f;

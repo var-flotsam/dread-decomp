@@ -3,7 +3,7 @@
 // z sign, pushes the actor sideways, and stores a movement-state request (with an animation id picked by
 // the owner's flag) into the reflected value the caller passed; otherwise fn_710097f678 does the work.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
@@ -246,7 +246,7 @@ void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, Unk
     object->matrix[10] = 1.0f;
     object->matrix[5] = 1.0f;
     object->matrix[0] = 1.0f;
-    const UnkMatrix44& m = object->xform.GetMatrix();
+    const base::math::Matrix44& m = object->xform.GetMatrix();
     f32 angle = SignOf(m.m[2]) * 1.5707964f;
     object->xform.SetAngle(base::math::CVector3D(0.0f, angle, 0.0f));
     if (flags->rumble) {

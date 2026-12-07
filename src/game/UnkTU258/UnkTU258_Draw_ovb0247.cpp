@@ -4,7 +4,7 @@
 // bookkeeping (fn_71001c5a74, fn_71001c5b74, which also sets the viewport-style uniforms), the two
 // passes that bind a program state and its uniforms (fn_71001c5114, fn_71001c52d4) and the item
 // list submission (fn_71001c4894). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "base/math/CVectorOps.h"
 #include "game/UnkGlobal_710b372a98.h"
@@ -88,7 +88,7 @@ struct UnkRenderEntry_b0247 {
     u8 pad_0x0[0x8];
     UnkRenderCmd_b0247* cmd;  // 0x8
     u8 pad_0x10[0x20];
-    const UnkMatrix44* field_0x30;
+    const base::math::Matrix44* field_0x30;
 };
 
 struct UnkGfx258_b0247 {
@@ -98,7 +98,7 @@ struct UnkGfx258_b0247 {
     u8 pad_0x317a9a0[0x317aa08 - 0x317a9a0];
     s32 field_0x317aa08[4];
     u8 pad_0x317aa18[0x317ab28 - 0x317aa18];
-    const UnkMatrix44* field_0x317ab28;
+    const base::math::Matrix44* field_0x317ab28;
     u8 pad_0x317ab30[0x317acc0 - 0x317ab30];
     UnkRenderItem_b0247* field_0x317acc0;
     u8 pad_0x317acc8[0x317add0 - 0x317acc8];
@@ -223,7 +223,7 @@ void fn_71001c5114(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
         self->field_0x3183650 = cmd->field_0xfc;
     }
     SetGraphicsSlotPointer(0, cmd->field_0xa8, true);
-    const UnkMatrix44* matrix = GetCachedXformMatrixAdjustedByAspectRatio(reinterpret_cast<UnkCachedMatrix_7100196674*>(cmd),
+    const base::math::Matrix44* matrix = GetCachedXformMatrixAdjustedByAspectRatio(reinterpret_cast<UnkCachedMatrix_7100196674*>(cmd),
                                               reinterpret_cast<const UnkSize_7100196674*>(self->field_0x317aa08));
     fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ae18, 4, 1, matrix, 1);
     u64 location;
@@ -261,7 +261,7 @@ void fn_71001c52d4(UnkGfx258_b0247* self, UnkRenderEntry_b0247* entry) {
     }
     SetGraphicsSlotPointer(0, cmd->field_0xc0, true);
     if (self->field_0x317ae18) {
-        const UnkMatrix44* matrix = fn_7100196248(cmd, self->field_0x317aa08);
+        const base::math::Matrix44* matrix = fn_7100196248(cmd, self->field_0x317aa08);
         fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ae18, 4, 1, matrix, 1);
     }
     u64 location;
@@ -294,7 +294,7 @@ struct UnkSubmitGroup_b0247 {
     u32 count;  // 0x34
     u8* elements;  // 0x38
     u8 pad_0x40[0x48];
-    UnkMatrix44 field_0x88;  // 0x88
+    base::math::Matrix44 field_0x88;  // 0x88
 };
 
 struct UnkSubmitList_b0247 {

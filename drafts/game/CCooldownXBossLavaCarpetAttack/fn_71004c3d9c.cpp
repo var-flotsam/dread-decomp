@@ -1,7 +1,7 @@
 // CCooldownXBossLavaCarpetAttack's unit (tools/tu_map.py unit 747): probes the lower edge of the attack's
 // box for a floor (a hit whose normal points up) and, when one is found far enough ahead, sets where the
 // carpet lands and where it goes next. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "base/spatial/COBox2D.h"
@@ -147,7 +147,7 @@ static_assert(__builtin_offsetof(UnkLavaCarpetAttack_l4c3d9c, points) == 0x1dc, 
 static_assert(__builtin_offsetof(UnkLavaCarpetAttack_l4c3d9c, reset) == 0x784, "layout");
 
 // The translation of a transform.
-static inline CVector3D Translation(const UnkMatrix44& m) {
+static inline CVector3D Translation(const base::math::Matrix44& m) {
     CVector3D t;
     t.x = m.m[3];
     t.y = m.m[7];

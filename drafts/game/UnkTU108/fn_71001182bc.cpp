@@ -64,7 +64,7 @@ UnkPoint2D_l1182bc fn_71001182bc(const UnkPolygon2D_l1182bc* polygon, f32 thresh
     f32 t = -1.0f;
     CVector2D closest = {};
     {
-        UnkMatrix44 inverse = fn_7100078314(reinterpret_cast<const UnkMatrix44*>(matrix));
+        base::math::Matrix44 inverse = fn_7100078314(reinterpret_cast<const base::math::Matrix44*>(matrix));
         base::math::CVector3D local(point->x, point->y, 0.0f);
         base::math::CVector3D mapped =
             TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &local);

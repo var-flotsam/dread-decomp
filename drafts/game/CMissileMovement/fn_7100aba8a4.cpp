@@ -4,7 +4,7 @@
 // and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -41,7 +41,7 @@ struct UnkMissileSpeedOverride_laba8a4 {
 
 struct UnkMissileOwner_laba8a4 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x280 - 0x78];
     UnkWorld* world;  // 0x280
 };
@@ -160,8 +160,8 @@ void fn_7100aba8a4(UnkMissileMovement_laba8a4* self, f32 dt) {
     void* target = fn_7100ed77a0(g_unk_71726af0b0);
     UnkAnimationComponent* animation = target ? self->Animation() : nullptr;
     if (animation && fn_710117b348(animation, CCharClassAutoaimProjectile3DTrack::refl_GetClass())) {
-        UnkMatrix44 m = fn_7100d36a2c(static_cast<UnkShape*>(target));
-        const UnkMatrix44& own = self->owner->transform;
+        base::math::Matrix44 m = fn_7100d36a2c(static_cast<UnkShape*>(target));
+        const base::math::Matrix44& own = self->owner->transform;
         f32 dx = m.m[3] - own.m[3];
         f32 dy = m.m[7] - own.m[7];
         f32 dz = m.m[11] - own.m[11];

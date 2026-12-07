@@ -3,7 +3,7 @@
 // the target (or toward three of the owner's own collision bones) whose first hit lies within twice the
 // owner's radius of that point. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -38,7 +38,7 @@ static_assert(__builtin_offsetof(UnkAutsniperMovement_ovb0122, field_0xa0c) == 0
 
 struct UnkAutsniperOwner_ovb0122 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x178];
     ReflectedObject* movement;  // 0x1f0, a CEnemyMovement
     u8 pad_0x1f8[0x20];
@@ -182,7 +182,7 @@ static inline CVector3D Position_l3d49f0(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline CVector3D Translation_l3d49f0(const UnkMatrix44& m) {
+static inline CVector3D Translation_l3d49f0(const base::math::Matrix44& m) {
     return CVector3D{m.m[3], m.m[7], m.m[11]};
 }
 
