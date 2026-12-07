@@ -8,10 +8,9 @@
 #include "reflected/CUsableComponent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EElevatorDirection.h"
+#include "reflected/ELoadingScreen.h"
 #include "types.h"
-
-enum class EElevatorDirection : u32;
-enum class ELoadingScreen : u32;
 
 class CElevatorUsableComponent : public CUsableComponent {
 public:

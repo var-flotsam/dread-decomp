@@ -7,9 +7,8 @@
 
 #include "reflected/CSoundTrigger.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EMusicFadeType.h"
 #include "types.h"
-
-enum class EMusicFadeType : u32;
 
 class CAreaMusicComponent : public CSoundTrigger {
 public:

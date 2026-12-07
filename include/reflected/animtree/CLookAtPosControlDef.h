@@ -7,9 +7,8 @@
 
 #include "reflected/animtree/CBoneControlDef.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/base/math/EMaxAxis.h"
 #include "types.h"
-
-namespace base::math { enum class EMaxAxis : u32; }
 
 namespace animtree {
 class CLookAtPosControlDef : public animtree::CBoneControlDef {

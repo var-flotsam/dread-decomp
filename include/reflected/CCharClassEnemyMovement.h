@@ -7,16 +7,22 @@
 
 #include "reflected/CCharClassCharacterMovement.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EAIAnimationStates.h"
+#include "reflected/EAnimationTag.h"
 #include "types.h"
-
-enum class EAIAnimationStates : u32;
-enum class EAnimationTag : u32;
 
 class CCharClassEnemyMovement : public CCharClassCharacterMovement {
 public:
-    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/);
-    // their values are not recorded.
-    enum class ETurn180Mode : s32;
+    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
+    // and values their value registrations give them, in that order (data/reflection_enum_values.csv): each enumerator
+    // is the name registered for it, as written; an enum with a name that cannot be one (not an identifier, a keyword,
+    // a reserved name, a repeat) is not given its values.
+    enum class ETurn180Mode : s32 {
+        AxisX = 0,
+        AxisY = 1,
+        Dot = 2,
+        Invalid = 0x7fffffff,
+    };
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
     static const base::reflection::CClass* refl_GetClass();
     static void refl_AddAttributes(base::reflection::CClass* cls);

@@ -17,9 +17,9 @@ template <> base::reflection::CType base::reflection::TypeObject<base::global::C
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-enum class ESwifterSpawnGroupDirection : u32;
+enum class ESwifterSpawnGroupDirection : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object asm("g_unk_7172743e90");
-namespace CThermalDeviceComponent { enum class EPipeGroup : u32; }
+namespace CThermalDeviceComponent { enum class EPipeGroup : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CThermalDeviceComponent::EPipeGroup>::object asm("g_unk_7172752160");
 class CGameBBPropID;
 template <> base::reflection::CType base::reflection::TypeObject<CGameBBPropID>::object asm("g_unk_717275b580");
@@ -31,9 +31,9 @@ enum class ELightAttachment : u32;
 template <> base::reflection::CType base::reflection::TypeObject<ELightAttachment>::object asm("g_unk_71727ba480");
 class CLightInfo;
 template <> base::reflection::CType base::reflection::TypeObject<CLightInfo>::object asm("g_unk_71727ba620");
-enum class EMinimapFowType : u32;
+enum class EMinimapFowType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMinimapFowType>::object asm("g_unk_71727ca958");
-enum class EMarkerType : u32;
+enum class EMarkerType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMarkerType>::object asm("g_unk_71727caab8");
 class CShotAudioWeaponPresets;
 template <> base::reflection::CType base::reflection::TypeObject<CShotAudioWeaponPresets>::object asm("g_unk_71729cf000");

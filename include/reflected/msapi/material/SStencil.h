@@ -7,10 +7,9 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/types/cmpMode/ECmpMode.h"
+#include "reflected/msapi/api/types/stencilOp/EStencilOp.h"
 #include "types.h"
-
-namespace msapi::api::types::cmpMode { enum class ECmpMode : u32; }
-namespace msapi::api::types::stencilOp { enum class EStencilOp : u32; }
 
 namespace msapi::material {
 class SStencil : public base::core::CBaseObject {

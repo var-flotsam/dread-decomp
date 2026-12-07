@@ -2032,7 +2032,7 @@ class CSubareaCharclassGroup;
 class CSubareaSetup;
 class SGeoData;
 class uint64;
-enum class EMapTutoType : u32;
+enum class EMapTutoType : s32;
 namespace CEnvironmentMusicData { class SMusicTransition; }
 namespace CMinimapData { class SDoorData; }
 namespace CMinimapData { class SEntityData; }

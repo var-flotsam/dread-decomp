@@ -25,7 +25,7 @@ namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CStrId>>::object asm("g_unk_7101d5c998");
 class CActorLayer;
 template <> base::reflection::CType base::reflection::TypeObject<CActorLayer>::object asm("g_unk_71726a07a0");
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
 
 // CScenario

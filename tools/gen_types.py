@@ -17,6 +17,10 @@ the descriptors themselves are globals built by each TU's static initialiser.
   3. All candidates are compiled in one scratch translation unit; only byte-identical
      functions are written out (for pointer types, only pairs where both match).
 
+It also writes data/reflection_enum_values.csv (enum,value,name): the names and values each named enum's
+value registration gives it, where the registration has the one shape tools/gen_clones.py reads
+(registered_values); tools/gen_classes.py declares those enums with them.
+
 Usage: python tools/gen_types.py --version 2.1.0
 Outputs are deterministic. Regenerate, never edit them.
 """
@@ -723,12 +727,126 @@ def enum_names(orig: asmdiff.Original, version: str, enums: list) -> dict[int, t
             if obj in names and QUALIFIED_RE.fullmatch(names[obj])}
 
 
-def enum_declaration(name: str) -> str:
-    """`namespace A::B { enum class E : u32; }`: an enclosing class is declared as a namespace,
-    which mangles the same."""
+def enum_declaration(name: str, underlying: str | None = None) -> str:
+    """`namespace A::B { enum class E : s32; }`: an enclosing class is declared as a namespace, which mangles the
+    same. The underlying type is `underlying`, else the one E's descriptor gives (enum_underlying)."""
     scope, _, leaf = name.rpartition("::")
-    decl = f"enum class {leaf} : u32;"
+    decl = f"enum class {leaf} : {underlying or enum_underlying(name)};"
     return f"namespace {scope} {{ {decl} }}" if scope else decl
+
+
+# {enum: the spelling of its underlying type}, as its descriptor gives it: set by main() from the descriptors it
+# scans, else read from src/reflection_types/ (tools/gen_classes.py, reflected_enums) on first use.
+ENUM_UNDERLYING: dict[str, str] = {}
+# The getters an enum descriptor's `underlying()` returns, by the name data/functions/ gives them.
+UNDERLYING_SPELLINGS = {"base::reflection::refl_GetType<int>": "s32", "base::reflection::refl_GetType<unsigned int>": "u32"}
+UNDERLYING_RE = re.compile(r"^    static const CType\* underlying\(\) \{ return fn_([0-9a-f]{10})\(\); \}$")
+
+
+def enum_underlying(name: str) -> str:
+    """The spelling of enum `name`'s underlying type: the one a hand-written source gives an enum at namespace scope
+    where generated code meets it (tools/gen_classes.py, hand_enum_bases: two would not compile together), else its
+    descriptor's (ENUM_UNDERLYING); u32 for an enum no descriptor describes."""
+    import gen_classes
+    if not ENUM_UNDERLYING:
+        ENUM_UNDERLYING.update(gen_classes.reflected_enums())
+    return gen_classes.hand_enum_bases().get(name) or ENUM_UNDERLYING.get(name, "u32")
+
+
+def underlying_getters() -> dict[int, str]:
+    """{getter: the spelling of the type it describes} of the getters an enum's underlying type can be, by the
+    names data/functions/ gives them (UNDERLYING_SPELLINGS)."""
+    out = {}
+    for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
+        with f.open(newline="", encoding="utf-8") as fh:
+            out.update((int(r["address"], 16), UNDERLYING_SPELLINGS[r["name"]])
+                       for r in csv.DictReader(fh) if r["name"] in UNDERLYING_SPELLINGS)
+    return out
+
+
+def descriptor_underlying(body: list[str], getters: dict[int, str]) -> str | None:
+    """The spelling of the underlying type an enum's traits lines (enum_traits) give, by `getters`
+    (underlying_getters); None when the getter is not one of them."""
+    for line in body:
+        m = UNDERLYING_RE.match(line)
+        if m:
+            return getters.get(int(m.group(1), 16))
+    return None
+
+
+# --- Enum values ---------------------------------------------------------------------------------------------
+# An enum's names and values are what its value registration gives the type: the function a static initialiser
+# passes the enum's constructor beside the type object (game/UnkTUInit.h, InitEnum: ctor(type, name, values,
+# nullptr)), which the constructor keeps (+0xE8, enum_traits) and the type calls to fill itself.
+ENUM_VALUES_CSV = ROOT / "data" / "reflection_enum_values.csv"
+ENUM_VALUES_COLUMNS = ("enum", "value", "name")
+
+
+def enum_registrations(orig: asmdiff.Original, ctors: dict[int, int]) -> dict[int, set[int]]:
+    """{type object: the functions passed as its value registration} for each call of an enum's constructor
+    (`ctors`: {constructor: its type object}) with its object in x0 and a function's address in x2, as a static
+    initialiser makes it. Registers are followed through adrp, add, a GOT load and mov, as gen_fields.names_built
+    follows them; a call keeps only the callee-saved ones."""
+    import struct
+    out: dict[int, set[int]] = {}
+    for addr, size in sorted(orig.sizes.items()):
+        code = orig.data_at(addr, size)
+        if not code or size < 8:
+            continue
+        reg: dict[int, int] = {}
+        for i, w in enumerate(struct.unpack_from(f"<{size // 4}I", code)):
+            rd, rn = w & 31, (w >> 5) & 31
+            if w & 0x9F000000 == 0x90000000:                      # adrp
+                reg[rd] = asmdiff.adrp_target(w, addr + 4 * i)
+            elif w & 0xFFC00000 == 0x91000000:                    # add x, x, #imm
+                if rn in reg:
+                    reg[rd] = reg[rn] + ((w >> 10) & 0xFFF)
+                else:
+                    reg.pop(rd, None)
+            elif w & 0xFFC00000 == 0xF9400000:                    # ldr x, [x, #imm]
+                value = orig.got_slot(reg[rn] + ((w >> 10) & 0xFFF) * 8)[0] if rn in reg else None
+                reg.pop(rd, None)
+                if value is not None:
+                    reg[rd] = value
+            elif w & 0xFFE0FFE0 == 0xAA0003E0:                    # mov x, x
+                rm = (w >> 16) & 31
+                reg.pop(rd, None)
+                if rm in reg:
+                    reg[rd] = reg[rm]
+            elif w & 0xFC000000 == 0x94000000:                    # bl
+                target = asmdiff.branch_target(w, addr + 4 * i)
+                obj = ctors.get(target)
+                if obj is not None and reg.get(0) == obj and reg.get(2) in orig.sizes:
+                    out.setdefault(obj, set()).add(reg[2])
+                reg = {r: v for r, v in reg.items() if r >= 19}
+    return out
+
+
+def enum_values(orig: asmdiff.Original, named: dict[int, tuple[str, int]]) -> dict[str, list[tuple[str, int]]]:
+    """{enum: [(name, value)] in registration order} of the enums named by their static initialisers (`named`:
+    {constructor: (enum, type object)}, enum_names) whose one value registration has the shape
+    tools/gen_clones.py reads (registered_values). An enum passed no registration, or two, is left out."""
+    import gen_clones
+    regs = enum_registrations(orig, {init: obj for init, (_, obj) in named.items()})
+    out = {}
+    for init, (name, obj) in sorted(named.items(), key=lambda kv: kv[1][0]):
+        fns = regs.get(obj, set())
+        if len(fns) != 1:
+            continue
+        found = gen_clones.registered_values(orig, gen_clones.instructions(orig, next(iter(fns))))
+        if found:
+            out[name] = found[1]
+    return out
+
+
+def write_enum_values(values: dict[str, list[tuple[str, int]]]) -> None:
+    """data/reflection_enum_values.csv: one row per registered value, by enum and then in registration order;
+    `value` as the 32 bits registered, in hex."""
+    with ENUM_VALUES_CSV.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(ENUM_VALUES_COLUMNS)
+        for enum in sorted(values):
+            w.writerows((enum, f"{v:#x}", n) for n, v in values[enum])
 
 
 def emit_enum_ops(init: int, name: str, obj: int, body: list[str]) -> list[str]:
@@ -1559,7 +1677,7 @@ NAME_RE = re.compile(r"\b(?:fn|g_unk)_[0-9a-f]{10}\b")
 
 # The declarations of the types a named form uses (type_declarations, enum_declaration), gathered at
 # the top of each file.
-TYPE_DECL_RE = re.compile(r"^(?:namespace [\w:]+ \{ )?(?:template <[^>]*> )?(?:class|enum class) \w+(?: : u32)?;(?: \})?$")
+TYPE_DECL_RE = re.compile(r"^(?:namespace [\w:]+ \{ )?(?:template <[^>]*> )?(?:class|enum class) \w+(?: : [su]32)?;(?: \})?$")
 
 
 def write_chunks(prefix: str, blocks: list[list[str]], decls: set[str], header: list[str]) -> None:
@@ -1651,6 +1769,14 @@ def main() -> int:
     named = {i: v for i, v in named.items() if counts[v[0]] == 1}
     for _, o in named.values():
         decls.add(f"extern base::reflection::CType g_unk_{o:x};")
+    # Each named enum is declared with the underlying type its descriptor gives, and its values, where its
+    # registration can be read, go to data/reflection_enum_values.csv (tools/gen_classes.py declares them).
+    getters = underlying_getters()
+    bodies = dict(enums)
+    ENUM_UNDERLYING.clear()
+    ENUM_UNDERLYING.update({name: u for i, (name, _) in named.items()
+                            if (u := descriptor_underlying(bodies[i], getters))})
+    write_enum_values(enum_values(orig, named))
 
     named_flags = enum_names(orig, args.version, flagsets)  # the same slots, named the same way
     named_flags = {i: v for i, v in named_flags.items()

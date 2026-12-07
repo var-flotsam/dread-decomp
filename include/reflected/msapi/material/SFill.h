@@ -7,9 +7,8 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/types/fillMode/EFillMode.h"
 #include "types.h"
-
-namespace msapi::api::types::fillMode { enum class EFillMode : u32; }
 
 namespace msapi::material {
 class SFill : public base::core::CBaseObject {

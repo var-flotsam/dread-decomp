@@ -8,10 +8,9 @@
 #include "reflected/CCharClassComponent.h"
 #include "base/global/CName.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/engine/utils/EMaterialConstantColor.h"
+#include "reflected/msapi/api/shdr/EShaderType.h"
 #include "types.h"
-
-namespace engine::utils { enum class EMaterialConstantColor : u32; }
-namespace msapi::api::shdr { enum class EShaderType : u32; }
 
 class CCharClassBoneToConstantComponent : public CCharClassComponent {
 public:

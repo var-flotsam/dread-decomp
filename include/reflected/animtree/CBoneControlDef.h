@@ -8,9 +8,8 @@
 #include "reflected/animtree/CAnimTreeElementDef.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/base/math/ETransformSpace.h"
 #include "types.h"
-
-namespace base::math { enum class ETransformSpace : u32; }
 
 namespace animtree {
 class CBoneControlDef : public animtree::CAnimTreeElementDef {

@@ -6,9 +6,8 @@
 #include <cstddef>
 
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ELavaCarpetState.h"
 #include "types.h"
-
-enum class ELavaCarpetState : u32;
 
 class CCooldownXBossLavaCarpetDef {
 public:

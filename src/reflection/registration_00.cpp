@@ -75,9 +75,9 @@ class CBouncingCreaturesLaunchPattern;
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CBouncingCreaturesLaunchPattern>>>::object asm("g_unk_71726eee58");
 class CKraidSpinningNailsDef;
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CKraidSpinningNailsDef>>>::object asm("g_unk_71726f1088");
-namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : u32; }
+namespace CCharClassRodomithonXAIComponent::SFirePillarConfig { enum class EType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CCharClassRodomithonXAIComponent::SFirePillarConfig::EType>::object asm("g_unk_71726fdc20");
-namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : u32; }
+namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType>::object asm("g_unk_71726fee48");
 namespace CBreakableTileGroupComponent { class STileInfo; }
 template <> base::reflection::CType base::reflection::TypeObject<CBreakableTileGroupComponent::STileInfo>::object asm("g_unk_71727115d0");
@@ -85,9 +85,9 @@ namespace CBreakableTileGroupComponent { class SMinimapTileState; }
 template <> base::reflection::CType base::reflection::TypeObject<CBreakableTileGroupComponent::SMinimapTileState>::object asm("g_unk_7172711710");
 namespace CBreakableTileGroupComponent { class TMinimapTileStates; }
 template <> base::reflection::CType base::reflection::TypeObject<CBreakableTileGroupComponent::TMinimapTileStates>::object asm("g_unk_7172711ec8");
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
-enum class EBreakableTileType : u32;
+enum class EBreakableTileType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EBreakableTileType>::object asm("g_unk_7172795ca8");
 class CActorComponent;
 extern template const base::reflection::CType* base::reflection::PointerType<CActorComponent*>::Get();

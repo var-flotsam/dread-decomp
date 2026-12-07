@@ -8,9 +8,8 @@
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ESamusUsingGrapplePullPointStatePullStage.h"
 #include "types.h"
-
-enum class ESamusUsingGrapplePullPointStatePullStage : u32;
 
 class CCharClassGrappleTrack : public base::global::timeline::CTrack {
 public:

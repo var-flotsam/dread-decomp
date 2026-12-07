@@ -8,41 +8,38 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/behaviortree/CFloatCondition.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // behaviortree::CFloatCondition
-namespace behaviortree::CFloatCondition {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD(f32, "fValueA", 0x38, (DefaultValue, 0.0f), (Description, "Value A"));
-    DREAD_REFLECTED_FIELD(CStrId, "sValueA", 0x40, (DefaultValue, ""), (Description, "Value A (blackboard)"));
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableA", 0x48, (DefaultValue, ""), (Description, "Value A (tunable class)"));
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableVarA", 0x50, (DefaultValue, ""), (Description, "Value A (tunable var)"));
-    DREAD_REFLECTED_FIELD(f32, "fValueB", 0x58, (DefaultValue, 0.0f), (Description, "Value B"));
-    DREAD_REFLECTED_FIELD(CStrId, "sValueB", 0x60, (DefaultValue, ""), (Description, "Value B (blackboard)"));
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableB", 0x68, (DefaultValue, ""), (Description, "Value B (tunable class)"));
-    DREAD_REFLECTED_FIELD(CStrId, "sTunableVarB", 0x70, (DefaultValue, ""), (Description, "Value B (tunable var)"));
-    DREAD_REFLECTED_FIELD_OF("behaviortree::SCompareOperator::Enum", "eCompareOperator", 0x78, (DefaultValue, 2), (Description, "Compare operator (LESS, LESSEQUAL, EQUAL, GREATEREQUAL or GREATER)"));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void behaviortree::CFloatCondition::refl_AddAttributes(CClass*) {}
+void behaviortree::CFloatCondition::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD(f32, "fValueA", offsetof(CFloatCondition, fValueA), (DefaultValue, 0.0f), (Description, "Value A"));
+    DREAD_REFLECTED_FIELD(CStrId, "sValueA", offsetof(CFloatCondition, sValueA), (DefaultValue, ""), (Description, "Value A (blackboard)"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableA", offsetof(CFloatCondition, sTunableA), (DefaultValue, ""), (Description, "Value A (tunable class)"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableVarA", offsetof(CFloatCondition, sTunableVarA), (DefaultValue, ""), (Description, "Value A (tunable var)"));
+    DREAD_REFLECTED_FIELD(f32, "fValueB", offsetof(CFloatCondition, fValueB), (DefaultValue, 0.0f), (Description, "Value B"));
+    DREAD_REFLECTED_FIELD(CStrId, "sValueB", offsetof(CFloatCondition, sValueB), (DefaultValue, ""), (Description, "Value B (blackboard)"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableB", offsetof(CFloatCondition, sTunableB), (DefaultValue, ""), (Description, "Value B (tunable class)"));
+    DREAD_REFLECTED_FIELD(CStrId, "sTunableVarB", offsetof(CFloatCondition, sTunableVarB), (DefaultValue, ""), (Description, "Value B (tunable var)"));
+    DREAD_REFLECTED_FIELD_OF("behaviortree::SCompareOperator::Enum", "eCompareOperator", offsetof(CFloatCondition, eCompareOperator), (DefaultValue, 2), (Description, "Compare operator (LESS, LESSEQUAL, EQUAL, GREATEREQUAL or GREATER)"));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x80;
+bool behaviortree::CFloatCondition::refl_Equals(const void*, const void*) { return false; }
+s32 behaviortree::CFloatCondition::refl_Hash() { return -1; }
+const base::reflection::CType& behaviortree::CFloatCondition::refl_TypeOf(const void* obj) { return *static_cast<const CFloatCondition*>(obj)->refl_GetDynamicClass(); }
+void behaviortree::CFloatCondition::refl_CopyConstruct(void*, const void*) {}
+void behaviortree::CFloatCondition::refl_MoveConstruct(void*, const void*) {}
+void behaviortree::CFloatCondition::refl_Destroy(void* obj) { static_cast<CFloatCondition*>(obj)->~CFloatCondition(); }
+void* behaviortree::CFloatCondition::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* behaviortree::CFloatCondition::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct behaviortree::CFloatCondition::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CFloatCondition);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -53,5 +50,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace behaviortree::CFloatCondition
-DREAD_REFLECTED_CLASS(behaviortree::CFloatCondition, behaviortree::CBaseCondition);
+DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CFloatCondition, behaviortree::CBaseCondition);
+#pragma GCC diagnostic pop

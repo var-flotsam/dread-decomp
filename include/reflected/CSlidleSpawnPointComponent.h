@@ -7,9 +7,8 @@
 
 #include "reflected/CComponent.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ESlidleOutSpawnPointDir.h"
 #include "types.h"
-
-enum class ESlidleOutSpawnPointDir : u32;
 
 class CSlidleSpawnPointComponent : public CComponent {
 public:

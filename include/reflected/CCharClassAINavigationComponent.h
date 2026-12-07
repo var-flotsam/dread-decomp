@@ -7,9 +7,8 @@
 
 #include "reflected/CCharClassComponent.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EFollowPathRotationMode.h"
 #include "types.h"
-
-enum class EFollowPathRotationMode : u32;
 
 class CCharClassAINavigationComponent : public CCharClassComponent {
 public:

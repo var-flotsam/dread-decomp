@@ -9,10 +9,9 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/GameLinkVector.h"
+#include "reflected/ELoadingScreen.h"
+#include "reflected/ETeleporterColorSphere.h"
 #include "types.h"
-
-enum class ELoadingScreen : u32;
-enum class ETeleporterColorSphere : u32;
 
 class CTeleporterUsableComponent : public CUsableComponent {
 public:

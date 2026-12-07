@@ -8,9 +8,8 @@
 #include "reflected/CBaseTriggerComponent.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/GameLinkVector.h"
+#include "reflected/base/snd/ELowPassFilter.h"
 #include "types.h"
-
-namespace base::snd { enum class ELowPassFilter : u32; }
 
 class CSoundProofTriggerComponent : public CBaseTriggerComponent {
 public:

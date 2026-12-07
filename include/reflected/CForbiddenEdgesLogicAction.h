@@ -8,15 +8,20 @@
 #include "reflected/CTriggerLogicAction.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/GameLinkVector.h"
+#include "reflected/navmesh/ENavMeshGroup.h"
 #include "types.h"
-
-namespace navmesh { enum class ENavMeshGroup : u32; }
 
 class CForbiddenEdgesLogicAction : public CTriggerLogicAction {
 public:
-    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/);
-    // their values are not recorded.
-    enum class EState : s32;
+    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
+    // and values their value registrations give them, in that order (data/reflection_enum_values.csv): each enumerator
+    // is the name registered for it, as written; an enum with a name that cannot be one (not an identifier, a keyword,
+    // a reserved name, a repeat) is not given its values.
+    enum class EState : s32 {
+        Allowed = 0,
+        Forbidden = 1,
+        Invalid = 0x7fffffff,
+    };
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
     static const base::reflection::CClass* refl_GetClass();
     static void refl_AddAttributes(base::reflection::CClass* cls);

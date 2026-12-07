@@ -194,8 +194,37 @@ class EnumValueOps(unittest.TestCase):
             "    static const CType* underlying() { return fn_7100000050(); }"]
 
     def test_declaration_scopes_become_namespaces(self):
-        self.assertEqual(gt.enum_declaration("EFoo"), "enum class EFoo : u32;")
-        self.assertEqual(gt.enum_declaration("base::CBar::EFoo"), "namespace base::CBar { enum class EFoo : u32; }")
+        self.assertEqual(gt.enum_declaration("EFoo", "u32"), "enum class EFoo : u32;")
+        self.assertEqual(gt.enum_declaration("base::CBar::EFoo", "s32"), "namespace base::CBar { enum class EFoo : s32; }")
+
+    def test_declaration_takes_the_descriptor_underlying_type(self):
+        with mock.patch.dict(gt.ENUM_UNDERLYING, {"EFoo": "s32", "EBar": "u32"}, clear=True):
+            self.assertEqual(gt.enum_declaration("EFoo"), "enum class EFoo : s32;")
+            self.assertEqual(gt.enum_declaration("a::EBar"), "namespace a { enum class EBar : u32; }")  # not described
+            self.assertEqual(gt.enum_declaration("EBar"), "enum class EBar : u32;")
+        self.assertTrue(gt.TYPE_DECL_RE.match("namespace a::B { enum class E : s32; }"))
+        self.assertTrue(gt.TYPE_DECL_RE.match("enum class E : u32;"))
+
+    def test_descriptor_underlying(self):
+        getters = {0x7100000050: "s32"}
+        self.assertEqual(gt.descriptor_underlying(self.BODY, getters), "s32")
+        self.assertIsNone(gt.descriptor_underlying(self.BODY, {}))
+        self.assertIsNone(gt.descriptor_underlying(self.BODY[:2], getters))
+
+    def test_registration_passed_with_the_type_object(self):
+        ctor, obj, values, other = 0x7100003000, 0x7100004010, 0x7100003100, 0x7100003200
+        s = Asm(0x7100002000)
+        # x0 the type object, x2 the registration (kept across the CStrId call in x20), then the constructor
+        s.addr(19, obj).addr(20, values).bl(gt.CSTRID_CTOR).mov(0, 19).mov(2, 20).bl(ctor)
+        # another call of it with another object, and a call with x2 lost across a call: not counted
+        s.addr(0, obj + 8).addr(2, other).bl(ctor).addr(2, other).bl(gt.CSTRID_CTOR).mov(0, 19).bl(ctor).ret()
+
+        class WithData(FakeOriginal):
+            def data_at(self, address, size):
+                return self.code.get(address)
+
+        orig = WithData([s], {}, {}, extra_sizes=(values, other, ctor))
+        self.assertEqual(gt.enum_registrations(orig, {ctor: obj}), {obj: {values}})
 
     def test_named_form(self):
         out = gt.emit_enum_ops(0x7100000020, "base::EFoo", 0x7101000000, self.BODY)

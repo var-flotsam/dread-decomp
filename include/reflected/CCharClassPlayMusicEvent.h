@@ -8,9 +8,8 @@
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/SMusicPriority.h"
 #include "types.h"
-
-enum class SMusicPriority : u32;
 
 class CCharClassPlayMusicEvent : public base::global::timeline::CEvent {
 public:

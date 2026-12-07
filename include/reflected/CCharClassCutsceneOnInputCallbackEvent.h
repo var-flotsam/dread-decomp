@@ -8,9 +8,8 @@
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EInputAction.h"
 #include "types.h"
-
-enum class EInputAction : u32;
 
 class CCharClassCutsceneOnInputCallbackEvent : public base::global::timeline::CEvent {
 public:

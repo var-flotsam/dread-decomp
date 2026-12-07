@@ -8,9 +8,8 @@
 #include "reflected/CComponent.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/GameLinkVector.h"
+#include "reflected/ERotationDirection.h"
 #include "types.h"
-
-enum class ERotationDirection : u32;
 
 class CRotationalPlatformComponent : public CComponent {
 public:

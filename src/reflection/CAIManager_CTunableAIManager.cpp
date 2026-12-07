@@ -10,48 +10,45 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CAIManager/CTunableAIManager.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CAIManager::CTunableAIManager
-namespace CAIManager::CTunableAIManager { extern bool refl_fields_added asm("g_unk_71727bc590"); }
-namespace CAIManager::CTunableAIManager { extern base::tunable::CTunable refl_tunable asm("g_unk_71727bc558"); }
-namespace CAIManager::CTunableAIManager { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100da7b74"); }
-namespace CAIManager::CTunableAIManager {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71727bc590");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71727bc558");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100da7b74");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CAIManager::CTunableAIManager::refl_AddAttributes(CClass*) {}
+void CAIManager::CTunableAIManager::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_FIELD(s32, "iIgnorePlayerMode", 0x24, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(bool, "bShowBossLifebar", 0x28, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD_OF("CAIManager::EBumpMode", "eBumpMode", 0x2c, (DefaultValue, 3));
-    DREAD_REFLECTED_FIELD(bool, "bShowEnemyLife", 0x30, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bShowEnemyDamage", 0x31, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bShowPlayerDamage", 0x32, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fDistanceToDestroyProjectile", 0x34, (DefaultValue, 3000.0f));
+    DREAD_REFLECTED_FIELD(s32, "iIgnorePlayerMode", offsetof(CTunableAIManager, iIgnorePlayerMode), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(bool, "bShowBossLifebar", offsetof(CTunableAIManager, bShowBossLifebar), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD_OF("CAIManager::EBumpMode", "eBumpMode", offsetof(CTunableAIManager, eBumpMode), (DefaultValue, 3));
+    DREAD_REFLECTED_FIELD(bool, "bShowEnemyLife", offsetof(CTunableAIManager, bShowEnemyLife), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bShowEnemyDamage", offsetof(CTunableAIManager, bShowEnemyDamage), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bShowPlayerDamage", offsetof(CTunableAIManager, bShowPlayerDamage), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fDistanceToDestroyProjectile", offsetof(CTunableAIManager, fDistanceToDestroyProjectile), (DefaultValue, 3000.0f));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "AI");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x38;
+bool CAIManager::CTunableAIManager::refl_Equals(const void*, const void*) { return false; }
+s32 CAIManager::CTunableAIManager::refl_Hash() { return -1; }
+const base::reflection::CType& CAIManager::CTunableAIManager::refl_TypeOf(const void* obj) { return *static_cast<const CTunableAIManager*>(obj)->refl_GetDynamicClass(); }
+void CAIManager::CTunableAIManager::refl_CopyConstruct(void*, const void*) {}
+void CAIManager::CTunableAIManager::refl_MoveConstruct(void*, const void*) {}
+void CAIManager::CTunableAIManager::refl_Destroy(void* obj) { static_cast<CTunableAIManager*>(obj)->~CTunableAIManager(); }
+void* CAIManager::CTunableAIManager::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CAIManager::CTunableAIManager::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CAIManager::CTunableAIManager::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableAIManager);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -62,8 +59,8 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CAIManager::CTunableAIManager
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CAIManager::CTunableAIManager, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CAIManager::CTunableAIManager, base::tunable::CTunable);
+#pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

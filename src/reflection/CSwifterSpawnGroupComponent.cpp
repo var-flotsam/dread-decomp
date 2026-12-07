@@ -18,7 +18,7 @@ using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
-enum class ESwifterSpawnGroupDirection : u32;
+enum class ESwifterSpawnGroupDirection : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ESwifterSpawnGroupDirection>::object asm("g_unk_7172743e90");
 
 // CSwifterSpawnGroupComponent

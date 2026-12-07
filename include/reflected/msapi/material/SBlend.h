@@ -7,10 +7,9 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/types/blendFactor/EBlendFactor.h"
+#include "reflected/msapi/api/types/blendOp/EBlendOp.h"
 #include "types.h"
-
-namespace msapi::api::types::blendFactor { enum class EBlendFactor : u32; }
-namespace msapi::api::types::blendOp { enum class EBlendOp : u32; }
 
 namespace msapi::material {
 class SBlend : public base::core::CBaseObject {

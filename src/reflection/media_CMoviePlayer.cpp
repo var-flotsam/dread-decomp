@@ -20,7 +20,7 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace media { enum class EMovieStatus : u32; }
+namespace media { enum class EMovieStatus : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<media::EMovieStatus>::object asm("g_unk_716e599948");
 
 // media::CMoviePlayer

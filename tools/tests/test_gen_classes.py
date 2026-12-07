@@ -495,8 +495,10 @@ class NestedEnums(unittest.TestCase):
     def test_declared_in_the_class(self):
         fields = {**FIELDS, "CLeaf": [(0x1c, "bOn", "bool"), (0x20, "eKind", "CLeaf::EKind")]}
         enums = gc.nested_enums("CLeaf", {"CLeaf": {"EMode"}}, fields)
-        self.assertEqual(enums, {"EKind": "s32", "EMode": "u32"})  # named by a source, or a field's type
-        self.assertEqual(gc.nested_enums("CLeaf", {"CLeaf": {"CInner"}}, FIELDS), {})  # not an enum
+        self.assertEqual(enums, {"EKind": "s32", "EMode": "u32"})
+        # every reflected enum of its scope, whether or not a source or a field names it; a class is not an enum
+        self.assertEqual(gc.nested_enums("CLeaf", {"CLeaf": {"CInner"}}, FIELDS), {"EKind": "s32", "EMode": "u32"})
+        self.assertEqual(gc.nested_enums("CNone", {}, FIELDS), {})
         lines, _ = gc.class_lines("CLeaf", TYPES, fields, enums=enums)
         self.assertEqual(lines[1:5], ["public:", lines[2], lines[3], "    enum class EKind : s32;"])
         self.assertIn("    enum class EMode : u32;", lines)
@@ -505,6 +507,45 @@ class NestedEnums(unittest.TestCase):
         with self.assertRaises(gc.LayoutError):
             gc.class_lines("CLeaf", TYPES, {**FIELDS, "CLeaf": [(0x20, "eMode", "COther::EMode")]})
         self.assertNotIn("enum class", " ".join(gc.class_lines("CLeaf", TYPES, FIELDS)[0]))
+
+    def test_declared_with_registered_values(self):
+        values = {"CLeaf::EKind": [("Pct", 0), ("Frame", 1), ("Invalid", 0x7FFFFFFF)],
+                  "CLeaf::EMode": [("None", 0), ("All", 0xFFFFFFFF)]}
+        enums = {"EKind": "s32", "EMode": "u32"}
+        lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, enums=enums, values=values)
+        at = lines.index("    enum class EKind : s32 {")
+        self.assertEqual(lines[at:at + 9], ["    enum class EKind : s32 {", "        Pct = 0,", "        Frame = 1,",
+                                            "        Invalid = 0x7fffffff,", "    };", "    enum class EMode : u32 {",
+                                            "        None = 0,", "        All = 0xffffffff,", "    };"])
+        self.assertTrue(lines[at - 1].endswith("is not given its values."))
+        self.assertIn("data/reflection_enum_values.csv", " ".join(lines[2:at]))
+        self.assertEqual(gc.NESTED_ENUM.findall("\n".join(lines)), ["EKind", "EMode"])
+        # one without values stays opaque, and the comment says why
+        lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, enums=enums, values={"CLeaf::EKind": values["CLeaf::EKind"]})
+        self.assertIn("    enum class EMode : u32;", lines)
+        self.assertIn("EMode has no values recorded there.", " ".join(lines))
+        lines, _ = gc.class_lines("CLeaf", TYPES, FIELDS, enums=enums, values={**values, "CLeaf::EMode": [("a b", 0)]})
+        self.assertIn("    enum class EMode : u32;", lines)
+        self.assertIn("EMode has a registered name that cannot be an enumerator.", " ".join(lines))
+
+    def test_enumerator_rule_and_values(self):
+        for bad in (["class", "B"], ["A", "A"], ["__x", "B"], ["_Big", "B"], ["2nd", "B"], ["a-b", "B"]):
+            with self.subTest(names=bad):
+                self.assertIsNone(gc.enumerators("E", "u32", {"E": [(n, i) for i, n in enumerate(bad)]}))
+        self.assertIsNone(gc.enumerators("E", "u32", {}))
+        self.assertEqual(gc.value_text(0xFFFFFFFF, "s32"), "-1")
+        self.assertEqual(gc.value_text(0xFFFFFFFF, "u32"), "0xffffffff")
+        self.assertEqual(gc.value_text(0x80000000, "s32"), "-0x80000000")
+        self.assertEqual(gc.value_text(0xFFFF, "u32"), "65535")
+
+    def test_enum_header(self):
+        text = gc.enum_header("a::b::EFoo", "u32", {"a::b::EFoo": [("FOO_A", 0), ("FOO_B", 2)]})
+        self.assertIn('#include "types.h"\n\nnamespace a::b {\nenum class EFoo : u32 {\n    FOO_A = 0,\n    FOO_B = 2,\n'
+                      '};\n}  // namespace a::b\n', text)
+        self.assertTrue(all(len(line) <= 120 for line in text.split("\n")))
+        self.assertIn('The reflected enum "a::b::EFoo"', text.replace("\n// ", " "))
+        self.assertTrue(gc.enum_header("EFoo", "s32", {"EFoo": [("A", 0), ("B", 1)]}).endswith(
+            '#include "types.h"\n\nenum class EFoo : s32 {\n    A = 0,\n    B = 1,\n};\n'))
 
     def test_rule_and_clashes(self):
         body = BLOCK.split("namespace CLeaf {\n", 1)[1].split("}  // namespace")[0]

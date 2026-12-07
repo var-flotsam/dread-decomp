@@ -9,8 +9,8 @@
 // (fn_71003a4c38) 2, CBaseCondition's (fn_71003944e8) 3, CBaseAction's (fn_7100393e68) 4 and CComposite's
 // (fn_710039618c) 6. No constructor of a concrete node stores another value, nothing else is known to write the
 // word, and no reader of it is known; no other value has a known setter, so none has an enumerator. The values
-// are not used as behaviortree::SStatus::Enum's (game/behaviortree/SStatus.h): read so, a new condition would be
-// Aborting and a new composite Failed; the tree carries a node's status in its arguments and its pending
+// are not used as behaviortree::SStatus::Enum's (reflected/behaviortree/SStatus/Enum.h): read so, a new condition
+// would be Aborting and a new composite Failed; the tree carries a node's status in its arguments and its pending
 // entries, never in this word.
 namespace behaviortree {
 enum class BehaviorKind : u32 {
