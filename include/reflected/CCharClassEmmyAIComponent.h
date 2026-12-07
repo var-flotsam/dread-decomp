@@ -24,13 +24,10 @@ public:
     struct refl_Description;
     ~CCharClassEmmyAIComponent() override;
     CCharClassEmmyGrabSamusAttack grab_samus_attack_def;  // 0x510: the definition of the E.M.M.I.'s grab attack (the name is inferred)
-    // Documented unknown: gates the whole of fn_71005554a0, which has no name (data/documented_unknowns.csv)
-    bool field_0x600 = true;  // 0x600
+    bool plans_patrol_route = true;  // 0x600: the patrol action plans a route to a random destination of the patrol graph (the name is inferred)
     bool target_always_reachable = false;  // 0x601: the target counts as reachable without a path query (the name is inferred)
-    // Documented unknown: skips fn_7100df5740 in fn_710054a798; neither has a name (data/documented_unknowns.csv)
-    bool field_0x602 = false;  // 0x602
-    // Documented unknown: a gate in fn_7100513174, whose steps have no name (data/documented_unknowns.csv)
-    bool field_0x603 = false;  // 0x603
+    bool ignores_optic_camouflage = false;  // 0x602: the E.M.M.I.'s sense check does not ask about the player's optic camouflage (the name is inferred)
+    bool extended_min_chase_time = false;  // 0x603: a chase in which the E.M.M.I. has not been in view lasts at least 7.5 seconds instead of 5 before it can end (the name is inferred)
     base::global::CStrId ability_obtained_callback;  // 0x608: the name of the scenario's Lua function passed to Scenario.EmmyAbilityObtained_ShowMessage (the name is inferred)
     bool bControlsEmmyZoneLight = true;  // 0x610: the reflected property bControlsEmmyZoneLight's storage (the name is the property's)
     bool bCanUseTunnels = true;  // 0x611: the reflected property bCanUseTunnels's storage (the name is the property's)
@@ -40,7 +37,10 @@ static_assert(sizeof(CCharClassEmmyAIComponent) == 0x620, "CCharClassEmmyAICompo
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassEmmyAIComponent, grab_samus_attack_def) == 0x510, "CCharClassEmmyAIComponent::grab_samus_attack_def");
+static_assert(offsetof(CCharClassEmmyAIComponent, plans_patrol_route) == 0x600, "CCharClassEmmyAIComponent::plans_patrol_route");
 static_assert(offsetof(CCharClassEmmyAIComponent, target_always_reachable) == 0x601, "CCharClassEmmyAIComponent::target_always_reachable");
+static_assert(offsetof(CCharClassEmmyAIComponent, ignores_optic_camouflage) == 0x602, "CCharClassEmmyAIComponent::ignores_optic_camouflage");
+static_assert(offsetof(CCharClassEmmyAIComponent, extended_min_chase_time) == 0x603, "CCharClassEmmyAIComponent::extended_min_chase_time");
 static_assert(offsetof(CCharClassEmmyAIComponent, ability_obtained_callback) == 0x608, "CCharClassEmmyAIComponent::ability_obtained_callback");
 static_assert(offsetof(CCharClassEmmyAIComponent, bControlsEmmyZoneLight) == 0x610, "CCharClassEmmyAIComponent::bControlsEmmyZoneLight");
 static_assert(offsetof(CCharClassEmmyAIComponent, bCanUseTunnels) == 0x611, "CCharClassEmmyAIComponent::bCanUseTunnels");
