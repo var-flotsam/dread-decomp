@@ -3,6 +3,7 @@
 // placeholders.
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkTU1115.h"
 #include "types.h"
 
 using base::global::CRntVector;
@@ -17,8 +18,6 @@ struct UnkRegObj_b0255;
 struct UnkRegistry_b0255;
 void fn_71006f84a8(UnkRegObj_b0255* self, UnkRegistry_b0255* registry, const CStrId* name, u32 id,
                    const base::UnkStrIdVec* names, const CRntVector<u32>* ids, u32 field_0xc);
-
-extern u32 g_unk_7101a6b7f0;  // the default for the object's word at +0xc
 
 // A name in the object's array: a string id that moves by handing over its string.
 struct UnkNameId_l6f8120 {

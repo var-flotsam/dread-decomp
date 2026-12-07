@@ -1,0 +1,47 @@
+// UnkTU1383: clamps the object's own colour to be non-negative and stores it in the light data.
+// Names and layouts are placeholders.
+#include "base/math/CVector4D.h"
+#include "base/math/CVectorOps.h"
+#include "types.h"
+
+using base::math::CVector4D;
+
+struct UnkLightData_l8e6a5c {
+    u8 pad_0x0[0x3c];
+    CVector4D color;
+};
+
+struct UnkLightOwner_l8e6a5c {
+    u8 pad_0x0[0x78];
+    UnkLightData_l8e6a5c* data;
+};
+
+struct UnkLightBase_l8e6a5c {
+    u8 pad_0x0[0x138];
+    UnkLightOwner_l8e6a5c* owner;
+};
+
+struct UnkColored_l8e6a5c {
+    u8 pad_0x0[0x74];
+    CVector4D color;
+    u8 pad_0x84[0x120 - 0x84];
+    UnkLightBase_l8e6a5c* base;
+};
+
+static inline f32 UnkClampPositive(f32 x) { return x <= 0.0f ? 0.0f : x; }
+
+static inline CVector4D UnkClampColor(const CVector4D* v) {
+    CVector4D c;
+    c.x = UnkClampPositive(v->x);
+    c.y = UnkClampPositive(v->y);
+    c.z = UnkClampPositive(v->z);
+    c.w = UnkClampPositive(v->w);
+    return c;
+}
+
+void fn_71008e6a5c(UnkColored_l8e6a5c* self) {
+    CVector4D* color = &self->base->owner->data->color;
+    CVector4D value = self->color;
+    CVector4D c = UnkClampColor(&value);
+    Assign(*color, c);
+}

@@ -59,7 +59,7 @@ struct UnkSamusMovementOwner {
     u8 pad_0x0[0x10];
     ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x2278 - 0x18];
-    UnkStrIdPathResource resource;  // 0x2278
+    base::core::CAssetLink resource;  // 0x2278
     u8 pad_0x2290[0x5458 - 0x2290];
     ReflectedObject* movement;  // 0x5458, the object as a CCharClassSamusMovement
 };

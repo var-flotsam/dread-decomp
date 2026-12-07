@@ -145,7 +145,7 @@ address,size,name,name_source,subsystem,status
 0x71009048d4,4,fn_71009048d4,unknown,unknown,O
 0x71009048d8,48,fn_71009048d8,unknown,unknown,O
 0x7100904908,260,fn_7100904908,unknown,unknown,O
-0x7100904a0c,316,fn_7100904a0c,unknown,unknown,U
+0x7100904a0c,316,fn_7100904a0c,unknown,unknown,O
 0x7100904b48,256,fn_7100904b48,unknown,unknown,O
 0x7100904c48,404,fn_7100904c48,unknown,unknown,O
 0x7100904ddc,416,fn_7100904ddc,unknown,unknown,O
@@ -762,7 +762,7 @@ address,size,name,name_source,subsystem,status
 0x7100919598,8,CMagmaKraidPistonPlatformComponent::refl_Equals,reflection,game/components,O
 0x71009195a0,8,CMagmaKraidPistonPlatformComponent::refl_Hash,reflection,game/components,O
 0x71009195a8,28,CMagmaKraidPistonPlatformComponent::refl_TypeOf,reflection,game/components,O
-0x71009195c4,320,CMagmaKraidPistonPlatformComponent::refl_Construct,reflection,game/components,U
+0x71009195c4,320,CMagmaKraidPistonPlatformComponent::refl_Construct,reflection,game/components,m
 0x7100919704,4,CMagmaKraidPistonPlatformComponent::refl_CopyConstruct,reflection,game/components,O
 0x7100919708,4,CMagmaKraidPistonPlatformComponent::refl_MoveConstruct,reflection,game/components,O
 0x710091970c,12,CMagmaKraidPistonPlatformComponent::refl_Destroy,reflection,game/components,O
@@ -846,7 +846,7 @@ address,size,name,name_source,subsystem,status
 0x710091ad10,124,fn_710091ad10,unknown,game/components?,O
 0x710091ad8c,204,fn_710091ad8c,unknown,game/components?,O
 0x710091ae58,28,fn_710091ae58,unknown,game/components?,O
-0x710091ae74,188,fn_710091ae74,unknown,game/components?,U
+0x710091ae74,188,fn_710091ae74,unknown,game/components?,m
 0x710091af30,28,fn_710091af30,unknown,game/components?,O
 0x710091af4c,132,fn_710091af4c,unknown,game/components?,O
 0x710091afd0,8,CMagnetMovablePlatformComponent::refl_Equals,reflection,game/components,O
@@ -2194,7 +2194,7 @@ address,size,name,name_source,subsystem,status
 0x7100974f84,20,fn_7100974f84,unknown,unknown,O
 0x7100974f98,4,operator.delete,symbol,unknown,O
 0x7100974f9c,100,fn_7100974f9c,unknown,unknown,O
-0x7100975000,304,fn_7100975000,unknown,unknown,U
+0x7100975000,304,fn_7100975000,unknown,unknown,O
 0x7100975130,264,fn_7100975130,unknown,unknown,O
 0x7100975238,352,fn_7100975238,unknown,unknown,O
 0x71009753a0,260,fn_71009753a0,unknown,unknown,O

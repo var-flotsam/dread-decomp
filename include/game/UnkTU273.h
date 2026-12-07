@@ -7,3 +7,4 @@
 
 struct UnkCubeMapArg;
 void fn_71001f3964(void* target, const UnkCubeMapArg* value);
+void fn_71001f3e88(void* target, bool value);

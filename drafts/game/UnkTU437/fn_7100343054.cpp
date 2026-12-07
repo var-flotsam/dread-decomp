@@ -25,7 +25,6 @@ extern void* g_unk_7101a23db8[];
 
 struct UnkStateObject;
 struct UnkMoveSlot_0xb0;
-void fn_71000309ac(UnkMoveSlot_0xb0* self);
 
 // The state callbacks (this unit's thunks into the component).
 void fn_7100354634(void* self);

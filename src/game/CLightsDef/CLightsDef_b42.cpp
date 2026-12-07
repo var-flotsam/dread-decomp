@@ -9,9 +9,9 @@
 #include "game/CLightsDef.h"
 #include "game/UnkLightsArray_b42a3.h"
 #include "game/UnkLightsElem_b42a3.h"
+#include "game/UnkTU2528.h"
 #include "types.h"
 
-void fn_7100d9b128(UnkLightsElem_b42a3* self);
 void* fn_7100d9b27c(UnkLightsElem_b42a3* self, UnkLightsElem_b42a3* other);
 
 static inline void Grow_b42a3(UnkLightsArray_b42a3* self, u32 index) {

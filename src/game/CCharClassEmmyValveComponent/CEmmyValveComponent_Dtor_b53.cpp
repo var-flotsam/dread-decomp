@@ -10,12 +10,11 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/CCharClassEmmyValveComponent.h"
 #include "game/UnkComponent.h"
 #include "types.h"
 
-extern char g_unk_7101a70560[];
 extern char g_unk_7101a70788[];
-extern char g_unk_7101a707e0[];
 
 void fn_71007b4578(void* member);
 

@@ -43,7 +43,7 @@ struct UnkShot_lecc148 {
     base::global::CRntVector<UnkShotRecord18_lecc148> field_0xf8;
     base::global::CRntVector<UnkShotRecord10_lecc148> field_0x120;
     u8 pad_0x148[0x10];
-    UnkStrIdPathResource path;  // 0x158
+    base::core::CAssetLink path;  // 0x158
 };
 static_assert(__builtin_offsetof(UnkShot_lecc148, field_0xf8) == 0xf8, "placeholder layout");
 static_assert(__builtin_offsetof(UnkShot_lecc148, path) == 0x158, "placeholder layout");

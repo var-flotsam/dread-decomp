@@ -29,10 +29,10 @@ void fn_7100938ba0(UnkModelValue_b0119* self, const CStrId* name, const CFilePat
 
 // A map entry, built in place by fn_7100938ba0: the resource reference and the render model made for it.
 struct UnkModelEntry_l93852c {
-    u8 resource[sizeof(UnkStrIdPathResource)];
+    u8 resource[sizeof(base::core::CAssetLink)];
     UnkModel* model;  // 0x18
 
-    UnkStrIdPathResource* Resource() { return reinterpret_cast<UnkStrIdPathResource*>(resource); }
+    base::core::CAssetLink* Resource() { return reinterpret_cast<base::core::CAssetLink*>(resource); }
     UnkModelValue_b0119* Value() { return reinterpret_cast<UnkModelValue_b0119*>(this); }
 };
 static_assert(sizeof(UnkModelEntry_l93852c) == sizeof(UnkModelValue_b0119), "entry size");

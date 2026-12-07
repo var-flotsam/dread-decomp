@@ -17,3 +17,4 @@ namespace unk_flag_list {
 struct UnkFlagListKey;
 }  // namespace unk_flag_list
 extern unk_flag_list::UnkFlagListKey g_unk_71726f37a0 __attribute__((visibility("hidden")));
+extern void* g_unk_7101a54408[];  // the component's vtable

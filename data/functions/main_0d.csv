@@ -4618,7 +4618,7 @@ address,size,name,name_source,subsystem,status
 0x7100da09e8,8,CLightsDef::refl_CopyAssign,reflection,game,O
 0x7100da09f0,8,CLightsDef::refl_MoveAssign,reflection,game,O
 0x7100da09f8,240,fn_7100da09f8,unknown,game?,O
-0x7100da0ae8,180,fn_7100da0ae8,unknown,engine/reflection?,U
+0x7100da0ae8,180,fn_7100da0ae8,unknown,engine/reflection?,m
 0x7100da0b9c,144,fn_7100da0b9c,unknown,engine/reflection?,O
 0x7100da0c2c,12,base::reflection::KeyElementValue<base::global::CRntVector<CLightInfo>>::refl_Equals,reflection,engine/reflection,O
 0x7100da0c38,8,base::reflection::KeyElementValue<base::global::CRntVector<CLightInfo>>::refl_Hash,reflection,engine/reflection,O
@@ -4812,7 +4812,7 @@ address,size,name,name_source,subsystem,status
 0x7100da7e2c,624,fn_7100da7e2c,unknown,unknown,O
 0x7100da809c,280,fn_7100da809c,unknown,unknown,O
 0x7100da81b4,280,fn_7100da81b4,unknown,unknown,O
-0x7100da82cc,616,fn_7100da82cc,unknown,game?,U
+0x7100da82cc,616,fn_7100da82cc,unknown,game?,O
 0x7100da8534,332,fn_7100da8534,unknown,unknown,O
 0x7100da8680,404,fn_7100da8680,unknown,unknown,O
 0x7100da8814,508,fn_7100da8814,unknown,unknown,O

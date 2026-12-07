@@ -5,4 +5,8 @@
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
 #include "types.h"
+
+struct UnkNamedIds;
+
 extern UnkTunable g_unk_717274ec40;
+void fn_7100a72af4(UnkNamedIds* self);

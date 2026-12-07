@@ -2,10 +2,11 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (1 type):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ and its functions are static members of it
+// (base/reflection/ReflectedClass.h): its getter (T::refl_GetClass) and descriptor constructor
+// (CClass::CClass<T::refl_Description>), the functions the descriptor points to (those of a known uniform
+// shape defined, the others declared) and the attribute/member-field functions, defined when
+// tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -14,12 +15,10 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
+#include "reflected/CActor.h"
+#include "base/reflection/ValueOps.h"
 namespace base::core { class CAssetLink; }
 template <> base::reflection::CType base::reflection::TypeObject<base::core::CAssetLink>::object asm("g_unk_7101d4ec50");
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
@@ -48,11 +47,10 @@ base::reflection::CTypedValue fn_710023e8b4(void* data, void* object, base::refl
 void fn_71002292b4(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_710023e998(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_7100229430(CFunction* fn, const char* name);
-namespace CActor {
-void refl_AddAttributes(CClass* cls) {
+void CActor::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<CStrId>(base::reflection::attr::UniqueId(), CStrId("sName", true));
 }
-void refl_AddFields(CClass* cls) {
+void CActor::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_sName_GetterFunction", &base::reflection::PrimitiveType<base::global::CStrId>::Get(), ByConstReference, fn_710023e0f8);
     DREAD_REFLECTED_FUNCTION("_sName_SetterFunction")
         fn_71002289a8(fn, "_sName_SetterFunction");
@@ -99,14 +97,13 @@ void refl_AddFields(CClass* cls) {
         fn->Attrs()->Add<const char*>(base::reflection::attr::Description(), "Makes the actor visible or invisible");
     }
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x1b8;
+bool CActor::refl_Equals(const void*, const void*) { return false; }
+s32 CActor::refl_Hash() { return -1; }
+const base::reflection::CType& CActor::refl_TypeOf(const void* obj) { return *static_cast<const CActor*>(obj)->refl_GetDynamicClass(); }
+void* CActor::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CActor::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CActor::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CActor);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -114,8 +111,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CActor
-DREAD_REFLECTED_CLASS(CActor, CGameObject);
+DREAD_REFLECTED_DECLARED_CLASS(CActor, CGameObject);
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).
@@ -131,15 +127,6 @@ void refl_UnkStaticsUse_7100227448(void** out) {
 void fn_71002349f4();
 void fn_7100234a5c();
 void fn_7100234a68();
-void fn_7100234a78();
-void fn_7100234a8c();
-void fn_7100234a94();
-void fn_7100234aa8();
-void fn_7100234ab0();
-void fn_7100234abc();
-void fn_7100234ac8();
-void fn_7100234acc();
-void fn_7100234ae0();
 void fn_7100234c64();
 void fn_7100234ccc();
 void fn_7100234dec();
@@ -162,33 +149,20 @@ void fn_7100238674();
 void fn_710023867c();
 void fn_710023868c();
 void fn_71002386d8();
-struct UnkRefl_fn_7100234884;
-struct UnkRefl_fn_71002295ac;
 template <>
-struct base::reflection::PointerTypeDescription<UnkRefl_fn_7100234884> {
-    static constexpr u64 size = 0x8;
+const base::reflection::CType& base::reflection::ValueOps<CActor*>::TypeOf(const void*) { return *base::reflection::PointerType<CActor*>::Get(); }
+template struct base::reflection::ValueOps<CActor*>;
+template <>
+struct base::reflection::PointerTypeDescription<CActor*> : base::reflection::ValueOpsDescription<CActor*> {
+    static constexpr const char* name = "CActor*";
     static constexpr bool owned = false;
-    static constexpr SlotFn construct = &fn_7100234aa8;
-    static constexpr SlotFn copy_construct = &fn_7100234ab0;
-    static constexpr SlotFn move_construct = &fn_7100234abc;
-    static constexpr SlotFn destroy = &fn_7100234ac8;
-    static constexpr SlotFn copy_assign = &fn_7100234acc;
-    static constexpr SlotFn move_assign = &fn_7100234ae0;
-    static constexpr SlotFn equals = &fn_7100234a78;
-    static constexpr SlotFn hash = &fn_7100234a8c;
-    static constexpr SlotFn type_of = &fn_7100234a94;
     static constexpr SlotFn get = &fn_71002349f4;
     static constexpr SlotFn set = &fn_7100234a5c;
     static constexpr SlotFn increment = &fn_7100234a68;
     static const CType* pointee() { return CActor::refl_GetClass(); }
 };
-template <>
-struct base::reflection::PointerTypeGetter<UnkRefl_fn_71002295ac> {
-    static constexpr const char* name = "CActor*";
-    using Init = UnkRefl_fn_7100234884;
-};
-template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, UnkRefl_fn_7100234884*, void*);
-template const base::reflection::CType* base::reflection::refl_GetPointerType<UnkRefl_fn_71002295ac>();
+template base::reflection::CPointerType::CPointerType(const base::global::CStrId&, CActor**, void*);
+template const base::reflection::CType* base::reflection::PointerType<CActor*>::Get();
 struct UnkRefl_fn_7100234af4;
 struct UnkRefl_fn_7100229688;
 template <>

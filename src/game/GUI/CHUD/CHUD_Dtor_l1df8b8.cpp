@@ -78,7 +78,7 @@ struct UnkHudRef {
 
 // A string id and file path with the resource they resolve to.
 struct UnkHudPathSlot {
-    UnkStrIdPathResource value;
+    base::core::CAssetLink value;
 
     ~UnkHudPathSlot() {
         fn_7100027044(&value);

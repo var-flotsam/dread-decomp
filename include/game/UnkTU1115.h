@@ -6,3 +6,4 @@
 #include "types.h"
 extern void* g_unk_7101a6b7f8[];  // The object vtable.
 extern void* g_unk_7101a6b820[];  // The registry vtable.
+extern u32 g_unk_7101a6b7f0;

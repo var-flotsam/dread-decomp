@@ -23,9 +23,9 @@ struct UnkPathSourceRef_b45a1 {
     UnkPathSource_b45a1* ptr;
 };
 
-void fn_7100027464(UnkStrIdPathResource* self, const UnkPathSourceRef_b45a1* source) {
+void fn_7100027464(base::core::CAssetLink* self, const UnkPathSourceRef_b45a1* source) {
     ++source->ptr->use_count;
     UnkPathIdsFromText ids(source->ptr->text);
-    new (self) UnkStrIdPathResource();
+    new (self) base::core::CAssetLink();
     fn_71000267f8(self, ids.ids);
 }
