@@ -7,8 +7,7 @@
 // ErasedValue, ErasedValueOps, ErasedValueVector and OwnedErasedValueVector are inferred from that
 // role: no RTTI, reflection string or mercury-engine-data-structures entry names any of them
 // (they were UnkErasedValue_0x10, UnkErasedOps, UnkErasedVector and UnkOwnedErasedVector). The
-// layout is what fn_710023b29c and its callers read. The table pointer is a union member: the
-// original reloads the array's fields after storing it. ErasedValueVector itself has no
+// layout is what fn_710023b29c and its callers read. ErasedValueVector itself has no
 // constructor or destructor (fn_71007abba4 builds one field by field); the owning form the
 // callback sets hold is OwnedErasedValueVector.
 
@@ -27,9 +26,7 @@ struct ErasedValueOps {
 
 struct ErasedValue {
     void* storage;
-    union {
-        ErasedValueOps* ops;
-    };
+    ErasedValueOps* ops;
 
     ErasedValue(ErasedValue&& other) {
         ops = other.ops;
