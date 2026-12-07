@@ -32,16 +32,19 @@ public:
     base::global::CStrId sName;  // 0x38
     f32 fMinDistance;  // 0x40
     f32 fMaxDistance;  // 0x44
-    s32 field_0x48 = 0;  // 0x48: a three-way condition on the target: 0 ignores it, 1 refuses the attack when fn_71010d0e38 holds, 2 when it does not; the values' names are not known
+    s32 target_flying_condition = 0;  // 0x48: whether the target must be flying: 0 either way, 1 only a target not playing a flying track, 2 only one playing it (the name is inferred)
     bool bCheckInFrustum;  // 0x4c
-    f32 field_0x50 = 0.4f;  // 0x50
-    bool field_0x54 = false;  // 0x54
-    s32 field_0x58 = 0;  // 0x58: which of the slot's tests to run (0: none)
-    u32 field_0x5c = 3;  // 0x5c
-    base::math::CVector2D field_0x60 = {};  // 0x60
-    base::math::CVector2D field_0x68 = {};  // 0x68
+    f32 min_time_in_frustum = 0.4f;  // 0x50: how long the owner must have been in the frustum, when bCheckInFrustum is set (the name is inferred)
+    bool skip_frustum_check_in_melee_camera = false;  // 0x54: the frustum time is not required while the melee camera is active (the name is inferred)
+    s32 line_of_sight_test = 0;  // 0x58: which clear-path test between the owner and the target must pass (0: none; the name is inferred)
+    u32 line_of_sight_steps = 3;  // 0x5c: the number of segments line_of_sight_test's mode 3 casts (the name is inferred)
+    base::math::CVector2D line_of_sight_owner_offset = {};  // 0x60: where on the owner the clear-path test starts, in the owner's facing (the name is inferred)
+    base::math::CVector2D line_of_sight_target_offset = {};  // 0x68: where on the target the clear-path test ends (the name is inferred)
+    // Documented unknown: a time the AI component's timer at +0x1110 must reach, gated by its list at +0x1168; neither has a name (data/documented_unknowns.csv)
     f32 field_0x70 = -1.0f;  // 0x70
-    u32 field_0x74 = 0;  // 0x74: bit flags; what each bit stands for is not named
+    // Documented unknown: bit flags refusing the attack on target states none of which has a name (data/documented_unknowns.csv)
+    u32 field_0x74 = 0;  // 0x74
+    // Documented unknown: requires the AI component's unnamed slot 0x230 (data/documented_unknowns.csv)
     bool field_0x78 = true;  // 0x78
     bool bCheckTargetReachable;  // 0x79
     bool bCheckTargetOnFloor;  // 0x7a
@@ -52,23 +55,31 @@ public:
     bool bFreezeEndsAttack;  // 0x7f
     base::global::CStrId sCancelAttackAnim;  // 0x80
     base::global::CStrId sAttackOnEndTimeline;  // 0x88
+    // Documented unknown: a time after the AI event that fn_7101107e94 handles; the event has no name (data/documented_unknowns.csv)
     f32 field_0x90 = -1.0f;  // 0x90
+    // Documented unknown: a reach used only inside the unnamed windows of field_0x90 and field_0x98 (data/documented_unknowns.csv)
     f32 field_0x94 = -1.0f;  // 0x94
+    // Documented unknown: a time after the AI event that fn_7101108124 handles; the event has no name (data/documented_unknowns.csv)
     f32 field_0x98 = -1.0f;  // 0x98
+    // Documented unknown: a time after the AI events that fn_71011088e4, fn_71011088ec and fn_710110825c handle; they have no name (data/documented_unknowns.csv)
     f32 field_0x9c = -1.0f;  // 0x9c
     f32 fMinTimeBossInCombatToAttack;  // 0xa0
     s32 iMaxToRepeat;  // 0xa4
     s32 iMaxWithoutLaunch;  // 0xa8
     bool bCheckViewDirection;  // 0xac
     bool bCheckNotViewDirection;  // 0xad
-    u32 field_0xb0 = 0;  // 0xb0: bit flags; what each bit stands for is not named
-    bool field_0xb4 = false;  // 0xb4
+    // Documented unknown: bit flags on target states that have no name (data/documented_unknowns.csv)
+    u32 field_0xb0 = 0;  // 0xb0
+    bool check_straight_line_distance = false;  // 0xb4: fMinDistance and fMaxDistance are also checked against the straight-line distance to the target (the name is inferred)
+    // Documented unknown: the low end of a range for an unnamed float of the boss AI component (data/documented_unknowns.csv)
     f32 field_0xb8 = -1.0f;  // 0xb8
+    // Documented unknown: the high end of the range of field_0xb8 (data/documented_unknowns.csv)
     f32 field_0xbc = -1.0f;  // 0xbc
-    bool field_0xc0 = true;  // 0xc0
-    base::global::CStrId field_0xc8;  // 0xc8
+    bool blocked_by_melee_camera = true;  // 0xc0: the attack does not start while the melee camera is active (the name is inferred)
+    base::global::CStrId repeat_group;  // 0xc8: attacks sharing this id count as repeats of each other (the name is inferred)
     f32 fMinTimeToReachDesiredAttackPos;  // 0xd0
     f32 fChaseCenterDistance;  // 0xd4
+    // Documented unknown: gates a call to the movement's unnamed fn_7100974798 in mode 4 (data/documented_unknowns.csv)
     bool field_0xd8 = true;  // 0xd8
     f32 fTimeSinceLastFrozen;  // 0xdc
     bool bCheckInSubarea;  // 0xe0
@@ -83,17 +94,14 @@ static_assert(offsetof(CCharClassAttack, sAttackAnim) == 0x30, "CCharClassAttack
 static_assert(offsetof(CCharClassAttack, sName) == 0x38, "CCharClassAttack::sName");
 static_assert(offsetof(CCharClassAttack, fMinDistance) == 0x40, "CCharClassAttack::fMinDistance");
 static_assert(offsetof(CCharClassAttack, fMaxDistance) == 0x44, "CCharClassAttack::fMaxDistance");
-static_assert(offsetof(CCharClassAttack, field_0x48) == 0x48, "CCharClassAttack::field_0x48");
+static_assert(offsetof(CCharClassAttack, target_flying_condition) == 0x48, "CCharClassAttack::target_flying_condition");
 static_assert(offsetof(CCharClassAttack, bCheckInFrustum) == 0x4c, "CCharClassAttack::bCheckInFrustum");
-static_assert(offsetof(CCharClassAttack, field_0x50) == 0x50, "CCharClassAttack::field_0x50");
-static_assert(offsetof(CCharClassAttack, field_0x54) == 0x54, "CCharClassAttack::field_0x54");
-static_assert(offsetof(CCharClassAttack, field_0x58) == 0x58, "CCharClassAttack::field_0x58");
-static_assert(offsetof(CCharClassAttack, field_0x5c) == 0x5c, "CCharClassAttack::field_0x5c");
-static_assert(offsetof(CCharClassAttack, field_0x60) == 0x60, "CCharClassAttack::field_0x60");
-static_assert(offsetof(CCharClassAttack, field_0x68) == 0x68, "CCharClassAttack::field_0x68");
-static_assert(offsetof(CCharClassAttack, field_0x70) == 0x70, "CCharClassAttack::field_0x70");
-static_assert(offsetof(CCharClassAttack, field_0x74) == 0x74, "CCharClassAttack::field_0x74");
-static_assert(offsetof(CCharClassAttack, field_0x78) == 0x78, "CCharClassAttack::field_0x78");
+static_assert(offsetof(CCharClassAttack, min_time_in_frustum) == 0x50, "CCharClassAttack::min_time_in_frustum");
+static_assert(offsetof(CCharClassAttack, skip_frustum_check_in_melee_camera) == 0x54, "CCharClassAttack::skip_frustum_check_in_melee_camera");
+static_assert(offsetof(CCharClassAttack, line_of_sight_test) == 0x58, "CCharClassAttack::line_of_sight_test");
+static_assert(offsetof(CCharClassAttack, line_of_sight_steps) == 0x5c, "CCharClassAttack::line_of_sight_steps");
+static_assert(offsetof(CCharClassAttack, line_of_sight_owner_offset) == 0x60, "CCharClassAttack::line_of_sight_owner_offset");
+static_assert(offsetof(CCharClassAttack, line_of_sight_target_offset) == 0x68, "CCharClassAttack::line_of_sight_target_offset");
 static_assert(offsetof(CCharClassAttack, bCheckTargetReachable) == 0x79, "CCharClassAttack::bCheckTargetReachable");
 static_assert(offsetof(CCharClassAttack, bCheckTargetOnFloor) == 0x7a, "CCharClassAttack::bCheckTargetOnFloor");
 static_assert(offsetof(CCharClassAttack, bCheckTargetDetected) == 0x7b, "CCharClassAttack::bCheckTargetDetected");
@@ -103,24 +111,16 @@ static_assert(offsetof(CCharClassAttack, bUpdateAttackWhileFrozen) == 0x7e, "CCh
 static_assert(offsetof(CCharClassAttack, bFreezeEndsAttack) == 0x7f, "CCharClassAttack::bFreezeEndsAttack");
 static_assert(offsetof(CCharClassAttack, sCancelAttackAnim) == 0x80, "CCharClassAttack::sCancelAttackAnim");
 static_assert(offsetof(CCharClassAttack, sAttackOnEndTimeline) == 0x88, "CCharClassAttack::sAttackOnEndTimeline");
-static_assert(offsetof(CCharClassAttack, field_0x90) == 0x90, "CCharClassAttack::field_0x90");
-static_assert(offsetof(CCharClassAttack, field_0x94) == 0x94, "CCharClassAttack::field_0x94");
-static_assert(offsetof(CCharClassAttack, field_0x98) == 0x98, "CCharClassAttack::field_0x98");
-static_assert(offsetof(CCharClassAttack, field_0x9c) == 0x9c, "CCharClassAttack::field_0x9c");
 static_assert(offsetof(CCharClassAttack, fMinTimeBossInCombatToAttack) == 0xa0, "CCharClassAttack::fMinTimeBossInCombatToAttack");
 static_assert(offsetof(CCharClassAttack, iMaxToRepeat) == 0xa4, "CCharClassAttack::iMaxToRepeat");
 static_assert(offsetof(CCharClassAttack, iMaxWithoutLaunch) == 0xa8, "CCharClassAttack::iMaxWithoutLaunch");
 static_assert(offsetof(CCharClassAttack, bCheckViewDirection) == 0xac, "CCharClassAttack::bCheckViewDirection");
 static_assert(offsetof(CCharClassAttack, bCheckNotViewDirection) == 0xad, "CCharClassAttack::bCheckNotViewDirection");
-static_assert(offsetof(CCharClassAttack, field_0xb0) == 0xb0, "CCharClassAttack::field_0xb0");
-static_assert(offsetof(CCharClassAttack, field_0xb4) == 0xb4, "CCharClassAttack::field_0xb4");
-static_assert(offsetof(CCharClassAttack, field_0xb8) == 0xb8, "CCharClassAttack::field_0xb8");
-static_assert(offsetof(CCharClassAttack, field_0xbc) == 0xbc, "CCharClassAttack::field_0xbc");
-static_assert(offsetof(CCharClassAttack, field_0xc0) == 0xc0, "CCharClassAttack::field_0xc0");
-static_assert(offsetof(CCharClassAttack, field_0xc8) == 0xc8, "CCharClassAttack::field_0xc8");
+static_assert(offsetof(CCharClassAttack, check_straight_line_distance) == 0xb4, "CCharClassAttack::check_straight_line_distance");
+static_assert(offsetof(CCharClassAttack, blocked_by_melee_camera) == 0xc0, "CCharClassAttack::blocked_by_melee_camera");
+static_assert(offsetof(CCharClassAttack, repeat_group) == 0xc8, "CCharClassAttack::repeat_group");
 static_assert(offsetof(CCharClassAttack, fMinTimeToReachDesiredAttackPos) == 0xd0, "CCharClassAttack::fMinTimeToReachDesiredAttackPos");
 static_assert(offsetof(CCharClassAttack, fChaseCenterDistance) == 0xd4, "CCharClassAttack::fChaseCenterDistance");
-static_assert(offsetof(CCharClassAttack, field_0xd8) == 0xd8, "CCharClassAttack::field_0xd8");
 static_assert(offsetof(CCharClassAttack, fTimeSinceLastFrozen) == 0xdc, "CCharClassAttack::fTimeSinceLastFrozen");
 static_assert(offsetof(CCharClassAttack, bCheckInSubarea) == 0xe0, "CCharClassAttack::bCheckInSubarea");
 static_assert(offsetof(CCharClassAttack, max_target_height) == 0xe4, "CCharClassAttack::max_target_height");
