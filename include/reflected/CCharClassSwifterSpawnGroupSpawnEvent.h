@@ -7,9 +7,8 @@
 
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ESwifterSpawnGroupDirection.h"
 #include "types.h"
-
-enum class ESwifterSpawnGroupDirection : u32;
 
 class CCharClassSwifterSpawnGroupSpawnEvent : public base::global::timeline::CEvent {
 public:

@@ -9,9 +9,8 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/base/input/ERumbleType.h"
 #include "types.h"
-
-namespace base::input { enum class ERumbleType : u32; }
 
 class CCharClassPlayVibrationEvent : public base::global::timeline::CEvent {
 public:

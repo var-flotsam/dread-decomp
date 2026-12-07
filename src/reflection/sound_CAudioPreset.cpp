@@ -18,13 +18,13 @@ using base::reflection::ClassDescription;
 #include "base/reflection/TypeObject.h"
 #include "reflected/sound/CAudioPreset.h"
 #include "base/reflection/ValueOps.h"
-namespace base::snd { enum class EAttenuationCurve : u32; }
+namespace base::snd { enum class EAttenuationCurve : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
-namespace base::snd { enum class EPositionalType : u32; }
+namespace base::snd { enum class EPositionalType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108b6cf48");
-namespace base::snd { enum class ESndPlayerId : u32; }
+namespace base::snd { enum class ESndPlayerId : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d110");
-namespace base::snd { enum class ESndLogicId : u32; }
+namespace base::snd { enum class ESndLogicId : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d270");
 namespace base::global { class CStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CStrId>::Get();

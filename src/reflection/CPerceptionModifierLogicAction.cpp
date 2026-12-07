@@ -13,11 +13,8 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CPerceptionModifierLogicAction.h"
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
@@ -25,26 +22,26 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CPerceptionModifierLogicAction
-namespace CPerceptionModifierLogicAction {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CPerceptionModifierLogicAction::EMode", "eMode", 0x10, (DefaultValue, 2147483647));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CPerceptionModifierLogicAction::refl_AddAttributes(CClass*) {}
+void CPerceptionModifierLogicAction::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("CPerceptionModifierLogicAction::EMode", "eMode", offsetof(CPerceptionModifierLogicAction, eMode), (DefaultValue, 2147483647));
     CVariable* field1 = AddReflectedField(cls, CStrId("wpPerceivedPosition", true), &base::reflection::TypeObject<CGameLink<CActor>>::object, 0x18, -1, -1);
     field1->attrs.Add<s32>(base::reflection::attr::eLinkTarget(), &base::reflection::TypeObject<SLinkType::ELinkType>::object, 6);
-    DREAD_REFLECTED_FIELD_OF("CAIManager::EAIGroup", "eGroup", 0x58, (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD_OF("CAIManager::EAIGroup", "eGroup", offsetof(CPerceptionModifierLogicAction, eGroup), (DefaultValue, 0));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x60;
+bool CPerceptionModifierLogicAction::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CPerceptionModifierLogicAction::refl_Hash() { return -1; }
+const base::reflection::CType& CPerceptionModifierLogicAction::refl_TypeOf(const void* obj) { return *static_cast<const CPerceptionModifierLogicAction*>(obj)->refl_GetDynamicClass(); }
+void CPerceptionModifierLogicAction::refl_Destroy(void* obj) { static_cast<CPerceptionModifierLogicAction*>(obj)->~CPerceptionModifierLogicAction(); }
+struct CPerceptionModifierLogicAction::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CPerceptionModifierLogicAction);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CPerceptionModifierLogicAction
-DREAD_REFLECTED_CLASS(CPerceptionModifierLogicAction, CTriggerLogicAction);
+DREAD_REFLECTED_DECLARED_CLASS(CPerceptionModifierLogicAction, CTriggerLogicAction);
+#pragma GCC diagnostic pop

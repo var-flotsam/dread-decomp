@@ -7,9 +7,8 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/types/cmpMode/ECmpMode.h"
 #include "types.h"
-
-namespace msapi::api::types::cmpMode { enum class ECmpMode : u32; }
 
 namespace msapi::material {
 class SAlpha : public base::core::CBaseObject {

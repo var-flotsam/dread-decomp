@@ -8,9 +8,8 @@
 #include "reflected/base/core/CBaseObject.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/material/ETranslucencyType.h"
 #include "types.h"
-
-namespace msapi::material { enum class ETranslucencyType : u32; }
 
 namespace msapi::material {
 class CMaterial : public base::core::CBaseObject {

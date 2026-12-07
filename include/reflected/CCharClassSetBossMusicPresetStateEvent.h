@@ -7,9 +7,8 @@
 
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EMusicManagerInGameState.h"
 #include "types.h"
-
-enum class EMusicManagerInGameState : u32;
 
 class CCharClassSetBossMusicPresetStateEvent : public base::global::timeline::CEvent {
 public:

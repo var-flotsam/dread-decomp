@@ -9,10 +9,9 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EFXType.h"
+#include "reflected/ELinkType.h"
 #include "types.h"
-
-enum class EFXType : u32;
-enum class ELinkType : u32;
 
 class ICharClassFXCreateAndLinkEvent : public base::global::timeline::CEvent {
 public:

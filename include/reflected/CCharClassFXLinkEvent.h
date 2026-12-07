@@ -8,9 +8,8 @@
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ELinkType.h"
 #include "types.h"
-
-enum class ELinkType : u32;
 
 class CCharClassFXLinkEvent : public base::global::timeline::CEvent {
 public:

@@ -27,7 +27,7 @@ namespace base::global { template <class, class> class CRntSmallDictionary; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, base::reflection::CTypedValue>>::object asm("g_unk_7101d5eeb8");
 namespace base::serialization { enum class EPersistence : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
-namespace base::snd { enum class EReverbIntensity : u32; }
+namespace base::snd { enum class EReverbIntensity : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");
 namespace base::spatial { class CPolygon2D; }
 namespace base::global { template <class, class> class CRntDictionary; }
@@ -39,7 +39,7 @@ namespace GUI { class CSkin; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<GUI::CSkin*>>::object asm("g_unk_71727664f0");
 namespace GUI { class CSpriteSheet; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntDictionary<base::global::CStrId, GUI::CSpriteSheet*>>::object asm("g_unk_71727673c0");
-namespace IPath { enum class EType : u32; }
+namespace IPath { enum class EType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<IPath::EType>::object asm("g_unk_71727bb8e8");
 class CEnvironmentData;
 template <> base::reflection::CType base::reflection::TypeObject<CEnvironmentData>::object asm("g_unk_71729e0568");
@@ -53,11 +53,11 @@ template <> base::reflection::CType base::reflection::TypeObject<base::global::C
 class CSubareaInfo;
 #include <memory>
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CSubareaInfo>>>::object asm("g_unk_71729ed6f8");
-enum class SMusicPlayFlag : u32;
+enum class SMusicPlayFlag : s32;
 template <> base::reflection::CType base::reflection::TypeObject<SMusicPlayFlag>::object asm("g_unk_71729f0a98");
-enum class EMusicFadeType : u32;
+enum class EMusicFadeType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMusicFadeType>::object asm("g_unk_71729f1018");
-enum class EMusicManagerInGameState : u32;
+enum class EMusicManagerInGameState : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMusicManagerInGameState>::object asm("g_unk_71729f1178");
 namespace sound { class TMusicFile; }
 template <> base::reflection::CType base::reflection::TypeObject<sound::TMusicFile>::object asm("g_unk_71729f1318");

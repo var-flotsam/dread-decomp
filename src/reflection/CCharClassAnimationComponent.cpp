@@ -13,41 +13,38 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassAnimationComponent.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<bool>::Get();
 
 // CCharClassAnimationComponent
 base::reflection::CTypedValue fn_7100711508(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_710071108c(CFunction* fn, const char* name);
-namespace CCharClassAnimationComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassAnimationComponent::refl_AddAttributes(CClass*) {}
+void CCharClassAnimationComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_bOverrideDisableInEditor_GetterFunction", &base::reflection::PrimitiveType<bool>::Get(), ByValue, fn_7100711508);
     DREAD_REFLECTED_FUNCTION("_bOverrideDisableInEditor_SetterFunction")
         fn_710071108c(fn, "_bOverrideDisableInEditor_SetterFunction");
     DREAD_REFLECTED_PROPERTY(bool, "bOverrideDisableInEditor", (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(CStrId, "sInitialAction", 0x58, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Initial Action"));
-    DREAD_REFLECTED_FIELD(CStrId, "sDefaultLoop", 0x60, (DefaultValue, CStrId(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[943])), (Description, "Default Loop"));
-    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimTree", 0x68, (DefaultValue, CStrId(CStrId::Empty())), (Description, "AnimTree File"));
-    DREAD_REFLECTED_FIELD_OF("CAnimationPrefix::SPrefix::Enum", "sInitialPrefix", 0x70, (DefaultValue, 0), (Description, "Initial Prefix"));
-    DREAD_REFLECTED_FIELD(s32, "iDebugLine", 0x74, (DefaultValue, 0));
-    DREAD_REFLECTED_FIELD(f32, "fInitialFrame", 0x78, (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(CStrId, "sInitialAction", offsetof(CCharClassAnimationComponent, sInitialAction), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Initial Action"));
+    DREAD_REFLECTED_FIELD(CStrId, "sDefaultLoop", offsetof(CCharClassAnimationComponent, sDefaultLoop), (DefaultValue, CStrId(base::reflection::refl_GetStrIdTable<0x7100031894>().ids[943])), (Description, "Default Loop"));
+    DREAD_REFLECTED_FIELD(base::global::CFilePathStrId, "sAnimTree", offsetof(CCharClassAnimationComponent, sAnimTree), (DefaultValue, CStrId(CStrId::Empty())), (Description, "AnimTree File"));
+    DREAD_REFLECTED_FIELD_OF("CAnimationPrefix::SPrefix::Enum", "sInitialPrefix", offsetof(CCharClassAnimationComponent, sInitialPrefix), (DefaultValue, 0), (Description, "Initial Prefix"));
+    DREAD_REFLECTED_FIELD(s32, "iDebugLine", offsetof(CCharClassAnimationComponent, iDebugLine), (DefaultValue, 0));
+    DREAD_REFLECTED_FIELD(f32, "fInitialFrame", offsetof(CCharClassAnimationComponent, fInitialFrame), (DefaultValue, 0.0f));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x80;
+bool CCharClassAnimationComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassAnimationComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassAnimationComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassAnimationComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassAnimationComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassAnimationComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassAnimationComponent::refl_Destroy(void* obj) { static_cast<CCharClassAnimationComponent*>(obj)->~CCharClassAnimationComponent(); }
+void* CCharClassAnimationComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassAnimationComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassAnimationComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassAnimationComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -58,5 +55,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassAnimationComponent
-DREAD_REFLECTED_CLASS(CCharClassAnimationComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassAnimationComponent, CCharClassComponent);
+#pragma GCC diagnostic pop

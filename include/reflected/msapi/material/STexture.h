@@ -9,11 +9,10 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/types/cmpMode/ECmpMode.h"
+#include "reflected/msapi/api/types/textureAddress/ETextureAddress.h"
+#include "reflected/msapi/api/types/textureFilter/ETextureFilter.h"
 #include "types.h"
-
-namespace msapi::api::types::cmpMode { enum class ECmpMode : u32; }
-namespace msapi::api::types::textureAddress { enum class ETextureAddress : u32; }
-namespace msapi::api::types::textureFilter { enum class ETextureFilter : u32; }
 
 namespace msapi::material {
 class STexture : public base::core::CBaseObject {

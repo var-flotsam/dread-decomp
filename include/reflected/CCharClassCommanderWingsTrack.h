@@ -7,9 +7,8 @@
 
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EWings.h"
 #include "types.h"
-
-enum class EWings : u32;
 
 class CCharClassCommanderWingsTrack : public base::global::timeline::CTrack {
 public:

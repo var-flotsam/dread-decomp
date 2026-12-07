@@ -14,13 +14,13 @@
 #include "game/CPerceptionRuleSetLayout.h"
 #include "game/EnemyPresetVector.h"
 #include "game/SDeathImpactDisplacementLayout.h"
+#include "reflected/ECutPathMode.h"
+#include "reflected/ENavigablePathType.h"
+#include "reflected/EXpawnAngPolicy.h"
 #include "types.h"
 
-enum class ECutPathMode : u32;
 enum class EInFrustumMode : u32;
 enum class ELOSMode : u32;
-enum class ENavigablePathType : u32;
-enum class EXpawnAngPolicy : u32;
 
 class CCharClassAIComponent : public CCharClassComponent {
 public:

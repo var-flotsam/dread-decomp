@@ -6,9 +6,8 @@
 #include <cstddef>
 
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ELavaDropArm.h"
 #include "types.h"
-
-enum class ELavaDropArm : u32;
 
 class CCooldownXBossLavaDropsMovementDef {
 public:

@@ -7,9 +7,8 @@
 
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EAimDirection.h"
 #include "types.h"
-
-enum class EAimDirection : u32;
 
 class CCharClassForceAimDirectionTrack : public base::global::timeline::CTrack {
 public:

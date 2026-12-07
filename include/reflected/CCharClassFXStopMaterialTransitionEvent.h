@@ -8,10 +8,9 @@
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/engine/utils/EMaterialConstantColor.h"
+#include "reflected/msapi/api/shdr/EShaderType.h"
 #include "types.h"
-
-namespace engine::utils { enum class EMaterialConstantColor : u32; }
-namespace msapi::api::shdr { enum class EShaderType : u32; }
 
 class CCharClassFXStopMaterialTransitionEvent : public base::global::timeline::CEvent {
 public:

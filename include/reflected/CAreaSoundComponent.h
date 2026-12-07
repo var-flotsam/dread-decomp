@@ -8,10 +8,9 @@
 #include "reflected/CSoundTrigger.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/base/snd/EPositionalType.h"
+#include "reflected/base/snd/ESndType.h"
 #include "types.h"
-
-namespace base::snd { enum class EPositionalType : u32; }
-namespace base::snd { enum class ESndType : u32; }
 
 class CAreaSoundComponent : public CSoundTrigger {
 public:

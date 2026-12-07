@@ -7,9 +7,8 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/types/cullMode/ECullMode.h"
 #include "types.h"
-
-namespace msapi::api::types::cullMode { enum class ECullMode : u32; }
 
 namespace msapi::material {
 class SCull : public base::core::CBaseObject {

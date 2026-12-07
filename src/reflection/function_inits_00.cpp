@@ -14,9 +14,9 @@ using base::reflection::CFunction;
 namespace base::core { class AssetID; }
 template <> base::reflection::CType base::reflection::TypeObject<base::core::AssetID>::object asm("g_unk_7101d4dad8");
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::snd { enum class EReverbIntensity : u32; }
+namespace base::snd { enum class EReverbIntensity : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");
-namespace base::snd { enum class ELowPassFilter : u32; }
+namespace base::snd { enum class ELowPassFilter : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ELowPassFilter>::object asm("g_unk_7108b6cde8");
 class CActor;
 template <class> class CGameLink;
@@ -27,7 +27,7 @@ namespace base::global { template <class, class> class CRntDictionary; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<CGameLink<CActor>>>>::object asm("g_unk_717269c300");
 class CActorSublayer;
 template <> base::reflection::CType base::reflection::TypeObject<CActorSublayer>::object asm("g_unk_71726a1cd8");
-enum class EShellState : u32;
+enum class EShellState : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EShellState>::object asm("g_unk_7172707020");
 namespace game::logic::collision { enum class EColMat : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<game::logic::collision::EColMat>::object asm("g_unk_7172791c90");

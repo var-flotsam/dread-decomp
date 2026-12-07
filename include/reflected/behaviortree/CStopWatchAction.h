@@ -8,7 +8,7 @@
 #include "reflected/behaviortree/CBaseAction.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
-#include "game/behaviortree/SStatus.h"
+#include "reflected/behaviortree/SStatus/Enum.h"
 #include "types.h"
 
 namespace behaviortree {

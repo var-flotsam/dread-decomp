@@ -12,9 +12,15 @@
 
 class CMeleeComponent : public CComponent {
 public:
-    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/);
-    // their values are not recorded.
-    enum class EMeleeTrailFXType : s32;
+    // The enums nested in it, with the underlying types their descriptors give (src/reflection_types/) and the names
+    // and values their value registrations give them, in that order (data/reflection_enum_values.csv): each enumerator
+    // is the name registered for it, as written; an enum with a name that cannot be one (not an identifier, a keyword,
+    // a reserved name, a repeat) is not given its values.
+    enum class EMeleeTrailFXType : s32 {
+        None = 0,
+        Trail = 1,
+        TrailEnd = 2,
+    };
     // The reflection functions it has (src/reflection/), and its descriptor's traits.
     static const base::reflection::CClass* refl_GetClass();
     static void refl_AddAttributes(base::reflection::CClass* cls);

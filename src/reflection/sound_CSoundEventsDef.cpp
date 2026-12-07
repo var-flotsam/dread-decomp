@@ -21,7 +21,7 @@ using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/TypeObject.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
 namespace sound::CSoundEventsDef { class TSoundEventRules; }
 template <> base::reflection::CType base::reflection::TypeObject<sound::CSoundEventsDef::TSoundEventRules>::object asm("g_unk_71729f8d30");

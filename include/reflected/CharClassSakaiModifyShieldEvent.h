@@ -7,9 +7,8 @@
 
 #include "reflected/base/global/timeline/CEvent.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EShieldAction.h"
 #include "types.h"
-
-enum class EShieldAction : u32;
 
 class CharClassSakaiModifyShieldEvent : public base::global::timeline::CEvent {
 public:

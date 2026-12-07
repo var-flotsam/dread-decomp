@@ -6,10 +6,9 @@
 #include <cstddef>
 
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ESpinningNailsSpeed.h"
+#include "reflected/ESpinningNailsState.h"
 #include "types.h"
-
-enum class ESpinningNailsSpeed : u32;
-enum class ESpinningNailsState : u32;
 
 class CKraidSpinningNailsDef {
 public:

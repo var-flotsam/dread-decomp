@@ -36,9 +36,9 @@ template <> base::reflection::CType base::reflection::TypeObject<base::spatial::
 template <class T> struct CGameLink;
 class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
-enum class EShinesparkTravellingDirection : u32;
+enum class EShinesparkTravellingDirection : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EShinesparkTravellingDirection>::object asm("g_unk_71726b0410");
-enum class ECoolShinesparkSituation : u32;
+enum class ECoolShinesparkSituation : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ECoolShinesparkSituation>::object asm("g_unk_71726b06a8");
 namespace CCentralUnitComponent { class SStartPointInfo; }
 template <> base::reflection::CType base::reflection::TypeObject<CCentralUnitComponent::SStartPointInfo>::object asm("g_unk_71727147a8");
@@ -48,24 +48,24 @@ class SActivatabledOnEventInfo;
 template <> base::reflection::CType base::reflection::TypeObject<SActivatabledOnEventInfo>::object asm("g_unk_717272c488");
 class SBeamBoxActivatable;
 template <> base::reflection::CType base::reflection::TypeObject<SBeamBoxActivatable>::object asm("g_unk_717272e190");
-namespace CDoorLifeComponent { enum class SState : u32; }
+namespace CDoorLifeComponent { enum class SState : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CDoorLifeComponent::SState>::object asm("g_unk_7172731200");
 namespace CWaterPoolComponent { class FloatingEntitiesInfo; }
 template <> base::reflection::CType base::reflection::TypeObject<CWaterPoolComponent::FloatingEntitiesInfo>::object asm("g_unk_71727346a8");
-enum class eDoorStateLogicAction : u32;
+enum class eDoorStateLogicAction : s32;
 template <> base::reflection::CType base::reflection::TypeObject<eDoorStateLogicAction>::object asm("g_unk_7172748800");
 class DoorStateInfo;
 template <> base::reflection::CType base::reflection::TypeObject<DoorStateInfo>::object asm("g_unk_7172748960");
 class CTriggerLogicAction;
 #include <memory>
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTriggerLogicAction>>>::object asm("g_unk_717274caa0");
-namespace CTriggerComponent { enum class EEvent : u32; }
+namespace CTriggerComponent { enum class EEvent : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CTriggerComponent::EEvent>::object asm("g_unk_717274dc70");
 class SDoorInfo;
 template <> base::reflection::CType base::reflection::TypeObject<SDoorInfo>::object asm("g_unk_7172751c28");
 class SWorldGraphNode;
 template <> base::reflection::CType base::reflection::TypeObject<SWorldGraphNode>::object asm("g_unk_7172755e70");
-namespace gameeditor { enum class EPersistenceTarget : u32; }
+namespace gameeditor { enum class EPersistenceTarget : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EPersistenceTarget>::object asm("g_unk_7172756f90");
 namespace GUI { class CDisplayObjectDef; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<GUI::CDisplayObjectDef*>>::object asm("g_unk_717275e480");
@@ -102,7 +102,7 @@ template <> base::reflection::CType base::reflection::TypeObject<CLightInfo>::ob
 namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntSmallDictionary<int, float>>::object asm("g_unk_71727bcf00");
-enum class EEntryType : u32;
+enum class EEntryType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EEntryType>::object asm("g_unk_71727bf6f8");
 namespace CGlobalEventManager { class SMissionLogEntry; }
 template <> base::reflection::CType base::reflection::TypeObject<CGlobalEventManager::SMissionLogEntry>::object asm("g_unk_71727bf858");
@@ -129,11 +129,11 @@ namespace CMinimapManager { class SMarkerData; }
 template <> base::reflection::CType base::reflection::TypeObject<CMinimapManager::SMarkerData>::object asm("g_unk_71727ca6d8");
 namespace CMinimapManager { class SAreaIconInfo; }
 template <> base::reflection::CType base::reflection::TypeObject<CMinimapManager::SAreaIconInfo>::object asm("g_unk_71727ca818");
-enum class EMinimapFowType : u32;
+enum class EMinimapFowType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMinimapFowType>::object asm("g_unk_71727ca958");
-enum class EMarkerType : u32;
+enum class EMarkerType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMarkerType>::object asm("g_unk_71727caab8");
-enum class EMapTutoType : u32;
+enum class EMapTutoType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EMapTutoType>::object asm("g_unk_71727cac18");
 namespace CMinimapManager { class TAreaMapIcons; }
 template <> base::reflection::CType base::reflection::TypeObject<CMinimapManager::TAreaMapIcons>::object asm("g_unk_71727cb3f8");

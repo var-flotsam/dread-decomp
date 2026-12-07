@@ -15,13 +15,13 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 namespace base::global { class CFilePathStrId; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::global::CFilePathStrId>>::object asm("g_unk_7101d5d188");
-namespace base::snd { enum class EAttenuationCurve : u32; }
+namespace base::snd { enum class EAttenuationCurve : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
-namespace base::snd { enum class EPositionalType : u32; }
+namespace base::snd { enum class EPositionalType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108b6cf48");
-namespace base::snd { enum class ESndPlayerId : u32; }
+namespace base::snd { enum class ESndPlayerId : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d110");
-namespace base::snd { enum class ESndLogicId : u32; }
+namespace base::snd { enum class ESndLogicId : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d270");
 namespace CBlackboard { class CSection; }
 extern template const base::reflection::CType* base::reflection::PointerType<CBlackboard::CSection*>::Get();

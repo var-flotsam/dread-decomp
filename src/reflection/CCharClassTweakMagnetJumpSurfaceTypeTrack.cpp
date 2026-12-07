@@ -8,34 +8,29 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassTweakMagnetJumpSurfaceTypeTrack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassTweakMagnetJumpSurfaceTypeTrack
-namespace CCharClassTweakMagnetJumpSurfaceTypeTrack {
-void refl_AddAttributes(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_AddAttributes(CClass* cls) {
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::Description(), "Tweak Magnet Jump Surface Type");
     TypeAttributes(cls)->Add<const char*>(base::reflection::attr::TrackGroup(), "Tweak");
 }
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_FIELD_OF("CSamusMagnetGloveMovementState::ESurfaceType", "eSurfaceType", 0x18, (DefaultValue, 2147483647));
+void CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_FIELD_OF("CSamusMagnetGloveMovementState::ESurfaceType", "eSurfaceType", offsetof(CCharClassTweakMagnetJumpSurfaceTypeTrack, eSurfaceType), (DefaultValue, 2147483647));
 }
-bool refl_Equals(const void* a, const void* b) { return a == b; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void* dst, const void* src);
-void refl_MoveConstruct(void* dst, const void* src);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x20;
+bool CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_Equals(const void* a, const void* b) { return a == b; }
+s32 CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassTweakMagnetJumpSurfaceTypeTrack*>(obj)->refl_GetDynamicClass(); }
+void CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_Destroy(void* obj) { static_cast<CCharClassTweakMagnetJumpSurfaceTypeTrack*>(obj)->~CCharClassTweakMagnetJumpSurfaceTypeTrack(); }
+struct CCharClassTweakMagnetJumpSurfaceTypeTrack::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassTweakMagnetJumpSurfaceTypeTrack);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -44,5 +39,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto move_construct = &refl_MoveConstruct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassTweakMagnetJumpSurfaceTypeTrack
-DREAD_REFLECTED_CLASS(CCharClassTweakMagnetJumpSurfaceTypeTrack, base::global::timeline::CTrack);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakMagnetJumpSurfaceTypeTrack, base::global::timeline::CTrack);
+#pragma GCC diagnostic pop

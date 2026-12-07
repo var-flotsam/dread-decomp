@@ -14,7 +14,7 @@ template <> base::reflection::CType base::reflection::TypeObject<void>::object a
 namespace base::math { class CVector3D; }
 namespace base::global { template <class> class CRntVector; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<base::math::CVector3D>>::object asm("g_unk_7101d5c078");
-namespace engine::utils { enum class ELightPreset : u32; }
+namespace engine::utils { enum class ELightPreset : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<engine::utils::ELightPreset>::object asm("g_unk_716e5992a0");
 template <class T> struct CGameLink;
 class CActor;

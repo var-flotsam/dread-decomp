@@ -8,9 +8,8 @@
 #include "reflected/CCharClassComponent.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/ENavMeshItemType.h"
 #include "types.h"
-
-enum class ENavMeshItemType : u32;
 
 class CCharClassNavMeshItemComponent : public CCharClassComponent {
 public:

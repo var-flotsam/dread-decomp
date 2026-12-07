@@ -7,7 +7,7 @@
 
 #include "reflected/behaviortree/CDecorator.h"
 #include "base/reflection/ReflectedClass.h"
-#include "game/behaviortree/SStatus.h"
+#include "reflected/behaviortree/SStatus/Enum.h"
 #include "types.h"
 
 namespace behaviortree {

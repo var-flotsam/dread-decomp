@@ -7,9 +7,8 @@
 
 #include "reflected/base/core/CBaseObject.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/msapi/api/shdr/EShaderType.h"
 #include "types.h"
-
-namespace msapi::api::shdr { enum class EShaderType : u32; }
 
 namespace msapi::material {
 class SStage : public base::core::CBaseObject {
