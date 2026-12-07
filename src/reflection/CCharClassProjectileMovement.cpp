@@ -59,4 +59,5 @@ struct CCharClassProjectileMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassProjectileMovement, CCharClassWeaponMovement);
+const base::reflection::CClass* CCharClassProjectileMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

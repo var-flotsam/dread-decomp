@@ -26,3 +26,4 @@ struct CCharClassGobblerBiteAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGobblerBiteAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassGobblerBiteAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

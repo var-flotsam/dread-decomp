@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CSetAnimDependsOnDirAction() override;
     base::global::CStrId sInDirAnim;  // 0x30
     base::global::CStrId sInDirAnimProp;  // 0x38

@@ -52,4 +52,5 @@ struct CCharClassFrozenComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFrozenComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassFrozenComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -36,3 +36,4 @@ struct CCharClassMeleeCameraAllowedTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMeleeCameraAllowedTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassMeleeCameraAllowedTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

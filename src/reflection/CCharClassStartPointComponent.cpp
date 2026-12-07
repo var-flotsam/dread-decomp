@@ -44,6 +44,7 @@ struct CCharClassStartPointComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassStartPointComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassStartPointComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CStartPointComponent
@@ -83,4 +84,5 @@ struct CStartPointComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CStartPointComponent, CComponent);
+const base::reflection::CClass* CStartPointComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

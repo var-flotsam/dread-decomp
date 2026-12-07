@@ -30,3 +30,4 @@ struct animtree::CAnimatedNode::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(animtree::CAnimatedNode, animtree::CAnimTreeNode);
+const base::reflection::CClass* animtree::CAnimatedNode::refl_GetDynamicClass() const { return refl_GetClass(); }

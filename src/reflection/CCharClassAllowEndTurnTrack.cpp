@@ -36,3 +36,4 @@ struct CCharClassAllowEndTurnTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAllowEndTurnTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassAllowEndTurnTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

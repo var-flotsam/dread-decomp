@@ -43,4 +43,5 @@ struct CCameraFX::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCameraFX, CGameObject);
+const base::reflection::CClass* CCameraFX::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

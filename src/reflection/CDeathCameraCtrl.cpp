@@ -26,3 +26,4 @@ struct CDeathCameraCtrl::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDeathCameraCtrl, CCameraCtrl);
+const base::reflection::CClass* CDeathCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }

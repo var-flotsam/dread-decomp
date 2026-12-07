@@ -43,4 +43,5 @@ struct behaviortree::CCheckCancelAttackOrderAction::refl_Description : ClassDesc
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CCheckCancelAttackOrderAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CCheckCancelAttackOrderAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -43,4 +43,5 @@ struct CCharClassKraidBouncingCreaturesMovementComponent::refl_Description : Cla
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidBouncingCreaturesMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassKraidBouncingCreaturesMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

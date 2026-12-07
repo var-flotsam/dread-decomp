@@ -36,3 +36,4 @@ struct CCharClassToCrouchTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassToCrouchTrack, CCharClassToStateTrack);
+const base::reflection::CClass* CCharClassToCrouchTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

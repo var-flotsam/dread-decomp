@@ -40,4 +40,5 @@ struct CCharClassFloorSlideAirMorphBallTransitionTrack::refl_Description : Class
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFloorSlideAirMorphBallTransitionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassFloorSlideAirMorphBallTransitionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

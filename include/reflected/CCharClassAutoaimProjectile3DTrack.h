@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassAutoaimProjectile3DTrack() override;
 };
 static_assert(sizeof(CCharClassAutoaimProjectile3DTrack) == 0x18, "CCharClassAutoaimProjectile3DTrack size");

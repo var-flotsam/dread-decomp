@@ -42,6 +42,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDoorShieldLifeComponent() override;
     base::global::CRntString sDamageSound;  // 0x388
     base::global::CRntString sKillSound;  // 0x3b8

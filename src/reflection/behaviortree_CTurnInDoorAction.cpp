@@ -34,3 +34,4 @@ struct behaviortree::CTurnInDoorAction::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CTurnInDoorAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CTurnInDoorAction::refl_GetDynamicClass() const { return refl_GetClass(); }

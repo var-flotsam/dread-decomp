@@ -43,4 +43,5 @@ struct CElevatorCommanderUsableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CElevatorCommanderUsableComponent, CUsableComponent);
+const base::reflection::CClass* CElevatorCommanderUsableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

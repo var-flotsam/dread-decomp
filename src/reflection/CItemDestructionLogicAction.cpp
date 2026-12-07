@@ -44,3 +44,4 @@ struct CItemDestructionLogicAction::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CItemDestructionLogicAction, CTriggerLogicAction);
+const base::reflection::CClass* CItemDestructionLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }

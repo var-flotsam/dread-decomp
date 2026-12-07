@@ -43,4 +43,5 @@ struct CCharClassEnableScenarioItemByNameEvent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEnableScenarioItemByNameEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassEnableScenarioItemByNameEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

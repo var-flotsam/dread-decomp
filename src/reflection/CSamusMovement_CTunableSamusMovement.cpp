@@ -81,6 +81,7 @@ struct CSamusMovement::CTunableSamusMovement::refl_Description : ClassDescriptio
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSamusMovement::CTunableSamusMovement, base::tunable::CTunable);
+const base::reflection::CClass* CSamusMovement::CTunableSamusMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CSamusMovement
@@ -140,6 +141,7 @@ struct CSamusMovement::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSamusMovement, CPlayerMovement);
+const base::reflection::CClass* CSamusMovement::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at

@@ -38,3 +38,4 @@ struct CCharClassMapRoomDownloadMapNotificationEvent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMapRoomDownloadMapNotificationEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassMapRoomDownloadMapNotificationEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

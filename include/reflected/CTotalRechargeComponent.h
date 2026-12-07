@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CTotalRechargeComponent() override;
     base::global::CStrId sEyeLFX;  // 0x540
     base::global::CStrId sEyeRFX;  // 0x548

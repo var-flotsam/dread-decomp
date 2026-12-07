@@ -36,3 +36,4 @@ struct CCharClassTweakShinesparkCollisionActionTrack::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakShinesparkCollisionActionTrack, CCharClassTweakActionBaseTrack);
+const base::reflection::CClass* CCharClassTweakShinesparkCollisionActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

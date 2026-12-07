@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWaitAction() override;
     f32 fTime;  // 0x2c
     base::global::CStrId sTime;  // 0x30

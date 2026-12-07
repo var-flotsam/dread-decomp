@@ -30,3 +30,4 @@ struct CReturnAreaSmartObjectComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CReturnAreaSmartObjectComponent, CSmartObjectComponent);
+const base::reflection::CClass* CReturnAreaSmartObjectComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

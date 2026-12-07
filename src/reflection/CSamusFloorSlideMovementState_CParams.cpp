@@ -30,3 +30,4 @@ struct CSamusFloorSlideMovementState::CParams::refl_Description : ClassDescripti
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSamusFloorSlideMovementState::CParams, CSamusGroundMovementState::CParams);
+const base::reflection::CClass* CSamusFloorSlideMovementState::CParams::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CDemolitionBlockComponent() override;
     u8 pad_0x80[0x60];
     base::global::CRntVector<CGameLink<CEntity>> vObjsToEnable;  // 0xe0

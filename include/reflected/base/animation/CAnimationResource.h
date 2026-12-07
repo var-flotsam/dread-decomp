@@ -24,6 +24,7 @@ public:
     static void refl_Destroy(void* obj);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimationResource() override;
     u8 pad_0x58[0x18];
 };

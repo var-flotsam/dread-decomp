@@ -101,4 +101,5 @@ struct CLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLifeComponent, CComponent);
+const base::reflection::CClass* CLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -26,3 +26,4 @@ struct GUI::CMainMenuComposition::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CMainMenuComposition, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CMainMenuComposition::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -38,3 +38,4 @@ struct CItemLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CItemLifeComponent, CLifeComponent);
+const base::reflection::CClass* CItemLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

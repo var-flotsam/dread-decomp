@@ -48,3 +48,4 @@ struct CTrainWithPortalUsableComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CTrainWithPortalUsableComponent, CTrainUsableComponent);
+const base::reflection::CClass* CTrainWithPortalUsableComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

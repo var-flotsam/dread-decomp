@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassSetCutsceneActorVolumeOverrideEvent() override;
     base::global::CName sActorName;  // 0x10
     f32 fVolume;  // 0x18

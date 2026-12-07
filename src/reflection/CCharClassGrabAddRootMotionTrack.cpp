@@ -42,4 +42,5 @@ struct CCharClassGrabAddRootMotionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGrabAddRootMotionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassGrabAddRootMotionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

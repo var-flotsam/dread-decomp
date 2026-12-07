@@ -26,6 +26,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassTweakPlayRateTrack() override;
     base::global::CStrId sTunableId;  // 0x18
 };

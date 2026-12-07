@@ -42,4 +42,5 @@ struct CCharClassSuperQuetzoaSetVulnerableEvent::refl_Description : ClassDescrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSuperQuetzoaSetVulnerableEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSuperQuetzoaSetVulnerableEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

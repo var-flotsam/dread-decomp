@@ -93,6 +93,7 @@ struct CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_D
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassTweakPlayRateTrack::CTunableCharClassTweakPlayRateTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassTweakPlayRateTrack
@@ -120,4 +121,5 @@ struct CCharClassTweakPlayRateTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakPlayRateTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassTweakPlayRateTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

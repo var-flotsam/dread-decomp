@@ -36,3 +36,4 @@ struct CCharClassEmmyTunnelTransitionTrack::refl_Description : ClassDescription 
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyTunnelTransitionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassEmmyTunnelTransitionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -34,3 +34,4 @@ struct behaviortree::CHasPathAssigned::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CHasPathAssigned, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CHasPathAssigned::refl_GetDynamicClass() const { return refl_GetClass(); }

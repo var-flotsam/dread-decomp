@@ -36,3 +36,4 @@ struct CCharClassMeleeSkippableTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassMeleeSkippableTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassMeleeSkippableTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

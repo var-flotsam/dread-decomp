@@ -70,3 +70,4 @@ struct CAIGotoPointNavigationState::SEntityTarget::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAIGotoPointNavigationState::SEntityTarget, CAIGotoPointNavigationState::SPointTarget);
+const base::reflection::CClass* CAIGotoPointNavigationState::SEntityTarget::refl_GetDynamicClass() const { return refl_GetClass(); }

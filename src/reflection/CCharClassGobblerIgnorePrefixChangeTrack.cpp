@@ -36,3 +36,4 @@ struct CCharClassGobblerIgnorePrefixChangeTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGobblerIgnorePrefixChangeTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassGobblerIgnorePrefixChangeTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

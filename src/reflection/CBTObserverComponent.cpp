@@ -34,3 +34,4 @@ struct CBTObserverComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CBTObserverComponent, CActorComponent);
+const base::reflection::CClass* CBTObserverComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

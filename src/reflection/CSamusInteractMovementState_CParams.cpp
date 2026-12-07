@@ -30,3 +30,4 @@ struct CSamusInteractMovementState::CParams::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSamusInteractMovementState::CParams, CSamusMovementState::CParams);
+const base::reflection::CClass* CSamusInteractMovementState::CParams::refl_GetDynamicClass() const { return refl_GetClass(); }

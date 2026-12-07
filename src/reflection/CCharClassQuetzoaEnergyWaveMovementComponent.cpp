@@ -34,3 +34,4 @@ struct CCharClassQuetzoaEnergyWaveMovementComponent::refl_Description : ClassDes
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassQuetzoaEnergyWaveMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassQuetzoaEnergyWaveMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

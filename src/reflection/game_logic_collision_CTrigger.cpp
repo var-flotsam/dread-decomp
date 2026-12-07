@@ -34,3 +34,4 @@ struct game::logic::collision::CTrigger::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(game::logic::collision::CTrigger, CGameObject);
+const base::reflection::CClass* game::logic::collision::CTrigger::refl_GetDynamicClass() const { return refl_GetClass(); }

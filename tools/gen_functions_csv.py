@@ -52,7 +52,8 @@ GENERIC_NAME = re.compile(r"^(FUN_|thunk_FUN_|_INIT_\d+$|LAB_|SUB_|entry$)")
 SUBSYSTEM_RULES = [
     (r"^nn::atk", "middleware/nn-atk"),
     (r"^nn::", "sdk"),
-    (r"^(std::|__cxa|_Unwind|operator (new|delete)|malloc|free|calloc|realloc|aligned_alloc|mem(cpy|set|move|cmp)|str[a-z]+$)", "runtime"),
+    # (a C++ library class's thunks too: they are named for it, not by their neighbours)
+    (r"^((?:non-)?virtual thunk to std::|std::|__cxa|_Unwind|operator (new|delete)|malloc|free|calloc|realloc|aligned_alloc|mem(cpy|set|move|cmp)|str[a-z]+$)", "runtime"),
     (r"^(nninit|nnMain|nndetail|__nnDetail|_DT_(INIT|FINI))", "runtime"),
     # Metamethod tables (and the one with print) are the game's own userdata bindings, not the vendored
     # Lua: a library subsystem would make them status L, which nothing in lib/lua provides.

@@ -21,6 +21,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassBatalloonAIComponent() override;
     f32 fCallDistMaxDelayTime;  // 0x518
     f32 fCallDistLimit;  // 0x51c

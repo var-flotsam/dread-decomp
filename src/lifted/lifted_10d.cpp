@@ -53,14 +53,6 @@ void fn_71010d0000() {
     return;
 }
 
-namespace callee { char* fn_71010cef6c(); }
-namespace h { extern HIDDEN char g_unk_7172a03ae0[]; }
-char* fn_71010d0004() {
-    char* r0_0 = callee::fn_71010cef6c();
-    char* r1_0 = (char*)h::g_unk_7172a03ae0;
-    return r1_0;
-}
-
 extern char g_unk_7172a03ab8[];
 namespace callee { char* fn_7100000250(char*, char*, char*); }
 namespace callee { char* fn_71000003d4(char*, char*, u32); }
@@ -458,14 +450,6 @@ void fn_71010d46dc(char* p0) {
     *(u32*)(((char*)(r1_19) + 144) + 4) = (u32)(u64)(m1);
     *(u32*)((char*)(r1_19) + 152) = (u32)(u64)(m2);
     return;
-}
-
-namespace callee { char* fn_71010d02f4(); }
-namespace h { extern HIDDEN char g_unk_7172a03c40[]; }
-char* fn_71010d4760() {
-    char* r0_0 = callee::fn_71010d02f4();
-    char* r1_0 = (char*)h::g_unk_7172a03c40;
-    return r1_0;
 }
 
 namespace bret { bool fn_710117b348(u64, char*); }
@@ -1090,28 +1074,12 @@ char* fn_71010dcc6c(char* p0, u32 p1) {
     return p0;
 }
 
-namespace callee { char* fn_71010d68bc(); }
-namespace h { extern HIDDEN char g_unk_7172a03fd0[]; }
-char* fn_71010dcc78() {
-    char* r0_0 = callee::fn_71010d68bc();
-    char* r1_0 = (char*)h::g_unk_7172a03fd0;
-    return r1_0;
-}
-
 void fn_71010dcd18() {
     return;
 }
 
 void fn_71010dcd1c() {
     return;
-}
-
-namespace callee { char* fn_71010d4ac4(); }
-namespace h { extern HIDDEN char g_unk_7172a03e98[]; }
-char* fn_71010dcd20() {
-    char* r0_0 = callee::fn_71010d4ac4();
-    char* r1_0 = (char*)h::g_unk_7172a03e98;
-    return r1_0;
 }
 
 namespace callee { char* fn_7100075104(char*); }
@@ -1313,14 +1281,6 @@ UnkResult fn_71010df1f0() {
     *(u64*)((char*)((char*)&ret) + 0) = (u64)(u64)(0);
     *(u32*)((char*)((char*)&ret) + 8) = (u32)(u64)(0);
     return ret;
-}
-
-namespace callee { char* fn_71010def4c(); }
-namespace h { extern HIDDEN char g_unk_7172a04130[]; }
-char* fn_71010df4dc() {
-    char* r0_0 = callee::fn_71010def4c();
-    char* r1_0 = (char*)h::g_unk_7172a04130;
-    return r1_0;
 }
 
 extern char g_unk_7101cb10e8[];

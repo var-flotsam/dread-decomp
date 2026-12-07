@@ -34,3 +34,4 @@ struct CCharClassGooplotCapsuleComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGooplotCapsuleComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassGooplotCapsuleComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

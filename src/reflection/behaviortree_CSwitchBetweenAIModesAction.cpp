@@ -55,4 +55,5 @@ struct behaviortree::CSwitchBetweenAIModesAction::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CSwitchBetweenAIModesAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CSwitchBetweenAIModesAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

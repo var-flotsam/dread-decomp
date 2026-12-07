@@ -36,3 +36,4 @@ struct CCharClassKraidCanAbortFierceSwipeAttackTrack::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidCanAbortFierceSwipeAttackTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassKraidCanAbortFierceSwipeAttackTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

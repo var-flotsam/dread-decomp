@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassChozoWarriorGlaiveSpinAttack() override;
 };
 static_assert(sizeof(CCharClassChozoWarriorGlaiveSpinAttack) == 0xf0, "CCharClassChozoWarriorGlaiveSpinAttack size");

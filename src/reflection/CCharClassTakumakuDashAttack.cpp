@@ -26,3 +26,4 @@ struct CCharClassTakumakuDashAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTakumakuDashAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassTakumakuDashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

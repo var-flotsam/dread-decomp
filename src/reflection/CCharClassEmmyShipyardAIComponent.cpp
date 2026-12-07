@@ -35,6 +35,7 @@ struct CCharClassEmmyShipyardAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyShipyardAIComponent, CCharClassEmmyAIComponent);
+const base::reflection::CClass* CCharClassEmmyShipyardAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent
 extern bool refl_fields_added asm("g_unk_71726ddfe8");
@@ -73,4 +74,5 @@ struct CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

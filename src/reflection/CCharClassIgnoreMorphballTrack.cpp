@@ -36,3 +36,4 @@ struct CCharClassIgnoreMorphballTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreMorphballTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreMorphballTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

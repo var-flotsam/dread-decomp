@@ -47,4 +47,5 @@ struct CCharClassHydrogigaZiplineComponent::refl_Description : ClassDescription 
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassHydrogigaZiplineComponent, CCharClassMagnetSlidingBlockComponent);
+const base::reflection::CClass* CCharClassHydrogigaZiplineComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

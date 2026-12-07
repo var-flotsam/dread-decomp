@@ -38,3 +38,4 @@ struct CCharClassDissolveFanMudEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassDissolveFanMudEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassDissolveFanMudEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

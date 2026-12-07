@@ -5,7 +5,7 @@ address,size,name,name_source,subsystem,status
 0x7100b0026c,260,fn_7100b0026c,unknown,gui?,O
 0x7100b00370,40,fn_7100b00370,unknown,gui?,O
 0x7100b00398,556,fn_7100b00398,unknown,gui?,O
-0x7100b005c4,28,fn_7100b005c4,unknown,gui?,O
+0x7100b005c4,28,GUI::CDebugTunableButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b005e0,36,fn_7100b005e0,unknown,gui?,O
 0x7100b00604,8,GUI::CDebugTunableButton::refl_Equals,reflection,gui,O
 0x7100b0060c,8,GUI::CDebugTunableButton::refl_Hash,reflection,gui,O
@@ -22,7 +22,7 @@ address,size,name,name_source,subsystem,status
 0x7100b00b74,488,fn_7100b00b74,unknown,gui?,O
 0x7100b00d5c,188,fn_7100b00d5c,unknown,gui?,U
 0x7100b00e18,200,fn_7100b00e18,unknown,gui?,O
-0x7100b00ee0,28,fn_7100b00ee0,unknown,gui?,O
+0x7100b00ee0,28,GUI::CDeleteSlotButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b00efc,80,fn_7100b00efc,unknown,gui?,O
 0x7100b00f4c,88,fn_7100b00f4c,unknown,gui?,O
 0x7100b00fa4,8,GUI::CDeleteSlotButton::refl_Equals,reflection,gui,O
@@ -53,7 +53,7 @@ address,size,name,name_source,subsystem,status
 0x7100b02384,128,fn_7100b02384,unknown,gui?,O
 0x7100b02404,300,CDialogComposition_ClosePage,inferred,gui?,O
 0x7100b02530,212,fn_7100b02530,unknown,gui?,O
-0x7100b02604,28,fn_7100b02604,unknown,gui?,O
+0x7100b02604,28,GUI::CDialogComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b02620,8,GUI::CDialogComposition::refl_Equals,reflection,gui,O
 0x7100b02628,8,GUI::CDialogComposition::refl_Hash,reflection,gui,O
 0x7100b02630,28,GUI::CDialogComposition::refl_TypeOf,reflection,gui,O
@@ -84,7 +84,7 @@ address,size,name,name_source,subsystem,status
 0x7100b02ff8,948,fn_7100b02ff8,unknown,gui?,O
 0x7100b033ac,752,CDifficultyButton_MarkMainMenuSlotAndStoreNewUuid,inferred,gui?,O
 0x7100b0369c,140,fn_7100b0369c,unknown,gui?,O
-0x7100b03728,28,fn_7100b03728,unknown,gui?,O
+0x7100b03728,28,GUI::CDifficultyButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b03744,132,fn_7100b03744,unknown,gui?,O
 0x7100b037c8,140,fn_7100b037c8,unknown,gui?,O
 0x7100b03854,8,GUI::CDifficultyButton::refl_Equals,reflection,gui,O
@@ -150,18 +150,18 @@ address,size,name,name_source,subsystem,status
 0x7100b0606c,388,base::reflection::ConstKeyElementValue<base::global::CRntVector<GUI::CDisplayObjectDef*>>::refl_InitClass,reflection,engine/reflection,O
 0x7100b061f0,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectDef*>>::TKeyElementConstIterator>,reflection,engine/reflection,O
 0x7100b062cc,496,base::reflection::refl_InitType<base::global::CRntVector<GUI::CDisplayObjectDef*>>,reflection,engine/reflection,O
-0x7100b064bc,236,fn_7100b064bc,unknown,engine/reflection?,O
-0x7100b065a8,316,fn_7100b065a8,unknown,engine/reflection?,O
-0x7100b066e4,36,fn_7100b066e4,unknown,engine/reflection?,O
+0x7100b064bc,236,fn_7100b064bc,unknown,unknown,O
+0x7100b065a8,316,fn_7100b065a8,unknown,unknown,O
+0x7100b066e4,36,fn_7100b066e4,unknown,unknown,O
 0x7100b06708,460,fn_7100b06708,unknown,engine/reflection?,O
-0x7100b068d4,120,fn_7100b068d4,unknown,engine/reflection?,O
+0x7100b068d4,120,fn_7100b068d4,unknown,unknown,O
 0x7100b0694c,600,CDisplayObjectDef_FindDescendantByIdIgnoreCase,inferred,engine/reflection?,O
-0x7100b06ba4,92,fn_7100b06ba4,unknown,engine/reflection?,O
+0x7100b06ba4,92,fn_7100b06ba4,unknown,gui?,O
 0x7100b06c00,636,fn_7100b06c00,unknown,engine/reflection?,m
 0x7100b06e7c,232,fn_7100b06e7c,unknown,engine/reflection?,O
 0x7100b06f64,232,fn_7100b06f64,unknown,engine/reflection?,O
-0x7100b0704c,308,CDisplayObjectDef_AddChildIfNameUnique,inferred,engine/reflection?,O
-0x7100b07180,28,fn_7100b07180,unknown,engine/reflection?,O
+0x7100b0704c,308,CDisplayObjectDef_AddChildIfNameUnique,inferred,unknown,O
+0x7100b07180,28,GUI::CDisplayObjectDef::refl_GetDynamicClass,reflection,gui,O
 0x7100b0719c,368,base::reflection::refl_InitType<GUI::CDisplayObjectDef*>,reflection,engine/reflection,O
 0x7100b0730c,104,fn_7100b0730c,unknown,unknown,O
 0x7100b07374,12,fn_7100b07374,unknown,unknown,O
@@ -332,8 +332,8 @@ address,size,name,name_source,subsystem,status
 0x7100b0b4c8,388,base::reflection::ConstKeyElementValue<base::global::CRntVector<GUI::CDisplayObjectStateDef*>>::refl_InitClass,reflection,engine/reflection,O
 0x7100b0b64c,220,base::reflection::refl_GetType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectStateDef*>>::TKeyElementConstIterator>,reflection,engine/reflection,O
 0x7100b0b728,496,base::reflection::refl_InitType<base::global::CRntVector<GUI::CDisplayObjectStateDef*>>,reflection,engine/reflection,O
-0x7100b0b918,84,fn_7100b0b918,unknown,engine/reflection?,O
-0x7100b0b96c,112,fn_7100b0b96c,unknown,engine/reflection?,O
+0x7100b0b918,84,fn_7100b0b918,unknown,unknown,O
+0x7100b0b96c,112,fn_7100b0b96c,unknown,unknown,O
 0x7100b0b9dc,292,fn_7100b0b9dc,unknown,unknown,U
 0x7100b0bb00,360,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<base::global::CRntVector<GUI::CDisplayObjectStateDef*>>::TElementIterator>,reflection,engine/reflection,O
 0x7100b0bc68,88,fn_7100b0bc68,unknown,engine/reflection?,O
@@ -783,14 +783,14 @@ address,size,name,name_source,subsystem,status
 0x7100b16f4c,12,GUI::CDisplayObjectTrackFloat::refl_Destroy,reflection,gui,O
 0x7100b16f58,76,GUI::CDisplayObjectTrackFloat::refl_CopyAssign,reflection,gui,O
 0x7100b16fa4,76,GUI::CDisplayObjectTrackFloat::refl_MoveAssign,reflection,gui,O
-0x7100b16ff0,28,fn_7100b16ff0,unknown,gui?,O
+0x7100b16ff0,28,GUI::CDisplayObjectTrackFloat::refl_GetDynamicClass,reflection,gui,O
 0x7100b1700c,80,fn_7100b1700c,unknown,gui?,O
 0x7100b1705c,88,fn_7100b1705c,unknown,gui?,O
 0x7100b170b4,8,fn_7100b170b4,unknown,gui?,O
 0x7100b170bc,40,fn_7100b170bc,unknown,gui?,O
 0x7100b170e4,56,fn_7100b170e4,unknown,gui?,O
 0x7100b1711c,8,fn_7100b1711c,unknown,gui?,O
-0x7100b17124,28,fn_7100b17124,unknown,gui?,O
+0x7100b17124,28,GUI::IDisplayObjectTrack::refl_GetDynamicClass,reflection,gui,O
 0x7100b17140,88,fn_7100b17140,unknown,gui?,O
 0x7100b17198,352,fn_7100b17198,unknown,gui?,U
 0x7100b172f8,440,fn_7100b172f8,unknown,gui?,O
@@ -861,7 +861,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1869c,12,GUI::CDisplayObjectTrackBool::refl_Destroy,reflection,gui,O
 0x7100b186a8,76,GUI::CDisplayObjectTrackBool::refl_CopyAssign,reflection,gui,O
 0x7100b186f4,76,GUI::CDisplayObjectTrackBool::refl_MoveAssign,reflection,gui,O
-0x7100b18740,28,fn_7100b18740,unknown,gui?,O
+0x7100b18740,28,GUI::CDisplayObjectTrackBool::refl_GetDynamicClass,reflection,gui,O
 0x7100b1875c,80,fn_7100b1875c,unknown,gui?,O
 0x7100b187ac,88,fn_7100b187ac,unknown,gui?,O
 0x7100b18804,8,fn_7100b18804,unknown,gui?,O
@@ -938,7 +938,7 @@ address,size,name,name_source,subsystem,status
 0x7100b19e84,12,GUI::CDisplayObjectTrackString::refl_Destroy,reflection,gui,O
 0x7100b19e90,76,GUI::CDisplayObjectTrackString::refl_CopyAssign,reflection,gui,O
 0x7100b19edc,76,GUI::CDisplayObjectTrackString::refl_MoveAssign,reflection,gui,O
-0x7100b19f28,28,fn_7100b19f28,unknown,gui?,O
+0x7100b19f28,28,GUI::CDisplayObjectTrackString::refl_GetDynamicClass,reflection,gui,O
 0x7100b19f44,160,fn_7100b19f44,unknown,gui?,O
 0x7100b19fe4,168,fn_7100b19fe4,unknown,gui?,O
 0x7100b1a08c,8,fn_7100b1a08c,unknown,gui?,O
@@ -1022,7 +1022,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1d890,520,CEndingRewardsComposition_RevealSecretMemoryOnce,inferred,gui?,O
 0x7100b1da98,124,fn_7100b1da98,unknown,gui?,O
 0x7100b1db14,688,CEndingRewardsComposition_ClearRewardsAndStoreHiddenFlags,inferred,gui?,O
-0x7100b1ddc4,28,fn_7100b1ddc4,unknown,gui?,O
+0x7100b1ddc4,28,GUI::CEndingRewardsComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b1dde0,8,GUI::CEndingRewardsComposition::refl_Equals,reflection,gui,O
 0x7100b1dde8,8,GUI::CEndingRewardsComposition::refl_Hash,reflection,gui,O
 0x7100b1ddf0,28,GUI::CEndingRewardsComposition::refl_TypeOf,reflection,gui,O
@@ -1044,7 +1044,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1e9cc,352,GUI::CExitToMainMenuButton::refl_InitClass,reflection,gui,O
 0x7100b1eb2c,196,fn_7100b1eb2c,unknown,gui?,O
 0x7100b1ebf0,400,CExitToMainMenuButton_ShowQuitPrompt,inferred,gui?,O
-0x7100b1ed80,28,fn_7100b1ed80,unknown,gui?,O
+0x7100b1ed80,28,GUI::CExitToMainMenuButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b1ed9c,124,fn_7100b1ed9c,unknown,gui?,O
 0x7100b1ee18,132,fn_7100b1ee18,unknown,gui?,O
 0x7100b1ee9c,8,GUI::CExitToMainMenuButton::refl_Equals,reflection,gui,O
@@ -1063,7 +1063,7 @@ address,size,name,name_source,subsystem,status
 0x7100b1f708,260,fn_7100b1f708,unknown,gui?,O
 0x7100b1f80c,340,CFloatTunableButton_StepTunableValue,inferred,gui?,O
 0x7100b1f960,660,CFloatTunableButton_CreateTunableLabel,inferred,gui?,O
-0x7100b1fbf4,28,fn_7100b1fbf4,unknown,gui?,O
+0x7100b1fbf4,28,GUI::CFloatTunableButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b1fc10,124,fn_7100b1fc10,unknown,gui?,O
 0x7100b1fc8c,132,fn_7100b1fc8c,unknown,gui?,O
 0x7100b1fd10,8,GUI::CFloatTunableButton::refl_Equals,reflection,gui,O
@@ -1089,7 +1089,7 @@ address,size,name,name_source,subsystem,status
 0x7100b20ea8,60,fn_7100b20ea8,unknown,gui?,O
 0x7100b20ee4,220,fn_7100b20ee4,unknown,gui?,O
 0x7100b20fc0,60,fn_7100b20fc0,unknown,gui?,O
-0x7100b20ffc,28,fn_7100b20ffc,unknown,gui?,O
+0x7100b20ffc,28,GUI::CGammaAdjustComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b21018,8,GUI::CGammaAdjustComposition::refl_Equals,reflection,gui,O
 0x7100b21020,8,GUI::CGammaAdjustComposition::refl_Hash,reflection,gui,O
 0x7100b21028,28,GUI::CGammaAdjustComposition::refl_TypeOf,reflection,gui,O
@@ -1109,7 +1109,7 @@ address,size,name,name_source,subsystem,status
 0x7100b21f20,1980,fn_7100b21f20,unknown,gui?,U
 0x7100b226dc,116,fn_7100b226dc,unknown,gui?,O
 0x7100b22750,112,fn_7100b22750,unknown,gui?,O
-0x7100b227c0,28,fn_7100b227c0,unknown,gui?,O
+0x7100b227c0,28,GUI::CGlobalMapArea::refl_GetDynamicClass,reflection,gui,O
 0x7100b227dc,8,GUI::CGlobalMapArea::refl_Equals,reflection,gui,O
 0x7100b227e4,8,GUI::CGlobalMapArea::refl_Hash,reflection,gui,O
 0x7100b227ec,28,GUI::CGlobalMapArea::refl_TypeOf,reflection,gui,O
@@ -1169,7 +1169,7 @@ address,size,name,name_source,subsystem,status
 0x7100b2aef8,72,fn_7100b2aef8,unknown,gui?,O
 0x7100b2af40,308,CGlobalMapComposition_SetAreaPosition,inferred,gui?,O
 0x7100b2b074,312,CGlobalMapComposition_GetAreaPosition,inferred,gui?,O
-0x7100b2b1ac,28,fn_7100b2b1ac,unknown,gui?,O
+0x7100b2b1ac,28,GUI::CGlobalMapComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b2b1c8,12,fn_7100b2b1c8,unknown,gui?,O
 0x7100b2b1d4,12,fn_7100b2b1d4,unknown,gui?,O
 0x7100b2b1e0,8,GUI::CGlobalMapComposition::refl_Equals,reflection,gui,O
@@ -1296,7 +1296,7 @@ address,size,name,name_source,subsystem,status
 0x7100b30d00,112,fn_7100b30d00,unknown,gui?,U
 0x7100b30d70,560,fn_7100b30d70,unknown,gui?,U
 0x7100b30fa0,884,fn_7100b30fa0,unknown,gui?,U
-0x7100b31314,28,fn_7100b31314,unknown,gui?,O
+0x7100b31314,28,GUI::CIngameMenu::refl_GetDynamicClass,reflection,gui,O
 0x7100b31330,8,GUI::CIngameMenu::refl_Equals,reflection,gui,O
 0x7100b31338,8,GUI::CIngameMenu::refl_Hash,reflection,gui,O
 0x7100b31340,28,GUI::CIngameMenu::refl_TypeOf,reflection,gui,O
@@ -1318,7 +1318,7 @@ address,size,name,name_source,subsystem,status
 0x7100b32300,260,fn_7100b32300,unknown,gui?,O
 0x7100b32404,372,CIntTunableButton_StepTunableValue,inferred,gui?,O
 0x7100b32578,692,fn_7100b32578,unknown,gui?,O
-0x7100b3282c,28,fn_7100b3282c,unknown,gui?,O
+0x7100b3282c,28,GUI::CIntTunableButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b32848,124,fn_7100b32848,unknown,gui?,O
 0x7100b328c4,132,fn_7100b328c4,unknown,gui?,O
 0x7100b32948,8,GUI::CIntTunableButton::refl_Equals,reflection,gui,O
@@ -1334,7 +1334,7 @@ address,size,name,name_source,subsystem,status
 0x7100b32cd0,8,fn_7100b32cd0,unknown,gui?,O
 0x7100b32cd8,160,fn_7100b32cd8,unknown,gui?,O
 0x7100b32d78,336,fn_7100b32d78,unknown,gui?,O
-0x7100b32ec8,28,fn_7100b32ec8,unknown,gui?,O
+0x7100b32ec8,28,GUI::CLegendMenuEntryDataSet::refl_GetDynamicClass,reflection,gui,O
 0x7100b32ee4,84,fn_7100b32ee4,unknown,gui?,O
 0x7100b32f38,92,fn_7100b32f38,unknown,gui?,O
 0x7100b32f94,8,fn_7100b32f94,unknown,gui?,O
@@ -1362,7 +1362,7 @@ address,size,name,name_source,subsystem,status
 0x7100b33550,40,fn_7100b33550,unknown,gui?,O
 0x7100b33578,668,fn_7100b33578,unknown,gui?,O
 0x7100b33814,28,fn_7100b33814,unknown,gui?,O
-0x7100b33830,28,fn_7100b33830,unknown,gui?,O
+0x7100b33830,28,GUI::CLegendMenuEntryItemRenderer::refl_GetDynamicClass,reflection,gui,O
 0x7100b3384c,8,GUI::CLegendMenuEntryItemRenderer::refl_Equals,reflection,gui,O
 0x7100b33854,8,GUI::CLegendMenuEntryItemRenderer::refl_Hash,reflection,gui,O
 0x7100b3385c,28,GUI::CLegendMenuEntryItemRenderer::refl_TypeOf,reflection,gui,O
@@ -1375,7 +1375,7 @@ address,size,name,name_source,subsystem,status
 0x7100b33a6c,352,GUI::CLoadCheckPointButton::refl_InitClass,reflection,gui,O
 0x7100b33bcc,348,CLoadCheckPointButton_ShowLoadCheckpointPrompt,inferred,gui?,O
 0x7100b33d28,268,fn_7100b33d28,unknown,gui?,O
-0x7100b33e34,28,fn_7100b33e34,unknown,gui?,O
+0x7100b33e34,28,GUI::CLoadCheckPointButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b33e50,36,fn_7100b33e50,unknown,gui?,O
 0x7100b33e74,8,GUI::CLoadCheckPointButton::refl_Equals,reflection,gui,O
 0x7100b33e7c,8,GUI::CLoadCheckPointButton::refl_Hash,reflection,gui,O
@@ -1411,7 +1411,7 @@ address,size,name,name_source,subsystem,status
 0x7100b363ac,304,fn_7100b363ac,unknown,gui?,O
 0x7100b364dc,660,fn_7100b364dc,unknown,gui?,U
 0x7100b36770,92,fn_7100b36770,unknown,gui?,O
-0x7100b367cc,28,fn_7100b367cc,unknown,gui?,O
+0x7100b367cc,28,GUI::CMainMenu::refl_GetDynamicClass,reflection,gui,O
 0x7100b367e8,4,operator.delete,symbol,gui?,O
 0x7100b367ec,8,fn_7100b367ec,unknown,gui?,O
 0x7100b367f4,4,fn_7100b367f4,unknown,gui?,O
@@ -1436,7 +1436,7 @@ address,size,name,name_source,subsystem,status
 0x7100b36ee8,208,fn_7100b36ee8,unknown,gui?,O
 0x7100b36fb8,44,fn_7100b36fb8,unknown,gui?,O
 0x7100b36fe4,156,fn_7100b36fe4,unknown,gui?,O
-0x7100b37080,28,fn_7100b37080,unknown,gui?,O
+0x7100b37080,28,GUI::CMainMenuComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b3709c,8,GUI::CMainMenuComposition::refl_Equals,reflection,gui,O
 0x7100b370a4,8,GUI::CMainMenuComposition::refl_Hash,reflection,gui,O
 0x7100b370ac,28,GUI::CMainMenuComposition::refl_TypeOf,reflection,gui,O
@@ -1459,7 +1459,7 @@ address,size,name,name_source,subsystem,status
 0x7100b38610,316,fn_7100b38610,unknown,unknown,O
 0x7100b3874c,328,fn_7100b3874c,unknown,unknown,O
 0x7100b38894,484,fn_7100b38894,unknown,unknown,O
-0x7100b38a78,2788,fn_7100b38a78,unknown,engine/reflection?,O
+0x7100b38a78,2788,fn_7100b38a78,unknown,unknown,O
 0x7100b3955c,160,fn_7100b3955c,unknown,unknown,m
 0x7100b395fc,68,fn_7100b395fc,unknown,unknown,m
 0x7100b39640,212,fn_7100b39640,unknown,unknown,m
@@ -1468,7 +1468,7 @@ address,size,name,name_source,subsystem,status
 0x7100b39814,28,fn_7100b39814,unknown,unknown,O
 0x7100b39830,252,fn_7100b39830,unknown,unknown,O
 0x7100b3992c,36,fn_7100b3992c,unknown,unknown,O
-0x7100b39950,12452,fn_7100b39950,unknown,unknown,M
+0x7100b39950,12452,fn_7100b39950,unknown,gui?,M
 0x7100b3c9f4,348,fn_7100b3c9f4,unknown,unknown,O
 0x7100b3cb50,1008,fn_7100b3cb50,unknown,engine/reflection?,U
 0x7100b3cf40,512,fn_7100b3cf40,unknown,engine/reflection?,U
@@ -1487,13 +1487,13 @@ address,size,name,name_source,subsystem,status
 0x7100b400cc,872,fn_7100b400cc,unknown,unknown,U
 0x7100b40434,320,fn_7100b40434,unknown,unknown,U
 0x7100b40574,276,fn_7100b40574,unknown,engine/reflection?,O
-0x7100b40688,180,fn_7100b40688,unknown,unknown,O
+0x7100b40688,180,fn_7100b40688,unknown,gui?,O
 0x7100b4073c,4,fn_7100b4073c,unknown,unknown,O
-0x7100b40740,1472,fn_7100b40740,unknown,audio?,U
+0x7100b40740,1472,fn_7100b40740,unknown,unknown,U
 0x7100b40d00,556,fn_7100b40d00,unknown,unknown,O
 0x7100b40f2c,1468,fn_7100b40f2c,unknown,unknown,U
 0x7100b414e8,16,fn_7100b414e8,unknown,unknown,O
-0x7100b414f8,1044,fn_7100b414f8,unknown,unknown,M
+0x7100b414f8,1044,fn_7100b414f8,unknown,gui?,M
 0x7100b4190c,1360,fn_7100b4190c,unknown,gui?,U
 0x7100b41e5c,40,fn_7100b41e5c,unknown,gui?,O
 0x7100b41e84,296,fn_7100b41e84,unknown,unknown,M
@@ -1501,7 +1501,7 @@ address,size,name,name_source,subsystem,status
 0x7100b41fe8,208,fn_7100b41fe8,unknown,game/components?,O
 0x7100b420b8,144,fn_7100b420b8,unknown,gui?,O
 0x7100b42148,352,fn_7100b42148,unknown,unknown,O
-0x7100b422a8,2360,fn_7100b422a8,unknown,unknown,U
+0x7100b422a8,2360,fn_7100b422a8,unknown,gui?,U
 0x7100b42be0,264,fn_7100b42be0,unknown,unknown,O
 0x7100b42cf0,616,fn_7100b42cf0,unknown,unknown,U
 0x7100b42f58,76,fn_7100b42f58,unknown,gui?,O
@@ -1515,9 +1515,9 @@ address,size,name,name_source,subsystem,status
 0x7100b44344,424,UpdateMapMenuTeleportButtonLabels,inferred,gui?,O
 0x7100b444ec,1360,fn_7100b444ec,unknown,audio?,U
 0x7100b44a3c,40,fn_7100b44a3c,unknown,gui?,O
-0x7100b44a64,128,fn_7100b44a64,unknown,unknown,O
+0x7100b44a64,128,fn_7100b44a64,unknown,gui?,O
 0x7100b44ae4,272,fn_7100b44ae4,unknown,game/core?,O
-0x7100b44bf4,660,fn_7100b44bf4,unknown,engine/reflection?,O
+0x7100b44bf4,660,fn_7100b44bf4,unknown,unknown,O
 0x7100b44e88,120,fn_7100b44e88,unknown,audio?,O
 0x7100b44f00,8,fn_7100b44f00,unknown,unknown,O
 0x7100b44f08,176,fn_7100b44f08,unknown,unknown,O
@@ -1575,22 +1575,22 @@ address,size,name,name_source,subsystem,status
 0x7100b47a38,76,fn_7100b47a38,unknown,unknown,m
 0x7100b47a84,168,fn_7100b47a84,unknown,unknown,m
 0x7100b47b2c,76,fn_7100b47b2c,unknown,unknown,m
-0x7100b47b78,28,fn_7100b47b78,unknown,gui?,O
-0x7100b47b94,212,fn_7100b47b94,unknown,unknown,O
-0x7100b47c68,8,fn_7100b47c68,unknown,unknown,O
-0x7100b47c70,8,fn_7100b47c70,unknown,unknown,O
-0x7100b47c78,172,fn_7100b47c78,unknown,unknown,O
-0x7100b47d24,8,fn_7100b47d24,unknown,unknown,O
-0x7100b47d2c,8,fn_7100b47d2c,unknown,unknown,O
-0x7100b47d34,8,fn_7100b47d34,unknown,unknown,O
-0x7100b47d3c,356,fn_7100b47d3c,unknown,unknown,O
-0x7100b47ea0,12,fn_7100b47ea0,unknown,unknown,O
-0x7100b47eac,12,fn_7100b47eac,unknown,unknown,O
-0x7100b47eb8,120,fn_7100b47eb8,unknown,unknown,m
-0x7100b47f30,128,fn_7100b47f30,unknown,unknown,m
-0x7100b47fb0,240,fn_7100b47fb0,unknown,engine/reflection?,O
-0x7100b480a0,280,fn_7100b480a0,unknown,engine/reflection?,O
-0x7100b481b8,348,fn_7100b481b8,unknown,unknown,O
+0x7100b47b78,28,GUI::CMapMenuController::refl_GetDynamicClass,reflection,gui,O
+0x7100b47b94,212,fn_7100b47b94,unknown,gui?,O
+0x7100b47c68,8,fn_7100b47c68,unknown,gui?,O
+0x7100b47c70,8,fn_7100b47c70,unknown,gui?,O
+0x7100b47c78,172,fn_7100b47c78,unknown,gui?,O
+0x7100b47d24,8,fn_7100b47d24,unknown,gui?,O
+0x7100b47d2c,8,fn_7100b47d2c,unknown,gui?,O
+0x7100b47d34,8,fn_7100b47d34,unknown,gui?,O
+0x7100b47d3c,356,fn_7100b47d3c,unknown,gui?,O
+0x7100b47ea0,12,fn_7100b47ea0,unknown,gui?,O
+0x7100b47eac,12,fn_7100b47eac,unknown,gui?,O
+0x7100b47eb8,120,fn_7100b47eb8,unknown,gui?,m
+0x7100b47f30,128,fn_7100b47f30,unknown,gui?,m
+0x7100b47fb0,240,fn_7100b47fb0,unknown,gui?,O
+0x7100b480a0,280,fn_7100b480a0,unknown,gui?,O
+0x7100b481b8,348,fn_7100b481b8,unknown,gui?,O
 0x7100b48314,8,GUI::CMapMenuController::refl_Equals,reflection,gui,O
 0x7100b4831c,8,GUI::CMapMenuController::refl_Hash,reflection,gui,O
 0x7100b48324,28,GUI::CMapMenuController::refl_TypeOf,reflection,gui,O
@@ -1645,7 +1645,7 @@ address,size,name,name_source,subsystem,status
 0x7100b48c44,4,fn_7100b48c44,unknown,unknown,O
 0x7100b48c48,4,fn_7100b48c48,unknown,unknown,O
 0x7100b48c4c,76,fn_7100b48c4c,unknown,unknown,O
-0x7100b48ca0,2704,InitMapMenuControllerStatics,inferred,engine/reflection?,O
+0x7100b48ca0,2704,InitMapMenuControllerStatics,inferred,unknown,O
 0x7100b49730,276,fn_7100b49730,unknown,gui?,O
 0x7100b49844,4,operator.delete,symbol,unknown,O
 0x7100b49850,172,fn_7100b49850,unknown,unknown,O
@@ -1710,7 +1710,7 @@ address,size,name,name_source,subsystem,status
 0x7100b4d3d0,16,fn_7100b4d3d0,unknown,gui?,O
 0x7100b4d3e0,4,operator.delete,symbol,unknown,O
 0x7100b4d3f0,180,fn_7100b4d3f0,unknown,unknown,O
-0x7100b4d4a4,4364,fn_7100b4d4a4,unknown,unknown,U
+0x7100b4d4a4,4364,fn_7100b4d4a4,unknown,gui?,U
 0x7100b4e5b0,2004,fn_7100b4e5b0,unknown,gui?,m
 0x7100b4ed84,72,fn_7100b4ed84,unknown,unknown,O
 0x7100b4edcc,144,fn_7100b4edcc,unknown,unknown,O
@@ -1723,19 +1723,19 @@ address,size,name,name_source,subsystem,status
 0x7100b4f220,172,fn_7100b4f220,unknown,unknown,O
 0x7100b4f2cc,316,fn_7100b4f2cc,unknown,unknown,m
 0x7100b4f408,1320,SetFileMenuHardModeButtonTitleAndContentState,inferred,gui?,O
-0x7100b4f930,180,fn_7100b4f930,unknown,unknown,O
+0x7100b4f930,180,fn_7100b4f930,unknown,gui?,O
 0x7100b4f9e4,4,operator.delete,symbol,unknown,O
 0x7100b4f9f0,172,fn_7100b4f9f0,unknown,unknown,O
 0x7100b4fa9c,316,fn_7100b4fa9c,unknown,unknown,m
-0x7100b4fbd8,252,fn_7100b4fbd8,unknown,unknown,O
+0x7100b4fbd8,252,fn_7100b4fbd8,unknown,gui?,O
 0x7100b4fcd4,204,fn_7100b4fcd4,unknown,gui?,O
 0x7100b4fda0,4,operator.delete,symbol,unknown,O
 0x7100b4fdb0,172,fn_7100b4fdb0,unknown,unknown,O
-0x7100b4fe5c,408,fn_7100b4fe5c,unknown,unknown,U
+0x7100b4fe5c,408,fn_7100b4fe5c,unknown,gui?,U
 0x7100b4fff4,1428,fn_7100b4fff4,unknown,unknown,O
 0x7100b50588,3040,fn_7100b50588,unknown,unknown,U
 0x7100b51168,16,fn_7100b51168,unknown,unknown,O
-0x7100b51178,204,AttachCompositionRootAndSetListCompositionFlags,inferred,unknown,O
+0x7100b51178,204,AttachCompositionRootAndSetListCompositionFlags,inferred,gui?,O
 0x7100b51244,4,operator.delete,symbol,unknown,O
 0x7100b51250,208,fn_7100b51250,unknown,unknown,O
 0x7100b51320,292,fn_7100b51320,unknown,unknown,O
@@ -1755,7 +1755,7 @@ address,size,name,name_source,subsystem,status
 0x7100b51c1c,292,fn_7100b51c1c,unknown,unknown,O
 0x7100b51d40,812,SetUpFileMenuScreenAndSlotHeader,inferred,unknown,O
 0x7100b5206c,536,TickFileMenuNewChozoMemoriesPromptTimer,inferred,unknown,O
-0x7100b52284,240,SetUpFileMenuListComposition,inferred,unknown,O
+0x7100b52284,240,SetUpFileMenuListComposition,inferred,gui?,O
 0x7100b52374,4,operator.delete,symbol,unknown,O
 0x7100b52380,180,fn_7100b52380,unknown,unknown,O
 0x7100b52434,44,fn_7100b52434,unknown,gui?,O
@@ -1763,14 +1763,14 @@ address,size,name,name_source,subsystem,status
 0x7100b524e8,104,fn_7100b524e8,unknown,unknown,O
 0x7100b52550,292,fn_7100b52550,unknown,unknown,O
 0x7100b52674,1036,fn_7100b52674,unknown,unknown,U
-0x7100b52a80,468,fn_7100b52a80,unknown,unknown,O
-0x7100b52c54,688,fn_7100b52c54,unknown,unknown,U
+0x7100b52a80,468,fn_7100b52a80,unknown,gui?,O
+0x7100b52c54,688,fn_7100b52c54,unknown,gui?,U
 0x7100b52f04,924,fn_7100b52f04,unknown,unknown,U
-0x7100b532a0,424,StepTitleScreenPhasesByState,inferred,unknown,O
-0x7100b53448,1128,fn_7100b53448,unknown,unknown,U
-0x7100b538b0,660,fn_7100b538b0,unknown,audio?,U
+0x7100b532a0,424,StepTitleScreenPhasesByState,inferred,gui?,O
+0x7100b53448,1128,fn_7100b53448,unknown,gui?,U
+0x7100b538b0,660,fn_7100b538b0,unknown,unknown,U
 0x7100b53b44,532,fn_7100b53b44,unknown,gui?,O
-0x7100b53d58,584,fn_7100b53d58,unknown,unknown,O
+0x7100b53d58,584,fn_7100b53d58,unknown,gui?,O
 0x7100b53fa0,560,fn_7100b53fa0,unknown,unknown,O
 0x7100b541d0,472,fn_7100b541d0,unknown,unknown,O
 0x7100b543a8,112,fn_7100b543a8,unknown,gui?,O
@@ -1794,18 +1794,18 @@ address,size,name,name_source,subsystem,status
 0x7100b55328,220,fn_7100b55328,unknown,engine/reflection?,O
 0x7100b55404,900,fn_7100b55404,unknown,engine/reflection?,O
 0x7100b55788,388,base::reflection::ConstKeyElementValue<GUI::CMissionLog::TMissionLogEntries>::refl_InitClass,reflection,engine/reflection,O
-0x7100b5590c,220,fn_7100b5590c,unknown,unknown,O
+0x7100b5590c,220,fn_7100b5590c,unknown,gui?,O
 0x7100b559e8,500,fn_7100b559e8,unknown,engine/reflection?,O
-0x7100b55bdc,368,fn_7100b55bdc,unknown,game/ai?,O
+0x7100b55bdc,368,fn_7100b55bdc,unknown,unknown,O
 0x7100b55d4c,396,fn_7100b55d4c,unknown,unknown,O
 0x7100b55ed8,36,fn_7100b55ed8,unknown,unknown,O
 0x7100b55efc,2692,fn_7100b55efc,unknown,gui?,U
 0x7100b56980,5736,fn_7100b56980,unknown,unknown,U
-0x7100b57fe8,108,fn_7100b57fe8,unknown,unknown,O
+0x7100b57fe8,108,fn_7100b57fe8,unknown,gui?,O
 0x7100b58054,980,fn_7100b58054,unknown,gui?,O
 0x7100b58428,640,CMissionLog_UpdatePageArrowsAndCloseLabel,inferred,gui?,O
 0x7100b586a8,2116,fn_7100b586a8,unknown,unknown,U
-0x7100b58eec,56,fn_7100b58eec,unknown,unknown,O
+0x7100b58eec,56,fn_7100b58eec,unknown,gui?,O
 0x7100b58f24,1196,fn_7100b58f24,unknown,gui?,U
 0x7100b593d0,420,fn_7100b593d0,unknown,unknown,O
 0x7100b59574,284,fn_7100b59574,unknown,game/ai?,O
@@ -1814,14 +1814,14 @@ address,size,name,name_source,subsystem,status
 0x7100b59b18,64,fn_7100b59b18,unknown,game/ai?,O
 0x7100b59b58,184,fn_7100b59b58,unknown,unknown,O
 0x7100b59c10,60,CMissionLog_AddRecordAndStoreLists,inferred,game/ai?,O
-0x7100b59c4c,476,fn_7100b59c4c,unknown,unknown,O
+0x7100b59c4c,476,fn_7100b59c4c,unknown,gui?,O
 0x7100b59e28,248,fn_7100b59e28,unknown,unknown,O
 0x7100b59f20,252,fn_7100b59f20,unknown,unknown,O
-0x7100b5a01c,28,fn_7100b5a01c,unknown,gui?,O
+0x7100b5a01c,28,GUI::CMissionLog::refl_GetDynamicClass,reflection,gui,O
 0x7100b5a038,364,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementIterator>,reflection,engine/reflection,O
-0x7100b5a1a4,96,fn_7100b5a1a4,unknown,engine/reflection?,O
-0x7100b5a204,12,fn_7100b5a204,unknown,unknown,O
-0x7100b5a210,16,fn_7100b5a210,unknown,unknown,O
+0x7100b5a1a4,96,fn_7100b5a1a4,unknown,gui?,O
+0x7100b5a204,12,fn_7100b5a204,unknown,gui?,O
+0x7100b5a210,16,fn_7100b5a210,unknown,gui?,O
 0x7100b5a220,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementIterator>::Equals,reflection,engine/reflection,O
 0x7100b5a234,8,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementIterator>::Hash,reflection,engine/reflection,O
 0x7100b5a23c,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementIterator>::TypeOf,reflection,engine/reflection,O
@@ -1832,9 +1832,9 @@ address,size,name,name_source,subsystem,status
 0x7100b5a274,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementIterator>::CopyAssign,reflection,engine/reflection,O
 0x7100b5a288,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementIterator>::MoveAssign,reflection,engine/reflection,O
 0x7100b5a29c,364,base::reflection::refl_InitType<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>,reflection,engine/reflection,O
-0x7100b5a408,96,fn_7100b5a408,unknown,engine/reflection?,O
-0x7100b5a468,12,fn_7100b5a468,unknown,unknown,O
-0x7100b5a474,16,fn_7100b5a474,unknown,unknown,O
+0x7100b5a408,96,fn_7100b5a408,unknown,gui?,O
+0x7100b5a468,12,fn_7100b5a468,unknown,gui?,O
+0x7100b5a474,16,fn_7100b5a474,unknown,gui?,O
 0x7100b5a484,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>::Equals,reflection,engine/reflection,O
 0x7100b5a498,8,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>::Hash,reflection,engine/reflection,O
 0x7100b5a4a0,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>::TypeOf,reflection,engine/reflection,O
@@ -1844,34 +1844,34 @@ address,size,name,name_source,subsystem,status
 0x7100b5a4d4,4,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>::Destroy,reflection,engine/reflection,O
 0x7100b5a4d8,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>::CopyAssign,reflection,engine/reflection,O
 0x7100b5a4ec,20,base::reflection::ValueOps<base::reflection::CollectionTypeMapper<GUI::CMissionLog::TMissionLogEntries>::TElementConstIterator>::MoveAssign,reflection,engine/reflection,O
-0x7100b5a500,364,fn_7100b5a500,unknown,engine/reflection?,O
-0x7100b5a66c,60,fn_7100b5a66c,unknown,engine/reflection?,O
-0x7100b5a6a8,4,fn_7100b5a6a8,unknown,unknown,O
-0x7100b5a6ac,96,fn_7100b5a6ac,unknown,unknown,O
-0x7100b5a70c,20,fn_7100b5a70c,unknown,unknown,O
-0x7100b5a720,8,fn_7100b5a720,unknown,unknown,O
-0x7100b5a728,20,fn_7100b5a728,unknown,engine/reflection?,O
-0x7100b5a73c,16,fn_7100b5a73c,unknown,unknown,O
-0x7100b5a74c,40,fn_7100b5a74c,unknown,unknown,O
-0x7100b5a774,40,fn_7100b5a774,unknown,unknown,O
-0x7100b5a79c,60,fn_7100b5a79c,unknown,unknown,O
-0x7100b5a7d8,140,fn_7100b5a7d8,unknown,unknown,O
-0x7100b5a864,140,fn_7100b5a864,unknown,unknown,O
-0x7100b5a8f0,264,fn_7100b5a8f0,unknown,engine/reflection?,O
-0x7100b5a9f8,364,fn_7100b5a9f8,unknown,unknown,O
-0x7100b5ab64,60,fn_7100b5ab64,unknown,engine/reflection?,O
-0x7100b5aba0,4,fn_7100b5aba0,unknown,unknown,O
-0x7100b5aba4,96,fn_7100b5aba4,unknown,unknown,O
-0x7100b5ac04,20,fn_7100b5ac04,unknown,unknown,O
-0x7100b5ac18,8,fn_7100b5ac18,unknown,unknown,O
-0x7100b5ac20,20,fn_7100b5ac20,unknown,unknown,O
-0x7100b5ac34,16,fn_7100b5ac34,unknown,unknown,O
-0x7100b5ac44,40,fn_7100b5ac44,unknown,unknown,O
-0x7100b5ac6c,40,fn_7100b5ac6c,unknown,unknown,O
-0x7100b5ac94,60,fn_7100b5ac94,unknown,unknown,O
-0x7100b5acd0,140,fn_7100b5acd0,unknown,unknown,O
-0x7100b5ad5c,140,fn_7100b5ad5c,unknown,unknown,O
-0x7100b5ade8,264,fn_7100b5ade8,unknown,engine/reflection?,O
+0x7100b5a500,364,fn_7100b5a500,unknown,gui?,O
+0x7100b5a66c,60,fn_7100b5a66c,unknown,gui?,O
+0x7100b5a6a8,4,fn_7100b5a6a8,unknown,gui?,O
+0x7100b5a6ac,96,fn_7100b5a6ac,unknown,gui?,O
+0x7100b5a70c,20,fn_7100b5a70c,unknown,gui?,O
+0x7100b5a720,8,fn_7100b5a720,unknown,gui?,O
+0x7100b5a728,20,fn_7100b5a728,unknown,gui?,O
+0x7100b5a73c,16,fn_7100b5a73c,unknown,gui?,O
+0x7100b5a74c,40,fn_7100b5a74c,unknown,gui?,O
+0x7100b5a774,40,fn_7100b5a774,unknown,gui?,O
+0x7100b5a79c,60,fn_7100b5a79c,unknown,gui?,O
+0x7100b5a7d8,140,fn_7100b5a7d8,unknown,gui?,O
+0x7100b5a864,140,fn_7100b5a864,unknown,gui?,O
+0x7100b5a8f0,264,fn_7100b5a8f0,unknown,gui?,O
+0x7100b5a9f8,364,fn_7100b5a9f8,unknown,gui?,O
+0x7100b5ab64,60,fn_7100b5ab64,unknown,gui?,O
+0x7100b5aba0,4,fn_7100b5aba0,unknown,gui?,O
+0x7100b5aba4,96,fn_7100b5aba4,unknown,gui?,O
+0x7100b5ac04,20,fn_7100b5ac04,unknown,gui?,O
+0x7100b5ac18,8,fn_7100b5ac18,unknown,gui?,O
+0x7100b5ac20,20,fn_7100b5ac20,unknown,gui?,O
+0x7100b5ac34,16,fn_7100b5ac34,unknown,gui?,O
+0x7100b5ac44,40,fn_7100b5ac44,unknown,gui?,O
+0x7100b5ac6c,40,fn_7100b5ac6c,unknown,gui?,O
+0x7100b5ac94,60,fn_7100b5ac94,unknown,gui?,O
+0x7100b5acd0,140,fn_7100b5acd0,unknown,gui?,O
+0x7100b5ad5c,140,fn_7100b5ad5c,unknown,gui?,O
+0x7100b5ade8,264,fn_7100b5ade8,unknown,gui?,O
 0x7100b5aef0,8,GUI::CMissionLog::refl_Equals,reflection,gui,O
 0x7100b5aef8,8,GUI::CMissionLog::refl_Hash,reflection,gui,O
 0x7100b5af00,28,GUI::CMissionLog::refl_TypeOf,reflection,gui,O
@@ -1927,8 +1927,8 @@ address,size,name,name_source,subsystem,status
 0x7100b5cbf0,216,fn_7100b5cbf0,unknown,unknown,O
 0x7100b5ccc8,12,fn_7100b5ccc8,unknown,unknown,O
 0x7100b5ccd4,24,fn_7100b5ccd4,unknown,unknown,O
-0x7100b5ccec,212,fn_7100b5ccec,unknown,unknown,U
-0x7100b5cdc0,224,fn_7100b5cdc0,unknown,unknown,U
+0x7100b5ccec,212,fn_7100b5ccec,unknown,gui?,U
+0x7100b5cdc0,224,fn_7100b5cdc0,unknown,gui?,U
 0x7100b5cea0,32,fn_7100b5cea0,unknown,gui?,O
 0x7100b5cec0,92,fn_7100b5cec0,unknown,unknown,O
 0x7100b5cf1c,4,fn_7100b5cf1c,unknown,unknown,O
@@ -1945,7 +1945,7 @@ address,size,name,name_source,subsystem,status
 0x7100b5db6c,444,fn_7100b5db6c,unknown,gui?,O
 0x7100b5dd28,200,fn_7100b5dd28,unknown,gui?,O
 0x7100b5ddf0,608,CNewGameButton_UpdateAndCreatePendingNewGame,inferred,gui?,O
-0x7100b5e050,28,fn_7100b5e050,unknown,gui?,O
+0x7100b5e050,28,GUI::CNewGameButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b5e06c,80,fn_7100b5e06c,unknown,gui?,O
 0x7100b5e0bc,88,fn_7100b5e0bc,unknown,gui?,O
 0x7100b5e114,8,GUI::CNewGameButton::refl_Equals,reflection,gui,O
@@ -1978,7 +1978,7 @@ address,size,name,name_source,subsystem,status
 0x7100b60190,220,fn_7100b60190,unknown,gui?,O
 0x7100b6026c,192,fn_7100b6026c,unknown,gui?,O
 0x7100b6032c,1032,fn_7100b6032c,unknown,gui?,U
-0x7100b60734,28,fn_7100b60734,unknown,gui?,O
+0x7100b60734,28,GUI::CPopUpComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b60750,8,GUI::CPopUpComposition::refl_Equals,reflection,gui,O
 0x7100b60758,8,GUI::CPopUpComposition::refl_Hash,reflection,gui,O
 0x7100b60760,28,GUI::CPopUpComposition::refl_TypeOf,reflection,gui,O
@@ -2017,7 +2017,7 @@ address,size,name,name_source,subsystem,status
 0x7100b61b0c,360,fn_7100b61b0c,unknown,gui?,O
 0x7100b61c74,252,fn_7100b61c74,unknown,gui?,O
 0x7100b61d70,68,fn_7100b61d70,unknown,gui?,O
-0x7100b61db4,28,fn_7100b61db4,unknown,gui?,O
+0x7100b61db4,28,GUI::CPopUpGeneric::refl_GetDynamicClass,reflection,gui,O
 0x7100b61dd0,8,GUI::CPopUpGeneric::refl_Equals,reflection,gui,O
 0x7100b61dd8,8,GUI::CPopUpGeneric::refl_Hash,reflection,gui,O
 0x7100b61de0,28,GUI::CPopUpGeneric::refl_TypeOf,reflection,gui,O
@@ -2035,7 +2035,7 @@ address,size,name,name_source,subsystem,status
 0x7100b62868,408,fn_7100b62868,unknown,gui?,O
 0x7100b62a00,1436,CPowerDescriptionButton_ApplyPowerDescription,inferred,gui?,O
 0x7100b62f9c,212,fn_7100b62f9c,unknown,gui?,O
-0x7100b63070,28,fn_7100b63070,unknown,gui?,O
+0x7100b63070,28,GUI::CPowerDescriptionButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b6308c,212,fn_7100b6308c,unknown,gui?,O
 0x7100b63160,36,fn_7100b63160,unknown,gui?,O
 0x7100b63184,8,GUI::CPowerDescriptionButton::refl_Equals,reflection,gui,O
@@ -2059,7 +2059,7 @@ address,size,name,name_source,subsystem,status
 0x7100b6404c,384,CPowerDescriptionComposition_SendOnHideAndResetMusic,inferred,gui?,O
 0x7100b641cc,196,fn_7100b641cc,unknown,gui?,O
 0x7100b64290,476,fn_7100b64290,unknown,gui?,O
-0x7100b6446c,28,fn_7100b6446c,unknown,gui?,O
+0x7100b6446c,28,GUI::CPowerDescriptionComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b64488,8,GUI::CPowerDescriptionComposition::refl_Equals,reflection,gui,O
 0x7100b64490,8,GUI::CPowerDescriptionComposition::refl_Hash,reflection,gui,O
 0x7100b64498,28,GUI::CPowerDescriptionComposition::refl_TypeOf,reflection,gui,O
@@ -2079,7 +2079,7 @@ address,size,name,name_source,subsystem,status
 0x7100b64c38,732,fn_7100b64c38,unknown,gui?,U
 0x7100b64f14,296,fn_7100b64f14,unknown,gui?,M
 0x7100b6503c,148,CProfileButton_UpdateAndCreatePendingNewGame,inferred,gui?,O
-0x7100b650d0,28,fn_7100b650d0,unknown,gui?,O
+0x7100b650d0,28,GUI::CProfileButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b650ec,36,fn_7100b650ec,unknown,gui?,O
 0x7100b65110,4,fn_7100b65110,unknown,gui?,O
 0x7100b65114,8,GUI::CProfileButton::refl_Equals,reflection,gui,O
@@ -2095,7 +2095,7 @@ address,size,name,name_source,subsystem,status
 0x7100b654d0,652,fn_7100b654d0,unknown,gui?,U
 0x7100b6575c,1080,fn_7100b6575c,unknown,gui?,U
 0x7100b65b94,192,CRumbleTunableButton_RefreshRumbleOnOffLabel,inferred,gui?,O
-0x7100b65c54,28,fn_7100b65c54,unknown,gui?,O
+0x7100b65c54,28,GUI::CRumbleTunableButton::refl_GetDynamicClass,reflection,gui,O
 0x7100b65c70,36,fn_7100b65c70,unknown,gui?,O
 0x7100b65c94,8,GUI::CRumbleTunableButton::refl_Equals,reflection,gui,O
 0x7100b65c9c,8,GUI::CRumbleTunableButton::refl_Hash,reflection,gui,O
@@ -2121,7 +2121,7 @@ address,size,name,name_source,subsystem,status
 0x7100b6f4d0,856,CSamusMenuComposition_SetPortraitFormFromFocusedName,inferred,gui?,O
 0x7100b6f828,572,fn_7100b6f828,unknown,gui?,U
 0x7100b6fa64,540,fn_7100b6fa64,unknown,gui?,O
-0x7100b6fc80,28,fn_7100b6fc80,unknown,gui?,O
+0x7100b6fc80,28,GUI::CSamusMenuComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b6fc9c,8,GUI::CSamusMenuComposition::refl_Equals,reflection,gui,O
 0x7100b6fca4,8,GUI::CSamusMenuComposition::refl_Hash,reflection,gui,O
 0x7100b6fcac,28,GUI::CSamusMenuComposition::refl_TypeOf,reflection,gui,O
@@ -2168,7 +2168,7 @@ address,size,name,name_source,subsystem,status
 0x7100b73f88,112,fn_7100b73f88,unknown,gui?,O
 0x7100b73ff8,128,fn_7100b73ff8,unknown,gui?,O
 0x7100b74078,104,fn_7100b74078,unknown,gui?,O
-0x7100b740e0,28,fn_7100b740e0,unknown,gui?,O
+0x7100b740e0,28,GUI::CScene3D::refl_GetDynamicClass,reflection,gui,O
 0x7100b740fc,4,fn_7100b740fc,unknown,gui?,O
 0x7100b74100,76,fn_7100b74100,unknown,gui?,O
 0x7100b7414c,12,fn_7100b7414c,unknown,gui?,O
@@ -2220,7 +2220,7 @@ address,size,name,name_source,subsystem,status
 0x7100b75b44,212,fn_7100b75b44,unknown,gui?,O
 0x7100b75c18,68,fn_7100b75c18,unknown,gui?,O
 0x7100b75c5c,68,fn_7100b75c5c,unknown,gui?,O
-0x7100b75ca0,28,fn_7100b75ca0,unknown,gui?,O
+0x7100b75ca0,28,GUI::CScrollMenuEntryItemRenderer::refl_GetDynamicClass,reflection,gui,O
 0x7100b75cbc,8,GUI::CScrollMenuEntryItemRenderer::refl_Equals,reflection,gui,O
 0x7100b75cc4,8,GUI::CScrollMenuEntryItemRenderer::refl_Hash,reflection,gui,O
 0x7100b75ccc,28,GUI::CScrollMenuEntryItemRenderer::refl_TypeOf,reflection,gui,O
@@ -2373,17 +2373,17 @@ address,size,name,name_source,subsystem,status
 0x7100b79c68,4,GUI::CSlotInfoComposition::refl_AddFields,reflection,gui,O
 0x7100b79c6c,352,GUI::CSlotInfoComposition::refl_InitClass,reflection,gui,O
 0x7100b79dcc,4,fn_7100b79dcc,unknown,unknown,O
-0x7100b79dd0,36,fn_7100b79dd0,unknown,unknown,O
-0x7100b79df4,260,fn_7100b79df4,unknown,unknown,O
+0x7100b79dd0,36,fn_7100b79dd0,unknown,gui?,O
+0x7100b79df4,260,fn_7100b79df4,unknown,gui?,O
 0x7100b79ef8,4088,fn_7100b79ef8,unknown,gui?,U
 0x7100b7aef0,140,"std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime,L
-0x7100b7af7c,196,fn_7100b7af7c,unknown,runtime?,O
-0x7100b7b040,28,fn_7100b7b040,unknown,runtime?,O
-0x7100b7b05c,140,"non-virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime?,L
-0x7100b7b0e8,148,"virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime?,L
+0x7100b7af7c,196,fn_7100b7af7c,unknown,unknown,O
+0x7100b7b040,28,GUI::CSlotInfoComposition::refl_GetDynamicClass,reflection,gui,O
+0x7100b7b05c,140,"non-virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime,L
+0x7100b7b0e8,148,"virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime,L
 0x7100b7b17c,148,"std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime,L
-0x7100b7b210,148,"non-virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime?,L
-0x7100b7b2a4,156,"virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime?,L
+0x7100b7b210,148,"non-virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime,L
+0x7100b7b2a4,156,"virtual thunk to std::__1::basic_stringstream<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringstream",symbol,runtime,L
 0x7100b7b340,64,"std::__1::basic_stringbuf<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringbuf",symbol,runtime,L
 0x7100b7b380,72,"std::__1::basic_stringbuf<char, std::__1::char_traits<char>, std::__1::allocator<char>>::~basic_stringbuf",symbol,runtime,L
 0x7100b7b3c8,296,"std::__1::basic_stringbuf<char, std::__1::char_traits<char>, std::__1::allocator<char>>::seekoff",symbol,runtime,L
@@ -2409,7 +2409,7 @@ address,size,name,name_source,subsystem,status
 0x7100b7bea4,1780,fn_7100b7bea4,unknown,gui?,U
 0x7100b7c598,176,fn_7100b7c598,unknown,gui?,U
 0x7100b7c648,92,fn_7100b7c648,unknown,gui?,O
-0x7100b7c6a4,28,fn_7100b7c6a4,unknown,gui?,O
+0x7100b7c6a4,28,GUI::CSlotOptionsComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b7c6c0,8,GUI::CSlotOptionsComposition::refl_Equals,reflection,gui,O
 0x7100b7c6c8,8,GUI::CSlotOptionsComposition::refl_Hash,reflection,gui,O
 0x7100b7c6d0,28,GUI::CSlotOptionsComposition::refl_TypeOf,reflection,gui,O
@@ -2427,7 +2427,7 @@ address,size,name,name_source,subsystem,status
 0x7100b7ccd0,200,fn_7100b7ccd0,unknown,gui?,O
 0x7100b7cd98,252,fn_7100b7cd98,unknown,gui?,O
 0x7100b7ce94,76,fn_7100b7ce94,unknown,gui?,O
-0x7100b7cee0,28,fn_7100b7cee0,unknown,gui?,O
+0x7100b7cee0,28,GUI::CSlotSelectedComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b7cefc,8,GUI::CSlotSelectedComposition::refl_Equals,reflection,gui,O
 0x7100b7cf04,8,GUI::CSlotSelectedComposition::refl_Hash,reflection,gui,O
 0x7100b7cf0c,28,GUI::CSlotSelectedComposition::refl_TypeOf,reflection,gui,O
@@ -2731,7 +2731,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8524c,256,fn_7100b8524c,unknown,gui?,O
 0x7100b8534c,64,fn_7100b8534c,unknown,gui?,O
 0x7100b8538c,64,fn_7100b8538c,unknown,gui?,O
-0x7100b853cc,28,fn_7100b853cc,unknown,gui?,O
+0x7100b853cc,28,GUI::CSubtitleComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b853e8,8,GUI::CSubtitleComposition::refl_Equals,reflection,gui,O
 0x7100b853f0,8,GUI::CSubtitleComposition::refl_Hash,reflection,gui,O
 0x7100b853f8,28,GUI::CSubtitleComposition::refl_TypeOf,reflection,gui,O
@@ -2761,7 +2761,7 @@ address,size,name,name_source,subsystem,status
 0x7100b86de8,280,fn_7100b86de8,unknown,gui?,O
 0x7100b86f00,184,fn_7100b86f00,unknown,gui?,O
 0x7100b86fb8,8,fn_7100b86fb8,unknown,gui?,O
-0x7100b86fc0,28,fn_7100b86fc0,unknown,gui?,O
+0x7100b86fc0,28,GUI::CText::refl_GetDynamicClass,reflection,gui,O
 0x7100b86fdc,76,fn_7100b86fdc,unknown,gui?,O
 0x7100b87028,8,GUI::CText::refl_Equals,reflection,gui,O
 0x7100b87030,8,GUI::CText::refl_Hash,reflection,gui,O
@@ -2814,7 +2814,7 @@ address,size,name,name_source,subsystem,status
 0x7100b88f10,300,fn_7100b88f10,unknown,gui?,O
 0x7100b8903c,116,fn_7100b8903c,unknown,gui?,O
 0x7100b890b0,68,fn_7100b890b0,unknown,gui?,O
-0x7100b890f4,28,fn_7100b890f4,unknown,gui?,O
+0x7100b890f4,28,GUI::CTutorialComposition::refl_GetDynamicClass,reflection,gui,O
 0x7100b89110,8,GUI::CTutorialComposition::refl_Equals,reflection,gui,O
 0x7100b89118,8,GUI::CTutorialComposition::refl_Hash,reflection,gui,O
 0x7100b89120,28,GUI::CTutorialComposition::refl_TypeOf,reflection,gui,O
@@ -2857,7 +2857,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8c2cc,340,fn_7100b8c2cc,unknown,game?,O
 0x7100b8c420,508,fn_7100b8c420,unknown,game?,U
 0x7100b8c61c,132,fn_7100b8c61c,unknown,game?,O
-0x7100b8c6a0,28,fn_7100b8c6a0,unknown,game?,O
+0x7100b8c6a0,28,CActionSet::refl_GetDynamicClass,reflection,game,O
 0x7100b8c6bc,8,CActionSet::refl_Equals,reflection,game,O
 0x7100b8c6c4,8,CActionSet::refl_Hash,reflection,game,O
 0x7100b8c6cc,28,CActionSet::refl_TypeOf,reflection,game,O
@@ -2959,7 +2959,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8f1b4,288,CAIAction::refl_MoveAssign,reflection,game/ai,O
 0x7100b8f2d4,116,fn_7100b8f2d4,unknown,game/ai?,O
 0x7100b8f348,120,CAIAction_DestroyAndDelete,inferred,game/ai?,O
-0x7100b8f3c0,28,fn_7100b8f3c0,unknown,game/ai?,O
+0x7100b8f3c0,28,CAIAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100b8f3dc,4,fn_7100b8f3dc,unknown,game/ai?,O
 0x7100b8f3e0,4,fn_7100b8f3e0,unknown,game/ai?,O
 0x7100b8f3e4,4,fn_7100b8f3e4,unknown,game/ai?,O
@@ -2972,7 +2972,7 @@ address,size,name,name_source,subsystem,status
 0x7100b8fa7c,204,fn_7100b8fa7c,unknown,game/ai?,U
 0x7100b8fb48,420,fn_7100b8fb48,unknown,game/ai?,m
 0x7100b8fcec,120,fn_7100b8fcec,unknown,game/ai?,O
-0x7100b8fd64,28,fn_7100b8fd64,unknown,game/ai?,O
+0x7100b8fd64,28,CAIAimAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100b8fd80,12,CAIAimAction::refl_Equals,reflection,game/ai,O
 0x7100b8fd8c,8,CAIAimAction::refl_Hash,reflection,game/ai,O
 0x7100b8fd94,28,CAIAimAction::refl_TypeOf,reflection,game/ai,O
@@ -2990,7 +2990,7 @@ address,size,name,name_source,subsystem,status
 0x7100b90594,428,CAIAimAngToFrameAction_ApplyAnglePropertyAsFrame,inferred,game/ai?,O
 0x7100b90740,792,fn_7100b90740,unknown,game/ai?,U
 0x7100b90a58,120,fn_7100b90a58,unknown,game/ai?,O
-0x7100b90ad0,28,fn_7100b90ad0,unknown,game/ai?,O
+0x7100b90ad0,28,CAIAimAngToFrameAction::refl_GetDynamicClass,reflection,game/ai,O
 0x7100b90aec,12,CAIAimAngToFrameAction::refl_Equals,reflection,game/ai,O
 0x7100b90af8,8,CAIAimAngToFrameAction::refl_Hash,reflection,game/ai,O
 0x7100b90b00,28,CAIAimAngToFrameAction::refl_TypeOf,reflection,game/ai,O
@@ -3014,7 +3014,7 @@ address,size,name,name_source,subsystem,status
 0x7100b92e40,52,fn_7100b92e40,unknown,unknown,O
 0x7100b92e74,40,fn_7100b92e74,unknown,unknown,O
 0x7100b92e9c,3796,fn_7100b92e9c,unknown,gui?,U
-0x7100b93d70,484,AddButtonFromTemplateToList,inferred,unknown,O
+0x7100b93d70,484,AddButtonFromTemplateToList,inferred,gui?,O
 0x7100b93f54,880,fn_7100b93f54,unknown,unknown,U
 0x7100b942c4,52,fn_7100b942c4,unknown,unknown,O
 0x7100b942f8,40,fn_7100b942f8,unknown,unknown,O
@@ -3087,7 +3087,7 @@ address,size,name,name_source,subsystem,status
 0x7100b96108,124,fn_7100b96108,unknown,game/characters?,O
 0x7100b96184,132,fn_7100b96184,unknown,game/characters?,O
 0x7100b96208,28,fn_7100b96208,unknown,game/characters?,O
-0x7100b96224,28,fn_7100b96224,unknown,game/characters?,O
+0x7100b96224,28,CCharClassStopEnvironmentStreamEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b96240,12,CCharClassStopEnvironmentStreamEvent::refl_Equals,reflection,game/characters,O
 0x7100b9624c,8,CCharClassStopEnvironmentStreamEvent::refl_Hash,reflection,game/characters,O
 0x7100b96254,28,CCharClassStopEnvironmentStreamEvent::refl_TypeOf,reflection,game/characters,O
@@ -3106,7 +3106,7 @@ address,size,name,name_source,subsystem,status
 0x7100b96a94,132,fn_7100b96a94,unknown,game/characters?,O
 0x7100b96b18,160,CCharClassActivatableEntitiesEvent_SendActivationIdToOwnerComponent,inferred,game/characters?,O
 0x7100b96bb8,220,fn_7100b96bb8,unknown,game/characters?,O
-0x7100b96c94,28,fn_7100b96c94,unknown,game/characters?,O
+0x7100b96c94,28,CCharClassActivatableEntitiesEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b96cb0,12,CCharClassActivatableEntitiesEvent::refl_Equals,reflection,game/characters,O
 0x7100b96cbc,8,CCharClassActivatableEntitiesEvent::refl_Hash,reflection,game/characters,O
 0x7100b96cc4,28,CCharClassActivatableEntitiesEvent::refl_TypeOf,reflection,game/characters,O
@@ -3124,7 +3124,7 @@ address,size,name,name_source,subsystem,status
 0x7100b973dc,4,fn_7100b973dc,unknown,game/characters?,O
 0x7100b973e0,36,fn_7100b973e0,unknown,game/characters?,O
 0x7100b97404,216,fn_7100b97404,unknown,game/characters?,O
-0x7100b974dc,28,fn_7100b974dc,unknown,game/characters?,O
+0x7100b974dc,28,CCharClassActivateAutsharpEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b974f8,12,CCharClassActivateAutsharpEvent::refl_Equals,reflection,game/characters,O
 0x7100b97504,8,CCharClassActivateAutsharpEvent::refl_Hash,reflection,game/characters,O
 0x7100b9750c,28,CCharClassActivateAutsharpEvent::refl_TypeOf,reflection,game/characters,O
@@ -3142,7 +3142,7 @@ address,size,name,name_source,subsystem,status
 0x7100b97a24,4,fn_7100b97a24,unknown,game/characters?,O
 0x7100b97a28,36,fn_7100b97a28,unknown,game/characters?,O
 0x7100b97a4c,92,fn_7100b97a4c,unknown,game/characters?,O
-0x7100b97aa8,28,fn_7100b97aa8,unknown,game/characters?,O
+0x7100b97aa8,28,CCharClassActivateCaterzillaMovementEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b97ac4,12,CCharClassActivateCaterzillaMovementEvent::refl_Equals,reflection,game/characters,O
 0x7100b97ad0,8,CCharClassActivateCaterzillaMovementEvent::refl_Hash,reflection,game/characters,O
 0x7100b97ad8,28,CCharClassActivateCaterzillaMovementEvent::refl_TypeOf,reflection,game/characters,O
@@ -3160,7 +3160,7 @@ address,size,name,name_source,subsystem,status
 0x7100b97fc4,4,fn_7100b97fc4,unknown,game/characters?,O
 0x7100b97fc8,36,fn_7100b97fc8,unknown,game/characters?,O
 0x7100b97fec,132,fn_7100b97fec,unknown,game/characters?,O
-0x7100b98070,28,fn_7100b98070,unknown,game/characters?,O
+0x7100b98070,28,CCharClassActivateHecathonFXEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9808c,12,CCharClassActivateHecathonFXEvent::refl_Equals,reflection,game/characters,O
 0x7100b98098,8,CCharClassActivateHecathonFXEvent::refl_Hash,reflection,game/characters,O
 0x7100b980a0,28,CCharClassActivateHecathonFXEvent::refl_TypeOf,reflection,game/characters,O
@@ -3179,7 +3179,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9865c,36,fn_7100b9865c,unknown,game/characters?,O
 0x7100b98680,60,fn_7100b98680,unknown,game/characters?,O
 0x7100b986bc,220,fn_7100b986bc,unknown,game/characters?,O
-0x7100b98798,28,fn_7100b98798,unknown,game/characters?,O
+0x7100b98798,28,CCharClassActivateTrainPortalEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b987b4,12,CCharClassActivateTrainPortalEvent::refl_Equals,reflection,game/characters,O
 0x7100b987c0,8,CCharClassActivateTrainPortalEvent::refl_Hash,reflection,game/characters,O
 0x7100b987c8,28,CCharClassActivateTrainPortalEvent::refl_TypeOf,reflection,game/characters,O
@@ -3197,7 +3197,7 @@ address,size,name,name_source,subsystem,status
 0x7100b98ce4,4,fn_7100b98ce4,unknown,game/characters?,O
 0x7100b98ce8,36,fn_7100b98ce8,unknown,game/characters?,O
 0x7100b98d0c,36,fn_7100b98d0c,unknown,game/characters?,O
-0x7100b98d30,28,fn_7100b98d30,unknown,game/characters?,O
+0x7100b98d30,28,CCharClassAINotificationEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b98d4c,12,CCharClassAINotificationEvent::refl_Equals,reflection,game/characters,O
 0x7100b98d58,8,CCharClassAINotificationEvent::refl_Hash,reflection,game/characters,O
 0x7100b98d60,28,CCharClassAINotificationEvent::refl_TypeOf,reflection,game/characters,O
@@ -3216,7 +3216,7 @@ address,size,name,name_source,subsystem,status
 0x7100b99570,132,fn_7100b99570,unknown,game/characters?,O
 0x7100b995f4,60,fn_7100b995f4,unknown,game/characters?,O
 0x7100b99630,220,fn_7100b99630,unknown,game/characters?,O
-0x7100b9970c,28,fn_7100b9970c,unknown,game/characters?,O
+0x7100b9970c,28,CCharClassAlternativeActionInitializeEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b99728,12,CCharClassAlternativeActionInitializeEvent::refl_Equals,reflection,game/characters,O
 0x7100b99734,8,CCharClassAlternativeActionInitializeEvent::refl_Hash,reflection,game/characters,O
 0x7100b9973c,28,CCharClassAlternativeActionInitializeEvent::refl_TypeOf,reflection,game/characters,O
@@ -3234,7 +3234,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9a0a4,124,fn_7100b9a0a4,unknown,game/characters?,O
 0x7100b9a120,132,fn_7100b9a120,unknown,game/characters?,O
 0x7100b9a1a4,60,fn_7100b9a1a4,unknown,game/characters?,O
-0x7100b9a1e0,28,fn_7100b9a1e0,unknown,game/characters?,O
+0x7100b9a1e0,28,CCharClassAlternativeActionPlayEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9a1fc,12,CCharClassAlternativeActionPlayEvent::refl_Equals,reflection,game/characters,O
 0x7100b9a208,8,CCharClassAlternativeActionPlayEvent::refl_Hash,reflection,game/characters,O
 0x7100b9a210,28,CCharClassAlternativeActionPlayEvent::refl_TypeOf,reflection,game/characters,O
@@ -3252,7 +3252,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9a8c4,4,fn_7100b9a8c4,unknown,game/characters?,O
 0x7100b9a8c8,36,fn_7100b9a8c8,unknown,game/characters?,O
 0x7100b9a8ec,96,fn_7100b9a8ec,unknown,game/characters?,O
-0x7100b9a94c,28,fn_7100b9a94c,unknown,game/characters?,O
+0x7100b9a94c,28,CCharClassAutectorChangeColliderEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9a968,12,CCharClassAutectorChangeColliderEvent::refl_Equals,reflection,game/characters,O
 0x7100b9a974,8,CCharClassAutectorChangeColliderEvent::refl_Hash,reflection,game/characters,O
 0x7100b9a97c,28,CCharClassAutectorChangeColliderEvent::refl_TypeOf,reflection,game/characters,O
@@ -3270,7 +3270,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9ae64,4,fn_7100b9ae64,unknown,game/characters?,O
 0x7100b9ae68,36,fn_7100b9ae68,unknown,game/characters?,O
 0x7100b9ae8c,600,fn_7100b9ae8c,unknown,game/characters?,U
-0x7100b9b0e4,28,fn_7100b9b0e4,unknown,game/characters?,O
+0x7100b9b0e4,28,CCharClassAutectorExplosionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9b100,12,CCharClassAutectorExplosionEvent::refl_Equals,reflection,game/characters,O
 0x7100b9b10c,8,CCharClassAutectorExplosionEvent::refl_Hash,reflection,game/characters,O
 0x7100b9b114,28,CCharClassAutectorExplosionEvent::refl_TypeOf,reflection,game/characters,O
@@ -3289,7 +3289,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9b658,36,fn_7100b9b658,unknown,game/characters?,O
 0x7100b9b67c,36,fn_7100b9b67c,unknown,game/characters?,O
 0x7100b9b6a0,220,fn_7100b9b6a0,unknown,game/characters?,O
-0x7100b9b77c,28,fn_7100b9b77c,unknown,game/characters?,O
+0x7100b9b77c,28,CCharClassAutsharpSPInitMovementEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9b798,12,CCharClassAutsharpSPInitMovementEvent::refl_Equals,reflection,game/characters,O
 0x7100b9b7a4,8,CCharClassAutsharpSPInitMovementEvent::refl_Hash,reflection,game/characters,O
 0x7100b9b7ac,28,CCharClassAutsharpSPInitMovementEvent::refl_TypeOf,reflection,game/characters,O
@@ -3307,7 +3307,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9bc94,4,fn_7100b9bc94,unknown,game/characters?,O
 0x7100b9bc98,36,fn_7100b9bc98,unknown,game/characters?,O
 0x7100b9bcbc,96,fn_7100b9bcbc,unknown,game/characters?,O
-0x7100b9bd1c,28,fn_7100b9bd1c,unknown,game/characters?,O
+0x7100b9bd1c,28,CCharClassAutsniperChangeDirectionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9bd38,12,CCharClassAutsniperChangeDirectionEvent::refl_Equals,reflection,game/characters,O
 0x7100b9bd44,8,CCharClassAutsniperChangeDirectionEvent::refl_Hash,reflection,game/characters,O
 0x7100b9bd4c,28,CCharClassAutsniperChangeDirectionEvent::refl_TypeOf,reflection,game/characters,O
@@ -3325,7 +3325,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9c234,4,fn_7100b9c234,unknown,game/characters?,O
 0x7100b9c238,36,fn_7100b9c238,unknown,game/characters?,O
 0x7100b9c25c,92,fn_7100b9c25c,unknown,game/characters?,O
-0x7100b9c2b8,28,fn_7100b9c2b8,unknown,game/characters?,O
+0x7100b9c2b8,28,CCharClassAutsniperInvertAngleEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9c2d4,12,CCharClassAutsniperInvertAngleEvent::refl_Equals,reflection,game/characters,O
 0x7100b9c2e0,8,CCharClassAutsniperInvertAngleEvent::refl_Hash,reflection,game/characters,O
 0x7100b9c2e8,28,CCharClassAutsniperInvertAngleEvent::refl_TypeOf,reflection,game/characters,O
@@ -3344,7 +3344,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9ccac,4,fn_7100b9ccac,unknown,game/characters?,O
 0x7100b9ccb0,36,fn_7100b9ccb0,unknown,game/characters?,O
 0x7100b9ccd4,76,fn_7100b9ccd4,unknown,game/characters?,O
-0x7100b9cd20,28,fn_7100b9cd20,unknown,game/characters?,O
+0x7100b9cd20,28,CCharClassBaseFadeInEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9cd3c,12,CCharClassBaseFadeInEvent::refl_Equals,reflection,game/characters,O
 0x7100b9cd48,8,CCharClassBaseFadeInEvent::refl_Hash,reflection,game/characters,O
 0x7100b9cd50,28,CCharClassBaseFadeInEvent::refl_TypeOf,reflection,game/characters,O
@@ -3361,7 +3361,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9d0f4,388,CCharClassBeamDoorDestroyedEvent::refl_InitClass,reflection,game/characters,O
 0x7100b9d278,40,fn_7100b9d278,unknown,game/characters?,O
 0x7100b9d2a0,220,fn_7100b9d2a0,unknown,game/characters?,O
-0x7100b9d37c,28,fn_7100b9d37c,unknown,game/characters?,O
+0x7100b9d37c,28,CCharClassBeamDoorDestroyedEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9d398,36,fn_7100b9d398,unknown,game/characters?,O
 0x7100b9d3bc,12,CCharClassBeamDoorDestroyedEvent::refl_Equals,reflection,game/characters,O
 0x7100b9d3c8,8,CCharClassBeamDoorDestroyedEvent::refl_Hash,reflection,game/characters,O
@@ -3381,7 +3381,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9d994,36,fn_7100b9d994,unknown,game/characters?,O
 0x7100b9d9b8,460,fn_7100b9d9b8,unknown,game/characters?,U
 0x7100b9db84,264,fn_7100b9db84,unknown,game/characters?,O
-0x7100b9dc8c,28,fn_7100b9dc8c,unknown,game/characters?,O
+0x7100b9dc8c,28,CCharClassCallEmmyEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9dca8,12,CCharClassCallEmmyEvent::refl_Equals,reflection,game/characters,O
 0x7100b9dcb4,8,CCharClassCallEmmyEvent::refl_Hash,reflection,game/characters,O
 0x7100b9dcbc,28,CCharClassCallEmmyEvent::refl_TypeOf,reflection,game/characters,O
@@ -3399,7 +3399,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9e1d4,4,fn_7100b9e1d4,unknown,game/characters?,O
 0x7100b9e1d8,36,fn_7100b9e1d8,unknown,game/characters?,O
 0x7100b9e1fc,152,fn_7100b9e1fc,unknown,game/characters?,O
-0x7100b9e294,28,fn_7100b9e294,unknown,game/characters?,O
+0x7100b9e294,28,CCharClassChozoCommanderDestroySentenceSpheresEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9e2b0,12,CCharClassChozoCommanderDestroySentenceSpheresEvent::refl_Equals,reflection,game/characters,O
 0x7100b9e2bc,8,CCharClassChozoCommanderDestroySentenceSpheresEvent::refl_Hash,reflection,game/characters,O
 0x7100b9e2c4,28,CCharClassChozoCommanderDestroySentenceSpheresEvent::refl_TypeOf,reflection,game/characters,O
@@ -3417,7 +3417,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9e7b4,4,fn_7100b9e7b4,unknown,game/characters?,O
 0x7100b9e7b8,36,fn_7100b9e7b8,unknown,game/characters?,O
 0x7100b9e7dc,152,fn_7100b9e7dc,unknown,game/characters?,O
-0x7100b9e874,28,fn_7100b9e874,unknown,game/characters?,O
+0x7100b9e874,28,CCharClassChozoCommanderLaunchKiCounterCutsceneEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9e890,12,CCharClassChozoCommanderLaunchKiCounterCutsceneEvent::refl_Equals,reflection,game/characters,O
 0x7100b9e89c,8,CCharClassChozoCommanderLaunchKiCounterCutsceneEvent::refl_Hash,reflection,game/characters,O
 0x7100b9e8a4,28,CCharClassChozoCommanderLaunchKiCounterCutsceneEvent::refl_TypeOf,reflection,game/characters,O
@@ -3435,7 +3435,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9ee68,4,fn_7100b9ee68,unknown,game/characters?,O
 0x7100b9ee6c,36,fn_7100b9ee6c,unknown,game/characters?,O
 0x7100b9ee90,160,fn_7100b9ee90,unknown,game/characters?,O
-0x7100b9ef30,28,fn_7100b9ef30,unknown,game/characters?,O
+0x7100b9ef30,28,CCharClassChozoCommanderSetAuraStateEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9ef4c,12,CCharClassChozoCommanderSetAuraStateEvent::refl_Equals,reflection,game/characters,O
 0x7100b9ef58,8,CCharClassChozoCommanderSetAuraStateEvent::refl_Hash,reflection,game/characters,O
 0x7100b9ef60,28,CCharClassChozoCommanderSetAuraStateEvent::refl_TypeOf,reflection,game/characters,O
@@ -3453,7 +3453,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9f474,4,fn_7100b9f474,unknown,game/characters?,O
 0x7100b9f478,36,fn_7100b9f478,unknown,game/characters?,O
 0x7100b9f49c,92,fn_7100b9f49c,unknown,game/characters?,O
-0x7100b9f4f8,28,fn_7100b9f4f8,unknown,game/characters?,O
+0x7100b9f4f8,28,CCharClassChozoCommanderXCheckWinEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9f514,12,CCharClassChozoCommanderXCheckWinEvent::refl_Equals,reflection,game/characters,O
 0x7100b9f520,8,CCharClassChozoCommanderXCheckWinEvent::refl_Hash,reflection,game/characters,O
 0x7100b9f528,28,CCharClassChozoCommanderXCheckWinEvent::refl_TypeOf,reflection,game/characters,O
@@ -3471,7 +3471,7 @@ address,size,name,name_source,subsystem,status
 0x7100b9fa14,4,fn_7100b9fa14,unknown,game/characters?,O
 0x7100b9fa18,36,fn_7100b9fa18,unknown,game/characters?,O
 0x7100b9fa3c,116,fn_7100b9fa3c,unknown,game/characters?,O
-0x7100b9fab0,28,fn_7100b9fab0,unknown,game/characters?,O
+0x7100b9fab0,28,CCharClassChozoRobotSoldierExplosionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100b9facc,12,CCharClassChozoRobotSoldierExplosionEvent::refl_Equals,reflection,game/characters,O
 0x7100b9fad8,8,CCharClassChozoRobotSoldierExplosionEvent::refl_Hash,reflection,game/characters,O
 0x7100b9fae0,28,CCharClassChozoRobotSoldierExplosionEvent::refl_TypeOf,reflection,game/characters,O
@@ -3489,7 +3489,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba008c,4,fn_7100ba008c,unknown,game/characters?,O
 0x7100ba0090,36,fn_7100ba0090,unknown,game/characters?,O
 0x7100ba00b4,112,fn_7100ba00b4,unknown,game/characters?,O
-0x7100ba0124,28,fn_7100ba0124,unknown,game/characters?,O
+0x7100ba0124,28,CCharClassChozoWarriorSetInvulnerableEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba0140,12,CCharClassChozoWarriorSetInvulnerableEvent::refl_Equals,reflection,game/characters,O
 0x7100ba014c,8,CCharClassChozoWarriorSetInvulnerableEvent::refl_Hash,reflection,game/characters,O
 0x7100ba0154,28,CCharClassChozoWarriorSetInvulnerableEvent::refl_TypeOf,reflection,game/characters,O
@@ -3507,7 +3507,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba0738,4,fn_7100ba0738,unknown,game/characters?,O
 0x7100ba073c,36,fn_7100ba073c,unknown,game/characters?,O
 0x7100ba0760,112,fn_7100ba0760,unknown,game/characters?,O
-0x7100ba07d0,28,fn_7100ba07d0,unknown,game/characters?,O
+0x7100ba07d0,28,CCharClassChozoWarriorSetShieldEnabledEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba07ec,12,CCharClassChozoWarriorSetShieldEnabledEvent::refl_Equals,reflection,game/characters,O
 0x7100ba07f8,8,CCharClassChozoWarriorSetShieldEnabledEvent::refl_Hash,reflection,game/characters,O
 0x7100ba0800,28,CCharClassChozoWarriorSetShieldEnabledEvent::refl_TypeOf,reflection,game/characters,O
@@ -3523,7 +3523,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba0b8c,4,CCharClassCollisionMaterialFXCreateAndLinkEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba0b90,388,CCharClassCollisionMaterialFXCreateAndLinkEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba0d14,412,CCharClassCollisionMaterialFXCreateAndLinkEvent_PassToActorUnlessGroundLandingPath,inferred,game/characters?,O
-0x7100ba0eb0,28,fn_7100ba0eb0,unknown,game/characters?,O
+0x7100ba0eb0,28,CCharClassCollisionMaterialFXCreateAndLinkEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba0ecc,36,fn_7100ba0ecc,unknown,game/characters?,O
 0x7100ba0ef0,4,fn_7100ba0ef0,unknown,game/characters?,O
 0x7100ba0ef4,352,fn_7100ba0ef4,unknown,game/characters?,O
@@ -3544,7 +3544,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba17bc,4,CCharClassCollisionMaterialFXDeleteEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba17c0,388,CCharClassCollisionMaterialFXDeleteEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba1944,32,fn_7100ba1944,unknown,game/characters?,O
-0x7100ba1964,28,fn_7100ba1964,unknown,game/characters?,O
+0x7100ba1964,28,CCharClassCollisionMaterialFXDeleteEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba1980,132,fn_7100ba1980,unknown,game/characters?,O
 0x7100ba1a04,4,fn_7100ba1a04,unknown,game/characters?,O
 0x7100ba1a08,124,fn_7100ba1a08,unknown,game/characters?,O
@@ -3564,7 +3564,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba1fbc,4,CCharClassCollisionMaterialFXSetActiveEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba1fc0,388,CCharClassCollisionMaterialFXSetActiveEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba2144,32,fn_7100ba2144,unknown,game/characters?,O
-0x7100ba2164,28,fn_7100ba2164,unknown,game/characters?,O
+0x7100ba2164,28,CCharClassCollisionMaterialFXSetActiveEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba2180,124,fn_7100ba2180,unknown,game/characters?,O
 0x7100ba21fc,132,fn_7100ba21fc,unknown,game/characters?,O
 0x7100ba2280,4,fn_7100ba2280,unknown,game/characters?,O
@@ -3584,7 +3584,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba27dc,4,CCharClassCollisionMaterialFXSetAutoManagedEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba27e0,388,CCharClassCollisionMaterialFXSetAutoManagedEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba2964,32,fn_7100ba2964,unknown,game/characters?,O
-0x7100ba2984,28,fn_7100ba2984,unknown,game/characters?,O
+0x7100ba2984,28,CCharClassCollisionMaterialFXSetAutoManagedEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba29a0,132,fn_7100ba29a0,unknown,game/characters?,O
 0x7100ba2a24,4,fn_7100ba2a24,unknown,game/characters?,O
 0x7100ba2a28,124,fn_7100ba2a28,unknown,game/characters?,O
@@ -3604,7 +3604,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba2f9c,4,CCharClassCollisionMaterialFXSetEnabledEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba2fa0,388,CCharClassCollisionMaterialFXSetEnabledEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba3124,32,fn_7100ba3124,unknown,game/characters?,O
-0x7100ba3144,28,fn_7100ba3144,unknown,game/characters?,O
+0x7100ba3144,28,CCharClassCollisionMaterialFXSetEnabledEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba3160,132,fn_7100ba3160,unknown,game/characters?,O
 0x7100ba31e4,4,fn_7100ba31e4,unknown,game/characters?,O
 0x7100ba31e8,124,fn_7100ba31e8,unknown,game/characters?,O
@@ -3626,7 +3626,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba3924,4,fn_7100ba3924,unknown,game/characters?,O
 0x7100ba3928,36,fn_7100ba3928,unknown,game/characters?,O
 0x7100ba394c,92,fn_7100ba394c,unknown,game/characters?,O
-0x7100ba39a8,28,fn_7100ba39a8,unknown,game/characters?,O
+0x7100ba39a8,28,CCharClassCooldownXBossCheckDeadInGrabEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba39c4,12,CCharClassCooldownXBossCheckDeadInGrabEvent::refl_Equals,reflection,game/characters,O
 0x7100ba39d0,8,CCharClassCooldownXBossCheckDeadInGrabEvent::refl_Hash,reflection,game/characters,O
 0x7100ba39d8,28,CCharClassCooldownXBossCheckDeadInGrabEvent::refl_TypeOf,reflection,game/characters,O
@@ -3644,7 +3644,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba3f4c,4,fn_7100ba3f4c,unknown,game/characters?,O
 0x7100ba3f50,36,fn_7100ba3f50,unknown,game/characters?,O
 0x7100ba3f74,112,fn_7100ba3f74,unknown,game/characters?,O
-0x7100ba3fe4,28,fn_7100ba3fe4,unknown,game/characters?,O
+0x7100ba3fe4,28,CCharClassCooldownXBossEnableCoolShinesparkTriggerEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba4000,12,CCharClassCooldownXBossEnableCoolShinesparkTriggerEvent::refl_Equals,reflection,game/characters,O
 0x7100ba400c,8,CCharClassCooldownXBossEnableCoolShinesparkTriggerEvent::refl_Hash,reflection,game/characters,O
 0x7100ba4014,28,CCharClassCooldownXBossEnableCoolShinesparkTriggerEvent::refl_TypeOf,reflection,game/characters,O
@@ -3663,7 +3663,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba4538,36,fn_7100ba4538,unknown,game/characters?,O
 0x7100ba455c,292,fn_7100ba455c,unknown,game/characters?,O
 0x7100ba4680,220,fn_7100ba4680,unknown,game/characters?,O
-0x7100ba475c,28,fn_7100ba475c,unknown,game/characters?,O
+0x7100ba475c,28,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba4778,12,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_Equals,reflection,game/characters,O
 0x7100ba4784,8,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_Hash,reflection,game/characters,O
 0x7100ba478c,28,CCharClassCooldownXBossHideDeathArmsInDeathCutsceneEvent::refl_TypeOf,reflection,game/characters,O
@@ -3681,7 +3681,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba4c74,4,fn_7100ba4c74,unknown,game/characters?,O
 0x7100ba4c78,36,fn_7100ba4c78,unknown,game/characters?,O
 0x7100ba4c9c,92,fn_7100ba4c9c,unknown,game/characters?,O
-0x7100ba4cf8,28,fn_7100ba4cf8,unknown,game/characters?,O
+0x7100ba4cf8,28,CCharClassCooldownXBossLaunchDeathCutsceneEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba4d14,12,CCharClassCooldownXBossLaunchDeathCutsceneEvent::refl_Equals,reflection,game/characters,O
 0x7100ba4d20,8,CCharClassCooldownXBossLaunchDeathCutsceneEvent::refl_Hash,reflection,game/characters,O
 0x7100ba4d28,28,CCharClassCooldownXBossLaunchDeathCutsceneEvent::refl_TypeOf,reflection,game/characters,O
@@ -3699,7 +3699,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba5214,4,fn_7100ba5214,unknown,game/characters?,O
 0x7100ba5218,36,fn_7100ba5218,unknown,game/characters?,O
 0x7100ba523c,28,fn_7100ba523c,unknown,game/characters?,O
-0x7100ba5258,28,fn_7100ba5258,unknown,game/characters?,O
+0x7100ba5258,28,CCharClassCutsceneReevaluateMultiModelEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba5274,12,CCharClassCutsceneReevaluateMultiModelEvent::refl_Equals,reflection,game/characters,O
 0x7100ba5280,8,CCharClassCutsceneReevaluateMultiModelEvent::refl_Hash,reflection,game/characters,O
 0x7100ba5288,28,CCharClassCutsceneReevaluateMultiModelEvent::refl_TypeOf,reflection,game/characters,O
@@ -3717,7 +3717,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba5774,4,fn_7100ba5774,unknown,game/characters?,O
 0x7100ba5778,36,fn_7100ba5778,unknown,game/characters?,O
 0x7100ba579c,92,fn_7100ba579c,unknown,game/characters?,O
-0x7100ba57f8,28,fn_7100ba57f8,unknown,game/characters?,O
+0x7100ba57f8,28,CCharClassDeactivateCaterzillaEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba5814,12,CCharClassDeactivateCaterzillaEvent::refl_Equals,reflection,game/characters,O
 0x7100ba5820,8,CCharClassDeactivateCaterzillaEvent::refl_Hash,reflection,game/characters,O
 0x7100ba5828,28,CCharClassDeactivateCaterzillaEvent::refl_TypeOf,reflection,game/characters,O
@@ -3735,7 +3735,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba5d14,4,fn_7100ba5d14,unknown,game/characters?,O
 0x7100ba5d18,36,fn_7100ba5d18,unknown,game/characters?,O
 0x7100ba5d3c,112,fn_7100ba5d3c,unknown,game/characters?,O
-0x7100ba5dac,28,fn_7100ba5dac,unknown,game/characters?,O
+0x7100ba5dac,28,CCharClassDeactivateHecathonConeFXEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba5dc8,12,CCharClassDeactivateHecathonConeFXEvent::refl_Equals,reflection,game/characters,O
 0x7100ba5dd4,8,CCharClassDeactivateHecathonConeFXEvent::refl_Hash,reflection,game/characters,O
 0x7100ba5ddc,28,CCharClassDeactivateHecathonConeFXEvent::refl_TypeOf,reflection,game/characters,O
@@ -3751,7 +3751,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba613c,4,CCharClassDisableCollidersEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba6140,388,CCharClassDisableCollidersEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba62c4,20,fn_7100ba62c4,unknown,game/characters?,O
-0x7100ba62d8,28,fn_7100ba62d8,unknown,game/characters?,O
+0x7100ba62d8,28,CCharClassDisableCollidersEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba62f4,36,fn_7100ba62f4,unknown,game/characters?,O
 0x7100ba6318,12,CCharClassDisableCollidersEvent::refl_Equals,reflection,game/characters,O
 0x7100ba6324,8,CCharClassDisableCollidersEvent::refl_Hash,reflection,game/characters,O
@@ -3768,7 +3768,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba6640,4,CCharClassDoorShieldUnBlockEvent::refl_AddFields,reflection,game/characters,O
 0x7100ba6644,388,CCharClassDoorShieldUnBlockEvent::refl_InitClass,reflection,game/characters,O
 0x7100ba67c8,36,fn_7100ba67c8,unknown,game/characters?,O
-0x7100ba67ec,28,fn_7100ba67ec,unknown,game/characters?,O
+0x7100ba67ec,28,CCharClassDoorShieldUnBlockEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba6808,36,fn_7100ba6808,unknown,game/characters?,O
 0x7100ba682c,12,CCharClassDoorShieldUnBlockEvent::refl_Equals,reflection,game/characters,O
 0x7100ba6838,8,CCharClassDoorShieldUnBlockEvent::refl_Hash,reflection,game/characters,O
@@ -3787,7 +3787,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba6d34,4,fn_7100ba6d34,unknown,game/characters?,O
 0x7100ba6d38,36,fn_7100ba6d38,unknown,game/characters?,O
 0x7100ba6d5c,88,fn_7100ba6d5c,unknown,game/characters?,O
-0x7100ba6db4,28,fn_7100ba6db4,unknown,game/characters?,O
+0x7100ba6db4,28,CCharClassDropXParasiteEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba6dd0,12,CCharClassDropXParasiteEvent::refl_Equals,reflection,game/characters,O
 0x7100ba6ddc,8,CCharClassDropXParasiteEvent::refl_Hash,reflection,game/characters,O
 0x7100ba6de4,28,CCharClassDropXParasiteEvent::refl_TypeOf,reflection,game/characters,O
@@ -3806,7 +3806,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba74cc,124,fn_7100ba74cc,unknown,game/characters?,O
 0x7100ba7548,132,fn_7100ba7548,unknown,game/characters?,O
 0x7100ba75cc,116,fn_7100ba75cc,unknown,game/characters?,O
-0x7100ba7640,28,fn_7100ba7640,unknown,game/characters?,O
+0x7100ba7640,28,CCharClassEmmyCheckReachableAndSetActionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba765c,12,CCharClassEmmyCheckReachableAndSetActionEvent::refl_Equals,reflection,game/characters,O
 0x7100ba7668,8,CCharClassEmmyCheckReachableAndSetActionEvent::refl_Hash,reflection,game/characters,O
 0x7100ba7670,28,CCharClassEmmyCheckReachableAndSetActionEvent::refl_TypeOf,reflection,game/characters,O
@@ -3825,7 +3825,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba7e7c,124,fn_7100ba7e7c,unknown,game/characters?,O
 0x7100ba7ef8,132,fn_7100ba7ef8,unknown,game/characters?,O
 0x7100ba7f7c,360,CCharClassEmmyCheckSetSuccessActionEvent_SendActionToActor,inferred,game/characters?,O
-0x7100ba80e4,28,fn_7100ba80e4,unknown,game/characters?,O
+0x7100ba80e4,28,CCharClassEmmyCheckSetSuccessActionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba8100,12,CCharClassEmmyCheckSetSuccessActionEvent::refl_Equals,reflection,game/characters,O
 0x7100ba810c,8,CCharClassEmmyCheckSetSuccessActionEvent::refl_Hash,reflection,game/characters,O
 0x7100ba8114,28,CCharClassEmmyCheckSetSuccessActionEvent::refl_TypeOf,reflection,game/characters,O
@@ -3843,7 +3843,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba8724,4,fn_7100ba8724,unknown,game/characters?,O
 0x7100ba8728,36,fn_7100ba8728,unknown,game/characters?,O
 0x7100ba874c,112,fn_7100ba874c,unknown,game/characters?,O
-0x7100ba87bc,28,fn_7100ba87bc,unknown,game/characters?,O
+0x7100ba87bc,28,CCharClassEmmyDeathRemoveCUEnergyEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba87d8,12,CCharClassEmmyDeathRemoveCUEnergyEvent::refl_Equals,reflection,game/characters,O
 0x7100ba87e4,8,CCharClassEmmyDeathRemoveCUEnergyEvent::refl_Hash,reflection,game/characters,O
 0x7100ba87ec,28,CCharClassEmmyDeathRemoveCUEnergyEvent::refl_TypeOf,reflection,game/characters,O
@@ -3861,7 +3861,7 @@ address,size,name,name_source,subsystem,status
 0x7100ba8e08,124,fn_7100ba8e08,unknown,game/characters?,O
 0x7100ba8e84,132,fn_7100ba8e84,unknown,game/characters?,O
 0x7100ba8f08,1984,fn_7100ba8f08,unknown,game/characters?,U
-0x7100ba96c8,28,fn_7100ba96c8,unknown,game/characters?,O
+0x7100ba96c8,28,CCharClassEmmyDeathShowMessageEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100ba96e4,40,fn_7100ba96e4,unknown,game/characters?,O
 0x7100ba970c,12,CCharClassEmmyDeathShowMessageEvent::refl_Equals,reflection,game/characters,O
 0x7100ba9718,8,CCharClassEmmyDeathShowMessageEvent::refl_Hash,reflection,game/characters,O
@@ -3881,7 +3881,7 @@ address,size,name,name_source,subsystem,status
 0x7100baa07c,124,fn_7100baa07c,unknown,game/characters?,O
 0x7100baa0f8,132,fn_7100baa0f8,unknown,game/characters?,O
 0x7100baa17c,176,fn_7100baa17c,unknown,game/characters?,O
-0x7100baa22c,28,fn_7100baa22c,unknown,game/characters?,O
+0x7100baa22c,28,CCharClassEmmyLaunchQTEVFXEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100baa248,12,CCharClassEmmyLaunchQTEVFXEvent::refl_Equals,reflection,game/characters,O
 0x7100baa254,8,CCharClassEmmyLaunchQTEVFXEvent::refl_Hash,reflection,game/characters,O
 0x7100baa25c,28,CCharClassEmmyLaunchQTEVFXEvent::refl_TypeOf,reflection,game/characters,O
@@ -3897,7 +3897,7 @@ address,size,name,name_source,subsystem,status
 0x7100baa6ec,4,CCharClassEnableCollidersEvent::refl_AddFields,reflection,game/characters,O
 0x7100baa6f0,388,CCharClassEnableCollidersEvent::refl_InitClass,reflection,game/characters,O
 0x7100baa874,20,fn_7100baa874,unknown,game/characters?,O
-0x7100baa888,28,fn_7100baa888,unknown,game/characters?,O
+0x7100baa888,28,CCharClassEnableCollidersEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100baa8a4,36,fn_7100baa8a4,unknown,game/characters?,O
 0x7100baa8c8,12,CCharClassEnableCollidersEvent::refl_Equals,reflection,game/characters,O
 0x7100baa8d4,8,CCharClassEnableCollidersEvent::refl_Hash,reflection,game/characters,O
@@ -3917,7 +3917,7 @@ address,size,name,name_source,subsystem,status
 0x7100baaf3c,36,fn_7100baaf3c,unknown,game/characters?,O
 0x7100baaf60,648,fn_7100baaf60,unknown,game/characters?,U
 0x7100bab1e8,428,fn_7100bab1e8,unknown,game/characters?,U
-0x7100bab394,28,fn_7100bab394,unknown,game/characters?,O
+0x7100bab394,28,CCharClassFakeDropEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bab3b0,12,CCharClassFakeDropEvent::refl_Equals,reflection,game/characters,O
 0x7100bab3bc,8,CCharClassFakeDropEvent::refl_Hash,reflection,game/characters,O
 0x7100bab3c4,28,CCharClassFakeDropEvent::refl_TypeOf,reflection,game/characters,O
@@ -3935,7 +3935,7 @@ address,size,name,name_source,subsystem,status
 0x7100bab8d4,4,fn_7100bab8d4,unknown,game/characters?,O
 0x7100bab8d8,36,fn_7100bab8d8,unknown,game/characters?,O
 0x7100bab8fc,4,fn_7100bab8fc,unknown,game/characters?,O
-0x7100bab900,28,fn_7100bab900,unknown,game/characters?,O
+0x7100bab900,28,CCharClassFixRotationEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bab91c,12,CCharClassFixRotationEvent::refl_Equals,reflection,game/characters,O
 0x7100bab928,8,CCharClassFixRotationEvent::refl_Hash,reflection,game/characters,O
 0x7100bab930,28,CCharClassFixRotationEvent::refl_TypeOf,reflection,game/characters,O
@@ -3953,7 +3953,7 @@ address,size,name,name_source,subsystem,status
 0x7100babdc8,4,fn_7100babdc8,unknown,game/characters?,O
 0x7100babdcc,36,fn_7100babdcc,unknown,game/characters?,O
 0x7100babdf0,68,fn_7100babdf0,unknown,game/characters?,O
-0x7100babe34,28,fn_7100babe34,unknown,game/characters?,O
+0x7100babe34,28,CCharClassFlotingPropActingStopFlotationEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100babe50,12,CCharClassFlotingPropActingStopFlotationEvent::refl_Equals,reflection,game/characters,O
 0x7100babe5c,8,CCharClassFlotingPropActingStopFlotationEvent::refl_Hash,reflection,game/characters,O
 0x7100babe64,28,CCharClassFlotingPropActingStopFlotationEvent::refl_TypeOf,reflection,game/characters,O
@@ -3971,7 +3971,7 @@ address,size,name,name_source,subsystem,status
 0x7100bac354,4,fn_7100bac354,unknown,game/characters?,O
 0x7100bac358,36,fn_7100bac358,unknown,game/characters?,O
 0x7100bac37c,72,fn_7100bac37c,unknown,game/characters?,O
-0x7100bac3c4,28,fn_7100bac3c4,unknown,game/characters?,O
+0x7100bac3c4,28,CCharClassForceAIUpdateFXEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bac3e0,12,CCharClassForceAIUpdateFXEvent::refl_Equals,reflection,game/characters,O
 0x7100bac3ec,8,CCharClassForceAIUpdateFXEvent::refl_Hash,reflection,game/characters,O
 0x7100bac3f4,28,CCharClassForceAIUpdateFXEvent::refl_TypeOf,reflection,game/characters,O
@@ -3987,7 +3987,7 @@ address,size,name,name_source,subsystem,status
 0x7100bac75c,640,CCharClassForceChangeToSubareaEvent::refl_AddFields,reflection,game/characters,O
 0x7100bac9dc,388,CCharClassForceChangeToSubareaEvent::refl_InitClass,reflection,game/characters,O
 0x7100bacb60,216,fn_7100bacb60,unknown,game/characters?,O
-0x7100bacc38,28,fn_7100bacc38,unknown,game/characters?,O
+0x7100bacc38,28,CCharClassForceChangeToSubareaEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bacc54,124,fn_7100bacc54,unknown,game/characters?,O
 0x7100baccd0,132,fn_7100baccd0,unknown,game/characters?,O
 0x7100bacd54,12,CCharClassForceChangeToSubareaEvent::refl_Equals,reflection,game/characters,O
@@ -4006,7 +4006,7 @@ address,size,name,name_source,subsystem,status
 0x7100bad2fc,1904,CCharClassForceDisableSubareaEvent::refl_AddFields,reflection,game/characters,O
 0x7100bada6c,388,CCharClassForceDisableSubareaEvent::refl_InitClass,reflection,game/characters,O
 0x7100badbf0,488,CCharClassForceDisableSubareaEvent_ApplyDisableSubareaMask,inferred,game/characters?,O
-0x7100baddd8,28,fn_7100baddd8,unknown,game/characters?,O
+0x7100baddd8,28,CCharClassForceDisableSubareaEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100baddf4,124,fn_7100baddf4,unknown,game/characters?,O
 0x7100bade70,132,fn_7100bade70,unknown,game/characters?,O
 0x7100badef4,12,CCharClassForceDisableSubareaEvent::refl_Equals,reflection,game/characters,O
@@ -4025,7 +4025,7 @@ address,size,name,name_source,subsystem,status
 0x7100bae4cc,1904,CCharClassForceEnableSubareaEvent::refl_AddFields,reflection,game/characters,O
 0x7100baec3c,388,CCharClassForceEnableSubareaEvent::refl_InitClass,reflection,game/characters,O
 0x7100baedc0,488,CCharClassForceEnableSubareaEvent_EnableSelectedSubareaItems,inferred,game/characters?,O
-0x7100baefa8,28,fn_7100baefa8,unknown,game/characters?,O
+0x7100baefa8,28,CCharClassForceEnableSubareaEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100baefc4,124,fn_7100baefc4,unknown,game/characters?,O
 0x7100baf040,132,fn_7100baf040,unknown,game/characters?,O
 0x7100baf0c4,12,CCharClassForceEnableSubareaEvent::refl_Equals,reflection,game/characters,O
@@ -4046,7 +4046,7 @@ address,size,name,name_source,subsystem,status
 0x7100baf824,4,fn_7100baf824,unknown,game/characters?,O
 0x7100baf828,36,fn_7100baf828,unknown,game/characters?,O
 0x7100baf84c,76,fn_7100baf84c,unknown,game/characters?,O
-0x7100baf898,28,fn_7100baf898,unknown,game/characters?,O
+0x7100baf898,28,CCharClassFXCreateAndLinkAndNotifyAIEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100baf8b4,12,CCharClassFXCreateAndLinkAndNotifyAIEvent::refl_Equals,reflection,game/characters,O
 0x7100baf8c0,8,CCharClassFXCreateAndLinkAndNotifyAIEvent::refl_Hash,reflection,game/characters,O
 0x7100baf8c8,28,CCharClassFXCreateAndLinkAndNotifyAIEvent::refl_TypeOf,reflection,game/characters,O
@@ -4062,7 +4062,7 @@ address,size,name,name_source,subsystem,status
 0x7100bafe3c,4,CCharClassFXCreateAndLinkBaseEvent::refl_AddFields,reflection,game/characters,O
 0x7100bafe40,388,CCharClassFXCreateAndLinkBaseEvent::refl_InitClass,reflection,game/characters,O
 0x7100baffc4,32,fn_7100baffc4,unknown,game/characters?,O
-0x7100baffe4,28,fn_7100baffe4,unknown,game/characters?,O
+0x7100baffe4,28,CCharClassFXCreateAndLinkBaseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb0000,36,fn_7100bb0000,unknown,game/characters?,O
 0x7100bb0024,12,CCharClassFXCreateAndLinkBaseEvent::refl_Equals,reflection,game/characters,O
 0x7100bb0030,8,CCharClassFXCreateAndLinkBaseEvent::refl_Hash,reflection,game/characters,O
@@ -4080,7 +4080,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb138c,388,CCharClassFXCreateTrailEvent::refl_InitClass,reflection,game/characters,O
 0x7100bb1510,500,fn_7100bb1510,unknown,game/characters?,O
 0x7100bb1704,32,fn_7100bb1704,unknown,game/characters?,O
-0x7100bb1724,28,fn_7100bb1724,unknown,game/characters?,O
+0x7100bb1724,28,CCharClassFXCreateTrailEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb1740,280,fn_7100bb1740,unknown,game/characters?,O
 0x7100bb1858,36,fn_7100bb1858,unknown,game/characters?,O
 0x7100bb187c,12,CCharClassFXCreateTrailEvent::refl_Equals,reflection,game/characters,O
@@ -4102,7 +4102,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb2a04,268,fn_7100bb2a04,unknown,game/characters?,O
 0x7100bb2b10,36,fn_7100bb2b10,unknown,game/characters?,O
 0x7100bb2b34,212,fn_7100bb2b34,unknown,game/characters?,U
-0x7100bb2c08,28,fn_7100bb2c08,unknown,game/characters?,O
+0x7100bb2c08,28,CCharClassFXLinkEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb2c24,12,CCharClassFXLinkEvent::refl_Equals,reflection,game/characters,O
 0x7100bb2c30,8,CCharClassFXLinkEvent::refl_Hash,reflection,game/characters,O
 0x7100bb2c38,28,CCharClassFXLinkEvent::refl_TypeOf,reflection,game/characters,O
@@ -4121,7 +4121,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb34b8,124,fn_7100bb34b8,unknown,game/characters?,O
 0x7100bb3534,132,fn_7100bb3534,unknown,game/characters?,O
 0x7100bb35b8,92,fn_7100bb35b8,unknown,game/characters?,O
-0x7100bb3614,28,fn_7100bb3614,unknown,game/characters?,O
+0x7100bb3614,28,CCharClassFXPlayModelEffectAnim::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb3630,12,CCharClassFXPlayModelEffectAnim::refl_Equals,reflection,game/characters,O
 0x7100bb363c,8,CCharClassFXPlayModelEffectAnim::refl_Hash,reflection,game/characters,O
 0x7100bb3644,28,CCharClassFXPlayModelEffectAnim::refl_TypeOf,reflection,game/characters,O
@@ -4137,7 +4137,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb3b0c,4,CCharClassFXStopAllFXEvent::refl_AddFields,reflection,game/characters,O
 0x7100bb3b10,388,CCharClassFXStopAllFXEvent::refl_InitClass,reflection,game/characters,O
 0x7100bb3c94,32,fn_7100bb3c94,unknown,game/characters?,O
-0x7100bb3cb4,28,fn_7100bb3cb4,unknown,game/characters?,O
+0x7100bb3cb4,28,CCharClassFXStopAllFXEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb3cd0,36,fn_7100bb3cd0,unknown,game/characters?,O
 0x7100bb3cf4,12,CCharClassFXStopAllFXEvent::refl_Equals,reflection,game/characters,O
 0x7100bb3d00,8,CCharClassFXStopAllFXEvent::refl_Hash,reflection,game/characters,O
@@ -4157,7 +4157,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb4644,196,fn_7100bb4644,unknown,game/characters?,O
 0x7100bb4708,36,fn_7100bb4708,unknown,game/characters?,O
 0x7100bb472c,32,fn_7100bb472c,unknown,game/characters?,O
-0x7100bb474c,28,fn_7100bb474c,unknown,game/characters?,O
+0x7100bb474c,28,CCharClassFXStopMaterialTransitionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb4768,12,CCharClassFXStopMaterialTransitionEvent::refl_Equals,reflection,game/characters,O
 0x7100bb4774,8,CCharClassFXStopMaterialTransitionEvent::refl_Hash,reflection,game/characters,O
 0x7100bb477c,28,CCharClassFXStopMaterialTransitionEvent::refl_TypeOf,reflection,game/characters,O
@@ -4175,7 +4175,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb4fe8,124,fn_7100bb4fe8,unknown,game/characters?,O
 0x7100bb5064,132,fn_7100bb5064,unknown,game/characters?,O
 0x7100bb50e8,92,fn_7100bb50e8,unknown,game/characters?,O
-0x7100bb5144,28,fn_7100bb5144,unknown,game/characters?,O
+0x7100bb5144,28,CCharClassFXStopModelEffectAnim::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb5160,12,CCharClassFXStopModelEffectAnim::refl_Equals,reflection,game/characters,O
 0x7100bb516c,8,CCharClassFXStopModelEffectAnim::refl_Hash,reflection,game/characters,O
 0x7100bb5174,28,CCharClassFXStopModelEffectAnim::refl_TypeOf,reflection,game/characters,O
@@ -4193,7 +4193,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb58f8,124,fn_7100bb58f8,unknown,game/characters?,O
 0x7100bb5974,132,fn_7100bb5974,unknown,game/characters?,O
 0x7100bb59f8,104,fn_7100bb59f8,unknown,game/characters?,O
-0x7100bb5a60,28,fn_7100bb5a60,unknown,game/characters?,O
+0x7100bb5a60,28,CCharClassFXUnlinkEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb5a7c,12,CCharClassFXUnlinkEvent::refl_Equals,reflection,game/characters,O
 0x7100bb5a88,8,CCharClassFXUnlinkEvent::refl_Hash,reflection,game/characters,O
 0x7100bb5a90,28,CCharClassFXUnlinkEvent::refl_TypeOf,reflection,game/characters,O
@@ -4211,7 +4211,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb60e4,4,fn_7100bb60e4,unknown,game/characters?,O
 0x7100bb60e8,36,fn_7100bb60e8,unknown,game/characters?,O
 0x7100bb610c,44,fn_7100bb610c,unknown,game/characters?,O
-0x7100bb6138,28,fn_7100bb6138,unknown,game/characters?,O
+0x7100bb6138,28,CCharClassGeneratorActivatedNotificationEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb6154,12,CCharClassGeneratorActivatedNotificationEvent::refl_Equals,reflection,game/characters,O
 0x7100bb6160,8,CCharClassGeneratorActivatedNotificationEvent::refl_Hash,reflection,game/characters,O
 0x7100bb6168,28,CCharClassGeneratorActivatedNotificationEvent::refl_TypeOf,reflection,game/characters,O
@@ -4229,7 +4229,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb6720,4,fn_7100bb6720,unknown,game/characters?,O
 0x7100bb6724,36,fn_7100bb6724,unknown,game/characters?,O
 0x7100bb6748,36,fn_7100bb6748,unknown,game/characters?,O
-0x7100bb676c,28,fn_7100bb676c,unknown,game/characters?,O
+0x7100bb676c,28,CCharClassHideAreaNameEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb6788,12,CCharClassHideAreaNameEvent::refl_Equals,reflection,game/characters,O
 0x7100bb6794,8,CCharClassHideAreaNameEvent::refl_Hash,reflection,game/characters,O
 0x7100bb679c,28,CCharClassHideAreaNameEvent::refl_TypeOf,reflection,game/characters,O
@@ -4247,7 +4247,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb6cb4,4,fn_7100bb6cb4,unknown,game/characters?,O
 0x7100bb6cb8,36,fn_7100bb6cb8,unknown,game/characters?,O
 0x7100bb6cdc,24,fn_7100bb6cdc,unknown,game/characters?,O
-0x7100bb6cf4,28,fn_7100bb6cf4,unknown,game/characters?,O
+0x7100bb6cf4,28,CCharClassHideProtectorEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb6d10,12,CCharClassHideProtectorEvent::refl_Equals,reflection,game/characters,O
 0x7100bb6d1c,8,CCharClassHideProtectorEvent::refl_Hash,reflection,game/characters,O
 0x7100bb6d24,28,CCharClassHideProtectorEvent::refl_TypeOf,reflection,game/characters,O
@@ -4263,7 +4263,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb708c,324,CCharClassHideMessageEvent::refl_AddFields,reflection,game/characters,O
 0x7100bb71d0,388,CCharClassHideMessageEvent::refl_InitClass,reflection,game/characters,O
 0x7100bb7354,40,fn_7100bb7354,unknown,game/characters?,O
-0x7100bb737c,28,fn_7100bb737c,unknown,game/characters?,O
+0x7100bb737c,28,CCharClassHideMessageEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb7398,36,fn_7100bb7398,unknown,game/characters?,O
 0x7100bb73bc,12,CCharClassHideMessageEvent::refl_Equals,reflection,game/characters,O
 0x7100bb73c8,8,CCharClassHideMessageEvent::refl_Hash,reflection,game/characters,O
@@ -4280,7 +4280,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb773c,208,CCharClassHUDSetForceVisibilityStateEvent::refl_AddFields,reflection,game/characters,O
 0x7100bb780c,388,CCharClassHUDSetForceVisibilityStateEvent::refl_InitClass,reflection,game/characters,O
 0x7100bb7990,64,fn_7100bb7990,unknown,game/characters?,O
-0x7100bb79d0,28,fn_7100bb79d0,unknown,game/characters?,O
+0x7100bb79d0,28,CCharClassHUDSetForceVisibilityStateEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb79ec,36,fn_7100bb79ec,unknown,game/characters?,O
 0x7100bb7a10,12,CCharClassHUDSetForceVisibilityStateEvent::refl_Equals,reflection,game/characters,O
 0x7100bb7a1c,8,CCharClassHUDSetForceVisibilityStateEvent::refl_Hash,reflection,game/characters,O
@@ -4299,7 +4299,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb8018,4,fn_7100bb8018,unknown,game/characters?,O
 0x7100bb801c,36,fn_7100bb801c,unknown,game/characters?,O
 0x7100bb8040,144,fn_7100bb8040,unknown,game/characters?,O
-0x7100bb80d0,28,fn_7100bb80d0,unknown,game/characters?,O
+0x7100bb80d0,28,CCharClassHydrogigaSetZiplinesRailEnabledEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb80ec,12,CCharClassHydrogigaSetZiplinesRailEnabledEvent::refl_Equals,reflection,game/characters,O
 0x7100bb80f8,8,CCharClassHydrogigaSetZiplinesRailEnabledEvent::refl_Hash,reflection,game/characters,O
 0x7100bb8100,28,CCharClassHydrogigaSetZiplinesRailEnabledEvent::refl_TypeOf,reflection,game/characters,O
@@ -4317,7 +4317,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb8614,4,fn_7100bb8614,unknown,game/characters?,O
 0x7100bb8618,36,fn_7100bb8618,unknown,game/characters?,O
 0x7100bb863c,92,fn_7100bb863c,unknown,game/characters?,O
-0x7100bb8698,28,fn_7100bb8698,unknown,game/characters?,O
+0x7100bb8698,28,CCharClassInfesterBallResetRotationEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb86b4,12,CCharClassInfesterBallResetRotationEvent::refl_Equals,reflection,game/characters,O
 0x7100bb86c0,8,CCharClassInfesterBallResetRotationEvent::refl_Hash,reflection,game/characters,O
 0x7100bb86c8,28,CCharClassInfesterBallResetRotationEvent::refl_TypeOf,reflection,game/characters,O
@@ -4335,7 +4335,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb8c7c,4,fn_7100bb8c7c,unknown,game/characters?,O
 0x7100bb8c80,36,fn_7100bb8c80,unknown,game/characters?,O
 0x7100bb8ca4,128,fn_7100bb8ca4,unknown,game/characters?,O
-0x7100bb8d24,28,fn_7100bb8d24,unknown,game/characters?,O
+0x7100bb8d24,28,CCharClassInfesterLaunchBallEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb8d40,12,CCharClassInfesterLaunchBallEvent::refl_Equals,reflection,game/characters,O
 0x7100bb8d4c,8,CCharClassInfesterLaunchBallEvent::refl_Hash,reflection,game/characters,O
 0x7100bb8d54,28,CCharClassInfesterLaunchBallEvent::refl_TypeOf,reflection,game/characters,O
@@ -4353,7 +4353,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb9264,4,fn_7100bb9264,unknown,game/characters?,O
 0x7100bb9268,36,fn_7100bb9268,unknown,game/characters?,O
 0x7100bb928c,92,fn_7100bb928c,unknown,game/characters?,O
-0x7100bb92e8,28,fn_7100bb92e8,unknown,game/characters?,O
+0x7100bb92e8,28,CCharClassKraidCheckDeadInGrabEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb9304,12,CCharClassKraidCheckDeadInGrabEvent::refl_Equals,reflection,game/characters,O
 0x7100bb9310,8,CCharClassKraidCheckDeadInGrabEvent::refl_Hash,reflection,game/characters,O
 0x7100bb9318,28,CCharClassKraidCheckDeadInGrabEvent::refl_TypeOf,reflection,game/characters,O
@@ -4371,7 +4371,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb9804,4,fn_7100bb9804,unknown,game/characters?,O
 0x7100bb9808,36,fn_7100bb9808,unknown,game/characters?,O
 0x7100bb982c,92,fn_7100bb982c,unknown,game/characters?,O
-0x7100bb9888,28,fn_7100bb9888,unknown,game/characters?,O
+0x7100bb9888,28,CCharClassKraidLaunchDeathCutsceneEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb98a4,12,CCharClassKraidLaunchDeathCutsceneEvent::refl_Equals,reflection,game/characters,O
 0x7100bb98b0,8,CCharClassKraidLaunchDeathCutsceneEvent::refl_Hash,reflection,game/characters,O
 0x7100bb98b8,28,CCharClassKraidLaunchDeathCutsceneEvent::refl_TypeOf,reflection,game/characters,O
@@ -4389,7 +4389,7 @@ address,size,name,name_source,subsystem,status
 0x7100bb9da4,4,fn_7100bb9da4,unknown,game/characters?,O
 0x7100bb9da8,36,fn_7100bb9da8,unknown,game/characters?,O
 0x7100bb9dcc,100,fn_7100bb9dcc,unknown,game/characters?,O
-0x7100bb9e30,28,fn_7100bb9e30,unknown,game/characters?,O
+0x7100bb9e30,28,CCharClassKraidMoveDownZiplineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bb9e4c,12,CCharClassKraidMoveDownZiplineEvent::refl_Equals,reflection,game/characters,O
 0x7100bb9e58,8,CCharClassKraidMoveDownZiplineEvent::refl_Hash,reflection,game/characters,O
 0x7100bb9e60,28,CCharClassKraidMoveDownZiplineEvent::refl_TypeOf,reflection,game/characters,O
@@ -4407,7 +4407,7 @@ address,size,name,name_source,subsystem,status
 0x7100bba460,4,fn_7100bba460,unknown,game/characters?,O
 0x7100bba464,36,fn_7100bba464,unknown,game/characters?,O
 0x7100bba488,112,fn_7100bba488,unknown,game/characters?,O
-0x7100bba4f8,28,fn_7100bba4f8,unknown,game/characters?,O
+0x7100bba4f8,28,CCharClassKraidSetOpenMouthFactorEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bba514,12,CCharClassKraidSetOpenMouthFactorEvent::refl_Equals,reflection,game/characters,O
 0x7100bba520,8,CCharClassKraidSetOpenMouthFactorEvent::refl_Hash,reflection,game/characters,O
 0x7100bba528,28,CCharClassKraidSetOpenMouthFactorEvent::refl_TypeOf,reflection,game/characters,O
@@ -4425,7 +4425,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbaa34,4,fn_7100bbaa34,unknown,game/characters?,O
 0x7100bbaa38,36,fn_7100bbaa38,unknown,game/characters?,O
 0x7100bbaa5c,148,fn_7100bbaa5c,unknown,game/characters?,O
-0x7100bbaaf0,28,fn_7100bbaaf0,unknown,game/characters?,O
+0x7100bbaaf0,28,CharClassLaunchKraidMorphballGrabEvent::refl_GetDynamicClass,reflection,game/characters?,O
 0x7100bbab0c,12,CharClassLaunchKraidMorphballGrabEvent::refl_Equals,reflection,game/characters?,O
 0x7100bbab18,8,CharClassLaunchKraidMorphballGrabEvent::refl_Hash,reflection,game/characters?,O
 0x7100bbab20,28,CharClassLaunchKraidMorphballGrabEvent::refl_TypeOf,reflection,game/characters?,O
@@ -4443,7 +4443,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbb490,124,fn_7100bbb490,unknown,game/characters?,O
 0x7100bbb50c,132,fn_7100bbb50c,unknown,game/characters?,O
 0x7100bbb590,124,fn_7100bbb590,unknown,game/characters?,O
-0x7100bbb60c,28,fn_7100bbb60c,unknown,game/characters?,O
+0x7100bbb60c,28,CCharClassLightingAttParamsEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbb628,12,CCharClassLightingAttParamsEvent::refl_Equals,reflection,game/characters,O
 0x7100bbb634,8,CCharClassLightingAttParamsEvent::refl_Hash,reflection,game/characters,O
 0x7100bbb63c,28,CCharClassLightingAttParamsEvent::refl_TypeOf,reflection,game/characters,O
@@ -4461,7 +4461,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbbedc,124,fn_7100bbbedc,unknown,game/characters?,O
 0x7100bbbf58,132,fn_7100bbbf58,unknown,game/characters?,O
 0x7100bbbfdc,96,fn_7100bbbfdc,unknown,game/characters?,O
-0x7100bbc03c,28,fn_7100bbc03c,unknown,game/characters?,O
+0x7100bbc03c,28,CCharClassLightingSetCastShadowsEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbc058,12,CCharClassLightingSetCastShadowsEvent::refl_Equals,reflection,game/characters,O
 0x7100bbc064,8,CCharClassLightingSetCastShadowsEvent::refl_Hash,reflection,game/characters,O
 0x7100bbc06c,28,CCharClassLightingSetCastShadowsEvent::refl_TypeOf,reflection,game/characters,O
@@ -4479,7 +4479,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbc9a8,124,fn_7100bbc9a8,unknown,game/characters?,O
 0x7100bbca24,132,fn_7100bbca24,unknown,game/characters?,O
 0x7100bbcaa8,96,fn_7100bbcaa8,unknown,game/characters?,O
-0x7100bbcb08,28,fn_7100bbcb08,unknown,game/characters?,O
+0x7100bbcb08,28,CCharClassLightingSetIntensityEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbcb24,12,CCharClassLightingSetIntensityEvent::refl_Equals,reflection,game/characters,O
 0x7100bbcb30,8,CCharClassLightingSetIntensityEvent::refl_Hash,reflection,game/characters,O
 0x7100bbcb38,28,CCharClassLightingSetIntensityEvent::refl_TypeOf,reflection,game/characters,O
@@ -4497,7 +4497,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbd650,124,fn_7100bbd650,unknown,game/characters?,O
 0x7100bbd6cc,132,fn_7100bbd6cc,unknown,game/characters?,O
 0x7100bbd750,124,fn_7100bbd750,unknown,game/characters?,O
-0x7100bbd7cc,28,fn_7100bbd7cc,unknown,game/characters?,O
+0x7100bbd7cc,28,CCharClassLightingSetColorEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbd7e8,12,CCharClassLightingSetColorEvent::refl_Equals,reflection,game/characters,O
 0x7100bbd7f4,8,CCharClassLightingSetColorEvent::refl_Hash,reflection,game/characters,O
 0x7100bbd7fc,28,CCharClassLightingSetColorEvent::refl_TypeOf,reflection,game/characters,O
@@ -4515,7 +4515,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbe0bc,124,fn_7100bbe0bc,unknown,game/characters?,O
 0x7100bbe138,132,fn_7100bbe138,unknown,game/characters?,O
 0x7100bbe1bc,96,fn_7100bbe1bc,unknown,game/characters?,O
-0x7100bbe21c,28,fn_7100bbe21c,unknown,game/characters?,O
+0x7100bbe21c,28,CCharClassLightingSetEnableEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbe238,12,CCharClassLightingSetEnableEvent::refl_Equals,reflection,game/characters,O
 0x7100bbe244,8,CCharClassLightingSetEnableEvent::refl_Hash,reflection,game/characters,O
 0x7100bbe24c,28,CCharClassLightingSetEnableEvent::refl_TypeOf,reflection,game/characters,O
@@ -4533,7 +4533,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbeb88,124,fn_7100bbeb88,unknown,game/characters?,O
 0x7100bbec04,132,fn_7100bbec04,unknown,game/characters?,O
 0x7100bbec88,100,fn_7100bbec88,unknown,game/characters?,O
-0x7100bbecec,28,fn_7100bbecec,unknown,game/characters?,O
+0x7100bbecec,28,CCharClassLightingSetPosOffsetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbed08,12,CCharClassLightingSetPosOffsetEvent::refl_Equals,reflection,game/characters,O
 0x7100bbed14,8,CCharClassLightingSetPosOffsetEvent::refl_Hash,reflection,game/characters,O
 0x7100bbed1c,28,CCharClassLightingSetPosOffsetEvent::refl_TypeOf,reflection,game/characters,O
@@ -4551,7 +4551,7 @@ address,size,name,name_source,subsystem,status
 0x7100bbf6b8,124,fn_7100bbf6b8,unknown,game/characters?,O
 0x7100bbf734,132,fn_7100bbf734,unknown,game/characters?,O
 0x7100bbf7b8,100,fn_7100bbf7b8,unknown,game/characters?,O
-0x7100bbf81c,28,fn_7100bbf81c,unknown,game/characters?,O
+0x7100bbf81c,28,CCharClassLightingSetRotOffsetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bbf838,12,CCharClassLightingSetRotOffsetEvent::refl_Equals,reflection,game/characters,O
 0x7100bbf844,8,CCharClassLightingSetRotOffsetEvent::refl_Hash,reflection,game/characters,O
 0x7100bbf84c,28,CCharClassLightingSetRotOffsetEvent::refl_TypeOf,reflection,game/characters,O
@@ -4569,7 +4569,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc013c,124,fn_7100bc013c,unknown,game/characters?,O
 0x7100bc01b8,132,fn_7100bc01b8,unknown,game/characters?,O
 0x7100bc023c,96,fn_7100bc023c,unknown,game/characters?,O
-0x7100bc029c,28,fn_7100bc029c,unknown,game/characters?,O
+0x7100bc029c,28,CCharClassLightingSetUseSpecularEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc02b8,12,CCharClassLightingSetUseSpecularEvent::refl_Equals,reflection,game/characters,O
 0x7100bc02c4,8,CCharClassLightingSetUseSpecularEvent::refl_Hash,reflection,game/characters,O
 0x7100bc02cc,28,CCharClassLightingSetUseSpecularEvent::refl_TypeOf,reflection,game/characters,O
@@ -4587,7 +4587,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc0b0c,4,fn_7100bc0b0c,unknown,game/characters?,O
 0x7100bc0b10,36,fn_7100bc0b10,unknown,game/characters?,O
 0x7100bc0b34,88,fn_7100bc0b34,unknown,game/characters?,O
-0x7100bc0b8c,28,fn_7100bc0b8c,unknown,game/characters?,O
+0x7100bc0b8c,28,CCharClassMagnetHuskSetBreakableEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc0ba8,12,CCharClassMagnetHuskSetBreakableEvent::refl_Equals,reflection,game/characters,O
 0x7100bc0bb4,8,CCharClassMagnetHuskSetBreakableEvent::refl_Hash,reflection,game/characters,O
 0x7100bc0bbc,28,CCharClassMagnetHuskSetBreakableEvent::refl_TypeOf,reflection,game/characters,O
@@ -4605,7 +4605,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc10b8,4,fn_7100bc10b8,unknown,game/characters?,O
 0x7100bc10bc,36,fn_7100bc10bc,unknown,game/characters?,O
 0x7100bc10e0,92,fn_7100bc10e0,unknown,game/characters?,O
-0x7100bc113c,28,fn_7100bc113c,unknown,game/characters?,O
+0x7100bc113c,28,CCharClassMagnetSurfaceTransitionCompletedEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc1158,12,CCharClassMagnetSurfaceTransitionCompletedEvent::refl_Equals,reflection,game/characters,O
 0x7100bc1164,8,CCharClassMagnetSurfaceTransitionCompletedEvent::refl_Hash,reflection,game/characters,O
 0x7100bc116c,28,CCharClassMagnetSurfaceTransitionCompletedEvent::refl_TypeOf,reflection,game/characters,O
@@ -4624,7 +4624,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc1658,36,fn_7100bc1658,unknown,game/characters?,O
 0x7100bc167c,40,fn_7100bc167c,unknown,game/characters?,O
 0x7100bc16a4,220,fn_7100bc16a4,unknown,game/characters?,O
-0x7100bc1780,28,fn_7100bc1780,unknown,game/characters?,O
+0x7100bc1780,28,CCharClassMapRoomDownloadMapNotificationEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc179c,12,CCharClassMapRoomDownloadMapNotificationEvent::refl_Equals,reflection,game/characters,O
 0x7100bc17a8,8,CCharClassMapRoomDownloadMapNotificationEvent::refl_Hash,reflection,game/characters,O
 0x7100bc17b0,28,CCharClassMapRoomDownloadMapNotificationEvent::refl_TypeOf,reflection,game/characters,O
@@ -4642,7 +4642,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc1f48,4,fn_7100bc1f48,unknown,game/characters?,O
 0x7100bc1f4c,36,fn_7100bc1f4c,unknown,game/characters?,O
 0x7100bc1f70,92,fn_7100bc1f70,unknown,game/characters?,O
-0x7100bc1fcc,28,fn_7100bc1fcc,unknown,game/characters?,O
+0x7100bc1fcc,28,CCharClassMuteMusicTrackEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc1fe8,12,CCharClassMuteMusicTrackEvent::refl_Equals,reflection,game/characters,O
 0x7100bc1ff4,8,CCharClassMuteMusicTrackEvent::refl_Hash,reflection,game/characters,O
 0x7100bc1ffc,28,CCharClassMuteMusicTrackEvent::refl_TypeOf,reflection,game/characters,O
@@ -4660,7 +4660,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc2544,4,fn_7100bc2544,unknown,game/characters?,O
 0x7100bc2548,36,fn_7100bc2548,unknown,game/characters?,O
 0x7100bc256c,76,fn_7100bc256c,unknown,game/characters?,O
-0x7100bc25b8,28,fn_7100bc25b8,unknown,game/characters?,O
+0x7100bc25b8,28,CCharClassNailongChangeDirEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc25d4,12,CCharClassNailongChangeDirEvent::refl_Equals,reflection,game/characters,O
 0x7100bc25e0,8,CCharClassNailongChangeDirEvent::refl_Hash,reflection,game/characters,O
 0x7100bc25e8,28,CCharClassNailongChangeDirEvent::refl_TypeOf,reflection,game/characters,O
@@ -4678,7 +4678,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc2b9c,4,fn_7100bc2b9c,unknown,game/characters?,O
 0x7100bc2ba0,36,fn_7100bc2ba0,unknown,game/characters?,O
 0x7100bc2bc4,84,fn_7100bc2bc4,unknown,game/characters?,O
-0x7100bc2c18,28,fn_7100bc2c18,unknown,game/characters?,O
+0x7100bc2c18,28,CCharClassPickAllItemsEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc2c34,12,CCharClassPickAllItemsEvent::refl_Equals,reflection,game/characters,O
 0x7100bc2c40,8,CCharClassPickAllItemsEvent::refl_Hash,reflection,game/characters,O
 0x7100bc2c48,28,CCharClassPickAllItemsEvent::refl_TypeOf,reflection,game/characters,O
@@ -4694,7 +4694,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc2fdc,4,CCharClassPlayAudioPresetEvent::refl_AddFields,reflection,game/characters,O
 0x7100bc2fe0,388,CCharClassPlayAudioPresetEvent::refl_InitClass,reflection,game/characters,O
 0x7100bc3164,420,CCharClassPlayAudioPresetEvent_ResolveAndPlayPresetOnOwner,inferred,game/characters?,O
-0x7100bc3308,28,fn_7100bc3308,unknown,game/characters?,O
+0x7100bc3308,28,CCharClassPlayAudioPresetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc3324,36,fn_7100bc3324,unknown,game/characters?,O
 0x7100bc3348,4,fn_7100bc3348,unknown,game/characters?,O
 0x7100bc334c,320,fn_7100bc334c,unknown,game/characters?,O
@@ -4715,7 +4715,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc3c58,4,CCharClassPlayAudioPresetWithMaterialEvent::refl_AddFields,reflection,game/characters,O
 0x7100bc3c5c,388,CCharClassPlayAudioPresetWithMaterialEvent::refl_InitClass,reflection,game/characters,O
 0x7100bc3de0,440,CCharClassPlayAudioPresetWithMaterialEvent_ResolveAndPlayPreset,inferred,game/characters?,O
-0x7100bc3f98,28,fn_7100bc3f98,unknown,game/characters?,O
+0x7100bc3f98,28,CCharClassPlayAudioPresetWithMaterialEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc3fb4,36,fn_7100bc3fb4,unknown,game/characters?,O
 0x7100bc3fd8,12,CCharClassPlayAudioPresetWithMaterialEvent::refl_Equals,reflection,game/characters,O
 0x7100bc3fe4,8,CCharClassPlayAudioPresetWithMaterialEvent::refl_Hash,reflection,game/characters,O
@@ -4734,7 +4734,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc4c0c,124,fn_7100bc4c0c,unknown,game/characters?,O
 0x7100bc4c88,132,fn_7100bc4c88,unknown,game/characters?,O
 0x7100bc4d0c,100,CCharClassPlayCaptionVoiceEvent_PlayCaptionVoice,inferred,game/characters?,O
-0x7100bc4d70,28,fn_7100bc4d70,unknown,game/characters?,O
+0x7100bc4d70,28,CCharClassPlayCaptionVoiceEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc4d8c,12,CCharClassPlayCaptionVoiceEvent::refl_Equals,reflection,game/characters,O
 0x7100bc4d98,8,CCharClassPlayCaptionVoiceEvent::refl_Hash,reflection,game/characters,O
 0x7100bc4da0,28,CCharClassPlayCaptionVoiceEvent::refl_TypeOf,reflection,game/characters,O
@@ -4752,7 +4752,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc56d8,196,fn_7100bc56d8,unknown,game/characters?,O
 0x7100bc579c,36,fn_7100bc579c,unknown,game/characters?,O
 0x7100bc57c0,152,CCharClassPlayEntityTimelineEvent_FindEntityAndPlayTimeline,inferred,game/characters?,O
-0x7100bc5858,28,fn_7100bc5858,unknown,game/characters?,O
+0x7100bc5858,28,CCharClassPlayEntityTimelineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc5874,12,CCharClassPlayEntityTimelineEvent::refl_Equals,reflection,game/characters,O
 0x7100bc5880,8,CCharClassPlayEntityTimelineEvent::refl_Hash,reflection,game/characters,O
 0x7100bc5888,28,CCharClassPlayEntityTimelineEvent::refl_TypeOf,reflection,game/characters,O
@@ -4768,7 +4768,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc5e6c,468,CCharClassPlayPlayerTimelineEvent::refl_AddFields,reflection,game/characters,O
 0x7100bc6040,388,CCharClassPlayPlayerTimelineEvent::refl_InitClass,reflection,game/characters,O
 0x7100bc61c4,364,CCharClassPlayPlayerTimelineEvent_PlayTimelineOnPlayer,inferred,game/characters?,O
-0x7100bc6330,28,fn_7100bc6330,unknown,game/characters?,O
+0x7100bc6330,28,CCharClassPlayPlayerTimelineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc634c,124,fn_7100bc634c,unknown,game/characters?,O
 0x7100bc63c8,132,fn_7100bc63c8,unknown,game/characters?,O
 0x7100bc644c,12,CCharClassPlayPlayerTimelineEvent::refl_Equals,reflection,game/characters,O
@@ -4789,7 +4789,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc7628,452,CCharClassPlayRandomTimelineEvent_PlayRandomTimeline,inferred,game/characters?,O
 0x7100bc77ec,332,CCharClassPlayRandomTimelineEvent_CheckPlayOnly,inferred,game/characters?,O
 0x7100bc7938,220,fn_7100bc7938,unknown,game/characters?,O
-0x7100bc7a14,28,fn_7100bc7a14,unknown,game/characters?,O
+0x7100bc7a14,28,CCharClassPlayRandomTimelineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc7a30,628,fn_7100bc7a30,unknown,game/characters?,O
 0x7100bc7ca4,36,fn_7100bc7ca4,unknown,game/characters?,O
 0x7100bc7cc8,12,CCharClassPlayRandomTimelineEvent::refl_Equals,reflection,game/characters,O
@@ -4810,7 +4810,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc8bcc,388,CCharClassPlayTimelineEvent::refl_InitClass,reflection,game/characters,O
 0x7100bc8d50,312,CCharClassPlayTimelineEvent_PlayNamedTimelineOnActor,inferred,game/characters?,O
 0x7100bc8e88,332,fn_7100bc8e88,unknown,game/characters?,O
-0x7100bc8fd4,28,fn_7100bc8fd4,unknown,game/characters?,O
+0x7100bc8fd4,28,CCharClassPlayTimelineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bc8ff0,124,fn_7100bc8ff0,unknown,game/characters?,O
 0x7100bc906c,132,fn_7100bc906c,unknown,game/characters?,O
 0x7100bc90f0,12,CCharClassPlayTimelineEvent::refl_Equals,reflection,game/characters,O
@@ -4830,7 +4830,7 @@ address,size,name,name_source,subsystem,status
 0x7100bc9b88,388,CCharClassPlayTimelineEventByPlayerSuit::refl_InitClass,reflection,game/characters,O
 0x7100bc9d0c,644,CCharClassPlayTimelineEventByPlayerSuit_PlayTimelineOfBestOwnedSuit,inferred,game/characters?,O
 0x7100bc9f90,332,fn_7100bc9f90,unknown,game/characters?,O
-0x7100bca0dc,28,fn_7100bca0dc,unknown,game/characters?,O
+0x7100bca0dc,28,CCharClassPlayTimelineEventByPlayerSuit::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bca0f8,340,fn_7100bca0f8,unknown,game/characters?,O
 0x7100bca24c,36,fn_7100bca24c,unknown,game/characters?,O
 0x7100bca270,12,CCharClassPlayTimelineEventByPlayerSuit::refl_Equals,reflection,game/characters,O
@@ -4851,7 +4851,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcaf3c,124,fn_7100bcaf3c,unknown,game/characters?,O
 0x7100bcafb8,132,fn_7100bcafb8,unknown,game/characters?,O
 0x7100bcb03c,140,fn_7100bcb03c,unknown,game/characters?,O
-0x7100bcb0c8,28,fn_7100bcb0c8,unknown,game/characters?,O
+0x7100bcb0c8,28,CCharClassPopSetupEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcb0e4,12,CCharClassPopSetupEvent::refl_Equals,reflection,game/characters,O
 0x7100bcb0f0,8,CCharClassPopSetupEvent::refl_Hash,reflection,game/characters,O
 0x7100bcb0f8,28,CCharClassPopSetupEvent::refl_TypeOf,reflection,game/characters,O
@@ -4869,7 +4869,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcba30,124,fn_7100bcba30,unknown,game/characters?,O
 0x7100bcbaac,132,fn_7100bcbaac,unknown,game/characters?,O
 0x7100bcbb30,140,fn_7100bcbb30,unknown,game/characters?,O
-0x7100bcbbbc,28,fn_7100bcbbbc,unknown,game/characters?,O
+0x7100bcbbbc,28,CCharClassPushSetupEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcbbd8,12,CCharClassPushSetupEvent::refl_Equals,reflection,game/characters,O
 0x7100bcbbe4,8,CCharClassPushSetupEvent::refl_Hash,reflection,game/characters,O
 0x7100bcbbec,28,CCharClassPushSetupEvent::refl_TypeOf,reflection,game/characters,O
@@ -4887,7 +4887,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcc2a4,4,fn_7100bcc2a4,unknown,game/characters?,O
 0x7100bcc2a8,36,fn_7100bcc2a8,unknown,game/characters?,O
 0x7100bcc2cc,236,fn_7100bcc2cc,unknown,game/characters?,O
-0x7100bcc3b8,28,fn_7100bcc3b8,unknown,game/characters?,O
+0x7100bcc3b8,28,CCharClassRecalculatePathEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcc3d4,12,CCharClassRecalculatePathEvent::refl_Equals,reflection,game/characters,O
 0x7100bcc3e0,8,CCharClassRecalculatePathEvent::refl_Hash,reflection,game/characters,O
 0x7100bcc3e8,28,CCharClassRecalculatePathEvent::refl_TypeOf,reflection,game/characters,O
@@ -4905,7 +4905,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcc8d4,4,fn_7100bcc8d4,unknown,game/characters?,O
 0x7100bcc8d8,36,fn_7100bcc8d8,unknown,game/characters?,O
 0x7100bcc8fc,28,fn_7100bcc8fc,unknown,game/characters?,O
-0x7100bcc918,28,fn_7100bcc918,unknown,game/characters?,O
+0x7100bcc918,28,CCharClassRecalculateTweakAttackPlayRatePresetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcc934,12,CCharClassRecalculateTweakAttackPlayRatePresetEvent::refl_Equals,reflection,game/characters,O
 0x7100bcc940,8,CCharClassRecalculateTweakAttackPlayRatePresetEvent::refl_Hash,reflection,game/characters,O
 0x7100bcc948,28,CCharClassRecalculateTweakAttackPlayRatePresetEvent::refl_TypeOf,reflection,game/characters,O
@@ -4923,7 +4923,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcce34,4,fn_7100bcce34,unknown,game/characters?,O
 0x7100bcce38,36,fn_7100bcce38,unknown,game/characters?,O
 0x7100bcce5c,320,fn_7100bcce5c,unknown,game/characters?,O
-0x7100bccf9c,28,fn_7100bccf9c,unknown,game/characters?,O
+0x7100bccf9c,28,CCharClassDissolveFanMudEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bccfb8,12,CCharClassDissolveFanMudEvent::refl_Equals,reflection,game/characters,O
 0x7100bccfc4,8,CCharClassDissolveFanMudEvent::refl_Hash,reflection,game/characters,O
 0x7100bccfcc,28,CCharClassDissolveFanMudEvent::refl_TypeOf,reflection,game/characters,O
@@ -4941,7 +4941,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcd4b4,4,fn_7100bcd4b4,unknown,game/characters?,O
 0x7100bcd4b8,36,fn_7100bcd4b8,unknown,game/characters?,O
 0x7100bcd4dc,24,fn_7100bcd4dc,unknown,game/characters?,O
-0x7100bcd4f4,28,fn_7100bcd4f4,unknown,game/characters?,O
+0x7100bcd4f4,28,CCharClassRemoveBossMusicPresetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcd510,12,CCharClassRemoveBossMusicPresetEvent::refl_Equals,reflection,game/characters,O
 0x7100bcd51c,8,CCharClassRemoveBossMusicPresetEvent::refl_Hash,reflection,game/characters,O
 0x7100bcd524,28,CCharClassRemoveBossMusicPresetEvent::refl_TypeOf,reflection,game/characters,O
@@ -4959,7 +4959,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcda14,4,fn_7100bcda14,unknown,game/characters?,O
 0x7100bcda18,36,fn_7100bcda18,unknown,game/characters?,O
 0x7100bcda3c,312,CCharClassRestoreFanMudEvent_SetRestoreOnFanCooldownTimeline,inferred,game/characters?,O
-0x7100bcdb74,28,fn_7100bcdb74,unknown,game/characters?,O
+0x7100bcdb74,28,CCharClassRestoreFanMudEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcdb90,12,CCharClassRestoreFanMudEvent::refl_Equals,reflection,game/characters,O
 0x7100bcdb9c,8,CCharClassRestoreFanMudEvent::refl_Hash,reflection,game/characters,O
 0x7100bcdba4,28,CCharClassRestoreFanMudEvent::refl_TypeOf,reflection,game/characters,O
@@ -4979,7 +4979,7 @@ address,size,name,name_source,subsystem,status
 0x7100bce430,4,fn_7100bce430,unknown,game/characters?,O
 0x7100bce434,36,fn_7100bce434,unknown,game/characters?,O
 0x7100bce458,140,fn_7100bce458,unknown,game/characters?,O
-0x7100bce4e4,28,fn_7100bce4e4,unknown,game/characters?,O
+0x7100bce4e4,28,CharClassSakaiModifyShieldEvent::refl_GetDynamicClass,reflection,game/characters?,O
 0x7100bce500,12,fn_7100bce500,unknown,game/characters?,O
 0x7100bce50c,12,fn_7100bce50c,unknown,game/characters?,O
 0x7100bce518,20,base::reflection::ValueOps<EShieldAction>::Equals,reflection,engine/reflection,O
@@ -5008,7 +5008,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcec94,4,fn_7100bcec94,unknown,game/characters?,O
 0x7100bcec98,36,fn_7100bcec98,unknown,game/characters?,O
 0x7100bcecbc,112,fn_7100bcecbc,unknown,game/characters?,O
-0x7100bced2c,28,fn_7100bced2c,unknown,game/characters?,O
+0x7100bced2c,28,CCharClassScorpiusSetTailDefaultMovementEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bced48,12,CCharClassScorpiusSetTailDefaultMovementEvent::refl_Equals,reflection,game/characters,O
 0x7100bced54,8,CCharClassScorpiusSetTailDefaultMovementEvent::refl_Hash,reflection,game/characters,O
 0x7100bced5c,28,CCharClassScorpiusSetTailDefaultMovementEvent::refl_TypeOf,reflection,game/characters,O
@@ -5026,7 +5026,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcf274,4,fn_7100bcf274,unknown,game/characters?,O
 0x7100bcf278,36,fn_7100bcf278,unknown,game/characters?,O
 0x7100bcf29c,88,fn_7100bcf29c,unknown,game/characters?,O
-0x7100bcf2f4,28,fn_7100bcf2f4,unknown,game/characters?,O
+0x7100bcf2f4,28,CCharClassScorpiusSpikeBallPrickFailEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bcf310,12,CCharClassScorpiusSpikeBallPrickFailEvent::refl_Equals,reflection,game/characters,O
 0x7100bcf31c,8,CCharClassScorpiusSpikeBallPrickFailEvent::refl_Hash,reflection,game/characters,O
 0x7100bcf324,28,CCharClassScorpiusSpikeBallPrickFailEvent::refl_TypeOf,reflection,game/characters,O
@@ -5044,7 +5044,7 @@ address,size,name,name_source,subsystem,status
 0x7100bcfd64,196,fn_7100bcfd64,unknown,game/characters?,O
 0x7100bcfe28,36,fn_7100bcfe28,unknown,game/characters?,O
 0x7100bcfe4c,516,CCharClassSetActionToOtherEntityEvent_ApplyActionToEntityWithProbability,inferred,game/characters?,O
-0x7100bd0050,28,fn_7100bd0050,unknown,game/characters?,O
+0x7100bd0050,28,CCharClassSetActionToOtherEntityEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd006c,12,CCharClassSetActionToOtherEntityEvent::refl_Equals,reflection,game/characters,O
 0x7100bd0078,8,CCharClassSetActionToOtherEntityEvent::refl_Hash,reflection,game/characters,O
 0x7100bd0080,28,CCharClassSetActionToOtherEntityEvent::refl_TypeOf,reflection,game/characters,O
@@ -5063,7 +5063,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd0a6c,124,fn_7100bd0a6c,unknown,game/characters?,O
 0x7100bd0ae8,132,fn_7100bd0ae8,unknown,game/characters?,O
 0x7100bd0b6c,24,fn_7100bd0b6c,unknown,game/characters?,O
-0x7100bd0b84,28,fn_7100bd0b84,unknown,game/characters?,O
+0x7100bd0b84,28,CCharClassSetBossMusicPresetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd0ba0,12,CCharClassSetBossMusicPresetEvent::refl_Equals,reflection,game/characters,O
 0x7100bd0bac,8,CCharClassSetBossMusicPresetEvent::refl_Hash,reflection,game/characters,O
 0x7100bd0bb4,28,CCharClassSetBossMusicPresetEvent::refl_TypeOf,reflection,game/characters,O
@@ -5081,7 +5081,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd1290,4,fn_7100bd1290,unknown,game/characters?,O
 0x7100bd1294,36,fn_7100bd1294,unknown,game/characters?,O
 0x7100bd12b8,96,fn_7100bd12b8,unknown,game/characters?,O
-0x7100bd1318,28,fn_7100bd1318,unknown,game/characters?,O
+0x7100bd1318,28,CCharClassSetBossMusicPresetStateEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd1334,12,CCharClassSetBossMusicPresetStateEvent::refl_Equals,reflection,game/characters,O
 0x7100bd1340,8,CCharClassSetBossMusicPresetStateEvent::refl_Hash,reflection,game/characters,O
 0x7100bd1348,28,CCharClassSetBossMusicPresetStateEvent::refl_TypeOf,reflection,game/characters,O
@@ -5099,7 +5099,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd1b08,4,fn_7100bd1b08,unknown,game/characters?,O
 0x7100bd1b0c,36,fn_7100bd1b0c,unknown,game/characters?,O
 0x7100bd1b30,836,fn_7100bd1b30,unknown,game/characters?,U
-0x7100bd1e74,28,fn_7100bd1e74,unknown,game/characters?,O
+0x7100bd1e74,28,CCharClassSetCurrentCubemapIntensityEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd1e90,12,CCharClassSetCurrentCubemapIntensityEvent::refl_Equals,reflection,game/characters,O
 0x7100bd1e9c,8,CCharClassSetCurrentCubemapIntensityEvent::refl_Hash,reflection,game/characters,O
 0x7100bd1ea4,28,CCharClassSetCurrentCubemapIntensityEvent::refl_TypeOf,reflection,game/characters,O
@@ -5118,7 +5118,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd27d0,124,fn_7100bd27d0,unknown,game/characters?,O
 0x7100bd284c,132,fn_7100bd284c,unknown,game/characters?,O
 0x7100bd28d0,256,CCharClassSetCutsceneActorVolumeOverrideEvent_ApplyVolumeOverride,inferred,game/characters?,O
-0x7100bd29d0,28,fn_7100bd29d0,unknown,game/characters?,O
+0x7100bd29d0,28,CCharClassSetCutsceneActorVolumeOverrideEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd29ec,12,CCharClassSetCutsceneActorVolumeOverrideEvent::refl_Equals,reflection,game/characters,O
 0x7100bd29f8,8,CCharClassSetCutsceneActorVolumeOverrideEvent::refl_Hash,reflection,game/characters,O
 0x7100bd2a00,28,CCharClassSetCutsceneActorVolumeOverrideEvent::refl_TypeOf,reflection,game/characters,O
@@ -5136,7 +5136,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd3034,4,fn_7100bd3034,unknown,game/characters?,O
 0x7100bd3038,36,fn_7100bd3038,unknown,game/characters?,O
 0x7100bd305c,224,fn_7100bd305c,unknown,game/characters?,O
-0x7100bd313c,28,fn_7100bd313c,unknown,game/characters?,O
+0x7100bd313c,28,CCharClassSetDesiredViewDirToPlayerEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd3158,12,CCharClassSetDesiredViewDirToPlayerEvent::refl_Equals,reflection,game/characters,O
 0x7100bd3164,8,CCharClassSetDesiredViewDirToPlayerEvent::refl_Hash,reflection,game/characters,O
 0x7100bd316c,28,CCharClassSetDesiredViewDirToPlayerEvent::refl_TypeOf,reflection,game/characters,O
@@ -5152,7 +5152,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd34cc,396,CCharClassSetDoorLockedEvent::refl_AddFields,reflection,game/characters,O
 0x7100bd3658,388,CCharClassSetDoorLockedEvent::refl_InitClass,reflection,game/characters,O
 0x7100bd37dc,216,fn_7100bd37dc,unknown,game/characters?,O
-0x7100bd38b4,28,fn_7100bd38b4,unknown,game/characters?,O
+0x7100bd38b4,28,CCharClassSetDoorLockedEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd38d0,36,fn_7100bd38d0,unknown,game/characters?,O
 0x7100bd38f4,12,CCharClassSetDoorLockedEvent::refl_Equals,reflection,game/characters,O
 0x7100bd3900,8,CCharClassSetDoorLockedEvent::refl_Hash,reflection,game/characters,O
@@ -5171,7 +5171,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd41bc,1264,fn_7100bd41bc,unknown,game/characters?,U
 0x7100bd46ac,220,fn_7100bd46ac,unknown,game/characters?,O
 0x7100bd4788,336,base::global::CRntVector<CEntity*>::GrowAt,reflection,engine/base,O
-0x7100bd48d8,28,fn_7100bd48d8,unknown,game/characters?,O
+0x7100bd48d8,28,CCharClassSetDoorStateEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd48f4,80,fn_7100bd48f4,unknown,game/characters?,O
 0x7100bd4944,88,fn_7100bd4944,unknown,game/characters?,O
 0x7100bd499c,12,CCharClassSetDoorStateEvent::refl_Equals,reflection,game/characters,O
@@ -5191,7 +5191,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd52b8,4,fn_7100bd52b8,unknown,game/characters?,O
 0x7100bd52bc,36,fn_7100bd52bc,unknown,game/characters?,O
 0x7100bd52e0,124,CCharClassSetEmmyDoorNearSamusVisibilityEvent_SubmitVisibilityAtActorPosition,inferred,game/characters?,O
-0x7100bd535c,28,fn_7100bd535c,unknown,game/characters?,O
+0x7100bd535c,28,CCharClassSetEmmyDoorNearSamusVisibilityEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd5378,12,CCharClassSetEmmyDoorNearSamusVisibilityEvent::refl_Equals,reflection,game/characters,O
 0x7100bd5384,8,CCharClassSetEmmyDoorNearSamusVisibilityEvent::refl_Hash,reflection,game/characters,O
 0x7100bd538c,28,CCharClassSetEmmyDoorNearSamusVisibilityEvent::refl_TypeOf,reflection,game/characters,O
@@ -5209,7 +5209,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd5a20,4,fn_7100bd5a20,unknown,game/characters?,O
 0x7100bd5a24,36,fn_7100bd5a24,unknown,game/characters?,O
 0x7100bd5a48,204,fn_7100bd5a48,unknown,game/characters?,O
-0x7100bd5b14,28,fn_7100bd5b14,unknown,game/characters?,O
+0x7100bd5b14,28,CCharClassSetEntityAngEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd5b30,12,CCharClassSetEntityAngEvent::refl_Equals,reflection,game/characters,O
 0x7100bd5b3c,8,CCharClassSetEntityAngEvent::refl_Hash,reflection,game/characters,O
 0x7100bd5b44,28,CCharClassSetEntityAngEvent::refl_TypeOf,reflection,game/characters,O
@@ -5225,7 +5225,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd5f3c,392,CCharClassSetEntityStateEvent::refl_AddFields,reflection,game/characters,O
 0x7100bd60c4,388,CCharClassSetEntityStateEvent::refl_InitClass,reflection,game/characters,O
 0x7100bd6248,116,CCharClassSetEntityStateEvent_ApplyStateToNamedOrOwnerEntity,inferred,game/characters?,O
-0x7100bd62bc,28,fn_7100bd62bc,unknown,game/characters?,O
+0x7100bd62bc,28,CCharClassSetEntityStateEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd62d8,36,fn_7100bd62d8,unknown,game/characters?,O
 0x7100bd62fc,12,CCharClassSetEntityStateEvent::refl_Equals,reflection,game/characters,O
 0x7100bd6308,8,CCharClassSetEntityStateEvent::refl_Hash,reflection,game/characters,O
@@ -5242,7 +5242,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd66cc,392,CCharClassSetEntityVisibilityStateEvent::refl_AddFields,reflection,game/characters,O
 0x7100bd6854,388,CCharClassSetEntityVisibilityStateEvent::refl_InitClass,reflection,game/characters,O
 0x7100bd69d8,116,fn_7100bd69d8,unknown,game/characters?,O
-0x7100bd6a4c,28,fn_7100bd6a4c,unknown,game/characters?,O
+0x7100bd6a4c,28,CCharClassSetEntityVisibilityStateEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd6a68,36,fn_7100bd6a68,unknown,game/characters?,O
 0x7100bd6a8c,12,CCharClassSetEntityVisibilityStateEvent::refl_Equals,reflection,game/characters,O
 0x7100bd6a98,8,CCharClassSetEntityVisibilityStateEvent::refl_Hash,reflection,game/characters,O
@@ -5259,7 +5259,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd6e5c,216,CCharClassSetFadeInSubareaChangeEvent::refl_AddFields,reflection,game/characters,O
 0x7100bd6f34,388,CCharClassSetFadeInSubareaChangeEvent::refl_InitClass,reflection,game/characters,O
 0x7100bd70b8,84,fn_7100bd70b8,unknown,game/characters?,O
-0x7100bd710c,28,fn_7100bd710c,unknown,game/characters?,O
+0x7100bd710c,28,CCharClassSetFadeInSubareaChangeEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd7128,36,fn_7100bd7128,unknown,game/characters?,O
 0x7100bd714c,12,CCharClassSetFadeInSubareaChangeEvent::refl_Equals,reflection,game/characters,O
 0x7100bd7158,8,CCharClassSetFadeInSubareaChangeEvent::refl_Hash,reflection,game/characters,O
@@ -5278,7 +5278,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd7eb4,340,fn_7100bd7eb4,unknown,game/characters?,O
 0x7100bd8008,36,fn_7100bd8008,unknown,game/characters?,O
 0x7100bd802c,1388,fn_7100bd802c,unknown,game/characters?,U
-0x7100bd8598,28,fn_7100bd8598,unknown,game/characters?,O
+0x7100bd8598,28,CCharClassSetMaterialPropertyBonePositionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd85b4,12,CCharClassSetMaterialPropertyBonePositionEvent::refl_Equals,reflection,game/characters,O
 0x7100bd85c0,8,CCharClassSetMaterialPropertyBonePositionEvent::refl_Hash,reflection,game/characters,O
 0x7100bd85c8,28,CCharClassSetMaterialPropertyBonePositionEvent::refl_TypeOf,reflection,game/characters,O
@@ -5297,7 +5297,7 @@ address,size,name,name_source,subsystem,status
 0x7100bd8ee8,4,fn_7100bd8ee8,unknown,game/characters?,O
 0x7100bd8eec,36,fn_7100bd8eec,unknown,game/characters?,O
 0x7100bd8f10,32,fn_7100bd8f10,unknown,game/characters?,O
-0x7100bd8f30,28,fn_7100bd8f30,unknown,game/characters?,O
+0x7100bd8f30,28,CCharClassSetModelHiddenEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bd8f4c,12,CCharClassSetModelHiddenEvent::refl_Equals,reflection,game/characters,O
 0x7100bd8f58,8,CCharClassSetModelHiddenEvent::refl_Hash,reflection,game/characters,O
 0x7100bd8f60,28,CCharClassSetModelHiddenEvent::refl_TypeOf,reflection,game/characters,O
@@ -5316,7 +5316,7 @@ address,size,name,name_source,subsystem,status
 0x7100bda75c,416,fn_7100bda75c,unknown,game/characters?,O
 0x7100bda8fc,36,fn_7100bda8fc,unknown,game/characters?,O
 0x7100bda920,2624,fn_7100bda920,unknown,game/characters?,O
-0x7100bdb360,28,fn_7100bdb360,unknown,game/characters?,O
+0x7100bdb360,28,CCharClassSetRelativeCameraAnimationBaseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bdb37c,8,fn_7100bdb37c,unknown,game/characters?,O
 0x7100bdb384,12,CCharClassSetRelativeCameraAnimationBaseEvent::refl_Equals,reflection,game/characters,O
 0x7100bdb390,8,CCharClassSetRelativeCameraAnimationBaseEvent::refl_Hash,reflection,game/characters,O
@@ -5336,7 +5336,7 @@ address,size,name,name_source,subsystem,status
 0x7100bdc0d4,4,fn_7100bdc0d4,unknown,game/characters?,O
 0x7100bdc0d8,36,fn_7100bdc0d8,unknown,game/characters?,O
 0x7100bdc0fc,172,fn_7100bdc0fc,unknown,game/characters?,O
-0x7100bdc1a8,28,fn_7100bdc1a8,unknown,game/characters?,O
+0x7100bdc1a8,28,CCharClassSetRelativeCameraAnimationCoolShinesparkEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bdc1c4,12,CCharClassSetRelativeCameraAnimationCoolShinesparkEvent::refl_Equals,reflection,game/characters,O
 0x7100bdc1d0,8,CCharClassSetRelativeCameraAnimationCoolShinesparkEvent::refl_Hash,reflection,game/characters,O
 0x7100bdc1d8,28,CCharClassSetRelativeCameraAnimationCoolShinesparkEvent::refl_TypeOf,reflection,game/characters,O
@@ -5354,7 +5354,7 @@ address,size,name,name_source,subsystem,status
 0x7100bdcc6c,124,fn_7100bdcc6c,unknown,game/characters?,O
 0x7100bdcce8,132,fn_7100bdcce8,unknown,game/characters?,O
 0x7100bdcd6c,116,fn_7100bdcd6c,unknown,game/characters?,O
-0x7100bdcde0,28,fn_7100bdcde0,unknown,game/characters?,O
+0x7100bdcde0,28,CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bdcdfc,12,CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_Equals,reflection,game/characters,O
 0x7100bdce08,8,CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_Hash,reflection,game/characters,O
 0x7100bdce10,28,CCharClassSetRelativeCameraAnimationEmmyGrabEvent::refl_TypeOf,reflection,game/characters,O
@@ -5372,7 +5372,7 @@ address,size,name,name_source,subsystem,status
 0x7100bddcdc,340,fn_7100bddcdc,unknown,game/characters?,O
 0x7100bdde30,36,fn_7100bdde30,unknown,game/characters?,O
 0x7100bdde54,344,fn_7100bdde54,unknown,game/characters?,M
-0x7100bddfac,28,fn_7100bddfac,unknown,game/characters?,O
+0x7100bddfac,28,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bddfc8,12,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Equals,reflection,game/characters,O
 0x7100bddfd4,8,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_Hash,reflection,game/characters,O
 0x7100bddfdc,28,CCharClassSetRelativeCameraAnimationWithDirectionEvent::refl_TypeOf,reflection,game/characters,O
@@ -5392,7 +5392,7 @@ address,size,name,name_source,subsystem,status
 0x7100bdea38,124,fn_7100bdea38,unknown,game/characters?,O
 0x7100bdeab4,132,fn_7100bdeab4,unknown,game/characters?,O
 0x7100bdeb38,68,CCharClassSetSceneGroupEnabledEvent_ApplySceneGroupEnabled,inferred,game/characters?,O
-0x7100bdeb7c,28,fn_7100bdeb7c,unknown,game/characters?,O
+0x7100bdeb7c,28,CCharClassSetSceneGroupEnabledEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bdeb98,12,CCharClassSetSceneGroupEnabledEvent::refl_Equals,reflection,game/characters,O
 0x7100bdeba4,8,CCharClassSetSceneGroupEnabledEvent::refl_Hash,reflection,game/characters,O
 0x7100bdebac,28,CCharClassSetSceneGroupEnabledEvent::refl_TypeOf,reflection,game/characters,O
@@ -5410,7 +5410,7 @@ address,size,name,name_source,subsystem,status
 0x7100bdf318,4,fn_7100bdf318,unknown,game/characters?,O
 0x7100bdf31c,36,fn_7100bdf31c,unknown,game/characters?,O
 0x7100bdf340,36,fn_7100bdf340,unknown,game/characters?,O
-0x7100bdf364,28,fn_7100bdf364,unknown,game/characters?,O
+0x7100bdf364,28,CCharClassSetShadowCasterEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bdf380,12,CCharClassSetShadowCasterEvent::refl_Equals,reflection,game/characters,O
 0x7100bdf38c,8,CCharClassSetShadowCasterEvent::refl_Hash,reflection,game/characters,O
 0x7100bdf394,28,CCharClassSetShadowCasterEvent::refl_TypeOf,reflection,game/characters,O
@@ -5428,7 +5428,7 @@ address,size,name,name_source,subsystem,status
 0x7100bdf970,4,fn_7100bdf970,unknown,game/characters?,O
 0x7100bdf974,36,fn_7100bdf974,unknown,game/characters?,O
 0x7100bdf998,36,fn_7100bdf998,unknown,game/characters?,O
-0x7100bdf9bc,28,fn_7100bdf9bc,unknown,game/characters?,O
+0x7100bdf9bc,28,CCharClassShowAreaNameEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bdf9d8,12,CCharClassShowAreaNameEvent::refl_Equals,reflection,game/characters,O
 0x7100bdf9e4,8,CCharClassShowAreaNameEvent::refl_Hash,reflection,game/characters,O
 0x7100bdf9ec,28,CCharClassShowAreaNameEvent::refl_TypeOf,reflection,game/characters,O
@@ -5446,7 +5446,7 @@ address,size,name,name_source,subsystem,status
 0x7100be01e0,196,fn_7100be01e0,unknown,game/characters?,O
 0x7100be02a4,36,fn_7100be02a4,unknown,game/characters?,O
 0x7100be02c8,84,CCharClassShowMessageEvent_ShowTextIfNotEmpty,inferred,game/characters?,O
-0x7100be031c,28,fn_7100be031c,unknown,game/characters?,O
+0x7100be031c,28,CCharClassShowMessageEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be0338,12,CCharClassShowMessageEvent::refl_Equals,reflection,game/characters,O
 0x7100be0344,8,CCharClassShowMessageEvent::refl_Hash,reflection,game/characters,O
 0x7100be034c,28,CCharClassShowMessageEvent::refl_TypeOf,reflection,game/characters,O
@@ -5462,7 +5462,7 @@ address,size,name,name_source,subsystem,status
 0x7100be097c,572,CCharClassShowTutorialMessageEvent::refl_AddFields,reflection,game/characters,O
 0x7100be0bb8,388,CCharClassShowTutorialMessageEvent::refl_InitClass,reflection,game/characters,O
 0x7100be0d3c,484,CCharClassShowTutorialMessageEvent_ShowTextAndLogMissionTuto,inferred,game/characters?,O
-0x7100be0f20,28,fn_7100be0f20,unknown,game/characters?,O
+0x7100be0f20,28,CCharClassShowTutorialMessageEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be0f3c,196,fn_7100be0f3c,unknown,game/characters?,O
 0x7100be1000,36,fn_7100be1000,unknown,game/characters?,O
 0x7100be1024,12,CCharClassShowTutorialMessageEvent::refl_Equals,reflection,game/characters,O
@@ -5482,7 +5482,7 @@ address,size,name,name_source,subsystem,status
 0x7100be1844,4,fn_7100be1844,unknown,game/characters?,O
 0x7100be1848,36,fn_7100be1848,unknown,game/characters?,O
 0x7100be186c,92,fn_7100be186c,unknown,game/characters?,O
-0x7100be18c8,28,fn_7100be18c8,unknown,game/characters?,O
+0x7100be18c8,28,CCharClassSpawnNextCaterzillaEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be18e4,12,CCharClassSpawnNextCaterzillaEvent::refl_Equals,reflection,game/characters,O
 0x7100be18f0,8,CCharClassSpawnNextCaterzillaEvent::refl_Hash,reflection,game/characters,O
 0x7100be18f8,28,CCharClassSpawnNextCaterzillaEvent::refl_TypeOf,reflection,game/characters,O
@@ -5500,7 +5500,7 @@ address,size,name,name_source,subsystem,status
 0x7100be1de4,4,fn_7100be1de4,unknown,game/characters?,O
 0x7100be1de8,36,fn_7100be1de8,unknown,game/characters?,O
 0x7100be1e0c,252,CCharClassStartCentralUnitProtoEvent_StartAllCentralUnitProtos,inferred,game/characters?,O
-0x7100be1f08,28,fn_7100be1f08,unknown,game/characters?,O
+0x7100be1f08,28,CCharClassStartCentralUnitProtoEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be1f24,12,CCharClassStartCentralUnitProtoEvent::refl_Equals,reflection,game/characters,O
 0x7100be1f30,8,CCharClassStartCentralUnitProtoEvent::refl_Hash,reflection,game/characters,O
 0x7100be1f38,28,CCharClassStartCentralUnitProtoEvent::refl_TypeOf,reflection,game/characters,O
@@ -5518,7 +5518,7 @@ address,size,name,name_source,subsystem,status
 0x7100be26a0,124,fn_7100be26a0,unknown,game/characters?,O
 0x7100be271c,132,fn_7100be271c,unknown,game/characters?,O
 0x7100be27a0,196,CCharClassStartDarknessEvent_PassDarknessToCentralUnitComponents,inferred,game/characters?,O
-0x7100be2864,28,fn_7100be2864,unknown,game/characters?,O
+0x7100be2864,28,CCharClassStartDarknessEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be2880,12,CCharClassStartDarknessEvent::refl_Equals,reflection,game/characters,O
 0x7100be288c,8,CCharClassStartDarknessEvent::refl_Hash,reflection,game/characters,O
 0x7100be2894,28,CCharClassStartDarknessEvent::refl_TypeOf,reflection,game/characters,O
@@ -5537,7 +5537,7 @@ address,size,name,name_source,subsystem,status
 0x7100be313c,124,fn_7100be313c,unknown,game/characters?,O
 0x7100be31b8,132,fn_7100be31b8,unknown,game/characters?,O
 0x7100be323c,160,CCharClassStartForceEmmyChasePulseEvent_StartForcedChasePulseById,inferred,game/characters?,O
-0x7100be32dc,28,fn_7100be32dc,unknown,game/characters?,O
+0x7100be32dc,28,CCharClassStartForceEmmyChasePulseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be32f8,12,CCharClassStartForceEmmyChasePulseEvent::refl_Equals,reflection,game/characters,O
 0x7100be3304,8,CCharClassStartForceEmmyChasePulseEvent::refl_Hash,reflection,game/characters,O
 0x7100be330c,28,CCharClassStartForceEmmyChasePulseEvent::refl_TypeOf,reflection,game/characters,O
@@ -5555,7 +5555,7 @@ address,size,name,name_source,subsystem,status
 0x7100be3924,4,fn_7100be3924,unknown,game/characters?,O
 0x7100be3928,36,fn_7100be3928,unknown,game/characters?,O
 0x7100be394c,32,fn_7100be394c,unknown,game/characters?,O
-0x7100be396c,28,fn_7100be396c,unknown,game/characters?,O
+0x7100be396c,28,CCharClassStopAllMaterialTransitionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be3988,12,CCharClassStopAllMaterialTransitionEvent::refl_Equals,reflection,game/characters,O
 0x7100be3994,8,CCharClassStopAllMaterialTransitionEvent::refl_Hash,reflection,game/characters,O
 0x7100be399c,28,CCharClassStopAllMaterialTransitionEvent::refl_TypeOf,reflection,game/characters,O
@@ -5575,7 +5575,7 @@ address,size,name,name_source,subsystem,status
 0x7100be45b8,36,fn_7100be45b8,unknown,game/characters?,O
 0x7100be45dc,388,fn_7100be45dc,unknown,game/characters?,O
 0x7100be4760,380,fn_7100be4760,unknown,game/characters?,O
-0x7100be48dc,28,fn_7100be48dc,unknown,game/characters?,O
+0x7100be48dc,28,CCharClassStopAudioPresetEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be48f8,12,CCharClassStopAudioPresetEvent::refl_Equals,reflection,game/characters,O
 0x7100be4904,8,CCharClassStopAudioPresetEvent::refl_Hash,reflection,game/characters,O
 0x7100be490c,28,CCharClassStopAudioPresetEvent::refl_TypeOf,reflection,game/characters,O
@@ -5595,7 +5595,7 @@ address,size,name,name_source,subsystem,status
 0x7100be53d4,124,fn_7100be53d4,unknown,game/characters?,O
 0x7100be5450,132,fn_7100be5450,unknown,game/characters?,O
 0x7100be54d4,196,CCharClassStopDarknessEvent_ApplyToCentralUnitComponents,inferred,game/characters?,O
-0x7100be5598,28,fn_7100be5598,unknown,game/characters?,O
+0x7100be5598,28,CCharClassStopDarknessEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be55b4,12,CCharClassStopDarknessEvent::refl_Equals,reflection,game/characters,O
 0x7100be55c0,8,CCharClassStopDarknessEvent::refl_Hash,reflection,game/characters,O
 0x7100be55c8,28,CCharClassStopDarknessEvent::refl_TypeOf,reflection,game/characters,O
@@ -5614,7 +5614,7 @@ address,size,name,name_source,subsystem,status
 0x7100be5e6c,124,fn_7100be5e6c,unknown,game/characters?,O
 0x7100be5ee8,132,fn_7100be5ee8,unknown,game/characters?,O
 0x7100be5f6c,160,CCharClassStopForceEmmyChasePulseEvent_StopForcedChasePulse,inferred,game/characters?,O
-0x7100be600c,28,fn_7100be600c,unknown,game/characters?,O
+0x7100be600c,28,CCharClassStopForceEmmyChasePulseEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be6028,12,CCharClassStopForceEmmyChasePulseEvent::refl_Equals,reflection,game/characters,O
 0x7100be6034,8,CCharClassStopForceEmmyChasePulseEvent::refl_Hash,reflection,game/characters,O
 0x7100be603c,28,CCharClassStopForceEmmyChasePulseEvent::refl_TypeOf,reflection,game/characters,O
@@ -5632,7 +5632,7 @@ address,size,name,name_source,subsystem,status
 0x7100be68c8,124,fn_7100be68c8,unknown,game/characters?,O
 0x7100be6944,132,fn_7100be6944,unknown,game/characters?,O
 0x7100be69c8,32,fn_7100be69c8,unknown,game/characters?,O
-0x7100be69e8,28,fn_7100be69e8,unknown,game/characters?,O
+0x7100be69e8,28,CCharClassStopMaterialTransitionEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be6a04,12,CCharClassStopMaterialTransitionEvent::refl_Equals,reflection,game/characters,O
 0x7100be6a10,8,CCharClassStopMaterialTransitionEvent::refl_Hash,reflection,game/characters,O
 0x7100be6a18,28,CCharClassStopMaterialTransitionEvent::refl_TypeOf,reflection,game/characters,O
@@ -5648,7 +5648,7 @@ address,size,name,name_source,subsystem,status
 0x7100be6f2c,312,CCharClassStopPlayerTimelineEvent::refl_AddFields,reflection,game/characters,O
 0x7100be7064,388,CCharClassStopPlayerTimelineEvent::refl_InitClass,reflection,game/characters,O
 0x7100be71e8,84,fn_7100be71e8,unknown,game/characters?,O
-0x7100be723c,28,fn_7100be723c,unknown,game/characters?,O
+0x7100be723c,28,CCharClassStopPlayerTimelineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be7258,124,fn_7100be7258,unknown,game/characters?,O
 0x7100be72d4,132,fn_7100be72d4,unknown,game/characters?,O
 0x7100be7358,12,CCharClassStopPlayerTimelineEvent::refl_Equals,reflection,game/characters,O
@@ -5667,7 +5667,7 @@ address,size,name,name_source,subsystem,status
 0x7100be78cc,312,CCharClassStopTimelineEvent::refl_AddFields,reflection,game/characters,O
 0x7100be7a04,388,CCharClassStopTimelineEvent::refl_InitClass,reflection,game/characters,O
 0x7100be7b88,68,fn_7100be7b88,unknown,game/characters?,O
-0x7100be7bcc,28,fn_7100be7bcc,unknown,game/characters?,O
+0x7100be7bcc,28,CCharClassStopTimelineEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be7be8,124,fn_7100be7be8,unknown,game/characters?,O
 0x7100be7c64,132,fn_7100be7c64,unknown,game/characters?,O
 0x7100be7ce8,12,CCharClassStopTimelineEvent::refl_Equals,reflection,game/characters,O
@@ -5688,7 +5688,7 @@ address,size,name,name_source,subsystem,status
 0x7100be84b8,4,fn_7100be84b8,unknown,game/characters?,O
 0x7100be84bc,36,fn_7100be84bc,unknown,game/characters?,O
 0x7100be84e0,112,fn_7100be84e0,unknown,game/characters?,O
-0x7100be8550,28,fn_7100be8550,unknown,game/characters?,O
+0x7100be8550,28,CCharClassSuperQuetzoaSetVulnerableEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be856c,12,CCharClassSuperQuetzoaSetVulnerableEvent::refl_Equals,reflection,game/characters,O
 0x7100be8578,8,CCharClassSuperQuetzoaSetVulnerableEvent::refl_Hash,reflection,game/characters,O
 0x7100be8580,28,CCharClassSuperQuetzoaSetVulnerableEvent::refl_TypeOf,reflection,game/characters,O
@@ -5707,7 +5707,7 @@ address,size,name,name_source,subsystem,status
 0x7100be8c0c,36,fn_7100be8c0c,unknown,game/characters?,O
 0x7100be8c30,68,fn_7100be8c30,unknown,game/characters?,O
 0x7100be8c74,220,fn_7100be8c74,unknown,game/characters?,O
-0x7100be8d50,28,fn_7100be8d50,unknown,game/characters?,O
+0x7100be8d50,28,CCharClassSwifterSpawnGroupSpawnEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be8d6c,12,CCharClassSwifterSpawnGroupSpawnEvent::refl_Equals,reflection,game/characters,O
 0x7100be8d78,8,CCharClassSwifterSpawnGroupSpawnEvent::refl_Hash,reflection,game/characters,O
 0x7100be8d80,28,CCharClassSwifterSpawnGroupSpawnEvent::refl_TypeOf,reflection,game/characters,O
@@ -5725,7 +5725,7 @@ address,size,name,name_source,subsystem,status
 0x7100be9294,4,fn_7100be9294,unknown,game/characters?,O
 0x7100be9298,36,fn_7100be9298,unknown,game/characters?,O
 0x7100be92bc,100,fn_7100be92bc,unknown,game/characters?,O
-0x7100be9320,28,fn_7100be9320,unknown,game/characters?,O
+0x7100be9320,28,CCharClassTweakNextWalkCyclesEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be933c,12,CCharClassTweakNextWalkCyclesEvent::refl_Equals,reflection,game/characters,O
 0x7100be9348,8,CCharClassTweakNextWalkCyclesEvent::refl_Hash,reflection,game/characters,O
 0x7100be9350,28,CCharClassTweakNextWalkCyclesEvent::refl_TypeOf,reflection,game/characters,O
@@ -5743,7 +5743,7 @@ address,size,name,name_source,subsystem,status
 0x7100be9864,4,fn_7100be9864,unknown,game/characters?,O
 0x7100be9868,36,fn_7100be9868,unknown,game/characters?,O
 0x7100be988c,60,fn_7100be988c,unknown,game/characters?,O
-0x7100be98c8,28,fn_7100be98c8,unknown,game/characters?,O
+0x7100be98c8,28,CCharClassUsableFadeInEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be98e4,12,CCharClassUsableFadeInEvent::refl_Equals,reflection,game/characters,O
 0x7100be98f0,8,CCharClassUsableFadeInEvent::refl_Hash,reflection,game/characters,O
 0x7100be98f8,28,CCharClassUsableFadeInEvent::refl_TypeOf,reflection,game/characters,O
@@ -5762,7 +5762,7 @@ address,size,name,name_source,subsystem,status
 0x7100be9e1c,36,fn_7100be9e1c,unknown,game/characters?,O
 0x7100be9e40,60,fn_7100be9e40,unknown,game/characters?,O
 0x7100be9e7c,220,fn_7100be9e7c,unknown,game/characters?,O
-0x7100be9f58,28,fn_7100be9f58,unknown,game/characters?,O
+0x7100be9f58,28,CCharClassWaterValveAllowWaterLoopEndEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100be9f74,12,CCharClassWaterValveAllowWaterLoopEndEvent::refl_Equals,reflection,game/characters,O
 0x7100be9f80,8,CCharClassWaterValveAllowWaterLoopEndEvent::refl_Hash,reflection,game/characters,O
 0x7100be9f88,28,CCharClassWaterValveAllowWaterLoopEndEvent::refl_TypeOf,reflection,game/characters,O
@@ -5780,7 +5780,7 @@ address,size,name,name_source,subsystem,status
 0x7100bea474,4,fn_7100bea474,unknown,game/characters?,O
 0x7100bea478,36,fn_7100bea478,unknown,game/characters?,O
 0x7100bea49c,92,fn_7100bea49c,unknown,game/characters?,O
-0x7100bea4f8,28,fn_7100bea4f8,unknown,game/characters?,O
+0x7100bea4f8,28,CCharClassXParasiteAbsorbedEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bea514,12,CCharClassXParasiteAbsorbedEvent::refl_Equals,reflection,game/characters,O
 0x7100bea520,8,CCharClassXParasiteAbsorbedEvent::refl_Hash,reflection,game/characters,O
 0x7100bea528,28,CCharClassXParasiteAbsorbedEvent::refl_TypeOf,reflection,game/characters,O
@@ -5798,7 +5798,7 @@ address,size,name,name_source,subsystem,status
 0x7100beaae8,4,fn_7100beaae8,unknown,game/characters?,O
 0x7100beaaec,36,fn_7100beaaec,unknown,game/characters?,O
 0x7100beab10,112,fn_7100beab10,unknown,game/characters?,O
-0x7100beab80,28,fn_7100beab80,unknown,game/characters?,O
+0x7100beab80,28,CCharClassXParasiteEnableTrailParticlesEvent::refl_GetDynamicClass,reflection,game/characters,O
 0x7100beab9c,12,CCharClassXParasiteEnableTrailParticlesEvent::refl_Equals,reflection,game/characters,O
 0x7100beaba8,8,CCharClassXParasiteEnableTrailParticlesEvent::refl_Hash,reflection,game/characters,O
 0x7100beabb0,28,CCharClassXParasiteEnableTrailParticlesEvent::refl_TypeOf,reflection,game/characters,O
@@ -5890,7 +5890,7 @@ address,size,name,name_source,subsystem,status
 0x7100bef15c,368,CCharClassAbortAttackOnSubareaChangeTrack::refl_InitClass,reflection,game/characters,O
 0x7100bef2cc,4,fn_7100bef2cc,unknown,game/characters?,O
 0x7100bef2d0,36,fn_7100bef2d0,unknown,game/characters?,O
-0x7100bef2f4,28,fn_7100bef2f4,unknown,game/characters?,O
+0x7100bef2f4,28,CCharClassAbortAttackOnSubareaChangeTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bef310,12,CCharClassAbortAttackOnSubareaChangeTrack::refl_Equals,reflection,game/characters,O
 0x7100bef31c,8,CCharClassAbortAttackOnSubareaChangeTrack::refl_Hash,reflection,game/characters,O
 0x7100bef324,28,CCharClassAbortAttackOnSubareaChangeTrack::refl_TypeOf,reflection,game/characters,O
@@ -5905,7 +5905,7 @@ address,size,name,name_source,subsystem,status
 0x7100bef624,368,CCharClassActiveMeleeIgnorePeacefulEnemyTrack::refl_InitClass,reflection,game/characters,O
 0x7100bef794,4,fn_7100bef794,unknown,game/characters?,O
 0x7100bef798,36,fn_7100bef798,unknown,game/characters?,O
-0x7100bef7bc,28,fn_7100bef7bc,unknown,game/characters?,O
+0x7100bef7bc,28,CCharClassActiveMeleeIgnorePeacefulEnemyTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bef7d8,12,CCharClassActiveMeleeIgnorePeacefulEnemyTrack::refl_Equals,reflection,game/characters,O
 0x7100bef7e4,8,CCharClassActiveMeleeIgnorePeacefulEnemyTrack::refl_Hash,reflection,game/characters,O
 0x7100bef7ec,28,CCharClassActiveMeleeIgnorePeacefulEnemyTrack::refl_TypeOf,reflection,game/characters,O
@@ -5920,7 +5920,7 @@ address,size,name,name_source,subsystem,status
 0x7100befb30,368,CCharClassActiveRumbleOnMagnetSurfaceTrack::refl_InitClass,reflection,game/characters,O
 0x7100befca0,4,fn_7100befca0,unknown,game/characters?,O
 0x7100befca4,36,fn_7100befca4,unknown,game/characters?,O
-0x7100befcc8,28,fn_7100befcc8,unknown,game/characters?,O
+0x7100befcc8,28,CCharClassActiveRumbleOnMagnetSurfaceTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100befce4,12,CCharClassActiveRumbleOnMagnetSurfaceTrack::refl_Equals,reflection,game/characters,O
 0x7100befcf0,8,CCharClassActiveRumbleOnMagnetSurfaceTrack::refl_Hash,reflection,game/characters,O
 0x7100befcf8,28,CCharClassActiveRumbleOnMagnetSurfaceTrack::refl_TypeOf,reflection,game/characters,O
@@ -5936,7 +5936,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf02e4,212,fn_7100bf02e4,unknown,game/characters?,O
 0x7100bf03b8,124,fn_7100bf03b8,unknown,game/characters?,O
 0x7100bf0434,132,fn_7100bf0434,unknown,game/characters?,O
-0x7100bf04b8,28,fn_7100bf04b8,unknown,game/characters?,O
+0x7100bf04b8,28,CCharClassAddWeaponTimelineSuffixTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf04d4,12,CCharClassAddWeaponTimelineSuffixTrack::refl_Equals,reflection,game/characters,O
 0x7100bf04e0,8,CCharClassAddWeaponTimelineSuffixTrack::refl_Hash,reflection,game/characters,O
 0x7100bf04e8,28,CCharClassAddWeaponTimelineSuffixTrack::refl_TypeOf,reflection,game/characters,O
@@ -5951,7 +5951,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf0850,368,CCharClassAffectsScrewAttackDamageTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf09c0,4,fn_7100bf09c0,unknown,game/characters?,O
 0x7100bf09c4,36,fn_7100bf09c4,unknown,game/characters?,O
-0x7100bf09e8,28,fn_7100bf09e8,unknown,game/characters?,O
+0x7100bf09e8,28,CCharClassAffectsScrewAttackDamageTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf0a04,12,CCharClassAffectsScrewAttackDamageTrack::refl_Equals,reflection,game/characters,O
 0x7100bf0a10,8,CCharClassAffectsScrewAttackDamageTrack::refl_Hash,reflection,game/characters,O
 0x7100bf0a18,28,CCharClassAffectsScrewAttackDamageTrack::refl_TypeOf,reflection,game/characters,O
@@ -5966,7 +5966,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf0d14,368,CCharClassAllowAlternativeActionsTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf0e84,4,fn_7100bf0e84,unknown,game/characters?,O
 0x7100bf0e88,36,fn_7100bf0e88,unknown,game/characters?,O
-0x7100bf0eac,28,fn_7100bf0eac,unknown,game/characters?,O
+0x7100bf0eac,28,CCharClassAllowAlternativeActionsTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf0ec8,12,CCharClassAllowAlternativeActionsTrack::refl_Equals,reflection,game/characters,O
 0x7100bf0ed4,8,CCharClassAllowAlternativeActionsTrack::refl_Hash,reflection,game/characters,O
 0x7100bf0edc,28,CCharClassAllowAlternativeActionsTrack::refl_TypeOf,reflection,game/characters,O
@@ -5981,7 +5981,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf1220,368,CCharClassAllowConvertFromMorphBallDisplacementTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf1390,4,fn_7100bf1390,unknown,game/characters?,O
 0x7100bf1394,36,fn_7100bf1394,unknown,game/characters?,O
-0x7100bf13b8,28,fn_7100bf13b8,unknown,game/characters?,O
+0x7100bf13b8,28,CCharClassAllowConvertFromMorphBallDisplacementTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf13d4,12,CCharClassAllowConvertFromMorphBallDisplacementTrack::refl_Equals,reflection,game/characters,O
 0x7100bf13e0,8,CCharClassAllowConvertFromMorphBallDisplacementTrack::refl_Hash,reflection,game/characters,O
 0x7100bf13e8,28,CCharClassAllowConvertFromMorphBallDisplacementTrack::refl_TypeOf,reflection,game/characters,O
@@ -5996,7 +5996,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf1968,368,CCharClassAllowCrouchRepositionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf1ad8,196,fn_7100bf1ad8,unknown,game/characters?,O
 0x7100bf1b9c,36,fn_7100bf1b9c,unknown,game/characters?,O
-0x7100bf1bc0,28,fn_7100bf1bc0,unknown,game/characters?,O
+0x7100bf1bc0,28,CCharClassAllowCrouchRepositionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf1bdc,12,CCharClassAllowCrouchRepositionTrack::refl_Equals,reflection,game/characters,O
 0x7100bf1be8,8,CCharClassAllowCrouchRepositionTrack::refl_Hash,reflection,game/characters,O
 0x7100bf1bf0,28,CCharClassAllowCrouchRepositionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6011,7 +6011,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf2258,368,CCharClassAllowFallendRepositionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf23c8,196,fn_7100bf23c8,unknown,game/characters?,O
 0x7100bf248c,36,fn_7100bf248c,unknown,game/characters?,O
-0x7100bf24b0,28,fn_7100bf24b0,unknown,game/characters?,O
+0x7100bf24b0,28,CCharClassAllowFallendRepositionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf24cc,12,CCharClassAllowFallendRepositionTrack::refl_Equals,reflection,game/characters,O
 0x7100bf24d8,8,CCharClassAllowFallendRepositionTrack::refl_Hash,reflection,game/characters,O
 0x7100bf24e0,28,CCharClassAllowFallendRepositionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6026,7 +6026,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf2910,368,CCharClassAllowFleeWalkTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf2a80,4,fn_7100bf2a80,unknown,game/characters?,O
 0x7100bf2a84,36,fn_7100bf2a84,unknown,game/characters?,O
-0x7100bf2aa8,28,fn_7100bf2aa8,unknown,game/characters?,O
+0x7100bf2aa8,28,CCharClassAllowFleeWalkTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf2ac4,12,CCharClassAllowFleeWalkTrack::refl_Equals,reflection,game/characters,O
 0x7100bf2ad0,8,CCharClassAllowFleeWalkTrack::refl_Hash,reflection,game/characters,O
 0x7100bf2ad8,28,CCharClassAllowFleeWalkTrack::refl_TypeOf,reflection,game/characters,O
@@ -6041,7 +6041,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf2dd4,368,CCharClassAllowMeleeLimitsTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf2f44,4,fn_7100bf2f44,unknown,game/characters?,O
 0x7100bf2f48,36,fn_7100bf2f48,unknown,game/characters?,O
-0x7100bf2f6c,28,fn_7100bf2f6c,unknown,game/characters?,O
+0x7100bf2f6c,28,CCharClassAllowMeleeLimitsTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf2f88,12,CCharClassAllowMeleeLimitsTrack::refl_Equals,reflection,game/characters,O
 0x7100bf2f94,8,CCharClassAllowMeleeLimitsTrack::refl_Hash,reflection,game/characters,O
 0x7100bf2f9c,28,CCharClassAllowMeleeLimitsTrack::refl_TypeOf,reflection,game/characters,O
@@ -6056,7 +6056,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf32e0,368,CCharClassAllowRootMotionInStoppedTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf3450,4,fn_7100bf3450,unknown,game/characters?,O
 0x7100bf3454,36,fn_7100bf3454,unknown,game/characters?,O
-0x7100bf3478,28,fn_7100bf3478,unknown,game/characters?,O
+0x7100bf3478,28,CCharClassAllowRootMotionInStoppedTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf3494,12,CCharClassAllowRootMotionInStoppedTrack::refl_Equals,reflection,game/characters,O
 0x7100bf34a0,8,CCharClassAllowRootMotionInStoppedTrack::refl_Hash,reflection,game/characters,O
 0x7100bf34a8,28,CCharClassAllowRootMotionInStoppedTrack::refl_TypeOf,reflection,game/characters,O
@@ -6071,7 +6071,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf37f0,368,CCharClassAllowSPBShotTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf3960,4,fn_7100bf3960,unknown,game/characters?,O
 0x7100bf3964,36,fn_7100bf3964,unknown,game/characters?,O
-0x7100bf3988,28,fn_7100bf3988,unknown,game/characters?,O
+0x7100bf3988,28,CCharClassAllowSPBShotTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf39a4,12,CCharClassAllowSPBShotTrack::refl_Equals,reflection,game/characters,O
 0x7100bf39b0,8,CCharClassAllowSPBShotTrack::refl_Hash,reflection,game/characters,O
 0x7100bf39b8,28,CCharClassAllowSPBShotTrack::refl_TypeOf,reflection,game/characters,O
@@ -6086,7 +6086,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf3cb4,368,CCharClassApplyDC_ShinesparkLogicTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf3e24,4,fn_7100bf3e24,unknown,game/characters?,O
 0x7100bf3e28,36,fn_7100bf3e28,unknown,game/characters?,O
-0x7100bf3e4c,28,fn_7100bf3e4c,unknown,game/characters?,O
+0x7100bf3e4c,28,CCharClassApplyDC_ShinesparkLogicTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf3e68,12,CCharClassApplyDC_ShinesparkLogicTrack::refl_Equals,reflection,game/characters,O
 0x7100bf3e74,8,CCharClassApplyDC_ShinesparkLogicTrack::refl_Hash,reflection,game/characters,O
 0x7100bf3e7c,28,CCharClassApplyDC_ShinesparkLogicTrack::refl_TypeOf,reflection,game/characters,O
@@ -6101,7 +6101,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf4174,368,CCharClassApplyMeleeLimitsTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf42e4,4,fn_7100bf42e4,unknown,game/characters?,O
 0x7100bf42e8,36,fn_7100bf42e8,unknown,game/characters?,O
-0x7100bf430c,28,fn_7100bf430c,unknown,game/characters?,O
+0x7100bf430c,28,CCharClassApplyMeleeLimitsTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf4328,12,CCharClassApplyMeleeLimitsTrack::refl_Equals,reflection,game/characters,O
 0x7100bf4334,8,CCharClassApplyMeleeLimitsTrack::refl_Hash,reflection,game/characters,O
 0x7100bf433c,28,CCharClassApplyMeleeLimitsTrack::refl_TypeOf,reflection,game/characters,O
@@ -6116,7 +6116,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf4680,368,CCharClassApplyShootReactionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf47f0,4,fn_7100bf47f0,unknown,game/characters?,O
 0x7100bf47f4,36,fn_7100bf47f4,unknown,game/characters?,O
-0x7100bf4818,28,fn_7100bf4818,unknown,game/characters?,O
+0x7100bf4818,28,CCharClassApplyShootReactionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf4834,12,CCharClassApplyShootReactionTrack::refl_Equals,reflection,game/characters,O
 0x7100bf4840,8,CCharClassApplyShootReactionTrack::refl_Hash,reflection,game/characters,O
 0x7100bf4848,28,CCharClassApplyShootReactionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6131,7 +6131,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf4b90,368,CCharClassAutoaimProjectile3DTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf4d00,4,fn_7100bf4d00,unknown,game/characters?,O
 0x7100bf4d04,36,fn_7100bf4d04,unknown,game/characters?,O
-0x7100bf4d28,28,fn_7100bf4d28,unknown,game/characters?,O
+0x7100bf4d28,28,CCharClassAutoaimProjectile3DTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf4d44,12,CCharClassAutoaimProjectile3DTrack::refl_Equals,reflection,game/characters,O
 0x7100bf4d50,8,CCharClassAutoaimProjectile3DTrack::refl_Hash,reflection,game/characters,O
 0x7100bf4d58,28,CCharClassAutoaimProjectile3DTrack::refl_TypeOf,reflection,game/characters,O
@@ -6146,7 +6146,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf50a0,368,CCharClassAutoexplodeProjectile3DTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf5210,4,fn_7100bf5210,unknown,game/characters?,O
 0x7100bf5214,36,fn_7100bf5214,unknown,game/characters?,O
-0x7100bf5238,28,fn_7100bf5238,unknown,game/characters?,O
+0x7100bf5238,28,CCharClassAutoexplodeProjectile3DTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf5254,12,CCharClassAutoexplodeProjectile3DTrack::refl_Equals,reflection,game/characters,O
 0x7100bf5260,8,CCharClassAutoexplodeProjectile3DTrack::refl_Hash,reflection,game/characters,O
 0x7100bf5268,28,CCharClassAutoexplodeProjectile3DTrack::refl_TypeOf,reflection,game/characters,O
@@ -6161,7 +6161,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf55b0,368,CCharClassAutoLockOnForbiddenTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf5720,4,fn_7100bf5720,unknown,game/characters?,O
 0x7100bf5724,36,fn_7100bf5724,unknown,game/characters?,O
-0x7100bf5748,28,fn_7100bf5748,unknown,game/characters?,O
+0x7100bf5748,28,CCharClassAutoLockOnForbiddenTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf5764,12,CCharClassAutoLockOnForbiddenTrack::refl_Equals,reflection,game/characters,O
 0x7100bf5770,8,CCharClassAutoLockOnForbiddenTrack::refl_Hash,reflection,game/characters,O
 0x7100bf5778,28,CCharClassAutoLockOnForbiddenTrack::refl_TypeOf,reflection,game/characters,O
@@ -6176,7 +6176,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf5a74,368,CCharClassBackAimSnapsToVerticalAxisTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf5be4,4,fn_7100bf5be4,unknown,game/characters?,O
 0x7100bf5be8,36,fn_7100bf5be8,unknown,game/characters?,O
-0x7100bf5c0c,28,fn_7100bf5c0c,unknown,game/characters?,O
+0x7100bf5c0c,28,CCharClassBackAimSnapsToVerticalAxisTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf5c28,12,CCharClassBackAimSnapsToVerticalAxisTrack::refl_Equals,reflection,game/characters,O
 0x7100bf5c34,8,CCharClassBackAimSnapsToVerticalAxisTrack::refl_Hash,reflection,game/characters,O
 0x7100bf5c3c,28,CCharClassBackAimSnapsToVerticalAxisTrack::refl_TypeOf,reflection,game/characters,O
@@ -6191,7 +6191,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf5f34,368,CCharClassBorderUpTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf60a4,4,fn_7100bf60a4,unknown,game/characters?,O
 0x7100bf60a8,36,fn_7100bf60a8,unknown,game/characters?,O
-0x7100bf60cc,28,fn_7100bf60cc,unknown,game/characters?,O
+0x7100bf60cc,28,CCharClassBorderUpTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf60e8,12,CCharClassBorderUpTrack::refl_Equals,reflection,game/characters,O
 0x7100bf60f4,8,CCharClassBorderUpTrack::refl_Hash,reflection,game/characters,O
 0x7100bf60fc,28,CCharClassBorderUpTrack::refl_TypeOf,reflection,game/characters,O
@@ -6206,7 +6206,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf6440,368,CCharClassAllowChaseTransitionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf65b0,4,fn_7100bf65b0,unknown,game/characters?,O
 0x7100bf65b4,36,fn_7100bf65b4,unknown,game/characters?,O
-0x7100bf65d8,28,fn_7100bf65d8,unknown,game/characters?,O
+0x7100bf65d8,28,CCharClassAllowChaseTransitionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf65f4,12,CCharClassAllowChaseTransitionTrack::refl_Equals,reflection,game/characters,O
 0x7100bf6600,8,CCharClassAllowChaseTransitionTrack::refl_Hash,reflection,game/characters,O
 0x7100bf6608,28,CCharClassAllowChaseTransitionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6221,7 +6221,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf69e0,368,CCharClassCanFallTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf6b50,4,fn_7100bf6b50,unknown,game/characters?,O
 0x7100bf6b54,36,fn_7100bf6b54,unknown,game/characters?,O
-0x7100bf6b78,28,fn_7100bf6b78,unknown,game/characters?,O
+0x7100bf6b78,28,CCharClassCanFallTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf6b94,12,CCharClassCanFallTrack::refl_Equals,reflection,game/characters,O
 0x7100bf6ba0,8,CCharClassCanFallTrack::refl_Hash,reflection,game/characters,O
 0x7100bf6ba8,28,CCharClassCanFallTrack::refl_TypeOf,reflection,game/characters,O
@@ -6236,7 +6236,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf6ef0,368,CCharClassCanReverseTurnTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf7060,4,fn_7100bf7060,unknown,game/characters?,O
 0x7100bf7064,36,fn_7100bf7064,unknown,game/characters?,O
-0x7100bf7088,28,fn_7100bf7088,unknown,game/characters?,O
+0x7100bf7088,28,CCharClassCanReverseTurnTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf70a4,12,CCharClassCanReverseTurnTrack::refl_Equals,reflection,game/characters,O
 0x7100bf70b0,8,CCharClassCanReverseTurnTrack::refl_Hash,reflection,game/characters,O
 0x7100bf70b8,28,CCharClassCanReverseTurnTrack::refl_TypeOf,reflection,game/characters,O
@@ -6251,7 +6251,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf7400,368,CCharClassCanRetractTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf7570,4,fn_7100bf7570,unknown,game/characters?,O
 0x7100bf7574,36,fn_7100bf7574,unknown,game/characters?,O
-0x7100bf7598,28,fn_7100bf7598,unknown,game/characters?,O
+0x7100bf7598,28,CCharClassCanRetractTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf75b4,12,CCharClassCanRetractTrack::refl_Equals,reflection,game/characters,O
 0x7100bf75c0,8,CCharClassCanRetractTrack::refl_Hash,reflection,game/characters,O
 0x7100bf75c8,28,CCharClassCanRetractTrack::refl_TypeOf,reflection,game/characters,O
@@ -6266,7 +6266,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf79a0,368,CCharClassCheckSegmentDirToMoveTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf7b10,4,fn_7100bf7b10,unknown,game/characters?,O
 0x7100bf7b14,36,fn_7100bf7b14,unknown,game/characters?,O
-0x7100bf7b38,28,fn_7100bf7b38,unknown,game/characters?,O
+0x7100bf7b38,28,CCharClassCheckSegmentDirToMoveTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf7b54,12,CCharClassCheckSegmentDirToMoveTrack::refl_Equals,reflection,game/characters,O
 0x7100bf7b60,8,CCharClassCheckSegmentDirToMoveTrack::refl_Hash,reflection,game/characters,O
 0x7100bf7b68,28,CCharClassCheckSegmentDirToMoveTrack::refl_TypeOf,reflection,game/characters,O
@@ -6281,7 +6281,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf7eb0,368,CCharClassChozoRobotSoldierSpinAttackTransitionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf8020,4,fn_7100bf8020,unknown,game/characters?,O
 0x7100bf8024,36,fn_7100bf8024,unknown,game/characters?,O
-0x7100bf8048,28,fn_7100bf8048,unknown,game/characters?,O
+0x7100bf8048,28,CCharClassChozoRobotSoldierSpinAttackTransitionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf8064,12,CCharClassChozoRobotSoldierSpinAttackTransitionTrack::refl_Equals,reflection,game/characters,O
 0x7100bf8070,8,CCharClassChozoRobotSoldierSpinAttackTransitionTrack::refl_Hash,reflection,game/characters,O
 0x7100bf8078,28,CCharClassChozoRobotSoldierSpinAttackTransitionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6296,7 +6296,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf848c,368,CCharClassChozoWarriorEnableGlaiveTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf85fc,4,fn_7100bf85fc,unknown,game/characters?,O
 0x7100bf8600,36,fn_7100bf8600,unknown,game/characters?,O
-0x7100bf8624,28,fn_7100bf8624,unknown,game/characters?,O
+0x7100bf8624,28,CCharClassChozoWarriorEnableGlaiveTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf8640,12,CCharClassChozoWarriorEnableGlaiveTrack::refl_Equals,reflection,game/characters,O
 0x7100bf864c,8,CCharClassChozoWarriorEnableGlaiveTrack::refl_Hash,reflection,game/characters,O
 0x7100bf8654,28,CCharClassChozoWarriorEnableGlaiveTrack::refl_TypeOf,reflection,game/characters,O
@@ -6311,7 +6311,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf89b0,368,CCharClassCollideAgainstIgnoredCollidersTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf8b20,4,fn_7100bf8b20,unknown,game/characters?,O
 0x7100bf8b24,36,fn_7100bf8b24,unknown,game/characters?,O
-0x7100bf8b48,28,fn_7100bf8b48,unknown,game/characters?,O
+0x7100bf8b48,28,CCharClassCollideAgainstIgnoredCollidersTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf8b64,12,CCharClassCollideAgainstIgnoredCollidersTrack::refl_Equals,reflection,game/characters,O
 0x7100bf8b70,8,CCharClassCollideAgainstIgnoredCollidersTrack::refl_Hash,reflection,game/characters,O
 0x7100bf8b78,28,CCharClassCollideAgainstIgnoredCollidersTrack::refl_TypeOf,reflection,game/characters,O
@@ -6326,7 +6326,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf8ec0,368,CCharClassCommanderGroundStageChangeTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf9030,4,fn_7100bf9030,unknown,game/characters?,O
 0x7100bf9034,36,fn_7100bf9034,unknown,game/characters?,O
-0x7100bf9058,28,fn_7100bf9058,unknown,game/characters?,O
+0x7100bf9058,28,CCharClassCommanderGroundStageChangeTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf9074,12,CCharClassCommanderGroundStageChangeTrack::refl_Equals,reflection,game/characters,O
 0x7100bf9080,8,CCharClassCommanderGroundStageChangeTrack::refl_Hash,reflection,game/characters,O
 0x7100bf9088,28,CCharClassCommanderGroundStageChangeTrack::refl_TypeOf,reflection,game/characters,O
@@ -6341,7 +6341,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf9504,368,CCharClassCooldownXBossDeathActionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf9674,124,fn_7100bf9674,unknown,game/characters?,O
 0x7100bf96f0,132,fn_7100bf96f0,unknown,game/characters?,O
-0x7100bf9774,28,fn_7100bf9774,unknown,game/characters?,O
+0x7100bf9774,28,CCharClassCooldownXBossDeathActionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf9790,12,CCharClassCooldownXBossDeathActionTrack::refl_Equals,reflection,game/characters,O
 0x7100bf979c,8,CCharClassCooldownXBossDeathActionTrack::refl_Hash,reflection,game/characters,O
 0x7100bf97a4,28,CCharClassCooldownXBossDeathActionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6356,7 +6356,7 @@ address,size,name,name_source,subsystem,status
 0x7100bf9b70,368,CCharClassCooldownXBossLavaTrack::refl_InitClass,reflection,game/characters,O
 0x7100bf9ce0,4,fn_7100bf9ce0,unknown,game/characters?,O
 0x7100bf9ce4,36,fn_7100bf9ce4,unknown,game/characters?,O
-0x7100bf9d08,28,fn_7100bf9d08,unknown,game/characters?,O
+0x7100bf9d08,28,CCharClassCooldownXBossLavaTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bf9d24,12,CCharClassCooldownXBossLavaTrack::refl_Equals,reflection,game/characters,O
 0x7100bf9d30,8,CCharClassCooldownXBossLavaTrack::refl_Hash,reflection,game/characters,O
 0x7100bf9d38,28,CCharClassCooldownXBossLavaTrack::refl_TypeOf,reflection,game/characters,O
@@ -6371,7 +6371,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfa1b4,368,CCharClassCooldownXBossPhase2ActionTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfa324,124,fn_7100bfa324,unknown,game/characters?,O
 0x7100bfa3a0,132,fn_7100bfa3a0,unknown,game/characters?,O
-0x7100bfa424,28,fn_7100bfa424,unknown,game/characters?,O
+0x7100bfa424,28,CCharClassCooldownXBossPhase2ActionTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfa440,12,CCharClassCooldownXBossPhase2ActionTrack::refl_Equals,reflection,game/characters,O
 0x7100bfa44c,8,CCharClassCooldownXBossPhase2ActionTrack::refl_Hash,reflection,game/characters,O
 0x7100bfa454,28,CCharClassCooldownXBossPhase2ActionTrack::refl_TypeOf,reflection,game/characters,O
@@ -6386,7 +6386,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfa820,368,CCharClassCutsceneInGameEntityTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfa990,4,fn_7100bfa990,unknown,game/characters?,O
 0x7100bfa994,36,fn_7100bfa994,unknown,game/characters?,O
-0x7100bfa9b8,28,fn_7100bfa9b8,unknown,game/characters?,O
+0x7100bfa9b8,28,CCharClassCutsceneInGameEntityTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfa9d4,12,CCharClassCutsceneInGameEntityTrack::refl_Equals,reflection,game/characters,O
 0x7100bfa9e0,8,CCharClassCutsceneInGameEntityTrack::refl_Hash,reflection,game/characters,O
 0x7100bfa9e8,28,CCharClassCutsceneInGameEntityTrack::refl_TypeOf,reflection,game/characters,O
@@ -6401,7 +6401,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfad30,368,CCharClassAbortTurnTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfaea0,4,fn_7100bfaea0,unknown,game/characters?,O
 0x7100bfaea4,36,fn_7100bfaea4,unknown,game/characters?,O
-0x7100bfaec8,28,fn_7100bfaec8,unknown,game/characters?,O
+0x7100bfaec8,28,CCharClassAbortTurnTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfaee4,12,CCharClassAbortTurnTrack::refl_Equals,reflection,game/characters,O
 0x7100bfaef0,8,CCharClassAbortTurnTrack::refl_Hash,reflection,game/characters,O
 0x7100bfaef8,28,CCharClassAbortTurnTrack::refl_TypeOf,reflection,game/characters,O
@@ -6416,7 +6416,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfb240,368,CCharClassAllowAttackTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfb3b0,4,fn_7100bfb3b0,unknown,game/characters?,O
 0x7100bfb3b4,36,fn_7100bfb3b4,unknown,game/characters?,O
-0x7100bfb3d8,28,fn_7100bfb3d8,unknown,game/characters?,O
+0x7100bfb3d8,28,CCharClassAllowAttackTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfb3f4,12,CCharClassAllowAttackTrack::refl_Equals,reflection,game/characters,O
 0x7100bfb400,8,CCharClassAllowAttackTrack::refl_Hash,reflection,game/characters,O
 0x7100bfb408,28,CCharClassAllowAttackTrack::refl_TypeOf,reflection,game/characters,O
@@ -6431,7 +6431,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfb750,368,CCharClassAllowEarlyJumpOverHangTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfb8c0,4,fn_7100bfb8c0,unknown,game/characters?,O
 0x7100bfb8c4,36,fn_7100bfb8c4,unknown,game/characters?,O
-0x7100bfb8e8,28,fn_7100bfb8e8,unknown,game/characters?,O
+0x7100bfb8e8,28,CCharClassAllowEarlyJumpOverHangTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfb904,12,CCharClassAllowEarlyJumpOverHangTrack::refl_Equals,reflection,game/characters,O
 0x7100bfb910,8,CCharClassAllowEarlyJumpOverHangTrack::refl_Hash,reflection,game/characters,O
 0x7100bfb918,28,CCharClassAllowEarlyJumpOverHangTrack::refl_TypeOf,reflection,game/characters,O
@@ -6446,7 +6446,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfbc60,368,CCharClassAllowGrazeTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfbdd0,4,fn_7100bfbdd0,unknown,game/characters?,O
 0x7100bfbdd4,36,fn_7100bfbdd4,unknown,game/characters?,O
-0x7100bfbdf8,28,fn_7100bfbdf8,unknown,game/characters?,O
+0x7100bfbdf8,28,CCharClassAllowGrazeTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfbe14,12,CCharClassAllowGrazeTrack::refl_Equals,reflection,game/characters,O
 0x7100bfbe20,8,CCharClassAllowGrazeTrack::refl_Hash,reflection,game/characters,O
 0x7100bfbe28,28,CCharClassAllowGrazeTrack::refl_TypeOf,reflection,game/characters,O
@@ -6461,7 +6461,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfc170,368,CCharClassAllowInterpolationTurnTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfc2e0,4,fn_7100bfc2e0,unknown,game/characters?,O
 0x7100bfc2e4,36,fn_7100bfc2e4,unknown,game/characters?,O
-0x7100bfc308,28,fn_7100bfc308,unknown,game/characters?,O
+0x7100bfc308,28,CCharClassAllowInterpolationTurnTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfc324,12,CCharClassAllowInterpolationTurnTrack::refl_Equals,reflection,game/characters,O
 0x7100bfc330,8,CCharClassAllowInterpolationTurnTrack::refl_Hash,reflection,game/characters,O
 0x7100bfc338,28,CCharClassAllowInterpolationTurnTrack::refl_TypeOf,reflection,game/characters,O
@@ -6476,7 +6476,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfc680,368,CCharClassAllowNavigationRotationTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfc7f0,4,fn_7100bfc7f0,unknown,game/characters?,O
 0x7100bfc7f4,36,fn_7100bfc7f4,unknown,game/characters?,O
-0x7100bfc818,28,fn_7100bfc818,unknown,game/characters?,O
+0x7100bfc818,28,CCharClassAllowNavigationRotationTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfc834,12,CCharClassAllowNavigationRotationTrack::refl_Equals,reflection,game/characters,O
 0x7100bfc840,8,CCharClassAllowNavigationRotationTrack::refl_Hash,reflection,game/characters,O
 0x7100bfc848,28,CCharClassAllowNavigationRotationTrack::refl_TypeOf,reflection,game/characters,O
@@ -6491,7 +6491,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfcb90,368,CCharClassAllowPushTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfcd00,4,fn_7100bfcd00,unknown,game/characters?,O
 0x7100bfcd04,36,fn_7100bfcd04,unknown,game/characters?,O
-0x7100bfcd28,28,fn_7100bfcd28,unknown,game/characters?,O
+0x7100bfcd28,28,CCharClassAllowPushTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfcd44,12,CCharClassAllowPushTrack::refl_Equals,reflection,game/characters,O
 0x7100bfcd50,8,CCharClassAllowPushTrack::refl_Hash,reflection,game/characters,O
 0x7100bfcd58,28,CCharClassAllowPushTrack::refl_TypeOf,reflection,game/characters,O
@@ -6506,7 +6506,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfd0a0,368,CCharClassAllowShinesparkTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfd210,4,fn_7100bfd210,unknown,game/characters?,O
 0x7100bfd214,36,fn_7100bfd214,unknown,game/characters?,O
-0x7100bfd238,28,fn_7100bfd238,unknown,game/characters?,O
+0x7100bfd238,28,CCharClassAllowShinesparkTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfd254,12,CCharClassAllowShinesparkTrack::refl_Equals,reflection,game/characters,O
 0x7100bfd260,8,CCharClassAllowShinesparkTrack::refl_Hash,reflection,game/characters,O
 0x7100bfd268,28,CCharClassAllowShinesparkTrack::refl_TypeOf,reflection,game/characters,O
@@ -6521,7 +6521,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfd5b0,368,CCharClassAllowEndTurnTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfd720,4,fn_7100bfd720,unknown,game/characters?,O
 0x7100bfd724,36,fn_7100bfd724,unknown,game/characters?,O
-0x7100bfd748,28,fn_7100bfd748,unknown,game/characters?,O
+0x7100bfd748,28,CCharClassAllowEndTurnTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfd764,12,CCharClassAllowEndTurnTrack::refl_Equals,reflection,game/characters,O
 0x7100bfd770,8,CCharClassAllowEndTurnTrack::refl_Hash,reflection,game/characters,O
 0x7100bfd778,28,CCharClassAllowEndTurnTrack::refl_TypeOf,reflection,game/characters,O
@@ -6536,7 +6536,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfdac0,368,CCharClassAllowSlowDownDutingGrabTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfdc30,4,fn_7100bfdc30,unknown,game/characters?,O
 0x7100bfdc34,36,fn_7100bfdc34,unknown,game/characters?,O
-0x7100bfdc58,28,fn_7100bfdc58,unknown,game/characters?,O
+0x7100bfdc58,28,CCharClassAllowSlowDownDutingGrabTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfdc74,12,CCharClassAllowSlowDownDutingGrabTrack::refl_Equals,reflection,game/characters,O
 0x7100bfdc80,8,CCharClassAllowSlowDownDutingGrabTrack::refl_Hash,reflection,game/characters,O
 0x7100bfdc88,28,CCharClassAllowSlowDownDutingGrabTrack::refl_TypeOf,reflection,game/characters,O
@@ -6551,7 +6551,7 @@ address,size,name,name_source,subsystem,status
 0x7100bfdfd0,368,CCharClassApplyGrabPositionOffsetTrack::refl_InitClass,reflection,game/characters,O
 0x7100bfe140,4,fn_7100bfe140,unknown,game/characters?,O
 0x7100bfe144,36,fn_7100bfe144,unknown,game/characters?,O
-0x7100bfe168,28,fn_7100bfe168,unknown,game/characters?,O
+0x7100bfe168,28,CCharClassApplyGrabPositionOffsetTrack::refl_GetDynamicClass,reflection,game/characters,O
 0x7100bfe184,12,CCharClassApplyGrabPositionOffsetTrack::refl_Equals,reflection,game/characters,O
 0x7100bfe190,8,CCharClassApplyGrabPositionOffsetTrack::refl_Hash,reflection,game/characters,O
 0x7100bfe198,28,CCharClassApplyGrabPositionOffsetTrack::refl_TypeOf,reflection,game/characters,O

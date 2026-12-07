@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassAutsharpSPInitMovementEvent() override;
 };
 static_assert(sizeof(CCharClassAutsharpSPInitMovementEvent) == 0x10, "CCharClassAutsharpSPInitMovementEvent size");

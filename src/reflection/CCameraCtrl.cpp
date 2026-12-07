@@ -37,4 +37,5 @@ struct CCameraCtrl::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCameraCtrl, CGameObject);
+const base::reflection::CClass* CCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

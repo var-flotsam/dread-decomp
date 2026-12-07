@@ -98,6 +98,7 @@ struct CCameraComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCameraComponent, CComponent);
+const base::reflection::CClass* CCameraComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 void fn_71010e6cfc();

@@ -26,3 +26,4 @@ struct CNailongThornMovementComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CNailongThornMovementComponent, CProjectileMovement);
+const base::reflection::CClass* CNailongThornMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

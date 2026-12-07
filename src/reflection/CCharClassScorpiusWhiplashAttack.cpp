@@ -34,6 +34,7 @@ struct CCharClassScorpiusWhiplashAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusWhiplashAttack, CCharClassScorpiusAttack);
+const base::reflection::CClass* CCharClassScorpiusWhiplashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack
 extern bool refl_fields_added asm("g_unk_7172702bf0");
@@ -74,4 +75,5 @@ struct CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassScorpiusWhiplashAttack::CTunableCharClassScorpiusWhiplashAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

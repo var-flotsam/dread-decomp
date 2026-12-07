@@ -41,6 +41,7 @@ struct CCharClassEventScenarioComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEventScenarioComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassEventScenarioComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CEventScenarioComponent
 #pragma GCC diagnostic push
@@ -78,4 +79,5 @@ struct CEventScenarioComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CEventScenarioComponent, CComponent);
+const base::reflection::CClass* CEventScenarioComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

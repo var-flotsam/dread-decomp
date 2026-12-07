@@ -41,6 +41,7 @@ struct CCharClassSclawkAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSclawkAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassSclawkAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent
@@ -82,4 +83,5 @@ struct CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent::refl_Des
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassSclawkAIComponent::CTunableCharClassSclawkAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

@@ -35,6 +35,7 @@ struct CCharClassFusibleBoxComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassFusibleBoxComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassFusibleBoxComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CFusibleBoxComponent
 void CFusibleBoxComponent::refl_AddAttributes(CClass*) {}
@@ -52,3 +53,4 @@ struct CFusibleBoxComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CFusibleBoxComponent, CComponent);
+const base::reflection::CClass* CFusibleBoxComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

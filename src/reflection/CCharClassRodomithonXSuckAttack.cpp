@@ -26,3 +26,4 @@ struct CCharClassRodomithonXSuckAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRodomithonXSuckAttack, CCharClassRodotukSuckAttack);
+const base::reflection::CClass* CCharClassRodomithonXSuckAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

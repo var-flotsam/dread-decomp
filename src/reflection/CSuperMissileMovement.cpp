@@ -26,3 +26,4 @@ struct CSuperMissileMovement::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSuperMissileMovement, CMissileMovement);
+const base::reflection::CClass* CSuperMissileMovement::refl_GetDynamicClass() const { return refl_GetClass(); }

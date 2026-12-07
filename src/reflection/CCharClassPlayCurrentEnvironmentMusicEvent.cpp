@@ -38,3 +38,4 @@ struct CCharClassPlayCurrentEnvironmentMusicEvent::refl_Description : ClassDescr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassPlayCurrentEnvironmentMusicEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassPlayCurrentEnvironmentMusicEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

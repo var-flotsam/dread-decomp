@@ -24,6 +24,7 @@ struct base::res::CRes::refl_Description : ClassDescription {
     static constexpr auto construct = &refl_Construct;
 };
 DREAD_REFLECTED_DECLARED_CLASS(base::res::CRes, base::core::CAsset);
+const base::reflection::CClass* base::res::CRes::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // Statics of this TU that aren't reconstructed: padding that puts the descriptors at
 // their original offsets in the TU's merged globals (see layout_gap in gen_reflection.py).

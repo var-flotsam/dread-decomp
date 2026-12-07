@@ -40,3 +40,4 @@ struct CDemolitionBlockActivatableActorLifeComponent::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDemolitionBlockActivatableActorLifeComponent, CDemolitionBlockLifeComponent);
+const base::reflection::CClass* CDemolitionBlockActivatableActorLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

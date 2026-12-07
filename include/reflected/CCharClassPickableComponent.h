@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassPickableComponent() override;
     base::global::CFilePathStrId sOnPickFX;  // 0x58
     base::global::CStrId sOnPickCaption;  // 0x60

@@ -41,4 +41,5 @@ struct CCharClassTweakShinesparkImpactActionTrack::refl_Description : ClassDescr
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassTweakShinesparkImpactActionTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassTweakShinesparkImpactActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

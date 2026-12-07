@@ -44,4 +44,5 @@ struct CCharClassStopLoopSoundEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassStopLoopSoundEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassStopLoopSoundEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

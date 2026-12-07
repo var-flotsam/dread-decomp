@@ -36,3 +36,4 @@ struct CCharClassIgnoreRodotukSuckAttackTrack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreRodotukSuckAttackTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreRodotukSuckAttackTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

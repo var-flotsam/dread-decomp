@@ -35,4 +35,5 @@ struct CCharClassCaterzillaAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCaterzillaAIComponent, CCharClassBehaviorTreeAIComponent);
+const base::reflection::CClass* CCharClassCaterzillaAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

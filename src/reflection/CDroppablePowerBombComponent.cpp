@@ -55,3 +55,4 @@ struct CDroppablePowerBombComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDroppablePowerBombComponent, CDroppableComponent);
+const base::reflection::CClass* CDroppablePowerBombComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

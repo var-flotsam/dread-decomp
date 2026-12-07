@@ -38,3 +38,4 @@ struct CCharClassGeneratorActivatedNotificationEvent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGeneratorActivatedNotificationEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassGeneratorActivatedNotificationEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

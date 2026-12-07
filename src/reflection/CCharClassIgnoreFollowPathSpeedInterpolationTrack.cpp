@@ -36,3 +36,4 @@ struct CCharClassIgnoreFollowPathSpeedInterpolationTrack::refl_Description : Cla
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreFollowPathSpeedInterpolationTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreFollowPathSpeedInterpolationTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

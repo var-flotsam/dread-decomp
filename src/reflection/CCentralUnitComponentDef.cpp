@@ -34,3 +34,4 @@ struct CCentralUnitComponentDef::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCentralUnitComponentDef, CActorComponentDef);
+const base::reflection::CClass* CCentralUnitComponentDef::refl_GetDynamicClass() const { return refl_GetClass(); }

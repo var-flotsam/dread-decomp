@@ -20,6 +20,7 @@ public:
     static s32 refl_Hash();
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAsset() override;
     u8 pad_0x8[0x50];
 };

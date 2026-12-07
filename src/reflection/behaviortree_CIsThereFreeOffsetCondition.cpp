@@ -34,3 +34,4 @@ struct behaviortree::CIsThereFreeOffsetCondition::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CIsThereFreeOffsetCondition, behaviortree::CBaseCondition);
+const base::reflection::CClass* behaviortree::CIsThereFreeOffsetCondition::refl_GetDynamicClass() const { return refl_GetClass(); }

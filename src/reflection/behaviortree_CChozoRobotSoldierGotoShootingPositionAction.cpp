@@ -34,3 +34,4 @@ struct behaviortree::CChozoRobotSoldierGotoShootingPositionAction::refl_Descript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(behaviortree::CChozoRobotSoldierGotoShootingPositionAction, behaviortree::CBaseAction);
+const base::reflection::CClass* behaviortree::CChozoRobotSoldierGotoShootingPositionAction::refl_GetDynamicClass() const { return refl_GetClass(); }

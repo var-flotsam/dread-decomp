@@ -34,6 +34,7 @@ struct CCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_Description : Class
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusDefensiveSpikeBallPrickAttack, CCharClassScorpiusAttack);
+const base::reflection::CClass* CCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack
 extern bool refl_fields_added asm("g_unk_71727017d8");
@@ -74,4 +75,5 @@ struct CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiu
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassScorpiusDefensiveSpikeBallPrickAttack::CTunableCharClassScorpiusDefensiveSpikeBallPrickAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

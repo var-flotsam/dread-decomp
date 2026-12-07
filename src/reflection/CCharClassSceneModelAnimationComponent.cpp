@@ -26,3 +26,4 @@ struct CCharClassSceneModelAnimationComponent::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSceneModelAnimationComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassSceneModelAnimationComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

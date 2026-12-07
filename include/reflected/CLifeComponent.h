@@ -20,6 +20,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CLifeComponent() override;
     u8 pad_0x3d[0x17];
     f32 fCurrentLife;  // 0x54

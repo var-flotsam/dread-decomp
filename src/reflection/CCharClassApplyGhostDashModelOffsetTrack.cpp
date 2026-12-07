@@ -40,4 +40,5 @@ struct CCharClassApplyGhostDashModelOffsetTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassApplyGhostDashModelOffsetTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassApplyGhostDashModelOffsetTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

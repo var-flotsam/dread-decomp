@@ -26,3 +26,4 @@ struct GUI::CSlotOptionsComposition::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CSlotOptionsComposition, GUI::CDisplayObjectContainer);
+const base::reflection::CClass* GUI::CSlotOptionsComposition::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCapsuleUsableComponent() override;
     base::global::CStrId sCapsuleLeaveAction;  // 0x1d8
     base::global::CStrId sCapsuleArriveAction;  // 0x1e0

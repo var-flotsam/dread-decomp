@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimTreeControl() override;
     void* blend_control;  // 0x28: the engine animation object whose weight (its +0x8) the control drives; its pointee's type is not known yet (the name is inferred)
     f32 blend_in_time;  // 0x30: how long the control takes to blend in (the name is inferred, after CBoneControlDef's fBlendInTime)

@@ -36,3 +36,4 @@ struct CCharClassIgnoreAimLaserTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreAimLaserTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreAimLaserTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

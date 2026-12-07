@@ -36,3 +36,4 @@ struct CCharClassKeepAutoLockOnTargetTrack::refl_Description : ClassDescription 
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKeepAutoLockOnTargetTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassKeepAutoLockOnTargetTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

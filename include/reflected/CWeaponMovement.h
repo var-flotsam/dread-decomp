@@ -31,6 +31,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CWeaponMovement() override;
     WeakHandle* target;  // 0x230: the object the weapon is aimed at, through its weak handle (the name is inferred)
     base::math::CVector3D drift = {};  // 0x238: a velocity added to the movement's own (the name is inferred)

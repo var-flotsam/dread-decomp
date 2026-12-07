@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassForceAnalogInputAngTrack() override;
     bool bForce;  // 0x18
     f32 fAngle;  // 0x1c

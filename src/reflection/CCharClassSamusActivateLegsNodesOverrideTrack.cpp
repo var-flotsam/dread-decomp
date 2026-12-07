@@ -36,3 +36,4 @@ struct CCharClassSamusActivateLegsNodesOverrideTrack::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSamusActivateLegsNodesOverrideTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassSamusActivateLegsNodesOverrideTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

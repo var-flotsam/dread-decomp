@@ -44,4 +44,5 @@ struct CCharClassPullableGrapplePointComponent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassPullableGrapplePointComponent, CCharClassGrapplePointComponent);
+const base::reflection::CClass* CCharClassPullableGrapplePointComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

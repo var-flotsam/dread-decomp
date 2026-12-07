@@ -44,4 +44,5 @@ struct CCharClassNailongThornMovementComponent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassNailongThornMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassNailongThornMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

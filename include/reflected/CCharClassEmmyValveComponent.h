@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassEmmyValveComponent() override;
 };
 static_assert(sizeof(CCharClassEmmyValveComponent) == 0x58, "CCharClassEmmyValveComponent size");

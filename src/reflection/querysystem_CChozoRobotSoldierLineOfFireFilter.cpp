@@ -30,3 +30,4 @@ struct querysystem::CChozoRobotSoldierLineOfFireFilter::refl_Description : Class
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CChozoRobotSoldierLineOfFireFilter, querysystem::CFilter);
+const base::reflection::CClass* querysystem::CChozoRobotSoldierLineOfFireFilter::refl_GetDynamicClass() const { return refl_GetClass(); }

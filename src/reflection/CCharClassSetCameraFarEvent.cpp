@@ -43,4 +43,5 @@ struct CCharClassSetCameraFarEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSetCameraFarEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassSetCameraFarEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

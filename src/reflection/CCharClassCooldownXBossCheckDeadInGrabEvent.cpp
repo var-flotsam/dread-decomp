@@ -38,3 +38,4 @@ struct CCharClassCooldownXBossCheckDeadInGrabEvent::refl_Description : ClassDesc
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossCheckDeadInGrabEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassCooldownXBossCheckDeadInGrabEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

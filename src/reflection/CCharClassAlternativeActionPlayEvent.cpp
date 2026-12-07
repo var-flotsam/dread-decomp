@@ -44,4 +44,5 @@ struct CCharClassAlternativeActionPlayEvent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassAlternativeActionPlayEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassAlternativeActionPlayEvent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

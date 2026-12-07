@@ -36,3 +36,4 @@ struct CCharClassIgnoreLaunchEmmyGrabByDistanceTrack::refl_Description : ClassDe
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreLaunchEmmyGrabByDistanceTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreLaunchEmmyGrabByDistanceTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

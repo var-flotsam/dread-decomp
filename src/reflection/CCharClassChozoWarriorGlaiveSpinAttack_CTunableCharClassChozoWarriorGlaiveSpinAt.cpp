@@ -56,6 +56,7 @@ struct CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlai
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlaiveSpinAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassChozoWarriorGlaiveSpinAttack::CTunableCharClassChozoWarriorGlaiveSpinAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassChozoWarriorGlaiveSpinAttack
@@ -74,3 +75,4 @@ struct CCharClassChozoWarriorGlaiveSpinAttack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorGlaiveSpinAttack, CCharClassChozoWarriorAttack);
+const base::reflection::CClass* CCharClassChozoWarriorGlaiveSpinAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

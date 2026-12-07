@@ -34,6 +34,7 @@ struct CCharClassBigFistAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBigFistAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassBigFistAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassBigFistAttack::CTunableCharClassBigFistAttack
 extern bool refl_fields_added asm("g_unk_71726c06e0");
@@ -75,4 +76,5 @@ struct CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_Description
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassBigFistAttack::CTunableCharClassBigFistAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassBigFistAttack::CTunableCharClassBigFistAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

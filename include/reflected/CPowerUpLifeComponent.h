@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CPowerUpLifeComponent() override;
     CGameLink<CEntity> wpCheckPointEntity;  // 0x388
     u8 pad_0x3c8[0x10];

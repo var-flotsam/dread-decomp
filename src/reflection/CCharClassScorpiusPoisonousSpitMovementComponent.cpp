@@ -34,3 +34,4 @@ struct CCharClassScorpiusPoisonousSpitMovementComponent::refl_Description : Clas
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassScorpiusPoisonousSpitMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassScorpiusPoisonousSpitMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

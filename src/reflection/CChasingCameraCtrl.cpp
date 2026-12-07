@@ -24,3 +24,4 @@ struct CChasingCameraCtrl::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CChasingCameraCtrl, CCameraCtrl);
+const base::reflection::CClass* CChasingCameraCtrl::refl_GetDynamicClass() const { return refl_GetClass(); }

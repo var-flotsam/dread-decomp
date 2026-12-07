@@ -36,3 +36,4 @@ struct CCharClassRelaxShotEndActionTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRelaxShotEndActionTrack, CCharClassToStateTrack);
+const base::reflection::CClass* CCharClassRelaxShotEndActionTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

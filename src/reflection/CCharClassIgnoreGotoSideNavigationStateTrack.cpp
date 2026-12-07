@@ -36,3 +36,4 @@ struct CCharClassIgnoreGotoSideNavigationStateTrack::refl_Description : ClassDes
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreGotoSideNavigationStateTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreGotoSideNavigationStateTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

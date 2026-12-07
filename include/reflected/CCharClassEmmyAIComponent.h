@@ -21,6 +21,7 @@ public:
     static const base::reflection::CType& refl_TypeOf(const void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassEmmyAIComponent() override;
     u8 pad_0x50c[0x10c];
     base::global::CStrId sInventoryItemOnKilled;  // 0x618

@@ -38,3 +38,4 @@ struct CCharClassNailongChangeDirEvent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassNailongChangeDirEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassNailongChangeDirEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

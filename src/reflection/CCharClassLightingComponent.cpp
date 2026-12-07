@@ -52,6 +52,7 @@ struct CCharClassLightingComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLightingComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassLightingComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CLightingComponent
@@ -78,3 +79,4 @@ struct CLightingComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLightingComponent, CComponent);
+const base::reflection::CClass* CLightingComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

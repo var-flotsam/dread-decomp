@@ -43,4 +43,5 @@ struct CCharClassLogicLookAtPlayerComponent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLogicLookAtPlayerComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassLogicLookAtPlayerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

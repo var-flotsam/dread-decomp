@@ -2004,14 +2004,6 @@ char* fn_7100ade6e8(char* p0) {
     return r27_0;
 }
 
-namespace callee { char* fn_7100add190(); }
-namespace h { extern HIDDEN char g_unk_71727586d0[]; }
-char* fn_7100ade928() {
-    char* r0_0 = callee::fn_7100add190();
-    char* r1_0 = (char*)h::g_unk_71727586d0;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100083c00(char*); }
 namespace callee { char* fn_7100ade944(char*); }
 char* fn_7100adead0(char* p0) {

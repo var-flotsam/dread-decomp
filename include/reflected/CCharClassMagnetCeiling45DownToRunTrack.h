@@ -23,6 +23,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassMagnetCeiling45DownToRunTrack() override;
 };
 static_assert(sizeof(CCharClassMagnetCeiling45DownToRunTrack) == 0x38, "CCharClassMagnetCeiling45DownToRunTrack size");

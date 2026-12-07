@@ -34,3 +34,4 @@ struct CCharClassChozoWarriorXSpitMovementComponent::refl_Description : ClassDes
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoWarriorXSpitMovementComponent, CCharClassProjectileMovement);
+const base::reflection::CClass* CCharClassChozoWarriorXSpitMovementComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -30,3 +30,4 @@ struct querysystem::CChozoRobotSoldierIsInMeleePathFilter::refl_Description : Cl
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(querysystem::CChozoRobotSoldierIsInMeleePathFilter, querysystem::CFilter);
+const base::reflection::CClass* querysystem::CChozoRobotSoldierIsInMeleePathFilter::refl_GetDynamicClass() const { return refl_GetClass(); }

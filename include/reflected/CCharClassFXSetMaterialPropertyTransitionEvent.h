@@ -28,6 +28,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFXSetMaterialPropertyTransitionEvent() override;
     base::global::CStrId sFXId;  // 0x10
     base::global::CStrId sMaterialName;  // 0x18

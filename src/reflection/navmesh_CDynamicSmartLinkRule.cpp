@@ -33,6 +33,7 @@ struct navmesh::CDynamicSmartLinkRule::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(navmesh::CDynamicSmartLinkRule, CGameObject);
+const base::reflection::CClass* navmesh::CDynamicSmartLinkRule::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 void fn_710026ac08();
 void fn_710026ac70();

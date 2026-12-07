@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CComponent() override;
     CEntity* entity;  // 0x30: the owner as an entity, or null when the owner is not one (the name is inferred)
     f32 last_update_time;  // 0x38: the game time of the component's last update (the name is inferred)

@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CAnimTreeElement() override;
     animtree::CAnimTreeElementDef* def;  // 0x10: the definition the element was made from (the name is inferred)
     animtree::AnimTreeInstance* owner;  // 0x18: the animation tree the element belongs to (the name is inferred)

@@ -26,3 +26,4 @@ struct CCharClassKraidAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassKraidAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

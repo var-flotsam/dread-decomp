@@ -44,4 +44,5 @@ struct CCharClassChangeStageNavMeshItemComponent::refl_Description : ClassDescri
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChangeStageNavMeshItemComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassChangeStageNavMeshItemComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

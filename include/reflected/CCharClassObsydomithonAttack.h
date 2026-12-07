@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassObsydomithonAttack() override;
     f32 fBlockableAttackTime;  // 0xec
     f32 fBlockableAttackWarningTime;  // 0xf0

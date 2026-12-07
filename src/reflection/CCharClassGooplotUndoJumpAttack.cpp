@@ -34,6 +34,7 @@ struct CCharClassGooplotUndoJumpAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGooplotUndoJumpAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassGooplotUndoJumpAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CCharClassGooplotUndoJumpAttack::CTunableCharClassGooplotUndoJumpAttack
 extern bool refl_fields_added asm("g_unk_71726e6d30");
@@ -73,4 +74,5 @@ struct CCharClassGooplotUndoJumpAttack::CTunableCharClassGooplotUndoJumpAttack::
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassGooplotUndoJumpAttack::CTunableCharClassGooplotUndoJumpAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassGooplotUndoJumpAttack::CTunableCharClassGooplotUndoJumpAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

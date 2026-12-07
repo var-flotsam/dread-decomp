@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CIsAtDistanceXCondition() override;
     base::global::CStrId sFirstPos;  // 0x38
     u8 pad_0x40[0x10];

@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CMorphBallLauncherExitComponent() override;
     u8 pad_0x3d[0xb];
     base::math::CVector2D vExpelDirection;  // 0x48

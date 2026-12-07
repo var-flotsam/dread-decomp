@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassPoisonFlyDiveAttack() override;
     f32 fAttackDiveDistance;  // 0xec
     f32 fAttackPreparationTime;  // 0xf0

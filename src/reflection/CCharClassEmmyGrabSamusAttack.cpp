@@ -26,3 +26,4 @@ struct CCharClassEmmyGrabSamusAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyGrabSamusAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassEmmyGrabSamusAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

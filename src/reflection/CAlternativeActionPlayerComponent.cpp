@@ -26,3 +26,4 @@ struct CAlternativeActionPlayerComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CAlternativeActionPlayerComponent, CComponent);
+const base::reflection::CClass* CAlternativeActionPlayerComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

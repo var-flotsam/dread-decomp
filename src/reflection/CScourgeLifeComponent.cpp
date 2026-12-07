@@ -26,3 +26,4 @@ struct CScourgeLifeComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CScourgeLifeComponent, CEnemyLifeComponent);
+const base::reflection::CClass* CScourgeLifeComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

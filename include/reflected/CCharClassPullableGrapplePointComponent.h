@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassPullableGrapplePointComponent() override;
     base::global::CStrId sOnDestructionLeftTimeline;  // 0x68
     base::global::CStrId sOnDestructionRightTimeline;  // 0x70

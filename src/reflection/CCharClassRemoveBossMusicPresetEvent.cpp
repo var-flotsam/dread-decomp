@@ -38,3 +38,4 @@ struct CCharClassRemoveBossMusicPresetEvent::refl_Description : ClassDescription
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRemoveBossMusicPresetEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassRemoveBossMusicPresetEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

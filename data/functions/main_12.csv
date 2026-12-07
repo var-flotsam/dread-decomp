@@ -24,7 +24,7 @@ address,size,name,name_source,subsystem,status
 0x71012018cc,216,fn_71012018cc,unknown,gui?,O
 0x71012019a4,204,fn_71012019a4,unknown,gui?,O
 0x7101201a70,140,fn_7101201a70,unknown,gui?,O
-0x7101201afc,28,fn_7101201afc,unknown,gui?,O
+0x7101201afc,28,GUI::CList::refl_GetDynamicClass,reflection,gui,O
 0x7101201b18,8,GUI::CList::refl_Equals,reflection,gui,O
 0x7101201b20,8,GUI::CList::refl_Hash,reflection,gui,O
 0x7101201b28,28,GUI::CList::refl_TypeOf,reflection,gui,O
@@ -37,7 +37,7 @@ address,size,name,name_source,subsystem,status
 0x7101201df8,388,GUI::CMenuEntryDataSet::refl_InitClass,reflection,gui,O
 0x7101201f7c,160,fn_7101201f7c,unknown,gui?,O
 0x710120201c,116,fn_710120201c,unknown,gui?,O
-0x7101202090,28,fn_7101202090,unknown,gui?,O
+0x7101202090,28,GUI::CMenuEntryDataSet::refl_GetDynamicClass,reflection,gui,O
 0x71012020ac,84,fn_71012020ac,unknown,gui?,O
 0x7101202100,92,fn_7101202100,unknown,gui?,O
 0x710120215c,8,fn_710120215c,unknown,gui?,O
@@ -104,7 +104,7 @@ address,size,name,name_source,subsystem,status
 0x7101203d9c,4,fn_7101203d9c,unknown,unknown,O
 0x7101203da0,36,fn_7101203da0,unknown,unknown,O
 0x7101203dc4,64,fn_7101203dc4,unknown,game/components?,O
-0x7101203e04,28,fn_7101203e04,unknown,unknown,O
+0x7101203e04,28,CharClassRechargePlayerAmmo::refl_GetDynamicClass,reflection,unknown,O
 0x7101203e20,12,CharClassRechargePlayerAmmo::refl_Equals,reflection,unknown,O
 0x7101203e2c,8,CharClassRechargePlayerAmmo::refl_Hash,reflection,unknown,O
 0x7101203e34,28,CharClassRechargePlayerAmmo::refl_TypeOf,reflection,unknown,O
@@ -122,7 +122,7 @@ address,size,name,name_source,subsystem,status
 0x7101204460,4,fn_7101204460,unknown,unknown,O
 0x7101204464,36,fn_7101204464,unknown,unknown,O
 0x7101204488,84,fn_7101204488,unknown,game/components?,O
-0x71012044dc,28,fn_71012044dc,unknown,unknown,O
+0x71012044dc,28,CharClassRechargePlayerLife::refl_GetDynamicClass,reflection,unknown,O
 0x71012044f8,12,CharClassRechargePlayerLife::refl_Equals,reflection,unknown,O
 0x7101204504,8,CharClassRechargePlayerLife::refl_Hash,reflection,unknown,O
 0x710120450c,28,CharClassRechargePlayerLife::refl_TypeOf,reflection,unknown,O

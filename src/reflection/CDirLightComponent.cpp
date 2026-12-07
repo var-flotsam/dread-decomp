@@ -63,3 +63,4 @@ struct CDirLightComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CDirLightComponent, CBaseLightComponent);
+const base::reflection::CClass* CDirLightComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

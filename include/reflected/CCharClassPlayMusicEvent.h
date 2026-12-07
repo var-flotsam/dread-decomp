@@ -27,6 +27,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassPlayMusicEvent() override;
     base::global::CFilePathStrId sPath;  // 0x10
     SMusicPriority ePriority;  // 0x18

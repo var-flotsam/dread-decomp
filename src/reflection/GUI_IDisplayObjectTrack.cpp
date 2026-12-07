@@ -40,6 +40,7 @@ struct GUI::IDisplayObjectTrack::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(GUI::IDisplayObjectTrack);
+const base::reflection::CClass* GUI::IDisplayObjectTrack::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // GUI::CDisplayObjectTrackFloat
 namespace GUI::CDisplayObjectTrackFloat {

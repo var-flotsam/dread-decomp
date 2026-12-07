@@ -25,6 +25,7 @@ public:
     static void refl_MoveConstruct(void* dst, const void* src);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassTweakActionBaseTrack() override;
     base::global::CStrId sAction;  // 0x18
     bool bMaintainFrame;  // 0x20: whether the action keeps the current frame instead of starting at fToFrame (the name is the reflected property's; the sibling tracks CCharClassMeleeFailActionTrack and CCharClassToStateTrack reflect a field of that name at the same offset)

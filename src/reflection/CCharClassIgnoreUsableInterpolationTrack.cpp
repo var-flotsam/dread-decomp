@@ -36,3 +36,4 @@ struct CCharClassIgnoreUsableInterpolationTrack::refl_Description : ClassDescrip
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreUsableInterpolationTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreUsableInterpolationTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

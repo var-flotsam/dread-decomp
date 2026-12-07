@@ -26,3 +26,4 @@ struct GUI::CLoadCheckPointButton::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CLoadCheckPointButton, GUI::CButton);
+const base::reflection::CClass* GUI::CLoadCheckPointButton::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -38,3 +38,4 @@ struct CCharClassKraidLaunchDeathCutsceneEvent::refl_Description : ClassDescript
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassKraidLaunchDeathCutsceneEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassKraidLaunchDeathCutsceneEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

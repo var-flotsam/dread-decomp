@@ -36,3 +36,4 @@ struct CCharClassIgnoreMeleeHitTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassIgnoreMeleeHitTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassIgnoreMeleeHitTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

@@ -1744,22 +1744,6 @@ L_710085b7fc:;
     return (char*)(u64)(X0);
 }
 
-namespace callee { char* fn_7100857564(); }
-namespace h { extern HIDDEN char g_unk_71727281b8[]; }
-char* fn_710085bd24() {
-    char* r0_0 = callee::fn_7100857564();
-    char* r1_0 = (char*)h::g_unk_71727281b8;
-    return r1_0;
-}
-
-namespace callee { char* fn_7100857994(); }
-namespace h { extern HIDDEN char g_unk_71727282f0[]; }
-char* fn_710085bdc4() {
-    char* r0_0 = callee::fn_7100857994();
-    char* r1_0 = (char*)h::g_unk_71727282f0;
-    return r1_0;
-}
-
 namespace callee { char* fn_7100075104(char*); }
 namespace callee { char* fn_7100083c00(char*); }
 char* fn_710085bde0(char* p0) {

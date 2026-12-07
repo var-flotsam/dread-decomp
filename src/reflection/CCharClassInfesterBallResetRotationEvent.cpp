@@ -38,3 +38,4 @@ struct CCharClassInfesterBallResetRotationEvent::refl_Description : ClassDescrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassInfesterBallResetRotationEvent, base::global::timeline::CEvent);
+const base::reflection::CClass* CCharClassInfesterBallResetRotationEvent::refl_GetDynamicClass() const { return refl_GetClass(); }

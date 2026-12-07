@@ -43,4 +43,5 @@ struct CWeightActivableMovablePlatformComponent::refl_Description : ClassDescrip
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CWeightActivableMovablePlatformComponent, CMovablePlatformComponent);
+const base::reflection::CClass* CWeightActivableMovablePlatformComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

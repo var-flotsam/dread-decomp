@@ -25,6 +25,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCooldownXBossFireBallMovementComponent() override;
     f32 fPreparationTime;  // 0x134
     f32 fMovingSpeed;  // 0x138

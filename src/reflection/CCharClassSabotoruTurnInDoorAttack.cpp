@@ -26,3 +26,4 @@ struct CCharClassSabotoruTurnInDoorAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassSabotoruTurnInDoorAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassSabotoruTurnInDoorAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

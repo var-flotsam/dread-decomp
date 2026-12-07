@@ -23,6 +23,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassCooldownXBossLaserBiteAttack() override;
     f32 fLoopTimeout;  // 0x100
     f32 fDistanceToLaunchAttackIfImpacted;  // 0x104

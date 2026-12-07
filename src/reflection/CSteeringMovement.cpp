@@ -34,3 +34,4 @@ struct CSteeringMovement::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSteeringMovement, CMovementComponent);
+const base::reflection::CClass* CSteeringMovement::refl_GetDynamicClass() const { return refl_GetClass(); }

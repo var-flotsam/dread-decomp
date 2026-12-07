@@ -36,3 +36,4 @@ struct CCharClassStopPlanktonConeTrack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassStopPlanktonConeTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassStopPlanktonConeTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

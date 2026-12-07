@@ -35,4 +35,5 @@ struct GUI::CChangeMenuStateButton::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(GUI::CChangeMenuStateButton, GUI::CButton);
+const base::reflection::CClass* GUI::CChangeMenuStateButton::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

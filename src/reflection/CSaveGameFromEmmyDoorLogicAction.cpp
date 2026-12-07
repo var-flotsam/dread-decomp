@@ -44,4 +44,5 @@ struct CSaveGameFromEmmyDoorLogicAction::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CSaveGameFromEmmyDoorLogicAction, CTriggerLogicAction);
+const base::reflection::CClass* CSaveGameFromEmmyDoorLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

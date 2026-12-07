@@ -31,6 +31,7 @@ struct CTriggerLogicAction::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_ROOT_CLASS(CTriggerLogicAction);
+const base::reflection::CClass* CTriggerLogicAction::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 void fn_7100a55c5c();
 void fn_7100a55cc4();

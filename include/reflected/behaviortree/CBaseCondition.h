@@ -24,6 +24,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CBaseCondition() override;
     bool bNegate;  // 0x2c
     behaviortree::SStatus::Enum eReturnStatusSuccess;  // 0x30

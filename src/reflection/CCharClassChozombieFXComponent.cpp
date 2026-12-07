@@ -47,4 +47,5 @@ struct CCharClassChozombieFXComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozombieFXComponent, CCharClassComponent);
+const base::reflection::CClass* CCharClassChozombieFXComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

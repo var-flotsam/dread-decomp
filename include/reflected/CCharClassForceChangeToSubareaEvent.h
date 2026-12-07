@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassForceChangeToSubareaEvent() override;
     base::global::CStrId sSubareaID;  // 0x10
     bool bInCutscene;  // 0x18

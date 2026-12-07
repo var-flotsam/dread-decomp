@@ -37,6 +37,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CElectricGeneratorComponent() override;
     base::global::CRntVector<base::global::CStrId> vAffectedSubAreas;  // 0x540
     u8 pad_0x568[0x8];

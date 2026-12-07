@@ -26,3 +26,4 @@ struct CCharClassChozoZombieXPoisonClawsAttack::refl_Description : ClassDescript
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassChozoZombieXPoisonClawsAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassChozoZombieXPoisonClawsAttack::refl_GetDynamicClass() const { return refl_GetClass(); }

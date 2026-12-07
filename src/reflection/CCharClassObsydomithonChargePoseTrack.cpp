@@ -36,3 +36,4 @@ struct CCharClassObsydomithonChargePoseTrack::refl_Description : ClassDescriptio
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassObsydomithonChargePoseTrack, base::global::timeline::CTrack);
+const base::reflection::CClass* CCharClassObsydomithonChargePoseTrack::refl_GetDynamicClass() const { return refl_GetClass(); }

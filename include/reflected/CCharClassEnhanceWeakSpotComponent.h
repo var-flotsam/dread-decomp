@@ -26,6 +26,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassEnhanceWeakSpotComponent() override;
     base::global::CName sOnWeakSpotAimed;  // 0x58
     base::global::CName sOnWeakSpotNotAimed;  // 0x60

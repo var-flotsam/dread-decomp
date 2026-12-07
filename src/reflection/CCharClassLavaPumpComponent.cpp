@@ -43,6 +43,7 @@ struct CCharClassLavaPumpComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassLavaPumpComponent, CCharClassActivatableComponent);
+const base::reflection::CClass* CCharClassLavaPumpComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CLavaPumpComponent
 void CLavaPumpComponent::refl_AddAttributes(CClass*) {}
@@ -68,6 +69,7 @@ struct CLavaPumpComponent::refl_Description : ClassDescription {
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLavaPumpComponent, CActivatableComponent);
+const base::reflection::CClass* CLavaPumpComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 
 // CLavaPumpComponent::CTunableLavaPumpComponent
 extern bool refl_fields_added asm("g_unk_717272a758");
@@ -107,4 +109,5 @@ struct CLavaPumpComponent::CTunableLavaPumpComponent::refl_Description : ClassDe
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CLavaPumpComponent::CTunableLavaPumpComponent, base::tunable::CTunable);
+const base::reflection::CClass* CLavaPumpComponent::CTunableLavaPumpComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

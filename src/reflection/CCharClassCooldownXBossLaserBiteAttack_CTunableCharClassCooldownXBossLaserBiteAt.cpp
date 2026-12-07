@@ -55,6 +55,7 @@ struct CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLas
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassCooldownXBossLaserBiteAttack::CTunableCharClassCooldownXBossLaserBiteAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassCooldownXBossLaserBiteAttack
@@ -78,4 +79,5 @@ struct CCharClassCooldownXBossLaserBiteAttack::refl_Description : ClassDescripti
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassCooldownXBossLaserBiteAttack, CCharClassCooldownXBossAttack);
+const base::reflection::CClass* CCharClassCooldownXBossLaserBiteAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop

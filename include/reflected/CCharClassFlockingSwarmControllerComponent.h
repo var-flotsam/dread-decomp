@@ -34,6 +34,7 @@ public:
     static void* refl_CopyAssign(void* dst, const void* src);
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CCharClassFlockingSwarmControllerComponent() override;
     f32 fContaimentDist;  // 0x430
     SRotationMode eRotationMode;  // 0x434

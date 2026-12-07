@@ -59,6 +59,7 @@ struct CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_Descr
     static constexpr auto move_assign = &refl_MoveAssign;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent, base::tunable::CTunable);
+const base::reflection::CClass* CCharClassRinkaAIComponent::CTunableCharClassRinkaAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }
 #pragma GCC diagnostic pop
 
 // CCharClassRinkaAIComponent
@@ -77,3 +78,4 @@ struct CCharClassRinkaAIComponent::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassRinkaAIComponent, CCharClassAIComponent);
+const base::reflection::CClass* CCharClassRinkaAIComponent::refl_GetDynamicClass() const { return refl_GetClass(); }

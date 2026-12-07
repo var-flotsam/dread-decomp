@@ -31,6 +31,7 @@ public:
     static void refl_Construct(void* obj);
     static void refl_Destroy(void* obj);
     struct refl_Description;
+    const base::reflection::CClass* refl_GetDynamicClass() const override;
     ~CForcedMovementAreaComponent() override;
     alignas(8) u8 pad_0x30[0x10];
     EForcedDirection eForcedDirection;  // 0x40

@@ -26,3 +26,4 @@ struct CCharClassYamplotXStepAttack::refl_Description : ClassDescription {
     static constexpr auto destroy = &refl_Destroy;
 };
 DREAD_REFLECTED_DECLARED_CLASS(CCharClassYamplotXStepAttack, CCharClassAttack);
+const base::reflection::CClass* CCharClassYamplotXStepAttack::refl_GetDynamicClass() const { return refl_GetClass(); }
