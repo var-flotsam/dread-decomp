@@ -610,7 +610,7 @@ struct UnkFloorSlideStateData_ovb0004 {
     bool field_0x1c4;
     u64 field_0x1c8;
     u64 field_0x1d0;
-    UnkStrIdPathResource path;  // 0x1d8
+    base::core::CAssetLink path;  // 0x1d8
     u32 field_0x1f0;
     bool field_0x1f4;
     u8 pad_0x1f5[0x3];
@@ -644,7 +644,7 @@ void fn_7100991b30(UnkFloorSlideStateData_ovb0004* self) {
     self->field_0x1c4 = false;
     self->field_0x1c8 = 0;
     self->field_0x1d0 = 0;
-    new (&self->path) UnkStrIdPathResource();
+    new (&self->path) base::core::CAssetLink();
     self->field_0x1f0 = 0;
     self->field_0x1f4 = false;
     fn_710002f4e4(self->timer);

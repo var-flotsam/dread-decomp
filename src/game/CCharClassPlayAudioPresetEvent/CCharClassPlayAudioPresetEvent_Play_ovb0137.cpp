@@ -34,7 +34,7 @@ struct UnkAudioPresetParams_ovb0137 {
 struct UnkAudioPresetEvent_ovb0137 {
     u8 pad_0x0[0x10];
     StringPoolEntry* name;          // 0x10
-    UnkStrIdPathResource preset;  // 0x18
+    base::core::CAssetLink preset;  // 0x18
     UnkAudioPresetParams_ovb0137 params;  // 0x30
 };
 
@@ -52,7 +52,7 @@ struct UnkEventContext_ovb0137 {
     UnkEventOwner_ovb0137* owner;
 };
 
-static inline bool IsSet(const UnkStrIdPathResource& r) {
+static inline bool IsSet(const base::core::CAssetLink& r) {
     return r.ids.id.data != &g_string_pool->empty && r.ids.path.data != &g_file_path_pool->empty;
 }
 

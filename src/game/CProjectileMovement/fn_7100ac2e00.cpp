@@ -73,7 +73,7 @@ void fn_7100ac2e00(UnkComponent_0x5b8_ac2e00* self) {
     self->field_0x5b0 = nullptr;
     self->field_0x5a8 = nullptr;
     ReleaseId(&self->field_0x598, &g_string_pool);
-    fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&self->field_0x580));
+    fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&self->field_0x580));
     if (UnkCountedResource* p = self->field_0x590)
         if (--p->ref_count == 0)
             fn_710001737c(p);

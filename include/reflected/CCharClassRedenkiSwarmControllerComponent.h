@@ -6,6 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CCharClassFlockingSwarmControllerComponent.h"
+#include "base/core/CAssetLink.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
@@ -58,7 +59,18 @@ public:
     base::global::CRntString sCollisionWithWallSoundSmallGroup;  // 0x678
     base::global::CRntString sCollisionWithWallSoundMediumGroup;  // 0x6a8
     base::global::CRntString sCollisionWithWallSoundLargeGroup;  // 0x6d8
-    u8 pad_0x708[0x120];
+    base::core::CAssetLink combat_sound_small;  // 0x708: the asset sCombatSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink combat_sound_medium;  // 0x720: the asset sCombatSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink combat_sound_large;  // 0x738: the asset sCombatSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink preparation_sound_small;  // 0x750: the asset sPreparationSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink preparation_sound_medium;  // 0x768: the asset sPreparationSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink preparation_sound_large;  // 0x780: the asset sPreparationSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink start_charge_sound_small;  // 0x798: the asset sStartChargeSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink start_charge_sound_medium;  // 0x7b0: the asset sStartChargeSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink start_charge_sound_large;  // 0x7c8: the asset sStartChargeSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink collision_with_wall_sound_small;  // 0x7e0: the asset sCollisionWithWallSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink collision_with_wall_sound_medium;  // 0x7f8: the asset sCollisionWithWallSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink collision_with_wall_sound_large;  // 0x810: the asset sCollisionWithWallSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
 };
 static_assert(sizeof(CCharClassRedenkiSwarmControllerComponent) == 0x828, "CCharClassRedenkiSwarmControllerComponent size");
 #pragma GCC diagnostic push
@@ -94,4 +106,16 @@ static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, sStartChargeSo
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, sCollisionWithWallSoundSmallGroup) == 0x678, "CCharClassRedenkiSwarmControllerComponent::sCollisionWithWallSoundSmallGroup");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, sCollisionWithWallSoundMediumGroup) == 0x6a8, "CCharClassRedenkiSwarmControllerComponent::sCollisionWithWallSoundMediumGroup");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, sCollisionWithWallSoundLargeGroup) == 0x6d8, "CCharClassRedenkiSwarmControllerComponent::sCollisionWithWallSoundLargeGroup");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, combat_sound_small) == 0x708, "CCharClassRedenkiSwarmControllerComponent::combat_sound_small");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, combat_sound_medium) == 0x720, "CCharClassRedenkiSwarmControllerComponent::combat_sound_medium");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, combat_sound_large) == 0x738, "CCharClassRedenkiSwarmControllerComponent::combat_sound_large");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, preparation_sound_small) == 0x750, "CCharClassRedenkiSwarmControllerComponent::preparation_sound_small");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, preparation_sound_medium) == 0x768, "CCharClassRedenkiSwarmControllerComponent::preparation_sound_medium");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, preparation_sound_large) == 0x780, "CCharClassRedenkiSwarmControllerComponent::preparation_sound_large");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, start_charge_sound_small) == 0x798, "CCharClassRedenkiSwarmControllerComponent::start_charge_sound_small");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, start_charge_sound_medium) == 0x7b0, "CCharClassRedenkiSwarmControllerComponent::start_charge_sound_medium");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, start_charge_sound_large) == 0x7c8, "CCharClassRedenkiSwarmControllerComponent::start_charge_sound_large");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, collision_with_wall_sound_small) == 0x7e0, "CCharClassRedenkiSwarmControllerComponent::collision_with_wall_sound_small");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, collision_with_wall_sound_medium) == 0x7f8, "CCharClassRedenkiSwarmControllerComponent::collision_with_wall_sound_medium");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, collision_with_wall_sound_large) == 0x810, "CCharClassRedenkiSwarmControllerComponent::collision_with_wall_sound_large");
 #pragma GCC diagnostic pop

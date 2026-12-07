@@ -4,8 +4,8 @@
 // Names and layouts are placeholders.
 #include <new>
 
+#include "base/FixedVector.h"
 #include "game/CHecathonPlanktonFXComponent.h"
-#include "game/UnkFixedVector_l808234.h"
 #include "game/UnkPlanktonEmitter_l808234.h"
 #include "game/UnkPlanktonPoint_l808234.h"
 #include "types.h"
@@ -16,7 +16,7 @@ static_assert(sizeof(UnkPlanktonEmitter_l808234) == 0x1d0, "emitter size");
 
 struct UnkPlanktonFX_A3_b71 {
     u8 pad_0x0[0x50];
-    UnkFixedVector_l808234<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
+    base::FixedVector<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
     u8 pad_0x1274[0x10];
     f32 field_0x1284;
     bool active;  // 0x1288

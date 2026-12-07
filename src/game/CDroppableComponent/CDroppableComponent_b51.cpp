@@ -59,7 +59,7 @@ struct UnkDroppableStop_b51 {
     void* owner;
     u8 pad_0x38[0x40];
     UnkSoundHandle sound;       // 0x78
-    UnkStrIdPathResource path;  // 0x88
+    base::core::CAssetLink path;  // 0x88
 };
 
 void fn_71007ba580(UnkDroppableStop_b51* self) {

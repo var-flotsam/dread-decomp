@@ -574,19 +574,19 @@ static inline void MoveAssign(UnkStrIdTwoStep* self,
     other->data = empty;
 }
 
-using UnkSoundIdRecordPair_b0038 = UnkSoundPairRef_b0038<UnkStrIdTwoStep, UnkStrIdPathResource>;
+using UnkSoundIdRecordPair_b0038 = UnkSoundPairRef_b0038<UnkStrIdTwoStep, base::core::CAssetLink>;
 
 template <class Y>
 static inline UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* MoveAssignSet(
     UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* self, UnkSoundPairRef_b0038<UnkStrIdTwoStep, Y>* other) {
     if (other->state == 1) {
         MoveAssign(&self->GetX(), &other->values.x);
-        UnkStrIdPathResource* y = &other->values.y;
+        base::core::CAssetLink* y = &other->values.y;
         fn_7100027118(&self->GetY(), y);
     } else if (other->state == 2) {
         UnkStrIdTwoStep* x = other->refs.x;
         MoveAssign(&self->GetX(), x);
-        UnkStrIdPathResource* y = other->refs.y;
+        base::core::CAssetLink* y = other->refs.y;
         fn_7100027118(&self->GetY(), y);
     }
     return self;
@@ -676,7 +676,7 @@ void fn_7101025628(UnkDropTarget* self, UnkAudioPreset_b0038* preset, f32 blend,
 void fn_7101025560(UnkDropTarget* self, const UnkStrIdPathPair* ids, f32 blend, f32 start) {
     if (ids->id.data == &g_string_pool->empty || ids->path.data == &g_file_path_pool->empty)
         return;
-    auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
+    auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const base::core::CAssetLink*>(ids)->resource);
     ReflectedObject* preset = obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710102df18()) ? obj : nullptr;
     fn_7101025628(self, reinterpret_cast<UnkAudioPreset_b0038*>(preset), blend, start);
 }
@@ -701,7 +701,7 @@ struct UnkSoundRequest_b0038 {
 UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
     UnkAudioPreset_b0038* preset = nullptr;
     if (ids->id.data != &g_string_pool->empty && ids->path.data != &g_file_path_pool->empty) {
-        auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const UnkStrIdPathResource*>(ids)->resource);
+        auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const base::core::CAssetLink*>(ids)->resource);
         preset = reinterpret_cast<UnkAudioPreset_b0038*>(
             obj && fn_710009d50c(obj->refl_GetDynamicClass(), fn_710102df18()) ? obj : nullptr);
     }

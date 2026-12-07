@@ -165,7 +165,7 @@ void fn_7100ac3184(UnkComponent_0x5d0* self) {
         fn_7100a2cddc(table, key, &self->field_0x598, -1.0f, false);
     }
     self->field_0x579 = false;
-    fn_71000267f8(reinterpret_cast<UnkStrIdPathResource*>(self->field_0x580),
+    fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(self->field_0x580),
                   reinterpret_cast<const UnkStrIdPathPair&>(g_unk_71727556f0));
     self->field_0x5a0.Connect(UnkGetManager());
 }

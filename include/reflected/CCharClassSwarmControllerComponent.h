@@ -6,6 +6,8 @@
 #include <cstddef>
 
 #include "reflected/CCharClassComponent.h"
+#include "base/FixedVector.h"
+#include "base/core/CAssetLink.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
@@ -82,9 +84,19 @@ public:
     base::global::CRntString sMoveSoundSmallGroup;  // 0x210
     base::global::CRntString sMoveSoundMediumGroup;  // 0x240
     base::global::CRntString sMoveSoundLargeGroup;  // 0x270
-    u8 pad_0x2a0[0x90];
+    base::core::CAssetLink impact_sound_small;  // 0x2a0: the asset sImpactSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink impact_sound_medium;  // 0x2b8: the asset sImpactSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink impact_sound_large;  // 0x2d0: the asset sImpactSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink move_sound_small;  // 0x2e8: the asset sMoveSoundSmallGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink move_sound_medium;  // 0x300: the asset sMoveSoundMediumGroup names, resolved when the definition is loaded (the name is inferred)
+    base::core::CAssetLink move_sound_large;  // 0x318: the asset sMoveSoundLargeGroup names, resolved when the definition is loaded (the name is inferred)
     s32 iTotalDrops;  // 0x330
-    u8 pad_0x334[0xfc];
+    // Documented unknown: a list of string ids read from the actor definition and never read again in the binary as far as the search reached (data/documented_unknowns.csv)
+    base::FixedVector<base::global::CStrId, 10> field_0x334;  // 0x334
+    // Documented unknown: a list of string ids read from the actor definition and never read again in the binary as far as the search reached (data/documented_unknowns.csv)
+    base::FixedVector<base::global::CStrId, 10> field_0x388;  // 0x388
+    // Documented unknown: a list of string ids read from the actor definition and never read again in the binary as far as the search reached (data/documented_unknowns.csv)
+    base::FixedVector<base::global::CStrId, 10> field_0x3dc;  // 0x3dc
 };
 static_assert(sizeof(CCharClassSwarmControllerComponent) == 0x430, "CCharClassSwarmControllerComponent size");
 #pragma GCC diagnostic push
@@ -140,5 +152,11 @@ static_assert(offsetof(CCharClassSwarmControllerComponent, sImpactSoundLargeGrou
 static_assert(offsetof(CCharClassSwarmControllerComponent, sMoveSoundSmallGroup) == 0x210, "CCharClassSwarmControllerComponent::sMoveSoundSmallGroup");
 static_assert(offsetof(CCharClassSwarmControllerComponent, sMoveSoundMediumGroup) == 0x240, "CCharClassSwarmControllerComponent::sMoveSoundMediumGroup");
 static_assert(offsetof(CCharClassSwarmControllerComponent, sMoveSoundLargeGroup) == 0x270, "CCharClassSwarmControllerComponent::sMoveSoundLargeGroup");
+static_assert(offsetof(CCharClassSwarmControllerComponent, impact_sound_small) == 0x2a0, "CCharClassSwarmControllerComponent::impact_sound_small");
+static_assert(offsetof(CCharClassSwarmControllerComponent, impact_sound_medium) == 0x2b8, "CCharClassSwarmControllerComponent::impact_sound_medium");
+static_assert(offsetof(CCharClassSwarmControllerComponent, impact_sound_large) == 0x2d0, "CCharClassSwarmControllerComponent::impact_sound_large");
+static_assert(offsetof(CCharClassSwarmControllerComponent, move_sound_small) == 0x2e8, "CCharClassSwarmControllerComponent::move_sound_small");
+static_assert(offsetof(CCharClassSwarmControllerComponent, move_sound_medium) == 0x300, "CCharClassSwarmControllerComponent::move_sound_medium");
+static_assert(offsetof(CCharClassSwarmControllerComponent, move_sound_large) == 0x318, "CCharClassSwarmControllerComponent::move_sound_large");
 static_assert(offsetof(CCharClassSwarmControllerComponent, iTotalDrops) == 0x330, "CCharClassSwarmControllerComponent::iTotalDrops");
 #pragma GCC diagnostic pop
