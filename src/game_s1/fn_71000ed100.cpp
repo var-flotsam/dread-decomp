@@ -10,7 +10,7 @@
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
 #include "base/reflection/TypeObject.h"
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 
 #define HIDDEN __attribute__((visibility("hidden")))

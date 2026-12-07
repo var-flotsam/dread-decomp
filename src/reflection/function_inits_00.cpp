@@ -31,7 +31,7 @@ enum class EShellState : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EShellState>::object asm("g_unk_7172707020");
 namespace game::logic::collision { enum class EColMat : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<game::logic::collision::EColMat>::object asm("g_unk_7172791c90");
-enum class EInFrustumMode : u32;
+enum class EInFrustumMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_unk_71727952a8");
 class CActorComponent;
 extern template const base::reflection::CType* base::reflection::PointerType<CActorComponent*>::Get();

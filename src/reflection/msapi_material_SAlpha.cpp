@@ -26,7 +26,7 @@ using base::reflection::Destroy;
 #include "reflected/msapi/material/SStage.h"
 #include "reflected/msapi/material/SStencil.h"
 #include "reflected/msapi/material/STexture.h"
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<char>::Get();
 

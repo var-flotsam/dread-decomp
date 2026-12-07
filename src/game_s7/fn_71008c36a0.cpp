@@ -14,7 +14,7 @@ enum class ESamusUsingGrapplePullPointStatePullStage : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESamusUsingGrapplePullPointStatePullStage, UnkEnumType>::object asm("g_unk_717273ae48");
 enum class EAIAnimationStates : s32;
 template <> UnkEnumType base::reflection::TypeObject<EAIAnimationStates, UnkEnumType>::object asm("g_unk_717273a108");
-enum class EDamageStrength : u32;
+enum class EDamageStrength : s32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object asm("g_unk_7172730858");
 namespace media { enum class EMovieStatus : s32; }
 template <> UnkEnumType base::reflection::TypeObject<media::EMovieStatus, UnkEnumType>::object asm("g_unk_716e599948");

@@ -14,7 +14,7 @@ using base::reflection::CFunction;
 #include "base/global/StrIdInline.h"
 namespace base::core { class CAssetLink; }
 template <> base::reflection::CType base::reflection::TypeObject<base::core::CAssetLink>::object asm("g_unk_7101d4ec50");
-namespace gameeditor { enum class EEditorModeDataFlow : u32; }
+namespace gameeditor { enum class EEditorModeDataFlow : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::global { class CStrId; }
@@ -25,7 +25,7 @@ template <> base::reflection::CType base::reflection::TypeObject<base::global::C
 namespace base::reflection { class CTypedValue; }
 namespace base::global { template <class, class> class CRntSmallDictionary; }
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntSmallDictionary<base::global::CStrId, base::reflection::CTypedValue>>::object asm("g_unk_7101d5eeb8");
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 namespace base::snd { enum class EReverbIntensity : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");

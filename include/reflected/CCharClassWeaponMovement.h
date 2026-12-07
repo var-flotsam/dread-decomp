@@ -9,11 +9,10 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EDamageStrength.h"
+#include "reflected/EDamageType.h"
+#include "reflected/EForcedDamageMode.h"
 #include "types.h"
-
-enum class EDamageStrength : u32;
-enum class EDamageType : u32;
-enum class EForcedDamageMode : u32;
 
 class CCharClassWeaponMovement : public CCharClassMovementComponent {
 public:

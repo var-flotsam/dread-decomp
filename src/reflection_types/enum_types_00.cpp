@@ -228,8 +228,8 @@ enum class ECaterzillaSpawnPointDir : s32;
 enum class ECaterzillaSpawnPointOrder : s32;
 enum class ECoolShinesparkSituation : s32;
 enum class ECutPathMode : s32;
-enum class EDamageStrength : u32;
-enum class EDamageType : u32;
+enum class EDamageStrength : s32;
+enum class EDamageType : s32;
 enum class EDemolitionPhase : s32;
 enum class EElevatorDirection : s32;
 enum class EEmmyAlertLevel : s32;
@@ -239,10 +239,10 @@ enum class EFXType : s32;
 enum class EFollowInPathOrientation : s32;
 enum class EFollowPathRotationMode : s32;
 enum class EForceOpticCamouflageMode : s32;
-enum class EForcedDamageMode : u32;
+enum class EForcedDamageMode : s32;
 enum class EGrabEmmySamusQTEMode : s32;
 enum class EIceMode : s32;
-enum class EInFrustumMode : u32;
+enum class EInFrustumMode : s32;
 enum class EInputAction : s32;
 enum class EInputAimDir : s32;
 enum class EJumpType : s32;
@@ -370,7 +370,7 @@ namespace base::math { enum class ETransformSpace : s32; }
 namespace base::reflection { enum class EAttributeTarget : s32; }
 namespace base::reflection { enum class ECollectionAccessMode : s32; }
 namespace base::serialization { enum class EDeserializeCollectionElementMode : s32; }
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 namespace base::snd { enum class EAttenuationCurve : s32; }
 namespace base::snd { enum class ELowPassFilter : s32; }
 namespace base::snd { enum class EPositionalType : s32; }
@@ -392,7 +392,7 @@ namespace engine::utils { enum class ELightPreset : s32; }
 namespace engine::utils { enum class EMaterialConstantColor : s32; }
 namespace game::curves { enum class EProcessorType : s32; }
 namespace game::logic::collision { enum class EColMat : u32; }
-namespace gameeditor { enum class EEditorModeDataFlow : u32; }
+namespace gameeditor { enum class EEditorModeDataFlow : s32; }
 namespace gameeditor { enum class EPersistenceTarget : s32; }
 namespace media { enum class EMovieStatus : s32; }
 namespace msapi::api::idx { enum class EDataType : s32; }

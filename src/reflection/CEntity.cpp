@@ -18,10 +18,10 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/reflection/TypeObject.h"
-namespace gameeditor { enum class EEditorModeDataFlow : u32; }
+namespace gameeditor { enum class EEditorModeDataFlow : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 namespace base::spatial { class CAABox; }
 template <> base::reflection::CType base::reflection::TypeObject<base::spatial::CAABox>::object asm("g_unk_7108b6d3d0");

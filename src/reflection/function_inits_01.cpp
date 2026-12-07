@@ -21,7 +21,7 @@ class CActor;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CActor>>::object asm("g_unk_717269bb48");
 class SFXInstanceData;
 template <> base::reflection::CType base::reflection::TypeObject<SFXInstanceData>::object asm("g_unk_7172722928");
-enum class EDamageStrength : u32;
+enum class EDamageStrength : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EDamageStrength>::object asm("g_unk_7172730858");
 namespace base::global { class CFilePathStrId; }
 extern template const base::reflection::CType& base::reflection::PrimitiveType<base::global::CFilePathStrId>::Get();

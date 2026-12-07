@@ -54,5 +54,5 @@ CEnumType::CEnumType(const base::global::CStrId& name, const void* arg, T*)
 
 // The enum type of EInFrustumMode (built in src/base/reflection/fn_7100b04900.cpp), declared as its
 // base CType because the generated reflection sources declare it so.
-enum class EInFrustumMode : u32;
+enum class EInFrustumMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EInFrustumMode>::object asm("g_unk_71727952a8");

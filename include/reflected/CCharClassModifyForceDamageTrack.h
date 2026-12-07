@@ -7,9 +7,8 @@
 
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EForcedDamageMode.h"
 #include "types.h"
-
-enum class EForcedDamageMode : u32;
 
 class CCharClassModifyForceDamageTrack : public base::global::timeline::CTrack {
 public:
