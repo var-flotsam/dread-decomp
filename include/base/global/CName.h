@@ -9,14 +9,15 @@
 
 namespace base::global {
 
-// Tag for a CName built from its hash (reflected default values store the hash directly).
-struct UnkNameHash {};
+// Tag for a CName built from an already-computed hash (reflected default values store the hash
+// directly). The name is ours, not the game's: the original's type, if it has one, is unknown.
+struct PrecomputedHash {};
 
 struct CName {
     u64 hash;
 
     explicit CName(const char* str) : hash(StringCrc64(str, __builtin_strlen(str))) {}
-    CName(UnkNameHash, u64 h) : hash(h) {}
+    CName(PrecomputedHash, u64 h) : hash(h) {}
 };
 static_assert(sizeof(CName) == 0x8, "CName layout");
 
