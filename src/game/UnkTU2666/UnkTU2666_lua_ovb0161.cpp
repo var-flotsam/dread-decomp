@@ -512,7 +512,7 @@ s32 PlayPosSound(lua_State* L) {
 
 // ---- the player's damage request ----
 struct UnkEnumType;
-enum class EDamageStrength : u32;
+enum class EDamageStrength : s32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object asm("g_unk_7172730858");
 s32 CEnumType_GetValueByNameIdOrMinusOne(const base::reflection::CEnumType* self, const base::global::CStrId* name);
 struct UnkStruct_71008c0c74;

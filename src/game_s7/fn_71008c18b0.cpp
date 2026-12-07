@@ -8,7 +8,7 @@ using namespace unk_static_init;
 
 extern UnkStatics_7100572360 g_unk_71727306e0 __attribute__((visibility("hidden")));
 extern UnkStatics_7100572360 g_unk_716e599400 __attribute__((visibility("hidden")));
-enum class EDamageType : u32;
+enum class EDamageType : s32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageType, UnkEnumType>::object asm("g_unk_7172730420");
 namespace engine::utils { enum class EMaterialConstantColor : s32; }
 template <> UnkEnumType base::reflection::TypeObject<engine::utils::EMaterialConstantColor, UnkEnumType>::object asm("g_unk_716e599140");
@@ -25,7 +25,7 @@ void fn_71008c1798(void* dst, const void* src) __attribute__((visibility("hidden
 void fn_7100217a94(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71008c17a4(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100217aa0(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class EForcedDamageMode : u32;
+enum class EForcedDamageMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EForcedDamageMode, UnkEnumType>::object asm("g_unk_7172730580");
 namespace engine::utils { enum class ELightPreset : s32; }
 template <> UnkEnumType base::reflection::TypeObject<engine::utils::ELightPreset, UnkEnumType>::object asm("g_unk_716e5992a0");

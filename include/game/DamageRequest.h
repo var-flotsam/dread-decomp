@@ -15,9 +15,9 @@
 
 struct WeakHandle;
 
-enum class EDamageType : u32;
-enum class EDamageStrength : u32;
-enum class EForcedDamageMode : u32;
+enum class EDamageType : s32;
+enum class EDamageStrength : s32;
+enum class EForcedDamageMode : s32;
 
 class DamageRequest {
 public:

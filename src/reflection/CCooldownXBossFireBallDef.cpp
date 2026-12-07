@@ -25,7 +25,7 @@ using base::reflection::Destroy;
 #include "base/reflection/ValueOps.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CollectionTypeMapper.h"
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 extern template const base::reflection::CType& base::reflection::PrimitiveType<unsigned int>::Get();
 

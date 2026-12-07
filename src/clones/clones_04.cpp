@@ -3812,11 +3812,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7100d3b840> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_7100d3b840>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_7100d3b840>(base::CountedRef*, const char*);
 struct UnkClone_fn_7100d3b9ac;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100d3b9ac>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100d3b9ac>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100d3ba08;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100d3ba08>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100d3ba08>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100d3ba64;
 template void base::refl_ReleaseRef<UnkClone_fn_7100d3ba64>(base::UnkRefOwner<UnkClone_fn_7100d3ba64>*);
 struct UnkClone_fn_7100d3c11c;
@@ -4006,7 +4006,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7100d4a2e4> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_7100d4a2e4>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_7100d4a2e4>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100d4a948;
 extern char g_unk_7101a75548[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_7100d4a948> {
@@ -4885,7 +4885,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7100daddec> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_7100daddec>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_7100daddec>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100daf1cc;
 void fn_7100014948(void* e, const base::global::CStrId& name, u32 value);
 void fn_7100daf1cc(void* e) {

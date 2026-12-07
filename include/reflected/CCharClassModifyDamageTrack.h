@@ -8,9 +8,8 @@
 #include "reflected/base/global/timeline/CTrack.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
+#include "reflected/EDamageStrength.h"
 #include "types.h"
-
-enum class EDamageStrength : u32;
 
 class CCharClassModifyDamageTrack : public base::global::timeline::CTrack {
 public:

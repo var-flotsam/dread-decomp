@@ -10,7 +10,7 @@
 
 using namespace unk_static_init;
 #include "base/reflection/TypeObject.h"
-enum class ELOSMode : u32;
+enum class ELOSMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ELOSMode>::object asm("g_unk_7172a05520");
 
 struct UnkStatics_7101116680 {
@@ -55,7 +55,7 @@ extern TypeConverter g_unk_7172a057a0;
 extern TypeConverter g_unk_7172a057c0;
 void fn_7101112208(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7101112214(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class ELOSCheckLevel : u32;
+enum class ELOSCheckLevel : s32;
 template <> UnkEnumType base::reflection::TypeObject<ELOSCheckLevel, UnkEnumType>::object asm("g_unk_7172a05680");
 extern char g_unk_7172a05798[];
 void fn_71010f531c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

@@ -2063,7 +2063,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_71006eb8cc> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_71006eb8cc>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_71006eb8cc>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_71006eca24;
 const base::reflection::CType* fn_71006ebfa0();
 void fn_71003606c8(char* s, base::reflection::ReflectedObject* a);

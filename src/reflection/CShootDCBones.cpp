@@ -22,7 +22,7 @@ using base::reflection::Destroy;
 #include "reflected/CCharClassNailongThornsAttack.h"
 #include "reflected/CCharClassNailuggerAcidBallsAttack.h"
 #include "base/reflection/ValueOps.h"
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 class TPatterns;
 template <> base::reflection::CType base::reflection::TypeObject<TPatterns>::object asm("g_unk_71726f5ac0");

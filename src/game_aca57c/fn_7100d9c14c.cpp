@@ -66,7 +66,7 @@ UnkReflValue fn_7100eaca98(void* unused, UnkArgument_d9c14c* argument) { return 
 
 using unk_static_init::UnkEnumType;
 
-enum class EDamageStrength : u32;
+enum class EDamageStrength : s32;
 template <> UnkEnumType base::reflection::TypeObject<EDamageStrength, UnkEnumType>::object asm("g_unk_7172730858");
 enum class ESwifterSpawnGroupDirection : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESwifterSpawnGroupDirection, UnkEnumType>::object asm("g_unk_7172743e90");

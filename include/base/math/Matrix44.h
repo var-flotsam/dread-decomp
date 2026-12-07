@@ -36,10 +36,6 @@ inline void CopyMatrix(Matrix44* dst, const Matrix44& src) {
 
 }  // namespace base::math
 
-// The old placeholder name, kept only for generated code (src/clones/) until it is regenerated
-// from tools/gen_clones.py, which now writes base::math::Matrix44.
-using UnkMatrix44 = base::math::Matrix44;
-
 // The matrix of a transform (Transform, game/UnkXformNode.h, whose matrix is its first member):
 // rebuilt from the translation, angles and scale when it is not valid, so the argument is the
 // transform itself, not a bare matrix. Defined in src/game_s1/fn_710002614c.cpp.

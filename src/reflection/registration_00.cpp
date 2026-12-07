@@ -19,7 +19,7 @@ template <> base::reflection::CType base::reflection::TypeObject<base::core::Ass
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 namespace base::reflection { class CVariable; }
 template <> base::reflection::CType base::reflection::TypeObject<base::reflection::CVariable>::object asm("g_unk_7101d67598");
-namespace base::serialization { enum class EPersistence : u32; }
+namespace base::serialization { enum class EPersistence : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<base::serialization::EPersistence>::object asm("g_unk_7101d679f0");
 namespace base::spatial { class CEditorSegment; }
 template <> base::reflection::CType base::reflection::TypeObject<base::spatial::CEditorSegment>::object asm("g_unk_7108b6d7b0");

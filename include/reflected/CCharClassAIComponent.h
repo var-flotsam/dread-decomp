@@ -15,12 +15,11 @@
 #include "game/EnemyPresetVector.h"
 #include "game/SDeathImpactDisplacementLayout.h"
 #include "reflected/ECutPathMode.h"
+#include "reflected/EInFrustumMode.h"
+#include "reflected/ELOSMode.h"
 #include "reflected/ENavigablePathType.h"
 #include "reflected/EXpawnAngPolicy.h"
 #include "types.h"
-
-enum class EInFrustumMode : u32;
-enum class ELOSMode : u32;
 
 class CCharClassAIComponent : public CCharClassComponent {
 public:

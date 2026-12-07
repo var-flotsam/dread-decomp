@@ -10,7 +10,7 @@
 #include "game/UnkTUInit.h"
 #include "base/UnkEnumInfo.h"
 #include "base/reflection/TypeObject.h"
-namespace gameeditor { enum class EEditorModeDataFlow : u32; }
+namespace gameeditor { enum class EEditorModeDataFlow : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<gameeditor::EEditorModeDataFlow>::object asm("g_unk_7101d55008");
 
 #define HIDDEN __attribute__((visibility("hidden")))

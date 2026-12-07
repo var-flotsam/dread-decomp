@@ -11,9 +11,9 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
-enum class ELOSMode : u32;
-enum class ELOSCheckLevel : u32;
-enum class EInFrustumMode : u32;
+enum class ELOSMode : s32;
+enum class ELOSCheckLevel : s32;
+enum class EInFrustumMode : s32;
 
 class CPerceptionRuleSet {
 public:

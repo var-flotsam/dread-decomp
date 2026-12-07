@@ -2293,7 +2293,7 @@ extern u32 g_unk_716e597800 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_71001f30c0> {
     static u32 mask() { return g_unk_716e597800; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_71001f30c0, false>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_71001f30c0, false>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_71001f31e8;
 template void base::refl_SetFlagNotify<UnkClone_fn_71001f31e8>(char*, bool);
 struct UnkClone_fn_71001f32b0;
@@ -2319,7 +2319,7 @@ extern u32 g_unk_716e597818 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_71001f3d60> {
     static u32 mask() { return g_unk_716e597818; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_71001f3d60, true>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_71001f3d60, true>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_71001f3e88;
 template void base::refl_SetFlagVirtual<UnkClone_fn_71001f3e88>(char*, bool);
 struct UnkClone_fn_71001f4108;
@@ -2359,7 +2359,7 @@ extern u32 g_unk_716e597860 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_71001f8d74> {
     static u32 mask() { return g_unk_716e597860; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_71001f8d74, true>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_71001f8d74, true>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_71001f8e9c;
 template void base::refl_SetFlagVirtual<UnkClone_fn_71001f8e9c>(char*, bool);
 struct UnkClone_fn_71001f903c;
@@ -2605,7 +2605,7 @@ extern u32 g_unk_716e598d60 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_7100209dfc> {
     static u32 mask() { return g_unk_716e598d60; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_7100209dfc, true>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_7100209dfc, true>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_7100209f24;
 template void base::refl_SetFlagNotify<UnkClone_fn_7100209f24>(char*, bool);
 struct UnkClone_fn_7100209fec;
@@ -2627,7 +2627,7 @@ extern u32 g_unk_716e598d78 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_710020a9d4> {
     static u32 mask() { return g_unk_716e598d78; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_710020a9d4, true>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_710020a9d4, true>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_710020abf8;
 template void base::refl_SetFlagNotify<UnkClone_fn_710020abf8>(char*, bool);
 struct UnkClone_fn_710020acc0;
@@ -2649,7 +2649,7 @@ extern u32 g_unk_716e598d90 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_710020b4f0> {
     static u32 mask() { return g_unk_716e598d90; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_710020b4f0, false>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_710020b4f0, false>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_710020b618;
 template void base::refl_SetFlagNotify<UnkClone_fn_710020b618>(char*, bool);
 struct UnkClone_fn_710020b6e0;
@@ -2671,7 +2671,7 @@ extern u32 g_unk_716e598da8 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_710020bfc4> {
     static u32 mask() { return g_unk_716e598da8; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_710020bfc4, true>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_710020bfc4, true>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_710020c0ec;
 template void base::refl_SetFlagNotify<UnkClone_fn_710020c0ec>(char*, bool);
 struct UnkClone_fn_710020c1b4;
@@ -2695,7 +2695,7 @@ extern u32 g_unk_716e598dc0 __attribute__((visibility("hidden")));
 template <> struct base::UnkSetMatrixTraits<UnkClone_fn_710020ce60> {
     static u32 mask() { return g_unk_716e598dc0; }
 };
-template void base::refl_SetMatrix<UnkClone_fn_710020ce60, true>(char*, const UnkMatrix44*);
+template void base::refl_SetMatrix<UnkClone_fn_710020ce60, true>(char*, const base::math::Matrix44*);
 struct UnkClone_fn_710020cfbc;
 template void base::refl_SetFlagVirtual<UnkClone_fn_710020cfbc>(char*, bool);
 struct UnkClone_fn_710020d1bc;
@@ -2797,11 +2797,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7100234ccc> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_7100234ccc>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_7100234ccc>(base::CountedRef*, const char*);
 struct UnkClone_fn_7100234e38;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100234e38>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100234e38>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100234e94;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100234e94>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100234e94>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100234ef0;
 template void base::refl_ReleaseRef<UnkClone_fn_7100234ef0>(base::UnkRefOwner<UnkClone_fn_7100234ef0>*);
 struct UnkClone_fn_7100234f78;
@@ -2809,7 +2809,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7100234f78> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_7100234f78>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_7100234f78>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100235478;
 const base::reflection::CType* fn_71002295ac();
 namespace folded { const base::reflection::CType* fn_71002295ac(); }
@@ -2988,11 +2988,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_710023da80> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_710023da80>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_710023da80>(base::CountedRef*, const char*);
 struct UnkClone_fn_710023dbec;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_710023dbec>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_710023dbec>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_710023dc48;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_710023dc48>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_710023dc48>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_710023dca4;
 template void base::refl_ReleaseRef<UnkClone_fn_710023dca4>(base::UnkRefOwner<UnkClone_fn_710023dca4>*);
 struct UnkClone_fn_710023dd2c;
@@ -3000,7 +3000,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_710023dd2c> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_710023dd2c>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_710023dd2c>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_710023e6dc;
 const base::reflection::CType* fn_710024e3c8();
 namespace folded { const base::reflection::CType* fn_710024e3c8(); }
@@ -3790,7 +3790,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_71002a5d1c> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_71002a5d1c>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_71002a5d1c>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_71002a71dc;
 extern char g_unk_7101a20f00[];
 template <> struct base::UnkDtorTraits<UnkClone_fn_71002a71dc> {
@@ -4623,7 +4623,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_710031d208> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_710031d208>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_710031d208>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_710031dd88;
 template void base::reflection::refl_SetDynamicValue<UnkClone_fn_710031dd88>(char*, base::reflection::ReflectedObject*);
 struct UnkClone_fn_71003204ec;
@@ -4700,7 +4700,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_71003384e0> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_71003384e0>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_71003384e0>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_710033b030;
 template base::UnkNamedObject* base::refl_RegisterNamed<UnkClone_fn_710033b030>(base::UnkNamedRegistry*, base::UnkNamedObject*, const char*);
 struct UnkClone_fn_710033f43c;
