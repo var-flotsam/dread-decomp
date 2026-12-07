@@ -1,11 +1,11 @@
 // Unit 346 (base::reflection): collection slots of a reflected fixed array of three 0xc8-byte
 // values (constructed by fn_710025b068, assigned by fn_710025b7f4, destroyed by fn_710025ad0c):
 // slot 0x110 resets every value to a default-constructed one (fn_7100260f18). Names are placeholders.
+#include "base/reflection.h"
 #include "types.h"
 
 void fn_710025b068(char* self);
 void fn_710025b7f4(char* self, char* other);
-void fn_710025ad0c(char*);  // the signature src/clones/clones_00.cpp declares
 
 struct UnkFixedValue_b60 {
     char data[0xc8];

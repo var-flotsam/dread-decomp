@@ -2849,8 +2849,8 @@ address,size,name,name_source,subsystem,status
 0x71002611a4,4,fn_71002611a4,unknown,engine/reflection?,O
 0x71002611a8,8,fn_71002611a8,unknown,engine/reflection?,O
 0x71002611b0,12,fn_71002611b0,unknown,engine/reflection?,O
-0x71002611bc,200,fn_71002611bc,unknown,engine/reflection?,U
-0x7100261284,180,fn_7100261284,unknown,engine/reflection?,U
+0x71002611bc,200,fn_71002611bc,unknown,engine/reflection?,O
+0x7100261284,180,fn_7100261284,unknown,engine/reflection?,O
 0x7100261338,20,base::reflection::ValueOps<EActorLayer>::Equals,reflection,engine/reflection,O
 0x710026134c,8,base::reflection::ValueOps<EActorLayer>::Hash,reflection,engine/reflection,O
 0x7100261354,12,base::reflection::ValueOps<EActorLayer>::TypeOf,reflection,engine/reflection,O
