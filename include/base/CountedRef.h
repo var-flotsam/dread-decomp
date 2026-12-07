@@ -9,8 +9,6 @@
 // mercury-engine-data-structures entry names this type. Reflection does name
 // base::global::CWeakPtr<T> (data/inline_statics.csv), but nothing in the tree ties that template
 // to this untyped slot, so it is not used here. It was base::UnkRefHandle.
-//
-// The pointer is a union member: the original reloads the old pointer after the count increment.
 
 #include "base/UnkDestructors.h"
 #include "types.h"
@@ -18,9 +16,7 @@
 namespace base {
 
 struct CountedRef {
-    union {
-        UnkRefCounted* ptr;
-    };
+    UnkRefCounted* ptr;
     void Set(UnkRefCounted* p) {
         if (ptr != p) {
             if (p)
