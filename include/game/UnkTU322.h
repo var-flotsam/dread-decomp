@@ -7,9 +7,11 @@
 #include "types.h"
 
 struct UnkRenderPool;
-struct UnkCountedResource;
+namespace base::core {
+class CAsset;
+}  // namespace base::core
 struct UnkModelInstance;
 // The render pool's creator for model instances (src/base/spatial/UnkModelInstanceSet.cpp): an instance
 // named `name` drawing `resource`, added to the pool and returned, also through `out` when given.
-UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, UnkCountedResource* resource, UnkModelInstance** out,
+UnkModelInstance* fn_710021d3d4(UnkRenderPool* pool, base::core::CAsset* resource, UnkModelInstance** out,
                                 const base::global::CStrId* name);

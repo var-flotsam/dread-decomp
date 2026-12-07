@@ -38,8 +38,7 @@ template <global::StringPool*& Pool>
 struct UnkStrIdMemberOf {
     global::StringPoolEntry* data;
 
-    // A copy of the pool's empty id, as CStrId's copy constructor makes one (fn_71007bf3f0 builds
-    // three, fn_7100e211cc seven, in base::core::CAssetLink).
+    // A copy of the pool's empty id, as CStrId's copy constructor makes one.
     UnkStrIdMemberOf() : data(UnkEmptyStrIdOf<Pool>::Data()) {
         if (&Pool->empty != data)
             ++data->ref_count;

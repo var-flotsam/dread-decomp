@@ -108,8 +108,8 @@ void fn_7100890010(UnkShootActivatorBase_b54* self_) {
     if (UnkCountedResource* p = path->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);
-    path->ids.path.~UnkStrIdMemberOf();
-    path->ids.id.~UnkStrIdMemberOf();
+    path->ids.path.~CFilePathStrId();
+    path->ids.id.~CStrId();
     if (self->field_0x428) {
         fn_71004f3ea4(self->field_0x428, &self->field_0x428);
         self->field_0x428 = nullptr;

@@ -22,7 +22,6 @@ struct UnkStrIdPathRecord_b48 {
     u8 data[0x18];
 };
 struct UnkIdPair;
-struct UnkStrIdPathPair;
 
 void fn_71011cfba8(UnkGuiObj* object, f32 alpha);
 
