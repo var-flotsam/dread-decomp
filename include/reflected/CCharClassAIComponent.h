@@ -37,11 +37,9 @@ public:
     base::global::CRntVector<std::unique_ptr<CEnemyPreset>> tPresets;  // 0x58
     // Documented unknown: a string only the constructor and destructor touch (data/documented_unknowns.csv)
     base::global::CRntString field_0x80;  // 0x80
-    // Documented unknown: stops the enemy movement's fn_71010c9574 early; that step has no name (data/documented_unknowns.csv)
-    bool field_0xb0 = true;  // 0xb0
-    // Documented unknown: a float margin the enemy movement's fn_71010c9574 adds to a value from fn_71010fc154; neither has a name (data/documented_unknowns.csv)
-    f32 field_0xb4 = 0.0f;  // 0xb4
-    // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
+    bool can_pass_path_ends = true;  // 0xb0: whether the AI's movement may go past the ends of its path; when clear it is stopped at them (the name is inferred)
+    f32 path_end_margin = 0.0f;  // 0xb4: how far past the ends of its path the AI may move when it may not pass them (the name is inferred)
+    // Documented unknown: three subclasses set it and nothing found reads it (data/documented_unknowns.csv)
     bool field_0xb8 = false;  // 0xb8
     f32 fShortDistance = -1.0f;  // 0xbc: the reflected property fShortDistance's storage (the name is the property's)
     f32 fLongDistance = -1.0f;  // 0xc0: the reflected property fLongDistance's storage (the name is the property's)
@@ -87,7 +85,7 @@ public:
     f32 fMeleeCounterCameraMinExtraZDist = 1300.0f;  // 0x14c: the reflected property fMeleeCounterCameraMinExtraZDist's storage (the name is the property's)
     base::global::CStrId sAutoLockOnColliderID;  // 0x150
     bool bAutoLockOnColliderMissilesPredictEndPos = false;  // 0x158
-    // Documented unknown: nothing found reads it (data/documented_unknowns.csv)
+    // Documented unknown: a value one subclass's slot 0x70 returns to the melee component; the slot's values have no name (data/documented_unknowns.csv)
     u32 field_0x15c = 3;  // 0x15c
     // Documented unknown: bits a navigation query takes at its +0x60, which has no name (data/documented_unknowns.csv)
     u32 field_0x160 = 0;  // 0x160
@@ -107,8 +105,7 @@ public:
     bool field_0x19a = false;  // 0x19a
     bool bMeleeBigAIReaction = false;  // 0x19b: the reflected property bMeleeBigAIReaction's storage (the name is the property's)
     bool bAllowMultipleMeleeHits;  // 0x19c: the reflected property bAllowMultipleMeleeHits's storage (the name is the property's)
-    // Documented unknown: a distance added in the reachability check when the target passes fn_71009e12d0, which has no name (data/documented_unknowns.csv)
-    f32 field_0x1a0 = 0.0f;  // 0x1a0
+    f32 hanging_target_extra_path_distance = 0.0f;  // 0x1a0: extra distance from its path at which a hanging target still counts as reachable (the name is inferred)
     f32 fTargetReachableWidth = -1.0f;  // 0x1a4
     f32 fTargetReachableHeight = -1.0f;  // 0x1a8
     bool bReachableUseRadius = false;  // 0x1ac
@@ -117,8 +114,7 @@ public:
     bool bTargetReachableRadiusIgnoreSegmentNormal;  // 0x1b5
     f32 fReachableMaxSegmentDotToCut = -1.0f;  // 0x1b8
     f32 fReachableSegmentCutDistance = -1.0f;  // 0x1bc
-    // Documented unknown: an argument of fn_71001176e8 in the reachability check; that callee has no name (data/documented_unknowns.csv)
-    u32 field_0x1c0 = 0;  // 0x1c0
+    u32 path_distance_mode = 0;  // 0x1c0: how the reachability check measures the target's distance from the AI's path: 0 to the segment, 1 vertically only (the name is inferred)
     base::global::CStrId sNavMeshSmartLinksGroup;  // 0x1c8
     void* dynamic_smart_link_rules = nullptr;  // 0x1d0: the dynamic smart-link rules loaded for sDynamicSmartLinkRulesFile (the name is inferred; the pointee's type is not known yet)
     base::global::CStrId sDynamicSmartLinkRulesFile;  // 0x1d8
@@ -208,7 +204,7 @@ public:
     base::global::CStrId sPushBackAnim;  // 0x480
     bool bIgnoreRotateOnPush = false;  // 0x488
     bool bInvertRotateOnPush = false;  // 0x489
-    // Documented unknown: gates a call of fn_71002882d0 in the AI component's fn_710110f3cc; neither has a name (data/documented_unknowns.csv)
+    // Documented unknown: makes the AI component's fn_710110f3cc always test fn_71002882d0; the state that otherwise skips it has no name (data/documented_unknowns.csv)
     bool field_0x48a = true;  // 0x48a
     f32 fBackToNormalityTime;  // 0x48c
     f32 fBackToNormalityInMoreShootsTime;  // 0x490
@@ -232,8 +228,7 @@ public:
     f32 debug_label_scale = 0.8f;  // 0x4e0: the scale of the AI manager's label for this AI (the name is inferred)
     bool bAllowBlindAttackOnPush = false;  // 0x4e4
     base::global::CStrId sBlindAttackName;  // 0x4e8
-    // Documented unknown: gates the AI component's fn_7101111dc8, which has no name (data/documented_unknowns.csv)
-    bool field_0x4f0 = true;  // 0x4f0
+    bool stops_attack_on_subarea_change = true;  // 0x4f0: whether a subarea change stops the AI's running attack (the name is inferred from the two track classes the handler tests)
     bool bComputeSupportOnPath = true;  // 0x4f1
     f32 fMinBackSpaceToOverrideMeleeAction = -1.0f;  // 0x4f4
     f32 fMinDist2TargetToOverrideMeleeAction = -1.0f;  // 0x4f8
@@ -242,6 +237,8 @@ static_assert(sizeof(CCharClassAIComponent) == 0x500, "CCharClassAIComponent siz
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CCharClassAIComponent, tPresets) == 0x58, "CCharClassAIComponent::tPresets");
+static_assert(offsetof(CCharClassAIComponent, can_pass_path_ends) == 0xb0, "CCharClassAIComponent::can_pass_path_ends");
+static_assert(offsetof(CCharClassAIComponent, path_end_margin) == 0xb4, "CCharClassAIComponent::path_end_margin");
 static_assert(offsetof(CCharClassAIComponent, fShortDistance) == 0xbc, "CCharClassAIComponent::fShortDistance");
 static_assert(offsetof(CCharClassAIComponent, fLongDistance) == 0xc0, "CCharClassAIComponent::fLongDistance");
 static_assert(offsetof(CCharClassAIComponent, joins_team) == 0xc4, "CCharClassAIComponent::joins_team");
@@ -284,6 +281,7 @@ static_assert(offsetof(CCharClassAIComponent, vCrazyFXRotationOffset) == 0x18c, 
 static_assert(offsetof(CCharClassAIComponent, bWantsRotateOnMeleeCrazy) == 0x198, "CCharClassAIComponent::bWantsRotateOnMeleeCrazy");
 static_assert(offsetof(CCharClassAIComponent, bMeleeBigAIReaction) == 0x19b, "CCharClassAIComponent::bMeleeBigAIReaction");
 static_assert(offsetof(CCharClassAIComponent, bAllowMultipleMeleeHits) == 0x19c, "CCharClassAIComponent::bAllowMultipleMeleeHits");
+static_assert(offsetof(CCharClassAIComponent, hanging_target_extra_path_distance) == 0x1a0, "CCharClassAIComponent::hanging_target_extra_path_distance");
 static_assert(offsetof(CCharClassAIComponent, fTargetReachableWidth) == 0x1a4, "CCharClassAIComponent::fTargetReachableWidth");
 static_assert(offsetof(CCharClassAIComponent, fTargetReachableHeight) == 0x1a8, "CCharClassAIComponent::fTargetReachableHeight");
 static_assert(offsetof(CCharClassAIComponent, bReachableUseRadius) == 0x1ac, "CCharClassAIComponent::bReachableUseRadius");
@@ -292,6 +290,7 @@ static_assert(offsetof(CCharClassAIComponent, bCheckWeaponReachable) == 0x1b4, "
 static_assert(offsetof(CCharClassAIComponent, bTargetReachableRadiusIgnoreSegmentNormal) == 0x1b5, "CCharClassAIComponent::bTargetReachableRadiusIgnoreSegmentNormal");
 static_assert(offsetof(CCharClassAIComponent, fReachableMaxSegmentDotToCut) == 0x1b8, "CCharClassAIComponent::fReachableMaxSegmentDotToCut");
 static_assert(offsetof(CCharClassAIComponent, fReachableSegmentCutDistance) == 0x1bc, "CCharClassAIComponent::fReachableSegmentCutDistance");
+static_assert(offsetof(CCharClassAIComponent, path_distance_mode) == 0x1c0, "CCharClassAIComponent::path_distance_mode");
 static_assert(offsetof(CCharClassAIComponent, sNavMeshSmartLinksGroup) == 0x1c8, "CCharClassAIComponent::sNavMeshSmartLinksGroup");
 static_assert(offsetof(CCharClassAIComponent, dynamic_smart_link_rules) == 0x1d0, "CCharClassAIComponent::dynamic_smart_link_rules");
 static_assert(offsetof(CCharClassAIComponent, sDynamicSmartLinkRulesFile) == 0x1d8, "CCharClassAIComponent::sDynamicSmartLinkRulesFile");
@@ -395,6 +394,7 @@ static_assert(offsetof(CCharClassAIComponent, debug_label_fixed_on_screen) == 0x
 static_assert(offsetof(CCharClassAIComponent, debug_label_scale) == 0x4e0, "CCharClassAIComponent::debug_label_scale");
 static_assert(offsetof(CCharClassAIComponent, bAllowBlindAttackOnPush) == 0x4e4, "CCharClassAIComponent::bAllowBlindAttackOnPush");
 static_assert(offsetof(CCharClassAIComponent, sBlindAttackName) == 0x4e8, "CCharClassAIComponent::sBlindAttackName");
+static_assert(offsetof(CCharClassAIComponent, stops_attack_on_subarea_change) == 0x4f0, "CCharClassAIComponent::stops_attack_on_subarea_change");
 static_assert(offsetof(CCharClassAIComponent, bComputeSupportOnPath) == 0x4f1, "CCharClassAIComponent::bComputeSupportOnPath");
 static_assert(offsetof(CCharClassAIComponent, fMinBackSpaceToOverrideMeleeAction) == 0x4f4, "CCharClassAIComponent::fMinBackSpaceToOverrideMeleeAction");
 static_assert(offsetof(CCharClassAIComponent, fMinDist2TargetToOverrideMeleeAction) == 0x4f8, "CCharClassAIComponent::fMinDist2TargetToOverrideMeleeAction");
