@@ -90,7 +90,6 @@ struct UnkCollisionObject;
 struct UnkStruct_71007e44b8;
 struct UnkObj_71007e44b8;
 struct UnkTriggerCollider_b0058;
-void fn_7100d36e24(UnkTriggerCollider_b0058* self, void* shape);
 
 static inline UnkManager_7100863a8c* Manager() {
     UnkManager_7100863a8c* m = g_unk_71726a4788;

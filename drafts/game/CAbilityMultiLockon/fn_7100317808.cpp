@@ -4,12 +4,12 @@
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/CAbility.h"
 #include "game/UnkStateMachineFind.h"
 #include "types.h"
 #include <new>
 
 struct UnkGhostAuraBase_b0040;
-void fn_71002f8414(UnkGhostAuraBase_b0040* self);
 
 extern void* g_unk_7101a22db8[];  // CAbilityMultiLockon's vtable
 extern void* g_unk_7101a23040[];  // the vtable of the machine at +0x3f0

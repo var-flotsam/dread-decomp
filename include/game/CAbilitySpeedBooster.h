@@ -25,3 +25,5 @@ extern base::reflection::UnkTunable g_unk_71726b0fc0;  // CTunableAbilitySpeedBo
 extern const u64 g_unk_7101648ff8;
 extern const u64 g_unk_7101649028;
 extern const u64 g_unk_7101649030;
+extern char g_unk_7101a23798[];  // the ability's vtable
+extern char g_unk_7101a23a20[];  // the vtable of the state machine at +0x3a8

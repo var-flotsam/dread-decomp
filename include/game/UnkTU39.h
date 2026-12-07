@@ -30,3 +30,4 @@ void fn_710002f4e4(void*);
 void fn_71000303c0(base::DeferredSet<base::DeferredCallback<bool>>* s, const bool* arg);
 void fn_7100030fc0(void* dst, const void* src, f32 value);
 void fn_7100030938(base::color::CColor4F* self, u32 mode, f32 r, f32 g, f32 b, f32 a);
+void fn_71000309ac(UnkMoveSlot_0xb0* self);

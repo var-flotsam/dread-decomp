@@ -9,12 +9,12 @@
 #include "game/CAttack.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCentralUnitAIComponent.h"
+#include "game/CKraidAIComponent.h"
 #include "game/UnkTU341.h"
 #include "game/navmesh/SNavMeshPath.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-extern void* g_unk_7101a54408[];  // the component's vtable
 extern void* g_unk_7101a53d18[];
 extern void* g_unk_7101a53e10[];
 extern void* g_unk_7101a54100[];

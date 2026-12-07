@@ -4,6 +4,7 @@
 // are placeholders.
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
+#include "game/CAccessPointComponent.h"
 #include "game/CBlackboard.h"
 #include "game/CScenario.h"
 #include "game/CUsableComponent.h"
@@ -23,7 +24,6 @@ extern UnkPropertyEx<> g_unk_71727592f8;
 extern u8 g_unk_717274ec10[];  // A UnkProperty.
 
 struct UnkNamedIds;
-void fn_7100a72af4(UnkNamedIds* self);
 
 struct UnkRef_la6e354 {
     WeakHandle* ptr;
