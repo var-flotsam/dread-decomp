@@ -3499,6 +3499,66 @@ def mapped_names() -> dict[str, int]:
     return _MAPPED_NAMES
 
 
+_LISTED_NAMES: dict[str, int] | None = None
+
+
+def listed_names() -> dict[str, int]:
+    """{name: address} of the names data/functions/ gives exactly one function, placeholders left out: the
+    generators define a function under the name tools/gen_functions_csv.py gives it (a reflection role name,
+    T::refl_Construct), with no address in the text."""
+    global _LISTED_NAMES
+    if _LISTED_NAMES is None:
+        seen: dict[str, list[int]] = {}
+        for f in sorted((ROOT / "data" / "functions").glob("main_*.csv")):
+            with f.open(newline="", encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    if not re.match(r"^(?:fn|sub|FUN)_[0-9a-fA-F]+$", r["name"]):
+                        seen.setdefault(r["name"], []).append(int(r["address"], 16))
+        _LISTED_NAMES = {n: a[0] for n, a in seen.items() if len(a) == 1}
+    return _LISTED_NAMES
+
+
+NAMESPACE_OPEN_RE = re.compile(r"^namespace ((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*) \{\s*$")
+NAMESPACE_CLOSE_RE = re.compile(r"^\}\s*// namespace\b")
+# A getter macro (base/reflection/ReflectedClass.h): it defines T::refl_GetClass and CClass's constructor for
+# T (T::refl_InitClass); DREAD_REFLECTED_DESCRIPTOR(T) the constructor alone.
+GETTER_MACRO_RE = re.compile(r"^DREAD_REFLECTED_(?:DECLARED_)?(?:ROOT_)?CLASS(?:_INLINE_NAME|_WITH_DECLARED_PARENT)?"
+                             r"\(((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)\b")
+DESCRIPTOR_MACRO_RE = re.compile(r"^DREAD_REFLECTED_DESCRIPTOR\(((?:[A-Za-z_]\w*::)*[A-Za-z_]\w*)\)")
+
+
+def listed_definitions(text: str, listed: dict[str, int]) -> set[int]:
+    """Addresses of the functions a generated source defines under the names data/functions/ gives them
+    (`listed`, from listed_names): a definition at a line's start, qualified by the namespaces open there
+    (`namespace CFoo {` ... `}  // namespace CFoo`, the reflection sources' namespace form), and the getter
+    macros' functions."""
+    found = set()
+    raw = text.splitlines()
+    lines = [ln.split("//", 1)[0] for ln in raw]
+    scope: list[str] = []
+    for i, line in enumerate(lines):
+        if m := NAMESPACE_OPEN_RE.match(line):
+            scope.append(m.group(1))
+            continue
+        if scope and NAMESPACE_CLOSE_RE.match(raw[i]):
+            scope.pop()
+            continue
+        prefix = "".join(s + "::" for s in scope)
+        if m := GETTER_MACRO_RE.match(line):
+            names = [f"{prefix}{m.group(1)}::refl_GetClass", f"{prefix}{m.group(1)}::refl_InitClass"]
+        elif m := DESCRIPTOR_MACRO_RE.match(line):
+            names = [f"{prefix}{m.group(1)}::refl_InitClass"]
+        elif (m := MAPPED_DEF_RE.match(ATTR_RE.sub("", line))) and (prefix + m.group(1)) in listed:
+            # a definition reaches `{` before `;` (a declaration may span several lines)
+            rest = " ".join(lines[i:i + 20])
+            brace, semi = rest.find("{"), rest.find(";")
+            names = [prefix + m.group(1)] if brace >= 0 and (semi < 0 or brace < semi) else []
+        else:
+            continue
+        found |= {listed[n] for n in names if n in listed}
+    return found
+
+
 def defined_outside(out: Path, also: tuple[str, ...] = ()) -> set[int]:
     """Functions defined in src/ outside `out` (and outside the src/ directories `also` names), by name (a
     placeholder's address, or a name of the name map) or by tag."""
@@ -3537,6 +3597,8 @@ def defined_outside(out: Path, also: tuple[str, ...] = ()) -> set[int]:
             # generators define functions that way; hand-written code may just use a tag.
             if any(ROOT / "src" / d in f.parents for d in TAGGED_DIRS):
                 skip |= {int(a, 16) for a in TAG_RE.findall(text)}
+                # Functions defined under the names data/functions/ gives them (reflection role names).
+                skip |= listed_definitions(text, listed_names())
                 # Value operations named by their type (base/reflection/ValueOps.h), with no address in the
                 # source: the addresses data/functions/ gives those names.
                 for t in VALUE_OPS_RE.findall(text):
