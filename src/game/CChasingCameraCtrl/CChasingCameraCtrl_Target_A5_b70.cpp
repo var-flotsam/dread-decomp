@@ -44,7 +44,7 @@ void fn_7100797860(UnkChasingCameraCtrl_A5_b70* self) {
         self->chased.y = object->pos.y;
         self->chased.z = object->pos.z;
     } else if (self->node_owner) {
-        UnkVec3f v = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->node_owner + 0x20));
+        base::math::Vector3 v = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->node_owner + 0x20));
         self->chased.x = v.x;
         self->chased.y = v.y;
         self->chased.z = v.z;

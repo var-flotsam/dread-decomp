@@ -157,8 +157,8 @@ struct UnkScourgeAI_ovb0115 : base::reflection::ReflectedObject {
 };
 
 f32 fn_710069e868(UnkScourgeCharClass_ovb0115* self);
-bool fn_71006a01f8(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const UnkVec3f* pos,
-                   const UnkVec3f* forward, const UnkVec3f* up, f32* distance, bool flag);
+bool fn_71006a01f8(UnkScourgeAI_ovb0115* self, f32 angle, f32 range, f32 width, const base::math::Vector3* pos,
+                   const base::math::Vector3* forward, const base::math::Vector3* up, f32* distance, bool flag);
 
 void fn_710069afac(UnkScourgeSlash_b0115* self, bool aim) {
     UnkScourgeAI_ovb0115* ai = static_cast<UnkScourgeAI_ovb0115*>(self->actor->field_0x240);
@@ -176,11 +176,11 @@ void fn_710069afac(UnkScourgeSlash_b0115* self, bool aim) {
     if (aim) {
         f32 hit = 3.40282347e+38f;
         UnkActor* actor = self->actor;
-        UnkVec3f pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+        base::math::Vector3 pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
         const base::math::Matrix44& m2 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
-        UnkVec3f forward(m2.m[2], m2.m[6], m2.m[10]);
+        base::math::Vector3 forward(m2.m[2], m2.m[6], m2.m[10]);
         const base::math::Matrix44& m1 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
-        UnkVec3f up(m1.m[1], m1.m[5], m1.m[9]);
+        base::math::Vector3 up(m1.m[1], m1.m[5], m1.m[9]);
         f32 angle0 = self->angle;
         if (fn_71006a01f8(ai, angle0, fn_710069e868(cc), cc->field_0x664, &pos, &forward, &up, &hit, false)) {
             if (hit > self->distance)

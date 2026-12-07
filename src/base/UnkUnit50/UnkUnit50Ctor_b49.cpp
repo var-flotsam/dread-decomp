@@ -25,7 +25,7 @@ struct UnkUnit50Object_b49a1 {
     u64 field_0x30;
     u32 field_0x38;
     CFilePathStrId path;            // 0x40
-    UnkVec3f offset;                // 0x48
+    base::math::Vector3 offset;                // 0x48
     s32 count;                      // 0x54
     UnkRumbleManager* manager;      // 0x58
     u64 field_0x60;
@@ -45,7 +45,7 @@ static_assert(__builtin_offsetof(UnkUnit50Object_b49a1, field_0xa0) == 0xa0, "la
 inline UnkUnit50Object_b49a1::UnkUnit50Object_b49a1(u32 id)
     : field_0x0(0), field_0x8(0), field_0x10(0), field_0x18(0), field_0x20(0), field_0x28(0),
       field_0x30(0), field_0x38(0), path(g_empty_file_path_id),
-      offset(reinterpret_cast<const UnkVec3f&>(g_unk_710164779c)), count(0x7fffffff),
+      offset(reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c)), count(0x7fffffff),
       manager(nullptr), field_0x60(0), field_0x68(0), field_0x70(0xffffffff), field_0x74(),
       field_0x8c(), scale_0x90(1.0f), scale_0x94(-1.0f), field_0x98(0), field_0xa0(0) {
     if (!g_unk_7101d47348) {

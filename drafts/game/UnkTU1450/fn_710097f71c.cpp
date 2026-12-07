@@ -48,7 +48,7 @@ struct UnkStateParams_l97f71c {
     void* vtable;
     UnkMoveTransition_l97f71c transition;  // 0x8
     u32 field_0x38;
-    UnkVec3f push;  // 0x3c
+    base::math::Vector3 push;  // 0x3c
 
     explicit UnkStateParams_l97f71c(void* state_vtable)
         : vtable(reinterpret_cast<char*>(g_unk_7101a22cb8) + 0x10), transition() {
@@ -84,7 +84,7 @@ struct UnkMovement_l97f71c {
     u8 pad_0x38[0xf9 - 0x38];
     bool moving;  // 0xf9
     u8 pad_0xfa[0x1d8 - 0xfa];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::Vector3 velocity;  // 0x1d8
 };
 static_assert(__builtin_offsetof(UnkMovement_l97f71c, velocity) == 0x1d8, "layout");
 
@@ -161,7 +161,7 @@ void fn_710097f71c(UnkUnit1452_b56* object, void* arg, UnkReflValue* value) {
     m.m[5] = 1.0f;
     m.m[0] = 1.0f;
     f32 yaw = Sign(target->xform.GetMatrix().m[2]) * 1.5707964f;
-    target->xform.SetAngle(UnkVec3f(0.0f, yaw, 0.0f));
+    target->xform.SetAngle(base::math::Vector3(0.0f, yaw, 0.0f));
 
     if (movement->moving) {
         UnkStateParams_l97f71c params(g_unk_7101a22ce8 + 0x10);

@@ -32,7 +32,7 @@ static_assert(__builtin_offsetof(UnkSphereOwner_b59, source) == 0x78, "UnkSphere
 
 void fn_71001bdc9c(UnkSource_710020c780* owner, ReflectedObject* obj) {
     UnkSphereOwner_b59* self = reinterpret_cast<UnkSphereOwner_b59*>(owner);
-    UnkVec3f center;
+    base::math::Vector3 center;
     f32 radius;
     if (!obj)
         return;
@@ -41,7 +41,7 @@ void fn_71001bdc9c(UnkSource_710020c780* owner, ReflectedObject* obj) {
         self->source = nullptr;
     }
     self->source = fn_71001bd7bc(g_unk_716e34c2e0, self->key_0x80, obj, 0x33);
-    center = UnkVec3f(0.0f, 0.0f, 0.0f);
+    center = base::math::Vector3(0.0f, 0.0f, 0.0f);
     radius = -1.0f;
     fn_710019fc40(self->source, &center, &radius);
     fn_7100216978(&self->sphere, &center);

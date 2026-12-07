@@ -18,11 +18,11 @@ struct UnkCam_b0258i {
     f32 field_0x98;
     f32 distance;  // 0x9c
     u8 pad_0xa0[0x8];
-    UnkVec3f eye;  // 0xa8
-    UnkVec3f dir;  // 0xb4
-    UnkVec3f up;   // 0xc0
-    UnkVec3f right;  // 0xcc
-    UnkVec3f target;  // 0xd8
+    base::math::Vector3 eye;  // 0xa8
+    base::math::Vector3 dir;  // 0xb4
+    base::math::Vector3 up;   // 0xc0
+    base::math::Vector3 right;  // 0xcc
+    base::math::Vector3 target;  // 0xd8
     u8 pad_0xe4[0x184];
     f32 sin_0x268;
     f32 cos_0x26c;

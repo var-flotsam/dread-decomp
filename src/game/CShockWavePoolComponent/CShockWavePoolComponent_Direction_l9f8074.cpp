@@ -23,25 +23,25 @@ struct UnkShockWavePool_l9f8074 {
     UnkShockWavePoolLink_l9f8074* link;  // 0x1c8
 };
 
-inline UnkVec3f Turned(UnkVec3f* dir, const UnkVec3f& offset) {
+inline base::math::Vector3 Turned(base::math::Vector3* dir, const base::math::Vector3& offset) {
     return fn_710007a450(dir, &offset);
 }
 
-UnkVec3f CShockWavePoolComponent_GetDirection(UnkShockWavePool_l9f8074* self) {
-    UnkVec3f dir(0.0f, 0.0f, 0.0f);
+base::math::Vector3 CShockWavePoolComponent_GetDirection(UnkShockWavePool_l9f8074* self) {
+    base::math::Vector3 dir(0.0f, 0.0f, 0.0f);
     bool positive = true;
     if (self->link) {
         if (UnkShockWavePoolTarget_l9f8074* target = self->link->target)
             positive = target->xform.GetAngle().y > 0.0f;
     }
     if (positive) {
-        dir = UnkVec3f(1.0f, 0.0f, 0.0f);
-        dir = Turned(&dir, UnkVec3f(0.0f, 0.0f, -self->field_0x164));
+        dir = base::math::Vector3(1.0f, 0.0f, 0.0f);
+        dir = Turned(&dir, base::math::Vector3(0.0f, 0.0f, -self->field_0x164));
     } else {
-        dir = UnkVec3f(-1.0f, 0.0f, 0.0f);
-        dir = Turned(&dir, UnkVec3f(0.0f, 0.0f, self->field_0x164));
+        dir = base::math::Vector3(-1.0f, 0.0f, 0.0f);
+        dir = Turned(&dir, base::math::Vector3(0.0f, 0.0f, self->field_0x164));
     }
-    UnkVec3f flat(dir.x, dir.y, 0.0f);
+    base::math::Vector3 flat(dir.x, dir.y, 0.0f);
     dir = Normalized(flat);
     return dir;
 }

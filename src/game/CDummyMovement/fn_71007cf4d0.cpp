@@ -23,7 +23,7 @@ struct UnkDummyOwner_l7cf4d0 {
     bool moved;  // 0x3b0
 
     // A direction in the owner's space turned into world space.
-    UnkVec3f ToWorld(const UnkVec3f& v) {
+    base::math::Vector3 ToWorld(const base::math::Vector3& v) {
         return TransformDirectionByMatrix3x3(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&xform)), v);
     }
 };
@@ -44,8 +44,8 @@ struct UnkDummyMovement_l7cf4d0 {
     u8 pad_0x8[0x28];
     UnkDummyOwner_l7cf4d0* owner;  // 0x30
     u8 pad_0x38[0x84 - 0x38];
-    UnkVec3f position;  // 0x84
-    UnkVec3f angle;     // 0x90
+    base::math::Vector3 position;  // 0x84
+    base::math::Vector3 angle;     // 0x90
     u8 pad_0x9c[0x230 - 0x9c];
     UnkDummyTarget_l7cf4d0* target;  // 0x230
     u8 pad_0x238[0x248 - 0x238];
@@ -57,8 +57,8 @@ static_assert(__builtin_offsetof(UnkDummyMovement_l7cf4d0, floor_y) == 0x254, "l
 
 struct UnkDummyMovementV_l7cf4d0 {
     u8 pad_0x0[0x280];
-    UnkVec3f (*vf_0x280)(UnkDummyMovement_l7cf4d0* self, f32 dt);
-    UnkVec3f (*vf_0x288)(UnkDummyMovement_l7cf4d0* self, f32 dt);
+    base::math::Vector3 (*vf_0x280)(UnkDummyMovement_l7cf4d0* self, f32 dt);
+    base::math::Vector3 (*vf_0x288)(UnkDummyMovement_l7cf4d0* self, f32 dt);
 };
 
 static inline const UnkDummyMovementV_l7cf4d0* VTable(UnkDummyMovement_l7cf4d0* self) {
@@ -71,23 +71,23 @@ void fn_71007cf4d0(UnkDummyMovement_l7cf4d0* self, f32 dt) {
     UnkDummyOwner_l7cf4d0* owner = self->owner;
     self->position = owner->xform.GetTranslation();
     self->angle = owner->xform.GetAngle();
-    UnkVec3f move;
+    base::math::Vector3 move;
     if (self->target && self->target->field_0x10)
         move = VTable(self)->vf_0x280(self, dt);
     else
         move = VTable(self)->vf_0x288(self, dt);
 
-    UnkVec3f root(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 root(0.0f, 0.0f, 0.0f);
     if (UnkAnimationComponent* animation = self->owner->animation) {
         if (fn_7101179808(animation)) {
             UnkStruct_71007142e8 motion;
             fn_71007142e8(&motion);
             fn_7101179d08(self->owner->animation, &motion, &g_unk_717270ec18);
-            root = self->owner->ToWorld(UnkVec3f(motion.xform.m[0][3], motion.xform.m[1][3], motion.xform.m[2][3]));
+            root = self->owner->ToWorld(base::math::Vector3(motion.xform.m[0][3], motion.xform.m[1][3], motion.xform.m[2][3]));
         }
     }
 
-    UnkVec3f pos(move.x + root.x, move.y + root.y, move.z + root.z);
+    base::math::Vector3 pos(move.x + root.x, move.y + root.y, move.z + root.z);
     if (!self->settings->no_floor && pos.y < self->floor_y) {
         if (!(self->position.y <= self->floor_y))
             pos.y = self->floor_y;

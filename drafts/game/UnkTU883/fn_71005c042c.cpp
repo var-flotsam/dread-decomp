@@ -18,11 +18,11 @@ struct UnkHydrogigaAI_b0166 {
 };
 
 struct UnkBoxCorners_b0166 {
-    UnkVec3f min;
-    UnkVec3f max;
+    base::math::Vector3 min;
+    base::math::Vector3 max;
 };
 
-static inline UnkVec3f Add(const UnkVec3f& a, const UnkVec3f& b) { return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z); }
+static inline base::math::Vector3 Add(const base::math::Vector3& a, const base::math::Vector3& b) { return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
 
 void fn_71005c042c(UnkHydrogigaAI_b0166* self, UnkBoxCorners_b0166* out) {
     __builtin_memset(out, 0, sizeof(*out));
@@ -30,11 +30,11 @@ void fn_71005c042c(UnkHydrogigaAI_b0166* self, UnkBoxCorners_b0166* out) {
     UnkActor* owner = self->owner;
     if ((player == nullptr) | (owner == nullptr))
         return;
-    f32 depth = reinterpret_cast<const UnkVec3f*>(fn_7100d7c9f4(player))->z;
-    const UnkVec3f* p = reinterpret_cast<const UnkVec3f*>(fn_7100d7c9f4(reinterpret_cast<UnkPlayer*>(self->owner)));
-    UnkVec3f pos(p->x, p->y + *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(self->owner) + 0x394), p->z);
-    static const UnkVec3f s_max(200.0f, 60.0f, depth);
-    static const UnkVec3f s_min(-200.0f, -40.0f, depth);
+    f32 depth = reinterpret_cast<const base::math::Vector3*>(fn_7100d7c9f4(player))->z;
+    const base::math::Vector3* p = reinterpret_cast<const base::math::Vector3*>(fn_7100d7c9f4(reinterpret_cast<UnkPlayer*>(self->owner)));
+    base::math::Vector3 pos(p->x, p->y + *reinterpret_cast<const f32*>(reinterpret_cast<const char*>(self->owner) + 0x394), p->z);
+    static const base::math::Vector3 s_max(200.0f, 60.0f, depth);
+    static const base::math::Vector3 s_min(-200.0f, -40.0f, depth);
     out->min = Add(pos, s_min);
     out->max = Add(pos, s_max);
 }

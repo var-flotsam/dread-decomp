@@ -21,8 +21,8 @@ struct UnkViewBox_b0247 {
 static inline void Quantise(UnkViewBox_b0247* self) {
     UnkPoolBox* box = &self->box;
     *reinterpret_cast<const char**>(box) = g_unk_7101a20090 + 0x10;
-    UnkVec3f min = box->GetMin();
-    UnkVec3f max = box->GetMax();
+    base::math::Vector3 min = box->GetMin();
+    base::math::Vector3 max = box->GetMax();
     self->cellMin[0] = (s32)(min.x * 10.0f);
     self->cellMin[1] = (s32)(min.y * 10.0f);
     self->cellMin[2] = (s32)(min.z * 10.0f);
@@ -33,8 +33,8 @@ static inline void Quantise(UnkViewBox_b0247* self) {
 }
 
 void fn_710021234c(UnkViewBox_b0247* self) {
-    UnkVec3f min(0.0f, 0.0f, 0.0f);
-    UnkVec3f max(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 min(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 max(0.0f, 0.0f, 0.0f);
     reinterpret_cast<u32&>(min.x) = 0x7f7fffff;
     reinterpret_cast<u32&>(min.y) = 0x7f7fffff;
     reinterpret_cast<u32&>(min.z) = 0x7f7fffff;
@@ -47,8 +47,8 @@ void fn_710021234c(UnkViewBox_b0247* self) {
 
 void fn_7100212438(UnkViewBox_b0247* self, UnkPoolBox* other) {
     {
-        UnkVec3f min = other->GetMin();
-        UnkVec3f max = other->GetMax();
+        base::math::Vector3 min = other->GetMin();
+        base::math::Vector3 max = other->GetMax();
         fn_7100215dcc(&self->box, &min, &max);
     }
     Quantise(self);
@@ -63,9 +63,9 @@ void fn_710021257c(UnkPoolBox* self, UnkBoxSlot_b0247* const* first, UnkBoxSlot_
     while (it != *last) {
         UnkPoolBox* element = reinterpret_cast<UnkPoolBox*>(it);
         {
-            UnkVec3f m;
-            UnkVec3f a = self->GetMin();
-            UnkVec3f b = element->GetMin();
+            base::math::Vector3 m;
+            base::math::Vector3 a = self->GetMin();
+            base::math::Vector3 b = element->GetMin();
             m.x = a.x < b.x ? a.x : b.x;
             m.y = a.y < b.y ? a.y : b.y;
             m.z = a.z < b.z ? a.z : b.z;
@@ -73,9 +73,9 @@ void fn_710021257c(UnkPoolBox* self, UnkBoxSlot_b0247* const* first, UnkBoxSlot_
         }
         ++it;
         {
-            UnkVec3f m;
-            UnkVec3f a = self->GetMax();
-            UnkVec3f b = element->GetMax();
+            base::math::Vector3 m;
+            base::math::Vector3 a = self->GetMax();
+            base::math::Vector3 b = element->GetMax();
             m.x = a.x > b.x ? a.x : b.x;
             m.y = a.y > b.y ? a.y : b.y;
             m.z = a.z > b.z ? a.z : b.z;

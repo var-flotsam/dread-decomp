@@ -298,7 +298,7 @@ bool CAINavigationComponent_TryGetCurrentRecordPosition(UnkNavTarget_b65a4* self
 
 struct UnkAILead_b0144 {
     void** vtable;
-    UnkVec3f vf_0x280() { return reinterpret_cast<UnkVec3f (*)(UnkAILead_b0144*)>(vtable[0x280 / 8])(this); }
+    base::math::Vector3 vf_0x280() { return reinterpret_cast<base::math::Vector3 (*)(UnkAILead_b0144*)>(vtable[0x280 / 8])(this); }
 };
 
 struct UnkAIOwnerI_b0144 {
@@ -319,7 +319,7 @@ struct UnkAII_b0144 {
     UnkAIOwnerI_b0144* owner;  // 0x30
 };
 
-bool fn_7101112070(UnkAII_b0144* self, UnkVec3f* out) {
+bool fn_7101112070(UnkAII_b0144* self, base::math::Vector3* out) {
     if (!self->owner->field_0x298)
         return false;
     UnkNavVec_b65a4 target;
@@ -330,7 +330,7 @@ bool fn_7101112070(UnkAII_b0144* self, UnkVec3f* out) {
         return false;
     f32 px = self->owner->x, py = self->owner->y, pz = self->owner->z;
     f32 h = fn_7100977bec(reinterpret_cast<UnkFlagged*>(lead));
-    UnkVec3f dir = lead->vf_0x280();
+    base::math::Vector3 dir = lead->vf_0x280();
     f32 dx = dir.x, dy = dir.y, dz = dir.z;
     f32 tx = target.x, ty = target.y, tz = target.z;
     out->x = tx - (px - h * dx);

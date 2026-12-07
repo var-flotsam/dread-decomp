@@ -71,8 +71,8 @@ struct UnkDroppable_l7ba60c {
     u8 pad_0x88[0x18];
     UnkDropHolder_l7ba60c* holder;  // 0xa0
 
-    bool vf_0x178(const UnkVec3f* from, const UnkVec3f* to) {
-        return reinterpret_cast<bool (*)(UnkDroppable_l7ba60c*, const UnkVec3f*, const UnkVec3f*)>(vtable[0x178 / 8])(
+    bool vf_0x178(const base::math::Vector3* from, const base::math::Vector3* to) {
+        return reinterpret_cast<bool (*)(UnkDroppable_l7ba60c*, const base::math::Vector3*, const base::math::Vector3*)>(vtable[0x178 / 8])(
             this, from, to);
     }
 };
@@ -108,7 +108,7 @@ void fn_71007ba60c(UnkDroppable_l7ba60c* self, f32 dt) {
 
     UnkDropPlayerItem_l7ba60c* item = fn_71007bad34(player);
     UnkActor* owner = self->owner;
-    UnkVec3f pos0(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 pos0(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     UnkDropPlayerPos_l7ba60c* target = reinterpret_cast<UnkDropPlayerPos_l7ba60c*>(player);
     f32 dx = target->x - pos0.x;
     f32 dy = target->y - pos0.y;
@@ -143,7 +143,7 @@ void fn_71007ba60c(UnkDroppable_l7ba60c* self, f32 dt) {
                 }
                 speed = pull * t;
             }
-            UnkVec3f next(nx * speed * dt + pos0.x, ny * speed * dt + pos0.y, nz * speed * dt + pos0.z);
+            base::math::Vector3 next(nx * speed * dt + pos0.x, ny * speed * dt + pos0.y, nz * speed * dt + pos0.z);
             self->owner->vf_0xd0(&next, true);
             if (self->vf_0x178(&pos0, &next))
                 self->field_0x4c = !self->field_0x4c;
@@ -178,7 +178,7 @@ void fn_71007ba60c(UnkDroppable_l7ba60c* self, f32 dt) {
         step = step > 0.0f ? (step >= g_unk_717271ab10.field_0x28 ? g_unk_717271ab10.field_0x28 : step) : 0.0f;
         step = step * dt;
         self->fleeSpeed = self->fleeSpeed - step;
-        UnkVec3f next(step * self->fleeDir[0] + pos0.x, step * self->fleeDir[1] + pos0.y,
+        base::math::Vector3 next(step * self->fleeDir[0] + pos0.x, step * self->fleeDir[1] + pos0.y,
                       step * self->fleeDir[2] + pos0.z);
         self->owner->vf_0xd0(&next, true);
         if (!(self->fleeSpeed < 5.0f))
@@ -190,7 +190,7 @@ void fn_71007ba60c(UnkDroppable_l7ba60c* self, f32 dt) {
         if (!self->field_0x4c)
             self->speed = self->speed * 0.85f;
         f32 speed = self->speed;
-        UnkVec3f next(speed * self->dir[0] * dt + pos0.x, speed * self->dir[1] * dt + pos0.y,
+        base::math::Vector3 next(speed * self->dir[0] * dt + pos0.x, speed * self->dir[1] * dt + pos0.y,
                       speed * self->dir[2] * dt + pos0.z);
         self->owner->vf_0xd0(&next, true);
         if (self->vf_0x178(&pos0, &next))

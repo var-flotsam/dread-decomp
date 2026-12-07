@@ -7,10 +7,10 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// base::global::CRntVector<UnkVec3f>'s layout with plain members, so the polygon's copy constructor
+// base::global::CRntVector<base::math::Vector3>'s layout with plain members, so the polygon's copy constructor
 // leaves it to fn_710011d8b4.
 struct UnkVertexArray_l11f4ac {
-    UnkVec3f* data;
+    base::math::Vector3* data;
     u32 count;
     u32 capacity;
     u32 step;

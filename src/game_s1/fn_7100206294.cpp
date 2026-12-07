@@ -9,7 +9,7 @@ extern u32 g_unk_716e598cf0 __attribute__((visibility("hidden")));
 
 struct UnkXformNodeVtbl {
     u8 pad_0x0[0x98];
-    UnkVec3f (*vf_0x98)(UnkXformNode* self);
+    base::math::Vector3 (*vf_0x98)(UnkXformNode* self);
 };
 
 void fn_7100206294(UnkXformNode* self, const base::math::Matrix44* m) {
@@ -21,20 +21,20 @@ void fn_7100206294(UnkXformNode* self, const base::math::Matrix44* m) {
     self->flags_0x70 = (self->flags_0x70 | 8) & ~g_unk_716e598cf0;
     self->dirty_0xfa = 1;
     UnkSphere* sphere = UnkXformNodeSphere(self);
-    UnkVec3f pos = (*reinterpret_cast<UnkXformNodeVtbl**>(self))->vf_0x98(self);
+    base::math::Vector3 pos = (*reinterpret_cast<UnkXformNodeVtbl**>(self))->vf_0x98(self);
     fn_7100216978(sphere, &pos);
 }
 
 // The target's position and the two flags that make it the node's.
 struct UnkXformTargetPosition {
     u8 pad_0x0[0xa8];
-    UnkVec3f position_0xa8;
+    base::math::Vector3 position_0xa8;
     u8 pad_0xb4[0x1c9];
     bool field_0x27d;
     bool field_0x27e;
 };
 
-UnkVec3f fn_7100206154(UnkXformNode* self) {
+base::math::Vector3 fn_7100206154(UnkXformNode* self) {
     auto* target = reinterpret_cast<UnkXformTargetPosition*>(self->target_0x108);
     if (target->field_0x27d && target->field_0x27e)
         return target->position_0xa8;

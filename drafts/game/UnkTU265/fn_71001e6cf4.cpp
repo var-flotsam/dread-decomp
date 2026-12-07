@@ -35,7 +35,7 @@ __attribute__((visibility("hidden"))) extern UnkVec3_197 g_unk_7101a1ece0[2];
 
 struct UnkOwner_l1e6cf4 {
     u8 pad_0x0[0x24];
-    UnkVec3f pos;       // 0x24
+    base::math::Vector3 pos;       // 0x24
     u8 pad_0x30[0x4c];
     f32 min_radius;     // 0x7c
     f32 max_radius;     // 0x80
@@ -70,7 +70,7 @@ struct UnkViewState_l1e6cf4 {
     u8 pad_0x0[0x20];
     UnkMatrix44_197 matrix;  // 0x20
     u8 pad_0x60[0x40];
-    UnkVec3f eye;            // 0xa0
+    base::math::Vector3 eye;            // 0xa0
     f32 eye_w;               // 0xac
     bool valid;              // 0xb0
 };
@@ -124,7 +124,7 @@ inline void CopyPlacement(UnkSphere& dst, const UnkSphere& src) {
 }
 
 bool fn_71001e6cf4(UnkScanner_l1e6cf4* self) {
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     pos = self->node->owner->pos;
     UnkSphere bounds;
     fn_710021685c(&bounds);
@@ -132,7 +132,7 @@ bool fn_71001e6cf4(UnkScanner_l1e6cf4* self) {
     fn_710021693c(&bounds, self->node->owner->Radius());
 
     {
-        UnkVec3f target = pos + UnkVec3f(0.0f, 0.0f, 100.0f);
+        base::math::Vector3 target = pos + base::math::Vector3(0.0f, 0.0f, 100.0f);
         UnkView_l1e6cf4* view = self->upView;
         fn_71001ba980(reinterpret_cast<UnkXformTarget*>(view), &pos);
         fn_71001ba864(reinterpret_cast<UnkXformTarget*>(view), &target);
@@ -148,7 +148,7 @@ bool fn_71001e6cf4(UnkScanner_l1e6cf4* self) {
         fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&self->viewMatrix));
     }
     {
-        UnkVec3f target = pos + UnkVec3f(0.0f, 0.0f, -100.0f);
+        base::math::Vector3 target = pos + base::math::Vector3(0.0f, 0.0f, -100.0f);
         UnkView_l1e6cf4* view = self->downView;
         fn_71001ba980(reinterpret_cast<UnkXformTarget*>(view), &pos);
         fn_71001ba864(reinterpret_cast<UnkXformTarget*>(view), &target);

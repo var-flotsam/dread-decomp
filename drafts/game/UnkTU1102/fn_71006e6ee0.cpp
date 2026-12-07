@@ -180,7 +180,7 @@ void fn_71006e6ee0(UnkXParasiteAI* self) {
 
     Owner(self)->xform.m[2][3] = 0.0f;
     Owner(self)->field_0x3b0 = 1;
-    Owner(self)->xform.SetAngle(UnkVec3f(0.0f, 1.5707964f, 0.0f));
+    Owner(self)->xform.SetAngle(base::math::Vector3(0.0f, 1.5707964f, 0.0f));
     Owner(self)->field_0x3c0 = true;
 
     if (self->field_0x14724 == 5)

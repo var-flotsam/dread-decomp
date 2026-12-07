@@ -29,7 +29,7 @@ const char* CPositionalSoundComponent_PickRandomSoundPath(UnkPositionalSound_ovb
 
 struct UnkPositionalUpdate_l14c068;
 void fn_7100108084(UnkSoundMgr* mgr, base::math::CVector3D* a, base::math::CVector3D* b, base::math::CVector3D* c);
-void fn_7100105ebc(UnkSound* sound, const UnkVec3f* pos);
+void fn_7100105ebc(UnkSound* sound, const base::math::Vector3* pos);
 UnkSoundHandle fn_710114c618(UnkPositionalUpdate_l14c068* self, const CFilePathStrId* id, bool first);
 
 struct UnkSoundOwner_l14c068 {
@@ -162,12 +162,12 @@ void fn_710114c068(UnkPositionalUpdate_l14c068* self, f32 dt) {
             return;
         }
         if (self->joint.data == &g_string_pool->empty) {
-            UnkVec3f pos(self->owner->x, self->owner->y, self->owner->z);
+            base::math::Vector3 pos(self->owner->x, self->owner->y, self->owner->z);
             if (UnkSound* s = GetSound_l14c068(handle))
                 fn_7100105ebc(s, &pos);
         } else if (self->holder && self->holder->host && self->holder->host->model) {
             u64 key = self->joint.data->Key();
-            UnkVec3f pos(0.0f, 0.0f, 0.0f);
+            base::math::Vector3 pos(0.0f, 0.0f, 0.0f);
             fn_710117364c(self->holder->host->model, &key, reinterpret_cast<UnkGrappleAnswer_b50*>(&pos));
             if (UnkSound* s = GetSound_l14c068(handle))
                 fn_7100105ebc(s, &pos);

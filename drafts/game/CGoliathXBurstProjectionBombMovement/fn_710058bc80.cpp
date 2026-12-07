@@ -18,9 +18,9 @@ struct UnkBombHitSource_ovb0078 {
 struct UnkBombHitData_ovb0078 {
     UnkBombHitSource_ovb0078* source;
     u8 pad_0x8[0xc];
-    UnkVec3f point;   // 0x14
+    base::math::Vector3 point;   // 0x14
     u8 pad_0x20[0xc];
-    UnkVec3f normal;  // 0x2c
+    base::math::Vector3 normal;  // 0x2c
     u8 pad_0x38[4];
     u8 flags;         // 0x3c
 };
@@ -29,9 +29,9 @@ struct UnkBombRequest_ovb0078 {
     u8 pad_0x0[0x60];
     void* field_0x60;
     s32 field_0x68;
-    UnkVec3f origin;  // 0x6c
-    UnkVec3f dir;     // 0x78
-    UnkVec3f back;    // 0x84
+    base::math::Vector3 origin;  // 0x6c
+    base::math::Vector3 dir;     // 0x78
+    base::math::Vector3 back;    // 0x84
     u32 field_0x90;
     u32 field_0x94;
     u8 pad_0x98[0x100 - 0x98];
@@ -121,9 +121,9 @@ void fn_710058bc80(UnkGoliathXBombMovement_l58bc80* self, UnkGoliathXBombTarget_
     f32 dy = ay - oy;
     f32 dz = az - oz;
     f32 inv = 1.0f / (__builtin_sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-    UnkVec3f dir(dx * inv, dy * inv, dz * inv);
-    UnkVec3f origin = hit->point;
-    UnkVec3f back = (hit->flags & 0x10) ? hit->normal : UnkVec3f(-dir.x, -dir.y, -dir.z);
+    base::math::Vector3 dir(dx * inv, dy * inv, dz * inv);
+    base::math::Vector3 origin = hit->point;
+    base::math::Vector3 back = (hit->flags & 0x10) ? hit->normal : base::math::Vector3(-dir.x, -dir.y, -dir.z);
     request.field_0x68 = -1;
     request.origin = origin;
     request.dir = dir;

@@ -6,15 +6,15 @@
 #include "types.h"
 
 // The vector scaled to unit length (kept finite for a zero vector).
-inline UnkVec3f Normalized(const UnkVec3f& v) {
+inline base::math::Vector3 Normalized(const base::math::Vector3& v) {
     f32 inv = 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
-    return UnkVec3f(v.x * inv, v.y * inv, inv * v.z);
+    return base::math::Vector3(v.x * inv, v.y * inv, inv * v.z);
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 base::math::Matrix44 fn_710007966c(const void* value, f32 angle) {
     base::math::Matrix44 r;
-    UnkVec3f axis = Normalized(*static_cast<const UnkVec3f*>(value));
+    base::math::Vector3 axis = Normalized(*static_cast<const base::math::Vector3*>(value));
     f32 x = axis.x;
     f32 y = axis.y;
     f32 z = axis.z;

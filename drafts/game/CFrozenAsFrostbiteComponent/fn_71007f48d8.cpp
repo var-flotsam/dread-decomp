@@ -165,7 +165,7 @@ static inline void ShowEffect(UnkFrozenAsFrostbite_l7f48d8* self, UnkRinkaContro
         return;
     CFXComponent_AddNamedEffect(control, fx, reinterpret_cast<UnkRinkaEntry_ruc**>(const_cast<u8*>(table)), nullptr, 0);
     const f32* m = reinterpret_cast<const f32*>(fn_71007f4d8c(&self->objects, index));
-    UnkVec3f position(m[0x4c / 4], m[0x5c / 4], m[0x6c / 4]);
+    base::math::Vector3 position(m[0x4c / 4], m[0x5c / 4], m[0x6c / 4]);
     fx->vtable->set_position(fx, &position);
     fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), true);
 }
@@ -192,7 +192,7 @@ void fn_71007f48d8(UnkFrozenAsFrostbite_l7f48d8* self, u32 arg) {
             continue;
         self->objects.PushBack(object);
         f32 scale = (*part)->scale;
-        UnkVec3f size(scale, scale, scale);
+        base::math::Vector3 size(scale, scale, scale);
         fn_7100207be8(reinterpret_cast<UnkXformNode*>(object->field_0x28), &size);
         fn_7100146380(object);
         fn_71001463b0(object);

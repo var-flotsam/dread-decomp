@@ -66,16 +66,16 @@ static inline UnkModelManager* ModelManager() {
     return g_unk_71726b0cd8;
 }
 
-void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4* self, const UnkVec3f* at, const UnkVec3f* angle,
-                   const UnkVec3f* dir, const UnkBurstPath_lac44a4* path) {
+void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4* self, const base::math::Vector3* at, const base::math::Vector3* angle,
+                   const base::math::Vector3* dir, const UnkBurstPath_lac44a4* path) {
     if (self->effect.data != &g_file_path_pool->empty) {
-        UnkVec3f angles = *angle;
+        base::math::Vector3 angles = *angle;
         angles.z += self->height;
         UnkModelManager* manager = ModelManager();
         const UnkBurstPath_lac44a4* effect = path->data == &g_file_path_pool->empty ? &self->effect : path;
-        UnkVec3f position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
-        UnkVec3f rotation = angles;
-        UnkVec3f scale(1.0f, 1.0f, 1.0f);
+        base::math::Vector3 position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
+        base::math::Vector3 rotation = angles;
+        base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
         UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, effect, false, true);
         if (fx) {
             fx->vtable->set_position(fx, &position);
@@ -91,11 +91,11 @@ void CProjectileMovement_SpawnCollisionFXAndCameraFX(UnkProjectileBurst_lac44a4*
             UnkXformNode* node = &reinterpret_cast<UnkBurstFx_lac44a4*>(fx)->node;
             {
                 f32 push = self->push;
-                UnkVec3f offset(push * dir->x, push * dir->y, push * dir->z);
+                base::math::Vector3 offset(push * dir->x, push * dir->y, push * dir->z);
                 fn_7100208fa4(node, &offset);
             }
             UnkScaledRecord record;
-            UnkVec3f origin(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
+            base::math::Vector3 origin(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
             fn_710021688c(200.0f, &record, reinterpret_cast<const u32*>(&origin));
             fn_7100209394(node, &record);
             fn_7100216934(reinterpret_cast<char*>(&record));

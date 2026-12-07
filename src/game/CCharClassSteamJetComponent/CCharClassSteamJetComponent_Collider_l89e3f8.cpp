@@ -125,7 +125,7 @@ void fn_710089e3f8(UnkSteamJetComponent_l89e3f8* self) {
     UnkSteamJetCollider_l89e3f8* collider = reinterpret_cast<UnkSteamJetCollider_l89e3f8*>(object);
 
     CVector2D pos;
-    UnkVec3f translation = self->owner->xform.GetTranslation();
+    base::math::Vector3 translation = self->owner->xform.GetTranslation();
     fn_710007b430(&pos, reinterpret_cast<const CVector3D*>(&translation));
     f32 width = self->width - 10.0f;
     width = !(width < 1.0f) ? width : 1.0f;

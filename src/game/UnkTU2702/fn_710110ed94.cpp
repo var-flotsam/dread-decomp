@@ -79,9 +79,9 @@ struct UnkDeathAI_l10ed94 {
     u8 pad_0x0[0x30];
     UnkActor* owner;
     u8 pad_0x38[0x14634 - 0x38];
-    UnkVec3f position;   // 0x14634
-    UnkVec3f offset;     // 0x14640
-    UnkVec3f direction;  // 0x1464c
+    base::math::Vector3 position;   // 0x14634
+    base::math::Vector3 offset;     // 0x14640
+    base::math::Vector3 direction;  // 0x1464c
 };
 static_assert(__builtin_offsetof(UnkDeathAI_l10ed94, direction) == 0x1464c, "layout");
 
@@ -90,7 +90,7 @@ static inline UnkFxPart_l10ed94* FindPart(void* parts, u64 hash) {
 }
 
 // Points the named part's material against `dir`.
-static inline void PointDissolve(void* parts, const char* name, u64 length, const UnkVec3f& dir) {
+static inline void PointDissolve(void* parts, const char* name, u64 length, const base::math::Vector3& dir) {
     UnkFxPart_l10ed94* part = FindPart(parts, StringCrc64(name, length));
     if (part && fn_710114e674(static_cast<UnkObject*>(parts), part->id)) {
         if (UnkFxMaterial_l10ed94* material = part->model->material) {
@@ -119,8 +119,8 @@ static inline const CVector4D& SuitColour(f32 varia, f32 gravity) {
     return g_unk_7101647b9c;
 }
 
-static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+static inline base::math::Vector3 Cross(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
 void fn_710110ed94(UnkDeathAI_l10ed94* self) {
@@ -130,12 +130,12 @@ void fn_710110ed94(UnkDeathAI_l10ed94* self) {
     PointDissolve(parts, "dissolve", 8, self->direction);
     PointDissolve(parts, "dissolveinternal", 16, self->direction);
 
-    UnkVec3f dir = self->direction;
-    UnkVec3f up(0.0f, 0.0f, 1.0f);
-    UnkVec3f side = Cross(dir, up);
+    base::math::Vector3 dir = self->direction;
+    base::math::Vector3 up(0.0f, 0.0f, 1.0f);
+    base::math::Vector3 side = Cross(dir, up);
     base::math::Matrix44 m;
     fn_71000769f0(&m, &side, &dir, &up, g_unk_710164cf5c);
-    UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+    base::math::Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
 
     for (u32 i = 0; i < 10; ++i) {
         UnkDeathFx_l10ed94& fx = reinterpret_cast<UnkDeathFxStatics_l10ed94&>(g_unk_7172a062c0).effects[i];
@@ -150,7 +150,7 @@ void fn_710110ed94(UnkDeathAI_l10ed94* self) {
             break;
         case 2: {
             UnkActor* owner = self->owner;
-            UnkVec3f pos(owner->field_0x44 + self->offset.x, owner->field_0x54 + self->offset.y,
+            base::math::Vector3 pos(owner->field_0x44 + self->offset.x, owner->field_0x54 + self->offset.y,
                          owner->field_0x64 + self->offset.z);
             fn_7100146d84(object, &pos);
             break;

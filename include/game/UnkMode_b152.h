@@ -8,5 +8,5 @@ struct UnkMode_b152 {
     u8 pad_0x8[0x8];
     s32 kind;  // 0x10
     u8 pad_0x14[0x188];
-    UnkVec3f field_0x19c;
+    base::math::Vector3 field_0x19c;
 };

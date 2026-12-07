@@ -20,7 +20,7 @@ static inline f32 ColumnLength(const Transform* x, int c) {
 
 // NON_MATCHING(minor): register allocation: m21 and m22 swap registers (the original spills m21
 // across the square roots, ours m22), and m01/m02 are loaded after the first column's sum.
-UnkVec3f fn_7100076acc(const Transform* x) {
+base::math::Vector3 fn_7100076acc(const Transform* x) {
     f32 m22 = x->m[2][2];
     f32 m02 = x->m[0][2];
     f32 m00 = x->m[0][0];
@@ -43,7 +43,7 @@ UnkVec3f fn_7100076acc(const Transform* x) {
         m02 *= iz;
         m22 *= iz;
     }
-    UnkVec3f r(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 r(0.0f, 0.0f, 0.0f);
     f32 ax, ay, az;
     if (__builtin_fabsf(m20) != 1.0f) {
         f32 a = asinf(m20);
@@ -74,7 +74,7 @@ static inline bool NearlyEqual(f32 v, f32 target) {
 
 // NON_MATCHING(minor): scheduling: the first row's loads pair m01 with m02 (the original m00 with
 // m01) and come before the other loads.
-void fn_7100077038(const Transform* x, UnkVec3f* a, UnkVec3f* b, f32 z) {
+void fn_7100077038(const Transform* x, base::math::Vector3* a, base::math::Vector3* b, f32 z) {
     f32 m02 = x->m[0][2];
     f32 m21 = x->m[2][1];
     f32 m00 = x->m[0][0];
@@ -130,8 +130,8 @@ void fn_7100077038(const Transform* x, UnkVec3f* a, UnkVec3f* b, f32 z) {
 }
 
 // A point transformed by a matrix (its rows with the translation in the fourth column).
-UnkVec3f fn_7100077c70(const base::math::Matrix44& m, const UnkVec3f& v) {
-    UnkVec3f r;
+base::math::Vector3 fn_7100077c70(const base::math::Matrix44& m, const base::math::Vector3& v) {
+    base::math::Vector3 r;
     r.x = v.x * m.m[0] + v.y * m.m[1] + v.z * m.m[2] + m.m[3];
     r.y = v.x * m.m[4] + v.y * m.m[5] + v.z * m.m[6] + m.m[7];
     r.z = v.x * m.m[8] + v.y * m.m[9] + v.z * m.m[10] + m.m[11];

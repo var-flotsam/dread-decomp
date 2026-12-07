@@ -18,7 +18,7 @@ void CVulkranMagmaBallMovementComponent_Update(UnkVulkranMagmaBall* self, f32 dt
     if (!CVulkranMagmaBallMovementComponent_IsInLavaPool(reinterpret_cast<UnkMagmaBall_b50*>(self)))
         return;
     UnkActor* owner = self->owner;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     f32 dx = self->dir_x, dy = self->dir_y, dz = self->dir_z;
     f32 len = __builtin_sqrtf(dx * dx + dy * dy + dz * dz);
     self->shot_id = -1;
@@ -34,6 +34,6 @@ void CVulkranMagmaBallMovementComponent_Update(UnkVulkranMagmaBall* self, f32 dt
     shot->field_0x20 = 0.0f;
     shot->field_0x24 = 0.0f;
     shot->field_0x28 = 40;
-    UnkVec3f angles(0.0f, 0.0f, atan2f(ny, nx));
+    base::math::Vector3 angles(0.0f, 0.0f, atan2f(ny, nx));
     self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a808, &g_empty_file_path_id);
 }

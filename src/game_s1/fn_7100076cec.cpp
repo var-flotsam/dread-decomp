@@ -11,8 +11,8 @@ static inline f32 ColumnLength(const Transform* x, int c) {
     return sqrtf(a * a + b * b + d * d);
 }
 
-UnkVec3f fn_7100076cec(Transform* x) {
-    UnkVec3f r;
+base::math::Vector3 fn_7100076cec(Transform* x) {
+    base::math::Vector3 r;
     r.x = ColumnLength(x, 0);
     r.y = ColumnLength(x, 1);
     r.z = ColumnLength(x, 2);

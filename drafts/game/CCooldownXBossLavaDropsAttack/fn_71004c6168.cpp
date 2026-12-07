@@ -148,7 +148,7 @@ struct UnkLavaDropsAttack_l4c6168 {
     UnkLavaDropsState_l4c6168 states[4];  // 0x120
     u64 field_0x2e0;
     u64 field_0x2e8;
-    UnkVec3f field_0x2f0;
+    base::math::Vector3 field_0x2f0;
     u8 pad_0x2fc[0x24];
     void* field_0x320;
     UnkLavaDropsListener_l4c6168 listener;  // 0x328

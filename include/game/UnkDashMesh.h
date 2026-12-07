@@ -7,8 +7,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-// A vertex: a position and its depth (UnkVec3f of game/UnkXformNode.h, copied word by word).
-using UnkMeshVertex = UnkVec3f;
+// A vertex: a position and its depth (base::math::Vector3 of game/UnkXformNode.h, copied word by word).
+using UnkMeshVertex = base::math::Vector3;
 
 struct UnkDashMesh {
     base::global::CRntVector<UnkMeshVertex> vertices;

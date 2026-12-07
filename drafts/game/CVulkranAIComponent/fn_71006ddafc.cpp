@@ -42,7 +42,7 @@ struct UnkVulkranOwner_l6ddafc {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;  // 0x38: the position is its translation
 
-    UnkVec3f Position() const { return UnkVec3f(transform.m[3], transform.m[7], transform.m[11]); }
+    base::math::Vector3 Position() const { return base::math::Vector3(transform.m[3], transform.m[7], transform.m[11]); }
 };
 
 struct UnkVulkranAI_l6ddafc {
@@ -59,7 +59,7 @@ struct UnkMagmaBallMovement_l6ddafc : ReflectedObject {
     u8 pad_0x8[0x8];
     ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f dir;  // 0x40
+    base::math::Vector3 dir;  // 0x40
     u8 pad_0x4c[0x30];
     f32 speed;  // 0x7c
     u8 pad_0x80[0x88];
@@ -83,13 +83,13 @@ struct UnkMagmaBallActor_l6ddafc : ReflectedObject {
     ReflectedObject* movement;  // 0x1f0
 
     // vtable slot 0xd0: places the actor at `pos`.
-    void SetPosition(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkMagmaBallActor_l6ddafc*, const UnkVec3f*, bool)>(
+    void SetPosition(const base::math::Vector3* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkMagmaBallActor_l6ddafc*, const base::math::Vector3*, bool)>(
             (*reinterpret_cast<void***>(this))[0xd0 / 8])(this, pos, flag);
     }
     // vtable slot 0xd8: turns the actor to `angles`.
-    void SetAngles(const UnkVec3f* angles, bool flag) {
-        reinterpret_cast<void (*)(UnkMagmaBallActor_l6ddafc*, const UnkVec3f*, bool)>(
+    void SetAngles(const base::math::Vector3* angles, bool flag) {
+        reinterpret_cast<void (*)(UnkMagmaBallActor_l6ddafc*, const base::math::Vector3*, bool)>(
             (*reinterpret_cast<void***>(this))[0xd8 / 8])(this, angles, flag);
     }
 };
@@ -138,17 +138,17 @@ bool fn_71006ddafc(UnkVulkranAI_l6ddafc* self, f32 speed, f32 angle, f32 field_0
     if (self->params->mode == 1)
         fn_71006dddac(self);
     UnkVulkranOwner_l6ddafc* owner = self->owner;
-    UnkVec3f pos = owner->Position();
+    base::math::Vector3 pos = owner->Position();
     f32 distance = self->params->spawn_distance;
     const base::math::Matrix44& m = fn_710002614c(&owner->transform);
-    UnkVec3f ahead(distance * m.m[1], distance * m.m[5], distance * m.m[9]);
+    base::math::Vector3 ahead(distance * m.m[1], distance * m.m[5], distance * m.m[9]);
     pos.x += ahead.x;
     pos.y += ahead.y;
     pos.z += ahead.z;
     actor->SetPosition(&pos, true);
 
-    UnkVec3f dir(cosf(angle), sinf(angle), 0.0f);
-    UnkVec3f angles = fn_710007a7f0(dir);
+    base::math::Vector3 dir(cosf(angle), sinf(angle), 0.0f);
+    base::math::Vector3 angles = fn_710007a7f0(dir);
     actor->SetAngles(&angles, true);
 
     (*out_ball)->field_0x570 = false;

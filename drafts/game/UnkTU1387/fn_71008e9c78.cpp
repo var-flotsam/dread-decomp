@@ -22,11 +22,11 @@ UnkVec3_b42 fn_71008e62b8(const UnkVec3_b42* value, s32 mode);
 base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);
 base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 
-extern const UnkVec3f g_unk_710164b1cc __attribute__((visibility("hidden")));  // the forward axis
+extern const base::math::Vector3 g_unk_710164b1cc __attribute__((visibility("hidden")));  // the forward axis
 
 struct UnkLight_l8e9c78 {
     u8 pad_0x0[0x30];
-    UnkVec3f direction;  // 0x30
+    base::math::Vector3 direction;  // 0x30
     u8 pad_0x3c[0x17c];
     bool dirty;  // 0x1b8
 };
@@ -90,18 +90,18 @@ static inline f32 Inverse(f32 v) {
 // The transform's rotation with its scale divided out.
 static inline base::math::Matrix44 Unscaled(Transform& transform) {
     base::math::Matrix44 rotation = WithoutTranslation(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&transform)));
-    const UnkVec3f& scale = transform.scale;
+    const base::math::Vector3& scale = transform.scale;
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
 }
 
 // The light value for a rotation matrix's angles.
 static inline UnkVec3_b42 LightValue(const base::math::Matrix44& m, s32 mode) {
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+    base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), mode);
 }
 
 // Whether no scale factor is zero.
-static inline bool HasScale(const UnkVec3f& s) {
+static inline bool HasScale(const base::math::Vector3& s) {
     return s.x != 0.0f && s.y != 0.0f && s.z != 0.0f;
 }
 
@@ -134,7 +134,7 @@ void fn_71008e9c78(UnkLightAim_l8e9c78* self) {
     }
     UnkLightOwner_l8e9c78* owner = self->owner;
     base::math::Matrix44 orientation = fn_71000127c8(fn_7100078e54(value.x, value.y, value.z), fn_7100078e54(ax, ay, az));
-    UnkVec3f direction = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&orientation), &g_unk_710164b1cc);
+    base::math::Vector3 direction = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&orientation), &g_unk_710164b1cc);
     UnkLightHolder_l8e9c78* holder = owner->holder;
     holder->light->direction = direction;
     holder->light->dirty = true;

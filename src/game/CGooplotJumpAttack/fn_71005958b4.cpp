@@ -34,14 +34,14 @@ struct UnkGooplotJump_l5958b4 {
     void** vtable;
     UnkGooplotOwner* owner;  // 0x8
     u8 pad_0x10[0x54];
-    UnkVec3f dir;  // 0x64
+    base::math::Vector3 dir;  // 0x64
     u8 pad_0x70[0x10];
     u32 field_0x80;
 };
 
 // A direction that may be unset: its value and flag.
 struct UnkOptVec3Data_l5958b4 {
-    UnkVec3f value;
+    base::math::Vector3 value;
     bool set;
 };
 
@@ -130,7 +130,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
         movement->vf_0x260();
     }
 
-    UnkVec3f angle(0.0f, half_pi, 0.0f);
+    base::math::Vector3 angle(0.0f, half_pi, 0.0f);
     angle.x = -(atan2f(-self->dir.y, -self->dir.x) + half_pi);
     // The result is dropped in the original.
     WrapAngles3ToPi(&angle);
@@ -142,7 +142,7 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     UnkNavMeshManager* manager = NavMeshManager();
     UnkProbeResult_l5958b4 result;
     f32 width = fn_7100977bec(self->owner->field_0x218);
-    UnkVec3f from;
+    base::math::Vector3 from;
     from = self->owner->xform.GetTranslation();
     UnkProbeSegment_l5958b4 segment(UnkProbePoint_l5958b4(from.x, from.y),
                                     UnkProbePoint_l5958b4(self->dir.x * 60.0f + from.x,
@@ -150,14 +150,14 @@ void fn_71005958b4(UnkGooplotJump_l5958b4* self) {
     if (!fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result), width,
                        flags, -1.0f)) {
         owner = self->owner;
-        UnkVec3f pos = owner->xform.GetTranslation();
+        base::math::Vector3 pos =owner->xform.GetTranslation();
         owner->xform.SetTranslation(pos + self->dir * 60.0f);
         owner->field_0x3b0 = true;
     }
 
     // The way back, as a jump point.
     UnkGooplotPointList& points = ai->points;
-    UnkVec3f back = -self->dir;
+    base::math::Vector3 back =-self->dir;
     UnkGooplotPoint* node =
         static_cast<UnkGooplotPoint*>(points.allocator->Allocate(sizeof(UnkGooplotPoint), 8, points.flags));
     if (node) {

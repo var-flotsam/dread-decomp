@@ -214,7 +214,7 @@ void fn_71008be4e0(UnkCommanderXLife_l8be4e0* self) {
         return;
     ai->state = 4;
     Send(animation, 0x8b433509a5380892, &rock_request, 2, &rock_mask, &g_action_blend_time_zero);
-    UnkVec3f position(player->x, player->y, player->z);
+    base::math::Vector3 position(player->x, player->y, player->z);
     rock->vf_0xd0(&position, false);
   }
 }

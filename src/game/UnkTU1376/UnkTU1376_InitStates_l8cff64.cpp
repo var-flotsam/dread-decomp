@@ -107,12 +107,12 @@ static inline void Bind(UnkDoor_l8cff64* self, UnkDoorState_l8cff64* state, void
 void fn_71008cff64(UnkDoor_l8cff64* self) {
     fn_710115fe18(reinterpret_cast<char*>(self));
     if (self->field_0x654 != 0 || self->field_0x658 != 0) {
-        UnkVec3f flip(-1.0f, 1.0f, 1.0f);
+        base::math::Vector3 flip(-1.0f, 1.0f, 1.0f);
         UnkDoorFx_l8cff64* fx = reinterpret_cast<UnkDoorFx_l8cff64*>(fn_71011520a8(
             static_cast<char*>(self->owner->field_0x280), 0, reinterpret_cast<char*>(&g_unk_7172731738), 1));
         if (fx) {
             UnkActor* owner = self->owner;
-            UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+            base::math::Vector3 position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
             fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(fx), &position);
             fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), false);
             CFXComponent_AddNamedEffect(static_cast<UnkRinkaControl_ovb0090*>(self->owner->field_0x280),
@@ -125,7 +125,7 @@ void fn_71008cff64(UnkDoor_l8cff64* self) {
             static_cast<char*>(self->owner->field_0x280), 0, reinterpret_cast<char*>(&g_unk_7172731740), 1));
         if (fx) {
             UnkActor* owner = self->owner;
-            UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+            base::math::Vector3 position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
             fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(fx), &position);
             fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), false);
             CFXComponent_AddNamedEffect(static_cast<UnkRinkaControl_ovb0090*>(self->owner->field_0x280),

@@ -20,7 +20,7 @@ struct UnkVec;
 
 struct UnkGrabDef_ovb0112 {
     u8 pad_0x0[0xb4];
-    UnkVec3f dir;
+    base::math::Vector3 dir;
 };
 
 struct UnkGrabArg_ovb0112 {
@@ -39,11 +39,11 @@ struct UnkGrabSettings_ovb0112 {
 
 struct UnkGrabCamera_ovb0112 {
     u8 pad_0x0[0x38];
-    UnkVec3f start_pos;  // 0x38
-    UnkVec3f start_dir;  // 0x44
+    base::math::Vector3 start_pos;  // 0x38
+    base::math::Vector3 start_dir;  // 0x44
     u8 pad_0x50[0x18];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::Vector3 pos;  // 0x68
+    base::math::Vector3 dir;  // 0x74
     u8 pad_0x80[0x158];
     CStrId camera;  // 0x1d8
     u8 field_0x1e0[0xc];
@@ -56,7 +56,7 @@ struct UnkGrabCamera_ovb0112 {
 void fn_710086ea48(UnkGrabCamera_ovb0112* self, UnkGrabArg_ovb0112* arg) {
     self->dir = arg->def->dir;
     self->start_dir = self->dir;
-    UnkVec3f pos = fn_7100206154(&arg->node);
+    base::math::Vector3 pos = fn_7100206154(&arg->node);
     self->pos = pos;
     self->start_pos = pos;
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);

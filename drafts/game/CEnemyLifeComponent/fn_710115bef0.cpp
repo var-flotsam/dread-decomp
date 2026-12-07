@@ -81,7 +81,7 @@ void fn_710115bef0(UnkEnemyLife_l15bef0* self, UnkHit_l15bef0* hit) {
         {
             f32 attacker_x = attacker->xform.m[0][3];
             f32 x = actor->xform.m[0][3];
-            UnkVec3f angle = actor->xform.GetAngle();
+            base::math::Vector3 angle = actor->xform.GetAngle();
             const CStrId& behind = self->tunables->hit_behind_animation;
             if (!IsEmpty(behind)) {
                 f32 facing = angle.y > 0.0f ? 1.0f : -1.0f;

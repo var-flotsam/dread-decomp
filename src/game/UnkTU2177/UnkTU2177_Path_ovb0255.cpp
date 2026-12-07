@@ -61,7 +61,7 @@ struct UnkPool_0x48;
 struct UnkStruct_0x48;
 
 struct UnkPathCopy_b0255 {
-    u8 points[0x28];  // 0x0, a base::global::CRntVector<UnkVec3f>
+    u8 points[0x28];  // 0x0, a base::global::CRntVector<base::math::Vector3>
     u32 field_0x28;
     u8 field_0x2c;
     bool field_0x2d;
@@ -123,7 +123,7 @@ bool fn_7100c77a9c(UnkPathUser_b0255* self, UnkPathRef_b0255* ref) {
         path.max_y = -3.4028235e38f;
         path.field_0x40 = slot->field_0x40;
         bool inside = fn_7100118ef0(&path, self->target);
-        auto* points = reinterpret_cast<base::global::CRntVector<UnkVec3f>*>(path.points);
+        auto* points = reinterpret_cast<base::global::CRntVector<base::math::Vector3>*>(path.points);
         if (self->target) {
             bool missing = ResolveHandleToPoolSlot(pool, ref->handle) == nullptr;
             if (!(inside | missing)) {

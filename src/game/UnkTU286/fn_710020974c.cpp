@@ -44,7 +44,7 @@ bool fn_710020974c(Unk0_710020974c* self, f32 dt) {
     if (self->field_0xf9) {
         if (self->field_0xfa) {
             self->field_0xfa = false;
-            UnkVec3f pos = self->field_0x18.GetTranslation();
+            base::math::Vector3 pos = self->field_0x18.GetTranslation();
             fn_7100216978(&self->field_0x80, &pos);
         }
         if (self->field_0xfb || self->field_0x114 > 0.0f) {

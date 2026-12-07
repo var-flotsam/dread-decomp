@@ -7,10 +7,10 @@
 #include "types.h"
 
 // Copies source `part` of `entry` into its matrix slot, moved by `offset`.
-inline void MoveSlot(UnkBillboardDrawableEntry* entry, u32 part, const UnkVec3f& offset) {
+inline void MoveSlot(UnkBillboardDrawableEntry* entry, u32 part, const base::math::Vector3& offset) {
     base::math::Matrix44 local;
     base::math::CopyMatrix(&local, *entry->sources[part]);
-    UnkVec3f d = TransformDirectionByMatrix3x3(local, offset);
+    base::math::Vector3 d = TransformDirectionByMatrix3x3(local, offset);
     f32 dx = d.x, dy = d.y, dz = d.z;
     local.m[3] = dx + local.m[3];
     local.m[7] = dy + local.m[7];

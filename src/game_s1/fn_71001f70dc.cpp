@@ -24,7 +24,7 @@ static inline void SetMatrixAndTranslation(UnkXformNode* self, const base::math:
     self->flags_0x70 = (self->flags_0x70 | 8) & ~mask;
     if (!DirtyFirst)
         self->dirty_0xfa = 1;
-    UnkVec3f t = x->GetTranslation();
+    base::math::Vector3 t = x->GetTranslation();
     fn_7100216978(UnkXformNodeSphere(self), &t);
 }
 

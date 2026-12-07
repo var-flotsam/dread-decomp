@@ -91,7 +91,7 @@ struct XY : CVector2D {
     explicit XY(const CVector3D& v) { fn_710007b430(this, &v); }
 };
 
-static inline UnkVec3f Translation(const base::math::Matrix44& m) { return UnkVec3f(m.m[3], m.m[7], m.m[11]); }
+static inline base::math::Vector3 Translation(const base::math::Matrix44& m) { return base::math::Vector3(m.m[3], m.m[7], m.m[11]); }
 
 static inline bool IsNear(f32 a, f32 b) {
     const f32 eps = 0.001f;

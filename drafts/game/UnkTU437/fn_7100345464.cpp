@@ -24,7 +24,7 @@ extern void* g_unk_7101a23e70[];
 struct UnkProbeResult_l345464 {
     f32 field_0x0[7];
 };
-bool fn_71010e6680(void* player, const UnkVec3f* pos, const UnkVec3f* dir, f32* field_out, f32* reach,
+bool fn_71010e6680(void* player, const base::math::Vector3* pos, const base::math::Vector3* dir, f32* field_out, f32* reach,
                    UnkProbeResult_l345464* result);
 
 // A reference to a counted object, released when the count drops to zero.
@@ -111,7 +111,7 @@ struct UnkClearanceSegment_l345464 {
 };
 
 struct UnkClearancePoint_l345464 : CVector2D {
-    explicit UnkClearancePoint_l345464(const UnkVec3f& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
+    explicit UnkClearancePoint_l345464(const base::math::Vector3& v) { fn_710007b430(this, reinterpret_cast<const CVector3D*>(&v)); }
 };
 
 struct UnkClearanceComponent_l345464 : base::reflection::ReflectedObject {
@@ -132,7 +132,7 @@ struct UnkClearanceObject_l345464 {
 struct UnkClearanceActor_l345464 {
     u8 pad_0x0[0x38];
     base::math::Matrix44 transform;
-    UnkVec3f Position() const { return UnkVec3f(transform.m[3], transform.m[7], transform.m[11]); }
+    base::math::Vector3 Position() const { return base::math::Vector3(transform.m[3], transform.m[7], transform.m[11]); }
 };
 
 struct UnkClearanceOwner_l345464 {
@@ -140,9 +140,9 @@ struct UnkClearanceOwner_l345464 {
     UnkClearanceActor_l345464* actor;
 };
 
-static inline UnkVec3f Facing(UnkClearanceActor_l345464* actor) {
+static inline base::math::Vector3 Facing(UnkClearanceActor_l345464* actor) {
     const base::math::Matrix44& m = fn_710002614c(&actor->transform);
-    return UnkVec3f(m.m[2], m.m[6], m.m[10]);
+    return base::math::Vector3(m.m[2], m.m[6], m.m[10]);
 }
 
 // Whether `mark` lies within 10 units of `depth`.
@@ -167,9 +167,9 @@ f32 fn_7100345464(UnkClearanceOwner_l345464* self, bool backwards) {
     f32 reach;
     UnkProbeResult_l345464 probe;
     {
-        UnkVec3f pos = self->actor->Position();
-        UnkVec3f ahead = Facing(self->actor);
-        UnkVec3f facing = backwards ? UnkVec3f(-ahead.x, -ahead.y, -ahead.z) : ahead;
+        base::math::Vector3 pos = self->actor->Position();
+        base::math::Vector3 ahead = Facing(self->actor);
+        base::math::Vector3 facing = backwards ? base::math::Vector3(-ahead.x, -ahead.y, -ahead.z) : ahead;
         if (!fn_71010e6680(player, &pos, &facing, &field_out, &reach, &probe))
             return 0.0f;
     }

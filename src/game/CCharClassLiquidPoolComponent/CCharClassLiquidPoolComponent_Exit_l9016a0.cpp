@@ -22,7 +22,7 @@ struct UnkLiquidPoolMover_ovb0075;
 struct UnkLiquidPoolActorPart_ovb0075;
 
 struct UnkLiquidPoolExit_l9016a0;
-s32 fn_7100f0d5c0(void* list, UnkLiquidPoolExit_l9016a0* self, const UnkVec3f* pos, s32 kind, u32 param);
+s32 fn_7100f0d5c0(void* list, UnkLiquidPoolExit_l9016a0* self, const base::math::Vector3* pos, s32 kind, u32 param);
 
 struct UnkLiquidPoolOwner_l9016a0 {
     u8 pad_0x0[0x1b5];
@@ -43,8 +43,8 @@ struct UnkLiquidPoolActor_l9016a0 {
 struct UnkLiquidPoolMover_l9016a0 {
     void** vtable;
 
-    void vf_0x2e8(const UnkVec3f* pos, s32 kind, u32 param) {
-        reinterpret_cast<void (*)(UnkLiquidPoolMover_l9016a0*, const UnkVec3f*, s32, u32)>(vtable[0x2e8 / 8])(
+    void vf_0x2e8(const base::math::Vector3* pos, s32 kind, u32 param) {
+        reinterpret_cast<void (*)(UnkLiquidPoolMover_l9016a0*, const base::math::Vector3*, s32, u32)>(vtable[0x2e8 / 8])(
             this, pos, kind, param);
     }
 };
@@ -65,18 +65,18 @@ struct UnkLiquidPoolExit_l9016a0 {
     u8 pad_0xc0c[0x7c];
     UnkLiquidPoolFx_l9016a0* fx;  // 0xc88
 
-    UnkVec3f vf_0x178() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolExit_l9016a0*)>(vtable[0x178 / 8])(this); }
-    UnkVec3f vf_0x180() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolExit_l9016a0*)>(vtable[0x180 / 8])(this); }
+    base::math::Vector3 vf_0x178() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolExit_l9016a0*)>(vtable[0x178 / 8])(this); }
+    base::math::Vector3 vf_0x180() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolExit_l9016a0*)>(vtable[0x180 / 8])(this); }
     s32 vf_0x258() { return reinterpret_cast<s32 (*)(UnkLiquidPoolExit_l9016a0*)>(vtable[0x258 / 8])(this); }
 
     // Places the surface ripple at `height` across the pool (fn_7100901900, inlined).
     void SetRatio(const f32* height, u32 a, bool b) {
         f32 h = *height;
-        UnkVec3f pos = vf_0x180();
+        base::math::Vector3 pos = vf_0x180();
         f32 base = pos.x;
-        UnkVec3f ext = vf_0x178();
+        base::math::Vector3 ext = vf_0x178();
         f32 extent = ext.x;
-        UnkVec3f size = vf_0x178();
+        base::math::Vector3 size = vf_0x178();
         if (fx != nullptr && fx->field_0x10 != nullptr) {
             f32 width = size.x;
             f32 ratio = (h - (base + extent * -0.5f)) / width;
@@ -86,7 +86,7 @@ struct UnkLiquidPoolExit_l9016a0 {
 };
 static_assert(__builtin_offsetof(UnkLiquidPoolExit_l9016a0, fx) == 0xc88, "layout");
 
-void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* actor, const UnkVec3f* pos) {
+void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* actor, const base::math::Vector3* pos) {
     fn_7100a45cf0(reinterpret_cast<UnkDamageTrigger_b0119*>(self), actor);
     if (self->field_0x9b8 == 1 && !self->owner->field_0x1b5 && fn_7100df5c38(g_unk_7101d47310, actor)) {
         if (fn_7100f0d5c0(reinterpret_cast<char*>(g_unk_7101d47310) + 0x38, self, pos, self->vf_0x258(),

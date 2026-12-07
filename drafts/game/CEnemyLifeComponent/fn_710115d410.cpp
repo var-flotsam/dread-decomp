@@ -31,9 +31,9 @@ extern const u64 g_unk_710164d030;  // the fallback death timeline id (reached t
 // The effect object the model manager hands out.
 struct UnkDeathFxVtable_l15d410 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -79,8 +79,8 @@ struct UnkEnemyLife_l15d410 {
 
 struct UnkDeathInfo_l15d410 {
     u8 pad_0x0[0x6c];
-    UnkVec3f position;   // 0x6c
-    UnkVec3f direction;  // 0x78
+    base::math::Vector3 position;   // 0x6c
+    base::math::Vector3 direction;  // 0x78
     u8 pad_0x84[0x2c];
     s32 kind;  // 0xb0
 };
@@ -129,9 +129,9 @@ void fn_710115d410(UnkEnemyLife_l15d410* self, UnkDeathInfo_l15d410* info) {
         return;
 
     // At function scope: none of their stack slots is shared, as in the original.
-    UnkVec3f position;
-    UnkVec3f angles;
-    UnkVec3f scale;
+    base::math::Vector3 position;
+    base::math::Vector3 angles;
+    base::math::Vector3 scale;
     base::math::CVector3D offset;
     base::math::CVector3D rotation;
 
@@ -142,12 +142,12 @@ void fn_710115d410(UnkEnemyLife_l15d410* self, UnkDeathInfo_l15d410* info) {
             path = &g_unk_7172a09c38;
     }
     if (HasPath(path)) {
-        const UnkVec3f& direction = info->direction;
-        UnkVec3f turn = fn_710007a7f0(UnkVec3f(direction.x, -direction.y, direction.z));
+        const base::math::Vector3& direction = info->direction;
+        base::math::Vector3 turn = fn_710007a7f0(base::math::Vector3(direction.x, -direction.y, direction.z));
         UnkModelManager* manager = ModelManager_l15d410();
         position = info->position;
         angles = turn;
-        scale = UnkVec3f(1.0f, 1.0f, 1.0f);
+        scale = base::math::Vector3(1.0f, 1.0f, 1.0f);
         UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, path, false, true);
         if (fx) {
             Vtable_l15d410(fx)->set_position(fx, &position);

@@ -52,17 +52,17 @@ struct UnkPoisonFlyDive3_ovb0133 {
     u8 pad_0x10[0x20];
     UnkV3w_ovb0133 start;  // 0x30
     u8 pad_0x3c[0xc];
-    UnkVec3f dir;  // 0x48
+    base::math::Vector3 dir;  // 0x48
     u32 state;  // 0x54
     bool field_0x58;
     u8 pad_0x59[3];
     u32 field_0x5c;
-    UnkVec3f side;  // 0x60
+    base::math::Vector3 side;  // 0x60
 };
 
 void CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget(UnkPoisonFlyDive3_ovb0133* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
-    self->dir = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+    self->dir = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
     self->field_0x58 = true;
     self->state = 1;
     self->field_0x5c = 0;
@@ -73,7 +73,7 @@ void CPoisonFlyDiveAttack_InitStateAndXDirectionToTarget(UnkPoisonFlyDive3_ovb01
     f32 inv = InvLengthEps(d);
     f32 x = d.x * inv, y = d.y * inv, z = d.z * inv;
     f32 dot = x * 1.0f + y * 0.0f + z * 0.0f;
-    UnkVec3f v = dot > 0.0f ? UnkVec3f(1.0f, 0.0f, 0.0f) : UnkVec3f(-1.0f, -0.0f, -0.0f);
+    base::math::Vector3 v = dot > 0.0f ? base::math::Vector3(1.0f, 0.0f, 0.0f) : base::math::Vector3(-1.0f, -0.0f, -0.0f);
     self->side = v;
     self->dir = v;
     UnkActor* owner = self->owner;

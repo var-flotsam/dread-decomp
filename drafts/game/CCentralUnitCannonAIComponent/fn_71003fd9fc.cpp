@@ -35,11 +35,11 @@ struct UnkCannonAI_l3fd9fc {
 struct UnkCannonBeam_l3fd9fc {
     void** vtable;
 
-    void SetPosition(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkCannonBeam_l3fd9fc*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void SetPosition(const base::math::Vector3* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkCannonBeam_l3fd9fc*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
-    void SetAngle(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkCannonBeam_l3fd9fc*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
+    void SetAngle(const base::math::Vector3* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkCannonBeam_l3fd9fc*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
     }
 };
 
@@ -48,7 +48,7 @@ struct UnkBeamMovement_l3fd9fc {
     u8 pad_0x8[0x8];
     ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f dir;  // 0x40
+    base::math::Vector3 dir;  // 0x40
 
     void vf_0x290(UnkActor* owner) {
         reinterpret_cast<void (*)(UnkBeamMovement_l3fd9fc*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
@@ -78,9 +78,9 @@ bool fn_71003fd9fc(UnkCannonAI_l3fd9fc* self) {
         return false;
 
     UnkActor* owner = self->owner;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     const base::math::Matrix44& xform = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
-    UnkVec3f dir(xform.m[2], xform.m[6], xform.m[10]);
+    base::math::Vector3 dir(xform.m[2], xform.m[6], xform.m[10]);
     base::math::Matrix44 muzzle = {};
     muzzle.m[15] = 1.0f;
     muzzle.m[10] = 1.0f;
@@ -94,7 +94,7 @@ bool fn_71003fd9fc(UnkCannonAI_l3fd9fc* self) {
         dir.y = muzzle.m[4];
         dir.z = muzzle.m[8];
     }
-    UnkVec3f angle = fn_710007a7f0(dir);
+    base::math::Vector3 angle = fn_710007a7f0(dir);
     beam->SetPosition(&pos, true);
     beam->SetAngle(&angle, true);
 

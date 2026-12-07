@@ -122,15 +122,15 @@ struct UnkContact_ovb0048 {
     f32 normal_x, normal_y, normal_z;  // 0x20
 };
 
-static inline UnkVec3f Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
-    UnkVec3f r;
+static inline base::math::Vector3 Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
+    base::math::Vector3 r;
     r.x = ay * bz - az * by;
     r.y = az * bx - ax * bz;
     r.z = ax * by - ay * bx;
     return r;
 }
 
-UnkVec3f fn_71010d252c(bool flag, const UnkContact_ovb0048* contact) {
+base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact) {
     f32 x = 0.0f, y = 1.0f, z = 0.0f;
     if (contact && !flag && contact->shape && contact->shape->field_0x10) {
         x = -contact->normal_x;
@@ -171,7 +171,7 @@ struct UnkFloorRef_ovb0048 {
         for (u32 i = 1; i < 13; i++)
             field_0x10[i] = 0;
     }
-    const UnkVec3f& Point() const { return *reinterpret_cast<const UnkVec3f*>(&field_0x10[1]); }
+    const base::math::Vector3& Point() const { return *reinterpret_cast<const base::math::Vector3*>(&field_0x10[1]); }
 
     UnkFloorRef_ovb0048& operator=(const UnkFloorRef_ovb0048& other) {
         if (this != &other) {
@@ -214,9 +214,9 @@ void fn_71010d14e4(UnkMovement2_ovb0048* self, const UnkFloorRef_ovb0048* floor,
     self->field_0x1c0 = flag;
 }
 
-UnkVec3f fn_71010d2b08(UnkMovement2_ovb0048* self) {
+base::math::Vector3 fn_71010d2b08(UnkMovement2_ovb0048* self) {
     const base::math::Matrix44& m = self->owner->Matrix();
-    UnkVec3f v(m.m[2], m.m[6], m.m[10]);
+    base::math::Vector3 v(m.m[2], m.m[6], m.m[10]);
     if (UnkAnimationComponent* animation = self->owner->animation) {
         UnkMotion_ovb0048 motion;
         fn_7101179d08(animation, reinterpret_cast<UnkStruct_71007142e8*>(&motion), &g_unk_717270ec68);
@@ -225,19 +225,19 @@ UnkVec3f fn_71010d2b08(UnkMovement2_ovb0048* self) {
     return v;
 }
 
-void fn_71010d2c5c(UnkMovement2_ovb0048* self, UnkVec3f* out) {
+void fn_71010d2c5c(UnkMovement2_ovb0048* self, base::math::Vector3* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     UnkMotion_ovb0048 motion;
     fn_7101179d08(animation, reinterpret_cast<UnkStruct_71007142e8*>(&motion), &g_unk_717270ec68);
     const base::math::Matrix44& a = self->owner->Matrix();
     base::math::Matrix44 r = fn_71000127c8(a, motion.Matrix());
-    *out = UnkVec3f(r.m[2] >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f);
+    *out = base::math::Vector3(r.m[2] >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f);
 }
 
 struct UnkAnimMaskHolder_b47a3;
 bool fn_7101179cbc(UnkAnimMaskHolder_b47a3* self, const u32* bits);
 
-bool fn_71010d2b9c(UnkMovement2_ovb0048* self, UnkVec3f* out) {
+bool fn_71010d2b9c(UnkMovement2_ovb0048* self, base::math::Vector3* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     if (!animation)
         return false;
@@ -248,7 +248,7 @@ bool fn_71010d2b9c(UnkMovement2_ovb0048* self, UnkVec3f* out) {
     fn_7101179d08(animation, reinterpret_cast<UnkStruct_71007142e8*>(&motion), &g_unk_717270ebf0);
     const base::math::Matrix44& a = self->owner->Matrix();
     base::math::Matrix44 r = fn_71000127c8(a, motion.Matrix());
-    *out = UnkVec3f(r.m[2] >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f);
+    *out = base::math::Vector3(r.m[2] >= 0.0f ? 1.0f : -1.0f, 0.0f, 0.0f);
     return true;
 }
 
@@ -343,14 +343,14 @@ struct UnkProbeMovement_ovb0048 {
 };
 
 // The distance from `pos` down to the floor (looked for at most `depth` below it).
-f32 fn_71010d0e88(UnkProbeMovement_ovb0048* self, const UnkVec3f* pos, f32 depth) {
+f32 fn_71010d0e88(UnkProbeMovement_ovb0048* self, const base::math::Vector3* pos, f32 depth) {
     UnkProbeOwner_ovb0048* owner = self->owner;
     if (!owner->shape)
         return 1.7446744e19f;
     void* tree = g_unk_7101d47310->field_0x608->field_0x820;
     UnkFloorRef_ovb0048 hit;
     u32 mask = owner->collision_mask;
-    UnkVec3f end(pos->x, pos->y - depth, pos->z);
+    base::math::Vector3 end(pos->x, pos->y - depth, pos->z);
     f32 distance;
     if (fn_7100d5b714(tree, mask, pos, &end, &hit, true, false, 0.1f))
         distance = __builtin_fabsf(pos->y - hit.Point().y);
@@ -532,16 +532,16 @@ struct UnkResetMovement_ovb0048;
 
 struct UnkResetMovementVtbl_ovb0048 {
     u8 pad_0x0[0x208];
-    void (*vf_0x208)(UnkResetMovement_ovb0048* self, const UnkVec3f* dir);
+    void (*vf_0x208)(UnkResetMovement_ovb0048* self, const base::math::Vector3* dir);
 };
 
 struct UnkResetMovement_ovb0048 {
     UnkResetMovementVtbl_ovb0048* vtable;
     u8 pad_0x8[0x7c];
-    UnkVec3f position;  // 0x84
-    UnkVec3f angle;     // 0x90
+    base::math::Vector3 position;  // 0x84
+    base::math::Vector3 angle;     // 0x90
     u8 pad_0x9c[0x10c - 0x9c];
-    UnkVec3f velocity;  // 0x10c
+    base::math::Vector3 velocity;  // 0x10c
     f32 speed;          // 0x118
 };
 static_assert(__builtin_offsetof(UnkResetMovement_ovb0048, speed) == 0x118, "layout");
@@ -550,14 +550,14 @@ static_assert(__builtin_offsetof(UnkResetMovement_ovb0048, speed) == 0x118, "lay
 void CMovementComponent_SetPositionAndAngleFromXform(UnkResetMovement_ovb0048* self, Transform* xform, const u32* what) {
     if (*what & 1) {
         self->position = xform->GetTranslation();
-        self->velocity = *reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
+        self->velocity = *reinterpret_cast<const base::math::Vector3*>(&g_unk_7101647790);
         self->speed = sqrtf(self->velocity.x * self->velocity.x + self->velocity.y * self->velocity.y +
                             self->velocity.z * self->velocity.z);
     }
     if (*what & 2) {
         self->angle = xform->GetAngle();
         const base::math::Matrix44& m = xform->GetMatrix();
-        UnkVec3f dir(m.m[2], m.m[6], m.m[10]);
+        base::math::Vector3 dir(m.m[2], m.m[6], m.m[10]);
         self->vtable->vf_0x208(self, &dir);
     }
 }
@@ -577,8 +577,8 @@ struct UnkSplitVec_ovb0048 {
 };
 
 struct UnkBlendStep_ovb0048 {
-    UnkVec3f velocity;
-    UnkVec3f scale;
+    base::math::Vector3 velocity;
+    base::math::Vector3 scale;
     f32 time;
 
     UnkBlendStep_ovb0048() {
@@ -628,20 +628,20 @@ struct UnkResetMovement2_ovb0048 {
     f32 speed;                     // 0x118
     UnkSplitVec_ovb0048 last_velocity;  // 0x11c
     u8 pad_0x128[0x1d8 - 0x128];
-    UnkVec3f field_0x1d8;
-    UnkVec3f field_0x1e4;
+    base::math::Vector3 field_0x1d8;
+    base::math::Vector3 field_0x1e4;
     u8 pad_0x1f0[0x8];
     UnkResetParams_ovb0048* params;  // 0x1f8
     u8 pad_0x200[0x8];
-    UnkVec3f field_0x208;
+    base::math::Vector3 field_0x208;
     UnkBlendStep_ovb0048 step;  // 0x214
 };
 static_assert(__builtin_offsetof(UnkResetMovement2_ovb0048, step) == 0x214, "layout");
 
 void fn_71010d2f84(UnkResetMovement2_ovb0048* self, bool) {
-    self->field_0x1d8 = UnkVec3f(0.0f, 0.0f, 0.0f);
-    self->field_0x1e4 = UnkVec3f(0.0f, 0.0f, 0.0f);
-    self->field_0x208 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    self->field_0x1d8 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x1e4 = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    self->field_0x208 = base::math::Vector3(0.0f, 0.0f, 0.0f);
     self->field_0xf8 = true;
     UnkAnimationComponent* animation;
     if (self->owner && (animation = self->owner->animation) && fn_710117b348(animation, fn_7100cf96a8()))
@@ -655,7 +655,7 @@ void fn_71010d2f84(UnkResetMovement2_ovb0048* self, bool) {
     self->step = UnkBlendStep_ovb0048();
 }
 
-UnkVec3f fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
+base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m);
 
 struct UnkWeightedXform_ovb0048 {
     u8 pad_0x0[0x6c];
@@ -667,14 +667,14 @@ struct UnkBlender_ovb0048;
 // The speed that takes `from` (moved by the motion `target` gives through `m`) to `to` over the
 // motion's time (at most `max_time`).
 UnkBlendStep_ovb0048 fn_71010d432c(UnkBlender_ovb0048* self, f32 max_time, const UnkWeightedXform_ovb0048* target,
-                                   const UnkVec3f* from, const base::math::Matrix44* m, const UnkVec3f* to) {
+                                   const base::math::Vector3* from, const base::math::Matrix44* m, const base::math::Vector3* to) {
     UnkBlendStep_ovb0048 r;
     f32 t = target->time;
     if (t > 1.1920929e-7f) {
         if (t > max_time)
             t = max_time;
         r.time = t;
-        UnkVec3f d = fn_7100714d78(reinterpret_cast<const Transform*>(target), m);
+        base::math::Vector3 d = fn_7100714d78(reinterpret_cast<const Transform*>(target), m);
         f32 ax = from->x + d.x;
         f32 ay = from->y + d.y;
         f32 az = from->z + d.z;

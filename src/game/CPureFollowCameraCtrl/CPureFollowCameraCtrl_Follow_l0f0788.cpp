@@ -14,8 +14,8 @@ void fn_710076438c(CCameraBoundaryCtrl* self, f32 dt, bool snap);
 struct UnkPureFollowCameraCtrl_l0f0788 {
     void** vtable;
     u8 pad_0x8[0x230];
-    UnkVec3f position;  // 0x238
-    UnkVec3f target;  // 0x244
+    base::math::Vector3 position;  // 0x238
+    base::math::Vector3 target;  // 0x244
 
     void vf_0x148() { reinterpret_cast<void (*)(UnkPureFollowCameraCtrl_l0f0788*)>(vtable[0x148 / 8])(this); }
 };

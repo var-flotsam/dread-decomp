@@ -54,7 +54,7 @@ static inline const UnkForceRotationTrack_l9eaa88* Track(const UnkTrackQuery& qu
 static inline void Face(UnkSamusMovement_l9eaa88* self, f32 yaw) {
     UnkTurnActor_l9eaa88* actor = self->actor;
     Transform* xform = &actor->xform;
-    xform->SetAngle(UnkVec3f(0.0f, yaw, 0.0f));
+    xform->SetAngle(base::math::Vector3(0.0f, yaw, 0.0f));
     base::reflection::UnkReflTypeIdArg how;
     how.id = 2;
     actor->vtable->SetTransform(actor, xform, &how);

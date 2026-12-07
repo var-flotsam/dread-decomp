@@ -23,7 +23,7 @@ using base::reflection::ReflectedObject;
 
 struct UnkBossAI_l3ae15c;
 void fn_71003ae15c(UnkBossAI_l3ae15c* self, f32 dt);
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
+base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 
 extern u64 g_unk_7101649bd8;  // the timeline id of the missile volley
 
@@ -92,7 +92,7 @@ static_assert(__builtin_offsetof(UnkCoreXParams_l4da0a0, volley_time) == 0x548, 
 
 struct UnkCoreXMovement_l4da0a0 {
     u8 pad_0x0[0x1d8];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::Vector3 velocity;  // 0x1d8
 };
 
 struct UnkCoreXOwner_l4da0a0 {
@@ -143,19 +143,19 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return v <= lo ? lo : (!(v >= hi) ? v : hi);
 }
 
-static inline UnkVec3f Negated(const UnkVec3f& v) {
-    return UnkVec3f(-v.x, -v.y, -v.z);
+static inline base::math::Vector3 Negated(const base::math::Vector3& v) {
+    return base::math::Vector3(-v.x, -v.y, -v.z);
 }
 
-static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+static inline base::math::Vector3 Cross(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-static inline f32 Dot(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 Dot(const base::math::Vector3& a, const base::math::Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline f32 InvLength(const UnkVec3f& v) {
+static inline f32 InvLength(const base::math::Vector3& v) {
     return 1.0f / (sqrtf(v.x * v.x + v.y * v.y + v.z * v.z) + 0.0001f);
 }
 
@@ -223,27 +223,27 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
     }
 
     f32 speed = s->params->vf_0xb0(self->owner);
-    UnkVec3f velocity = movement->velocity;
+    base::math::Vector3 velocity = movement->velocity;
     f32 inv = InvLength(velocity);
-    UnkVec3f heading(velocity.x * inv, velocity.y * inv, velocity.z * inv);
+    base::math::Vector3 heading(velocity.x * inv, velocity.y * inv, velocity.z * inv);
 
     UnkActor* target = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
     UnkCoreXOwner_l4da0a0* owner = self->owner;
-    UnkVec3f to(target->field_0x44 - owner->x, target->field_0x54 - owner->y, target->field_0x64 - owner->z);
+    base::math::Vector3 to(target->field_0x44 - owner->x, target->field_0x54 - owner->y, target->field_0x64 - owner->z);
     inv = InvLength(to);
-    UnkVec3f wanted(speed * (to.x * inv), speed * (to.y * inv), speed * (to.z * inv));
-    UnkVec3f change(wanted.x - velocity.x, wanted.y - velocity.y, wanted.z - velocity.z);
+    base::math::Vector3 wanted(speed * (to.x * inv), speed * (to.y * inv), speed * (to.z * inv));
+    base::math::Vector3 change(wanted.x - velocity.x, wanted.y - velocity.y, wanted.z - velocity.z);
     inv = InvLength(change);
-    UnkVec3f dir(inv * change.x, inv * change.y, inv * change.z);
+    base::math::Vector3 dir(inv * change.x, inv * change.y, inv * change.z);
 
     f32 accel = s->params->accel;
     if (can_turn && turn_ready) {
         f32 angle = acosf(Clamp(Dot(dir, heading), -1.0f, 1.0f));
         f32 max_turn = s->params->max_turn * 3.141592653589793 / 180.0;
         if (angle > max_turn) {
-            const UnkVec3f up(0.0f, 0.0f, 1.0f);
+            const base::math::Vector3 up(0.0f, 0.0f, 1.0f);
             f32 turn = Dot(dir, Cross(heading, Negated(up))) < 0.0f ? -max_turn : max_turn;
-            UnkVec3f turned = RotateVec3AboutZ(heading, turn);
+            base::math::Vector3 turned = RotateVec3AboutZ(heading, turn);
             accel = s->params->turn_accel;
             dir.x = turned.x;
             dir.y = turned.y;
@@ -251,7 +251,7 @@ void fn_71004da0a0(UnkCoreXAI_l4da0a0* self, f32 dt) {
         }
     }
 
-    UnkVec3f next(velocity.x + dir.x * accel * dt, velocity.y + dir.y * accel * dt,
+    base::math::Vector3 next(velocity.x + dir.x * accel * dt, velocity.y + dir.y * accel * dt,
                   velocity.z + dir.z * accel * dt);
     f32 radius = fn_7100977b20(movement);
 

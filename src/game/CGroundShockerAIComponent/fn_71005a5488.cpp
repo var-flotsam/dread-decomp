@@ -59,8 +59,8 @@ static_assert(sizeof(UnkFaceQuery_l5a5488) == 0x38, "layout");
 struct UnkGroundShockerSink_l5a5488 {
     void** vtable;
 
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkGroundShockerSink_l5a5488*)>(vtable[0x370 / 8])(this);
+    base::math::Vector3 vf_0x370() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkGroundShockerSink_l5a5488*)>(vtable[0x370 / 8])(this);
     }
     void vf_0x348() { reinterpret_cast<void (*)(UnkGroundShockerSink_l5a5488*)>(vtable[0x348 / 8])(this); }
 };
@@ -113,7 +113,7 @@ void fn_71005a5488(UnkGroundShockerFaceAI_l5a5488* self, UnkActor* target) {
     query.dir.has = true;
     fn_71006f4b0c(self->owner->field_0x298, &query, 0);
 
-    UnkVec3f facing = static_cast<UnkGroundShockerSink_l5a5488*>(self->owner->field_0x218)->vf_0x370();
+    base::math::Vector3 facing = static_cast<UnkGroundShockerSink_l5a5488*>(self->owner->field_0x218)->vf_0x370();
     if (dir * facing.x + facing.y * 0.0f + facing.z * 0.0f < 0.0f)
         static_cast<UnkGroundShockerSink_l5a5488*>(self->owner->field_0x218)->vf_0x348();
 

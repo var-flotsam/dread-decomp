@@ -81,8 +81,8 @@ struct UnkAutsharpAI_l3c8e70 {
     bool field_0x14748;
     u8 pad_0x14749[3];
     f32 field_0x1474c[2];
-    UnkVec3f field_0x14754;
-    UnkVec3f facing;  // 0x14760
+    base::math::Vector3 field_0x14754;
+    base::math::Vector3 facing;  // 0x14760
     u8 pad_0x1476c[0x10];
     u32 field_0x1477c;
     bool field_0x14780;
@@ -91,9 +91,9 @@ struct UnkAutsharpAI_l3c8e70 {
     bool field_0x14785;
     u8 pad_0x14786[2];
     f32 field_0x14788;
-    UnkVec3f field_0x1478c;
+    base::math::Vector3 field_0x1478c;
     f32 field_0x14798;
-    UnkVec3f field_0x1479c;
+    base::math::Vector3 field_0x1479c;
     bool field_0x147a8;
     bool field_0x147a9;
     bool field_0x147aa;
@@ -106,7 +106,7 @@ struct UnkEffectSink;
 
 // A direction that may be unset: three floats and a flag, cleared as 13 bytes.
 struct UnkOptDir_l3c8e70 {
-    UnkVec3f value;
+    base::math::Vector3 value;
     bool set;
 
     void Clear() { __builtin_memset(this, 0, 13); }
@@ -135,7 +135,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     self->state = 0;
     const base::math::Matrix44& m = self->owner->xform.GetMatrix();
-    self->facing = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+    self->facing = base::math::Vector3(m.m[2], m.m[6], m.m[10]);
     self->facing_right = self->facing.x >= 0.0f;
     self->field_0x1472c = self->tuning->field_0x53c;
     self->field_0x14730 = 0.0f;
@@ -168,7 +168,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
         params.field_0x3d = 0;
         params.field_0x34 = 5;
         const base::math::Matrix44& n = self->owner->xform.GetMatrix();
-        params.dir.value = UnkVec3f(n.m[2], n.m[6], n.m[10]);
+        params.dir.value = base::math::Vector3(n.m[2], n.m[6], n.m[10]);
         params.dir.set = true;
         fn_71006f4b0c(self->owner->field_0x298, &params, 1);
     }
@@ -179,7 +179,7 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     self->field_0x1473c = false;
     self->field_0x14784 = false;
     self->field_0x14785 = false;
-    self->field_0x14754 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    self->field_0x14754 = base::math::Vector3(0.0f, 0.0f, 0.0f);
     self->field_0x14710 = 0.0f;
     self->timer = 0.0f;
     self->field_0x14709 = false;
@@ -206,6 +206,6 @@ void fn_71003c8e70(UnkAutsharpAI_l3c8e70* self) {
     self->field_0x1479c = self->owner->xform.GetTranslation();
     self->field_0x14740 = 0.3f;
     self->field_0x14744 = 0.0f;
-    UnkVec3f pos = self->owner->xform.GetTranslation();
+    base::math::Vector3 pos = self->owner->xform.GetTranslation();
     fn_710007b444(self->field_0x1474c, reinterpret_cast<const UnkVec3*>(&pos));
 }

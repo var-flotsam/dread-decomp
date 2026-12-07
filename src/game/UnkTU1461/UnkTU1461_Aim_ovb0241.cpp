@@ -14,7 +14,7 @@ extern char g_unk_717273bb60[] __attribute__((visibility("hidden")));
 struct UnkAimTarget_b9e0 {
     void** vtable;
 
-    UnkVec3f vf_0x188() { return reinterpret_cast<UnkVec3f (*)(UnkAimTarget_b9e0*)>(vtable[0x188 / 8])(this); }
+    base::math::Vector3 vf_0x188() { return reinterpret_cast<base::math::Vector3 (*)(UnkAimTarget_b9e0*)>(vtable[0x188 / 8])(this); }
 };
 
 struct UnkAimHolder_b9e0 {
@@ -43,7 +43,7 @@ struct UnkGrappleState_b9e0 {
 void fn_710099b9e0(UnkGrappleState_b9e0* self) {
     UnkAimTarget_b9e0* target = self->aim ? self->aim->target : nullptr;
     base::math::CVector3D delta;
-    UnkVec3f pos = target->vf_0x188();
+    base::math::Vector3 pos = target->vf_0x188();
     UnkAnimOwner_b9e0* owner = self->owner;
     f32 dx = pos.x - owner->x;
     f32 dy = pos.y - owner->y;

@@ -31,7 +31,7 @@ void fn_71007143c8(UnkStruct_71007142e8* self, UnkFlags_71007142e8 flags) {
         } else if (flags.bits & 4) {
             if (self->mode & 2) {
                 self->mode = 2;
-                self->xform.SetAngle(UnkVec3f(0.0f, 0.0f, 0.0f));
+                self->xform.SetAngle(base::math::Vector3(0.0f, 0.0f, 0.0f));
                 return;
             }
         } else {

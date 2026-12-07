@@ -42,7 +42,7 @@ bool fn_71006caaf8(UnkMagmaBallMovement_l6caaf8* self, UnkActor* other, void* a2
     if (!part || !part->armed)
         return fn_71006dfa88(self, other, a2, a3, a4, a5);
     UnkActor* owner = self->owner;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     f32 dx = self->dir_x, dy = self->dir_y, dz = self->dir_z;
     f32 len = __builtin_sqrtf(dx * dx + dy * dy + dz * dz);
     self->shot_id = -1;
@@ -58,7 +58,7 @@ bool fn_71006caaf8(UnkMagmaBallMovement_l6caaf8* self, UnkActor* other, void* a2
     shot->field_0x20 = 0.0f;
     shot->field_0x24 = 0.0f;
     shot->field_0x28 = 40;
-    UnkVec3f angles(0.0f, 0.0f, atan2f(ny, nx));
+    base::math::Vector3 angles(0.0f, 0.0f, atan2f(ny, nx));
     self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a788, &g_empty_file_path_id);
     if (!self->spittail_def->no_hit)
         self->vtbl->vf_0x2a8(self, other, a4);

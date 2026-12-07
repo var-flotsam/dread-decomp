@@ -31,8 +31,8 @@ void fn_71003f18f8(UnkSpitAim_ovb0267* self, bool a, bool b, const UnkSpitVec3_o
 // As src/game/nn/time/time_HasTrack_l06ba58.cpp defines it.
 
 // The navigation's facing for an owner looking forward and backward.
-extern const UnkVec3f g_unk_7101649374 __attribute__((visibility("hidden")));
-extern const UnkVec3f g_unk_7101649380 __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_7101649374 __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_7101649380 __attribute__((visibility("hidden")));
 
 struct UnkSpitStaticZero_l3f1594 {
     u32 value;
@@ -47,7 +47,7 @@ inline const UnkSpitStaticZero_l3f1594& SpitStaticZero_l3f1594() {
 // sets.
 struct UnkSpitParams_l3f1594 {
     void** vtable;
-    UnkVec3f dir;  // 0x8
+    base::math::Vector3 dir;  // 0x8
     bool dir_set;     // 0x14
     u8 pad_0x15[7];
     bool field_0x1c;
@@ -169,9 +169,9 @@ void fn_71003f1594(UnkSpitStart_l3f1594* self) {
         }
     }
 
-    UnkVec3f angle = self->owner->xform.GetAngle();
+    base::math::Vector3 angle = self->owner->xform.GetAngle();
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->xform));
-    UnkVec3f facing = m.m[2] >= 0.0f ? g_unk_7101649374 : g_unk_7101649380;
+    base::math::Vector3 facing = m.m[2] >= 0.0f ? g_unk_7101649374 : g_unk_7101649380;
     void* track = fn_7101176d34(animation, self->GetDefinition()->def->track_key);
     if (track &&
         fn_710006ba58(static_cast<UnkSpitTrackEntry_l3f1594*>(track)->tracks, fn_7100d2b3a8())) {

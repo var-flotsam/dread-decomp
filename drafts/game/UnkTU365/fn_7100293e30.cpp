@@ -88,7 +88,7 @@ struct UnkSegmentList_l293e30 {
 
 // A polygon: its vertex array, then the cached length, flags, bounds and winding state.
 struct UnkNavPolygon_l293e30 {
-    base::global::CRntVector<UnkVec3f> vertices;
+    base::global::CRntVector<base::math::Vector3> vertices;
     f32 field_0x28;
     bool closed;  // 0x2c
     bool dirty;   // 0x2d

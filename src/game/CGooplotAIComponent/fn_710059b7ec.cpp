@@ -6,13 +6,13 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkVec3f fn_710059b7ec(UnkGooplotAI* self) {
+base::math::Vector3 fn_710059b7ec(UnkGooplotAI* self) {
     UnkGooplotPointList& points = self->points;
     if (points.count == 0) {
         const base::math::Matrix44& m = self->owner->xform.GetMatrix();
-        return UnkVec3f(m.m[1], m.m[5], m.m[9]);
+        return base::math::Vector3(m.m[1], m.m[5], m.m[9]);
     }
-    UnkVec3f point = points.tail->value;
+    base::math::Vector3 point = points.tail->value;
     points.RemoveAt(points.count - 1);
     return point;
 }

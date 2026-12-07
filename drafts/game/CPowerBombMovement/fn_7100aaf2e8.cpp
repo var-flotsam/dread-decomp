@@ -14,8 +14,8 @@ using base::math::CVector3D;
 // As src/game/CBombMovement/CBombMovement_Hits_ovb0078.cpp defines it.
 struct UnkBombMovement_ovb0078;
 struct UnkBombActor_ovb0078;
-void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBombActor_ovb0078* actor, UnkVec3f* pos,
-                   UnkVec3f* offset);
+void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBombActor_ovb0078* actor, base::math::Vector3* pos,
+                   base::math::Vector3* offset);
 
 // A reference-counted object of the collision queries: released through its vf_0x10.
 struct UnkRayRefTarget_laaf2e8 {
@@ -58,7 +58,7 @@ struct UnkRayHit_laaf2e8 {
 static_assert(__builtin_offsetof(UnkRayHit_laaf2e8, flags) == 0x3c, "layout");
 
 // Casts from `from` to `to` against the tracker's collision of layer mask `mask`.
-bool fn_7100d5b268(void* tracker, u32 mask, const UnkVec3f* from, const UnkVec3f* to, UnkRayHit_laaf2e8* hit,
+bool fn_7100d5b268(void* tracker, u32 mask, const base::math::Vector3* from, const base::math::Vector3* to, UnkRayHit_laaf2e8* hit,
                    bool a, bool b);
 
 struct UnkPowerBombTuning_laaf2e8 {
@@ -104,9 +104,9 @@ static_assert(__builtin_offsetof(UnkPowerBombActor_laaf2e8, radius) == 0x37c, "l
 
 struct UnkPowerBombMovement_laaf2e8;
 
-void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8* actor, UnkVec3f* pos,
-                   UnkVec3f* rotation) {
-    UnkVec3f origin = actor->xform.GetTranslation();
+void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8* actor, base::math::Vector3* pos,
+                   base::math::Vector3* rotation) {
+    base::math::Vector3 origin = actor->xform.GetTranslation();
     *pos = origin;
     UnkGround_laaf2e8* ground = actor ? actor->ground : nullptr;
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
@@ -121,7 +121,7 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
     if (motion && (motion->velocity_x != 0.0f || motion->velocity_y != 0.0f)) {
         CVector3D step = {motion->velocity_x, motion->velocity_y, 0.0f};
         CVector3D scaled = {reach * step.x, reach * step.y, reach * step.z};
-        UnkVec3f to(scaled.x + origin.x, scaled.y + origin.y, scaled.z + origin.z);
+        base::math::Vector3 to(scaled.x + origin.x, scaled.y + origin.y, scaled.z + origin.z);
         if (fn_7100d5b268(tracker, 9, pos, &to, &hit, true, true) && (hit.flags & 0x10)) {
             normal = hit.normal;
             found = true;
@@ -137,13 +137,13 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
             static const CVector3D s_along asm("g_unk_7172753e54") = {0.0f, reach, 0.0f};
             bool cast;
             {
-                UnkVec3f from(pos->x - s_across.x, pos->y - s_across.y, pos->z - s_across.z);
-                UnkVec3f to(pos->x + s_across.x, pos->y + s_across.y, pos->z + s_across.z);
+                base::math::Vector3 from(pos->x - s_across.x, pos->y - s_across.y, pos->z - s_across.z);
+                base::math::Vector3 to(pos->x + s_across.x, pos->y + s_across.y, pos->z + s_across.z);
                 cast = fn_7100d5b268(tracker, 9, &from, &to, &hit, true, true);
             }
             if (!cast) {
-                UnkVec3f from(pos->x - s_along.x, pos->y - s_along.y, pos->z - s_along.z);
-                UnkVec3f to(pos->x + s_along.x, pos->y + s_along.y, pos->z + s_along.z);
+                base::math::Vector3 from(pos->x - s_along.x, pos->y - s_along.y, pos->z - s_along.z);
+                base::math::Vector3 to(pos->x + s_along.x, pos->y + s_along.y, pos->z + s_along.z);
                 cast = fn_7100d5b268(tracker, 9, &from, &to, &hit, true, true);
             }
             if (cast && (hit.flags & 0x10)) {
@@ -176,8 +176,8 @@ void fn_7100aaf2e8(UnkPowerBombMovement_laaf2e8* self, UnkPowerBombActor_laaf2e8
         cosine = !(cosine < -1.0f) ? cosine : -1.0f;
         f32 angle = acosf(cosine);
         s32 side = (normal.x > 0.0f) - (normal.x < 0.0f);
-        *rotation = UnkVec3f(0.0f, 0.0f, -(angle * side));
+        *rotation = base::math::Vector3(0.0f, 0.0f, -(angle * side));
     } else {
-        *rotation = UnkVec3f(0.0f, 0.0f, 0.0f);
+        *rotation = base::math::Vector3(0.0f, 0.0f, 0.0f);
     }
 }

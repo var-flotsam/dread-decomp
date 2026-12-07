@@ -18,10 +18,10 @@ using base::global::CStrId;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71726d7890;  // the collider's name
 extern char g_unk_7101649a48[];                                         // the aiming node's key
 
-static inline UnkVec3f Scaled_l4c19d0(const UnkVec3f& v, f32 f) { return UnkVec3f(v.x * f, v.y * f, v.z * f); }
+static inline base::math::Vector3 Scaled_l4c19d0(const base::math::Vector3& v, f32 f) { return base::math::Vector3(v.x * f, v.y * f, v.z * f); }
 
-static inline UnkVec3f operator+(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::Vector3 operator+(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 // An oriented box in the plane: its centre, its two axes, its size and its angle.
@@ -62,8 +62,8 @@ struct UnkShape_l4c19d0 {
     UnkBox_l4c19d0 box;  // 0xa8
 
     s32 vf_0x18() { return reinterpret_cast<s32 (*)(UnkShape_l4c19d0*)>(vtable[0x18 / 8])(this); }
-    void vf_0x70(const UnkVec3f* center) {
-        reinterpret_cast<void (*)(UnkShape_l4c19d0*, const UnkVec3f*)>(vtable[0x70 / 8])(this, center);
+    void vf_0x70(const base::math::Vector3* center) {
+        reinterpret_cast<void (*)(UnkShape_l4c19d0*, const base::math::Vector3*)>(vtable[0x70 / 8])(this, center);
     }
     void vf_0x80() { reinterpret_cast<void (*)(UnkShape_l4c19d0*)>(vtable[0x80 / 8])(this); }
 };
@@ -143,24 +143,24 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
     }
 
     UnkCooldownOwner_l4c19d0* owner = self->owner;
-    UnkVec3f pos(owner->x, owner->y, owner->z);
+    base::math::Vector3 pos(owner->x, owner->y, owner->z);
     base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;
     m.m[0] = 1.0f;
-    UnkVec3f dir;
+    base::math::Vector3 dir;
     if (fn_71011735e8(owner->model, g_unk_7101649a48, &m, 0)) {
-        dir = UnkVec3f(m.m[0], m.m[4], m.m[8]);
-        pos = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+        dir = base::math::Vector3(m.m[0], m.m[4], m.m[8]);
+        pos = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
     } else {
         // No node: aim straight down from 1000 units above the owner.
-        dir = UnkVec3f(0.0f, -1.0f, 0.0f);
-        pos = UnkVec3f(pos.x + 0.0f, pos.y + 1000.0f, pos.z + 0.0f);
+        dir = base::math::Vector3(0.0f, -1.0f, 0.0f);
+        pos = base::math::Vector3(pos.x + 0.0f, pos.y + 1000.0f, pos.z + 0.0f);
     }
     f32 angle = atan2f(dir.y, dir.x);
     const f32 length = 2500.0f;
-    UnkVec3f center = Scaled_l4c19d0(Scaled_l4c19d0(dir, length), 0.5f) + pos;
+    base::math::Vector3 center = Scaled_l4c19d0(Scaled_l4c19d0(dir, length), 0.5f) + pos;
     self->box = UnkBox_l4c19d0(length, self->def->width, angle);
 
     UnkShape_l4c19d0* box = AsBox_l4c19d0(self->collider->shape);

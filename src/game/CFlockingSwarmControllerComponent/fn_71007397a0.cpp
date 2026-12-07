@@ -10,7 +10,7 @@
 
 struct UnkSwarmMember_l7397a0 {
     u8 pad_0x0[0x2c];
-    UnkVec3f offset;  // 0x2c
+    base::math::Vector3 offset;  // 0x2c
     u8 pad_0x38[0x44 - 0x38];
     f32 field_0x44;  // distance, as a fraction of the radius
     f32 field_0x48;  // phase
@@ -59,7 +59,7 @@ void fn_71007397a0(UnkFlockingSwarm_l7397a0* self, UnkSwarmGroup_l7397a0* group)
         f32 distance = RandomRange_l7397a0(0.0f, 1.0f);
         member->field_0x44 = distance;
         member->field_0x48 = RandomRange_l7397a0(0.0f, kTwoPi);
-        UnkVec3f offset(radius * distance, 0.0f, 0.0f);
+        base::math::Vector3 offset(radius * distance, 0.0f, 0.0f);
         offset = RotateVec3AboutZ(offset, memberAngle);
         offset.z = RandomRange_l7397a0(-25.0f, 25.0f);
         member->offset = offset;

@@ -85,9 +85,9 @@ struct __attribute__((packed)) UnkPushHit_l976dd4 {
     UnkRefObject* field_0x0;
     UnkRefObject* field_0x8;
     u8 pad_0x10[0x4];
-    UnkVec3f point;   // 0x14
+    base::math::Vector3 point;   // 0x14
     u8 pad_0x20[0xc];
-    UnkVec3f normal;  // 0x2c
+    base::math::Vector3 normal;  // 0x2c
     u8 pad_0x38[0x10];
 };
 static_assert(sizeof(UnkPushHit_l976dd4) == 0x48, "size");
@@ -119,10 +119,10 @@ struct __attribute__((packed)) UnkPushHits_l976dd4 {
     UnkPushHit_l976dd4* end() { return &items[count]; }
 };
 
-UnkVec3f fn_7100977338(const UnkVec3f* offset, const UnkVec3f* dir, const UnkShapeBounds_l976c94* bounds);
+base::math::Vector3 fn_7100977338(const base::math::Vector3* offset, const base::math::Vector3* dir, const UnkShapeBounds_l976c94* bounds);
 
 // The push a result gives: its larger horizontal component, when it is a real push at all.
-static inline bool IsShorter(const UnkVec3f& push, f32 best, f32* size) {
+static inline bool IsShorter(const base::math::Vector3& push, f32 best, f32* size) {
     f32 ay = __builtin_fabsf(push.y);
     f32 ax = __builtin_fabsf(push.x);
     f32 sum = ax + ay;
@@ -130,9 +130,9 @@ static inline bool IsShorter(const UnkVec3f& push, f32 best, f32* size) {
     return sum > 0.001f && *size < best;
 }
 
-bool fn_7100976dd4(UnkMovement_l976dd4* self, UnkVec3f* pos, UnkVec3f* normal_out, u32 mask, UnkPushShape_l976dd4* shape,
+bool fn_7100976dd4(UnkMovement_l976dd4* self, base::math::Vector3* pos, base::math::Vector3* normal_out, u32 mask, UnkPushShape_l976dd4* shape,
                    u32 iterations) {
-    UnkVec3f p = *pos;
+    base::math::Vector3 p = *pos;
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     if (!sub)
         return false;
@@ -155,7 +155,7 @@ bool fn_7100976dd4(UnkMovement_l976dd4* self, UnkVec3f* pos, UnkVec3f* normal_ou
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(p);
 
     bool ok = false;
-    UnkVec3f normal(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 normal(0.0f, 0.0f, 0.0f);
     if (iterations) {
         u32 step = 0;
         bool moved;
@@ -176,22 +176,22 @@ bool fn_7100976dd4(UnkMovement_l976dd4* self, UnkVec3f* pos, UnkVec3f* normal_ou
                     ok = true;
                 } else {
                     f32 best = reinterpret_cast<UnkMovementTunable_l976dd4&>(g_unk_717273a7a0).max_push;
-                    UnkVec3f push(0.0f, 0.0f, 0.0f);
+                    base::math::Vector3 push(0.0f, 0.0f, 0.0f);
                     for (UnkPushHit_l976dd4* it = hits.begin(); it != hits.end(); ++it) {
                         f32 dy = it->point.y - p.y;
                         f32 dz = it->point.z - p.z;
                         f32 dx = it->point.x - p.x;
-                        UnkVec3f offset(dx, dy, dz);
+                        base::math::Vector3 offset(dx, dy, dz);
                         f32 size;
-                        UnkVec3f along = fn_7100977338(&offset, &it->normal, &bounds);
+                        base::math::Vector3 along = fn_7100977338(&offset, &it->normal, &bounds);
                         if (IsShorter(along, best, &size)) {
                             moved = true;
                             push = along;
                             best = size;
                             normal = it->normal;
                         } else {
-                            UnkVec3f back(-dx, -dy, -dz);
-                            UnkVec3f away = fn_7100977338(&offset, &back, &bounds);
+                            base::math::Vector3 back(-dx, -dy, -dz);
+                            base::math::Vector3 away = fn_7100977338(&offset, &back, &bounds);
                             if (IsShorter(away, best, &size)) {
                                 moved = true;
                                 push = away;
@@ -204,7 +204,7 @@ bool fn_7100976dd4(UnkMovement_l976dd4* self, UnkVec3f* pos, UnkVec3f* normal_ou
                         f32 len2 = push.x * push.x + push.y * push.y + push.z * push.z;
                         if (len2 > 0.0f) {
                             // Pushes shorter than one are taken at unit length.
-                            UnkVec3f dir = push;
+                            base::math::Vector3 dir = push;
                             if (len2 < 1.0f) {
                                 f32 inv = 1.0f / sqrtf(len2);
                                 dir.x = push.x * inv;

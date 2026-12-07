@@ -122,7 +122,7 @@ bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out) {
         base::math::Matrix44 m = fn_71000127c8(*bone->matrix, *out);
         base::math::CopyMatrix(out, m);
     }
-    UnkVec3f s = self->xform.GetScale();
+    base::math::Vector3 s = self->xform.GetScale();
     base::math::Matrix44 m = fn_71000127c8(fn_7100079138(s.x, s.y, s.z), *out);
     base::math::CopyMatrix(out, m);
     return true;
@@ -135,10 +135,10 @@ bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out) {
 // By reference, as std::max (by value the compiler orders the loads differently).
 static inline const f32& Larger(const f32& a, const f32& b) { return a < b ? b : a; }
 
-static inline f32 Largest(UnkVec3f v) { return Larger(Larger(v.x, v.y), v.z); }
+static inline f32 Largest(base::math::Vector3 v) { return Larger(Larger(v.x, v.y), v.z); }
 
-void SetScaleRescalingSphereAndHolderMatrix(UnkBoneOwner* self, const UnkVec3f* scale) {
-    UnkVec3f old = self->xform.GetScale();
+void SetScaleRescalingSphereAndHolderMatrix(UnkBoneOwner* self, const base::math::Vector3* scale) {
+    base::math::Vector3 old = self->xform.GetScale();
     if (__builtin_fabsf(old.x - scale->x) < 0.001f && __builtin_fabsf(old.y - scale->y) < 0.001f &&
         __builtin_fabsf(old.z - scale->z) < 0.001f)
         return;
@@ -161,7 +161,7 @@ bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, base::math:
         base::math::Matrix44 m = fn_71000127c8(*bone->matrix, *out);
         base::math::CopyMatrix(out, m);
     }
-    UnkVec3f s = self->xform.GetScale();
+    base::math::Vector3 s = self->xform.GetScale();
     base::math::Matrix44 m = fn_71000127c8(fn_7100079138(s.x, s.y, s.z), *out);
     base::math::CopyMatrix(out, m);
     return true;
@@ -213,7 +213,7 @@ bool fn_71001c1e5c(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out)
 // fn_7100216978) and a size scaled as the largest scale component, and the holder the new matrix
 // (fn_71001c21d4).
 extern u32 g_unk_716e554858 __attribute__((visibility("hidden")));
-UnkVec3f fn_7100077c70(const base::math::Matrix44& m, const UnkVec3f& p);
+base::math::Vector3 fn_7100077c70(const base::math::Matrix44& m, const base::math::Vector3& p);
 
 void fn_71001c21d4(UnkBoneOwner* self, const base::math::Matrix44* m) {
     if (__builtin_memcmp(m, &self->xform.GetMatrix(), sizeof(base::math::Matrix44)) == 0)
@@ -224,7 +224,7 @@ void fn_71001c21d4(UnkBoneOwner* self, const base::math::Matrix44* m) {
     self->xform.flags = (self->xform.flags | 8) & ~g_unk_716e554858;
     UnkSphere* sphere = &self->sphere;
     {
-        UnkVec3f p = fn_7100077c70(self->xform.GetMatrix(), sphere->offset);
+        base::math::Vector3 p = fn_7100077c70(self->xform.GetMatrix(), sphere->offset);
         fn_7100216978(sphere, &p);
     }
     f32 size = sphere->radius;
@@ -245,7 +245,7 @@ void fn_71001c2480(UnkXformTarget* target, Transform* x) {
         new (&self->xform) Transform(*x);
     UnkSphere* sphere = &self->sphere;
     {
-        UnkVec3f p = fn_7100077c70(self->xform.GetMatrix(), sphere->offset);
+        base::math::Vector3 p = fn_7100077c70(self->xform.GetMatrix(), sphere->offset);
         fn_7100216978(sphere, &p);
     }
     f32 size = sphere->radius;

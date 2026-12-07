@@ -78,11 +78,11 @@ struct UnkEntry_l7744d0 {
     u8 pad_0x1c0[0x80];
     base::reflection::ReflectedObject* ai;  // 0x240
 
-    void SetPosition(const UnkVec3f* v, bool flag) {
-        reinterpret_cast<void (*)(UnkEntry_l7744d0*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, v, flag);
+    void SetPosition(const base::math::Vector3* v, bool flag) {
+        reinterpret_cast<void (*)(UnkEntry_l7744d0*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, v, flag);
     }
-    void SetAngle(const UnkVec3f* v, bool flag) {
-        reinterpret_cast<void (*)(UnkEntry_l7744d0*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, v, flag);
+    void SetAngle(const base::math::Vector3* v, bool flag) {
+        reinterpret_cast<void (*)(UnkEntry_l7744d0*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, v, flag);
     }
 };
 
@@ -206,7 +206,7 @@ void fn_71007744d0(UnkCentralUnit_l7744d0* self, s32 mode) {
     if (self->tracked && self->tracked->object) {
         u8 flag = entry->field_0x1b4;
         fn_7100232864(reinterpret_cast<UnkEntityState*>(entry), false);
-        UnkVec3f vec = self->tracked->object->xform.GetTranslation();
+        base::math::Vector3 vec = self->tracked->object->xform.GetTranslation();
         entry->SetPosition(&vec, true);
         UnkTrackedObject_l7744d0* object = self->tracked ? self->tracked->object : nullptr;
         vec = object->xform.GetAngle();

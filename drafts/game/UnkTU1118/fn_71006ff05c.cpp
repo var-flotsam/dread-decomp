@@ -9,7 +9,7 @@ struct UnkPickItem_l6ff05c {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const UnkVec3f* vf_0x18();
+    virtual const base::math::Vector3* vf_0x18();
 };
 
 // A list-like object: ready, size and element accessors.
@@ -29,8 +29,8 @@ struct UnkPickList_l6ff05c {
 struct UnkFacingSource_l6ff05c {
     void** vtable;
 
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkFacingSource_l6ff05c*)>(vtable[0x370 / 8])(this);
+    base::math::Vector3 vf_0x370() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkFacingSource_l6ff05c*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -50,21 +50,21 @@ struct UnkPickState_l6ff05c {
     UnkPickList_l6ff05c* list;            // 0x138
     u8 has_list;                          // 0x140
     u8 pad_0x141[0x3b];
-    UnkVec3f dir;                         // 0x17c
+    base::math::Vector3 dir;                         // 0x17c
     u8 has_dir;                           // 0x188
     u8 pad_0x189[0x12b07];
-    UnkVec3f offset;                      // 0x12c90
+    base::math::Vector3 offset;                      // 0x12c90
 };
 static_assert(__builtin_offsetof(UnkPickState_l6ff05c, offset) == 0x12c90, "offset");
 
 // fn_710007a7f0 takes its direction by reference (the original passes the caller's own vector).
-static inline UnkVec3f DirectionToAngle(const UnkVec3f& dir) {
-    return ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(dir);
+static inline base::math::Vector3 DirectionToAngle(const base::math::Vector3& dir) {
+    return ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
 }
 
 static const s32 kNoItem = -0x7fffffff;
 
-s32 fn_71006ff05c(UnkPickState_l6ff05c* self, UnkPickList_l6ff05c* list, const UnkVec3f* angle) {
+s32 fn_71006ff05c(UnkPickState_l6ff05c* self, UnkPickList_l6ff05c* list, const base::math::Vector3* angle) {
     if (!list && self->has_list)
         list = self->list;
 
@@ -81,7 +81,7 @@ s32 fn_71006ff05c(UnkPickState_l6ff05c* self, UnkPickList_l6ff05c* list, const U
     }
     {
         for (s32 i = 0; i < count; i++) {
-            const UnkVec3f* pos = items->Item(i)->vf_0x18();
+            const base::math::Vector3* pos = items->Item(i)->vf_0x18();
             Transform& xform = self->owner->xform;
             f32 refX = xform.m[0][3] + self->offset.x;
             f32 refY = xform.m[1][3] + self->offset.y;
@@ -109,7 +109,7 @@ s32 fn_71006ff05c(UnkPickState_l6ff05c* self, UnkPickList_l6ff05c* list, const U
     if (angle) {
         yaw = angle->y;
     } else {
-        UnkVec3f dir(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 dir(0.0f, 0.0f, 0.0f);
         UnkPickOwner_l6ff05c* owner;
         if (self->has_dir) {
             dir = self->dir;

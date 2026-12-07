@@ -11,7 +11,7 @@ using base::global::CStrId;
 using base::reflection::UnkReflValue;
 
 
-void fn_710021a0f0(UnkRenderManager* manager, const UnkVec3f* pos, const CStrId* name);
+void fn_710021a0f0(UnkRenderManager* manager, const base::math::Vector3* pos, const CStrId* name);
 
 struct UnkCubeMap_A5_b67 {
     u8 pad_0x0[0x50];
@@ -26,7 +26,7 @@ UnkReflValue fn_71007a0e04(void*, char* obj, UnkReflValue* const* args) {
     self->name = *base::reflection::refl_ArgValue<CStrId>(arg);
     UnkRenderManager* manager = g_unk_7101d47300;
     const f32* m = reinterpret_cast<const f32*>(self->xform);
-    UnkVec3f pos(m[15], m[19], m[23]);
+    base::math::Vector3 pos(m[15], m[19], m[23]);
     fn_710021a0f0(manager, &pos, &self->name);
     return base::reflection::refl_EmptyValue();
 }

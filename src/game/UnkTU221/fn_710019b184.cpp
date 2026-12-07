@@ -17,7 +17,7 @@ void fn_710019b184(UnkBillboardDrawable* self, u32 index, u32 part, const base::
     if (flags & 4) {
         base::math::Matrix44 local;
         base::math::CopyMatrix(&local, *matrix);
-        UnkVec3f d = TransformDirectionByMatrix3x3(local, self->offset);
+        base::math::Vector3 d = TransformDirectionByMatrix3x3(local, self->offset);
         f32 dx = d.x, dy = d.y, dz = d.z;
         local.m[3] = dx + local.m[3];
         local.m[7] = dy + local.m[7];

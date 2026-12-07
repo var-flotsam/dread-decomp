@@ -93,7 +93,7 @@ struct UnkAutsharpAI_b0117 {
     u8 pad_0x14749[3];
     CVector2D field_0x1474c;
     CVector3D field_0x14754;
-    UnkVec3f field_0x14760;
+    base::math::Vector3 field_0x14760;
     CVector2D field_0x1476c;
     CVector2D field_0x14774;
     u32 field_0x1477c;
@@ -102,7 +102,7 @@ struct UnkAutsharpAI_b0117 {
     bool field_0x14785;
     u8 pad_0x14786[2];
     f32 field_0x14788;
-    UnkVec3f field_0x1478c;
+    base::math::Vector3 field_0x1478c;
     u8 pad_0x14798[0x11];
     bool field_0x147a9;
     bool field_0x147aa;
@@ -194,8 +194,8 @@ static inline bool Near_l3caa58(f32 a, f32 b) {
 
 bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
     f32 radius = self->owner->radius;
-    UnkVec3f pos = self->owner->xform.GetTranslation();
-    const UnkVec3f& facing = self->field_0x14760;
+    base::math::Vector3 pos = self->owner->xform.GetTranslation();
+    const base::math::Vector3& facing = self->field_0x14760;
 
     // Ground under the Autsharp, and ground a step ahead: no ledge.
     const base::math::Matrix44& m = self->owner->xform.GetMatrix();
@@ -206,7 +206,7 @@ bool fn_71003caa58(UnkAutsharpAI_b0117* self) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 0x80409, reinterpret_cast<const UnkBox*>(&down), &ground, 2)) {
         CVector3D now = Position_l3caa58(self->owner);
-        pos = UnkVec3f(now.x + facing.x * 50.0f, now.y + facing.y * 50.0f, now.z + facing.z * 50.0f);
+        pos = base::math::Vector3(now.x + facing.x * 50.0f, now.y + facing.y * 50.0f, now.z + facing.z * 50.0f);
         const base::math::Matrix44& n = self->owner->xform.GetMatrix();
         CVector2D ahead = {pos.x, pos.y};
         CVector2D ahead_below = {pos.x - radius * 1.1f * n.m[1], pos.y - radius * 1.1f * n.m[5]};

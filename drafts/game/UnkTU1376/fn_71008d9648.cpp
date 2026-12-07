@@ -24,8 +24,8 @@ struct UnkLinkKeys_l2b5aa8;
 struct UnkLinkRecord_l2b5aa8;
 
 void fn_71002b5aa8(UnkLinkRecord_l2b5aa8* self, const u16* from_id, const u8* from_kind,
-                   const UnkPoint2_l2b5aa8* from_point, const UnkVec3f* from_pos, u32 from_value, const u16* to_id,
-                   const u8* to_kind, const UnkPoint2_l2b5aa8* to_point, const UnkVec3f* to_pos, u32 to_value,
+                   const UnkPoint2_l2b5aa8* from_point, const base::math::Vector3* from_pos, u32 from_value, const u16* to_id,
+                   const u8* to_kind, const UnkPoint2_l2b5aa8* to_point, const base::math::Vector3* to_pos, u32 to_value,
                    const CStrId* name, bool flag_a, f32 a, f32 b, bool flag_b, bool flag_c, f32 c,
                    const CRntVector<u16>* entries, const UnkLinkKeys_l2b5aa8* keys_a,
                    const UnkLinkKeys_l2b5aa8* keys_b, const UnkLinkKeys_l2b5aa8* keys_c);
@@ -33,7 +33,7 @@ void fn_71002b6280(UnkSelf* self, UnkWeakTarget* other);
 void fn_71002b563c(UnkNode* self, const CStrId* name, bool flag, const UnkLinkRecord_l2b5aa8* desc);
 
 extern const CVector2D g_unk_710164b0f0 __attribute__((visibility("hidden")));
-extern const UnkVec3f g_unk_710164b0f8 __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_710164b0f8 __attribute__((visibility("hidden")));
 
 // The links follow their count directly (4-byte aligned).
 typedef UnkNode* __attribute__((aligned(4))) UnkNodePtr;

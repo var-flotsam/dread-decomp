@@ -74,7 +74,7 @@ static inline bool Near_ovb0036(f32 a, f32 b) {
 }
 
 // `v` through the matrix `m` (fn_7100078170).
-static inline UnkVec3f Rotate_ovb0036(const base::math::Matrix44& m, const UnkVec3f& v) {
+static inline base::math::Vector3 Rotate_ovb0036(const base::math::Matrix44& m, const base::math::Vector3& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 
@@ -94,17 +94,17 @@ static_assert(__builtin_offsetof(UnkDirLightComponent_ovb0036, light) == 0x58, "
 
 void CDirLightComponent_SyncDirectionFromOwnerAngles(UnkDirLightComponent_ovb0036* self) {
     fn_710020c8ac(self->light + 0x20, true);
-    UnkVec3f angle = self->owner->xform.GetAngle();
+    base::math::Vector3 angle = self->owner->xform.GetAngle();
     if (!Near_ovb0036(angle.x, self->angle[0]) || !Near_ovb0036(angle.y, self->angle[1]) ||
         !Near_ovb0036(angle.z, self->angle[2])) {
         self->angle[0] = angle.x;
         self->angle[1] = angle.y;
         self->angle[2] = angle.z;
-        UnkVec3f direction =
-            Rotate_ovb0036(fn_7100078fc8(angle), UnkVec3f(1.0f, 0.0f, 0.0f));
+        base::math::Vector3 direction =
+            Rotate_ovb0036(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
         char* b = *reinterpret_cast<char**>(self->light + 0x138);
         char* light = *reinterpret_cast<char**>(b + 0x78);
-        *reinterpret_cast<UnkVec3f*>(light + 0x30) = direction;
+        *reinterpret_cast<base::math::Vector3*>(light + 0x30) = direction;
         *reinterpret_cast<u8*>(light + 0x1b8) = 1;
         fn_71001bdc3c(b);
     }

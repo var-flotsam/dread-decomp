@@ -259,7 +259,7 @@ start:
             f32 pz = owner->field_0x64;
             f32 step = self->field_0x50->field_0x140;
             CVector3D pos = {px + step * Sign_l43559c(Xform_l43559c(owner).m[2]), py + 0.0f, pz + 0.0f};
-            owner->vf_0xd0(reinterpret_cast<const UnkVec3f*>(&pos), true);
+            owner->vf_0xd0(reinterpret_cast<const base::math::Vector3*>(&pos), true);
         }
         break;
     }

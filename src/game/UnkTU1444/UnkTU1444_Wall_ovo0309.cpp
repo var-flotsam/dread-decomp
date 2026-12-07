@@ -43,7 +43,7 @@ struct UnkShapeInner_o0309 {
 };
 struct UnkFlagged;
 
-UnkVec3f fn_7100973658(UnkUnit1444_o0309* self) {
+base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self) {
     UnkTempObject_o0309 stored;
     if (self->field_0x1d0)
         fn_71002b5c90(reinterpret_cast<UnkObject_0x100*>(stored.raw),
@@ -51,7 +51,7 @@ UnkVec3f fn_7100973658(UnkUnit1444_o0309* self) {
     const f32* pointp = reinterpret_cast<const f32*>(stored.raw + 0x20);
     f32 px = pointp[0];
     f32 py = pointp[1];
-    UnkVec3f result(px, py, 0.0f);
+    base::math::Vector3 result(px, py, 0.0f);
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
         manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
@@ -81,7 +81,7 @@ UnkVec3f fn_7100973658(UnkUnit1444_o0309* self) {
             ny = normal.y;
         }
         UnkShapeInner_o0309* shape = fn_7100976588(static_cast<UnkFlagged*>(self->field_0x38))->field_0x158;
-        UnkVec3f depth = reinterpret_cast<UnkVec3f (*)(UnkShapeInner_o0309*, void*)>(shape->vtable[0x28 / 8])(
+        base::math::Vector3 depth = reinterpret_cast<base::math::Vector3 (*)(UnkShapeInner_o0309*, void*)>(shape->vtable[0x28 / 8])(
             shape, shape->field_0x8);
         result.x = px - nx * depth.y;
         result.y = py - ny * depth.y;

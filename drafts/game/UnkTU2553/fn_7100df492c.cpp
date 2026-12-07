@@ -19,7 +19,7 @@ struct IAllocator;
 struct UnkEntityComponents;
 struct UnkActor_710023259c;
 struct UnkStrIdArray;
-struct UnkVec3f;
+namespace base::math { struct Vector3; }
 
 void fn_7100d7b468(UnkEntityComponents* self, void* a);
 void fn_7100d7b394(UnkEntityComponents* self, void* a);
@@ -99,8 +99,8 @@ static inline UnkWeakTarget* Player(UnkPlayerOwner_df492c* self) {
 }
 
 // vtable slot 0xd8: turns the actor (the callers pass true).
-static inline void SetDirection(UnkActor* actor, const UnkVec3f* dir) {
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(actor->vtable[0xd8 / 8])(actor, dir, true);
+static inline void SetDirection(UnkActor* actor, const base::math::Vector3* dir) {
+    reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(actor->vtable[0xd8 / 8])(actor, dir, true);
 }
 
 void fn_7100df492c(void* manager, void* newPlayer, const void* pos, void* dir) {
@@ -125,9 +125,9 @@ void fn_7100df492c(void* manager, void* newPlayer, const void* pos, void* dir) {
                       reinterpret_cast<const UnkStrIdArray&>(s_kinds));
 
     if (UnkActor* player = reinterpret_cast<UnkActor*>(Player(self))) {
-        player->vf_0xd0(static_cast<const UnkVec3f*>(pos), true);
+        player->vf_0xd0(static_cast<const base::math::Vector3*>(pos), true);
         if (dir)
-            SetDirection(reinterpret_cast<UnkActor*>(self->player->target), static_cast<const UnkVec3f*>(dir));
+            SetDirection(reinterpret_cast<UnkActor*>(self->player->target), static_cast<const base::math::Vector3*>(dir));
         fn_7100232864(reinterpret_cast<UnkEntityState*>(Player(self)), true);
     }
     if (UnkWeakTarget* player = Player(self)) {

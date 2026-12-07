@@ -48,13 +48,13 @@ struct UnkAim_b49 {
     UnkAimLink_b49* target;
 };
 
-static inline UnkVec3f Position(UnkCollisionObject* object) {
+static inline base::math::Vector3 Position(UnkCollisionObject* object) {
     base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(object));
-    return UnkVec3f(m.m[3], m.m[7], m.m[11]);
+    return base::math::Vector3(m.m[3], m.m[7], m.m[11]);
 }
 
-UnkVec3f CAimComponent_GetActorTargetPosition(UnkAim_b49* self, UnkAimActor_b49* actor) {
-    UnkVec3f result(0.0f, 0.0f, 0.0f);
+base::math::Vector3 CAimComponent_GetActorTargetPosition(UnkAim_b49* self, UnkAimActor_b49* actor) {
+    base::math::Vector3 result(0.0f, 0.0f, 0.0f);
     if (!actor)
         return result;
     result = actor->transform.GetTranslation();

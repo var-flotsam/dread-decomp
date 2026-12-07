@@ -58,7 +58,7 @@ registers-only or other non-match and goes by `CLAUDE.md`, "Matching standard".
   call: the original's units decide which functions share a file (`tools/tu_map.py`).
 - Clang devirtualizes calls on a polymorphic member object: model it as its own struct and call through a
   pointer.
-- 12-byte result returned in x8: `UnkVec3f` as the return type (its user copy constructor makes it
+- 12-byte result returned in x8: `base::math::Vector3` as the return type (its user copy constructor makes it
   non-trivial).
 - Initializer-list constructor arguments arrive as (x1 pointer, x2 size).
 - A RAII mutex-lock struct fixed register allocation in the sound play functions.

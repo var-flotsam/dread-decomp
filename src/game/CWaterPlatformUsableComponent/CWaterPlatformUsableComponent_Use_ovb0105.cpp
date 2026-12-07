@@ -58,7 +58,7 @@ struct UnkWaterPlatformUsable_b0105 {
     u8 pad_0x0[0x30];
     UnkWaterPlatformOwner_b0105* owner;  // 0x30
     u8 pad_0x38[0x504];
-    UnkVec3f position;  // 0x53c
+    base::math::Vector3 position;  // 0x53c
     f32 height;  // 0x548
     u8 pad_0x54c[0xc];
     u32 field_0x558;
@@ -75,9 +75,9 @@ void fn_7100aa54c0(UnkWaterPlatformUsable_b0105* self) {
         fn_71008640a4(self->owner->collision, &g_unk_71727537e8[0]));
     auto* xform =
         reinterpret_cast<UnkWaterPlatformXform_b0105* (*)(UnkWaterPlatformCollider_b0105*)>(body->vtable[0x70 / 8])(body);
-    self->position = UnkVec3f(xform->x, xform->y, xform->z);
+    self->position = base::math::Vector3(xform->x, xform->y, xform->z);
     UnkWaterPlatformShape_b0105* shape = body->shape;
-    UnkVec3f size = reinterpret_cast<UnkVec3f (*)(UnkWaterPlatformShape_b0105*)>(shape->vtable[0x68 / 8])(shape);
+    base::math::Vector3 size = reinterpret_cast<base::math::Vector3 (*)(UnkWaterPlatformShape_b0105*)>(shape->vtable[0x68 / 8])(shape);
     self->height = size.y;
     self->field_0x5bc = self->field_0x558;
     auto* area = reinterpret_cast<UnkWaterPlatformCollider_b0105*>(

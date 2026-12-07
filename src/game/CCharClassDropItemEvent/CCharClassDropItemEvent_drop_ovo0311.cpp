@@ -49,7 +49,7 @@ struct UnkDropRecord_ovb0267 {
 struct UnkDropAi_ovb0267 {
     u8 pad_0x0[0x15d8];
     bool field_0x15d8;
-    UnkVec3f field_0x15dc;
+    base::math::Vector3 field_0x15dc;
 };
 
 void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) {
@@ -59,13 +59,13 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
     if (!record)
         return;
     UnkDropAi_ovb0267* ai = static_cast<UnkDropAi_ovb0267*>(event->actor->field_0x240);
-    UnkVec3f out(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 out(0.0f, 0.0f, 0.0f);
     if (ai) {
         out.x = ai->field_0x15dc.x;
         out.y = ai->field_0x15dc.y;
         out.z = ai->field_0x15dc.z;
         if (ai->field_0x15d8) {
-            UnkVec3f pos = *reinterpret_cast<const UnkVec3f*>(
+            base::math::Vector3 pos = *reinterpret_cast<const base::math::Vector3*>(
                 fn_7100d7c9f4(reinterpret_cast<UnkPlayer*>(event->actor)));
             if (UnkActor* target = fn_7100d7c990(event->actor))
                 pos.z = target->field_0x64;
@@ -84,15 +84,15 @@ void fn_7100cb5cbc(UnkDropSpawnComp_ovb0096* self, UnkDropEvent_ovb0267* event) 
                         u64 key = node->field_0xe8->Key();
                         found = fn_71011735e8(shape, &key, &m, 0);
                     }
-                    UnkVec3f moved;
-                    UnkVec3f angle;
+                    base::math::Vector3 moved;
+                    base::math::Vector3 angle;
                     if (found) {
                         void* frame = node->field_0xf0;
                         pos.x = m.m[3];
                         pos.y = m.m[7];
                         pos.z = m.m[11];
-                        new (&angle) UnkVec3f(fn_7100076acc(reinterpret_cast<const Transform*>(&m)));
-                        new (&moved) UnkVec3f(fn_710007a450(frame, &angle));
+                        new (&angle) base::math::Vector3(fn_7100076acc(reinterpret_cast<const Transform*>(&m)));
+                        new (&moved) base::math::Vector3(fn_710007a450(frame, &angle));
                         pos.x = moved.x + pos.x;
                         pos.y = moved.y + pos.y;
                         pos.z = moved.z + pos.z;

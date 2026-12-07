@@ -463,10 +463,10 @@ struct UnkView_ovb0014 {
 };
 
 void fn_7100219bcc(UnkRenderManager* self, UnkScreenInfo_ovb0014* info, u32 a, u32 b);
-void fn_71001bad24(UnkCamera_ovb0014* camera, const UnkVec3f* screen, const UnkScreenInfo_ovb0014* info,
-                   UnkVec3f* out);
-void fn_7100149474(UnkSceneObject* object, const UnkVec3f* angle);
-void fn_7100149488(UnkSceneObject* object, const UnkVec3f* scale);
+void fn_71001bad24(UnkCamera_ovb0014* camera, const base::math::Vector3* screen, const UnkScreenInfo_ovb0014* info,
+                   base::math::Vector3* out);
+void fn_7100149474(UnkSceneObject* object, const base::math::Vector3* angle);
+void fn_7100149488(UnkSceneObject* object, const base::math::Vector3* scale);
 
 struct UnkGrabAttack8_ovb0014 {
     u8 pad_0x0[0x6f0];
@@ -474,7 +474,7 @@ struct UnkGrabAttack8_ovb0014 {
     UnkSceneObject* field_0x6f8;
 };
 
-static inline const UnkVec3f* Addr(const UnkVec3f& v) {
+static inline const base::math::Vector3* Addr(const base::math::Vector3& v) {
     return &v;
 }
 
@@ -484,23 +484,23 @@ void fn_710050a1b0(UnkStruct_710050f26c* attack) {
     fn_7100219bcc(g_unk_7101d47300, &info, 0, 0);
     auto* view = reinterpret_cast<UnkView_ovb0014*>(fn_71001fce38(g_unk_7101d47300->field_0x220, 0, 0));
     UnkCamera_ovb0014* camera = view->camera;
-    UnkVec3f screen(info.width * 0.5f, info.height * 0.8f, 0.0f);
-    UnkVec3f position(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 screen(info.width * 0.5f, info.height * 0.8f, 0.0f);
+    base::math::Vector3 position(0.0f, 0.0f, 0.0f);
     fn_71001bad24(camera, &screen, &info, &position);
     // Both effects at that point, facing the camera, at the camera's scale.
     if (UnkSceneObject* effect = self->field_0x6f0) {
-        UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(
+        base::math::Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(
             &static_cast<const base::math::Matrix44&>(fn_7100078314(&camera->field_0x170->transform))));
         fn_7100149474(effect, &angle);
         fn_7100149460(self->field_0x6f0, &position);
-        fn_7100149488(self->field_0x6f0, Addr(UnkVec3f(camera->field_0x84, camera->field_0x84, camera->field_0x84)));
+        fn_7100149488(self->field_0x6f0, Addr(base::math::Vector3(camera->field_0x84, camera->field_0x84, camera->field_0x84)));
     }
     if (UnkSceneObject* effect = self->field_0x6f8) {
-        UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(
+        base::math::Vector3 angle = fn_7100076acc(reinterpret_cast<const Transform*>(
             &static_cast<const base::math::Matrix44&>(fn_7100078314(&camera->field_0x170->transform))));
         fn_7100149474(effect, &angle);
         fn_7100149460(self->field_0x6f8, &position);
-        fn_7100149488(self->field_0x6f8, Addr(UnkVec3f(camera->field_0x84, camera->field_0x84, camera->field_0x84)));
+        fn_7100149488(self->field_0x6f8, Addr(base::math::Vector3(camera->field_0x84, camera->field_0x84, camera->field_0x84)));
     }
 }
 

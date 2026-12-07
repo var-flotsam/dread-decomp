@@ -25,8 +25,8 @@
 using base::global::CStrId;
 
 // The two facings along x.
-extern const UnkVec3f g_unk_7101649308 __attribute__((visibility("hidden")));
-extern const UnkVec3f g_unk_7101649314 __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_7101649308 __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_7101649314 __attribute__((visibility("hidden")));
 
 struct UnkBigFistAction;
 struct UnkBigFistMsg;
@@ -49,7 +49,7 @@ inline const CStrId& FleeId_l3e3ab4() {
 
 // A direction that may be unset: three floats and a flag, cleared as 13 bytes.
 struct UnkOptDir_l3e3ab4 {
-    UnkVec3f value;
+    base::math::Vector3 value;
     bool set;
 
     void Clear() { __builtin_memset(this, 0, 13); }

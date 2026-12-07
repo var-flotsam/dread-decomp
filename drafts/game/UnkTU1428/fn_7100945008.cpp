@@ -7,7 +7,7 @@
 #include "types.h"
 
 struct UnkMorphBallMovement_l949b7c;
-UnkVec3f fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
+base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
 
 struct UnkGravityLink_l945008 {
     u8 pad_0x0[0x10];
@@ -17,7 +17,7 @@ struct UnkGravityLink_l945008 {
 struct UnkGravityBall_l945008 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkVec3f velocity;  // 0x40
+    base::math::Vector3 velocity;  // 0x40
     u8 pad_0x4c[0xf9 - 0x4c];
     u8 field_0xf9;
     u8 pad_0xfa[0x128 - 0xfa];
@@ -25,7 +25,7 @@ struct UnkGravityBall_l945008 {
     u8 pad_0x130[0x1dc - 0x130];
     f32 field_0x1dc;
     u8 pad_0x1e0[0x208 - 0x1e0];
-    UnkVec3f force;  // 0x208
+    base::math::Vector3 force;  // 0x208
     u8 pad_0x214[0x3a8 - 0x214];
     u8 field_0x3a8;
     u8 pad_0x3a9[0x3];
@@ -46,11 +46,11 @@ inline bool IsNearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
 
-inline bool IsNearZero(const UnkVec3f& v) {
+inline bool IsNearZero(const base::math::Vector3& v) {
     return IsNearZero(v.x) && IsNearZero(v.y) && IsNearZero(v.z);
 }
 
-void fn_7100945008(UnkGravityBall_l945008* self, const UnkVec3f* normal) {
+void fn_7100945008(UnkGravityBall_l945008* self, const base::math::Vector3* normal) {
     if (!self->vf_0x180())
         return;
 
@@ -58,7 +58,7 @@ void fn_7100945008(UnkGravityBall_l945008* self, const UnkVec3f* normal) {
     if (!self->field_0x23b2 && self->field_0x23b1 && self->field_0x1dc > 0.0f)
         strength = self->field_0x22b0 * 3700.0f;
 
-    UnkVec3f dir(0.0f, -1.0f, 0.0f);
+    base::math::Vector3 dir(0.0f, -1.0f, 0.0f);
     switch (self->mode) {
     case 2:
     case 4:
@@ -67,9 +67,9 @@ void fn_7100945008(UnkGravityBall_l945008* self, const UnkVec3f* normal) {
         break;
     }
     if (self->mode == 3)
-        dir = UnkVec3f(0.0f, 0.0f, 0.0f);
+        dir = base::math::Vector3(0.0f, 0.0f, 0.0f);
 
-    UnkVec3f force(strength * dir.x, strength * dir.y, strength * dir.z);
+    base::math::Vector3 force(strength * dir.x, strength * dir.y, strength * dir.z);
     if (!self->field_0xf9 && self->contact && self->contact->target &&
         (self->field_0x3a8 || (self->field_0x3ac == 0.0f && !IsNearZero(self->velocity))))
         force = force - *normal * Dot(force, *normal);

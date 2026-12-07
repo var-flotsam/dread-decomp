@@ -17,7 +17,7 @@ struct UnkQuetzoaChargeVec_l643f30 {
 
 // The facing a parameter block carries (its +0x8), and whether it is set.
 struct UnkQuetzoaChargeFacing_l643f30 {
-    UnkVec3f dir;
+    base::math::Vector3 dir;
     bool flag;
 };
 
@@ -42,15 +42,15 @@ void fn_7100643f30(UnkQuetzoaChargeAttack_l643f30* self) {
         return;
     self->origin = Position(owner);
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
-    UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
-    UnkVec3f dir = forward;
+    base::math::Vector3 forward(m.m[2], m.m[6], m.m[10]);
+    base::math::Vector3 dir = forward;
     if (UnkActor* target = fn_7100d7c990(self->owner)) {
         f32 side = (f32)((dir.x > 0.0f) - (dir.x < 0.0f));
         f32 dx = target->field_0x44 - self->origin.x;
         f32 dy = target->field_0x54 - self->origin.y;
         f32 angle = atan2f(dy, dx * side);
         if (angle >= -1.2217305f && angle <= 0.34906584f) {
-            dir = UnkVec3f(cosf(angle) * side, sinf(angle), 0.0f);
+            dir = base::math::Vector3(cosf(angle) * side, sinf(angle), 0.0f);
         }
     }
     UnkParams params;

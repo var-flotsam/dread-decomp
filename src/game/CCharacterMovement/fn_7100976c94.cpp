@@ -50,7 +50,7 @@ struct UnkBox2D_l976c94 {
 // A collision shape (0xc0 bytes) built from a 2D box.
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-bool fn_7100976c94(UnkGrappleTarget* target, const UnkVec3f* pos, u32 value, void* arg, u32 flag, f32 offset) {
+bool fn_7100976c94(UnkGrappleTarget* target, const base::math::Vector3* pos, u32 value, void* arg, u32 flag, f32 offset) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     if (!sub)
         return false;

@@ -24,7 +24,7 @@ struct UnkRockDiverTunable_l6633b8 {
 
 struct UnkRockDiverTrack_l6633b8 {
     UnkRockDiverTunable_l6633b8* tunable;
-    UnkVec3f target;  // 0x8
+    base::math::Vector3 target;  // 0x8
     s32 state;        // 0x14
     f32 radius_sq;    // 0x18
     f32 ratio;        // 0x1c
@@ -34,7 +34,7 @@ struct UnkRockDiverTrack_l6633b8 {
 struct UnkPathPoint_l6633b8;
 struct UnkPathPointVtable_l6633b8 {
     void* slots_0x0[3];
-    const UnkVec3f* (*GetPosition)(UnkPathPoint_l6633b8* self);  // 0x18
+    const base::math::Vector3* (*GetPosition)(UnkPathPoint_l6633b8* self);  // 0x18
 };
 struct UnkPathPoint_l6633b8 {
     UnkPathPointVtable_l6633b8* vtable;
@@ -100,7 +100,7 @@ void fn_71006633b8(UnkRockDiverAI_l6633b8* self) {
         track->radius_sq = radius * radius;
 
         UnkPathPoint_l6633b8* first = path->vtable->GetPoint(path, 0);
-        const UnkVec3f* start = first->vtable->GetPosition(first);
+        const base::math::Vector3* start = first->vtable->GetPosition(first);
         UnkActor* owner = self->owner;
         f32 sx = start->x;
         f32 sy = start->y;

@@ -32,9 +32,9 @@ static inline UnkModelManager* ModelManager() {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
 void fn_71009ce17c(UnkPickable_l9ce17c* self) {
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position(self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64);
-    UnkVec3f rotation(0.0f, 0.0f, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::Vector3 position(self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64);
+    base::math::Vector3 rotation(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
     if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, self->effect, false, true)) {
         fx->vtable->set_position(fx, &position);
         fx->vtable->set_rotation(fx, &rotation);

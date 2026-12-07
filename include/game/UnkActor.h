@@ -13,7 +13,7 @@ struct UnkAttackComponent;
 struct UnkCollisionContainer;
 struct UnkInventory;
 struct UnkPlayerMovementCache;
-struct UnkVec3f;
+namespace base::math { struct Vector3; }
 
 struct UnkActor {
     void** vtable;
@@ -69,8 +69,8 @@ struct UnkActor {
     f32 field_0x37c;     // a radius (fn_710049eb04 adds the two actors')
 
     // vtable slot 0xd0: places the actor at `pos` (the callers pass true).
-    void vf_0xd0(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(const base::math::Vector3* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 static_assert(sizeof(UnkActor) == 0x380, "UnkActor placeholder layout");

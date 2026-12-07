@@ -68,13 +68,13 @@ static inline void InitEntry(UnkSpherePoolEntry* e) {
     fn_710021685c(&e->sphere);
     UnkPoolBox* box = &e->box;
     {
-        UnkVec3f min(0.0f, 0.0f, 0.0f);
-        UnkVec3f max(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 min(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 max(0.0f, 0.0f, 0.0f);
         fn_7100215dcc(box, &min, &max);
     }
     *reinterpret_cast<const char**>(box) = g_unk_7101a20090 + 0x10;
-    UnkVec3f min = box->GetMin();
-    UnkVec3f max = box->GetMax();
+    base::math::Vector3 min = box->GetMin();
+    base::math::Vector3 max = box->GetMax();
     e->cellMin[0] = (s32)(min.x * 10.0f);
     e->cellMin[1] = (s32)(min.y * 10.0f);
     e->cellMin[2] = (s32)(min.z * 10.0f);
@@ -120,18 +120,18 @@ void fn_71001eadd8(UnkSpherePool* self) {
 }
 
 // Extends `box` to hold `p`.
-static inline void Extend(UnkPoolBox* box, const UnkVec3f& p) {
+static inline void Extend(UnkPoolBox* box, const base::math::Vector3& p) {
     {
-        UnkVec3f m;
-        UnkVec3f cur = box->GetMin();
+        base::math::Vector3 m;
+        base::math::Vector3 cur = box->GetMin();
         m.x = cur.x < p.x ? cur.x : p.x;
         m.y = cur.y < p.y ? cur.y : p.y;
         m.z = cur.z < p.z ? cur.z : p.z;
         box->SetMin(&m);
     }
     {
-        UnkVec3f m;
-        UnkVec3f cur = box->GetMax();
+        base::math::Vector3 m;
+        base::math::Vector3 cur = box->GetMax();
         m.x = cur.x > p.x ? cur.x : p.x;
         m.y = cur.y > p.y ? cur.y : p.y;
         m.z = cur.z > p.z ? cur.z : p.z;
@@ -142,8 +142,8 @@ static inline void Extend(UnkPoolBox* box, const UnkVec3f& p) {
 // A node whose bounds are its origin and seven more points.
 struct UnkBoundsNode {
     u8 unk_0x0[0xa4];
-    UnkVec3f origin;     // 0xa4
-    UnkVec3f points[7];  // 0xb0
+    base::math::Vector3 origin;     // 0xa4
+    base::math::Vector3 points[7];  // 0xb0
 };
 
 // Sets `box` to the bounds of every point of every node in `list` (left as it is when the list is

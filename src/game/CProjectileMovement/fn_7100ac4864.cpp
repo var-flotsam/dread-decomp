@@ -39,18 +39,18 @@ struct UnkHitOwner_lac4864 {
     u8 pad_0x2f0[0xc0];
     bool moved;  // 0x3b0
 
-    UnkVec3f Position() const { return UnkVec3f(transform[0][3], transform[1][3], transform[2][3]); }
+    base::math::Vector3 Position() const { return base::math::Vector3(transform[0][3], transform[1][3], transform[2][3]); }
 };
 
 struct UnkHitListener_lac4864 {
     void** vtable;
 
-    void vf_0x160(u32 id, const UnkVec3f& pos, UnkHitActor_lac4864* other, void* extra) {
-        reinterpret_cast<void (*)(UnkHitListener_lac4864*, u32, const UnkVec3f*, UnkHitActor_lac4864*, void*)>(
+    void vf_0x160(u32 id, const base::math::Vector3& pos, UnkHitActor_lac4864* other, void* extra) {
+        reinterpret_cast<void (*)(UnkHitListener_lac4864*, u32, const base::math::Vector3*, UnkHitActor_lac4864*, void*)>(
             vtable[0x160 / 8])(this, id, &pos, other, extra);
     }
-    void vf_0x168(u32 id, const UnkVec3f& pos, UnkHitActor_lac4864* other, void* extra) {
-        reinterpret_cast<void (*)(UnkHitListener_lac4864*, u32, const UnkVec3f*, UnkHitActor_lac4864*, void*)>(
+    void vf_0x168(u32 id, const base::math::Vector3& pos, UnkHitActor_lac4864* other, void* extra) {
+        reinterpret_cast<void (*)(UnkHitListener_lac4864*, u32, const base::math::Vector3*, UnkHitActor_lac4864*, void*)>(
             vtable[0x168 / 8])(this, id, &pos, other, extra);
     }
 };
@@ -65,15 +65,15 @@ struct UnkHitDef_lac4864 {
     bool sync_owner;  // 0xec
 };
 
-static inline UnkVec3f* Ptr(const UnkVec3f& v) { return const_cast<UnkVec3f*>(&v); }
+static inline base::math::Vector3* Ptr(const base::math::Vector3& v) { return const_cast<base::math::Vector3*>(&v); }
 
 struct UnkProjectileHit_lac4864 {
     void** vtable;
     u8 pad_0x8[0x28];
     UnkHitOwner_lac4864* owner;  // 0x30
     u8 pad_0x38[0x37c];
-    UnkVec3f position;   // 0x3b4
-    UnkVec3f direction;  // 0x3c0
+    base::math::Vector3 position;   // 0x3b4
+    base::math::Vector3 direction;  // 0x3c0
     u8 pad_0x3cc[0x30];
     u32 flags;  // 0x3fc
     u8 pad_0x400[0xd0];
@@ -87,16 +87,16 @@ struct UnkProjectileHit_lac4864 {
     UnkHitDef_lac4864* def;  // 0x5c8
 
     void* vf_0x2d8() { return reinterpret_cast<void* (*)(UnkProjectileHit_lac4864*)>(vtable[0x2d8 / 8])(this); }
-    void vf_0x348(UnkVec3f* at, UnkVec3f* angle, const void* a, const void* b) {
-        reinterpret_cast<void (*)(UnkProjectileHit_lac4864*, UnkVec3f*, UnkVec3f*, const void*, const void*)>(
+    void vf_0x348(base::math::Vector3* at, base::math::Vector3* angle, const void* a, const void* b) {
+        reinterpret_cast<void (*)(UnkProjectileHit_lac4864*, base::math::Vector3*, base::math::Vector3*, const void*, const void*)>(
             vtable[0x348 / 8])(this, at, angle, a, b);
     }
-    void vf_0x350(UnkVec3f* at, UnkVec3f* angle) {
-        reinterpret_cast<void (*)(UnkProjectileHit_lac4864*, UnkVec3f*, UnkVec3f*)>(vtable[0x350 / 8])(this, at,
+    void vf_0x350(base::math::Vector3* at, base::math::Vector3* angle) {
+        reinterpret_cast<void (*)(UnkProjectileHit_lac4864*, base::math::Vector3*, base::math::Vector3*)>(vtable[0x350 / 8])(this, at,
                                                                                                        angle);
     }
 
-    UnkVec3f Angles() { return ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(direction); }
+    base::math::Vector3 Angles() { return ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(direction); }
 
     void SyncOwner() {
         if (!def->sync_owner)

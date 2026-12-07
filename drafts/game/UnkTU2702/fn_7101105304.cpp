@@ -114,9 +114,9 @@ bool fn_7101105304(UnkEventSelf_b0143* event_self, CStrId* id, f32 chance, bool 
     if (check_side) {
         UnkOwner_l105304* owner = self->owner;
         f32 direction = owner->params->direction;
-        UnkVec3f target_pos;
+        base::math::Vector3 target_pos;
         target_pos = other->xform.GetTranslation();
-        UnkVec3f owner_pos;
+        base::math::Vector3 owner_pos;
         owner_pos = owner->xform.GetTranslation();
         f32 facing = owner->xform.GetAngle().y;
         ok = (direction > 0 && facing > 0 && target_pos.x > owner_pos.x) ||

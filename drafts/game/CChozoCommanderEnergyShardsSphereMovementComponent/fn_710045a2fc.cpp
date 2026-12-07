@@ -111,12 +111,12 @@ void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
         fn_7100a2cb7c(timeline, &g_unk_7101649728, &mask.id, false, -1.0f);
     }
 
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     pos = reinterpret_cast<const Transform*>(self->owner->field_0x38)->GetTranslation();
     if (self->angle == 0.0f) {
         UnkActor* target = fn_7100d7c990(self->owner);
-        UnkVec3f target_pos(target->field_0x44, target->field_0x54, target->field_0x64);
-        UnkVec3f dir = Normalized(target_pos - pos);
+        base::math::Vector3 target_pos(target->field_0x44, target->field_0x54, target->field_0x64);
+        base::math::Vector3 dir = Normalized(target_pos - pos);
         self->angle = atan2f(dir.y, dir.x);
     }
 
@@ -147,7 +147,7 @@ void fn_710045a2fc(UnkSphereMovement_l45a2fc* self) {
             if (self->char_class->place_spread > 0.0f) {
                 f32 radius = Clamp(self->char_class->place_spread, 0.0f, self->radius);
                 f32 t = RandUnit();
-                UnkVec3f offset(radius * (c * t), radius * (s * t), radius * (0.0f * t));
+                base::math::Vector3 offset(radius * (c * t), radius * (s * t), radius * (0.0f * t));
                 pos = pos + offset;
             }
             reinterpret_cast<UnkActor*>(handle->target)->vf_0xd0(&pos, true);

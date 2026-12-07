@@ -7,7 +7,7 @@
 
 struct UnkMat4f;
 void fn_7100a48fe0(void* self, f32 angle, f32 a, f32 b, const base::math::CVector2D* dir);
-extern const UnkVec3f g_unk_710164ae30 __attribute__((visibility("hidden")));
+extern const base::math::Vector3 g_unk_710164ae30 __attribute__((visibility("hidden")));
 
 struct UnkFanNode {
     u8 pad_0x0[0x38];
@@ -21,7 +21,7 @@ struct UnkFanComponent {
     f32 field_0xac0;
     u8 pad_0xac4[0xacc - 0xac4];
     f32 field_0xacc;
-    UnkVec3f field_0xad0;
+    base::math::Vector3 field_0xad0;
 };
 static_assert(__builtin_offsetof(UnkFanComponent, field_0xad0) == 0xad0, "layout");
 static_assert(__builtin_offsetof(UnkFanNode, xform_0x38.flags) == 0x90, "layout");
@@ -35,8 +35,8 @@ void fn_710087f018(UnkFanComponent* self) {
     base::math::Matrix44 rot = MakeRotationMatrixZ(angle);
     base::math::CVector2D proj;
     {
-        UnkVec3f half;
-        UnkVec3f dir = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &g_unk_710164ae30);
+        base::math::Vector3 half;
+        base::math::Vector3 dir = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &g_unk_710164ae30);
         f32 s = self->field_0xac0;
         f32 x = s * dir.x;
         f32 y = s * dir.y;
@@ -46,7 +46,7 @@ void fn_710087f018(UnkFanComponent* self) {
         half.z = z * 0.5f;
         fn_710007b430(&proj, reinterpret_cast<const base::math::CVector3D*>(&half));
     }
-    UnkVec3f moved = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &g_unk_710164ae30);
+    base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &g_unk_710164ae30);
     self->field_0xad0 = moved;
     fn_7100a48fe0(self, angle, self->field_0xac0, self->field_0xacc, &proj);
 }

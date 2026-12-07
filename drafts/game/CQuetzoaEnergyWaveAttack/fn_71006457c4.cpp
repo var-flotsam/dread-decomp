@@ -149,7 +149,7 @@ struct UnkWaveCircle_l6457c4 {
 bool fn_71006457c4(UnkEnergyWaveAttack_ovb0102* attack, const UnkVec3_ovb0102* pos, const UnkVec3_ovb0102* dir) {
     UnkWaveAttack_l6457c4* self = reinterpret_cast<UnkWaveAttack_l6457c4*>(attack);
     f32 sign = (f32)((dir->x > 0.0f) - (dir->x < 0.0f));
-    UnkVec3f start(pos->x + sign * 115.0f, pos->y + 20.0f, pos->z + 0.0f);
+    base::math::Vector3 start(pos->x + sign * 115.0f, pos->y + 20.0f, pos->z + 0.0f);
 
     UnkGameManagerSub_0x608* scenario = g_unk_7101d47310->field_0x608;
     UnkTree* tree = scenario ? static_cast<UnkTree*>(scenario->field_0x820) : nullptr;

@@ -111,7 +111,7 @@ struct UnkGroundMovement_l0cb540 {
     u8 pad_0x1c11[7];
     UnkGroundConfig_l0cb540* config;  // 0x1c18
 
-    UnkVec3f vf_0x1a8() { return reinterpret_cast<UnkVec3f (*)(UnkGroundMovement_l0cb540*)>(vtable[0x1a8 / 8])(this); }
+    base::math::Vector3 vf_0x1a8() { return reinterpret_cast<base::math::Vector3 (*)(UnkGroundMovement_l0cb540*)>(vtable[0x1a8 / 8])(this); }
     void vf_0x218(const void* hit) {
         reinterpret_cast<void (*)(UnkGroundMovement_l0cb540*, const void*)>(vtable[0x218 / 8])(this, hit);
     }
@@ -155,7 +155,7 @@ void fn_71010cb540(UnkGroundMovement_l0cb540* self, UnkMoveHitList_ovb0021* hits
     UnkCharacterMovement* movement = context->movement;
     u32 mask = self->mask;
     const CVector3D* pos = &state->pos;
-    UnkVec3f dir = self->vf_0x1a8();
+    base::math::Vector3 dir = self->vf_0x1a8();
     if (fn_7100977e50(movement, -0.3f, self->config->probe_extra, FLT_MAX, 0.0f, mask, pos, nullptr,
                       reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<const CVector3D*>(&dir)) &&
         self->probe_ground) {

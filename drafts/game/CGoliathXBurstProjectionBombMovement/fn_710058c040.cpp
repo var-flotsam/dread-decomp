@@ -14,9 +14,9 @@ struct UnkSegmentHit_l58c040 {
     UnkRefObject* collider;
     UnkRefObject* shape;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;  // 0x2c
+    base::math::Vector3 point;
+    base::math::Vector3 field_0x20;
+    base::math::Vector3 normal;  // 0x2c
     u32 field_0x38;
     u32 flags;  // 0x3c: bit 4, the normal is set
     u32 field_0x40;
@@ -36,13 +36,13 @@ struct UnkSegmentHit_l58c040 {
     }
 };
 
-bool fn_7100d5b268(void* tracker, u32 mask, const UnkVec3f* from, const UnkVec3f* to, UnkSegmentHit_l58c040* hit,
+bool fn_7100d5b268(void* tracker, u32 mask, const base::math::Vector3* from, const base::math::Vector3* to, UnkSegmentHit_l58c040* hit,
                    bool a, bool b);
 
 struct UnkBombMovement_ovb0078;
 struct UnkBombActor_ovb0078;
-void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBombActor_ovb0078* actor, UnkVec3f* pos,
-                   UnkVec3f* offset);
+void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBombActor_ovb0078* actor, base::math::Vector3* pos,
+                   base::math::Vector3* offset);
 
 struct UnkContactSource_l58c040 {
     u8 pad_0x0[0x10];
@@ -56,7 +56,7 @@ struct UnkContact_l58c040 {
     u8 pad_0xfa[0x2e];
     UnkContactSource_l58c040* source;  // 0x128
     u8 pad_0x130[0x24];
-    UnkVec3f normal;  // 0x154
+    base::math::Vector3 normal;  // 0x154
 };
 
 // The actor's motion: the direction it moves in, in the plane.
@@ -91,9 +91,9 @@ struct UnkGoliathBombMovement_l58c040 {
 
 static inline f32 Sign(f32 v) { return (v > 0.0f) - (v < 0.0f); }
 
-void fn_710058c040(UnkGoliathBombMovement_l58c040* self, UnkBombActor_l58c040* actor, UnkVec3f* pos,
-                   UnkVec3f* rotation) {
-    *pos = UnkVec3f(actor->x, actor->y, actor->z);
+void fn_710058c040(UnkGoliathBombMovement_l58c040* self, UnkBombActor_l58c040* actor, base::math::Vector3* pos,
+                   base::math::Vector3* rotation) {
+    *pos = base::math::Vector3(actor->x, actor->y, actor->z);
     UnkContact_l58c040* contact = actor ? actor->contact : nullptr;
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     void* tracker = sub ? sub->field_0x820 : nullptr;
@@ -101,9 +101,9 @@ void fn_710058c040(UnkGoliathBombMovement_l58c040* self, UnkBombActor_l58c040* a
     UnkMotion_l58c040* motion = actor ? actor->motion : nullptr;
 
     UnkSegmentHit_l58c040 hit;
-    const UnkVec3f* normal = nullptr;
+    const base::math::Vector3* normal = nullptr;
     if (motion && (motion->dir_x != 0.0f || motion->dir_y != 0.0f)) {
-        UnkVec3f to(size * motion->dir_x + pos->x, size * motion->dir_y + pos->y, size * 0.0f + pos->z);
+        base::math::Vector3 to(size * motion->dir_x + pos->x, size * motion->dir_y + pos->y, size * 0.0f + pos->z);
         if (fn_7100d5b268(tracker, 9, pos, &to, &hit, true, true) && (hit.flags & 0x10))
             normal = &hit.normal;
     }
@@ -111,14 +111,14 @@ void fn_710058c040(UnkGoliathBombMovement_l58c040* self, UnkBombActor_l58c040* a
         if (contact && !contact->field_0xf9 && contact->source && contact->source->field_0x10) {
             normal = &contact->normal;
         } else {
-            static const UnkVec3f across(size, 0.0f, 0.0f);
-            static const UnkVec3f down(0.0f, size, 0.0f);
-            UnkVec3f from(pos->x - across.x, pos->y - across.y, pos->z - across.z);
-            UnkVec3f to(pos->x + across.x, pos->y + across.y, pos->z + across.z);
+            static const base::math::Vector3 across(size, 0.0f, 0.0f);
+            static const base::math::Vector3 down(0.0f, size, 0.0f);
+            base::math::Vector3 from(pos->x - across.x, pos->y - across.y, pos->z - across.z);
+            base::math::Vector3 to(pos->x + across.x, pos->y + across.y, pos->z + across.z);
             bool found = fn_7100d5b268(tracker, 9, &from, &to, &hit, true, true);
             if (!found) {
-                from = UnkVec3f(pos->x - down.x, pos->y - down.y, pos->z - down.z);
-                to = UnkVec3f(pos->x + down.x, pos->y + down.y, pos->z + down.z);
+                from = base::math::Vector3(pos->x - down.x, pos->y - down.y, pos->z - down.z);
+                to = base::math::Vector3(pos->x + down.x, pos->y + down.y, pos->z + down.z);
                 found = fn_7100d5b268(tracker, 9, &from, &to, &hit, true, true);
             }
             if (found && (hit.flags & 0x10))
@@ -153,8 +153,8 @@ void fn_710058c040(UnkGoliathBombMovement_l58c040* self, UnkBombActor_l58c040* a
         cosine = !(cosine >= 1.0f) ? cosine : 1.0f;
         cosine = !(cosine < -1.0f) ? cosine : -1.0f;
         f32 angle = acosf(cosine);
-        *rotation = UnkVec3f(0.0f, 0.0f, -(angle * Sign(nx)));
+        *rotation = base::math::Vector3(0.0f, 0.0f, -(angle * Sign(nx)));
     } else {
-        *rotation = UnkVec3f(0.0f, 0.0f, 0.0f);
+        *rotation = base::math::Vector3(0.0f, 0.0f, 0.0f);
     }
 }

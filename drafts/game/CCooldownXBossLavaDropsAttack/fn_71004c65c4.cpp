@@ -114,7 +114,7 @@ UnkLavaDropsPattern_l4c65c4* fn_71004ae918(void* patterns, u32 id);
 struct UnkLavaDropsSetup_l4c65c4 {
     u32 pattern;  // 0x0
     u8 pad_0x4[0xcc];
-    UnkVec3f position;  // 0xd0
+    base::math::Vector3 position;  // 0xd0
 };
 
 struct UnkLavaDropsAI_l4c65c4 {
@@ -129,7 +129,7 @@ struct UnkLavaDropsAttack_l4c65c4 {
     UnkLavaDropsMachine_l4c65c4 machine;  // 0x68
     void* patterns;  // 0x118
     u8 pad_0x120[0x1d0];
-    UnkVec3f position;  // 0x2f0
+    base::math::Vector3 position;  // 0x2f0
     u32 field_0x2fc;
     u32 field_0x300;
     u8 pad_0x304[0x4];

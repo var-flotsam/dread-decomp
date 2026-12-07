@@ -80,7 +80,7 @@ struct UnkTrigger_la5ebf8 {
     bool enabled;  // 0x202
     u8 pad_0x203[0x240 - 0x203];
     bool has_player;                    // 0x240
-    UnkVec3f player_pos;                // 0x244
+    base::math::Vector3 player_pos;                // 0x244
     UnkTriggerTimer_la5ebf8** timers;   // 0x250
     u32 timer_count;                    // 0x258
 };
@@ -138,7 +138,7 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
     UnkTriggerPlayer_la5ebf8* player = reinterpret_cast<UnkTriggerPlayer_la5ebf8*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         self->has_player = true;
-        self->player_pos = UnkVec3f(player->x, player->y, player->z);
+        self->player_pos = base::math::Vector3(player->x, player->y, player->z);
     } else {
         self->has_player = false;
     }
@@ -157,5 +157,5 @@ void fn_7100a5ebf8(UnkTrigger_la5ebf8* self) {
     }
     fn_7100a5ee80(reinterpret_cast<UnkTriggerComponent_ovb0067*>(self), 4,
                   reinterpret_cast<UnkTriggerActor_ovb0067*>(self->owner),
-                  reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790));
+                  reinterpret_cast<const base::math::Vector3*>(&g_unk_7101647790));
 }

@@ -55,7 +55,7 @@ void fn_710058b4ac(UnkBurstBombMovement_b60* self);
 
 extern u64 g_unk_7101649fd0;  // timeline id: a single bomb
 extern u64 g_unk_7101649fd8;  // the owner's launch node
-extern UnkVec3f g_unk_7101649fe0;  // offset from that node
+extern base::math::Vector3 g_unk_7101649fe0;  // offset from that node
 extern u64 g_unk_7101649ff0;  // timeline id: bombs set off (single)
 extern u64 g_unk_7101649ff8;  // timeline id: bombs set off (line)
 extern CStrId g_unk_71726e55b0 __attribute__((visibility("hidden")));  // the bomb's actor definition
@@ -211,7 +211,7 @@ static inline void PushBack(UnkBombList_l584ab8* list, WeakHandle* handle) {
 
 // Adds a spawned bomb to the list and puts it at `pos`; returns its movement, or null.
 static inline UnkBombMovement_l584ab8* Launch(UnkBombsAttack_l584ab8* self, WeakHandle* handle,
-                                              const UnkVec3f* pos) {
+                                              const base::math::Vector3* pos) {
     PushBack(&self->bombs, handle);
     UnkActor* bomb = reinterpret_cast<UnkActor*>(handle->target);
     bomb->vf_0xd0(pos, true);
@@ -248,7 +248,7 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     }
 
     UnkActor* owner = self->owner;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     base::math::Matrix44 node;
     for (s32 i = 0; i < 16; ++i)
         node.m[i] = 0.0f;
@@ -257,9 +257,9 @@ void fn_7100584ab8(UnkBombsAttack_l584ab8* self) {
     node.m[5] = 1.0f;
     node.m[0] = 1.0f;
     if (fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), &g_unk_7101649fd8, &node, 0)) {
-        pos = UnkVec3f(node.m[3], node.m[7], node.m[11]);
+        pos = base::math::Vector3(node.m[3], node.m[7], node.m[11]);
         // The offset turned by the node's rotation.
-        UnkVec3f offset = TransformPointByMatrixWithPerspectiveDivide(
+        base::math::Vector3 offset = TransformPointByMatrixWithPerspectiveDivide(
             reinterpret_cast<const UnkMat4f*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&node)))),
             &g_unk_7101649fe0);
         pos.x = offset.x + pos.x;

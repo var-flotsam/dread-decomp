@@ -32,7 +32,7 @@ struct UnkParticleStream_18f654 {
 struct UnkParticleVertex_18f654 {
     f32 pos[3];
     f32 uv[2];       // 0xc
-    UnkVec3f color;  // 0x14
+    base::math::Vector3 color;  // 0x14
     f32 alpha;       // 0x20
 };
 static_assert(sizeof(UnkParticleVertex_18f654) == 0x24, "vertex size");
@@ -47,7 +47,7 @@ struct UnkQuadEmitter_18f654 {
     u8 pad_0xe0[0x10];
     UnkParticleStream_18f654<CVector3D> sizeB;  // 0xf0
     u8 pad_0x108[0x38];
-    UnkVec3f color;  // 0x140
+    base::math::Vector3 color;  // 0x140
     u8 pad_0x14c[0x1c];
     UnkParticleStream_18f654<f32> alpha;  // 0x168
     u8 pad_0x178[0x10];
@@ -118,11 +118,11 @@ static inline void SetPosition(UnkParticleVertex_18f654* vertex, const CVector3D
     vertex->pos[2] = offset.z + p->z;
 }
 
-void fn_710018ec78(UnkQuadEmitter_18f654* self, const UnkVec3f* direction) {
+void fn_710018ec78(UnkQuadEmitter_18f654* self, const base::math::Vector3* direction) {
     UnkParticleVertex_18f654* out = (UnkParticleVertex_18f654*)g_unk_716e34c3d0;
     CVector3D side = MakeVector(1.0f, 0.0f, 0.0f);
     CVector3D fwd = MakeVector(0.0f, 1.0f, 0.0f);
-    UnkVec3f dir = *direction;
+    base::math::Vector3 dir =*direction;
     if (!self->worldSpace) {
         dir = TransformDirectionByMatrix3x3(self->transform, dir);
         f32 inv = InvLengthEps(dir);

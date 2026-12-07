@@ -73,7 +73,7 @@ void fn_7100572a68(UnkEmmyBehavior_b0258p* self) {
     f32 tx = scale * g_vector3d_one.x;
     f32 ty = scale * g_vector3d_one.y;
     f32 tz = scale * g_vector3d_one.z;
-    UnkVec3f v;
+    base::math::Vector3 v;
     v.x = tx * 0.02f;
     v.y = ty * 0.02f;
     v.z = tz * 0.02f;

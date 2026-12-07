@@ -223,7 +223,7 @@ struct UnkBurstAim_ovb0135 {
 };
 struct UnkBurstAimPoint_ovb0135 {
     u8 pad_0x0[0x14];
-    UnkVec3f pos;  // 0x14
+    base::math::Vector3 pos;  // 0x14
 };
 
 // Places the beam effect (fn_7101152b90, switched on when off) at the point's x and y and the beam node's
@@ -259,9 +259,9 @@ void fn_710042995c(UnkBurstAim_ovb0135* self, const UnkBurstAimPoint_ovb0135* po
     f32 ny = ay * inv;
     if (!fx->active)
         fn_7101152c0c(model, fx, 1, 1);
-    UnkVec3f pos = point->pos;
+    base::math::Vector3 pos = point->pos;
     __builtin_memcpy(&pos.z, &z, 4);
     fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(fx), &pos);
-    UnkVec3f angle(0.0f, 0.0f, atan2f(ny, nx) + 1.5707964f);
+    base::math::Vector3 angle(0.0f, 0.0f, atan2f(ny, nx) + 1.5707964f);
     fn_7100146d98(reinterpret_cast<UnkFxObject_ovb0041*>(fx), &angle);
 }

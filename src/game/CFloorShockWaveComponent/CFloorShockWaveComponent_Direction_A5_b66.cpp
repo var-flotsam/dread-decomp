@@ -19,14 +19,14 @@ struct UnkFloorShockWave_A5_b66 {
     UnkFloorShockWaveLink_A5_b66* link;  // 0x1c8
 };
 
-UnkVec3f fn_71007e6ce0(UnkFloorShockWave_A5_b66* self) {
-    UnkVec3f dir(0.0f, 0.0f, 0.0f);
+base::math::Vector3 fn_71007e6ce0(UnkFloorShockWave_A5_b66* self) {
+    base::math::Vector3 dir(0.0f, 0.0f, 0.0f);
     bool positive = true;
     if (self->link) {
         if (UnkFloorShockWaveTarget_A5_b66* target = self->link->target)
             positive = target->xform.GetAngle().y > 0.0f;
     }
     f32 x = positive ? 1.0f : -1.0f;
-    dir = UnkVec3f(x, 0.0f, 0.0f);
+    dir = base::math::Vector3(x, 0.0f, 0.0f);
     return dir;
 }

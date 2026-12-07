@@ -12,7 +12,7 @@ struct UnkPathNode_ovb0262s {
     virtual const base::reflection::CClass* vf_0x0() const;
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const UnkVec3f* vf_0x18();
+    virtual const base::math::Vector3* vf_0x18();
     u8 pad_0x8[0x12];
     s16 field_0x1a;
     u8 pad_0x1c[0x1a];
@@ -65,8 +65,8 @@ bool fn_71007080dc(void* self_) {
         return false;
     if (node->field_0x1a == -1 || node->field_0x36 == -1 || !node->field_0x64)
         return false;
-    const UnkVec3f* a = first->vf_0x30(0)->vf_0x30(first_count - 1)->vf_0x18();
-    const UnkVec3f* b = second->vf_0x30(0)->vf_0x30(second_count - 1)->vf_0x18();
+    const base::math::Vector3* a = first->vf_0x30(0)->vf_0x30(first_count - 1)->vf_0x18();
+    const base::math::Vector3* b = second->vf_0x30(0)->vf_0x30(second_count - 1)->vf_0x18();
     f32 dx = a->x - b->x;
     f32 dy = a->y - b->y;
     f32 sum = dx * dx + dy * dy;

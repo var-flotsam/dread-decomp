@@ -106,7 +106,7 @@ struct UnkSwarmMember_l73f888 {
     bool field_0x68;
     bool changing_group;  // 0x69
     u8 pad_0x6a[6];
-    UnkVec3f velocity;  // 0x70
+    base::math::Vector3 velocity;  // 0x70
     u8 pad_0x7c[0xc];
     CVector3D heading;  // 0x88
     CVector3D side;  // 0x94
@@ -277,7 +277,7 @@ void fn_710073f888(UnkFlockingSwarm_l73f888* self) {
         member->lateral = lateral;
         member->side = {-dir.y, dir.x, 0.0f};
         fn_7100745f10(member, next->field_0x14);
-        member->velocity = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+        member->velocity = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
 
         CVector2D dir2;
         fn_710007b430(&dir2, &dir);

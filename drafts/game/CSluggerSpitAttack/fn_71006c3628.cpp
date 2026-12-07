@@ -42,8 +42,8 @@ struct UnkSluggerTrackLink_l6c3628 {
 struct UnkSluggerSpitAttack_l6c3628;
 struct UnkSluggerSpitAttackVtable_l6c3628 {
     u8 pad_0x0[0xe8];
-    void (*Apply)(UnkSluggerSpitAttack_l6c3628* self, UnkVec3f* position, UnkVec3f* direction, f32 a, f32 b,
-                  UnkVec3f* out);
+    void (*Apply)(UnkSluggerSpitAttack_l6c3628* self, base::math::Vector3* position, base::math::Vector3* direction, f32 a, f32 b,
+                  base::math::Vector3* out);
 };
 
 struct UnkSluggerSpitAttack_l6c3628 {
@@ -52,9 +52,9 @@ struct UnkSluggerSpitAttack_l6c3628 {
     u8 pad_0x10[0x18];
     UnkSluggerParams_l6c3628* params;  // 0x28
     u8 pad_0x30[0x2c];
-    UnkVec3f field_0x5c;
-    UnkVec3f field_0x68;
-    UnkVec3f field_0x74;
+    base::math::Vector3 field_0x5c;
+    base::math::Vector3 field_0x68;
+    base::math::Vector3 field_0x74;
     bool turning;  // 0x80
     u8 pad_0x81[7];
     UnkSluggerTrackLink_l6c3628* track;  // 0x88
@@ -63,16 +63,16 @@ struct UnkSluggerSpitAttack_l6c3628 {
     f32 angle;         // 0xd4
     f32 field_0xd8;
     f32 field_0xdc;
-    UnkVec3f field_0xe0;
+    base::math::Vector3 field_0xe0;
 };
 static_assert(__builtin_offsetof(UnkSluggerSpitAttack_l6c3628, target_angle) == 0xd0, "target_angle");
 static_assert(__builtin_offsetof(UnkSluggerSpitAttack_l6c3628, field_0xe0) == 0xe0, "field_0xe0");
 
 struct UnkActor;
 struct UnkSluggerSpitAttack_b46a2;
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, UnkVec3f* angles);
-UnkVec3f fn_71006c12e8(UnkSluggerSpitAttack_l6c3628* self, const UnkVec3f& angles);
-void fn_71006c20cc(UnkSluggerSpitAttack_l6c3628* self, const UnkVec3f& angles, UnkVec3f* direction, f32* target_angle,
+void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, base::math::Vector3* angles);
+base::math::Vector3 fn_71006c12e8(UnkSluggerSpitAttack_l6c3628* self, const base::math::Vector3& angles);
+void fn_71006c20cc(UnkSluggerSpitAttack_l6c3628* self, const base::math::Vector3& angles, base::math::Vector3* direction, f32* target_angle,
                    f32* a, f32* b);
 
 // The owner aims while busy, or while its AI's timer is below the attack's limit.
@@ -87,7 +87,7 @@ void fn_71006c3628(UnkSluggerSpitAttack_l6c3628* self) {
     if (!CanAim(self))
         return;
     UnkSluggerOwner_l6c3628*& owner = self->owner;
-    UnkVec3f angles = owner->xform.GetAngle();
+    base::math::Vector3 angles = owner->xform.GetAngle();
     fn_71006c0e38(reinterpret_cast<UnkSluggerSpitAttack_b46a2*>(self), 1, &angles);
     if (self->turning) {
         const f32 max_turn = 0.2617994f;

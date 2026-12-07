@@ -66,7 +66,7 @@ struct UnkFlyingPathParams_l387b8c {
     bool has_0xa8;  // 0xb8
     UnkTwoWords_l387b8c field_0xc0;
     bool has_0xc0;  // 0xd0
-    CRntVector<UnkVec3f> path;  // 0xd8
+    CRntVector<base::math::Vector3> path;  // 0xd8
     bool has_path;  // 0x100
     u8 field_0x101;
     bool has_0x101;
@@ -89,7 +89,7 @@ static inline void Merge(T& value, bool& has, const T& other_value, const bool& 
     }
 }
 
-static inline void Assign(CRntVector<UnkVec3f>* self, const CRntVector<UnkVec3f>* other) {
+static inline void Assign(CRntVector<base::math::Vector3>* self, const CRntVector<base::math::Vector3>* other) {
     fn_71000cbcf0(reinterpret_cast<UnkCopiedVector<UnkThreeWords>*>(self),
                   reinterpret_cast<const UnkCopiedVector<UnkThreeWords>*>(other));
 }
@@ -149,13 +149,13 @@ void fn_7100387b8c(UnkFlyingPathParams_l387b8c* self, const UnkFlyingPathParams_
     Merge(self->field_0xc0, self->has_0xc0, other->field_0xc0, other->has_0xc0);
 
     // The path goes through a local copy: fetched when the source has one, then set from a copy of it.
-    CRntVector<UnkVec3f> path(0xf);
+    CRntVector<base::math::Vector3> path(0xf);
     if (other->has_path) {
         Assign(&path, &other->path);
         if (other->has_path) {
             // Built in place by the array's out-of-line copy constructor.
-            alignas(CRntVector<UnkVec3f>) u8 storage[sizeof(CRntVector<UnkVec3f>)];
-            auto* value = reinterpret_cast<CRntVector<UnkVec3f>*>(storage);
+            alignas(CRntVector<base::math::Vector3>) u8 storage[sizeof(CRntVector<base::math::Vector3>)];
+            auto* value = reinterpret_cast<CRntVector<base::math::Vector3>*>(storage);
             fn_71000cbae4(reinterpret_cast<UnkPart48*>(value), reinterpret_cast<const UnkPart48*>(&path));
             Assign(&self->path, value);
             self->has_path = true;

@@ -71,12 +71,12 @@ struct UnkPlayerInfoEffect_lf0dac0 {
     bool active;          // 0x104
     u8 pad_0x105[3];
     f32 time;             // 0x108
-    UnkVec3f pos;         // 0x10c
+    base::math::Vector3 pos;         // 0x10c
     f32 field_0x118;
     f32 field_0x11c;
     f32 field_0x120;
     f32 field_0x124;
-    UnkVec3f field_0x128;
+    base::math::Vector3 field_0x128;
     u8 pad_0x134[4];
     void* source;         // 0x138
     u8 pad_0x140[0x120];
@@ -88,8 +88,8 @@ static inline bool IsPlaying(const UnkHandle& h) {
     return h.Get() != g_unk_7101d586c0.Get();
 }
 
-void CPlayerInfo_ActivateWithLoopingRumble(UnkPlayerInfoEffect_lf0dac0* self, const UnkVec3f* pos, f32 a, f32 b, f32 c, f32 d,
-                   const UnkVec3f* other, void* source) {
+void CPlayerInfo_ActivateWithLoopingRumble(UnkPlayerInfoEffect_lf0dac0* self, const base::math::Vector3* pos, f32 a, f32 b, f32 c, f32 d,
+                   const base::math::Vector3* other, void* source) {
     if (self->active)
         return;
     self->active = true;

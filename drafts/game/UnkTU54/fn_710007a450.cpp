@@ -11,9 +11,9 @@ static inline void SinCos(f32 angle, f32& s, f32& c) {
     c = cosf(angle);
 }
 
-UnkVec3f fn_710007a450(void* xform, const UnkVec3f* angle) {
-    const UnkVec3f& v = *static_cast<const UnkVec3f*>(xform);
-    UnkVec3f r;
+base::math::Vector3 fn_710007a450(void* xform, const base::math::Vector3* angle) {
+    const base::math::Vector3& v = *static_cast<const base::math::Vector3*>(xform);
+    base::math::Vector3 r;
     if (angle->z == 0.0f) {
         f32 ax = angle->x;
         f32 ay = angle->y;
@@ -26,7 +26,7 @@ UnkVec3f fn_710007a450(void* xform, const UnkVec3f* angle) {
             r.x = x;
             r.z = z;
         } else {
-            UnkVec3f p = v;
+            base::math::Vector3 p = v;
             f32 sx, cx, sy, cy;
             SinCos(ax, sx, cx);
             SinCos(ay, sy, cy);

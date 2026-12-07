@@ -12,7 +12,7 @@ struct UnkMinimapDrawList;
 struct UnkMinimapMarkerColor;
 struct UnkMinimapMarkerArg;
 
-// A vertex colour, copied word by word as UnkVec3f is.
+// A vertex colour, copied word by word as base::math::Vector3 is.
 struct UnkMarkerColor_eb8a20 {
     f32 r, g, b, a;
     UnkMarkerColor_eb8a20(const UnkMarkerColor_eb8a20& o) {
@@ -25,7 +25,7 @@ struct UnkMarkerColor_eb8a20 {
 
 // A marker's shape: a triangle list.
 struct UnkMarkerShape_eb8a20 {
-    CRntVector<UnkVec3f> vertices;  // 0x0
+    CRntVector<base::math::Vector3> vertices;  // 0x0
     CRntVector<u16> indices;        // 0x28
 };
 
@@ -35,20 +35,20 @@ void fn_7100eb8a20(UnkMinimapDrawList* lists0, UnkMinimapDrawList* lists3, UnkMi
     if (!shape)
         return;
     const UnkMarkerShape_eb8a20* marker = static_cast<const UnkMarkerShape_eb8a20*>(shape);
-    CRntVector<UnkVec3f>* vertices = reinterpret_cast<CRntVector<UnkVec3f>*>(lists0);
+    CRntVector<base::math::Vector3>* vertices = reinterpret_cast<CRntVector<base::math::Vector3>*>(lists0);
     CRntVector<u16>* indices = reinterpret_cast<CRntVector<u16>*>(lists3);
     CRntVector<UnkMarkerColor_eb8a20>* colors = reinterpret_cast<CRntVector<UnkMarkerColor_eb8a20>*>(lists1);
     const UnkMarkerColor_eb8a20& rgba = reinterpret_cast<const UnkMarkerColor_eb8a20&>(color);
-    const UnkVec3f& offset = reinterpret_cast<const UnkVec3f&>(arg);
+    const base::math::Vector3& offset = reinterpret_cast<const base::math::Vector3&>(arg);
 
     const u16* index_end = marker->indices.data + marker->indices.count;
     u32 first = vertices->count;
     for (const u16* index = marker->indices.data; index != index_end; ++index)
         indices->PushBack(*index + first);
 
-    const UnkVec3f* vertex_end = marker->vertices.data + marker->vertices.count;
-    for (const UnkVec3f* vertex = marker->vertices.data; vertex != vertex_end; ++vertex) {
-        UnkVec3f moved(vertex->x + offset.x, vertex->y + offset.y, vertex->z + offset.z);
+    const base::math::Vector3* vertex_end = marker->vertices.data + marker->vertices.count;
+    for (const base::math::Vector3* vertex = marker->vertices.data; vertex != vertex_end; ++vertex) {
+        base::math::Vector3 moved(vertex->x + offset.x, vertex->y + offset.y, vertex->z + offset.z);
         fn_7100149810(vertices, &moved);
         colors->PushBackCopy(rgba);
     }

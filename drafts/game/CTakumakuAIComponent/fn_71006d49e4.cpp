@@ -94,8 +94,8 @@ struct UnkTakumakuAI_l6d49e4 {
 
 bool fn_71006d01fc(void* self);
 bool fn_71011368a0(UnkTakumakuAttackSlot_l6d49e4* slot, UnkTakumakuQuery_l6d49e4* query, UnkTakumakuHit_l6d49e4* hit);
-UnkVec3f fn_7101158fa0(void* component, UnkTakumakuDamage_l6d49e4* damage);
-UnkVec3f fn_71010d8590(void* component, const UnkVec3f& point, UnkTakumakuDamage_l6d49e4* damage);
+base::math::Vector3 fn_7101158fa0(void* component, UnkTakumakuDamage_l6d49e4* damage);
+base::math::Vector3 fn_71010d8590(void* component, const base::math::Vector3& point, UnkTakumakuDamage_l6d49e4* damage);
 
 // Whether an id names a string (not the pool's empty one).
 static inline bool IsSet(const CStrId& id) {
@@ -142,8 +142,8 @@ void fn_71006d49e4(UnkTakumakuAI_l6d49e4* self, void* arg, UnkTakumakuDamage_l6d
         return;
     UnkTakumakuOwner_l6d49e4* other = reinterpret_cast<UnkTakumakuOwner_l6d49e4*>(target);
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
-    UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
-    UnkVec3f direction = forward;
+    base::math::Vector3 forward(m.m[2], m.m[6], m.m[10]);
+    base::math::Vector3 direction = forward;
     if (other->field_0x1c8 && other->field_0x200) {
         direction = fn_71010d8590(other->field_0x200, fn_7101158fa0(other->field_0x1c8, damage), damage);
     }

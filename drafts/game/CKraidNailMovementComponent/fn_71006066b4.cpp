@@ -42,7 +42,7 @@ inline f32 SpeedShare(f32 speed) {
 
 void fn_71006066b4(UnkNailMovement_l6066b4* self, f32 dt) {
     fn_7100ac3a78(reinterpret_cast<UnkNailongThornMovement*>(self), dt);
-    UnkVec3f angle = self->owner->xform.GetAngle();
+    base::math::Vector3 angle = self->owner->xform.GetAngle();
     f32 speed = __builtin_sqrtf(self->vel_x * self->vel_x + self->vel_y * self->vel_y + self->vel_z * self->vel_z);
     f32 share = SpeedShare(speed);
     f32 turn = dt * 6.2831855f * share;

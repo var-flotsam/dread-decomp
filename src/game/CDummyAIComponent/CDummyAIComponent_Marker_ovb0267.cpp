@@ -85,6 +85,6 @@ void fn_71003b1a18(UnkDummyComp_ovb0267* self, const f32* color) {
     fn_71001494e4(marker->effect, true);
     UnkActor* actor2 = self->field_0x30;
     UnkSceneObject* node = marker->effect;
-    UnkVec3f pos(actor2->field_0x44, actor2->field_0x54, actor2->field_0x64);
+    base::math::Vector3 pos(actor2->field_0x44, actor2->field_0x54, actor2->field_0x64);
     fn_7100149460(node, &pos);
 }

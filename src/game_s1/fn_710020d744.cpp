@@ -16,6 +16,6 @@ void fn_710020d744(UnkXformNode* self, const base::math::Matrix44* m) {
     self->flags_0x70 = (self->flags_0x70 | 8) & ~g_unk_716e598dd8;
     self->dirty_0xfa = 1;
     fn_71001c2480(self->target_0x108, x);
-    UnkVec3f t = x->GetTranslation();
+    base::math::Vector3 t = x->GetTranslation();
     fn_7100216978(UnkXformNodeSphere(self), &t);
 }

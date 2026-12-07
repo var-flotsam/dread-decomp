@@ -66,7 +66,7 @@ public:
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual UnkVec3f vf_0x188();
+    virtual base::math::Vector3 vf_0x188();
 };
 
 struct UnkMatrix44_7100078c9c {
@@ -168,7 +168,7 @@ static inline base::math::CVector3D Cross(const base::math::CVector3D& a, const 
     return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
 }
 
-static inline base::math::CVector3D Sub(const UnkVec3f& a, const UnkVec3f& b) {
+static inline base::math::CVector3D Sub(const base::math::Vector3& a, const base::math::Vector3& b) {
     base::math::CVector3D r;
     r.x = a.x - b.x;
     r.y = a.y - b.y;
@@ -191,21 +191,21 @@ void fn_710097d3f8(UnkSelf_l97d3f8* self, const UnkAim_l97d3f8* aim) {
         reinterpret_cast<UnkTarget_l97d3f8*>(fn_710097f1e0(reinterpret_cast<UnkUnit1452_b56*>(self)));
     base::math::CVector2D to_target;
     {
-        base::math::CVector3D d = Sub(target->vf_0x188(), UnkVec3f(aim->from_x, aim->from_y, aim->from_z));
+        base::math::CVector3D d = Sub(target->vf_0x188(), base::math::Vector3(aim->from_x, aim->from_y, aim->from_z));
         fn_710007b430(&to_target, &d);
     }
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     UnkBody_l97d3f8* body = self->link->owner->body;
     UnkCollider_l97d3f8* collider =
         reinterpret_cast<UnkCollider_l97d3f8*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(body)));
-    UnkVec3f at(aim->at_x, aim->at_y, aim->at_z);
+    base::math::Vector3 at(aim->at_x, aim->at_y, aim->at_z);
     UnkHitList_l97d3f8 hits;
     if (!Query(tree, body->mask, collider->shape, BuildTranslationMatrixFromVec3(at), &hits))
         return;
     if (hits.count > 2)
         return;
 
-    UnkVec3f sum(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 sum(0.0f, 0.0f, 0.0f);
     for (UnkHitRecord_l97d3f8* it = hits.items(); it != hits.items() + hits.count; ++it) {
         sum.x += it->point.x;
         sum.y += it->point.y;
@@ -216,7 +216,7 @@ void fn_710097d3f8(UnkSelf_l97d3f8* self, const UnkAim_l97d3f8* aim) {
     // Turn away from the hits: the side of the line to the target they are not on.
     base::math::CVector3D side;
     {
-        base::math::CVector3D d = Sub(UnkVec3f(sum.x / n, sum.y / n, sum.z / n), at);
+        base::math::CVector3D d = Sub(base::math::Vector3(sum.x / n, sum.y / n, sum.z / n), at);
         base::math::CVector2D to_hits;
         fn_710007b430(&to_hits, &d);
         f32 turn = to_target.x * to_hits.y - to_target.y * to_hits.x;

@@ -8,7 +8,7 @@
 #include "types.h"
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkMat4f fn_7100079c60(const UnkVec3f* from, const UnkVec3f* to) {
+UnkMat4f fn_7100079c60(const base::math::Vector3* from, const base::math::Vector3* to) {
     UnkMat4f r;
     f32 sx = to->y * from->z - to->z * from->y;
     f32 sy = to->z * from->x - from->z * to->x;
@@ -40,7 +40,7 @@ UnkMat4f fn_7100079c60(const UnkVec3f* from, const UnkVec3f* to) {
     r.m[1][0] = ux * inv2;
     r.m[1][1] = uy * inv2;
     r.m[1][2] = uz * inv2;
-    UnkVec3f dir(*from);
+    base::math::Vector3 dir(*from);
     r.m[2][0] = dir.x;
     r.m[2][1] = dir.y;
     r.m[2][2] = dir.z;

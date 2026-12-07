@@ -141,7 +141,7 @@ static inline Vec2 ChargeDelta(const CVector3D* dir) {
     return Vec2(speed * flat.x, speed * flat.y);
 }
 
-bool fn_71006444ac(UnkQuetzoaChargeAttack_6444ac* self, const UnkVec3f* pos, const CVector3D* dir, UnkVec3f* out) {
+bool fn_71006444ac(UnkQuetzoaChargeAttack_6444ac* self, const base::math::Vector3* pos, const CVector3D* dir, base::math::Vector3* out) {
     UnkActor* actor = self->actor;
     void* ai = actor->field_0x240;
     UnkFlagged* flagged = static_cast<UnkFlagged*>(actor->field_0x218);

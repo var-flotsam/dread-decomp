@@ -16,13 +16,13 @@ struct UnkViewAxes_l1b7eb4 {
     u8 pad_0x0[0x90];
     f32 roll;  // 0x90
     u8 pad_0x94[0x20];
-    UnkVec3f dir;    // 0xb4, unit length
-    UnkVec3f up;     // 0xc0
-    UnkVec3f right;  // 0xcc
+    base::math::Vector3 dir;    // 0xb4, unit length
+    base::math::Vector3 up;     // 0xc0
+    base::math::Vector3 right;  // 0xcc
     u8 pad_0xd8[0x24];
     f32 aim_roll;  // 0xfc, used while field_0x27e is set
     u8 pad_0x100[0x1c];
-    UnkVec3f given_up;  // 0x11c
+    base::math::Vector3 given_up;  // 0x11c
     u8 pad_0x128[0x156];
     bool field_0x27e;
     u8 pad_0x27f[0x61];

@@ -20,7 +20,7 @@ void fn_710094bfe8(UnkMorphBallMovement_laae780* movement, const CVector3D* pos,
 
 // The twelve points around the bomb (offsets before its rotation) and the scales the morph ball is
 // pushed with from each, on the two kinds of ground.
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164b6f8[12];
+__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b6f8[12];
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b788[12];
 __attribute__((visibility("hidden"))) extern const CVector2D g_unk_710164b7e8[12];
 
@@ -63,7 +63,7 @@ struct UnkPowerBombRing_laae780 {
 };
 
 // The rotation of `v` by `angle`.
-inline UnkVec3f Rotate(const UnkVec3f& v, const UnkVec3f& angle) {
+inline base::math::Vector3 Rotate(const base::math::Vector3& v, const base::math::Vector3& angle) {
     return RotateVec3ByAngles(v, angle);
 }
 
@@ -110,10 +110,10 @@ void fn_7100aae780(UnkPowerBombMovement_laae780* self, UnkPowerBombActor_laae780
         scale.y = 0.8f;
         for (s32 i = 0; i < 12; ++i) {
             Transform& xform = self->owner->xform;
-            UnkVec3f origin = xform.GetTranslation();
+            base::math::Vector3 origin = xform.GetTranslation();
             CVector2D at;
             CVector3D point;
-            UnkVec3f offset = Rotate(g_unk_710164b6f8[i], xform.GetAngle());
+            base::math::Vector3 offset = Rotate(g_unk_710164b6f8[i], xform.GetAngle());
             point.x = origin.x + offset.x;
             point.y = origin.y + offset.y;
             point.z = offset.z + 0.0f;

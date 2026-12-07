@@ -53,9 +53,9 @@ struct UnkSluggerAimTrack_l6c0e38 {
 
 struct UnkSluggerAim_l6c0e38 {
     u8 pad_0x0[0x5c];
-    UnkVec3f field_0x5c;
-    UnkVec3f field_0x68;
-    UnkVec3f field_0x74;
+    base::math::Vector3 field_0x5c;
+    base::math::Vector3 field_0x68;
+    base::math::Vector3 field_0x74;
     bool field_0x80;
     u8 pad_0x81[7];
     UnkSluggerAimTrack_l6c0e38 field_0x88;
@@ -65,18 +65,18 @@ struct UnkSluggerAim_l6c0e38 {
     f32 field_0xdc;
 };
 
-void fn_71006c1c04(UnkSluggerAim_l6c0e38* self, bool mode, UnkVec3f* angles, bool* ok,
-                   UnkSluggerAimTrack_l6c0e38* track, UnkVec3f* p0, UnkVec3f* p1, f32* f0, f32* f1, UnkVec3f* p2,
+void fn_71006c1c04(UnkSluggerAim_l6c0e38* self, bool mode, base::math::Vector3* angles, bool* ok,
+                   UnkSluggerAimTrack_l6c0e38* track, base::math::Vector3* p0, base::math::Vector3* p1, f32* f0, f32* f1, base::math::Vector3* p2,
                    f32* f2, bool flag);
 
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* attack, bool mode, UnkVec3f* angles) {
+void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* attack, bool mode, base::math::Vector3* angles) {
     auto* self = reinterpret_cast<UnkSluggerAim_l6c0e38*>(attack);
     bool ok = false;
     UnkSluggerAimTrack_l6c0e38 track;
-    UnkVec3f p0(0.0f, 0.0f, 0.0f);
-    UnkVec3f p1(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 p0(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 p1(0.0f, 0.0f, 0.0f);
     f32 f0, f1;
-    UnkVec3f p2(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 p2(0.0f, 0.0f, 0.0f);
     f32 f2;
     fn_71006c1c04(self, mode, angles, &ok, &track, &p0, &p1, &f0, &f1, &p2, &f2, true);
     if (ok || !self->field_0x80) {

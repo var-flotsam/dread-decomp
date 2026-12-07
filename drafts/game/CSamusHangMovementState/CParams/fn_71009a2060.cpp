@@ -95,7 +95,7 @@ struct UnkHangClimbFlags_l9a2060 {
 struct UnkHangOwner_l9a2060;
 struct UnkHangOwnerVtable_l9a2060 {
     void* pad_0x0[0xd8 / 8];
-    void (*SetRotation)(UnkHangOwner_l9a2060* self, UnkVec3f* angles, bool now);  // 0xd8
+    void (*SetRotation)(UnkHangOwner_l9a2060* self, base::math::Vector3* angles, bool now);  // 0xd8
 };
 
 struct UnkHangOwner_l9a2060 {
@@ -149,7 +149,7 @@ struct UnkHangState_l9a2060 {
     u8 pad_0x40[0x19c - 0x40];
     UnkHangVec2_l9a2060 anchor;  // 0x19c
     u8 pad_0x1a4[0x4];
-    UnkVec3f direction;  // 0x1a8
+    base::math::Vector3 direction;  // 0x1a8
     u8 pad_0x1b4[0x4];
     UnkHangLink_l9a2060* link;  // 0x1b8
     bool field_0x1c0;
@@ -179,13 +179,13 @@ bool fn_71009e9bb8(UnkSamusMovement_l9e13b4* self);
 bool fn_71009e9fe0(UnkHangMovement_l9a2060* movement);
 bool fn_7100342ee4(u32 region, f32 x, f32 y);
 void fn_71009a0984(UnkHangState_l9a2060* self);
-bool fn_710099f3e0(void* tracker, u32* mask, UnkHangVec2_l9a2060* anchor, UnkVec3f* direction);
+bool fn_710099f3e0(void* tracker, u32* mask, UnkHangVec2_l9a2060* anchor, base::math::Vector3* direction);
 void fn_71009788f4(UnkMoveState_l9788f4* self, f32 weight, const UnkMoveSource_l9788f4* source);
 bool fn_71009a0f30(UnkHangState_l9a2060* self, UnkHangClimb_l9a2060* climb);
 void fn_7100978f18(UnkHangClimb_l9a2060* climb, UnkHangOwner_l9a2060* owner);
 void fn_71009ebdfc(UnkHangMovement_l9a2060* movement, f32 delay);
 // Direction to rotation angles (game/UnkTU54.h takes it by value; the call here passes the field's address).
-UnkVec3f fn_710007a7f0(const UnkVec3f& dir);
+base::math::Vector3 fn_710007a7f0(const base::math::Vector3& dir);
 
 // The owner has its animation and its ledge.
 static inline bool Ready(const UnkHangOwner_l9a2060& owner) {
@@ -233,7 +233,7 @@ void fn_71009a2060(UnkHangState_l9a2060* self) {
         z = 0.0f;
     }
 
-    UnkVec3f angles = fn_710007a7f0(self->direction);
+    base::math::Vector3 angles = fn_710007a7f0(self->direction);
     bool linked = !self->field_0x1c0 && self->link && self->link->field_0x10;
     f32 pushX = Sign(self->movement->field_0x40);
     f32 facing = Sign(self->direction.x);

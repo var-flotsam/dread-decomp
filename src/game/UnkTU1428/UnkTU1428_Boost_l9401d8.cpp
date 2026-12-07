@@ -29,7 +29,7 @@ struct UnkMorphBallConfig_01d8 {
 
 struct UnkMorphBallMovement_01d8 {
     u8 pad_0x0[0x1d8];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::Vector3 velocity;  // 0x1d8
     u8 pad_0x1e4[0x2280 - 0x1e4];
     UnkMorphBallConfig_01d8* config;  // 0x2280
     s32 mode;                         // 0x2288
@@ -42,7 +42,7 @@ struct UnkMorphBallMovement_01d8 {
     bool boosting;  // 0x2542
     u8 pad_0x2543[0x2634 - 0x2543];
     f32 boost;     // 0x2634
-    UnkVec3f dir;  // 0x2638
+    base::math::Vector3 dir;  // 0x2638
 };
 static_assert(__builtin_offsetof(UnkMorphBallMovement_01d8, timer) == 0x2534, "layout");
 static_assert(__builtin_offsetof(UnkMorphBallMovement_01d8, boost) == 0x2634, "layout");

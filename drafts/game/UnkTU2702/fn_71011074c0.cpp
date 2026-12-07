@@ -28,7 +28,7 @@ using UnkEdgeVisitor = std::function<void(u32, const UnkSegment2D&)>;
 void fn_7100117f98(const UnkPolygon2D* polygon, const CVector2D* point, s32* edge, f32* t, CVector2D* closest,
                    f32* distance, bool flag, UnkPointFilter filter, UnkEdgeVisitor visit);
 bool fn_7100118274(void* p0, void* p1, void* p2, void* p3, void* p4, f32* outDistance, void* p6, void* p7);
-UnkVec3f fn_710007a450(void* xform, const UnkVec3f* v);
+base::math::Vector3 fn_710007a450(void* xform, const base::math::Vector3* v);
 
 // The address of a temporary, for the callees that take their vector by pointer.
 template <class T>
@@ -56,9 +56,9 @@ struct UnkAIPath_l1074c0 {
 
 struct UnkMovementVtable_l1074c0 {
     void* unk_0x0[0x42];
-    UnkVec3f (*velocity)(ReflectedObject* self);  // 0x210
+    base::math::Vector3 (*velocity)(ReflectedObject* self);  // 0x210
 };
-static inline UnkVec3f Velocity(ReflectedObject* movement) {
+static inline base::math::Vector3 Velocity(ReflectedObject* movement) {
     return (*reinterpret_cast<UnkMovementVtable_l1074c0**>(movement))->velocity(movement);
 }
 
@@ -103,9 +103,9 @@ f32 fn_71011074c0(UnkPathAI_l1074c0* self, const CVector2D* point, bool one_side
     f32 t = -1.0f;
     CVector2D here;
     fn_710007b430(&here, reinterpret_cast<const CVector3D*>(AddressOf(self->owner->xform.GetTranslation())));
-    UnkVec3f velocity = Velocity(self->owner->movement);
+    base::math::Vector3 velocity = Velocity(self->owner->movement);
     if (fabsf(velocity.x) < 0.001f && fabsf(velocity.y) < 0.001f && fabsf(velocity.z) < 0.001f) {
-        UnkVec3f ahead(0.0f, 0.0f, 1.0f);
+        base::math::Vector3 ahead(0.0f, 0.0f, 1.0f);
         velocity = fn_710007a450(&ahead, AddressOf(self->owner->xform.GetAngle()));
     }
 

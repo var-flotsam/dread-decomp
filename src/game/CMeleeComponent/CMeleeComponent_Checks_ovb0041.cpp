@@ -284,7 +284,7 @@ extern const u8 g_unk_71727385b0[] __attribute__((visibility("hidden")));  // th
 
 struct UnkMeleeHit_ovb0041 {
     u8 pad_0x0[0x14];
-    UnkVec3f position;  // 0x14
+    base::math::Vector3 position;  // 0x14
 };
 
 static inline UnkModelManager* ModelManager() {
@@ -297,11 +297,11 @@ static inline UnkModelManager* ModelManager() {
 }
 
 void fn_7100931d54(void* self, const UnkMeleeHit_ovb0041* hit) {
-    UnkVec3f at = hit->position;
+    base::math::Vector3 at = hit->position;
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position = at;
-    UnkVec3f rotation(0.0f, 0.0f, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::Vector3 position = at;
+    base::math::Vector3 rotation(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
     if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, g_unk_71727385b0, false, true)) {
         fx->vtable->set_position(fx, &position);
         fx->vtable->set_rotation(fx, &rotation);

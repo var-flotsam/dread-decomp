@@ -19,8 +19,8 @@ struct UnkFollowActor_b190 {
     u8 pad_0x68[0x1b8];
     UnkAnimationComponent* field_0x220;
 
-    void SetPosition(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkFollowActor_b190*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void SetPosition(const base::math::Vector3* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkFollowActor_b190*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 static_assert(__builtin_offsetof(UnkFollowActor_b190, pos_x) == 0x44, "layout");
@@ -28,9 +28,9 @@ static_assert(__builtin_offsetof(UnkFollowActor_b190, field_0x220) == 0x220, "la
 
 struct UnkSubAreaMgr_b190_ee5bc4 {
     u8 pad_0x0[0x11c];
-    UnkVec3f field_0x11c;
+    base::math::Vector3 field_0x11c;
     u8 pad_0x128[0xc];
-    UnkVec3f field_0x134;
+    base::math::Vector3 field_0x134;
     u8 pad_0x140[8];
     UnkFollowActor_b190* actor;  // 0x148
     bool active;                 // 0x150
@@ -43,7 +43,7 @@ void fn_7100ee5bc4(UnkSubAreaMgr_b190_ee5bc4* self) {
     if (actor && self->active) {
         UnkAnimationComponent* character = actor->field_0x220;
         if (!(character && fn_710117b348(character, fn_7100c4041c()))) {
-            const UnkVec3f& a = self->field_0x11c;
+            const base::math::Vector3& a = self->field_0x11c;
             if (a.x * a.x + a.y * a.y + a.z * a.z != 0.0f) {
                 f32 px = actor->pos_x;
                 f32 py = actor->pos_y;
@@ -54,7 +54,7 @@ void fn_7100ee5bc4(UnkSubAreaMgr_b190_ee5bc4* self) {
                 f32 dist_sq = dx * dx + dy * dy + dz * dz;
                 bool go_far = false;
                 if (sqrtf(dist_sq) < 200.0f) {
-                    const UnkVec3f& b = self->field_0x134;
+                    const base::math::Vector3& b = self->field_0x134;
                     f32 bx = b.x;
                     f32 by = b.y;
                     f32 bz = b.z;
@@ -77,7 +77,7 @@ void fn_7100ee5bc4(UnkSubAreaMgr_b190_ee5bc4* self) {
                 }
                 if (go_far) {
                     if (character && fn_710117b348(character, fn_7100d24338())) {
-                        UnkVec3f v;
+                        base::math::Vector3 v;
                         a_u32 vx = ((a_u32*)&self->field_0x134)[0];
                         a_u32 vy = *(a_u32*)&actor->pos_y;
                         a_u32 vz = ((a_u32*)&self->field_0x134)[2];

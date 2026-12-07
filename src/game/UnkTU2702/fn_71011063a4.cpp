@@ -13,8 +13,8 @@ struct UnkVec3_l1063a4 {
 };
 
 struct UnkBox_l1063a4 {
-    UnkVec3f min;
-    UnkVec3f max;
+    base::math::Vector3 min;
+    base::math::Vector3 max;
 };
 
 struct UnkBoundsOwner_l1063a4 {
@@ -32,12 +32,12 @@ struct UnkBoundsSelf_l1063a4 {
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 void fn_71011063a4(UnkBoundsSelf_l1063a4* self, UnkBox_l1063a4* out) {
-    out->min = UnkVec3f(0.0f, 0.0f, 0.0f);
-    out->max = UnkVec3f(0.0f, 0.0f, 0.0f);
+    out->min = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    out->max = base::math::Vector3(0.0f, 0.0f, 0.0f);
     UnkPlayer* player = fn_7100dec788(g_unk_7101d47310);
     if ((player == nullptr) | (self->owner == nullptr))
         return;
-    UnkVec3f playerPos = *reinterpret_cast<const UnkVec3f*>(fn_7100d7c9f4(player));
+    base::math::Vector3 playerPos = *reinterpret_cast<const base::math::Vector3*>(fn_7100d7c9f4(player));
     f32 z = playerPos.z;
     const UnkVec3_l1063a4* pos = reinterpret_cast<const UnkVec3_l1063a4*>(
         fn_7100d7c9f4(reinterpret_cast<UnkPlayer*>(self->owner)));
@@ -47,6 +47,6 @@ void fn_71011063a4(UnkBoundsSelf_l1063a4* self, UnkBox_l1063a4* out) {
     f32 halfX = owner->field_0x388 * 0.5f;
     f32 halfY = owner->field_0x38c * 0.5f;
     f32 y = py + owner->field_0x394;
-    out->min = UnkVec3f(px - halfX, y - halfY, z);
-    out->max = UnkVec3f(px + halfX, y + halfY, z + 0.0f);
+    out->min = base::math::Vector3(px - halfX, y - halfY, z);
+    out->max = base::math::Vector3(px + halfX, y + halfY, z + 0.0f);
 }

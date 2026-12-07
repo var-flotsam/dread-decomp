@@ -32,7 +32,7 @@ struct UnkWalkOwner_l96e480 {
     u8 pad_0x8[0x38];
     f32 velocity[3];  // 0x40
 
-    UnkVec3f vf_0x370() { return reinterpret_cast<UnkVec3f (*)(UnkWalkOwner_l96e480*)>(vtable[0x370 / 8])(this); }
+    base::math::Vector3 vf_0x370() { return reinterpret_cast<base::math::Vector3 (*)(UnkWalkOwner_l96e480*)>(vtable[0x370 / 8])(this); }
 };
 
 // The first 0x14 bytes of an UnkSegment2D (its points and cached length), as the walker keeps them.
@@ -116,7 +116,7 @@ void fn_710096e480(UnkWalker_l96e480* self, f32 angle) {
     self->direction = CVector2D{cosf(self->angle), sinf(self->angle)};
 
     {
-        UnkVec3f owner_pos = self->owner->vf_0x370();
+        base::math::Vector3 owner_pos = self->owner->vf_0x370();
         self->normal.x = self->direction.y;
         self->normal.y = -self->direction.x;
         CVector2D to_owner;

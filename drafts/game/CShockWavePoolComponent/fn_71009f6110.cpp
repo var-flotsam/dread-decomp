@@ -25,12 +25,12 @@ using base::math::CVector4D;
 
 struct UnkShockWavePoolMember;
 void fn_71009f5d50(UnkShockWavePoolMember* self, const UnkShockWavePoolMember* other);  // assignment
-void fn_71001435b4(UnkModel_ovb0032* self, const UnkVec3f* angle);
+void fn_71001435b4(UnkModel_ovb0032* self, const base::math::Vector3* angle);
 
 // The pool's parameters (the member at +0x40 of the component).
 struct UnkShockWavePoolParams {
     u8 pad_0x0[0x10c];
-    UnkVec3f start;  // 0x10c
+    base::math::Vector3 start;  // 0x10c
     bool drop_to_floor;  // 0x118
     u8 pad_0x119[0x3];
     f32 field_0x11c;
@@ -68,7 +68,7 @@ struct UnkShockWavePoolHit {
     UnkShockWavePoolRefSlot slot_a;
     UnkShockWavePoolRefSlot slot_b;
     u32 id;
-    UnkVec3f point;
+    base::math::Vector3 point;
     u32 field_0x20[9];
 
     UnkShockWavePoolHit() : id(0xffffffff), point(0.0f, 0.0f, 0.0f) {
@@ -122,7 +122,7 @@ struct UnkShockWavePoolModel {
 struct UnkShockWavePoolOwner;
 struct UnkShockWavePoolOwnerVtable {
     u8 pad_0x0[0xd0];
-    void (*vf_0xd0)(UnkShockWavePoolOwner* self, const UnkVec3f* position, bool flag);
+    void (*vf_0xd0)(UnkShockWavePoolOwner* self, const base::math::Vector3* position, bool flag);
 };
 struct UnkShockWavePoolOwner {
     const UnkShockWavePoolOwnerVtable* vtable;
@@ -176,11 +176,11 @@ inline f32 SafeAcos(f32 c) {
     return acosf(c);
 }
 // The point's position in the plane.
-inline void Flatten(CVector2D* out, const UnkVec3f& v) {
+inline void Flatten(CVector2D* out, const base::math::Vector3& v) {
     fn_710007b430(out, reinterpret_cast<const CVector3D*>(&v));
 }
 
-inline CVector2D Flat(const UnkVec3f& v) {
+inline CVector2D Flat(const base::math::Vector3& v) {
     CVector2D out;
     Flatten(&out, v);
     return out;
@@ -194,15 +194,15 @@ inline void Copy2D(CVector2D* to, const CVector2D& from) {
 
 // Adds a point of the plane to the pool's outline.
 inline void AddOutlinePoint(UnkShockWavePoolOutline* outline, const CVector2D& p) {
-    UnkVec3f point(p.x, p.y, 0.0f);
+    base::math::Vector3 point(p.x, p.y, 0.0f);
     fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
 }
 
 // The segment's slope: the angle between its normal and the up axis.
 inline f32 SlopeAngle(const UnkSegment2D* segment) {
     UnkVec2Result n = fn_7100125e78(segment);
-    UnkVec3f n3(n.x, n.y, 0.0f);
-    return SafeAcos(Dot(n3, UnkVec3f(0.0f, 1.0f, 0.0f)) / Length(n3));
+    base::math::Vector3 n3(n.x, n.y, 0.0f);
+    return SafeAcos(Dot(n3, base::math::Vector3(0.0f, 1.0f, 0.0f)) / Length(n3));
 }
 
 inline f32 Distance2D(const CVector2D& a, const CVector2D& b) {
@@ -257,9 +257,9 @@ void fn_71009f6110(UnkShockWavePoolStart* self, const UnkShockWavePoolParams* pa
     outline->field_0x28 = 0;
 
     CVector2D start;
-    UnkVec3f pos = self->params.start;
+    base::math::Vector3 pos = self->params.start;
     if (self->params.drop_to_floor) {
-        UnkVec3f below(pos.x, pos.y - 1500.0f, pos.z);
+        base::math::Vector3 below(pos.x, pos.y - 1500.0f, pos.z);
         UnkShockWavePoolHit hit;
         if (fn_7100d5b714(g_unk_7101d47310->field_0x608->field_0x820, 1, &pos, &below,
                           reinterpret_cast<UnkFloorRef_ovb0048*>(&hit), true, false, 0.1f))
@@ -268,7 +268,7 @@ void fn_71009f6110(UnkShockWavePoolStart* self, const UnkShockWavePoolParams* pa
     Flatten(&start, pos);
     if (self->params.normal_offset > 0.0f && Upness(fn_7100125e78(&self->params.segment)) > 0.7f) {
         UnkVec2Result n = fn_7100125e78(&self->params.segment);
-        pos = UnkVec3f(n.x, n.y, 0.0f) * self->params.normal_offset + pos;
+        pos = base::math::Vector3(n.x, n.y, 0.0f) * self->params.normal_offset + pos;
     }
     Copy2D(&self->position_2d, Flat(pos));
     self->owner->vtable->vf_0xd0(self->owner, &pos, true);
@@ -307,7 +307,7 @@ void fn_71009f6110(UnkShockWavePoolStart* self, const UnkShockWavePoolParams* pa
         f32 slope = SlopeAngle(&self->params.segment);
         if (fn_7100125e78(&self->params.segment).x < 0.0f)
             slope = -slope;
-        UnkVec3f angle = self->model->xform.GetAngle();
+        base::math::Vector3 angle = self->model->xform.GetAngle();
         angle.z -= slope;
         fn_7100143578(reinterpret_cast<UnkModel_ovb0032*>(self->model), &pos);
         fn_71001435b4(reinterpret_cast<UnkModel_ovb0032*>(self->model), &angle);

@@ -29,13 +29,13 @@ struct UnkRecord16_9230 {
 
 UnkRecord16_9230* fn_7100149230(base::global::CRntVector<UnkRecord16_9230>* self, u32 index);
 void fn_7100148148(UnkSceneObject* self, u32 layer, const UnkSceneSpan& a, const UnkSceneSpan& b);
-void fn_7100149488(UnkSceneObject* object, const UnkVec3f* scale);
+void fn_7100149488(UnkSceneObject* object, const base::math::Vector3* scale);
 f32 fn_7100076840(f32 t);
 
 struct UnkEmmyMarker_l543148 {
     UnkSceneObject* object;  // 0x0
     f32 time;                // 0x8
-    UnkVec3f position;       // 0xc
+    base::math::Vector3 position;       // 0xc
 };
 
 struct UnkEmmyAI_l543148 {
@@ -88,10 +88,10 @@ void fn_7100543148(UnkEmmyAI_l543148* self, f32 dt) {
                   UnkSceneSpan{colors.data, colors.count});
     fn_7100148178(marker.object, self->markerLayer, UnkSceneSpan{indices, 6}, 1);
 
-    UnkVec3f position(marker.position.x + 0.0f, marker.position.y - 20.0f, marker.position.z + 0.0f);
+    base::math::Vector3 position(marker.position.x + 0.0f, marker.position.y - 20.0f, marker.position.z + 0.0f);
     fn_7100149460(marker.object, &position);
     f32 scale = fn_7100076840(Clamp01(marker.time / 0.1f)) + 0.5f;
-    UnkVec3f scales(scale, scale, scale);
+    base::math::Vector3 scales(scale, scale, scale);
     fn_7100149488(marker.object, &scales);
     fn_71001be430(marker.object->field_0x130, self->markerLayer, true);
     fn_7100149490(marker.object, true);

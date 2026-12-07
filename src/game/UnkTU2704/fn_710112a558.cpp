@@ -43,7 +43,7 @@ bool fn_7100daa560(void* self, UnkEmmyCheckActor_b0025* actor);
 bool fn_710119daa0(UnkObjectSet* self, UnkSetObject* const* object);
 ReflectedObject* fn_7101193ee0(UnkActorDefFactory* self, const CStrId* id);
 UnkActorDefEntry_A1b71* CActorDef_FindComponentByType(const UnkActorDef_A1b71* self, const char* name);
-void fn_710112ab08(CSpawnPointComponent* self, UnkVec3f* pos, UnkVec3f* angle);
+void fn_710112ab08(CSpawnPointComponent* self, base::math::Vector3* pos, base::math::Vector3* angle);
 
 // The Autector's tunable.
 extern UnkTunable g_unk_71726bdb98;
@@ -184,10 +184,10 @@ bool fn_710112a558(CSpawnPointComponent* self, f32 time) {
         return false;
 
     if (self->bCheckCollisions) {
-        UnkVec3f pos(0.0f, 0.0f, 0.0f);
-        UnkVec3f angle(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 pos(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 angle(0.0f, 0.0f, 0.0f);
         fn_710112ab08(self, &pos, &angle);
-        UnkVec3f spawn_pos = pos;
+        base::math::Vector3 spawn_pos = pos;
         UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
         void* tracker = sub ? sub->field_0x820 : nullptr;
         if (tracker) {

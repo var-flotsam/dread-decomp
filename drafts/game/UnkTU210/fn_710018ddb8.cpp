@@ -14,9 +14,9 @@ using base::math::CVector3D;
 struct UnkOwner_710016fa84;
 
 struct UnkQuadVertex_18ddb8 {
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     f32 uv[2];
-    UnkVec3f color;
+    base::math::Vector3 color;
     u32 field_0x20;
 };
 static_assert(sizeof(UnkQuadVertex_18ddb8) == 0x24, "");
@@ -38,9 +38,9 @@ struct UnkEmitter_18ddb8 {
     f32 field_0xf0;
     f32 field_0xf4;
     u8 pad_0xf8[0x48];
-    UnkVec3f defaultColor;
+    base::math::Vector3 defaultColor;
     u8 pad_0x14c[4];
-    UnkVec3f* colors;
+    base::math::Vector3* colors;
     u8 pad_0x158[0x10];
     u32 field_0x168;
     u8 pad_0x16c[0x1c];
@@ -71,7 +71,7 @@ static_assert(__builtin_offsetof(UnkEmitter_18ddb8, field_0x43a) == 0x43a, "");
 void fn_710016fa84(UnkOwner_710016fa84* self, const CVector3D* up, const CVector3D* rot,
                    CVector3D* side, CVector3D* fwd);
 
-void fn_710018ddb8(UnkEmitter_18ddb8* self, const UnkVec3f* dir) {
+void fn_710018ddb8(UnkEmitter_18ddb8* self, const base::math::Vector3* dir) {
     UnkQuadVertex_18ddb8* out = (UnkQuadVertex_18ddb8*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 1.0f;
@@ -81,7 +81,7 @@ void fn_710018ddb8(UnkEmitter_18ddb8* self, const UnkVec3f* dir) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f up = *dir;
+    base::math::Vector3 up = *dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->matrix, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);
@@ -135,12 +135,12 @@ void fn_710018ddb8(UnkEmitter_18ddb8* self, const UnkVec3f* dir) {
 
     for (u32 i = 0; i < count; i++) {
         const CVector3D& p = self->positions[self->indices[i]];
-        out[0].pos = UnkVec3f(p0.x + p.x, p0.y + p.y, p0.z + p.z);
-        out[1].pos = UnkVec3f(p1.x + p.x, p1.y + p.y, p1.z + p.z);
-        out[2].pos = UnkVec3f(p2.x + p.x, p2.y + p.y, p2.z + p.z);
-        out[3].pos = UnkVec3f(p3.x + p.x, p3.y + p.y, p3.z + p.z);
-        const UnkVec3f* source = self->colors != nullptr ? &self->colors[self->indices[i]] : &self->defaultColor;
-        UnkVec3f color = *source;
+        out[0].pos = base::math::Vector3(p0.x + p.x, p0.y + p.y, p0.z + p.z);
+        out[1].pos = base::math::Vector3(p1.x + p.x, p1.y + p.y, p1.z + p.z);
+        out[2].pos = base::math::Vector3(p2.x + p.x, p2.y + p.y, p2.z + p.z);
+        out[3].pos = base::math::Vector3(p3.x + p.x, p3.y + p.y, p3.z + p.z);
+        const base::math::Vector3* source = self->colors != nullptr ? &self->colors[self->indices[i]] : &self->defaultColor;
+        base::math::Vector3 color = *source;
         out[0].color = color;
         out[1].color = color;
         out[2].color = color;

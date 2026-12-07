@@ -18,13 +18,13 @@ UnkCopiedVector<UnkThreeWords>* fn_71000cbcf0(UnkCopiedVector<UnkThreeWords>* se
 struct UnkSmoothPath_le2afe8 {
     f32 tension;
     f32 length;
-    CRntVector<UnkVec3f> points;    // 0x8: the path's points with their control points between them
-    CRntVector<UnkVec3f> source;    // 0x30: the points it was built from
-    CRntVector<UnkVec3f> controls;  // 0x58
+    CRntVector<base::math::Vector3> points;    // 0x8: the path's points with their control points between them
+    CRntVector<base::math::Vector3> source;    // 0x30: the points it was built from
+    CRntVector<base::math::Vector3> controls;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkSmoothPath_le2afe8, controls) == 0x58, "layout");
 
-static inline f32 Distance(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 Distance(const base::math::Vector3& a, const base::math::Vector3& b) {
     f32 dx = a.x - b.x;
     f32 dy = a.y - b.y;
     f32 dz = a.z - b.z;
@@ -32,7 +32,7 @@ static inline f32 Distance(const UnkVec3f& a, const UnkVec3f& b) {
 }
 
 // Appends a copy of `value`, growing as CRntVector::PushBackCopy does (including its hang).
-inline void Append(CRntVector<UnkVec3f>& array, const UnkVec3f& value) {
+inline void Append(CRntVector<base::math::Vector3>& array, const base::math::Vector3& value) {
     u32 n = array.count;
     u32 capacity = array.capacity;
     u32 grown = capacity;
@@ -42,11 +42,11 @@ inline void Append(CRntVector<UnkVec3f>& array, const UnkVec3f& value) {
         for (;;) {
         }
     array.Reserve(grown);
-    new (&array.data[array.count]) UnkVec3f(value);
+    new (&array.data[array.count]) base::math::Vector3(value);
     ++array.count;
 }
 
-bool fn_7100e2afe8(UnkSmoothPath_le2afe8* self, const CRntVector<UnkVec3f>* input, f32 tension) {
+bool fn_7100e2afe8(UnkSmoothPath_le2afe8* self, const CRntVector<base::math::Vector3>* input, f32 tension) {
     if (input->count < 3)
         return false;
 
@@ -60,29 +60,29 @@ bool fn_7100e2afe8(UnkSmoothPath_le2afe8* self, const CRntVector<UnkVec3f>* inpu
     self->tension = tension;
     self->length = 0.0f;
 
-    const UnkVec3f& first = input->data[0];
-    UnkVec3f prev = first;
+    const base::math::Vector3& first = input->data[0];
+    base::math::Vector3 prev = first;
     Append(self->points, first);
 
     {
-        const UnkVec3f& a = input->data[1];
-        const UnkVec3f& b = input->data[2];
-        UnkVec3f start(a.x + (a.x - b.x) * tension, a.y + (a.y - b.y) * tension, a.z + (a.z - b.z) * tension);
+        const base::math::Vector3& a = input->data[1];
+        const base::math::Vector3& b = input->data[2];
+        base::math::Vector3 start(a.x + (a.x - b.x) * tension, a.y + (a.y - b.y) * tension, a.z + (a.z - b.z) * tension);
         Append(self->controls, start);
         Append(self->points, start);
     }
 
     u32 n = input->count;
     for (u32 i = 1; i < n - 1; ++i) {
-        const UnkVec3f& cur = input->data[i];
+        const base::math::Vector3& cur = input->data[i];
         self->length += Distance(cur, prev);
         prev = cur;
 
-        const UnkVec3f& before = input->data[i - 1];
-        const UnkVec3f& after = input->data[i + 1];
-        UnkVec3f out((after.x - before.x) * tension * 0.5f + cur.x, (after.y - before.y) * tension * 0.5f + cur.y,
+        const base::math::Vector3& before = input->data[i - 1];
+        const base::math::Vector3& after = input->data[i + 1];
+        base::math::Vector3 out((after.x - before.x) * tension * 0.5f + cur.x, (after.y - before.y) * tension * 0.5f + cur.y,
                      (after.z - before.z) * tension * 0.5f + cur.z);
-        UnkVec3f in(cur.x + (cur.x - out.x), cur.y + (cur.y - out.y), cur.z + (cur.z - out.z));
+        base::math::Vector3 in(cur.x + (cur.x - out.x), cur.y + (cur.y - out.y), cur.z + (cur.z - out.z));
         Append(self->controls, in);
         Append(self->controls, out);
         Append(self->points, in);
@@ -90,10 +90,10 @@ bool fn_7100e2afe8(UnkSmoothPath_le2afe8* self, const CRntVector<UnkVec3f>* inpu
         Append(self->points, out);
     }
 
-    const UnkVec3f& last = input->data[n - 1];
-    const UnkVec3f& a = input->data[n - 2];
-    const UnkVec3f& b = input->data[n - 3];
-    UnkVec3f end(a.x + (a.x - b.x) * tension, a.y + (a.y - b.y) * tension, a.z + (a.z - b.z) * tension);
+    const base::math::Vector3& last = input->data[n - 1];
+    const base::math::Vector3& a = input->data[n - 2];
+    const base::math::Vector3& b = input->data[n - 3];
+    base::math::Vector3 end(a.x + (a.x - b.x) * tension, a.y + (a.y - b.y) * tension, a.z + (a.z - b.z) * tension);
     Append(self->controls, end);
     Append(self->points, end);
     Append(self->points, last);

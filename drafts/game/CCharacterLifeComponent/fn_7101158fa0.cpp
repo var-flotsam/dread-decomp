@@ -96,7 +96,7 @@ struct UnkLifeBox_l158fa0 {
 
 struct UnkLifeHit_l158fa0;
 typedef void (*UnkLifeFacingCallback_l158fa0)(void* context, UnkLifeActor_l158fa0* owner, UnkLifeHit_l158fa0* hit,
-                                              UnkVec3f* angles);
+                                              base::math::Vector3* angles);
 
 struct UnkLifeHit_l158fa0 {
     u8 pad_0x0[0x8];
@@ -127,15 +127,15 @@ static inline f32 Sign_l158fa0(f32 v) {
 }
 
 // Turns to a quarter turn about y: clockwise when `away`, else counter-clockwise.
-static inline void Face_l158fa0(UnkVec3f& angles, bool away) {
+static inline void Face_l158fa0(base::math::Vector3& angles, bool away) {
     if (away)
-        angles = UnkVec3f(0.0f, -kQuarterTurn, 0.0f);
+        angles = base::math::Vector3(0.0f, -kQuarterTurn, 0.0f);
     else
-        angles = UnkVec3f(0.0f, kQuarterTurn, 0.0f);
+        angles = base::math::Vector3(0.0f, kQuarterTurn, 0.0f);
 }
 
-UnkVec3f fn_7101158fa0(UnkLifeComponent_l158fa0* self, UnkLifeHit_l158fa0* hit) {
-    UnkVec3f result = self->owner->xform.GetAngle();
+base::math::Vector3 fn_7101158fa0(UnkLifeComponent_l158fa0* self, UnkLifeHit_l158fa0* hit) {
+    base::math::Vector3 result = self->owner->xform.GetAngle();
     if (hit->forced) {
         Face_l158fa0(result, hit->forced_side > 0.0f);
         return result;
@@ -179,7 +179,7 @@ UnkVec3f fn_7101158fa0(UnkLifeComponent_l158fa0* self, UnkLifeHit_l158fa0* hit) 
             attackerX = (box->min_x + box->max_x) * 0.5f;
         }
     }
-    result = UnkVec3f(0.0f, -kQuarterTurn, 0.0f);
+    result = base::math::Vector3(0.0f, -kQuarterTurn, 0.0f);
     if (self->owner->placement->x < attackerX)
         result.y = kQuarterTurn;
     if (hit->callback)

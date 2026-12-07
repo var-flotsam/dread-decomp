@@ -80,9 +80,9 @@ struct UnkShakernautLaser_l6a7ee4 {
     f32 hold_timer;  // 0x68
     f32 fade_timer;  // 0x6c
     u8 pad_0x70[0x4];
-    UnkVec3f aim;  // 0x74
+    base::math::Vector3 aim;  // 0x74
     u8 pad_0x80[0x1c];
-    UnkVec3f target;  // 0x9c
+    base::math::Vector3 target;  // 0x9c
     f32 blend;         // 0xa8
     u8 pad_0xac[0x4];
     s32 side;  // 0xb0
@@ -109,29 +109,29 @@ void fn_71006a7448(UnkShakernautLaserState_ovb0037* self, s32 state);
 void fn_71006a89b4(UnkShakernautLaser_l6a7ee4* self);
 bool fn_71006a8d94(UnkShakernautLaser_l6a7ee4* self);
 void CShakernautPiercingLaserAttack_PlayLaserToGroundShockInitByFacing(UnkShakernautLaser_l6a7ee4* self);
-void fn_71006a84dc(UnkShakernautLaser_l6a7ee4* self, UnkVec3f target, f32 dt);
+void fn_71006a84dc(UnkShakernautLaser_l6a7ee4* self, base::math::Vector3 target, f32 dt);
 void fn_71006a8760(UnkShakernautLaser_l6a7ee4* self);
-bool fn_71006b03f4(UnkShakernautAI_l6a7ee4* ai, UnkVec3f aim, UnkVec3f* out, f32 blend);
-bool fn_71006af8ec(UnkShakernautAI_l6a7ee4* ai, UnkVec3f* aim, UnkVec3f* out, UnkLavaDropsShape_A2_b71* shape,
+bool fn_71006b03f4(UnkShakernautAI_l6a7ee4* ai, base::math::Vector3 aim, base::math::Vector3* out, f32 blend);
+bool fn_71006af8ec(UnkShakernautAI_l6a7ee4* ai, base::math::Vector3* aim, base::math::Vector3* out, UnkLavaDropsShape_A2_b71* shape,
                    bool* flag);
 
-static inline UnkVec3f Pos(const UnkActor* actor) {
+static inline base::math::Vector3 Pos(const UnkActor* actor) {
     return reinterpret_cast<const Transform*>(actor->field_0x38)->GetTranslation();
 }
 
-static inline UnkVec3f operator-(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x - b.x, a.y - b.y, a.z - b.z);
+static inline base::math::Vector3 operator-(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
-static inline UnkVec3f operator*(const UnkVec3f& v, f32 s) {
-    return UnkVec3f(v.x * s, v.y * s, v.z * s);
+static inline base::math::Vector3 operator*(const base::math::Vector3& v, f32 s) {
+    return base::math::Vector3(v.x * s, v.y * s, v.z * s);
 }
 
-static inline f32 Dot(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 Dot(const base::math::Vector3& a, const base::math::Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline UnkVec3f Normalized(const UnkVec3f& v) {
+static inline base::math::Vector3 Normalized(const base::math::Vector3& v) {
     return v * (1.0f / (sqrtf(Dot(v, v)) + 0.0001f));
 }
 
@@ -158,17 +158,17 @@ static inline bool TargetAhead(UnkShakernautLaser_l6a7ee4* self) {
     if (!target)
         return true;
     UnkActor* owner = self->owner;
-    UnkVec3f from = Pos(owner);
-    UnkVec3f to = Pos(target);
+    base::math::Vector3 from = Pos(owner);
+    base::math::Vector3 to = Pos(target);
     if (owner->field_0x218) {
         f32 reach = fn_7100977b20(owner->field_0x218);
-        UnkVec3f d = from - to;
+        base::math::Vector3 d = from - to;
         if (reach * reach > Dot(d, d))
             return false;
     }
-    UnkVec3f dir = Normalized(to - from);
+    base::math::Vector3 dir = Normalized(to - from);
     f32 sign = self->side == 2 ? 1.0f : -1.0f;
-    UnkVec3f axis(1.0f, 0.0f, 0.0f);
+    base::math::Vector3 axis(1.0f, 0.0f, 0.0f);
     return Dot(dir, axis * sign) >= 0.0f;
 }
 
@@ -192,7 +192,7 @@ void fn_71006a7ee4(UnkShakernautLaser_l6a7ee4* self, f32 dt) {
         }
         if (!(self->aim_timer <= self->timing->aim_window))
             return;
-        UnkVec3f out(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 out(0.0f, 0.0f, 0.0f);
         bool reached = fn_71006b03f4(ai, self->aim, &out, self->blend);
         bool clear;
         if (TargetHeld(self->owner) ||
@@ -204,8 +204,8 @@ void fn_71006a7ee4(UnkShakernautLaser_l6a7ee4* self, f32 dt) {
         UnkLavaDropsShape_A2_b71 shape(g_unk_710164a674, 10.0f);
         clear &= fn_71006af8ec(ai, &self->aim, &out, &shape, &flag);
         if (UnkActor* target = fn_7100d7c990(self->owner)) {
-            UnkVec3f dir = Normalized(Pos(target) - Pos(self->owner));
-            UnkVec3f facing(ai->facing_x, ai->facing_y, 0.0f);
+            base::math::Vector3 dir = Normalized(Pos(target) - Pos(self->owner));
+            base::math::Vector3 facing(ai->facing_x, ai->facing_y, 0.0f);
             clear &= Dot(facing, dir) >= 0.0f;
         }
         if (reached && clear)

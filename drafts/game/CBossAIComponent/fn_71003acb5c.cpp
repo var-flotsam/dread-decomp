@@ -19,7 +19,7 @@
 
 using base::global::CStrId;
 
-UnkVec3f fn_71008a32f8(UnkLuaNode_b0160* node);
+base::math::Vector3 fn_71008a32f8(UnkLuaNode_b0160* node);
 
 struct UnkBossNamedDef_l3acb5c : GameBBPropDef {
     u64 field_0x8;
@@ -76,7 +76,7 @@ struct UnkBossFlags_l3acb5c {
 
 struct UnkBossLandmarkPoint_l3acb5c {
     bool found;
-    UnkVec3f position;
+    base::math::Vector3 position;
 };
 
 struct UnkBossLandmarks_l3acb5c {
@@ -99,7 +99,7 @@ static_assert(__builtin_offsetof(UnkBossAI_l3acb5c, landmarks.points[1]) == 0x14
 static_assert(__builtin_offsetof(UnkBossAI_l3acb5c, flags) == 0x14908, "layout");
 
 // Stores the position of the named landmark when it exists.
-static inline void FindLandmark(const CStrId* id, bool* found, UnkVec3f* position) {
+static inline void FindLandmark(const CStrId* id, bool* found, base::math::Vector3* position) {
     if (id->data == &g_string_pool->empty)
         return;
     if (UnkLuaNode_b0160* node = CLandmarkComponent_FindById(id)) {

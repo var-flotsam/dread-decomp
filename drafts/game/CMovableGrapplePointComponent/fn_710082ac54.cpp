@@ -166,7 +166,7 @@ bool fn_710082ac54(UnkMovableGrapplePoint_l82ac54* self, UnkActor* other) {
 
         UnkGrappleOwner_l82ac54* owner = self->owner;
         f32 dir = SignOf(other->field_0x44 - owner->x);
-        UnkVec3f start(owner->x + dir * -5.0f, owner->y, owner->z);
+        base::math::Vector3 start(owner->x + dir * -5.0f, owner->y, owner->z);
         CVector2D sweep = {dir * 100.0f, 0.0f};
 
         UnkShape_l82ac54* source = collider->shape;

@@ -43,7 +43,7 @@ struct UnkMagnetGloveState_l9ab3e8 {
     u8 pad_0x1e0[0x8];
     UnkMagnetGloveTarget_l9ab3e8* target;  // 0x1e8
     u8 pad_0x1f0[0x8];
-    UnkVec3f last;  // 0x1f8
+    base::math::Vector3 last;  // 0x1f8
 };
 static_assert(__builtin_offsetof(UnkMagnetGloveState_l9ab3e8, last) == 0x1f8, "layout");
 
@@ -55,7 +55,7 @@ static const u64 kAnimationKey = 0xf4061ff25a2163d6;
 void fn_71009ab3e8(UnkMagnetGloveState_l9ab3e8* self, void* arg) {
     void* before = fn_7101177d2c(self->owner->animation, kAnimationKey);
     UnkMagnetGloveTracked_l9ab3e8* tracked = self->target->tracked;
-    UnkVec3f pos(tracked->x, tracked->y, tracked->z);
+    base::math::Vector3 pos(tracked->x, tracked->y, tracked->z);
     CVector3D delta = {tracked->x - self->last.x, tracked->y - self->last.y, tracked->z - self->last.z};
     CVector2D move;
     fn_710007b430(&move, &delta);

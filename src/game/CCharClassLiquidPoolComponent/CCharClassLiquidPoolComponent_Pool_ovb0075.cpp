@@ -41,7 +41,7 @@ struct CFreezeRoomComponent;
 
 struct UnkLiquidPoolOwner_ovb0075 {
     u8 pad_0x0[0x388];
-    UnkVec3f field_0x388;
+    base::math::Vector3 field_0x388;
 };
 
 
@@ -77,7 +77,7 @@ struct UnkLiquidPoolSelf_ovb0075 {
     f32 start;   // 0xc54
     f32 target;  // 0xc58
     u8 pad_0xc5c[0x8];
-    UnkVec3f center;  // 0xc64
+    base::math::Vector3 center;  // 0xc64
     UnkVec2f_ovb0075 size;     // 0xc70
 };
 
@@ -96,7 +96,7 @@ void fn_7100900b40(UnkLiquidPoolSelf_ovb0075* self) {
     *slot = reinterpret_cast<base::DeferredSet<void>*>(manager + 0x1e28);
     fn_71004f3cf0(*slot, slot);
     UnkLiquidPoolOwner_ovb0075* owner = self->owner;
-    owner->field_0x388 = reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolSelf_ovb0075*)>(self->vtable[0x178 / 8])(self);
+    owner->field_0x388 = reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolSelf_ovb0075*)>(self->vtable[0x178 / 8])(self);
 }
 
 void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkLiquidPoolSelf_ovb0075* self) {
@@ -111,7 +111,7 @@ void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkLiquidPoolSelf_ovb
         UnkVec2f_ovb0075 a = box->min;
         UnkVec2f_ovb0075 b = box->max;
         UnkVec2f_ovb0075 c = (a + b) * 0.5f;
-        self->center = UnkVec3f(c.x, c.y, 0.0f);
+        self->center = base::math::Vector3(c.x, c.y, 0.0f);
         self->size = b - a;
     }
     CBlackboard* blackboard = &g_unk_7101d47310->field_0x968;
@@ -436,8 +436,8 @@ struct UnkLiquidPoolEnter_ovb0075 {
     u8 pad_0xc0c[0x7c];
     UnkLiquidPoolFx_ovb0075* fx;  // 0xc88
 
-    UnkVec3f vf_0x178() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x178 / 8])(this); }
-    UnkVec3f vf_0x180() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x180 / 8])(this); }
+    base::math::Vector3 vf_0x178() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x178 / 8])(this); }
+    base::math::Vector3 vf_0x180() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x180 / 8])(this); }
     s32 vf_0x258() { return reinterpret_cast<s32 (*)(UnkLiquidPoolEnter_ovb0075*)>(vtable[0x258 / 8])(this); }
 
     f32 SurfaceY() { return vf_0x180().y + vf_0x178().y * 0.5f; }
@@ -447,11 +447,11 @@ struct UnkLiquidPoolEnter_ovb0075 {
 // fn_7100901900 (CLiquidPool_SetLevelRatio_A5_b70.cpp), inlined here.
 inline void UnkLiquidPoolEnter_ovb0075::SetRatio(const f32* height, u32 a, bool b) {
     f32 h = *height;
-    UnkVec3f pos = vf_0x180();
+    base::math::Vector3 pos = vf_0x180();
     f32 base = pos.x;
-    UnkVec3f ext = vf_0x178();
+    base::math::Vector3 ext = vf_0x178();
     f32 extent = ext.x;
-    UnkVec3f size = vf_0x178();
+    base::math::Vector3 size = vf_0x178();
     if (fx != nullptr && fx->field_0x10 != nullptr) {
         f32 width = size.x;
         f32 ratio = (h - (base + extent * -0.5f)) / width;
@@ -459,13 +459,13 @@ inline void UnkLiquidPoolEnter_ovb0075::SetRatio(const f32* height, u32 a, bool 
     }
 }
 
-void fn_7100a47164(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const UnkVec3f* pos);
-void fn_7100a4716c(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const UnkVec3f* pos);
-void fn_7100ecf3d4(UnkLiquidPoolTarget_ovb0075* target, const UnkVec3f* pos, s32 kind, u32 param);
-void fn_7100ecf450(UnkLiquidPoolTarget_ovb0075* target, const UnkVec3f* pos);
+void fn_7100a47164(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos);
+void fn_7100a4716c(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos);
+void fn_7100ecf3d4(UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos, s32 kind, u32 param);
+void fn_7100ecf450(UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos);
 
-void fn_7100901fe8(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const UnkVec3f* pos) {
-    UnkVec3f at(pos->x, self->SurfaceY(), pos->z);
+void fn_7100901fe8(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos) {
+    base::math::Vector3 at(pos->x, self->SurfaceY(), pos->z);
     fn_7100a47164(self, target, &at);
     if (!target)
         return;
@@ -476,8 +476,8 @@ void fn_7100901fe8(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075
     }
 }
 
-void fn_710090219c(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const UnkVec3f* pos) {
-    UnkVec3f at(pos->x, self->SurfaceY(), pos->z);
+void fn_710090219c(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolTarget_ovb0075* target, const base::math::Vector3* pos) {
+    base::math::Vector3 at(pos->x, self->SurfaceY(), pos->z);
     fn_7100a4716c(self, target, &at);
     if (!target)
         return;
@@ -506,14 +506,14 @@ struct UnkLiquidPoolActorPart_ovb0075 {
 struct UnkLiquidPoolMover_ovb0075 {
     void** vtable;
 
-    void vf_0x2f0(const UnkVec3f* pos) {
-        reinterpret_cast<void (*)(UnkLiquidPoolMover_ovb0075*, const UnkVec3f*)>(vtable[0x2f0 / 8])(this, pos);
+    void vf_0x2f0(const base::math::Vector3* pos) {
+        reinterpret_cast<void (*)(UnkLiquidPoolMover_ovb0075*, const base::math::Vector3*)>(vtable[0x2f0 / 8])(this, pos);
     }
 };
 
-s32 fn_7100f0d7b0(void* list, UnkLiquidPoolEnter_ovb0075* self, const UnkVec3f* pos);
+s32 fn_7100f0d7b0(void* list, UnkLiquidPoolEnter_ovb0075* self, const base::math::Vector3* pos);
 
-void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const UnkVec3f* pos) {
+void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const base::math::Vector3* pos) {
     fn_7100a45f08(self, actor, pos);
     if (self->field_0x9b8 == 0 && !actor->field_0x1b5 && fn_7100df5c38(g_unk_7101d47310, actor)) {
         char* player = reinterpret_cast<char*>(fn_7100dec788(g_unk_7101d47310));
@@ -568,17 +568,17 @@ struct UnkLiquidPoolSet_ovb0075 {
     f32 target;    // 0xc58
     f32 duration;  // 0xc5c
     f32 elapsed;   // 0xc60
-    UnkVec3f center;        // 0xc64
+    base::math::Vector3 center;        // 0xc64
     UnkVec2f_ovb0075 size;  // 0xc70
 
     void vf_0x88() { reinterpret_cast<void (*)(UnkLiquidPoolSet_ovb0075*)>(vtable[0x88 / 8])(this); }
-    UnkVec3f vf_0x178() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolSet_ovb0075*)>(vtable[0x178 / 8])(this); }
-    UnkVec3f vf_0x180() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolSet_ovb0075*)>(vtable[0x180 / 8])(this); }
+    base::math::Vector3 vf_0x178() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolSet_ovb0075*)>(vtable[0x178 / 8])(this); }
+    base::math::Vector3 vf_0x180() { return reinterpret_cast<base::math::Vector3 (*)(UnkLiquidPoolSet_ovb0075*)>(vtable[0x180 / 8])(this); }
     f32 vf_0x260() { return reinterpret_cast<f32 (*)(UnkLiquidPoolSet_ovb0075*)>(vtable[0x260 / 8])(this); }
 };
 static_assert(__builtin_offsetof(UnkLiquidPoolSet_ovb0075, size) == 0xc70, "layout");
 
-void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const UnkVec3f* size, const UnkVec3f* center);
+void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);
 
 // fn_7100900928 applies a level; its declaration elsewhere (CCharClassLiquidPoolComponent_Level_b50.cpp)
 // leaves out the level argument it takes.
@@ -601,15 +601,15 @@ void fn_710090248c(UnkLiquidPoolSet_ovb0075* self, f32 level) {
         self->vf_0x88();
     if (!ShapeIsKind4(self)) {
         {
-            UnkVec3f size;
+            base::math::Vector3 size;
             size.x = self->size.x;
             size.y = self->size.y;
             size.z = 0.0f;
             fn_7100a48de8(self, &size, &self->center);
         }
         // Both read back and left unused.
-        UnkVec3f position = self->vf_0x180();
-        UnkVec3f extent = self->vf_0x178();
+        base::math::Vector3 position = self->vf_0x180();
+        base::math::Vector3 extent = self->vf_0x178();
         (void)position;
         (void)extent;
     }
@@ -634,7 +634,7 @@ void fn_7100902334(UnkLiquidPoolSet_ovb0075* self, f32 level) {
         self->vf_0x88();
     fn_710024fa0c(reinterpret_cast<UnkStruct_710024fa0c*>(self), true);
     if (!ShapeIsKind4(self)) {
-        UnkVec3f size;
+        base::math::Vector3 size;
         size.x = self->size.x;
         size.y = self->size.y;
         size.z = 0.0f;

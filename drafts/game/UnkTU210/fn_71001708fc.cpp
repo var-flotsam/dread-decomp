@@ -104,7 +104,7 @@ inline void SetUV_l1708fc(UnkVertex_l1708fc* vertex, const UnkUVTransform_l1708f
     vertex->uv[1] = t.yx * x + t.yy * y - t.ty;
 }
 
-void fn_71001708fc(UnkEmitter_l1708fc* self, const UnkVec3f& dir) {
+void fn_71001708fc(UnkEmitter_l1708fc* self, const base::math::Vector3& dir) {
     UnkQuad_l1708fc* quad = (UnkQuad_l1708fc*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 1.0f;
@@ -114,7 +114,7 @@ void fn_71001708fc(UnkEmitter_l1708fc* self, const UnkVec3f& dir) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f up = dir;
+    base::math::Vector3 up = dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->field_0x3f0, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);

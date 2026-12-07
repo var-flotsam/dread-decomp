@@ -62,7 +62,7 @@ public:
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual UnkVec3f vf_0x188();
+    virtual base::math::Vector3 vf_0x188();
 };
 
 struct UnkOwner_l9842e4 {
@@ -74,7 +74,7 @@ struct UnkActor_l9842e4 {
     u8 pad_0x0[0x30];
     UnkOwner_l9842e4* owner;  // 0x30
     u8 pad_0x38[0x1d8 - 0x38];
-    UnkVec3f facing;  // 0x1d8
+    base::math::Vector3 facing;  // 0x1d8
 };
 
 struct UnkInner_l9842e4 {
@@ -98,14 +98,14 @@ UnkTarget_l9842e4* fn_710097f1c8(UnkSelf_l9842e4* self);
 UnkActor_l9842e4* fn_710097f188(UnkSelf_l9842e4* self);
 
 struct UnkAim_l9842e4 {
-    UnkVec3f offset{0.0f, 0.0f, 0.0f};  // 0x0
+    base::math::Vector3 offset{0.0f, 0.0f, 0.0f};  // 0x0
     f32 distance = 0.0f;                // 0xc
-    UnkVec3f dir{0.0f, 0.0f, 0.0f};     // 0x10
-    UnkVec3f side{0.0f, 0.0f, 0.0f};    // 0x1c
-    UnkVec3f facing{0.0f, 0.0f, 0.0f};  // 0x28
+    base::math::Vector3 dir{0.0f, 0.0f, 0.0f};     // 0x10
+    base::math::Vector3 side{0.0f, 0.0f, 0.0f};    // 0x1c
+    base::math::Vector3 facing{0.0f, 0.0f, 0.0f};  // 0x28
     f32 ahead = 0.0f;                   // 0x34
     f32 across = 0.0f;                  // 0x38
-    UnkVec3f up{0.0f, 0.0f, 0.0f};      // 0x3c
+    base::math::Vector3 up{0.0f, 0.0f, 0.0f};      // 0x3c
     bool inFront = false;               // 0x48
     bool near = false;                  // 0x49
     f32 turn = 0.0f;                    // 0x4c
@@ -116,23 +116,23 @@ static inline f32 Sign(f32 v) {
     return (v > 0.0f) - (v < 0.0f);
 }
 
-UnkAim_l9842e4 fn_71009842e4(UnkSelf_l9842e4* self, const UnkVec3f* from, f32 preferred) {
+UnkAim_l9842e4 fn_71009842e4(UnkSelf_l9842e4* self, const base::math::Vector3* from, f32 preferred) {
     UnkAim_l9842e4 aim;
     UnkTarget_l9842e4* target = fn_710097f1c8(self);
     UnkActor_l9842e4* actor = fn_710097f188(self);
     UnkOwner_l9842e4* owner = actor->owner;
     aim.facing = actor->facing;
-    UnkVec3f pos = target->vf_0x188();
+    base::math::Vector3 pos = target->vf_0x188();
     f32 dx = pos.x - from->x;
     f32 dy = pos.y - from->y;
     aim.offset.z = 0.0f;
     aim.offset.y = dy;
     aim.offset.x = dx;
     if (self->field_0x3e4 != 0.0f) {
-        aim.up = UnkVec3f(self->field_0x3e4, 0.0f, 0.0f);
+        aim.up = base::math::Vector3(self->field_0x3e4, 0.0f, 0.0f);
     } else {
         const base::math::Matrix44& m = fn_710002614c(&owner->xform);
-        aim.up = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+        aim.up = base::math::Vector3(m.m[2], m.m[6], m.m[10]);
     }
 
     f32 lengthSq = aim.offset.x * aim.offset.x + aim.offset.y * aim.offset.y + aim.offset.z * aim.offset.z;

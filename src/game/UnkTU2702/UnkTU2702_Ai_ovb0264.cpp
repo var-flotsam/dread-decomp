@@ -322,8 +322,8 @@ struct UnkStartOwner_i {
     f32 z;
     u8 pad_0x68[0x1b8];
     void* field_0x220;
-    void vf_0xd0(const UnkVec3f* v, bool flag) {
-        reinterpret_cast<void (*)(UnkStartOwner_i*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, v, flag);
+    void vf_0xd0(const base::math::Vector3* v, bool flag) {
+        reinterpret_cast<void (*)(UnkStartOwner_i*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, v, flag);
     }
 };
 struct UnkStartSelf_i {
@@ -340,7 +340,7 @@ void fn_710110e3dc(UnkStartSelf_i* self) {
     f32 x = owner->x;
     f32 y = owner->y;
     f32 z = owner->z;
-    UnkVec3f pos(x, y, z);
+    base::math::Vector3 pos(x, y, z);
     base::reflection::UnkReflTypeIdArg value;
     base::reflection::UnkReflTypeIdArg arg;
     owner->vf_0xd0(&pos, true);

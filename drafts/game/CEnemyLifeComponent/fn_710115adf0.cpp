@@ -28,10 +28,10 @@ struct UnkPoint_l15adf0 {
 // Up to four points with their count.
 struct UnkQuad_l15adf0 {
     u32 count;
-    UnkVec3f points[4];
+    base::math::Vector3 points[4];
 
     UnkQuad_l15adf0() : count(0) {}
-    void Add(const UnkVec3f& p) { points[count++] = p; }
+    void Add(const base::math::Vector3& p) { points[count++] = p; }
     UnkSceneSpan Span() { return UnkSceneSpan{points, count}; }
 };
 
@@ -65,8 +65,8 @@ static inline UnkPoint_l15adf0 Position(const UnkActor* actor) {
     return UnkPoint_l15adf0{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline UnkVec3f operator+(const UnkPoint_l15adf0& a, const UnkPoint_l15adf0& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::Vector3 operator+(const UnkPoint_l15adf0& a, const UnkPoint_l15adf0& b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 // Creates a scene object in the render pool and puts it on `layer`.
@@ -95,10 +95,10 @@ void fn_710115adf0(UnkEnemyLife_l15adf0* self) {
     self->bar = bar;
 
     UnkQuad_l15adf0 back;
-    back.Add(UnkVec3f(-50.0f, 6.0f, 0.0f));
-    back.Add(UnkVec3f(50.0f, 6.0f, 0.0f));
-    back.Add(UnkVec3f(-50.0f, -6.0f, 0.0f));
-    back.Add(UnkVec3f(50.0f, -6.0f, 0.0f));
+    back.Add(base::math::Vector3(-50.0f, 6.0f, 0.0f));
+    back.Add(base::math::Vector3(50.0f, 6.0f, 0.0f));
+    back.Add(base::math::Vector3(-50.0f, -6.0f, 0.0f));
+    back.Add(base::math::Vector3(50.0f, -6.0f, 0.0f));
     UnkVector4D black(0.0f, 0.0f, 0.0f, 1.0f);
     fn_7100148128(bar, 6, 2, back.Span(), UnkSceneSpan{&black, 1}, UnkSceneSpan{nullptr, 0});
 
@@ -113,13 +113,13 @@ void fn_710115adf0(UnkEnemyLife_l15adf0* self) {
     }
 
     UnkQuad_l15adf0 fill;
-    fill.Add(UnkVec3f(-48.5f, 4.5f, 0.0f));
-    fill.Add(UnkVec3f(self->LifeFraction() * 97.0f + -48.5f, 4.5f, 0.0f));
-    fill.Add(UnkVec3f(-48.5f, -4.5f, 0.0f));
-    fill.Add(UnkVec3f(self->LifeFraction() * 97.0f + -48.5f, -4.5f, 0.0f));
+    fill.Add(base::math::Vector3(-48.5f, 4.5f, 0.0f));
+    fill.Add(base::math::Vector3(self->LifeFraction() * 97.0f + -48.5f, 4.5f, 0.0f));
+    fill.Add(base::math::Vector3(-48.5f, -4.5f, 0.0f));
+    fill.Add(base::math::Vector3(self->LifeFraction() * 97.0f + -48.5f, -4.5f, 0.0f));
     fn_7100148128(self->bar, 6, 2, fill.Span(), UnkSceneSpan{&color, 1}, UnkSceneSpan{nullptr, 0});
 
-    UnkVec3f pos = Position(self->actor) + self->settings->offset;
+    base::math::Vector3 pos = Position(self->actor) + self->settings->offset;
     fn_7100149460(self->bar, &pos);
     fn_71001beee4(self->bar->field_0x130, true);
     fn_71001494e4(self->bar, false);

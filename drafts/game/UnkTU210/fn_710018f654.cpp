@@ -100,11 +100,11 @@ static inline void SetUv(UnkParticleVertex_18f654* vertex, const CVector2D& uv) 
     vertex->uv[1] = uv.y;
 }
 
-void fn_710018f654(UnkQuadEmitter_18f654* self, const UnkVec3f* direction) {
+void fn_710018f654(UnkQuadEmitter_18f654* self, const base::math::Vector3* direction) {
     CVector3D side = {};
     UnkParticleVertex_18f654* out = (UnkParticleVertex_18f654*)g_unk_716e34c3d0;
     CVector3D fwd = {};
-    UnkVec3f dir = *direction;
+    base::math::Vector3 dir =*direction;
     if (!self->worldSpace) {
         dir = TransformDirectionByMatrix3x3(self->transform, dir);
         dir = Normalized(dir);

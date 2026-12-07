@@ -18,12 +18,12 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
-struct UnkVec3f;
+namespace base::math { struct Vector3; }
 
 // As src/game/CCharClassLiquidPoolComponent/CCharClassLiquidPoolComponent_Exit_l9016a0.cpp defines it.
 struct UnkLiquidPoolExit_l9016a0;
 struct UnkLiquidPoolActor_l9016a0;
-void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* actor, const UnkVec3f* pos);
+void fn_71009016a0(UnkLiquidPoolExit_l9016a0* self, UnkLiquidPoolActor_l9016a0* actor, const base::math::Vector3* pos);
 
 void fn_7100f0ecec(void* info, const CStrId* id);
 
@@ -88,7 +88,7 @@ static inline UnkLavaPoolCharClass_l8fc748* CharClass(ReflectedObject* obj) {
                                                          : nullptr;
 }
 
-void fn_71008fc748(UnkLavaPoolExit_l8fc748* self, UnkLavaPoolActor_l8fc748* actor, const UnkVec3f* pos) {
+void fn_71008fc748(UnkLavaPoolExit_l8fc748* self, UnkLavaPoolActor_l8fc748* actor, const base::math::Vector3* pos) {
     if (fn_7100df5c38(g_unk_7101d47310, actor) && self->vf_0x1e8()) {
         void* info = g_unk_7101d47310->field_0x38;
         UnkTunableLine key(self->owner->ResourceName());

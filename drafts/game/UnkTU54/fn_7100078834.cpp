@@ -19,15 +19,15 @@ struct UnkPaddedVec3 {
 void fn_7100077620(const base::math::Matrix44* m, UnkPaddedVec3* translation,
                    base::math::CVector4D* rotation, UnkPaddedVec3* scale);
 
-inline UnkVec3f LerpVec3(const UnkPaddedVec3& a, const UnkPaddedVec3& b, f32 t) {
+inline base::math::Vector3 LerpVec3(const UnkPaddedVec3& a, const UnkPaddedVec3& b, f32 t) {
     if (t < 1.0f)
-        return UnkVec3f((1.0f - t) * a.x + b.x * t, (1.0f - t) * a.y + b.y * t,
+        return base::math::Vector3((1.0f - t) * a.x + b.x * t, (1.0f - t) * a.y + b.y * t,
                         (1.0f - t) * a.z + b.z * t);
-    return UnkVec3f(b.x, b.y, b.z);
+    return base::math::Vector3(b.x, b.y, b.z);
 }
 
 
-inline base::math::Matrix44 TranslationMatrix(const UnkVec3f& t) {
+inline base::math::Matrix44 TranslationMatrix(const base::math::Vector3& t) {
     base::math::Matrix44 m;
     m.m[0] = 1.0f;
     m.m[1] = 0.0f;
@@ -69,7 +69,7 @@ inline base::math::Matrix44 RotationMatrix(const base::math::CVector4D& q) {
     return m;
 }
 
-inline base::math::Matrix44 ScaleMatrix(const UnkVec3f& s) {
+inline base::math::Matrix44 ScaleMatrix(const base::math::Vector3& s) {
     base::math::Matrix44 m;
     m.m[0] = s.x;
     m.m[1] = 0.0f;
@@ -101,7 +101,7 @@ base::math::Matrix44 fn_7100078834(const UnkKeyedEntry* entry, const base::math:
     fn_7100077620((const base::math::Matrix44*)entry, &fromTranslation, &fromRotation, &fromScale);
     fn_7100077620(matrix, &toTranslation, &toRotation, &toScale);
 
-    UnkVec3f translation = LerpVec3(fromTranslation, toTranslation, weight);
+    base::math::Vector3 translation = LerpVec3(fromTranslation, toTranslation, weight);
 
     // Take the shorter way round: flip the target rotation when the two point apart.
     f32 toWeight = Dot(fromRotation, toRotation) >= 0.0f
@@ -112,7 +112,7 @@ base::math::Matrix44 fn_7100078834(const UnkKeyedEntry* entry, const base::math:
         Assign(rotation, Normalized(blended));
     }
 
-    UnkVec3f scale = LerpVec3(fromScale, toScale, weight);
+    base::math::Vector3 scale = LerpVec3(fromScale, toScale, weight);
 
     base::math::Matrix44 transform = fn_71000127c8(TranslationMatrix(translation), RotationMatrix(rotation));
     return fn_71000127c8(transform, ScaleMatrix(scale));

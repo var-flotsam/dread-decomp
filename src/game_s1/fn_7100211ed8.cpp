@@ -9,8 +9,8 @@ void fn_7100215e8c(UnkBounded* self, const void* arg);  // reads the point at `a
 // `arg` (x1) reaches the base update untouched in the original (tools/forwarded_args.py).
 void fn_7100211ed8(UnkBounded* self, const void* arg) {
     fn_7100215e8c(self, arg);
-    UnkVec3f mn = self->GetMin();
-    UnkVec3f mx = self->GetMax();
+    base::math::Vector3 mn = self->GetMin();
+    base::math::Vector3 mx = self->GetMax();
     self->min_x10 = (s32)(mn.x * 10.0f);
     self->min_y10 = (s32)(mn.y * 10.0f);
     self->min_z10 = (s32)(mn.z * 10.0f);

@@ -27,7 +27,7 @@ struct UnkCallableBase108 {
     virtual void vf_0x18() = 0;
     virtual void DestroyInPlace() = 0;
     virtual void DestroyAndFree() = 0;
-    virtual UnkVec3f Call(const UnkVec3f& v) = 0;
+    virtual base::math::Vector3 Call(const base::math::Vector3& v) = 0;
 };
 
 struct UnkPointMapper108 {
@@ -66,7 +66,7 @@ void fn_7100119fcc(UnkPolyPoints108* poly, const UnkVec2_108* offset, UnkPointMa
         map.callable = reinterpret_cast<UnkCallableBase108*>(map.buffer);
     }
     for (UnkPoint108* p = poly->data; poly->count && p < poly->data + poly->count; ++p) {
-        UnkVec3f v(p->x + dx, p->y + dy, 0.0f);
+        base::math::Vector3 v(p->x + dx, p->y + dy, 0.0f);
         if (map.callable)
             v = map.callable->Call(v);
         fn_710007b444(p, reinterpret_cast<const UnkVec3*>(&v));

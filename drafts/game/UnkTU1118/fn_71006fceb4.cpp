@@ -43,7 +43,7 @@ struct UnkSeg_l6fceb4 {
 
 struct UnkSinkObject_l6fceb4 {
     void** vtable;
-    UnkVec3f vf_0x370() { return reinterpret_cast<UnkVec3f (*)(UnkSinkObject_l6fceb4*)>(vtable[0x370 / 8])(this); }
+    base::math::Vector3 vf_0x370() { return reinterpret_cast<base::math::Vector3 (*)(UnkSinkObject_l6fceb4*)>(vtable[0x370 / 8])(this); }
 };
 
 struct UnkMover_l6fceb4 {
@@ -316,7 +316,7 @@ sink:
         CVector3D sent;
         bool fresh = !self->field_0x206 || self->field_0x205;
         if (!fresh) {
-            UnkVec3f v = reinterpret_cast<UnkSinkObject_l6fceb4*>(self->owner->field_0x218)->vf_0x370();
+            base::math::Vector3 v = reinterpret_cast<UnkSinkObject_l6fceb4*>(self->owner->field_0x218)->vf_0x370();
             fresh = self->dir.x * v.x + self->dir.y * v.y + self->dir.z * v.z > 0.0f;
         }
         if (fresh) {

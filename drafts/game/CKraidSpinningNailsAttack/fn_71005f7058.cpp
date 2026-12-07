@@ -32,7 +32,7 @@ struct UnkKraidAI_l5f7058 {
     const CClass* vf_0x0() { return reinterpret_cast<const CClass* (*)(UnkKraidAI_l5f7058*)>(vtable[0])(this); }
 };
 
-UnkVec3f fn_71005fd8c0(UnkKraidAI_l5f7058* kraid);
+base::math::Vector3 fn_71005fd8c0(UnkKraidAI_l5f7058* kraid);
 
 // The nail entry taken last: its track kind (1 to 4) and side.
 struct UnkKraidNailEntry_l5f7058 {

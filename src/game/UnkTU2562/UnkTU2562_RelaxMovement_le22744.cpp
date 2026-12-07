@@ -24,7 +24,7 @@ struct UnkRecord_b218;
 struct UnkRecord_e22744 {
     CStrId id;
     bool field_0x8;
-    CRntVector<UnkVec3f> offsets;  // 0x10
+    CRntVector<base::math::Vector3> offsets;  // 0x10
     CRntVector<f32> scales;        // 0x38
     CRntVector<u8> flags;          // 0x60
     CRntVector<f32> alphas;        // 0x88
@@ -50,8 +50,8 @@ static inline void* Singleton() {
     return p;
 }
 
-static inline UnkVec3f Scaled(const UnkVec3f& v, f32 k) {
-    return UnkVec3f(v.x * k, v.y * k, v.z * k);
+static inline base::math::Vector3 Scaled(const base::math::Vector3& v, f32 k) {
+    return base::math::Vector3(v.x * k, v.y * k, v.z * k);
 }
 
 void fn_7100e22744() {
@@ -62,8 +62,8 @@ void fn_7100e22744() {
     record.field_0x8 = true;
     for (u32 i = 0; i < frames; ++i) {
         f32 wave = sinf((f32)i / (f32)frames * 6.2831855f);
-        *reinterpret_cast<UnkVec3f*>(fn_71000cc374(&record.offsets, i)) =
-            Scaled(Scaled(UnkVec3f(0.0f, 1.0f, 0.0f), wave), g_unk_71727c10c8.fDropsRelaxMovementSize);
+        *reinterpret_cast<base::math::Vector3*>(fn_71000cc374(&record.offsets, i)) =
+            Scaled(Scaled(base::math::Vector3(0.0f, 1.0f, 0.0f), wave), g_unk_71727c10c8.fDropsRelaxMovementSize);
     }
     fn_7100e1cfec(Singleton(), &g_unk_71727c1088[1], reinterpret_cast<UnkRecord_b218*>(&record));
 }

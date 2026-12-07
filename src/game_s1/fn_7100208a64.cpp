@@ -8,7 +8,7 @@
 #include "game/UnkXformNode.h"
 
 struct UnkXformHolder_0x84;
-void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const UnkVec3f* v);
+void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const base::math::Vector3* v);
 void fn_71001bc69c(UnkXformHolder_0x84* self);
 
 struct UnkLinkedXformNode;
@@ -31,12 +31,12 @@ void fn_7100208a64(UnkLinkedXformNode* self, bool on) {
     if (!self->field_0xf5 && follow) {
         {
             UnkXformHolder_0x84* target = self->Target();
-            UnkVec3f t = self->Xform()->GetTranslation();
+            base::math::Vector3 t = self->Xform()->GetTranslation();
             SetXformTranslationFacingNewPosition(target, &t);
         }
         {
             UnkXformHolder_0x84* target = self->Target();
-            UnkVec3f a = self->GetAngle();
+            base::math::Vector3 a = self->GetAngle();
             SetXformHolderAngleIfEnabled(target, &a);
         }
         fn_71001bc69c(self->Target());

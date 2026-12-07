@@ -105,9 +105,9 @@ struct UnkContact_l858818 {
     UnkContactRef_l858818 body;
     UnkContactRef_l858818 other;
     s32 field_0x10 = -1;
-    UnkVec3f normal = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f point = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f other_point = UnkVec3f(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 normal = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 point = base::math::Vector3(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 other_point = base::math::Vector3(0.0f, 0.0f, 0.0f);
     f32 fraction = 0;
     u32 field_0x3c = 0;
     u32 field_0x40 = 0;
@@ -117,7 +117,7 @@ struct UnkContact_l858818 {
         UnkContactRef_l858818 tmp(body);
         body = other;
         other = tmp;
-        UnkVec3f p = point;
+        base::math::Vector3 p = point;
         point = other_point;
         other_point = p;
         fraction = 1.0f - fraction;

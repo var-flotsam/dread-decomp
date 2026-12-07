@@ -334,8 +334,8 @@ void fn_7100811f28(UnkStandaloneFx* fx) {
     if (!self->handle)
         return;
     u8* raw = reinterpret_cast<u8*>(self);
-    base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(raw + 0x10), *reinterpret_cast<const UnkVec3f*>(raw + 0x1c),
-                                  reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
+    base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const base::math::Vector3*>(raw + 0x10), *reinterpret_cast<const base::math::Vector3*>(raw + 0x1c),
+                                  reinterpret_cast<const base::math::Vector3&>(g_vector3d_one));
     self->handle->vf_0x170();
     self->handle->vf_0x168(self->desc->node ? self->desc->node + 0x10 : nullptr, &m, 0, -1);
     self->handle->vf_0x20(&self->scale);

@@ -44,7 +44,7 @@ void fn_7100da2774(UnkRefPtrArray* self);
 
 struct UnkManager;
 extern void* g_unk_71727344a8;
-__attribute__((visibility("hidden"))) extern UnkVec3f g_unk_710164bdb4;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164bdb4;
 
 // The object behind g_unk_7101d47330: a list of counted objects at +0x68 and a flag at +0xb14.
 struct UnkRestartCounted {

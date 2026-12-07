@@ -87,7 +87,7 @@ bool fn_710030b8b4(UnkSelf* self, void* a2, void* zero) {
         bool found;
         {
             u32 mask = movement->collision_mask;
-            UnkVec3f down(0.0f, -1.0f, 0.0f);
+            base::math::Vector3 down(0.0f, -1.0f, 0.0f);
             found = fn_7100977e50(character, -0.3f, 20.0f, 3.4028235e38f, 0.0f, mask,
                                   static_cast<const CVector3D*>(a2), static_cast<CVector3D*>(zero),
                                   reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<const CVector3D*>(&down));

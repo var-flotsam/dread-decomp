@@ -57,12 +57,12 @@ static inline const base::math::Matrix44& Transform_l3e2f0c(UnkActor* actor) {
 }
 
 // The transform's third column: where the actor faces.
-static inline UnkVec3f Facing_l3e2f0c(const base::math::Matrix44& m) {
-    return UnkVec3f(m.m[2], m.m[6], m.m[10]);
+static inline base::math::Vector3 Facing_l3e2f0c(const base::math::Matrix44& m) {
+    return base::math::Vector3(m.m[2], m.m[6], m.m[10]);
 }
 
-static inline UnkVec3f Pos_l3e2f0c(const UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::Vector3 Pos_l3e2f0c(const UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 template <const CClass* (*GetClass)()>
@@ -91,7 +91,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
 
     CStrId anim(g_empty_text, true);
     UnkActor* target = fn_7100d7c990(self->owner);
-    UnkVec3f offset = Pos_l3e2f0c(target) - Pos_l3e2f0c(self->owner);
+    base::math::Vector3 offset = Pos_l3e2f0c(target) - Pos_l3e2f0c(self->owner);
     f32 ahead = Dot(offset, Facing_l3e2f0c(Transform_l3e2f0c(self->owner)));
 
     if (fn_710117b348(self->animation, fn_7100c219b8())) {
@@ -102,7 +102,7 @@ u32 fn_71003e2f0c(UnkBigFistChangeToCombatAction_l3e2f0c* self) {
         if (goliath || goliath_x)
             anim = ahead > 0.0f ? g_unk_71726c09a8[1] : g_unk_71726c09a8[0];
         else if (ahead > 0.0f)
-            anim = Dot(Facing_l3e2f0c(Transform_l3e2f0c(self->owner)), UnkVec3f(1.0f, 0.0f, 0.0f)) > 0.0f ? g_unk_71726c09a8[2]
+            anim = Dot(Facing_l3e2f0c(Transform_l3e2f0c(self->owner)), base::math::Vector3(1.0f, 0.0f, 0.0f)) > 0.0f ? g_unk_71726c09a8[2]
                                                                                            : g_unk_71726c09a8[3];
         else
             anim = g_unk_71726c09a8[0];

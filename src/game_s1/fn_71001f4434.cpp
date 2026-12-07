@@ -9,7 +9,7 @@ struct UnkXformModel {
     base::math::Matrix44 matrix;
 };
 
-void fn_71001f4434(UnkXformNode* self, const UnkVec3f* v) {
+void fn_71001f4434(UnkXformNode* self, const base::math::Vector3* v) {
     Transform* x = self->Xform();
     if (UNK_CHANGED(x->m[0][3], v->x) || UNK_CHANGED(x->m[1][3], v->y) || UNK_CHANGED(x->m[2][3], v->z)) {
         x->SetTranslation(*v);

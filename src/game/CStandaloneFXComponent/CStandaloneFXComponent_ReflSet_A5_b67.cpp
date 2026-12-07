@@ -71,7 +71,7 @@ struct UnkStandaloneFX_A5_b67 {
     UnkFxOwner_A5_b67* owner;
     u8 pad_0x8[0x8];
     u32 pos[3];
-    UnkVec3f angle;
+    base::math::Vector3 angle;
     u8 pad_0x28[0x10];
     UnkFx_A5_b67* fx;
 };
@@ -84,8 +84,8 @@ UnkReflValue fn_7100815304(void*, char* obj, UnkReflValue* const* args) {
     self->pos[1] = v[1];
     self->pos[2] = v[2];
     if (self->fx) {
-        base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
-                                      reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
+        base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const base::math::Vector3*>(self->pos), self->angle,
+                                      reinterpret_cast<const base::math::Vector3&>(g_vector3d_one));
         self->fx->vf_0x170();
         self->fx->vf_0x168(self->owner->node ? self->owner->node + 0x10 : nullptr, &m, 0, -1);
     }
@@ -101,8 +101,8 @@ UnkReflValue fn_710081541c(void*, char* obj, UnkReflValue* const* args) {
     angle[1] = v[1];
     angle[2] = v[2];
     if (self->fx) {
-        base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const UnkVec3f*>(self->pos), self->angle,
-                                      reinterpret_cast<const UnkVec3f&>(g_vector3d_one));
+        base::math::Matrix44 m = fn_71000791a8(*reinterpret_cast<const base::math::Vector3*>(self->pos), self->angle,
+                                      reinterpret_cast<const base::math::Vector3&>(g_vector3d_one));
         self->fx->vf_0x170();
         self->fx->vf_0x168(self->owner->node ? self->owner->node + 0x10 : nullptr, &m, 0, -1);
     }

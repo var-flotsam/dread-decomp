@@ -22,8 +22,8 @@ struct UnkQueryResult_l724ecc {
 };
 
 struct UnkBox_l724ecc {
-    UnkVec3f min;
-    UnkVec3f max;
+    base::math::Vector3 min;
+    base::math::Vector3 max;
 };
 
 // A collision shape: its kind (vf_0x18), its bounds (vf_0x28), and for kind 2 a radius at +0xa8.

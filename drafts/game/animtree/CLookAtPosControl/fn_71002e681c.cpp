@@ -17,7 +17,7 @@ UnkNodeOwner_ovb0138* fn_71002dbb7c(UnkAnimatedNode_ovb0138* self);
 struct UnkLookAtPosControl_l2e681c;
 
 // The look-at matrix from `eye` toward `target`, the two axes chosen by `forward` and `up`.
-void fn_7100077ce8(base::math::Matrix44* out, const UnkVec3f* eye, const UnkVec3f* target, u32 forward, u32 up);
+void fn_7100077ce8(base::math::Matrix44* out, const base::math::Vector3* eye, const base::math::Vector3* target, u32 forward, u32 up);
 void fn_71002e28d0(UnkLookAtPosControl_l2e681c* self, const base::math::Matrix44* matrix);
 
 struct UnkLookAtOwner_l2e681c {
@@ -30,8 +30,8 @@ struct UnkLookAtOwner_l2e681c {
 struct UnkLookAtPosControl_l2e681c {
     u8 pad_0x0[0x50];
     u64 bone;  // 0x50
-    UnkVec3f target;   // 0x58
-    UnkVec3f current;  // 0x64
+    base::math::Vector3 target;   // 0x58
+    base::math::Vector3 current;  // 0x64
     u32 forward;  // 0x70
     u32 up;       // 0x74
     u8 pad_0x78[0x84 - 0x78];
@@ -69,12 +69,12 @@ void fn_71002e681c(UnkLookAtPosControl_l2e681c* self, f32 dt) {
         } else {
             f32 t = self->speed * dt;
             f32 k = !(t <= 0.0f) ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
-            self->current = UnkVec3f(self->current.x + k * dx, self->current.y + k * dy, self->current.z + k * dz);
+            self->current = base::math::Vector3(self->current.x + k * dx, self->current.y + k * dy, self->current.z + k * dz);
         }
     } else {
         self->current = self->target;
     }
-    UnkVec3f pos = self->current;
+    base::math::Vector3 pos = self->current;
 
     f32 roll = self->roll;
     if (self->yaw_min < self->yaw_max || roll != 0.0f) {
@@ -82,7 +82,7 @@ void fn_71002e681c(UnkLookAtPosControl_l2e681c* self, f32 dt) {
         f32 ox = bone.m[3];
         f32 oy = bone.m[7];
         f32 oz = bone.m[11];
-        UnkVec3f dir(pos.x - ox, pos.y - oy, pos.z - oz);
+        base::math::Vector3 dir(pos.x - ox, pos.y - oy, pos.z - oz);
         f32 len = __builtin_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
         if (len != 0.0f) {
             dir.x /= len;
@@ -95,17 +95,17 @@ void fn_71002e681c(UnkLookAtPosControl_l2e681c* self, f32 dt) {
             f32 yaw = dir.x * 0.0f + dir.y + dir.z * 0.0f > 0.0f ? -c : c;
             if (yaw < self->yaw_min || yaw > self->yaw_max) {
                 f32 limit = yaw < self->yaw_min ? self->yaw_min : self->yaw_max;
-                dir = RotateVec3AboutZ(UnkVec3f(facing, 0.0f, 0.0f), facing < 0.0f ? limit : -limit);
-                pos = UnkVec3f(ox + dist * dir.x, oy + dist * dir.y, oz + dist * dir.z);
+                dir = RotateVec3AboutZ(base::math::Vector3(facing, 0.0f, 0.0f), facing < 0.0f ? limit : -limit);
+                pos = base::math::Vector3(ox + dist * dir.x, oy + dist * dir.y, oz + dist * dir.z);
             }
         }
         if (roll != 0.0f) {
             dir = RotateVec3AboutZ(dir, facing * self->roll);
-            pos = UnkVec3f(ox + dist * dir.x, oy + dist * dir.y, oz + dist * dir.z);
+            pos = base::math::Vector3(ox + dist * dir.x, oy + dist * dir.y, oz + dist * dir.z);
         }
     }
 
-    UnkVec3f eye(bone.m[3], bone.m[7], bone.m[11]);
+    base::math::Vector3 eye(bone.m[3], bone.m[7], bone.m[11]);
     fn_7100077ce8(&bone, &eye, &pos, self->forward, self->up);
     fn_71002e28d0(self, &bone);
 }

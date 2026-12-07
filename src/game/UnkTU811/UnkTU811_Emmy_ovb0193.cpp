@@ -67,7 +67,7 @@ void fn_7100545570(UnkEmmyAI_b0193* self, UnkEmmyOther_b0193* other) {
 
 struct UnkAII_b0144;
 struct UnkPathPoint_b67a4;
-bool fn_7101112070(UnkAII_b0144* self, UnkVec3f* out);
+bool fn_7101112070(UnkAII_b0144* self, base::math::Vector3* out);
 bool fn_7100707df4(char* self, UnkPathPoint_b67a4* out);
 
 struct UnkKindInner_b0193 {
@@ -98,17 +98,17 @@ struct UnkPathAI_b0193 {
 };
 
 bool fn_71005540d8(UnkPathAI_b0193* self) {
-    UnkVec3f dir(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 dir(0.0f, 0.0f, 0.0f);
     if (!fn_7101112070(reinterpret_cast<UnkAII_b0144*>(self), &dir))
         return false;
-    UnkVec3f point(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 point(0.0f, 0.0f, 0.0f);
     if (dir.x * dir.x + dir.y * dir.y + dir.z * dir.z < 100.0f) {
         UnkPathSlot_b0193* slot = self->field_0x30->field_0x298->field_0xb0;
         if (slot->field_0x0 && slot->field_0x0->field_0x10 && slot->field_0x0->field_0x10->field_0x10 == 1 &&
             slot->field_0x8) {
             if (fn_7100707df4(slot->field_0x8 + 0x140, reinterpret_cast<UnkPathPoint_b67a4*>(&point))) {
                 base::math::Matrix44 m = fn_7100078fc8(point);
-                dir = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+                dir = base::math::Vector3(m.m[2], m.m[6], m.m[10]);
             }
         }
     }

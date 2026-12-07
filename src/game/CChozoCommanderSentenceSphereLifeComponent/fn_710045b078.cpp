@@ -83,7 +83,7 @@ u32 fn_710045b078(UnkSphereLife_l45b078* self, UnkSphereHit_l45b078* hit) {
         UnkSphereData_l45b078* data = fn_710043abd8(self->owner);
         f32 scale = data->size / data->max_size;
         UnkXformNode* node = &part->node;
-        UnkVec3f v(scale, scale, scale);
+        base::math::Vector3 v(scale, scale, scale);
         fn_7100208fa4(node, &v);
         fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(part), true);
         fn_7100208a40(node);

@@ -81,14 +81,14 @@ struct UnkMeleeOwner_l352b14 {
 struct UnkMeleeCamera_l352b14 : UnkCameraCtrl {
     u8 pad_0x28[0x298];
     CStrId preset;        // 0x2c0
-    UnkVec3f direction;   // 0x2c8
+    base::math::Vector3 direction;   // 0x2c8
     f32 field_0x2d4;
     f32 field_0x2d8;
     u8 pad_0x2dc[0x4];
     CStrId field_0x2e0;   // 0x2e0
     u8 pad_0x2e8[0x4];
-    UnkVec3f field_0x2ec;  // 0x2ec
-    UnkVec3f field_0x2f8;  // 0x2f8
+    base::math::Vector3 field_0x2ec;  // 0x2ec
+    base::math::Vector3 field_0x2f8;  // 0x2f8
     u32 field_0x304;
     u32 field_0x308;
     u8 pad_0x30c[0x24];
@@ -118,8 +118,8 @@ struct UnkMeleeAim_l352b14 {
     UnkMeleeEntity_l352b14* TargetEntity() { return reinterpret_cast<UnkMeleeEntity_l352b14*>(target->target); }
     // The unit direction from the owner to the target.
     UnkMeleeDir_l352b14 TargetDirection() {
-        UnkVec3f to = TargetEntity()->xform.GetTranslation();
-        UnkVec3f from = owner->xform.GetTranslation();
+        base::math::Vector3 to = TargetEntity()->xform.GetTranslation();
+        base::math::Vector3 from = owner->xform.GetTranslation();
         f32 dx = to.x - from.x;
         f32 dy = to.y - from.y;
         f32 dz = to.z - from.z;
@@ -187,8 +187,8 @@ void fn_7100352b14(void* body_field, UnkActor* owner, u32 flag) {
                   self->target ? self->target->target : nullptr);
     camera->field_0x304 = config->field_0x148;
     camera->field_0x330 = config->field_0x42d;
-    camera->field_0x2ec = UnkVec3f(100.0f, 50.0f, 0.0f);
-    camera->field_0x2f8 = UnkVec3f(100.0f, 50.0f, 0.0f);
+    camera->field_0x2ec = base::math::Vector3(100.0f, 50.0f, 0.0f);
+    camera->field_0x2f8 = base::math::Vector3(100.0f, 50.0f, 0.0f);
     camera->field_0x308 = config->field_0x144;
     UnkMeleeDir_l352b14 dir = self->TargetDirection();
     UnkTrackQuery query = {CCharClassOverrideMeleeCameraFXPresetTrack::refl_GetClass(), nullptr, -1.0f};

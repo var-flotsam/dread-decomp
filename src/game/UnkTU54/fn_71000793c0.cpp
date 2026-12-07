@@ -7,8 +7,8 @@
 #include "types.h"
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-base::math::Matrix44 fn_71000793c0(const UnkVec3f& translation, const UnkVec3f& angle) {
-    UnkVec3f t = translation;
+base::math::Matrix44 fn_71000793c0(const base::math::Vector3& translation, const base::math::Vector3& angle) {
+    base::math::Vector3 t = translation;
     base::math::Matrix44 move;
     for (int i = 0; i < 16; i++) move.m[i] = 0.0f;
     move.m[15] = 1.0f;

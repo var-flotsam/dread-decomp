@@ -39,12 +39,12 @@ struct UnkSluggerSpitAttack_Aim {
     UnkActor* owner;
 };
 
-UnkVec3f fn_71006c1a90(UnkSluggerSpitAttack_Aim* self) {
-    UnkVec3f result = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+base::math::Vector3 fn_71006c1a90(UnkSluggerSpitAttack_Aim* self) {
+    base::math::Vector3 result = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
     UnkActor* owner = self->owner;
     UnkSluggerAI* ai = static_cast<UnkSluggerAI*>(owner->field_0x240);
     if (ai && ai->target.set) {
-        result = *reinterpret_cast<const UnkVec3f*>(&ai->target.x);
+        result = *reinterpret_cast<const base::math::Vector3*>(&ai->target.x);
     } else if (owner) {
         UnkSluggerTarget* target = reinterpret_cast<UnkSluggerTarget*>(fn_7100d7c990(owner));
         if (target) {

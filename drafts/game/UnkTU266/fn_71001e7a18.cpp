@@ -8,7 +8,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-base::math::Matrix44 fn_71000797b4(const UnkVec3f* eye, const UnkVec3f* at, const UnkVec3f* up);
+base::math::Matrix44 fn_71000797b4(const base::math::Vector3* eye, const base::math::Vector3* at, const base::math::Vector3* up);
 UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
 void fn_710015bef0(f32 scale, base::math::Matrix44* m);
 void fn_710015bf00(bool keep, base::math::Matrix44* m);
@@ -18,8 +18,8 @@ void fn_71001e7ec4(struct UnkCamera_l1e7a18* self);
 
 struct UnkCamParams_l1e7a18 {
     u8 pad_0x0[0x24];
-    UnkVec3f pos;  // 0x24
-    UnkVec3f dir;  // 0x30
+    base::math::Vector3 pos;  // 0x24
+    base::math::Vector3 dir;  // 0x30
     u8 pad_0x3c[0x40];
     f32 field_0x7c;
     f32 field_0x80;
@@ -39,7 +39,7 @@ struct UnkCamView_l1e7a18 {
     u8 pad_0x0[0x20];
     base::math::Matrix44 view;        // 0x20
     base::math::Matrix44 projection;  // 0x60
-    UnkVec3f pos;            // 0xa0
+    base::math::Vector3 pos;            // 0xa0
     f32 w;                   // 0xac
     bool dirty;              // 0xb0
 };
@@ -78,8 +78,8 @@ struct UnkCamera_l1e7a18 {
 };
 
 bool fn_71001e7a18(UnkCamera_l1e7a18* self) {
-    UnkVec3f eye(0.0f, 0.0f, 0.0f);
-    UnkVec3f at;
+    base::math::Vector3 eye(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 at;
     self->near_0xb8 = 0.0f;
     self->far_0xbc = 1.0f;
     UnkCamView_l1e7a18* out = self->target->view;
@@ -104,9 +104,9 @@ bool fn_71001e7a18(UnkCamera_l1e7a18* self) {
     self->far_0xbc = far_z;
 
     eye = p->pos;
-    UnkVec3f dir = p->dir;
-    at = UnkVec3f(dir.x * far_z + eye.x, dir.y * far_z + eye.y, dir.z * far_z + eye.z);
-    UnkVec3f up(0.0f, 1.0f, 0.0f);
+    base::math::Vector3 dir = p->dir;
+    at = base::math::Vector3(dir.x * far_z + eye.x, dir.y * far_z + eye.y, dir.z * far_z + eye.z);
+    base::math::Vector3 up(0.0f, 1.0f, 0.0f);
 
     base::math::Matrix44 view;
     base::math::CopyMatrix(&view, fn_71000797b4(&eye, &at, &up));

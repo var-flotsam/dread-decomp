@@ -19,8 +19,8 @@
 
 using base::global::CStrId;
 
-extern const UnkVec3f g_unk_710164a740 __attribute__((visibility("hidden")));  // facing right
-extern const UnkVec3f g_unk_710164a74c __attribute__((visibility("hidden")));  // facing left
+extern const base::math::Vector3 g_unk_710164a740 __attribute__((visibility("hidden")));  // facing right
+extern const base::math::Vector3 g_unk_710164a74c __attribute__((visibility("hidden")));  // facing left
 
 struct UnkSluggerOwner_l6c0b98 {
     u8 pad_0x0[0x38];
@@ -61,7 +61,7 @@ static_assert(__builtin_offsetof(UnkSluggerStart_l6c0b98, field_0xe0) == 0xe0, "
 
 // A direction that may be unset.
 struct UnkOptDir_l6c0b98 {
-    UnkVec3f value;
+    base::math::Vector3 value;
     bool set;
 };
 
@@ -109,7 +109,7 @@ struct UnkSluggerSpitAttack_b46a2;
 struct UnkSluggerSpitAttackReset;
 void fn_71006c4214();
 void fn_71006c0930(UnkSluggerSpitAttackReset* self);
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, UnkVec3f* angles);
+void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, base::math::Vector3* angles);
 
 void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
     fn_71003608ac(reinterpret_cast<UnkAttackBase*>(self));
@@ -132,10 +132,10 @@ void fn_71006c0b98(UnkSluggerStart_l6c0b98* self) {
         fn_7100316018(reinterpret_cast<UnkWeakTarget*>(animation), reinterpret_cast<UnkWeakRef*>(&self->handle));
         fn_710117b3e8(self->handle ? self->handle->target : nullptr, link);
     }
-    UnkVec3f angles = self->owner->xform.GetAngle();
+    base::math::Vector3 angles = self->owner->xform.GetAngle();
 
     const base::math::Matrix44& m = self->owner->xform.GetMatrix();
-    UnkVec3f dir = m.m[2] >= 0.0f ? g_unk_710164a740 : g_unk_710164a74c;
+    base::math::Vector3 dir = m.m[2] >= 0.0f ? g_unk_710164a740 : g_unk_710164a74c;
     u64 key = reinterpret_cast<const UnkStringKey_l6c0b98*>(self->AnimationName()->data)->key;
     u8* entry = static_cast<u8*>(fn_7101176d34(animation, reinterpret_cast<void*>(key)));
     bool turning = false;

@@ -40,7 +40,7 @@ struct UnkScorpiusAI_ovb0093 {
     u8 pad_0x0[0x30];
     UnkScorpiusOwner_ovb0093* owner;  // 0x30
     u8 pad_0x38[0x30];
-    UnkVec3f* points;  // 0x68
+    base::math::Vector3* points;  // 0x68
     u32 count;  // 0x70
     u8 pad_0x74[0x20];
     u8 flag;  // 0x94
@@ -57,8 +57,8 @@ bool CScorpiusAIComponent_SetXRangeFromFirstAndLastPoints(UnkScorpiusAI_ovb0093*
     u32 last = n - ((self->flag == 0) & (n != 0));
     if (last != 0) {
         f32* out = self->range;
-        UnkVec3f end = self->points[last];
-        UnkVec3f start = self->points[0];
+        base::math::Vector3 end = self->points[last];
+        base::math::Vector3 start = self->points[0];
         if (fn_710002614c(&self->owner->xform).m[2] > 0.0f) {
             out[0] = start.x + Tunables()->field_0x50;
             out[1] = end.x - Tunables()->field_0x4c;

@@ -75,7 +75,7 @@ inline void SetSum(f32* out, const CVector3D& a, const CVector3D& b) {
     out[2] = a.z + b.z;
 }
 
-void fn_71001784c8(UnkEmitter_l1784c8* self, const UnkVec3f* direction) {
+void fn_71001784c8(UnkEmitter_l1784c8* self, const base::math::Vector3* direction) {
     CVector3D side;
     side.x = 1.0f;
     side.y = 0.0f;
@@ -85,7 +85,7 @@ void fn_71001784c8(UnkEmitter_l1784c8* self, const UnkVec3f* direction) {
     fwd.y = 1.0f;
     fwd.z = 0.0f;
     UnkVertex_l1784c8* vertices = (UnkVertex_l1784c8*)g_unk_716e34c3d0;
-    UnkVec3f dir = *direction;
+    base::math::Vector3 dir = *direction;
     if (!self->field_0x43a) {
         dir = TransformDirectionByMatrix3x3(self->field_0x3f0, dir);
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);

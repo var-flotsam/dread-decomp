@@ -21,16 +21,16 @@ struct UnkSideEnemyMovement2_ovb0093 {
     u8 pad_0x8[0x28];
     UnkSideEnemyOwner_ovb0093* owner;  // 0x30
 
-    void vf_0x380(const UnkVec3f& v, f32 t) {
-        reinterpret_cast<void (*)(UnkSideEnemyMovement2_ovb0093*, const UnkVec3f&, f32)>(vtable[0x380 / 8])(this, v, t);
+    void vf_0x380(const base::math::Vector3& v, f32 t) {
+        reinterpret_cast<void (*)(UnkSideEnemyMovement2_ovb0093*, const base::math::Vector3&, f32)>(vtable[0x380 / 8])(this, v, t);
     }
 };
 
-UnkVec3f fn_71009b5f48(UnkSideEnemyMovement2_ovb0093* self) {
-    UnkVec3f up = fn_71010c9ad0(reinterpret_cast<UnkEnemyMovement_A5*>(self));
+base::math::Vector3 fn_71009b5f48(UnkSideEnemyMovement2_ovb0093* self) {
+    base::math::Vector3 up = fn_71010c9ad0(reinterpret_cast<UnkEnemyMovement_A5*>(self));
     f32 angle = -(atan2f(-up.y, -up.x) + 1.5707964f);
-    UnkVec3f angles(angle, self->owner->xform.GetAngle().y, 0.0f);
-    UnkVec3f result = WrapAngles3ToPi(&angles);
+    base::math::Vector3 angles(angle, self->owner->xform.GetAngle().y, 0.0f);
+    base::math::Vector3 result = WrapAngles3ToPi(&angles);
     self->vf_0x380(result, 0.0f);
     return result;
 }

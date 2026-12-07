@@ -38,7 +38,7 @@ struct UnkPulseAttack_l439bd8 {
     UnkPulseDef_l439bd8* def;  // 0x50
 };
 
-bool CChozoCommanderPowerPulseAttack_GetAttackPosKeepingMinDistToWall(UnkPulseAttack_l439bd8* self, UnkVec3f* out) {
+bool CChozoCommanderPowerPulseAttack_GetAttackPosKeepingMinDistToWall(UnkPulseAttack_l439bd8* self, base::math::Vector3* out) {
     ReflectedObject* ai = static_cast<ReflectedObject*>(self->owner->field_0x240);
     ReflectedObject* commander = ai && fn_710009d50c(ai->refl_GetDynamicClass(), fn_710044e708()) ? ai : nullptr;
     UnkPulseRange_l439bd8* range = &reinterpret_cast<UnkPulseAI_l439bd8*>(commander)->range;
@@ -47,13 +47,13 @@ bool CChozoCommanderPowerPulseAttack_GetAttackPosKeepingMinDistToWall(UnkPulseAt
     f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
     if (facing < 0.0f && x - range->left < self->def->distance) {
         owner = self->owner;
-        *out = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+        *out = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         out->x = self->def->distance + out->x;
         return true;
     }
     if (facing > 0.0f && range->right - x < self->def->distance) {
         owner = self->owner;
-        *out = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+        *out = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         out->x = -self->def->distance + out->x;
         return true;
     }

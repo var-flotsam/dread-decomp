@@ -383,9 +383,9 @@ struct UnkSwitchObject;
 struct UnkFxObject_ovb0041;
 struct UnkFxObjectVtable_ovb0208 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -409,13 +409,13 @@ struct UnkDropManager5_ovb0208 {
     f32 field_0xa0f4;
 };
 
-void fn_7100e2eda8(UnkDropManager5_ovb0208* self, f32 scale_value, const UnkVec3f* where) {
+void fn_7100e2eda8(UnkDropManager5_ovb0208* self, f32 scale_value, const base::math::Vector3* where) {
     if (self->field_0xa0f4 == 0.0f) {
         self->field_0xa0f4 = 1.0f / 30.0f;
         UnkModelManager* manager = ModelManager();
-        UnkVec3f position = *where;
-        UnkVec3f rotation(0.0f, 0.0f, 0.0f);
-        UnkVec3f scale(1.0f, 1.0f, 1.0f);
+        base::math::Vector3 position = *where;
+        base::math::Vector3 rotation(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
         UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, g_unk_71727c1370, false, true);
         if (fx) {
             FxVtable(fx)->set_position(fx, &position);

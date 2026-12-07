@@ -126,10 +126,10 @@ static inline bool IsA(ReflectedObject* obj) {
 }
 
 // The target's position: the AI component's target point when it has one.
-static inline UnkVec3f TargetPos(UnkTakumakuDash_ovb0135* self, const UnkVec3f& target) {
-    UnkVec3f p = target;
+static inline base::math::Vector3 TargetPos(UnkTakumakuDash_ovb0135* self, const base::math::Vector3& target) {
+    base::math::Vector3 p = target;
     if (self->ai && self->ai->target.set)
-        p = *reinterpret_cast<const UnkVec3f*>(&self->ai->target.x);
+        p = *reinterpret_cast<const base::math::Vector3*>(&self->ai->target.x);
     return p;
 }
 
@@ -140,12 +140,12 @@ void CTakumakuDashAttack_UpdateTargetSideAndState(UnkTakumakuDash_ovb0135* self,
     self->in_front = false;
     self->distance = -1.0f;
     if (UnkActor* target = fn_7100d7c990(self->actor)) {
-        UnkVec3f target_pos(target->field_0x44, target->field_0x54, target->field_0x64);
+        base::math::Vector3 target_pos(target->field_0x44, target->field_0x54, target->field_0x64);
         UnkActor* actor = self->actor;
         u8* actor_ai = static_cast<u8*>(actor->field_0x240);
         if (actor_ai && actor_ai[0x121e]) {
             f32 x = actor->field_0x44;
-            UnkVec3f pos = TargetPos(self, target_pos);
+            base::math::Vector3 pos = TargetPos(self, target_pos);
             f32 d = x - pos.x;
             self->distance = d;
             f32 side = Sign(d);

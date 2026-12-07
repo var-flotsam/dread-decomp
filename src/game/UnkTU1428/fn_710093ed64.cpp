@@ -61,7 +61,7 @@ struct UnkMorphBallGround_ed64 {
     u8 pad_0xfa[0x128 - 0xfa];
     UnkGroundLink_ed64* contact;  // 0x128
     u8 pad_0x130[0x18];
-    UnkVec3f contact_dir;  // 0x148
+    base::math::Vector3 contact_dir;  // 0x148
     u8 pad_0x154[0x3a8 - 0x154];
     bool grounded;  // 0x3a8
     u8 pad_0x3a9[0x27];
@@ -97,8 +97,8 @@ struct UnkMorphBallGround_ed64 {
 };
 static_assert(__builtin_offsetof(UnkMorphBallGround_ed64, field_0x2438) == 0x2438, "UnkMorphBallGround_ed64 layout");
 
-static inline UnkVec3f OwnerPosition(const UnkGroundOwner_ed64* owner) {
-    return UnkVec3f(owner->x, owner->y, owner->z);
+static inline base::math::Vector3 OwnerPosition(const UnkGroundOwner_ed64* owner) {
+    return base::math::Vector3(owner->x, owner->y, owner->z);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
@@ -112,11 +112,11 @@ void fn_710093ed64(UnkMorphBall_eb64* ball) {
     {
         UnkCharacterMovement* movement = self->vf_0x2a8();
         u32 mask = self->mask;
-        UnkVec3f pos = OwnerPosition(self->owner);
+        base::math::Vector3 pos = OwnerPosition(self->owner);
         u32 state = self->state;
-        UnkVec3f dir = ((state == 2 || state == 4 || state == 5) && self->contact && self->contact->target)
+        base::math::Vector3 dir = ((state == 2 || state == 4 || state == 5) && self->contact && self->contact->target)
                            ? self->contact_dir
-                           : UnkVec3f(0.0f, -1.0f, 0.0f);
+                           : base::math::Vector3(0.0f, -1.0f, 0.0f);
         found = fn_7100977e50(movement, self->vf_0x290(), 20.0f, 3.4028235e38f, 0.0f, mask,
                               reinterpret_cast<const CVector3D*>(&pos), nullptr,
                               reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<const CVector3D*>(&dir));

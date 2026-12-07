@@ -12,10 +12,10 @@
 // fn_7100ddecd8 appends to.
 struct UnkExplosionTarget {
     u8 pad_0x0[0xc];
-    UnkVec3f pos;
+    base::math::Vector3 pos;
 };
 void fn_7100ddecd8(UnkExplosionTarget* target, f32 delay);
-void fn_7100de0cb0(CExplosionGfx* self, UnkExplosionTarget* target, const UnkVec3f* pos, const UnkVec3f* scale,
+void fn_7100de0cb0(CExplosionGfx* self, UnkExplosionTarget* target, const base::math::Vector3* pos, const base::math::Vector3* scale,
                    u32 flags);
 
 static inline f32 Rand01() { return (f32)((rand() & 0x7fff) * (1.0 / 32767.0)); }
@@ -29,7 +29,7 @@ static const f32 kTwoPi = 6.2831855f;
 
 // Spawns a burst at the target at fMainExplosionScale.
 static inline void SpawnBurst(CExplosionGfx* self, UnkExplosionTarget* target) {
-    UnkVec3f scale(self->fMainExplosionScale, self->fMainExplosionScale, self->fMainExplosionScale);
+    base::math::Vector3 scale(self->fMainExplosionScale, self->fMainExplosionScale, self->fMainExplosionScale);
     fn_7100de0cb0(self, target, &target->pos, &scale, 0);
 }
 
@@ -46,7 +46,7 @@ void fn_7100de08f0(CExplosionGfx* self, UnkExplosionTarget* target) {
         f32 arc = self->fRandomArcAmplitude;
         f32 even = count > 1 ? (f32)i / (f32)count * kTwoPi : 0.0f;
         f32 turn = RandRange(arc * -kTwoPi, arc * kTwoPi);
-        UnkVec3f offset(distance, 0.0f, 0.0f);
+        base::math::Vector3 offset(distance, 0.0f, 0.0f);
         if (!IsNearZero(distance)) {
             base::math::Matrix44 rotation = MakeRotationMatrixZ(even + turn);
             offset = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &offset);

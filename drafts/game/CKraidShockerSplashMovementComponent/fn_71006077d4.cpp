@@ -67,7 +67,7 @@ struct UnkShockWaveDesc_l6077d4 {
     u32 field_0x10c;
     bool field_0x110;
     u8 pad_0x111[3];
-    UnkVec3f position;  // 0x114
+    base::math::Vector3 position;  // 0x114
     bool field_0x120;
     u8 pad_0x121[3];
     f32 field_0x124;
@@ -161,7 +161,7 @@ static inline UnkShockerActor_l6077d4* ActorOf(WeakHandle* handle) {
 }
 
 // Where the actor `handle` points at stands (the handle must point at one).
-static inline UnkVec3f PositionOf(WeakHandle* handle) {
+static inline base::math::Vector3 PositionOf(WeakHandle* handle) {
     return static_cast<UnkShockerActor_l6077d4*>(handle->target)->transform.GetTranslation();
 }
 
@@ -215,7 +215,7 @@ static inline void Splash(UnkShockerSplash_l6077d4* self) {
         if (UnkWorld* world = self->owner->world) {
             CColor4F color(1.0f, 1.0f, 1.0f, 0.0f);
             UnkSwitchObject* beam = BeamOf(world, 0x89f328dc37ac167bull);
-            UnkVec3f pos = PositionOf(self->right);
+            base::math::Vector3 pos = PositionOf(self->right);
             pos.x = pos.x - fn_710048fba4(ActorOf(self->right))->halfWidth;
             fn_7100145e94(beam, true);
             fn_7100145f28(beam, &pos);

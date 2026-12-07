@@ -9,6 +9,6 @@
 // A vector through a matrix (src/game_s1/fn_7100078c9c.cpp).
 
 // The transform's translation rotated by `m`, which holds three angles where its callers say a matrix.
-UnkVec3f fn_7100714d78(const Transform* self, const base::math::Matrix44* m) {
-    return RotateVec3ByAngles(self->GetTranslation(), *reinterpret_cast<const UnkVec3f*>(m));
+base::math::Vector3 fn_7100714d78(const Transform* self, const base::math::Matrix44* m) {
+    return RotateVec3ByAngles(self->GetTranslation(), *reinterpret_cast<const base::math::Vector3*>(m));
 }

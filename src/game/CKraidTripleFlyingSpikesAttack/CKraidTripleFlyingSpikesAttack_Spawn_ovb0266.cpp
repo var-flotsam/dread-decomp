@@ -65,7 +65,7 @@ struct UnkKraidTripleAttack_b0266 {
 UnkSpikeComponent_b0266* fn_71005f55a4(UnkSpikeActor_b0266* actor);
 void CKraidSpikeMovablePlatformComponent_ResetStateAndRecordOwnerPosition(UnkSpikeComponent_b0266* component);
 
-UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const UnkVec3f* position, CStrId* id) {
+UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const base::math::Vector3* position, CStrId* id) {
     UnkSpikeActor_b0266* actor;
     {
         UnkKraidDefType_b0266 type;
@@ -105,7 +105,7 @@ UnkSpikeActor_b0266* fn_71005f8148(UnkKraidTripleAttack_b0266* self, const UnkVe
     }
     // untyped: the actor's flags are reloaded afterwards
     *reinterpret_cast<u8*>(&actor->field_0x3b0) = 1;
-    actor->xform.SetAngle(UnkVec3f(0.0f, -1.57079637f, 0.0f));
+    actor->xform.SetAngle(base::math::Vector3(0.0f, -1.57079637f, 0.0f));
     {
         s32 mode = 2;
         actor->vf_0x118(&actor->xform, &mode);

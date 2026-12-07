@@ -22,7 +22,7 @@ struct UnkRecord_b218;
 struct UnkRecord_e2308c {
     CStrId id;
     bool field_0x8;
-    CRntVector<UnkVec3f> offsets;  // 0x10 (zero offsets)
+    CRntVector<base::math::Vector3> offsets;  // 0x10 (zero offsets)
     CRntVector<f32> scales;                // 0x38
     CRntVector<u8> flags;                  // 0x60
     CRntVector<f32> alphas;                // 0x88
@@ -57,7 +57,7 @@ void fn_7100e2308c() {
     record.field_0x8 = true;
     for (u32 i = 0; i < 10; ++i) {
         f32 t = i / 10.0f;
-        *reinterpret_cast<UnkVec3f*>(fn_71000cc374(&record.offsets, i)) = UnkVec3f(0.0f, 0.0f, 0.0f);
+        *reinterpret_cast<base::math::Vector3*>(fn_71000cc374(&record.offsets, i)) = base::math::Vector3(0.0f, 0.0f, 0.0f);
         record.flags.GrowAt(i) = 0;
         record.scales.GrowAt(i) = sinf(t * 3.14159265f) * 0.1f + 1.0f;
         record.alphas.GrowAt(i) = 1.0f;

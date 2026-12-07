@@ -116,9 +116,9 @@ void CGrappleBeamComponent_LoadLightningModel(UnkGrappleBeamLightning_ovb0047* s
 struct UnkFxObject_ovb0041;
 struct UnkGrappleFxVtable_ovb0047 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);               // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);              // 0x98
@@ -142,11 +142,11 @@ static inline UnkModelManager* ModelManager_ovb0047() {
 struct UnkGrappleBeam_ovb0047;
 
 // Spawns the beam's effect at `at`, turned by `rotation`.
-void CGrappleBeamComponent_SpawnHitEffect(UnkGrappleBeam_ovb0047* self, const UnkVec3f* at, const UnkVec3f* rotation) {
+void CGrappleBeamComponent_SpawnHitEffect(UnkGrappleBeam_ovb0047* self, const base::math::Vector3* at, const base::math::Vector3* rotation) {
     UnkModelManager* manager = ModelManager_ovb0047();
-    UnkVec3f position(*at);
-    UnkVec3f angles(*rotation);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::Vector3 position(*at);
+    base::math::Vector3 angles(*rotation);
+    base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, g_unk_7172723340, false, true);
     if (fx) {
         Vtable_ovb0047(fx)->set_position(fx, &position);

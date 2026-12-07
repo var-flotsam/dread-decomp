@@ -114,7 +114,7 @@ struct UnkBoxShape_l38c4c8 {
 struct UnkFacing_l38c4c8 {
     void** vtable;
 
-    UnkVec3f Direction() { return reinterpret_cast<UnkVec3f (*)(UnkFacing_l38c4c8*)>(vtable[0x370 / 8])(this); }
+    base::math::Vector3 Direction() { return reinterpret_cast<base::math::Vector3 (*)(UnkFacing_l38c4c8*)>(vtable[0x370 / 8])(this); }
 };
 
 struct UnkPatrolMode_l38c4c8 {
@@ -216,7 +216,7 @@ bool fn_710038c4c8(UnkInPathPatrolAction_l38c4c8* self) {
     dx *= inv;
     dy *= inv;
     dz *= inv;
-    UnkVec3f facing = static_cast<UnkFacing_l38c4c8*>(owner->field_0x218)->Direction();
+    base::math::Vector3 facing = static_cast<UnkFacing_l38c4c8*>(owner->field_0x218)->Direction();
     bool ahead = !(dx * facing.x + dy * facing.y + dz * facing.z < 0.001f);
     return inside & ahead;
 }

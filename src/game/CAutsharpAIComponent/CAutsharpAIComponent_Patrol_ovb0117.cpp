@@ -108,7 +108,7 @@ struct UnkAutsharpAI_b0117 {
     u8 pad_0x14749[3];
     CVector2D field_0x1474c;
     CVector3D field_0x14754;
-    UnkVec3f field_0x14760;
+    base::math::Vector3 field_0x14760;
     CVector2D field_0x1476c;
     CVector2D field_0x14774;
     u32 field_0x1477c;
@@ -117,7 +117,7 @@ struct UnkAutsharpAI_b0117 {
     bool field_0x14785;
     u8 pad_0x14786[2];
     f32 field_0x14788;
-    UnkVec3f field_0x1478c;
+    base::math::Vector3 field_0x1478c;
     u8 pad_0x14798[0x11];
     bool field_0x147a9;
     bool field_0x147aa;
@@ -272,12 +272,12 @@ struct UnkAutsharpSpawnPoint_b0117 {
 
 static inline void FaceBack_b0117(UnkAutsharpAI_b0117* self) {
     const base::math::Matrix44& n = self->owner->xform.GetMatrix();
-    self->field_0x14760 = UnkVec3f(-n.m[2], -n.m[6], -n.m[10]);
+    self->field_0x14760 = base::math::Vector3(-n.m[2], -n.m[6], -n.m[10]);
 }
 
 void fn_71003c930c(UnkAutsharpAI_b0117* self) {
     const base::math::Matrix44& m = self->owner->xform.GetMatrix();
-    self->field_0x14760 = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+    self->field_0x14760 = base::math::Vector3(m.m[2], m.m[6], m.m[10]);
     auto* slot = static_cast<UnkAutsharpSpawnSlot_b0117*>(self->owner->field_0x398);
     auto* spawn = reinterpret_cast<UnkAutsharpSpawnPoint_b0117*>(CastTo_b0117<fn_7100a13bd0>(slot->field_0x10));
     switch (spawn->side) {
@@ -299,11 +299,11 @@ void fn_71003c930c(UnkAutsharpAI_b0117* self) {
     }
     if (self->field_0x14760.x < 0.0f) {
         UnkAutsharpOwner_b0117* owner = self->owner;
-        UnkVec3f angle = owner->xform.GetAngle();
-        UnkVec3f flipped = angle;
+        base::math::Vector3 angle = owner->xform.GetAngle();
+        base::math::Vector3 flipped = angle;
         flipped.y = -angle.y;
         owner = self->owner;
-        reinterpret_cast<void (*)(UnkAutsharpOwner_b0117*, const UnkVec3f*, bool)>(owner->vtable[0xd8 / 8])(
+        reinterpret_cast<void (*)(UnkAutsharpOwner_b0117*, const base::math::Vector3*, bool)>(owner->vtable[0xd8 / 8])(
             owner, &flipped, true);
     }
 }
@@ -446,7 +446,7 @@ void fn_71003ca8a8(UnkAutsharpAI_b0117* self, f32 dt) {
     if (!(self->field_0x14788 >= 0.1f))
         return;
     self->field_0x14788 = 0.0f;
-    UnkVec3f pos = self->owner->xform.GetTranslation();
+    base::math::Vector3 pos = self->owner->xform.GetTranslation();
     if (!Near_b0117(pos.x, self->field_0x1478c.x) || !Near_b0117(pos.y, self->field_0x1478c.y) ||
         !Near_b0117(pos.z, self->field_0x1478c.z)) {
         self->field_0x1478c = pos;
@@ -588,11 +588,11 @@ struct UnkMovementVec_71010d08d4;
 
 struct UnkAutsharpMove_b0117 {
     u8 pad_0x0[0x1d8];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::Vector3 velocity;  // 0x1d8
     u8 pad_0x1e4[0x24];
-    UnkVec3f field_0x208;
+    base::math::Vector3 field_0x208;
 
-    void Apply(const UnkVec3f& v) {
+    void Apply(const base::math::Vector3& v) {
         fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(this),
                       reinterpret_cast<const UnkMovementVec_71010d08d4*>(&v), true);
     }
@@ -600,8 +600,8 @@ struct UnkAutsharpMove_b0117 {
 
 void fn_71003cc7dc(UnkAutsharpAI_b0117* self, UnkAutsharpMove_b0117* move) {
     if (self->field_0x14780) {
-        UnkVec3f v = move->velocity;
-        UnkVec3f w = move->field_0x208;
+        base::math::Vector3 v = move->velocity;
+        base::math::Vector3 w = move->field_0x208;
         switch (self->field_0x1477c) {
         case 1:
             v.x = 0.0f;
@@ -619,17 +619,17 @@ void fn_71003cc7dc(UnkAutsharpAI_b0117* self, UnkAutsharpMove_b0117* move) {
         move->Apply(v);
         move->field_0x208 = w;
     } else if (self->field_0x14785) {
-        UnkVec3f v = move->velocity;
+        base::math::Vector3 v = move->velocity;
         v.x = 0.0f;
         move->Apply(v);
         move->field_0x208.x = 0.0f;
     } else if (self->field_0x1470a) {
-        UnkVec3f v = move->velocity;
+        base::math::Vector3 v = move->velocity;
         v.x *= 0.5f;
         move->Apply(v);
         move->field_0x208.x *= 0.5f;
     } else if (!self->field_0x14709 && !self->field_0x1470c) {
-        UnkVec3f v = move->velocity;
+        base::math::Vector3 v = move->velocity;
         v.y = 0.0f;
         move->Apply(v);
         move->field_0x208.y = 0.0f;
@@ -652,7 +652,7 @@ struct UnkEffectParams3_b0117 {
     u8 pad_0x15[3];
     u8 field_0x18[13];
     u8 pad_0x25[3];
-    UnkVec3f field_0x28;
+    base::math::Vector3 field_0x28;
     u8 field_0x34;
     u8 pad_0x35[3];
     u32 field_0x38;
@@ -678,7 +678,7 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
             params.vtable = g_unk_7101a2e208 + 2;
             params.field_0x3d = 0;
             params.field_0x38 = 3;
-            params.field_0x28 = reinterpret_cast<const UnkVec3f&>(self->field_0x14760);
+            params.field_0x28 = reinterpret_cast<const base::math::Vector3&>(self->field_0x14760);
             params.field_0x34 = 1;
             fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(sink), &params, 1);
             reinterpret_cast<u8*>(sink)[0x1c10] = 1;
