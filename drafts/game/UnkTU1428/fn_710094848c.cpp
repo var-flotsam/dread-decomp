@@ -2,7 +2,7 @@
 // shrunk to 97% for the query, at the owner's transform, and returns the closest hit.
 // Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -107,7 +107,7 @@ struct UnkProbeBody_l94848c {
 
 struct UnkProbeActor_l94848c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkProbeSelf_l94848c {
@@ -131,8 +131,8 @@ UnkProbeHit_l94848c fn_710094848c(UnkProbeSelf_l94848c* self) {
     UnkProbeShape_l94848c* body = self->Body()->shape;
     UnkProbeShape_l94848c* shape = (body->Kind() == 2 ? body : nullptr)->Inner();
     shape->Scale(0.97f);
-    UnkMatrix44 xf;
-    UnkCopyMatrix(&xf, fn_710002614c(&self->actor->transform));
+    base::math::Matrix44 xf;
+    base::math::CopyMatrix(&xf, fn_710002614c(&self->actor->transform));
     UnkProbeQuery_l94848c query(self->pos);
     QueryCollisionTreeForTransformedShapeOverlaps(tree, self->collision_mask, reinterpret_cast<UnkShape*>(shape),
                   reinterpret_cast<const UnkMtx44*>(&xf), &query, 0);

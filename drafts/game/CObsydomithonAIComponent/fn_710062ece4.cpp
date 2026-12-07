@@ -2,7 +2,7 @@
 // diagonals of the oriented box of the AI's collider through the collision tree, both ways, and adds the point
 // and normal of each hit to the list (up to eight); true when either cast hits. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/spatial/COBox2D.h"
 #include "game/CAbilityShinespark.h"
@@ -174,7 +174,7 @@ bool fn_710062ece4(UnkObsydomithonAI_l62ece4* self, UnkObsyContacts_l62ece4* out
     if (!self->owner->config || !self->collider->enabled)
         return false;
 
-    UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->collider));
+    base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->collider));
     UnkOBoxPlacement box = fn_7100d685c0(reinterpret_cast<UnkOBoxShape2D*>(shape),
                                          reinterpret_cast<const Transform*>(&transform));
     f32 half = box.size.x * 0.5f;

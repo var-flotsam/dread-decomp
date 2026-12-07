@@ -3,7 +3,7 @@
 // bones (0x98-byte entries keyed by u64 ids, in the skeleton reached through +0x78 and +0x80) are
 // updated first (fn_710019b9c8). By index (fn_71001c1b70) or by id (fn_71001c1694).
 #include "base/UnkCloneCalls.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/color/CColor4F.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkSlots.h"
@@ -20,8 +20,8 @@ using base::math::CVector4D;
 struct UnkBone_0x98 {
     UnkBone_0x98* parent;
     u8 pad_0x8[0x8];
-    const UnkMatrix44* matrix_0x10;
-    UnkMatrix44 matrix;
+    const base::math::Matrix44* matrix_0x10;
+    base::math::Matrix44 matrix;
     u8 pad_0x58[0x40];
 };
 
@@ -40,7 +40,7 @@ struct UnkBoneArray {
 struct UnkBoneArrayHolder {
     u8 pad_0x0[0x80];
     UnkBoneArray* bones;
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
 };
 
 struct UnkBoneOwner {
@@ -70,14 +70,14 @@ struct UnkBoneDriver {
     virtual void vf_0x18(UnkBoneArrayHolder* holder);
 };
 
-bool GetBoneWorldMatrixByIndex(UnkBoneOwner* self, u32 index, UnkMatrix44* out) {
+bool GetBoneWorldMatrixByIndex(UnkBoneOwner* self, u32 index, base::math::Matrix44* out) {
     UnkBoneArray* bones = self->holder->bones;
     fn_710019b9c8(bones);
     UnkBone_0x98* bone = &bones->bones[index];
     if (!bone)
         return false;
-    UnkMatrix44 m = fn_71000127c8(self->xform.GetMatrix(), bone->matrix);
-    UnkCopyMatrix(out, m);
+    base::math::Matrix44 m = fn_71000127c8(self->xform.GetMatrix(), bone->matrix);
+    base::math::CopyMatrix(out, m);
     return true;
 }
 
@@ -87,13 +87,13 @@ static inline UnkBone_0x98* FindBone(UnkBoneArray* bones, const u64& id) {
     return p == bones->by_id.End() ? nullptr : p;
 }
 
-bool fn_71001c1694(UnkBoneOwner* self, const u64* id, UnkMatrix44* out) {
+bool fn_71001c1694(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out) {
     UnkBoneArray* bones = self->holder->bones;
     fn_710019b9c8(bones);
     UnkBone_0x98* bone = FindBone(bones, *id);
     if (bone) {
-        UnkMatrix44 m = fn_71000127c8(self->xform.GetMatrix(), bone->matrix);
-        UnkCopyMatrix(out, m);
+        base::math::Matrix44 m = fn_71000127c8(self->xform.GetMatrix(), bone->matrix);
+        base::math::CopyMatrix(out, m);
         return true;
     }
     return false;
@@ -104,10 +104,10 @@ bool fn_71001c1694(UnkBoneOwner* self, const u64* id, UnkMatrix44* out) {
 // matrix): fn_71001c1c70.
 struct UnkLinkedBone {
     UnkLinkedBone* parent;
-    const UnkMatrix44* matrix;
+    const base::math::Matrix44* matrix;
 };
 
-static inline void SetIdentity(UnkMatrix44* m) {
+static inline void SetIdentity(base::math::Matrix44* m) {
     // Zeroes everything, then sets the diagonal from the last element.
     for (int i = 0; i < 16; ++i)
         m->m[i] = 0.0f;
@@ -115,16 +115,16 @@ static inline void SetIdentity(UnkMatrix44* m) {
         m->m[i * 5] = 1.0f;
 }
 
-bool fn_71001c1c70(UnkBoneOwner* self, u32 index, UnkMatrix44* out) {
+bool fn_71001c1c70(UnkBoneOwner* self, u32 index, base::math::Matrix44* out) {
     UnkLinkedBone* bone = reinterpret_cast<UnkLinkedBone*>(&self->holder->bones->bones[index]);
     SetIdentity(out);
     for (; bone; bone = bone->parent) {
-        UnkMatrix44 m = fn_71000127c8(*bone->matrix, *out);
-        UnkCopyMatrix(out, m);
+        base::math::Matrix44 m = fn_71000127c8(*bone->matrix, *out);
+        base::math::CopyMatrix(out, m);
     }
     UnkVec3f s = self->xform.GetScale();
-    UnkMatrix44 m = fn_71000127c8(fn_7100079138(s.x, s.y, s.z), *out);
-    UnkCopyMatrix(out, m);
+    base::math::Matrix44 m = fn_71000127c8(fn_7100079138(s.x, s.y, s.z), *out);
+    base::math::CopyMatrix(out, m);
     return true;
 }
 
@@ -145,12 +145,12 @@ void SetScaleRescalingSphereAndHolderMatrix(UnkBoneOwner* self, const UnkVec3f* 
     f32 old_largest = Largest(self->xform.GetScale());
     self->xform.SetScale(*scale);
     fn_710021693c(&self->sphere, self->sphere.radius * (Largest(self->xform.GetScale()) / old_largest));
-    const UnkMatrix44& m = self->xform.GetMatrix();
-    UnkCopyMatrix(&self->holder->matrix, m);
+    const base::math::Matrix44& m = self->xform.GetMatrix();
+    base::math::CopyMatrix(&self->holder->matrix, m);
 }
 
 // The same by id (fn_71001c1920).
-bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, UnkMatrix44* out) {
+bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out) {
     UnkBoneArray* bones = self->holder->bones;
     UnkBone_0x98* found = FindBone(bones, *id);
     if (!found)
@@ -158,12 +158,12 @@ bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, UnkMatrix44
     UnkLinkedBone* bone = reinterpret_cast<UnkLinkedBone*>(found);
     SetIdentity(out);
     for (; bone; bone = bone->parent) {
-        UnkMatrix44 m = fn_71000127c8(*bone->matrix, *out);
-        UnkCopyMatrix(out, m);
+        base::math::Matrix44 m = fn_71000127c8(*bone->matrix, *out);
+        base::math::CopyMatrix(out, m);
     }
     UnkVec3f s = self->xform.GetScale();
-    UnkMatrix44 m = fn_71000127c8(fn_7100079138(s.x, s.y, s.z), *out);
-    UnkCopyMatrix(out, m);
+    base::math::Matrix44 m = fn_71000127c8(fn_7100079138(s.x, s.y, s.z), *out);
+    base::math::CopyMatrix(out, m);
     return true;
 }
 
@@ -172,39 +172,39 @@ bool GetScaledBoneChainMatrixById(UnkBoneOwner* self, const u64* id, UnkMatrix44
 // matrices by id (fn_7100015508) when the id has one; the skeleton is then marked for update
 // (fn_71001c1514).
 
-bool fn_71001c1514(UnkBoneOwner* self, const u64* id, const UnkMatrix44* m) {
+bool fn_71001c1514(UnkBoneOwner* self, const u64* id, const base::math::Matrix44* m) {
     UnkBoneArray* bones = self->holder->bones;
     UnkBone_0x98* bone = FindBone(bones, *id);
     if (!bone)
         return false;
-    UnkMatrix44 inv = fn_71000127c8(self->xform.GetMatrix(), bone->parent->matrix);
+    base::math::Matrix44 inv = fn_71000127c8(self->xform.GetMatrix(), bone->parent->matrix);
     fn_710007839c(&inv);
-    UnkMatrix44 local = fn_71000127c8(inv, *m);
-    if (UnkMatrix44* stored = fn_7100015508(self->matrices_by_id, *id))
-        UnkCopyMatrix(stored, local);
+    base::math::Matrix44 local = fn_71000127c8(inv, *m);
+    if (base::math::Matrix44* stored = fn_7100015508(self->matrices_by_id, *id))
+        base::math::CopyMatrix(stored, local);
     bones->field_0x30 = false;
     return true;
 }
 
 // A bone's own matrix, or the one it points to at 0x10, by id after the update (fn_71001c17e4,
 // fn_71001c1e5c).
-bool fn_71001c17e4(UnkBoneOwner* self, const u64* id, UnkMatrix44* out) {
+bool fn_71001c17e4(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out) {
     UnkBoneArray* bones = self->holder->bones;
     fn_710019b9c8(bones);
     UnkBone_0x98* bone = FindBone(bones, *id);
     if (!bone)
         return false;
-    UnkCopyMatrix(out, bone->matrix);
+    base::math::CopyMatrix(out, bone->matrix);
     return true;
 }
 
-bool fn_71001c1e5c(UnkBoneOwner* self, const u64* id, UnkMatrix44* out) {
+bool fn_71001c1e5c(UnkBoneOwner* self, const u64* id, base::math::Matrix44* out) {
     UnkBoneArray* bones = self->holder->bones;
     fn_710019b9c8(bones);
     UnkBone_0x98* bone = FindBone(bones, *id);
     if (!bone)
         return false;
-    UnkCopyMatrix(out, *bone->matrix_0x10);
+    base::math::CopyMatrix(out, *bone->matrix_0x10);
     return true;
 }
 
@@ -213,10 +213,10 @@ bool fn_71001c1e5c(UnkBoneOwner* self, const u64* id, UnkMatrix44* out) {
 // fn_7100216978) and a size scaled as the largest scale component, and the holder the new matrix
 // (fn_71001c21d4).
 extern u32 g_unk_716e554858 __attribute__((visibility("hidden")));
-UnkVec3f fn_7100077c70(const UnkMatrix44& m, const UnkVec3f& p);
+UnkVec3f fn_7100077c70(const base::math::Matrix44& m, const UnkVec3f& p);
 
-void fn_71001c21d4(UnkBoneOwner* self, const UnkMatrix44* m) {
-    if (__builtin_memcmp(m, &self->xform.GetMatrix(), sizeof(UnkMatrix44)) == 0)
+void fn_71001c21d4(UnkBoneOwner* self, const base::math::Matrix44* m) {
+    if (__builtin_memcmp(m, &self->xform.GetMatrix(), sizeof(base::math::Matrix44)) == 0)
         return;
     f32 old_largest = Largest(self->xform.GetScale());
     for (int i = 0; i < 16; ++i)
@@ -229,8 +229,8 @@ void fn_71001c21d4(UnkBoneOwner* self, const UnkMatrix44* m) {
     }
     f32 size = sphere->radius;
     fn_710021693c(sphere, size * (Largest(self->xform.GetScale()) / old_largest));
-    const UnkMatrix44& n = self->xform.GetMatrix();
-    UnkCopyMatrix(&self->holder->matrix, n);
+    const base::math::Matrix44& n = self->xform.GetMatrix();
+    base::math::CopyMatrix(&self->holder->matrix, n);
     self->field_0x359 = false;
 }
 
@@ -238,7 +238,7 @@ void fn_71001c21d4(UnkBoneOwner* self, const UnkMatrix44* m) {
 void fn_71001c2480(UnkXformTarget* target, Transform* x) {
     // The transform nodes know this owner as UnkXformTarget (include/game/UnkXformNode.h).
     UnkBoneOwner* self = reinterpret_cast<UnkBoneOwner*>(target);
-    if (__builtin_memcmp(&x->GetMatrix(), &self->xform.GetMatrix(), sizeof(UnkMatrix44)) == 0)
+    if (__builtin_memcmp(&x->GetMatrix(), &self->xform.GetMatrix(), sizeof(base::math::Matrix44)) == 0)
         return;
     f32 old_largest = Largest(self->xform.GetScale());
     if (&self->xform != x)
@@ -250,8 +250,8 @@ void fn_71001c2480(UnkXformTarget* target, Transform* x) {
     }
     f32 size = sphere->radius;
     fn_710021693c(sphere, size * (Largest(self->xform.GetScale()) / old_largest));
-    const UnkMatrix44& n = self->xform.GetMatrix();
-    UnkCopyMatrix(&self->holder->matrix, n);
+    const base::math::Matrix44& n = self->xform.GetMatrix();
+    base::math::CopyMatrix(&self->holder->matrix, n);
 }
 
 // Attaches a driver, which takes the holder (its slot 0x18), and flags the owner (fn_71001c1400).

@@ -5,7 +5,7 @@
 // angle is negative, and when the timer at +0x14b4c runs out tries the next entry with fn_71003f50d0).
 // Names and layouts are placeholders.
 #include "../../game_5821e4/CAttackDtor.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CBigkranXAIComponent.h"
@@ -68,7 +68,7 @@ struct UnkBigkranXEntry_ovb0125 {
 struct UnkBigkranXOwner_ovb0125 {
     u8 pad_0x0[0x38];
     union {
-        UnkMatrix44 transform;
+        base::math::Matrix44 transform;
         Transform xform;
     };
 };
@@ -109,7 +109,7 @@ struct UnkBigkranXAI_ovb0125 {
 static_assert(__builtin_offsetof(UnkBigkranXAI_ovb0125, mirrored) == 0x14ba0, "layout");
 
 bool CBigkranXAIComponent_GetNextPatternEntry(UnkBigkranXAI_ovb0125* self, u32* index, f32* out_b, f32* out_angle, f32* out_c) {
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 x = m.m[1];
     f32 y = m.m[5];
     f32 z = m.m[9];

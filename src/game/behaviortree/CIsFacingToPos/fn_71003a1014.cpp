@@ -2,7 +2,7 @@
 // position (within 0.001 on every axis) the answer is no; otherwise yes if the position lies in
 // front of the object at +0x18, i.e. the vector to it from there has a positive component along
 // the object's facing (the third column of its matrix).
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 #include "base/math/UnkZeroVector3.h"
@@ -48,7 +48,7 @@ bool CIsFacingToPos_IsPosInFront(UnkSelf* self) {
     f32 dx = p.x - fx;
     f32 dy = p.y - fy;
     f32 dz = p.z - fz;
-    const UnkMatrix44& matrix = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(facing->field_0x38));
+    const base::math::Matrix44& matrix = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(facing->field_0x38));
     f32 m0 = matrix.m[2];
     f32 m1 = matrix.m[6];
     f32 m2 = matrix.m[10];

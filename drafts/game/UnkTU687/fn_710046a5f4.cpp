@@ -4,7 +4,7 @@
 #include <math.h>
 
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -117,7 +117,7 @@ void fn_710046a5f4(UnkCrsUpAttack_l46a5f4* self, f32 dt) {
                 return;
             }
         } else {
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
             f32 dx = target->x - owner->field_0x44;
             f32 dy = target->y - owner->field_0x54;
             f32 dz = target->z - owner->field_0x64;

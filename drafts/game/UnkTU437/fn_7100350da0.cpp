@@ -2,7 +2,7 @@
 // the aim action sent to the owner's animation (+0x220) from the gun's flag (+0x128). Names and layouts are
 // placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CGunComponent.h"
@@ -129,7 +129,7 @@ void fn_7100350da0(UnkAimComponent_l350da0* self) {
     done:;
     }
     if (self->field_0x6a1) {
-        const f32* m = reinterpret_cast<const f32*>(&fn_710002614c(reinterpret_cast<const UnkMatrix44*>(reinterpret_cast<u8*>(self->owner) + 0x38)));
+        const f32* m = reinterpret_cast<const f32*>(&fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(reinterpret_cast<u8*>(self->owner) + 0x38)));
         vec[0] = m[2];
         vec[1] = m[6];
         vec[2] = m[10];

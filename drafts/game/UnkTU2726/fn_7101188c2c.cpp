@@ -5,7 +5,7 @@
 #include "../../../src/game_s7/UnkIter.h"
 #include "../../../src/game_s7/PropertyBagS7.h"
 #include "../../../src/game_s7/UnkGuiS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntFile.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -42,7 +42,7 @@ using base::math::CVector4D;
 // Calls the script function `name`, collecting what it returns in `results`.
 bool CallScriptFunctionByName(PropertyBag* results, const char* name, const char* fmt, ...);
 void fn_710010825c(UnkSoundMgr* manager, const u32* id, f32 time);
-UnkMatrix44 fn_7100078e54(f32 a, f32 b, f32 c);
+base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 // As src/game/UnkTU2523/UnkTU2523_Misc_ovb0220.cpp defines it.
 struct UnkEntityUpd_b0220;
 void fn_7100d7b068(UnkEntityUpd_b0220* self, f32 dt, bool flag);
@@ -280,8 +280,8 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             self->timer -= dt;
             f32 weight = (0.5f - self->timer) * 2.0f;
             weight = !(weight >= 1.0f) ? weight : 1.0f;
-            UnkMatrix44 turn = fn_7100078e54(0.0f, self->angle, 0.0f);
-            UnkMatrix44 blended =
+            base::math::Matrix44 turn = fn_7100078e54(0.0f, self->angle, 0.0f);
+            base::math::Matrix44 blended =
                 fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(self->field_0x26c), &turn, weight);
             UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&blended));
             player->xform.SetAngle(angle);

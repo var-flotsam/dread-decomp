@@ -2,7 +2,7 @@
 // or (when not aiming at the AI's point) while the game manager says so. Aiming, it is the node whose direction
 // best follows the way to the aimed point; otherwise the first node facing the target whose sweep from the
 // owner reaches the target's body. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -223,7 +223,7 @@ CStrId fn_710060b344(UnkThornsAttack_b68a4* attack) {
             CVector2D sweep;
             sweep.x = (ex * 2500.0f + x) - x;
             sweep.y = (ey * 2500.0f + y) - y;
-            UnkMatrix44 m = {};
+            base::math::Matrix44 m = {};
             m.m[15] = 1.0f;
             m.m[10] = 1.0f;
             m.m[5] = 1.0f;

@@ -2,7 +2,7 @@
 // owner is a Chozo Commander with a target, runs down the cooldown at +0x5c, sends the owner's class one of
 // two counter requests once the target is behind it or the time runs out, and while the flag at +0x5b is
 // set sends a closing request when the target is within reach. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -86,7 +86,7 @@ start:
             f32 dz = target->field_0x64 - owner->field_0x64;
             f32 dy = target->field_0x54 - owner->field_0x54;
             f32 dx = target->field_0x44 - owner->field_0x44;
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
             f32 fx = m.m[2];
             f32 fy = m.m[6];
             f32 fz = m.m[10];

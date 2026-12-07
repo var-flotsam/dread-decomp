@@ -5,7 +5,7 @@
 // Holds fn_7100c9e2a8 (whether a tile may respawn), fn_7100c9e6ac (a tile's state change) and
 // fn_7100ca2978 (the tiles a shape touches).
 #include "base/DeferredSet.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -175,8 +175,8 @@ struct UnkShape;
 struct UnkMtx44;
 void* fn_7100c9ff5c(void* p);
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;
@@ -206,7 +206,7 @@ bool fn_7100c9e2a8(UnkQueryObj* self) {
             bool ok;
             {
                 UnkHitList hits;
-                UnkMatrix44 identity;
+                base::math::Matrix44 identity;
                 SetIdentity(&identity);
                 if (!QueryCollisionTreeForTransformedShapeOverlaps(static_cast<UnkTree*>(tracker), 0x2000, reinterpret_cast<UnkShape*>(&shape),
                                    reinterpret_cast<const UnkMtx44*>(&identity), &hits, 0)) {
@@ -299,7 +299,7 @@ void fn_7100c9e6ac(UnkQueryObj* self, u32 state, bool a, bool b) {
             UnkVec3f scale(1.0f, 1.0f, 1.0f);
             fn_7100ca0c40(self->field_0x30, self->field_0x0, &pos);
             fn_7100ca0c78(self->field_0x30, self->field_0x0, &pos, &scale);
-            UnkMatrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
+            base::math::Matrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
             fn_7100219e64(g_unk_7101d47300, self->field_0x48, &m);
         }
     } else if (state == 2) {

@@ -4,7 +4,7 @@
 // (fn_7100d7c990) lies in front of it (along the third column of its matrix), else the second.
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
@@ -35,7 +35,7 @@ start:
     f32 dx = tx - ox;
     f32 dy = ty - oy;
     f32 dz = tz - oz;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];

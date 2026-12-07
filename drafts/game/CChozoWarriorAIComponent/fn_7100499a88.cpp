@@ -2,7 +2,7 @@
 // answer (fn_71003adaf8) it handles shinespark hits (a timeline mask and a 2.5 s wait), impacts of kind
 // 0x8000 (the tweaked impact track's name) and hits by the kind at g_unk_71726d1260, which it may block and
 // answer with an animation. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -36,7 +36,7 @@ struct UnkChozoWarriorLife_l499a88 {
 
 struct UnkChozoWarriorOwner_l499a88 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1b8 - 0x78];
     UnkChozoWarriorLife_l499a88* field_0x1b8;
     u8 pad_0x1c0[0x220 - 0x1c0];
@@ -97,7 +97,7 @@ static inline u32 Hit(UnkChozoWarriorAI_l499a88* self, UnkChozoWarriorDamage_l49
         return 1;
     if (self->cooldown > 0.0f)
         return 1;
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     if (m.m[2] * damage->direction.x + m.m[6] * damage->direction.y + m.m[10] * damage->direction.z < 0.0f) {
         if (base::reflection::refl_EmitU32(self->owner->animation, 0x972422f600dd3f97, 0xf4061ff25a2163d6, 0,
                                            &g_action_blend_time_default, &g_anim_time_ref_start))

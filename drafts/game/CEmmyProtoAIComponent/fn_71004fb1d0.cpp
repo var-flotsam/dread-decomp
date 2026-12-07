@@ -5,7 +5,7 @@
 // vf_0x818 allows, adds the blackboard key to both key lists. Names and layouts are placeholders.
 #include <algorithm>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/CEmmyProtoAIComponent.h"
@@ -139,7 +139,7 @@ bool fn_71004fb1d0(UnkEmmyProtoAI_l4fb1d0* self) {
 
     f32 own_x = self->owner->field_0x44;
     f32 other_x = other->field_0x44;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(other->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(other->field_0x38));
     f32 facing = m.m[2];
     if (!((facing > 0.0f && own_x > other_x) || (facing < 0.0f && own_x < other_x)))
         return false;

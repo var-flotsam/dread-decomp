@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CEnemyMovement.h"
@@ -57,7 +57,7 @@ static_assert(__builtin_offsetof(UnkSclawkMover_l67ca84, field_0xa0c) == 0xa0c, 
 
 struct UnkSclawkOwner_l67ca84 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
+    base::math::Matrix44 transform;
     u8 pad_0x78[0x1a0];
     UnkSclawkMover_l67ca84* mover;  // 0x218
 };
@@ -113,13 +113,13 @@ u32 fn_710067ca84(UnkSclawkAI2_ovb0125* ai) {
         UnkVec2Result n0 = fn_7100125e78(&cur);
         UnkVec2Result n1 = fn_7100125e78(&nxt);
         f32 bend = n0.x * n1.x + n0.y * n1.y;
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         CVector3D axis = {m.m[2], m.m[6], m.m[10]};
         CVector2D fwd;
         fn_710007b430(&fwd, &axis);
         if (IsNear(bend, 0.0f, 0.001f) && fwd.x * n1.x + fwd.y * n1.y < 0.0f) {
             const CVector2D& p = move->IsReversed() ? nxt.end : nxt.start;
-            const UnkMatrix44& t = self->owner->transform;
+            const base::math::Matrix44& t = self->owner->transform;
             f32 dx = p.x - t.m[3];
             f32 dy = p.y - t.m[7];
             f32 dz = 0.0f - t.m[11];

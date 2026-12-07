@@ -3,7 +3,7 @@
 // the owner when the model has no such node, and enables it. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CCollisionComponent.h"
@@ -144,7 +144,7 @@ void fn_71004c19d0(UnkCooldownBeam_l4c19d0* self) {
 
     UnkCooldownOwner_l4c19d0* owner = self->owner;
     UnkVec3f pos(owner->x, owner->y, owner->z);
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

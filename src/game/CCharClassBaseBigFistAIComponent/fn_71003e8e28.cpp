@@ -2,7 +2,7 @@
 // (which wins when it answers), picks 5 or 4 by the other actor's melee component, then 2 when the actor's track
 // allows crazy mode and the other actor is in front of it, or 1 when it allows pushing. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/CMeleeComponent.h"
@@ -47,7 +47,7 @@ u32 fn_71003e8e28(void* self, UnkActor* actor, UnkBigFistOther_l3e8e28* other) {
     f32 dx = x - pos.x;
     f32 dy = y - pos.y;
     f32 dz = z - pos.z;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];

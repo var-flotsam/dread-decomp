@@ -3,7 +3,7 @@
 // explosion's spawn at a target, the main burst and then uAmount - 1 extra ones.
 #include <stdlib.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CExplosionGfxLayout.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -48,7 +48,7 @@ void fn_7100de08f0(CExplosionGfx* self, UnkExplosionTarget* target) {
         f32 turn = RandRange(arc * -kTwoPi, arc * kTwoPi);
         UnkVec3f offset(distance, 0.0f, 0.0f);
         if (!IsNearZero(distance)) {
-            UnkMatrix44 rotation = MakeRotationMatrixZ(even + turn);
+            base::math::Matrix44 rotation = MakeRotationMatrixZ(even + turn);
             offset = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &offset);
         }
         f32 min_delay = self->vRandomDelay[0];

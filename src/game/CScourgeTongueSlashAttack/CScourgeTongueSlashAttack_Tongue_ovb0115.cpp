@@ -7,7 +7,7 @@
 // the AI (stored at +0x14748 while the CCharClassScourgeBlockAimTrack holds, else fn_710069f604).
 // fn_710069b8a0 gives the tongue's collider (created on first use as a 2D polygon collection) an outline.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
@@ -177,9 +177,9 @@ void fn_710069afac(UnkScourgeSlash_b0115* self, bool aim) {
         f32 hit = 3.40282347e+38f;
         UnkActor* actor = self->actor;
         UnkVec3f pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
-        const UnkMatrix44& m2 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+        const base::math::Matrix44& m2 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
         UnkVec3f forward(m2.m[2], m2.m[6], m2.m[10]);
-        const UnkMatrix44& m1 = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+        const base::math::Matrix44& m1 = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
         UnkVec3f up(m1.m[1], m1.m[5], m1.m[9]);
         f32 angle0 = self->angle;
         if (fn_71006a01f8(ai, angle0, fn_710069e868(cc), cc->field_0x664, &pos, &forward, &up, &hit, false)) {
@@ -217,8 +217,8 @@ struct UnkScourgeCollider_ovb0115 {
     u8 pad_0x8[0x150];
     UnkScourgeShape_ovb0115* shape;  // 0x158
 
-    void SetTransform(const UnkMatrix44* m) {
-        reinterpret_cast<void (*)(UnkScourgeCollider_ovb0115*, const UnkMatrix44*)>(vtable[0x78 / 8])(this, m);
+    void SetTransform(const base::math::Matrix44* m) {
+        reinterpret_cast<void (*)(UnkScourgeCollider_ovb0115*, const base::math::Matrix44*)>(vtable[0x78 / 8])(this, m);
     }
 };
 

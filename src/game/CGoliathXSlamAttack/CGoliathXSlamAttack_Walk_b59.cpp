@@ -7,7 +7,7 @@
 // in +0x78 whether the send failed. Descriptors as UnkSpitSend (src/game_s2/UnkSpitSend.h).
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVectorOps.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -71,7 +71,7 @@ void CGoliathXSlamAttack_UpdateSlamWalkAnim(UnkGoliathXSlamWalk_b59a3* self, f32
         UnkActor* other = fn_7100d7c990(self->owner);
         if (!other)
             goto ahead;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         CVector3D facing = {m.m[2], m.m[6], m.m[10]};
         CVector3D d = Pos_b59a3(other) - Pos_b59a3(self->owner);
         if (!(Dot(facing, d) < 0.0f))

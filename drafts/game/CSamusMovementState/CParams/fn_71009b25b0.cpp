@@ -4,7 +4,7 @@
 // found below the owner, when the tweak-fall track's parameters are sent instead. The request goes to the state
 // machine (+0x8) unless its current state refuses it or forwards it to the animation. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -124,7 +124,7 @@ struct UnkSamusBody_l9b25b0 {
 
 struct UnkSamusOwner_l9b25b0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x88];
@@ -217,7 +217,7 @@ void fn_71009b25b0(UnkSamusState_l9b25b0* self, bool forced) {
             f32 vx = self->movement->velocity.x;
             f32 vy = self->movement->velocity.y;
             f32 vz = self->movement->velocity.z;
-            const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+            const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
             f32 up = vx * m.m[2] + vy * m.m[6] + vz * m.m[10];
             if (up < 0.0f && !NearZero(up))
                 return;

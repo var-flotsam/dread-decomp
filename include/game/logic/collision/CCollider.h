@@ -11,7 +11,7 @@ struct UnkColliderShape_b46a3;
 void CCollider_SetShape(UnkColliderShapeHolder_b46a3* self, UnkColliderShape_b46a3* shape, bool owned);
 struct UnkPtrArray_ovb0034;
 struct UnkPtrArrays_ovb0034;
-struct UnkMatrix44;
+namespace base::math { struct Matrix44; }
 struct UnkShape;
 struct UnkObj_71007e44b8;
 struct UnkTriggerCollider_b0058;
@@ -24,5 +24,5 @@ struct UnkCollider188;
 void fn_7100d36688(UnkCollider188* self, UnkCollider188* other);
 extern char g_unk_7101aa85b0[];
 extern char g_unk_7101aa8660[];
-UnkMatrix44 fn_7100d36a2c(UnkShape* shape);
+base::math::Matrix44 fn_7100d36a2c(UnkShape* shape);
 void fn_7100d43e70(UnkPtrArrays_ovb0034* self, const UnkPtrArray_ovb0034* value);

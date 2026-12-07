@@ -3,7 +3,7 @@
 // placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
 struct UnkVec3_197 {
@@ -14,8 +14,8 @@ static inline f32 InvLength(f32 x, f32 y, f32 z) {
     return 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
 }
 
-UnkMatrix44 fn_71000797b4(const UnkVec3_197* eye, const UnkVec3_197* target, const UnkVec3_197* up) {
-    UnkMatrix44 rot;
+base::math::Matrix44 fn_71000797b4(const UnkVec3_197* eye, const UnkVec3_197* target, const UnkVec3_197* up) {
+    base::math::Matrix44 rot;
     for (int i = 0; i < 16; i++) rot.m[i] = 0.0f;
     rot.m[15] = 1.0f;
 
@@ -50,7 +50,7 @@ UnkMatrix44 fn_71000797b4(const UnkVec3_197* eye, const UnkVec3_197* target, con
     rot.m[9] = -fy;
     rot.m[10] = -fz;
 
-    UnkMatrix44 move;
+    base::math::Matrix44 move;
     for (int i = 0; i < 16; i++) move.m[i] = 0.0f;
     move.m[15] = 1.0f;
     move.m[10] = 1.0f;

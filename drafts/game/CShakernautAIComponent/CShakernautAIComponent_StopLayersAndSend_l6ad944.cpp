@@ -3,7 +3,7 @@
 // once. Names and layouts are placeholders.
 #include "../../../src/game_aca57c/UnkBufferString.h"
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -16,7 +16,7 @@
 
 struct UnkAimAction_b8fb48;
 struct UnkAimSamples_b8fb48;
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const UnkMatrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
+void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
                    f32 start, f32 end, f32 step);
 
 extern char g_unk_7172706401;
@@ -35,8 +35,8 @@ struct UnkTrackHandle_l6ad944 {
 
 struct UnkShakernautActor_l6ad944 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;
-    u8 pad_0x78[0x220 - 0x38 - sizeof(UnkMatrix44)];
+    base::math::Matrix44 transform;
+    u8 pad_0x78[0x220 - 0x38 - sizeof(base::math::Matrix44)];
     void* animation;
 };
 
@@ -77,7 +77,7 @@ void fn_71006ad944(UnkShakernautAI_l6ad944* self) {
     UnkTrackAction* action = fn_710070d500(current);
     if (action && fn_710009d50c(action->vf_0x18(), fn_7100b8f4e8())) {
         g_unk_7172706401 = 1;
-        const UnkMatrix44& transform = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& transform = fn_710002614c(&self->owner->transform);
         u64 bone = StringCrc64("DC_FX_Eye", 9);
         fn_7100b8fb48(reinterpret_cast<UnkAimAction_b8fb48*>(action), &transform, &bone, &g_unk_7172706408, -45.0f, 90.0f,
                       1.0f);

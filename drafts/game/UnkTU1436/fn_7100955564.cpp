@@ -1,6 +1,6 @@
 // Unit 1436: picks the action an owner plays from its target's facing, falling back to named
 // animations when the target gives none. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CAnimationComponent.h"
 #include "game/UnkAnimationComponent.h"
@@ -50,7 +50,7 @@ struct UnkTU1436Component {
 
 struct UnkTU1436Entity {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;  // the transform; fn_710002614c returns its matrix
+    base::math::Matrix44 field_0x38;  // the transform; fn_710002614c returns its matrix
     u8 pad_0x78[0x1a0];
     UnkTU1436Target* field_0x218;
     UnkAnimationComponent* field_0x220;
@@ -101,7 +101,7 @@ void fn_7100955564(UnkTU1436* self, s32* state, UnkTU1436Action* out) {
                     f32 ax = target->field_0x40;
                     f32 ay = target->field_0x44;
                     f32 az = target->field_0x48;
-                    const UnkMatrix44& m = fn_710002614c(&entity->field_0x38);
+                    const base::math::Matrix44& m = fn_710002614c(&entity->field_0x38);
                     // Facing away from the entity, or off its plane.
                     if (bx * ax + by * ay + bz * az < 0.0f ||
                         ax * m.m[2] + ay * m.m[6] + az * m.m[10] != 0.0f) {

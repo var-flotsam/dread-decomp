@@ -1,7 +1,7 @@
 // CSpotLightComponent's unit (tools/tu_map.py): after the base update, hands the owner's position to the
 // component (its virtual at +0x168) when it moved by more than 0.001, and points the light along x rotated
 // by the owner's angles when they moved by as much. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CComponent.h"
 #include "game/UnkTU251.h"
 #include "game/UnkTU54.h"
@@ -56,7 +56,7 @@ static inline bool Near(f32 a, f32 b) {
 }
 
 // `v` through the matrix `m`.
-static inline UnkVec3f Rotate(const UnkMatrix44& m, const UnkVec3f& v) {
+static inline UnkVec3f Rotate(const base::math::Matrix44& m, const UnkVec3f& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 

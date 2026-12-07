@@ -3,7 +3,7 @@
 // point in dt; returns the yaw change. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/logic/collision/CCollider.h"
 #include "types.h"
 
@@ -50,7 +50,7 @@ struct UnkMovement_l0db628 {
 f32 fn_71010db628(UnkMovement_l0db628* self, f32 dt) {
     f32 delta = 0.0f;
     if (self->link.holder && self->link.holder->field_0x10) {
-        UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->link.holder->field_0x10));
+        base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(self->link.holder->field_0x10));
         f32 newYaw = atan2f(m.m[5], m.m[1]);
         delta = newYaw - self->yaw;
         self->yaw = newYaw;

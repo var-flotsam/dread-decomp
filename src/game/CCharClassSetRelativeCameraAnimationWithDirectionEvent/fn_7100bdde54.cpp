@@ -2,7 +2,7 @@
 // fn_7100bdde54: the animation to play for the actor's facing: the first set direction path (right,
 // left, up, down) the actor's forward axis points along, else the base event's. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkXformNode.h"
@@ -39,7 +39,7 @@ static inline bool Looks(const CFilePathStrId& path, UnkVec3f forward, f32 dx, f
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 const CFilePathStrId* fn_7100bdde54(UnkSetRelativeCameraAnimationWithDirectionEvent_lbdde54* self,
                                     UnkDirectionEventTarget_lbdde54* target) {
-    UnkMatrix44 matrix = target->actor->xform.GetMatrix();
+    base::math::Matrix44 matrix = target->actor->xform.GetMatrix();
     UnkVec3f forward(matrix.m[2], matrix.m[6], matrix.m[10]);
     if (Looks(self->sAnimationPathLookingRight, forward, 1.0f, 0.0f, 0.0f))
         return &self->sAnimationPathLookingRight;

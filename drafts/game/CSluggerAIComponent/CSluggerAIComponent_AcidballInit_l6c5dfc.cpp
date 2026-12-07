@@ -5,7 +5,7 @@
 
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "../../../src/game_s7/UnkIter.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
@@ -18,9 +18,9 @@
 struct UnkAimAction_b8fb48;
 struct UnkAimSamples_b8fb48;
 
-const UnkMatrix44& fn_710002614c(const UnkMatrix44* m);
+const base::math::Matrix44& fn_710002614c(const base::math::Matrix44* m);
 UnkTrackAction* fn_710070d500(UnkTrack* track);
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const UnkMatrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
+void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
                    f32 start, f32 end, f32 step);
 
 extern u64 g_unk_710164a758;
@@ -114,7 +114,7 @@ static inline bool InitAcidball(UnkSlugger_l6c5dfc* self) {
                                                   &mask)) {
             UnkTrackAction* action = fn_710070d500(CAnimationComponent_FindTrackByNameHash(animation, track));
             if (action && fn_710009d50c(action->vf_0x18(), fn_7100b8f4e8())) {
-                const UnkMatrix44* parent = reinterpret_cast<const UnkMatrix44*>(reinterpret_cast<u8*>(self->owner) + 0x38);
+                const base::math::Matrix44* parent = reinterpret_cast<const base::math::Matrix44*>(reinterpret_cast<u8*>(self->owner) + 0x38);
                 fn_7100b8fb48(reinterpret_cast<UnkAimAction_b8fb48*>(action), &fn_710002614c(parent), &g_unk_710164a758,
                               &g_unk_7172708028, 0.0f, 90.0f, 1.0f);
                 fn_7100b8fb48(reinterpret_cast<UnkAimAction_b8fb48*>(action), &fn_710002614c(parent), &g_unk_710164a760,

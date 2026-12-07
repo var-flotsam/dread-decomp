@@ -3,7 +3,7 @@
 // +0x270 reacts to the global named id (set to the default id on first use), asks the attack for
 // a fixed hashed action and, on success, clears the byte at 0x6a1 and posts a message with the
 // owner's direction to the global dispatcher.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CGunComponent.h"
@@ -84,7 +84,7 @@ void fn_710035131c(UnkSelf_710035131c* self) {
     self->field_0x6a1 = 0;
     fn_7100e03a78(g_unk_7101d47310, g_unk_71726b16d0);
     UnkGameManager* dispatcher = g_unk_7101d47310;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x30->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x30->field_0x38));
     u32 x = AsU32(m.m[2]);  // the third column (the facing), as bit patterns
     u32 y = AsU32(m.m[6]);
     u32 z = AsU32(m.m[10]);

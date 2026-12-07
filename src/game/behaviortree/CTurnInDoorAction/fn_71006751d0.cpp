@@ -3,7 +3,7 @@
 // the owner faces, the enemy movement gets its parameter blocks, and the animation is sent the turn to one side
 // or the other. Names and layouts are placeholders.
 #include "../../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAutsharpAIComponent.h"
@@ -83,7 +83,7 @@ struct UnkTurnMovement_l6751d0 : UnkTurnObject_l6751d0 {
 
 struct UnkTurnOwner_l6751d0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x140];
     UnkTurnController_l6751d0* controller;  // 0x1b8
     u8 pad_0x1c0[0x30];

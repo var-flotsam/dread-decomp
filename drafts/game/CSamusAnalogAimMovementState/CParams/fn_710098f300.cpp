@@ -3,7 +3,7 @@
 // (fn_71009767f4) while the movement's aim value (+0x7c) is within 0.001 of zero, else the second
 // (fn_7100976944) after refreshing the owner's transform. Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/UnkTU1730.h"
 #include "types.h"
@@ -51,8 +51,8 @@ struct UnkAimRunState_l98f300 {
 
 struct UnkAimOwner_l98f300 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
-    u8 pad_0x78[0x220 - 0x38 - sizeof(UnkMatrix44)];
+    base::math::Matrix44 transform;  // 0x38
+    u8 pad_0x78[0x220 - 0x38 - sizeof(base::math::Matrix44)];
     void* animation;  // 0x220
     u8 pad_0x228[0x88];
     UnkAimRunState_l98f300* run_state;  // 0x2b0

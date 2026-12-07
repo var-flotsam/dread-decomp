@@ -11,7 +11,7 @@
 // set at +0x648 while the owner's state (+0x1d0) has both low flag bits and the mode is not 1. Names and
 // layouts are placeholders.
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -214,7 +214,7 @@ void CShelmitAIComponent_ApplyPlatformRotationSpeedFromEntitySpeed(UnkShelmitBle
         f32 clamped = speed <= min_speed ? min_speed : (speed >= max_speed ? max_speed : speed);
         f32 t = (clamped - min_speed) / (max_speed - min_speed);
         value = min_value + (value - min_value) * t;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         f32 facing = m.m[2];
         value *= (f32)((facing > 0.0f) - (facing < 0.0f));
     }

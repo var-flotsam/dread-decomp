@@ -5,7 +5,7 @@
 // plays (fn_710117ae38); when the actor is behind and the send took, hands the owner's +0x298 a facing
 // query (fn_71006f4b0c). Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -71,7 +71,7 @@ struct UnkSluggerMovementSlot_l6c66e4 {
 
 struct UnkSluggerOwner_l6c66e4 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38; m[3], m[7], m[11] are the position
+    base::math::Matrix44 transform;  // 0x38; m[3], m[7], m[11] are the position
     u8 pad_0x78[0x1a0];
     UnkSluggerMovementSlot_l6c66e4* movement_slot;  // 0x218
     UnkAnimationComponent* animation;               // 0x220
@@ -143,7 +143,7 @@ void fn_71006c66e4(UnkSluggerAI_l6c66e4* self, UnkActor* actor) {
     bool playing = movement ? fn_710117ae38(animation, movement->action->id, false) : false;
     UnkSluggerOwner_l6c66e4* o = self->owner;
     UnkSluggerPos_l6c66e4 d = Pos(actor) - Pos(o);
-    const UnkMatrix44& m = fn_710002614c(&o->transform);
+    const base::math::Matrix44& m = fn_710002614c(&o->transform);
     f32 ahead = d.x * m.m[2] + d.y * m.m[6] + d.z * m.m[10];
     u64 hash = playing ? (ahead < -0.001f ? 0x8704b8cc4ce83b2cull : 0x6559ff66e3642724ull)
                        : (ahead < -0.001f ? 0xa5e3339d6e2192ceull : 0xc712109584240aa7ull);

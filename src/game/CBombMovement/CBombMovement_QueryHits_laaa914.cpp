@@ -1,7 +1,7 @@
 // CBombMovement's unit (tools/tu_map.py unit 1610): queries the collision tree with a shape built from `source`
 // and `size`, collecting up to 32 hits (the query also keeps the position), and hands each hit to the bomb hit
 // handler (fn_7100aaaaf4). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CBombMovement.h"
 #include "game/CDroppableComponent.h"
 #include "game/UnkGameManager.h"

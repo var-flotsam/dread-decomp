@@ -1,4 +1,4 @@
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkSize_ovb0245.h"
 #include "game/UnkTU54.h"
 #include "game/UnkView_ovb0245.h"
@@ -16,8 +16,8 @@ static inline bool Differs(f32 current, f32 value) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkMatrix44 fn_710019da10(UnkView_ovb0245* self, UnkSize_ovb0245* size, f32 x, f32 y) {
-    UnkMatrix44 result;
+base::math::Matrix44 fn_710019da10(UnkView_ovb0245* self, UnkSize_ovb0245* size, f32 x, f32 y) {
+    base::math::Matrix44 result;
     __builtin_memset(&result, 0, sizeof(result));
     result.m[15] = 1.0f;
     result.m[10] = 1.0f;
@@ -30,8 +30,8 @@ UnkMatrix44 fn_710019da10(UnkView_ovb0245* self, UnkSize_ovb0245* size, f32 x, f
     f32 py = y / aspect / height;
     py += base.y;
     UnkVec3f position(x / width + base.x, py, base.z);
-    UnkMatrix44 m = fn_71000791a8(position, UnkVec3f(0.0f, 0.0f, 0.0f), self->scale);
-    UnkCopyMatrix(&result, m);
+    base::math::Matrix44 m = fn_71000791a8(position, UnkVec3f(0.0f, 0.0f, 0.0f), self->scale);
+    base::math::CopyMatrix(&result, m);
     fn_710015bf40(&result, aspect);
     return result;
 }

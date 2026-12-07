@@ -271,12 +271,12 @@ struct UnkAutsharpSpawnPoint_b0117 {
 };
 
 static inline void FaceBack_b0117(UnkAutsharpAI_b0117* self) {
-    const UnkMatrix44& n = self->owner->xform.GetMatrix();
+    const base::math::Matrix44& n = self->owner->xform.GetMatrix();
     self->field_0x14760 = UnkVec3f(-n.m[2], -n.m[6], -n.m[10]);
 }
 
 void fn_71003c930c(UnkAutsharpAI_b0117* self) {
-    const UnkMatrix44& m = self->owner->xform.GetMatrix();
+    const base::math::Matrix44& m = self->owner->xform.GetMatrix();
     self->field_0x14760 = UnkVec3f(m.m[2], m.m[6], m.m[10]);
     auto* slot = static_cast<UnkAutsharpSpawnSlot_b0117*>(self->owner->field_0x398);
     auto* spawn = reinterpret_cast<UnkAutsharpSpawnPoint_b0117*>(CastTo_b0117<fn_7100a13bd0>(slot->field_0x10));
@@ -686,7 +686,7 @@ s32 fn_71003cca50(UnkAutsharpAI_b0117* self, UnkAutsharpEvent_b0117* event) {
                 sink->field_0xf9 = true;
                 sink->vf_0x260();
             }
-            const UnkMatrix44& m = self->owner->xform.GetMatrix();
+            const base::math::Matrix44& m = self->owner->xform.GetMatrix();
             f32 ux = m.m[1];
             f32 uy = m.m[5];
             f32 uz = m.m[9];

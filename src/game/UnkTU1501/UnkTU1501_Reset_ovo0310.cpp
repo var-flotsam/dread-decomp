@@ -1,6 +1,6 @@
 // CSamusMovement's unit (unit 1501): the movement reset on entering/leaving morph ball, the per-frame
 // state clear, and the floor-slide check. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkMode_b152.h"
 #include "game/UnkMove_b152.h"
@@ -161,7 +161,7 @@ struct UnkAimComp_b0153 {
 
 struct UnkSlideOwner_b0153 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;
+    base::math::Matrix44 field_0x38;
     u8 pad_0x78[0x220 - 0x78];
     UnkAnimationComponent* field_0x220;
     u8 pad_0x228[0x2b0 - 0x228];
@@ -228,7 +228,7 @@ bool fn_71009ea19c(UnkSlideMovement_b0153* self) {
                 goto veto;
             f32 angle = atan2f(self->field_0x6ec, fabsf(self->field_0x6e8));
             if (!(angle > g_unk_71726b1438.field_0xa8) && !(angle < g_unk_71726b1438.field_0xb8)) {
-                const UnkMatrix44& m = fn_710002614c(&self->owner->field_0x38);
+                const base::math::Matrix44& m = fn_710002614c(&self->owner->field_0x38);
                 base::math::CVector2D flat;
                 f32 ux = m.m[2];
                 f32 uy = m.m[6];
@@ -252,7 +252,7 @@ bool fn_71009ea19c(UnkSlideMovement_b0153* self) {
         result = true;
     if (!fn_7100df5874(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)))
         return result;
-    const UnkMatrix44& m = fn_710002614c(&self->owner->field_0x38);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->field_0x38);
     f32 up_x = m.m[2];
     f32 up_y = m.m[6];
     f32 up_z = m.m[10];

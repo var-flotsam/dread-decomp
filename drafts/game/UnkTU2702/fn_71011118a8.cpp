@@ -6,7 +6,7 @@
 #include <functional>
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "game/UnkActor.h"
@@ -163,7 +163,7 @@ void fn_71011118a8(UnkStepAI_l1118a8* self) {
             fn_710007b430(&to, &goal);
             CVector2D dir_a;
             fn_710007b430(&dir_a, &movement->field_0x58);
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
             CVector2D dir_b;
             CVector3D forward = {m.m[2], m.m[6], m.m[10]};
             fn_710007b430(&dir_b, &forward);

@@ -5,7 +5,7 @@
 #include <math.h>
 
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkBehaviorTree.h"
@@ -116,7 +116,7 @@ void fn_71006633b8(UnkRockDiverAI_l6633b8* self) {
         f32 ny = dy * inv;
         f32 nz = dz * inv;
 
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         f32 fx = m.m[2];
         f32 fy = m.m[6];
         f32 fz = m.m[10];
@@ -130,7 +130,7 @@ void fn_71006633b8(UnkRockDiverAI_l6633b8* self) {
         else
             angle = acosf(cosine) * 57.29578f;
 
-        const UnkMatrix44& side = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& side = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         f32 across = nx * side.m[1] + ny * side.m[5] + nz * side.m[9];
         track->aim = ((across < 0.0f ? -angle : angle) + 45.0f) / 90.0f;
     }

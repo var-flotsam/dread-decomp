@@ -2,7 +2,7 @@
 // 1 unless the actor's track allows crazy mode (CCharClassAllowCrazyTrack); then 2 when the other
 // actor is in front of the actor's AI position along its facing (the third column of the actor's
 // matrix), else 1. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CCharClassAIComponent.h"
 #include "game/UnkActor.h"
@@ -30,7 +30,7 @@ u32 fn_71006c53a8(void* self, UnkActor* actor, UnkActor* other) {
     f32 dx = x - pos.x;
     f32 dy = y - pos.y;
     f32 dz = z - pos.z;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];

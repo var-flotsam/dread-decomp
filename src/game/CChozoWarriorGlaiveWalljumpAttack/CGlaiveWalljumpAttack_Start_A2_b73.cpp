@@ -4,7 +4,7 @@
 // negated facing x (fn_710049c2f4; the id is dropped). Then hooks the callback fn_7100496570 (link at +0x48,
 // handle at +0x60) up to the object the owner tracks (+0x220), as
 // src/game/CChozoWarriorXGlaiveSpinAttack/UnkAttackTrackLink_b54.cpp. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -77,7 +77,7 @@ void fn_71004954d4(UnkWalljumpStart_A2_b73* self) {
             params.field_0x3d = 0;
             params.field_0x38 = 3;
             fn_71010c7e6c(sink, &params, 1);
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner + 0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner + 0x38));
             fn_710049c2f4(ai, -m.m[2]);
         }
     }

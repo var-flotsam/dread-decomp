@@ -4,7 +4,7 @@
 // Holds fn_710016c760 (the constructor).
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkTU54.h"
 #include "types.h"
@@ -32,7 +32,7 @@ struct UnkSceneEntryOwner {
 struct UnkSceneMatrixNode {
     char* vtable;
     UnkSceneEntryOwner* owner;
-    UnkMatrix44 matrix;  // 0x10
+    base::math::Matrix44 matrix;  // 0x10
     u8* field_0x50;      // the owner's scene + 0x1d8
 };
 static_assert(sizeof(UnkSceneMatrixNode) == 0x58, "UnkSceneMatrixNode placeholder layout");
@@ -55,6 +55,6 @@ void fn_710016c760(UnkSceneMatrixNode* self, UnkSceneEntryOwner* owner, const vo
         owner->entries = p;
     }
     self->vtable = unk_7101a1d9f8 + 0x10;
-    new (&self->matrix) UnkMatrix44(fn_710007966c(value, angle));
+    new (&self->matrix) base::math::Matrix44(fn_710007966c(value, angle));
     self->field_0x50 = self->owner->scene + 0x1d8;
 }

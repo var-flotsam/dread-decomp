@@ -4,7 +4,7 @@
 // Returns whether a distance was found. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/CEnemyMovement.h"
 #include "types.h"
@@ -56,7 +56,7 @@ struct UnkNavigation_l546738 {
 
 struct UnkOwner_l546738 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38 (the start of the transform)
+    base::math::Matrix44 transform;  // 0x38 (the start of the transform)
     u8 pad_0x78[0x218 - 0x78];
     UnkMovement_l546738* movement;  // 0x218
     u8 pad_0x220[0x298 - 0x220];
@@ -77,7 +77,7 @@ static inline f32 Distance(const CVector2D& a, const CVector2D& b) {
 }
 
 // The z axis of a transform matrix.
-static inline CVector3D Forward(const UnkMatrix44& m) {
+static inline CVector3D Forward(const base::math::Matrix44& m) {
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];

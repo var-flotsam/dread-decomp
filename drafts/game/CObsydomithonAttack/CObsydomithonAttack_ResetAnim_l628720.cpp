@@ -1,6 +1,6 @@
 // CObsydomithonAttack unit: resets the owner's animation layers and sends the aim track its action, samples the aim
 // action once, then reads the collider-state track's value into a global. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -12,7 +12,7 @@
 struct UnkAimAction_b8fb48;
 struct UnkAimSamples_b8fb48;
 
-void fn_7100b8fb48(UnkAimAction_b8fb48* self, const UnkMatrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
+void fn_7100b8fb48(UnkAimAction_b8fb48* self, const base::math::Matrix44* parent, const u64* bone, UnkAimSamples_b8fb48* out,
                    f32 start, f32 end, f32 step);
 
 struct UnkActionEntry_l628720 {
@@ -74,7 +74,7 @@ struct UnkObsyOwner_l628720 {
 };
 struct UnkObsyActor_l628720 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;
+    base::math::Matrix44 field_0x38;
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* animation;  // 0x220
 };

@@ -4,7 +4,7 @@
 #include <math.h>
 
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
 #include "game/UnkTU2702.h"
@@ -35,7 +35,7 @@ void CScourgeAIComponent_StoreBiteAngle(UnkScourgeAI_l6a0620* self, UnkActor* ta
     f32 dy = ty - oy;
     f32 dz = tz - oz;
 
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];
@@ -49,7 +49,7 @@ void CScourgeAIComponent_StoreBiteAngle(UnkScourgeAI_l6a0620* self, UnkActor* ta
     else
         angle = acosf(cosine) * 57.29578f;
 
-    const UnkMatrix44& side = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+    const base::math::Matrix44& side = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     UnkAnimationComponent* anim = static_cast<UnkAnimationComponent*>(self->actor->field_0x220);
     if (!anim)
         return;

@@ -5,7 +5,7 @@
 // of nodes' points). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkBoundsItem.h"
 #include "game/UnkBoundsList.h"
@@ -22,7 +22,7 @@
 // One pool entry (0xe0 bytes): a transform, a sphere, a box and the box quantised to tenths.
 struct UnkSpherePoolEntry {
     u64 field_0x0;
-    UnkMatrix44 matrix;
+    base::math::Matrix44 matrix;
     UnkSphere sphere;  // 0x48
     UnkPoolBox box;    // 0x98
     s32 cellMin[3];    // 0xb8
@@ -35,8 +35,8 @@ static_assert(sizeof(UnkSpherePoolEntry) == 0xe0, "UnkSpherePoolEntry layout");
 
 constexpr u32 kSpherePoolSize = 25000;
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;

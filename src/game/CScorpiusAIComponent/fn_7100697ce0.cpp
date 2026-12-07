@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit: entering a state. The first state starts its timer and picks the blend for
 // the current mode; others, in phase 2, fire an attack once the owner is in range; the second state clears
 // a flag when the target is behind the owner. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CBossAIComponent.h"
 #include "game/CCharClassLifeComponent.h"
 #include "game/CScorpiusAIComponent.h"
@@ -109,7 +109,7 @@ void fn_7100697ce0(UnkScorpiusAI_l697ce0* self, UnkScorpiusState_l697ce0* state)
     if (state == &self->turn_state) {
         UnkActor* target = fn_7100d7c990(self->owner);
         UnkVec3_l697ce0 to_target = Position(target) - Position(self->owner);
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
         UnkVec3_l697ce0 forward(m.m[2], m.m[6], m.m[10]);
         if (Dot(to_target, forward) < 0.0f)
             self->field_0x14cd4 = 0;

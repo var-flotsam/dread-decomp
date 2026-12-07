@@ -7,7 +7,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -406,7 +406,7 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return t;
 }
 
-UnkColliderResult fn_7100d56604(UnkShapeTester_A5_b68* tester, void* a, void* owner, const UnkMatrix44& transform,
+UnkColliderResult fn_7100d56604(UnkShapeTester_A5_b68* tester, void* a, void* owner, const base::math::Matrix44& transform,
                                 UnkShapeFilter_590ac* filter, u32 flags);
 
 UnkColliderResult fn_7100d590ac(UnkCollider* collider, void* a, void* b, void* c, u32 d) {
@@ -453,13 +453,13 @@ UnkColliderResult fn_7100d57ab4(UnkCollider* a, UnkCollider* b, void* c, u32 d) 
         UnkShapeFilter_ovb0107 filter(b, a, c);
         UnkShapeTester_A5_b68* tester = Tester();
         void* ownerA = a->owner;
-        UnkMatrix44 matA = fn_7100d36a2c(reinterpret_cast<UnkShape*>(a));
+        base::math::Matrix44 matA = fn_7100d36a2c(reinterpret_cast<UnkShape*>(a));
         void* ownerB = b->owner;
         return fn_7100d51368(tester, ownerA, &matA, ownerB, fn_7100d36a2c(reinterpret_cast<UnkShape*>(b)), &filter, d);
     }
     UnkShapeTester_A5_b68* tester = Tester();
     void* ownerA = a->owner;
-    UnkMatrix44 matA = fn_7100d36a2c(reinterpret_cast<UnkShape*>(a));
+    base::math::Matrix44 matA = fn_7100d36a2c(reinterpret_cast<UnkShape*>(a));
     void* ownerB = b->owner;
     return fn_7100d51368(tester, ownerA, &matA, ownerB, fn_7100d36a2c(reinterpret_cast<UnkShape*>(b)), nullptr, d);
 }

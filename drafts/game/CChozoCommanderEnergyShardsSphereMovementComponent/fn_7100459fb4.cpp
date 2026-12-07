@@ -3,7 +3,7 @@
 // z = 0 plane. Launched (state 1), it turns towards its goal by at most `dt` per axis and slows as it
 // nears it; once there it bursts on a timer (fn_710045a2fc) a limited number of times, then ends.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/CProjectileMovement.h"
 #include "game/UnkActor.h"
@@ -74,7 +74,7 @@ inline f32 Clamp01_l459fb4(f32 v) {
 }
 
 // The angles of the direction a transform matrix faces (its third column).
-inline UnkVec3f FacingAngles_l459fb4(const UnkMatrix44& m) {
+inline UnkVec3f FacingAngles_l459fb4(const base::math::Matrix44& m) {
     return fn_710007a7f0(UnkVec3f(m.m[2], m.m[6], m.m[10]));
 }
 
@@ -88,10 +88,10 @@ void fn_7100459fb4(UnkShardsSphereMovement_l459fb4* self, f32 dt) {
         UnkShardsSphereHolder_l459fb4* holder = self->holder;
         UnkActor* actor = holder->actor;
         UnkVec3f pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
-        const UnkMatrix44& xf =
-            fn_710002614c(reinterpret_cast<const UnkMatrix44*>((holder ? holder->actor : nullptr)->field_0x38));
+        const base::math::Matrix44& xf =
+            fn_710002614c(reinterpret_cast<const base::math::Matrix44*>((holder ? holder->actor : nullptr)->field_0x38));
         UnkVec3f angles = FacingAngles_l459fb4(xf);
-        UnkMatrix44 m = {};
+        base::math::Matrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;

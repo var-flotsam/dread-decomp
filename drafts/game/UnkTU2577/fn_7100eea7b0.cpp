@@ -1,7 +1,7 @@
 // CSubAreaManager::CTunableSubAreaManager unit (tools/tu_map.py unit 2577): fn_7100eea7b0 tells whether an
 // actor of the current sub-area that the manager tracks touches the logic shape of "LS_EmmyZone" with the
 // centre of its bounds. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"

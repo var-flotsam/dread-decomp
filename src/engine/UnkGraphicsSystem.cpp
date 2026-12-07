@@ -8,7 +8,7 @@
 
 #include "base/UnkCountedResource.h"
 #include "base/UnkDefaultAllocator.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkParallelFind.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
@@ -286,7 +286,7 @@ struct UnkGraphicsSystem {
     u64 field_0x317ac98[2];
     CVector4D field_0x317aca8;  // the clear colour
     u64 field_0x317acb8[2];
-    UnkMatrix44 matrices[4];  // 0x317acc8, identities after construction
+    base::math::Matrix44 matrices[4];  // 0x317acc8, identities after construction
     u64 field_0x317adc8;
     u32 field_0x317add0;
     u8 unk_0x317add4[0x4];
@@ -722,7 +722,7 @@ struct UnkGfxCaps {
 void fn_71001598a0(UnkGfxCaps* caps);
 
 // An identity matrix, written out.
-static inline void InitIdentity(UnkMatrix44* m) {
+static inline void InitIdentity(base::math::Matrix44* m) {
     for (u32 i = 1; i < 16; ++i)
         m->m[i] = 0.0f;
     m->m[0] = 1.0f;
@@ -1458,7 +1458,7 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         // The camera's view, scaled vertically by the display's aspect correction (and flipped
         // when the device asks for it).
         UnkGfxCamera* camera = static_cast<UnkGfxCamera*>(self->field_0x317aa20);
-        UnkMatrix44 view;
+        base::math::Matrix44 view;
         for (u32 i = 0; i < 16; ++i)
             view.m[i] = 0.0f;
         view.m[0] = 1.0f;
@@ -1474,8 +1474,8 @@ void fn_71001cb604(UnkGraphicsSystem* self, u32 mode, const f32* a, const f32* b
         fn_7100154420(camera->field_0x80);
         // +0x317ae18 is the last of the four words at +0x317ae00: a matrix uniform's buffer.
         if (self->field_0x317ae00[3]) {
-            UnkMatrix44 projection;
-            UnkCopyMatrix(&projection, camera->projection);
+            base::math::Matrix44 projection;
+            base::math::CopyMatrix(&projection, camera->projection);
             fn_710015bf40(&projection, fn_7100132fa0());
             fn_710015e4b0(self->field_0x317af68, 0, self->field_0x317ae00[3], 4, 1, &projection, 1);
         }

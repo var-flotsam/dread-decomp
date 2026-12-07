@@ -1,7 +1,7 @@
 // Constructor tail: runs the base constructor, clears the state at 0x58..0x75 and, when the owner
 // has an object at +0x298, sends it a query record whose direction is the third column of the
 // owner's matrix (fn_710002614c). Finishes with fn_7100426b54 on a fixed key.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CChozoCommanderGroundAttack.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkChozoCommanderAttack.h"
@@ -73,7 +73,7 @@ void fn_7100438b48(UnkSelf_7100438b48* self) {
     __builtin_memset(self->field_0x5c + 0x10, 0, 10);
     if (owner->field_0x298) {
         UnkQuery_438b48 query;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
         u32 x = AsU32(m.m[2]);  // the third column (the facing), as bit patterns
         u32 y = AsU32(m.m[6]);
         u32 z = AsU32(m.m[10]);

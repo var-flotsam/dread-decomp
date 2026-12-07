@@ -2,7 +2,7 @@
 // the change in a second target's array (velocities, by the look of it) and the new position.
 // Names and layouts are placeholders inferred from the code.
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkVec3fOps.h"
 #include "game/UnkXformNode.h"
@@ -16,7 +16,7 @@ struct UnkVec3Target_710016c83c {
 struct UnkRotator_710016c83c {
     u64 field_0x0;
     UnkVec3Target_710016c83c* positions;
-    UnkMatrix44 rotation;
+    base::math::Matrix44 rotation;
     UnkVec3Target_710016c83c* deltas;
 };
 

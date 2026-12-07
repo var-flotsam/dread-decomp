@@ -1,6 +1,6 @@
 // Unit 809's pose picker (tools/tu_map.py hint "CCharClassEmmyMovement"): the table entry of the
 // movement for the owner's current situation. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -109,7 +109,7 @@ struct UnkEmmyTarget_ovb0259 {
 
 struct UnkEmmyOwner_ovb0259 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
     UnkEmmyTarget_ovb0259* target;  // 0x218
     u8 pad_0x220[0x240 - 0x220];

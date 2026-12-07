@@ -9,7 +9,7 @@
 UnkVec3f fn_710059b7ec(UnkGooplotAI* self) {
     UnkGooplotPointList& points = self->points;
     if (points.count == 0) {
-        const UnkMatrix44& m = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         return UnkVec3f(m.m[1], m.m[5], m.m[9]);
     }
     UnkVec3f point = points.tail->value;

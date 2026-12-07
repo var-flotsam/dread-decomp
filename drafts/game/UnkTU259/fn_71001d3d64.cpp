@@ -1,7 +1,7 @@
 // Unit 259 (the graphics system's unit): sets one light's shader constants (kind, range, cone,
 // position, direction and colour) on the overlay program, by the light's kind.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector4D.h"
 #include "game/UnkTU180.h"
 #include "game/UnkTU230.h"
@@ -60,7 +60,7 @@ inline void SetRange(UnkGfx_l1d3d64* self, u32 base, const UnkLight_l1d3d64* lig
 
 // The light's position, in view space when the lights are transformed.
 inline void SetPosition(UnkGfx_l1d3d64* self, u32 base, const UnkLight_l1d3d64* light,
-                        const UnkMatrix44* matrix, u64* location) {
+                        const base::math::Matrix44* matrix, u64* location) {
     if (fn_71001aa0b4(self->program, 1, base + 0x15, location)) {
         UnkVec3f position = light->position;
         if (self->transform_lights)
@@ -71,7 +71,7 @@ inline void SetPosition(UnkGfx_l1d3d64* self, u32 base, const UnkLight_l1d3d64* 
 }
 
 void fn_71001d3d64(UnkGfx_l1d3d64* self, u32 index, const UnkLightEntry_l1d3d64* entry,
-                   const UnkMatrix44* matrix) {
+                   const base::math::Matrix44* matrix) {
     u64 location;
     if (!self->program)
         return;

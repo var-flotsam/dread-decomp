@@ -6,7 +6,7 @@
 // a CSabotoruAIComponent owner whose door turn (+0x146d8) is not running starts it on the owner's
 // animation (+0x1b8, slots 0x170 and 0x168); otherwise the attack goes to state 4 and plays its end.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CSabotoruTurnInDoorAttack.h"
@@ -15,7 +15,7 @@
 
 struct UnkSabotoruOwner_ovb0118 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkSabotoruAttack_ovb0118 {
@@ -31,7 +31,7 @@ static inline bool IsNear(f32 v, f32 target) {
 }
 
 void CSabotoruTurnInDoorAttack_SelectIdByOwnerOrientation(UnkSabotoruAttack_ovb0118* self) {
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 side = m.m[1];
     f32 up = m.m[5];
     if (up > 0.0f && IsNear(side, 0.0f))

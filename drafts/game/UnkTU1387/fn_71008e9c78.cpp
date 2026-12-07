@@ -3,7 +3,7 @@
 // when the definition names a node the object's model knows, from that node's unscaled matrix; each is turned
 // into a light value for the definition's mode (fn_71008e62b8), combined with the light's own angles (+0x48)
 // and applied to the forward axis. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU251.h"
@@ -19,8 +19,8 @@ struct UnkVec3_b42 {
 };
 UnkVec3_b42 fn_71008e62b8(const UnkVec3_b42* value, s32 mode);
 
-UnkMatrix44 fn_7100076e30(const UnkMatrix44& src);
-UnkMatrix44 fn_7100078e54(f32 a, f32 b, f32 c);
+base::math::Matrix44 fn_7100076e30(const base::math::Matrix44& src);
+base::math::Matrix44 fn_7100078e54(f32 a, f32 b, f32 c);
 
 extern const UnkVec3f g_unk_710164b1cc __attribute__((visibility("hidden")));  // the forward axis
 
@@ -74,9 +74,9 @@ struct UnkLightAim_l8e9c78 {
 static_assert(__builtin_offsetof(UnkLightAim_l8e9c78, owner) == 0x120, "layout");
 
 // The matrix with its translation cleared.
-static inline UnkMatrix44 WithoutTranslation(const UnkMatrix44& src) {
-    UnkMatrix44 r;
-    UnkCopyMatrix(&r, src);
+static inline base::math::Matrix44 WithoutTranslation(const base::math::Matrix44& src) {
+    base::math::Matrix44 r;
+    base::math::CopyMatrix(&r, src);
     r.m[3] = 0.0f;
     r.m[7] = 0.0f;
     r.m[11] = 0.0f;
@@ -88,14 +88,14 @@ static inline f32 Inverse(f32 v) {
 }
 
 // The transform's rotation with its scale divided out.
-static inline UnkMatrix44 Unscaled(Transform& transform) {
-    UnkMatrix44 rotation = WithoutTranslation(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&transform)));
+static inline base::math::Matrix44 Unscaled(Transform& transform) {
+    base::math::Matrix44 rotation = WithoutTranslation(fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&transform)));
     const UnkVec3f& scale = transform.scale;
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
 }
 
 // The light value for a rotation matrix's angles.
-static inline UnkVec3_b42 LightValue(const UnkMatrix44& m, s32 mode) {
+static inline UnkVec3_b42 LightValue(const base::math::Matrix44& m, s32 mode) {
     UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     return fn_71008e62b8(reinterpret_cast<const UnkVec3_b42*>(&angles), mode);
 }
@@ -106,7 +106,7 @@ static inline bool HasScale(const UnkVec3f& s) {
 }
 
 // The matrix of the model's node named by `key`.
-static inline bool NodeMatrix(UnkEntity* model, u64 key, UnkMatrix44* out) {
+static inline bool NodeMatrix(UnkEntity* model, u64 key, base::math::Matrix44* out) {
     return fn_71011735e8(model, &key, out, 0);
 }
 
@@ -124,7 +124,7 @@ void fn_71008e9c78(UnkLightAim_l8e9c78* self) {
     UnkNodeName_l8e9c78* node = self->def->node;
     if (node != reinterpret_cast<UnkNodeName_l8e9c78*>(&g_string_pool->empty)) {
         if (UnkEntity* model = self->object->model) {
-            UnkMatrix44 matrix;
+            base::math::Matrix44 matrix;
             if (NodeMatrix(model, node->hash, &matrix)) {
                 if (HasScale(fn_7100076cec(reinterpret_cast<Transform*>(&matrix))))
                     fn_71000774fc(reinterpret_cast<Transform*>(&matrix));
@@ -133,7 +133,7 @@ void fn_71008e9c78(UnkLightAim_l8e9c78* self) {
         }
     }
     UnkLightOwner_l8e9c78* owner = self->owner;
-    UnkMatrix44 orientation = fn_71000127c8(fn_7100078e54(value.x, value.y, value.z), fn_7100078e54(ax, ay, az));
+    base::math::Matrix44 orientation = fn_71000127c8(fn_7100078e54(value.x, value.y, value.z), fn_7100078e54(ax, ay, az));
     UnkVec3f direction = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&orientation), &g_unk_710164b1cc);
     UnkLightHolder_l8e9c78* holder = owner->holder;
     holder->light->direction = direction;

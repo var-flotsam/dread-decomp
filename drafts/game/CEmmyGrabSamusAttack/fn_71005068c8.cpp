@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -117,7 +117,7 @@ struct UnkOwnerView_l5068c8 {
 };
 
 struct UnkEffectBlock_l5068c8 {
-    UnkMatrix44 frame;
+    base::math::Matrix44 frame;
     u64 zero[3];
     u32 mode;
 };
@@ -204,7 +204,7 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
             if (void* x = parts->Query())
                 reinterpret_cast<UnkOwnerParts_l5068c8*>(self->owner)->field_0x1f8->Apply(x);
         }
-        UnkMatrix44 frame;
+        base::math::Matrix44 frame;
         f32 cross[3] = {self->params.up[1] * self->params.right[2] - self->params.up[2] * self->params.right[1],
                         self->params.up[2] * self->params.right[0] - self->params.right[2] * self->params.up[0],
                         self->params.right[1] * self->params.up[0] - self->params.up[1] * self->params.right[0]};

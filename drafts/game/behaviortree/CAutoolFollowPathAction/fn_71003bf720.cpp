@@ -3,7 +3,7 @@
 // nearest to the owner (or the one it already follows), picks the direction to head in and hands the
 // navigation a follow-path parameter block carrying the path and two callbacks. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -195,7 +195,7 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
             f32 bx = p2->x - owner->field_0x44;
             f32 by = p2->y - owner->field_0x54;
             f32 bz = p2->z - owner->field_0x64;
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
             f32 a2 = ax * ax + ay * ay + az * az;
             f32 ia = 1.0f / (sqrtf(a2) + 0.0001f);
             f32 dot_a = m.m[2] * (ax * ia) + m.m[6] * (ay * ia) + m.m[10] * (az * ia);
@@ -215,7 +215,7 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
     }
     params.field_0x98 = index;
     params.has_0x98 = true;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     f32 vx = state->direction.x;
     f32 vy = state->direction.y;
     f32 vz = state->direction.z;

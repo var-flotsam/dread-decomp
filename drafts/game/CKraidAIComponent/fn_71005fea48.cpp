@@ -3,7 +3,7 @@
 // one node's facing and in front of the other's, in the horizontal plane; otherwise when the part hit
 // is the one with the given name. Unblocked hits in mode 1 go on to fn_71005feca4.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -48,8 +48,8 @@ struct UnkKraidAI_l5fea48 {
     f32 mouth_time;  // 0x1499c
 
     // The matrix of the owner's model node `key` (identity when it has none).
-    UnkMatrix44 NodeMatrix(const char* key) {
-        UnkMatrix44 m = {};
+    base::math::Matrix44 NodeMatrix(const char* key) {
+        base::math::Matrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;
@@ -64,8 +64,8 @@ bool fn_71005feca4(UnkKraidAI_l5fea48* self, const CVector3D* position);
 bool fn_71005fea48(UnkKraidAI_l5fea48* self, UnkHit_l5fea48* hit) {
     bool blocked;
     if (self->mouth_time != 0.0f || fn_710117b348(self->owner->animation, CCharClassKraidMouthOpenedTrack::refl_GetClass())) {
-        UnkMatrix44 front = self->NodeMatrix(g_unk_710164a230);
-        UnkMatrix44 back = self->NodeMatrix(g_unk_710164a238);
+        base::math::Matrix44 front = self->NodeMatrix(g_unk_710164a230);
+        base::math::Matrix44 back = self->NodeMatrix(g_unk_710164a238);
         const CVector3D& p = hit->position;
         // Each node's facing (its z axis) flattened to the horizontal plane, and its position.
         CVector3D front_facing = {front.m[2], front.m[6], 0.0f};

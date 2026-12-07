@@ -1,7 +1,7 @@
 // CYamplotXAIComponent unit: the melee choice. After the base choice, a pending melee (+0x14760) is
 // consumed; unless the target stands between the two path points while facing back along the path,
 // the request gets "meleesuccess2m". Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -50,7 +50,7 @@ void fn_71006f0f00(UnkYamplotXAI_l6f0f00* self, s32 mode, UnkMeleeRequest_l1065b
         }
         f32 target_x = target->field_0x44;
         f32 owner_x = self->owner->field_0x44;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(target->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->field_0x38));
         CVector3D facing = {m.m[2], m.m[6], m.m[10]};
         CVector2D start = self->path_start;
         CVector2D end = self->path_end;

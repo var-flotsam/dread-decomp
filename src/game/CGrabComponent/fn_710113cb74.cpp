@@ -1,7 +1,7 @@
 // CGrabComponent unit (tools/tu_map.py): where a grabbed actor is held. In mode 2 at the grabber's
 // transform moved to the actor's position (raised by the grabber's node height); in mode 1 at the actor's
 // animated grab point, or else its node's transform. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "game/CAnimationComponent.h"
@@ -17,7 +17,7 @@ struct UnkAnimActionSetsOwner;
 struct UnkAnimationComponent;
 struct UnkEntity;
 
-bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, UnkMatrix44* out, u32 b);
+bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, base::math::Matrix44* out, u32 b);
 
 struct UnkGrabNode_l13cb74 {
     u8 pad_0x0[0x60];
@@ -31,7 +31,7 @@ struct UnkGrabMode_l13cb74 {
 
 struct UnkGrabActor_l13cb74 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38 (its translation column at +0x44, +0x54, +0x64)
+    base::math::Matrix44 transform;  // 0x38 (its translation column at +0x44, +0x54, +0x64)
     u8 pad_0x78[0x1a8];
     void* anim;                  // 0x220
     UnkGrabNode_l13cb74* node;   // 0x228
@@ -66,13 +66,13 @@ static inline u64 GrabBoneKey() {
 void fn_710113cb74(void* component, UnkTeleporterActor_b0233* actor, void* animated, UnkMatrix4_b0233* matrix) {
     UnkGrabComponent_l13cb74* self = static_cast<UnkGrabComponent_l13cb74*>(component);
     UnkGrabActor_l13cb74* target = reinterpret_cast<UnkGrabActor_l13cb74*>(actor);
-    UnkMatrix44* out = reinterpret_cast<UnkMatrix44*>(matrix);
+    base::math::Matrix44* out = reinterpret_cast<base::math::Matrix44*>(matrix);
     if (!target->grab)
         return;
 
     switch (target->grab->mode) {
     case 2: {
-        UnkCopyMatrix(out, fn_710002614c(&self->owner->transform));
+        base::math::CopyMatrix(out, fn_710002614c(&self->owner->transform));
         UnkGrabActor_l13cb74* owner = self->owner;
         f32 x = target->transform.m[3];
         f32 z = target->transform.m[11];
@@ -105,7 +105,7 @@ void fn_710113cb74(void* component, UnkTeleporterActor_b0233* actor, void* anima
             }
         }
         if (placed) {
-            UnkCopyMatrix(out, fn_71000127c8(fn_710002614c(&target->transform), *out));
+            base::math::CopyMatrix(out, fn_71000127c8(fn_710002614c(&target->transform), *out));
         } else if (UnkGrabNode_l13cb74* node = target->node) {
             u64 bone = GrabBoneKey();
             fn_71011735e8(reinterpret_cast<UnkEntity*>(node), &bone, out, 0);

@@ -1,7 +1,7 @@
 // CChozoWarriorAIComponent unit (tools/tu_map.py unit 733): after the base handler, picks the next attack
 // (by range and facing, or at random) and moves the chosen attack's entry to the front of the other object's
 // list. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkSList.h"
 #include "game/CAbilityEnergyWave.h"
 #include "game/CCharacterMovement.h"
@@ -55,7 +55,7 @@ struct UnkChozoWarriorOther_l49b40c {
 
 struct UnkChozoWarriorOwner_l49b40c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f8 - 0x78];
     void* tracked;  // 0x1f8
 };

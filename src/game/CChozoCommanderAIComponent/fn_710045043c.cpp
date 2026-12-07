@@ -5,7 +5,7 @@
 #include <math.h>
 #include "../../game_s2/UnkSpitSend.h"
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAIAttackComponent.h"
@@ -111,7 +111,7 @@ static_assert(__builtin_offsetof(UnkCommanderAI_l45043c, timer_x) == 0x15d08, "l
 static_assert(__builtin_offsetof(UnkCommanderAI_l45043c, aim_x) == 0x15ec8, "layout");
 
 static inline f32 FacingZ(UnkActor* owner) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
 }
 
 void fn_710045043c(UnkCommanderAI_l45043c* self, f32 dt) {

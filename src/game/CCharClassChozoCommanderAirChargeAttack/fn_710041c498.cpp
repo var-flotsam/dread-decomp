@@ -1,7 +1,7 @@
 // CCharClassChozoCommanderAirChargeAttack's unit: the attack's range (+0x40), or -1 when the actor's
 // CChozoCommanderAIComponent puts it within half its reach plus 10 of the height it faces.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CCharacterMovement.h"
@@ -28,7 +28,7 @@ f32 fn_710041c498(UnkAirChargeAttack_l41c498* self, UnkActor* actor) {
             void* tracked = actor->field_0x1f8;
             if (tracked) {
                 f32* heights = reinterpret_cast<UnkAirChargeCommander_l41c498*>(component)->field_0x15d1c;
-                const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+                const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
                 f32 x = actor->field_0x44;
                 f32 dist = m.m[2] >= 0.0f ? x - heights[0] : heights[2] - x;
                 UnkAIReach reach = fn_7100977b90(tracked);

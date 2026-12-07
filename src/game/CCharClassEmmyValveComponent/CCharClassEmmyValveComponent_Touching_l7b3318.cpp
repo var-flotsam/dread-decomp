@@ -1,7 +1,7 @@
 // CCharClassEmmyValveComponent unit (tools/tu_map.py, unit 1212): fn_71007b3318 tells whether any registered
 // E.M.M.I. that is on walkable ground (or whose path crosses a walkable boundary) has one of its two valve
 // collision objects overlapping the valve's shape. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityEnergyWave.h"
@@ -124,7 +124,7 @@ static inline bool Overlaps(UnkValve_l7b3318* self, UnkPlayerMovementSource* col
         return false;
     UnkValveShape_l7b3318* shape = self->shape;
     void* body = shape->body;
-    UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shape));
+    base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(shape));
     return fn_7100d57ca0(static_cast<UnkLavaDropsShape_A2_b71*>(body), &transform, object, nullptr, 0);
 }
 

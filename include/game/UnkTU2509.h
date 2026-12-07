@@ -7,13 +7,13 @@
 #include "types.h"
 
 struct UnkShapeHit_A5_b68;
-struct UnkMatrix44;
+namespace base::math { struct Matrix44; }
 struct UnkShapeFilter_ovb0107;
 struct UnkColliderResult;
 struct UnkShape;
 struct UnkShapeTester_A5_b68;
 void fn_7100d5134c(UnkShapeTester_A5_b68* self);
-UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* tester, void* owner, void* shape, void* other, const UnkMatrix44& transform, UnkShapeFilter_ovb0107* filter, u32);
+UnkColliderResult fn_7100d51368(UnkShapeTester_A5_b68* tester, void* owner, void* shape, void* other, const base::math::Matrix44& transform, UnkShapeFilter_ovb0107* filter, u32);
 UnkShapeHit_A5_b68 fn_7100d572f8(UnkShapeTester_A5_b68* tester, void* shape, const base::math::CVector2D* pos, const base::math::CVector3D* offset, u64 flags);
 // The test of two shapes, each with its transform: the pair handler picked by the sum of their types
 // (src/game_s7/fn_7100d541c0.cpp).

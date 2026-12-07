@@ -6,7 +6,7 @@
 // An owner that is not the registry's pick with no AI flag instead rolls a new wait time (+0x2c). Names and
 // layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -50,7 +50,7 @@ struct UnkPoisonFlyParams_l634de0 {
 
 struct UnkPoisonFlyActor_l634de0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x298 - 0x78];
     void* navigation;  // 0x298
 };
@@ -105,7 +105,7 @@ void fn_7100634de0(UnkPoisonFlyDetected_l634de0* self) {
     }
     UnkActor* owner = self->actor;
     void* animation = owner->field_0x220;
-    const UnkMatrix44& m = fn_710002614c(&reinterpret_cast<UnkPoisonFlyActor_l634de0*>(owner)->xform);
+    const base::math::Matrix44& m = fn_710002614c(&reinterpret_cast<UnkPoisonFlyActor_l634de0*>(owner)->xform);
     f32 facing = (m.m[2] > 0.0f) - (m.m[2] < 0.0f);
     UnkActor* actor_now = self->actor;
     UnkManager_71726af468* manager = g_unk_71726af468;

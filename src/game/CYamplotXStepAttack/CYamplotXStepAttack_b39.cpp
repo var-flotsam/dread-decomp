@@ -2,7 +2,7 @@
 // kind-5 block (game_s2/UnkParams.h) facing along the third column of the actor's matrix, with 1. The
 // same block as fn_710068cf4c (src/game/behaviortree/CScorpiusRegereratingMaskAction/
 // CScorpiusRegereratingMaskAction_b38.cpp). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -54,7 +54,7 @@ void fn_71006edb88(UnkStepAttack_yxs* self) {
         params.field_0x3b = 0;
         params.field_0x3d = 0;
         params.field_0x34 = 5;
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
         u32 x = AsU32_yxs(m.m[2]);
         u32 y = AsU32_yxs(m.m[6]);
         u32 z = AsU32_yxs(m.m[10]);

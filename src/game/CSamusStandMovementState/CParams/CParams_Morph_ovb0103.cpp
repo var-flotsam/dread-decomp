@@ -4,7 +4,7 @@
 // that moves the target by the remaining offset, spread over the reposition track when one plays. Names and
 // layouts are placeholders.
 #include "base/reflection/UnkClassGetters.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CInventoryComponent.h"
 #include "game/CMovementComponent.h"
 #include "game/CSamusMovementState/CParams.h"
@@ -30,7 +30,7 @@ struct UnkStandAiState_ovb0103 {
 
 struct UnkStandOwner_ovb0103 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x220 - 0x78];
     UnkAnimationComponent* animation;  // 0x220
     u8 pad_0x228[0x270 - 0x228];

@@ -1,7 +1,7 @@
 // CCharClassSteamJetComponent unit: creates the steam jet's collider once (unless +0xc08 says not to) and
 // sizes its box from the jet's length (+0xbe4) and width (+0xbe8), laid along the way the owner's up axis
 // points (up, down, right or left), then enables it. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
@@ -90,7 +90,7 @@ static inline f32 Dot(const CVector3D& a, const CVector3D& b) {
 
 // The owner's up axis: the matrix's second column.
 static inline CVector3D UpAxis(UnkSteamJetOwner_l89e3f8* owner) {
-    const UnkMatrix44& m = owner->xform.GetMatrix();
+    const base::math::Matrix44& m = owner->xform.GetMatrix();
     CVector3D up;
     up.x = m.m[1];
     up.y = m.m[5];

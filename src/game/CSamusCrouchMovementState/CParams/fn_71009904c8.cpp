@@ -1,7 +1,7 @@
 // CSamusCrouchMovementState::CParams unit: moves the crouch target toward its stored offset, scaled by
 // how far the actor is along its crouch-reposition track (or fully when there is none).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "reflected/CCharClassProcessCrouchRepositionTrack.h"
@@ -9,7 +9,7 @@
 
 struct UnkRepositionActor {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;
+    base::math::Matrix44 field_0x38;
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* field_0x220;
 };
@@ -59,7 +59,7 @@ void fn_71009904c8(UnkRepositionState* self, UnkRepositionOutput* out) {
         f32 length = query.result->end - query.result->start;
         f32 progress = fn_7101177ea0(self->field_0x30->field_0x220, 0xf4061ff25a2163d6) - query.result->start;
         f32 ratio = Clamp(progress, 0.0f, length) / length;
-        const UnkMatrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
+        const base::math::Matrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
         f32 dirX = m.m[2];
         f32 dirY = m.m[6];
         f32 dirZ = m.m[10];
@@ -75,7 +75,7 @@ void fn_71009904c8(UnkRepositionState* self, UnkRepositionOutput* out) {
         out->field_0x74 = z;
         return;
     }
-    const UnkMatrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
+    const base::math::Matrix44& m = fn_710002614c(&self->field_0x30->field_0x38);
     f32 dirX = m.m[2];
     f32 dirY = m.m[6];
     f32 dirZ = m.m[10];

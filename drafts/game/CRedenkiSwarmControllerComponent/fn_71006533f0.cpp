@@ -2,7 +2,7 @@
 // points along a direction: each step's centre, then points zigzagging sideways (55 units apart) while
 // the collision tree and the owner's shape leave them free, turning back once at the first blocked one.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkGameManager.h"
@@ -123,7 +123,7 @@ CRntVector<UnkVec3Result> fn_71006533f0(UnkPathOwner_l6533f0* self, u32 remainin
                 UnkShape* shape = self->Shape();
                 UnkPathHitFilter_l6533f0 filter;
                 UnkShapeTester_A5_b68* tester = Tester();
-                UnkMatrix44 identity = {};
+                base::math::Matrix44 identity = {};
                 identity.m[15] = 1.0f;
                 identity.m[10] = 1.0f;
                 identity.m[5] = 1.0f;

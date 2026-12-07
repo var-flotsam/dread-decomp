@@ -130,7 +130,7 @@ void fn_7100077038(const Transform* x, UnkVec3f* a, UnkVec3f* b, f32 z) {
 }
 
 // A point transformed by a matrix (its rows with the translation in the fourth column).
-UnkVec3f fn_7100077c70(const UnkMatrix44& m, const UnkVec3f& v) {
+UnkVec3f fn_7100077c70(const base::math::Matrix44& m, const UnkVec3f& v) {
     UnkVec3f r;
     r.x = v.x * m.m[0] + v.y * m.m[1] + v.z * m.m[2] + m.m[3];
     r.y = v.x * m.m[4] + v.y * m.m[5] + v.z * m.m[6] + m.m[7];

@@ -2,7 +2,7 @@
 // x of the owner's transform (+0x38) applied to (1, 0, 0) and, past +-0.001, sends ids 4 and 8 (swapped by
 // sign) through fn_71011785a8 and fn_7101178564 (as CShakernautAIComponent_Flip_b53.cpp).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CAnimationComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
@@ -12,7 +12,7 @@ struct UnkShakernautCtrl_b53;
 
 struct UnkTakumakuOwner_A4_b71 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x220 - 0x78];
     UnkShakernautCtrl_b53* ctrl;  // 0x220
 };
@@ -33,7 +33,7 @@ start:
     UnkShakernautCtrl_b53* ctrl = owner->ctrl;
     if (!ctrl)
         return;
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     f32 cx = m.m[2], cy = m.m[6], cz = m.m[10];
     f32 x = cx * 1.0f + cy * 0.0f + cz * 0.0f;
     if (x > 0.001f) {

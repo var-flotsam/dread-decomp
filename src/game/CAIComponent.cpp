@@ -6,7 +6,7 @@
 #include <math.h>
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CCharacterMovement.h"
@@ -248,7 +248,7 @@ bool fn_7101103080(UnkAIComponent_CAIComponent* self, void* path, UnkAIPathPoint
             if (self->vtable->vf_0x7a8(self, &c)) {
                 CVector2D from;
                 fn_710007b430(&from, &static_cast<const CVector3D&>(UnkTranslation(self->owner)));
-                const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+                const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
                 CVector2D dir;
                 fn_710007b430(&dir, &static_cast<const CVector3D&>(CVector3D{m.m[2], m.m[6], m.m[10]}));
                 if (c.c[0].IsValid() && c.c[2].IsValid() && self->follower.IsReady() &&

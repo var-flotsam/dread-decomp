@@ -8,7 +8,7 @@
 // to face the target (vf_0xd8 with the angle +-pi/2). Descriptors as UnkSpitSend
 // (src/game_s2/UnkSpitSend.h). Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
@@ -72,8 +72,8 @@ static inline f32 Sign_b59a3(f32 x) {
     return (f32)((x > 0.0f) - (x < 0.0f));
 }
 
-static inline const UnkMatrix44& Xform_b59a3(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Xform_b59a3(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 u32 fn_7100588858(UnkGoliathXAI_b59a3* self, UnkGoliathXMessage_b59a3* message) {

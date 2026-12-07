@@ -1,10 +1,10 @@
 // Unit 54: the rotation block of a matrix from three angles (identity when all are tiny). Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
-void fn_7100077a60(UnkMatrix44* mat, f32 a, f32 b, f32 c) {
+void fn_7100077a60(base::math::Matrix44* mat, f32 a, f32 b, f32 c) {
     f32* m = mat->m;
     if (fabsf(a) > 0.0001f || fabsf(b) > 0.0001f || fabsf(c) > 0.0001f) {
         f32 sc = sinf(c);

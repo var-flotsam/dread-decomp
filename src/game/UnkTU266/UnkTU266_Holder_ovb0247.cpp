@@ -2,7 +2,7 @@
 // matrix at +0x6c, two arrays (flags 8) and a helper object. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
@@ -30,7 +30,7 @@ struct UnkHolder_b0247 {
     u64 field_0x58;
     u64 field_0x60;
     f32 field_0x68;
-    UnkMatrix44 matrix;  // 0x6c
+    base::math::Matrix44 matrix;  // 0x6c
     u8 pad_0xac[4];
     u64 field_0xb0;
     u64 field_0xb8;
@@ -56,7 +56,7 @@ void fn_71001e74bc(UnkHolder_b0247* self) {
     __builtin_memset(&self->field_0x48, 0, 16);
     __builtin_memset(&self->field_0x58, 0, 16);
     self->field_0x68 = 1.0f;
-    self->matrix = UnkMatrix44{};
+    self->matrix = base::math::Matrix44{};
     self->matrix.m[15] = 1.0f;
     self->matrix.m[10] = 1.0f;
     self->matrix.m[5] = 1.0f;

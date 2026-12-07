@@ -5,7 +5,7 @@
 #include "../../game_s2/UnkSpitSend.h"
 #include "UnkClone.h"
 #include "base/UnkCountedDeferredSet.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -507,7 +507,7 @@ struct UnkEnemyState_k {
 
 struct UnkActor_k {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkEnemyMovement_k {
@@ -595,7 +595,7 @@ struct UnkEnemyMovementState_b488 {
 
 struct UnkEnemyOwner_b488 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkEnemyMovement_b488 {
@@ -613,7 +613,7 @@ UnkVec3f fn_71010cb488(UnkEnemyMovement_b488* self) {
         return self->up;
     if (self->state)
         return self->state->vf_0x68();
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     return UnkVec3f(m.m[1], m.m[5], m.m[9]);
 }
 

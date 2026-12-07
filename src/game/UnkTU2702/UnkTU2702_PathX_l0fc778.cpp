@@ -1,14 +1,14 @@
 // Unit 2702 (hint CAIComponent): an AI component's distance along x from its owner to the path's
 // first point when its transform's m[2] is positive, else to its last segment's end.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
 struct UnkPathOwner_l0fc778 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkPathPoint_l0fc778 {
@@ -55,7 +55,7 @@ static inline f32 LastX_l0fc778(const UnkPathSelf_l0fc778* self) {
 
 bool fn_71010fc778(void* ai, f32* out) {
     UnkPathSelf_l0fc778* self = reinterpret_cast<UnkPathSelf_l0fc778*>(ai);
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     f32 x;
     if (m.m[2] > 0) {
         if (self->count == self->Open())

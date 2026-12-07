@@ -2,7 +2,7 @@
 // flag at +0x146e8 when the value at +0x146e4 is negative; going from 2 to 1 hands a parameter block
 // (vtable g_unk_7101a25fb0, kind 6, carrying that flag) to fn_71006f4b0c and stores three components of
 // the owner's matrix as a vector at +0x146e0.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU55.h"
 #include "game/behaviortree/CGoToSideAction.h"
 #include "game_s2/UnkParams.h"
@@ -81,7 +81,7 @@ void fn_71003f832c(UnkComponent_71003f832c* self, u32 old_state, u32 new_state) 
             params.field_0x18 = 1.0f;
             params.field_0x1c = 1;
             fn_71006f4b0c(owner->field_0x298, &params, 1);
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x30->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x30->field_0x38));
             u32 x = AsU32(m.m[1]);  // the second column, as bit patterns
             u32 y = AsU32(m.m[5]);
             u32 z = AsU32(m.m[9]);

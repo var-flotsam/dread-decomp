@@ -1,7 +1,7 @@
 // CYamplotXAIComponent unit: whether the target's body overlaps a 400-unit square at either of the
 // owner's kind-2 limits (fn_71010fc864), each widened by twice the owner's radius. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU2510.h"

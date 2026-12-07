@@ -2,7 +2,7 @@
 // twice the swarm's radius are cast from it against the owner's collision shape (fn_7100d56604), and
 // the nearest hit, when nearer than the radius, becomes the result. Names and layouts are placeholders.
 #include <math.h>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU2509.h"
@@ -185,8 +185,8 @@ static inline UnkShapeTester_A5_b68* Tester_l7399c4() {
     return t;
 }
 
-static inline UnkMatrix44 Identity_l7399c4() {
-    UnkMatrix44 m;
+static inline base::math::Matrix44 Identity_l7399c4() {
+    base::math::Matrix44 m;
     for (u32 i = 0; i < 16; ++i)
         m.m[i] = 0.0f;
     m.m[15] = 1.0f;
@@ -197,7 +197,7 @@ static inline UnkMatrix44 Identity_l7399c4() {
 }
 
 // The query takes the transform as fn_7100d56604 declares it.
-static inline const UnkMtx34* AsMtx34_l7399c4(const UnkMatrix44& m) {
+static inline const UnkMtx34* AsMtx34_l7399c4(const base::math::Matrix44& m) {
     return reinterpret_cast<const UnkMtx34*>(&m);
 }
 

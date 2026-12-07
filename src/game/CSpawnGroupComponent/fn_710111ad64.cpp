@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): whether the spawn group's collider touches the
 // player's. Without a collider of its own, true unless the game manager's check holds. Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "game/CCharacterMovement.h"
 #include "game/UnkGameManager.h"
@@ -75,9 +75,9 @@ static inline UnkShapeTester_A5_b68* Tester() {
 }
 
 // Two placed shapes against each other, with no filter.
-static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* owner, const UnkMatrix44& transform,
-                                           void* otherOwner, const UnkMatrix44& otherTransform) {
-    return fn_7100d51368(tester, owner, const_cast<UnkMatrix44*>(&transform), otherOwner, otherTransform, nullptr, 0);
+static inline UnkColliderResult TestShapes(UnkShapeTester_A5_b68* tester, void* owner, const base::math::Matrix44& transform,
+                                           void* otherOwner, const base::math::Matrix44& otherTransform) {
+    return fn_7100d51368(tester, owner, const_cast<base::math::Matrix44*>(&transform), otherOwner, otherTransform, nullptr, 0);
 }
 
 struct UnkSpawnGroupUpdate_ovb0065;

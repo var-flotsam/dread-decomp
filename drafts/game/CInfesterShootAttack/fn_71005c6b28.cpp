@@ -2,7 +2,7 @@
 // target are needed, the actor's AI must be a CInfesterAIComponent and its CEnemyMovement in mode 1, the
 // AI must find a side to shoot from within reach, and the AI's checks for the current state must pass;
 // then the answer is the inverse of fn_71005c6da0. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAttack.h"
@@ -83,7 +83,7 @@ static inline bool Below(f32 top, f32 radius, f32 y) {
 
 // The y of the owner's facing (the matrix's [5]).
 static inline f32 Facing(CAttack* self) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(Owner(self)->transform)).m[5];
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(Owner(self)->transform)).m[5];
 }
 
 bool fn_71005c6b28(CAttack* self, void* arg, u32 mode) {

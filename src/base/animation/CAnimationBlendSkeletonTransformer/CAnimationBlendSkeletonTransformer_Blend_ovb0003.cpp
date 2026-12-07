@@ -16,7 +16,7 @@
 #include "base/UnkKeyedEntry.h"
 
 #include "base/UnkKeyedTable_b48.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU23.h"
 #include "game/UnkTU54.h"
 #include "game/UnkTU9.h"
@@ -185,7 +185,7 @@ void fn_7100003afc(UnkBlendTransformer_ovb0003* self, void* out) {
         UnkKeyedEntry* entry = nullptr;
         self->table.cursor = self->table.entries;
         while (GetNextKeyedTableKeyAndEntry(&self->table, &key, &entry)) {
-            UnkMatrix44* m = fn_7100015508(out, reinterpret_cast<u64>(key));
+            base::math::Matrix44* m = fn_7100015508(out, reinterpret_cast<u64>(key));
             if (!m)
                 continue;
             if (self->use_mask) {
@@ -193,7 +193,7 @@ void fn_7100003afc(UnkBlendTransformer_ovb0003* self, void* out) {
                 if (self->mask[bone] != 1)
                     continue;
             }
-            UnkCopyMatrix(m, fn_7100078834(entry, m, self->weight));
+            base::math::CopyMatrix(m, fn_7100078834(entry, m, self->weight));
         }
         self->table.cursor = self->table.entries + self->table.count;
     }

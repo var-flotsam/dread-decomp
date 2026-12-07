@@ -3,7 +3,7 @@
 // them to the owner's value bag as "FrontBackFactor" and "UpDownFactor". Names and layouts are placeholders.
 #include <math.h>
 #include "../../../src/game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -49,7 +49,7 @@ struct UnkQuetzoaMovement_l64a8cc {
 
 struct UnkQuetzoaOwner_l64a8cc {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x1f0 - 0x78];
     UnkQuetzoaMovement_l64a8cc* movement;  // 0x1f0
     u8 pad_0x1f8[0x220 - 0x1f8];

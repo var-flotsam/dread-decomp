@@ -4,7 +4,7 @@
 // column of its matrix) points against the player's direction (+0x154), the opposite facing is
 // turned into rotation angles (fn_710007a7f0) and set through the actor's vtable slot 0xd8.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CMovementComponent.h"
 #include "game/UnkActor.h"
 #include "game/UnkTU1501.h"
@@ -49,13 +49,13 @@ void fn_710099d76c(UnkGroundMovementState_b52* self) {
         return;
     if (!fn_71010d1598(player) || !fn_71009e1fd4(self->player))
         return;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     f32 x = m.m[2], y = m.m[6], z = m.m[10];
     UnkGroundPlayer_b52* p = self->player;
     if (!(x * p->dir_x + y * p->dir_y + z * p->dir_z < 0.0f))
         return;
     UnkActor* actor = self->actor;
-    const UnkMatrix44& n = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& n = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     UnkVec3f angles = ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(UnkVec3f(-n.m[2], -n.m[6], -n.m[10]));
     reinterpret_cast<UnkGroundSetAngles_b52>((*reinterpret_cast<void***>(actor))[0xd8 / 8])(actor, &angles, true);
 }

@@ -3,7 +3,7 @@
 // the liquid-splash sound preset as its path. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkNamedRegistry.h"
 #include "base/UnkPathIdsFromText.h"
 #include "base/UnkStrIdPathPair.h"
@@ -75,7 +75,7 @@ struct UnkShot_lecbddc {
     u32 field_0x170;
     u32 field_0x174;
     u8 pad_0x178[0x4];
-    UnkMatrix44 transform;  // 0x17c
+    base::math::Matrix44 transform;  // 0x17c
     bool field_0x1bc;
     u32 field_0x1c0;
     UnkShotPart_lecbddc parts[5];  // 0x1c4
@@ -124,7 +124,7 @@ void fn_7100ecbddc(UnkObj290_b43a3* shot) {
     self->path.resource = nullptr;
     self->field_0x170 = 0;
     self->field_0x174 = 0;
-    UnkCopyMatrix(&self->transform, g_unk_7101a1a680);
+    base::math::CopyMatrix(&self->transform, g_unk_7101a1a680);
     self->field_0x1bc = false;
     self->field_0x1c0 = 0;
     for (u32 i = 0; i < 5; ++i)

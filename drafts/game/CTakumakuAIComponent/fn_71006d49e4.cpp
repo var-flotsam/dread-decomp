@@ -2,7 +2,7 @@
 // the owner is on the allow-spikes track, it asks the owner's attack component what the hit does and takes
 // its attack id, damage and kind; then a hit from in front is cancelled (kind 0) unless the owner is frozen.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -141,7 +141,7 @@ void fn_71006d49e4(UnkTakumakuAI_l6d49e4* self, void* arg, UnkTakumakuDamage_l6d
     if (!target)
         return;
     UnkTakumakuOwner_l6d49e4* other = reinterpret_cast<UnkTakumakuOwner_l6d49e4*>(target);
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->transform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->transform));
     UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
     UnkVec3f direction = forward;
     if (other->field_0x1c8 && other->field_0x200) {

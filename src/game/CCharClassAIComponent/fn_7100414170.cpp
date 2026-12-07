@@ -1,7 +1,7 @@
 // CCharClassAIComponent's unit: picks one of the component's two ids by where the actor faces. When the
 // target exists, the second id is set and the actor faces away from the target, answers the second id and
 // clears the flag; else answers the first and sets it. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
@@ -26,7 +26,7 @@ static inline UnkPickVec_l414170 operator-(const UnkPickVec_l414170& a, const Un
 
 struct UnkPickActor_l414170 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
     UnkPickFacing_l414170* facing;  // 0x218
 
@@ -43,7 +43,7 @@ struct UnkPickAI_l414170 {
 static inline UnkVec3f Forward(UnkPickActor_l414170* actor) {
     if (actor->facing)
         return actor->facing->vf_0x370();
-    const UnkMatrix44& m = fn_710002614c(&actor->transform);
+    const base::math::Matrix44& m = fn_710002614c(&actor->transform);
     UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
     return forward;
 }

@@ -2,7 +2,7 @@
 // collider named by fn_7100666a7c in the owner's collision container (+0x2a0), places its body at the owner's
 // projected direction scaled by the entry's range and activates it. Names and layouts are placeholders.
 #include "base/UnkAtExit.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "game/UnkBroadphaseObject.h"
@@ -14,7 +14,7 @@ using base::global::CStrId;
 
 struct UnkRodoOwner {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;  // the transform, through its matrix
+    base::math::Matrix44 field_0x38;  // the transform, through its matrix
     u8 pad_0x78[0x2a0 - 0x78];
     UnkCollisionContainer* container;  // 0x2a0
 };
@@ -99,7 +99,7 @@ void fn_71006690c4(UnkRodoSelf* self) {
         if (!object)
             return;
     }
-    const UnkMatrix44& m = fn_710002614c(&self->owner->field_0x38);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->field_0x38);
     base::math::CVector2D v2;
     // the column is copied as words
     struct Words {

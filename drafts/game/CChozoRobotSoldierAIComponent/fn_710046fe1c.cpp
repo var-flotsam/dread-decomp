@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -169,7 +169,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
     dt += self->idle_time;
     self->idle_time = 0.0f;
     UnkActor* owner = self->owner;
-    const UnkMatrix44& owner_matrix = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&owner->field_0x38));
+    const base::math::Matrix44& owner_matrix = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->field_0x38));
     CVector3D direction = {owner_matrix.m[2], owner_matrix.m[6], owner_matrix.m[10]};
     self->facing = direction;
 
@@ -185,9 +185,9 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
             fn_71007142e8(&motion);
             UnkFlags_71007142e8 flags = UnkFlagsAll_71007142e8();
             fn_7100b8b0dc(timeline, &motion, timeline->tracks, &flags.bits, from, to - from);
-            const UnkMatrix44& base = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->owner->field_0x38));
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&motion));
-            UnkMatrix44 local;
+            const base::math::Matrix44& base = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->owner->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&motion));
+            base::math::Matrix44 local;
             local.m[0] = m.m[0];
             local.m[1] = m.m[1];
             local.m[2] = m.m[2];
@@ -204,7 +204,7 @@ void fn_710046fe1c(UnkRobotSoldierAI_l46fe1c* self, f32 dt) {
             local.m[13] = m.m[13];
             local.m[14] = m.m[14];
             local.m[15] = m.m[15];
-            UnkMatrix44 result = fn_71000127c8(base, local);
+            base::math::Matrix44 result = fn_71000127c8(base, local);
             CVector3D moved = {result.m[2], result.m[6], result.m[10]};
             self->facing = moved;
         }

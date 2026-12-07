@@ -3,7 +3,7 @@
 // for that id and the word at +0xc8 is set to 4; in mode 2 (+0x58) the request is also flagged (+0x49) and
 // given the owner's (+0x8) transform (+0x38, fn_710002614c) column at +0x8/+0x18/+0x28 as its point (+0x4c,
 // fn_710007b444) with weight 1 (+0x50). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkTU1370.h"
@@ -24,7 +24,7 @@ struct UnkVec3 {
 
 struct UnkHypersparkOwner_A2_b71 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 struct UnkHypersparkAttack_A2_b71 {

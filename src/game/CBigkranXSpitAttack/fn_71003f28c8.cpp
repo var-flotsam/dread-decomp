@@ -5,7 +5,7 @@
 // then compared with one of two ranges of the data, and when it is inside, further checks (an
 // owner query and a value of the owner's target against one of the data) decide. A true result
 // is cleared when the sub-object at +0x220 of the owner isn't a track that can be aborted.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkActor.h"
 #include "game/UnkAnimationComponent.h"
@@ -29,7 +29,7 @@ bool fn_71003f28c8(UnkSpitAttack* self, f32 delta) {
         return false;
     if (!self->field_0x28)
         return false;
-    const UnkMatrix44& matrix = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38));
+    const base::math::Matrix44& matrix = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38));
     f32 facing_x = matrix.m[2];
     f32 facing_y = matrix.m[6];
     f32 facing_z = matrix.m[10];

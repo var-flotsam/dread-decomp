@@ -1,7 +1,7 @@
 // Unit 1445 (CCharacterMovement): initialises a movement state from a weight and a source's parameter
 // block, keeping a second copy of the parameters, an identity transform and a valid flag.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "types.h"
 
@@ -26,7 +26,7 @@ struct UnkMoveState_l9788f4 {
     UnkMoveParams_l9788f4 params;    // 0x4
     base::math::CVector3D offset;          // 0x60
     base::math::CVector3D velocity;        // 0x6c
-    UnkMatrix44 transform;   // 0x78
+    base::math::Matrix44 transform;   // 0x78
     UnkMoveParams_l9788f4 initial;   // 0xb8
     u8 field_0x114;
     u8 field_0x115;
@@ -38,7 +38,7 @@ static_assert(__builtin_offsetof(UnkMoveState_l9788f4, valid) == 0x116, "layout"
 void fn_71009788f4(UnkMoveState_l9788f4* self, f32 weight, const UnkMoveSource_l9788f4* source) {
     self->weight = weight;
     self->params = source->params;
-    self->transform = UnkMatrix44{};
+    self->transform = base::math::Matrix44{};
     self->offset.x = 0.0f;
     self->offset.y = 0.0f;
     self->offset.z = 0.0f;

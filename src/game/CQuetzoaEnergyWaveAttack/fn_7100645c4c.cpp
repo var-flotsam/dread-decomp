@@ -3,7 +3,7 @@
 // it is close enough), places it and starts its movement along the aim. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -132,7 +132,7 @@ static inline f32 DistanceSq(const UnkVec3_ovb0102& a, const UnkVec3_ovb0102& b)
 }
 
 static inline f32 Facing(UnkActor* owner) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
 }
 
 void fn_7100645c4c(UnkEnergyWaveAttack_ovb0102* self) {
@@ -165,7 +165,7 @@ void fn_7100645c4c(UnkEnergyWaveAttack_ovb0102* self) {
 
     owner = self->owner;
     UnkVec3_ovb0102 pos = Position(owner);
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2];
     UnkVec3_ovb0102 dir;
     dir.x = 0.0f;
     dir.y = 0.0f;

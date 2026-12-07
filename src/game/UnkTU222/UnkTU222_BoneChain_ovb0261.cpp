@@ -1,7 +1,7 @@
 // Unit 222 (tools/tu_map.py, no reliable name): the world matrix of a bone found by id, composed with
 // each parent's matrix up the chain (fn_71000127c8). Names and layouts are placeholders.
 #include "base/UnkCloneCalls.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU23.h"
 #include "types.h"
 
@@ -25,16 +25,16 @@ struct UnkBoneSet_b0261 {
     base::UnkKeyedArray<UnkBoneSetTag_b0261, u64, UnkBone_b0261> by_id;  // 0x8
 };
 
-UnkMatrix44 fn_710019bb08(UnkBoneSet_b0261* self, const u64* id, void* matrices) {
+base::math::Matrix44 fn_710019bb08(UnkBoneSet_b0261* self, const u64* id, void* matrices) {
     u64 key = *id;
     UnkBone_b0261* bone = self->by_id.Find(key);
     if (bone == self->by_id.End())
         bone = nullptr;
-    UnkMatrix44 result;
-    UnkCopyMatrix(&result, *fn_7100015508(matrices, bone->node->id));
+    base::math::Matrix44 result;
+    base::math::CopyMatrix(&result, *fn_7100015508(matrices, bone->node->id));
     for (UnkBone_b0261* p = bone->parent; p; p = p->parent) {
-        UnkMatrix44 m = fn_71000127c8(*fn_7100015508(matrices, p->node->id), result);
-        UnkCopyMatrix(&result, m);
+        base::math::Matrix44 m = fn_71000127c8(*fn_7100015508(matrices, p->node->id), result);
+        base::math::CopyMatrix(&result, m);
     }
     return result;
 }

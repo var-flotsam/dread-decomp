@@ -1,7 +1,7 @@
 // CScorpiusAttack's unit: fn_7100686860 tests whether the owner's x position, measured from the Scorpius
 // AI's reference limit (vf_0x5e0), is within the reach the attack's component reports (vf_0x30),
 // when the owner is facing the limit. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -41,7 +41,7 @@ bool fn_7100686860(UnkScorpiusAttack_l686860* self) {
     __builtin_memset(limit, 0, 8);
     ai->vf_0x5e0(&limit[1], &limit[0]);
     f32 x = self->actor->field_0x44;
-    f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(&self->actor->field_0x38)).m[2];
+    f32 facing = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&self->actor->field_0x38)).m[2];
     if (!(facing <= 0.0f && limit[0] <= x)) {
         if (!(x <= limit[0]))
             return false;

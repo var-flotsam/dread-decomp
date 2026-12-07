@@ -7,7 +7,7 @@
 #include "game/UnkXformNode.h"
 
 struct UnkXformNodeWithOffset : UnkXformNode {
-    UnkMatrix44 matrix_0x110;  // applied after the node's own matrix
+    base::math::Matrix44 matrix_0x110;  // applied after the node's own matrix
 };
 
 bool fn_710020a44c(UnkXformNodeWithOffset* self) {
@@ -15,7 +15,7 @@ bool fn_710020a44c(UnkXformNodeWithOffset* self) {
         if (self->dirty_0xfa) {
             UnkXformTarget* target = self->target_0x108;
             self->dirty_0xfa = 0;
-            UnkMatrix44 m = fn_71000127c8(self->Xform()->GetMatrix(), self->matrix_0x110);
+            base::math::Matrix44 m = fn_71000127c8(self->Xform()->GetMatrix(), self->matrix_0x110);
             fn_710019c474(target->field_0x78, &m);
         }
         if (self->flag_0xfb) {

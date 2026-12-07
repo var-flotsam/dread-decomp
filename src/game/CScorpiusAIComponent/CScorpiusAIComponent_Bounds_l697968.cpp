@@ -1,7 +1,7 @@
 // CScorpiusAIComponent unit: the owner's bounds: the base bounds (fn_71011061d0), grown to take in points
 // ahead of, behind and above the owner, further ahead when a linked object points back at the
 // component, and higher while the owner plays one of the mask tracks. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAabb.h"
 #include "game/UnkAnimationComponent.h"
@@ -16,7 +16,7 @@ struct UnkScorpiusLink_l697968 {
 
 struct UnkScorpiusOwner_l697968 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x1a8];
     UnkAnimationComponent* anim;  // 0x220
     u8 pad_0x228[0x50];
@@ -47,7 +47,7 @@ static inline UnkVec3 operator+(const UnkVec3& a, const UnkVec3& b) { return Unk
 static inline UnkVec3 operator-(const UnkVec3& a, const UnkVec3& b) { return UnkVec3{a.x - b.x, a.y - b.y, a.z - b.z}; }
 
 static inline UnkVec3 Up(UnkScorpiusOwner_l697968* owner) {
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     return UnkVec3{m.m[1], m.m[5], m.m[9]};
 }
 
@@ -59,7 +59,7 @@ void CScorpiusAIComponent_GrowBoundsAroundOwner(UnkScorpiusAI_l697968* self, Unk
     fn_71011061d0(reinterpret_cast<UnkBoundsComponent*>(self), out);
     UnkScorpiusOwner_l697968* owner = self->owner;
     UnkVec3 pos = {owner->xform.m[3], owner->xform.m[7], owner->xform.m[11]};
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     UnkVec3 forward = {m.m[2], m.m[6], m.m[10]};
     Grow(out, pos + forward * 500.0f);
     Grow(out, pos - forward * 400.0f);

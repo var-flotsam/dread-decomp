@@ -3,7 +3,7 @@
 // of triangles from where they stop and loads it into the two cone models; otherwise hides them. Then
 // reports a change of the first model's visibility. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -35,7 +35,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 using base::math::CVector4D;
 
-void MakeZRotationMatrix(f32 angle, UnkMatrix44* out);
+void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
 void fn_7100148148(UnkSceneObject* self, u32 layer, const UnkSceneSpan& a, const UnkSceneSpan& b);
 void fn_7100149474(UnkSceneObject* object, const UnkVec3f* angle);
 struct UnkEmmyAI_b63a3;
@@ -280,7 +280,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
         fn_71001494f8(&self->edge, 0x2a, 3, &path, 2);
     }
     if (fn_7100551ce4(reinterpret_cast<UnkEmmyAI_b63a3*>(self->owner)) && shown && self->field_0x78) {
-        UnkMatrix44 rotation = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
+        base::math::Matrix44 rotation = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                  0.0f, 1.0f}};
         UnkVec3f position;
         CStrId head("C01_Head_SKN", true);

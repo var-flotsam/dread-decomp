@@ -3,7 +3,7 @@
 // update. Names and layouts are placeholders.
 #include <math.h>
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkMatrix44Words.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/ReflectedAttributes.h"
@@ -201,7 +201,7 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
                     UnkEntity* model = static_cast<UnkEntity*>(prey->field_0x228);
                     CStrId* node = reinterpret_cast<CStrId*>(fn_710110f224(ai));
                     if (model && node->data != &g_string_pool->empty) {
-                        UnkMatrix44 m = {};
+                        base::math::Matrix44 m = {};
                         m.m[15] = 1.0f;
                         m.m[10] = 1.0f;
                         m.m[5] = 1.0f;

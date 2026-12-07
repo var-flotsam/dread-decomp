@@ -3,7 +3,7 @@
 // starts the strike animation once in range. The distance the AI may still cover goes to the owner's effect sink.
 // Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -144,8 +144,8 @@ __attribute__((visibility("hidden"))) extern base::global::CStrId g_unk_71726c7f
 __attribute__((visibility("hidden"))) extern CVector3D g_unk_71016494f8;
 __attribute__((visibility("hidden"))) extern CVector3D g_unk_7101649504;
 
-static inline const UnkMatrix44& Xform_l43559c(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Xform_l43559c(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 static inline f32 Sign_l43559c(f32 v) {
@@ -193,7 +193,7 @@ start:
                     dx = dx * inv;
                     dy = dy * inv;
                     dz = dz * inv;
-                    const UnkMatrix44& m = Xform_l43559c(self->owner);
+                    const base::math::Matrix44& m = Xform_l43559c(self->owner);
                     bool near = m.m[2] * dx + m.m[6] * dy + m.m[10] * dz > 0.7f;
                     bool inside = near;
                     if (!inside) {
@@ -233,7 +233,7 @@ start:
             f32 dx = target->field_0x44 - self->owner->field_0x44;
             f32 dy = target->field_0x54 - self->owner->field_0x54;
             f32 dz = target->field_0x64 - self->owner->field_0x64;
-            const UnkMatrix44& m = Xform_l43559c(self->owner);
+            const base::math::Matrix44& m = Xform_l43559c(self->owner);
             if (dx * m.m[2] + dy * m.m[6] + dz * m.m[10] > 0.0f) {
                 modeA.id = 0;
                 maskA.id = UnkAll_SpitSend().value;

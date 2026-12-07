@@ -5,7 +5,7 @@
 
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
@@ -110,7 +110,7 @@ struct UnkInfesterAISlot_l5cc54c {
 
 struct UnkInfesterOwner_l5cc54c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // +0x38; its translation column at +0x44, +0x54, +0x64
+    base::math::Matrix44 transform;  // +0x38; its translation column at +0x44, +0x54, +0x64
     u8 pad_0x78[0x240 - 0x78];
     UnkInfesterAISlot_l5cc54c* ai;  // +0x240
 };
@@ -124,13 +124,13 @@ bool fn_71005cc54c(UnkInfesterSelf_l5cc54c* self, bool forward, const CVector2D*
     UnkNavMeshManager* nav = UnkNavManager();
     CVector2D pos = {};
     {
-        const UnkMatrix44& t = self->owner->transform;
+        const base::math::Matrix44& t = self->owner->transform;
         CVector3D at = {t.m[3], t.m[7], t.m[11]};
         fn_710007b444(&pos, reinterpret_cast<const UnkVec3*>(&at));
     }
     CVector2D facing;
     {
-        const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
         CVector3D axis = {m.m[1], m.m[5], m.m[9]};
         fn_710007b430(&facing, &axis);
     }

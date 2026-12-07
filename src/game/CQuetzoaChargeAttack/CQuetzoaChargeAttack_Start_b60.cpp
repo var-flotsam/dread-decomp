@@ -6,7 +6,7 @@
 // it gets fn_71006407e0 with 1 and the owner's timeline (+0x2e8) g_unk_710164a3a8 set to the all-flags
 // mask. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkAnimationComponent.h"
@@ -66,7 +66,7 @@ start:
     params.field_0x3b = 0;
     params.field_0x3d = 0;
     params.field_0x34 = 5;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->xform));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->xform));
     UnkQuetzoaChargeFacing_b60a4* facing = reinterpret_cast<UnkQuetzoaChargeFacing_b60a4*>(params.field_0x8);
     facing->x = m.m[2] >= 0.0f ? 1.0f : -1.0f;
     facing->y = 0.0f;

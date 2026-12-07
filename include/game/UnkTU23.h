@@ -7,13 +7,13 @@
 #include "types.h"
 
 struct UnkSoundMgr;
-struct UnkMatrix44;
+namespace base::math { struct Matrix44; }
 
 void fn_7100014e88(void* member);
 void fn_7100014dfc(void* self, const void* other);
 void fn_7100014d94(void* self, u32 arg);
 void fn_7100014e5c(void* self, const void* other);
-UnkMatrix44* fn_7100015508(void* matrices, u64 id);
+base::math::Matrix44* fn_7100015508(void* matrices, u64 id);
 extern UnkSoundMgr* g_unk_7101d4d820;  // The sound manager: base::snd::CSoundSystem (0x400940 bytes).
 // The pack sets object (0x1348 bytes, base/file/UnkFileDevice.h), created on first use.
 extern base::file::UnkFileDevice* g_unk_7101d4d828;

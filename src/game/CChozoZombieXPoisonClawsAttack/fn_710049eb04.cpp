@@ -2,7 +2,7 @@
 // the object (the vector to it has a negative dot product with the object's direction, the third
 // column of its transform's matrix); otherwise whether the squared distance between the two is not
 // below the square of both radii (at 0x37c) plus 70.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkActor.h"
 #include "types.h"
 
@@ -23,7 +23,7 @@ bool fn_710049eb04(UnkFollower* self) {
     f32 dx0 = tx - mx;
     f32 dy0 = ty - my;
     f32 dz0 = tz - mz;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(me->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(me->field_0x38));
     f32 m8 = m.m[2];
     f32 m18 = m.m[6];
     f32 m28 = m.m[10];

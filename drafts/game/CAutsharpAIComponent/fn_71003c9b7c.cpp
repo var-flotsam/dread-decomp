@@ -2,7 +2,7 @@
 // asks to stay while the target plays the release animation or something tagged is in reach (a circle
 // query of the collision tree at the actor), it clears the hold flag and switches the collider. Names and
 // layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -157,7 +157,7 @@ void fn_71003c9b7c(UnkAutsharpAI_l3c9b7c* self, bool check) {
             CVector3D pos = Pos(owner);
             CVector3D ahead = self->facing + pos;
             UnkLavaDropsShape_A2_b71 shape(g_unk_7101649264, fn_7100977b20(owner->movement));
-            UnkMatrix44 xf;
+            base::math::Matrix44 xf;
             xf.m[1] = 0.0f;
             xf.m[2] = 0.0f;
             xf.m[4] = 0.0f;

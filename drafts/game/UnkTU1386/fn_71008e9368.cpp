@@ -3,7 +3,7 @@
 // turns its angles through fn_71008e62b8 (or, when the actor's model has the named frame, that frame's angles),
 // and moves the target node to the point g_unk_710164b1c0 rotated by them and the offset, times the scale at
 // +0xb4. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkTU251.h"
@@ -16,9 +16,9 @@ using base::global::StringPoolEntry;
 struct UnkMat4f;
 
 // The rotation matrix for three angles, returned through x8.
-UnkMatrix44 fn_7100078e54(f32 x, f32 y, f32 z);
+base::math::Matrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 // The rotation part of a transform, returned through x8.
-UnkMatrix44 fn_7100076e30(Transform* x);
+base::math::Matrix44 fn_7100076e30(Transform* x);
 UnkVec3f fn_71008e62b8(const UnkVec3f* angles, u32 kind);
 // The point the final matrix places.
 __attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164b1c0;
@@ -76,10 +76,10 @@ static inline f32 Inverse(f32 v) {
 }
 
 // The actor's rotation: its world matrix without the translation, with the scale divided out.
-static inline UnkMatrix44 Unscaled(Transform& xform) {
-    const UnkMatrix44& world = xform.GetMatrix();
-    UnkMatrix44 rotation;
-    UnkCopyMatrix(&rotation, world);
+static inline base::math::Matrix44 Unscaled(Transform& xform) {
+    const base::math::Matrix44& world = xform.GetMatrix();
+    base::math::Matrix44 rotation;
+    base::math::CopyMatrix(&rotation, world);
     rotation.m[3] = 0.0f;
     rotation.m[7] = 0.0f;
     rotation.m[11] = 0.0f;
@@ -87,18 +87,18 @@ static inline UnkMatrix44 Unscaled(Transform& xform) {
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
 }
 
-static inline UnkVec3f AngleOf(const UnkMatrix44& m, u32 kind) {
+static inline UnkVec3f AngleOf(const base::math::Matrix44& m, u32 kind) {
     UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     return fn_71008e62b8(&angles, kind);
 }
 
 // Where the matrix places the point g_unk_710164b1c0.
-static inline UnkVec3f Place(const UnkMatrix44& m) {
+static inline UnkVec3f Place(const base::math::Matrix44& m) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &g_unk_710164b1c0);
 }
 
 // The model's frame named by `key`.
-static inline bool FrameOf(UnkEntity* model, u64 key, UnkMatrix44* out) {
+static inline bool FrameOf(UnkEntity* model, u64 key, base::math::Matrix44* out) {
     return fn_71011735e8(model, &key, out, 0);
 }
 
@@ -114,13 +114,13 @@ void fn_71008e9368(UnkPlace_l8e9368* self) {
     StringPoolEntry* frame = self->info->frame;
     if (frame != &g_string_pool->empty) {
         if (UnkEntity* model = self->actor->model) {
-            UnkMatrix44 m;
+            base::math::Matrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {
                 Transform* xform = reinterpret_cast<Transform*>(&m);
                 UnkVec3f s = fn_7100076cec(xform);
                 if (s.x != 0.0f && s.y != 0.0f && s.z != 0.0f)
                     fn_71000774fc(xform);
-                UnkMatrix44 r = fn_7100076e30(xform);
+                base::math::Matrix44 r = fn_7100076e30(xform);
                 UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&r));
                 angle = fn_71008e62b8(&angles, kind);
             }

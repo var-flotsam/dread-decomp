@@ -3,7 +3,7 @@
 // close enough below the target inside the owner's AI area, the second speed becomes 210. Without a target the
 // two speeds become 260 and 300 when the owner's attack object says so. Names and layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAttackComponent.h"
@@ -143,7 +143,7 @@ void fn_71004e7c68(UnkDredhedAI_l4e7c68* self, UnkDredhedSpeeds_l4e7c68* speeds)
         }
         if (target->field_0x208 && fn_71009e12d0(target->field_0x208)) {
             CVector2D start = {target->field_0x44, target->field_0x54};
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(Target(self)->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(Target(self)->field_0x38));
             CVector2D end = {start.x - m.m[1] * 800.0f, start.y - m.m[5] * 800.0f};
             UnkDredhedSegment_l4e7c68 segment(start, end);
             CVector3D origin = {target->field_0x44, target->field_0x54, target->field_0x64};

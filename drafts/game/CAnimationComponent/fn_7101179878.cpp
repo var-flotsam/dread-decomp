@@ -1,7 +1,7 @@
 // CAnimationComponent (tools/tu_map.py unit 2720). fn_7101179878: samples the pose of an action at a frame
 // into a matrix, either the pose object's own matrix for `key`, or the bone `key` names composed with its
 // parents up to the model's root. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
 struct UnkAnimActionSetsOwner;
@@ -17,7 +17,7 @@ struct UnkAnimPose_l179878 {
     virtual void vf_0x18();
     virtual void vf_0x20();
     virtual void vf_0x28();
-    virtual bool vf_0x30(u64 key, UnkMatrix44* out, f32 frame);
+    virtual bool vf_0x30(u64 key, base::math::Matrix44* out, f32 frame);
 };
 
 struct UnkAnimClip_l179878 {
@@ -37,7 +37,7 @@ struct UnkBoneName_l179878 {
 struct UnkBone_l179878 {
     UnkBone_l179878* parent;  // 0x0
     u8 pad_0x8[0x8];
-    const UnkMatrix44* matrix;  // 0x10
+    const base::math::Matrix44* matrix;  // 0x10
     u8 pad_0x18[0x50];
     UnkBoneName_l179878* name;  // 0x68
     u8 pad_0x70[0x28];
@@ -71,7 +71,7 @@ struct UnkSkeletonHolder_l179878 {
 
 struct UnkModel_l179878 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0xc0];
     UnkSkeletonHolder_l179878* holder;  // 0x138
 };
@@ -102,7 +102,7 @@ struct UnkActionEntry_l179878 {
 
 UnkAnimClip_l179878* fn_7100c959bc(UnkActionClip_l179878* clip);
 
-inline void SetIdentity(UnkMatrix44* m) {
+inline void SetIdentity(base::math::Matrix44* m) {
     m->m[0] = 1.0f;
     m->m[1] = 0.0f;
     m->m[2] = 0.0f;
@@ -136,7 +136,7 @@ bool fn_7101179878(UnkAnimActionSetsOwner* anim, void* entry, u32 a, u64 key, Un
         f32 frame = !(v <= clip->base) ? (v >= hi ? hi : v) : clip->base;
         frame = frame < 1.0f ? frame : 1.0f;
 
-        UnkMatrix44* result = reinterpret_cast<UnkMatrix44*>(out);
+        base::math::Matrix44* result = reinterpret_cast<base::math::Matrix44*>(out);
         if (b == 1)
             return pose->vf_0x30(key, result, frame);
 
@@ -144,21 +144,21 @@ bool fn_7101179878(UnkAnimActionSetsOwner* anim, void* entry, u32 a, u64 key, Un
         UnkBone_l179878* bone = bones->Find(key);
         if (bone != &bones->values[bones->count] && bone) {
             SetIdentity(result);
-            UnkMatrix44 local;
+            base::math::Matrix44 local;
             SetIdentity(&local);
             do {
-                UnkMatrix44 m;
+                base::math::Matrix44 m;
                 if (pose->vf_0x30(bone->name->key, &local, frame))
                     m = fn_71000127c8(local, *result);
                 else
                     m = fn_71000127c8(*bone->matrix, *result);
-                UnkCopyMatrix(result, m);
+                base::math::CopyMatrix(result, m);
                 bone = bone->parent;
             } while (bone);
 
             if (b == 0) {
-                UnkMatrix44 m = fn_71000127c8(fn_710002614c(&model->transform), *result);
-                UnkCopyMatrix(result, m);
+                base::math::Matrix44 m = fn_71000127c8(fn_710002614c(&model->transform), *result);
+                base::math::CopyMatrix(result, m);
             }
             return true;
         }

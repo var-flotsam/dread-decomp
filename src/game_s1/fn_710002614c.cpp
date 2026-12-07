@@ -2,17 +2,17 @@
 // translation, rotation angles and scale (fn_71000791a8) when it is not valid; the angles and
 // scale are derived from the old matrix first if they are not cached yet.
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 
-static inline void SetMatrix(Transform* x, const UnkMatrix44& r) {
+static inline void SetMatrix(Transform* x, const base::math::Matrix44& r) {
     for (int i = 0; i < 16; ++i)
         reinterpret_cast<a_u32*>(x->m)[i] = reinterpret_cast<const a_u32*>(r.m)[i];
 }
 
-const UnkMatrix44& fn_710002614c(const UnkMatrix44* m) {
-    Transform* x = reinterpret_cast<Transform*>(const_cast<UnkMatrix44*>(m));
+const base::math::Matrix44& fn_710002614c(const base::math::Matrix44* m) {
+    Transform* x = reinterpret_cast<Transform*>(const_cast<base::math::Matrix44*>(m));
     if (!(x->flags & 8)) {
         SetMatrix(x, fn_71000791a8(x->GetTranslation(), x->GetAngle(), x->GetScale()));
         x->flags |= 8;

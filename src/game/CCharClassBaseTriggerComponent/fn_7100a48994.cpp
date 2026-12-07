@@ -1,7 +1,7 @@
 // CCharClassBaseTriggerComponent's unit (tools/tu_map.py, unit 1562): whether the trigger's shape (+0x88) touches
 // the shape named `name` (the player's own with the empty id): their bounds first, then the shape tester; on a
 // hit the contact point goes to `out` when given. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CAbilityGhostAura.h"
@@ -82,9 +82,9 @@ static inline UnkShapeTester_A5_b68* Tester() {
     return g_unk_71726a47a0;
 }
 
-static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* owner_a, const UnkMatrix44& a,
-                                     void* owner_b, const UnkMatrix44& b, UnkContactCollector_la48994* collector) {
-    return fn_7100d51368(tester, owner_a, const_cast<UnkMatrix44*>(&a), owner_b, b,
+static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* owner_a, const base::math::Matrix44& a,
+                                     void* owner_b, const base::math::Matrix44& b, UnkContactCollector_la48994* collector) {
+    return fn_7100d51368(tester, owner_a, const_cast<base::math::Matrix44*>(&a), owner_b, b,
                          reinterpret_cast<UnkShapeFilter_ovb0107*>(collector), 0);
 }
 

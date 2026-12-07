@@ -2,7 +2,7 @@
 // the path end the owner faces and close enough in space, the request gets the melee id
 // ("melee2m", or "meleesuccess2m" / "meleerunsuccessbigai" for mode 2). Names and layouts are
 // placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -73,8 +73,8 @@ static inline f32 Radius(UnkActor* actor) {
     return actor->field_0x37c;
 }
 
-static inline const UnkMatrix44& Matrix(UnkActor* actor) {
-    return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
+    return fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
 }
 
 static inline CVector3D Position(const UnkActor* actor) {

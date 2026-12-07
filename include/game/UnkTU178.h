@@ -5,5 +5,5 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkMatrix44;
-void fn_710015bf40(UnkMatrix44*, f32);
+namespace base::math { struct Matrix44; }
+void fn_710015bf40(base::math::Matrix44*, f32);

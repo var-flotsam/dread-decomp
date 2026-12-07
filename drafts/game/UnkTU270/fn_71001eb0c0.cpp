@@ -2,7 +2,7 @@
 // takes the next free entry, gives it the object, its kind and transform, fits its sphere and box round the object's
 // bounds in world space, and adds it to (or, with `add` false, takes it out of) its kind's table. Names and layouts
 // are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkSphere.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -36,7 +36,7 @@ struct UnkPlacedObject_l1eb0c0 {
 
 struct UnkPlacedEntry_l1eb0c0 {
     UnkPlacedObject_l1eb0c0* object;
-    UnkMatrix44 matrix;  // 0x8
+    base::math::Matrix44 matrix;  // 0x8
     UnkSphere sphere;    // 0x48
     UnkPoolBox box;      // 0x98
     s32 cellMin[3];      // 0xb8
@@ -99,7 +99,7 @@ bool fn_71001eb0c0(UnkPlacedPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object,
         entry->kindSlot = -1;
         entry->kind = kind;
         entry->object = object;
-        UnkCopyMatrix(&entry->matrix, *reinterpret_cast<const UnkMatrix44*>(xform));
+        base::math::CopyMatrix(&entry->matrix, *reinterpret_cast<const base::math::Matrix44*>(xform));
         fn_71001eb6b4(self, object->bounds, &entry->sphere);
         fn_71001eb7f0(self, object->bounds, &entry->box);
 

@@ -2,7 +2,7 @@
 // next one, setting the attack's two timers (+0x58, +0x5c) and turning the owner toward its target
 // where needed, then flags the CChozoCommanderAIComponent. Names and layouts are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -57,13 +57,13 @@ struct UnkTurnQuery_43b694 {
     }
 };
 
-inline const UnkMatrix44* Transform(UnkActor* actor) {
-    return reinterpret_cast<const UnkMatrix44*>(actor->field_0x38);
+inline const base::math::Matrix44* Transform(UnkActor* actor) {
+    return reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38);
 }
 
 // The way a transform faces: its third column.
-inline CVector3D Facing(const UnkMatrix44* transform) {
-    const UnkMatrix44& m = fn_710002614c(transform);
+inline CVector3D Facing(const base::math::Matrix44* transform) {
+    const base::math::Matrix44& m = fn_710002614c(transform);
     CVector3D v;
     v.x = m.m[2];
     v.y = m.m[6];
@@ -106,7 +106,7 @@ struct UnkTriComboAttack_43b694 {
         UnkChozoCommanderAI_43b694* ai = static_cast<UnkChozoCommanderAI_43b694*>(self->field_0x240);
         if (!ai)
             return false;
-        const UnkMatrix44* transform = Transform(self);
+        const base::math::Matrix44* transform = Transform(self);
         f32 x = self->field_0x44;
         f32 targetX = target->field_0x44;
         CVector3D side = targetX > x ? g_unk_7101649558 : g_unk_7101649564;

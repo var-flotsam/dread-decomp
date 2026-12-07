@@ -1,7 +1,7 @@
 // Moves an analog-aim value toward the actor's current target: finds the aim-delta track on the
 // actor's target, takes how far along it the actor is (or, without one, the gap between two
 // stored values), and applies the change to the output signed by the track's direction.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/UnkAnimationComponent.h"
 #include "types.h"
@@ -53,7 +53,7 @@ void fn_7100352240(UnkAimComponent_352240* self, UnkAimOutput* out) {
             return;
         delta = self->field_0x670 - self->field_0x674;
     }
-    f32 direction = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x30->field_0x38)).m[2];
+    f32 direction = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x30->field_0x38)).m[2];
     f32 sign = (direction > 0.0f) - (direction < 0.0f);
     out->field_0x60 = delta * sign;
     out->field_0x6c = delta * sign;

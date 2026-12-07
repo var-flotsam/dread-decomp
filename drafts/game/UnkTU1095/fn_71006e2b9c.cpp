@@ -3,7 +3,7 @@
 // the key at +0x30 names, and keeps it and its offset from the owner; otherwise the owner flees.
 // Names and layouts are placeholders.
 #include "../../../src/game_aca57c/UnkBufferString.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -103,7 +103,7 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
                 UnkEntity* shape = static_cast<UnkEntity*>(found->field_0x228);
                 const CStrId* node = fn_710110f224(ai);
                 if (shape && node->data != &g_string_pool->empty) {
-                    UnkMatrix44 m = {};
+                    base::math::Matrix44 m = {};
                     m.m[15] = 1.0f;
                     m.m[10] = 1.0f;
                     m.m[5] = 1.0f;

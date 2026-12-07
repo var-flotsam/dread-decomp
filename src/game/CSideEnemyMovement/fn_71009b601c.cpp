@@ -82,7 +82,7 @@ start:
         }
         const UnkVec3f& dir = self->dir;
         f32 x = dir.x, y = dir.y, z = dir.z;
-        const UnkMatrix44& m = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& m = self->owner->xform.GetMatrix();
         f32 fx = m.m[2], fy = m.m[6], fz = m.m[10];
         f32 along = x * fx + y * fy + z * fz;
         if (along > 0.0f) {

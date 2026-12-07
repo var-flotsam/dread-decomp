@@ -1,7 +1,7 @@
 // CEmmyLabAIComponent's unit (tools/tu_map.py unit 787): the update. After the base update it tells
 // fn_71004f7570 whether the E.M.M.I. has moved off its marked place (or still is, for a moment), saves its
 // position, and puts the two lab effects at its head and body. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CEnemyMovement.h"
 #include "game/CFXComponent.h"
 #include "game/CGrabComponent.h"
@@ -171,7 +171,7 @@ void fn_71004f710c(UnkEmmyLabAI_l4f710c* self, f32 dt) {
     if (!owner->world)
         return;
 
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;

@@ -4,7 +4,7 @@
 // (tools/tu_map.py unit 1462) sends ground requests on it (fn_710099db00), and the floor-slide state's unit
 // (unit 1459) passes its own state to that function, so both read the same object through this one layout.
 // Only the members those sources touch are spelled out. Names and layout are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
 struct UnkAnimationComponent;
@@ -18,7 +18,7 @@ struct UnkSamusGroundMachine {
 // The owning actor.
 struct UnkSamusGroundOwner {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x220 - 0x78];
     UnkAnimationComponent* animation;  // 0x220
 };

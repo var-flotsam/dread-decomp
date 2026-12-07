@@ -6,7 +6,7 @@
 // of the owner's facing. Its sibling fn_71006cfab0 (once only, flag +0x75, mode 2) is not matched yet.
 // Names are placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CTakumakuAIComponent.h"
 #include "game/UnkActor.h"
@@ -77,7 +77,7 @@ bool fn_71006cfcac(UnkTakumakuStartAttack_b58* self) {
     if (!target || !sent)
         return false;
     UnkTakumakuQuery_b58 query;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
     query.field_0x8 = m.m[2] >= 0.0f ? g_unk_710164a7ac : g_unk_710164a7a0;
     query.field_0x14 = 1;
     fn_71006f4b0c(target, &query, 0);

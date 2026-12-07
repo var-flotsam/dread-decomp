@@ -3,7 +3,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkTUProperty.h"
@@ -25,7 +25,7 @@ static_assert(__builtin_offsetof(UnkMagnetSnapTunables_l9ac780, snap_wall_degree
 
 struct UnkMagnetActor_l9ac780 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;
+    base::math::Matrix44 xform;
 };
 
 struct UnkMagnetMovement_l9ac780 {
@@ -81,7 +81,7 @@ static inline void Mirror(UnkMagnetAngles_l9ac780* self) {
 
 void fn_71009ac780(UnkMagnetAngles_l9ac780* self) {
     CVector2D center;
-    const UnkMatrix44& m = self->actor->xform;
+    const base::math::Matrix44& m = self->actor->xform;
     CVector3D pos = {m.m[3], m.m[7], 0.0f};
     fn_710007b430(&center, &pos);
     const UnkMagnetSnapTunables_l9ac780& tun = reinterpret_cast<const UnkMagnetSnapTunables_l9ac780&>(g_unk_717273c650);

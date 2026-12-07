@@ -3,7 +3,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU109.h"
 #include "game/logic/collision/CCollider.h"
@@ -82,7 +82,7 @@ bool fn_7100c6e18c(void* self, UnkStruct_0x48* slot, u32 start, UnkTU2177NodeLis
     fn_710007b430(&point, &nodes->At(start).pos);
     UnkTU2177Entity* entity = nodes->At(start).entity;
     UnkTU2177Owner* owner = entity != nullptr ? entity->owner : nullptr;
-    UnkMatrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(owner));
+    base::math::Matrix44 transform = fn_7100d36a2c(reinterpret_cast<UnkShape*>(owner));
     base::math::CVector3D translation;
     translation.x = transform.m[3];
     translation.y = transform.m[7];

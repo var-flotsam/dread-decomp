@@ -3,7 +3,7 @@
 // the target, or at the wall between the owner and the thorn when the target is not reached. Names and
 // layouts are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -202,7 +202,7 @@ void fn_710060c720(UnkThornsAttack_l60c720* self) {
                                  : nullptr;
     u32 node = self->node;
     u64 key = ai->nodes[node].data->Key();
-    UnkMatrix44 m;
+    base::math::Matrix44 m;
     fn_71011735e8(static_cast<UnkEntity*>(self->owner->model), &key, &m, 0);
     UnkVec3f dir(m.m[0], m.m[4], m.m[8]);
     UnkVec3f pos(0.0f, 0.0f, 0.0f);

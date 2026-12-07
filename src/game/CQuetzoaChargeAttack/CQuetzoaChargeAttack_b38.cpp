@@ -1,7 +1,7 @@
 // CQuetzoaChargeAttack: when the owner's AI component is a (non-X) CQuetzoaAIComponent and the
 // target is on the other side of the way the owner faces, tells the component to turn
 // (fn_710064b3f4). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/UnkActor.h"
@@ -30,7 +30,7 @@ void fn_7100644d80(UnkChargeAttack* self) {
     UnkActor* target = fn_7100d7c990(self->owner);
     if (!ai || !target)
         return;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     f32 facing = Sign(m.m[2]);
     f32 side = Sign(target->field_0x44 - self->owner->field_0x44);
     if (facing == side)

@@ -3,7 +3,7 @@
 // an E.M.M.I.'s collision (or of a character class that asks for it), the push follows the way that
 // actor faces. Names and layouts are placeholders.
 #include <math.h>
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
@@ -31,7 +31,7 @@ UnkEdge_l944ca0 fn_710012436c(const void* edges, u32 index);
 
 struct UnkActor_l944ca0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // +0x38
+    base::math::Matrix44 transform;  // +0x38
     u8 pad_0x78[0x240 - 0x78];
     ReflectedObject* ai;  // +0x240
 };
@@ -132,7 +132,7 @@ static inline CVector2D Flatten(const CVector3D& v) {
     return r;
 }
 
-static inline CVector3D Translation(const UnkMatrix44& m) {
+static inline CVector3D Translation(const base::math::Matrix44& m) {
     return CVector3D{m.m[3], m.m[7], m.m[11]};
 }
 

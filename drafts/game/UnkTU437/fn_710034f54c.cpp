@@ -2,7 +2,7 @@
 // +0x984 while "2mb" plays (unless the player is in a cell that allows it), the first column of the "shot"
 // node's matrix while a CCharClassUseDC_ShotOrientationTrack plays, else the aim direction for `aim` (1 up
 // to 5 down), mirrored when the owner faces left. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "game/CAnimationComponent.h"
@@ -114,7 +114,7 @@ void fn_710034f54c(UnkShotAim_l34f54c* self, s32 aim, UnkVec3f* out) {
     }
 
     if (query.result) {
-        UnkMatrix44 m;
+        base::math::Matrix44 m;
         __builtin_memset(&m, 0, sizeof(m));
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;

@@ -249,7 +249,7 @@ void fn_710033003c(UnkShinespark_l33003c* self) {
     f32 oz = scale * self->offset_z;
     UnkVec3f position;
     {
-        UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
+        base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
         position.z = oz + m.m[11];
         position.x = ox + m.m[3];
         position.y = oy + m.m[7];

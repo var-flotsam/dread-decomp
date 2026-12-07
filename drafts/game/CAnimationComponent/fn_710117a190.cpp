@@ -2,7 +2,7 @@
 // names, tells the queued listeners (kind 3), then copies or re-anchors the owner's transform and
 // restarts the owner's effect as the event's flags ask. Names and layouts are placeholders.
 #include "base/UnkCountedDeferredSet.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGuiRoot.h"
 #include "game/UnkXformNode.h"
@@ -105,7 +105,7 @@ static_assert(__builtin_offsetof(UnkAnimComponent_a190, listeners) == 0x438, "la
 static inline void AssignXform(Transform* dst, const Transform& src) {
     if (dst == &src)
         return;
-    UnkCopyMatrix(reinterpret_cast<UnkMatrix44*>(dst->m), *reinterpret_cast<const UnkMatrix44*>(src.m));
+    base::math::CopyMatrix(reinterpret_cast<base::math::Matrix44*>(dst->m), *reinterpret_cast<const base::math::Matrix44*>(src.m));
     dst->angle = src.angle;
     dst->scale = src.scale;
     dst->flags = src.flags;
@@ -136,15 +136,15 @@ void fn_710117a190(UnkAnimComponent_a190* self, UnkAnimSource_a190* source, UnkA
         AssignXform(&self->xform, self->owner->xform);
     } else if (event->flags & kEventKeepPosition) {
         // The component's own matrix, moved to the owner's position.
-        const UnkMatrix44& from = self->owner->xform.GetMatrix();
+        const base::math::Matrix44& from = self->owner->xform.GetMatrix();
         f32 x = from.m[3];
         f32 y = from.m[7];
         f32 z = from.m[11];
-        UnkMatrix44 m = self->xform.GetMatrix();
+        base::math::Matrix44 m = self->xform.GetMatrix();
         m.m[3] = x;
         m.m[7] = y;
         m.m[11] = z;
-        *reinterpret_cast<UnkMatrix44*>(self->xform.m) = m;
+        *reinterpret_cast<base::math::Matrix44*>(self->xform.m) = m;
         self->xform.flags = (self->xform.flags | 8) & ~g_unk_7172a0ae60;
     }
 

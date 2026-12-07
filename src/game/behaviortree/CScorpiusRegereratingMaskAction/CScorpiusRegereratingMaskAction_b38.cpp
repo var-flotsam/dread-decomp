@@ -2,7 +2,7 @@
 // owner's target (+0x298) a kind-5 block facing along the third column of the owner's matrix, stops
 // listening (the link at +0x38) through the weak handle at +0x50 and resets the tunable value at
 // +0xac of g_unk_7172790a08 to 1. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CCharClassTweakPlayRateTrack.h"
 #include "game/UnkActor.h"
 #include "game/UnkBehaviorTree.h"
@@ -70,7 +70,7 @@ void fn_710068cf4c(UnkMaskAction* self) {
             params.field_0x34 = 5;
             params.field_0x18 = 0;
             params.field_0x1c = 1;
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
             u32 x = AsU32(m.m[2]);
             u32 y = AsU32(m.m[6]);
             u32 z = AsU32(m.m[10]);

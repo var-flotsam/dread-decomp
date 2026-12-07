@@ -3,7 +3,7 @@
 // straight down through the collision tracker of the game manager's +0x608 and lifted by the
 // height of the entity's movement shape.
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/CCharacterMovement.h"
@@ -79,8 +79,8 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;
@@ -167,7 +167,7 @@ UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos) {
         UnkGroundHitQuery query(result);
         bool hit;
         {
-            UnkMatrix44 identity;
+            base::math::Matrix44 identity;
             SetIdentity(&identity);
             hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, self->collision_mask, reinterpret_cast<UnkShape*>(&shape),
                                 reinterpret_cast<const UnkMtx44*>(&identity), &query, 0);

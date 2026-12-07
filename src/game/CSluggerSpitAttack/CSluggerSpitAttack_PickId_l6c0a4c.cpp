@@ -1,7 +1,7 @@
 // CSluggerSpitAttack unit: picks one of four ids by whether the animation allows it and whether the
 // target lies behind the owner's facing (+0x8 column of its matrix). The empty id when there is no owner
 // or no target. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -59,7 +59,7 @@ const CStrId* CSluggerSpitAttack_SelectAcidballInitAnim(UnkSluggerSpitAttack_Pic
     f32 dx = tx - ax;
     f32 dy = ty - ay;
     f32 dz = tz - az;
-    const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+    const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
     f32 fx = m.m[2];
     f32 fy = m.m[6];
     f32 fz = m.m[10];

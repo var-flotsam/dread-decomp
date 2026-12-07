@@ -1,7 +1,7 @@
 // CChozoWarriorXAIComponent's unit: the two limits along the owner's facing (the sign of its transform's m[2])
 // from fn_71010fc31c / fn_71010fc284 (the CChozoWarriorAIComponent offsets), widened by 190 each way; the
 // argument order flips when the owner faces left. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkTU2702.h"
 #include "types.h"
 
@@ -9,7 +9,7 @@ struct UnkChozoWarriorAI_b66a2;
 
 struct UnkChozoWarriorXOwner_A2_b69 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // +0x38
+    base::math::Matrix44 transform;  // +0x38
 };
 
 struct UnkChozoWarriorXAI_A2_b69 {
@@ -18,7 +18,7 @@ struct UnkChozoWarriorXAI_A2_b69 {
 };
 
 bool fn_710048f5cc(UnkChozoWarriorXAI_A2_b69* self, f32* a, f32* b) {
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     bool left = m.m[2] < 0.0f;
     f32* hi = left ? a : b;
     f32* lo = left ? b : a;

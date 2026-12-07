@@ -3,7 +3,7 @@
 // blocked, and clears the component's pending flag. Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkActor.h"
 #include "types.h"
@@ -81,7 +81,7 @@ bool fn_71006d75dc(UnkVulkranChaseAction_l6d75dc* self, CVector3D* outPoint, boo
         fn_710007b430(&to, &static_cast<const CVector3D&>(Translation(fn_7100d7c990(self->actor))));
         CVector2D dirA;
         fn_710007b430(&dirA, &static_cast<UnkVulkranChaseTarget_l6d75dc*>(self->actor->field_0x218)->field_0x58);
-        const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
+        const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->actor->field_0x38));
         CVector2D dirB;
         fn_710007b430(&dirB, &static_cast<const CVector3D&>(CVector3D{m.m[2], m.m[6], m.m[10]}));
 

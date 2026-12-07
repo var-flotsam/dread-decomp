@@ -3,7 +3,7 @@
 // class, places it above the owner, aims it along `angle` and starts it. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -43,7 +43,7 @@ struct UnkMagmaBallSource_l3f50d0 {
 
 struct UnkBigkranXOwner_l3f50d0 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x228 - 0x78];
     void* model_updater;  // 0x228
 };
@@ -150,7 +150,7 @@ bool fn_71003f50d0(UnkBigkranXAI_l3f50d0* self, UnkMagmaBall_l3f50d0** out, f32 
     UnkBigkranXOwner_l3f50d0* owner = self->owner;
     UnkVec3f position(owner->transform.m[3], owner->transform.m[7], owner->transform.m[11]);
     f32 height = self->source->height;
-    const UnkMatrix44& m = fn_710002614c(&owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->transform);
     // The owner's up axis, scaled by the height.
     UnkVec3f offset(height * m.m[1], height * m.m[5], height * m.m[9]);
     position.x = offset.x + position.x;

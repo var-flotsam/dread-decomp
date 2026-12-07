@@ -2,7 +2,7 @@
 // Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/reflection/CClass.h"
@@ -322,7 +322,7 @@ void CBombMovement_SetTargetAndCacheAngle(UnkBombAimMovement_ovb0078* self, UnkW
     WeakHandle* handle = target ? GetWeakHandle(target) : nullptr;
     AssignRef(&self->field_0x4a0, handle);
     if (handle && handle->target) {
-        UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(handle->target));
+        base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(handle->target));
         self->field_0x4a8 = atan2f(m.m[5], m.m[1]);
     }
 }

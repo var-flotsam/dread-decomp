@@ -3,7 +3,7 @@
 // from the component's own attack is scaled by the tuning and sends the owner's timeline the type id. Names and layouts are
 // placeholders.
 #include "../../game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CBossAIComponent.h"
@@ -99,7 +99,7 @@ u32 fn_7100471d48(UnkRobotSoldierAI_l471d48* self, UnkRobotSoldierMessage_l471d4
             CAnimationComponent_SendActionToTrack(target, 0x9b214780df6c8f00, 0xf4061ff25a2163d6, &value, &g_action_blend_time_default,
                           &g_anim_time_ref_start, &arg);
             UnkRobotSoldierOwner_l471d48* o = self->owner;
-            const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38));
+            const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
             f32 y = m.m[2] >= 0.0f ? -1.5707964f : 1.5707964f;
             angles.x = 0.0f;
             angles.z = 0.0f;

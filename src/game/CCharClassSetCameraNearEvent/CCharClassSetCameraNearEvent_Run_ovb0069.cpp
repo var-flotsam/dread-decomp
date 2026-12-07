@@ -3,7 +3,7 @@
 // at +0x38) rules it out for the event's side (+0x18: 1 only when facing left, 2 only when facing
 // right), the camera gets the event's near settings (+0x10) and blend time (+0xc) (fn_71010e4a78).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkGameManager.h"
 #include "types.h"
 
@@ -16,7 +16,7 @@ struct UnkSetCameraNearEvent_ovb0069 {
 
 struct UnkCameraNearActor_ovb0069 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 void fn_71010e4a78(void* camera, const void* settings, f32 time);

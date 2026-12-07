@@ -3,7 +3,7 @@
 // target, faced its way. Names and layouts are placeholders.
 #include "../../../src/game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -140,8 +140,8 @@ struct UnkTree;
 struct UnkShape;
 struct UnkMtx44;
 
-static inline void SetIdentity(UnkMatrix44* m) {
-    *m = UnkMatrix44{};
+static inline void SetIdentity(base::math::Matrix44* m) {
+    *m = base::math::Matrix44{};
     m->m[15] = 1.0f;
     m->m[10] = 1.0f;
     m->m[5] = 1.0f;
@@ -206,7 +206,7 @@ void fn_7101108280(UnkLeapAI_l108280* self, UnkLeapActor_l108280* target) {
         UnkSegmentQuery_l108280 query(Position(self->owner));
         bool hit;
         {
-            UnkMatrix44 identity;
+            base::math::Matrix44 identity;
             SetIdentity(&identity);
             hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, 1, reinterpret_cast<UnkShape*>(&shape),
                                 reinterpret_cast<const UnkMtx44*>(&identity), &query, 0);

@@ -4,7 +4,7 @@
 // stores the distance when it does. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
@@ -66,7 +66,7 @@ struct UnkNameHolder_b0161 {
 // The actor seen as its transform (at +0x38; its translation is the x, y, z above).
 struct UnkCaterzillaBody_la16c50 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
 };
 
 // The component's owner: an actor of a more derived kind than the linked ones.
@@ -90,7 +90,7 @@ struct UnkCaterzillaSegment_la16c50 {
 };
 static_assert(__builtin_offsetof(UnkCaterzillaSegment_la16c50, next) == 0x420, "segment layout");
 
-static inline const UnkMatrix44& TransformOf(UnkCaterzillaActor_ovb0054* actor) {
+static inline const base::math::Matrix44& TransformOf(UnkCaterzillaActor_ovb0054* actor) {
     return fn_710002614c(&reinterpret_cast<UnkCaterzillaBody_la16c50*>(actor)->transform);
 }
 
@@ -143,21 +143,21 @@ bool fn_7100a16c50(UnkCaterzillaSegment_la16c50* self, const CVector2D* pos, con
     dir.x = 0.0f;
     dir.y = 0.0f;
     if (self->next) {
-        const UnkMatrix44& m = TransformOf(self->LinkedActor());
+        const base::math::Matrix44& m = TransformOf(self->LinkedActor());
         dir = Flatten(m.m[2], m.m[6], m.m[10]);
         CStrId name = fn_7100232fcc(self->LinkedActor())->id;
         if (IsNamed(name, CRntString("spawnpointcaterzilla")) ||
             IsNamed(name, CRntString("spawnpointcaterzillametallic"))) {
-            const UnkMatrix44& n = TransformOf(self->LinkedActor());
+            const base::math::Matrix44& n = TransformOf(self->LinkedActor());
             dir = Flatten(n.m[1], n.m[5], n.m[9]);
         }
     } else {
-        const UnkMatrix44& m = TransformOf(self->owner);
+        const base::math::Matrix44& m = TransformOf(self->owner);
         AssignFlat(&dir, m.m[2], m.m[6], m.m[10]);
         CStrId name = fn_7100232fcc(self->owner)->id;
         if (IsNamed(name, CRntString("spawnpointcaterzilla")) ||
             IsNamed(name, CRntString("spawnpointcaterzillametallic"))) {
-            const UnkMatrix44& n = TransformOf(self->owner);
+            const base::math::Matrix44& n = TransformOf(self->owner);
             AssignFlat(&dir, n.m[1], n.m[5], n.m[9]);
         }
     }

@@ -4,7 +4,7 @@
 // 1 waits for the regeneration time, 2 waits and then either sends the animation a request or tells the AI
 // to go on. Names and layouts are placeholders.
 #include "../../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -57,7 +57,7 @@ struct UnkScorpiusTunable_l68d3b8 {
 
 struct UnkMaskOwner_l68d3b8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x218 - 0x78];
     void* movement;                 // 0x218
     UnkAnimationComponent* animation;  // 0x220
@@ -175,7 +175,7 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
                 __builtin_memset(params.field_0x20, 0, 16);
                 params.field_0x30 = 0;
                 params.vtable = g_unk_7101a24b58 + 2;
-                const UnkMatrix44& m = fn_710002614c(&owner->xform);
+                const base::math::Matrix44& m = fn_710002614c(&owner->xform);
                 params.x = -m.m[2];
                 params.y = -m.m[6];
                 params.z = -m.m[10];
@@ -213,7 +213,7 @@ u32 fn_710068d3b8(UnkMaskUpdate_l68d3b8* self, f32 dt) {
         f32 dx = target->field_0x44 - body->field_0x44;
         f32 dy = target->field_0x54 - body->field_0x54;
         f32 dz = target->field_0x64 - body->field_0x64;
-        const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
+        const base::math::Matrix44& m = fn_710002614c(&self->owner->xform);
         if (dx * m.m[2] + dy * m.m[6] + dz * m.m[10] < 0.0f) {
             mode.id = 1;
             mask.id = UnkAll_SpitSend().value;

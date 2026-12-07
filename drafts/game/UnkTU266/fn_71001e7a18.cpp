@@ -1,17 +1,17 @@
 // Unit 266: rebuilds a camera's view and projection from its parameter block, then pushes them to its
 // render target (or, when the target is not driven directly, through the target's setters).
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/UnkMat4f.h"
 #include "game/UnkTU244.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkMatrix44 fn_71000797b4(const UnkVec3f* eye, const UnkVec3f* at, const UnkVec3f* up);
+base::math::Matrix44 fn_71000797b4(const UnkVec3f* eye, const UnkVec3f* at, const UnkVec3f* up);
 UnkMat4f MakePerspectiveFovMatrix(f32 fov, f32 aspect, f32 near_z, f32 far_z);
-void fn_710015bef0(f32 scale, UnkMatrix44* m);
-void fn_710015bf00(bool keep, UnkMatrix44* m);
+void fn_710015bef0(f32 scale, base::math::Matrix44* m);
+void fn_710015bf00(bool keep, base::math::Matrix44* m);
 void fn_71001b8098(UnkXformTarget* target, f32 fov, f32 near_z, f32 far_z);
 void fn_71001ba374(UnkXformTarget* target, f32 value);
 void fn_71001e7ec4(struct UnkCamera_l1e7a18* self);
@@ -37,8 +37,8 @@ struct UnkCamHolder_l1e7a18 {
 
 struct UnkCamView_l1e7a18 {
     u8 pad_0x0[0x20];
-    UnkMatrix44 view;        // 0x20
-    UnkMatrix44 projection;  // 0x60
+    base::math::Matrix44 view;        // 0x20
+    base::math::Matrix44 projection;  // 0x60
     UnkVec3f pos;            // 0xa0
     f32 w;                   // 0xac
     bool dirty;              // 0xb0
@@ -64,7 +64,7 @@ struct UnkCamera_l1e7a18 {
     u8 pad_0x0[0x10];
     UnkCamHolder_l1e7a18* holder;  // 0x10
     u8 pad_0x18[0x54];
-    UnkMatrix44 matrix;  // 0x6c
+    base::math::Matrix44 matrix;  // 0x6c
     f32 near_z;          // 0xac
     u8 pad_0xb0[0x8];
     f32 near_0xb8;
@@ -108,16 +108,16 @@ bool fn_71001e7a18(UnkCamera_l1e7a18* self) {
     at = UnkVec3f(dir.x * far_z + eye.x, dir.y * far_z + eye.y, dir.z * far_z + eye.z);
     UnkVec3f up(0.0f, 1.0f, 0.0f);
 
-    UnkMatrix44 view;
-    UnkCopyMatrix(&view, fn_71000797b4(&eye, &at, &up));
+    base::math::Matrix44 view;
+    base::math::CopyMatrix(&view, fn_71000797b4(&eye, &at, &up));
     UnkMat4f persp = MakePerspectiveFovMatrix(radians, 1.0f, self->near_0xb8, self->far_0xbc);
-    UnkMatrix44 proj;
-    UnkCopyMatrix(&proj, *reinterpret_cast<UnkMatrix44*>(&persp));
-    UnkMatrix44 flipped;
-    UnkCopyMatrix(&flipped, proj);
+    base::math::Matrix44 proj;
+    base::math::CopyMatrix(&proj, *reinterpret_cast<base::math::Matrix44*>(&persp));
+    base::math::Matrix44 flipped;
+    base::math::CopyMatrix(&flipped, proj);
     fn_710015bef0(1.0f, &proj);
     fn_710015bf00(false, &flipped);
-    UnkCopyMatrix(&self->matrix, fn_71000127c8(flipped, proj));
+    base::math::CopyMatrix(&self->matrix, fn_71000127c8(flipped, proj));
     fn_7100077bbc(reinterpret_cast<UnkMat4f*>(&self->matrix));
 
     if (fn_71001d70ac(self->gfx) && !self->flag_0xc8 && !self->gfx->on) {
@@ -135,9 +135,9 @@ bool fn_71001e7a18(UnkCamera_l1e7a18* self) {
         fn_71001ba374(reinterpret_cast<UnkXformTarget*>(self->target), 0.0f);
     } else {
         out->pos = eye;
-        UnkCopyMatrix(&out->view, view);
+        base::math::CopyMatrix(&out->view, view);
         out->w = 1.0f;
-        UnkCopyMatrix(&out->projection, proj);
+        base::math::CopyMatrix(&out->projection, proj);
         out->dirty = false;
     }
     fn_71001e7ec4(self);

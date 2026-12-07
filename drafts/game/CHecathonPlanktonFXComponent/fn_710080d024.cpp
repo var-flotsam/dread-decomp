@@ -4,7 +4,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/math/UnkZeroVector3.h"
@@ -92,7 +92,7 @@ void fn_710080d024(UnkPlanktonFX_l80d024* self) {
     const UnkVec3f& zero = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
     for (u64 i = 0; i < 10; ++i) {
         for (u64 j = 0; j < 17; ++j) {
-            UnkMatrix44 m = fn_71000791a8(zero, zero, zero);
+            base::math::Matrix44 m = fn_71000791a8(zero, zero, zero);
             fn_7100219dd0(g_unk_7101d47300, reinterpret_cast<u64>(self->emitters.At(i).model), &m, 0, 1,
                           &self->emitters.At(i).points.At(j).instance, 0);
         }

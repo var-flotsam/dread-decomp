@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include "../../../src/game_5821e4/CAttackDtor.h"
 #include "../../../src/game_s2/UnkSpitSend.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -71,7 +71,7 @@ struct UnkEvent_l480aa8 {
 
 struct UnkOwner_l480aa8 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 field_0x38;
+    base::math::Matrix44 field_0x38;
     u8 pad_0x78[0x1a0];
     UnkEffectSink* field_0x218;
     void* field_0x220;
@@ -140,7 +140,7 @@ start:
                         params.field_0x3d = 0;
                         params.field_0x38 = 3;
                         fn_71010c7e6c(sink, &params, 1);
-                        const UnkMatrix44& m = fn_710002614c(&self->owner->field_0x38);
+                        const base::math::Matrix44& m = fn_710002614c(&self->owner->field_0x38);
                         fn_710049c2f4(warrior, m.m[2]);
                         base::reflection::UnkReflTypeIdArg end_mode;
                         end_mode.id = 2;

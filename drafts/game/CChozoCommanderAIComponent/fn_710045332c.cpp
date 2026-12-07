@@ -3,7 +3,7 @@
 // Ki counter attack the target's melee answers turns the melee camera. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -235,7 +235,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
         if (entry) {
             f32* approach = &self->approach_time;
             f32 speed = fabsf(MotionZ(entry));
-            f32 facing_x = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2];
+            f32 facing_x = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2];
             f32 facing = (f32)((facing_x > 0.0f) - (facing_x < 0.0f));
             f32 x = self->owner->field_0x44;
             f32 target_x = fn_7100d7c990(self->owner)->field_0x44;
@@ -313,7 +313,7 @@ void fn_710045332c(UnkCommanderAI_l45332c* self) {
     camera->field_0x304 = 0.5f;
     camera->field_0x308 = 1200.0f;
     camera->SetBox();
-    fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
+    fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38));
     camera->SetBlend(s_turn, 0.6f, 0.08f);
     fn_71010e4168(holder, &MeleeCameraId_l45332c(), false);
 }

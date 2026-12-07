@@ -3,7 +3,7 @@
 // size of each side touches it) before its roll distance runs out. Names and layouts are placeholders.
 #include <math.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
@@ -139,7 +139,7 @@ struct UnkInfesterAISlot_l5cbe00 {
 
 struct UnkInfesterOwner_l5cbe00 {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // +0x38
+    base::math::Matrix44 transform;  // +0x38
     u8 pad_0x78[0x240 - 0x78];
     UnkInfesterAISlot_l5cbe00* ai;  // +0x240
 };

@@ -5,7 +5,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "game/CAbilityEnergyWave.h"
@@ -103,7 +103,7 @@ struct UnkShot_lecc424 {
     f32 field_0x170;
     f32 angle;  // 0x174
     f32 spin;   // 0x178
-    UnkMatrix44 rotation;  // 0x17c
+    base::math::Matrix44 rotation;  // 0x17c
     bool field_0x1bc;
     f32 field_0x1c0;
     u8 pad_0x1c4[0x28c - 0x1c4];
@@ -162,7 +162,7 @@ void fn_7100ecc424(UnkShot_lecc424* self, const UnkShotParams_lecc424* params, U
     self->velocity = CVector3D{speed * direction.x, speed * direction.y, speed * direction.z};
     f32 angle = atan2f(direction.y, direction.x);
     self->angle = angle < 0.0f ? angle + 6.28318548f : angle;
-    UnkCopyMatrix(&self->rotation, MakeRotationMatrixZ(self->angle));
+    base::math::CopyMatrix(&self->rotation, MakeRotationMatrixZ(self->angle));
 
     self->spin = Random(0.0f, 6.28318548f);
     self->field_0xdc = self->field_0xd0;

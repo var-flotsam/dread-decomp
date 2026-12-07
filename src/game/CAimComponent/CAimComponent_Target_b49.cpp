@@ -2,7 +2,7 @@
 // replaced by the position of its collision object named by its AI's (+0x240, +0x10; a
 // CCharClassAIComponent) aim name (+0x150), or, when it has none, of the object named
 // g_unk_71726b16e0 in the component's own target (+0x5c8, +0x10). Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -49,7 +49,7 @@ struct UnkAim_b49 {
 };
 
 static inline UnkVec3f Position(UnkCollisionObject* object) {
-    UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(object));
+    base::math::Matrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(object));
     return UnkVec3f(m.m[3], m.m[7], m.m[11]);
 }
 

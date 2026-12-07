@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system's unit): sets up the overlay pass: the camera's view and projection,
 // the program (or the default one), the draw state and the tint uniforms. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/tunable/CTunable.h"
 #include "engine/UnkGfxCamera.h"
 #include "game/UnkTU174.h"
@@ -38,7 +38,7 @@ struct UnkGfx_l1d48cc {
 static_assert(__builtin_offsetof(UnkGfx_l1d48cc, field_0x3183650) == 0x3183650, "");
 
 // Scales the view vertically by the display's aspect correction.
-inline void ApplyAspectCorrection(UnkMatrix44* view) {
+inline void ApplyAspectCorrection(base::math::Matrix44* view) {
     *view = fn_71000127c8(fn_7100079138(1.0f, fn_7100132fb0(), 1.0f), *view);
 }
 
@@ -50,7 +50,7 @@ bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha) {
     self->field_0x3183650 = -1;
     UnkGfxContext_l1d48cc* context = &self->context;
     UnkGfxCamera* camera = context->camera;
-    UnkMatrix44 view;
+    base::math::Matrix44 view;
     for (u32 i = 0; i < 16; ++i)
         view.m[i] = 0.0f;
     view.m[0] = 1.0f;
@@ -76,8 +76,8 @@ bool fn_71001d48cc(UnkRenderTargetA1* target, void* program, f32 alpha) {
     fn_7100160ab0(0, 1, 1);
     fn_7100160990(0, 1, 1);
     if (context->projection_location) {
-        UnkMatrix44 projection;
-        UnkCopyMatrix(&projection, camera->projection);
+        base::math::Matrix44 projection;
+        base::math::CopyMatrix(&projection, camera->projection);
         // The original adjusts the view here, not the projection.
         if (fn_710015c460() == 1)
             view.m[13] = 1.0f - view.m[13];

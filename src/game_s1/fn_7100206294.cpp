@@ -12,9 +12,9 @@ struct UnkXformNodeVtbl {
     UnkVec3f (*vf_0x98)(UnkXformNode* self);
 };
 
-void fn_7100206294(UnkXformNode* self, const UnkMatrix44* m) {
+void fn_7100206294(UnkXformNode* self, const base::math::Matrix44* m) {
     Transform* x = self->Xform();
-    if (__builtin_memcmp(&x->GetMatrix(), m, sizeof(UnkMatrix44)) == 0)
+    if (__builtin_memcmp(&x->GetMatrix(), m, sizeof(base::math::Matrix44)) == 0)
         return;
     for (int i = 0; i < 16; ++i)
         (&x->m[0][0])[i] = m->m[i];

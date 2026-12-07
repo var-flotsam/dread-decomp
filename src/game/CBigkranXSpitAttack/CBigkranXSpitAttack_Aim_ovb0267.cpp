@@ -1,6 +1,6 @@
 // CBigkranXSpitAttack: the aim query fn_71003f2024 and what the attack keeps of its answer.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 
 #include "game/UnkActor.h"
 #include "game/UnkTU365.h"
@@ -140,7 +140,7 @@ bool fn_71003f1ba8(UnkSpitAim_ovb0267* self, bool b) {
     f32 dx = tx - ox;
     f32 dy = ty - oy;
     f32 dz = tz - oz;
-    const UnkMatrix44& mat = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+    const base::math::Matrix44& mat = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
     f32 m2 = mat.m[2], m6 = mat.m[6], m10 = mat.m[10];
     f32 side = dx * m2 + dy * m6 + dz * m10;
     UnkActor* o = self->field_0x8;

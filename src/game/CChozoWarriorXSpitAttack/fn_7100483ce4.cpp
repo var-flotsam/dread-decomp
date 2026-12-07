@@ -5,7 +5,7 @@
 // and runs fn_7100483f20. Names and layouts are placeholders.
 #include "game_s2/UnkSpitAttack.h"
 #include "../../game_s7/PropertyBagS7.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "game/UnkActor.h"
 #include "types.h"
@@ -56,7 +56,7 @@ void CChozoWarriorXSpitAttack_UpdateAngle(UnkSpitUpdate_b0266* self, f32 dt) {
         UnkActor* owner = self->owner;
         f32 x = owner->field_0x44;
         f32 y = owner->field_0x54;
-        UnkMatrix44 m = {};
+        base::math::Matrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;

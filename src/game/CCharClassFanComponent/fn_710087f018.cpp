@@ -1,6 +1,6 @@
 // CCharClassFanComponent: reads the node's z angle, rotates a reference vector by it and passes the
 // scaled half-vector's projection on. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
@@ -32,7 +32,7 @@ void fn_710087f018(UnkFanComponent* self) {
     if (!node)
         return;
     f32 angle = node->xform_0x38.GetAngle().z;
-    UnkMatrix44 rot = MakeRotationMatrixZ(angle);
+    base::math::Matrix44 rot = MakeRotationMatrixZ(angle);
     base::math::CVector2D proj;
     {
         UnkVec3f half;

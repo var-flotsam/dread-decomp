@@ -8,7 +8,7 @@
 // src/game/CColliderTriggerComponent/CColliderTriggerComponent_Shape_ovb0058.cpp). Names and
 // layouts are placeholders.
 #include "base/DeferredSet.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "game/CCharClassEventScenarioComponent.h"
@@ -114,7 +114,7 @@ struct UnkScenarioCollider_ovb0097 {
     virtual void vf_0x60(bool on);
     virtual void vf_0x68();
     virtual void vf_0x70();
-    virtual void SetTransform(const UnkMatrix44& m);  // 0x78
+    virtual void SetTransform(const base::math::Matrix44& m);  // 0x78
 };
 
 struct UnkScenarioActor_ovb0097 {
@@ -286,7 +286,7 @@ static inline UnkManager_7100863a8c* Manager() {
 
 // Hands the old collider back to the manager, has it create one named after the actor, places it
 // (while the game manager allows it), and gives it the shape.
-void fn_71007e4328(UnkEventScenario_ovb0097* self, void* shape, const UnkMatrix44* transform) {
+void fn_71007e4328(UnkEventScenario_ovb0097* self, void* shape, const base::math::Matrix44* transform) {
     if (self->collider) {
         fn_7100d46c60(Manager(), reinterpret_cast<UnkCollisionObject*>(self->collider));
         self->collider = nullptr;

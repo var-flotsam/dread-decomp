@@ -3,7 +3,7 @@
 // mask track or starts the mask step (fn_7100695f64) when the owner faces its target; then it updates
 // a collider, turns the owner's and the target's animations toward each other and runs a timer.
 // Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -58,7 +58,7 @@ struct UnkScorpiusMovement_l69554c : ReflectedObject {
 
 struct UnkScorpiusActor_l69554c {
     u8 pad_0x0[0x38];
-    UnkMatrix44 xform;  // 0x38
+    base::math::Matrix44 xform;  // 0x38
     u8 pad_0x78[0x188];
     UnkScorpiusMovement_l69554c* movement;  // 0x200
     u8 pad_0x208[0x18];
@@ -139,7 +139,7 @@ static inline bool FacesTarget(UnkScorpiusAI_l69554c* self) {
         return false;
     UnkScorpiusActor_l69554c* owner = self->owner;
     UnkVec3 to = Pos(target) - Pos(owner);
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     return to.x * m.m[2] + to.y * m.m[6] + to.z * m.m[10] > 0.5f;
 }
 

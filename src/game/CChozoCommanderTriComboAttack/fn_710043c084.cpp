@@ -3,7 +3,7 @@
 // +0x228 hits, the sign of the owner's facing is compared with the sign of the overlap along x; if
 // they agree and the owner is past the edge of the hit shape, the offset is added to both of two
 // fields of the output.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "game/CCharacterMovement.h"
 #include "game/CModelUpdaterComponent.h"
 #include "game/UnkActor.h"
@@ -55,14 +55,14 @@ void fn_710043c084(UnkSelf_710043c084* self, UnkOutput* out) {
     UnkShape* shape = fn_7100976588(flagged);
     if (!entity || !shape)
         return;
-    UnkMatrix44 m = {};
+    base::math::Matrix44 m = {};
     m.m[15] = 1.0f;
     m.m[10] = 1.0f;
     m.m[5] = 1.0f;
     m.m[0] = 1.0f;
     if (!fn_71011735e8(entity, g_unk_7101649570, &m, 0))
         return;
-    f32 x = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->field_0x8->field_0x38)).m[2];
+    f32 x = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->field_0x8->field_0x38)).m[2];
     s32 facing = (x > 0.0f) - (x < 0.0f);
     f32 facing_f = (f32)facing;
     if (shape->field_0x60)

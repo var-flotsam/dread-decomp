@@ -3,7 +3,7 @@
 // toward the given position. Names and layouts are placeholders.
 #include <functional>
 
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/math/CVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
@@ -60,7 +60,7 @@ struct UnkSabotoruAI {
 
 struct UnkSabotoruOwner {
     u8 pad_0x0[0x38];
-    UnkMatrix44 transform;  // 0x38
+    base::math::Matrix44 transform;  // 0x38
     u8 pad_0x78[0x178];
     UnkSabotoruMovement* movement;  // 0x1f0
     u8 pad_0x1f8[0x48];
@@ -94,7 +94,7 @@ bool fn_7100675d54(UnkSabotoruCondition* self, const CVector3D* pos) {
     fn_710007b430(&to, pos);
     CVector2D dir;
     fn_710007b430(&dir, &movement->target);
-    const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
+    const base::math::Matrix44& m = fn_710002614c(&self->owner->transform);
     CVector2D front;
     fn_710007b430(&front, &static_cast<const CVector3D&>(CVector3D{m.m[2], m.m[6], m.m[10]}));
     fn_710035e8d8(follower, from, &to, &dir, &front, reversed, &point, reinterpret_cast<u32*>(&hit_side), 0.0f,

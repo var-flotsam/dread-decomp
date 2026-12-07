@@ -1,5 +1,5 @@
 #include "types.h"
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 
 struct UnkUnit443Vec3 {
     f32 x;
@@ -13,7 +13,7 @@ struct UnkUnit443Vec3 {
 
 struct UnkUnit443Owner {
     u8 unk_0x0[0x38];
-    UnkMatrix44 xform;
+    base::math::Matrix44 xform;
 };
 
 struct UnkUnit443Params {
@@ -31,7 +31,7 @@ struct UnkUnit443Self {
 UnkUnit443Vec3 CAISmartObjectComponent_GetUseOffsetPosition(const UnkUnit443Self* self) {
     UnkUnit443Owner* owner = self->owner;
     UnkUnit443Vec3 pos(owner->xform.m[3], owner->xform.m[7], owner->xform.m[11]);
-    const UnkMatrix44& m = fn_710002614c(&owner->xform);
+    const base::math::Matrix44& m = fn_710002614c(&owner->xform);
     UnkUnit443Vec3 up(m.m[1], m.m[5], m.m[9]);
     return pos + up * self->params->height;
 }

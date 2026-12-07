@@ -1,7 +1,7 @@
 // CBaseBigFistAIComponent's unit (tools/tu_map.py, unit 591): picks the big fist's close attack: when
 // the target is within reach (fn_71010fc778's value under 250) and within 170 units, the request gets
 // the attack id; with no id picked it falls back to the base melee choice. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector.h"
 #include "base/math/CVectorOps.h"
@@ -34,7 +34,7 @@ void fn_71003e6ccc(UnkBigFistAI_l3e6ccc* self, s32 mode, UnkMeleeRequest_l1065bc
         CVector3D target_pos = Position(target);
         CVector3D owner_pos = Position(owner);
         // The original fetches the owner's matrix here and does not use it.
-        fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
+        fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38));
         if (reach < 250.0f && base::math::LengthSq(target_pos - owner_pos) < 28900.0f) {
             request->id = g_unk_71726c0f68;
             request->key = g_unk_71726c0f68.data->Key();

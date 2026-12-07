@@ -1,10 +1,10 @@
 // Unit 54: inverts a 4x4 matrix in place by Cramer's rule: the cofactors of the transpose, built from
 // products of pairs of its elements, over the determinant. Names and layouts are placeholders.
-#include "base/UnkMatrix44.h"
+#include "base/math/Matrix44.h"
 #include "types.h"
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_710007839c(UnkMatrix44* m) {
+void fn_710007839c(base::math::Matrix44* m) {
     f32* dst = m->m;
     // The transpose.
     f32 src[16] = {
