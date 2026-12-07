@@ -56,7 +56,7 @@ struct UnkScenarioTimer_l7e2ecc {
     bool forced;  // 0x14
 };
 
-struct UnkScenarioTarget_l7e2ecc : base::UnkRefCounted {
+struct UnkScenarioTarget_l7e2ecc : base::RefCounted {
     void* field_0x10;
 };
 

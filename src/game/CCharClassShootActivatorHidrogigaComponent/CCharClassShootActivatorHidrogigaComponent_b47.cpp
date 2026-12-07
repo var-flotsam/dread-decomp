@@ -8,7 +8,7 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-struct UnkCountedHidrogiga_b47 : base::UnkRefCounted {
+struct UnkCountedHidrogiga_b47 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

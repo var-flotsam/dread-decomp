@@ -29,7 +29,7 @@ static_assert(sizeof(UnkActorLink_l7a58c0) == 0x40, "layout");
 static_assert(__builtin_offsetof(UnkCutsceneEntry_l7a58c0, field_0x81) == 0x81, "layout");
 
 static inline UnkCutsceneActor_l7a58c0* Actor(const base::CountedRef& handle) {
-    if (base::UnkRefCounted* p = handle.ptr)
+    if (base::RefCounted* p = handle.ptr)
         return static_cast<UnkActorRef_l7a58c0*>(p)->actor;
     return nullptr;
 }

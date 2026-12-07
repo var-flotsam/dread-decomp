@@ -189,7 +189,7 @@ void fn_71007744d0(UnkCentralUnit_l7744d0* self, s32 mode) {
     UnkEntry_l7744d0* entry = EntryOf(registered);
     if (!entry)
         return;
-    self->emmy.Set(reinterpret_cast<base::UnkRefCounted*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entry))));
+    self->emmy.Set(reinterpret_cast<base::RefCounted*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(entry))));
     UnkEntryOwner_l7744d0* owner = entry->owner;
     UnkLinkList** slot = &self->list;
     if (*slot) {

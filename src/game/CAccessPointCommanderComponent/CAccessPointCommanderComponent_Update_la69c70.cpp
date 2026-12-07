@@ -141,7 +141,7 @@ struct UnkCommanderOwner_la69c70 {
     void* field_0x260;
 };
 
-struct UnkCountedTarget_la69c70 : base::UnkRefCounted {
+struct UnkCountedTarget_la69c70 : base::RefCounted {
     void* object;  // 0x10
 };
 

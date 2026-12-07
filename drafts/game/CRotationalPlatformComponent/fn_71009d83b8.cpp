@@ -99,7 +99,7 @@ static_assert(__builtin_offsetof(UnkRotationalPlatform_l9d83b8, registration) ==
 static_assert(__builtin_offsetof(UnkRotationalPlatform_l9d83b8, direction) == 0xe8, "layout");
 
 // The weak handle the link refers to; the object it stands for is at +0x10.
-struct UnkRotationalPlatformTarget_l9d83b8 : base::UnkRefCounted {
+struct UnkRotationalPlatformTarget_l9d83b8 : base::RefCounted {
     void* object;
 };
 

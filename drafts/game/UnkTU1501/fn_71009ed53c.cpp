@@ -28,7 +28,7 @@ struct UnkWallOwner_l9ed53c {
     u8 pad_0x0[0x20];
     void* kind;
 };
-struct UnkWallObject_l9ed53c : base::UnkRefCounted {
+struct UnkWallObject_l9ed53c : base::RefCounted {
     UnkWallOwner_l9ed53c* owner;
 };
 
@@ -41,7 +41,7 @@ struct UnkWallRef_l9ed53c {
     void Release() {
         if (UnkWallObject_l9ed53c* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkWallRef_l9ed53c& operator=(const UnkWallRef_l9ed53c& other) {
@@ -117,7 +117,7 @@ struct UnkWallQuery_l9ed53c {
 static inline void DropRef(UnkWallObject_l9ed53c** slot) {
     if (UnkWallObject_l9ed53c* p = *slot) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
         *slot = nullptr;
     }
 }

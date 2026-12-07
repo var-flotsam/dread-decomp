@@ -89,13 +89,13 @@ struct UnkContact_l3cbed0 {
 // ---- the collision-tree segment query ----
 
 struct UnkHitRef_l3cbed0 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l3cbed0() : ptr(nullptr) {}
     ~UnkHitRef_l3cbed0() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

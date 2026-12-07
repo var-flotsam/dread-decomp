@@ -31,7 +31,7 @@ struct UnkBossSettings_b49 {
     bool field_0x50d;
 };
 
-struct UnkBossTargetHolder_b49 : base::UnkRefCounted {
+struct UnkBossTargetHolder_b49 : base::RefCounted {
     void* field_0x10;
 };
 

@@ -53,9 +53,9 @@ UnkDoorHolder* fn_7100a3ade0(UnkDoorHolder* self, UnkDoorHolder* other) {
     fn_710023b29c(&dst->vec, src_vec);
     src->count = 0;
     fn_7100ad3588(src_vec);
-    if (base::UnkRefCounted* p = src_handle->ptr) {
+    if (base::RefCounted* p = src_handle->ptr) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
         src_handle->ptr = nullptr;
     }
     dst->tail = *(u32*)((u8*)src + 0x40);

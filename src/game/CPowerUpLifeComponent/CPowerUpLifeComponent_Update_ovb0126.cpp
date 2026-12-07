@@ -65,7 +65,7 @@ void fn_71008e504c(UnkPowerUpLifeStep_ovb0126* self, CBlackboard* blackboard) {
         }
         self->state = 2;
     }
-    if (base::UnkRefCounted* target = self->slot.ptr) {
+    if (base::RefCounted* target = self->slot.ptr) {
         if (*reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
             // the pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));

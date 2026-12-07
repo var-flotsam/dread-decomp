@@ -18,7 +18,7 @@
 struct UnkTimedRef;
 struct UnkWeakTarget;
 
-struct UnkHydrogigaTargetHolder_l5bfe64 : base::UnkRefCounted {
+struct UnkHydrogigaTargetHolder_l5bfe64 : base::RefCounted {
     UnkWeakTarget* target;  // +0x10
 };
 

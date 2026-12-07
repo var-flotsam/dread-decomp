@@ -108,7 +108,7 @@ base::UnkRefPtrMember fn_7100353be8(void* self) {
     }
     WeakHandle* handle = GetWeakHandle(entity);
     if (handle) {
-        result.ptr = reinterpret_cast<base::UnkRefCounted*>(handle);
+        result.ptr = reinterpret_cast<base::RefCounted*>(handle);
         if (++handle->ref_count == 0)
             handle->vf_0x10();
     } else {

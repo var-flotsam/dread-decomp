@@ -23,56 +23,56 @@ using base::math::CVector3D;
 extern "C" f32 atan2f(f32 y, f32 x);
 extern void* g_unk_7101a23e70[];
 
-// A reference to a counted object (base::UnkRefCounted), released when the count drops to zero.
+// A reference to a counted object (base::RefCounted), released when the count drops to zero.
 struct UnkHitRefA_ovb0198u {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRefA_ovb0198u() : ptr(nullptr) {}
     UnkHitRefA_ovb0198u(const UnkHitRefA_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkHitRefA_ovb0198u() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRefA_ovb0198u& operator=(const UnkHitRefA_ovb0198u& other) {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    void Set(base::UnkRefCounted* p) {
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
     }
 };
 struct UnkHitRefB_ovb0198u {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRefB_ovb0198u() : ptr(nullptr) {}
     UnkHitRefB_ovb0198u(const UnkHitRefB_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkHitRefB_ovb0198u() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRefB_ovb0198u& operator=(const UnkHitRefB_ovb0198u& other) {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    void Set(base::UnkRefCounted* p) {
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }
@@ -196,9 +196,9 @@ inline const UnkStaticZero_l4294d8& StaticZero_l4294d8() {
 // Drops a hit's reference, releasing the object when it was the last.
 template <class Ref>
 inline void ReleaseRef_l4294d8(Ref& ref) {
-    if (base::UnkRefCounted* p = ref.ptr) {
+    if (base::RefCounted* p = ref.ptr) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
         ref.ptr = nullptr;
     }
 }

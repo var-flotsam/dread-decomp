@@ -41,12 +41,12 @@ UnkNavMeshPathCopy_ovb0095* fn_71002ad420(UnkNavMeshPathCopy_ovb0095* self, cons
 
 // A refcounted pointer cleared after the release.
 struct UnkRefPtr_ovb0095 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     ~UnkRefPtr_ovb0095() {
-        if (base::UnkRefCounted* held = ptr) {
+        if (base::RefCounted* held = ptr) {
             if (--held->ref_count == 0)
-                delete held;
+                held->Delete();
             ptr = nullptr;
         }
     }

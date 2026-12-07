@@ -112,7 +112,7 @@ struct UnkCommanderLife_l8bec5c {
 };
 static_assert(__builtin_offsetof(UnkCommanderLife_l8bec5c, handle) == 0x328, "layout");
 
-struct UnkCounted_l8bec5c : base::UnkRefCounted {
+struct UnkCounted_l8bec5c : base::RefCounted {
     void* target;  // 0x10
 };
 

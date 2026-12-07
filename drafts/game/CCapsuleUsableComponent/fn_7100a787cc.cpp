@@ -20,7 +20,7 @@ struct UnkCapsuleHolder_la787cc {
     UnkWeakTarget* field_0x220;
 };
 
-struct UnkCapsuleCounted_la787cc : base::UnkRefCounted {
+struct UnkCapsuleCounted_la787cc : base::RefCounted {
     UnkCapsuleHolder_la787cc* holder;  // 0x10
 };
 
@@ -28,7 +28,7 @@ struct UnkRef {
     UnkCapsuleCounted_la787cc* ptr;
     ~UnkRef() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 

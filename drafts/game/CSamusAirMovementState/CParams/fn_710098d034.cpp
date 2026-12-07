@@ -46,7 +46,7 @@ struct UnkAirCollider_l98d034 {
 };
 
 // What a hit object belongs to.
-struct UnkHitObject_l98d034 : base::UnkRefCounted {
+struct UnkHitObject_l98d034 : base::RefCounted {
     UnkAirCollider_l98d034* owner;
 };
 
@@ -58,7 +58,7 @@ struct UnkHitRef_l98d034 {
     ~UnkHitRef_l98d034() {
         if (UnkHitObject_l98d034* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

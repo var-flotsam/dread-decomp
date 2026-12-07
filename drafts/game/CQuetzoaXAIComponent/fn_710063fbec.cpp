@@ -37,7 +37,7 @@ struct UnkMlogMessage_l63fbec {
 }  // namespace
 
 // The weak handle the link refers to; the spawn point it stands for is at +0x10.
-struct UnkQuetzoaXLinkTarget_l63fbec : base::UnkRefCounted {
+struct UnkQuetzoaXLinkTarget_l63fbec : base::RefCounted {
     void* spawn_point;
 };
 

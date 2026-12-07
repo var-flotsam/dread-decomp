@@ -13,21 +13,21 @@ struct UnkSluggerEvent;
 
 void fn_71006c7d1c(base::reflection::ReflectedObject* movement, UnkSluggerEvent* event);
 
-// The handle's target (base::UnkRefCounted's layout); its owner is at +0x10.
-struct UnkSluggerTarget : base::UnkRefCounted {
+// The handle's target (base::RefCounted's layout); its owner is at +0x10.
+struct UnkSluggerTarget : base::RefCounted {
     char* field_0x10;
 };
 
 namespace {
 struct UnkHeldRef {
-    base::UnkRefCounted* ptr;
-    explicit UnkHeldRef(base::UnkRefCounted* p) : ptr(p) {
+    base::RefCounted* ptr;
+    explicit UnkHeldRef(base::RefCounted* p) : ptr(p) {
         if (ptr)
             ++ptr->ref_count;
     }
     ~UnkHeldRef() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 }  // namespace
@@ -35,7 +35,7 @@ struct UnkHeldRef {
 // The part of the AI component this handler reads: the handle at +0x147a8.
 struct UnkSluggerAI_71006c6a78 {
     u8 pad_0x0[0x147a8];
-    base::UnkRefCounted* field_0x147a8;  // 0x147a8
+    base::RefCounted* field_0x147a8;  // 0x147a8
 };
 
 u32 fn_71006c6a78(UnkSluggerAI* self, UnkSluggerEvent* event) {

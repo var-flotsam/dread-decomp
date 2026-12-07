@@ -6,6 +6,6 @@
 struct UnkCutsceneActor_l7a58c0;
 
 // The object an entry's handle refers to: the actor at +0x10.
-struct UnkActorRef_l7a58c0 : base::UnkRefCounted {
+struct UnkActorRef_l7a58c0 : base::RefCounted {
     UnkCutsceneActor_l7a58c0* actor;  // 0x10
 };

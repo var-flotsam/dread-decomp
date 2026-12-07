@@ -68,8 +68,8 @@ struct UnkCoreActor_l588ba8 {
 };
 static_assert(__builtin_offsetof(UnkCoreActor_l588ba8, collision) == 0x2a0, "layout");
 
-// The core's handle target (base::UnkRefCounted's layout); the object it stands for is at +0x10.
-struct UnkCoreTarget_l588ba8 : base::UnkRefCounted {
+// The core's handle target (base::RefCounted's layout); the object it stands for is at +0x10.
+struct UnkCoreTarget_l588ba8 : base::RefCounted {
     void* object;
 };
 

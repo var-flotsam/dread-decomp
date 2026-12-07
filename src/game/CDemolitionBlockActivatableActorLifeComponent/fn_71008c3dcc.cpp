@@ -38,7 +38,7 @@ void CDemolitionBlockActivatableActorLifeComponent_PassActivatableObjAnimsToCont
         handle->~UnkRefPtrMember();
         self->state = 2;
     }
-    base::UnkRefCounted* target = self->target.ptr;
+    base::RefCounted* target = self->target.ptr;
     if (target && *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10)) {
         // reads the target's object pointer again, as the original does
         asm("" : "+r"(target));

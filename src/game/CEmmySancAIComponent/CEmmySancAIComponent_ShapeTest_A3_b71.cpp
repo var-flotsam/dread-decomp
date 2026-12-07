@@ -44,7 +44,7 @@ struct UnkSancShapeOwner_A3_b71 {
     f32 z;
 };
 
-struct UnkSancShapeHolder_A3_b71 : base::UnkRefCounted {
+struct UnkSancShapeHolder_A3_b71 : base::RefCounted {
     void* actor;
 };
 
