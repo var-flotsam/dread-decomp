@@ -74,8 +74,10 @@ inline void DestroyDestructorFirst(void* obj) {
 
 }  // namespace base::reflection
 
-// The class getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass) of class T,
-// whose namespace holds its description and the functions it names; PARENT is the parent class.
+// The class getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass) of T; PARENT is
+// the parent class. T is a namespace holding the class's reflection functions (the macros below that
+// open `namespace T`) or a declared class with them as static members (DREAD_REFLECTED_DECLARED_CLASS);
+// either way T::refl_Description and the functions it names (T::refl_AddAttributes, ...) are found in T.
 // The getter returns a guarded static descriptor built from T's name, the parent's descriptor and
 // T's attribute and member-field functions (CType+0x70, CClass+0xe0). The descriptor constructor
 // is CClass's constructor for T, instantiated out of line as the original keeps it.
