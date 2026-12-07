@@ -6,6 +6,7 @@
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
+#include "game/UnkGuiLayerSlot.h"
 #include "game/UnkTU2754.h"
 #include "types.h"
 
@@ -14,15 +15,6 @@ using base::global::CStrId;
 struct UnkGuiRenderLayer;
 void fn_71011f5abc(char* p0);
 
-struct UnkGuiLayerSlot {
-    CStrId id;
-    u32 layer;
-    u8 pad_0xc[0xc];
-    char* item;
-    bool attached;
-    u8 pad_0x21[0x1f];
-    u32 field_0x40;
-};
 static_assert(sizeof(UnkGuiLayerSlot) == 0x48, "UnkGuiLayerSlot layout");
 
 using UnkGuiLayerSlotArrays = base::global::CRntSmallDictionary<CStrId, UnkGuiLayerSlot>;

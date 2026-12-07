@@ -4,53 +4,11 @@
 // 2), with the state at `State`: assignment from another variant (taking its state and first 16 bytes) and from a pair.
 // Reset releases the second id, then the first.
 #include "base/UnkDestructors.h"
+#include "game/UnkStrIdPairVariant.h"
 #include "game/UnkWordPair.h"
 #include "types.h"
 
 using base::UnkStrIdMember;
-
-
-template <u32 Second, u32 State>
-struct UnkStrIdPairVariant {
-    UnkStrIdMember& First() { return *reinterpret_cast<UnkStrIdMember*>(this); }
-    UnkStrIdMember& SecondId() { return *reinterpret_cast<UnkStrIdMember*>(reinterpret_cast<char*>(this) + Second); }
-    u32& StateRef() { return *reinterpret_cast<u32*>(reinterpret_cast<char*>(this) + State); }
-    UnkWordPair& Pair() { return *reinterpret_cast<UnkWordPair*>(this); }
-
-    __attribute__((always_inline)) void Reset() {
-        switch (StateRef()) {
-        case 1:
-            SecondId().~UnkStrIdMember();
-            First().~UnkStrIdMember();
-            StateRef() = 0;
-            break;
-        case 2:
-            StateRef() = 0;
-            break;
-        }
-    }
-
-    __attribute__((always_inline)) UnkStrIdPairVariant& Assign(UnkStrIdPairVariant& other) {
-        if (this != &other) {
-            Reset();
-            StateRef() = other.StateRef();
-            Pair() = other.Pair();
-        }
-        return *this;
-    }
-
-    __attribute__((always_inline)) UnkStrIdPairVariant& Assign(const UnkWordPair& pair) {
-        if (reinterpret_cast<const void*>(this) != &pair) {
-            u64 a = pair.a;
-            u64 b = pair.b;
-            Reset();
-            StateRef() = 2;
-            Pair().a = a;
-            Pair().b = b;
-        }
-        return *this;
-    }
-};
 
 using UnkVariant = UnkStrIdPairVariant<0x8, 0x10>;
 

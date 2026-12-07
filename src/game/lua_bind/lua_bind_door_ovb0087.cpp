@@ -13,6 +13,7 @@
 #include "base/math/CVector.h"
 #include "game/CAIManager/CTunableAIManager.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkLuaDoorTarget.h"
 #include "game/UnkLuaStrData.h"
 #include "game/UnkManager_71726af468.h"
 #include "game/UnkTU1629.h"
@@ -25,21 +26,8 @@
 using base::global::CStrId;
 using base::math::CVector3D;
 
-struct UnkLuaDoorObj {
-    virtual void vf_0x0();
-    u8 pad_0x8[0xc8];
-};
 static_assert(sizeof(UnkLuaDoorObj) == 0xd0, "layout");
 
-struct UnkLuaDoorTarget {
-    u8 pad_0x0[0x30];
-    u8 (*items)[0x80];  // 0x30
-    u32 item_count;     // 0x38
-    u8 pad_0x3c[0x16a8 - 0x3c];
-    UnkLuaDoorObj* objects;  // 0x16a8
-    CStrId* ids;             // 0x16b0
-    u32 count;               // 0x16b8
-};
 static_assert(__builtin_offsetof(UnkLuaDoorTarget, count) == 0x16b8, "layout");
 
 struct UnkLuaDoorState {

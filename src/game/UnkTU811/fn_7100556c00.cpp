@@ -6,15 +6,9 @@
 #include "game_s2/UnkParams.h"
 #include "types.h"
 #include "game_s2/UnkParams7.h"
-
+#include "game/UnkEmmySearchCallback_b0068.h"
 
 struct UnkEmmySearchingAction_b0068;
-
-// A callback bound to the action: the object and the function called with it.
-struct UnkEmmySearchCallback_b0068 {
-    UnkEmmySearchingAction_b0068* self;
-    void (*fn)(UnkEmmySearchingAction_b0068*);
-};
 
 struct UnkEmmyAI_b0068;
 
