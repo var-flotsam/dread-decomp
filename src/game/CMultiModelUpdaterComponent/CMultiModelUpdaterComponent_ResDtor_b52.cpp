@@ -10,6 +10,6 @@ void fn_7100938dec(base::core::CAssetLink* self) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }
-    self->ids.path.~UnkStrIdMemberOf();
-    self->ids.id.~UnkStrIdMemberOf();
+    self->ids.path.~CFilePathStrId();
+    self->ids.id.~CStrId();
 }

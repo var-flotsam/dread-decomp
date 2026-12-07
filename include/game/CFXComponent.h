@@ -7,6 +7,7 @@
 #include "base/math/CVector.h"
 #include "types.h"
 
+struct UnkFXComponent_ovb51;
 struct UnkFXList_l1579c8;
 void fn_71011579c8(UnkFXList_l1579c8* self, u32 capacity);  // Grows the list to `capacity` (fn_71011579c8.cpp).
 extern void* g_unk_7101cb38a8[];  // A vtable of the unit's string-id lists (fn_7101157b48.cpp).
@@ -34,3 +35,4 @@ bool fn_710114e668(UnkObject*, u8);
 void fn_710115217c(void* object, void* effect, u32 a, u32 b, const base::global::CStrId* name, const base::math::CVector3D& offset, const base::math::CVector3D& rotation, void* extra);
 void fn_71011531cc(UnkFXComponent_b0052* self, u32 flag, __attribute__((noescape)) void* arg, f32 value);
 void fn_710115351c(UnkFXComponent_b0052* component);
+void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);

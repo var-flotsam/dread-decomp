@@ -1,6 +1,7 @@
 #include "base/global/CStrId.h"
 #include "engine/scene/UnkToggle.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU274.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -13,8 +14,6 @@ struct UnkSceneObj_b0258s : UnkSceneNode {
 };
 
 void fn_7100dde5d0(UnkRenderPool* pool, const void* key, UnkSceneObj_b0258s** out, const CStrId* name);
-void fn_71001f4c94(UnkToggle* self, bool on);
-void fn_71001f4338(UnkToggle* self, bool on);
 
 struct UnkMarkers_b0258s {
     UnkSceneObj_b0258s* first[20];   // 0x0

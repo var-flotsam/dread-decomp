@@ -8,6 +8,7 @@
 #include "base/math/CVector4D.h"
 #include "types.h"
 
+struct UnkEmmyAIStagger_b57a3;
 struct UnkEmmyAI_l544fb8;
 struct UnkEmmyAI3_ovb0001;
 struct UnkEmmyAI_l54b93c;
@@ -78,3 +79,4 @@ extern void* g_unk_7101a49310[];
 void fn_7100546654(UnkEmmyAI3_ovb0001* ai);
 bool fn_7100544fb8(UnkEmmyAI_l544fb8* self, bool force);
 void fn_7100545138(UnkEmmyActor_b55* self);
+void fn_7100552f10(UnkEmmyAIStagger_b57a3* self);
