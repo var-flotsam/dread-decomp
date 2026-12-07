@@ -1,43 +1,38 @@
 #pragma once
 
-// The engine array (base::global::CRntVector's layout) of 16-byte type-erased values: a storage word and
-// the value's function table, whose copy, move and destroy entries the array uses. The values are
-// reflected values of any type (fn_7100ad32d0 returns a u32 or a CStrId as one, typed by its
-// reflection type), and the callback array of a game link (CGameLink.h) is one. The names
-// ErasedValue, ErasedValueOps, ErasedValueVector and OwnedErasedValueVector are inferred from that
-// role: no RTTI, reflection string or mercury-engine-data-structures entry names any of them
-// (they were UnkErasedValue_0x10, UnkErasedOps, UnkErasedVector and UnkOwnedErasedVector). The
-// layout is what fn_710023b29c and its callers read. ErasedValueVector itself has no
-// constructor or destructor (fn_71007abba4 builds one field by field); the owning form the
-// callback sets hold is OwnedErasedValueVector.
+// The engine array (base::global::CRntVector's layout) of 16-byte type-erased values: a value of at
+// most 8 bytes held in place and its reflection type (base::reflection::CType), whose copy-construct,
+// move-construct and destroy functions (CType+0x30, +0x38, +0x40) the array uses on the value. The
+// values are reflected values of any type (fn_7100ad32d0 returns a u32 or a CStrId as one, typed by
+// its reflection type; fn_7100ad370c compares the type with the u32 type), and the callback array of
+// a game link (CGameLink.h) is one. The layout of a value is base::reflection::InlineValue's
+// (base/reflection/ReflectedAttributes.h). The names ErasedValue, ErasedValueVector and
+// OwnedErasedValueVector are inferred from that role: no RTTI, reflection string or
+// mercury-engine-data-structures entry names any of them (they were UnkErasedValue_0x10,
+// UnkErasedVector and UnkOwnedErasedVector). The layout is what fn_710023b29c and its callers read.
+// ErasedValueVector itself has no constructor or destructor (fn_71007abba4 builds one field by
+// field); the owning form the callback sets hold is OwnedErasedValueVector.
 
 #include "base/global/CRntVector.h"
+#include "base/reflection/CClass.h"
 #include "types.h"
-
-struct ErasedValue;
-
-// Function table of a type-erased value; only the slots used here are named.
-struct ErasedValueOps {
-    void* field_0x0[6];
-    void (*copy)(ErasedValue* dst, const ErasedValue* src);
-    void (*move)(ErasedValue* dst, ErasedValue* src);
-    void (*destroy)(ErasedValue* self);
-};
 
 struct ErasedValue {
     void* storage;
-    ErasedValueOps* ops;
+    // The value's type: its functions construct and destroy the value in place (at `this`). It was a
+    // placeholder table (UnkErasedOps, then ErasedValueOps) naming only the three slots used here.
+    const base::reflection::CType* type;
 
     ErasedValue(ErasedValue&& other) {
-        ops = other.ops;
-        if (ops && ops->move)
-            ops->move(this, &other);
-        other.ops = nullptr;
+        type = other.type;
+        if (type && type->m_moveConstruct)
+            type->m_moveConstruct(this, &other);
+        other.type = nullptr;
     }
     ~ErasedValue() {
-        if (ops) {
-            ops->destroy(this);
-            ops = nullptr;
+        if (type) {
+            type->m_destroy(this);
+            type = nullptr;
         }
     }
 };
@@ -48,7 +43,9 @@ struct ErasedValueVector {
     u32 count;
     u32 capacity;
     u32 step;
-    bool field_0x14;  // CRntVector's grow_on_access by position; nothing reads it for this array
+    // CRntVector's grow_on_access (base/global/CRntVector.h): the same member at the same offset, set
+    // and copied as CRntVector's constructors do; no growing access of this array reads it.
+    bool grow_on_access;
     u32 flags;
     base::IAllocator* allocator;
 };
@@ -62,7 +59,7 @@ struct OwnedErasedValueVector : ErasedValueVector {
         count = 0;
         capacity = 0;
         step = 10;
-        field_0x14 = true;
+        grow_on_access = true;
         flags = 0xf;
         allocator = GetDefaultAllocator();
     }
@@ -70,9 +67,9 @@ struct OwnedErasedValueVector : ErasedValueVector {
         if (data) {
             for (u64 i = 0; i < count; ++i) {
                 ErasedValue& v = data[i];
-                if (v.ops) {
-                    v.ops->destroy(&v);
-                    v.ops = nullptr;
+                if (v.type) {
+                    v.type->m_destroy(&v);
+                    v.type = nullptr;
                 }
             }
             count = 0;

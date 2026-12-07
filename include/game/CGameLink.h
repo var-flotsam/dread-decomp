@@ -34,8 +34,10 @@ struct CGameLinkHandle : base::UnkRefCounted {
 // likely CGameLink<CSpawnPointComponent>'s), which check.py would report as a RELOC where one is used.
 template <class T>
 struct CGameLink : CBaseGameLink {  // vtable g_unk_7101a20950
-    u32 state;  // 0x30: 1 until resolved, then 2
-    u8 pad_0x34[0x4];
+    // 0x30: 1 until resolved, then 2. The four bytes after it are alignment padding: CGameLink<CActor>'s
+    // construct, copy and assignments (0x7100245688 to 0x7100245814) read and write only these 32 bits,
+    // and nothing in main reads or writes them on their own.
+    u32 state;
     base::CountedRef handle;  // 0x38
 
     virtual ~CGameLink() {

@@ -2,15 +2,15 @@
 
 #include "base/ErasedValueVector.h"
 
-// A value being copied: its function table is set only when the copy hook exists.
+// A value being copied: its type is set only when the type has a copy constructor.
 struct UnkTmpValue_b0217 {
     void* storage;
-    ErasedValueOps* ops;
-    UnkTmpValue_b0217() : ops(nullptr) {}
+    const base::reflection::CType* type;
+    UnkTmpValue_b0217() : type(nullptr) {}
     ~UnkTmpValue_b0217() {
-        if (ops) {
-            ops->destroy(reinterpret_cast<ErasedValue*>(this));
-            ops = nullptr;
+        if (type) {
+            type->m_destroy(this);
+            type = nullptr;
         }
     }
 };
@@ -21,7 +21,7 @@ void ConstructErasedValueVectorFromArray(ErasedValueVector* self, const ErasedVa
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;
-    self->field_0x14 = true;
+    self->grow_on_access = true;
     self->flags = 0xf;
     self->allocator = GetDefaultAllocator();
     if (self->capacity < n) {
@@ -41,10 +41,10 @@ void ConstructErasedValueVectorFromArray(ErasedValueVector* self, const ErasedVa
     }
     for (const ErasedValue* it = values, *end = it + count; it != end; ++it) {
         UnkTmpValue_b0217 tmp;
-        ErasedValueOps* ops = it->ops;
-        if (ops->copy) {
-            tmp.ops = ops;
-            ops->copy(reinterpret_cast<ErasedValue*>(&tmp), it);
+        const base::reflection::CType* type = it->type;
+        if (type->m_copyConstruct) {
+            tmp.type = type;
+            type->m_copyConstruct(&tmp, it);
         }
         fn_710023b424(self, reinterpret_cast<const ErasedValue*>(&tmp));
     }

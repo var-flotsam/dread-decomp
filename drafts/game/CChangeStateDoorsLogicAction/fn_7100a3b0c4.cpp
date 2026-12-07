@@ -24,7 +24,7 @@ struct UnkDoorCallbackSet_la3b0c4 {
         callbacks.count = 0;
         callbacks.capacity = 0;
         callbacks.step = 10;
-        callbacks.field_0x14 = true;
+        callbacks.grow_on_access = true;
         callbacks.flags = 0xf;
         callbacks.allocator = GetDefaultAllocator();
         state = 0;

@@ -34,7 +34,7 @@ static inline void ConstructEmpty(UnkSetElem_7100a3ba90* e) {
     e->field_0x8.count = 0;
     e->field_0x8.capacity = 0;
     e->field_0x8.step = 10;
-    e->field_0x8.field_0x14 = true;
+    e->field_0x8.grow_on_access = true;
     e->field_0x8.flags = 0xf;
     e->field_0x8.allocator = GetDefaultAllocator();
     e->field_0x30 = 0;

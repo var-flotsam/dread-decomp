@@ -21,7 +21,7 @@ struct UnkSetBase_la94e9c {
         callbacks.count = 0;
         callbacks.capacity = 0;
         callbacks.step = 10;
-        callbacks.field_0x14 = true;
+        callbacks.grow_on_access = true;
         callbacks.flags = 0xf;
         callbacks.allocator = GetDefaultAllocator();
         field_0x30 = 0;

@@ -49,7 +49,7 @@ public:
         values.count = 0;
         values.capacity = 0;
         values.step = 10;
-        values.field_0x14 = true;
+        values.grow_on_access = true;
         values.flags = 0xf;
         values.allocator = GetDefaultAllocator();
         field_0x68 = 0;

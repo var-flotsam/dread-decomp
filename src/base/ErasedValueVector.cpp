@@ -5,9 +5,9 @@
 void fn_7100ad3588(ErasedValueVector* self) {
     for (u64 i = 0; i < self->count; ++i) {
         ErasedValue& v = self->data[i];
-        if (v.ops) {
-            v.ops->destroy(&v);
-            v.ops = nullptr;
+        if (v.type) {
+            v.type->m_destroy(&v);
+            v.type = nullptr;
         }
     }
     self->count = 0;
