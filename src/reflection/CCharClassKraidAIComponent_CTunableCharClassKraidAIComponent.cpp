@@ -19,6 +19,12 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassKraidBackSlapAttack.h"
+#include "reflected/CCharClassKraidFierceSwipeAttack.h"
+#include "reflected/CCharClassKraidFlyingSpikesAttack.h"
+#include "reflected/CCharClassKraidShockerSplashAttack.h"
+#include "reflected/CCharClassKraidTripleFlyingSpikesAttack.h"
+#include "reflected/CDamageSourceFactor.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 
 // CCharClassKraidAIComponent::CTunableCharClassKraidAIComponent
@@ -76,14 +82,8 @@ DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassKraidAIComponent::CTunableC
 base::reflection::CTypedValue fn_71005faa98(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71005fa5e4(CFunction* fn, const char* name);
 namespace CCharClassKraidAcidBlobsAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassKraidBackSlapAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassKraidBouncingCreaturesAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassKraidFierceSwipeAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassKraidFlyingSpikesAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassKraidShockerSplashAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassKraidSpinningNailsAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassKraidTripleFlyingSpikesAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassKraidAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

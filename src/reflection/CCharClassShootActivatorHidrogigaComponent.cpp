@@ -13,10 +13,9 @@ using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
 using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
 using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/TypeObject.h"
+#include "reflected/CCharClassShootActivatorHidrogigaComponent.h"
 template <class T> struct CGameLink;
 class CEntity;
 template <> base::reflection::CType base::reflection::TypeObject<CGameLink<CEntity>>::object asm("g_unk_71727b6270");
@@ -24,20 +23,18 @@ namespace SLinkType { enum class ELinkType : u32; }
 template <> base::reflection::CType base::reflection::TypeObject<SLinkType::ELinkType>::object asm("g_unk_71727bc110");
 
 // CCharClassShootActivatorHidrogigaComponent
-namespace CCharClassShootActivatorHidrogigaComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x130;
+void CCharClassShootActivatorHidrogigaComponent::refl_AddAttributes(CClass*) {}
+void CCharClassShootActivatorHidrogigaComponent::refl_AddFields(CClass*) {}
+bool CCharClassShootActivatorHidrogigaComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassShootActivatorHidrogigaComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassShootActivatorHidrogigaComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassShootActivatorHidrogigaComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassShootActivatorHidrogigaComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassShootActivatorHidrogigaComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassShootActivatorHidrogigaComponent::refl_Destroy(void* obj) { static_cast<CCharClassShootActivatorHidrogigaComponent*>(obj)->~CCharClassShootActivatorHidrogigaComponent(); }
+void* CCharClassShootActivatorHidrogigaComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassShootActivatorHidrogigaComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassShootActivatorHidrogigaComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassShootActivatorHidrogigaComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -48,8 +45,7 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassShootActivatorHidrogigaComponent
-DREAD_REFLECTED_CLASS(CCharClassShootActivatorHidrogigaComponent, CCharClassShootActivatorComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassShootActivatorHidrogigaComponent, CCharClassShootActivatorComponent);
 
 // CShootActivatorHidrogigaComponent
 namespace CShootActivatorHidrogigaComponent {

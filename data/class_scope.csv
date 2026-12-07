@@ -1,9 +1,2 @@
 class,reason
 *,
-CCharClassEmmyCaveAIComponent,"Its source keeps its nested CTunableEmmyCaveAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."
-CCharClassEmmyForestAIComponent,"Its source keeps its nested CTunableEmmyForestAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."
-CCharClassEmmyLabAIComponent,"Its source keeps its nested CTunableEmmyLabAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."
-CCharClassEmmyMagmaAIComponent,"Its source keeps its nested CTunableEmmyMagmaAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."
-CCharClassEmmyProtoAIComponent,"Its source keeps its nested CTunableEmmyProtoAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."
-CCharClassEmmySancAIComponent,"Its source keeps its nested CTunableEmmySancAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."
-CCharClassEmmyShipyardAIComponent,"Its source keeps its nested CTunableEmmyShipyardAIComponent in the namespace form (that class's rConfig, a CEmmyConfiguration, has no spelling yet), which opens a namespace of this class's name; the rule does not see it."

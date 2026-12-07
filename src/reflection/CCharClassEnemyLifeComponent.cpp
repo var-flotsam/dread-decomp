@@ -7,44 +7,41 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassEnemyLifeComponent.h"
+#include "reflected/CDamageSourceFactor.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassEnemyLifeComponent
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassEnemyLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", 0xa8);
-    DREAD_REFLECTED_FIELD(bool, "bShouldDieWithPowerBomb", 0x118, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(f32, "fDamageFXTime", 0x11c, (DefaultValue, 0.15f));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeBetweenDamageSoundCallback", 0x130, (DefaultValue, 0.1f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeBetweenDamageSoundCallback", 0x134, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(bool, "bIgnoreRotateToInstigator", 0x138, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bShowLifeBar", 0x139, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLifeBarOffset", 0x13c, (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
-    DREAD_REFLECTED_FIELD(CStrId, "sDamageTimeline", 0x120, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(CStrId, "sDamageSFXTimeline", 0x128, (DefaultValue, CStrId(CStrId::Empty())));
-    DREAD_REFLECTED_FIELD(bool, "bDashMeleeAppliesNonLethalDamage", 0x148, (DefaultValue, true));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassEnemyLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEnemyLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", offsetof(CCharClassEnemyLifeComponent, oDamageSourceFactor));
+    DREAD_REFLECTED_FIELD(bool, "bShouldDieWithPowerBomb", offsetof(CCharClassEnemyLifeComponent, bShouldDieWithPowerBomb), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(f32, "fDamageFXTime", offsetof(CCharClassEnemyLifeComponent, fDamageFXTime), (DefaultValue, 0.15f));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeBetweenDamageSoundCallback", offsetof(CCharClassEnemyLifeComponent, fMinTimeBetweenDamageSoundCallback), (DefaultValue, 0.1f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeBetweenDamageSoundCallback", offsetof(CCharClassEnemyLifeComponent, fMaxTimeBetweenDamageSoundCallback), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(bool, "bIgnoreRotateToInstigator", offsetof(CCharClassEnemyLifeComponent, bIgnoreRotateToInstigator), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bShowLifeBar", offsetof(CCharClassEnemyLifeComponent, bShowLifeBar), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(base::math::CVector3D, "vLifeBarOffset", offsetof(CCharClassEnemyLifeComponent, vLifeBarOffset), (DefaultValue, base::math::CVector3D{0.0f, 0.0f, 0.0f}));
+    DREAD_REFLECTED_FIELD(CStrId, "sDamageTimeline", offsetof(CCharClassEnemyLifeComponent, sDamageTimeline), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(CStrId, "sDamageSFXTimeline", offsetof(CCharClassEnemyLifeComponent, sDamageSFXTimeline), (DefaultValue, CStrId(CStrId::Empty())));
+    DREAD_REFLECTED_FIELD(bool, "bDashMeleeAppliesNonLethalDamage", offsetof(CCharClassEnemyLifeComponent, bDashMeleeAppliesNonLethalDamage), (DefaultValue, true));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x150;
+bool CCharClassEnemyLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEnemyLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEnemyLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassEnemyLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEnemyLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassEnemyLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassEnemyLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassEnemyLifeComponent*>(obj)->~CCharClassEnemyLifeComponent(); }
+void* CCharClassEnemyLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassEnemyLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassEnemyLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassEnemyLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -55,5 +52,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassEnemyLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassEnemyLifeComponent, CCharClassLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEnemyLifeComponent, CCharClassLifeComponent);
+#pragma GCC diagnostic pop

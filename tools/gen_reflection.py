@@ -1282,7 +1282,26 @@ def with_declared_classes(text: str, includes: dict[str, str], sizes: dict[str, 
     for name, include in includes.items():
         if new != text and re.search(rf"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\({re.escape(name)}[,)]", new, re.M):
             new = with_include(new, f'#include "{include}"')
+    new = with_declared_field_classes(new, includes)
     return without_nested_declarations(with_declared_parents(new, includes, bases), includes, bases, nested)
+
+
+# The getter of a class a reflected field has as its type, declared in a namespace of the class's name for
+# DREAD_REFLECTED_CLASS_FIELD (readable_class_lines).
+FIELD_CLASS_GETTER = re.compile(r"^namespace ([\w:]+) \{ const base::reflection::CClass\* refl_GetClass\(\); \}\n", re.M)
+
+
+def with_declared_field_classes(text: str, includes: dict[str, str]) -> str:
+    """`text` with the getter of each field class that tools/gen_classes.py declares (`includes`: class -> header)
+    taken from the class itself, its header included, in place of the declaration in a namespace of its name (which
+    would clash with the class wherever the text sees it)."""
+    names = [m.group(1) for m in FIELD_CLASS_GETTER.finditer(text) if m.group(1) in includes]
+    if not names:
+        return text
+    text = FIELD_CLASS_GETTER.sub(lambda m: "" if m.group(1) in includes else m.group(0), text)
+    for name in names:
+        text = with_include(text, f'#include "{includes[name]}"')
+    return text
 
 
 def included_classes(text: str, includes: dict[str, str], bases: dict[str, list[str]] | None = None) -> set[str]:

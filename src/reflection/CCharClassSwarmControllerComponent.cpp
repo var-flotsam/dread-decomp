@@ -12,11 +12,9 @@ using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 #include "base/reflection/PrimitiveType.h"
+#include "reflected/CCharClassSwarmControllerComponent.h"
+#include "reflected/CDamageSourceFactor.h"
 extern template const base::reflection::CType& base::reflection::PrimitiveType<float>::Get();
 extern template const base::reflection::CType& base::reflection::PrimitiveType<int>::Get();
 
@@ -31,10 +29,10 @@ base::reflection::CTypedValue fn_7100737928(void* data, void* object, base::refl
 void fn_7100736874(CFunction* fn, const char* name);
 base::reflection::CTypedValue fn_71007379b8(void* data, void* object, base::reflection::FunctionArguments* args);
 void fn_71007369f0(CFunction* fn, const char* name);
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassSwarmControllerComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassSwarmControllerComponent::refl_AddAttributes(CClass*) {}
+void CCharClassSwarmControllerComponent::refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION_OF("_m_fMinTimeInNode_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100737778);
     DREAD_REFLECTED_FUNCTION("_m_fMinTimeInNode_SetterFunction")
         fn_7100736400(fn, "_m_fMinTimeInNode_SetterFunction");
@@ -47,7 +45,7 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FUNCTION("_m_fTargetChangeProbability_SetterFunction")
         fn_71007366f8(fn, "_m_fTargetChangeProbability_SetterFunction");
     DREAD_REFLECTED_PROPERTY(f32, "fTargetChangeProbability", (DefaultValue, 0.01f), (Description, "Probability of traveling to another node [.01]"));
-    DREAD_REFLECTED_FIELD(CStrId, "sIndividualLife", 0x70, (DefaultValue, CStrId(CStrId::Empty())), (Description, "Life of each individual of groups [1]"));
+    DREAD_REFLECTED_FIELD(CStrId, "sIndividualLife", offsetof(CCharClassSwarmControllerComponent, sIndividualLife), (DefaultValue, CStrId(CStrId::Empty())), (Description, "Life of each individual of groups [1]"));
     DREAD_REFLECTED_FUNCTION_OF("_m_fAttackPathOffset_GetterFunction", &base::reflection::PrimitiveType<float>::Get(), ByValue, fn_7100737928);
     DREAD_REFLECTED_FUNCTION("_m_fAttackPathOffset_SetterFunction")
         fn_7100736874(fn, "_m_fAttackPathOffset_SetterFunction");
@@ -60,63 +58,62 @@ void refl_AddFields(CClass* cls) {
     DREAD_REFLECTED_FIELD(bool, "bWantsJellyfishMovement", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bWantsFishMovement", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
     DREAD_REFLECTED_FIELD(bool, "bWantsInternalFlocking", 0xffffffff, (DeprecatedVar, true), (Persistence, 0), (EditorModeDataFlow, 1), (EditorVisible, false));
-    DREAD_REFLECTED_FIELD(bool, "bWantsMigration", 0xd4, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(f32, "fMaxDistToMigrate", 0xd8, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(bool, "bWantsBumpReaction", 0xec, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iTotalDrops", 0x330, (DefaultValue, 1), (Description, "Number of drops when the whole group is destroyed [1]"));
-    DREAD_REFLECTED_FIELD(f32, "fShakeAmplitude", 0x7c, (DefaultValue, 2.5f), (Description, "Shake Amplitude"));
-    DREAD_REFLECTED_FIELD(f32, "fShakeSpeed", 0x80, (DefaultValue, 50.0f), (Description, "Shake speed multiplier"));
-    DREAD_REFLECTED_FIELD(s32, "iMinHitsForMediumImpact", 0x88, (DefaultValue, 2));
-    DREAD_REFLECTED_FIELD(s32, "iMinHitsForLargeImpact", 0x84, (DefaultValue, 25));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sImpactSoundSmallGroup", 0x180, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sImpactSoundMediumGroup", 0x1b0, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sImpactSoundLargeGroup", 0x1e0, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMoveSoundSmallGroup", 0x210, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMoveSoundMediumGroup", 0x240, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMoveSoundLargeGroup", 0x270, (DefaultValue, ""));
-    DREAD_REFLECTED_FIELD(u32, "iMaxPopulationForSmallGroup", 0x8c, (DefaultValue, 4));
-    DREAD_REFLECTED_FIELD(u32, "iMaxPopulationForMediumGroup", 0x90, (DefaultValue, 12));
-    DREAD_REFLECTED_FIELD(f32, "fMaxTimeAlive", 0xf0, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinTimeAlive", 0xf4, (DefaultValue, -1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxDistToLinkNodes", 0x94, (DefaultValue, 110.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMeleeRepelRadius", 0x98, (DefaultValue, 200.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMeleeKillRatio", 0x9c, (DefaultValue, 2.0f));
-    DREAD_REFLECTED_FIELD(s32, "iMeleeMinKills", 0xa0, (DefaultValue, 10));
-    DREAD_REFLECTED_FIELD(s32, "iMeleeMaxKills", 0xa4, (DefaultValue, -1));
-    DREAD_REFLECTED_FIELD(f32, "fMeleeMinRepelDistance", 0xa8, (DefaultValue, 650.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMeleeMaxRepelDistance", 0xac, (DefaultValue, 850.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMissileRepelRadius", 0xb0, (DefaultValue, 250.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMissileKillRatio", 0xb4, (DefaultValue, 0.2f));
-    DREAD_REFLECTED_FIELD(s32, "iMissileMinKills", 0xb8, (DefaultValue, 15));
-    DREAD_REFLECTED_FIELD(s32, "iMissileMaxKills", 0xbc, (DefaultValue, 150));
-    DREAD_REFLECTED_FIELD(f32, "fMissileMinRepelDistance", 0xc0, (DefaultValue, 850.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMissileMaxRepelDistance", 0xc4, (DefaultValue, 1000.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMigrationCheckMinTime", 0xe0, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMigrationCheckMaxTime", 0xe4, (DefaultValue, 1.0f));
-    DREAD_REFLECTED_FIELD(f32, "fDefaultDiversionTimer", 0xe8, (DefaultValue, 5.0f));
-    DREAD_REFLECTED_FIELD(f32, "fMinStunTime", 0xc8, (DefaultValue, 0.3f));
-    DREAD_REFLECTED_FIELD(f32, "fMaxStunTime", 0xcc, (DefaultValue, 0.5f));
-    DREAD_REFLECTED_FIELD(f32, "fDefaultBeamsRadiusIncrement", 0x104, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fWideBeamRadiusIncrement", 0x108, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_FIELD(f32, "fPlasmaBeamRadiusIncrement", 0x10c, (DefaultValue, 0.0f));
-    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", 0x110);
-    DREAD_REFLECTED_FIELD(bool, "bDiesOfLoneliness", 0xf8, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(s32, "iLonelinessGroupSize", 0xfc, (DefaultValue, 2));
-    DREAD_REFLECTED_FIELD(bool, "bApplyLonelinessToEachGroup", 0x100, (DefaultValue, true));
-    DREAD_REFLECTED_FIELD(bool, "bWeakToSpinAttack", 0x101, (DefaultValue, false));
-    DREAD_REFLECTED_FIELD(bool, "bIsWater", 0x58, (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bWantsMigration", offsetof(CCharClassSwarmControllerComponent, bWantsMigration), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(f32, "fMaxDistToMigrate", offsetof(CCharClassSwarmControllerComponent, fMaxDistToMigrate), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(bool, "bWantsBumpReaction", offsetof(CCharClassSwarmControllerComponent, bWantsBumpReaction), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iTotalDrops", offsetof(CCharClassSwarmControllerComponent, iTotalDrops), (DefaultValue, 1), (Description, "Number of drops when the whole group is destroyed [1]"));
+    DREAD_REFLECTED_FIELD(f32, "fShakeAmplitude", offsetof(CCharClassSwarmControllerComponent, fShakeAmplitude), (DefaultValue, 2.5f), (Description, "Shake Amplitude"));
+    DREAD_REFLECTED_FIELD(f32, "fShakeSpeed", offsetof(CCharClassSwarmControllerComponent, fShakeSpeed), (DefaultValue, 50.0f), (Description, "Shake speed multiplier"));
+    DREAD_REFLECTED_FIELD(s32, "iMinHitsForMediumImpact", offsetof(CCharClassSwarmControllerComponent, iMinHitsForMediumImpact), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD(s32, "iMinHitsForLargeImpact", offsetof(CCharClassSwarmControllerComponent, iMinHitsForLargeImpact), (DefaultValue, 25));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sImpactSoundSmallGroup", offsetof(CCharClassSwarmControllerComponent, sImpactSoundSmallGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sImpactSoundMediumGroup", offsetof(CCharClassSwarmControllerComponent, sImpactSoundMediumGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sImpactSoundLargeGroup", offsetof(CCharClassSwarmControllerComponent, sImpactSoundLargeGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMoveSoundSmallGroup", offsetof(CCharClassSwarmControllerComponent, sMoveSoundSmallGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMoveSoundMediumGroup", offsetof(CCharClassSwarmControllerComponent, sMoveSoundMediumGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(base::global::CRntString, "sMoveSoundLargeGroup", offsetof(CCharClassSwarmControllerComponent, sMoveSoundLargeGroup), (DefaultValue, ""));
+    DREAD_REFLECTED_FIELD(u32, "iMaxPopulationForSmallGroup", offsetof(CCharClassSwarmControllerComponent, iMaxPopulationForSmallGroup), (DefaultValue, 4));
+    DREAD_REFLECTED_FIELD(u32, "iMaxPopulationForMediumGroup", offsetof(CCharClassSwarmControllerComponent, iMaxPopulationForMediumGroup), (DefaultValue, 12));
+    DREAD_REFLECTED_FIELD(f32, "fMaxTimeAlive", offsetof(CCharClassSwarmControllerComponent, fMaxTimeAlive), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinTimeAlive", offsetof(CCharClassSwarmControllerComponent, fMinTimeAlive), (DefaultValue, -1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxDistToLinkNodes", offsetof(CCharClassSwarmControllerComponent, fMaxDistToLinkNodes), (DefaultValue, 110.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMeleeRepelRadius", offsetof(CCharClassSwarmControllerComponent, fMeleeRepelRadius), (DefaultValue, 200.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMeleeKillRatio", offsetof(CCharClassSwarmControllerComponent, fMeleeKillRatio), (DefaultValue, 2.0f));
+    DREAD_REFLECTED_FIELD(s32, "iMeleeMinKills", offsetof(CCharClassSwarmControllerComponent, iMeleeMinKills), (DefaultValue, 10));
+    DREAD_REFLECTED_FIELD(s32, "iMeleeMaxKills", offsetof(CCharClassSwarmControllerComponent, iMeleeMaxKills), (DefaultValue, -1));
+    DREAD_REFLECTED_FIELD(f32, "fMeleeMinRepelDistance", offsetof(CCharClassSwarmControllerComponent, fMeleeMinRepelDistance), (DefaultValue, 650.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMeleeMaxRepelDistance", offsetof(CCharClassSwarmControllerComponent, fMeleeMaxRepelDistance), (DefaultValue, 850.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMissileRepelRadius", offsetof(CCharClassSwarmControllerComponent, fMissileRepelRadius), (DefaultValue, 250.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMissileKillRatio", offsetof(CCharClassSwarmControllerComponent, fMissileKillRatio), (DefaultValue, 0.2f));
+    DREAD_REFLECTED_FIELD(s32, "iMissileMinKills", offsetof(CCharClassSwarmControllerComponent, iMissileMinKills), (DefaultValue, 15));
+    DREAD_REFLECTED_FIELD(s32, "iMissileMaxKills", offsetof(CCharClassSwarmControllerComponent, iMissileMaxKills), (DefaultValue, 150));
+    DREAD_REFLECTED_FIELD(f32, "fMissileMinRepelDistance", offsetof(CCharClassSwarmControllerComponent, fMissileMinRepelDistance), (DefaultValue, 850.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMissileMaxRepelDistance", offsetof(CCharClassSwarmControllerComponent, fMissileMaxRepelDistance), (DefaultValue, 1000.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMigrationCheckMinTime", offsetof(CCharClassSwarmControllerComponent, fMigrationCheckMinTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMigrationCheckMaxTime", offsetof(CCharClassSwarmControllerComponent, fMigrationCheckMaxTime), (DefaultValue, 1.0f));
+    DREAD_REFLECTED_FIELD(f32, "fDefaultDiversionTimer", offsetof(CCharClassSwarmControllerComponent, fDefaultDiversionTimer), (DefaultValue, 5.0f));
+    DREAD_REFLECTED_FIELD(f32, "fMinStunTime", offsetof(CCharClassSwarmControllerComponent, fMinStunTime), (DefaultValue, 0.3f));
+    DREAD_REFLECTED_FIELD(f32, "fMaxStunTime", offsetof(CCharClassSwarmControllerComponent, fMaxStunTime), (DefaultValue, 0.5f));
+    DREAD_REFLECTED_FIELD(f32, "fDefaultBeamsRadiusIncrement", offsetof(CCharClassSwarmControllerComponent, fDefaultBeamsRadiusIncrement), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fWideBeamRadiusIncrement", offsetof(CCharClassSwarmControllerComponent, fWideBeamRadiusIncrement), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_FIELD(f32, "fPlasmaBeamRadiusIncrement", offsetof(CCharClassSwarmControllerComponent, fPlasmaBeamRadiusIncrement), (DefaultValue, 0.0f));
+    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", offsetof(CCharClassSwarmControllerComponent, oDamageSourceFactor));
+    DREAD_REFLECTED_FIELD(bool, "bDiesOfLoneliness", offsetof(CCharClassSwarmControllerComponent, bDiesOfLoneliness), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(s32, "iLonelinessGroupSize", offsetof(CCharClassSwarmControllerComponent, iLonelinessGroupSize), (DefaultValue, 2));
+    DREAD_REFLECTED_FIELD(bool, "bApplyLonelinessToEachGroup", offsetof(CCharClassSwarmControllerComponent, bApplyLonelinessToEachGroup), (DefaultValue, true));
+    DREAD_REFLECTED_FIELD(bool, "bWeakToSpinAttack", offsetof(CCharClassSwarmControllerComponent, bWeakToSpinAttack), (DefaultValue, false));
+    DREAD_REFLECTED_FIELD(bool, "bIsWater", offsetof(CCharClassSwarmControllerComponent, bIsWater), (DefaultValue, false));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x430;
+bool CCharClassSwarmControllerComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassSwarmControllerComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassSwarmControllerComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassSwarmControllerComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassSwarmControllerComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassSwarmControllerComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassSwarmControllerComponent::refl_Destroy(void* obj) { static_cast<CCharClassSwarmControllerComponent*>(obj)->~CCharClassSwarmControllerComponent(); }
+void* CCharClassSwarmControllerComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassSwarmControllerComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassSwarmControllerComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassSwarmControllerComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -127,5 +124,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassSwarmControllerComponent
-DREAD_REFLECTED_CLASS(CCharClassSwarmControllerComponent, CCharClassComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassSwarmControllerComponent, CCharClassComponent);
+#pragma GCC diagnostic pop

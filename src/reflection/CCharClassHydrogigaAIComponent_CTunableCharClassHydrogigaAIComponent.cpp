@@ -22,6 +22,11 @@ class CTentacle;
 namespace base::global { template <class> class CRntVector; }
 #include <memory>
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassHydrogigaBraidAttack.h"
+#include "reflected/CCharClassHydrogigaMaelstormAttack.h"
+#include "reflected/CCharClassHydrogigaTentacleBashAttack.h"
+#include "reflected/CCharClassHydrogigaTongueSwirlAttack.h"
+#include "reflected/CDamageSourceFactor.h"
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
 
 // CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent
@@ -68,12 +73,7 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassHydrogigaAIComponent::CTunableCharClassHydrogigaAIComponent, base::tunable::CTunable);
 
 // CCharClassHydrogigaAIComponent
-namespace CCharClassHydrogigaBraidAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassHydrogigaMaelstormAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassHydrogigaPolypsAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassHydrogigaTentacleBashAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassHydrogigaTongueSwirlAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassHydrogigaAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

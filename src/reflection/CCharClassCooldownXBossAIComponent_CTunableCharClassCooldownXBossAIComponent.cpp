@@ -22,6 +22,11 @@ class CTentacle;
 namespace base::global { template <class> class CRntVector; }
 #include <memory>
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassCooldownXBossLaserBiteAttack.h"
+#include "reflected/CCharClassCooldownXBossLavaDropsAttack.h"
+#include "reflected/CCharClassCooldownXBossReaperAttack.h"
+#include "reflected/CCharClassCooldownXBossStrongWhipAttack.h"
+#include "reflected/CDamageSourceFactor.h"
 template <> base::reflection::CType base::reflection::TypeObject<base::global::CRntVector<std::unique_ptr<CTentacle>>>::object asm("g_unk_717270d668");
 
 // CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent
@@ -79,13 +84,8 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassCooldownXBossAIComponent::CTunableCharClassCooldownXBossAIComponent, base::tunable::CTunable);
 
 // CCharClassCooldownXBossAIComponent
-namespace CCharClassCooldownXBossLaserBiteAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassCooldownXBossLavaCarpetAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassCooldownXBossLavaDropsAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassCooldownXBossReaperAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassCooldownXBossStrongWhipAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassCooldownXBossWindTunnelAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassCooldownXBossAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {

@@ -7,6 +7,7 @@
 #include "base/reflection/ReflectedClass.h"
 #include "base/reflection/ReflectedFields.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassScourgeTongueSlashAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -18,7 +19,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassScourgeAIComponent
-namespace CCharClassScourgeTongueSlashAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CTentacle { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassScourgeAIComponent {
 void refl_AddAttributes(CClass*) {}

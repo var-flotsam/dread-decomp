@@ -9,63 +9,58 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassEmmyShipyardAIComponent.h"
+#include "reflected/CCharClassEmmyShipyardAIComponent/CTunableEmmyShipyardAIComponent.h"
+#include "reflected/CEmmyConfiguration.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassEmmyShipyardAIComponent
-namespace CCharClassEmmyShipyardAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass*) {}
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_Destroy(void* obj) { Destroy(obj); }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x620;
+void CCharClassEmmyShipyardAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEmmyShipyardAIComponent::refl_AddFields(CClass*) {}
+bool CCharClassEmmyShipyardAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEmmyShipyardAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEmmyShipyardAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassEmmyShipyardAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEmmyShipyardAIComponent::refl_Destroy(void* obj) { static_cast<CCharClassEmmyShipyardAIComponent*>(obj)->~CCharClassEmmyShipyardAIComponent(); }
+struct CCharClassEmmyShipyardAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassEmmyShipyardAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
     static constexpr auto construct = &refl_Construct;
     static constexpr auto destroy = &refl_Destroy;
 };
-}  // namespace CCharClassEmmyShipyardAIComponent
-DREAD_REFLECTED_CLASS(CCharClassEmmyShipyardAIComponent, CCharClassEmmyAIComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyShipyardAIComponent, CCharClassEmmyAIComponent);
 
 // CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent
-namespace CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent { extern bool refl_fields_added asm("g_unk_71726ddfe8"); }
-namespace CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent { extern base::tunable::CTunable refl_tunable asm("g_unk_71726dddc0"); }
-namespace CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent { base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100503b98"); }
-namespace CEmmyConfiguration { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
+extern bool refl_fields_added asm("g_unk_71726ddfe8");
+extern base::tunable::CTunable refl_tunable asm("g_unk_71726dddc0");
+base::tunable::CTunable* refl_RegisterTunable(base::tunable::CTunableManager* manager, base::tunable::CTunable* tunable, const char* category) asm("fn_7100503b98");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_AddAttributes(CClass*) {}
+void CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_AddFields(CClass* cls) {
     if (refl_fields_added)
         return;
     refl_fields_added = true;
     if (!cls)
         return;
-    DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", 0x28);
+    DREAD_REFLECTED_CLASS_FIELD(CEmmyConfiguration, "rConfig", offsetof(CTunableEmmyShipyardAIComponent, rConfig));
     refl_RegisterTunable(base::tunable::TunableManager(), &refl_tunable, "Emmy");
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x228;
+bool CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_TypeOf(const void* obj) { return *static_cast<const CTunableEmmyShipyardAIComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_Destroy(void* obj) { static_cast<CTunableEmmyShipyardAIComponent*>(obj)->~CTunableEmmyShipyardAIComponent(); }
+void* CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CTunableEmmyShipyardAIComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -76,5 +71,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent
-DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent, base::tunable::CTunable);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassEmmyShipyardAIComponent::CTunableEmmyShipyardAIComponent, base::tunable::CTunable);
+#pragma GCC diagnostic pop

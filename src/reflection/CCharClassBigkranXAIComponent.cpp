@@ -8,6 +8,7 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassBigkranXMagmaRainAttack.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -19,7 +20,6 @@ using base::reflection::Destroy;
 using base::reflection::DestroyDestructorFirst;
 
 // CCharClassBigkranXAIComponent
-namespace CCharClassBigkranXMagmaRainAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassBigkranXSpitAttack { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassBigkranXAIComponent {
 void refl_AddAttributes(CClass*) {}

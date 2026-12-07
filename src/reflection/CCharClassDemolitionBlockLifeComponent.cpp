@@ -8,44 +8,41 @@
 #include "base/reflection/ReflectedFields.h"
 #include "ReflectedTypes.h"
 #include "base/reflection/ReflectedAttributes.h"
+#include "reflected/CCharClassDemolitionBlockLifeComponent.h"
+#include "reflected/CDamageSourceFactor.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
 using base::reflection::CFunction;
 using base::reflection::ClassDescription;
-using base::reflection::ClassOf;
-using base::reflection::ClassOfDestructorFirst;
-using base::reflection::Destroy;
-using base::reflection::DestroyDestructorFirst;
 
 // CCharClassDemolitionBlockLifeComponent
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassDemolitionBlockLifeComponent {
-void refl_AddAttributes(CClass*) {}
-void refl_AddFields(CClass* cls) {
-    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", 0xa8);
-    DREAD_REFLECTED_FIELD(s32, "iHitCount", 0x118);
-    DREAD_REFLECTED_FIELD(f32, "fTimeAfterHuskDestroyed", 0x11c);
-    DREAD_REFLECTED_FIELD(f32, "fTimeAfterFirstHit", 0x120);
-    DREAD_REFLECTED_FIELD(f32, "fTimeMaterialExplosive", 0x124);
-    DREAD_REFLECTED_FIELD(f32, "fTimeAfterDiffuseHuskDestroyed", 0x128);
-    DREAD_REFLECTED_FIELD_OF("EDemolitionPhase", "eDemolitionPhase", 0x12c);
-    DREAD_REFLECTED_FIELD(bool, "bHuskInitiallyRemoved", 0x130);
-    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetHusk", 0x138, (DefaultValue, CStrId("DEMOLITION_BLOCK_HUSK", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetOnImpact", 0x140, (DefaultValue, CStrId("DEMOLITION_BLOCK_IMPACT", true)));
-    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetOnDead", 0x148, (DefaultValue, CStrId("DEMOLITION_BLOCK_DEAD", true)));
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+void CCharClassDemolitionBlockLifeComponent::refl_AddAttributes(CClass*) {}
+void CCharClassDemolitionBlockLifeComponent::refl_AddFields(CClass* cls) {
+    DREAD_REFLECTED_CLASS_FIELD(CDamageSourceFactor, "oDamageSourceFactor", offsetof(CCharClassDemolitionBlockLifeComponent, oDamageSourceFactor));
+    DREAD_REFLECTED_FIELD(s32, "iHitCount", offsetof(CCharClassDemolitionBlockLifeComponent, iHitCount));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAfterHuskDestroyed", offsetof(CCharClassDemolitionBlockLifeComponent, fTimeAfterHuskDestroyed));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAfterFirstHit", offsetof(CCharClassDemolitionBlockLifeComponent, fTimeAfterFirstHit));
+    DREAD_REFLECTED_FIELD(f32, "fTimeMaterialExplosive", offsetof(CCharClassDemolitionBlockLifeComponent, fTimeMaterialExplosive));
+    DREAD_REFLECTED_FIELD(f32, "fTimeAfterDiffuseHuskDestroyed", offsetof(CCharClassDemolitionBlockLifeComponent, fTimeAfterDiffuseHuskDestroyed));
+    DREAD_REFLECTED_FIELD_OF("EDemolitionPhase", "eDemolitionPhase", offsetof(CCharClassDemolitionBlockLifeComponent, eDemolitionPhase));
+    DREAD_REFLECTED_FIELD(bool, "bHuskInitiallyRemoved", offsetof(CCharClassDemolitionBlockLifeComponent, bHuskInitiallyRemoved));
+    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetHusk", offsetof(CCharClassDemolitionBlockLifeComponent, sCameraFXPresetHusk), (DefaultValue, CStrId("DEMOLITION_BLOCK_HUSK", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetOnImpact", offsetof(CCharClassDemolitionBlockLifeComponent, sCameraFXPresetOnImpact), (DefaultValue, CStrId("DEMOLITION_BLOCK_IMPACT", true)));
+    DREAD_REFLECTED_FIELD(CStrId, "sCameraFXPresetOnDead", offsetof(CCharClassDemolitionBlockLifeComponent, sCameraFXPresetOnDead), (DefaultValue, CStrId("DEMOLITION_BLOCK_DEAD", true)));
 }
-bool refl_Equals(const void*, const void*) { return false; }
-s32 refl_Hash() { return -1; }
-const base::reflection::CType& refl_TypeOf(const void* obj) { return ClassOf(obj); }
-void refl_Construct(void* obj);
-void refl_CopyConstruct(void*, const void*) {}
-void refl_MoveConstruct(void*, const void*) {}
-void refl_Destroy(void* obj) { Destroy(obj); }
-void* refl_CopyAssign(void*, const void*) { return nullptr; }
-void* refl_MoveAssign(void*, const void*) { return nullptr; }
-struct refl_Description : ClassDescription {
-    static constexpr u64 size = 0x150;
+bool CCharClassDemolitionBlockLifeComponent::refl_Equals(const void*, const void*) { return false; }
+s32 CCharClassDemolitionBlockLifeComponent::refl_Hash() { return -1; }
+const base::reflection::CType& CCharClassDemolitionBlockLifeComponent::refl_TypeOf(const void* obj) { return *static_cast<const CCharClassDemolitionBlockLifeComponent*>(obj)->refl_GetDynamicClass(); }
+void CCharClassDemolitionBlockLifeComponent::refl_CopyConstruct(void*, const void*) {}
+void CCharClassDemolitionBlockLifeComponent::refl_MoveConstruct(void*, const void*) {}
+void CCharClassDemolitionBlockLifeComponent::refl_Destroy(void* obj) { static_cast<CCharClassDemolitionBlockLifeComponent*>(obj)->~CCharClassDemolitionBlockLifeComponent(); }
+void* CCharClassDemolitionBlockLifeComponent::refl_CopyAssign(void*, const void*) { return nullptr; }
+void* CCharClassDemolitionBlockLifeComponent::refl_MoveAssign(void*, const void*) { return nullptr; }
+struct CCharClassDemolitionBlockLifeComponent::refl_Description : ClassDescription {
+    static constexpr u64 size = sizeof(CCharClassDemolitionBlockLifeComponent);
     static constexpr auto equals = &refl_Equals;
     static constexpr auto hash = &refl_Hash;
     static constexpr auto type_of = &refl_TypeOf;
@@ -56,5 +53,5 @@ struct refl_Description : ClassDescription {
     static constexpr auto copy_assign = &refl_CopyAssign;
     static constexpr auto move_assign = &refl_MoveAssign;
 };
-}  // namespace CCharClassDemolitionBlockLifeComponent
-DREAD_REFLECTED_CLASS(CCharClassDemolitionBlockLifeComponent, CCharClassLifeComponent);
+DREAD_REFLECTED_DECLARED_CLASS(CCharClassDemolitionBlockLifeComponent, CCharClassLifeComponent);
+#pragma GCC diagnostic pop

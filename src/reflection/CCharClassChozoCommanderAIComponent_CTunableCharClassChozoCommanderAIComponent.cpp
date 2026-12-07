@@ -9,6 +9,23 @@
 #include "reflected/base/tunable/CTunable.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/tunable/CTunableManager.h"
+#include "reflected/CCharClassChozoCommanderAirChargeAttack.h"
+#include "reflected/CCharClassChozoCommanderAuraScratchAttack.h"
+#include "reflected/CCharClassChozoCommanderBeamBurstAttack.h"
+#include "reflected/CCharClassChozoCommanderEnergyShardsAttack.h"
+#include "reflected/CCharClassChozoCommanderHyperDashAttack.h"
+#include "reflected/CCharClassChozoCommanderHypersparkAttack.h"
+#include "reflected/CCharClassChozoCommanderKiCounterAttack.h"
+#include "reflected/CCharClassChozoCommanderKiGrabAttack.h"
+#include "reflected/CCharClassChozoCommanderKiStrikeAttack.h"
+#include "reflected/CCharClassChozoCommanderLandingSlamAttack.h"
+#include "reflected/CCharClassChozoCommanderPowerPulseAttack.h"
+#include "reflected/CCharClassChozoCommanderSentenceSphereAttack.h"
+#include "reflected/CCharClassChozoCommanderTriComboAttack.h"
+#include "reflected/CCharClassChozoCommanderUltimateGrabAttack.h"
+#include "reflected/CCharClassChozoCommanderZeroLaserAttack.h"
+#include "reflected/CCharClassChozoCommanderZeroLaserGroundedAttack.h"
+#include "reflected/CDamageSourceFactor.h"
 using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CVariable;
@@ -80,23 +97,6 @@ struct refl_Description : ClassDescription {
 DREAD_REFLECTED_CLASS_WITH_DECLARED_PARENT(CCharClassChozoCommanderAIComponent::CTunableCharClassChozoCommanderAIComponent, base::tunable::CTunable);
 
 // CCharClassChozoCommanderAIComponent
-namespace CCharClassChozoCommanderAirChargeAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderAuraScratchAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderBeamBurstAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderEnergyShardsAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderHyperDashAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderHypersparkAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderKiCounterAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderKiGrabAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderKiStrikeAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderLandingSlamAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderPowerPulseAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderSentenceSphereAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderTriComboAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderUltimateGrabAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderZeroLaserAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CCharClassChozoCommanderZeroLaserGroundedAttack { const base::reflection::CClass* refl_GetClass(); }
-namespace CDamageSourceFactor { const base::reflection::CClass* refl_GetClass(); }
 namespace CCharClassChozoCommanderAIComponent {
 void refl_AddAttributes(CClass*) {}
 void refl_AddFields(CClass* cls) {
