@@ -6,7 +6,7 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
-#include "base/UnkStrIdPathPair.h"
+#include "base/core/CAssetLink.h"
 #include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
 #include "game/sound/UnkSoundHandle.h"
@@ -40,7 +40,7 @@ public:
     base::math::CVector3D spawn_direction = {};  // 0x64: the direction of the spawn push (the name is inferred)
     f32 spawn_distance_left = 0.0f;  // 0x70: the distance the spawn push has still to cover (the name is inferred)
     UnkSoundHandle move_sound;  // 0x78: the sound played while the drop moves (the name is inferred)
-    UnkStrIdPathResource move_sound_path;  // 0x88: the id and file path of move_sound, with the resource it resolves to (the name is inferred)
+    base::core::CAssetLink move_sound_path;  // 0x88: the id and file path of move_sound, with the resource it resolves to (the name is inferred)
     WeakHandle* pickable;  // 0xa0: a weak handle on the owner's pickable component (the name is inferred)
 };
 static_assert(sizeof(CDroppableComponent) == 0xa8, "CDroppableComponent size");
