@@ -2,7 +2,6 @@
 // release (UnkTU232_Reloc_ovb0252.cpp): the header's offsets turn into pointers, then the texture and
 // the second resource its two paths name are loaded and kept. Names and layouts are placeholders.
 #include "base/UnkAssetResRef.h"
-#include "base/UnkCountedResource.h"
 #include "base/UnkResKey.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/core/CAsset.h"
@@ -45,7 +44,7 @@ static inline void Link(const char*& str, u64 base) {
 }
 
 static inline UnkAssetResRef Load(void* loader, const UnkResKey& key) {
-    return fn_7100017878(loader, reinterpret_cast<const UnkStrIdPathPair*>(&key));
+    return fn_7100017878(loader, reinterpret_cast<const base::core::AssetID*>(&key));
 }
 
 void fn_71001aaf80(UnkLinkOwner_l1aaf80* self) {

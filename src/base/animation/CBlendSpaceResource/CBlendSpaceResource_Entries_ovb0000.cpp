@@ -5,7 +5,6 @@
 // (fn_710000efe0), and the resource's destructor (fn_710000b66c). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
 #include "base/UnkDestructors.h"
 #include "base/global/CRntVector.h"
 #include "base/core/CAsset.h"
@@ -47,16 +46,16 @@ struct UnkBlendPath_ovb0000 : base::global::FilePathStrIdBase {
 
 // A counted reference to a resource, copied by assignment.
 struct UnkBlendResRef_ovb0000 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkBlendResRef_ovb0000() : ptr(nullptr) {}
     UnkBlendResRef_ovb0000(const UnkBlendResRef_ovb0000& other) : ptr(nullptr) { *this = other; }
     UnkBlendResRef_ovb0000& operator=(const UnkBlendResRef_ovb0000& other) {
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
@@ -64,7 +63,7 @@ struct UnkBlendResRef_ovb0000 {
         return *this;
     }
     ~UnkBlendResRef_ovb0000() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

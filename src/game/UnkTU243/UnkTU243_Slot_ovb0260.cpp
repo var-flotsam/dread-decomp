@@ -1,6 +1,6 @@
 // Unit 243: an object with per-slot owned buffers and a counted resource that selects the loaded
 // decal. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "game/UnkTU174.h"
@@ -60,7 +60,7 @@ void fn_71001b5178(UnkHolder_b260* self, UnkResource_b260* res) {
             ++res->ref_count;
         UnkResource_b260* old = self->resource;
         if (old && --old->ref_count == 0)
-            fn_710001737c(reinterpret_cast<UnkCountedResource*>(old));
+            fn_710001737c(reinterpret_cast<base::core::CAsset*>(old));
         self->resource = res;
     }
     if (!res) {

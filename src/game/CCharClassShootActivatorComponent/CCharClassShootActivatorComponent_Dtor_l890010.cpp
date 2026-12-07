@@ -1,7 +1,7 @@
 // CCharClassShootActivatorComponent unit: the shoot activator's destructor (fn_7100890010, the one
 // fn_710088fce4 constructs for): clears its four arrays, destroys its members last first, then runs the
 // base destructor (fn_71008e05e8). Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
 #include "base/ErasedValueVector.h"
@@ -105,7 +105,7 @@ void fn_7100890010(UnkShootActivatorBase_b54* self_) {
     self->list.id.~UnkStrIdMemberOf();
     base::core::CAssetLink* path = &self->field_0x450;
     fn_7100027044(path);
-    if (UnkCountedResource* p = path->resource)
+    if (base::core::CAsset* p = path->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);
     path->ids.path.~CFilePathStrId();

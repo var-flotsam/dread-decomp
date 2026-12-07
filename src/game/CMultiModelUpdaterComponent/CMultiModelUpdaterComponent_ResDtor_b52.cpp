@@ -6,7 +6,7 @@
 #include "types.h"
 
 void fn_7100938dec(base::core::CAssetLink* self) {
-    if (UnkCountedResource* r = self->resource) {
+    if (base::core::CAsset* r = self->resource) {
         if (--r->ref_count == 0)
             fn_710001737c(r);
     }

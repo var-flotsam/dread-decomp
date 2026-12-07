@@ -5,7 +5,7 @@
 // (src/game/COmniLightComponent.cpp) over a smaller object. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "game/UnkSegmentLightBase.h"
 #include "game/UnkSegmentLightNode.h"
@@ -29,7 +29,7 @@ using UnkSegmentLightMap = base::global::CRntDictionary<UnkSegmentLightBase*, Un
 // Creates a scene object, hands it the resource (also at +0x98 and through its node's vf_0x90
 // when there is one) and enters it in the map. Stores the object in `out` when given and returns
 // its base.
-UnkSegmentLightBase* fn_71008f5084(UnkSegmentLightMap* map, UnkCountedResource* resource,
+UnkSegmentLightBase* fn_71008f5084(UnkSegmentLightMap* map, base::core::CAsset* resource,
                                    UnkSegmentLightObject** out, const void* arg) {
     auto* obj = static_cast<UnkSegmentLightObject*>(AllocateObject(sizeof(UnkSegmentLightObject), 0x38));
     fn_7100142b8c(obj, arg);

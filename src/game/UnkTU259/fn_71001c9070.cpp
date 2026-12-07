@@ -1,6 +1,6 @@
 // Unit 259 (the graphics system): the graphics system's destructor body, its members destroyed
 // last to first. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/math/CVector4D.h"
@@ -43,10 +43,10 @@ struct UnkGfxMap_l1c9070 {
 
 // A counted reference to a resource.
 struct UnkGfxResRef_l1c9070 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     ~UnkGfxResRef_l1c9070() {
-        if (UnkCountedResource* p = ptr) {
+        if (base::core::CAsset* p = ptr) {
             if (--p->ref_count == 0)
                 fn_710001737c(p);
         }

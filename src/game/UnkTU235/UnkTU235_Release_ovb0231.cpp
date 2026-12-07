@@ -1,7 +1,7 @@
 // Unit 235 (tools/tu_map.py): releases what an active holder took from its source: the pooled objects
 // the source's first two lists hold (fn_7100161b90, fn_71001541a0), then the holder's own state
 // (fn_71001ad4fc), and drops the reference it keeps at +0x18. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "game/UnkTU174.h"
 #include "game/UnkTU182.h"
 #include "types.h"
@@ -35,7 +35,7 @@ struct UnkHolder_b0231 {
     UnkHolderSource_b0231* source;  // 0x0
     bool active;                    // 0x8
     u8 pad_0x9[0xf];
-    UnkCountedResource* resource;   // 0x18
+    base::core::CAsset* resource;   // 0x18
     u8 pad_0x20[8];
     u64 field_0x28;
     u64 field_0x30;
@@ -67,7 +67,7 @@ void fn_71001accdc(UnkHolder_b0231* self) {
         fn_71001ad4fc(self, self->source, nullptr);
         self->active = false;
     }
-    if (UnkCountedResource* resource = self->resource) {
+    if (base::core::CAsset* resource = self->resource) {
         if (--resource->ref_count == 0)
             fn_710001737c(resource);
     }

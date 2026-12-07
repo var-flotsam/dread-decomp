@@ -2,7 +2,7 @@
 // the selection, applies the current profile entry (fn_7100afd628) to the map menu, then, while nothing
 // is selected, selects the map menu's own id unless it is the "none" id or already the shown item.
 // Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -25,7 +25,7 @@ struct UnkMarkerItem {
 
 // A counted table of items keyed by a 64-bit id.
 struct UnkMarkerTable {
-    UnkCountedResource base;
+    base::core::CAsset base;
     u8 pad_0x58[0xa8 - 0x58];
     UnkMarkerItem* items;
     u64* keys;

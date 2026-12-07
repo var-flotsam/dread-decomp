@@ -11,5 +11,5 @@ UnkBreakableTile_b49::UnkBreakableTile_b49()
       render_object(0xffffffff), field_0x50(0), field_0x58(0) {
     for (int i = 0; i < 3; i++)
         fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(&slots[i]),
-                      reinterpret_cast<const UnkStrIdPathPair&>(g_unk_7172795f50[i]));
+                      reinterpret_cast<const base::core::AssetID&>(g_unk_7172795f50[i]));
 }

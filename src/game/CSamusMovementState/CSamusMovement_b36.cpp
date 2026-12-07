@@ -65,7 +65,7 @@ struct UnkSamusMovementOwner {
 };
 
 bool fn_71010d79b8(UnkSamusMovementOwner* self, void* arg);  // the base method
-extern __attribute__((visibility("hidden"))) UnkStrIdPathPair g_unk_7172741068;
+extern __attribute__((visibility("hidden"))) base::core::AssetID g_unk_7172741068;
 
 // Calls the base method, caches the object at +0x10 when it is a CCharClassSamusMovement, then
 // assigns the ids at +0x2278 from a global pair.

@@ -4,7 +4,7 @@
 // (fn_7100267cfc) or move-assigned (fn_7100267dcc, the reference still copied) member by member,
 // as CBlendSpaceResource's map (src/base/animation/CBlendSpaceResource/CBlendSpaceResource_MapSet_b49.cpp).
 // Names are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "types.h"
 
@@ -54,14 +54,14 @@ struct UnkSmartLinkPathId_b49a1 {
 
 // A counted reference whose assignment reads the source pointer first.
 struct UnkSmartLinkRef_b49a1 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkSmartLinkRef_b49a1& operator=(const UnkSmartLinkRef_b49a1& other) {
-        UnkCountedResource* p = other.ptr;
+        base::core::CAsset* p = other.ptr;
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;

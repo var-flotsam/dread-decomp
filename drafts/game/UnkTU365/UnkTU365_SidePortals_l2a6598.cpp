@@ -1,7 +1,7 @@
 // Unit 365 (navmesh::CNavMeshGenerator): for each side of a cell that is not blocked and whose two
 // vertices are allowed, asks every portal source for the portals across it and records each one under
 // the cell it leads to. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntSmallDictionary.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -203,7 +203,7 @@ void fn_71002a6598(UnkPortalContext_l2a6598* self, u16 cell_id) {
 
             void* action = nullptr;
             for (UnkCountedRef_l2a6d38 *set = sets.values, *end = set + sets.count; set != end; ++set) {
-                UnkCountedResource* res = set->ptr;
+                base::core::CAsset* res = set->ptr;
                 if (res)
                     ++res->ref_count;
                 u64 key = source->KeyHolder()->info->key;

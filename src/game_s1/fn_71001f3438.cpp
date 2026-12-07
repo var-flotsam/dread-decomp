@@ -4,7 +4,7 @@
 // fn_710019e82c is a smaller relative.
 
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/UnkDestructors.h"
 #include "types.h"
 
@@ -15,7 +15,7 @@ struct UnkObject_71001f3438 {
     u64 field_0x8;
     base::UnkStrIdMember id;
     u8 pad_0x18[0x60];
-    UnkCountedResource* counted;
+    base::core::CAsset* counted;
     char member_0x80[0x80];
     u32 field_0x100;
 };
@@ -24,7 +24,7 @@ void fn_71001f3438(UnkObject_71001f3438* self) {
     self->vtable = unk_7101a1f000 + 0x10;
     self->field_0x100 = 0xdeaddead;
     fn_7100216934(self->member_0x80);
-    if (UnkCountedResource* counted = self->counted) {
+    if (base::core::CAsset* counted = self->counted) {
         if (--counted->ref_count == 0)
             fn_710001737c(counted);
     }

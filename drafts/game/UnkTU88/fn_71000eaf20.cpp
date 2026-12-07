@@ -17,7 +17,7 @@ using base::reflection::CType;
 // A path id and the resource loaded from it, chained in its bucket.
 struct UnkResLoadPathNode {
     StringPoolEntry* path;
-    UnkCountedResource* resource;
+    base::core::CAsset* resource;
     UnkResLoadPathNode* next;
 };
 
@@ -80,7 +80,7 @@ static inline u32 IdHash(const StringPoolEntry* data) {
 }
 
 // Links a node for `key`'s path and `resource` into `map`.
-inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, UnkCountedResource* resource) {
+inline void AddPath(UnkResLoadPathMap* map, const UnkResKey* key, base::core::CAsset* resource) {
     ++map->version;
     UnkResLoadPathNode* node =
         static_cast<UnkResLoadPathNode*>(map->node_allocator->Allocate(sizeof(UnkResLoadPathNode), 8, map->node_flags));
@@ -116,7 +116,7 @@ static inline UnkResLoadDesc* FindDesc(UnkResLoadRegistry* self, const UnkResKey
     return &self->descs[self->desc_count];
 }
 
-UnkCountedResource* fn_71000eaf20(UnkResRegistry* registry, const UnkResKey* key, u32 flag, void* a) {
+base::core::CAsset* fn_71000eaf20(UnkResRegistry* registry, const UnkResKey* key, u32 flag, void* a) {
     UnkResLoadRegistry* self = reinterpret_cast<UnkResLoadRegistry*>(registry);
     if (key->type.data == &g_string_pool->empty || key->path.data == &g_file_path_pool->empty)
         return nullptr;
@@ -147,9 +147,9 @@ UnkCountedResource* fn_71000eaf20(UnkResRegistry* registry, const UnkResKey* key
             break;
     const CType* type = self->descs[index].type;
 
-    UnkCountedResource* resource = nullptr;
+    base::core::CAsset* resource = nullptr;
     if (fn_710009d50c(type, reinterpret_cast<const CType*>(fn_71000e8a5c())) && type->m_construct) {
-        resource = static_cast<UnkCountedResource*>(GetDefaultAllocator()->Allocate(type->m_size, 8, flags));
+        resource = static_cast<base::core::CAsset*>(GetDefaultAllocator()->Allocate(type->m_size, 8, flags));
         if (resource) {
             reinterpret_cast<void (*)(void*)>(type->m_construct)(resource);
             if (fn_71000171a0(resource, reinterpret_cast<const char*>(key), &request)) {

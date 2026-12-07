@@ -1,7 +1,7 @@
 // Unit 2661 (tools/tu_map.py, hint CCutscene::CTunableCutscene): the destructor matching fn_71010673fc: unloads
 // the stream (fn_710106838c), drops its clips, its render items, its resource and its models' paths, then
 // destroys its members in reverse order and leaves the counted media base. Names and layouts are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkBufferStringPool.h"
@@ -64,7 +64,7 @@ struct UnkCutsceneStream_l067f90 {
     u32 ref_count;  // 0x8
     u8 pad_0xc[4];
     UnkRecord_lc8c338 record;  // 0x10
-    UnkCountedResource* resource;      // 0x120
+    base::core::CAsset* resource;      // 0x120
     CRntVector<UnkCutsceneItem_l067f90> items;  // 0x128
     CRntVector<UnkCutsceneClip_l067f90> clips;  // 0x150
     u64 field_0x178;
@@ -93,7 +93,7 @@ static inline UnkModelManager* ModelManager() {
     return manager;
 }
 
-static inline void ReleaseResource(UnkCountedResource* resource) {
+static inline void ReleaseResource(base::core::CAsset* resource) {
     if (--resource->ref_count == 0)
         fn_710001737c(resource);
 }
@@ -103,7 +103,7 @@ void fn_7101067f90(UnkCutsceneStream_l067f90* self) {
     fn_710106838c(self);
     self->clips.Clear();
     self->items.Clear();
-    if (UnkCountedResource* resource = self->resource) {
+    if (base::core::CAsset* resource = self->resource) {
         ReleaseResource(resource);
         self->resource = nullptr;
     }
@@ -120,7 +120,7 @@ void fn_7101067f90(UnkCutsceneStream_l067f90* self) {
     fn_710070d38c(reinterpret_cast<UnkUnit1134Object_b49a3*>(self->bone_filter));
     self->clips.Free();
     self->items.Free();
-    if (UnkCountedResource* resource = self->resource)
+    if (base::core::CAsset* resource = self->resource)
         ReleaseResource(resource);
     self->record.~UnkRecord_lc8c338();
     self->vtable = reinterpret_cast<void**>(g_unk_7101a203f8 + 0x10);

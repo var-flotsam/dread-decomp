@@ -1,28 +1,28 @@
 // navmesh::CNavMeshGenerator's unit: a copy of the resource-reference array Reserve in
 // src/game/CAnimationComponent/CAnimationComponent_b52.cpp (fn_710117c2e4): grows the array to
 // `capacity` elements, moving each counted reference and releasing the old one. Names are placeholders.
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntVector.h"
 #include "types.h"
 
 // A counted reference whose move constructor starts empty and takes a new reference to the other's resource.
 struct UnkNavResRef_b64a2 {
-    UnkCountedResource* ptr;
+    base::core::CAsset* ptr;
 
     UnkNavResRef_b64a2(UnkNavResRef_b64a2&& other) {
         ptr = nullptr;
         if (ptr != other.ptr) {
-            UnkCountedResource* p = other.ptr;
+            base::core::CAsset* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            UnkCountedResource* old = ptr;
+            base::core::CAsset* old = ptr;
             if (old && --old->ref_count == 0)
                 fn_710001737c(old);
             ptr = p;
         }
     }
     ~UnkNavResRef_b64a2() {
-        UnkCountedResource* p = ptr;
+        base::core::CAsset* p = ptr;
         if (p && --p->ref_count == 0)
             fn_710001737c(p);
     }

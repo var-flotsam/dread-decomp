@@ -5,7 +5,7 @@
 // (null without an object); `out` gets the object. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CStrId.h"
 #include "game/UnkRenderManager.h"
@@ -17,11 +17,11 @@
 void fn_71001fae8c(void* sub, const base::global::CStrId* name);
 
 // A counted reference to a resource, set as base::core::CAssetLink's (src/base/core/CAssetLink.cpp).
-static inline void SetCountedRef(UnkCountedResource*& ref, UnkCountedResource* res) {
+static inline void SetCountedRef(base::core::CAsset*& ref, base::core::CAsset* res) {
     if (ref != res) {
         if (res)
             ++res->ref_count;
-        UnkCountedResource* old = ref;
+        base::core::CAsset* old = ref;
         if (old && --old->ref_count == 0)
             fn_710001737c(old);
         ref = res;
@@ -51,14 +51,14 @@ struct UnkEffectSub_9930 {
     virtual void vf_0x90();
 
     u8 pad_0x8[0x70];
-    UnkCountedResource* resource;  // 0x78
+    base::core::CAsset* resource;  // 0x78
 };
 
 struct UnkEffect_9930 {
     void** vtable;
     u32 flags;  // 0x8
     u32 tag;    // 0xc
-    UnkCountedResource* resource;  // 0x10
+    base::core::CAsset* resource;  // 0x10
     UnkEffect_9930* self;          // 0x18
     alignas(8) u8 sub[0x108];      // 0x20
     u64 field_0x128;
@@ -75,7 +75,7 @@ using UnkEffectSet_9930 = base::global::CRntDictionary<u64, u64>;
 
 void* fn_7100149930(UnkRenderPool* pool, void* a, UnkSceneObject** out, base::global::CStrId* name) {
     UnkEffectSet_9930* set = reinterpret_cast<UnkEffectSet_9930*>(pool);
-    UnkCountedResource* resource = static_cast<UnkCountedResource*>(a);
+    base::core::CAsset* resource = static_cast<base::core::CAsset*>(a);
     UnkEffect_9930* effect = static_cast<UnkEffect_9930*>(AllocateObject(sizeof(UnkEffect_9930), 0x38));
     effect->flags = 0xff09f000;
     effect->tag = 0x600d600d;

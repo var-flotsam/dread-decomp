@@ -2,7 +2,7 @@
 // a reference-counted object pointer is shared, everything else is copied.
 #include <new>
 
-#include "base/UnkCountedResource.h"
+#include "base/core/CAsset.h"
 #include "base/global/CStrId.h"
 #include "types.h"
 
@@ -25,7 +25,7 @@ struct UnkId_710071faf4 {
 using UnkStrId_710071faf4 = UnkId_710071faf4<&g_string_pool>;
 using UnkPathId_710071faf4 = UnkId_710071faf4<&g_file_path_pool>;
 
-// The resource of base/UnkCountedResource.h, seen with a plain count: the increment may alias
+// The resource of base/core/CAsset.h, seen with a plain count: the increment may alias
 // anything (the original reloads the pointer it is about to replace after it), the decrement is
 // a plain access (through the header's union member the function no longer matches), so the
 // pointer is cast for the free.
@@ -41,7 +41,7 @@ struct UnkRef_710071faf4 {
         if (UnkShared_710071faf4* p = other.ptr) {
             ++*reinterpret_cast<UnkAliasS32_710071faf4*>(&p->ref_count);
             if (auto* held = ptr; held && --held->ref_count == 0)
-                fn_710001737c(reinterpret_cast<UnkCountedResource*>(held));
+                fn_710001737c(reinterpret_cast<base::core::CAsset*>(held));
             ptr = p;
         }
     }
