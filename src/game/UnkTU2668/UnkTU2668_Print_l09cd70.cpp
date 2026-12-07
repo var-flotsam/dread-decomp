@@ -3,9 +3,8 @@
 #include <cstdarg>
 
 #include "base/UnkFormat.h"
+#include "game/UnkTU2668.h"
 #include "types.h"
-
-s32 fn_710109d450(const char* format, ...);
 
 void fn_710109cd70(const char* format, ...) {
     char buffer[0x200];

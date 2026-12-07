@@ -5,9 +5,8 @@
 
 #include "base/global/CRntVector.h"
 #include "game/CBehaviorTreeAIComponent.h"
+#include "game/UnkTU1102.h"
 #include "types.h"
-
-extern void* g_unk_7101a6a1c8[];
 
 struct UnkArray_l6ebb80 {
     void* data = nullptr;

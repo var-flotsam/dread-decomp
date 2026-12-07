@@ -1,10 +1,9 @@
 // CCharClassEmmyValveComponent's unit: constructor of the component; base ctor, three value holders, a sub-object,
 // then a virtual call. Names and layouts are placeholders.
+#include "game/CCharClassEmmyValveComponent.h"
 #include "game/CComponent.h"
 #include "types.h"
 
-extern char g_unk_7101a70560[];
-extern char g_unk_7101a707e0[];
 extern void* g_unk_7101a70730[];
 void fn_71007b44ac(void* self);
 

@@ -20,9 +20,7 @@ struct UnkRes_ec1138 {
     void* first;   // 0x8
     void* second;  // 0x10
     u8 pad_0x18[0x3c];
-    union {
-        s32 ref_count;  // 0x54
-    };
+    s32 ref_count;  // 0x54
 };
 
 struct UnkResNode_ec1138 {
@@ -32,9 +30,7 @@ struct UnkResNode_ec1138 {
 };
 
 struct UnkGroupUse_ec1138 {
-    union {
-        s32 uses;  // 0x0
-    };
+    s32 uses;  // 0x0
     u32 pad_0x4;
     UnkResId_ec1138* id;  // 0x8
 };
