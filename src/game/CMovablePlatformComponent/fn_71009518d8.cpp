@@ -10,6 +10,7 @@
 #include "game/CCharacterMovement.h"
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkOffset_d5925c.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU365.h"
@@ -166,14 +167,6 @@ static inline UnkShapeTester_A5_b68* Tester() {
     }
     return t;
 }
-
-// The sweep offset as the pair test takes it: a copy of the caller's, passed by value (in memory: its
-// copy is user-written).
-struct UnkOffset_d5925c {
-    f32 x, y;
-    explicit UnkOffset_d5925c(const CVector2D& v) : x(v.x), y(v.y) {}
-    UnkOffset_d5925c(const UnkOffset_d5925c& o) : x(o.x), y(o.y) {}
-};
 
 // The pair test of the two shapes at their transforms, the first one moved by `offset`.
 static inline UnkColliderResult Sweep(UnkShapeTester_A5_b68* tester, UnkShape* a, UnkMatrix44* ta, UnkShape* b,
