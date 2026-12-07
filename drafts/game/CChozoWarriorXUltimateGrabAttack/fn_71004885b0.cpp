@@ -25,14 +25,14 @@ f32 CChozoWarriorAIComponent_GetOffsetPathStartX(UnkChozoWarriorAI_b66a2* self);
 // What the function fills: whether it is set, then eight points and directions.
 struct UnkUltimateGrabPoints_l4885b0 {
     bool valid;
-    UnkVec3f origin;   // 0x4
-    UnkVec3f start;    // 0x10
-    UnkVec3f ground;   // 0x1c
-    UnkVec3f base;     // 0x28
-    UnkVec3f grab;     // 0x34
-    UnkVec3f back;     // 0x40
-    UnkVec3f hold;     // 0x4c
-    UnkVec3f forward;  // 0x58
+    base::math::Vector3 origin;   // 0x4
+    base::math::Vector3 start;    // 0x10
+    base::math::Vector3 ground;   // 0x1c
+    base::math::Vector3 base;     // 0x28
+    base::math::Vector3 grab;     // 0x34
+    base::math::Vector3 back;     // 0x40
+    base::math::Vector3 hold;     // 0x4c
+    base::math::Vector3 forward;  // 0x58
 };
 static_assert(__builtin_offsetof(UnkUltimateGrabPoints_l4885b0, forward) == 0x58,
               "UnkUltimateGrabPoints_l4885b0 layout");
@@ -124,12 +124,12 @@ static inline UnkUltimateGrabAI_l4885b0* WarriorXAI(UnkUltimateGrabAI_l4885b0* a
     return ai && fn_710009d50c(ai->vf_0x0(), fn_710048db44()) ? ai : nullptr;
 }
 
-static inline UnkVec3f Add(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::Vector3 Add(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-static inline UnkVec3f Scale(const UnkVec3f& v, f32 s) {
-    return UnkVec3f(v.x * s, v.y * s, v.z * s);
+static inline base::math::Vector3 Scale(const base::math::Vector3& v, f32 s) {
+    return base::math::Vector3(v.x * s, v.y * s, v.z * s);
 }
 
 static inline f32 PosX(const UnkUltimateGrabActor_l4885b0* actor) {
@@ -171,31 +171,31 @@ void fn_71004885b0(UnkUltimateGrabAttack_l4885b0* self, UnkUltimateGrabPoints_l4
 
     const UnkUltimateGrabTunable_l4885b0& tunable =
         reinterpret_cast<const UnkUltimateGrabTunable_l4885b0&>(g_unk_71726ce7d0);
-    const UnkVec3f offset(0.0f, 0.0f, 0.0f);
-    UnkVec3f grab = target->xform.GetTranslation();
+    const base::math::Vector3 offset(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 grab = target->xform.GetTranslation();
     f32 start_x, start_y, start_z;
-    UnkVec3f back;
-    UnkVec3f forward;
+    base::math::Vector3 back;
+    base::math::Vector3 forward;
     if (side >= 0.0f) {
         grab.x = CChozoWarriorAIComponent_GetOffsetPathStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) + tunable.edge_offset;
         out->grab = Add(grab, offset);
         start_y = target->xform.m[1][3];
         start_z = target->xform.m[2][3];
         start_x = CChozoWarriorAIComponent_GetOffsetPathEndX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) - tunable.edge_offset;
-        back = UnkVec3f(1.0f, 0.0f, 0.0f);
-        forward = UnkVec3f(-1.0f, 0.0f, 0.0f);
+        back = base::math::Vector3(1.0f, 0.0f, 0.0f);
+        forward = base::math::Vector3(-1.0f, 0.0f, 0.0f);
     } else {
         grab.x = CChozoWarriorAIComponent_GetOffsetPathEndX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) - tunable.edge_offset;
         out->grab = Add(grab, offset);
         start_y = target->xform.m[1][3];
         start_z = target->xform.m[2][3];
         start_x = CChozoWarriorAIComponent_GetOffsetPathStartX(reinterpret_cast<UnkChozoWarriorAI_b66a2*>(ai)) + tunable.edge_offset;
-        back = UnkVec3f(-1.0f, 0.0f, 0.0f);
-        forward = UnkVec3f(1.0f, 0.0f, 0.0f);
+        back = base::math::Vector3(-1.0f, 0.0f, 0.0f);
+        forward = base::math::Vector3(1.0f, 0.0f, 0.0f);
     }
     out->back = back;
     out->valid = true;
-    UnkVec3f origin = Add(UnkVec3f(start_x, start_y, start_z), offset);
+    base::math::Vector3 origin = Add(base::math::Vector3(start_x, start_y, start_z), offset);
     out->origin = origin;
     out->start = origin;
     out->base = origin;
@@ -211,11 +211,11 @@ void fn_71004885b0(UnkUltimateGrabAttack_l4885b0* self, UnkUltimateGrabPoints_l4
         return;
 
     const f32* p = &hit.points[0].x;
-    out->ground = UnkVec3f(p[0], p[1], p[2]);
+    out->ground = base::math::Vector3(p[0], p[1], p[2]);
     out->base = out->ground;
 
     f32 owner_height = fn_7100977c88(tracked, collider);
     f32 player_height = fn_7100977c88(player_tracked, player_collider);
-    out->hold = Add(out->base, UnkVec3f(0.0f, owner_height, 0.0f));
-    out->grab = Add(Add(out->base, UnkVec3f(0.0f, player_height, 0.0f)), Scale(out->forward, reach));
+    out->hold = Add(out->base, base::math::Vector3(0.0f, owner_height, 0.0f));
+    out->grab = Add(Add(out->base, base::math::Vector3(0.0f, player_height, 0.0f)), Scale(out->forward, reach));
 }

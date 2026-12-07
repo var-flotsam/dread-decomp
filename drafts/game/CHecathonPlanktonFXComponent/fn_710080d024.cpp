@@ -89,7 +89,7 @@ static_assert(__builtin_offsetof(UnkPlanktonFX_l80d024, intensity) == 0x1294, "l
 static_assert(__builtin_offsetof(UnkPlanktonFX_l80d024, field_0x12c8) == 0x12c8, "layout");
 
 void fn_710080d024(UnkPlanktonFX_l80d024* self) {
-    const UnkVec3f& zero = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+    const base::math::Vector3& zero = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
     for (u64 i = 0; i < 10; ++i) {
         for (u64 j = 0; j < 17; ++j) {
             base::math::Matrix44 m = fn_71000791a8(zero, zero, zero);

@@ -16,8 +16,8 @@ struct UnkGeneratorTarget_ovb0120;
 struct UnkElectricGeneratorUpd_ovb0120;
 struct UnkStartPointSaver_l16c388;
 
-bool fn_710116c388(UnkStartPointSaver_l16c388* self, const char* const& a, const UnkVec3f* position,
-                   const UnkVec3f* angle, bool flag);
+bool fn_710116c388(UnkStartPointSaver_l16c388* self, const char* const& a, const base::math::Vector3* position,
+                   const base::math::Vector3* angle, bool flag);
 
 // The actor's name, with a count of its reads.
 struct UnkThermalName_la92e58 {
@@ -53,24 +53,24 @@ static_assert(__builtin_offsetof(UnkThermalDevice_la92e58, checkpoint) == 0x59c,
 
 // Saves the player's place relative to the actor as a checkpoint, 166.5 units further along x.
 static void SaveCheckpoint(UnkThermalDevice_la92e58* self, UnkStartPointSaver_l16c388* target) {
-    UnkVec3f from = Player()->xform.GetTranslation();
-    UnkVec3f to = self->actor->xform.GetTranslation();
-    UnkVec3f offset(from.x - to.x, from.y - to.y, from.z - to.z);
+    base::math::Vector3 from = Player()->xform.GetTranslation();
+    base::math::Vector3 to = self->actor->xform.GetTranslation();
+    base::math::Vector3 offset(from.x - to.x, from.y - to.y, from.z - to.z);
     f32 a = Player()->xform.GetAngle().y;
     f32 b = self->actor->xform.GetAngle().y;
-    UnkVec3f angle(0.0f, a - b, 0.0f);
+    base::math::Vector3 angle(0.0f, a - b, 0.0f);
     offset.x -= 166.5f;
     fn_710116c388(target, self->actor->Name(), &offset, &angle, true);
 }
 
 // Places the target at the player's place relative to the actor.
 static void Place(UnkThermalDevice_la92e58* self, UnkGeneratorTarget_ovb0120* target) {
-    UnkVec3f from = Player()->xform.GetTranslation();
-    UnkVec3f to = self->actor->xform.GetTranslation();
-    UnkVec3f offset(from.x - to.x, from.y - to.y, from.z - to.z);
+    base::math::Vector3 from = Player()->xform.GetTranslation();
+    base::math::Vector3 to = self->actor->xform.GetTranslation();
+    base::math::Vector3 offset(from.x - to.x, from.y - to.y, from.z - to.z);
     f32 a = Player()->xform.GetAngle().y;
     f32 b = self->actor->xform.GetAngle().y;
-    UnkVec3f angle(0.0f, a - b, 0.0f);
+    base::math::Vector3 angle(0.0f, a - b, 0.0f);
     fn_710116c128(target, &offset, &angle, true);
 }
 

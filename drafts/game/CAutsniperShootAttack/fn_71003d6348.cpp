@@ -13,7 +13,7 @@
 
 using base::reflection::ReflectedObject;
 
-void fn_7100208fa4(UnkXformNode* self, const UnkVec3f* v);
+void fn_7100208fa4(UnkXformNode* self, const base::math::Vector3* v);
 
 // As src/game/CAutsniperShootAttack/CAutsniperShootAttack_Modes_ovb0122.cpp spells them.
 struct UnkSound;
@@ -122,7 +122,7 @@ void fn_71003d6348(UnkSniperShootAttack_l3d6348* self, f32 dt) {
         UnkSniperPart_l3d6348* part = reinterpret_cast<UnkSniperPart_l3d6348*>(fn_7101152b90(fx, 0x8d42b5ae61e25fcaull));
         if (part)
             part = fn_710114e680(reinterpret_cast<UnkObject*>(fx), part->kind) ? part : nullptr;
-        UnkVec3f v(scale, scale, scale);
+        base::math::Vector3 v(scale, scale, scale);
         fn_7100207be8(&part->node, &v);
         fx = self->owner->fx;
     }
@@ -132,7 +132,7 @@ void fn_71003d6348(UnkSniperShootAttack_l3d6348* self, f32 dt) {
     if (fx) {
         UnkSniperPart_l3d6348* part = reinterpret_cast<UnkSniperPart_l3d6348*>(fn_7101152b90(fx, 0xb79a735ccb508b0eull));
         if (part && fn_710114e668(reinterpret_cast<UnkObject*>(fx), part->kind)) {
-            UnkVec3f v(alpha, alpha, alpha);
+            base::math::Vector3 v(alpha, alpha, alpha);
             fn_7100208fa4(&part->node, &v);
         }
     }

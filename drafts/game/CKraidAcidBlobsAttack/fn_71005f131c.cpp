@@ -78,7 +78,7 @@ struct UnkAcidBlobMovement_l5f131c {
     u8 pad_0x8[0x8];
     ReflectedObject* charclass;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f dir;  // 0x40
+    base::math::Vector3 dir;  // 0x40
     u8 pad_0x4c[0x30];
     f32 speed;  // 0x7c
     u8 pad_0x80[0x88];
@@ -104,7 +104,7 @@ UnkAcidBlobMovement_l5f131c* fn_71005f190c(UnkActor* actor);  // the blob's "MOV
 void fn_7100604cb8(UnkAcidBlobMovement_l5f131c* movement);
 
 extern char g_unk_710164a130[];  // the model point the blobs leave from
-extern const UnkVec3f g_unk_710164a138 __attribute__((visibility("hidden")));  // a big blob's turn
+extern const base::math::Vector3 g_unk_710164a138 __attribute__((visibility("hidden")));  // a big blob's turn
 extern CStrId g_unk_71726f2788 __attribute__((visibility("hidden")));       // the small blob's actor
 extern CStrId g_unk_71726f2790 __attribute__((visibility("hidden")));       // the big blob's actor
 
@@ -124,8 +124,8 @@ inline UnkActor* SpawnBlob(CStrId& id, UnkAcidBlobType_l5f131c& type) {
                                                      nullptr));
 }
 
-inline void SetBlobAngle(UnkActor* blob, const UnkVec3f* angle, bool flag) {
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(blob->vtable[0xd8 / 8])(blob, angle, flag);
+inline void SetBlobAngle(UnkActor* blob, const base::math::Vector3* angle, bool flag) {
+    reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(blob->vtable[0xd8 / 8])(blob, angle, flag);
 }
 
 static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kraid) {
@@ -159,14 +159,14 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
 
     // Where the blob leaves from: the model's point when it has one, else the owner's position.
     UnkActor* owner = self->owner;
-    UnkVec3f from(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 from(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     base::math::Matrix44 point = {};
     point.m[15] = 1.0f;
     point.m[10] = 1.0f;
     point.m[5] = 1.0f;
     point.m[0] = 1.0f;
     if (fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), g_unk_710164a130, &point, 0))
-        from = UnkVec3f(point.m[3], point.m[7], point.m[11]);
+        from = base::math::Vector3(point.m[3], point.m[7], point.m[11]);
 
     // Where it lands: a step of 100 per pattern distance, or at the target.
     f32 base_height = kraid->field_0x14ce4;
@@ -196,7 +196,7 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
     f32 c = cosf(angle);
     f32 launch = sqrtf(fabsf(num / (c * (c * (rise * -2.0f)))));
 
-    UnkVec3f dir = RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), angle);
+    base::math::Vector3 dir = RotateVec3AboutZ(base::math::Vector3(1.0f, 0.0f, 0.0f), angle);
     if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(owner->field_0x38)).m[2] < 0.0f)
         dir.x = -dir.x;
     f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
@@ -205,7 +205,7 @@ static void LaunchNext(UnkAcidBlobsAttack_l5f131c* self, UnkKraidAI_l5f131c* kra
     dir.z *= inv;
 
     blob->vf_0xd0(&from, true);
-    UnkVec3f turn = fn_710007a7f0(dir);
+    base::math::Vector3 turn = fn_710007a7f0(dir);
     SetBlobAngle(blob, &turn, true);
     movement->field_0x570 = 0;
     if (entry->big) {

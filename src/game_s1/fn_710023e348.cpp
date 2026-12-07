@@ -9,7 +9,7 @@ using base::reflection::UnkReflValue;
 
 UnkReflValue fn_710023e348(void*, char* obj) {
     Transform* x = reinterpret_cast<Transform*>(*reinterpret_cast<char**>(obj + 8) + 0x38);
-    UnkVec3f value = x->GetAngle();
+    base::math::Vector3 value = x->GetAngle();
     const base::reflection::CType* type = base::reflection::ValueType<base::math::CVector3D>();
     UnkReflValue r;
     r.kind = 2;

@@ -103,8 +103,8 @@ struct UnkGroundMovement_l0cca60 {
     u8 pad_0x850[0x17a0 - 0x850];
     UnkGroundSub_l0cca60 sub;  // 0x17a0
 
-    UnkVec3f StateDir() {
-        return reinterpret_cast<UnkVec3f (*)(UnkGroundState_l0cca60*)>(state->vtable[0xb0 / 8])(state);
+    base::math::Vector3 StateDir() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkGroundState_l0cca60*)>(state->vtable[0xb0 / 8])(state);
     }
     UnkCharacterMovement* Character() {
         return reinterpret_cast<UnkCharacterMovement* (*)(UnkGroundMovement_l0cca60*)>(vtable[0x2a8 / 8])(this);
@@ -152,7 +152,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
     dir.z = 0.0f;
     bool grounded = false;
     if (self->state) {
-        UnkVec3f d = self->StateDir();
+        base::math::Vector3 d = self->StateDir();
         dir.x = d.x;
         dir.y = d.y;
         dir.z = d.z;
@@ -243,7 +243,7 @@ void fn_71010cca60(UnkGroundMovement_l0cca60* self) {
             fn_71002b6094(payload);
         }
     } else if (UnkCharacterMovement* character = self->Character()) {
-        UnkVec3f pos(self->actor->transform[0][3], self->actor->transform[1][3], self->actor->transform[2][3]);
+        base::math::Vector3 pos(self->actor->transform[0][3], self->actor->transform[1][3], self->actor->transform[2][3]);
         if (fn_7100977e50(character, 1.0f, 10.0f, 3.4028235e38f, 0.0f, self->collision_mask,
                           reinterpret_cast<const CVector3D*>(&pos), nullptr, reinterpret_cast<UnkCollisionHit*>(&hit),
                           &dir)) {

@@ -24,9 +24,9 @@ struct UnkAnimTrack_b67a1;
 void EvaluateAnimTrackMatrixAtTime(base::math::Matrix44* out, const UnkAnimTrack_b67a1* track, f32 t) {
     UnkChannelSet_ovb0262p* self = const_cast<UnkChannelSet_ovb0262p*>(reinterpret_cast<const UnkChannelSet_ovb0262p*>(track));
     base::math::Matrix44 m;
-    UnkVec3f translation(Channel(self, 0, t), Channel(self, 1, t), Channel(self, 2, t));
-    UnkVec3f angle(Channel(self, 3, t), Channel(self, 4, t), Channel(self, 5, t));
-    UnkVec3f scale(Channel(self, 6, t), Channel(self, 7, t), Channel(self, 8, t));
+    base::math::Vector3 translation(Channel(self, 0, t), Channel(self, 1, t), Channel(self, 2, t));
+    base::math::Vector3 angle(Channel(self, 3, t), Channel(self, 4, t), Channel(self, 5, t));
+    base::math::Vector3 scale(Channel(self, 6, t), Channel(self, 7, t), Channel(self, 8, t));
     new (&m) base::math::Matrix44(fn_71000791a8(translation, angle, scale));
     base::math::CopyMatrix(out, m);
 }

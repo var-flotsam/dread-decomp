@@ -24,7 +24,7 @@
 using base::reflection::ReflectedObject;
 
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
-UnkVec3f RotateVec3ByAngles(const UnkVec3f& v, const base::math::Matrix44& m);
+base::math::Vector3 RotateVec3ByAngles(const base::math::Vector3& v, const base::math::Matrix44& m);
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 
 struct UnkMatrix44_7100078c9c {
@@ -32,9 +32,9 @@ struct UnkMatrix44_7100078c9c {
 };
 
 // Directions in the owner's frame (turned by its angles) and the origin of the basis built from them.
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164cfb8;  // forward
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164cfd0;  // up
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164cfc4;  // origin
+__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164cfb8;  // forward
+__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164cfd0;  // up
+__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164cfc4;  // origin
 
 struct UnkHitObj_l134718 {
     virtual void vf_0x0();
@@ -100,7 +100,7 @@ struct UnkSweepOffset_l134718 {
     base::math::CVector2D v;
 
     // From one point to another.
-    UnkSweepOffset_l134718(const UnkVec3f& from, const UnkVec3f& to) {
+    UnkSweepOffset_l134718(const base::math::Vector3& from, const base::math::Vector3& to) {
         base::math::CVector3D offset = {to.x - from.x, to.y - from.y, to.z - from.z};
         fn_710007b430(&v, &offset);
     }
@@ -165,8 +165,8 @@ struct UnkTurnProbe_l134718 {
 
 struct UnkTurnMovement_l134718 {
     virtual void vf_0x0();
-    UnkTurnProbe_l134718 vf_0x198(const UnkVec3f* pos, void* a, void* b, f32 range) {
-        return reinterpret_cast<UnkTurnProbe_l134718 (*)(UnkTurnMovement_l134718*, const UnkVec3f*, void*, void*,
+    UnkTurnProbe_l134718 vf_0x198(const base::math::Vector3* pos, void* a, void* b, f32 range) {
+        return reinterpret_cast<UnkTurnProbe_l134718 (*)(UnkTurnMovement_l134718*, const base::math::Vector3*, void*, void*,
                                                          f32)>((*reinterpret_cast<void***>(this))[0x198 / 8])(
             this, pos, a, b, range);
     }
@@ -228,14 +228,14 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
         return;
 
     UnkTurnOwner_l134718* owner = self->owner;
-    UnkVec3f pos = owner->xform.GetTranslation();
-    UnkVec3f angle = owner->xform.GetAngle();
-    UnkVec3f forward = RotateVec3ByAngles(g_unk_710164cfb8, *reinterpret_cast<const base::math::Matrix44*>(&angle));
-    UnkVec3f moved = pos;
-    UnkVec3f turned;
+    base::math::Vector3 pos = owner->xform.GetTranslation();
+    base::math::Vector3 angle = owner->xform.GetAngle();
+    base::math::Vector3 forward = RotateVec3ByAngles(g_unk_710164cfb8, *reinterpret_cast<const base::math::Matrix44*>(&angle));
+    base::math::Vector3 moved = pos;
+    base::math::Vector3 turned;
     if (hit) {
         // Sideways along the hit, upright.
-        turned = UnkVec3f(0.0f, forward.x < 0.0f ? -1.5707964f : 1.5707964f, 0.0f);
+        turned = base::math::Vector3(0.0f, forward.x < 0.0f ? -1.5707964f : 1.5707964f, 0.0f);
         if (hit->to_target_height) {
             if (target->movement)
                 target->movement->vf_0x198(&moved, nullptr, nullptr, 1000.0f);
@@ -253,7 +253,7 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
         turned = angle;
         UnkTurnVec_l134718 fwd(forward.x, forward.y, 0.0f);
         if (fwd.LengthSq() > 1.1920929e-07f) {
-            UnkVec3f up3 = RotateVec3ByAngles(g_unk_710164cfd0, *reinterpret_cast<const base::math::Matrix44*>(&angle));
+            base::math::Vector3 up3 = RotateVec3ByAngles(g_unk_710164cfd0, *reinterpret_cast<const base::math::Matrix44*>(&angle));
             UnkTurnVec_l134718 up(up3.x, up3.y, 0.0f);
             if (up.LengthSq() != 0.0f) {
                 UnkTurnVec_l134718 f = fwd.Normalized();
@@ -286,7 +286,7 @@ void fn_7101134718(UnkAIAttackComponent_l134718* self, UnkTurnTarget_l134718* ta
                         // Stops short of the hit.
                         UnkTurnVec_l134718 step = UnkTurnVec_l134718(sweep.v.x, sweep.v.y, 0.0f) *
                                                   sweep_hit.hit.fraction * 0.9f;
-                        moved = UnkVec3f(pos.x + step.x, pos.y + step.y, pos.z + step.z);
+                        moved = base::math::Vector3(pos.x + step.x, pos.y + step.y, pos.z + step.z);
                     }
                 }
             }

@@ -16,7 +16,7 @@ struct UnkOwner_710016fa84;
 struct UnkQuadVertex_188220 {
     f32 pos[3];
     f32 uv[2];
-    UnkVec3f color;
+    base::math::Vector3 color;
     u32 alpha;
 };
 static_assert(sizeof(UnkQuadVertex_188220) == 0x24, "");
@@ -38,9 +38,9 @@ struct UnkEmitter_188220 {
     f32 field_0xf0;
     f32 field_0xf4;
     u8 pad_0xf8[0x48];
-    UnkVec3f defaultColor;
+    base::math::Vector3 defaultColor;
     u8 pad_0x14c[4];
-    UnkVec3f* colors;
+    base::math::Vector3* colors;
     u8 pad_0x158[0x10];
     u32 defaultAlpha;
     u8 pad_0x16c[4];
@@ -83,7 +83,7 @@ inline const T& PerParticle(const T* values, const T& fallback, u32 index) {
     return values != nullptr ? values[index] : fallback;
 }
 
-void fn_7100188220(UnkEmitter_188220* self, const UnkVec3f* dir) {
+void fn_7100188220(UnkEmitter_188220* self, const base::math::Vector3* dir) {
     UnkQuadVertex_188220* out = (UnkQuadVertex_188220*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 1.0f;
@@ -93,7 +93,7 @@ void fn_7100188220(UnkEmitter_188220* self, const UnkVec3f* dir) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f up = *dir;
+    base::math::Vector3 up = *dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->matrix, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);
@@ -144,7 +144,7 @@ void fn_7100188220(UnkEmitter_188220* self, const UnkVec3f* dir) {
         out[3].pos[0] = p3.x + p.x;
         out[3].pos[1] = p3.y + p.y;
         out[3].pos[2] = p3.z + p.z;
-        UnkVec3f color = self->defaultColor;
+        base::math::Vector3 color = self->defaultColor;
         out[0].color = color;
         out[1].color = color;
         out[2].color = color;

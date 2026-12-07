@@ -26,8 +26,8 @@ struct UnkMagmaBallDef {
 
 // What the shot sent back carries (+0x3b4 of the movement).
 struct UnkMagmaBallShot {
-    UnkVec3f pos;  // 0x0
-    UnkVec3f dir;  // 0xc
+    base::math::Vector3 pos;  // 0x0
+    base::math::Vector3 dir;  // 0xc
     f32 field_0x18;
     f32 field_0x1c;
     f32 field_0x20;
@@ -41,7 +41,7 @@ struct UnkVulkranMagmaBallVtbl {
     void* slots[0x2a8 / 8];
     void (*vf_0x2a8)(UnkVulkranMagmaBall* self, UnkActor* other, void* info);
     void* slots_0x2b0[(0x338 - 0x2b0) / 8];
-    void (*vf_0x338)(UnkVulkranMagmaBall* self, UnkMagmaBallShot* shot, const UnkVec3f* angles,
+    void (*vf_0x338)(UnkVulkranMagmaBall* self, UnkMagmaBallShot* shot, const base::math::Vector3* angles,
                      const char* kind, base::global::CFilePathStrId* path);
 };
 

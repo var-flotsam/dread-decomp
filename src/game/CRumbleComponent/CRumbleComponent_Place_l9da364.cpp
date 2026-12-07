@@ -50,7 +50,7 @@ void CRumbleComponent_UpdateRumblePositions(UnkRumbleComponent_l9da364* self) {
     for (UnkRumbleEntry_ovb0083 *it = self->entries.data, *end = it + self->entries.count; it != end; ++it) {
         if (!it->restart)
             continue;
-        UnkVec3f point(0.0f, 0.0f, 0.0f);
+        base::math::Vector3 point(0.0f, 0.0f, 0.0f);
         void* target = self->owner->field_0x228;
         bool found = false;
         // The name gives a point of its own when it is set and is neither of two ids of the table.
@@ -63,7 +63,7 @@ void CRumbleComponent_UpdateRumblePositions(UnkRumbleComponent_l9da364* self) {
             it->field_0x24 = point;
         } else {
             UnkRumbleOwner_l9da364* owner = self->owner;
-            it->field_0x24 = UnkVec3f(owner->x, owner->y, owner->z);
+            it->field_0x24 = base::math::Vector3(owner->x, owner->y, owner->z);
         }
         if (void* rumble = it->Get())
             fn_7100072484(static_cast<char*>(rumble), reinterpret_cast<char*>(&it->field_0x24));

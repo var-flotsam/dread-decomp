@@ -116,7 +116,7 @@ struct UnkMorphBall_l94c19c {
     UnkCollider_l94c19c* override_collider;  // 0x3c0
     u32 mask;  // 0x3c8
     u8 pad_0x3cc[0x6e8 - 0x3cc];
-    UnkVec3f field_0x6e8;
+    base::math::Vector3 field_0x6e8;
     u8 pad_0x6f4[0x2288 - 0x6f4];
     u32 state;  // 0x2288
     u8 pad_0x228c[0x22b4 - 0x228c];
@@ -141,7 +141,7 @@ static_assert(__builtin_offsetof(UnkMorphBall_l94c19c, landed) == 0x2538, "");
 static_assert(__builtin_offsetof(UnkMorphBall_l94c19c, field_0x2634) == 0x2634, "");
 
 // Moves the ball to the hit the sweep found.
-void fn_710094c51c(UnkMorphBall_l94c19c* self, UnkCollisionHit_l94c19c* hit, UnkVec3f* position);
+void fn_710094c51c(UnkMorphBall_l94c19c* self, UnkCollisionHit_l94c19c* hit, base::math::Vector3* position);
 // The movement's base step.
 void fn_71010d8798(UnkMorphBall_l94c19c* self, void* a, void* b);
 
@@ -165,7 +165,7 @@ static inline bool Sweep(UnkTree* tree, u32 mask, UnkShape* shape, const UnkMatr
 
 // Sweeps the ball from the owner's position along its velocity and moves the owner to the hit.
 static inline void Land(UnkMorphBall_l94c19c* self) {
-    UnkVec3f position = self->owner->xform.GetTranslation();
+    base::math::Vector3 position = self->owner->xform.GetTranslation();
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     UnkTree* tree = collision ? static_cast<UnkTree*>(collision->field_0x820) : nullptr;
     base::math::CVector2D step;
@@ -226,7 +226,7 @@ static inline void Advance(UnkMorphBall_l94c19c* self, void* a, void* b) {
     self->direction = {0.0f, 0.0f, 0.0f, 0.0f};
     fn_710093fd88(reinterpret_cast<UnkMorphBall_fd88*>(self), reinterpret_cast<const u32*>(&self->direction),
                   self->field_0x58, 0.0f);
-    self->field_0x6e8 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    self->field_0x6e8 = base::math::Vector3(0.0f, 0.0f, 0.0f);
     fn_71010d8798(self, a, b);
     self->field_0x2634[0] = 0.0f;
     self->field_0x2634[1] = 0.0f;

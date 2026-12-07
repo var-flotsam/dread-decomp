@@ -8,4 +8,4 @@
 
 struct UnkSphereSource;
 // The source's centre and radius (the radius stays -1 when it has none).
-void fn_710019fc40(UnkSphereSource* self, UnkVec3f* center, f32* radius);
+void fn_710019fc40(UnkSphereSource* self, base::math::Vector3* center, f32* radius);

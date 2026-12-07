@@ -31,6 +31,6 @@ void fn_7100904c48(UnkPropertyArrays* self, u32 capacity);  // Reserve.
 extern void* g_unk_7101a80ae8[];
 extern base::reflection::CType g_unk_7172733a70;
 void CCharClassLiquidPoolComponent_ResetLevelAndSurfaceBox(UnkWaterPoolComponent_b0086* self);
-void fn_71009014a8(UnkLiquidPoolEnter_ovb0075* self, UnkVec3f pos);
+void fn_71009014a8(UnkLiquidPoolEnter_ovb0075* self, base::math::Vector3 pos);
 UnkLiquidPoolMover_ovb0075* fn_71009019bc(UnkLiquidPoolActor_ovb0075* actor);
 void* fn_7100901264(base::UnkKeyedArray<UnkKeyedValues_71009046bc, u64, UnkValue_0x10>* a, UnkValue_0x10* value);  // erases one entry

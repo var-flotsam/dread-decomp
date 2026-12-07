@@ -86,27 +86,27 @@ struct UnkSyncOwner_la21140 {
 
 struct UnkSyncBlockCamera_la21140 {
     u8 pad_0x0[0x74];
-    UnkVec3f field_0x74;
+    base::math::Vector3 field_0x74;
     u8 pad_0x80[0x14];
     f32 field_0x94;
     u8 pad_0x98[0x18];
     UnkSyncOwner_la21140* owner;  // 0xb0
     u8 pad_0xb8[0x18c];
-    UnkVec3f target;  // 0x244
+    base::math::Vector3 target;  // 0x244
     u8 pad_0x250[8];
     f32 distance;  // 0x258
     u8 pad_0x25c[0x44];
     UnkSyncBlock_la21140* block;  // 0x2a0
-    UnkVec3f field_0x2a8;
+    base::math::Vector3 field_0x2a8;
     u8 pad_0x2b4[0x38];
-    UnkVec3f margin_back;   // 0x2ec
-    UnkVec3f margin_front;  // 0x2f8
+    base::math::Vector3 margin_back;   // 0x2ec
+    base::math::Vector3 margin_front;  // 0x2f8
     u8 pad_0x304[4];
     f32 min_distance;    // 0x308
     f32 y_offset;        // 0x30c
     f32 y_offset_scale;  // 0x310
     u8 pad_0x314[0x10];
-    UnkVec3f offset;  // 0x324
+    base::math::Vector3 offset;  // 0x324
 
     // The block's bounded part, if it has one.
     UnkSyncBounded_la21140* Bounded() {
@@ -132,8 +132,8 @@ void fn_7100a21140(UnkSyncBlockCamera_la21140* self) {
     f32 y = pos->y + player->center_y;
     f32 half_width = player->width * 0.5f;
     f32 half_height = player->height * 0.5f;
-    UnkVec3f back = player->xform.GetAngle().y < 0.0f ? self->margin_back : self->margin_front;
-    UnkVec3f front = player->xform.GetAngle().y < 0.0f ? self->margin_front : self->margin_back;
+    base::math::Vector3 back = player->xform.GetAngle().y < 0.0f ? self->margin_back : self->margin_front;
+    base::math::Vector3 front = player->xform.GetAngle().y < 0.0f ? self->margin_front : self->margin_back;
 
     UnkBox_la21140 frame;
     frame.min.x = (x - half_width) - back.x;
@@ -165,10 +165,10 @@ void fn_7100a21140(UnkSyncBlockCamera_la21140* self) {
     self->field_0x74 = self->field_0x2a8;
     self->distance = min_distance > distance && min_distance >= 0.0f ? min_distance : distance;
 
-    UnkVec3f translation = player->xform.GetTranslation();
-    self->offset = UnkVec3f(center_x - translation.x, center_y - translation.y, center_z - translation.z);
+    base::math::Vector3 translation = player->xform.GetTranslation();
+    self->offset = base::math::Vector3(center_x - translation.x, center_y - translation.y, center_z - translation.z);
     self->offset.y += self->y_offset;
-    UnkVec3f target = player->xform.GetTranslation();
+    base::math::Vector3 target = player->xform.GetTranslation();
     target.y = self->y_offset + target.y;
     self->target = target;
     self->y_offset *= self->y_offset_scale;

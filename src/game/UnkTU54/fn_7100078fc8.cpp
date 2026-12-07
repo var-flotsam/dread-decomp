@@ -6,7 +6,7 @@
 #include "types.h"
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-base::math::Matrix44 fn_7100078fc8(const UnkVec3f& angles) {
+base::math::Matrix44 fn_7100078fc8(const base::math::Vector3& angles) {
     base::math::Matrix44 r;
     f32 a = angles.x, b = angles.y, c = angles.z;
     f32 m0, m1, m2, m4, m5, m6, m8, m9, m10;

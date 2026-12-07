@@ -91,7 +91,7 @@ struct UnkXParasiteSelf_l6e83dc {
     u8 pad_0x1350[0x14f8 - 0x1350];
     f32 field_0x14f8;
     u8 pad_0x14fc[0x15c4 - 0x14fc];
-    UnkVec3f field_0x15c4;
+    base::math::Vector3 field_0x15c4;
     bool field_0x15d0;
     u8 pad_0x15d1[0x146c8 - 0x15d1];
     UnkXParasiteSpeed_l6e83dc* speed;  // 0x146c8
@@ -101,7 +101,7 @@ struct UnkXParasiteSelf_l6e83dc {
     u8 pad_0x146e8[4];
     bool field_0x146ec;
     u8 pad_0x146ed[3];
-    UnkVec3f motion;  // 0x146f0
+    base::math::Vector3 motion;  // 0x146f0
     f32 timer;  // 0x146fc
     u8 pad_0x14700[0xc];
     f32 timer_limit;  // 0x1470c
@@ -143,12 +143,12 @@ static inline bool HasPrey(UnkXParasiteSelf_l6e83dc* self) {
 }
 
 // The actor's position (the translation column of its transform).
-static inline UnkVec3f Position(UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::Vector3 Position(UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline void SetPosition(UnkXParasiteOwner_l6e83dc* owner, const UnkVec3f& pos) {
-    UnkVec3f p = pos;
+static inline void SetPosition(UnkXParasiteOwner_l6e83dc* owner, const base::math::Vector3& pos) {
+    base::math::Vector3 p = pos;
     owner->field_0x44 = p.x;
     owner->field_0x54 = p.y;
     owner->field_0x64 = p.z;
@@ -196,7 +196,7 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
         if (!(self->state == 5 && self->field_0x146e4 == 4)) {
             UnkXParasiteHolder* holder = static_cast<UnkXParasiteHolder*>(self->owner->field_0x228);
             if (holder && holder->shape && holder->shape->field_0x114) {
-                UnkVec3f pos = Position(prey);
+                base::math::Vector3 pos = Position(prey);
                 if (char* ai = static_cast<char*>(prey->field_0x240)) {
                     UnkEntity* model = static_cast<UnkEntity*>(prey->field_0x228);
                     CStrId* node = reinterpret_cast<CStrId*>(fn_710110f224(ai));
@@ -216,10 +216,10 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
                             f32 tz = m.m[11];
                             f32 ty = m.m[7];
                             // The node's offset, turned by the node's rotation.
-                            UnkVec3f offset = TransformPointByMatrixWithPerspectiveDivide(
+                            base::math::Vector3 offset = TransformPointByMatrixWithPerspectiveDivide(
                                 reinterpret_cast<const UnkMat4f*>(AddressOf(
                                     CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&m)))),
-                                reinterpret_cast<const UnkVec3f*>(fn_710110f230(ai)));
+                                reinterpret_cast<const base::math::Vector3*>(fn_710110f230(ai)));
                             pos.x = tx + offset.x;
                             pos.y = ty + offset.y;
                             pos.z = tz + offset.z;
@@ -227,7 +227,7 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
                     }
                 }
                 SetPosition(self->owner, pos);
-                self->motion = UnkVec3f(0.0f, 0.0f, 0.0f);
+                self->motion = base::math::Vector3(0.0f, 0.0f, 0.0f);
             }
         }
     }
@@ -248,7 +248,7 @@ void fn_71006e83dc(UnkXParasiteSelf_l6e83dc* self, f32 dt) {
     switch (self->state) {
     case 0:
         if (void* movement = self->owner->field_0x218) {
-            UnkVec3f motion = self->motion;
+            base::math::Vector3 motion = self->motion;
             fn_71010d08d4(static_cast<UnkMovement_71010d08d4*>(movement),
                           reinterpret_cast<const UnkMovementVec_71010d08d4*>(&motion), true);
         }

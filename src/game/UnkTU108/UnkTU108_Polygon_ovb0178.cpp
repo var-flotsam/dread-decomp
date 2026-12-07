@@ -137,7 +137,7 @@ struct UnkPolygon48 {
     u32 pad_0x44;
 
     UnkPolygon48() {
-        new (&vertices) base::global::CRntVector<UnkVec3f>(7);
+        new (&vertices) base::global::CRntVector<base::math::Vector3>(7);
         field_0x28 = 0.0f;
         closed = false;
         dirty = true;
@@ -171,7 +171,7 @@ struct UnkPolygon48 {
         state = other.state;
     }
 
-    ~UnkPolygon48() { reinterpret_cast<base::global::CRntVector<UnkVec3f>*>(&vertices)->Free(); }
+    ~UnkPolygon48() { reinterpret_cast<base::global::CRntVector<base::math::Vector3>*>(&vertices)->Free(); }
 };
 
 struct UnkPolygonArray {

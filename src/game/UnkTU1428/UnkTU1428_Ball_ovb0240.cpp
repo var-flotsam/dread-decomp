@@ -285,9 +285,9 @@ UnkHitFlags_b152 fn_710094dcf0(UnkMorphBall_dcf0* self, UnkHitInfo_dcf0* hit) {
 struct UnkFxObject_ovb0041;
 struct UnkMorphBallFxVtable_75b0 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);               // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);              // 0x98
@@ -310,13 +310,13 @@ static inline UnkModelManager* ModelManager_75b0() {
 
 struct UnkMorphBall_75b0 {
     u8 pad_0x0[0x18c];
-    UnkVec3f position;  // 0x18c
+    base::math::Vector3 position;  // 0x18c
     u8 pad_0x198[0x1a4 - 0x198];
-    UnkVec3f velocity;  // 0x1a4
+    base::math::Vector3 velocity;  // 0x1a4
     u8 pad_0x1b0[0x1b4 - 0x1b0];
     u8 flags;  // 0x1b4
     u8 pad_0x1b5[0x1d8 - 0x1b5];
-    UnkVec3f heading;  // 0x1d8
+    base::math::Vector3 heading;  // 0x1d8
     u8 pad_0x1e4[0x2440 - 0x1e4];
     f32 field_0x2440;
     f32 field_0x2444;
@@ -332,7 +332,7 @@ void fn_71009475b0(UnkMorphBall_75b0* self) {
     f32 dot = dx * flat.x + dy * flat.y;
     f32 turn = atan2f(self->heading.y, self->heading.x);
     f32 half = dot < 0.0f ? 3.1415927f : 0.0f;
-    UnkVec3f cur(self->position);
+    base::math::Vector3 cur(self->position);
     if (self->flags & 0x10) {
         f32 vx = self->velocity.x * 5.0f;
         f32 vy = self->velocity.y * 5.0f;
@@ -342,9 +342,9 @@ void fn_71009475b0(UnkMorphBall_75b0* self) {
         cur.z = vz + cur.z;
     }
     UnkModelManager* manager = ModelManager_75b0();
-    UnkVec3f position(cur);
-    UnkVec3f angles(half, 0.0f, turn);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::Vector3 position(cur);
+    base::math::Vector3 angles(half, 0.0f, turn);
+    base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, g_unk_7172739470, false, true);
     if (fx) {
         Vtable_75b0(fx)->set_position(fx, &position);

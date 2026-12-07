@@ -2,26 +2,26 @@
 // transform node held at a fixed offset, through that node type's translation and angle setters.
 #include "game/UnkXformNode.h"
 
-void fn_710020d4b8(UnkXformNode* node, const UnkVec3f* v);  // translation
-void fn_710020d5b8(UnkXformNode* node, const UnkVec3f* v);  // angles
-void fn_7100206194(UnkXformNode* node, const UnkVec3f* v);  // translation
-void fn_71002063e8(UnkXformNode* node, const UnkVec3f* v);  // angles
-void fn_7100208d58(UnkXformNode* node, const UnkVec3f* v);  // translation
-void fn_7100208e24(UnkXformNode* node, const UnkVec3f* v);  // angles
-void fn_71001fb294(UnkXformNode* node, const UnkVec3f* v);  // translation
-void fn_71001fb360(UnkXformNode* node, const UnkVec3f* v);  // angles
+void fn_710020d4b8(UnkXformNode* node, const base::math::Vector3* v);  // translation
+void fn_710020d5b8(UnkXformNode* node, const base::math::Vector3* v);  // angles
+void fn_7100206194(UnkXformNode* node, const base::math::Vector3* v);  // translation
+void fn_71002063e8(UnkXformNode* node, const base::math::Vector3* v);  // angles
+void fn_7100208d58(UnkXformNode* node, const base::math::Vector3* v);  // translation
+void fn_7100208e24(UnkXformNode* node, const base::math::Vector3* v);  // angles
+void fn_71001fb294(UnkXformNode* node, const base::math::Vector3* v);  // translation
+void fn_71001fb360(UnkXformNode* node, const base::math::Vector3* v);  // angles
 
-typedef void (*UnkVec3Setter)(UnkXformNode* node, const UnkVec3f* v);
+typedef void (*UnkVec3Setter)(UnkXformNode* node, const base::math::Vector3* v);
 
 template <UnkVec3Setter SetTranslation, UnkVec3Setter SetAngle>
 static inline void CopyPose(char* node, Transform* x) {
     UnkXformNode* n = reinterpret_cast<UnkXformNode*>(node);
     {
-        UnkVec3f t = x->GetTranslation();
+        base::math::Vector3 t = x->GetTranslation();
         SetTranslation(n, &t);
     }
     {
-        UnkVec3f a = x->GetAngle();
+        base::math::Vector3 a = x->GetAngle();
         SetAngle(n, &a);
     }
 }

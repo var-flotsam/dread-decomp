@@ -13,7 +13,7 @@ extern "C" int rand();
 using base::reflection::ReflectedObject;
 
 struct UnkGrappleBeam_ovb0047;
-void CGrappleBeamComponent_SpawnHitEffect(UnkGrappleBeam_ovb0047* self, const UnkVec3f* at, const UnkVec3f* rotation);
+void CGrappleBeamComponent_SpawnHitEffect(UnkGrappleBeam_ovb0047* self, const base::math::Vector3* at, const base::math::Vector3* rotation);
 
 struct UnkGrappleHitRefB_ovb0047 {
     u8 pad_0x0[0x10];
@@ -26,7 +26,7 @@ struct UnkGrappleHitRefA_ovb0047 {
 struct UnkGrappleHitData_ovb0047 {
     UnkGrappleHitRefA_ovb0047* ref;
     u8 pad_0x8[0xc];
-    UnkVec3f position;  // 0x14
+    base::math::Vector3 position;  // 0x14
     u8 pad_0x20[0x1c];
     u8 flags;  // 0x3c
     u8 pad_0x3d[3];
@@ -36,8 +36,8 @@ static_assert(__builtin_offsetof(UnkGrappleHitData_ovb0047, material) == 0x40, "
 
 struct UnkGrappleHitListener_ovb0047 {
     void** vtable;
-    void OnHit(u32 id, const UnkVec3f* at, u32 material, void* extra) {
-        reinterpret_cast<void (*)(UnkGrappleHitListener_ovb0047*, u32, const UnkVec3f*, u32, void*)>(
+    void OnHit(u32 id, const base::math::Vector3* at, u32 material, void* extra) {
+        reinterpret_cast<void (*)(UnkGrappleHitListener_ovb0047*, u32, const base::math::Vector3*, u32, void*)>(
             vtable[0x158 / 8])(this, id, at, material, extra);
     }
 };
@@ -116,6 +116,6 @@ bool fn_710081bcd0(UnkGrappleBeamHit_ovb0047* self, void* a, void* b, UnkGrapple
             self->field_0x714 = true;
     }
     CGrappleBeamComponent_SpawnHitEffect(reinterpret_cast<UnkGrappleBeam_ovb0047*>(self), &hit->position,
-                  &static_cast<const UnkVec3f&>(UnkVec3f(0.0f, 0.0f, RandomRange_ovb0047(0.0f, 6.2831855f))));
+                  &static_cast<const base::math::Vector3&>(base::math::Vector3(0.0f, 0.0f, RandomRange_ovb0047(0.0f, 6.2831855f))));
     return true;
 }

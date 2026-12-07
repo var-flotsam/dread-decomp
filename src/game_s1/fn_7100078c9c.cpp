@@ -22,12 +22,12 @@ UnkMatrix44_7100078c9c fn_7100078c9c(f32 x, f32 y, f32 z) {
     return r;
 }
 
-UnkVec3f RotateVec3ByAngles(const UnkVec3f& v, const UnkVec3f& angles) {
+base::math::Vector3 RotateVec3ByAngles(const base::math::Vector3& v, const base::math::Vector3& angles) {
     return TransformDirectionByMatrix3x3(fn_7100078fc8(angles), v);
 }
 
 // The same translation matrix from a vector (its three components read first).
-UnkMatrix44_7100078c9c BuildTranslationMatrixFromVec3(const UnkVec3f& t) {
+UnkMatrix44_7100078c9c BuildTranslationMatrixFromVec3(const base::math::Vector3& t) {
     f32 x = t.x;
     f32 y = t.y;
     f32 z = t.z;
@@ -66,8 +66,8 @@ UnkVec2Result RotateVec2ByAngle(const UnkVec2Result& v, f32 angle) {
 
 
 // The rotation angles that turn the z axis to `dir`: the yaw about y, the pitch about x, no roll.
-UnkVec3f fn_710007a7f0(UnkVec3f dir) {
-    UnkVec3f r;
+base::math::Vector3 fn_710007a7f0(base::math::Vector3 dir) {
+    base::math::Vector3 r;
     r.z = 0.0f;
     r.y = atan2f(dir.x, dir.z);
     r.x = atan2f(-dir.y, sqrtf(dir.x * dir.x + dir.z * dir.z));
@@ -75,12 +75,12 @@ UnkVec3f fn_710007a7f0(UnkVec3f dir) {
 }
 
 // `v` turned by `angle` (radians) about z, its z kept.
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle) {
+base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle) {
     f32 s = sinf(angle);
     f32 c = cosf(angle);
     f32 x = v.x;
     f32 y = v.y;
-    UnkVec3f r;
+    base::math::Vector3 r;
     r.z = v.z;
     r.x = c * x - s * y;
     r.y = s * x + c * y;

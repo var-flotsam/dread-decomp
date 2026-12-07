@@ -201,19 +201,19 @@ bool CModelUpdaterComponent_ModelHasPartWithId(UnkModelUpdater_ovb0032* self, co
     return false;
 }
 
-void fn_71001435b4(UnkModel_ovb0032* self, const UnkVec3f* angle);
+void fn_71001435b4(UnkModel_ovb0032* self, const base::math::Vector3* angle);
 
 // Passes the transform's translation (bit 0 of `what`) and angles (bit 1) to the model.
 void CModelUpdaterComponent_ApplyTransformToModel(UnkModelUpdater_ovb0032* self, Transform* xform, const u32* what) {
     if (!self->model)
         return;
     if (*what & 1) {
-        UnkVec3f t = xform->GetTranslation();
+        base::math::Vector3 t = xform->GetTranslation();
         fn_7100143578(self->model, &t);
     }
     if (*what & 2) {
         UnkModel_ovb0032* model = self->model;
-        UnkVec3f a = xform->GetAngle();
+        base::math::Vector3 a = xform->GetAngle();
         fn_71001435b4(model, &a);
     }
 }
@@ -275,7 +275,7 @@ public:
 using base::math::CVector3D;
 
 struct UnkModelEvent_ovb0032 {
-    UnkVec3f position;  // 0x0
+    base::math::Vector3 position;  // 0x0
     CVector3D field_0xc;
     UnkEventName_ovb0032 name;  // 0x18
     u32 field_0x20;

@@ -28,7 +28,7 @@ struct UnkQuat_7100079e70 {
     f32 x, y, z, w;
 };
 
-UnkQuat_7100079e70 fn_7100079e70(const UnkVec3f& axis, f32 angle) {
+UnkQuat_7100079e70 fn_7100079e70(const base::math::Vector3& axis, f32 angle) {
     f32 half = angle * 0.5f;
     f32 s = sinf(half);
     f32 c = cosf(half);

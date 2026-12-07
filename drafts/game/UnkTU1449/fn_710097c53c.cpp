@@ -8,8 +8,8 @@
 using base::global::CStrId;
 
 struct UnkBounds_b0197 {
-    UnkVec3f min;
-    UnkVec3f max;
+    base::math::Vector3 min;
+    base::math::Vector3 max;
     UnkBounds_b0197() {}
     UnkBounds_b0197(const UnkBounds_b0197& o) : min(o.min), max(o.max) {}
 };
@@ -78,7 +78,7 @@ struct UnkPositioned_b0197 {
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual UnkVec3f vf_0x188();
+    virtual base::math::Vector3 vf_0x188();
 };
 
 struct UnkOwnerPart_b0197 {
@@ -114,7 +114,7 @@ inline const CStrId* ColliderId_b0197() {
     return reinterpret_cast<const CStrId*>(s_table.pad_0x0 + 0x1310);
 }
 
-UnkVec3f fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget_b0197* target) {
+base::math::Vector3 fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget_b0197* target) {
     UnkOwnerPart_b0197* owner = self->owner_0x30;
     f32 reach;
     UnkCollisionContainer* container = owner->collision_0x2a0;
@@ -134,10 +134,10 @@ UnkVec3f fn_710097c53c(UnkFollower_b0197* self, const UnkFollowTarget_b0197* tar
     f32 tx = target->x_0x44;
     f32 ty = target->y_0x54;
     f32 tz = target->z_0x64;
-    UnkVec3f u = Normalized(UnkVec3f(tx, ty, tz) - actor->vf_0x188());
+    base::math::Vector3 u = Normalized(base::math::Vector3(tx, ty, tz) - actor->vf_0x188());
     f32 sx = reach * u.x;
     f32 sy = reach * u.y;
     f32 sz = reach * u.z;
-    UnkVec3f q = actor->vf_0x188();
-    return UnkVec3f(sx + q.x, sy + q.y, sz + q.z);
+    base::math::Vector3 q = actor->vf_0x188();
+    return base::math::Vector3(sx + q.x, sy + q.y, sz + q.z);
 }

@@ -36,9 +36,9 @@ struct UnkOnHitRecord_b46a3 {
 struct UnkProjectileMovement8_b46a3 {
     void** vtable;
 
-    u32 vf_0x330(UnkActor* actor, const UnkVec3f* pos, UnkOnHitRecord_b46a3* record, UnkOnHitInfo_b46a3* hit,
+    u32 vf_0x330(UnkActor* actor, const base::math::Vector3* pos, UnkOnHitRecord_b46a3* record, UnkOnHitInfo_b46a3* hit,
                   UnkWeakTarget* other) {
-        return reinterpret_cast<u32 (*)(UnkProjectileMovement8_b46a3*, UnkActor*, const UnkVec3f*,
+        return reinterpret_cast<u32 (*)(UnkProjectileMovement8_b46a3*, UnkActor*, const base::math::Vector3*,
                                          UnkOnHitRecord_b46a3*, UnkOnHitInfo_b46a3*, UnkWeakTarget*)>(
             vtable[0x330 / 8])(this, actor, pos, record, hit, other);
     }
@@ -54,7 +54,7 @@ u32 fn_7100ac62c8(UnkProjectileMovement8_b46a3* self, UnkActor* at, UnkOnHitInfo
     if (!fn_710009d50c(component->vf_0x0(), fn_710085fc44()))
         return false;
     UnkActor* actor = component->actor;
-    UnkVec3f pos = reinterpret_cast<Transform*>(at->field_0x38)->GetTranslation();
+    base::math::Vector3 pos = reinterpret_cast<Transform*>(at->field_0x38)->GetTranslation();
     UnkOnHitRecord_b46a3 record;
     return self->vf_0x330(actor, &pos, &record, hit, hit->other ? hit->other->target : nullptr) & 1;
 }

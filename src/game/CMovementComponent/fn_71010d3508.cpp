@@ -38,7 +38,7 @@ struct UnkActor_71010d3508 {
     virtual void vf_0xc0();
     virtual void vf_0xc8();
     virtual void vf_0xd0();
-    virtual void vf_0xd8(const UnkVec3f* pos, bool flag);
+    virtual void vf_0xd8(const base::math::Vector3* pos, bool flag);
     u8 unk_0x8[0x18];
     UnkXformNode node;
     u8 unk_0x130[0x24c];
@@ -46,7 +46,7 @@ struct UnkActor_71010d3508 {
         f32 field_0x37c;
     };
     u8 unk_0x380[0x8];
-    UnkVec3f field_0x388;
+    base::math::Vector3 field_0x388;
 
     void SetField37c(f32 value) { field_0x37c = value; }
     void SetField388(f32 x, f32 y, f32 z) {
@@ -69,8 +69,8 @@ struct UnkObj_71010d3508 {
     u8 unk_0x5c[0x20];
     f32 field_0x7c;
     u8 unk_0x80[0x4];
-    UnkVec3f origin_pos;
-    UnkVec3f origin_ang;
+    base::math::Vector3 origin_pos;
+    base::math::Vector3 origin_ang;
     u8 unk_0x9c[0x5d];
     bool field_0xf9;
     u8 unk_0xfa[0x6];
@@ -91,7 +91,7 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
         return CRntFile_ReadFormat(p->stream, "b", &self->field_0x104) != 0;
     const f32* m = self->actor->Matrix();
     f32 x = m[3], y = m[7], z = m[11];
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     pos.x = x;
     pos.y = y;
     pos.z = z;
@@ -100,7 +100,7 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
     if (IsName(p, CRntString("OriginPos")) && !p->set)
         return CRntFile_WriteFormat(p->stream, "o", &self->origin_pos) == 8;
     if (IsName(p, CRntString("OriginPos")) && p->set) {
-        const UnkVec3f* v;
+        const base::math::Vector3* v;
         if (CRntFile_ReadFormat(p->stream, "o", &v) != 8)
             return false;
         self->origin_pos = *v;
@@ -109,7 +109,7 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
     if (IsName(p, CRntString("OriginAng")) && !p->set)
         return CRntFile_WriteFormat(p->stream, "o", &self->origin_ang) == 8;
     if (IsName(p, CRntString("OriginAng")) && p->set) {
-        const UnkVec3f* v;
+        const base::math::Vector3* v;
         if (CRntFile_ReadFormat(p->stream, "o", &v) != 8)
             return false;
         self->origin_ang = *v;
@@ -120,7 +120,7 @@ u32 CMovementComponent_ReadWriteProperty(UnkObj_71010d3508* self, UnkProp* p) {
     if (p->set && Is(p, Key(0x15a0)))
         return CRntFile_ReadFormat(p->stream, "f", &self->field_0x100) != 0;
     if (Is(p, Key(0x1480)) && p->set) {
-        UnkVec3f v;
+        base::math::Vector3 v;
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 0.0f;

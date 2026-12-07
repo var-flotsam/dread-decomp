@@ -70,7 +70,7 @@ struct UnkFollowOwner {
 struct UnkPathNode;
 struct UnkPathNodeVtbl {
     void* slots[3];
-    const UnkVec3f* (*GetPos)(UnkPathNode* self);  // +0x18
+    const base::math::Vector3* (*GetPos)(UnkPathNode* self);  // +0x18
 };
 typedef const UnkPathNodeVtbl* __attribute__((aligned(4))) UnkPathNodeVtblPtr;
 
@@ -112,7 +112,7 @@ struct UnkMover {
 
 struct UnkFollowState {
     s32 index;        // +0x0
-    UnkVec3f target;  // +0x4
+    base::math::Vector3 target;  // +0x4
     f32 speed;        // +0x10
     u8 done;          // +0x14
     u8 pad_0x15[0x13];
@@ -123,7 +123,7 @@ struct UnkFollower {
     u8 pad_0x0[0x8];
     UnkFollowOwner* owner;  // +0x8
     void* field_0x10;
-    UnkVec3f pos;  // +0x18
+    base::math::Vector3 pos;  // +0x18
     u8 pad_0x24[0x12ab8 - 0x24];
     UnkFollowPath path;  // +0x12ab8
     u8 pad_path[0x25540 - 0x12ab8 - sizeof(UnkFollowPath)];
@@ -172,7 +172,7 @@ void fn_71007077c8(UnkFollower* self, f32 scale, f32 speed, f32 dt, bool step_fl
         if (source_speed > 0.0f) {
             base::math::CVector2D from;
             {
-                UnkVec3f owner_pos = fn_7100d7c7a0(reinterpret_cast<const UnkEntityCollided*>(self->owner));
+                base::math::Vector3 owner_pos = fn_7100d7c7a0(reinterpret_cast<const UnkEntityCollided*>(self->owner));
                 fn_710007b430(&from, reinterpret_cast<const base::math::CVector3D*>(&owner_pos));
             }
             base::math::CVector2D to;

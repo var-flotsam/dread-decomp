@@ -155,7 +155,7 @@ UnkDropSpawnParams_ovb0096 CCharClassDropItemCrazyEvent_BuildDropSpawnParams(Unk
 // Which of six directions the player is in, seen from the owner facing along its yaw sign.
 __attribute__((always_inline)) static inline void PlayerDirection_ovb0096(UnkDropSpawnComp_ovb0096* self, u32& kind) {
     auto* player = reinterpret_cast<UnkDropSpawnOwner_ovb0096*>(fn_7100dec788(g_unk_7101d47310));
-    UnkVec3f d = player->xform.GetTranslation() - self->owner->xform.GetTranslation();
+    base::math::Vector3 d =player->xform.GetTranslation() - self->owner->xform.GetTranslation();
     f32 dx = d.x;
     f32 dy = d.y;
     f32 dz = d.z;

@@ -44,9 +44,9 @@ static inline bool Blocked(UnkImpactShield_ovb0121* obj) {
 static inline bool Facing(UnkWasImpacted_ovb0121* self) {
     auto* target = reinterpret_cast<UnkImpactActor_ovb0121*>(
         fn_7100d7c990(reinterpret_cast<UnkActor*>(self->actor)));
-    UnkVec3f angle = self->actor->xform.GetAngle();
-    UnkVec3f pos = self->actor->xform.GetTranslation();
-    UnkVec3f tpos = target->xform.GetTranslation();
+    base::math::Vector3 angle = self->actor->xform.GetAngle();
+    base::math::Vector3 pos = self->actor->xform.GetTranslation();
+    base::math::Vector3 tpos = target->xform.GetTranslation();
     if (angle.y > 0.0f && pos.x > tpos.x)
         return true;
     if (angle.y < 0.0f && pos.x < tpos.x)

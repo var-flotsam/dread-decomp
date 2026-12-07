@@ -10,7 +10,7 @@
 
 struct UnkVec3Target_710016c83c {
     u8 pad_0x0[0x20];
-    UnkVec3f* values;
+    base::math::Vector3* values;
 };
 
 struct UnkRotator_710016c83c {
@@ -21,8 +21,8 @@ struct UnkRotator_710016c83c {
 };
 
 static inline void Rotate(UnkRotator_710016c83c* self, u32 index) {
-    const UnkVec3f& old = self->positions->values[index];
-    UnkVec3f p = TransformDirectionByMatrix3x3(self->rotation, old);
+    const base::math::Vector3& old = self->positions->values[index];
+    base::math::Vector3 p =TransformDirectionByMatrix3x3(self->rotation, old);
     self->deltas->values[index] = p - old;
     self->positions->values[index] = p;
 }

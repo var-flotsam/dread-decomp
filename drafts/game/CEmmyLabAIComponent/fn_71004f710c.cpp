@@ -56,11 +56,11 @@ static_assert(__builtin_offsetof(UnkEmmyLabOwner_l4f710c, world) == 0x280, "layo
 struct UnkEmmyLabFx_l4f710c {
     void** vtable;
 
-    void SetPosition(const UnkVec3f* pos) {
-        reinterpret_cast<void (*)(UnkEmmyLabFx_l4f710c*, const UnkVec3f*)>(vtable[0x10 / 8])(this, pos);
+    void SetPosition(const base::math::Vector3* pos) {
+        reinterpret_cast<void (*)(UnkEmmyLabFx_l4f710c*, const base::math::Vector3*)>(vtable[0x10 / 8])(this, pos);
     }
-    void SetAngle(const UnkVec3f* angle) {
-        reinterpret_cast<void (*)(UnkEmmyLabFx_l4f710c*, const UnkVec3f*)>(vtable[0x18 / 8])(this, angle);
+    void SetAngle(const base::math::Vector3* angle) {
+        reinterpret_cast<void (*)(UnkEmmyLabFx_l4f710c*, const base::math::Vector3*)>(vtable[0x18 / 8])(this, angle);
     }
 };
 
@@ -108,8 +108,8 @@ static inline bool OnOpenPath(UnkEmmyLabMovement_l4f710c* movement) {
 
 // Places an effect and turns it to the owner's angle, tilted back.
 static inline void TurnFx(UnkEmmyLabAI_l4f710c* self, UnkEmmyLabFx_l4f710c* fx) {
-    UnkVec3f angle = self->owner->xform.GetAngle();
-    UnkVec3f tilted(angle.x + 0.0f, angle.y + -1.57f, angle.z + 0.0f);
+    base::math::Vector3 angle = self->owner->xform.GetAngle();
+    base::math::Vector3 tilted(angle.x + 0.0f, angle.y + -1.57f, angle.z + 0.0f);
     fx->SetAngle(&tilted);
 }
 
@@ -181,14 +181,14 @@ void fn_71004f710c(UnkEmmyLabAI_l4f710c* self, f32 dt) {
 
     if (auto* fx = reinterpret_cast<UnkEmmyLabFx_l4f710c*>(fn_7101152b90(self->owner->world, 0x26537573178d0ddeull))) {
         {
-            UnkVec3f pos(m.m[3] + m.m[0] * 120.0f, m.m[7] + m.m[4] * 120.0f, m.m[11] + m.m[8] * 120.0f);
+            base::math::Vector3 pos(m.m[3] + m.m[0] * 120.0f, m.m[7] + m.m[4] * 120.0f, m.m[11] + m.m[8] * 120.0f);
             fx->SetPosition(&pos);
         }
         TurnFx(self, fx);
     }
     if (auto* fx = reinterpret_cast<UnkEmmyLabFx_l4f710c*>(fn_7101152b90(self->owner->world, 0xc0b0764986c8e573ull))) {
         {
-            UnkVec3f pos(m.m[3], m.m[7], m.m[11]);
+            base::math::Vector3 pos(m.m[3], m.m[7], m.m[11]);
             fx->SetPosition(&pos);
         }
         TurnFx(self, fx);

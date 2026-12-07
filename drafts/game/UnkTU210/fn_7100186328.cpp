@@ -19,7 +19,7 @@ struct UnkColor_l186328 {
 };
 
 struct UnkVertex_l186328 {
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     f32 u, v;
     UnkColor_l186328 color;
 };
@@ -41,7 +41,7 @@ struct UnkCorner_l186328 {
 
 struct UnkEmitter_l186328 {
     u8 pad_0x0[0x68];
-    UnkParticleAttr_l186328<UnkVec3f> position;  // 0x68
+    UnkParticleAttr_l186328<base::math::Vector3> position;  // 0x68
     u8 pad_0x90[0x10];
     CVector3D rotation;                         // 0xa0
     u8 pad_0xac[0x1c];
@@ -49,7 +49,7 @@ struct UnkEmitter_l186328 {
     u8 pad_0xd0[0x20];
     f32 size_b[2];  // 0xf0
     u8 pad_0xf8[0x38];
-    UnkParticleAttr_l186328<UnkVec3f> color;  // 0x130
+    UnkParticleAttr_l186328<base::math::Vector3> color;  // 0x130
     u8 pad_0x158[0x10];
     f32 alpha;  // 0x168
     u8 pad_0x16c[0x1c];
@@ -88,7 +88,7 @@ static inline UnkCorner_l186328 Rotate(f32 s, f32 c, f32 x, f32 y) {
     return r;
 }
 
-void fn_7100186328(UnkEmitter_l186328* self, const UnkVec3f& view) {
+void fn_7100186328(UnkEmitter_l186328* self, const base::math::Vector3& view) {
     CVector3D side;
     side.x = 1.0f;
     side.y = 0.0f;
@@ -98,7 +98,7 @@ void fn_7100186328(UnkEmitter_l186328* self, const UnkVec3f& view) {
     fwd.y = 1.0f;
     fwd.z = 0.0f;
     UnkVertex_l186328* vtx = (UnkVertex_l186328*)g_unk_716e34c3d0;
-    UnkVec3f dir = view;
+    base::math::Vector3 dir = view;
     if (!self->world_space) {
         dir = TransformDirectionByMatrix3x3(self->matrix, dir);
         f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
@@ -134,14 +134,14 @@ void fn_7100186328(UnkEmitter_l186328* self, const UnkVec3f& view) {
 
     for (u32 i = 0; i < count; i++, vtx += 4) {
         u32 index = self->indices[i];
-        const UnkVec3f& pos = self->position.data[index];
+        const base::math::Vector3& pos = self->position.data[index];
         for (s32 k = 0; k < 4; k++) {
             vtx[k].pos.x = corner[k].x + pos.x;
             vtx[k].pos.y = corner[k].y + pos.y;
             vtx[k].pos.z = corner[k].z + pos.z;
         }
 
-        const UnkVec3f& rgb = self->color.Get(self->indices[i]);
+        const base::math::Vector3& rgb = self->color.Get(self->indices[i]);
         UnkColor_l186328 color = {rgb.x, rgb.y, rgb.z, self->alpha};
         vtx[3].color = color;
         vtx[2].color = color;

@@ -14,7 +14,7 @@ no header under include/ yet, and its types are builtin, or plain structs that t
 forward-declares or defines, or that every file of the tree agrees on (one keyword, never an alias, never
 named through a namespace; a name with such another meaning in some file is never forward-declared),
 which are forward-declared in the header, or types that exactly one header
-under include/ defines (`CStrId`, `UnkVec3f`), for which the unit header includes that header and the
+under include/ defines (`CStrId`, `base::math::Vector3`), for which the unit header includes that header and the
 declaration names the type in full (`base::global::CStrId`); a type used by value takes its header
 whenever there is one. A global's copies must also be
 the same text once the macros their files define are written out (the signature leaves attributes out,

@@ -50,7 +50,7 @@ struct UnkTU2689Speed {
 static_assert(__builtin_offsetof(UnkTU2689Speed, speed_x_0x7cc) == 0x7cc, "speed");
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkVec3f fn_71010d8590(UnkTU2689Speed* self, const UnkTU2689SpeedFacing* facing,
+base::math::Vector3 fn_71010d8590(UnkTU2689Speed* self, const UnkTU2689SpeedFacing* facing,
                        const UnkTU2689SpeedInput* input) {
     f32 x = self->speed_x_0x7cc;
     f32 z = self->speed_z_0x7d4;
@@ -77,7 +77,7 @@ UnkVec3f fn_71010d8590(UnkTU2689Speed* self, const UnkTU2689SpeedFacing* facing,
         break;
     }
 
-    UnkVec3f result(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 result(0.0f, 0.0f, 0.0f);
     if (input->has_dir_0x49) {
         result.x = !(input->dir_x_0x4c >= 0.0f) ? -x : x;
     } else if (input->owner_0x8 != nullptr && input->owner_0x8->field_0x10 != nullptr) {

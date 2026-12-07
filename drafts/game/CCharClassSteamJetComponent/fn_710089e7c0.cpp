@@ -97,7 +97,7 @@ static inline void ResolveTarget(UnkSteamJet_l89e7c0* self) {
 }
 
 static inline void SetPieceScale(UnkSteamJetPiece_l89e7c0* piece, f32 scale) {
-    UnkVec3f v(scale, scale, scale);
+    base::math::Vector3 v(scale, scale, scale);
     fn_7100208fa4(&piece->node, &v);
 }
 

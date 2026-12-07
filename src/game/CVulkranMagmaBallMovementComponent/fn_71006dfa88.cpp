@@ -49,7 +49,7 @@ bool fn_71006dfa88(UnkVulkranMagmaBall* self, UnkActor* other, void* a2, void* a
     shot.field_0x24 = 0.0f;
     shot.field_0x28 = 40;
     f32 heading = atan2f(shot.dir.y, shot.dir.x);
-    UnkVec3f angles;
+    base::math::Vector3 angles;
     angles.x = 0.0f;
     angles.y = 0.0f;
     angles.z = heading;

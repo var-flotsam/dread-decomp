@@ -107,11 +107,11 @@ void CElectricGeneratorComponent_SetBlackOutLevelAndPlayerOffset(UnkElectricGene
     UnkGeneratorActor_ovb0120* actor = self->owner ? self->owner->actor : nullptr;
     if (!player || !actor)
         return;
-    UnkVec3f from = player->xform.GetTranslation();
-    UnkVec3f to = actor->xform.GetTranslation();
-    UnkVec3f offset(from.x - to.x, from.y - to.y, from.z - to.z);
+    base::math::Vector3 from = player->xform.GetTranslation();
+    base::math::Vector3 to = actor->xform.GetTranslation();
+    base::math::Vector3 offset(from.x - to.x, from.y - to.y, from.z - to.z);
     f32 a = player->xform.GetAngle().y;
     f32 b = actor->xform.GetAngle().y;
-    UnkVec3f angle(0.0f, a - b, 0.0f);
+    base::math::Vector3 angle(0.0f, a - b, 0.0f);
     fn_710116c128(target, &offset, &angle, true);
 }

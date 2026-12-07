@@ -97,7 +97,7 @@ struct UnkFXTriggerComponent {
     UnkFXTriggerSub* field_0xe0;
     u8 pad_0xe8[0x3c];
     f32 delay;           // 0x124
-    UnkVec3f direction;  // 0x128
+    base::math::Vector3 direction;  // 0x128
     u8 pad_0x134[0x3c];
     void* scene;  // 0x170
 };
@@ -141,7 +141,7 @@ static inline void SwitchOn(UnkFXTriggerComponent* self, u64 hash) {
 
 void fn_71011531cc(UnkFXComponent_b0052* component, u32 flag, void* arg, f32 value) {
     UnkFXTriggerComponent* self = reinterpret_cast<UnkFXTriggerComponent*>(component);
-    const UnkVec3f* direction = static_cast<const UnkVec3f*>(arg);
+    const base::math::Vector3* direction = static_cast<const base::math::Vector3*>(arg);
     if (value > 0.0f) {
         self->delay = value;
         self->direction = *direction;

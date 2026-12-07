@@ -24,8 +24,8 @@ struct UnkInvertRotationEvent_ovb0123 {
     bool notify;  // 0xc
 };
 
-static inline UnkVec3f Inverted(const UnkVec3f& v) {
-    return UnkVec3f(-v.x, -v.y, -v.z);
+static inline base::math::Vector3 Inverted(const base::math::Vector3& v) {
+    return base::math::Vector3(-v.x, -v.y, -v.z);
 }
 
 void CCharClassInvertRotationEvent_NegateTargetActorAngle(UnkInvertRotationEvent_ovb0123* self, UnkInvertRotationActor_ovb0123** target) {
@@ -34,8 +34,8 @@ void CCharClassInvertRotationEvent_NegateTargetActorAngle(UnkInvertRotationEvent
         return;
     // The transform reached as the end of the bytes before it: the original computes its address
     // separately for the read and for the update.
-    UnkVec3f angle = reinterpret_cast<Transform*>(&actor->pad_0x8[0x30])->GetAngle();
-    UnkVec3f inverted = Inverted(angle);
+    base::math::Vector3 angle = reinterpret_cast<Transform*>(&actor->pad_0x8[0x30])->GetAngle();
+    base::math::Vector3 inverted = Inverted(angle);
     bool notify = self->notify;
     Transform* xform = &actor->transform;
     xform->SetAngle(inverted);

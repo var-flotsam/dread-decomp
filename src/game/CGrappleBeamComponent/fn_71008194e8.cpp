@@ -88,15 +88,15 @@ static inline void SetAlpha(UnkGrapplePart_l8194e8* part, const char* name, f32 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_71008194e8(UnkGrappleBeam_l8194e8* self) {
     UnkGrappleAnswer_b50 answer = fn_710081b920(reinterpret_cast<UnkGrappleBeam_b50*>(self));
-    const UnkVec3f& start = reinterpret_cast<const UnkVec3f&>(answer);
+    const base::math::Vector3& start = reinterpret_cast<const base::math::Vector3&>(answer);
     f32 end_x = self->owner->x + self->length * self->dir_x;
     f32 end_y = self->owner->y + self->length * self->dir_y;
     f32 run = end_x - start.x;
     f32 rise = end_y - start.y;
-    UnkVec3f end(start);
+    base::math::Vector3 end(start);
     end.x = end_x;
     end.y = end_y;
-    UnkVec3f angles(0.0f, 0.0f, atan2f(rise, run));
+    base::math::Vector3 angles(0.0f, 0.0f, atan2f(rise, run));
     f32 dx = start.x - end.x;
     f32 dy = start.y - end.y;
     f32 dz = start.z - end.z;

@@ -147,7 +147,7 @@ void fn_71005735b8(UnkAim_b0258y* self, f32 dt) {
     UnkEntity* world = static_cast<UnkEntity*>(self->holder->actor->field_0x228);
     base::math::Matrix44 m;
     if (world && fn_71011735e8(world, &key, &m, 0)) {
-        UnkVec3f scale = fn_7100076cec(reinterpret_cast<Transform*>(&m));
+        base::math::Vector3 scale = fn_7100076cec(reinterpret_cast<Transform*>(&m));
         if (scale.x != 0.0f && scale.y != 0.0f && scale.z != 0.0f)
             fn_71000774fc(reinterpret_cast<Transform*>(&m));
         CVector2D flat;

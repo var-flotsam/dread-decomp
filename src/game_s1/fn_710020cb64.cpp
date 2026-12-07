@@ -4,9 +4,9 @@
 // is valid, then stores the new angles, clears the matrix-valid bit and marks the node dirty.
 #include "game/UnkXformNode.h"
 
-void fn_710020cb64(UnkXformNode* self, const UnkVec3f* v) {
+void fn_710020cb64(UnkXformNode* self, const base::math::Vector3* v) {
     Transform* xf = (Transform*)self->xform_0x18;
-    UnkVec3f cur = self->GetAngle(xf);
+    base::math::Vector3 cur = self->GetAngle(xf);
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         if ((self->flags_0x70 & 0xc) == 8) {
             self->scale_0x64 = fn_7100076cec(xf);

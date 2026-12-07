@@ -32,7 +32,7 @@ struct UnkTakumakuChaseAction_ovb0125 {
     u8 pad_0x20[0x10];
     UnkTakumakuAI_ovb0125* ai;                // 0x30
     UnkTakumakuCharClass_ovb0125* charclass;  // 0x38
-    UnkVec3f start;  // 0x40
+    base::math::Vector3 start;  // 0x40
     s32 direction;   // 0x4c
 };
 
@@ -56,7 +56,7 @@ void fn_71006d1260(UnkTakumakuChaseAction_ovb0125* self) {
     self->charclass = charclass;
     if ((charclass == nullptr) | (ai == nullptr))
         return;
-    self->start = UnkVec3f(self->actor->field_0x44, self->actor->field_0x54, self->actor->field_0x64);
+    self->start = base::math::Vector3(self->actor->field_0x44, self->actor->field_0x54, self->actor->field_0x64);
     s32 direction = charclass->direction;
     self->direction = direction;
     if (direction == -1 || direction >= 1)

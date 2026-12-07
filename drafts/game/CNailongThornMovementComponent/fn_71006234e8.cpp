@@ -68,7 +68,7 @@ struct UnkThornMovementVtbl_l6234e8 {
     void* slots[0x2a8 / 8];
     void (*vf_0x2a8)(UnkThornMovement_l6234e8* self, UnkActor* other, void* info);
     void* slots_0x2b0[(0x338 - 0x2b0) / 8];
-    void (*vf_0x338)(UnkThornMovement_l6234e8* self, UnkThornShot_l6234e8* shot, const UnkVec3f* angles,
+    void (*vf_0x338)(UnkThornMovement_l6234e8* self, UnkThornShot_l6234e8* shot, const base::math::Vector3* angles,
                      const char* kind, base::global::CFilePathStrId* path);
 };
 
@@ -120,7 +120,7 @@ bool fn_71006234e8(UnkThornMovement_l6234e8* self, UnkActor* other, void* a2, vo
             shot->path.field_0x20 = 0.0f;
             shot->path.field_0x24 = 0.0f;
             shot->field_0x28 = 40;
-            UnkVec3f angles(0.0f, 0.0f, atan2f(ny, nx));
+            base::math::Vector3 angles(0.0f, 0.0f, atan2f(ny, nx));
             self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164a300, &g_empty_file_path_id);
             if (self->def->no_hit)
                 return false;

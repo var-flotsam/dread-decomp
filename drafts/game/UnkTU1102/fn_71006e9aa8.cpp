@@ -24,7 +24,7 @@ UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 // The prey's model, as far as this source reaches: the name of its attachment and the attachment's offset.
 struct UnkXParasiteModel_l6e9aa8;
 const CStrId* fn_710110f224(UnkXParasiteModel_l6e9aa8* model);
-const UnkVec3f* fn_710110f230(UnkXParasiteModel_l6e9aa8* model);
+const base::math::Vector3* fn_710110f230(UnkXParasiteModel_l6e9aa8* model);
 
 // An actor as this source sees it: its transform, a flag, its model and the flag that marks the transform
 // changed.
@@ -82,19 +82,19 @@ static inline f32 Clamp(f32 v, f32 min, f32 max) {
     return r;
 }
 
-static inline UnkVec3f Position(const UnkXParasiteBody_l6e9aa8* body) { return body->transform.GetTranslation(); }
+static inline base::math::Vector3 Position(const UnkXParasiteBody_l6e9aa8* body) { return body->transform.GetTranslation(); }
 
-static inline void SetPosition(UnkXParasiteBody_l6e9aa8* body, const UnkVec3f& pos) {
+static inline void SetPosition(UnkXParasiteBody_l6e9aa8* body, const base::math::Vector3& pos) {
     body->transform.SetTranslation(pos);
     body->moved = 1;
 }
 
 // From `from` toward `to` by `t` (all the way when it reaches 1).
-static inline UnkVec3f Lerp(const UnkVec3f& from, const UnkVec3f& to, f32 t) {
+static inline base::math::Vector3 Lerp(const base::math::Vector3& from, const base::math::Vector3& to, f32 t) {
     if (t >= 1.0f)
         return to;
     f32 rest = 1.0f - t;
-    return UnkVec3f(t * to.x + rest * from.x, t * to.y + rest * from.y, t * to.z + rest * from.z);
+    return base::math::Vector3(t * to.x + rest * from.x, t * to.y + rest * from.y, t * to.z + rest * from.z);
 }
 
 // The model's attachment matrix, looked up by the attachment's name.
@@ -123,12 +123,12 @@ void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
     if (self->field_0x14720 && self->link && Grabbed(self)) {
         UnkXParasiteBody_l6e9aa8* grabbed = Grabbed(self);
         if (Moving(self)) {
-            UnkVec3f target(self->field_0x14714, self->field_0x14718, self->field_0x1471c);
+            base::math::Vector3 target(self->field_0x14714, self->field_0x14718, self->field_0x1471c);
             SetPosition(prey, Lerp(target, Position(grabbed), blend));
         }
         if (Stopped(self) && Grabbed(self)->field_0x1b2) {
-            UnkVec3f held = Position(Prey(self));
-            UnkVec3f to = Position(Grabbed(self));
+            base::math::Vector3 held = Position(Prey(self));
+            base::math::Vector3 to = Position(Grabbed(self));
             f32 dx = held.x - to.x;
             f32 dy = held.y - to.y;
             f32 dz = held.z - to.z;
@@ -144,7 +144,7 @@ void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
     }
 
     UnkXParasiteBody_l6e9aa8* body = Prey(self);
-    UnkVec3f pos = Position(body);
+    base::math::Vector3 pos = Position(body);
     if (UnkXParasiteModel_l6e9aa8* model = body->field_0x240) {
         UnkEntity* entity = body->field_0x228;
         const CStrId* name = fn_710110f224(model);
@@ -155,10 +155,10 @@ void fn_71006e9aa8(UnkXParasiteAI_l6e9aa8* self) {
             attachment.m[5] = 1.0f;
             attachment.m[0] = 1.0f;
             if (FindAttachment(entity, model, &attachment)) {
-                UnkVec3f origin(attachment.m[3], attachment.m[7], attachment.m[11]);
+                base::math::Vector3 origin(attachment.m[3], attachment.m[7], attachment.m[11]);
                 UnkMatrix44Words rotation = CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&attachment));
-                UnkVec3f offset = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), fn_710110f230(model));
-                pos = UnkVec3f(origin.x + offset.x, origin.y + offset.y, origin.z + offset.z);
+                base::math::Vector3 offset = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), fn_710110f230(model));
+                pos = base::math::Vector3(origin.x + offset.x, origin.y + offset.y, origin.z + offset.z);
             }
         }
     }

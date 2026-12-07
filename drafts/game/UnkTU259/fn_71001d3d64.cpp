@@ -12,8 +12,8 @@
 struct UnkLight_l1d3d64 {
     u8 pad_0x0[0x20];
     u32 kind;                         // 0x20
-    UnkVec3f position;                // 0x24
-    UnkVec3f direction;               // 0x30
+    base::math::Vector3 position;                // 0x24
+    base::math::Vector3 direction;               // 0x30
     base::math::CVector4D color;      // 0x3c
     u8 pad_0x4c[0x7c - 0x4c];
     f32 range_near;                   // 0x7c
@@ -62,7 +62,7 @@ inline void SetRange(UnkGfx_l1d3d64* self, u32 base, const UnkLight_l1d3d64* lig
 inline void SetPosition(UnkGfx_l1d3d64* self, u32 base, const UnkLight_l1d3d64* light,
                         const base::math::Matrix44* matrix, u64* location) {
     if (fn_71001aa0b4(self->program, 1, base + 0x15, location)) {
-        UnkVec3f position = light->position;
+        base::math::Vector3 position = light->position;
         if (self->transform_lights)
             position = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(matrix), &position);
         f32 values[4] = {position.x, position.y, position.z, 0.0f};
@@ -102,7 +102,7 @@ void fn_71001d3d64(UnkGfx_l1d3d64* self, u32 index, const UnkLightEntry_l1d3d64*
             fn_710015e1f0(self->state, 1, location, 4, values);
         }
         if (fn_71001aa0b4(self->program, 1, base + 0x15, &location)) {
-            UnkVec3f position = light->position;
+            base::math::Vector3 position = light->position;
             if (self->transform_lights)
                 position = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(matrix), &position);
             f32 values[4] = {position.x, position.y, position.z, 0.0f};
@@ -111,7 +111,7 @@ void fn_71001d3d64(UnkGfx_l1d3d64* self, u32 index, const UnkLightEntry_l1d3d64*
         // fall through: a spot light has a direction too
     case 1:
         if (fn_71001aa0b4(self->program, 1, base + 0x16, &location)) {
-            UnkVec3f direction = light->direction;
+            base::math::Vector3 direction = light->direction;
             if (self->transform_lights)
                 direction = TransformDirectionByMatrix3x3(*matrix, direction);
             f32 values[4] = {direction.x, direction.y, direction.z, 0.0f};
@@ -126,7 +126,7 @@ void fn_71001d3d64(UnkGfx_l1d3d64* self, u32 index, const UnkLightEntry_l1d3d64*
         SetRange(self, base, light, &location);
         SetPosition(self, base, light, matrix, &location);
         if (fn_71001aa0b4(self->program, 1, base + 0x16, &location)) {
-            UnkVec3f direction = light->direction;
+            base::math::Vector3 direction = light->direction;
             if (self->transform_lights)
                 direction = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(matrix), &direction);
             f32 values[4] = {direction.x, direction.y, direction.z, 0.0f};

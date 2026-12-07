@@ -139,7 +139,7 @@ struct UnkOwner_l97c268 {
 
 struct UnkMovement_l97c268;
 typedef void (*UnkFaceFn_l97c268)(UnkMovement_l97c268* self, const base::math::CVector3D* dir);
-typedef UnkVec3f (*UnkPointFn_l97c268)(UnkPositionSource_b0249* self);
+typedef base::math::Vector3 (*UnkPointFn_l97c268)(UnkPositionSource_b0249* self);
 
 struct UnkGrappleStart_l97c268 {
     u64 field_0x0;
@@ -147,15 +147,15 @@ struct UnkGrappleStart_l97c268 {
     u8 pad_0x10[0x30 - 0x10];
     UnkSmMachine_l97c268 machine;
     u8 pad_0xe0[0x230 - 0xe0];
-    UnkVec3f field_0x230;
-    UnkVec3f field_0x23c;
+    base::math::Vector3 field_0x230;
+    base::math::Vector3 field_0x23c;
     u8 pad_0x248[0x278 - 0x248];
     bool field_0x278;
 };
 static_assert(__builtin_offsetof(UnkGrappleStart_l97c268, machine) + __builtin_offsetof(UnkSmMachine_l97c268, pending) == 0xd4, "pending");
 
-UnkVec3f fn_710097c53c(UnkPositionSource_b0249* source, UnkUnit1452Owner_b56* owner);
-bool fn_710097c738(UnkGrappleStart_l97c268* self, UnkVec3f* point);
+base::math::Vector3 fn_710097c53c(UnkPositionSource_b0249* source, UnkUnit1452Owner_b56* owner);
+bool fn_710097c738(UnkGrappleStart_l97c268* self, base::math::Vector3* point);
 
 static inline void Request_l97c268(UnkGrappleStart_l97c268* self, u32 id) {
     RequestState_l97c268<4, 5>(&self->machine, id);
@@ -185,7 +185,7 @@ void fn_710097c268(UnkGrappleStart_l97c268* self) {
         base::math::CVector2D flat;
         {
             base::math::CVector3D delta;
-            UnkVec3f target =
+            base::math::Vector3 target =
                 reinterpret_cast<UnkPointFn_l97c268*>(*reinterpret_cast<void***>(source))[0x188 / 8](source);
             const Transform& xform = reinterpret_cast<UnkOwner_l97c268*>(owner)->xform;
             f32 tx = xform.m[0][3], ty = xform.m[1][3], tz = xform.m[2][3];

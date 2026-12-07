@@ -66,7 +66,7 @@ struct UnkTurnParamsBase_l986010 {
 struct UnkTurnRequest_l986010 : UnkTurnParamsBase_l986010 {
     UnkTurnTrackParams_l986010 params;  // 0x8
     u32 field_0x38;
-    UnkVec3f field_0x3c;
+    base::math::Vector3 field_0x3c;
 
     UnkTurnRequest_l986010() : field_0x3c(0.0f, 0.0f, 0.0f) {
         field_0x38 = 3;
@@ -175,12 +175,12 @@ public:
     virtual void vf_0x1f0();
     virtual void vf_0x1f8();
     virtual void vf_0x200();
-    virtual void vf_0x208(const UnkVec3f* push);
+    virtual void vf_0x208(const base::math::Vector3* push);
 
     u8 pad_0x8[0x28];
     UnkTurnOwner_l986010* owner;  // 0x30
     u8 pad_0x38[0x1d8 - 0x38];
-    UnkVec3f target;  // 0x1d8
+    base::math::Vector3 target;  // 0x1d8
 };
 static_assert(__builtin_offsetof(UnkTurnActor_l986010, target) == 0x1d8, "actor");
 
@@ -248,7 +248,7 @@ void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, Unk
     object->matrix[0] = 1.0f;
     const base::math::Matrix44& m = object->xform.GetMatrix();
     f32 angle = SignOf(m.m[2]) * 1.5707964f;
-    object->xform.SetAngle(UnkVec3f(0.0f, angle, 0.0f));
+    object->xform.SetAngle(base::math::Vector3(0.0f, angle, 0.0f));
     if (flags->rumble) {
         req.params.id = GameManagerIdTable().field_0xfd0.data->Key();
         req.params.track.key = -1;
@@ -262,7 +262,7 @@ void fn_7100986010(UnkTurnSelf_l986010* self, UnkTurnObject_l986010* object, Unk
     f32 dir = SignOf(facing ? facing->facing : 0.0f);
     if (dir + 0.1f >= 0.0f && dir - 0.1f <= 0.0f)
         dir = owner->xform.GetAngle().y >= 0.0f ? 1.0f : -1.0f;
-    UnkVec3f push(dir, 0.0f, 0.0f);
+    base::math::Vector3 push(dir, 0.0f, 0.0f);
     req.field_0x38 = 1;
     req.field_0x3c = actor->target;
     const UnkTurnTunable_l986010& tunable = TurnTunable();

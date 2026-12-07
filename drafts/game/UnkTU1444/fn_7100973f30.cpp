@@ -179,7 +179,7 @@ struct UnkTempObject_ovb0177 {
 
 // The unit normal of the cell side the stored object names, or straight up when there is no mesh or
 // the object names no side.
-UnkVec3f fn_71009737e8(UnkUnit1444_ovb0177* self) {
+base::math::Vector3 fn_71009737e8(UnkUnit1444_ovb0177* self) {
     UnkNavMeshManager* manager = g_unk_71726a4510;
     if (!manager) {
         manager = static_cast<UnkNavMeshManager*>(AllocateObject(0x62ec8, 0x3f));
@@ -205,10 +205,10 @@ UnkVec3f fn_71009737e8(UnkUnit1444_ovb0177* self) {
                 fn_71002afea8(cell, &side, &segment);
             }
             UnkVec2Result normal = fn_7100125e78(reinterpret_cast<const UnkSegment2D*>(&segment));
-            return UnkVec3f(normal.x, normal.y, 0.0f);
+            return base::math::Vector3(normal.x, normal.y, 0.0f);
         }
     }
-    return UnkVec3f(0.0f, 1.0f, 0.0f);
+    return base::math::Vector3(0.0f, 1.0f, 0.0f);
 }
 
 f32 fn_710117808c(UnkAnimationComponent* self, u64 key);

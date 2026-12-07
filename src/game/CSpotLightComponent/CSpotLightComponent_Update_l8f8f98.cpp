@@ -12,7 +12,7 @@ struct UnkMat4f;
 
 struct UnkSpotLightData_l8f8f98 {
     u8 pad_0x0[0x30];
-    UnkVec3f direction;  // 0x30
+    base::math::Vector3 direction;  // 0x30
     u8 pad_0x3c[0x1b8 - 0x3c];
     u8 dirty;  // 0x1b8
 };
@@ -36,7 +36,7 @@ struct UnkSpotLightComponent_l8f8f98;
 
 struct UnkSpotLightVtable_l8f8f98 {
     void* pad_0x0[0x168 / 8];
-    void (*SetPosition)(UnkSpotLightComponent_l8f8f98* self, const UnkVec3f* position);  // 0x168
+    void (*SetPosition)(UnkSpotLightComponent_l8f8f98* self, const base::math::Vector3* position);  // 0x168
 };
 
 struct UnkSpotLightComponent_l8f8f98 {
@@ -44,7 +44,7 @@ struct UnkSpotLightComponent_l8f8f98 {
     u8 pad_0x8[0x28];
     UnkSpotLightOwner_l8f8f98* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkVec3f position;               // 0x40
+    base::math::Vector3 position;               // 0x40
     f32 angle[3];                    // 0x4c
     UnkSpotLightObj_l8f8f98* light;  // 0x58
 };
@@ -56,25 +56,25 @@ static inline bool Near(f32 a, f32 b) {
 }
 
 // `v` through the matrix `m`.
-static inline UnkVec3f Rotate(const base::math::Matrix44& m, const UnkVec3f& v) {
+static inline base::math::Vector3 Rotate(const base::math::Matrix44& m, const base::math::Vector3& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &v);
 }
 
 void CSpotLightComponent_SyncChangedPositionAndDirectionFromOwner(UnkSpotLightComponent_l8f8f98* self) {
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
-    UnkVec3f position = self->owner->xform.GetTranslation();
+    base::math::Vector3 position = self->owner->xform.GetTranslation();
     if (UNK_CHANGED(position.x, self->position.x) || UNK_CHANGED(position.y, self->position.y) ||
         UNK_CHANGED(position.z, self->position.z)) {
         self->vtable->SetPosition(self, &position);
         self->position = position;
     }
-    UnkVec3f angle = self->owner->xform.GetAngle();
+    base::math::Vector3 angle = self->owner->xform.GetAngle();
     if (!Near(angle.x, self->angle[0]) || !Near(angle.y, self->angle[1]) || !Near(angle.z, self->angle[2])) {
         self->angle[0] = angle.x;
         self->angle[1] = angle.y;
         self->angle[2] = angle.z;
-        UnkVec3f direction =
-            Rotate(fn_7100078fc8(angle), UnkVec3f(1.0f, 0.0f, 0.0f));
+        base::math::Vector3 direction =
+            Rotate(fn_7100078fc8(angle), base::math::Vector3(1.0f, 0.0f, 0.0f));
         UnkSpotLightNode_l8f8f98* node = self->light->node;
         UnkSpotLightData_l8f8f98* data = node->data;
         data->direction = direction;

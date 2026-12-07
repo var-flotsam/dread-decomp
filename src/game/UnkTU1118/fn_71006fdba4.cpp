@@ -36,7 +36,7 @@ struct UnkTU1118StateHandle {
 
 // The copyable part of the state, offsets as in UnkTU1118State.
 struct UnkTU1118StateData {
-    UnkVec3f field_0x8;                    // 0x8
+    base::math::Vector3 field_0x8;                    // 0x8
     u8 field_0x14;                         // 0x14
     u8 pad_0x15[7];
     u8 field_0x1c;                         // 0x1c
@@ -48,7 +48,7 @@ struct UnkTU1118StateData {
     UnkTU1118StateHandle field_0x38;       // 0x38
     UnkTU1118StateEntry field_0x40[7];     // 0x40
     u8 field_0x78;                         // 0x78
-    UnkVec3f field_0x7c;                   // 0x7c
+    base::math::Vector3 field_0x7c;                   // 0x7c
     u8 field_0x88;                         // 0x88
     u8 pad_0x89[7];
     u8 field_0x90;                         // 0x90
@@ -93,7 +93,7 @@ struct UnkTU1118StateTail {
 struct UnkTU1118State {
     void* vtable;                                    // 0x0
     UnkTU1118StateData data;                         // 0x8
-    base::global::CRntVector<UnkVec3f> points;       // 0xd8
+    base::global::CRntVector<base::math::Vector3> points;       // 0xd8
     UnkTU1118StateTail tail;                         // 0x100
 
     UnkTU1118State() : vtable(g_unk_7101a264d0 + 0x10), points(15) { data.field_0x34 = 2; }

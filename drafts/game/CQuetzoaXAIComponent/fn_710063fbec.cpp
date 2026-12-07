@@ -56,8 +56,8 @@ struct UnkQuetzoaXSpawned_l63fbec {
     u8 pad_0x248[0x58];
     UnkStruct_7100861148* collision;  // 0x2a0
 
-    void vf_0xd0(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkQuetzoaXSpawned_l63fbec*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(const base::math::Vector3* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkQuetzoaXSpawned_l63fbec*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 static_assert(__builtin_offsetof(UnkQuetzoaXSpawned_l63fbec, collision) == 0x2a0, "layout");
@@ -100,7 +100,7 @@ void fn_710063fbec(UnkQuetzoaXAI_l63fbec* self, void* arg) {
         if (UnkSpawnRegistered_ovb0065* registered = fn_7100360044(target->spawn_point)) {
             if (UnkQuetzoaXSpawned_l63fbec* actor = SpawnedActor(registered)) {
                 UnkActor* owner = self->owner;
-                UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+                base::math::Vector3 pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
                 actor->vf_0xd0(&pos, true);
                 if (UnkQuetzoaXReflObject_l63fbec* ai = actor->ai) {
                     if (fn_710009d50c(ai->vf_0x0(), fn_71004d94cc())) {

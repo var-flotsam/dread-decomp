@@ -37,7 +37,7 @@ void fn_7101101c44(void* self, bool flag);
 
 // A direction that may be unset: three floats and a flag, cleared as 13 bytes.
 struct UnkOptDir_l6aeff0 {
-    UnkVec3f value;
+    base::math::Vector3 value;
     bool set;
     u8 pad_0xd[3];
 
@@ -85,10 +85,10 @@ struct UnkNavQuery_l6aeff0 {
 struct UnkShakernautMovement_l6aeff0 {
     void** vtable;
     u8 pad_0x8[0x68];
-    UnkVec3f facing;  // 0x70
+    base::math::Vector3 facing;  // 0x70
 
-    UnkVec3f GetFacing() {
-        return reinterpret_cast<UnkVec3f (*)(UnkShakernautMovement_l6aeff0*)>(vtable[0x370 / 8])(this);
+    base::math::Vector3 GetFacing() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkShakernautMovement_l6aeff0*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -169,21 +169,21 @@ void fn_71006aeff0(UnkShakernautAI_l6aeff0* self, bool flag) {
         __builtin_memset(effect.field_0x44, 0, 13);
         effect.field_0x38 = 1;
         {
-            UnkVec3f facing = movement->GetFacing();
-            effect.dir.value = UnkVec3f(-facing.x, -facing.y, -facing.z);
+            base::math::Vector3 facing = movement->GetFacing();
+            effect.dir.value = base::math::Vector3(-facing.x, -facing.y, -facing.z);
             effect.dir.set = true;
         }
         fn_71010c7e6c(static_cast<UnkEffectSink*>(sink), &effect, 0);
         {
-            UnkVec3f facing = movement->GetFacing();
-            query.dir.value = UnkVec3f(-facing.x, -facing.y, -facing.z);
+            base::math::Vector3 facing = movement->GetFacing();
+            query.dir.value = base::math::Vector3(-facing.x, -facing.y, -facing.z);
             query.dir.set = true;
         }
         fn_71006f4b0c(self->owner->field_0x298, &query, 0);
         {
-            UnkVec3f facing = movement->GetFacing();
+            base::math::Vector3 facing = movement->GetFacing();
             if (!(NearZero_l6aeff0(facing.x) && NearZero_l6aeff0(facing.y) && NearZero_l6aeff0(facing.z)))
-                movement->facing = UnkVec3f(-facing.x, -facing.y, -facing.z);
+                movement->facing = base::math::Vector3(-facing.x, -facing.y, -facing.z);
         }
         self->turn_pending = false;
         self->turned = true;

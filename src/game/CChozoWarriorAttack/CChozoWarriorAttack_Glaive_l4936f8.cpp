@@ -76,7 +76,7 @@ struct UnkChozoWarriorAttack_l4936f8 {
     void** vtable;
     UnkChozoWarriorActor_l4936f8* actor;  // 0x8
     u8 pad_0x10[0x20];
-    UnkVec3f last_tip;  // 0x30
+    base::math::Vector3 last_tip;  // 0x30
 };
 
 // Appends the point of `v` projected on the plane (z 0).
@@ -89,8 +89,8 @@ static inline void AddPoint(UnkTileOutline* outline, UnkTilePoint& point, CVecto
 }
 
 // The glaive's tip: `length` along the hand's -y axis, through the hand's matrix `m`.
-static inline UnkVec3f TipOf(const base::math::Matrix44& m, f32 length) {
-    UnkVec3f along(0.0f, -length, 0.0f);
+static inline base::math::Vector3 TipOf(const base::math::Matrix44& m, f32 length) {
+    base::math::Vector3 along(0.0f, -length, 0.0f);
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &along);
 }
 
@@ -117,8 +117,8 @@ void CChozoWarriorAttack_UpdateSweptTriangleCollider(UnkChozoWarriorAttack_l4936
     m.m[5] = 1.0f;
     m.m[0] = 1.0f;
     fn_71011735e8(model, g_unk_7101649998, &m, 0);
-    UnkVec3f hand(m.m[3], m.m[7], m.m[11]);
-    UnkVec3f tip = TipOf(m, static_cast<CCharClassChozoWarriorEnableGlaiveTrack*>(query.result)->fTipOffset);
+    base::math::Vector3 hand(m.m[3], m.m[7], m.m[11]);
+    base::math::Vector3 tip = TipOf(m, static_cast<CCharClassChozoWarriorEnableGlaiveTrack*>(query.result)->fTipOffset);
 
     if (!collider) {
         self->last_tip = tip;

@@ -37,7 +37,7 @@ static inline UnkKraidTargetState_l5fd298* StateOf(UnkActor* target) {
 }
 
 struct UnkKraidAI_l5fd298;
-UnkVec3f fn_71005fd8c0(UnkKraidAI_l5fd298* self);  // a point of Kraid's head
+base::math::Vector3 fn_71005fd8c0(UnkKraidAI_l5fd298* self);  // a point of Kraid's head
 
 struct UnkKraidAI_l5fd298 {
     void** vtable;

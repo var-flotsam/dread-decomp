@@ -56,14 +56,14 @@ struct UnkBallMovement_l942e14 {
 static constexpr f64 kTwoPi_l942e14 = 6.283185307179586;
 
 // Turns the rotation about z back or forward by a number of turns.
-inline void Roll_l942e14(UnkVec3f* rot, f32 turns, bool back, bool forward) {
+inline void Roll_l942e14(base::math::Vector3* rot, f32 turns, bool back, bool forward) {
     if (back)
         rot->z -= turns * kTwoPi_l942e14;
     else if (forward)
         rot->z += turns * kTwoPi_l942e14;
 }
 
-void fn_7100942e14(UnkBallMovement_l942e14* self, const UnkVec3f* from, const UnkVec3f* to, UnkVec3f* rot, f32 step) {
+void fn_7100942e14(UnkBallMovement_l942e14* self, const base::math::Vector3* from, const base::math::Vector3* to, base::math::Vector3* rot, f32 step) {
     f32 dx = to->x - from->x;
     f32 dy = to->y - from->y;
     f32 dz = to->z - from->z;

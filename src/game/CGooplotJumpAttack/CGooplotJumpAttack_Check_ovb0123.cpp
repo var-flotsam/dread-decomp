@@ -157,7 +157,7 @@ struct UnkGooplotTunable_ovb0123 {
 
 struct UnkGooplotStartAI_ovb0123 {
     u8 pad_0x0[0x1489c];
-    UnkVec3f position;  // 0x1489c
+    base::math::Vector3 position;  // 0x1489c
     f32 angle_x;        // 0x148a8
 };
 
@@ -175,7 +175,7 @@ struct UnkGooplotStart_ovb0123 {
     bool field_0x60;
     u8 pad_0x61[3];
     base::math::CVector3D point;  // 0x64
-    UnkVec3f position;            // 0x70
+    base::math::Vector3 position;            // 0x70
     u32 field_0x7c;
     u32 field_0x80;
 };
@@ -193,9 +193,9 @@ void CGooplotJumpAttack_StartJump(UnkGooplotStart_ovb0123* self) {
     self->field_0x80 = tunable->field_0x38;
     fn_710059462c(reinterpret_cast<UnkGooplotJumpAttack*>(self), &self->point);
     UnkActor* owner = reinterpret_cast<UnkActor*>(self->owner);
-    self->position = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    self->position = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     if (auto* ai = static_cast<UnkGooplotStartAI_ovb0123*>(owner->field_0x240)) {
-        ai->position = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+        ai->position = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         f32 angle_x = self->owner->transform.GetAngle().x;
         ai->angle_x = angle_x;
         ReflectedObject* other = static_cast<ReflectedObject*>(reinterpret_cast<UnkActor*>(self->owner)->field_0x240);

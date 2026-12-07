@@ -35,8 +35,8 @@ struct UnkWaveCollider_ovb0136 {
 
 struct UnkWaveFx_ovb0136 {
     void** vtable;
-    void vf_0x20(const UnkVec3f* scale) {
-        reinterpret_cast<void (*)(UnkWaveFx_ovb0136*, const UnkVec3f*)>(vtable[0x20 / 8])(this, scale);
+    void vf_0x20(const base::math::Vector3* scale) {
+        reinterpret_cast<void (*)(UnkWaveFx_ovb0136*, const base::math::Vector3*)>(vtable[0x20 / 8])(this, scale);
     }
 };
 
@@ -46,7 +46,7 @@ static inline UnkWorld* FxWorld(UnkChargeComponent* self) {
 
 static inline void ScaleFx(UnkWorld* world, const char* name, u64 length, f32 scale) {
     if (auto* fx = reinterpret_cast<UnkWaveFx_ovb0136*>(fn_7101152b90(world, StringCrc64(name, length)))) {
-        UnkVec3f v(scale, scale, scale);
+        base::math::Vector3 v(scale, scale, scale);
         fx->vf_0x20(&v);
     }
 }

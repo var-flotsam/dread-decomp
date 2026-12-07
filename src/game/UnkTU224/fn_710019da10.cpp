@@ -26,11 +26,11 @@ base::math::Matrix44 fn_710019da10(UnkView_ovb0245* self, UnkSize_ovb0245* size,
     f32 width = (f32)size->width;
     f32 height = (f32)size->height;
     f32 aspect = width / height;
-    UnkVec3f base = self->position;
+    base::math::Vector3 base = self->position;
     f32 py = y / aspect / height;
     py += base.y;
-    UnkVec3f position(x / width + base.x, py, base.z);
-    base::math::Matrix44 m = fn_71000791a8(position, UnkVec3f(0.0f, 0.0f, 0.0f), self->scale);
+    base::math::Vector3 position(x / width + base.x, py, base.z);
+    base::math::Matrix44 m = fn_71000791a8(position, base::math::Vector3(0.0f, 0.0f, 0.0f), self->scale);
     base::math::CopyMatrix(&result, m);
     fn_710015bf40(&result, aspect);
     return result;

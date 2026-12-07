@@ -46,8 +46,8 @@ struct UnkMorphBallMovement_l949b7c {
     u8 pad_0x2438[0x8];
     UnkMorphBallSegment_l949b7c field_0x2440;
     UnkMorphBallSegment_l949b7c field_0x2454;
-    UnkVec3f field_0x2468;
-    UnkVec3f field_0x2474;
+    base::math::Vector3 field_0x2468;
+    base::math::Vector3 field_0x2474;
 };
 static_assert(__builtin_offsetof(UnkMorphBallMovement_l949b7c, field_0x148) == 0x148, "layout");
 static_assert(__builtin_offsetof(UnkMorphBallMovement_l949b7c, field_0x2430) == 0x2430, "layout");
@@ -60,15 +60,15 @@ inline bool IsNear_l949b7c(const f32& a, const f32& b) {
 }
 
 // (x, y, z) scaled to about unit length (kept finite at zero).
-static inline UnkVec3f Direction(f32 x, f32 y, f32 z) {
-    UnkVec3f v(x, y, z);
+static inline base::math::Vector3 Direction(f32 x, f32 y, f32 z) {
+    base::math::Vector3 v(x, y, z);
     f32 inv = InvLengthEps(v);
-    return UnkVec3f(v.x * inv, inv * v.y, inv * v.z);
+    return base::math::Vector3(v.x * inv, inv * v.y, inv * v.z);
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkVec3f fn_7100949b7c(UnkMorphBallMovement_l949b7c* self) {
-    UnkVec3f dir(0.0f, 1.0f, 0.0f);
+base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self) {
+    base::math::Vector3 dir(0.0f, 1.0f, 0.0f);
     CVector2D pos = {self->owner->field_0x44, self->owner->field_0x54};
     if (self->field_0x2430) {
         if (self->field_0x2440.Touches(&pos, 0.0f)) {
@@ -91,7 +91,7 @@ UnkVec3f fn_7100949b7c(UnkMorphBallMovement_l949b7c* self) {
         if (self->field_0xf9)
             dir = Direction(pos.x - self->field_0x13c, pos.y - self->field_0x140, 0.0f);
         else
-            dir = UnkVec3f(-self->field_0x148.x, -self->field_0x148.y, -self->field_0x148.z);
+            dir = base::math::Vector3(-self->field_0x148.x, -self->field_0x148.y, -self->field_0x148.z);
     }
     return dir;
 }

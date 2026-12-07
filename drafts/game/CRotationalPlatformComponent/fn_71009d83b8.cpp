@@ -162,7 +162,7 @@ void fn_71009d83b8(UnkRotationalPlatform_l9d83b8* self) {
 
     if (used) {
         UnkRotationalPlatformOwner_l9d83b8* owner = self->owner;
-        owner->xform.SetAngle(UnkVec3f(0.0f, 0.0f, self->angle * kDegToRad));
+        owner->xform.SetAngle(base::math::Vector3(0.0f, 0.0f, self->angle * kDegToRad));
         owner->dirty[0] = 1;
     }
 

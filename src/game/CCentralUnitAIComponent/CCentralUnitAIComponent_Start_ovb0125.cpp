@@ -11,15 +11,15 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-extern UnkVec3f g_unk_7101a337c8;
+extern base::math::Vector3 g_unk_7101a337c8;
 
 struct UnkCentralUnitOwner_ovb0125 {
     void** vtable;
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
 
-    void vf_0xd8(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkCentralUnitOwner_ovb0125*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
+    void vf_0xd8(const base::math::Vector3* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkCentralUnitOwner_ovb0125*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
     }
 };
 
@@ -27,10 +27,10 @@ struct UnkCentralUnitAI_ovb0125 {
     u8 pad_0x0[0x30];
     UnkCentralUnitOwner_ovb0125* owner;
     u8 pad_0x38[0x146c4];
-    UnkVec3f field_0x146fc;
-    UnkVec3f field_0x14708;
-    UnkVec3f field_0x14714;
-    UnkVec3f field_0x14720;
+    base::math::Vector3 field_0x146fc;
+    base::math::Vector3 field_0x14708;
+    base::math::Vector3 field_0x14714;
+    base::math::Vector3 field_0x14720;
     u8 pad_0x1472c[0xa4];
     bool field_0x147d0;
 };
@@ -43,13 +43,13 @@ static inline bool Near(f32 a, f32 b) {
 void CCentralUnitAIComponent_CopyOwnerPositionAndForceOwnerAngle(UnkCentralUnitAI_ovb0125* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     UnkCentralUnitOwner_ovb0125* owner = self->owner;
-    UnkVec3f pos = owner->xform.GetTranslation();
+    base::math::Vector3 pos = owner->xform.GetTranslation();
     self->field_0x146fc = pos;
     self->field_0x14708 = pos;
     self->field_0x14714 = pos;
     self->field_0x14720 = pos;
     self->field_0x147d0 = false;
-    UnkVec3f angle = owner->xform.GetAngle();
+    base::math::Vector3 angle = owner->xform.GetAngle();
     if (!(Near(g_unk_7101a337c8.x, angle.x) && Near(g_unk_7101a337c8.y, angle.y) && Near(g_unk_7101a337c8.z, angle.z)))
         self->owner->vf_0xd8(&g_unk_7101a337c8, true);
 }

@@ -37,9 +37,9 @@ struct UnkCamParams_l0ed98c {
     u8 pad_0x84[0xc];
     f32 field_0x90;  // 0x90
     u8 pad_0x94[0x20];
-    UnkVec3f field_0xb4;  // 0xb4
+    base::math::Vector3 field_0xb4;  // 0xb4
     u8 pad_0xc0[0x5c];
-    UnkVec3f field_0x11c;  // 0x11c
+    base::math::Vector3 field_0x11c;  // 0x11c
 };
 static_assert(__builtin_offsetof(UnkCamParams_l0ed98c, field_0x11c) == 0x11c, "layout");
 
@@ -66,9 +66,9 @@ static_assert(__builtin_offsetof(UnkArg_fc, params) == 0x130, "layout");
 
 // What the controller saves of the scene camera.
 struct UnkCamState_l0ed98c {
-    UnkVec3f position;  // 0x0
-    UnkVec3f target;    // 0xc
-    UnkVec3f up;        // 0x18
+    base::math::Vector3 position;  // 0x0
+    base::math::Vector3 target;    // 0xc
+    base::math::Vector3 up;        // 0x18
     f32 fov;            // 0x24
     f32 field_0x28;
     f32 field_0x2c;
@@ -146,7 +146,7 @@ struct UnkFixedCamera_fc {
     void* Component() const { return component ? component->component : nullptr; }
 
     void Save(UnkArg_fc* camera) {
-        UnkVec3f position = fn_7100206154(&camera->xform);
+        base::math::Vector3 position = fn_7100206154(&camera->xform);
         saved.position = position;
         saved.target = camera->params->field_0xb4;
         saved.up = camera->params->field_0x11c;

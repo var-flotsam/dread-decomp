@@ -69,10 +69,10 @@ struct UnkNav_l644a10 {
     UnkNavRecord_l644a10* record;  // 0xb0
 };
 
-bool fn_71006444ac(CAttack* self, const UnkVec3f* from, const UnkVec3f* dir, const UnkVec3f* offset);
+bool fn_71006444ac(CAttack* self, const base::math::Vector3* from, const base::math::Vector3* dir, const base::math::Vector3* offset);
 
-static inline UnkVec3f Position(const UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::Vector3 Position(const UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 static inline f32 Sign(f32 x) { return (f32)((x > 0.0f) - (x < 0.0f)); }
@@ -96,9 +96,9 @@ bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
         return false;
 
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(OwnerActor(self)->field_0x38));
-    UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
-    UnkVec3f dir = forward;
-    UnkVec3f from = Position(OwnerActor(self));
+    base::math::Vector3 forward(m.m[2], m.m[6], m.m[10]);
+    base::math::Vector3 dir = forward;
+    base::math::Vector3 from = Position(OwnerActor(self));
     UnkActor* other = fn_7100d7c990(OwnerActor(self));
     if (!other)
         return false;
@@ -108,8 +108,8 @@ bool fn_7100644a10(CAttack* self, void* arg, u32 mode) {
     f32 angle = atan2f(dy, dx * side);
     if (!(angle >= -1.2217305f && angle <= 0.34906584f))
         return false;
-    dir = UnkVec3f(cosf(angle) * side, sinf(angle), 0.0f);
-    UnkVec3f offset(0.0f, 0.0f, 0.0f);
+    dir = base::math::Vector3(cosf(angle) * side, sinf(angle), 0.0f);
+    base::math::Vector3 offset(0.0f, 0.0f, 0.0f);
     if (!fn_71006444ac(self, &from, &dir, &offset))
         return false;
 

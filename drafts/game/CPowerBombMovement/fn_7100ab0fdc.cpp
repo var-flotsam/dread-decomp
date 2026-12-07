@@ -196,7 +196,7 @@ struct UnkPowerBombMovement_lab0fdc {
 static_assert(__builtin_offsetof(UnkPowerBombMovement_lab0fdc, head) == 0x530, "movement");
 
 // The shape is built around a point (a temporary that lives while the shape is built).
-static inline const void* Around(const UnkVec3f& position) { return &position; }
+static inline const void* Around(const base::math::Vector3& position) { return &position; }
 
 void fn_7100ab0fdc(UnkPowerBombMovement_lab0fdc* self, f32 size) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
@@ -206,7 +206,7 @@ void fn_7100ab0fdc(UnkPowerBombMovement_lab0fdc* self, f32 size) {
     bool hit;
     {
         UnkPbActor_lab0fdc* actor = self->actor;
-        UnkLavaDropsShape_A2_b71 shape(Around(UnkVec3f(actor->x, actor->y, actor->z)), size);
+        UnkLavaDropsShape_A2_b71 shape(Around(base::math::Vector3(actor->x, actor->y, actor->z)), size);
         hit = QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x80000, reinterpret_cast<UnkShape*>(&shape),
                             reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680), &hits, 0);
     }

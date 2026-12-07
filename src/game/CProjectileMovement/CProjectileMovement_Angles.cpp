@@ -9,12 +9,12 @@ struct UnkProjectileMovement_ac437c {
     u32 dir_0x4b8[2];
 };
 
-void fn_7100ac437c(UnkProjectileMovement_ac437c* self, UnkVec3f* out) {
-    UnkVec3f dir;
+void fn_7100ac437c(UnkProjectileMovement_ac437c* self, base::math::Vector3* out) {
+    base::math::Vector3 dir;
     struct Words { u32 x, y, z; };
     Words w = {self->dir_0x4b8[0], self->dir_0x4b8[1], 0};
     __builtin_memcpy(&dir, &w, sizeof(w));
     if (dir.x == 0.0f)
         dir.x = 1e-5f;
-    *out = ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(dir);
+    *out = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
 }

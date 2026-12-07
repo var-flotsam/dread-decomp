@@ -13,11 +13,11 @@
 struct UnkSlideCamera_ovb0135 {
     void** vtable;
     u8 pad_0x8[0x30];
-    UnkVec3f start_pos;  // 0x38
-    UnkVec3f start_dir;  // 0x44
+    base::math::Vector3 start_pos;  // 0x38
+    base::math::Vector3 start_dir;  // 0x44
     u8 pad_0x50[0x18c];
-    UnkVec3f slide_pos;  // 0x1dc
-    UnkVec3f slide_dir;  // 0x1e8
+    base::math::Vector3 slide_pos;  // 0x1dc
+    base::math::Vector3 slide_dir;  // 0x1e8
     f32 time;            // 0x1f4
     f32 duration;        // 0x1f8
 
@@ -37,7 +37,7 @@ struct UnkSlidePlayer_ovb0135 {
     f32 z;  // 0x64
 };
 
-extern __attribute__((visibility("hidden"))) UnkVec3f g_unk_7101a722c8;
+extern __attribute__((visibility("hidden"))) base::math::Vector3 g_unk_7101a722c8;
 
 static inline void Normalize(f32& x, f32& y, f32& z) {
     f32 inv = 1.0f / (__builtin_sqrtf(x * x + y * y + z * z) + 0.0001f);
@@ -46,8 +46,8 @@ static inline void Normalize(f32& x, f32& y, f32& z) {
     z = inv * z;
 }
 
-static const UnkVec3f& Mirrored() {
-    static UnkVec3f s_mirrored(-g_unk_7101a722c8.x, g_unk_7101a722c8.y, g_unk_7101a722c8.z);
+static const base::math::Vector3& Mirrored() {
+    static base::math::Vector3 s_mirrored(-g_unk_7101a722c8.x, g_unk_7101a722c8.y, g_unk_7101a722c8.z);
     return s_mirrored;
 }
 
@@ -59,9 +59,9 @@ void fn_71007d337c(UnkSlideCamera_ovb0135* self) {
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(player->transform));
     f32 facing = m.m[2];
     Normalize(g_unk_7101a722c8.x, g_unk_7101a722c8.y, g_unk_7101a722c8.z);
-    const UnkVec3f& mirrored = Mirrored();
+    const base::math::Vector3& mirrored = Mirrored();
     bool right = facing > 0.0f;
-    self->start_pos = UnkVec3f(x + (right ? -450.0f : 450.0f), y + -30.0f, z + 200.0f);
+    self->start_pos = base::math::Vector3(x + (right ? -450.0f : 450.0f), y + -30.0f, z + 200.0f);
     if (right)
         self->start_dir = g_unk_7101a722c8;
     else

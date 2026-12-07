@@ -34,7 +34,7 @@ static inline UnkSwitchObject* CreateOnLayer0(const CFilePathStrId* path) {
 static inline void CreateHalfSizeOff(UnkSwitchObject** slot, const CFilePathStrId* path) {
     UnkSwitchObject* object = CreateOnLayer0(path);
     *slot = object;
-    UnkVec3f scale(0.5f, 0.5f, 0.5f);
+    base::math::Vector3 scale(0.5f, 0.5f, 0.5f);
     fn_7100208fa4(reinterpret_cast<UnkXformNode*>(object->field_0x28), &scale);
     fn_7100146dac(*slot, false);
 }

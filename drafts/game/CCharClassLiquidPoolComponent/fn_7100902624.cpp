@@ -49,7 +49,7 @@ struct UnkLiquidPoolOwner_l902624 {
     u8 pad_0x230[0x180];
     bool moved;  // 0x3b0
 
-    void MoveBy(const UnkVec3f& d) {
+    void MoveBy(const base::math::Vector3& d) {
         f32 x = xform.m[0][3] + d.x;
         f32 y = xform.m[1][3] + d.y;
         f32 z = xform.m[2][3] + d.z;
@@ -93,7 +93,7 @@ struct UnkLiquidPoolSolid_l902624 {
     CFilePathStrId solid_on;    // 0xc38
 
     // Moves the collider's transform by `d`.
-    void MoveColliderBy(const UnkVec3f& d) {
+    void MoveColliderBy(const base::math::Vector3& d) {
         base::math::Matrix44 m;
         base::math::CopyMatrix(&m, *collider->vf_0x70());
         m.m[3] += d.x;
@@ -109,8 +109,8 @@ struct UnkLiquidPoolSolid_l902624 {
 static_assert(__builtin_offsetof(UnkLiquidPoolSolid_l902624, solid) == 0xc10, "layout");
 static_assert(__builtin_offsetof(UnkLiquidPoolSolid_l902624, solid_on) == 0xc38, "layout");
 
-static inline UnkVec3f Negated(const UnkVec3f& v) {
-    return UnkVec3f(-v.x, -v.y, -v.z);
+static inline base::math::Vector3 Negated(const base::math::Vector3& v) {
+    return base::math::Vector3(-v.x, -v.y, -v.z);
 }
 
 static inline bool IsSet(const CFilePathStrId& id) {
@@ -137,7 +137,7 @@ void fn_7100902624(UnkLiquidPoolSolid_l902624* self, bool solid) {
     UnkGameManagerSub_0x608* scenario = g_unk_7101d47310->field_0x608;
     UnkTracker_71008618cc* tracker =
         scenario ? static_cast<UnkTracker_71008618cc*>(scenario->field_0x820) : nullptr;
-    const UnkVec3f lift(0.0f, 25.0f, 0.0f);
+    const base::math::Vector3 lift(0.0f, 25.0f, 0.0f);
     if (solid) {
         self->collider->vf_0x60(0x40b);
         self->owner->MoveBy(lift);

@@ -175,7 +175,7 @@ struct UnkStartPointKey;
 // name doesn't start with "ST_DEBUG_", or null.
 UnkStartPoint_CGameManager* CScenario_FindNearestNonDebugActorToPoint(UnkGameManagerSub_0x608* scenario, const UnkStartPointKey* key) {
     auto* self = reinterpret_cast<UnkScenario_ovb0032*>(scenario);
-    auto* point = reinterpret_cast<const UnkVec3f*>(key);
+    auto* point = reinterpret_cast<const base::math::Vector3*>(key);
     const CStrId& prefix = DebugPrefix_ovb0032();
     UnkScenarioObject_ovb0032* best = nullptr;
     f32 best_distance = 1.7446743745805418e+19f;
@@ -185,7 +185,7 @@ UnkStartPoint_CGameManager* CScenario_FindNearestNonDebugActorToPoint(UnkGameMan
             continue;
         if (CRntString_StartsWith(Text_ovb0032(actor->name), Text_ovb0032(prefix)))
             continue;
-        UnkVec3f t = actor->xform.GetTranslation();
+        base::math::Vector3 t = actor->xform.GetTranslation();
         f32 dx = t.x - point->x;
         f32 dy = t.y - point->y;
         f32 dz = t.z - point->z;

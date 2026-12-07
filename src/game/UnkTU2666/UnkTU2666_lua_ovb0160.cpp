@@ -255,8 +255,8 @@ s32 PlayGUISound(lua_State* L) {
 }  // namespace lua_bind
 
 struct UnkLuaNode_b0160;
-UnkVec3f fn_71008a32f8(UnkLuaNode_b0160* node);
-UnkVec3f fn_71008a3314(UnkLuaNode_b0160* node);
+base::math::Vector3 fn_71008a32f8(UnkLuaNode_b0160* node);
+base::math::Vector3 fn_71008a3314(UnkLuaNode_b0160* node);
 
 namespace lua_bind {
 s32 GetLandmarkPosition(lua_State* L) {
@@ -270,7 +270,7 @@ s32 GetLandmarkPosition(lua_State* L) {
     }
     if (!node)
         return 0;
-    UnkVec3f v = fn_71008a32f8(node);
+    base::math::Vector3 v = fn_71008a32f8(node);
     return fn_71010c0b40(L, "v", &v);
 }
 
@@ -285,7 +285,7 @@ s32 GetLandmarkOrientation(lua_State* L) {
     }
     if (!node)
         return 0;
-    UnkVec3f v = fn_71008a3314(node);
+    base::math::Vector3 v = fn_71008a3314(node);
     return fn_71010c0b40(L, "v", &v);
 }
 }  // namespace lua_bind
@@ -418,15 +418,15 @@ struct UnkLuaPlaced_b0160 {
     virtual void vf_0xb8();
     virtual void vf_0xc0();
     virtual void vf_0xc8();
-    virtual void vf_0xd0(const UnkVec3f* v, bool flag);
-    virtual void vf_0xd8(const UnkVec3f* v, bool flag);
+    virtual void vf_0xd0(const base::math::Vector3* v, bool flag);
+    virtual void vf_0xd8(const base::math::Vector3* v, bool flag);
 };
 
 namespace lua_bind {
 s32 SetActorTransform(lua_State* L) {
     const char* name;
-    UnkVec3f first(0.0f, 0.0f, 0.0f);
-    UnkVec3f second(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 first(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 second(0.0f, 0.0f, 0.0f);
     bool flag;
     if (fn_71010c0270(L, "svvb", &name, &first, &second, &flag)) {
         UnkGameManager* manager = g_unk_7101d47310;

@@ -104,7 +104,7 @@ inline f32 Combine_l17c4dc(f32 scale, f32 add, f32 mul, f32 a, f32 b) {
     return scale * add * (a + b) + scale * mul * (a * b);
 }
 
-void fn_710017c4dc(UnkEmitter_l17c4dc* self, const UnkVec3f& dir) {
+void fn_710017c4dc(UnkEmitter_l17c4dc* self, const base::math::Vector3& dir) {
     UnkQuad_l17c4dc* quad = (UnkQuad_l17c4dc*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 1.0f;
@@ -114,7 +114,7 @@ void fn_710017c4dc(UnkEmitter_l17c4dc* self, const UnkVec3f& dir) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f up = dir;
+    base::math::Vector3 up = dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->field_0x3f0, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);

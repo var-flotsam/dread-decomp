@@ -44,9 +44,9 @@ struct UnkCeilingHit_l99245c {
     UnkCeilingHitRef_l99245c object;
     UnkCeilingHitRef_l99245c field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;
+    base::math::Vector3 point;
+    base::math::Vector3 field_0x20;
+    base::math::Vector3 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -143,7 +143,7 @@ void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkC
         UnkGameManagerSub_0x608* trackers = g_unk_7101d47310->field_0x608;
         UnkTree* tree = trackers ? static_cast<UnkTree*>(trackers->field_0x820) : nullptr;
         if (tree) {
-            UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(reinterpret_cast<const UnkVec3f&>(bottom));
+            UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(reinterpret_cast<const base::math::Vector3&>(bottom));
             UnkCeilingBox_l99245c box;
             f32 width = self->width;
             box.field_0xa8 = width;
@@ -160,7 +160,7 @@ void fn_710099245c(UnkCeilingState_l99245c* self, void* a1, void* a2, const UnkC
                               reinterpret_cast<const UnkMtx44*>(&xf), reinterpret_cast<const Vec2*>(&sweep), &query,
                               false)) {
                 // A surface facing straight down is the ceiling the slide fits under.
-                const UnkVec3f& n = query.hit.normal;
+                const base::math::Vector3& n = query.hit.normal;
                 f32 down = n.x * 0.0f + n.y * -1.0f + n.z * 0.0f;
                 bool ceiling = down - 0.001f <= 1.0f && down + 0.001f >= 1.0f;
                 UnkCeilingMovement_l99245c* movement = self->movement;

@@ -148,7 +148,7 @@ void fn_71006d5990(UnkTakumakuAI3_b0012* self, s32 event, void* arg, CStrId* out
 // As src/game/CTakumakuAIComponent/CTakumakuAIComponent_Send_b56.cpp declares it (the key is a hash).
 struct UnkStruct_7101176ea8;
 
-extern __attribute__((visibility("hidden"))) const UnkVec3f g_unk_710164a7f0;
+extern __attribute__((visibility("hidden"))) const base::math::Vector3 g_unk_710164a7f0;
 
 // As src/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_ovb0004.cpp defines them.
 struct UnkMotionTracks;
@@ -157,9 +157,9 @@ struct UnkTakumakuMotion_b0012 {
     UnkStruct_71007142e8 motion;
 
     // The translation column of the motion's 3x4 matrix.
-    UnkVec3f Translation() const {
+    base::math::Vector3 Translation() const {
         const f32* m = reinterpret_cast<const f32*>(this);
-        return UnkVec3f(m[3], m[7], m[11]);
+        return base::math::Vector3(m[3], m[7], m[11]);
     }
 };
 
@@ -175,7 +175,7 @@ struct UnkTakumakuAI4_b0012 {
 
 // The rotation from g_unk_710164a7f0 to straight up.
 static inline UnkMat4f UpRotation() {
-    UnkVec3f up(0.0f, 1.0f, 0.0f);
+    base::math::Vector3 up(0.0f, 1.0f, 0.0f);
     return fn_7100079c60(&g_unk_710164a7f0, &up);
 }
 
@@ -203,7 +203,7 @@ void fn_71006d4fdc(UnkTakumakuAI4_b0012* self, const u64* key, f32* inout) {
     UnkTakumakuMotion_b0012 motion;
     fn_71007142e8(&motion.motion);
     Sample(timeline, &motion);
-    UnkVec3f offset = motion.Translation();
-    UnkVec3f moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
+    base::math::Vector3 offset = motion.Translation();
+    base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
     *inout = fabsf(moved.x);
 }

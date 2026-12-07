@@ -516,8 +516,8 @@ bool fn_71009e8218(UnkMove_b152* self, const UnkRequest_7101176ea8* request, boo
     void* object = self->actor->field_0x2b0;
     if (fn_710035343c(object)) {
         Transform* xform = reinterpret_cast<Transform*>(self->actor->field_0x38);
-        UnkVec3f angle = xform->GetAngle();
-        UnkVec3f flipped;
+        base::math::Vector3 angle = xform->GetAngle();
+        base::math::Vector3 flipped;
         flipped.x = angle.x;
         flipped.y = -angle.y;
         flipped.z = angle.z;
@@ -580,12 +580,12 @@ bool IsCapsuleSweepAheadInFacingDirectionClear(UnkMove_b152* self) {
     f32 y = box.hi.y + 5.0f;
     f32 zero = 0.0f;
     f32 scaled = y * zero;
-    UnkVec3f pos(self->field_0x13c + scaled, y + self->field_0x140, scaled + self->field_0x144);
+    base::math::Vector3 pos(self->field_0x13c + scaled, y + self->field_0x140, scaled + self->field_0x144);
     f32 delta[2];
     {
         UnkActor* actor = self->actor;
         Transform* xform = reinterpret_cast<Transform*>(actor->field_0x38);
-        UnkVec3f angle = xform->GetAngle();
+        base::math::Vector3 angle = xform->GetAngle();
         f32 sign = (f32)((angle.y > 0.0f) - (angle.y < 0.0f));
         delta[0] = sign * 80.0f;
         delta[1] = sign * zero;

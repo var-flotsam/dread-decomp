@@ -773,7 +773,7 @@ void fn_7100862278(UnkCollisionComponent_Place_ovb0107* self, UnkPlacedRecord_ov
                 goto done;
         }
         {
-            UnkVec3f scale = fn_7100076cec(reinterpret_cast<Transform*>(&transform));
+            base::math::Vector3 scale = fn_7100076cec(reinterpret_cast<Transform*>(&transform));
             if (scale.x != 0.0f && scale.y != 0.0f && scale.z != 0.0f)
                 fn_71000774fc(reinterpret_cast<Transform*>(&transform));
         }

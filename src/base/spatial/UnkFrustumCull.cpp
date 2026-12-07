@@ -235,13 +235,13 @@ void fn_71001b76ec(UnkCullView* self) {
     for (UnkViewBox& b : self->boxes) {
         UnkPoolBox* box = &b.box;
         {
-            UnkVec3f min(0.0f, 0.0f, 0.0f);
-            UnkVec3f max(0.0f, 0.0f, 0.0f);
+            base::math::Vector3 min(0.0f, 0.0f, 0.0f);
+            base::math::Vector3 max(0.0f, 0.0f, 0.0f);
             fn_7100215dcc(box, &min, &max);
         }
         *reinterpret_cast<const char**>(box) = g_unk_7101a20090 + 0x10;
-        UnkVec3f min = box->GetMin();
-        UnkVec3f max = box->GetMax();
+        base::math::Vector3 min = box->GetMin();
+        base::math::Vector3 max = box->GetMax();
         b.cellMin[0] = (s32)(min.x * 10.0f);
         b.cellMin[1] = (s32)(min.y * 10.0f);
         b.cellMin[2] = (s32)(min.z * 10.0f);
@@ -287,10 +287,10 @@ struct UnkLookAtView {
     u8 pad_0x0[0x9c];
     f32 distance;  // 0x9c, at least 1
     u8 pad_0xa0[0x8];
-    UnkVec3f eye;  // 0xa8
-    UnkVec3f dir;  // 0xb4, unit length
+    base::math::Vector3 eye;  // 0xa8
+    base::math::Vector3 dir;  // 0xb4, unit length
     u8 pad_0xc0[0x18];
-    UnkVec3f target;  // 0xd8
+    base::math::Vector3 target;  // 0xd8
     u8 pad_0xe4[0x198];
     bool field_0x27c;
     u8 pad_0x27d;
@@ -301,7 +301,7 @@ static_assert(__builtin_offsetof(UnkLookAtView, field_0x27e) == 0x27e, "UnkLookA
 void fn_71001b7eb4(UnkLookAtView* self);  // recomputes the view from the aim
 
 // Aims the view at `pos`: the direction from the eye, its length (at least 1) and the target.
-void fn_71001ba864(UnkXformTarget* target, const UnkVec3f* pos) {
+void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos) {
     auto* self = reinterpret_cast<UnkLookAtView*>(target);
     if (self->field_0x27e && !self->field_0x27c)
         return;
@@ -421,8 +421,8 @@ __attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVe
         }
         UnkPoolBox* box = &self->boxes[i].box;
         {
-            UnkVec3f lo(__FLT_MAX__, __FLT_MAX__, __FLT_MAX__);
-            UnkVec3f hi(-__FLT_MAX__, -__FLT_MAX__, -__FLT_MAX__);
+            base::math::Vector3 lo(__FLT_MAX__, __FLT_MAX__, __FLT_MAX__);
+            base::math::Vector3 hi(-__FLT_MAX__, -__FLT_MAX__, -__FLT_MAX__);
             box->SetMin(&lo);
             box->SetMax(&hi);
         }
@@ -430,13 +430,13 @@ __attribute__((always_inline)) static inline void Rebuild(UnkCullView* self, CVe
         for (u64 k = 0; k < 8; ++k) {
             const CVector3D& p = points[k];
             {
-                UnkVec3f m = box->GetMin();
-                UnkVec3f grown(m.x < p.x ? m.x : p.x, m.y < p.y ? m.y : p.y, m.z < p.z ? m.z : p.z);
+                base::math::Vector3 m = box->GetMin();
+                base::math::Vector3 grown(m.x < p.x ? m.x : p.x, m.y < p.y ? m.y : p.y, m.z < p.z ? m.z : p.z);
                 box->SetMin(&grown);
             }
             {
-                UnkVec3f m = box->GetMax();
-                UnkVec3f grown(m.x > p.x ? m.x : p.x, m.y > p.y ? m.y : p.y, m.z > p.z ? m.z : p.z);
+                base::math::Vector3 m = box->GetMax();
+                base::math::Vector3 grown(m.x > p.x ? m.x : p.x, m.y > p.y ? m.y : p.y, m.z > p.z ? m.z : p.z);
                 box->SetMax(&grown);
             }
         }

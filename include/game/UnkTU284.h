@@ -5,7 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkVec3f;
+namespace base::math { struct Vector3; }
 struct UnkXformNode;
-void fn_7100207be8(UnkXformNode* self, const UnkVec3f* v);
+void fn_7100207be8(UnkXformNode* self, const base::math::Vector3* v);
 void fn_7100208004(void* obj, bool flag);

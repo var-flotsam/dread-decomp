@@ -38,7 +38,7 @@ static inline f32 Sign(f32 v) {
     return (f32)((v > 0.0f) - (v < 0.0f));
 }
 
-bool fn_710042eea8(UnkKiCounter_ovb0136* self, UnkVec3f* out) {
+bool fn_710042eea8(UnkKiCounter_ovb0136* self, base::math::Vector3* out) {
     ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return false;
@@ -47,7 +47,7 @@ bool fn_710042eea8(UnkKiCounter_ovb0136* self, UnkVec3f* out) {
     if (!(self->def->minDistance > 0.0f))
         return false;
     UnkActor* owner = self->owner;
-    *out = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    *out = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     f32 distance = 0.0f;
     f32 x = 0.0f;
     fn_71010fc778(obj, &distance);

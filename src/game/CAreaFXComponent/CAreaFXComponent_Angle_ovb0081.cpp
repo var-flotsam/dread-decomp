@@ -69,7 +69,7 @@ void CAreaFXComponent_SyncOwnerAngleToStored(UnkSelf_af41* p) {
     UnkAreaFX_ovb0081* self = reinterpret_cast<UnkAreaFX_ovb0081*>(p);
     if (!self->has_angle)
         return;
-    UnkVec3f a = self->owner->xform.GetAngle();
+    base::math::Vector3 a = self->owner->xform.GetAngle();
     if (Near_ovb0081(a.x, self->angle[0]) && Near_ovb0081(a.y, self->angle[1]) &&
         Near_ovb0081(a.z, self->angle[2]))
         return;

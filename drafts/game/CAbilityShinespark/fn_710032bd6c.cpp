@@ -81,7 +81,7 @@ struct UnkMovement_l32bd6c;
 
 struct UnkMovementVtbl_l32bd6c {
     u8 pad_0x0[0x200];
-    bool (*vf_0x200)(UnkMovement_l32bd6c* self, const UnkVec3f* from, UnkVec3f* offset, u32 mask,
+    bool (*vf_0x200)(UnkMovement_l32bd6c* self, const base::math::Vector3* from, base::math::Vector3* offset, u32 mask,
                      UnkShape* shape, s32 flags);
     u8 pad_0x208[0x2a8 - 0x208];
     UnkCollider_l32bd6c* (*vf_0x2a8)(UnkMovement_l32bd6c* self);  // the collider
@@ -112,11 +112,11 @@ static inline bool IsNearZero(f32 v) {
     return v - 0.001f <= 0.0f && v + 0.001f >= 0.0f;
 }
 
-bool fn_710032bd6c(UnkShinespark_l32bd6c* self, const UnkVec3f* from, UnkVec3f* out) {
-    UnkVec3f point = *from;
+bool fn_710032bd6c(UnkShinespark_l32bd6c* self, const base::math::Vector3* from, base::math::Vector3* out) {
+    base::math::Vector3 point = *from;
     UnkMovement_l32bd6c* movement = self->owner->actor->movement;
     UnkCollider_l32bd6c* collider = movement->vtbl->vf_0x2a8(movement);
-    UnkVec3f offset(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 offset(0.0f, 0.0f, 0.0f);
     u32 movementMask = movement->mask;
     UnkShape* movementShape = collider->shape;
     bool resolved = movement->vtbl->vf_0x200(movement, &point, &offset, movementMask, movementShape, 8);

@@ -17,7 +17,7 @@ bool fn_71006e2b9c(void* self);
 
 struct UnkXParasiteAI_l6e2e6c : base::reflection::ReflectedObject {
     u8 pad_0x8[0x146f0 - 0x8];
-    UnkVec3f velocity;  // 0x146f0
+    base::math::Vector3 velocity;  // 0x146f0
 };
 
 struct UnkGoToPoint_l6e2e6c {
@@ -26,8 +26,8 @@ struct UnkGoToPoint_l6e2e6c {
     u8 pad_0x20[0x20];
     bool field_0x40;
     u8 pad_0x41[3];
-    UnkVec3f target;  // 0x44
-    UnkVec3f dir;     // 0x50
+    base::math::Vector3 target;  // 0x44
+    base::math::Vector3 dir;     // 0x50
     f32 maxSpeed;     // 0x5c
     f32 accel;        // 0x60
     f32 accelNear;    // 0x64
@@ -40,8 +40,8 @@ struct UnkGoToPoint_l6e2e6c {
     u32 pathCount;    // 0x80
 };
 
-static inline UnkVec3f Pos(UnkActor* a) {
-    return UnkVec3f(a->field_0x44, a->field_0x54, a->field_0x64);
+static inline base::math::Vector3 Pos(UnkActor* a) {
+    return base::math::Vector3(a->field_0x44, a->field_0x54, a->field_0x64);
 }
 
 static inline f32 Len(f32 x, f32 y, f32 z) {
@@ -59,7 +59,7 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
         return 6;
 
     UnkActor* owner = self->owner;
-    UnkVec3f diff = self->target - Pos(owner);
+    base::math::Vector3 diff = self->target - Pos(owner);
     f32 dx = diff.x, dy = diff.y, dz = diff.z;
     f32 dist = Len(dx, dy, dz);
     f32 ratio = dist / self->radius;
@@ -80,7 +80,7 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     f32 wx = blend * (speed * sx);
     f32 wz = blend * (speed * sz);
 
-    UnkVec3f* vel = &ai->velocity;
+    base::math::Vector3* vel = &ai->velocity;
     f32 cx = vel->x, cy = vel->y, cz = vel->z;
     f32 ex = wx - cx, ey = wy - cy, ez = wz - cz;
     f32 nx = 0, ny = 0, nz = 0;
@@ -111,12 +111,12 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
         f32 angle = acosf(d > -1.0f ? c : -1.0f);
         f32 limit = (f32)((f64)self->maxTurn * 3.14159265358979323846 / 180.0);
         if (angle > limit) {
-            UnkVec3f from(ux, uy, uz);
+            base::math::Vector3 from(ux, uy, uz);
             f32 cxp = -uy - uz * -0.0f;
             f32 cyp = uz * -0.0f + ux;
             f32 czp = uy * 0.0f - ux * 0.0f;
             f32 side = nx * cxp + ny * cyp + nz * czp;
-            UnkVec3f r = RotateVec3AboutZ(from, side < 0.0f ? -limit : limit);
+            base::math::Vector3 r = RotateVec3AboutZ(from, side < 0.0f ? -limit : limit);
             nx = r.x;
             ny = r.y;
             nz = 0.0f;
@@ -138,17 +138,17 @@ u32 fn_71006e2e6c(UnkGoToPoint_l6e2e6c* self, f32 dt) {
     vel->z = vz;
 
     UnkActor* actor = self->owner;
-    UnkVec3f pos(vx * dt + actor->field_0x44, vy * dt + actor->field_0x54, vz * dt + actor->field_0x64);
+    base::math::Vector3 pos(vx * dt + actor->field_0x44, vy * dt + actor->field_0x54, vz * dt + actor->field_0x64);
     actor->vf_0xd0(&pos, true);
 
     actor = self->owner;
-    UnkVec3f rem = self->target - Pos(actor);
+    base::math::Vector3 rem = self->target - Pos(actor);
     f32 rx = rem.x, ry = rem.y, rz = rem.z;
     if (rx * rx + ry * ry + rz * rz > 400.0f && rx * self->dir.x + ry * self->dir.y + rz * self->dir.z >= 0.0f)
         return 2;
 
     if (self->pathCount != 0) {
-        self->target = *reinterpret_cast<UnkVec3f*>(fn_71000cc374(&self->path, 0));
+        self->target = *reinterpret_cast<base::math::Vector3*>(fn_71000cc374(&self->path, 0));
         if (self->pathCount != 1) {
             for (u32 i = 0; i < self->pathCount - 1; ++i)
                 self->path[i] = self->path[i + 1];

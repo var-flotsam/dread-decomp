@@ -32,7 +32,7 @@ struct UnkOpt_l5a1c40 {
 };
 
 struct UnkOptVec3_l5a1c40 {
-    UnkVec3f value;
+    base::math::Vector3 value;
     bool has;
 
     void Clear() {
@@ -41,7 +41,7 @@ struct UnkOptVec3_l5a1c40 {
         value.z = 0.0f;
         has = false;
     }
-    void Set(const UnkVec3f& v) {
+    void Set(const base::math::Vector3& v) {
         value = v;
         has = true;
     }
@@ -175,7 +175,7 @@ struct UnkShockerAI_l5a1c40 : ReflectedObject {
     u32 path_index;                    // 0x13b8
     u8 pad_0x13bc[0x14678 - 0x13bc];
     s32 node;                          // 0x14678
-    UnkVec3f direction;  // 0x1467c
+    base::math::Vector3 direction;  // 0x1467c
 };
 static_assert(__builtin_offsetof(UnkShockerAI_l5a1c40, direction) == 0x1467c, "layout");
 
@@ -259,7 +259,7 @@ void fn_71005a1c40(UnkShockerFollowPath_l5a1c40* self) {
         request.node = node;
         request.has_node = true;
     }
-    UnkVec3f direction = ai->direction;
+    base::math::Vector3 direction = ai->direction;
     if (NotZero_l5a1c40(direction.x) || NotZero_l5a1c40(direction.y) || NotZero_l5a1c40(direction.z))
         request.direction.Set(direction);
     fn_71006f4b0c(navigation, &request, 1);

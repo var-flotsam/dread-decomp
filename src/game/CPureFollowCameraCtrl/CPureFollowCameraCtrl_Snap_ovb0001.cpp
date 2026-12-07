@@ -5,8 +5,8 @@
 
 struct UnkPureFollowCameraCtrl_ovb0001 {
     u8 pad_0x0[0x238];
-    UnkVec3f position;  // 0x238
-    UnkVec3f target;  // 0x244
+    base::math::Vector3 position;  // 0x238
+    base::math::Vector3 target;  // 0x244
     u8 pad_0x250[0x4];
     f32 field_0x254;
     f32 field_0x258;

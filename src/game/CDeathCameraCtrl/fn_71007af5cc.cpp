@@ -59,8 +59,8 @@ struct UnkDeathCamArg_l7af5cc {
 
 struct UnkDeathCamera_l7af5cc {
     u8 pad_0x0[0x68];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::Vector3 pos;  // 0x68
+    base::math::Vector3 dir;  // 0x74
     u8 pad_0x80[0xb0 - 0x80];
     WeakHandle* target;               // 0xb0
     UnkDeathCamTuningRef_l7af5cc* tuning;  // 0xb8
@@ -76,14 +76,14 @@ void fn_71007af5cc(UnkDeathCamera_l7af5cc* self, UnkDeathCamArg_l7af5cc* arg) {
         f32 px = player->x;
         f32 py = player->y;
         f32 pz = player->z;
-        UnkVec3f node = fn_7100206154(&arg->node);
+        base::math::Vector3 node = fn_7100206154(&arg->node);
         f32 dx = px - node.x;
         f32 dy = py - node.y;
         f32 dz = pz - node.z;
         f32 dist = sqrtf(dx * dx + dy * dy + dz * dz);
         f32 limit = self->tuning && self->tuning->tuning ? self->tuning->tuning->distance : 1665.8074f;
         f32 d = dist < limit ? dist : limit;
-        UnkVec3f dir = self->dir;
+        base::math::Vector3 dir = self->dir;
         self->pos.x = px - dir.x * d;
         self->pos.y = py - dir.y * d;
         self->pos.z = pz - dir.z * d;

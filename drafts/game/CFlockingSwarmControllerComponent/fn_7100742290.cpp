@@ -25,9 +25,9 @@ struct UnkSwarmLink_l742290 {
     u8 pad_0x58[4];
     f32 field_0x5c;
     u8 pad_0x60[0x94 - 0x60];
-    UnkVec3f field_0x94;  // normal
+    base::math::Vector3 field_0x94;  // normal
 
-    UnkVec3f Normal() const { return field_0x94; }
+    base::math::Vector3 Normal() const { return field_0x94; }
 };
 static_assert(__builtin_offsetof(UnkSwarmLink_l742290, field_0x94) == 0x94, "layout");
 
@@ -39,7 +39,7 @@ struct UnkFlockingSwarm_l742290 {
 UnkSwarmMember_l742290* fn_7100749e44(UnkFlockingSwarm_l742290* self, const u64* id);
 
 // The projection of a vector taken by value.
-static inline void XY_l742290(CVector2D* xy, UnkVec3f v) {
+static inline void XY_l742290(CVector2D* xy, base::math::Vector3 v) {
     fn_710007b430(xy, reinterpret_cast<const CVector3D*>(&v));
 }
 

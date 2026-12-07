@@ -13,7 +13,7 @@
 #include "types.h"
 
 struct UnkEntity;
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
+base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 f32 fn_7101177e24(UnkAnimationComponent* self, u64 key);
 void fn_7101179e68(UnkAnimationComponent* self, void* entry, u64 key, base::math::Matrix44* out, u32 flags, f32 frame);
 
@@ -45,17 +45,17 @@ static_assert(__builtin_offsetof(UnkAimFrameSelf_l347bd8, width) == 0x574, "layo
 
 struct UnkAimFrame_l347bd8 {
     u8 pad_0x0[0x50];
-    UnkVec3f origin;      // 0x50
-    UnkVec3f left;        // 0x5c
-    UnkVec3f right;       // 0x68
-    UnkVec3f leftNear;    // 0x74
-    UnkVec3f rightNear;   // 0x80
-    UnkVec3f leftFar;     // 0x8c
-    UnkVec3f rightFar;    // 0x98
+    base::math::Vector3 origin;      // 0x50
+    base::math::Vector3 left;        // 0x5c
+    base::math::Vector3 right;       // 0x68
+    base::math::Vector3 leftNear;    // 0x74
+    base::math::Vector3 rightNear;   // 0x80
+    base::math::Vector3 leftFar;     // 0x8c
+    base::math::Vector3 rightFar;    // 0x98
 };
 
-static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
-    UnkVec3f r;
+static inline base::math::Vector3 Cross(const base::math::Vector3& a, const base::math::Vector3& b) {
+    base::math::Vector3 r;
     f32 by = b.y, bz = b.z, bx = b.x;
     r.x = bz * a.y - by * a.z;
     r.y = bx * a.z - bz * a.x;
@@ -73,9 +73,9 @@ static const u64 kAimKey = 0xf4061ff25a2163d6;
 
 void fn_7100347bd8(UnkAimFrameSelf_l347bd8* self, f32 angle, UnkAimFrame_l347bd8* out) {
     f32 facing = self->owner->xform.GetAngle().y;
-    UnkVec3f dir = facing < 0.0f ? RotateVec3AboutZ(UnkVec3f(-1.0f, 0.0f, 0.0f), -angle)
-                                 : RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), angle);
-    UnkVec3f side = Cross(UnkVec3f(0.0f, 0.0f, -1.0f), dir);
+    base::math::Vector3 dir = facing < 0.0f ? RotateVec3AboutZ(base::math::Vector3(-1.0f, 0.0f, 0.0f), -angle)
+                                 : RotateVec3AboutZ(base::math::Vector3(1.0f, 0.0f, 0.0f), angle);
+    base::math::Vector3 side = Cross(base::math::Vector3(0.0f, 0.0f, -1.0f), dir);
 
     UnkAimFrameOwner_l347bd8* owner = self->owner;
     UnkAnimationComponent* animation = owner->animation;
@@ -94,27 +94,27 @@ void fn_7100347bd8(UnkAimFrameSelf_l347bd8* self, f32 angle, UnkAimFrame_l347bd8
             f32 frame = fn_7101177e24(animation, kAimKey) * angle / 6.2831855f;
             void* entry = fn_7101177d2c(animation, kAimKey);
             fn_7101179e68(animation, entry, AimNodeKey(), &m, 0, frame);
-            out->origin = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+            out->origin = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
         } else if (UnkEntity* entity = self->owner->entity) {
             {
                 u64 key = AimNodeKey();
                 fn_71011735e8(entity, &key, &m, 0);
             }
-            out->origin = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+            out->origin = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
         }
     }
 
-    const UnkVec3f& o = out->origin;
-    out->left = UnkVec3f(o.x - side.x * self->width, o.y - side.y * self->width, o.z - side.z * self->width);
-    out->right = UnkVec3f(o.x + side.x * self->width, o.y + side.y * self->width, o.z + side.z * self->width);
-    out->leftNear = UnkVec3f(self->length * dir.x + out->left.x, self->length * dir.y + out->left.y,
+    const base::math::Vector3& o = out->origin;
+    out->left = base::math::Vector3(o.x - side.x * self->width, o.y - side.y * self->width, o.z - side.z * self->width);
+    out->right = base::math::Vector3(o.x + side.x * self->width, o.y + side.y * self->width, o.z + side.z * self->width);
+    out->leftNear = base::math::Vector3(self->length * dir.x + out->left.x, self->length * dir.y + out->left.y,
                              self->length * dir.z + out->left.z);
-    out->rightNear = UnkVec3f(out->right.x + dir.x * self->length, dir.y * self->length + out->right.y,
+    out->rightNear = base::math::Vector3(out->right.x + dir.x * self->length, dir.y * self->length + out->right.y,
                               dir.z * self->length + out->right.z);
     f32 far = self->tunable->length - self->length;
-    out->leftFar = UnkVec3f(out->leftNear.x + dir.x * far, out->leftNear.y + dir.y * far,
+    out->leftFar = base::math::Vector3(out->leftNear.x + dir.x * far, out->leftNear.y + dir.y * far,
                             out->leftNear.z + dir.z * far);
     far = self->tunable->length - self->length;
-    out->rightFar = UnkVec3f(out->rightNear.x + dir.x * far, out->rightNear.y + dir.y * far,
+    out->rightFar = base::math::Vector3(out->rightNear.x + dir.x * far, out->rightNear.y + dir.y * far,
                              out->rightNear.z + dir.z * far);
 }

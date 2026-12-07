@@ -114,7 +114,7 @@ struct UnkPbMovement_lab13c8 : UnkBombHitHandler_ovb0078 {
 };
 static_assert(__builtin_offsetof(UnkPbMovement_lab13c8, colliders) == 0x530, "movement");
 
-void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const UnkVec3f& position, f32 size) {
+void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const base::math::Vector3& position, f32 size) {
     UnkPbHitVisitor_lab13c8 hits;
     UnkLavaDropsShape_A2_b71 shape(g_unk_710164b850, size);
     for (UnkPbColliderNode_lab13c8* node = self->colliders; node; node = node->next) {
@@ -126,7 +126,7 @@ void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const UnkVec3f& position, f32 si
         if (!fn_7100d57ca0(&shape, &xf, collider, &hits, 0))
             continue;
         for (UnkPbHitRecord_lab13c8 *it = hits.items(), *end = it + hits.count; it != end; ++it)
-            CBombMovement_DispatchHitByClass(self, nullptr, const_cast<UnkVec3f*>(&position), reinterpret_cast<UnkBombHitInfo_ovb0078*>(it),
+            CBombMovement_DispatchHitByClass(self, nullptr, const_cast<base::math::Vector3*>(&position), reinterpret_cast<UnkBombHitInfo_ovb0078*>(it),
                           size, nullptr, static_cast<UnkBombOnTiles_ovb0078>(&UnkPbMovement_lab13c8::vf_0x2b0));
         hits.Clear();
     }

@@ -259,7 +259,7 @@ UnkVec2f_ovb0167 fn_710016bb40(const UnkVec2f_ovb0167* a, const UnkVec2f_ovb0167
     return UnkVec2f_ovb0167(x, y);
 }
 
-UnkVec3f fn_710016bc80(const UnkVec3f* a, const UnkVec3f* b, bool same_fraction) {
+base::math::Vector3 fn_710016bc80(const base::math::Vector3* a, const base::math::Vector3* b, bool same_fraction) {
     if (same_fraction) {
         f32 t = RandUnit();
         if (t >= 1.0f)
@@ -271,7 +271,7 @@ UnkVec3f fn_710016bc80(const UnkVec3f* a, const UnkVec3f* b, bool same_fraction)
         f32 qx = b->x * t;
         f32 qy = b->y * t;
         f32 qz = b->z * t;
-        return UnkVec3f(px + qx, py + qy, pz + qz);
+        return base::math::Vector3(px + qx, py + qy, pz + qz);
     }
     f32 ax = a->x;
     f32 bx = b->x;
@@ -285,7 +285,7 @@ UnkVec3f fn_710016bc80(const UnkVec3f* a, const UnkVec3f* b, bool same_fraction)
     f32 bz = b->z;
     f32 tz = RandUnit();
     f32 z = az + (bz - az) * tz;
-    return UnkVec3f(x, y, z);
+    return base::math::Vector3(x, y, z);
 }
 
 struct UnkTimeList_ovb0167 {
@@ -333,14 +333,14 @@ f32 fn_710016ce20(UnkTimed_ovb0167* self, u32 index, bool advance, f32 period) {
 // A target holding a vector per particle (+0x20).
 struct UnkVec3Target_ovb0167 {
     u8 pad_0x0[0x20];
-    UnkVec3f* values;  // 0x20
+    base::math::Vector3* values;  // 0x20
 };
 
 // The source of the added vector: a per-particle one, or the single one at +0x10 without them.
 struct UnkVec3Source_ovb0167 {
     u8 pad_0x0[0x10];
-    UnkVec3f constant;  // 0x10
-    UnkVec3f* values;   // 0x20
+    base::math::Vector3 constant;  // 0x10
+    base::math::Vector3* values;   // 0x20
 };
 
 // The frame (the source's +0x88) carries the particle's position, then its angles and its velocity
@@ -361,15 +361,15 @@ struct UnkFrameUpdater_ovb0167 {
 static inline void Update(UnkFrameUpdater_ovb0167* self, u32 id) {
     UnkVec3Target_ovb0167* positions = self->positions;
     void* frame = self->source->frame;
-    UnkVec3f* position = &positions->values[id];
-    UnkVec3f* old_angles = self->angles->values;
-    UnkVec3f* velocity = &self->velocities->values[id];
+    base::math::Vector3* position = &positions->values[id];
+    base::math::Vector3* old_angles = self->angles->values;
+    base::math::Vector3* velocity = &self->velocities->values[id];
     positions->values[id] = TransformPointByMatrixWithPerspectiveDivide(static_cast<const UnkMat4f*>(frame), position);
     UnkVec3Target_ovb0167* angles = self->angles;
     {
-        UnkVec3f delta = fn_7100076acc(static_cast<const Transform*>(frame));
-        const UnkVec3f& old = old_angles[id];
-        angles->values[id] = UnkVec3f(old.x + delta.x, old.y + delta.y, old.z + delta.z);
+        base::math::Vector3 delta = fn_7100076acc(static_cast<const Transform*>(frame));
+        const base::math::Vector3& old = old_angles[id];
+        angles->values[id] = base::math::Vector3(old.x + delta.x, old.y + delta.y, old.z + delta.z);
     }
     UnkVec3Target_ovb0167* velocities = self->velocities;
     velocities->values[id] = TransformDirectionByMatrix3x3(*static_cast<const base::math::Matrix44*>(frame), *velocity);
@@ -390,28 +390,28 @@ struct UnkDirEmitter_ovb0167 {
     UnkVec3Source_ovb0167* source;     // 0x10
 };
 
-static inline __attribute__((always_inline)) UnkVec3f Normalized(const UnkVec3f& v) {
+static inline __attribute__((always_inline)) base::math::Vector3 Normalized(const base::math::Vector3& v) {
     f32 len = sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
     f32 inv = 1.0f / (len + 1.0e-4f);
-    return UnkVec3f(v.x * inv, v.y * inv, inv * v.z);
+    return base::math::Vector3(v.x * inv, v.y * inv, inv * v.z);
 }
 
-static inline UnkVec3f Shifted(const UnkVec3f& r) {
-    return UnkVec3f(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
+static inline base::math::Vector3 Shifted(const base::math::Vector3& r) {
+    return base::math::Vector3(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
 }
 
-typedef UnkVec3f (*UnkToAngles_ovb0167)(const UnkVec3f&);
+typedef base::math::Vector3 (*UnkToAngles_ovb0167)(const base::math::Vector3&);
 void fn_710016ca5c(UnkDirEmitter_ovb0167* self, u32 id) {
     UnkVec3Source_ovb0167* source = self->source;
-    const UnkVec3f& v = source->values ? source->values[id] : source->constant;
-    UnkVec3f dir = Normalized(v);
-    UnkVec3f r = ((UnkToAngles_ovb0167)fn_710007a7f0)(dir);
-    self->positions->values[id] = UnkVec3f(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
+    const base::math::Vector3& v = source->values ? source->values[id] : source->constant;
+    base::math::Vector3 dir = Normalized(v);
+    base::math::Vector3 r = ((UnkToAngles_ovb0167)fn_710007a7f0)(dir);
+    self->positions->values[id] = base::math::Vector3(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
 }
 
 struct UnkParticle_ovb0167 {
     u8 pad_0x0[0x5c];
-    UnkVec3f position;  // 0x5c
+    base::math::Vector3 position;  // 0x5c
 };
 
 struct UnkParticleSet_ovb0167 {
@@ -429,7 +429,7 @@ struct UnkStepper_ovb0167 {
 };
 
 static inline void Step(UnkStepper_ovb0167* self, u32 id) {
-    UnkVec3f v = self->source->values[id];
+    base::math::Vector3 v = self->source->values[id];
     if (self->flat)
         v.y = 0.0f;
     if (self->set) {
@@ -441,10 +441,10 @@ static inline void Step(UnkStepper_ovb0167* self, u32 id) {
         }
     }
     UnkVec3Target_ovb0167* positions = self->positions;
-    const UnkVec3f& cur = positions->values[id];
-    UnkVec3f dir = Normalized(v);
+    const base::math::Vector3& cur = positions->values[id];
+    base::math::Vector3 dir = Normalized(v);
     f32 d = self->distance;
-    positions->values[id] = UnkVec3f(cur.x + d * dir.x, cur.y + d * dir.y, cur.z + d * dir.z);
+    positions->values[id] = base::math::Vector3(cur.x + d * dir.x, cur.y + d * dir.y, cur.z + d * dir.z);
 }
 
 void fn_710016c4c0(UnkStepper_ovb0167* self, u32 id) {
@@ -461,16 +461,16 @@ void fn_710016cb54(UnkDirEmitter_ovb0167* self, const u32* ids, u32 count) {
     if (source->values) {
         for (; count != 0; --count, ++ids) {
             u32 id = *ids;
-            UnkVec3f dir = Normalized(self->source->values[id]);
-            UnkVec3f r = ((UnkToAngles_ovb0167)fn_710007a7f0)(dir);
-            self->positions->values[id] = UnkVec3f(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
+            base::math::Vector3 dir = Normalized(self->source->values[id]);
+            base::math::Vector3 r = ((UnkToAngles_ovb0167)fn_710007a7f0)(dir);
+            self->positions->values[id] = base::math::Vector3(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
         }
     } else {
-        UnkVec3f dir = Normalized(source->constant);
+        base::math::Vector3 dir = Normalized(source->constant);
         for (; count != 0; --count, ++ids) {
             u32 id = *ids;
-            UnkVec3f r = ((UnkToAngles_ovb0167)fn_710007a7f0)(dir);
-            self->positions->values[id] = UnkVec3f(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
+            base::math::Vector3 r = ((UnkToAngles_ovb0167)fn_710007a7f0)(dir);
+            self->positions->values[id] = base::math::Vector3(r.x + 1.57f, r.y + 0.0f, r.z + 0.0f);
         }
     }
 }

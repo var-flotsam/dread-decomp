@@ -46,9 +46,9 @@ static_assert(__builtin_offsetof(UnkTriggerShape_la48994, owner) == 0x158, "UnkT
 struct UnkContactCollector_la48994 {
     void** vtable;
     s32 field_0x8;
-    UnkVec3f point;  // 0xc
-    UnkVec3f field_0x18;
-    UnkVec3f field_0x24;
+    base::math::Vector3 point;  // 0xc
+    base::math::Vector3 field_0x18;
+    base::math::Vector3 field_0x24;
     f32 field_0x30;
     u32 field_0x34;
 
@@ -89,7 +89,7 @@ static inline UnkColliderResult Test(UnkShapeTester_A5_b68* tester, void* owner_
 }
 
 // NON_MATCHING(functional): Control flow differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_7100a48994(UnkTriggerComponent_la48994* self, const base::global::CStrId* name, UnkVec3f* out) {
+bool fn_7100a48994(UnkTriggerComponent_la48994* self, const base::global::CStrId* name, base::math::Vector3* out) {
     UnkTriggerPlayer_la48994* player = reinterpret_cast<UnkTriggerPlayer_la48994*>(fn_7100dec788(g_unk_7101d47310));
     if (!player)
         return false;

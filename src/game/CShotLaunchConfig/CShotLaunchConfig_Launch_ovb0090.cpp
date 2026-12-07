@@ -71,9 +71,9 @@ bool fn_71009f9ea8(const UnkShotCandidate_ovb0090* a, const UnkShotCandidate_ovb
 struct UnkShotLaunchState;
 
 struct UnkShotLaunch_ovb0090 {
-    UnkVec3f origin;     // 0x0
-    UnkVec3f target;     // 0xc
-    UnkVec3f direction;  // 0x18
+    base::math::Vector3 origin;     // 0x0
+    base::math::Vector3 target;     // 0xc
+    base::math::Vector3 direction;  // 0x18
     u8 pad_0x24[0xc];
     bool field_0x30;
     bool field_0x31;
@@ -84,7 +84,7 @@ struct UnkShotLaunch_ovb0090 {
     void* owner;  // 0x40
 };
 
-bool CShotLaunchConfig_SetUpLaunch(void* owner, const UnkVec3f* target, const UnkVec3f* direction, const UnkVec3f* origin, bool a,
+bool CShotLaunchConfig_SetUpLaunch(void* owner, const base::math::Vector3* target, const base::math::Vector3* direction, const base::math::Vector3* origin, bool a,
                    bool b, UnkShotLaunch_ovb0090* out, f32 value) {
     fn_71009f9dc0(reinterpret_cast<UnkShotLaunchState*>(out));
     out->origin = *origin;

@@ -16,7 +16,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkUnit1444_o0309;
-UnkVec3f fn_7100973658(UnkUnit1444_o0309* self);
+base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);
 void fn_7100077a60(base::math::Matrix44* mat, f32 a, f32 b, f32 c);
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 // The origin the facing matrix is built at.
@@ -86,8 +86,8 @@ static_assert(__builtin_offsetof(UnkWallOwner_l9738ec, turned) == 0x3c0, "layout
 
 struct UnkWallSensor_l9738ec {
     void** vtable;
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkWallSensor_l9738ec*)>(vtable[0x370 / 8])(this);
+    base::math::Vector3 vf_0x370() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkWallSensor_l9738ec*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -108,12 +108,12 @@ struct UnkUnit1444_l9738ec {
 static_assert(__builtin_offsetof(UnkUnit1444_l9738ec, mirrored) == 0x1ff, "layout");
 
 // The vector, or its opposite when mirrored.
-static inline UnkVec3f Mirror(const UnkVec3f& v, bool mirrored) {
-    return mirrored ? UnkVec3f(-v.x, -v.y, -v.z) : v;
+static inline base::math::Vector3 Mirror(const base::math::Vector3& v, bool mirrored) {
+    return mirrored ? base::math::Vector3(-v.x, -v.y, -v.z) : v;
 }
 
 // The vector's x and y.
-static inline void Flatten(CVector2D* out, const UnkVec3f& v) {
+static inline void Flatten(CVector2D* out, const base::math::Vector3& v) {
     fn_710007b430(out, reinterpret_cast<const CVector3D*>(&v));
 }
 
@@ -138,7 +138,7 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
     if (!manager->navmesh || target.side == 0xff)
         return;
 
-    UnkVec3f wall = fn_7100973658(reinterpret_cast<UnkUnit1444_o0309*>(self));
+    base::math::Vector3 wall = fn_7100973658(reinterpret_cast<UnkUnit1444_o0309*>(self));
     u8 side = self->use_side ? self->side : 0;
     self->owner->ai->wall_side = side;
     UnkWallOwner_l9738ec* owner = self->owner;
@@ -162,24 +162,24 @@ void fn_71009738ec(UnkUnit1444_l9738ec* self) {
     const f32* r = rotation.m;
     base::math::Matrix44 facing;
     {
-        UnkVec3f side_axis = Mirror(UnkVec3f(r[0], r[4], r[8]), mirrored);
-        UnkVec3f up_axis(r[1], r[5], r[9]);
-        UnkVec3f front_axis = Mirror(UnkVec3f(r[2], r[6], r[10]), mirrored);
+        base::math::Vector3 side_axis = Mirror(base::math::Vector3(r[0], r[4], r[8]), mirrored);
+        base::math::Vector3 up_axis(r[1], r[5], r[9]);
+        base::math::Vector3 front_axis = Mirror(base::math::Vector3(r[2], r[6], r[10]), mirrored);
         fn_71000769f0(&facing, &side_axis, &up_axis, &front_axis, &g_unk_710164b31c);
     }
 
     CVector2D front_flat;
-    Flatten(&front_flat, UnkVec3f(facing.m[2], facing.m[6], facing.m[10]));
+    Flatten(&front_flat, base::math::Vector3(facing.m[2], facing.m[6], facing.m[10]));
     CVector2D wanted_flat;
     Flatten(&wanted_flat, self->sensor->vf_0x370());
 
     bool turn = Dot(front_flat, wanted_flat) < 0.99f && !self->owner->IsSideEnemy();
     if (!turn) {
         CVector2D up_flat;
-        Flatten(&up_flat, UnkVec3f(facing.m[1], facing.m[5], facing.m[9]));
+        Flatten(&up_flat, base::math::Vector3(facing.m[1], facing.m[5], facing.m[9]));
         const base::math::Matrix44& current = self->owner->xform.GetMatrix();
         CVector2D current_flat;
-        Flatten(&current_flat, UnkVec3f(current.m[1], current.m[5], current.m[9]));
+        Flatten(&current_flat, base::math::Vector3(current.m[1], current.m[5], current.m[9]));
         turn = Dot(up_flat, current_flat) < 0.99f && !self->owner->IsSideEnemy();
     }
     if (turn) {

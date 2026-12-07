@@ -33,11 +33,11 @@ struct UnkStartPointNameCopy_l16c388 : UnkStartPointName_l16c388 {
 
 struct UnkStartPointRecord_l16c388 {
     UnkStartPointName_l16c388 name;
-    UnkVec3f position;
-    UnkVec3f angle;
+    base::math::Vector3 position;
+    base::math::Vector3 angle;
 
-    UnkStartPointRecord_l16c388(const UnkStartPointName_l16c388& name_, const UnkVec3f& position_,
-                                const UnkVec3f& angle_)
+    UnkStartPointRecord_l16c388(const UnkStartPointName_l16c388& name_, const base::math::Vector3& position_,
+                                const base::math::Vector3& angle_)
         : name(name_), position(position_), angle(angle_) {}
 };
 
@@ -78,8 +78,8 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
     }
 }
 
-bool fn_710116c388(UnkStartPointSaver_l16c388* self, const char* const& a, const UnkVec3f* position,
-                   const UnkVec3f* angle, bool flag) {
+bool fn_710116c388(UnkStartPointSaver_l16c388* self, const char* const& a, const base::math::Vector3* position,
+                   const base::math::Vector3* angle, bool flag) {
     UnkStartPointNameCopy_l16c388 first(NameString(self->owner->name));
     UnkStartPointNameCopy_l16c388 second(NameString(self->owner->name));
     // Needs `CBlackboard field_0xd40;` in UnkGameManager (include/game/UnkGameManager.h).

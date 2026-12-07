@@ -55,7 +55,7 @@ struct UnkVibrationDesc_ovb0137 {
     UnkVibrationPathId_ovb0137 path;
     u64 field_0x8;
     u32 field_0x10;
-    UnkVec3f field_0x14;
+    base::math::Vector3 field_0x14;
     f32 field_0x20[4];
     f32 field_0x30;
     f32 field_0x34;
@@ -65,7 +65,7 @@ struct UnkVibrationDesc_ovb0137 {
     bool field_0x41;
 
     UnkVibrationDesc_ovb0137()
-        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff), field_0x14(reinterpret_cast<const UnkVec3f&>(g_unk_710164779c)),
+        : path(g_empty_file_path_id), field_0x8(0), field_0x10(0x7fffffff), field_0x14(reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c)),
           field_0x20{0.0f, 0.0f, 1.0f, 1.0f}, field_0x30(0.5f), field_0x34(0.0f), field_0x38(0.0f),
           field_0x3c(1.0f), field_0x40(false), field_0x41(false) {}
 };
@@ -101,7 +101,7 @@ void CCharClassPlayVibrationEvent_PlayVibrationOnOwner(UnkPlayVibrationEvent_ovb
     desc.path = self->path;
     desc.field_0x8 = 0;
     desc.field_0x10 = self->eType;
-    desc.field_0x14 = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+    desc.field_0x14 = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
     desc.field_0x20[0] = self->field_0x24[0];
     desc.field_0x20[1] = self->field_0x24[1];
     desc.field_0x20[2] = self->field_0x24[2];

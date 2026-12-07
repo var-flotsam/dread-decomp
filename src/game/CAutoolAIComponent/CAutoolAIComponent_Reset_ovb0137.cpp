@@ -144,7 +144,7 @@ struct UnkAutoolRefSlot_ovb0137 {
 // capacity: 0x14
 // flags: 0x1c
 // allocator: 0x20
-using UnkAutoolPointArray_ovb0137 = base::global::CRntSmallDictionary<UnkVec3f, UnkAutoolRefSlot_ovb0137>;
+using UnkAutoolPointArray_ovb0137 = base::global::CRntSmallDictionary<base::math::Vector3, UnkAutoolRefSlot_ovb0137>;
 
 // Reserves room for `n` entries in both arrays.
 void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
@@ -152,8 +152,8 @@ void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
         return;
     UnkAutoolRefSlot_ovb0137* refs =
         static_cast<UnkAutoolRefSlot_ovb0137*>(self->allocator->Allocate((u64)n * 8, 8, self->flags));
-    UnkVec3f* points =
-        static_cast<UnkVec3f*>(self->allocator->Allocate((u64)n * 12, 8, self->flags));
+    base::math::Vector3* points =
+        static_cast<base::math::Vector3*>(self->allocator->Allocate((u64)n * 12, 8, self->flags));
     if (UnkAutoolRefSlot_ovb0137* old = self->values) {
         u64 j = 0;
         for (u32 i = 0; i < self->count; ++i, ++j) {
@@ -163,10 +163,10 @@ void fn_71003c6fa4(UnkAutoolPointArray_ovb0137* self, u32 n) {
         }
         self->allocator->Free(self->values);
     }
-    if (UnkVec3f* src = self->keys) {
-        UnkVec3f* dst = points;
+    if (base::math::Vector3* src = self->keys) {
+        base::math::Vector3* dst = points;
         for (u32 i = 0; i < self->count; ++i) {
-            new (dst) UnkVec3f(*src);
+            new (dst) base::math::Vector3(*src);
             ++src;
             ++dst;
         }

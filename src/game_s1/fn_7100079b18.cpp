@@ -5,7 +5,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 
-static inline f32 AbsSum(const UnkVec3f& v) {
+static inline f32 AbsSum(const base::math::Vector3& v) {
     return __builtin_fabsf(v.x) + __builtin_fabsf(v.y) + __builtin_fabsf(v.z);
 }
 
@@ -14,9 +14,9 @@ static inline bool Near(f32 v, f32 hint) {
 }
 
 // NON_MATCHING(minor): b's x and y swap registers (w8/w9) in the copy-back and the final select.
-UnkVec3f fn_7100079b18(Transform* x, f32 hint) {
-    UnkVec3f a(0.0f, 0.0f, 0.0f);
-    UnkVec3f b(0.0f, 0.0f, 0.0f);
+base::math::Vector3 fn_7100079b18(Transform* x, f32 hint) {
+    base::math::Vector3 a(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 b(0.0f, 0.0f, 0.0f);
     fn_7100077038(x, &a, &b, hint);
     a = WrapAngles3ToPi(&a);
     b = WrapAngles3ToPi(&b);

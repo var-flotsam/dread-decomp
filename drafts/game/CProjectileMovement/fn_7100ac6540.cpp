@@ -22,14 +22,14 @@ struct UnkProjectileOwner_lac6540 {
     u8 pad_0x68[0x2b8 - 0x68];
     UnkAudioComponent_ovb0015* audio;  // 0x2b8
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::Vector3 Position() const { return base::math::Vector3(x, y, z); }
 };
 
 struct UnkProjectileSound_lac6540 {
     u8 pad_0x0[0x30];
     UnkProjectileOwner_lac6540* owner;  // 0x30
     u8 pad_0x38[0x10c - 0x38];
-    UnkVec3f velocity;  // 0x10c
+    base::math::Vector3 velocity;  // 0x10c
     u8 pad_0x118[0x579 - 0x118];
     bool playing;  // 0x579
     u8 pad_0x57a[2];
@@ -39,11 +39,11 @@ struct UnkProjectileSound_lac6540 {
 static_assert(__builtin_offsetof(UnkProjectileSound_lac6540, record) == 0x580, "record");
 
 // Plays `record` once at `pos`.
-inline void PlayAt_lac6540(UnkDropTarget* manager, void* record, const UnkVec3f& pos) {
-    fn_7101024b28(manager, record, const_cast<UnkVec3f*>(&pos), nullptr, 0);
+inline void PlayAt_lac6540(UnkDropTarget* manager, void* record, const base::math::Vector3& pos) {
+    fn_7101024b28(manager, record, const_cast<base::math::Vector3*>(&pos), nullptr, 0);
 }
 
-void fn_7100ac6540(UnkProjectileSound_lac6540* self, const UnkVec3f* at, u32 id, s32 level) {
+void fn_7100ac6540(UnkProjectileSound_lac6540* self, const base::math::Vector3* at, u32 id, s32 level) {
     if (self->playing)
         return;
     self->playing = true;

@@ -60,16 +60,16 @@ struct UnkMetroidCamera_l722588 {
 };
 static_assert(__builtin_offsetof(UnkMetroidCamera_l722588, z) == 0x254, "layout");
 
-UnkVec3f fn_71007649ec(UnkMetroidCamera_l722588* camera);
+base::math::Vector3 fn_71007649ec(UnkMetroidCamera_l722588* camera);
 
 // Where the camera aims: its position plus its offset.
 f32 UnkMetroidCamera_l722588::TargetX() {
-    UnkVec3f offset = fn_71007649ec(this);
+    base::math::Vector3 offset = fn_71007649ec(this);
     return x + offset.x;
 }
 
 f32 UnkMetroidCamera_l722588::TargetY() {
-    UnkVec3f offset = fn_71007649ec(this);
+    base::math::Vector3 offset = fn_71007649ec(this);
     return y + offset.y;
 }
 
@@ -90,8 +90,8 @@ struct UnkMetroidCameraHolder_l722588 {
 
 struct UnkAimCamera_l722588 {
     u8 pad_0x0[0x68];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::Vector3 pos;  // 0x68
+    base::math::Vector3 dir;  // 0x74
     u8 pad_0x80[0x30];
     UnkAimCameraHolder_l722588* holder;  // 0xb0
     u8 pad_0xb8[0x120];
@@ -183,7 +183,7 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
         target.y = self->lead * lead.y + target.y;
     }
 
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     pos.x = camera->TargetX();
     f32 camera_z = camera->z;
     f32 distance = tunable->distance;
@@ -244,6 +244,6 @@ void fn_7100722588(UnkAimCamera_l722588* self, bool flag, f32 dt) {
         }
     }
     self->pos = pos;
-    self->dir = UnkVec3f(c, 0.0f, nz);
+    self->dir = base::math::Vector3(c, 0.0f, nz);
     self->last_z = distance;
 }

@@ -8,7 +8,7 @@
 
 // A polygon: its vertex array, then the cached length, flags, bounds and winding state.
 struct UnkPolygon_l11f6a8 {
-    base::global::CRntVector<UnkVec3f> vertices;
+    base::global::CRntVector<base::math::Vector3> vertices;
     f32 field_0x28;
     bool closed;  // 0x2c
     bool dirty;   // 0x2d
@@ -22,7 +22,7 @@ struct UnkPolygon_l11f6a8 {
 
     // Takes over other's vertices; the bounds are recomputed on next use.
     UnkPolygon_l11f6a8(UnkPolygon_l11f6a8&& other)
-        : vertices(static_cast<base::global::CRntVector<UnkVec3f>&&>(other.vertices)),
+        : vertices(static_cast<base::global::CRntVector<base::math::Vector3>&&>(other.vertices)),
           field_0x28(other.field_0x28), closed(other.closed), dirty(true), min_x(3.402823466e+38f),
           min_y(3.402823466e+38f), max_x(-3.402823466e+38f), max_y(-3.402823466e+38f), state(other.state) {}
     ~UnkPolygon_l11f6a8() { vertices.Free(); }

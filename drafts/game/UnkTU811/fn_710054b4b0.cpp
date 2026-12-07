@@ -30,12 +30,12 @@ bool fn_710054ad2c(UnkVecAI_b0193*);
 bool fn_710054aecc(UnkVecAI_b0193*);
 bool fn_7100543b30(UnkVecAI_b0193*);
 bool fn_71005436e8(UnkVecAI_b0193*);
-const UnkVec3f* fn_7100572110(u32 index);
+const base::math::Vector3* fn_7100572110(u32 index);
 extern f32 g_unk_7101a482c0;
 extern f32 g_unk_7101a482c4;
 
 UnkVec4_b0193 fn_710054b4b0(UnkVecAI_b0193* self) {
-    UnkVec3f v;
+    base::math::Vector3 v;
     if (fn_710054ad2c(self) || fn_710054aecc(self)) {
         v = *fn_7100572110(0);
     } else if (fn_7100543b30(self)) {
@@ -54,7 +54,7 @@ UnkVec4_b0193 fn_710054b4b0(UnkVecAI_b0193* self) {
             }
         }
     } else {
-        v = UnkVec3f(0.0f, 0.0f, 0.0f);
+        v = base::math::Vector3(0.0f, 0.0f, 0.0f);
     }
     f32 scale = self->field_0x29ee0->vtbl->vf_0xd8(self->field_0x29ee0)[0x34 / 4];
     f32 ox = scale * v.x;

@@ -38,9 +38,9 @@ struct UnkThornHit_l60ce44 {
     base::UnkRefPtrMember object;
     base::UnkRefPtrMember field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;
+    base::math::Vector3 point;
+    base::math::Vector3 field_0x20;
+    base::math::Vector3 normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -98,8 +98,8 @@ struct UnkThornNode_l60ce44 {
     CVector2D dir;     // 0x10
 };
 
-// A direction on the plane as a 3D one (z = 0), copied word by word as UnkVec3f copies.
-static inline void FlatToVec3(UnkVec3f* out, const CVector2D& v) {
+// A direction on the plane as a 3D one (z = 0), copied word by word as base::math::Vector3 copies.
+static inline void FlatToVec3(base::math::Vector3* out, const CVector2D& v) {
     ((a_u32*)out)[0] = ((const a_u32*)&v)[0];
     ((a_u32*)out)[1] = ((const a_u32*)&v)[1];
     out->z = 0.0f;
@@ -139,11 +139,11 @@ struct UnkThorn_l60ce44 {
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
 
-    void vf_0xd0(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkThorn_l60ce44*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(const base::math::Vector3* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkThorn_l60ce44*, const base::math::Vector3*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
-    void vf_0xd8(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkThorn_l60ce44*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
+    void vf_0xd8(const base::math::Vector3* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkThorn_l60ce44*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
     }
 };
 
@@ -160,7 +160,7 @@ struct UnkThornMovement_l60ce44 {
     u8 pad_0x8[0x8];
     ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f dir;  // 0x40
+    base::math::Vector3 dir;  // 0x40
     u8 pad_0x4c[0x590];
     u32 field_0x5dc;
 
@@ -172,15 +172,15 @@ struct UnkThornMovement_l60ce44 {
     void vf_0x368(bool flag) {
         reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, bool)>(vtable[0x368 / 8])(this, flag);
     }
-    void vf_0x328(const UnkVec3f& point, const UnkVec3f& offset, const UnkThornHit_l60ce44& hit,
+    void vf_0x328(const base::math::Vector3& point, const base::math::Vector3& offset, const UnkThornHit_l60ce44& hit,
                   UnkThornCollider_l60ce44* collider) {
-        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, const UnkVec3f*, const UnkVec3f*,
+        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, const base::math::Vector3*, const base::math::Vector3*,
                                   const UnkThornHit_l60ce44*, UnkThornCollider_l60ce44*)>(vtable[0x328 / 8])(
             this, &point, &offset, &hit, collider);
     }
-    void vf_0x330(UnkActor* target, const UnkVec3f& pos, const UnkVec3f& offset, const UnkThornHit_l60ce44& hit,
+    void vf_0x330(UnkActor* target, const base::math::Vector3& pos, const base::math::Vector3& offset, const UnkThornHit_l60ce44& hit,
                   UnkThornCollider_l60ce44* collider) {
-        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, UnkActor*, const UnkVec3f*, const UnkVec3f*,
+        reinterpret_cast<void (*)(UnkThornMovement_l60ce44*, UnkActor*, const base::math::Vector3*, const base::math::Vector3*,
                                   const UnkThornHit_l60ce44*, UnkThornCollider_l60ce44*)>(vtable[0x330 / 8])(
             this, target, &pos, &offset, &hit, collider);
     }
@@ -222,14 +222,14 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
                                  : nullptr;
     UnkThornNode_l60ce44* end = ai->nodes + ai->node_count;
     for (UnkThornNode_l60ce44* node = ai->nodes; node != end; ++node) {
-        UnkVec3f dir;
+        base::math::Vector3 dir;
         FlatToVec3(&dir, node->dir);
         f32 inv = 1.0f / (__builtin_sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
         dir.x *= inv;
         dir.y *= inv;
         dir.z *= inv;
         UnkThornsActor_l60ce44* owner = self->owner;
-        UnkVec3f pos(owner->xform.m[0][3] + node->offset.x, owner->xform.m[1][3] + node->offset.y,
+        base::math::Vector3 pos(owner->xform.m[0][3] + node->offset.x, owner->xform.m[1][3] + node->offset.y,
                      owner->xform.m[2][3] + 0.0f);
 
         UnkThornDefType_l60ce44 type;
@@ -246,7 +246,7 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
         }
         if (!thorn)
             continue;
-        UnkVec3f angle = ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(dir);
+        base::math::Vector3 angle = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(dir);
         thorn->vf_0xd0(&pos, true);
         thorn->vf_0xd8(&angle, true);
 
@@ -270,7 +270,7 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
         if (!body || !collider)
             continue;
 
-        UnkVec3f thorn_pos = thorn->xform.GetTranslation();
+        base::math::Vector3 thorn_pos = thorn->xform.GetTranslation();
         UnkThornsTarget_l60ce44* target = self->Target();
         UnkThornHitQuery_l60ce44 query(
             CVector3D{target->xform.m[0][3], target->xform.m[1][3], target->xform.m[2][3]});
@@ -278,8 +278,8 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
         if (query.found) {
             UnkActor* aim = fn_7100d7c990(reinterpret_cast<UnkActor*>(self->owner));
             UnkThornsTarget_l60ce44* t = self->Target();
-            movement->vf_0x330(aim, UnkVec3f(t->xform.m[0][3], t->xform.m[1][3], t->xform.m[2][3]),
-                               UnkVec3f(0.0f, 0.0f, 0.0f), query.hit, collider);
+            movement->vf_0x330(aim, base::math::Vector3(t->xform.m[0][3], t->xform.m[1][3], t->xform.m[2][3]),
+                               base::math::Vector3(0.0f, 0.0f, 0.0f), query.hit, collider);
         } else {
             UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
             UnkThornsActor_l60ce44* from = self->owner;
@@ -290,7 +290,7 @@ void fn_710060ce44(UnkThornsAttack_l60ce44* self, bool flag) {
             fn_7100d5c518(tree, from->collision_mask, reinterpret_cast<const UnkBox*>(&segment), &wall, 2);
             if (wall.found && (Differs(wall.hit.point.x, thorn_pos.x) || Differs(wall.hit.point.y, thorn_pos.y) ||
                                Differs(wall.hit.point.z, thorn_pos.z)))
-                movement->vf_0x328(wall.hit.point, UnkVec3f(0.0f, 0.0f, 0.0f), wall.hit, collider);
+                movement->vf_0x328(wall.hit.point, base::math::Vector3(0.0f, 0.0f, 0.0f), wall.hit, collider);
         }
     }
 }

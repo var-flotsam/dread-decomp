@@ -25,9 +25,9 @@ struct UnkMeleeHit_l92fc8c {
     UnkMeleeHitSource_l92fc8c* source;
     u8 pad_0x8[0x8];
     u32 field_0x10;
-    UnkVec3f field_0x14;
-    UnkVec3f field_0x20;
-    UnkVec3f field_0x2c;
+    base::math::Vector3 field_0x14;
+    base::math::Vector3 field_0x20;
+    base::math::Vector3 field_0x2c;
     u32 field_0x38;
     u32 field_0x3c;
 };
@@ -39,9 +39,9 @@ struct UnkMeleeDamageRequest_l92fc8c {
     u8 pad_0x18[0x48];
     u64 field_0x60;
     u32 field_0x68;
-    UnkVec3f field_0x6c;
-    UnkVec3f field_0x78;
-    UnkVec3f field_0x84;
+    base::math::Vector3 field_0x6c;
+    base::math::Vector3 field_0x78;
+    base::math::Vector3 field_0x84;
     u32 field_0x90;
     u32 field_0x94;
     u64 field_0x98;

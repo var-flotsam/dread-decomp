@@ -113,7 +113,7 @@ void fn_71005cb7e4(UnkInfesterSpitAI_l5cb7e4* self, bool mine) {
         pos.y = m.m[7];
         pos.z = m.m[11];
     }
-    projectile->vf_0xd0(reinterpret_cast<const UnkVec3f*>(&pos), true);
+    projectile->vf_0xd0(reinterpret_cast<const base::math::Vector3*>(&pos), true);
     fn_71011a2770(g_unk_7101d47310->field_0x608, projectile);
 
     ReflectedObject* ai = static_cast<ReflectedObject*>(projectile->field_0x240);

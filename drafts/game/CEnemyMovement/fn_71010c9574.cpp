@@ -21,8 +21,8 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkPlayerMovementCache;
-UnkVec3f fn_71010fc154(base::reflection::ReflectedObject* component);
-UnkVec3f fn_71010fc1f4(base::reflection::ReflectedObject* component);
+base::math::Vector3 fn_71010fc154(base::reflection::ReflectedObject* component);
+base::math::Vector3 fn_71010fc1f4(base::reflection::ReflectedObject* component);
 struct UnkLayered_58e24;
 struct UnkBox_58e24;
 bool fn_7100d58e24(UnkLayered_58e24* obj, const UnkBox_58e24* box, void* arg, u32 flags);
@@ -192,7 +192,7 @@ static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D
         margin = current->settings->margin;
     f32 dx = to->x - from->x;
     if (dx > 0) {
-        UnkVec3f end = fn_71010fc154(AsComponent(current));
+        base::math::Vector3 end = fn_71010fc154(AsComponent(current));
         end.x += margin;
         if (!(to->x > end.x))
             return false;
@@ -208,7 +208,7 @@ static inline bool StopAtPathEnd(UnkEnemyMovement_l0c9574* self, const CVector3D
         return true;
     }
     if (dx < 0) {
-        UnkVec3f start = fn_71010fc1f4(AsComponent(current));
+        base::math::Vector3 start = fn_71010fc1f4(AsComponent(current));
         start.x -= margin;
         if (!(to->x < start.x))
             return false;

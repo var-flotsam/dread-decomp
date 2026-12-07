@@ -28,7 +28,7 @@ struct UnkFireBallMovement_b49 {
 void CCooldownXBossFireBallMovementComponent_UpdateWithFixedOwnerAngle(UnkFireBallMovement_b49* self, f32 dt) {
     fn_7100ac3a78(reinterpret_cast<UnkNailongThornMovement*>(self), dt);
     UnkFireBallOwner_b49* owner = self->owner;
-    owner->transform.SetAngle(UnkVec3f(0.0f, -1.5707964f, 0.0f));
+    owner->transform.SetAngle(base::math::Vector3(0.0f, -1.5707964f, 0.0f));
     s32 mode = 2;
     owner->vf_0x118(&owner->transform, &mode);
     owner->field_0x3c0 = true;

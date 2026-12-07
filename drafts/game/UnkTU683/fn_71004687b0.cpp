@@ -18,7 +18,7 @@ template <>
 base::reflection::ReflectedObject* base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(void*);
 
 struct UnkUnit1444_o0309;
-UnkVec3f fn_7100973658(UnkUnit1444_o0309* self);
+base::math::Vector3 fn_7100973658(UnkUnit1444_o0309* self);
 bool fn_7101178340(UnkAnimationComponent* self, u64 key);
 
 // An entity in the scene: its actor at +0x18.
@@ -59,11 +59,11 @@ struct UnkMovement_l4687b0 {
     u8 target[8];
 };
 
-static inline UnkVec3f Pos_l4687b0(UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::Vector3 Pos_l4687b0(UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline f32 DistanceSq_l4687b0(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 DistanceSq_l4687b0(const base::math::Vector3& a, const base::math::Vector3& b) {
     return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
 }
 
@@ -102,9 +102,9 @@ void fn_71004687b0(UnkDashSlash_l4687b0* self, f32 dt) {
         if (!other)
             continue;
         UnkActor* me = self->owner;
-        UnkVec3f pos;
+        base::math::Vector3 pos;
         pos = Pos_l4687b0(me);
-        UnkVec3f other_pos = Pos_l4687b0(other);
+        base::math::Vector3 other_pos = Pos_l4687b0(other);
         const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(me->field_0x38));
         // The side the owner faces, and whether the other actor is on it and near.
         f32 facing = Sign_l4687b0(m.m[2]);
@@ -114,7 +114,7 @@ void fn_71004687b0(UnkDashSlash_l4687b0* self, f32 dt) {
                 base::reflection::refl_FindTyped<UnkRefl_fn_7100468bb8>(other));
             if (!movement || fn_71010cc3a4(movement) != 4)
                 continue;
-            UnkVec3f p = fn_7100973658(reinterpret_cast<UnkUnit1444_o0309*>(movement->target));
+            base::math::Vector3 p = fn_7100973658(reinterpret_cast<UnkUnit1444_o0309*>(movement->target));
             if (!(facing == Sign_l4687b0(p.x - pos.x) && DistanceSq_l4687b0(pos, p) < 160000.0f))
                 continue;
         }

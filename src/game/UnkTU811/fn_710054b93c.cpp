@@ -82,7 +82,7 @@ struct UnkEmmyAI_l54b93c {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x14b84 - 0x38];
-    UnkVec3f effectPos;  // 0x14b84
+    base::math::Vector3 effectPos;  // 0x14b84
     u8 pad_0x14b90[0x2a010 - 0x14b90];
     u32 material;  // 0x2a010
     u8 pad_0x2a014[0xc];

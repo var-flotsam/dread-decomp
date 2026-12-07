@@ -29,7 +29,7 @@ struct UnkCommanderAI_l45488c {
     u8 pad_0x0[0x30];
     UnkCommanderOwner_l45488c* owner;  // 0x30
     u8 pad_0x38[0x15e9c];
-    UnkVec3f aim_dir;  // 0x15ed4
+    base::math::Vector3 aim_dir;  // 0x15ed4
 };
 static_assert(__builtin_offsetof(UnkCommanderAI_l45488c, aim_dir) == 0x15ed4, "layout");
 
@@ -39,8 +39,8 @@ static inline const T* AddressOf(const T& value) {
     return &value;
 }
 
-void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c* self, const UnkVec3f* dir) {
-    UnkVec3f* aim = &self->aim_dir;
+void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c* self, const base::math::Vector3* dir) {
+    base::math::Vector3* aim = &self->aim_dir;
     f32 inv = 1.0f / (sqrtf(dir->x * dir->x + dir->y * dir->y + dir->z * dir->z) + 0.0001f);
     f32 x = dir->x * inv;
     f32 y = dir->y * inv;
@@ -54,7 +54,7 @@ void CChozoCommanderAIComponent_SetDirectionAndAngleParam(UnkCommanderAI_l45488c
     if (!bag_owner)
         return;
     // The aim direction in the owner's frame: through the inverse of the owner's rotation.
-    UnkVec3f local = TransformPointByMatrixWithPerspectiveDivide(
+    base::math::Vector3 local = TransformPointByMatrixWithPerspectiveDivide(
         reinterpret_cast<const UnkMat4f*>(AddressOf(fn_7100078314(reinterpret_cast<const base::math::Matrix44*>(
             AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(&owner->transform)))))))),
         aim);

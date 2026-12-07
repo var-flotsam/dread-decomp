@@ -11,11 +11,11 @@ static inline f32 WrapAngle(f32 v) {
     return a;
 }
 
-UnkVec3f WrapAngles3ToPi(const UnkVec3f* v) {
+base::math::Vector3 WrapAngles3ToPi(const base::math::Vector3* v) {
     f32 x = WrapAngle(v->x);
     f32 y = WrapAngle(v->y);
     f32 z = WrapAngle(v->z);
-    UnkVec3f r;
+    base::math::Vector3 r;
     r.x = x;
     r.y = y;
     r.z = z;

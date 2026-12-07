@@ -25,7 +25,7 @@ void fn_71007456fc(UnkTarget* target, u8 value);
 struct UnkRedenkiController_b55;
 void fn_7100655280(UnkRedenkiController_b55* self, UnkTarget* target);
 
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164a3fc;
+__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164a3fc;
 extern f32 g_unk_7101a5aed4;  // the turn rate
 
 struct UnkSwarmMember_l65a514 {
@@ -60,18 +60,18 @@ static inline f32 SafeAcos_l65a514(f32 c) {
 }
 
 // `from` moved `distance` along `dir`.
-static inline UnkVec3Result Advanced_l65a514(const UnkVec3Result& from, const UnkVec3f& dir, f32 distance) {
+static inline UnkVec3Result Advanced_l65a514(const UnkVec3Result& from, const base::math::Vector3& dir, f32 distance) {
     return UnkVec3Result(distance * dir.x + from.x, distance * dir.y + from.y, distance * dir.z + from.z);
 }
 
 void fn_710065a514(UnkSwarmController_l65a514* self, UnkSwarmMember_l65a514* member, f32 dt) {
     f32 heading = member->heading;
-    UnkVec3f forward = RotateVec3AboutZ(g_unk_710164a3fc, heading * 6.2831855f / 256.0f);
+    base::math::Vector3 forward = RotateVec3AboutZ(g_unk_710164a3fc, heading * 6.2831855f / 256.0f);
 
     f32 x = member->direction[0];
     f32 y = member->direction[1];
     f32 z = member->direction[2];
-    UnkVec3f right(1.0f, 0.0f, 0.0f);
+    base::math::Vector3 right(1.0f, 0.0f, 0.0f);
     f32 dot = x * -right.x + y * -right.y + z * -right.z;
     f32 angle = SafeAcos_l65a514(dot / sqrtf(x * x + y * y + z * z));
     if (y > 0.0f)

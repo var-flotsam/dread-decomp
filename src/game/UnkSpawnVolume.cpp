@@ -25,8 +25,8 @@ static inline f32 RandUnit() {
 }
 
 // The component-wise product.
-static inline UnkVec3f operator*(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x * b.x, a.y * b.y, a.z * b.z);
+static inline base::math::Vector3 operator*(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.x * b.x, a.y * b.y, a.z * b.z);
 }
 
 // A random point in the volume, transformed by its matrix (its scale applied twice: once through
@@ -35,15 +35,15 @@ static inline UnkVec3f operator*(const UnkVec3f& a, const UnkVec3f& b) {
 // the volume in x20, so it saves one more register and its frame slots shift), the radius products
 // with their operands swapped (r * x for x * r), and the three moves of the cube's fallback point
 // in another order.
-UnkVec3f fn_710016e468(const UnkSpawnVolume* self) {
-    UnkVec3f v;
+base::math::Vector3 fn_710016e468(const UnkSpawnVolume* self) {
+    base::math::Vector3 v;
     if (self->shape == 0) {
-        v = UnkVec3f(0.0f, 0.0f, 0.0f);
+        v = base::math::Vector3(0.0f, 0.0f, 0.0f);
     } else {
         f32 x = RandUnit() * 2.0f - 1.0f;
         f32 y = RandUnit() * 2.0f - 1.0f;
         f32 z = RandUnit() * 2.0f - 1.0f;
-        UnkVec3f d(x, y, z);
+        base::math::Vector3 d(x, y, z);
         if (self->shape == 3) {
             f32 hi = std::max(std::max(d.x, d.y), d.z);
             f32 lo = std::min(std::min(d.x, d.y), d.z);
@@ -51,7 +51,7 @@ UnkVec3f fn_710016e468(const UnkSpawnVolume* self) {
             if (m > 0.0f)
                 d = d * (1.0f / m);
             else
-                d = UnkVec3f(0.0f, 0.0f, 1.0f);
+                d = base::math::Vector3(0.0f, 0.0f, 1.0f);
         } else if (self->shape == 2) {
             d = d * (1.0f / (sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) + 0.0001f));
         } else if (self->shape == 1) {
@@ -66,7 +66,7 @@ UnkVec3f fn_710016e468(const UnkSpawnVolume* self) {
         f32 r = sqrtf(inner + (1.0f - inner) * t);
         v = d * r;
     }
-    UnkVec3f p = UnkVec3f(v.x * self->size[0], v.y * self->size[1], v.z * self->size[2]) *
+    base::math::Vector3 p = base::math::Vector3(v.x * self->size[0], v.y * self->size[1], v.z * self->size[2]) *
                  fn_7100076cec(reinterpret_cast<Transform*>(const_cast<UnkMat4f*>(&self->matrix)));
     return TransformPointByMatrixWithPerspectiveDivide(&self->matrix, &p);
 }

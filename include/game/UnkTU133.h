@@ -9,5 +9,5 @@
 struct UnkSwitchObject;
 
 extern char g_unk_7101a1c7d8[];
-void fn_7100145f28(UnkSwitchObject* self, const UnkVec3f* position);
-void fn_7100145f3c(UnkSwitchObject* self, const UnkVec3f* angles);
+void fn_7100145f28(UnkSwitchObject* self, const base::math::Vector3* position);
+void fn_7100145f3c(UnkSwitchObject* self, const base::math::Vector3* angles);

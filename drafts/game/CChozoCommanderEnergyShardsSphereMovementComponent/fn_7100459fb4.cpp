@@ -74,12 +74,12 @@ inline f32 Clamp01_l459fb4(f32 v) {
 }
 
 // The angles of the direction a transform matrix faces (its third column).
-inline UnkVec3f FacingAngles_l459fb4(const base::math::Matrix44& m) {
-    return fn_710007a7f0(UnkVec3f(m.m[2], m.m[6], m.m[10]));
+inline base::math::Vector3 FacingAngles_l459fb4(const base::math::Matrix44& m) {
+    return fn_710007a7f0(base::math::Vector3(m.m[2], m.m[6], m.m[10]));
 }
 
-inline void SetAngles_l459fb4(UnkActor* actor, const UnkVec3f* angles, bool flag) {
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(actor->vtable[0xd8 / 8])(actor, angles, flag);
+inline void SetAngles_l459fb4(UnkActor* actor, const base::math::Vector3* angles, bool flag) {
+    reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(actor->vtable[0xd8 / 8])(actor, angles, flag);
 }
 
 void fn_7100459fb4(UnkShardsSphereMovement_l459fb4* self, f32 dt) {
@@ -87,17 +87,17 @@ void fn_7100459fb4(UnkShardsSphereMovement_l459fb4* self, f32 dt) {
     case 0: {
         UnkShardsSphereHolder_l459fb4* holder = self->holder;
         UnkActor* actor = holder->actor;
-        UnkVec3f pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+        base::math::Vector3 pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
         const base::math::Matrix44& xf =
             fn_710002614c(reinterpret_cast<const base::math::Matrix44*>((holder ? holder->actor : nullptr)->field_0x38));
-        UnkVec3f angles = FacingAngles_l459fb4(xf);
+        base::math::Vector3 angles = FacingAngles_l459fb4(xf);
         base::math::Matrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;
         m.m[0] = 1.0f;
         if (fn_71011735e8(static_cast<UnkEntity*>(self->holder->actor->field_0x228), g_unk_7101649718, &m, 0)) {
-            pos = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+            pos = base::math::Vector3(m.m[3], m.m[7], m.m[11]);
             angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
         }
         pos.z = 0.0f;

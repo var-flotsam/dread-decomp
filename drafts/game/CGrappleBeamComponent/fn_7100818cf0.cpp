@@ -125,7 +125,7 @@ struct UnkGrappleLink_l818cf0 {
 
 struct UnkGrappleBeam_l818cf0 {
     u8 pad_0x0[0x40];
-    UnkVec3f aim;  // 0x40
+    base::math::Vector3 aim;  // 0x40
     u8 pad_0x4c[0x230 - 0x4c];
     UnkGrappleLink_l818cf0* link;  // 0x230
     u8 pad_0x238[0x480 - 0x238];
@@ -136,9 +136,9 @@ static_assert(__builtin_offsetof(UnkGrappleBeam_l818cf0, machine) == 0x480, "Unk
 void fn_7100818cf0(UnkGrappleBeam_l818cf0* self, f32 dt) {
     fn_71010d1a90(reinterpret_cast<UnkMovementComponent*>(self), dt);
     fn_71008191e4(reinterpret_cast<UnkGrappleBeamPos_ovb0047*>(self));
-    UnkVec3f old_aim(self->aim.x, self->aim.y, self->aim.z);
+    base::math::Vector3 old_aim(self->aim.x, self->aim.y, self->aim.z);
 
-    UnkVec3f dir(1.0f, 0.0f, 0.0f);
+    base::math::Vector3 dir(1.0f, 0.0f, 0.0f);
     UnkGrappleOwner_l818cf0* owner = self->link->owner;
     void* skeleton = owner->skeleton;
     ReflectedObject* animation = owner->animation;

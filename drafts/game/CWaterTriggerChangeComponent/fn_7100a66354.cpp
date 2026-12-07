@@ -26,8 +26,8 @@ void* fn_71008a1ed0(void* target);
 f32 fn_7100909ca4(UnkWaterPool1396* self);
 f32 fn_7100909e08(UnkWaterPool1396* self);
 UnkLiquidPoolSet_ovb0075* fn_71009c7480(void* target);
-void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const UnkVec3f* size, const UnkVec3f* center);
-void fn_71001435f0(UnkModel* model, const UnkVec3f* scale);
+void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self, const base::math::Vector3* size, const base::math::Vector3* center);
+void fn_71001435f0(UnkModel* model, const base::math::Vector3* scale);
 
 // The water pool a link leads to: it updates through its vf_0x140.
 struct UnkWaterPool_la66354 {
@@ -137,14 +137,14 @@ void fn_7100a66354(UnkWaterTriggerChangeComponent_la66354* self, void* arg) {
         {
             UnkLiquidPoolSet_ovb0075* set = fn_71009c7480(Target(self->pools[0]));
             CVector2D size2 = self->polygons[0]->Size();
-            UnkVec3f size(size2.x, size2.y, 0.0f);
+            base::math::Vector3 size(size2.x, size2.y, 0.0f);
             CVector2D center2 = self->polygons[0]->Center();
-            UnkVec3f center(center2.x, center2.y, 0.0f);
+            base::math::Vector3 center(center2.x, center2.y, 0.0f);
             fn_7100a48de8(set, &size, &center);
         }
 
         if (self->components[0]) {
-            UnkVec3f scale = self->components[0]->model->xform.GetScale();
+            base::math::Vector3 scale = self->components[0]->model->xform.GetScale();
             scale.y = self->levels[0];
             fn_71001435f0(reinterpret_cast<UnkModel*>(self->components[0]->model), &scale);
             fn_71001436a0(reinterpret_cast<UnkModel*>(self->components[0]->model), scale.y > 0.001f);
@@ -175,14 +175,14 @@ void fn_7100a66354(UnkWaterTriggerChangeComponent_la66354* self, void* arg) {
         {
             UnkLiquidPoolSet_ovb0075* set = fn_71009c7480(Target(self->pools[1]));
             CVector2D size2 = self->polygons[1]->Size();
-            UnkVec3f size(size2.x, size2.y, 0.0f);
+            base::math::Vector3 size(size2.x, size2.y, 0.0f);
             CVector2D center2 = self->polygons[1]->Center();
-            UnkVec3f center(center2.x, center2.y, 0.0f);
+            base::math::Vector3 center(center2.x, center2.y, 0.0f);
             fn_7100a48de8(set, &size, &center);
         }
 
         if (self->components[1]) {
-            UnkVec3f scale = self->components[1]->model->xform.GetScale();
+            base::math::Vector3 scale = self->components[1]->model->xform.GetScale();
             scale.y = self->levels[1];
             fn_71001435f0(reinterpret_cast<UnkModel*>(self->components[1]->model), &scale);
             fn_71001436a0(reinterpret_cast<UnkModel*>(self->components[1]->model), scale.y > 0.001f);

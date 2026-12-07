@@ -16,24 +16,24 @@ struct UnkXformHolder_0x84 {
     Transform xform;
 };
 
-void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const UnkVec3f* v) {
+void SetXformHolderAngleIfEnabled(UnkXformHolder_0x84* self, const base::math::Vector3* v) {
     if (self->active_0x81) {
         self->xform.SetAngle(*v);
         self->dirty_0x82 = 1;
     }
 }
 
-void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const UnkVec3f* v) {
+void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const base::math::Vector3* v) {
     if (self->face_0x80) {
         Transform* x = &self->xform;
-        UnkVec3f t = x->GetTranslation();
+        base::math::Vector3 t = x->GetTranslation();
         f32 dx = v->x - t.x;
         f32 dy = v->y - t.y;
         f32 dz = v->z - t.z;
         f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-        UnkVec3f angle = fn_710007a7f0(UnkVec3f(dx * inv, dy * inv, dz * inv));
+        base::math::Vector3 angle = fn_710007a7f0(base::math::Vector3(dx * inv, dy * inv, dz * inv));
         if (self->active_0x81) {
-            x->SetAngle(UnkVec3f(angle.x + 1.57f, angle.y + 0.0f, angle.z + 0.0f));
+            x->SetAngle(base::math::Vector3(angle.x + 1.57f, angle.y + 0.0f, angle.z + 0.0f));
             self->dirty_0x82 = 1;
         }
     }

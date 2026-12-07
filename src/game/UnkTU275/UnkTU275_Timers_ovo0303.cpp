@@ -62,7 +62,7 @@ bool fn_71001f508c(UnkTimedEffect_ovo0303* self, f32 dt) {
     if (!self->active)
         return false;
     if (self->follow) {
-        UnkVec3f position(self->position_x, self->position_y, self->position_z);
+        base::math::Vector3 position(self->position_x, self->position_y, self->position_z);
         fn_7100216978(&self->sphere, &position);
     }
     f32 scale = fn_7100150e50();

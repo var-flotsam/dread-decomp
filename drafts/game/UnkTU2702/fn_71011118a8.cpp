@@ -150,7 +150,7 @@ void fn_71011118a8(UnkStepAI_l1118a8* self) {
     if (UnkNavigation_l1118a8* nav = static_cast<UnkNavigation_l1118a8*>(owner->field_0x298)) {
         if (nav->records->HasPath()) {
             CVector2D from;
-            fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&static_cast<const UnkVec3f&>(
+            fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&static_cast<const base::math::Vector3&>(
                                      fn_7100d7c7a0(reinterpret_cast<const UnkEntityCollided*>(owner)))));
             CVector2D point = {0.0f, 0.0f};
             s32 first = -1;

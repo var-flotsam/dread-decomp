@@ -37,7 +37,7 @@ using base::math::CVector4D;
 
 void MakeZRotationMatrix(f32 angle, base::math::Matrix44* out);
 void fn_7100148148(UnkSceneObject* self, u32 layer, const UnkSceneSpan& a, const UnkSceneSpan& b);
-void fn_7100149474(UnkSceneObject* object, const UnkVec3f* angle);
+void fn_7100149474(UnkSceneObject* object, const base::math::Vector3* angle);
 struct UnkEmmyAI_b63a3;
 bool fn_7100551ce4(UnkEmmyAI_b63a3* self);
 
@@ -282,11 +282,11 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
     if (fn_7100551ce4(reinterpret_cast<UnkEmmyAI_b63a3*>(self->owner)) && shown && self->field_0x78) {
         base::math::Matrix44 rotation = {{1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f,
                                  0.0f, 1.0f}};
-        UnkVec3f position;
+        base::math::Vector3 position;
         CStrId head("C01_Head_SKN", true);
         const f32 angle = atan2f(self->dir.y, self->dir.x);
         MakeZRotationMatrix(-angle, &rotation);
-        position = UnkVec3f(self->center.x, self->center.y, 0.0f);
+        position = base::math::Vector3(self->center.x, self->center.y, 0.0f);
         CVector4D color = {self->red, self->green, self->blue, 0.1f};
         if (self->field_0x60) {
             CVector4D highlight = {0.8f, 0.8f, 1.0f, 0.5f};
@@ -297,9 +297,9 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             (atan2f(self->dir.x, self->dir.y) - self->arc * 0.5f);
         const f32 step = self->arc / 40.0f;
 
-        CRntVector<UnkVec3f> vertices(0xf);
+        CRntVector<base::math::Vector3> vertices(0xf);
         vertices.Reserve(42);
-        vertices.PushBackCopy(reinterpret_cast<const UnkVec3f&>(g_unk_710164779c));
+        vertices.PushBackCopy(reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c));
         UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
         UnkTree* tree = world ? static_cast<UnkTree*>(world->field_0x820) : nullptr;
         for (u32 i = 0; i <= 40; i++) {
@@ -317,7 +317,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
                     dx = hit.x - self->center.x;
                 }
             }
-            UnkVec3f local(self->center.x + dx - position.x, self->center.y + dy - position.y, 0.0f - position.z);
+            base::math::Vector3 local(self->center.x + dx - position.x, self->center.y + dy - position.y, 0.0f - position.z);
             vertices.PushBackCopy(TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &local));
         }
 
@@ -346,7 +346,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             SetTint_l573f30(self->model->field_0x130, 1, CVector4D{1.0f, 1.0f, 1.0f, 1.0f});
             SetColor_l573f30(self->model->field_0x130, 1, CVector4D{self->arc, self->radius, 1.0f, 1.0f});
             fn_7100149460(self->model, &position);
-            UnkVec3f facing(0.0f, 0.0f, angle);
+            base::math::Vector3 facing(0.0f, 0.0f, angle);
             fn_7100149474(self->model, &facing);
             fn_71001be430(self->model->field_0x130, self->modelLayer, true);
             fn_7100149490(self->model, true);
@@ -364,7 +364,7 @@ void fn_7100573f30(UnkVisionCone_l573f30* self) {
             SetTint_l573f30(self->edge->field_0x130, 1, CVector4D{1.0f, 1.0f, 1.0f, 1.0f});
             SetColor_l573f30(self->edge->field_0x130, 1, CVector4D{self->arc, self->radius, 1.0f, 1.0f});
             fn_7100149460(self->edge, &position);
-            UnkVec3f facing(0.0f, 0.0f, angle);
+            base::math::Vector3 facing(0.0f, 0.0f, angle);
             fn_7100149474(self->edge, &facing);
             fn_71001be430(self->edge->field_0x130, self->edgeLayer, true);
             fn_7100149490(self->edge, true);

@@ -19,19 +19,19 @@ void fn_7100e63120(void* map, u32 buckets, u32 nodes);
 void fn_7100e3e0b0(UnkWeldMap_le3dc3c* self);
 
 struct UnkWeldMesh_le3dc3c {
-    CRntVector<UnkVec3f> vertices;  // 0x0
+    CRntVector<base::math::Vector3> vertices;  // 0x0
     CRntVector<u16> indices;        // 0x28
 };
 
 // A kept vertex: its position and new index, linked in the order kept and in its bucket.
 struct UnkWeldNode_le3dc3c {
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     u16 index;                   // 0xc
     UnkWeldNode_le3dc3c* next;   // 0x10
     UnkWeldNode_le3dc3c* prev;   // 0x18
     UnkWeldNode_le3dc3c* chain;  // 0x20
 
-    UnkWeldNode_le3dc3c(const UnkVec3f& pos, u16 index)
+    UnkWeldNode_le3dc3c(const base::math::Vector3& pos, u16 index)
         : pos(pos), index(index), next(nullptr), prev(nullptr), chain(nullptr) {}
 };
 
@@ -65,17 +65,17 @@ struct UnkWeldMap_le3dc3c {
         field_0x84 = false;
     }
 
-    UnkWeldNode_le3dc3c** Bucket(UnkVec3f* pos) {
+    UnkWeldNode_le3dc3c** Bucket(base::math::Vector3* pos) {
         if (!bucket_count)
             return nullptr;
-        return &buckets[fn_710007b750(pos, sizeof(UnkVec3f), -1) % bucket_capacity];
+        return &buckets[fn_710007b750(pos, sizeof(base::math::Vector3), -1) % bucket_capacity];
     }
 };
 
 // Walks the kept vertices in the order kept, each as its position and index.
 struct UnkWeldIter_le3dc3c {
     UnkWeldNode_le3dc3c* node;
-    UnkVec3f* pos;
+    base::math::Vector3* pos;
     u16* index;
     s32 state;  // 2 while pos and index are set
 
@@ -101,7 +101,7 @@ static inline bool Near(f32 kept, f32 value) {
     return kept - 0.001f <= value && value <= kept + 0.001f;
 }
 
-static inline bool Near(const UnkVec3f& kept, const UnkVec3f& value) {
+static inline bool Near(const base::math::Vector3& kept, const base::math::Vector3& value) {
     return Near(kept.x, value.x) && Near(kept.y, value.y) && Near(kept.z, value.z);
 }
 
@@ -112,7 +112,7 @@ void fn_7100e3dc3c(UnkWeldMesh_le3dc3c* self) {
     fn_7100e63120(&map, bucket_count, vertex_count);
 
     u16 kept = 0;
-    for (UnkVec3f *v = self->vertices.data, *end = v + self->vertices.count; v != end; ++v) {
+    for (base::math::Vector3 *v = self->vertices.data, *end = v + self->vertices.count; v != end; ++v) {
         bool found = false;
         if (UnkWeldNode_le3dc3c** bucket = map.Bucket(v)) {
             for (UnkWeldNode_le3dc3c* node = *bucket; node; node = node->chain) {
@@ -143,8 +143,8 @@ void fn_7100e3dc3c(UnkWeldMesh_le3dc3c* self) {
     }
 
     for (u16 *it = self->indices.data, *end = it + self->indices.count; it != end; ++it) {
-        UnkVec3f* v = reinterpret_cast<UnkVec3f*>(fn_71000cc374(self, *it));
-        UnkWeldNode_le3dc3c* node = map.buckets[fn_710007b750(v, sizeof(UnkVec3f), -1) % map.bucket_capacity];
+        base::math::Vector3* v = reinterpret_cast<base::math::Vector3*>(fn_71000cc374(self, *it));
+        UnkWeldNode_le3dc3c* node = map.buckets[fn_710007b750(v, sizeof(base::math::Vector3), -1) % map.bucket_capacity];
         while (!Near(node->pos, *v))
             node = node->chain;
         *it = node->index;

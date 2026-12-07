@@ -9,12 +9,12 @@
 
 // One recorded position, with the distance walked when it was recorded.
 struct UnkGhostAuraTrailPoint_l308a90 {
-    UnkVec3f pos;
+    base::math::Vector3 pos;
     f32 walked;
     bool field_0x10;
     bool field_0x11;
 
-    UnkGhostAuraTrailPoint_l308a90(const UnkVec3f& pos, f32 walked, bool flag)
+    UnkGhostAuraTrailPoint_l308a90(const base::math::Vector3& pos, f32 walked, bool flag)
         : pos(pos), walked(walked), field_0x10(flag), field_0x11(false) {}
 };
 
@@ -51,7 +51,7 @@ static void Append(UnkGhostAuraTrail_l308a90* trail, const UnkGhostAuraTrailPoin
     ++trail->count;
 }
 
-bool fn_7100308a90(const UnkVec3f* pos, bool flag, f32* walked, UnkGhostAuraTrail_l308a90* trail) {
+bool fn_7100308a90(const base::math::Vector3* pos, bool flag, f32* walked, UnkGhostAuraTrail_l308a90* trail) {
     if (trail->count == 0)
         return false;
     f32 step = Distance(trail->data[trail->count - 1].pos, *pos);

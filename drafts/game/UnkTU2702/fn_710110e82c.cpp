@@ -71,25 +71,25 @@ static inline const base::math::Matrix44& Matrix(UnkActor* actor) {
 }
 
 // Column `i` of the actor's matrix: its axis i.
-static inline void GetAxis(UnkActor* actor, int i, UnkVec3f* out) {
+static inline void GetAxis(UnkActor* actor, int i, base::math::Vector3* out) {
     const base::math::Matrix44& m = Matrix(actor);
-    *out = UnkVec3f(m.m[i], m.m[4 + i], m.m[8 + i]);
+    *out = base::math::Vector3(m.m[i], m.m[4 + i], m.m[8 + i]);
 }
 
 static inline CVector3D Position(const UnkActor* actor) {
     return CVector3D{actor->field_0x44, actor->field_0x54, actor->field_0x64};
 }
 
-static inline f32 Dot(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 Dot(const base::math::Vector3& a, const base::math::Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+static inline base::math::Vector3 Cross(const base::math::Vector3& a, const base::math::Vector3& b) {
+    return base::math::Vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-static inline UnkVec3f ToVec3f(const CVector3D& v) {
-    return UnkVec3f(v.x, v.y, v.z);
+static inline base::math::Vector3 ToVec3f(const CVector3D& v) {
+    return base::math::Vector3(v.x, v.y, v.z);
 }
 
 void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
@@ -98,29 +98,29 @@ void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
     if (UnkMovement_l10e82c* movement = static_cast<UnkMovement_l10e82c*>(self->owner->field_0x218))
         movement->flags_0x1c08[1] = 0;
 
-    UnkVec3f up;
+    base::math::Vector3 up;
     GetAxis(self->owner, 1, &up);
-    UnkVec3f forward;
+    base::math::Vector3 forward;
     GetAxis(self->owner, 2, &forward);
 
     if (UnkActor* target = fn_7100d7c990(self->owner)) {
         // How far the up axis leans along x: past 0.75 the facing is chosen along y.
-        f32 lean = __builtin_fabsf(Dot(up, UnkVec3f(1.0f, 0.0f, 0.0f)));
+        f32 lean = __builtin_fabsf(Dot(up, base::math::Vector3(1.0f, 0.0f, 0.0f)));
         switch (self->attack->kind) {
         case 1:
             if (lean > 0.75f)
-                forward = UnkVec3f(0.0f, target->field_0x54 >= self->owner->field_0x54 ? 1.0f : -1.0f, 0.0f);
+                forward = base::math::Vector3(0.0f, target->field_0x54 >= self->owner->field_0x54 ? 1.0f : -1.0f, 0.0f);
             else
-                forward = UnkVec3f(target->field_0x44 >= self->owner->field_0x44 ? 1.0f : -1.0f, 0.0f, 0.0f);
+                forward = base::math::Vector3(target->field_0x44 >= self->owner->field_0x44 ? 1.0f : -1.0f, 0.0f, 0.0f);
             break;
         case 2:
             forward = ToVec3f(base::math::Normalized(Position(target) - Position(self->owner)));
             break;
         case 3:
             if (lean > 0.75f)
-                forward = UnkVec3f(0.0f, target->field_0x54 >= self->owner->field_0x54 ? -1.0f : 1.0f, 0.0f);
+                forward = base::math::Vector3(0.0f, target->field_0x54 >= self->owner->field_0x54 ? -1.0f : 1.0f, 0.0f);
             else
-                forward = UnkVec3f(target->field_0x44 >= self->owner->field_0x44 ? -1.0f : 1.0f, 0.0f, 0.0f);
+                forward = base::math::Vector3(target->field_0x44 >= self->owner->field_0x44 ? -1.0f : 1.0f, 0.0f, 0.0f);
             break;
         case 4:
             forward = ToVec3f(base::math::Normalized(Position(self->owner) - Position(target)));
@@ -128,13 +128,13 @@ void fn_710110e82c(UnkSelf_l10e82c* self, UnkSource_l10e82c* source) {
         }
     }
 
-    UnkVec3f right = Cross(up, forward);
+    base::math::Vector3 right = Cross(up, forward);
     forward = Cross(right, up);
     base::math::Matrix44 m;
     fn_71000769f0(&m, &right, &up, &forward, &g_unk_710164cf5c);
     UnkActor* owner = self->owner;
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(owner->vtable[0xd8 / 8])(owner, &angles, true);
+    base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+    reinterpret_cast<void (*)(UnkActor*, const base::math::Vector3*, bool)>(owner->vtable[0xd8 / 8])(owner, &angles, true);
 
     owner = self->owner;
     if (owner->field_0x220) {

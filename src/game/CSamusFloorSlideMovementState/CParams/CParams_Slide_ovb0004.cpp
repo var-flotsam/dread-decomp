@@ -88,8 +88,8 @@ struct UnkSlideBody_ovb0004 {
     virtual void vf_0x50();
     virtual void vf_0x58();
     virtual void vf_0x60();
-    virtual UnkVec3f vf_0x68();
-    virtual void vf_0x70(const UnkVec3f* v);
+    virtual base::math::Vector3 vf_0x68();
+    virtual void vf_0x70(const base::math::Vector3* v);
     virtual void vf_0x78();
     virtual void vf_0x80();
     u8 pad_0x8[0xa8];
@@ -133,8 +133,8 @@ struct UnkSlideOwner_ovb0004 {
     u8 pad_0x278[0x28];
     UnkCollisionContainer* collision;  // 0x2a0
 
-    void vf_0xd8(const UnkVec3f* rotation, bool flag) {
-        reinterpret_cast<void (*)(UnkSlideOwner_ovb0004*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, rotation,
+    void vf_0xd8(const base::math::Vector3* rotation, bool flag) {
+        reinterpret_cast<void (*)(UnkSlideOwner_ovb0004*, const base::math::Vector3*, bool)>(vtable[0xd8 / 8])(this, rotation,
                                                                                                    flag);
     }
 };
@@ -263,7 +263,7 @@ static inline UnkSlideBody_ovb0004* FindBody_ovb0004(UnkSlideState_ovb0004* self
 static inline void ApplyBody_ovb0004(UnkSlideState_ovb0004* self, UnkSlideBody_ovb0004* body) {
     body->field_0xb0 = self->field_0x190 * 0.5f;
     body->vf_0x80();
-    UnkVec3f v = body->vf_0x68();
+    base::math::Vector3 v = body->vf_0x68();
     v.y = self->field_0x18c;
     body->vf_0x70(&v);
 }
@@ -363,7 +363,7 @@ void fn_7100992044(UnkSlideState_ovb0004* self, s32 mode) {
     UnkSlideCollisionObject_ovb0004* object;
     if (UnkSlideBody_ovb0004* body = FindBody_ovb0004(self, &object)) {
         self->movement->vf_0x2b0(reinterpret_cast<UnkCollisionObject*>(object));
-        UnkVec3f v = body->vf_0x68();
+        base::math::Vector3 v = body->vf_0x68();
         self->field_0x18c = v.y;
         self->field_0x190 = body->field_0xb0 + body->field_0xb0;
         self->field_0x194 = body->field_0xb4;
@@ -379,7 +379,7 @@ void fn_7100992044(UnkSlideState_ovb0004* self, s32 mode) {
         else if (mode == 2)
             self->field_0x2a8 = g_unk_7172740de0.field_0x38;
         f32 facing = self->movement->field_0x154;
-        UnkVec3f rotation(0.0f, (s32)((facing > 0.0f) - (facing < 0.0f)) * 1.5707964f, 0.0f);
+        base::math::Vector3 rotation(0.0f, (s32)((facing > 0.0f) - (facing < 0.0f)) * 1.5707964f, 0.0f);
         self->owner->vf_0xd8(&rotation, true);
     }
 }
@@ -417,7 +417,7 @@ struct UnkSlideRequest_ovb0004 {
 
 bool fn_71009965d4(UnkSlideState_ovb0004* self, UnkSlideRequest_ovb0004* request) {
     UnkSlideMovement_ovb0004* movement = self->movement;
-    UnkVec3f v(movement->x, movement->y, movement->z);
+    base::math::Vector3 v(movement->x, movement->y, movement->z);
     if (self->vf_38(false, true, &v)) {
         if (request->id.data == &g_string_pool->empty)
             request->id = g_unk_717273b7c8;
@@ -444,7 +444,7 @@ void fn_7100992724(UnkSlideState_ovb0004* self) {
         if (shrinking) {
             body->field_0xb0 = 0.0f;
             body->vf_0x80();
-            UnkVec3f offset(0.0f, self->field_0x18c + self->field_0x190 * -0.5f, 0.0f);
+            base::math::Vector3 offset(0.0f, self->field_0x18c + self->field_0x190 * -0.5f, 0.0f);
             body->vf_0x70(&offset);
         }
         return;

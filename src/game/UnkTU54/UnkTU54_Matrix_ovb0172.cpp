@@ -82,7 +82,7 @@ static inline void Unwrap(const f32* t, f32* a) {
     *a = best;
 }
 
-void fn_710007a050(const UnkVec3f* target, UnkVec3f* angle) {
+void fn_710007a050(const base::math::Vector3* target, base::math::Vector3* angle) {
     Unwrap(&target->x, &angle->x);
     Unwrap(&target->y, &angle->y);
     f32 tz = target->z;

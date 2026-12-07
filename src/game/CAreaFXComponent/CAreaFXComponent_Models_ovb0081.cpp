@@ -146,7 +146,7 @@ void CAreaFXComponent_LoadModels(UnkAreaFXSet_ovb0081* self) {
             fn_71001436a0(model, 0);
         }
         fn_71001c0968(self->field_0xcd0->field_0x138, 1);
-        const UnkVec3f& zero = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+        const base::math::Vector3& zero = reinterpret_cast<const base::math::Vector3&>(g_unk_710164779c);
         for (u64 i = 0; i < 400; ++i) {
             base::math::Matrix44 m = fn_71000791a8(zero, zero, zero);
             fn_7100219dd0(g_unk_7101d47300, reinterpret_cast<u64>(self->field_0xcd0), &m, 0, 1, &self->entries[i], 0);

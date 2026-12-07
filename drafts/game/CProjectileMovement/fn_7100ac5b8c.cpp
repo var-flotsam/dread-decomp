@@ -92,9 +92,9 @@ struct UnkContact {
     UnkContactRef object;  // 0x0
     UnkContactRef source;  // 0x8
     s32 field_0x10;
-    UnkVec3f position;  // 0x14
-    UnkVec3f field_0x20;
-    UnkVec3f normal;  // 0x2c
+    base::math::Vector3 position;  // 0x14
+    base::math::Vector3 field_0x20;
+    base::math::Vector3 normal;  // 0x2c
     u32 field_0x38;
     u32 flags;  // 0x3c
     u32 field_0x40;
@@ -135,8 +135,8 @@ struct __attribute__((packed)) UnkContactList {
 
 struct UnkContactListener {
     virtual void vf_0x0();
-    void vf_0x158(u32 id, const UnkVec3f* position, u32 value, void* extra) {
-        reinterpret_cast<void (*)(UnkContactListener*, u32, const UnkVec3f*, u32, void*)>(
+    void vf_0x158(u32 id, const base::math::Vector3* position, u32 value, void* extra) {
+        reinterpret_cast<void (*)(UnkContactListener*, u32, const base::math::Vector3*, u32, void*)>(
             (*reinterpret_cast<void***>(this))[0x158 / 8])(this, id, position, value, extra);
     }
 };
@@ -227,11 +227,11 @@ static inline bool IsNearZero(f32 v, f32 epsilon) {
     return v - epsilon <= 0.0f && v + epsilon >= 0.0f;
 }
 
-static inline f32 Dot(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 Dot(const base::math::Vector3& a, const base::math::Vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-bool fn_7100ac5b8c(UnkProjectileMovement_lac5b8c* self, UnkContactList* contacts, bool facing, const UnkVec3f* dir,
+bool fn_7100ac5b8c(UnkProjectileMovement_lac5b8c* self, UnkContactList* contacts, bool facing, const base::math::Vector3* dir,
                    UnkHitArgs args) {
     bool done = false;
     for (UnkContact* it = contacts->begin(); it != contacts->end(); ++it) {

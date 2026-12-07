@@ -108,7 +108,7 @@ struct UnkEmmyProtoActor_l4fbd00 {
     void* collision;  // 0x2a0
 
     f32 X() const { return transform[0][3]; }
-    UnkVec3f Position() const { return UnkVec3f(transform[0][3], transform[1][3], transform[2][3]); }
+    base::math::Vector3 Position() const { return base::math::Vector3(transform[0][3], transform[1][3], transform[2][3]); }
 };
 static_assert(__builtin_offsetof(UnkEmmyProtoActor_l4fbd00, parts) == 0x208, "layout");
 static_assert(__builtin_offsetof(UnkEmmyProtoActor_l4fbd00, collision) == 0x2a0, "layout");
@@ -276,8 +276,8 @@ void fn_71004fbd00(UnkEmmyProtoAI_l4fbd00* self, f32 dt) {
                 if (hit)
                     fn_710002ffb4(reinterpret_cast<UnkGuiKeyList*>(part->timer), &TutoLaunchedId().id);
             } else {
-                UnkVec3f pos = self->owner->Position();
-                UnkVec3f target_pos = TargetOf(self->owner)->Position();
+                base::math::Vector3 pos = self->owner->Position();
+                base::math::Vector3 target_pos = TargetOf(self->owner)->Position();
                 f32 x = pos.x;
                 f32 target_x = target_pos.x;
                 const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(target->transform));

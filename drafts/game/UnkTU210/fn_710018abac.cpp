@@ -81,11 +81,11 @@ inline void SetCorner(f32* out, const CVector3D& p, const CVector3D& up, const C
     out[2] = p.z + up.z * corner.x + right.z * corner.y;
 }
 
-void fn_710018abac(UnkEmitter_l18abac* self, const UnkVec3f* direction) {
+void fn_710018abac(UnkEmitter_l18abac* self, const base::math::Vector3* direction) {
     CVector3D side = {0.0f, 0.0f, 0.0f};
     CVector3D fwd = {0.0f, 0.0f, 0.0f};
     UnkVertex_l18abac* v = (UnkVertex_l18abac*)g_unk_716e34c3d0;
-    UnkVec3f dir = *direction;
+    base::math::Vector3 dir = *direction;
     if (!self->field_0x43a) {
         dir = TransformDirectionByMatrix3x3(self->field_0x3f0, dir);
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);

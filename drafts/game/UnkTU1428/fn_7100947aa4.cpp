@@ -129,12 +129,12 @@ struct UnkHitBox_7aa4 {
 // Sets the angle of the owner's bone control (a CBoneControl registered under g_unk_71727394b0) to a
 // quarter turn about y, at full weight.
 inline void ResetBoneControl(UnkMorphBallMovement_7aa4* self) {
-    UnkVec3f angle(0.0f, 1.5707964f, 0.0f);
+    base::math::Vector3 angle(0.0f, 1.5707964f, 0.0f);
     UnkBoneControl_7aa4* bone = reinterpret_cast<UnkBoneControl_7aa4*>(
         fn_71002d57ac(self->owner->animation->field_0x40, g_unk_71727394b0));
     if (bone && !fn_710009d50c(bone->vf_0x0(), fn_71002e2544()))
         bone = nullptr;
-    base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(angle));
+    base::math::Matrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::Vector3&>(angle));
     fn_71002e28d0(bone, &rotation);
     fn_71002d60c4(reinterpret_cast<UnkLegNode*>(bone), 1.0f);
 }

@@ -422,7 +422,7 @@ UnkPlayer* fn_7100dec788(UnkGameManager*);
 struct UnkScenarioObject_ovb0032;
 void* fn_7100774014(UnkScenarioObject_ovb0032*);
 struct UnkGeneratorTarget_ovb0120;
-void fn_710116c128(UnkGeneratorTarget_ovb0120*, const UnkVec3f*, const UnkVec3f*, bool);
+void fn_710116c128(UnkGeneratorTarget_ovb0120*, const base::math::Vector3*, const base::math::Vector3*, bool);
 
 struct UnkPositioned_b0230 {
     u8 pad_0x0[0x38];
@@ -441,12 +441,12 @@ void fn_7100773ed0(UnkCentralFollow_b0230* self) {
         return;
     UnkPositioned_b0230* player = reinterpret_cast<UnkPositioned_b0230*>(fn_7100dec788(g_unk_7101d47310));
     UnkPositioned_b0230* target = self->target;
-    UnkVec3f offset(player->xform.m[0][3] - target->xform.m[0][3], player->xform.m[1][3] - target->xform.m[1][3],
+    base::math::Vector3 offset(player->xform.m[0][3] - target->xform.m[0][3], player->xform.m[1][3] - target->xform.m[1][3],
                     player->xform.m[2][3] - target->xform.m[2][3]);
     UnkPositioned_b0230* player_again = reinterpret_cast<UnkPositioned_b0230*>(fn_7100dec788(g_unk_7101d47310));
     f32 player_yaw = player_again->xform.GetAngle().y;
     f32 target_yaw = self->target->xform.GetAngle().y;
-    UnkVec3f turn(0.0f, player_yaw - target_yaw, 0.0f);
+    base::math::Vector3 turn(0.0f, player_yaw - target_yaw, 0.0f);
     fn_710116c128(static_cast<UnkGeneratorTarget_ovb0120*>(link), &offset, &turn, true);
 }
 

@@ -31,12 +31,12 @@ struct UnkParticleAttr_l1891a8 {
 
 struct UnkEmitter_l1891a8 {
     u8 pad_0x0[0x68];
-    UnkParticleAttr_l1891a8<UnkVec3f> position;          // 0x68
-    UnkParticleAttr_l1891a8<UnkVec3f> rotation;          // 0x90
-    UnkParticleAttr_l1891a8<UnkVec3f> size;              // 0xb8
-    UnkParticleAttr_l1891a8<UnkVec3f> size_scale;        // 0xe0
-    UnkParticleAttr_l1891a8<UnkVec3f> field_0x108;
-    UnkParticleAttr_l1891a8<UnkVec3f> color;             // 0x130
+    UnkParticleAttr_l1891a8<base::math::Vector3> position;          // 0x68
+    UnkParticleAttr_l1891a8<base::math::Vector3> rotation;          // 0x90
+    UnkParticleAttr_l1891a8<base::math::Vector3> size;              // 0xb8
+    UnkParticleAttr_l1891a8<base::math::Vector3> size_scale;        // 0xe0
+    UnkParticleAttr_l1891a8<base::math::Vector3> field_0x108;
+    UnkParticleAttr_l1891a8<base::math::Vector3> color;             // 0x130
     UnkParticleAttr_l1891a8<f32> alpha;                  // 0x158
     UnkParticleAttr_l1891a8<UnkVec2f_l1891a8> uv_offset; // 0x178
     UnkParticleAttr_l1891a8<f32> uv_angle;               // 0x198
@@ -70,22 +70,22 @@ struct UnkParticleQuad_l1891a8 {
     UnkParticleVertex_l1891a8 v[4];
 };
 
-inline UnkVec3f CornerOffset(const UnkVec3f& across, const UnkVec3f& up, const UnkVec2f_l1891a8& corner) {
-    return UnkVec3f(across.x * corner.x + up.x * corner.y, across.y * corner.x + up.y * corner.y,
+inline base::math::Vector3 CornerOffset(const base::math::Vector3& across, const base::math::Vector3& up, const UnkVec2f_l1891a8& corner) {
+    return base::math::Vector3(across.x * corner.x + up.x * corner.y, across.y * corner.x + up.y * corner.y,
                     across.z * corner.x + up.z * corner.y);
 }
 
-inline void SetPosition(UnkParticleVertex_l1891a8* v, const UnkVec3f& offset, const UnkVec3f& p) {
+inline void SetPosition(UnkParticleVertex_l1891a8* v, const base::math::Vector3& offset, const base::math::Vector3& p) {
     v->pos.x = offset.x + p.x;
     v->pos.y = offset.y + p.y;
     v->pos.z = offset.z + p.z;
 }
 
-void fn_71001891a8(UnkEmitter_l1891a8* self, const UnkVec3f& view) {
+void fn_71001891a8(UnkEmitter_l1891a8* self, const base::math::Vector3& view) {
     UnkParticleQuad_l1891a8* quad = static_cast<UnkParticleQuad_l1891a8*>(g_unk_716e34c3d0);
-    UnkVec3f side(1.0f, 0.0f, 0.0f);
-    UnkVec3f fwd(0.0f, 1.0f, 0.0f);
-    UnkVec3f dir = view;
+    base::math::Vector3 side(1.0f, 0.0f, 0.0f);
+    base::math::Vector3 fwd(0.0f, 1.0f, 0.0f);
+    base::math::Vector3 dir = view;
     if (!self->field_0x43a) {
         dir = TransformDirectionByMatrix3x3(self->matrix, dir);
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
@@ -108,19 +108,19 @@ void fn_71001891a8(UnkEmitter_l1891a8* self, const UnkVec3f& view) {
     f32 add_y = size_y * add;
     f32 mul_x = size_x * mul;
     f32 mul_y = size_y * mul;
-    const UnkVec3f& a = self->size.value;
+    const base::math::Vector3& a = self->size.value;
     f32 angle = self->uv_angle.value;
-    const UnkVec3f& b = self->size_scale.value;
+    const base::math::Vector3& b = self->size_scale.value;
     f32 w = add_x * (a.x + b.x) + mul_x * (a.x * b.x);
     f32 h = add_y * (a.y + b.y) + mul_y * (a.y * b.y);
-    UnkVec3f across(fwd.x * w, fwd.y * w, fwd.z * w);
-    UnkVec3f up(side.x * h, side.y * h, side.z * h);
+    base::math::Vector3 across(fwd.x * w, fwd.y * w, fwd.z * w);
+    base::math::Vector3 up(side.x * h, side.y * h, side.z * h);
 
     // Each corner's offset from the particle, the same for every particle.
-    UnkVec3f off0 = CornerOffset(across, up, self->corners[0]);
-    UnkVec3f off1 = CornerOffset(across, up, self->corners[1]);
-    UnkVec3f off2 = CornerOffset(across, up, self->corners[2]);
-    UnkVec3f off3 = CornerOffset(across, up, self->corners[3]);
+    base::math::Vector3 off0 = CornerOffset(across, up, self->corners[0]);
+    base::math::Vector3 off1 = CornerOffset(across, up, self->corners[1]);
+    base::math::Vector3 off2 = CornerOffset(across, up, self->corners[2]);
+    base::math::Vector3 off3 = CornerOffset(across, up, self->corners[3]);
 
     // The UV of each corner, rotated by the angle about the texture's centre and moved by the offset.
     f32 s = sinf(angle);
@@ -140,13 +140,13 @@ void fn_71001891a8(UnkEmitter_l1891a8* self, const UnkVec3f& view) {
         UnkParticleVertex_l1891a8* v = quad->v;
         const u32& index = self->indices[i];
 
-        const UnkVec3f& p = self->position.data[index];
+        const base::math::Vector3& p = self->position.data[index];
         SetPosition(&v[0], off0, p);
         SetPosition(&v[1], off1, p);
         SetPosition(&v[2], off2, p);
         SetPosition(&v[3], off3, p);
 
-        const UnkVec3f& color = self->color.Get(index);
+        const base::math::Vector3& color = self->color.Get(index);
         const f32& alpha = self->alpha.Get(index);
         v[0].color.x = v[1].color.x = v[2].color.x = v[3].color.x = color.x;
         v[0].color.y = v[1].color.y = v[2].color.y = v[3].color.y = color.y;

@@ -7,12 +7,12 @@
 
 struct UnkSwarmMember_l738edc {
     u8 pad_0x0[0x6c];
-    UnkVec3f position;  // 0x6c
+    base::math::Vector3 position;  // 0x6c
 };
 
 struct UnkFlockingSwarm_l738edc {
     u8 pad_0x0[0x90];
-    base::global::CRntVector<UnkVec3f> positions;  // 0x90
+    base::global::CRntVector<base::math::Vector3> positions;  // 0x90
     base::global::CRntVector<f32> values;          // 0xb8
     f32 value;                                     // 0xe0
 };

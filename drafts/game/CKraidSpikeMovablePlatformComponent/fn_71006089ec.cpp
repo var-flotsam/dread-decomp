@@ -84,11 +84,11 @@ struct UnkKraidSpikePlatform_l6089ec {
     UnkKraidSpikeState_l6089ec state;  // 0x27c
 };
 
-void fn_7100952688(UnkKraidSpikePlatform_l6089ec* self, UnkVec3f* delta);
+void fn_7100952688(UnkKraidSpikePlatform_l6089ec* self, base::math::Vector3* delta);
 UnkKraidSpikeCollider_l6089ec* fn_7100951f20(UnkKraidSpikePlatform_l6089ec* self);
 
 // NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, UnkVec3f* delta) {
+void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, base::math::Vector3* delta) {
     fn_7100952688(self, delta);
     if (self->state.id != 1) {
     f32 x = self->owner->field_0x44 + delta->x;
@@ -101,7 +101,7 @@ void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, UnkVec3f* delta) {
             self->state = UnkKraidSpikeState_l6089ec{0.0f, 1};
             if (UnkWobbleOwner_ovb0032* wobble = self->owner->wobble) {
                 UnkKraidSpikeConfig_l6089ec* c = self->config;
-                UnkVec3f axis(1.0f, 0.0f, 0.0f);
+                base::math::Vector3 axis(1.0f, 0.0f, 0.0f);
                 fn_7101172cec(wobble, c->wobble_speed, c->wobble_base_x, c->wobble_spread_x, c->wobble_base_y,
                               c->wobble_spread_y, 0.0f, 0.0f, g_empty_str_id,
                               reinterpret_cast<const UnkVec3fCopy_ovb0032&>(axis), g_unk_710164a2b0);
@@ -111,7 +111,7 @@ void fn_71006089ec(UnkKraidSpikePlatform_l6089ec* self, UnkVec3f* delta) {
     }
     default: {
         if (self->field_0x268 || self->started) {
-            *delta = UnkVec3f(0.0f, 0.0f, 0.0f);
+            *delta = base::math::Vector3(0.0f, 0.0f, 0.0f);
         } else {
             f32 half_height = 0.0f;
             if (UnkKraidSpikeCollider_l6089ec* collider = fn_7100951f20(self)) {

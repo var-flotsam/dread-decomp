@@ -28,14 +28,14 @@ struct UnkGooplotUndoJump_l596914 {
     u8 pad_0x10[0x50];
     bool field_0x60;
     u8 pad_0x61[3];
-    UnkVec3f dir;       // 0x64
-    UnkVec3f position;  // 0x70
+    base::math::Vector3 dir;       // 0x64
+    base::math::Vector3 position;  // 0x70
 };
 
 void fn_7100596914(UnkGooplotUndoJump_l596914* self) {
     UnkActor* owner = self->owner;
     self->field_0x60 = false;
-    self->position = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    self->position = base::math::Vector3(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     self->dir = fn_710059b7ec(static_cast<UnkGooplotAI*>(owner->field_0x240));
     fn_7100594d5c(reinterpret_cast<UnkGooplotJump_ovb0123*>(self), 1);
 
@@ -48,7 +48,7 @@ void fn_7100596914(UnkGooplotUndoJump_l596914* self) {
     f32 fy = fwd_m.m[6];
     f32 fz = fwd_m.m[10];
 
-    const UnkVec3f& d = self->dir;
+    const base::math::Vector3& d = self->dir;
     f32 dot = ux * d.x + uy * d.y + uz * d.z;
     f32 cosine = dot / (sqrtf(ux * ux + uy * uy + uz * uz) * sqrtf(d.x * d.x + d.y * d.y + d.z * d.z));
     f32 angle;

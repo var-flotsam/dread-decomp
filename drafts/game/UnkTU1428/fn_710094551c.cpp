@@ -20,8 +20,8 @@ struct UnkContact_ovb0048;
 struct UnkBallMovement_l946fb0;
 
 void fn_71010dae00(UnkSamusMovementUpdate* self, f32 dt);  // the base update
-UnkVec3f fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
-UnkVec3f fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
+base::math::Vector3 fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
+base::math::Vector3 fn_71010d252c(bool flag, const UnkContact_ovb0048* contact);
 void fn_7100946fb0(UnkBallMovement_l946fb0* self);
 bool fn_7100eef684(UnkManager* manager);
 
@@ -29,8 +29,8 @@ bool fn_7100eef684(UnkManager* manager);
 struct UnkFxPart_551c {
     virtual void vf_0x0();
     virtual void vf_0x8();
-    virtual void SetPosition(const UnkVec3f* position);
-    virtual void SetAngle(const UnkVec3f* angle);
+    virtual void SetPosition(const base::math::Vector3* position);
+    virtual void SetAngle(const base::math::Vector3* angle);
 };
 
 struct UnkBallOwner_551c {
@@ -72,7 +72,7 @@ struct UnkMorphBallMovement_551c {
     u8 pad_0x0[0x30];
     UnkBallOwner_551c* owner;  // 0x30
     u8 pad_0x38[0x84 - 0x38];
-    UnkVec3f target;  // 0x84
+    base::math::Vector3 target;  // 0x84
     u8 pad_0x90[0xf9 - 0x90];
     bool on_ground;  // 0xf9
     u8 pad_0xfa[0x118 - 0xfa];
@@ -92,13 +92,13 @@ struct UnkMorphBallMovement_551c {
     u8 pad_0x23d4[0x2489 - 0x23d4];
     bool timer_done;  // 0x2489
     u8 pad_0x248a[2];
-    UnkVec3f up;  // 0x248c
+    base::math::Vector3 up;  // 0x248c
     u8 pad_0x2498[0x24a4 - 0x2498];
     f32 field_0x24a4;
     u8 pad_0x24a8[0x2530 - 0x24a8];
     f32 field_0x2530;
     u8 pad_0x2534[0x2550 - 0x2534];
-    UnkVec3f field_0x2550;
+    base::math::Vector3 field_0x2550;
     u8 pad_0x255c[0x2588 - 0x255c];
     UnkBallPartDef_551c* part_def;  // 0x2588
     u8 pad_0x2590[0x25ec - 0x2590];
@@ -127,8 +127,8 @@ static inline f32 Clamp_551c(f32 v, f32 lo, f32 hi) {
 }
 
 // The cross product, written component by component into the result.
-inline UnkVec3f Cross_551c(const UnkVec3f& a, const UnkVec3f& b) {
-    UnkVec3f r;
+inline base::math::Vector3 Cross_551c(const base::math::Vector3& a, const base::math::Vector3& b) {
+    base::math::Vector3 r;
     r.x = a.y * b.z - a.z * b.y;
     r.y = a.z * b.x - a.x * b.z;
     r.z = a.x * b.y - a.y * b.x;
@@ -136,16 +136,16 @@ inline UnkVec3f Cross_551c(const UnkVec3f& a, const UnkVec3f& b) {
 }
 
 // Turns the part about z so that it faces along `up`.
-inline void FaceAlong(UnkFxPart_551c* part, const UnkVec3f& up) {
+inline void FaceAlong(UnkFxPart_551c* part, const base::math::Vector3& up) {
     f32 angle = atan2f(1.0f, 0.0f) - atan2f(up.y, -up.x);
     if (angle < 0.0f)
         angle += 6.283185307179586;
-    UnkVec3f rotation(0.0f, 0.0f, angle);
+    base::math::Vector3 rotation(0.0f, 0.0f, angle);
     part->SetAngle(&rotation);
 }
 
 // The ball's sideways direction for its mode.
-inline UnkVec3f SideDirection(UnkMorphBallMovement_551c* self) {
+inline base::math::Vector3 SideDirection(UnkMorphBallMovement_551c* self) {
     switch (self->mode) {
     case 1:
         return fn_71010d252c(self->on_ground, reinterpret_cast<const UnkContact_ovb0048*>(self->contact));
@@ -153,11 +153,11 @@ inline UnkVec3f SideDirection(UnkMorphBallMovement_551c* self) {
     case 4:
     case 5:
         return Cross_551c(fn_7100949b7c(reinterpret_cast<UnkMorphBallMovement_l949b7c*>(self)),
-                          UnkVec3f(0.0f, 0.0f, 1.0f));
+                          base::math::Vector3(0.0f, 0.0f, 1.0f));
     case 3:
-        return Cross_551c(self->field_0x2550, UnkVec3f(0.0f, 0.0f, 1.0f));
+        return Cross_551c(self->field_0x2550, base::math::Vector3(0.0f, 0.0f, 1.0f));
     default:
-        return UnkVec3f(1.0f, 0.0f, 0.0f);
+        return base::math::Vector3(1.0f, 0.0f, 0.0f);
     }
 }
 
@@ -166,12 +166,12 @@ void fn_710094551c(UnkMorphBallMovement_551c* self, f32 dt) {
     self->field_0x396 = false;
 
     // Not used further, in the original too.
-    UnkVec3f side = SideDirection(self);
+    base::math::Vector3 side = SideDirection(self);
     (void)side;
 
     if (fabsf(self->field_0x24a4) >= 0.1f) {
-        UnkVec3f from = self->xform.GetTranslation();
-        UnkVec3f to = self->target;
+        base::math::Vector3 from = self->xform.GetTranslation();
+        base::math::Vector3 to = self->target;
         UnkManager* manager = g_unk_7101d47360;
         if (!manager) {
             manager = static_cast<UnkManager*>(AllocateObject(0xae8, 0x3f));
@@ -212,7 +212,7 @@ void fn_710094551c(UnkMorphBallMovement_551c* self, f32 dt) {
         break;
     case 3: {
         UnkBallOwner_551c* owner = self->owner;
-        UnkVec3f position = owner->xform.GetTranslation();
+        base::math::Vector3 position = owner->xform.GetTranslation();
         UnkFxPart_551c* part =
             reinterpret_cast<UnkFxPart_551c*>(fn_7101152b90(owner->world, self->part_def->part_hash));
         if (part) {

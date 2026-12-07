@@ -102,7 +102,7 @@ struct UnkOwner_71010e2278 {
     u8 unk_0x4c[0x34];
     UnkStateList_71010e2278 states;
     u8 unk_0xa0[0x38];
-    UnkVec3f field_0xd8;
+    base::math::Vector3 field_0xd8;
     f32 field_0xe4;
     f32 field_0xe8;
     u8 unk_0xec[0x4];

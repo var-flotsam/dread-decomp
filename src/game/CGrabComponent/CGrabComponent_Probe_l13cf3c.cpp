@@ -53,17 +53,17 @@ static_assert(__builtin_offsetof(UnkGrabQuery_l13cf3c, field_0x88) == 0x88, "");
 // The path: a radius, where it starts, and two vectors.
 struct UnkGrabProbe_l13cf3c {
     f32 radius;
-    UnkVec3f start;  // 0x4
+    base::math::Vector3 start;  // 0x4
     u64 field_0x10[6];
-    UnkVec3f field_0x40;
-    UnkVec3f field_0x4c;
+    base::math::Vector3 field_0x40;
+    base::math::Vector3 field_0x4c;
     f32 field_0x58;
     f32 field_0x5c;
 };
 static_assert(sizeof(UnkGrabProbe_l13cf3c) == 0x60, "");
 
 struct UnkGrabHit_l13cf3c {
-    UnkVec3f position = UnkVec3f(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 position = base::math::Vector3(0.0f, 0.0f, 0.0f);
     f32 field_0xc = 0.0f;
     void* field_0x10 = nullptr;
     u64 field_0x18 = 0;
@@ -89,7 +89,7 @@ struct UnkGrabTarget_l13cf3c {
 };
 
 void CGrabComponent_ProbeTargetColliderPosition(CGrabComponent* self, Transform* out, UnkGrabTarget_l13cf3c* target, const Transform* from,
-                   const UnkVec3f* a, const UnkVec3f* b, f32 radius) {
+                   const base::math::Vector3* a, const base::math::Vector3* b, f32 radius) {
     ReflectedObject* object = target->movement;
     auto* movement = object && fn_710009d50c(object->refl_GetDynamicClass(), fn_7100975b3c())
                          ? static_cast<UnkGrabMovement_l13cf3c*>(object)

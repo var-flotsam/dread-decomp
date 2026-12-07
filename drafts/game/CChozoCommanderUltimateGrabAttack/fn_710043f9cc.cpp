@@ -57,14 +57,14 @@ struct UnkUltimateGrab_l43f9cc {
 // The planned path.
 struct UnkGrabPlan_l43f9cc {
     bool valid;
-    UnkVec3f start;     // 0x4
-    UnkVec3f from;      // 0x10
-    UnkVec3f hit;       // 0x1c
-    UnkVec3f ground;    // 0x28
-    UnkVec3f target;    // 0x34
-    UnkVec3f back;      // 0x40
-    UnkVec3f lifted;    // 0x4c
-    UnkVec3f facing;    // 0x58
+    base::math::Vector3 start;     // 0x4
+    base::math::Vector3 from;      // 0x10
+    base::math::Vector3 hit;       // 0x1c
+    base::math::Vector3 ground;    // 0x28
+    base::math::Vector3 target;    // 0x34
+    base::math::Vector3 back;      // 0x40
+    base::math::Vector3 lifted;    // 0x4c
+    base::math::Vector3 facing;    // 0x58
 };
 static_assert(sizeof(UnkGrabPlan_l43f9cc) == 0x64, "plan");
 
@@ -75,7 +75,7 @@ struct UnkNavSegment_l43f9cc {
     base::math::CVector2D step;
 
     // Straight down from `start`, `depth` long.
-    UnkNavSegment_l43f9cc(UnkVec3f start, f32 depth) {
+    UnkNavSegment_l43f9cc(base::math::Vector3 start, f32 depth) {
         from.x = start.x;
         from.y = start.y;
         to.x = start.x;
@@ -89,7 +89,7 @@ struct UnkNavSegment_l43f9cc {
 struct UnkNavHit_l43f9cc {
     u16 cell;
     u8 side;
-    UnkVec3f point;  // 0x4
+    base::math::Vector3 point;  // 0x4
     u32 field_0x10[8];
 
     UnkNavHit_l43f9cc() : cell(0xffff), side(0xff), point(0.0f, 0.0f, 0.0f), field_0x10{} {}
@@ -99,16 +99,16 @@ static_assert(sizeof(UnkNavHit_l43f9cc) == 0x30, "hit");
 bool fn_7100ebfa7c(UnkNavMeshManager* self, const UnkNavSegment_l43f9cc* segment, UnkNavHit_l43f9cc* hit,
                    u32 flags, f32 radius, f32 limit);
 
-static inline UnkVec3f Add(UnkVec3f a, UnkVec3f b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::Vector3 Add(base::math::Vector3 a, base::math::Vector3 b) {
+    return base::math::Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-static inline UnkVec3f Scale(UnkVec3f v, f32 s) {
-    return UnkVec3f(v.x * s, v.y * s, v.z * s);
+static inline base::math::Vector3 Scale(base::math::Vector3 v, f32 s) {
+    return base::math::Vector3(v.x * s, v.y * s, v.z * s);
 }
 
-static inline UnkVec3f Negate(UnkVec3f v) {
-    return UnkVec3f(-v.x, -v.y, -v.z);
+static inline base::math::Vector3 Negate(base::math::Vector3 v) {
+    return base::math::Vector3(-v.x, -v.y, -v.z);
 }
 
 static inline UnkNavMeshManager* NavManager() {
@@ -136,9 +136,9 @@ void fn_710043f9cc(UnkUltimateGrab_l43f9cc* self, UnkGrabPlan_l43f9cc* plan, f32
     f32 dir = self->owner->field_0x44 - target->field_0x44 >= 0.0f ? -1.0f : 1.0f;
     UnkGrabTarget_l43f9cc* grab = ai->Target();
     UnkActor* grabbed = grab && grab->actor ? ai->Target()->actor : ai->actor;
-    UnkVec3f pos(grabbed->field_0x44, grabbed->field_0x54, grabbed->field_0x64);
-    UnkVec3f facing(dir, 0.0f, 0.0f);
-    UnkVec3f offset = Scale(facing, reach);
+    base::math::Vector3 pos(grabbed->field_0x44, grabbed->field_0x54, grabbed->field_0x64);
+    base::math::Vector3 facing(dir, 0.0f, 0.0f);
+    base::math::Vector3 offset = Scale(facing, reach);
     plan->start = pos;
     plan->from = pos;
     plan->ground = pos;
@@ -155,9 +155,9 @@ void fn_710043f9cc(UnkUltimateGrab_l43f9cc* self, UnkGrabPlan_l43f9cc* plan, f32
     plan->hit = hit.point;
     plan->ground = hit.point;
     f32 x = plan->back.x;
-    UnkVec3f side((f32)((x > 0.0f) - (x < 0.0f)) * 300.0f, 0.0f, 0.0f);
-    UnkVec3f own_lift = Add(side, UnkVec3f(0.0f, fn_7100977c88(body, own_base), 0.0f));
-    UnkVec3f player_lift = Add(side, UnkVec3f(0.0f, fn_7100977c88(player_body, player_base), 0.0f));
+    base::math::Vector3 side((f32)((x > 0.0f) - (x < 0.0f)) * 300.0f, 0.0f, 0.0f);
+    base::math::Vector3 own_lift = Add(side, base::math::Vector3(0.0f, fn_7100977c88(body, own_base), 0.0f));
+    base::math::Vector3 player_lift = Add(side, base::math::Vector3(0.0f, fn_7100977c88(player_body, player_base), 0.0f));
     plan->lifted = Add(plan->ground, own_lift);
     plan->target = Add(offset, Add(plan->ground, player_lift));
 }

@@ -101,7 +101,7 @@ inline void SetUV_l17b508(UnkVertex_l17b508* vertex, const CVector2D& offset, co
     vertex->uv.y = (offset.y - pivot->y) * scale->y + 0.5f;
 }
 
-void fn_710017b508(UnkEmitter_l17b508* self, const UnkVec3f& dir) {
+void fn_710017b508(UnkEmitter_l17b508* self, const base::math::Vector3& dir) {
     UnkQuad_l17b508* quads = (UnkQuad_l17b508*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 1.0f;
@@ -111,7 +111,7 @@ void fn_710017b508(UnkEmitter_l17b508* self, const UnkVec3f& dir) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f up = dir;
+    base::math::Vector3 up = dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->field_0x3f0, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);

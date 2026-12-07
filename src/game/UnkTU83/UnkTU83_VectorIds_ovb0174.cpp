@@ -487,14 +487,14 @@ UnkIdRefPair_b0174* fn_71000da59c(UnkIdRefPair_b0174* self, UnkIdRefPair_b0174* 
 
 // ---- grow of a 3D vector array (fn_71000cc374) ----
 // A vector element zeroed on creation, copied word by word.
-struct UnkZeroVec3f_b0174 : UnkVec3f {
+struct UnkZeroVec3f_b0174 : base::math::Vector3 {
     UnkZeroVec3f_b0174() {
         a_u32* w = reinterpret_cast<a_u32*>(this);
         w[0] = 0;
         w[1] = 0;
         w[2] = 0;
     }
-    UnkZeroVec3f_b0174(UnkZeroVec3f_b0174&& o) : UnkVec3f(o) {}
+    UnkZeroVec3f_b0174(UnkZeroVec3f_b0174&& o) : base::math::Vector3(o) {}
 };
 
 // GrowAt inlined whole (flatten): the original's out-of-line GrowAt copy for this array.
@@ -505,21 +505,21 @@ __attribute__((flatten)) UnkZeroVec3f_b0174* fn_71000cc374(base::global::CRntVec
 // ---- insert into a 3D vector array (fn_71000cbef4, fn_71000cc134) ----
 namespace {
 
-typedef base::global::CRntVector<UnkVec3f> Vec3Vector_b0174;
+typedef base::global::CRntVector<base::math::Vector3> Vec3Vector_b0174;
 
-inline UnkVec3f* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
-    UnkVec3f* p = static_cast<UnkVec3f*>(self->allocator->Allocate((u64)new_capacity * sizeof(UnkVec3f), 8, self->flags));
+inline base::math::Vector3* MoveTo_b0174(Vec3Vector_b0174* self, u32 new_capacity) {
+    base::math::Vector3* p = static_cast<base::math::Vector3*>(self->allocator->Allocate((u64)new_capacity * sizeof(base::math::Vector3), 8, self->flags));
     if (self->data) {
-        UnkVec3f* src = self->data;
-        UnkVec3f* dst = p;
+        base::math::Vector3* src = self->data;
+        base::math::Vector3* dst = p;
         for (u32 i = 0; i < self->count; ++i, ++dst, ++src)
-            new (dst) UnkVec3f(*src);
+            new (dst) base::math::Vector3(*src);
         self->allocator->Free(self->data);
     }
     return p;
 }
 
-__attribute__((always_inline)) inline void Insert_b0174(Vec3Vector_b0174* self, UnkVec3f* value, u32 index) {
+__attribute__((always_inline)) inline void Insert_b0174(Vec3Vector_b0174* self, base::math::Vector3* value, u32 index) {
     u32 cap = self->capacity;
     u32 n = self->count;
     if (n == index) {
@@ -529,7 +529,7 @@ __attribute__((always_inline)) inline void Insert_b0174(Vec3Vector_b0174* self, 
         if ((s32)new_capacity <= (s32)index)
             for (;;) {
             }
-        UnkVec3f* p;
+        base::math::Vector3* p;
         if (cap < new_capacity) {
             p = MoveTo_b0174(self, new_capacity);
             index = self->count;
@@ -538,34 +538,34 @@ __attribute__((always_inline)) inline void Insert_b0174(Vec3Vector_b0174* self, 
         } else {
             p = self->data;
         }
-        new (&p[index]) UnkVec3f(*value);
+        new (&p[index]) base::math::Vector3(*value);
         ++self->count;
         return;
     } else {
         if (cap <= n && self->step != 0) {
             u32 grown = (n / self->step + 1) * self->step;
             if (cap < grown) {
-                UnkVec3f* p = MoveTo_b0174(self, grown);
+                base::math::Vector3* p = MoveTo_b0174(self, grown);
                 self->data = p;
                 self->capacity = grown;
                 n = self->count;
             }
         }
         for (u32 i = n - 1; i >= index; --i) {
-            UnkVec3f* q = &self->data[i];
-            new (q + 1) UnkVec3f(*q);
+            base::math::Vector3* q = &self->data[i];
+            new (q + 1) base::math::Vector3(*q);
             if (i == 0)
                 break;
         }
     }
-    new (&self->data[index]) UnkVec3f(*value);
+    new (&self->data[index]) base::math::Vector3(*value);
     ++self->count;
 }
 
 }  // namespace
 
-void fn_71000cbef4(Vec3Vector_b0174* self, UnkVec3f* value, u32 index) { Insert_b0174(self, value, index); }
-void fn_71000cc134(Vec3Vector_b0174* self, UnkVec3f* value, u32 index) { Insert_b0174(self, value, index); }
+void fn_71000cbef4(Vec3Vector_b0174* self, base::math::Vector3* value, u32 index) { Insert_b0174(self, value, index); }
+void fn_71000cc134(Vec3Vector_b0174* self, base::math::Vector3* value, u32 index) { Insert_b0174(self, value, index); }
 
 // ---- registry constructor (fn_71000a4598) ----
 extern char g_unk_7101a1b828[];  // the registry's vtable

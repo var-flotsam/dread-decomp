@@ -32,12 +32,12 @@ struct UnkParticleAttr_l18a638 {
 
 struct UnkEmitter_l18a638 {
     u8 pad_0x0[0x68];
-    UnkParticleAttr_l18a638<UnkVec3f> position;          // 0x68
-    UnkParticleAttr_l18a638<UnkVec3f> rotation;          // 0x90
-    UnkParticleAttr_l18a638<UnkVec3f> size;              // 0xb8
-    UnkParticleAttr_l18a638<UnkVec3f> size_scale;        // 0xe0
-    UnkParticleAttr_l18a638<UnkVec3f> field_0x108;
-    UnkParticleAttr_l18a638<UnkVec3f> color;             // 0x130
+    UnkParticleAttr_l18a638<base::math::Vector3> position;          // 0x68
+    UnkParticleAttr_l18a638<base::math::Vector3> rotation;          // 0x90
+    UnkParticleAttr_l18a638<base::math::Vector3> size;              // 0xb8
+    UnkParticleAttr_l18a638<base::math::Vector3> size_scale;        // 0xe0
+    UnkParticleAttr_l18a638<base::math::Vector3> field_0x108;
+    UnkParticleAttr_l18a638<base::math::Vector3> color;             // 0x130
     UnkParticleAttr_l18a638<f32> alpha;                  // 0x158
     UnkParticleAttr_l18a638<UnkVec2f_l18a638> uv_offset; // 0x178
     UnkParticleAttr_l18a638<f32> uv_angle;               // 0x198
@@ -71,14 +71,14 @@ struct UnkParticleQuad_l18a638 {
     UnkParticleVertex_l18a638 v[4];
 };
 
-void fn_710018a638(UnkEmitter_l18a638* self, const UnkVec3f& view) {
+void fn_710018a638(UnkEmitter_l18a638* self, const base::math::Vector3& view) {
     UnkParticleQuad_l18a638* out = static_cast<UnkParticleQuad_l18a638*>(g_unk_716e34c3d0);
-    UnkVec3f side(0.0f, 0.0f, 0.0f);
-    UnkVec3f fwd(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 side(0.0f, 0.0f, 0.0f);
+    base::math::Vector3 fwd(0.0f, 0.0f, 0.0f);
     s32 mode = self->size_mode;
     f32 size_x = self->size_x;
     f32 size_y = self->size_y;
-    UnkVec3f dir = view;
+    base::math::Vector3 dir = view;
     if (!self->field_0x43a) {
         dir = TransformDirectionByMatrix3x3(self->matrix, dir);
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
@@ -121,10 +121,10 @@ void fn_710018a638(UnkEmitter_l18a638* self, const UnkVec3f& view) {
         UnkParticleVertex_l18a638* v = out[i].v;
         const u32* indices = self->indices;
 
-        const UnkVec3f& a = self->size.Get(indices[i]);
-        const UnkVec3f& b = self->size_scale.Get(indices[i]);
-        const UnkVec3f& rot = self->rotation.Get(indices[i]);
-        const UnkVec3f& p = self->position.data[indices[i]];
+        const base::math::Vector3& a = self->size.Get(indices[i]);
+        const base::math::Vector3& b = self->size_scale.Get(indices[i]);
+        const base::math::Vector3& rot = self->rotation.Get(indices[i]);
+        const base::math::Vector3& p = self->position.data[indices[i]];
         f32 w = add_x * (a.x + b.x) + mul_x * (a.x * b.x);
         f32 h = add_y * (a.y + b.y) + mul_y * (a.y * b.y);
         fn_710016fa84(reinterpret_cast<UnkOwner_710016fa84*>(self),
@@ -132,8 +132,8 @@ void fn_710018a638(UnkEmitter_l18a638* self, const UnkVec3f& view) {
                       reinterpret_cast<const base::math::CVector3D*>(&rot),
                       reinterpret_cast<base::math::CVector3D*>(&side),
                       reinterpret_cast<base::math::CVector3D*>(&fwd));
-        UnkVec3f across(fwd.x * w, fwd.y * w, fwd.z * w);
-        UnkVec3f up(side.x * h, side.y * h, side.z * h);
+        base::math::Vector3 across(fwd.x * w, fwd.y * w, fwd.z * w);
+        base::math::Vector3 up(side.x * h, side.y * h, side.z * h);
         for (int k = 0; k < 4; ++k) {
             const UnkVec2f_l18a638& corner = self->corners[k];
             v[k].pos.x = p.x + across.x * corner.x + up.x * corner.y;
@@ -141,7 +141,7 @@ void fn_710018a638(UnkEmitter_l18a638* self, const UnkVec3f& view) {
             v[k].pos.z = p.z + across.z * corner.x + up.z * corner.y;
         }
 
-        const UnkVec3f& color = self->color.value;
+        const base::math::Vector3& color = self->color.value;
         const f32& alpha = self->alpha.Get(indices[i]);
         v[0].color.x = v[1].color.x = v[2].color.x = v[3].color.x = color.x;
         v[0].color.y = v[1].color.y = v[2].color.y = v[3].color.y = color.y;

@@ -47,7 +47,7 @@ void fn_7100347864(UnkLifeAim_l167348* self);
 void fn_7100df3418(UnkGameManager* manager, bool a, bool b, void* x3);
 void fn_7100947298(UnkMorphBallMovement* self, bool enable, f32 value);
 void fn_710031433c(UnkLifeMovement_l167348* target, void* params);
-UnkVec3f fn_7101158fa0(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage);
+base::math::Vector3 fn_7101158fa0(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage);
 void fn_7101167aec(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage);
 
 extern const u64 g_unk_710164d078;
@@ -107,7 +107,7 @@ struct UnkLifeDamage_l167348 {
     bool field_0x26;
     bool field_0x27;
     u8 pad_0x28[0x44];
-    UnkVec3f position;  // 0x6c
+    base::math::Vector3 position;  // 0x6c
     u8 pad_0x78[0x28];
     CStrId id;  // 0xa0
     u8 pad_0xa8[0x10];
@@ -188,14 +188,14 @@ struct UnkLifeOwner2_l167348 {
 // The hit effect's object: its position, angle and scale, then shown once.
 struct UnkLifeFx_l167348 {
     void** vtable;
-    void vf_0x10(const UnkVec3f* v) {
-        reinterpret_cast<void (*)(UnkLifeFx_l167348*, const UnkVec3f*)>(vtable[0x10 / 8])(this, v);
+    void vf_0x10(const base::math::Vector3* v) {
+        reinterpret_cast<void (*)(UnkLifeFx_l167348*, const base::math::Vector3*)>(vtable[0x10 / 8])(this, v);
     }
-    void vf_0x18(const UnkVec3f* v) {
-        reinterpret_cast<void (*)(UnkLifeFx_l167348*, const UnkVec3f*)>(vtable[0x18 / 8])(this, v);
+    void vf_0x18(const base::math::Vector3* v) {
+        reinterpret_cast<void (*)(UnkLifeFx_l167348*, const base::math::Vector3*)>(vtable[0x18 / 8])(this, v);
     }
-    void vf_0x20(const UnkVec3f* v) {
-        reinterpret_cast<void (*)(UnkLifeFx_l167348*, const UnkVec3f*)>(vtable[0x20 / 8])(this, v);
+    void vf_0x20(const base::math::Vector3* v) {
+        reinterpret_cast<void (*)(UnkLifeFx_l167348*, const base::math::Vector3*)>(vtable[0x20 / 8])(this, v);
     }
     void vf_0x90(bool v) { reinterpret_cast<void (*)(UnkLifeFx_l167348*, bool)>(vtable[0x90 / 8])(this, v); }
     void vf_0x98(f32 v) { reinterpret_cast<void (*)(UnkLifeFx_l167348*, f32)>(vtable[0x98 / 8])(this, v); }
@@ -281,9 +281,9 @@ void fn_7101167348(UnkPlayerLife_l167348* self, UnkLifeDamage_l167348* damage) {
                 id = &self->id_0x300;
             if (self->path_0x328.data != &g_file_path_pool->empty) {
                 UnkModelManager* manager = ModelManager();
-                UnkVec3f position = damage->position;
-                UnkVec3f angle(0.0f, 0.0f, 0.0f);
-                UnkVec3f scale(1.0f, 1.0f, 1.0f);
+                base::math::Vector3 position = damage->position;
+                base::math::Vector3 angle(0.0f, 0.0f, 0.0f);
+                base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
                 if (UnkFxObject_ovb0041* object = fn_71003b7db0(manager, &self->path_0x328, false, true)) {
                     UnkLifeFx_l167348* fx = reinterpret_cast<UnkLifeFx_l167348*>(object);
                     fx->vf_0x10(&position);

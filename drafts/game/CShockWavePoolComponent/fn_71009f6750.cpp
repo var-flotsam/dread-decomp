@@ -72,8 +72,8 @@ struct UnkShockWavePool_l9f6750 {
     u8 pad_0x24d[0x17];
     u32 cross_flags;  // 0x264
     u8 pad_0x268[0x90];
-    UnkVec3f back_end;  // 0x2f8
-    UnkVec3f front_end;  // 0x304
+    base::math::Vector3 back_end;  // 0x2f8
+    base::math::Vector3 front_end;  // 0x304
     bool back_found;     // 0x310
     bool front_found;    // 0x311
 };
@@ -172,11 +172,11 @@ void fn_71009f6750(UnkShockWavePool_l9f6750* self, const CVector2D* point, const
             if (Dot_l9f6750(fn_7100125e78(&next), *dir) > 0.99f)
                 continue;
             if (front_left > 0.0f) {
-                self->front_end = UnkVec3f(edge.end.x, edge.end.y, 0.0f);
+                self->front_end = base::math::Vector3(edge.end.x, edge.end.y, 0.0f);
                 if (self->offset > 0.0f) {
                     UnkVec2Result out = fn_7100125e78(&edge);
                     f32 offset = self->offset;
-                    UnkVec3f push(offset * out.x, offset * out.y, offset * 0.0f);
+                    base::math::Vector3 push(offset * out.x, offset * out.y, offset * 0.0f);
                     self->front_end.x = push.x + self->front_end.x;
                     self->front_end.y = push.y + self->front_end.y;
                     self->front_end.z = push.z + self->front_end.z;
@@ -212,11 +212,11 @@ void fn_71009f6750(UnkShockWavePool_l9f6750* self, const CVector2D* point, const
             if (Dot_l9f6750(fn_7100125e78(&next), *dir) > 0.99f)
                 continue;
             if (half > 0.0f) {
-                self->back_end = UnkVec3f(edge.start.x, edge.start.y, 0.0f);
+                self->back_end = base::math::Vector3(edge.start.x, edge.start.y, 0.0f);
                 if (self->offset > 0.0f) {
                     UnkVec2Result out = fn_7100125e78(&edge);
                     f32 offset = self->offset;
-                    UnkVec3f push(offset * out.x, offset * out.y, offset * 0.0f);
+                    base::math::Vector3 push(offset * out.x, offset * out.y, offset * 0.0f);
                     self->back_end.x = push.x + self->back_end.x;
                     self->back_end.y = push.y + self->back_end.y;
                     self->back_end.z = push.z + self->back_end.z;

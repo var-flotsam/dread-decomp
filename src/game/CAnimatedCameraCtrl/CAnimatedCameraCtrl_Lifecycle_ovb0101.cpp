@@ -285,9 +285,9 @@ struct UnkCamDef_b0101 {
     u8 pad_0x84[0xc];
     f32 field_0x90;
     u8 pad_0x94[0x20];
-    UnkVec3f field_0xb4;
+    base::math::Vector3 field_0xb4;
     u8 pad_0xc0[0x5c];
-    UnkVec3f field_0x11c;
+    base::math::Vector3 field_0x11c;
 };
 
 struct UnkCamArg_b0101 {
@@ -297,10 +297,10 @@ struct UnkCamArg_b0101 {
 };
 
 struct UnkCamStart_b0101 {
-    UnkVec3f pos;
-    UnkVec3f dir;
-    UnkVec3f field_0x18;
-    UnkVec3f field_0x24;
+    base::math::Vector3 pos;
+    base::math::Vector3 dir;
+    base::math::Vector3 field_0x18;
+    base::math::Vector3 field_0x24;
 };
 
 struct UnkAnimatedCameraStart_b0101 {
@@ -308,14 +308,14 @@ struct UnkAnimatedCameraStart_b0101 {
     u8 pad_0x8[0x30];
     UnkCamStart_b0101 field_0x38;
     u8 pad_0x68[0x1d0];
-    UnkVec3f field_0x238;
-    UnkVec3f field_0x244;
+    base::math::Vector3 field_0x238;
+    base::math::Vector3 field_0x244;
     u8 pad_0x250[0x10];
     f32 field_0x260;
     u8 pad_0x264[0x27c];
-    UnkVec3f field_0x4e0;
-    UnkVec3f field_0x4ec;
-    UnkVec3f field_0x4f8;
+    base::math::Vector3 field_0x4e0;
+    base::math::Vector3 field_0x4ec;
+    base::math::Vector3 field_0x4f8;
     f32 field_0x504;
     f32 field_0x508;
     f32 field_0x50c;
@@ -354,13 +354,13 @@ void CAnimatedCameraCtrl_InitFromArgNodeAndDef(UnkAnimatedCameraStart_b0101* sel
     *reinterpret_cast<a_u32*>(&self->field_0x508) = *reinterpret_cast<const a_u32*>(&arg->def->field_0x90);
     *reinterpret_cast<a_u32*>(&self->field_0x50c) = *reinterpret_cast<const a_u32*>(&arg->def->field_0x74);
     if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310)) {
-        self->field_0x238 = *reinterpret_cast<const UnkVec3f*>(fn_7100d7c9f4(player));
+        self->field_0x238 = *reinterpret_cast<const base::math::Vector3*>(fn_7100d7c9f4(player));
         self->field_0x244 = self->field_0x238;
     }
     fn_71010ed98c(reinterpret_cast<UnkFixedCamera_fc*>(self), reinterpret_cast<UnkArg_fc*>(arg), 1);
     fn_71010e8998(self);
     self->field_0x4e0 = self->field_0x38.pos;
     self->field_0x4ec = self->field_0x38.dir;
-    UnkVec3f* d = reinterpret_cast<UnkVec3f*>(&self->field_0x504);
+    base::math::Vector3* d = reinterpret_cast<base::math::Vector3*>(&self->field_0x504);
     *d = self->field_0x38.field_0x24;
 }

@@ -33,7 +33,7 @@ struct UnkGroundPlayer_b52 {
     UnkGroundPlayerState_b52* state;  // 0x2d08
 };
 
-typedef void (*UnkGroundSetAngles_b52)(UnkActor*, const UnkVec3f*, bool);
+typedef void (*UnkGroundSetAngles_b52)(UnkActor*, const base::math::Vector3*, bool);
 
 struct UnkGroundMovementState_b52 {
     u8 unk_0x0[0x30];
@@ -56,6 +56,6 @@ void fn_710099d76c(UnkGroundMovementState_b52* self) {
         return;
     UnkActor* actor = self->actor;
     const base::math::Matrix44& n = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(actor->field_0x38));
-    UnkVec3f angles = ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(UnkVec3f(-n.m[2], -n.m[6], -n.m[10]));
+    base::math::Vector3 angles = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(base::math::Vector3(-n.m[2], -n.m[6], -n.m[10]));
     reinterpret_cast<UnkGroundSetAngles_b52>((*reinterpret_cast<void***>(actor))[0xd8 / 8])(actor, &angles, true);
 }

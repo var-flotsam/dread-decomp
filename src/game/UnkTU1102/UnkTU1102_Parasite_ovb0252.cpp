@@ -177,13 +177,13 @@ void fn_71006e8208(UnkXParasiteAI* self, bool on) {
         UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &CurrentBinding(self)->effect, false, true);
         if (!fx)
             return;
-        UnkVec3f position(self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64);
+        base::math::Vector3 position(self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64);
         fn_7100146d84(fx, &position);
         CFXComponent_AddNamedEffect(static_cast<UnkRinkaControl_ovb0090*>(control), fx, reinterpret_cast<UnkRinkaEntry_ruc**>(g_unk_717270b910),
                       nullptr, 0);
-        const UnkVec3f& src = *reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
-        UnkVec3f first(src);
-        UnkVec3f second(src);
+        const base::math::Vector3& src = *reinterpret_cast<const base::math::Vector3*>(&g_unk_7101647790);
+        base::math::Vector3 first(src);
+        base::math::Vector3 second(src);
         fn_710115217c(control, fx, 0, 7, &base::global::CStrId::Empty(), reinterpret_cast<const base::math::CVector3D&>(first),
                       reinterpret_cast<const base::math::CVector3D&>(second), nullptr);
         fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(fx), true);

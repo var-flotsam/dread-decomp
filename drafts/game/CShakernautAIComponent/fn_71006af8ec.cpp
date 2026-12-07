@@ -93,16 +93,16 @@ struct UnkHit_af8ec {
 };
 static_assert(__builtin_offsetof(UnkHit_af8ec, found) == 0x50, "found");
 
-__attribute__((visibility("hidden"))) extern UnkVec3f g_unk_710164a698;
-__attribute__((visibility("hidden"))) extern UnkVec3f g_unk_710164a6a4;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164a698;
+__attribute__((visibility("hidden"))) extern base::math::Vector3 g_unk_710164a6a4;
 
 void fn_71000769f0(base::math::Matrix44* out, const void* a, const void* b, const void* c, const void* d);
 bool SweepShapeAgainstCollisionTree(UnkTree* self, u32 mask, UnkShape* shape, const UnkMtx44* xf, const Vec2* delta, void* arg, bool flag);
 void fn_71006afc28(UnkShakernaut_af8ec* self, const base::math::Matrix44* frame, const CVector3D* target, f32* angle,
                    base::math::Matrix44* pose, bool* reachable);
 
-inline UnkVec3f Cross_af8ec(const UnkVec3f& a, const UnkVec3f& b) {
-    UnkVec3f r;
+inline base::math::Vector3 Cross_af8ec(const base::math::Vector3& a, const base::math::Vector3& b) {
+    base::math::Vector3 r;
     r.x = a.y * b.z - a.z * b.y;
     r.y = a.z * b.x - a.x * b.z;
     r.z = a.x * b.y - a.y * b.x;
@@ -129,9 +129,9 @@ bool fn_71006af8ec(UnkShakernaut_af8ec* self, const CVector3D* from, const CVect
     if (!tree)
         return true;
 
-    UnkVec3f forward = to->x > from->x ? g_unk_710164a698 : g_unk_710164a6a4;
-    UnkVec3f up(0.0f, 1.0f, 0.0f);
-    UnkVec3f side = Cross_af8ec(up, forward);
+    base::math::Vector3 forward = to->x > from->x ? g_unk_710164a698 : g_unk_710164a6a4;
+    base::math::Vector3 up(0.0f, 1.0f, 0.0f);
+    base::math::Vector3 side = Cross_af8ec(up, forward);
     base::math::Matrix44 frame;
     fn_71000769f0(&frame, &side, &up, &forward, from);
 

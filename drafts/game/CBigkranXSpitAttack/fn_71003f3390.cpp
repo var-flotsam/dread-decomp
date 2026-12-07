@@ -44,7 +44,7 @@ struct UnkSpitMovement_3f3390 : ReflectedObject {
     u8 pad_0x8[0x8];
     ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f target;  // 0x40
+    base::math::Vector3 target;  // 0x40
     u8 pad_0x4c[0x30];
     f32 time;  // 0x7c
     u8 pad_0x80[0x88];
@@ -89,7 +89,7 @@ static inline const CStrId* SpitName(UnkActor* owner) {
     return &g_empty_str_id;
 }
 
-bool fn_71003f3390(UnkBigkranXSpitAttack_3f3390* self, const UnkVec3f* position, const UnkVec3f* target,
+bool fn_71003f3390(UnkBigkranXSpitAttack_3f3390* self, const base::math::Vector3* position, const base::math::Vector3* target,
                    WeakHandle** spit, f32 distance, f32 field_0x108) {
     CStrId name(*SpitName(self->owner));
     UnkSpitEntity_3f3390* entity = nullptr;

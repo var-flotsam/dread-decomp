@@ -158,7 +158,7 @@ struct UnkGooplotAI_l59aec4 {
 bool fn_710059aec4(UnkGooplotAI_l59aec4* self, UnkHit_l9ee384* out_hit) {
     UnkGooplotOwner_l59aec4* owner = self->owner;
     f32 length = owner->radius + 10.0f;
-    UnkVec3f pos = owner->xform.GetTranslation();
+    base::math::Vector3 pos = owner->xform.GetTranslation();
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     UnkSegment_l9ee384 segment(CVector2D{pos.x, pos.y},
                                CVector2D{pos.x + length * -0.0f, pos.y + length * -0.9999f});

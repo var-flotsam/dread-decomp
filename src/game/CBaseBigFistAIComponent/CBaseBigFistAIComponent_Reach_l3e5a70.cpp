@@ -18,7 +18,7 @@
 
 using base::global::CStrId;
 
-extern __attribute__((visibility("hidden"))) const UnkVec3f g_unk_7101649350;
+extern __attribute__((visibility("hidden"))) const base::math::Vector3 g_unk_7101649350;
 
 struct UnkMotionTracks;
 
@@ -27,7 +27,7 @@ struct UnkBigFistMotion_l3e5a70 {
     f32 m[3][4];
     u8 pad_0x30[0x40];
 
-    UnkVec3f Translation() const { return UnkVec3f(m[0][3], m[1][3], m[2][3]); }
+    base::math::Vector3 Translation() const { return base::math::Vector3(m[0][3], m[1][3], m[2][3]); }
 };
 
 struct UnkBigFistOwner_l3e5a70 {
@@ -62,7 +62,7 @@ struct UnkGoliathAI_l590cc0;
 
 // The rotation from g_unk_7101649350 to straight up.
 static inline UnkMat4f UpRotation_l3e5a70() {
-    UnkVec3f up(0.0f, 1.0f, 0.0f);
+    base::math::Vector3 up(0.0f, 1.0f, 0.0f);
     return fn_7100079c60(&g_unk_7101649350, &up);
 }
 
@@ -94,8 +94,8 @@ void CBaseBigFistAIComponent_ComputeSidewaysAnimationReach(UnkGoliathAI_l590cc0*
         UnkBigFistMotion_l3e5a70 motion;
         fn_71007142e8(reinterpret_cast<UnkStruct_71007142e8*>(&motion));
         Sample_l3e5a70(timeline, &motion);
-        UnkVec3f offset = motion.Translation();
-        UnkVec3f moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
+        base::math::Vector3 offset = motion.Translation();
+        base::math::Vector3 moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
         self->reach += fabsf(moved.x);
     }
 }

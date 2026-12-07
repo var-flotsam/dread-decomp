@@ -46,8 +46,8 @@ struct UnkIngameMenu_l18c7a0 {
 struct UnkPlacedActor_l18c7a0 {
     struct VTable {
         void* slots[26];
-        void (*SetPosition)(UnkPlacedActor_l18c7a0* self, const UnkVec3f* pos, bool flag);  // 0xd0
-        void (*SetAngle)(UnkPlacedActor_l18c7a0* self, const UnkVec3f* angle, bool flag);   // 0xd8
+        void (*SetPosition)(UnkPlacedActor_l18c7a0* self, const base::math::Vector3* pos, bool flag);  // 0xd0
+        void (*SetAngle)(UnkPlacedActor_l18c7a0* self, const base::math::Vector3* angle, bool flag);   // 0xd8
     };
     VTable* vtable;
     u8 pad_0x8[0x218];
@@ -126,11 +126,11 @@ void fn_710118c7a0(UnkIngameMenu_l18c7a0* self) {
     fn_7100df31b8(g_unk_7101d47310, true, true, 1, g_empty_str_id, false);
     UnkPlayerView_l18c7a0* player = reinterpret_cast<UnkPlayerView_l18c7a0*>(fn_7100dec788(g_unk_7101d47310));
 
-    UnkVec3f at = player->xform.GetTranslation();
-    UnkVec3f pos = raised ? UnkVec3f(at.x + 0.0f, at.y + -110.0f, at.z + 0.0f) : at;
+    base::math::Vector3 at = player->xform.GetTranslation();
+    base::math::Vector3 pos = raised ? base::math::Vector3(at.x + 0.0f, at.y + -110.0f, at.z + 0.0f) : at;
     first->vtable->SetPosition(first, &pos, true);
     second->vtable->SetPosition(second, &pos, true);
-    UnkVec3f angle = player->xform.GetAngle();
+    base::math::Vector3 angle = player->xform.GetAngle();
     first->vtable->SetAngle(first, &angle, true);
     second->vtable->SetAngle(second, &angle, true);
 

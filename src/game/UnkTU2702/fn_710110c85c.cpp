@@ -13,8 +13,8 @@
 struct UnkFacing_l10c85c {
     void** vtable;
 
-    UnkVec3f GetFacing() {
-        return reinterpret_cast<UnkVec3f (*)(UnkFacing_l10c85c*)>(vtable[0x370 / 8])(this);
+    base::math::Vector3 GetFacing() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkFacing_l10c85c*)>(vtable[0x370 / 8])(this);
     }
 };
 

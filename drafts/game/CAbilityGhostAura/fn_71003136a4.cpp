@@ -45,10 +45,10 @@ struct UnkGhostAuraPlayer_l3136a4 {
 
 struct UnkGhostAuraMotion_l3136a4 {
     u8 pad_0x0[0x60];
-    UnkVec3f velocity;  // 0x60
-    UnkVec3f field_0x6c;
+    base::math::Vector3 velocity;  // 0x60
+    base::math::Vector3 field_0x6c;
 
-    void SetVelocity(const UnkVec3f& v) {
+    void SetVelocity(const base::math::Vector3& v) {
         velocity = v;
         field_0x6c = velocity;
     }
@@ -60,7 +60,7 @@ struct UnkGhostAura_l3136a4 {
     u8 pad_0xc8[0x308];
     u32 field_0x3d0;
     u8 pad_0x3d4[0x40];
-    UnkVec3f step;  // 0x414
+    base::math::Vector3 step;  // 0x414
     u8 pad_0x420[0x28];
     s32 state;  // 0x448
     s32 field_0x44c;
@@ -84,12 +84,12 @@ static inline UnkGhostAura_b0040* Base(UnkGhostAura_l3136a4* self) {
     return reinterpret_cast<UnkGhostAura_b0040*>(self);
 }
 
-static inline bool Probe(UnkGhostAura_l3136a4* self, UnkVec3f* pos, void* a2, void* a3) {
+static inline bool Probe(UnkGhostAura_l3136a4* self, base::math::Vector3* pos, void* a2, void* a3) {
     return fn_71003139c0(Base(self), reinterpret_cast<UnkGhostAuraPos_b0040*>(pos), a2, a3, self->progress);
 }
 
 // The shared zero vector, as the motion's vector type.
-static inline const UnkVec3f& Zero() { return reinterpret_cast<const UnkVec3f&>(g_unk_7101647790); }
+static inline const base::math::Vector3& Zero() { return reinterpret_cast<const base::math::Vector3&>(g_unk_7101647790); }
 
 static inline bool IsNearlyZero(f32 v) { return (v - 1e-5f <= 0.0f) & (v + 1e-5f >= 0.0f); }
 
@@ -99,7 +99,7 @@ void fn_71003136a4(UnkGhostAura_l3136a4* self, UnkGhostAuraMotion_l3136a4* motio
     if (self->state == 0)
         return;
     if (self->charge > 0.0f && fn_7100309204(self)) {
-        motion->SetVelocity(UnkVec3f(0.0f, 0.0f, 0.0f));
+        motion->SetVelocity(base::math::Vector3(0.0f, 0.0f, 0.0f));
         return;
     }
     self->step = motion->velocity;
@@ -112,13 +112,13 @@ void fn_71003136a4(UnkGhostAura_l3136a4* self, UnkGhostAuraMotion_l3136a4* motio
         auto* player = reinterpret_cast<UnkGhostAuraPlayer_l3136a4*>(fn_7100dec788(g_unk_7101d47310));
         if (player) {
             CVector3D from = player->Position();
-            UnkVec3f start(0.0f, 0.0f, 0.0f);
+            base::math::Vector3 start(0.0f, 0.0f, 0.0f);
             if (Probe(self, &start, nullptr, nullptr)) {
                 f32 progress = rate + self->progress;
                 self->progress = !(progress >= 1.0f) ? progress : 1.0f;
                 u8 hit = 0;
-                UnkVec3f normal(0.0f, 0.0f, 0.0f);
-                UnkVec3f end(0.0f, 0.0f, 0.0f);
+                base::math::Vector3 normal(0.0f, 0.0f, 0.0f);
+                base::math::Vector3 end(0.0f, 0.0f, 0.0f);
                 if (Probe(self, &end, &hit, &normal)) {
                     self->step.y = end.y - from.y;
                     self->step.x = end.x - from.x;

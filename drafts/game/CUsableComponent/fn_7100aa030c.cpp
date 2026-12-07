@@ -28,7 +28,7 @@ struct CAbilityComponent;
 void fn_7100302180(CAbilityComponent* self);
 
 struct UnkMovement2_ovb0048;
-UnkVec3f fn_71010d2b08(UnkMovement2_ovb0048* self);
+base::math::Vector3 fn_71010d2b08(UnkMovement2_ovb0048* self);
 
 void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
 void fn_710082efe8(UnkWeakTarget* self, WeakHandle** out);

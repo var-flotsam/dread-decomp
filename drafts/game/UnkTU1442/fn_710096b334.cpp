@@ -23,8 +23,8 @@ struct UnkTarget_b334 {
     u8 pad_0x148[0xc];
     u8 field_0x154[0xc];
 
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkTarget_b334*)>(vtable[0x370 / 8])(this);
+    base::math::Vector3 vf_0x370() {
+        return reinterpret_cast<base::math::Vector3 (*)(UnkTarget_b334*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -81,7 +81,7 @@ void fn_710096b334(UnkUnit1442Start* self) {
         if (fn_710009d50c(reinterpret_cast<base::reflection::ReflectedObject*>(target)->refl_GetDynamicClass(), fn_710057134c()))
             fn_7100571660(reinterpret_cast<UnkEmmyMovement_A3_b66*>(target));
     }
-    UnkVec3f v = self->target->vf_0x370();
+    base::math::Vector3 v = self->target->vf_0x370();
     f32 y = -self->field_0xfc;
     self->field_0xf4 = self->field_0x100;
     self->field_0xf8 = y;

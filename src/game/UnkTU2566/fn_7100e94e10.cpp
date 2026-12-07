@@ -48,7 +48,7 @@ UnkMinimapRect fn_7100e94e10() {
 
     f32 z;
     {
-        UnkVec3f pos = fn_7100206154(&cam->xform);
+        base::math::Vector3 pos = fn_7100206154(&cam->xform);
         z = pos.z;
     }
     f32 half_v = DegToRad(cam->field_0x130->field_0x80);
@@ -71,16 +71,16 @@ UnkMinimapRect fn_7100e94e10() {
 
     f32 x0, y0, x1, y1;
     {
-        UnkVec3f px = fn_7100206154(&cam->xform);
+        base::math::Vector3 px = fn_7100206154(&cam->xform);
         x0 = bottom + px.x;
-        UnkVec3f py = fn_7100206154(&cam->xform);
+        base::math::Vector3 py = fn_7100206154(&cam->xform);
         y0 = left + py.y;
     }
     r.min_x = x0;
     {
-        UnkVec3f px2 = fn_7100206154(&cam->xform);
+        base::math::Vector3 px2 = fn_7100206154(&cam->xform);
         x1 = top + px2.x;
-        UnkVec3f py2 = fn_7100206154(&cam->xform);
+        base::math::Vector3 py2 = fn_7100206154(&cam->xform);
         y1 = right + py2.y;
     }
     r.min_y = y0 - margin * 0.3f;

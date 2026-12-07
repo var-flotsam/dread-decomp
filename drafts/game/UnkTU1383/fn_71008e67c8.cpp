@@ -18,9 +18,9 @@ struct UnkMat4f;
 base::math::Matrix44 fn_7100078e54(f32 x, f32 y, f32 z);
 // The rotation part of a transform, returned through x8.
 base::math::Matrix44 fn_7100076e30(Transform* x);
-UnkVec3f fn_71008e62b8(const UnkVec3f* angles, u32 kind);
+base::math::Vector3 fn_71008e62b8(const base::math::Vector3* angles, u32 kind);
 // The point the final matrix places.
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164b1b0;
+__attribute__((visibility("hidden"))) extern const base::math::Vector3 g_unk_710164b1b0;
 
 struct UnkPlaceInfo_l8e67c8 {
     u8 pad_0x0[0x4];
@@ -39,7 +39,7 @@ static_assert(__builtin_offsetof(UnkPlaceActor_l8e67c8, model) == 0x228, "layout
 
 struct UnkPlaceNode_l8e67c8 {
     u8 pad_0x0[0x30];
-    UnkVec3f pos;  // 0x30
+    base::math::Vector3 pos;  // 0x30
     u8 pad_0x3c[0x1b8 - 0x3c];
     bool dirty;  // 0x1b8
 };
@@ -80,12 +80,12 @@ static inline base::math::Matrix44 Unscaled(Transform& xform) {
     rotation.m[3] = 0.0f;
     rotation.m[7] = 0.0f;
     rotation.m[11] = 0.0f;
-    const UnkVec3f& scale = xform.scale;
+    const base::math::Vector3& scale = xform.scale;
     return fn_71000127c8(fn_7100079138(Inverse(scale.x), Inverse(scale.y), Inverse(scale.z)), rotation);
 }
 
-static inline UnkVec3f AngleOf(const base::math::Matrix44& m, u32 kind) {
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+static inline base::math::Vector3 AngleOf(const base::math::Matrix44& m, u32 kind) {
+    base::math::Vector3 angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
     return fn_71008e62b8(&angles, kind);
 }
 
@@ -102,14 +102,14 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
         return;
     UnkPlaceOffset_l8e67c8 offset = self->offset;
     u32 kind = self->info->kind;
-    UnkVec3f angle = AngleOf(Unscaled(actor->xform), kind);
+    base::math::Vector3 angle = AngleOf(Unscaled(actor->xform), kind);
     StringPoolEntry* frame = self->info->frame;
     if (frame != &g_string_pool->empty) {
         if (UnkEntity* model = self->actor->model) {
             base::math::Matrix44 m;
             if (FrameOf(model, frame->Key(), &m)) {
                 Transform* xform = reinterpret_cast<Transform*>(&m);
-                UnkVec3f s = fn_7100076cec(xform);
+                base::math::Vector3 s = fn_7100076cec(xform);
                 if (s.x != 0.0f && s.y != 0.0f && s.z != 0.0f)
                     fn_71000774fc(xform);
                 angle = AngleOf(fn_7100076e30(xform), kind);
@@ -119,7 +119,7 @@ void fn_71008e67c8(UnkPlace_l8e67c8* self) {
     UnkPlaceTarget_l8e67c8* target = self->target;
     base::math::Matrix44 m = fn_71000127c8(fn_7100078e54(angle.x, angle.y, angle.z),
                                   fn_7100078e54(offset.x, offset.y, offset.z));
-    UnkVec3f pos = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &g_unk_710164b1b0);
+    base::math::Vector3 pos = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m), &g_unk_710164b1b0);
     UnkPlaceObject_l8e67c8* object = target->object;
     UnkPlaceNode_l8e67c8* node = object->node;
     node->pos = pos;

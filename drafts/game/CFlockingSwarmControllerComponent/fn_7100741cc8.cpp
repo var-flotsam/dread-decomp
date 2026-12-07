@@ -25,7 +25,7 @@ struct UnkVec3_cs {
     f32 x, y, z;
 };
 
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
+base::math::Vector3 RotateVec3AboutZ(const base::math::Vector3& v, f32 angle);
 void fn_7100745e74(UnkBillboardEntry_be* self, const CVector3D* target, bool keep_items);
 
 struct UnkSwarmMember_l741cc8 {
@@ -35,7 +35,7 @@ struct UnkSwarmMember_l741cc8 {
     bool fast;  // 0x6b
     bool slow;  // 0x6c
     u8 pad_0x6d[3];
-    UnkVec3f velocity;  // 0x70
+    base::math::Vector3 velocity;  // 0x70
     u8 pad_0x7c[0xc];
     f32 forward_x;  // 0x88
     f32 forward_y;  // 0x8c
@@ -90,7 +90,7 @@ static inline bool NotNearZero(f32 v) {
     return !(v + 0.001f >= 0.0f) || !(v - 0.001f <= 0.0f);
 }
 
-static inline f32 LengthSq(const UnkVec3f& v) {
+static inline f32 LengthSq(const base::math::Vector3& v) {
     return v.x * v.x + v.y * v.y + v.z * v.z;
 }
 
@@ -105,7 +105,7 @@ void fn_7100741cc8(UnkFlockingSwarm_l741cc8* self, s32 index, f32 dt) {
         return;
 
     const UnkVec3_cs* desired = fn_71000cc374(self->desired, index);
-    UnkVec3f vel = member->velocity;
+    base::math::Vector3 vel = member->velocity;
     f32 dx = desired->x - vel.x;
     f32 dy = desired->y - vel.y;
     f32 dz = desired->z - vel.z;

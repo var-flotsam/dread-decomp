@@ -63,7 +63,7 @@ struct UnkSpitMovement_l68af10 {
     u8 pad_0x8[0x8];
     UnkSpitCharClass_l68af10* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f direction;  // 0x40
+    base::math::Vector3 direction;  // 0x40
     u8 pad_0x4c[0xbc];
     f32 speed;  // 0x108
 
@@ -92,7 +92,7 @@ void fn_710068af10(UnkSpitAttack_l68af10* self) {
 
     // Where it starts: the spit node when the model has one, else the owner's position.
     UnkActor* owner = self->owner;
-    UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::Vector3 position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     base::math::Matrix44 node = {};
     node.m[15] = 1.0f;
     node.m[10] = 1.0f;
@@ -100,10 +100,10 @@ void fn_710068af10(UnkSpitAttack_l68af10* self) {
     node.m[0] = 1.0f;
     fn_71011729a8(static_cast<char*>(owner->field_0x228));
     if (fn_71011735e8(static_cast<UnkEntity*>(self->owner->field_0x228), g_unk_710164a530, &node, 0))
-        position = UnkVec3f(node.m[3], node.m[7], node.m[11]);
+        position = base::math::Vector3(node.m[3], node.m[7], node.m[11]);
 
     // 45 degrees up, facing the owner's way.
-    UnkVec3f direction = RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), 0.7853982f);
+    base::math::Vector3 direction = RotateVec3AboutZ(base::math::Vector3(1.0f, 0.0f, 0.0f), 0.7853982f);
     if (fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(self->owner->field_0x38)).m[2] < 0.0f)
         direction.x = -direction.x;
     f32 length = sqrtf(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);

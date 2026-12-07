@@ -81,9 +81,9 @@ void fn_7101110030(UnkGroundAI_ovb0146* self) {
     UnkGroundOwner_ovb0146* owner = self->owner;
     f32 px = owner->x, py = owner->y, pz = owner->z;
     u32 mask = movement->mask;
-    UnkVec3f pos(px, py, pz);
+    base::math::Vector3 pos(px, py, pz);
     const base::math::Matrix44& m = fn_710002614c(reinterpret_cast<const base::math::Matrix44*>(&owner->xform));
-    UnkVec3f dir(-m.m[1], -m.m[5], -m.m[9]);
+    base::math::Vector3 dir(-m.m[1], -m.m[5], -m.m[9]);
     if (!fn_7100977e50(probe, 1.0f, 50.0f, 3.4028235e38f, 0.0f, mask, reinterpret_cast<CVector3D*>(&pos), nullptr,
                        reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<CVector3D*>(&dir))) {
         UnkShape* shape = fn_7100976588(reinterpret_cast<UnkFlagged*>(self->owner->movement));

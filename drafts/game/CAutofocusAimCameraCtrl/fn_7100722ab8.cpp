@@ -55,12 +55,12 @@ struct UnkAutofocusPlayer_l722ab8 {
 // A camera view: where it is and where it looks.
 struct UnkAutofocusView_l722ab8 {
     CVector3D pos;
-    UnkVec3f dir;
+    base::math::Vector3 dir;
 };
 
 struct UnkAutofocusSlideView_l722ab8 {
-    UnkVec3f pos;
-    UnkVec3f dir;
+    base::math::Vector3 pos;
+    base::math::Vector3 dir;
 };
 
 struct UnkAutofocusCtrl_l722ab8;
@@ -79,13 +79,13 @@ struct UnkAutofocusCtrl_l722ab8 {
     UnkAutofocusCamera_l722ab8* camera;    // 0xb0
     u8 pad_0xb8[0x120];
     f32 elapsed;                           // 0x1d8
-    UnkVec3f slide_dir;                    // 0x1dc
-    UnkVec3f slide_pos;                    // 0x1e8
+    base::math::Vector3 slide_dir;                    // 0x1dc
+    base::math::Vector3 slide_pos;                    // 0x1e8
     f32 field_0x1f4;
     f32 field_0x1f8;
     f32 field_0x1fc;
     f32 field_0x200;
-    UnkVec3f goal;                         // 0x204
+    base::math::Vector3 goal;                         // 0x204
     u8 pad_0x210[0x30];
     bool pending;                          // 0x240
 
@@ -141,8 +141,8 @@ void fn_7100722ab8(UnkAutofocusCtrl_l722ab8* self, f32 dt) {
         if (self->pending) {
             UnkAutofocusSlide_l722ab8* slide = fn_71010ee8bc(self, dt);
             if (slide) {
-                UnkVec3f pos = slide->view.pos;
-                UnkVec3f dir = slide->view.dir;
+                base::math::Vector3 pos = slide->view.pos;
+                base::math::Vector3 dir = slide->view.dir;
                 self->slide_pos = pos;
                 self->slide_dir = dir;
                 if (t < 1.0f) {

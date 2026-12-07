@@ -43,9 +43,9 @@ extern char g_unk_71016499f0[];
 struct UnkFxObject_ovb0041;
 struct UnkFxObjectVtable_ovb0111 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::Vector3* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -71,8 +71,8 @@ struct UnkChozoWarriorTarget_l49a34c {
 
 struct UnkChozoWarriorHit_l49a34c {
     u8 pad_0x0[0x14];
-    UnkVec3f position;  // 0x14
-    UnkVec3f normal;    // 0x20
+    base::math::Vector3 position;  // 0x14
+    base::math::Vector3 normal;    // 0x20
 };
 
 struct UnkChozoWarriorAI_l49a34c {
@@ -98,14 +98,14 @@ void fn_710049a34c(UnkChozoWarriorAI_l49a34c* self, void* arg, UnkChozoWarriorHi
     f32 ny = hit->normal.y;
     f32 len = sqrtf(nx * nx + ny * ny + hit->normal.z * hit->normal.z);
     f32 inv = 1.0f / (len + 0.0001f);
-    UnkVec3f point = hit->position;
+    base::math::Vector3 point = hit->position;
     f32 angle = atan2f(ny * inv, nx * inv);
 
     UnkModelManager* manager = ModelManager();
     const CFilePathStrId& path = fn_710092f204(melee, 5);
-    UnkVec3f position = point;
-    UnkVec3f rotation(0.0f, -1.57079637f, angle);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::Vector3 position = point;
+    base::math::Vector3 rotation(0.0f, -1.57079637f, angle);
+    base::math::Vector3 scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &path, false, true);
     if (fx) {
         FxVtable(fx)->set_position(fx, &position);
@@ -134,7 +134,7 @@ void fn_710049a34c(UnkChozoWarriorAI_l49a34c* self, void* arg, UnkChozoWarriorHi
         origin_z = joint.m[11];
         origin_y = joint.m[7];
     }
-    UnkVec3f local(point.x - origin_x, point.y - origin_y, point.z - origin_z);
+    base::math::Vector3 local(point.x - origin_x, point.y - origin_y, point.z - origin_z);
     UnkMatrix44Words frame = CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&joint));
     fn_710007839c(reinterpret_cast<UnkMat4f*>(&frame));
     local = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&frame), &local);

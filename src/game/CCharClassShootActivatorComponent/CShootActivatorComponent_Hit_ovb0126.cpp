@@ -112,12 +112,12 @@ void fn_71008919c4(UnkShootPlace_ovb0126* self) {
         fn_7100774014(reinterpret_cast<UnkScenarioObject_ovb0032*>(self->actor)));
     if (!target)
         return;
-    UnkVec3f from = Player()->xform.GetTranslation();
-    UnkVec3f to = self->actor->xform.GetTranslation();
-    UnkVec3f offset(from.x - to.x, from.y - to.y, from.z - to.z);
+    base::math::Vector3 from = Player()->xform.GetTranslation();
+    base::math::Vector3 to = self->actor->xform.GetTranslation();
+    base::math::Vector3 offset(from.x - to.x, from.y - to.y, from.z - to.z);
     f32 a = Player()->xform.GetAngle().y;
     f32 b = self->actor->xform.GetAngle().y;
-    UnkVec3f angle(0.0f, a - b, 0.0f);
+    base::math::Vector3 angle(0.0f, a - b, 0.0f);
     fn_710116c128(target, &offset, &angle, true);
 }
 

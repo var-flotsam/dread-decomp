@@ -13,8 +13,8 @@ struct UnkTimedCurve_ovb0219 {
     f32 duration;  // 0x8
 };
 
-UnkVec3f fn_7100ecf7bc(UnkTimedCurve_ovb0219* self, f32 t) {
-    UnkVec3f r = reinterpret_cast<const UnkVec3f&>(g_vector3d_one);
+base::math::Vector3 fn_7100ecf7bc(UnkTimedCurve_ovb0219* self, f32 t) {
+    base::math::Vector3 r = reinterpret_cast<const base::math::Vector3&>(g_vector3d_one);
     f32 progress = t / self->duration;
     progress = progress < 1.0f ? progress : 1.0f;
     f32 left = 1.0f - progress;
@@ -34,8 +34,8 @@ UnkVec3f fn_7100ecf7bc(UnkTimedCurve_ovb0219* self, f32 t) {
     return r;
 }
 
-UnkVec3f fn_7100ecf6cc(UnkTimedCurve_ovb0219* self, f32 t) {
-    UnkVec3f r = reinterpret_cast<const UnkVec3f&>(g_vector3d_one);
+base::math::Vector3 fn_7100ecf6cc(UnkTimedCurve_ovb0219* self, f32 t) {
+    base::math::Vector3 r = reinterpret_cast<const base::math::Vector3&>(g_vector3d_one);
     f32 progress = t / self->duration;
     progress = progress < 1.0f ? progress : 1.0f;
     f32 left = 1.0f - progress;

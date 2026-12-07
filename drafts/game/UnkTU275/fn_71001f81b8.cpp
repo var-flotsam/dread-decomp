@@ -10,7 +10,7 @@ static inline bool NearlyEqual(f32 a, f32 b) {
     return b <= a + 0.001f && a - 0.001f <= b;
 }
 
-static inline bool NearlyEqual(const UnkVec3f& a, const UnkVec3f& b) {
+static inline bool NearlyEqual(const base::math::Vector3& a, const base::math::Vector3& b) {
     return NearlyEqual(a.x, b.x) && NearlyEqual(a.y, b.y) && NearlyEqual(a.z, b.z);
 }
 

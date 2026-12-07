@@ -64,7 +64,7 @@ struct UnkRumblePlayParams_l9da588 {
     UnkRumbleStrId_l9da588<g_file_path_pool> path;
     u64 field_0x8;
     s32 scale_index;  // 0x10: the component's scale it takes, 0x7fffffff for none
-    UnkVec3f pos;     // 0x14
+    base::math::Vector3 pos;     // 0x14
     f32 range;        // 0x20
     f32 field_0x24;   // a range below this one plays anywhere
     f32 strength;     // 0x28
@@ -108,7 +108,7 @@ static_assert(__builtin_offsetof(UnkRumbleComponent_l9da588, scales) == 0x70, "l
 
 // The squared distance from the manager's listener (the three words at +0x21e8, typed u32 in the
 // manager's header) to `pos`.
-static inline f32 DistanceSqToListener(const UnkRumbleManager* m, const UnkVec3f& pos) {
+static inline f32 DistanceSqToListener(const UnkRumbleManager* m, const base::math::Vector3& pos) {
     const f32* listener = reinterpret_cast<const f32*>(&m->field_0x21e8);
     f32 dx = listener[0] - pos.x;
     f32 dy = listener[1] - pos.y;

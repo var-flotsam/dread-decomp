@@ -23,8 +23,8 @@ struct UnkLockOnMissileMovement {
     u8 pad_0x48[0x570 - 0x48];
     bool field_0x570;
     u8 pad_0x571[0x62c - 0x571];
-    UnkVec3f start;   // 0x62c
-    UnkVec3f angle;   // 0x638
+    base::math::Vector3 start;   // 0x62c
+    base::math::Vector3 angle;   // 0x638
     u32 field_0x644;
     u32 field_0x648;
     u32 field_0x64c;
@@ -34,7 +34,7 @@ void fn_7100ab9218(UnkLockOnMissileMovement* self) {
     ((a_u32*)&self->start)[0] = self->pos_0x40[0];
     ((a_u32*)&self->start)[1] = self->pos_0x40[1];
     ((a_u32*)&self->start)[2] = 0;
-    self->angle = ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(self->start);
+    self->angle = ((base::math::Vector3(*)(const base::math::Vector3&))fn_710007a7f0)(self->start);
     UnkLockOnMissileSource* src = self->source;
     struct Pair { u32 a, b; };
     Pair p = {src->field_0x44, src->field_0x54};

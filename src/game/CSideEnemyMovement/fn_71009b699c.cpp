@@ -13,7 +13,7 @@ struct UnkSideEnemyMovement_l9b699c {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x20];
-    UnkVec3f direction;  // 0x58
+    base::math::Vector3 direction;  // 0x58
     u8 pad_0x64[0x990 - 0x64];
     u8 useFixedDirection;  // 0x990
     u8 pad_0x991[0xf];
@@ -26,25 +26,25 @@ struct UnkSideEnemyMovement_l9b699c {
     f32 fixedY;
 };
 
-UnkVec3f fn_71009b699c(UnkSideEnemyMovement_l9b699c* self) {
-    UnkVec3f dir;
+base::math::Vector3 fn_71009b699c(UnkSideEnemyMovement_l9b699c* self) {
+    base::math::Vector3 dir;
     if (fn_71010cc3a4(self) == 1) {
-        dir = UnkVec3f(0.0f, 0.0f, 0.0f);
+        dir = base::math::Vector3(0.0f, 0.0f, 0.0f);
         void* animation = self->owner->field_0x220;
         if (animation) {
             if (!self->useFixedDirection) {
-                dir = UnkVec3f(self->toX - self->fromX, self->toY - self->fromY, 0.0f);
+                dir = base::math::Vector3(self->toX - self->fromX, self->toY - self->fromY, 0.0f);
                 if (fn_7101178524(static_cast<UnkAnimFlagsHolder_b47a3*>(animation), 2)) {
                     dir.x = -dir.x;
                     dir.y = -dir.y;
                     dir.z = -dir.z;
                 }
             } else {
-                dir = UnkVec3f(self->fixedX, self->fixedY, 0.0f);
+                dir = base::math::Vector3(self->fixedX, self->fixedY, 0.0f);
             }
         }
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);
-        dir = UnkVec3f(dir.x * inv, inv * dir.y, inv * dir.z);
+        dir = base::math::Vector3(dir.x * inv, inv * dir.y, inv * dir.z);
     } else {
         dir = self->direction;
     }

@@ -23,13 +23,13 @@ struct UnkBombOwner_laaa1a0 {
     u8 pad_0x3b1[0x3c0 - 0x3b1];
     bool rotation_dirty;  // 0x3c0
 
-    UnkVec3f GetPosition() const { return xform.GetTranslation(); }
-    void SetPosition(const UnkVec3f& v) {
+    base::math::Vector3 GetPosition() const { return xform.GetTranslation(); }
+    void SetPosition(const base::math::Vector3& v) {
         xform.SetTranslation(v);
         position_dirty = true;
     }
-    UnkVec3f GetRotation() { return xform.GetAngle(); }
-    void SetRotation(const UnkVec3f& v) {
+    base::math::Vector3 GetRotation() { return xform.GetAngle(); }
+    void SetRotation(const base::math::Vector3& v) {
         xform.SetAngle(v);
         rotation_dirty = true;
     }
@@ -48,7 +48,7 @@ struct UnkBombMovementV_laaa1a0 {
     f32 (*vf_0x2e0)(UnkBombMovement_laaa1a0* self);
     f32 (*vf_0x2e8)(UnkBombMovement_laaa1a0* self);
     void (*vf_0x2f0)(UnkBombMovement_laaa1a0* self);
-    void (*vf_0x2f8)(UnkBombMovement_laaa1a0* self, u32 id, const UnkVec3f* pos, void* arg, u32 a, bool b, u32 c,
+    void (*vf_0x2f8)(UnkBombMovement_laaa1a0* self, u32 id, const base::math::Vector3* pos, void* arg, u32 a, bool b, u32 c,
                      bool d, f32 value);
 };
 
@@ -57,7 +57,7 @@ struct UnkBombMovement_laaa1a0 {
     u8 pad_0x8[0x28];
     UnkBombOwner_laaa1a0* owner;  // 0x30
     u8 pad_0x38[0x1d8 - 0x38];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::Vector3 velocity;  // 0x1d8
     u8 pad_0x1e4[0x488 - 0x1e4];
     bool armed;        // 0x488
     f32 charge;        // 0x48c
@@ -94,8 +94,8 @@ void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt) {
         self->owner->SetPosition(self->owner->GetPosition() + self->velocity * dt);
 
     if (!IsNearZero(self->spin)) {
-        UnkVec3f rotation = self->owner->GetRotation();
-        UnkVec3f turn(0.0f, 0.0f, self->spin * dt);
+        base::math::Vector3 rotation = self->owner->GetRotation();
+        base::math::Vector3 turn(0.0f, 0.0f, self->spin * dt);
         self->owner->SetRotation(rotation + turn);
     }
 
@@ -117,7 +117,7 @@ void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt) {
             self->power += self->vt->vf_0x2e8(self) * dt / tunables->ramp_time;
             if (self->power >= self->vt->vf_0x2e8(self))
                 self->power = self->vt->vf_0x2e8(self);
-            UnkVec3f pos = self->owner->GetPosition();
+            base::math::Vector3 pos = self->owner->GetPosition();
             self->vt->vf_0x2f8(self, 0x20, &pos, nullptr, 0x2b8, true, 0x2b0, true, self->power);
         }
 
@@ -136,7 +136,7 @@ void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt) {
                 }
             }
             fn_7100ac77c4(self);
-            UnkVec3f pos = self->owner->GetPosition();
+            base::math::Vector3 pos = self->owner->GetPosition();
             self->vt->vf_0x2f8(self, 0x81480, &pos, nullptr, 0x2b8, true, 0x2b0, true, self->charge);
         }
 
@@ -153,10 +153,10 @@ void fn_7100aaa1a0(UnkBombMovement_laaa1a0* self, f32 dt) {
         f32 cx = m.m[3];
         f32 cy = m.m[7];
         UnkBombOwner_laaa1a0* owner = self->owner;
-        UnkVec3f offset(owner->xform.m[0][3] - cx, owner->xform.m[1][3] - cy, 0.0f);
+        base::math::Vector3 offset(owner->xform.m[0][3] - cx, owner->xform.m[1][3] - cy, 0.0f);
         f32 dist = Length(offset);
         f32 turn = angle - prev;
-        UnkVec3f dir = Normalized(offset);
+        base::math::Vector3 dir = Normalized(offset);
         turn += atan2f(dir.y, dir.x);
         f32 c = cosf(turn);
         f32 s = sinf(turn);

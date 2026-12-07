@@ -16,7 +16,7 @@ struct UnkProjectileMovement3_b46a3 {
     u8 pad_0x0[0x230];
     WeakHandle* target;  // 0x230
     u8 pad_0x238[0x28c];
-    UnkVec3f target_position;  // 0x4c4
+    base::math::Vector3 target_position;  // 0x4c4
 };
 
 void fn_7100ac397c(UnkProjectileMovement3_b46a3* self, UnkWeakTarget* target) {
@@ -24,5 +24,5 @@ void fn_7100ac397c(UnkProjectileMovement3_b46a3* self, UnkWeakTarget* target) {
     AssignRef(&self->target, h);
     UnkWeakTarget* t = h ? h->target : nullptr;
     self->target_position = t ? reinterpret_cast<UnkProjectileTargetXform_b46a3*>(t)->xform.GetTranslation()
-                              : UnkVec3f(0.0f, 0.0f, 0.0f);
+                              : base::math::Vector3(0.0f, 0.0f, 0.0f);
 }

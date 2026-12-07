@@ -61,8 +61,8 @@ struct UnkXParasiteGoToPointAction_l6e2598 {
     u8 pad_0x20[0x21];
     bool zigzag;  // 0x41
     u8 pad_0x42[2];
-    UnkVec3f target;     // 0x44
-    UnkVec3f direction;  // 0x50
+    base::math::Vector3 target;     // 0x44
+    base::math::Vector3 direction;  // 0x50
     f32 field_0x5c;
     f32 field_0x60;
     f32 field_0x64;
@@ -70,13 +70,13 @@ struct UnkXParasiteGoToPointAction_l6e2598 {
     f32 field_0x6c;
     u8 field_0x70;
     f32 field_0x74;
-    base::global::CRntVector<UnkVec3f> path;  // 0x78
+    base::global::CRntVector<base::math::Vector3> path;  // 0x78
 };
 static_assert(__builtin_offsetof(UnkXParasiteGoToPointAction_l6e2598, path) == 0x78, "layout");
 
 // The actor's position.
-static inline UnkVec3f Position(const UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::Vector3 Position(const UnkActor* actor) {
+    return base::math::Vector3(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 bool fn_71006e2b9c(UnkXParasiteGoToPointAction_l6e2598* self);
@@ -117,13 +117,13 @@ void fn_71006e2598(UnkXParasiteGoToPointAction_l6e2598* self) {
 
     s32 steps = (s32)(distance / spacing);
     // The side of the line the first point goes to is random; each next one goes to the other.
-    UnkVec3f side(self->direction.y, -self->direction.x, 0.0f);
+    base::math::Vector3 side(self->direction.y, -self->direction.x, 0.0f);
     f32 random = (rand() & 0x7fff) * (1.0 / 32767.0);
     if (steps > 1) {
         if (random < 0.5f)
             side = -side;
         for (s32 i = 1; i < steps; ++i) {
-            UnkVec3f along = Position(self->actor) + self->direction * spacing * (f32)i;
+            base::math::Vector3 along = Position(self->actor) + self->direction * spacing * (f32)i;
             self->path.PushBackCopy(side * offset + along);
             side = -side;
         }

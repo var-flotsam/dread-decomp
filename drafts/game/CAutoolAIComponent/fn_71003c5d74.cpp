@@ -68,8 +68,8 @@ struct UnkAutoolOwner_l3c5d74 {
     virtual void vf_0xb8();
     virtual void vf_0xc0();
     virtual void vf_0xc8();
-    virtual void SetPosition(const UnkVec3f& position, bool notify);  // 0xd0
-    virtual void SetAngle(const UnkVec3f& angle, bool notify);        // 0xd8
+    virtual void SetPosition(const base::math::Vector3& position, bool notify);  // 0xd0
+    virtual void SetAngle(const base::math::Vector3& angle, bool notify);        // 0xd8
     u8 pad_0x8[0x220 - 0x8];
     void* field_0x220;
     u8 pad_0x228[0x398 - 0x228];

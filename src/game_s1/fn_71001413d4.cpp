@@ -10,27 +10,27 @@ struct UnkXformHolder_0x40 {
     Transform xform;
 };
 
-UnkVec3f fn_71001413d4(UnkXformHolder_0x40* self) {
+base::math::Vector3 fn_71001413d4(UnkXformHolder_0x40* self) {
     return self->xform.GetAngle();
 }
 
-UnkVec3f fn_7100141444(UnkXformHolder_0x40* self) {
+base::math::Vector3 fn_7100141444(UnkXformHolder_0x40* self) {
     return self->xform.GetScale();
 }
 
-UnkVec3f fn_7100146418(UnkXformHolder_0x40* self) {
+base::math::Vector3 fn_7100146418(UnkXformHolder_0x40* self) {
     return self->xform.GetAngle();
 }
 
-UnkVec3f fn_7100146488(UnkXformHolder_0x40* self) {
+base::math::Vector3 fn_7100146488(UnkXformHolder_0x40* self) {
     return self->xform.GetScale();
 }
 
-UnkVec3f fn_7100146f28(UnkXformHolder_0x40* self) {
+base::math::Vector3 fn_7100146f28(UnkXformHolder_0x40* self) {
     return self->xform.GetAngle();
 }
 
-UnkVec3f fn_7100146f98(UnkXformHolder_0x40* self) {
+base::math::Vector3 fn_7100146f98(UnkXformHolder_0x40* self) {
     return self->xform.GetScale();
 }
 
@@ -42,9 +42,9 @@ typedef void (*UnkXformApply)(char* node, const Transform* x);
 template <UnkXformApply Apply>
 static inline void ApplyKeepingScale(UnkXformHolder_0x40* self, const Transform* src) {
     Transform x(*src);
-    UnkVec3f mine = self->xform.GetScale();
+    base::math::Vector3 mine = self->xform.GetScale();
     char* node = self->field_0x28;
-    UnkVec3f s = x.GetScale();
+    base::math::Vector3 s = x.GetScale();
     if (UNK_CHANGED(mine.x, s.x) || UNK_CHANGED(mine.y, s.y) || UNK_CHANGED(mine.z, s.z))
         x.SetScale(mine);
     Apply(node, &x);

@@ -4,8 +4,8 @@
 #include "game/UnkXformNode.h"
 
 // `v` through the upper-left 3x3 block of `m` (rows by the vector).
-UnkVec3f TransformDirectionByMatrix3x3(const base::math::Matrix44& m, const UnkVec3f& v) {
-    UnkVec3f r;
+base::math::Vector3 TransformDirectionByMatrix3x3(const base::math::Matrix44& m, const base::math::Vector3& v) {
+    base::math::Vector3 r;
     r.x = v.x * m.m[0] + v.y * m.m[1] + v.z * m.m[2];
     r.y = v.x * m.m[4] + v.y * m.m[5] + v.z * m.m[6];
     r.z = v.x * m.m[8] + v.y * m.m[9] + v.z * m.m[10];
