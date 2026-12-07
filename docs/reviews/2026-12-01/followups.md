@@ -171,7 +171,7 @@ their files still existing.
 
 - **Every matching pull request must commit its status rows.** Run `check.py --version 2.1.0 --update` and
   commit what it changes in `data/functions/`; CI fails "data/functions differs" otherwise.
-- **Needs the owner (as of 2026-12-06, after #1028):** whether the documented-unknown tier reaches the name
+- **Needs the owner (as of 2026-12-06, after #1043):** whether the documented-unknown tier reaches the name
   figures, and the coordinator's calls of 2026-12-06 (both item (al)); #956 is merged (item (aa)); ceilings for a function's own local statics: 0x710049a664 (14 unchecked
   relocations since #940: 9 to its own local statics and their guards, outside the standing class, and 5 to an
   inline helper's guard; item (p)) and 0x71005c3160 (4, its own static and guard; item (ad)); whether
@@ -179,8 +179,8 @@ their files still existing.
   recommends no). Also for the owner's notice: what is left of `flatten` (item (v)); 0x7100d54d78, a proved
   minor held by a file-local class's vtable (item (w)); the inline `NoContact()` in four files (item (x));
   #922's shared-address list, 345 addresses with 28 shared with a named global, unchanged (item (p)).
-- **Reflection blockers:** as of 2026-12-06 after #1028, items (ac), (bh) and (bk) (`reflection-declared`
-  passed its read, #1021).
+- **Reflection blockers:** as of 2026-12-06 after #1043, items (ac), (bh), (bl), (bm) and (bn)
+  (`reflection-declared` failed its fourth read, #1036; a fifth is running).
 - **Inlining attributes kept for now** (#818 to #821): 12 unneeded attributes stay because removing them
   exposes a declaration mismatch (`fn_71000875d0`, `fn_71000e0524`, `fn_71006cae2c`, `fn_710070d188`,
   `fn_7100719444`, `fn_7100c7ce14`, `fn_7100dfb050`, `fn_7100eeac18`, `fn_71010396a8`, `fn_710103a414`,
@@ -477,6 +477,11 @@ their files still existing.
     remaining placeholders gate 84, item (bb)), `CCameraCtrl: pad_0x11` (68) and `CBaseTriggerComponent:
     pad_0x80` (56). Documented-unknown rows: 10 (#1020). Open points from the readers: items (aw) to (ba); the
     process lesson: item (bg).
+    **Since (#1030 to #1043):** `tools/refl_families.py --version 2.1.0` on `main` after #1043:
+    `reflection-declared` 9,152 functions (1,037,972 bytes), `reflection-open` 7,881 (1,034,732),
+    `reflection-functions` 135 (433,900), `reflection-undeclared` 5,052 (864,820), `reflection-other` 3,996
+    (1,194,208); 26,216 in all. The fourth read failed (item (bn)), so `reflection-declared` no longer counts
+    toward the headline: **18.62%** (`progress.py --quality`). Items (bl), (bm).
     **Since (#1023 to #1028): no change in the counts.** Three layouts and two renames moved the first
     placeholder in reach of the large groups without freeing any function (item (bh)); `reflection-declared`
     stays 7,562 and `reflection-open` 3,018 (each pull request's census, before and after). No commit touched
@@ -609,6 +614,23 @@ their files still existing.
     allowed to edit the type spellings in `tools/gen_clones.py` for #1027 (the two names and the header path;
     `src/clones/` regenerated from it); (11) #1023 and #1026 were merged with `check` skipped by the cache rule
     after an earlier passing `check` on the branch (`gh pr checks` shows `check` skipping on both heads).
+    **And of the round #1030 to #1043 (the coordinator's calls, made without the owner; not decisions):** (12)
+    generator changes for deprecated field lines, nested enums, nested `CTunable*` classes, enum values and
+    classes held by value were merged as ordinary pull requests (#1030, #1031, #1033, #1041, #1042), not as
+    sweeping revisions for the owner. (13) Workers were authorised to edit `tools/gen_classes.py`,
+    `tools/gen_reflection.py`, `tools/dread/declared_class.py`, `tools/gen_types.py` and `tools/gen_clones.py`
+    for those changes, and one line of `tools/refl_attrs.py` (with its test) for #1037's rename. (14) The design
+    call in #1033: no address in a header, and a declared class's statics declared at unit scope with asm labels.
+    (15) Seven hold-back rows were added to `data/class_scope.csv` in #1035 (the E.M.M.I. AI subclasses) and
+    removed again in #1042. (16) #1036 was merged with `check` skipped, its only file being
+    `data/family_reads.csv`; #1040 and #1042 were merged with `check` skipped on the final head because CI
+    reported that checks with the identical inputs had already passed (#1040: the identical tree; #1042: the
+    earlier run had checked the merge with the same `main`). (17) The coordinator edited #1033's description to
+    add an "After merging main" section. (18) `BehaviorKind` was chosen over leaving a placeholder name for
+    `CBehavior`'s +0x28 (#1039). (19) #1041 added two inputs (`reflection_enum_values` and `gen_clones`) to
+    `DECOMP_PATHS` in `.github/workflows/check-local.yml`, because a tool test requires it; it widens what
+    triggers `check`. (20) Briefs K to O (#1043) were written for the Duet credit ending 2026-12-08 08:00 US
+    Eastern, $340 of $360.
   - (am) **Open, from #969, #972 and #982 (a class batch):** `base::UnkDefaultAllocator` and
     `base::UnkSubAllocator` (`include/base/UnkDefaultAllocator.h`) still do not derive from `IAllocator`. The
     batch: rename the `vf_0x..` calls in `src/base/UnkDefaultAllocator.cpp`, `UnkSubAllocator.cpp` and
@@ -700,10 +722,14 @@ their files still existing.
     `StringPoolStorage`'s aligned storage (14 of #1021's functions), `CPointerType`'s `SlotFn` accessors,
     `behaviortree::CBehavior::status` (an `s32` with no enum and no values stated) and the placeholder file name
     `include/game/UnkTU1730.h` (its tokens are clean). Each is a judgement a stricter reader could count.
-    **`CBehavior::status` settled (#1026):** it keeps its integer and gets no enum: each base class's
-    constructor stores its own constant (7, 2, 3, 4, 6) and no reader was found, so `SStatus::Enum`, which the
-    statuses passed in arguments match, does not describe it; the row's evidence now lists the writers and says
-    the name is doubtful. The other three stay open.
+    **`CBehavior::status`, superseded (#1039):** #1026 kept the integer and the name `status`, with the row's
+    evidence saying the name was doubtful (each base class's constructor stores its own constant, 7, 2, 3, 4, 6;
+    no reader was found, so `SStatus::Enum`, which the statuses passed in arguments match, does not describe it).
+    The fourth read (#1036) failed the name as claiming more than its evidence shows; #1039 renamed the member
+    `kind`, typed it `behaviortree::BehaviorKind` (inferred; `include/game/behaviortree/BehaviorKind.h`) and
+    says "no reader is known", not "none exists" (its reader search covered the constructors, the functions in
+    their vtables and the tree's unit). Left: `include/game/UnkBehaviorTree.h`'s placeholder node struct still
+    calls the word `field_0x28`. The other three stay open.
   - (ax) **Mostly done, #1026** (slot names inferred: the destructors, `GetSection`, `GetName`, `GetValueType`,
     `GetHash`; 0x10, 0x18 and 0x38 stay `vf_<slot>`, 0x18 being true in one table). **Left:** the three
     suffixed local types below, still in their sources (search, 2026-12-06). **Was open, from #1016 and
@@ -812,6 +838,94 @@ their files still existing.
     has no row for, and `gen_fields.py` reports its held classes only when it writes), so (bd) is unchanged.
     Three batches started from the survey on 2026-12-06: spellings, the `CAttack` hand layout, and generator
     support for deprecated field lines and nested types.
+    **Since (#1030 to #1043), what the survey drove:** #1030, #1031, #1032, #1033, #1035 and #1042 (item (bl)).
+    The class counts of this survey's rule table are no longer current; the sub-family counts are in item (bl).
+  - (bl) **Done in part, the survey's batches (#1030 to #1042).** `reflection-undeclared` went from 11,560
+    functions (1,934,000 bytes) to **5,052** (864,820 bytes), by `tools/refl_families.py --version 2.1.0` on
+    `main` after #1043; `reflection-declared` from 7,562 to **9,152**, `reflection-open` from 3,018 to **7,881**,
+    `reflection-functions` from 80 to **135**, `reflection-other` 3,870 to 3,996 (26,090 to 26,216 in all; the
+    sources changed form, so the family grew by 126). Each pull request's own before and after for
+    `reflection-undeclared`, as its description states it: #1030 (deprecated field lines) 11,560 to 11,460, with
+    11 classes declared; #1031 (nested enums) 11,460 to 11,196, 31 classes; #1032 (`CAttack`'s layout from data,
+    41 subclasses) 11,560 to 11,224 on its own base, all 336 freed functions landing in `reflection-open`;
+    #1033 (nested reflected classes, the `CTunable*` pairs) 11,196 to 9,779, and 9,424 with #1032 merged in (133
+    headers; 1,104 of its 1,417 freed functions went to `reflection-open`); #1035 (63 member spellings) 11,560 to
+    9,246 on its own base and 5,564 at its head, merged with main through #1033; #1041 (enum values) 5,564 to
+    5,492, 7 classes; #1042 (classes held by value) 5,492 to 5,052, 39 classes (`gen_classes.py --rule` 1800
+    to 1839 of 2,355). #1034, #1038 and #1040 state that they did not move it. Most of what left
+    `reflection-undeclared` landed in `reflection-open` (item (bm)), not in `reflection-declared`. Still out, as
+    the PRs state them: 114 of 157 `CTunable*` hosts when #1033 merged (47 by `CCharClassAttack::tPresets`, which
+    #1035 then spelled, 30 by a hand-written type of the host's name; other counts there are before #1035 and
+    #1042, so stale); 62 of `CAttack`'s 103 descendants after #1032, 59 of them behind a hand-written subclass
+    layout (`CChozoCommanderAttack` 19, `CKraidAttack` 10, `CScorpiusAttack` 9, `CHydrogigaAttack` 6); the
+    nested `S*`/`T*` structs and the one-offs (`CSection`, `FloatingEntitiesInfo`, `CClass`, `CCollectionType`,
+    `CPointerType`) that #1033 left for later. A fresh `gen_classes.py --rule` is the way to recount them.
+  - (bm) **Open, a survey of `reflection-open` (the coordinator's, read-only, 2026-12-06, on the tree after
+    #1035; not re-verified for this round).** 7,711 functions; 7,025 have a pad in reach; describing every pad
+    would free 5,265; 140 leaf classes with only their own pads hold 1,377. **Lesson, confirmed by #1038 and
+    #1040:** turning a pad into typed `field_0x..` members frees nothing. A placeholder member holds a function
+    in `reflection-open` exactly as a pad does (`CCharClassAttack`'s six pads, #1038, became 22 rows of which 21
+    are `field_0x..`; `CCharClassWeaponMovement`'s two pads, #1040, left `field_0x64`; the sub-family table was
+    the same before and after in both). So `open` to `declared` needs names, or documented-unknown rows (only
+    the owner's rule allows those, and the coordinator adds them), and names for `CCharClassAttack`'s 21
+    remaining members need the AI-component members they are compared with named first (#1038 points to the AI
+    component's floats at +0x13d4, +0x13d8, +0x13dc and +0x1110 and its slot 0x448 as the readers to start
+    from). Also #1034: naming `CAttack::field_0x14` (`waiting_for_track`) freed 8 functions, not the hundreds
+    expected, because each of the 41 declared subclasses has its own `pad_0x28`. **Candidates, largest first, the
+    survey's estimates:** `CMovementComponent` and `CollisionHit` names about 489; the GUI classes under
+    `CDisplayObject` about 468; `CCharClassAIComponent` with `CPerceptionRuleSet::field_0x39` about 346;
+    `CLifeComponent` about 219; `CUsableComponent` about 192, with its subclasses. #1035's description lists the
+    first placeholders it saw in reach at its head: `CCharClassAttack: pad_0x48`, `CMovementComponent:
+    field_0x100`, `CDisplayObject: pad_0x10`, `CGameLink`'s `UnkGameLinkBase`, `CName`'s `UnkNameHash` (renamed
+    `PrecomputedHash` in #1037), `CCharClassAIComponent: field_0x15c`, `CBaseTriggerComponent: pad_0x80`.
+  - (bn) **Open, the read of `reflection-declared` (#1036 and after).** The fourth read of 2026-12-06 (seed
+    2026120604, population 8,813, generator commit da4425280f4f, #1036) **failed, 18 of 20** on the strict
+    reading (19 of 20 if an opaque enum fails only where `data/` itself records its values; 20 of 20 if a member
+    counts only where the function's code touches it). The two failures were shared pieces, not placeholder
+    tokens: (1) the 55 opaque enum rows of #1035 and the nested enums of #1031 were declared without values
+    although the clone sources register them (`ICharClassFXCreateAndLinkEvent`'s `EFXType` and `ELinkType`);
+    (2) `behaviortree::CBehavior::status`, a name its own evidence did not support, reaching every behaviour-tree
+    class. **Fixes:** #1039 (the member is now `kind`, type `behaviortree::BehaviorKind`, inferred; this
+    replaces #1026's note, item (aw)) and #1041 (all 238 named enums declared with registered values and
+    descriptor types: `data/reflection_enum_values.csv`; 208 `s32`, 30 `u32`). A **fifth read (seed
+    2026120605) is running on the tree after #1042; its pull request records the verdict.** Until a read passes,
+    `reflection-declared` does not count toward the headline (`progress.py --quality` now prints it as read and
+    failed). The generators changed after #1036 (#1041: `gen_types.py`, `gen_classes.py`, `gen_clones.py`; #1042:
+    `gen_reflection.py`, `gen_classes.py`), so an older pass would be stale by rule anyway. Close calls #1036 did not count: `CFilePathStrId.h` also
+    declares `fn_710001a270` (not reached), `AnimTime.h`'s comment names `src/game/UnkAnimTime.cpp` and unit 1730,
+    `StringPoolStorage`'s aligned storage; #1039 looked at the first two and left both (the function is matched
+    and about 30 sources and 15 drafts call it through that header; the file and unit exist).
+  - (bo) **Process, lessons of the round #1030 to #1043 (from the pull requests' own "Reusable" sections and
+    descriptions):** (i) after merging main into a generator branch, regenerate and run `gen_classes.py
+    --check`: two changes together can declare classes neither declares alone (#1033's description records two
+    more classes declared once #1032 was merged in, 1,397 headers; that it failed `policy` this way is the
+    coordinator's account, not in a description). (ii) `verify.py --regen` needs `gen_types` in its list or newly declared classes' pointer-type
+    getters' named forms fall out of `data/functions` and those functions fall to `U` (#1035); and its lock wait
+    wants `--wait 90`, because the default of 30 minutes timed out several times (the coordinator's account; no
+    description records it). (iii) On Windows a regenerate can rewrite `src/reflection_types/` with line endings
+    only: restore it from HEAD (#1038, #1040). (iv) A hand-written source that reads a generated member through
+    a view of another type reads every use through the same accessor (#1032).
+  - (bp) **Leftovers of #1030 to #1043 (each as the pull request states it):** an unrelated global `struct
+    UnkNameHash` in `src/game/CAbilityEnergyWave/fn_7100305088.cpp` keeps its name (#1037).
+    `include/game/UnkBehaviorTree.h` still calls the `CBehavior` word `field_0x28` (#1039). **Enums:** eight
+    still opaque at namespace scope behind hand-written `: u32` declarations that generated units also include
+    (`ELOSMode`, `ELOSCheckLevel`, `EInFrustumMode`, `EDamageType`, `EDamageStrength`, `EForcedDamageMode`,
+    `base::serialization::EPersistence`, `gameeditor::EEditorModeDataFlow`; brief L, #1043, takes the
+    hand-written declarations), 51 nested in undeclared classes, and hand-written forward declarations that no
+    generated unit reaches still say `u32` (`EFXType`, `ELinkType` in `game/UnkTU2526.h`,
+    `CCharClassToStateTrack::EMaintainFrameMode` in `src/base/reflection/fn_7100b04900.cpp`) (#1041).
+    **Nested shapes:** #1033 left the nested `S*` and `T*` structs and the one-offs; #1031's table of shapes
+    (182 classes whose first reason was a nested name, 155 of them only a nested `CTunable*`) is stale after
+    #1033, #1035, #1041 and #1042, so recount with `gen_classes.py --rule`. **`CAttack`:** #1032's 59 hand-written
+    subclass layouts, each a layout batch of its own, and `CRodomithonXSuckAttack` (reflected size 0x40 against
+    its base's 0x190, a size mismatch in the reflection data); each declared subclass has its own `pad_0x28`
+    (#1034). **Weapon movement:** `CCharClassWeaponMovement::field_0x64` has no reader (#1040).
+    **Briefs (#1043):** K (`UnkVec3f` to `base::math::CVector3D`; `UnkMatrix44` and `UnkCopyMatrix` named), L
+    (hand-written enum declarations take their descriptors' base and values), M (type names defined in more than
+    one file: 234 today, 117 with different texts), N (`UnkRefHandle`, `UnkErasedVector`, `UnkGameLinkBase` and
+    the two steering forms in `CGameLink.h`), O (`tools/refl_families.py` stops charging a function for a
+    same-named declaration it does not use); K, M and N edit hand-written files, so each merges `origin/main`
+    before every pull request and the maintainer regenerates what the sessions do not.
   - (c) Effort in the estimate: done in #863. (d) Member address cast as an offset form: done in #867.
     (e) `abi_facts.py --check-result-used` in the `check` job: done in #869; known gap: an address or size
     change in `data/functions/` does not trigger it on a pull request (the nightly does).
