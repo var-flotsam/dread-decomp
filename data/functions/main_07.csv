@@ -4841,8 +4841,8 @@ address,size,name,name_source,subsystem,status
 0x71007e3a8c,212,fn_71007e3a8c,unknown,unknown,O
 0x71007e3b60,296,CCharClassEventScenarioComponent_DropRegistrationsAndRedrawRandoms,inferred,ai/behaviortree?,O
 0x71007e3c88,304,fn_71007e3c88,unknown,unknown,U
-0x71007e3db8,436,fn_71007e3db8,unknown,game/characters?,U
-0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,U
+0x71007e3db8,436,fn_71007e3db8,unknown,game/characters?,O
+0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,m
 0x71007e41b8,368,fn_71007e41b8,unknown,unknown,O
 0x71007e4328,400,fn_71007e4328,unknown,game?,O
 0x71007e44b8,292,fn_71007e44b8,unknown,game/components?,O
