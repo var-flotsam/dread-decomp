@@ -4822,7 +4822,7 @@ address,size,name,name_source,subsystem,status
 0x7100c9be60,160,fn_7100c9be60,unknown,game/ai?,O
 0x7100c9bf00,16,fn_7100c9bf00,unknown,unknown,O
 0x7100c9bf10,4,fn_7100c9bf10,unknown,unknown,O
-0x7100c9bf14,176,fn_7100c9bf14,unknown,script/bindings?,U
+0x7100c9bf14,176,fn_7100c9bf14,unknown,script/bindings?,O
 0x7100c9bfc4,80,fn_7100c9bfc4,unknown,unknown,O
 0x7100c9c014,188,fn_7100c9c014,unknown,unknown,O
 0x7100c9c0d0,180,fn_7100c9c0d0,unknown,unknown,O
