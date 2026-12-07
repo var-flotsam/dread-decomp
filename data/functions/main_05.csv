@@ -1969,7 +1969,7 @@ address,size,name,name_source,subsystem,status
 0x710057e1a0,120,fn_710057e1a0,unknown,game/ai?,O
 0x710057e218,96,fn_710057e218,unknown,game/ai?,O
 0x710057e278,852,fn_710057e278,unknown,game/ai?,U
-0x710057e5cc,504,fn_710057e5cc,unknown,game/ai?,U
+0x710057e5cc,504,fn_710057e5cc,unknown,game/ai?,O
 0x710057e7c4,928,fn_710057e7c4,unknown,game/ai?,U
 0x710057eb64,248,fn_710057eb64,unknown,game/ai?,O
 0x710057ec5c,292,fn_710057ec5c,unknown,game/ai?,O

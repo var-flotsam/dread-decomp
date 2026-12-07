@@ -4,11 +4,10 @@
 #include <new>
 
 #include "base/global/CRntVector.h"
+#include "game/UnkTU1115.h"
 #include "types.h"
 
 using base::global::CRntVector;
-
-extern u32 g_unk_7101a6b7f0;
 
 // An inner array of plain values, freed with its owner.
 struct UnkIdList_l6fb820 {

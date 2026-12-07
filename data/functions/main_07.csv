@@ -3586,7 +3586,7 @@ address,size,name,name_source,subsystem,status
 0x71007b4a5c,8,CEmmyValveComponent::refl_Equals,reflection,game/components,O
 0x71007b4a64,8,CEmmyValveComponent::refl_Hash,reflection,game/components,O
 0x71007b4a6c,28,CEmmyValveComponent::refl_TypeOf,reflection,game/components,O
-0x71007b4a88,260,CEmmyValveComponent::refl_Construct,reflection,game/components,U
+0x71007b4a88,260,CEmmyValveComponent::refl_Construct,reflection,game/components,O
 0x71007b4b8c,4,CEmmyValveComponent::refl_CopyConstruct,reflection,game/components,O
 0x71007b4b90,4,CEmmyValveComponent::refl_MoveConstruct,reflection,game/components,O
 0x71007b4b94,12,CEmmyValveComponent::refl_Destroy,reflection,game/components,O
@@ -4465,7 +4465,7 @@ address,size,name,name_source,subsystem,status
 0x71007d4880,8,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Equals,reflection,game/characters,O
 0x71007d4888,8,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Hash,reflection,game/characters,O
 0x71007d4890,28,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_TypeOf,reflection,game/characters,O
-0x71007d48ac,104,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Construct,reflection,game/characters,U
+0x71007d48ac,104,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Construct,reflection,game/characters,O
 0x71007d4914,4,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_CopyConstruct,reflection,game/characters,O
 0x71007d4918,4,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_MoveConstruct,reflection,game/characters,O
 0x71007d491c,12,CCharClassHeatableShieldEnhanceWeakSpotComponent::refl_Destroy,reflection,game/characters,O
@@ -4841,8 +4841,8 @@ address,size,name,name_source,subsystem,status
 0x71007e3a8c,212,fn_71007e3a8c,unknown,unknown,O
 0x71007e3b60,296,CCharClassEventScenarioComponent_DropRegistrationsAndRedrawRandoms,inferred,ai/behaviortree?,O
 0x71007e3c88,304,fn_71007e3c88,unknown,unknown,U
-0x71007e3db8,436,fn_71007e3db8,unknown,game/characters?,U
-0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,U
+0x71007e3db8,436,fn_71007e3db8,unknown,game/characters?,O
+0x71007e3f6c,588,fn_71007e3f6c,unknown,game/components?,m
 0x71007e41b8,368,fn_71007e41b8,unknown,unknown,O
 0x71007e4328,400,fn_71007e4328,unknown,game?,O
 0x71007e44b8,292,fn_71007e44b8,unknown,game/components?,O

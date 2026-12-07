@@ -4,6 +4,8 @@
 #include "base/global/CRntVector.h"
 #include "base/math/UnkSegment2D.h"
 #include "game/UnkElem.h"
+#include "game/UnkTU442.h"
+#include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
@@ -42,11 +44,8 @@ static_assert(__builtin_offsetof(UnkPath_b0151, lengths) == 0x48, "UnkPath_b0151
 static_assert(__builtin_offsetof(UnkPath_b0151, elems) == 0x70, "UnkPath_b0151 layout");
 static_assert(__builtin_offsetof(UnkPath_b0151, field_0x10a0) == 0x10a0, "UnkPath_b0151 layout");
 
-void fn_710035f70c(base::global::CRntVector<UnkElem>* self, UnkElem* value);
-void fn_710035f810(base::global::CRntVector<UnkElem>* self, UnkElem* value, u32 index);
 void fn_710035ded8(UnkPath_b0151* self, UnkSegment2D* seg, UnkElem* elem);
 void fn_710035e124(UnkPath_b0151* self, UnkSegment2D* seg, UnkElem* elem);
-bool fn_710027df74(void* obj, UnkElem* elem);
 
 void fn_710035debc(UnkPath_b0151* self, bool append, UnkSegment2D* seg, UnkElem* elem) {
     if (append)

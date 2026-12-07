@@ -4,12 +4,11 @@
 #include "../../game_5821e4/CAttackDtor.h"
 #include "base/reflection/UnkReflCast.h"
 #include "base/reflection/UnkReflValue.h"
+#include "game/CMagmaKraidPistonPlatformComponent.h"
 #include "game/UnkComponent.h"
 #include "types.h"
 
-extern char g_unk_7101a81c18[];  // the component's vtable
 extern char g_unk_7101a81de8[];
-extern char g_unk_7101a81e40[];
 
 struct UnkKraidPair_ovb0126 {
     u64 a, b;
