@@ -6,8 +6,13 @@
 #include <cstddef>
 
 #include "reflected/CComponent.h"
+#include "base/core/CAssetLink.h"
+#include "base/math/CVector.h"
 #include "base/reflection/ReflectedClass.h"
+#include "game/sound/UnkSoundHandle.h"
 #include "types.h"
+
+struct WeakHandle;
 
 class CDroppableComponent : public CComponent {
 public:
@@ -26,10 +31,31 @@ public:
     struct refl_Description;
     ~CDroppableComponent() override;
     f32 fMaxTimeAlive;  // 0x40
-    u8 pad_0x44[0x64];
+    f32 time_alive = 0.0f;  // 0x44: the time since the component was reset (the name is inferred)
+    f32 expired_hidden_time = 0.0f;  // 0x48: how long the drop has been out of view since it outlived fMaxTimeAlive; at 3 seconds it is removed (the name is inferred)
+    bool inside_collision = false;  // 0x4c: whether the drop has crossed an odd number of collision surfaces since its reset, that is, whether it is inside collision (the name is inferred from the parity)
+    f32 attraction_speed = 0.0f;  // 0x50: the drop's speed towards the player, kept while it coasts (the name is inferred)
+    base::math::CVector3D attraction_direction = {};  // 0x54: the direction of the drop's last attracted step (the name is inferred)
+    bool spawning = false;  // 0x60: whether the drop is still being pushed out by its spawn (the name is inferred, from the tunable's fSpawnSpeedFactor and fMaxSpawnVelocity that limit the push)
+    base::math::CVector3D spawn_direction = {};  // 0x64: the direction of the spawn push (the name is inferred)
+    f32 spawn_distance_left = 0.0f;  // 0x70: the distance the spawn push has still to cover (the name is inferred)
+    UnkSoundHandle move_sound;  // 0x78: the sound played while the drop moves (the name is inferred)
+    base::core::CAssetLink move_sound_path;  // 0x88: the id and file path of move_sound, with the resource it resolves to (the name is inferred)
+    WeakHandle* pickable;  // 0xa0: a weak handle on the owner's pickable component (the name is inferred)
 };
 static_assert(sizeof(CDroppableComponent) == 0xa8, "CDroppableComponent size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
 static_assert(offsetof(CDroppableComponent, fMaxTimeAlive) == 0x40, "CDroppableComponent::fMaxTimeAlive");
+static_assert(offsetof(CDroppableComponent, time_alive) == 0x44, "CDroppableComponent::time_alive");
+static_assert(offsetof(CDroppableComponent, expired_hidden_time) == 0x48, "CDroppableComponent::expired_hidden_time");
+static_assert(offsetof(CDroppableComponent, inside_collision) == 0x4c, "CDroppableComponent::inside_collision");
+static_assert(offsetof(CDroppableComponent, attraction_speed) == 0x50, "CDroppableComponent::attraction_speed");
+static_assert(offsetof(CDroppableComponent, attraction_direction) == 0x54, "CDroppableComponent::attraction_direction");
+static_assert(offsetof(CDroppableComponent, spawning) == 0x60, "CDroppableComponent::spawning");
+static_assert(offsetof(CDroppableComponent, spawn_direction) == 0x64, "CDroppableComponent::spawn_direction");
+static_assert(offsetof(CDroppableComponent, spawn_distance_left) == 0x70, "CDroppableComponent::spawn_distance_left");
+static_assert(offsetof(CDroppableComponent, move_sound) == 0x78, "CDroppableComponent::move_sound");
+static_assert(offsetof(CDroppableComponent, move_sound_path) == 0x88, "CDroppableComponent::move_sound_path");
+static_assert(offsetof(CDroppableComponent, pickable) == 0xa0, "CDroppableComponent::pickable");
 #pragma GCC diagnostic pop
