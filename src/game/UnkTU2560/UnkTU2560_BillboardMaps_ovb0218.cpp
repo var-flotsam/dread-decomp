@@ -19,6 +19,7 @@
 #include "game/UnkTU2560.h"
 #include "game/UnkTU83.h"
 #include "types.h"
+#include "game/UnkRecordList_b218.h"
 
 using base::global::CStrId;
 
@@ -31,11 +32,6 @@ void CCharClassBillboardComponent_ReturnItemToPool(UnkCharClassBillboardLists_ov
 
 #pragma pack(push, 4)
 static_assert(sizeof(UnkRecord_b218) == 0xb0, "record layout");
-
-struct UnkRecordList_b218 {
-    u32 count;
-    UnkRecord_b218 items[16];
-};
 
 struct UnkDrop_b218 {
     CStrId id;

@@ -25,6 +25,7 @@
 #include "game/behaviortree/CBehavior.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
+#include "game/UnkXParasiteMode_A3_b75.h"
 
 using base::global::CStrId;
 
@@ -40,13 +41,6 @@ void fn_71006e9aa8(UnkXParasiteAI* self);
 __attribute__((visibility("hidden"))) extern UnkPropertyName g_unk_717270b8e8;
 // The animation values the motion is reported under: its amount and its angle.
 __attribute__((visibility("hidden"))) extern CStrId g_unk_717270b8f8[2];
-
-// What fn_71006e9384 is asked to do (only the kind is set here).
-struct UnkXParasiteMode_A3_b75 {
-    u32 kind;
-    u32 unk_0x4;
-    u64 unk_0x8;
-};
 
 struct UnkXParasiteGroup_l6e83dc {
     u8 pad_0x0[0x1b8];
@@ -87,7 +81,6 @@ struct UnkXParasiteSpeed_l6e83dc {
         return reinterpret_cast<f32 (*)(UnkXParasiteSpeed_l6e83dc*, UnkActor*)>(vtable[0xb0 / 8])(this, owner);
     }
 };
-
 
 struct UnkXParasiteSelf_l6e83dc {
     void** vtable;

@@ -4,6 +4,7 @@
 // Names and layouts are placeholders.
 #include "game/CSamusMagnetGloveMovementState/CParams.h"
 #include "game/UnkFootstepMode.h"
+#include "game/UnkFootstepMovement.h"
 #include "game/UnkFootstepPlatform.h"
 #include "game/UnkFootstepPlayer.h"
 #include "game/UnkGameManager.h"
@@ -13,14 +14,6 @@
 
 struct UnkPlayer;
 struct UnkFootstepArg;
-
-struct UnkFootstepMovement {
-    u8 pad_0x0[0x2d08];
-    UnkFootstepMode* mode;
-    u8 pad_0x2d10[0x8];
-    u32 count;
-    UnkFootstepMode* modes[1];
-} __attribute__((packed));
 
 static inline UnkFootstepMode* FindMode(UnkFootstepMovement* movement, u32 kind) {
     UnkFootstepMode** it = movement->modes;

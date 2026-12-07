@@ -11,6 +11,7 @@ enum SampleFormat : int;
 }  // namespace nn::audio
 #endif
 
+#include "base/AudioOut.h"
 #include "base/AudioOutParameter.h"
 #include "types.h"
 
@@ -18,9 +19,6 @@ void* fn_71001324b0(u64 align, u64 size);
 
 // The audio output types; the matching build's SDK headers have none (as in src/base/snd/CSoundSystemATK.cpp).
 namespace nn::audio {
-struct AudioOut {
-    u8 storage[0x168];
-};
 struct AudioOutBuffer {
     u8 storage[0x28];
 };

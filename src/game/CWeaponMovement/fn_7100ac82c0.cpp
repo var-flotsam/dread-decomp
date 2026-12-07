@@ -9,19 +9,12 @@
 #include "game/CAbilitySpeedBooster.h"
 #include "game/CMeleeComponent.h"
 #include "game/CWeaponMovement.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkWeakRefAt.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
-
-// As in src/game/CKraidBouncingCreaturesMovementComponent/CKraidBouncingCreaturesMovementComponent_3.cpp.
-struct UnkKraidCreatureVec {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkKraidCreatureVec(const UnkKraidCreatureVec& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 static inline UnkWeakTarget* Target(WeakHandle* handle) {
     return handle ? handle->target : nullptr;

@@ -8,6 +8,7 @@
 #include "game/CBlackboard.h"
 #include "game/UnkGameBlackboard.h"
 #include "game/UnkGameManager.h"
+#include "game/UnkGameManagerNamedDef.h"
 #include "game/UnkSubId_7100fc4b34.h"
 #include "game/UnkTU2730.h"
 #include "game/UnkTUProperty.h"
@@ -15,11 +16,6 @@
 #include "types.h"
 
 using base::global::CStrId;
-
-struct UnkGameManagerNamedDef : GameBBPropDef {
-    u64 field_0x8;
-    UnkQualifiedName name;
-};
 
 static inline UnkSubId_7100fc4b34 SubId(UnkGameManagerNamedDef& def, const CStrId& name) {
     if (!def.name.str || !def.name.str[0])

@@ -2,20 +2,8 @@
 // point, wrapping): 2 when the projection is within tolerance of zero, else 1 when not positive, 0 when positive.
 // Names and layouts are placeholders.
 #include "base/math/UnkSegment2D.h"
+#include "game/UnkPolygon108.h"
 #include "types.h"
-
-struct UnkPolyPoint108 {
-    f32 x, y, z;
-};
-
-struct UnkPolygon108 {
-    UnkPolyPoint108* points;
-    u32 count;  // 0x8
-    u8 pad_0xc[0x20];
-    u8 open;  // 0x2c
-
-    u32 EdgeCount() const { return count - ((open == 0) & (count != 0)); }
-};
 
 static inline const base::math::CVector2D& Pt(const UnkPolyPoint108* p) {
     return *reinterpret_cast<const base::math::CVector2D*>(p);
