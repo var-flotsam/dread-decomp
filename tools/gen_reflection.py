@@ -201,6 +201,42 @@ READABLE_HEADER = [
     "// descriptor points to (those of a known uniform shape defined, the others declared) and the",
     "// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.",
 ]
+# The same comment for a file whose classes are all declared (a header under include/reflected/; the functions
+# are static members of the class), and for one that has both forms (with_form_header, the final pass).
+DECLARED_HEADER = [
+    "// each class is declared in a header under include/reflected/ and its functions are static members of it",
+    "// (base/reflection/ReflectedClass.h): its getter (T::refl_GetClass) and descriptor constructor",
+    "// (CClass::CClass<T::refl_Description>), the functions the descriptor points to (those of a known uniform",
+    "// shape defined, the others declared) and the attribute/member-field functions, defined when",
+    "// tools/refl_attrs.py reconstructs them byte-identically.",
+]
+MIXED_HEADER = [
+    "// a class written with DREAD_REFLECTED_DECLARED_CLASS or DREAD_REFLECTED_DECLARED_ROOT_CLASS is declared in a",
+    "// header under include/reflected/, its functions static members of it; each other class has its functions in a",
+    "// namespace of its name (base/reflection/ReflectedClass.h). Either way a class has its getter",
+    "// (T::refl_GetClass) and descriptor constructor, the functions the descriptor points to (those of a known",
+    "// uniform shape defined, the others declared) and the attribute/member-field functions, defined when",
+    "// tools/refl_attrs.py reconstructs them byte-identically.",
+]
+DECLARED_USE_RE = re.compile(r"^DREAD_REFLECTED_DECLARED_(?:ROOT_)?CLASS\(", re.M)
+NAMESPACE_USE_RE = re.compile(r"^DREAD_REFLECTED_(?:ROOT_)?CLASS(?:_INLINE_NAME|_WITH_DECLARED_PARENT)?\(", re.M)
+
+
+def with_form_header(text: str) -> str:
+    """`text` whose opening comment (READABLE_HEADER) describes the form its classes have: DECLARED_HEADER when
+    each is written in the declared form, MIXED_HEADER when some are and some are not. The namespace form's
+    comment stays as it is, as does a text with none of the three."""
+    declared, namespace = bool(DECLARED_USE_RE.search(text)), bool(NAMESPACE_USE_RE.search(text))
+    if not declared:
+        return text
+    lines = text.split(chr(10))
+    for i in range(len(lines) - len(READABLE_HEADER) + 1):
+        if lines[i:i + len(READABLE_HEADER)] == READABLE_HEADER:
+            lines[i:i + len(READABLE_HEADER)] = MIXED_HEADER if namespace else DECLARED_HEADER
+            break
+    return chr(10).join(lines)
+
+
 READABLE_PRELUDE = [
     "using base::reflection::CClass;",
     "using base::reflection::ClassDescription;",
@@ -2031,7 +2067,7 @@ def main() -> int:
         old = f.read_text(encoding="utf-8")
         new = with_final_includes(class_statics_by_name(functions_in_one_line(typed_keys_by_name(old, typed_keys)),
                                                         set(declared[0])))
-        new = without_unused_declared_usings(with_declared_classes(new, *declared))
+        new = with_form_header(without_unused_declared_usings(with_declared_classes(new, *declared)))
         if new != old:
             f.write_text(new, encoding="utf-8", newline=chr(10))
     # Pointer types of a local class, by type, where the file now declares the class: each file that changes is

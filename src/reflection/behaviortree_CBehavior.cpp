@@ -2,10 +2,11 @@
 #include "base/reflection/CCollectionType.h"
 #include "base/reflection/CPointerType.h"
 // Reflection descriptors for one original translation unit (1 type):
-// each class's functions are in a namespace of its name (base/reflection/ReflectedClass.h): its
-// getter (T::refl_GetClass) and descriptor constructor (T::refl_InitClass), the functions the
-// descriptor points to (those of a known uniform shape defined, the others declared) and the
-// attribute/member-field functions, defined when tools/refl_attrs.py reconstructs them byte-identically.
+// each class is declared in a header under include/reflected/ and its functions are static members of it
+// (base/reflection/ReflectedClass.h): its getter (T::refl_GetClass) and descriptor constructor
+// (CClass::CClass<T::refl_Description>), the functions the descriptor points to (those of a known uniform
+// shape defined, the others declared) and the attribute/member-field functions, defined when
+// tools/refl_attrs.py reconstructs them byte-identically.
 #include "base/reflection/ReflectedClass.h"
 #include "reflected/behaviortree/CBehavior.h"
 #include "base/reflection/ValueOps.h"
