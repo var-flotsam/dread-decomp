@@ -12,6 +12,7 @@
 #include "game/UnkTU1501.h"
 #include "game/UnkTU372.h"
 #include "game/UnkTU55.h"
+#include "game/UnkTU811.h"
 #include "game/UnkVec3Bits.h"
 #include "game_s2/WeakHandle.h"
 #include "reflected/CCharacterMovement.h"
@@ -22,8 +23,6 @@ struct UnkHelper;
 struct UnkTunableManager_ldaad48;
 
 bool fn_7100daad48(UnkTunableManager_ldaad48* self, u32 key, void* target);
-
-__attribute__((visibility("hidden"))) extern const UnkVec3 g_unk_7101649ed8;
 
 struct UnkFrameClock_l546d18 {
     u8 pad_0x0[0x2c];
