@@ -6,7 +6,7 @@
 #include <new>
 #include <string>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CFilePathStrId.h"
@@ -102,7 +102,7 @@ public:
         return *this;
     }
 
-    UnkErasedVector values;
+    ErasedValueVector values;
     u32 field_0x68;
     base::CountedRef handle;
 };

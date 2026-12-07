@@ -4,7 +4,7 @@
 // fn_710090ca8c and fn_710090cc04 in UnkCallbackSetVector_SetAt_A4_b72.cpp, new entries zeroed), and the copy
 // assignment of the iterator's cached (index, element) value, which may own its pair or refer to the iterator's
 // (state 2). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -14,7 +14,7 @@
 
 struct UnkDoorSetElem_ovb0087 {
     void* vtable;
-    UnkErasedValue_0x10* list_data;  // 0x8, an UnkErasedVector written as flat members
+    ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
     u32 list_count;
     u32 list_capacity;
     u32 list_step;
@@ -25,8 +25,8 @@ struct UnkDoorSetElem_ovb0087 {
     base::CountedRef owner;  // 0x38
     u32 field_0x40;
 
-    UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
-    const UnkErasedVector* List() const { return reinterpret_cast<const UnkErasedVector*>(&list_data); }
+    ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
+    const ErasedValueVector* List() const { return reinterpret_cast<const ErasedValueVector*>(&list_data); }
 
     void Construct() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
@@ -99,7 +99,7 @@ void fn_7100a3b4e0(UnkDoorSetVector_ovb0087* self, const u32* index, UnkDoorSetE
     const base::CountedRef* src = &value->owner;
     UnkDoorSetElem_ovb0087* e = &data[i];
     fn_710031d208(&e->owner, src);
-    UnkErasedVector* list = value->List();
+    ErasedValueVector* list = value->List();
     e->field_0x30 = value->field_0x30;
     fn_710023b29c(e->List(), list);
     value->field_0x30 = 0;

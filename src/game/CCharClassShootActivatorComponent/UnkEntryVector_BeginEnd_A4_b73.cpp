@@ -5,7 +5,7 @@
 // assignment resets an owned copy through the out-of-line pair destructor (fn_71008933d4 / fn_71008a939c), while
 // the temporary's destructor has it inlined. Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
@@ -16,7 +16,7 @@ void fn_71008a939c(char*);
 
 struct UnkIterEntry_A4_b73 {
     void* vtable;
-    UnkErasedVector list;  // 0x8
+    ErasedValueVector list;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
@@ -29,7 +29,7 @@ struct UnkIterEntry_A4_b73 {
                 delete p;
         }
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
-        reinterpret_cast<UnkOwnedErasedVector*>(&list)->~UnkOwnedErasedVector();
+        reinterpret_cast<OwnedErasedValueVector*>(&list)->~OwnedErasedValueVector();
     }
 };
 static_assert(sizeof(UnkIterEntry_A4_b73) == 0x48, "layout");

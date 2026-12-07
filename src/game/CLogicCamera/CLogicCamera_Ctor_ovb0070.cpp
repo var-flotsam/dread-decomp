@@ -1,7 +1,7 @@
 // CLogicCamera's unit (tools/tu_map.py unit 2655). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/CGameObject.h"
@@ -92,7 +92,7 @@ struct UnkCameraVtable_ovb0070 {
 };
 
 struct UnkCameraCallbackBase_ovb0070_0105263c : UnkCameraVtable_ovb0070 {
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
     UnkCameraCallbackBase_ovb0070_0105263c() : field_0x30(0) {}
 };
@@ -111,7 +111,7 @@ inline UnkCameraCallbackSet_ovb0070::UnkCameraCallbackSet_ovb0070(UnkCameraCallb
     owner.ptr = nullptr;
     owner.Set(other.owner.ptr);
     field_0x30 = other.field_0x30;
-    UnkErasedVector* from = &other.callbacks;
+    ErasedValueVector* from = &other.callbacks;
     fn_710023b29c(&callbacks, from);
     other.field_0x30 = 0;
     fn_7100ad3588(from);

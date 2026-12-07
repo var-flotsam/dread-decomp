@@ -3,7 +3,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "game/CCentralUnitAIComponent.h"
 #include "game/UnkTU341.h"
@@ -11,7 +11,7 @@
 
 struct UnkSetBase_la94e9c {
     char* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
 
     // An empty array with growth step 10 and allocation flags 0xf.

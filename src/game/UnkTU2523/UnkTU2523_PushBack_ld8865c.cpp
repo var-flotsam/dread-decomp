@@ -3,7 +3,7 @@
 // entries (fn_71007b1928). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -14,7 +14,7 @@
 
 struct UnkOwnedSet_ld8865c {
     virtual ~UnkOwnedSet_ld8865c();
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30
     base::CountedRef owner;        // 0x38
 

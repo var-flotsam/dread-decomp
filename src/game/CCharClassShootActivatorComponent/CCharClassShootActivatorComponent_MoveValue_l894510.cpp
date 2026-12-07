@@ -2,7 +2,7 @@
 // refers to into another, for an array of callback sets each with a string id.
 // Names and layouts are placeholders.
 #include "base/UnkCollectionIter.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCallbackBase.h"

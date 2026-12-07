@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
 #include "base/global/CStrId.h"
@@ -20,7 +20,7 @@ using base::global::StringPoolEntry;
 
 struct UnkBossCallbackSetBase_l3ac064 {
     void** vtable;
-    UnkOwnedErasedVector callables;
+    OwnedErasedValueVector callables;
     u32 field_0x30;
 
     UnkBossCallbackSetBase_l3ac064() : vtable(g_unk_7101a20998 + 2), field_0x30(0) {}

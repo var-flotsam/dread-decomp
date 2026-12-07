@@ -3,7 +3,7 @@
 // value "vPos" copied into a one-value list. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -25,7 +25,7 @@ extern char g_unk_7172a04269[];
 extern char g_unk_7172a0426a[];
 extern char g_unk_7172a0426b[];
 extern UnkValue g_unk_7172a04270;
-extern UnkErasedVector g_unk_7172a04280;
+extern ErasedValueVector g_unk_7172a04280;
 
 // The pointer types CCameraComponent* and the other the unit describes (generated getters).
 const base::reflection::CType* fn_71010e17f4();

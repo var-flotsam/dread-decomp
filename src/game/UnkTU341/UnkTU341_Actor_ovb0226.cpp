@@ -5,7 +5,7 @@
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCloneCalls.h"
 #include "base/UnkCountedResource.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkParallelFind.h"
 #include "base/CountedRef.h"
 #include "base/UnkSList.h"
@@ -1335,7 +1335,7 @@ static inline void MoveAssign(UnkCallbackSet_7101a20950& dst, UnkCallbackSet_710
     base::CountedRef* handle = reinterpret_cast<base::CountedRef*>(&src.owner);
     fn_7100234f78(reinterpret_cast<base::CountedRef*>(&dst.owner), handle);
     dst.field_0x30 = src.field_0x30;
-    UnkErasedVector* callbacks = &src.callbacks;
+    ErasedValueVector* callbacks = &src.callbacks;
     fn_710023b29c(&dst.callbacks, callbacks);
     src.field_0x30 = 0;
     fn_7100ad3588(callbacks);
@@ -1391,7 +1391,7 @@ struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
     UnkLinkCallbackSet_b0226& operator=(UnkLinkCallbackSet_b0226&& other) {
         fn_7100234f78(&handle, &other.handle);
         state = other.state;
-        UnkErasedVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.callbacks;
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);

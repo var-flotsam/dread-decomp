@@ -2,7 +2,7 @@
 // object's current callback set and word into an element and appends it to the object's list
 // unless an equal element is already there, then clears a flag pair. Names and layouts are
 // placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "game/CActorComponent.h"
 #include "game/UnkCallbackSetVector.h"

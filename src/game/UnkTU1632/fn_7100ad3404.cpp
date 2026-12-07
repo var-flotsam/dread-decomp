@@ -1,21 +1,21 @@
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 
 // A value being copied: its function table is set only when the copy hook exists.
 struct UnkTmpValue_b0217 {
     void* storage;
-    UnkErasedOps* ops;
+    ErasedValueOps* ops;
     UnkTmpValue_b0217() : ops(nullptr) {}
     ~UnkTmpValue_b0217() {
         if (ops) {
-            ops->destroy(reinterpret_cast<UnkErasedValue_0x10*>(this));
+            ops->destroy(reinterpret_cast<ErasedValue*>(this));
             ops = nullptr;
         }
     }
 };
 
-void ConstructErasedValueVectorFromArray(UnkErasedVector* self, const UnkErasedValue_0x10* values, u64 count) {
+void ConstructErasedValueVectorFromArray(ErasedValueVector* self, const ErasedValue* values, u64 count) {
     u32 n = count;
     self->step = 10;
     self->data = nullptr;
@@ -25,27 +25,27 @@ void ConstructErasedValueVectorFromArray(UnkErasedVector* self, const UnkErasedV
     self->flags = 0xf;
     self->allocator = GetDefaultAllocator();
     if (self->capacity < n) {
-        auto* p = static_cast<UnkErasedValue_0x10*>(
-            self->allocator->Allocate((u64)n * sizeof(UnkErasedValue_0x10), 8, self->flags));
+        auto* p = static_cast<ErasedValue*>(
+            self->allocator->Allocate((u64)n * sizeof(ErasedValue), 8, self->flags));
         if (self->data) {
-            UnkErasedValue_0x10* src = self->data;
-            UnkErasedValue_0x10* dst = p;
+            ErasedValue* src = self->data;
+            ErasedValue* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-                new (dst) UnkErasedValue_0x10(static_cast<UnkErasedValue_0x10&&>(*src));
-                src->~UnkErasedValue_0x10();
+                new (dst) ErasedValue(static_cast<ErasedValue&&>(*src));
+                src->~ErasedValue();
             }
             self->allocator->Free(self->data);
         }
         self->data = p;
         self->capacity = n;
     }
-    for (const UnkErasedValue_0x10* it = values, *end = it + count; it != end; ++it) {
+    for (const ErasedValue* it = values, *end = it + count; it != end; ++it) {
         UnkTmpValue_b0217 tmp;
-        UnkErasedOps* ops = it->ops;
+        ErasedValueOps* ops = it->ops;
         if (ops->copy) {
             tmp.ops = ops;
-            ops->copy(reinterpret_cast<UnkErasedValue_0x10*>(&tmp), it);
+            ops->copy(reinterpret_cast<ErasedValue*>(&tmp), it);
         }
-        fn_710023b424(self, reinterpret_cast<const UnkErasedValue_0x10*>(&tmp));
+        fn_710023b424(self, reinterpret_cast<const ErasedValue*>(&tmp));
     }
 }
