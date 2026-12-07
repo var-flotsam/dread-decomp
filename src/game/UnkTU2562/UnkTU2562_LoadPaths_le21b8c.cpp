@@ -15,9 +15,9 @@ using base::global::CRntString;
 
 struct UnkDropManager_e21b8c {
     u8 pad_0x0[0x7830];
-    UnkStrIdPathResource path_0x7830;
+    base::core::CAssetLink path_0x7830;
     u8 pad_0x7848[0xa020 - 0x7848];
-    UnkStrIdPathResource paths[7];  // 0xa020
+    base::core::CAssetLink paths[7];  // 0xa020
 };
 static_assert(__builtin_offsetof(UnkDropManager_e21b8c, paths) == 0xa020, "paths");
 
@@ -26,7 +26,7 @@ static inline CRntString operator+(const CRntString& a, const CRntString& b) { r
 static inline bool IsEmpty(const CRntString& text) { return !text.data || !text.data[0]; }
 
 // Points a path resource at the ids parsed from a path.
-static inline void SetPath(UnkStrIdPathResource* resource, const CRntString& path) {
+static inline void SetPath(base::core::CAssetLink* resource, const CRntString& path) {
     fn_71000267f8(resource, UnkPathIdsFromText(path).ids);
 }
 

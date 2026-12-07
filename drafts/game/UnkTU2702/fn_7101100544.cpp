@@ -52,7 +52,7 @@ struct UnkPresetSound_l100544 {
 
     UnkPresetSound_l100544() : type(g_empty_str_id), path(g_empty_file_path_id), resource(nullptr) {}
 
-    UnkStrIdPathResource* Resource() { return reinterpret_cast<UnkStrIdPathResource*>(this); }
+    base::core::CAssetLink* Resource() { return reinterpret_cast<base::core::CAssetLink*>(this); }
     bool IsSet() const {
         return type.data != &g_string_pool->empty && path.data != &g_file_path_pool->empty;
     }

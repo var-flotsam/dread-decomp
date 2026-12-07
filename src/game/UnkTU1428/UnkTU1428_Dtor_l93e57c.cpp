@@ -187,7 +187,7 @@ void fn_710093e57c(UnkBallMovement_l93e57c* self) {
     self->field_0x24d0.Release();
     self->field_0x23e0.Destroy();
     UnkBallResource_l93e57c& resource = self->field_0x2370;
-    fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&resource));
+    fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&resource));
     if (UnkCountedResource* r = resource.res) {
         if (--r->ref_count == 0)
             fn_710001737c(r);

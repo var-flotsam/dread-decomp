@@ -38,7 +38,7 @@ struct UnkMorphBall_l93f98c {
     u8 pad_0x6f4[0x2288 - 0x6f4];
     s32 state;  // 0x2288
     u8 pad_0x228c[0x2370 - 0x228c];
-    UnkStrIdPathResource preset;  // 0x2370
+    base::core::CAssetLink preset;  // 0x2370
     u8 pad_0x2388[0x249c - 0x2388];
     UnkBallRoll_l93f98c roll;  // 0x249c
     f32 field_0x253c;

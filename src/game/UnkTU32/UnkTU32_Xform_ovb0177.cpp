@@ -65,7 +65,7 @@ void ResetXformToIdentity(void* self) {
     r->flags = UnkXformDefaultFlags();
 }
 
-UnkStrIdPathResource* fn_7100027118(UnkStrIdPathResource* self, UnkStrIdPathResource* other) {
+base::core::CAssetLink* fn_7100027118(base::core::CAssetLink* self, base::core::CAssetLink* other) {
     self->ids.id = other->ids.id;
     self->ids.path = other->ids.path;
     UnkCountedResource* res = other->resource;
@@ -85,20 +85,20 @@ struct UnkIdPair;
 
 // Builds a resource from the ids a path text names: empty first, then assigned (as
 // fn_7100027464 does from a pooled string).
-static inline void InitFromText(UnkStrIdPathResource* self, const base::global::CRntString& text) {
+static inline void InitFromText(base::core::CAssetLink* self, const base::global::CRntString& text) {
     UnkPathIdsFromText ids(text);
-    new (self) UnkStrIdPathResource();
+    new (self) base::core::CAssetLink();
     fn_71000267f8(self, ids.ids);
 }
 
-UnkStrIdPathResource* AssignAssetLinkFromPathText(UnkStrIdPathResource* self, const UnkInlineString* other) {
+base::core::CAssetLink* AssignAssetLinkFromPathText(base::core::CAssetLink* self, const UnkInlineString* other) {
     if (reinterpret_cast<const void*>(other) != reinterpret_cast<const void*>(self)) {
         union Raw {
-            UnkStrIdPathResource r;
+            base::core::CAssetLink r;
             Raw() {}
             ~Raw() {}
         } raw;
-        UnkStrIdPathResource& tmp = raw.r;
+        base::core::CAssetLink& tmp = raw.r;
         InitFromText(&tmp, *reinterpret_cast<const base::global::CRntString*>(other));
         fn_7100027118(self, &tmp);
         fn_7100026f70(reinterpret_cast<UnkIdPair*>(&tmp));
@@ -113,7 +113,7 @@ struct UnkResourceIds_ovb0177 {
     base::global::CFilePathStrId path;
 };
 
-void SetStrIdPathResourceFromResource(UnkStrIdPathResource* self, UnkCountedResource* resource) {
+void SetStrIdPathResourceFromResource(base::core::CAssetLink* self, UnkCountedResource* resource) {
     UnkCountedResource* old = self->resource;
     if (old != resource) {
         if (resource)

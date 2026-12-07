@@ -131,7 +131,7 @@ void fn_71002ebc18(UnkPlaythrough_l2ebc18* self) {
     self->records.Free();
     ReleaseId(&self->field_0xa8, &g_string_pool);
     self->table.Destroy();
-    fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(&self->field_0x60));
+    fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(&self->field_0x60));
     if (UnkCountedResource* p = self->resource)
         if (--p->ref_count == 0)
             fn_710001737c(p);

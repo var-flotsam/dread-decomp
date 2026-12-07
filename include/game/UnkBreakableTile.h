@@ -29,7 +29,7 @@ struct UnkBreakableTileSlot {
     UnkBreakableTileSlot() : id(base::global::CStrId::Empty()), path(g_empty_file_path_id), resource(nullptr) {}
     // Releases the ids and the resource (fn_7100027044), then drops the slot's own reference.
     __attribute__((always_inline)) ~UnkBreakableTileSlot() {
-        fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(this));
+        fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(this));
         if (UnkCountedResource* r = resource)
             if (--r->ref_count == 0)
                 fn_710001737c(r);
