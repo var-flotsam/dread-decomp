@@ -80,7 +80,7 @@ static inline void Play(UnkTimeline* timeline, UnkStruct_71007142e8* motion, Unk
     fn_7100b8b3bc(timeline, motion, tracks, &flags.bits, 0.0f, timeline->frame_count);
 }
 
-bool fn_710097db3c(UnkSelf_l97db3c* self, base::global::CStrId* out_id, UnkVec3f* out_scale,
+bool fn_710097db3c(UnkSelf_l97db3c* self, base::global::CStrId* out_id, base::math::CVector3D* out_scale,
                    bool* out_back) {
     UnkUnit1452_b56* unit = reinterpret_cast<UnkUnit1452_b56*>(self);
     const base::math::CVector3D up = {0.0f, 1.0f, 0.0f};
@@ -117,7 +117,7 @@ bool fn_710097db3c(UnkSelf_l97db3c* self, base::global::CStrId* out_id, UnkVec3f
     fn_71007142e8(&motion);
     f32 best_error = 3.4028235e38f;
     const base::global::CStrId* best = nullptr;
-    UnkVec3f best_scale(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D best_scale(0.0f, 0.0f, 0.0f);
     const base::global::CStrId* id = list->data;
     do {
         fn_71007143c8(&motion, UnkFlagsAll_71007142e8());
@@ -127,7 +127,7 @@ bool fn_710097db3c(UnkSelf_l97db3c* self, base::global::CStrId* out_id, UnkVec3f
         // The motion's reach along the move.
         // The motion's reach along the move.
         base::math::CVector3D reach = {along_x * motion.m[11], along_y * motion.m[7], motion.m[3] * 0.0f};
-        UnkVec3f scale(Ratio(speed * self->move.x, reach.x), Ratio(speed * self->move.y, reach.y),
+        base::math::CVector3D scale(Ratio(speed * self->move.x, reach.x), Ratio(speed * self->move.y, reach.y),
                        Ratio(speed * self->move.z, reach.z));
         f32 error = __builtin_fabsf(1.0f - (scale.x * scale.x + scale.y * scale.y + scale.z * scale.z));
         if (!best || error < best_error) {

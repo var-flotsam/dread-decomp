@@ -10,7 +10,7 @@
 #include "types.h"
 
 void fn_7100210124(UnkDrawer_b260* self, UnkItemList_b260* list, u64 a2, u64 a3, u64 a4, void* a5, u64 a6, u64 a7,
-                   bool flag_a, bool flag_b, const UnkVec3f* vec, f32 t) {
+                   bool flag_a, bool flag_b, const base::math::CVector3D* vec, f32 t) {
     void* first = self->parent->field_0x108;
     self->field_0x20 = 0;
     u32 zero = 0;
@@ -29,7 +29,7 @@ void fn_7100210124(UnkDrawer_b260* self, UnkItemList_b260* list, u64 a2, u64 a3,
     u32 count = (u32)i;
     self->renderer->SetHandles(handles, count);
     UnkRenderer_b260* r = self->renderer;
-    UnkVec3f v = *vec;
+    base::math::CVector3D v = *vec;
     f32 tt = t;
     u32 fa = flag_a, fb = flag_b;
     r->Draw(first, a4, a5, tt, fa, fb, &v);

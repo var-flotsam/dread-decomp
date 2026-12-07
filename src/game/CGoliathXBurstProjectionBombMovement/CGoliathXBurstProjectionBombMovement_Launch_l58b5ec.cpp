@@ -54,11 +54,11 @@ static inline void Free(UnkBombVector_b49* self) {
 
 // A point of the bomb's trail.
 struct UnkBombTrailPoint_l58b5ec {
-    UnkVec3f position;
+    base::math::CVector3D position;
     u32 field_0xc;
     u32 field_0x10;
 
-    explicit UnkBombTrailPoint_l58b5ec(const UnkVec3f& p) : field_0xc(0), field_0x10(0) { position = p; }
+    explicit UnkBombTrailPoint_l58b5ec(const base::math::CVector3D& p) : field_0xc(0), field_0x10(0) { position = p; }
 };
 
 struct UnkGoliathBombMovement_l58b5ec {
@@ -83,7 +83,7 @@ struct UnkGoliathBombMovement_l58b5ec {
     CRntVector<UnkBombTrailPoint_l58b5ec> trail;  // 0xd20
     UnkBombVector_b49 directions;  // 0xd48
     u8 pad_0xd70[0xc];
-    UnkVec3f field_0xd7c;
+    base::math::CVector3D field_0xd7c;
     u8 pad_0xd88[0x20];
     bool field_0xda8;
 };
@@ -101,7 +101,7 @@ static inline UnkModelManager* ModelManager() {
 
 void CGoliathXBurstProjectionBombMovement_RecordOwnerPositionAndShowNextModel(UnkGoliathBombMovement_l58b5ec* self) {
     UnkActor* owner = self->owner;
-    self->field_0xd7c = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    self->field_0xd7c = base::math::CVector3D(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     self->field_0x4f4 = 0;
     self->field_0x488 = true;
     self->field_0x498 = 0;
@@ -110,8 +110,8 @@ void CGoliathXBurstProjectionBombMovement_RecordOwnerPositionAndShowNextModel(Un
 
     {
         UnkBombVector_b49 directions;
-        const UnkVec3f values[4] = {UnkVec3f(1.0f, 0.0f, 0.0f), UnkVec3f(-1.0f, 0.0f, 0.0f), UnkVec3f(0.0f, 1.0f, 0.0f),
-                                    UnkVec3f(0.0f, -1.0f, 0.0f)};
+        const base::math::CVector3D values[4] = {base::math::CVector3D(1.0f, 0.0f, 0.0f), base::math::CVector3D(-1.0f, 0.0f, 0.0f), base::math::CVector3D(0.0f, 1.0f, 0.0f),
+                                    base::math::CVector3D(0.0f, -1.0f, 0.0f)};
         fn_710058beec(&directions, reinterpret_cast<const UnkBombValue_b49*>(values), 4, 10, nullptr, 0xf);
         MoveAssign(&self->directions, &directions);
         Free(&directions);
@@ -125,7 +125,7 @@ void CGoliathXBurstProjectionBombMovement_RecordOwnerPositionAndShowNextModel(Un
         }
     }
 
-    UnkVec3f angle(0.0f, 1.57079637f, 0.0f);
+    base::math::CVector3D angle(0.0f, 1.57079637f, 0.0f);
     UnkSwitchObject* model = self->field_0x7c > 0.0f ? self->models_b[self->next_model] : self->models_a[self->next_model];
     bool shown = model->field_0x121;
     fn_7100146dac(model, true);

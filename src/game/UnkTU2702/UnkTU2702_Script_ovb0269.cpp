@@ -105,13 +105,13 @@ struct UnkEffectObject_b0269 {
     u8 pad_0x8[0x1a00];
     u8 field_0x1a08;
 
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkEffectObject_b0269*)>(vtable[0x370 / 8])(this);
+    base::math::CVector3D vf_0x370() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkEffectObject_b0269*)>(vtable[0x370 / 8])(this);
     }
 };
 
 struct UnkDirected_b0269 {
-    UnkVec3f dir;
+    base::math::CVector3D dir;
     u8 flag;
 };
 
@@ -149,14 +149,14 @@ struct UnkEffectAI_b0269 {
     UnkEffectOwner_b0269* owner;  // 0x30
 };
 
-void fn_71010cb518(UnkEffectObject_b0269* effect, const UnkVec3f* dir);
+void fn_71010cb518(UnkEffectObject_b0269* effect, const base::math::CVector3D* dir);
 
 void fn_710110fec0(UnkEffectAI_b0269* self) {
     UnkEffectObject_b0269* effect = self->owner->effect;
     if (!effect)
         return;
     const UnkMatrix44& m = fn_710002614c(&self->owner->xform);
-    UnkVec3f up(m.m[1], m.m[5], m.m[9]);
+    base::math::CVector3D up(m.m[1], m.m[5], m.m[9]);
     fn_71010cb518(effect, &up);
     UnkEffectParams_b0269 params;
     params.field_0xc = 0;
@@ -171,7 +171,7 @@ void fn_710110fec0(UnkEffectAI_b0269* self) {
     params.field_0x38 = 1;
     params.field_0x3e = 1;
     params.field_0x3f = 1;
-    UnkVec3f dir = self->owner->effect->vf_0x370();
+    base::math::CVector3D dir = self->owner->effect->vf_0x370();
     params.field_0x28.dir = dir;
     params.field_0x28.flag = 1;
     params.field_0x18.dir = dir;

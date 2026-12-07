@@ -26,7 +26,7 @@ struct UnkScorpiusAI_l697834 {
     u8 pad_0x0[0x30];
     UnkScorpiusOwner_l697834* owner;  // 0x30
     u8 pad_0x38[0x30];
-    UnkVec3f* points;  // 0x68
+    base::math::CVector3D* points;  // 0x68
     u32 count;  // 0x70
     u8 pad_0x74[0x20];
     u8 flag;  // 0x94
@@ -46,8 +46,8 @@ bool fn_7100697834(UnkScorpiusAI_l697834* self, u32* outStart, u32* outEnd) {
     if (last == 0) {
         *outStart = __builtin_bit_cast(u32, out[0]);
     } else {
-        UnkVec3f end = self->points[last];
-        UnkVec3f start = self->points[0];
+        base::math::CVector3D end = self->points[last];
+        base::math::CVector3D start = self->points[0];
         if (fn_710002614c(&self->owner->xform).m[2] > 0.0f) {
             out[0] = start.x + Tunables()->field_0x50;
             out[1] = end.x - Tunables()->field_0x4c;

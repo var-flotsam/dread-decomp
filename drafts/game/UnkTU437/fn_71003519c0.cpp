@@ -16,7 +16,7 @@
 struct UnkBvhTree;
 struct UnkBvhShape;
 bool fn_7100d5b720(UnkBvhTree* self, u32 layers, UnkBvhShape* shape, const base::math::CVector2D* delta, void* arg);
-UnkVec3f fn_7100714d78(const Transform* self, const UnkMatrix44* m);
+base::math::CVector3D fn_7100714d78(const Transform* self, const UnkMatrix44* m);
 
 extern void* g_unk_7101a23590[];
 
@@ -154,12 +154,12 @@ static inline void FillStep(UnkMotionStep_l3519c0* request, f32 step) {
 }
 
 // The motion the transforms hold, turned by `angle`.
-static inline UnkVec3f Motion(const UnkMotionXform_l3519c0* xforms, const UnkVec3f& angle) {
+static inline base::math::CVector3D Motion(const UnkMotionXform_l3519c0* xforms, const base::math::CVector3D& angle) {
     return fn_7100714d78(reinterpret_cast<const Transform*>(xforms), reinterpret_cast<const UnkMatrix44*>(&angle));
 }
 
-UnkVec3f fn_71003519c0(UnkMotionSelf_l3519c0* self, UnkMotionOwner_l3519c0* owner, f32 dt) {
-    UnkVec3f result(0.0f, 0.0f, 0.0f);
+base::math::CVector3D fn_71003519c0(UnkMotionSelf_l3519c0* self, UnkMotionOwner_l3519c0* owner, f32 dt) {
+    base::math::CVector3D result(0.0f, 0.0f, 0.0f);
     UnkAnimationComponent* animation = owner ? owner->animation : nullptr;
     f32 duration = static_cast<UnkMotionEntry_l3519c0*>(fn_7101177d2c(animation, kMotionKey))->duration;
     f32 step = ClipStep(animation, duration, dt);
@@ -184,7 +184,7 @@ UnkVec3f fn_71003519c0(UnkMotionSelf_l3519c0* self, UnkMotionOwner_l3519c0* owne
                 FillStep(&request, step);
                 fn_7101179d9c(aimAnimation, xforms, &request);
             }
-            UnkVec3f motion = Motion(xforms, self->owner->xform.GetAngle());
+            base::math::CVector3D motion = Motion(xforms, self->owner->xform.GetAngle());
             result.x = motion.x + result.x;
             result.y = motion.y + result.y;
             result.z = motion.z + result.z;

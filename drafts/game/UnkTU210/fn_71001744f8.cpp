@@ -104,7 +104,7 @@ inline CVector2D Mul_l1744f8(const CVector2D& a, const CVector2D& b) {
     return CVector2D{a.x * b.x, a.y * b.y};
 }
 
-void fn_71001744f8(UnkEmitter_l1744f8* self, const UnkVec3f& dir) {
+void fn_71001744f8(UnkEmitter_l1744f8* self, const base::math::CVector3D& dir) {
     UnkQuad_l1744f8* quad = (UnkQuad_l1744f8*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 1.0f;
@@ -114,7 +114,7 @@ void fn_71001744f8(UnkEmitter_l1744f8* self, const UnkVec3f& dir) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f up = dir;
+    base::math::CVector3D up = dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->field_0x3f0, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);

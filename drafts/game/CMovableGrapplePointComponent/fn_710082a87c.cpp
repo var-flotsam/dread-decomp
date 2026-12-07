@@ -29,9 +29,9 @@ extern const u8 g_unk_71727249d8[] __attribute__((visibility("hidden")));  // th
 struct UnkPullFx_l82a87c;
 struct UnkPullFxVtable_l82a87c {
     void* unk_0x0[2];
-    void (*set_position)(UnkPullFx_l82a87c* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkPullFx_l82a87c* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkPullFx_l82a87c* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkPullFx_l82a87c* self, const base::math::CVector3D* v);  // 0x10
+    void (*set_rotation)(UnkPullFx_l82a87c* self, const base::math::CVector3D* v);  // 0x18
+    void (*set_scale)(UnkPullFx_l82a87c* self, const base::math::CVector3D* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkPullFx_l82a87c* self, bool loop);               // 0x90
     void (*set_speed)(UnkPullFx_l82a87c* self, f32 speed);              // 0x98
@@ -113,8 +113,8 @@ struct UnkMovablePull_l82a87c {
     u8 pad_0x38[0x64];
     f32 field_0x9c;
 
-    void vf_0x1b0(CBlackboard* blackboard, const UnkVec3f& position) {
-        reinterpret_cast<void (*)(UnkMovablePull_l82a87c*, CBlackboard*, UnkVec3f)>(vtable[0x1b0 / 8])(
+    void vf_0x1b0(CBlackboard* blackboard, const base::math::CVector3D& position) {
+        reinterpret_cast<void (*)(UnkMovablePull_l82a87c*, CBlackboard*, base::math::CVector3D)>(vtable[0x1b0 / 8])(
             this, blackboard, position);
     }
 };
@@ -127,18 +127,18 @@ bool fn_710082ac54(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller);
 void** fn_710082a500(UnkMovableGrapplePoint_A5_b70* self, f32 side);
 
 // `a` moved by `b`.
-static inline UnkVec3f Add_l82a87c(const UnkVec3f& a, UnkVec3f b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::CVector3D Add_l82a87c(const base::math::CVector3D& a, base::math::CVector3D b) {
+    return base::math::CVector3D(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-// The zero vector, as a UnkVec3f.
-static inline const UnkVec3f& Zero_l82a87c() { return reinterpret_cast<const UnkVec3f&>(g_unk_710164779c); }
+// The zero vector, as a base::math::CVector3D.
+static inline const base::math::CVector3D& Zero_l82a87c() { return reinterpret_cast<const base::math::CVector3D&>(g_unk_710164779c); }
 
 // Starts `effect` on the FX component with an offset and a rotation (fn_710115217c takes both by value,
 // though it is declared elsewhere with references).
-static inline void StartEffect_l82a87c(void* component, UnkFxObject_ovb0041* effect, UnkVec3f offset,
-                                       UnkVec3f rotation) {
-    using Start = void (*)(void*, void*, u32, u32, const base::global::CStrId*, UnkVec3f, UnkVec3f, void*);
+static inline void StartEffect_l82a87c(void* component, UnkFxObject_ovb0041* effect, base::math::CVector3D offset,
+                                       base::math::CVector3D rotation) {
+    using Start = void (*)(void*, void*, u32, u32, const base::global::CStrId*, base::math::CVector3D, base::math::CVector3D, void*);
     reinterpret_cast<Start>(fn_710115217c)(component, effect, 0, 4, &g_empty_str_id, offset, rotation,
                                            const_cast<char*>(g_empty_text));
 }
@@ -168,8 +168,8 @@ void fn_710082a87c(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller, bool
     f32 d = puller->x - x;
     s32 side = (d > 0.0f) - (d < 0.0f);
     f32 sidef = side;
-    UnkVec3f step(sidef * 100.0f, 0.0f, 0.0f);
-    UnkVec3f moved = Add_l82a87c(UnkVec3f(x, y, owner->z), step);
+    base::math::CVector3D step(sidef * 100.0f, 0.0f, 0.0f);
+    base::math::CVector3D moved = Add_l82a87c(base::math::CVector3D(x, y, owner->z), step);
     owner->moved = true;
     owner->x = moved.x;
     owner->y = moved.y;
@@ -194,9 +194,9 @@ void fn_710082a87c(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller, bool
         u64 name = PartHash_l82a87c(0xd20);
         fn_71001c1694(data->resource, &name, &bone.m[0][0]);
         UnkModelManager* manager = ModelManager();
-        UnkVec3f position(bone.m[0][3], bone.m[1][3], bone.m[2][3]);
-        UnkVec3f rotation(0.0f, 0.0f, 0.0f);
-        UnkVec3f scale(1.0f, 1.0f, 1.0f);
+        base::math::CVector3D position(bone.m[0][3], bone.m[1][3], bone.m[2][3]);
+        base::math::CVector3D rotation(0.0f, 0.0f, 0.0f);
+        base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
         UnkFxObject_ovb0041* effect = fn_71003b7db0(manager, g_unk_71727249d8, false, true);
         if (effect) {
             UnkPullFx_l82a87c* fx = reinterpret_cast<UnkPullFx_l82a87c*>(effect);
@@ -209,11 +209,11 @@ void fn_710082a87c(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller, bool
             fn_71011a9bb4(manager, effect);
             if (void* component = self->owner->fx) {
                 // Turned half a circle on the negative side.
-                UnkVec3f spin(0.0f, 0.0f, 0.0f);
+                base::math::CVector3D spin(0.0f, 0.0f, 0.0f);
                 if (side < 0)
                     spin.y = 3.1415927f;
                 UnkCollisionContainer* collision = self->owner->collision;
-                UnkVec3f offset = Zero_l82a87c();
+                base::math::CVector3D offset = Zero_l82a87c();
                 const base::global::CStrId* source = reinterpret_cast<const base::global::CStrId*>(
                     fn_710082a500(reinterpret_cast<UnkMovableGrapplePoint_A5_b70*>(self), sidef));
                 if (UnkPullCollision_l82a87c* box =
@@ -224,11 +224,11 @@ void fn_710082a87c(UnkMovablePull_l82a87c* self, UnkPuller_l82a87c* puller, bool
                     offset.y = self->field_0x9c - y;
                     offset.z = 200.0f;
                 }
-                UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&bone));
+                base::math::CVector3D angles = fn_7100076acc(reinterpret_cast<const Transform*>(&bone));
                 StartEffect_l82a87c(component, effect, offset, Add_l82a87c(angles, spin));
             }
         }
     }
-    UnkVec3f position(self->owner->x, self->owner->y, self->owner->z);
+    base::math::CVector3D position(self->owner->x, self->owner->y, self->owner->z);
     self->vf_0x1b0(&g_unk_7101d47310->field_0x968, position);
 }

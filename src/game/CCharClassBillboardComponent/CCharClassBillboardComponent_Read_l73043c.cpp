@@ -43,7 +43,7 @@ static_assert(__builtin_offsetof(UnkBillboardRequest_l73043c, field_0x20) == 0x2
 struct UnkBillboardRecord_l73043c {
     CStrId id;
     bool field_0x8;
-    CRntVector<UnkVec3f> offsets;  // 0x10
+    CRntVector<base::math::CVector3D> offsets;  // 0x10
     CRntVector<f32> scales;        // 0x38
     CRntVector<u8> flags;          // 0x60
     CRntVector<f32> alphas;        // 0x88
@@ -125,7 +125,7 @@ bool CCharClassBillboardComponent_ReadFromFile(UnkBillboardClass_l73043c* self, 
             s32 offset_count = 0;
             CRntFile_Read(file, &offset_count, 4, 1);
             for (s32 j = 0; j < offset_count; ++j) {
-                UnkVec3f offset(0.0f, 0.0f, 0.0f);
+                base::math::CVector3D offset(0.0f, 0.0f, 0.0f);
                 CRntFile_Read(file, &offset, 0xc, 1);
                 record.offsets.PushBackCopy(offset);
             }

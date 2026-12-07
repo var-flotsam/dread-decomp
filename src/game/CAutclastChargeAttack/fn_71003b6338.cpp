@@ -92,7 +92,7 @@ void fn_71003b6338(UnkAutclastChargeAttack_l3b6338* self, f32 dt) {
 
         UnkAutclastOwner_l3b6338* owner = self->owner;
         CVector2D from;
-        UnkVec3f position = fn_7100d7c7a0(reinterpret_cast<const UnkEntityCollided*>(owner));
+        base::math::CVector3D position = fn_7100d7c7a0(reinterpret_cast<const UnkEntityCollided*>(owner));
         fn_710007b430(&from, reinterpret_cast<const CVector3D*>(&position));
         CVector2D up;
         CVector3D axis = UpAxis(self->owner);

@@ -39,8 +39,8 @@ struct UnkSphereCollider_ovb0135 {
 
 struct UnkSpherePart_ovb0135 {
     void** vtable;
-    void vf_0x20(const UnkVec3f* scale) {
-        reinterpret_cast<void (*)(UnkSpherePart_ovb0135*, const UnkVec3f*)>(vtable[0x20 / 8])(this, scale);
+    void vf_0x20(const base::math::CVector3D* scale) {
+        reinterpret_cast<void (*)(UnkSpherePart_ovb0135*, const base::math::CVector3D*)>(vtable[0x20 / 8])(this, scale);
     }
 };
 
@@ -64,8 +64,8 @@ struct UnkSphereOwner_ovb0135 {
     u8 pad_0x288[0x18];
     UnkCollisionContainer* collision;  // 0x2a0
 
-    void vf_0xd0(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkSphereOwner_ovb0135*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(const base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkSphereOwner_ovb0135*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 static_assert(__builtin_offsetof(UnkSphereOwner_ovb0135, collision) == 0x2a0, "layout");
@@ -97,7 +97,7 @@ void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSpher
         if (auto* part = reinterpret_cast<UnkSpherePart_ovb0135*>(fn_7101152b90(reinterpret_cast<UnkWorld*>(model),
                                                                                 0xeadba676664dfe2cull))) {
             f32 s = radius / base_radius;
-            UnkVec3f scale(s, s, s);
+            base::math::CVector3D scale(s, s, s);
             part->vf_0x20(&scale);
         }
     }
@@ -118,8 +118,8 @@ void CChozoCommanderSentenceSphereMovementComponent_ApplyRadius(UnkSentenceSpher
     UnkNavMeshHit hit = target->actor->movement->vf_0x2d8();
     if (hit.IsValid()) {
         UnkSphereOwner_ovb0135* owner = self->owner;
-        UnkVec3f at(owner->x, owner->y, owner->z);
-        UnkVec3f pos = at;
+        base::math::CVector3D at(owner->x, owner->y, owner->z);
+        base::math::CVector3D pos = at;
         f32 bottom = pos.y - self->radius + -25.0f;
         f32 ground = hit.point.y;
         if (bottom < ground) {

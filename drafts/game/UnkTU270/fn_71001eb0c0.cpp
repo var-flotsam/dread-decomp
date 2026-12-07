@@ -15,19 +15,19 @@ struct UnkPoolBox {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual void SetMin(const UnkVec3f* v);  // vf_0x28
-    virtual void SetMax(const UnkVec3f* v);  // vf_0x30
-    virtual UnkVec3f GetMin();               // vf_0x38
-    virtual UnkVec3f GetMax();               // vf_0x40
-    UnkVec3f min;
-    UnkVec3f max;
+    virtual void SetMin(const base::math::CVector3D* v);  // vf_0x28
+    virtual void SetMax(const base::math::CVector3D* v);  // vf_0x30
+    virtual base::math::CVector3D GetMin();               // vf_0x38
+    virtual base::math::CVector3D GetMax();               // vf_0x40
+    base::math::CVector3D min;
+    base::math::CVector3D max;
 };
 
 struct UnkBoundsList;
 void fn_71001eb6b4(void*, UnkBoundsList* list, UnkSphere* sphere);
 void fn_71001eb7f0(void*, UnkBoundsList* list, UnkPoolBox* box);
-UnkVec3f fn_7100215ec4(UnkPoolBox* box);  // the box's minimum corner
-UnkVec3f fn_7100215edc(UnkPoolBox* box);  // its maximum corner
+base::math::CVector3D fn_7100215ec4(UnkPoolBox* box);  // the box's minimum corner
+base::math::CVector3D fn_7100215edc(UnkPoolBox* box);  // its maximum corner
 
 struct UnkPlacedObject_l1eb0c0 {
     u8 pad_0x0[0x78];
@@ -82,11 +82,11 @@ static_assert(__builtin_offsetof(UnkPlacedPool_l1eb0c0, counts) == 0x5e9b74, "po
 
 // The eight corners of the box from `lo` to `hi` (x in bit 0 of the index, y in bit 1, z in bit 2).
 struct UnkBoxCorners_l1eb0c0 {
-    UnkVec3f corner[8];
-    UnkBoxCorners_l1eb0c0(const UnkVec3f& lo, const UnkVec3f& hi)
-        : corner{UnkVec3f(lo.x, lo.y, lo.z), UnkVec3f(hi.x, lo.y, lo.z), UnkVec3f(lo.x, hi.y, lo.z),
-                 UnkVec3f(hi.x, hi.y, lo.z), UnkVec3f(lo.x, lo.y, hi.z), UnkVec3f(hi.x, lo.y, hi.z),
-                 UnkVec3f(lo.x, hi.y, hi.z), UnkVec3f(hi.x, hi.y, hi.z)} {}
+    base::math::CVector3D corner[8];
+    UnkBoxCorners_l1eb0c0(const base::math::CVector3D& lo, const base::math::CVector3D& hi)
+        : corner{base::math::CVector3D(lo.x, lo.y, lo.z), base::math::CVector3D(hi.x, lo.y, lo.z), base::math::CVector3D(lo.x, hi.y, lo.z),
+                 base::math::CVector3D(hi.x, hi.y, lo.z), base::math::CVector3D(lo.x, lo.y, hi.z), base::math::CVector3D(hi.x, lo.y, hi.z),
+                 base::math::CVector3D(lo.x, hi.y, hi.z), base::math::CVector3D(hi.x, hi.y, hi.z)} {}
 };
 
 bool fn_71001eb0c0(UnkPlacedPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object, Transform* xform, bool add, s32 kind,
@@ -104,8 +104,8 @@ bool fn_71001eb0c0(UnkPlacedPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object,
         fn_71001eb7f0(self, object->bounds, &entry->box);
 
         // The sphere: its centre into world space, its radius by the largest scale.
-        UnkVec3f scale = fn_7100076cec(xform);
-        UnkVec3f center = entry->sphere.pos;
+        base::math::CVector3D scale = fn_7100076cec(xform);
+        base::math::CVector3D center = entry->sphere.pos;
         center = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&entry->matrix), &center);
         f32 largest = scale.x < scale.y ? scale.y : scale.x;
         largest = largest < scale.z ? scale.z : largest;
@@ -115,13 +115,13 @@ bool fn_71001eb0c0(UnkPlacedPool_l1eb0c0* self, UnkPlacedObject_l1eb0c0* object,
 
         // The box: the bounds of its corners in world space.
         UnkPoolBox* box = &entry->box;
-        UnkVec3f lo = fn_7100215ec4(box);
-        UnkVec3f hi = fn_7100215edc(box);
+        base::math::CVector3D lo = fn_7100215ec4(box);
+        base::math::CVector3D hi = fn_7100215edc(box);
         UnkBoxCorners_l1eb0c0 corners(lo, hi);
-        UnkVec3f min(3.40282347e+38f, 3.40282347e+38f, 3.40282347e+38f);
-        UnkVec3f max(-3.40282347e+38f, -3.40282347e+38f, -3.40282347e+38f);
+        base::math::CVector3D min(3.40282347e+38f, 3.40282347e+38f, 3.40282347e+38f);
+        base::math::CVector3D max(-3.40282347e+38f, -3.40282347e+38f, -3.40282347e+38f);
         for (s32 i = 0; i < 8; ++i) {
-            UnkVec3f p = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(xform), &corners.corner[i]);
+            base::math::CVector3D p = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(xform), &corners.corner[i]);
             min.x = p.x < min.x ? p.x : min.x;
             min.y = p.y < min.y ? p.y : min.y;
             min.z = p.z < min.z ? p.z : min.z;

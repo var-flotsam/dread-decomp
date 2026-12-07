@@ -36,7 +36,7 @@ static inline void Expand(CVector2D* min, CVector2D* max, f32 x, f32 y) {
 }
 
 bool fn_71002b3ccc(UnkNavCellSet_l2b3ccc* self, UnkNavMesh* mesh, u32 max_vertices, CVector2D* min,
-                   CVector2D* max, CRntVector<UnkVec3f>* vertices, CRntVector<u16>* indices) {
+                   CVector2D* max, CRntVector<base::math::CVector3D>* vertices, CRntVector<u16>* indices) {
     *min = CVector2D{3.4028235e38f, 3.4028235e38f};
     *max = CVector2D{-3.4028235e38f, -3.4028235e38f};
     for (u16 c = 0; c < self->cell_count; ++c) {
@@ -54,7 +54,7 @@ bool fn_71002b3ccc(UnkNavCellSet_l2b3ccc* self, UnkNavMesh* mesh, u32 max_vertic
             max->x = v.x;
         if (max->y < v.y)
             max->y = v.y;
-        vertices->EmplaceBack(UnkVec3f(v.x, v.y, 0.0f));
+        vertices->EmplaceBack(base::math::CVector3D(v.x, v.y, 0.0f));
         if (vertices->count >= max_vertices)
             return false;
         u16 first = vertices->count - 1;
@@ -64,11 +64,11 @@ bool fn_71002b3ccc(UnkNavCellSet_l2b3ccc* self, UnkNavMesh* mesh, u32 max_vertic
             UnkNavMeshSideSegment prev = GetSide(cell, i - 1);
             UnkNavMeshSideSegment side = GetSide(cell, i);
             Expand(min, max, side.start.x, side.start.y);
-            vertices->EmplaceBack(UnkVec3f(side.start.x, side.start.y, 0.0f));
+            vertices->EmplaceBack(base::math::CVector3D(side.start.x, side.start.y, 0.0f));
             if (vertices->count >= max_vertices)
                 return false;
             Expand(min, max, side.end.x, side.end.y);
-            vertices->EmplaceBack(UnkVec3f(side.end.x, side.end.y, 0.0f));
+            vertices->EmplaceBack(base::math::CVector3D(side.end.x, side.end.y, 0.0f));
             if (vertices->count >= max_vertices)
                 return false;
             indices->PushBack(first);

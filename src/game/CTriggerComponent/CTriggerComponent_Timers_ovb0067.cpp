@@ -37,7 +37,7 @@ struct UnkTriggerTimer_ovb0067 {
 struct UnkTriggerUpdate_ovb0067 {
     u8 pad_0x0[0x240];
     bool has_player;                    // 0x240
-    UnkVec3f player_pos;                // 0x244
+    base::math::CVector3D player_pos;                // 0x244
     UnkTriggerTimer_ovb0067** timers;   // 0x250
     u32 timer_count;                    // 0x258
 };
@@ -64,7 +64,7 @@ __attribute__((always_inline)) static inline void UpdateTimers(UnkTriggerUpdate_
         reinterpret_cast<UnkTriggerPlayerPos_ovb0067*>(fn_7100dec788(g_unk_7101d47310));
     if (player) {
         self->has_player = true;
-        self->player_pos = UnkVec3f(player->x, player->y, player->z);
+        self->player_pos = base::math::CVector3D(player->x, player->y, player->z);
     } else {
         self->has_player = false;
     }

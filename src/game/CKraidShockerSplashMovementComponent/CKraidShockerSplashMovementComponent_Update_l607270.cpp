@@ -73,7 +73,7 @@ static inline void FaceAlongVelocity(UnkSplashMovement_l607270* self) {
     f32 y = self->vy * inv;
     UnkSplashOwner_l607270* owner = self->owner;
     f32 angle = atan2f(y, x) + 3.1415927f;
-    owner->transform.SetAngle(UnkVec3f(0.0f, 0.0f, angle));
+    owner->transform.SetAngle(base::math::CVector3D(0.0f, 0.0f, angle));
     s32 mode = 2;
     owner->vf_0x118(&owner->transform, &mode);
     owner->field_0x3c0 = true;
@@ -100,8 +100,8 @@ void fn_7100607270(UnkSplashMovement_l607270* self, f32 dt) {
         CColor4F color(1.0f, 1.0f, 1.0f, t <= 0.0f ? 0.0f : t);
         f32 eased = fn_7100076020(t, "2");
 
-        UnkVec3f pos = self->right->actor->transform.GetTranslation();
-        UnkVec3f fxPos(pos.x + 50.0f, pos.y + 0.0f, pos.z + 0.0f);
+        base::math::CVector3D pos = self->right->actor->transform.GetTranslation();
+        base::math::CVector3D fxPos(pos.x + 50.0f, pos.y + 0.0f, pos.z + 0.0f);
         fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(rightFx), &fxPos);
         fn_7100146e60(rightFx, true);
         f32 leftX = pos.x - 50.0f;
@@ -111,7 +111,7 @@ void fn_7100607270(UnkSplashMovement_l607270* self, f32 dt) {
         fn_71001c2a2c(reinterpret_cast<UnkSlots*>(leftBeam->field_0x160), 0, &color, 0);
 
         pos = self->left->actor->transform.GetTranslation();
-        fxPos = UnkVec3f(pos.x - 50.0f, pos.y, pos.z);
+        fxPos = base::math::CVector3D(pos.x - 50.0f, pos.y, pos.z);
         fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(leftFx), &fxPos);
         fn_7100146e60(leftFx, true);
         pos.x = pos.x + 50.0f - offset;

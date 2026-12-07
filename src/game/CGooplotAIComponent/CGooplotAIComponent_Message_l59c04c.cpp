@@ -55,10 +55,10 @@ struct UnkGooplotAI_l59c04c {
     bool field_0x14871;
     u8 pad_0x14872;
     bool field_0x14873;
-    UnkVec3f angle;  // 0x14874
-    UnkVec3f pos;  // 0x14880
+    base::math::CVector3D angle;  // 0x14874
+    base::math::CVector3D pos;  // 0x14880
     u8 pad_0x1488c[0x1489c - 0x1488c];
-    UnkVec3f saved_pos;  // 0x1489c
+    base::math::CVector3D saved_pos;  // 0x1489c
     f32 saved_heading;  // 0x148a8
     s32 hits;  // 0x148ac
 };

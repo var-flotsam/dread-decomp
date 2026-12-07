@@ -62,7 +62,7 @@ public:
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual UnkVec3f vf_0x188();
+    virtual base::math::CVector3D vf_0x188();
 };
 
 // The owner: a 3x4 transform at +0x38 whose translation is read.
@@ -103,7 +103,7 @@ static inline f32 Dot(const base::math::CVector3D& a, const base::math::CVector3
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline base::math::CVector3D Sub(const UnkVec3f& a, const UnkOwner_l97be9c* b) {
+static inline base::math::CVector3D Sub(const base::math::CVector3D& a, const UnkOwner_l97be9c* b) {
     base::math::CVector3D r;
     r.x = a.x - b->x;
     r.y = a.y - b->y;

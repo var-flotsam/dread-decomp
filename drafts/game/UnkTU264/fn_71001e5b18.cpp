@@ -77,11 +77,11 @@ static inline void Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz, f32& x,
     z = ax * by - ay * bx;
 }
 
-static inline UnkVec3f operator*(const UnkMat4f& m, const UnkVec3f& v) {
+static inline base::math::CVector3D operator*(const UnkMat4f& m, const base::math::CVector3D& v) {
     return TransformPointByMatrixWithPerspectiveDivide(&m, &v);
 }
 
-void fn_71001e5b18(UnkShadowFit_l1e5b18* self, UnkShadowFocus_l1e5b18* focus, UnkVec3f* outPos, f32* outNear,
+void fn_71001e5b18(UnkShadowFit_l1e5b18* self, UnkShadowFocus_l1e5b18* focus, base::math::CVector3D* outPos, f32* outNear,
                    f32* outFar, f32* outWidth, f32* outHeight) {
     UnkShadowLight_l1e5b18* light = self->holder->light;
 
@@ -148,15 +148,15 @@ void fn_71001e5b18(UnkShadowFit_l1e5b18* self, UnkShadowFocus_l1e5b18* focus, Un
     f32 left = focusX + -2000.0f;
     f32 top = focusY + 500.0f;
     f32 bottom = focusY + -500.0f;
-    UnkVec3f corners[8];
-    corners[0] = view * UnkVec3f(right, top, 500.0f);
-    corners[1] = view * UnkVec3f(right, top, -1000.0f);
-    corners[2] = view * UnkVec3f(right, bottom, 500.0f);
-    corners[3] = view * UnkVec3f(right, bottom, -1000.0f);
-    corners[4] = view * UnkVec3f(left, top, 500.0f);
-    corners[5] = view * UnkVec3f(left, top, -1000.0f);
-    corners[6] = view * UnkVec3f(left, bottom, 500.0f);
-    corners[7] = view * UnkVec3f(left, bottom, -1000.0f);
+    base::math::CVector3D corners[8];
+    corners[0] = view * base::math::CVector3D(right, top, 500.0f);
+    corners[1] = view * base::math::CVector3D(right, top, -1000.0f);
+    corners[2] = view * base::math::CVector3D(right, bottom, 500.0f);
+    corners[3] = view * base::math::CVector3D(right, bottom, -1000.0f);
+    corners[4] = view * base::math::CVector3D(left, top, 500.0f);
+    corners[5] = view * base::math::CVector3D(left, top, -1000.0f);
+    corners[6] = view * base::math::CVector3D(left, bottom, 500.0f);
+    corners[7] = view * base::math::CVector3D(left, bottom, -1000.0f);
 
     f32 maxX = -FLT_MAX, maxY = -FLT_MAX, maxZ = -FLT_MAX;
     f32 minX = FLT_MAX, minY = FLT_MAX, minZ = FLT_MAX;

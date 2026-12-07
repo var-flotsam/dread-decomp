@@ -10,7 +10,7 @@
 struct UnkGeneratorTarget_ovb0120;
 
 void fn_710116c5dc(void* target, void* object);
-bool fn_710116c128(UnkGeneratorTarget_ovb0120* self, const UnkVec3f* offset, const UnkVec3f* angle, bool flag);
+bool fn_710116c128(UnkGeneratorTarget_ovb0120* self, const base::math::CVector3D* offset, const base::math::CVector3D* angle, bool flag);
 extern UnkPropertyEx<> g_unk_7172a0a5e8;
 
 namespace unk_static_init {

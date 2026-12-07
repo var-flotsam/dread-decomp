@@ -34,8 +34,8 @@ struct UnkBox;
 struct UnkPathNode_l381e60 {
     void** vtable;
 
-    const UnkVec3f& vf_0x18() {
-        return reinterpret_cast<const UnkVec3f& (*)(UnkPathNode_l381e60*)>(vtable[0x18 / 8])(this);
+    const base::math::CVector3D& vf_0x18() {
+        return reinterpret_cast<const base::math::CVector3D& (*)(UnkPathNode_l381e60*)>(vtable[0x18 / 8])(this);
     }
 };
 
@@ -47,7 +47,7 @@ struct UnkPath_l381e60 {
         return reinterpret_cast<UnkPathNode_l381e60* (*)(UnkPath_l381e60*, s32)>(vtable[0x30 / 8])(this, index);
     }
 
-    const UnkVec3f& Point(s32 index) { return vf_0x30(index)->vf_0x18(); }
+    const base::math::CVector3D& Point(s32 index) { return vf_0x30(index)->vf_0x18(); }
 };
 
 struct UnkPathSource_l381e60 {
@@ -75,7 +75,7 @@ struct UnkCollisionHit_l381e60 {
     base::UnkRefPtrMember object;
     base::UnkRefPtrMember field_0x8;
     s32 id;
-    UnkVec3f point;
+    base::math::CVector3D point;
     UnkHitVec_l381e60 field_0x20;
     UnkHitVec_l381e60 normal;
     u32 field_0x38;
@@ -92,10 +92,10 @@ struct UnkSegmentHitQuery_l381e60 {
     UnkCollisionHit_l381e60 hit;
     bool field_0x50;
     u32 field_0x54;
-    UnkVec3f origin;
+    base::math::CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkSegmentHitQuery_l381e60(const UnkVec3f& o) {
+    explicit UnkSegmentHitQuery_l381e60(const base::math::CVector3D& o) {
         vtable = g_unk_7101a20fa8 + 2;
         field_0x50 = false;
         origin.x = o.x;
@@ -127,9 +127,9 @@ struct UnkHitSegment_l381e60 {
 // CAIGotoPointNavigationState::SPointTarget: a point to go to.
 struct UnkPointTarget_l381e60 {
     void** vtable;
-    UnkVec3f point;
+    base::math::CVector3D point;
 
-    explicit UnkPointTarget_l381e60(const UnkVec3f& p) {
+    explicit UnkPointTarget_l381e60(const base::math::CVector3D& p) {
         vtable = g_unk_7101a25b60 + 2;
         point = p;
     }
@@ -229,10 +229,10 @@ void fn_7100381e60(UnkGoToWallFrontPathAction_l381e60* self) {
 
     auto* holder = reinterpret_cast<UnkPathHolder_l381e60*>(fn_7100382150(link->actor));
     UnkPath_l381e60* path = holder->source.vf_0x30(0);
-    const UnkVec3f& last = path->Point(path->vf_0x28() - 1);
+    const base::math::CVector3D& last = path->Point(path->vf_0x28() - 1);
     f32 last_x = last.x;
     f32 last_y = last.y;
-    UnkVec3f from = path->Point(path->vf_0x28() - 2);
+    base::math::CVector3D from = path->Point(path->vf_0x28() - 2);
 
     // From the second-to-last point to 1000 units past the last one along the owner's facing.
     const UnkMatrix44& m = fn_710002614c(&self->actor->transform);
@@ -245,7 +245,7 @@ void fn_7100381e60(UnkGoToWallFrontPathAction_l381e60* self) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     if (fn_7100d5c518(tree, 1, reinterpret_cast<const UnkBox*>(&segment), &query, 2) && self->actor &&
         self->actor->ai) {
-        UnkVec3f point = query.hit.point;
+        base::math::CVector3D point = query.hit.point;
         if (UnkNavigation* navigation = fn_71010fccf8(reinterpret_cast<UnkAIComponent*>(self->actor->ai))) {
             UnkGoToParams_l381e60 params;
             UnkPointTarget_l381e60 target(point);

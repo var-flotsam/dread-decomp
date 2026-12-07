@@ -16,9 +16,9 @@ extern template UnkElem_71001b46ec& base::global::CRntVector<UnkElem_71001b46ec>
 
 struct UnkSampled_71001b46ec {
     u8 pad_0x0[0xac];
-    UnkVec3f position;
+    base::math::CVector3D position;
     u8 pad_0xb8[0x18];
-    UnkVec3f direction;
+    base::math::CVector3D direction;
     f32 field_0xdc;
     f32 field_0xe0;
 };
@@ -40,7 +40,7 @@ struct UnkSampler_71001b46ec {
 };
 static_assert(__builtin_offsetof(UnkSampler_71001b46ec, count) == 0xb8, "");
 
-void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, UnkVec3f* position, UnkVec3f* direction, f32* a,
+void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, base::math::CVector3D* position, base::math::CVector3D* direction, f32* a,
                    f32* b, f32 t) {
     if (index < self->count) {
         UnkElem_71001b46ec& e = self->entries.GrowAt(index);

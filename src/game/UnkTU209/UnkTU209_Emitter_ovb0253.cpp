@@ -19,9 +19,9 @@ struct UnkEmitterParams_b0253 {
     f32 field_0x14;  // 0x14
     f32 field_0x18;  // 0x18
     f32 field_0x1c;  // 0x1c
-    UnkVec3f translation;  // 0x20
-    UnkVec3f angle;        // 0x2c
-    UnkVec3f field_0x38;   // 0x38
+    base::math::CVector3D translation;  // 0x20
+    base::math::CVector3D angle;        // 0x2c
+    base::math::CVector3D field_0x38;   // 0x38
 };
 static_assert(sizeof(UnkEmitterParams_b0253) == 0x44, "UnkEmitterParams_b0253 layout");
 
@@ -33,8 +33,8 @@ struct UnkEmitter_b0253 {
     f32 field_0x14;  // 0x14
     f32 field_0x18;  // 0x18
     UnkMatrix44 matrix;  // 0x1c
-    UnkVec3f translation;  // 0x5c
-    UnkVec3f field_0x68;   // 0x68
+    base::math::CVector3D translation;  // 0x5c
+    base::math::CVector3D field_0x68;   // 0x68
     f32 start;       // 0x74
     f32 duration;    // 0x78
     f32 field_0x7c;  // 0x7c
@@ -53,7 +53,7 @@ void fn_710016e03c(UnkEmitter_b0253* self, UnkEmitterOwner_b0253* owner, const U
     self->time = 0.0f;
     self->field_0x14 = params->duration;
     self->field_0x18 = 0.0f;
-    new (&self->matrix) UnkMatrix44(fn_71000791a8(params->translation, params->angle, UnkVec3f(1.0f, 1.0f, 1.0f)));
+    new (&self->matrix) UnkMatrix44(fn_71000791a8(params->translation, params->angle, base::math::CVector3D(1.0f, 1.0f, 1.0f)));
     self->translation = params->translation;
     self->field_0x68 = params->field_0x38;
     self->start = params->start;

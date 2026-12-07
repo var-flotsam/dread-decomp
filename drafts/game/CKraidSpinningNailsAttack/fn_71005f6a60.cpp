@@ -82,8 +82,8 @@ struct UnkKraidNailEntry_l5f6a60 {
 struct UnkKraidNail_l5f6a60 {
     void** vtable;
 
-    void SetPosition(const UnkVec3f* position, bool flag) {
-        reinterpret_cast<void (*)(UnkKraidNail_l5f6a60*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(
+    void SetPosition(const base::math::CVector3D* position, bool flag) {
+        reinterpret_cast<void (*)(UnkKraidNail_l5f6a60*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(
             this, position, flag);
     }
 };
@@ -104,7 +104,7 @@ struct UnkKraidNailMovement_l5f6a60 {
     u8 pad_0x8[0x8];
     UnkKraidNailClass_l5f6a60* nail_class;  // +0x10
     u8 pad_0x18[0x40 - 0x18];
-    UnkVec3f direction;  // +0x40
+    base::math::CVector3D direction;  // +0x40
     u8 pad_0x4c[0x108 - 0x4c];
     f32 gravity;  // +0x108
     u8 pad_0x10c[0x5d4 - 0x10c];
@@ -115,7 +115,7 @@ static_assert(__builtin_offsetof(UnkKraidNailMovement_l5f6a60, speed) == 0x5d4, 
 UnkKraidNailMovement_l5f6a60* fn_71005f6f7c(UnkKraidNail_l5f6a60* nail);
 void fn_7100ac397c(UnkKraidNailMovement_l5f6a60* movement, UnkKraidOwner_l5f6a60* owner);
 void fn_7100ac64cc(UnkKraidNailMovement_l5f6a60* movement);
-UnkVec3f fn_71005fd8c0(UnkKraidAI_l5f6a60* kraid);
+base::math::CVector3D fn_71005fd8c0(UnkKraidAI_l5f6a60* kraid);
 
 struct UnkKraidNailsAttack_l5f6a60 {
     u8 pad_0x0[0x8];
@@ -125,7 +125,7 @@ struct UnkKraidNailsAttack_l5f6a60 {
 };
 
 // Aims 100 units ahead of `point`.
-static inline void AimAhead(UnkActorPosition* target, UnkVec3f point) {
+static inline void AimAhead(UnkActorPosition* target, base::math::CVector3D point) {
     target->x = point.x + 100.0f;
     target->y = point.y;
     target->z = point.z;
@@ -164,17 +164,17 @@ void fn_71005f6a60(UnkKraidNailsAttack_l5f6a60* self) {
         return;
 
     UnkKraidOwner_l5f6a60* owner = self->owner;
-    UnkVec3f position = owner->xform.GetTranslation();
+    base::math::CVector3D position = owner->xform.GetTranslation();
     UnkMatrix44 point = {};
     point.m[15] = 1.0f;
     point.m[10] = 1.0f;
     point.m[5] = 1.0f;
     point.m[0] = 1.0f;
     if (fn_71011735e8(owner->model, &launch_point, &point, 0))
-        position = UnkVec3f(point.m[3], point.m[7], point.m[11]);
+        position = base::math::CVector3D(point.m[3], point.m[7], point.m[11]);
 
     f32 angle = self->entry->angle * 3.141592653589793 / 180.0;
-    UnkVec3f dir = RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), angle);
+    base::math::CVector3D dir = RotateVec3AboutZ(base::math::CVector3D(1.0f, 0.0f, 0.0f), angle);
     if (self->owner->xform.GetMatrix().m[2] < 0.0f)
         dir.x = -dir.x;
     f32 inv = InvLengthEps(dir);

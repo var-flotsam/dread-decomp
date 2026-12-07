@@ -44,8 +44,8 @@ static inline UnkColliderResult MakeContact(u32 value) {
 }
 
 // A 2D point on the collision plane as a 3D position.
-static inline UnkVec3f ToVec3(const UnkPoint2D_d52bd0& p) {
-    return UnkVec3f(p.x, p.y, 0.0f);
+static inline base::math::CVector3D ToVec3(const UnkPoint2D_d52bd0& p) {
+    return base::math::CVector3D(p.x, p.y, 0.0f);
 }
 
 // One polygon of the collection (0x48 bytes).
@@ -61,13 +61,13 @@ static_assert(sizeof(UnkPolygon_d52bd0) == 0x48, "UnkPolygon layout");
 // What the sink receives: which polygon (index in the high half), where, and flags.
 struct UnkContactHit {
     s32 id;
-    UnkVec3f pos;
-    UnkVec3f field_0x10;
-    UnkVec3f field_0x1c;
+    base::math::CVector3D pos;
+    base::math::CVector3D field_0x10;
+    base::math::CVector3D field_0x1c;
     u32 field_0x28;
     u32 flags;
 
-    UnkContactHit(s32 id_, const UnkVec3f& pos_)
+    UnkContactHit(s32 id_, const base::math::CVector3D& pos_)
         : id(id_), pos(pos_), field_0x10(0.0f, 0.0f, 0.0f), field_0x1c(0.0f, 0.0f, 0.0f), field_0x28(0), flags(0x39) {}
     UnkContactHit(const UnkContactHit& o)
         : id(o.id), pos(o.pos), field_0x10(o.field_0x10), field_0x1c(o.field_0x1c), field_0x28(o.field_0x28),
@@ -82,20 +82,20 @@ extern char g_unk_7101aa88c0[];  // CAABoxShape2D's vtable
 // collection's polygons and the sink.
 struct UnkLocalQuery_d52bd0 {
     const void* vtable;
-    UnkVec3f offset;
+    base::math::CVector3D offset;
     u16 flags;
     const void* polygons;
     UnkContactSink* sink;
 
-    UnkLocalQuery_d52bd0(const UnkVec3f& o, u16 f, const void* p, UnkContactSink* s)
+    UnkLocalQuery_d52bd0(const base::math::CVector3D& o, u16 f, const void* p, UnkContactSink* s)
         : vtable(g_unk_7101aa8870 + 0x10), offset(o), flags(f), polygons(p), sink(s) {}
 
     // One polygon reported at `at` (moved by the query's offset and lifted to the middle of the
     // polygon's height); 1 without a sink.
-    UnkColliderResult Report(s32 id, const UnkVec3f& at, const UnkPolygon_d52bd0& poly) {
+    UnkColliderResult Report(s32 id, const base::math::CVector3D& at, const UnkPolygon_d52bd0& poly) {
         if (sink) {
             return sink->vf_0x10(
-                UnkContactHit(id, at + offset + UnkVec3f(0.0f, 0.0f, poly.height * 0.5f)));
+                UnkContactHit(id, at + offset + base::math::CVector3D(0.0f, 0.0f, poly.height * 0.5f)));
         }
         return MakeContact(1);
     }
@@ -165,14 +165,14 @@ UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
     asm("" : "+r"(options));
 
     // The box, moved to where the collection sees it.
-    const UnkVec3f pa = xa->GetTranslation();
-    const UnkVec3f pb = xb->GetTranslation();
+    const base::math::CVector3D pa = xa->GetTranslation();
+    const base::math::CVector3D pb = xb->GetTranslation();
     const f32 dx = pa.x - pb.x, dy = pa.y - pb.y;
     UnkBoxShape_d52bd0 local(*reinterpret_cast<const UnkBoxShape_d52bd0*>(b));
     local.Move(UnkPoint2D_d52bd0(-dx, -dy));
 
     // Contacts are reported around the collection's position, halfway between the two in depth.
-    UnkVec3f origin = xa->GetTranslation();
+    base::math::CVector3D origin = xa->GetTranslation();
     origin.z = (origin.z + xb->GetTranslation().z) * 0.5f;
     UnkLocalQuery_d52bd0 query(origin, options, &collection->polygons, static_cast<UnkContactSink*>(sink));
     result = fn_7100d63870(reinterpret_cast<UnkShape10*>(collection), reinterpret_cast<const UnkBox2D*>(&local.min_x),
@@ -185,13 +185,13 @@ UnkColliderResult fn_7100d52bd0(UnkShapeTester_A5_b68* self, UnkShape* a, void* 
             if (local.Contains(*poly->points)) {
                 if (!sink)
                     return MakeContact(3);
-                UnkVec3f at = ToVec3(*poly->points) + origin;
+                base::math::CVector3D at = ToVec3(*poly->points) + origin;
                 result.bits = query.Report(index << 16, at, *poly).bits | result.bits;
             } else if (collection->field_0x98 && poly->field_0x2c &&
                        fn_7100116de0(reinterpret_cast<UnkEntry*>(poly), &centre, 1, 1, 1.0f)) {
                 if (!sink)
                     return MakeContact(3);
-                UnkVec3f at = ToVec3(local.Corner()) + origin;
+                base::math::CVector3D at = ToVec3(local.Corner()) + origin;
                 result.bits = query.Report(index << 16, at, *poly).bits | result.bits;
                 break;
             }

@@ -60,8 +60,8 @@ struct UnkSamusMovement {
     u8 pad_0x5314[0x10];
     u32 field_0x5324;
     u32 field_0x5328;
-    UnkVec3f field_0x532c;  // the two leg positions (reset to g_unk_710164779c)
-    UnkVec3f field_0x5338;
+    base::math::CVector3D field_0x532c;  // the two leg positions (reset to g_unk_710164779c)
+    base::math::CVector3D field_0x5338;
     u8 pad_0x5344[0x124];
     UnkLegNode* legs[2];
 };
@@ -82,7 +82,7 @@ extern const UnkLegKeys g_unk_7172741018 __attribute__((visibility("hidden")));
 struct UnkEntity;
 struct UnkFlagged;
 void fn_71009eee34(UnkSamusMovement* self, const u64* key, bool active, bool flag);
-void fn_71009ef110(UnkSamusMovement* self, const UnkVec3f* a, const UnkVec3f* b);
+void fn_71009ef110(UnkSamusMovement* self, const base::math::CVector3D* a, const base::math::CVector3D* b);
 void fn_71009eff9c(UnkSamusMovement* self, bool flag, f32 dt);
 
 static inline bool HasTarget(const UnkSamusMovement* self) {
@@ -113,8 +113,8 @@ static inline void Identity(UnkMatrix44* m) {
 }
 
 // The translation column of a matrix.
-static inline UnkVec3f Translation(const UnkMatrix44& m) {
-    return UnkVec3f(m.m[3], m.m[7], m.m[11]);
+static inline base::math::CVector3D Translation(const UnkMatrix44& m) {
+    return base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
 // The legs' override for this frame. With the settings flag clear the timer at +0x5260 is restarted
@@ -139,8 +139,8 @@ void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
     bool facing = false;
     if (HasTarget(self)) {
         const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38));
-        f32 d = Dot(UnkVec3f(m.m[2], m.m[6], m.m[10]),
-                    UnkVec3f(self->field_0x154[0], self->field_0x154[1], self->field_0x154[2]));
+        f32 d = Dot(base::math::CVector3D(m.m[2], m.m[6], m.m[10]),
+                    base::math::CVector3D(self->field_0x154[0], self->field_0x154[1], self->field_0x154[2]));
         facing = (!(d > 0.1f)) & (d < -0.1f);
     }
     s32 mode = self->mode ? self->mode->kind : 0xf;
@@ -181,8 +181,8 @@ void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
     fn_71009eee34(self, &g_unk_7172741018.field_0x0, valid, ignore_slope);
     fn_71009eee34(self, &g_unk_7172741018.field_0x8, fn_710117b348(Anim(self), fn_7100c48a08()), ignore_slope);
     if (!fn_710002fb70(self->timer)) {
-        // The constant is a CVector3D; the fields are the same layout, copied word by word (UnkVec3f).
-        const UnkVec3f& zero = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+        // The constant is a CVector3D; the fields are the same layout, copied word by word (base::math::CVector3D).
+        const base::math::CVector3D& zero = reinterpret_cast<const base::math::CVector3D&>(g_unk_710164779c);
         self->field_0x532c = zero;
         self->field_0x5338 = zero;
     }
@@ -201,8 +201,8 @@ void fn_71009e0160(UnkSamusMovement* self, bool flag, f32 dt) {
             u64 key = self->legs[1]->field_0x10->key;
             fn_71011735e8(shape, &key, &b, 0);
         }
-        UnkVec3f pa = Translation(a);
-        UnkVec3f pb = Translation(b);
+        base::math::CVector3D pa = Translation(a);
+        base::math::CVector3D pb = Translation(b);
         f32 height = fn_7100977bec(static_cast<UnkFlagged*>(self->actor->field_0x208));
         f32 y = self->actor->field_0x54 - height;
         pa.y = y;

@@ -33,7 +33,7 @@ struct UnkLightSelf_b0187j {
 };
 
 void fn_71008ea140(UnkLightSelf_b0187j* self, const f32* from, const f32* to) {
-    fn_710020ca64(reinterpret_cast<UnkMatrixNode*>(self->owner->member), reinterpret_cast<const UnkVec3f*>(from));
+    fn_710020ca64(reinterpret_cast<UnkMatrixNode*>(self->owner->member), reinterpret_cast<const base::math::CVector3D*>(from));
     f32 dx = to[0] - from[0];
     f32 dy = to[1] - from[1];
     f32 dz = to[2] - from[2];

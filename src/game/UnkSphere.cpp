@@ -6,9 +6,9 @@
 #include "game/UnkSphere.h"
 #include "types.h"
 
-// Stores the position (word by word, as the UnkVec3f copy does) and its quantised copy: each
+// Stores the position (word by word, as the base::math::CVector3D copy does) and its quantised copy: each
 // component times ten, truncated.
-void fn_7100216978(UnkSphere* self, const UnkVec3f* position) {
+void fn_7100216978(UnkSphere* self, const base::math::CVector3D* position) {
     self->pos = *position;
     self->cell[0] = (s32)(self->pos.x * 10.0f);
     self->cell[1] = (s32)(self->pos.y * 10.0f);
@@ -36,7 +36,7 @@ static inline f32 WidenRange(f32* lo, f32* hi, f32 value) {
 }
 
 // NON_MATCHING(minor): registers only; a register copy and the first range store swap places
-void fn_71002169e0(UnkSphere* self, const UnkVec3f* point) {
+void fn_71002169e0(UnkSphere* self, const base::math::CVector3D* point) {
     f32 dx = point->x - self->pos.x;
     f32 dy = point->y - self->pos.y;
     f32 dz = point->z - self->pos.z;

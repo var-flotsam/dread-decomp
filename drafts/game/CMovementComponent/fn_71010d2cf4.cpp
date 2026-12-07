@@ -12,25 +12,25 @@
 
 void* fn_71007ea32c(void* actor);
 void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164ceb8;
+__attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164ceb8;
 
 struct UnkMovement_l0d2cf4 {
     u8 pad_0x0[0x30];
     void* owner;  // 0x30
     u8 pad_0x38[0x20];
-    UnkVec3f up;  // 0x58
+    base::math::CVector3D up;  // 0x58
 };
 
 // A column of the rotation part of a row-major matrix.
-inline UnkVec3f Column(const UnkMatrix44& m, int i) {
-    return UnkVec3f(m.m[i], m.m[4 + i], m.m[8 + i]);
+inline base::math::CVector3D Column(const UnkMatrix44& m, int i) {
+    return base::math::CVector3D(m.m[i], m.m[4 + i], m.m[8 + i]);
 }
 
-UnkVec3f fn_71010d2cf4(UnkMovement_l0d2cf4* self, const UnkVec3f* angles) {
-    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(*angles));
-    UnkVec3f up = self->up;
-    UnkVec3f forward = Column(rotation, 1);
-    UnkVec3f side = Cross(forward, up);
+base::math::CVector3D fn_71010d2cf4(UnkMovement_l0d2cf4* self, const base::math::CVector3D* angles) {
+    UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(*angles));
+    base::math::CVector3D up = self->up;
+    base::math::CVector3D forward = Column(rotation, 1);
+    base::math::CVector3D side = Cross(forward, up);
     if (!fn_71007ea32c(self->owner)) {
         f32 d = fabsf(Dot(Column(rotation, 1), self->up));
         f32 low = d - 0.001f;

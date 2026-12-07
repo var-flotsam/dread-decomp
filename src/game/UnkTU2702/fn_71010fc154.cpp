@@ -29,16 +29,16 @@ static inline const base::math::CVector2D& Pt(const UnkPathPoint_l0fc154* p) {
 }
 
 // NON_MATCHING(functional): Conditions differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkVec3f fn_71010fc154(base::reflection::ReflectedObject* component) {
+base::math::CVector3D fn_71010fc154(base::reflection::ReflectedObject* component) {
     UnkPathSelf_l0fc154* self = reinterpret_cast<UnkPathSelf_l0fc154*>(component);
     u32 count = self->count;
     u8 closed = self->closed;
     u32 segments = count - ((count != 0) & (closed == 0));
     if (segments == 0)
-        return UnkVec3f(0.0f, 0.0f, 0.0f);
+        return base::math::CVector3D(0.0f, 0.0f, 0.0f);
     UnkPathPoint_l0fc154* points = self->points;
     UnkSegment2D seg(Pt(points + (segments - 1)), Pt(closed == 0 && count != 0 ? points + segments : points));
-    UnkVec3f result;
+    base::math::CVector3D result;
     result.z = self->owner->field_0x64;
     result.x = seg.end.x;
     result.y = seg.end.y;

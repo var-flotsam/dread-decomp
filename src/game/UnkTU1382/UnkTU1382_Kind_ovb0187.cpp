@@ -3,11 +3,11 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkVec3f fn_71008e6254(const UnkVec3f* v, s32 kind) {
+base::math::CVector3D fn_71008e6254(const base::math::CVector3D* v, s32 kind) {
     if (u32(kind - 3) >= 2) {
         if (kind == 5 || kind == 2)
-            return *reinterpret_cast<const UnkVec3f*>(&g_unk_710164779c);
+            return *reinterpret_cast<const base::math::CVector3D*>(&g_unk_710164779c);
         return *v;
     }
-    return UnkVec3f(v->x, v->y, 0.0f);
+    return base::math::CVector3D(v->x, v->y, 0.0f);
 }

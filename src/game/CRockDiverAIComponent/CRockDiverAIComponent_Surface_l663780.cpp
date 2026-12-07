@@ -26,9 +26,9 @@ extern const u8 g_unk_71726fd7e0[];  // the dive effect's path id
 struct UnkFxObject_ovb0041;
 struct UnkDiveFxVtable_l663780 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -50,9 +50,9 @@ static inline UnkModelManager* ModelManager_l663780() {
 // Where the diver met the surface.
 struct UnkRockDiverHit_l663780 {
     u8 pad_0x0[0x14];
-    UnkVec3f point;  // 0x14
+    base::math::CVector3D point;  // 0x14
     u8 pad_0x20[0xc];
-    UnkVec3f normal;  // 0x2c
+    base::math::CVector3D normal;  // 0x2c
 };
 
 struct UnkRockDiverAI_l663780 {
@@ -106,9 +106,9 @@ void fn_7100663780(UnkRockDiverAI_l663780* self, UnkRockDiverHit_l663780* hit) {
     f32 pz = hit->point.z + hit->normal.z;
     f32 yaw = atan2f(hit->normal.y, hit->normal.x) + 1.57f;
     UnkModelManager* manager = ModelManager_l663780();
-    UnkVec3f position(px, py, pz);
-    UnkVec3f angles(0.0f, 0.0f, yaw);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D position(px, py, pz);
+    base::math::CVector3D angles(0.0f, 0.0f, yaw);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx_object = fn_71003b7db0(manager, g_unk_71726fd7e0, false, true);
     if (fx_object) {
         Vtable_l663780(fx_object)->set_position(fx_object, &position);

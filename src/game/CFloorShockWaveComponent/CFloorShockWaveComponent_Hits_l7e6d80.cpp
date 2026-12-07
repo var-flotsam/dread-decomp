@@ -14,9 +14,9 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkOwner;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 struct UnkShockWaveHitTest_ovb0123;
-bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner* actor, const UnkVec3f* direction, bool force);
+bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner* actor, const base::math::CVector3D* direction, bool force);
 
 struct UnkFloorShockWaveBody_l7e6d80 {
     u8 pad_0x0[0xf9];
@@ -52,7 +52,7 @@ static_assert(__builtin_offsetof(UnkFloorShockWave_l7e6d80, radius) == 0x284, "l
 inline CVector2D Minus(const CVector2D& a, const CVector2D& b) { return {a.x - b.x, a.y - b.y}; }
 inline CVector2D Plus(const CVector2D& a, const CVector2D& b) { return {a.x + b.x, a.y + b.y}; }
 
-bool fn_71007e6d80(UnkFloorShockWave_l7e6d80* self, UnkOwner* target, const UnkVec3f* direction, bool force) {
+bool fn_71007e6d80(UnkFloorShockWave_l7e6d80* self, UnkOwner* target, const base::math::CVector3D* direction, bool force) {
     bool hit = CShockWaveComponent_CanHitActor(reinterpret_cast<UnkShockWaveHitTest_ovb0123*>(self), target, direction, force);
     UnkFloorShockWaveActor_l7e6d80* actor = reinterpret_cast<UnkFloorShockWaveActor_l7e6d80*>(target);
     if (actor && actor->body) {

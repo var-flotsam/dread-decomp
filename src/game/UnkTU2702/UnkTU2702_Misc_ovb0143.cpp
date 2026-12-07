@@ -57,15 +57,15 @@ struct UnkVecSelf_b0143 {
 
 struct UnkVecSource_b0143 {
     void** vtable;
-    UnkVec3f vf_0x370() { return reinterpret_cast<UnkVec3f (*)(UnkVecSource_b0143*)>(vtable[0x370 / 8])(this); }
+    base::math::CVector3D vf_0x370() { return reinterpret_cast<base::math::CVector3D (*)(UnkVecSource_b0143*)>(vtable[0x370 / 8])(this); }
 };
 
-UnkVec3f fn_710110f1c8(UnkVecSelf_b0143* self) {
+base::math::CVector3D fn_710110f1c8(UnkVecSelf_b0143* self) {
     UnkVecOwner_b0143* owner = self->owner;
     if (owner->field_0x218)
         return static_cast<UnkVecSource_b0143*>(owner->field_0x218)->vf_0x370();
     const UnkMatrix44& m = fn_710002614c(&owner->xform);
-    return UnkVec3f(m.m[2], m.m[6], m.m[10]);
+    return base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
 }
 
 

@@ -7,7 +7,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-static inline UnkMatrix44 Translation(UnkVec3f t) {
+static inline UnkMatrix44 Translation(base::math::CVector3D t) {
     UnkMatrix44 r;
     for (int i = 0; i < 16; i++) r.m[i] = 0.0f;
     r.m[15] = 1.0f;
@@ -20,7 +20,7 @@ static inline UnkMatrix44 Translation(UnkVec3f t) {
     return r;
 }
 
-static inline UnkMatrix44 Rotation(const UnkVec3f& angle) {
+static inline UnkMatrix44 Rotation(const base::math::CVector3D& angle) {
     f32 a = angle.x, b = angle.y, c = angle.z;
     f32 m0, m1, m2, m4, m5, m6, m8, m9, m10;
     if (fabsf(a) > 0.0001f || fabsf(b) > 0.0001f || fabsf(c) > 0.0001f) {
@@ -72,7 +72,7 @@ static inline UnkMatrix44 Rotation(const UnkVec3f& angle) {
     return r;
 }
 
-static inline UnkMatrix44 Scaling(const UnkVec3f& s) {
+static inline UnkMatrix44 Scaling(const base::math::CVector3D& s) {
     UnkMatrix44 r;
     for (int i = 0; i < 16; i++) r.m[i] = 0.0f;
     r.m[0] = s.x;
@@ -83,6 +83,6 @@ static inline UnkMatrix44 Scaling(const UnkVec3f& s) {
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-UnkMatrix44 fn_71000791a8(const UnkVec3f& translation, const UnkVec3f& angle, const UnkVec3f& scale) {
+UnkMatrix44 fn_71000791a8(const base::math::CVector3D& translation, const base::math::CVector3D& angle, const base::math::CVector3D& scale) {
     return fn_71000127c8(fn_71000127c8(Translation(translation), Rotation(angle)), Scaling(scale));
 }

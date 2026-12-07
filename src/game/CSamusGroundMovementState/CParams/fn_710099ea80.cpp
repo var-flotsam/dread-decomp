@@ -41,7 +41,7 @@ struct UnkShape2DVtbl_l99ea80 {
     void* pad_0x0[3];
     u32 (*GetType)(UnkShape2D_l99ea80* self);  // vf_0x18
     void* pad_0x20[9];
-    UnkVec3f (*vf_0x68)(UnkShape2D_l99ea80* self);  // the shape's centre offset
+    base::math::CVector3D (*vf_0x68)(UnkShape2D_l99ea80* self);  // the shape's centre offset
     void* pad_0x70[2];
     void (*vf_0x80)(UnkShape2D_l99ea80* self);  // refreshes what the shape derives from its size
 };
@@ -77,9 +77,9 @@ struct UnkGroundMovementVtbl_l99ea80 {
 struct UnkGroundMovement_l99ea80 {
     const UnkGroundMovementVtbl_l99ea80* vtbl;
     u8 pad_0x8[0x38];
-    UnkVec3f dir;  // 0x40
+    base::math::CVector3D dir;  // 0x40
     u8 pad_0x4c[0xc];
-    UnkVec3f normal;  // 0x58
+    base::math::CVector3D normal;  // 0x58
     u8 pad_0x64[0x368];
     u32 mask;  // 0x3cc
 };
@@ -100,18 +100,18 @@ struct UnkGroundState_l99ea80 {
     UnkGroundMovement_l99ea80* movement;
 };
 
-static inline UnkVec3f operator+(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::CVector3D operator+(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-static inline UnkVec3f operator*(f32 s, const UnkVec3f& v) {
-    return UnkVec3f(s * v.x, s * v.y, s * v.z);
+static inline base::math::CVector3D operator*(f32 s, const base::math::CVector3D& v) {
+    return base::math::CVector3D(s * v.x, s * v.y, s * v.z);
 }
-static inline UnkVec3f operator*(const UnkVec3f& v, f32 s) {
-    return UnkVec3f(v.x * s, v.y * s, v.z * s);
+static inline base::math::CVector3D operator*(const base::math::CVector3D& v, f32 s) {
+    return base::math::CVector3D(v.x * s, v.y * s, v.z * s);
 }
 
 // The x and y of a 3D vector.
-static inline void Project(base::math::CVector2D* out, const UnkVec3f& v) {
+static inline void Project(base::math::CVector2D* out, const base::math::CVector3D& v) {
     fn_710007b430(out, reinterpret_cast<const base::math::CVector3D*>(&v));
 }
 
@@ -122,10 +122,10 @@ bool fn_710099ea80(UnkGroundState_l99ea80* self) {
         return false;
 
     UnkGroundMovement_l99ea80* movement = self->movement;
-    const UnkVec3f& dir = movement->dir;
+    const base::math::CVector3D& dir = movement->dir;
     if (dir.x + 0.1f >= 0.0f && dir.x - 0.1f <= 0.0f)
         return false;
-    const UnkVec3f& normal = movement->normal;
+    const base::math::CVector3D& normal = movement->normal;
     if (dir.x * normal.x + dir.y * normal.y + dir.z * normal.z < 0.0f && fn_71009e1310(movement))
         return false;
 
@@ -149,13 +149,13 @@ bool fn_710099ea80(UnkGroundState_l99ea80* self) {
     fn_7100d60184(&capsule, 0.999f);
 
     UnkGroundOwner_l99ea80* owner = self->owner;
-    UnkVec3f origin = UnkVec3f(owner->x, owner->y, owner->z) + shape->vtbl->vf_0x68(shape);
+    base::math::CVector3D origin = base::math::CVector3D(owner->x, owner->y, owner->z) + shape->vtbl->vf_0x68(shape);
     f32 step = tunable.field_0x48;
     {
         // Clear ahead at the movement's height.
         u32 mask = self->movement->mask;
         UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(origin);
-        UnkVec3f delta = step * dir;
+        base::math::CVector3D delta = step * dir;
         base::math::CVector2D delta2d;
         Project(&delta2d, delta);
         if (SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(&capsule), reinterpret_cast<const UnkMtx44*>(&xf),
@@ -163,7 +163,7 @@ bool fn_710099ea80(UnkGroundState_l99ea80* self) {
             return false;
     }
     // Nothing right below the end of that sweep.
-    UnkVec3f ahead = step * dir + origin + UnkVec3f(0.0f, -100.0f, 0.0f);
+    base::math::CVector3D ahead = step * dir + origin + base::math::CVector3D(0.0f, -100.0f, 0.0f);
     {
         u32 mask = self->movement->mask;
         UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(ahead);
@@ -175,7 +175,7 @@ bool fn_710099ea80(UnkGroundState_l99ea80* self) {
         // Clear further ahead from there.
         u32 mask = self->movement->mask;
         UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(ahead);
-        UnkVec3f delta = dir * 100.0f;
+        base::math::CVector3D delta = dir * 100.0f;
         base::math::CVector2D delta2d;
         Project(&delta2d, delta);
         if (SweepShapeAgainstCollisionTree(tree, mask, reinterpret_cast<UnkShape*>(&capsule), reinterpret_cast<const UnkMtx44*>(&xf),
@@ -183,7 +183,7 @@ bool fn_710099ea80(UnkGroundState_l99ea80* self) {
             return false;
     }
     // And ground below the far end.
-    UnkVec3f below = dir * 100.0f + ahead + UnkVec3f(0.0f, -10.0f, 0.0f);
+    base::math::CVector3D below = dir * 100.0f + ahead + base::math::CVector3D(0.0f, -10.0f, 0.0f);
     u32 mask = self->movement->mask;
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(below);
     if (!QueryCollisionTreeForTransformedShapeOverlaps(tree, mask, reinterpret_cast<UnkShape*>(&capsule), reinterpret_cast<const UnkMtx44*>(&xf),

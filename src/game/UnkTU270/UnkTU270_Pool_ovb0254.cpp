@@ -33,13 +33,13 @@ struct UnkTreeNode_ovb0254 {
         UnkPoolBox* box = Box();
         {
             UnkPoolBox* source = other.Box();
-            UnkVec3f min = source->GetMin();
-            UnkVec3f max = source->GetMax();
+            base::math::CVector3D min = source->GetMin();
+            base::math::CVector3D max = source->GetMax();
             fn_7100215dcc(box, &min, &max);
         }
         *reinterpret_cast<const char**>(box) = g_unk_7101a20090 + 0x10;
-        UnkVec3f min = box->GetMin();
-        UnkVec3f max = box->GetMax();
+        base::math::CVector3D min = box->GetMin();
+        base::math::CVector3D max = box->GetMax();
         cellMin[0] = (s32)(min.x * 10.0f);
         cellMin[1] = (s32)(min.y * 10.0f);
         cellMin[2] = (s32)(min.z * 10.0f);
@@ -161,13 +161,13 @@ void fn_71001ec680(base::global::CRntVector<UnkTreeNode_ovb0254>* self, u32 n) {
 
 void fn_7100215dac(UnkPoolBox* self);                                  // its default constructor
 struct UnkBounded;
-UnkVec3f fn_7100215ef4(UnkPoolBox* self);                              // its centre
-UnkVec3f fn_7100215e38(UnkPoolBox* self);                              // its size
+base::math::CVector3D fn_7100215ef4(UnkPoolBox* self);                              // its centre
+base::math::CVector3D fn_7100215e38(UnkPoolBox* self);                              // its size
 
 // A node whose bounds are eight points.
 struct UnkBoundsNode {
     u8 unk_0x0[0xa4];
-    UnkVec3f points[8];  // 0xa4
+    base::math::CVector3D points[8];  // 0xa4
 };
 
 // Sets the sphere to the one around every point of every node in the list (the first parameter is unused).
@@ -183,11 +183,11 @@ void fn_71001eb6b4(void*, UnkBoundsList* list, UnkSphere* sphere) {
             ExtendBoundingBoxToContainPoint(reinterpret_cast<UnkBounded*>(box), &node->points[k]);
     }
     {
-        UnkVec3f centre = fn_7100215ef4(box);
+        base::math::CVector3D centre = fn_7100215ef4(box);
         fn_7100216978(sphere, &centre);
     }
     {
-        UnkVec3f size = fn_7100215e38(box);
+        base::math::CVector3D size = fn_7100215e38(box);
         fn_710021693c(sphere, __builtin_sqrtf(size.x * size.x + size.y * size.y + size.z * size.z) * 0.5f);
     }
     fn_7100215e1c(box);

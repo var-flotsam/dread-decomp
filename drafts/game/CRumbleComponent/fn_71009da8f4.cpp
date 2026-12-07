@@ -175,7 +175,7 @@ UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* component, const UnkHyp
     if (!fn_710007453c(RumbleManager()))
         return reinterpret_cast<const UnkHyperBeamEffectHandle&>(g_unk_7101d586c0);
 
-    UnkVec3f point(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D point(0.0f, 0.0f, 0.0f);
     bool found = false;
     // The name gives a point of its own when it is set and is neither of two ids of the table.
     if (name->data != &g_string_pool->empty) {
@@ -187,7 +187,7 @@ UnkHyperBeamEffectHandle fn_71009da8f4(CRumbleComponent* component, const UnkHyp
     }
     if (!found) {
         UnkRumbleOwner_l9da8f4* owner = self->owner;
-        point = UnkVec3f(owner->x, owner->y, owner->z);
+        point = base::math::CVector3D(owner->x, owner->y, owner->z);
     }
 
     UnkHandle handle = fn_7100074354(RumbleManager(), reinterpret_cast<const UnkRumbleParams*>(params));

@@ -44,12 +44,12 @@ struct UnkHypersparkAttack_ovb0023 {
     f32 field_0x70;
 };
 
-void CChozoCommanderHypersparkAttack_GetDirection(UnkHypersparkAttack_ovb0023* self, UnkVec3f* out) {
+void CChozoCommanderHypersparkAttack_GetDirection(UnkHypersparkAttack_ovb0023* self, base::math::CVector3D* out) {
     if ((self->field_0x58 | 2) == 3) {
-        *out = UnkVec3f(0.0f, 1.0f, 0.0f);
+        *out = base::math::CVector3D(0.0f, 1.0f, 0.0f);
     } else {
         const UnkMatrix44& m = self->owner->xform.GetMatrix();
-        *out = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+        *out = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     }
 }
 

@@ -5,6 +5,6 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 struct UnkXformHolder_0x84;
-void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const UnkVec3f* v);
+void SetXformTranslationFacingNewPosition(UnkXformHolder_0x84* self, const base::math::CVector3D* v);

@@ -4,10 +4,10 @@
 // copy of the new scale to the target (fn_71001c1f9c).
 #include "game/UnkXformNode.h"
 
-void SetScaleRescalingSphereAndHolderMatrix(UnkXformTarget* target, const UnkVec3f* scale);
+void SetScaleRescalingSphereAndHolderMatrix(UnkXformTarget* target, const base::math::CVector3D* scale);
 
-void fn_710020d33c(UnkXformNode* self, const UnkVec3f* v) {
-    UnkVec3f cur = self->GetScale();
+void fn_710020d33c(UnkXformNode* self, const base::math::CVector3D* v) {
+    base::math::CVector3D cur = self->GetScale();
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         self->dirty_0xfa = 1;
         if ((self->flags_0x70 & 0xa) == 8) {
@@ -17,7 +17,7 @@ void fn_710020d33c(UnkXformNode* self, const UnkVec3f* v) {
         self->scale_0x64 = *v;
         UnkXformTarget* target = self->target_0x108;
         self->flags_0x70 = (self->flags_0x70 & ~0xcu) | 4;
-        UnkVec3f scale = self->scale_0x64;
+        base::math::CVector3D scale = self->scale_0x64;
         SetScaleRescalingSphereAndHolderMatrix(target, &scale);
     }
 }

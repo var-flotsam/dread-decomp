@@ -184,8 +184,8 @@ static inline UnkActor* Sphere(UnkSentenceSphereAttack_l43a4ac* self) {
     return handle ? reinterpret_cast<UnkActor*>(handle->target) : nullptr;
 }
 
-static inline void SetRotation(UnkActor* actor, const UnkVec3f* rot, bool flag) {
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(actor->vtable[0xd8 / 8])(actor, rot, flag);
+static inline void SetRotation(UnkActor* actor, const base::math::CVector3D* rot, bool flag) {
+    reinterpret_cast<void (*)(UnkActor*, const base::math::CVector3D*, bool)>(actor->vtable[0xd8 / 8])(actor, rot, flag);
 }
 
 static inline f32 RandomRange(f32 lo, f32 hi) {
@@ -219,7 +219,7 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     fn_7100426b54(reinterpret_cast<UnkChozoCommanderAttack*>(self), 0x2376ca3f9e17e420ull, false);
     UnkActor* owner = self->owner;
     self->spawned = true;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::CVector3D pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     fn_710002614c(reinterpret_cast<const UnkMatrix44*>(owner->field_0x38));
     UnkMatrix44 hand;
     for (int i = 0; i < 16; i++)
@@ -229,14 +229,14 @@ void fn_710043a4ac(UnkSentenceSphereAttack_l43a4ac* self) {
     hand.m[5] = 1.0f;
     hand.m[0] = 1.0f;
     if (fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), &g_unk_7101649550, &hand, 0)) {
-        pos = UnkVec3f(hand.m[3], hand.m[7], hand.m[11]);
+        pos = base::math::CVector3D(hand.m[3], hand.m[7], hand.m[11]);
         fn_7100d7c990(self->owner);
     }
     pos.z = 0.0f;
     reinterpret_cast<UnkActor*>(self->sphere->target)->vf_0xd0(&pos, true);
     f32 angle = RandomRange(0.0f, 6.2831855f);
     // Taken by reference here, as the other callers do.
-    UnkVec3f rot = ((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(UnkVec3f(cosf(angle), sinf(angle), 0.0f));
+    base::math::CVector3D rot = ((base::math::CVector3D(*)(const base::math::CVector3D&))fn_710007a7f0)(base::math::CVector3D(cosf(angle), sinf(angle), 0.0f));
     SetRotation(reinterpret_cast<UnkActor*>(self->sphere->target), &rot, true);
 
     auto* logic = reinterpret_cast<UnkSphereLogic_l43a4ac*>(fn_710043abd8(Sphere(self)));

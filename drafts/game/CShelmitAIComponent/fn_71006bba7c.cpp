@@ -38,13 +38,13 @@ static inline Transform* Xform(UnkActor* actor) {
 
 // Where an actor is: its model's root node when it has one (its transform read into `m`), otherwise its
 // own translation.
-static inline UnkVec3f Position(UnkActor* actor, UnkMatrix44& m) {
-    UnkVec3f pos = Xform(actor)->GetTranslation();
+static inline base::math::CVector3D Position(UnkActor* actor, UnkMatrix44& m) {
+    base::math::CVector3D pos = Xform(actor)->GetTranslation();
     UnkCopyMatrix(&m, g_unk_7101a1a680);
     if (UnkEntity* entity = static_cast<UnkEntity*>(actor->field_0x228)) {
         u64 key = BagKey(0xd58).data->Key();
         if (fn_71011735e8(entity, &key, &m, 0))
-            pos = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+            pos = base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
     }
     return pos;
 }
@@ -60,8 +60,8 @@ void fn_71006bba7c(UnkShelmitTurnAI_l6bba7c* self, UnkWeakTarget* target) {
         return;
 
     UnkMatrix44 m;
-    UnkVec3f to = Position(other, m);
-    UnkVec3f from = Position(self->owner, m);
+    base::math::CVector3D to = Position(other, m);
+    base::math::CVector3D from = Position(self->owner, m);
     f32 dx = to.x - from.x;
     f32 dy = to.y - from.y;
     f32 dz = to.z - from.z;

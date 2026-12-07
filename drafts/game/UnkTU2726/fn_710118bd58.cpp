@@ -71,7 +71,7 @@ void fn_710118bd58(Unk1_710118bd58* self) {
     const UnkMatrix44& matrix = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(xform));
     self->field_0x268 = static_cast<f32>(Sign_710118bd58(matrix.m[2])) * 1.5707964f;
     {
-        UnkVec3f angle = xform->GetAngle();
+        base::math::CVector3D angle = xform->GetAngle();
         UnkMatrix44 rotation = fn_7100078fc8(angle);
         UnkCopyMatrix(&self->field_0x26c, rotation);
     }

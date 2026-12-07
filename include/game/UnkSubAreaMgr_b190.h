@@ -13,9 +13,9 @@ struct UnkSubAreaMgr_b190 {
     u8 pad_0x10c[0x4];
     u32 field_0x110;
     u8 pad_0x114[0x8];
-    UnkVec3f field_0x11c;
-    UnkVec3f field_0x128;
-    UnkVec3f field_0x134;
+    base::math::CVector3D field_0x11c;
+    base::math::CVector3D field_0x128;
+    base::math::CVector3D field_0x134;
     u8 pad_0x140[0x4];
     u32 field_0x144;
     UnkFollowPlayer_b190* actor;  // 0x148

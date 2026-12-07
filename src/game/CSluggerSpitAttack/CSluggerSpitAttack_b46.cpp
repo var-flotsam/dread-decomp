@@ -36,13 +36,13 @@ struct UnkSluggerSpitAttack_b46a2 {
     f32 angle;
 };
 
-void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, UnkVec3f* angles);
+void fn_71006c0e38(UnkSluggerSpitAttack_b46a2* self, bool mode, base::math::CVector3D* angles);
 
 void CSluggerSpitAttack_Update(UnkSluggerSpitAttack_b46a2* self, f32 dt) {
     fn_71003609a8(reinterpret_cast<UnkSpitAttack*>(self), dt);
     if (self->state != 2)
         return;
-    UnkVec3f angles = self->owner->xform.GetAngle();
+    base::math::CVector3D angles = self->owner->xform.GetAngle();
     fn_71006c0e38(self, 1, &angles);
     if (self->turning) {
         f32 step = dt * 3.14159274f;

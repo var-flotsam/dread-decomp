@@ -27,7 +27,7 @@ struct UnkSpitAttack {
     UnkSpitOwner* field_0x28;
     u8 pad_0x30[0xb8];
     u32 field_0xe8;
-    UnkVec3f field_0xec;  // the aim point
+    base::math::CVector3D field_0xec;  // the aim point
 };
 
 struct UnkActorTracked {
@@ -40,8 +40,8 @@ inline bool Near(f32 a, f32 b) {
     return a - 0.1f <= b && a + 0.1f >= b;
 }
 
-UnkVec3f fn_71003f1d94(UnkSpitAttack* self, bool keepOffset) {
-    UnkVec3f r = self->field_0xec;
+base::math::CVector3D fn_71003f1d94(UnkSpitAttack* self, bool keepOffset) {
+    base::math::CVector3D r = self->field_0xec;
     UnkActor* actor = self->field_0x8;
     if (!actor)
         return r;
@@ -51,7 +51,7 @@ UnkVec3f fn_71003f1d94(UnkSpitAttack* self, bool keepOffset) {
     f32 x = r.x;
     f32 y = r.y;
     if (Near(x, 0.0f) && Near(y, 0.0f) && Near(r.z, 666.0f)) {
-        r = UnkVec3f(target->field_0x44, target->field_0x54, target->field_0x64);
+        r = base::math::CVector3D(target->field_0x44, target->field_0x54, target->field_0x64);
         x = r.x;
         y = r.y;
     }
@@ -63,7 +63,7 @@ UnkVec3f fn_71003f1d94(UnkSpitAttack* self, bool keepOffset) {
             y += -50.0f;
             r.y = y;
         }
-        UnkVec3f angle = reinterpret_cast<Transform*>(target->field_0x38)->GetAngle();
+        base::math::CVector3D angle = reinterpret_cast<Transform*>(target->field_0x38)->GetAngle();
         x += angle.y > 0.0f ? 20.0f : -20.0f;
         r.x = x;
     } else if (other) {

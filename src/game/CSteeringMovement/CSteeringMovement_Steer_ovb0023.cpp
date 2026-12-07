@@ -25,12 +25,12 @@ struct UnkSteeringMovement_ovb0023 {
     u8 pad_0x8[0x28];
     UnkSteeringOwner_ovb0023* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkVec3f dir;  // 0x40
+    base::math::CVector3D dir;  // 0x40
     u8 pad_0x4c[0x7c - 0x4c];
     f32 speed;  // 0x7c
     u8 pad_0x80[0x4];
-    UnkVec3f position;  // 0x84
-    UnkVec3f angle;     // 0x90
+    base::math::CVector3D position;  // 0x84
+    base::math::CVector3D angle;     // 0x90
     u8 pad_0x9c[0x230 - 0x9c];
     f32 mass;       // 0x230
     f32 max_speed;  // 0x234
@@ -40,13 +40,13 @@ void fn_71010df408(UnkSteeringMovement_ovb0023* self) {
     f32 pitch = atan2f(-self->dir.y, sqrtf(self->dir.x * self->dir.x + self->dir.z * self->dir.z));
     f32 yaw = atan2f(self->dir.x, self->dir.z);
     UnkSteeringOwner_ovb0023* owner = self->owner;
-    owner->xform.SetAngle(UnkVec3f(pitch, yaw, 0.0f));
+    owner->xform.SetAngle(base::math::CVector3D(pitch, yaw, 0.0f));
     owner->field_0x3c0 = true;
 }
 
 struct UnkSteeringMovementV_ovb0023 {
     u8 pad_0x0[0x280];
-    UnkVec3f (*vf_0x280)(UnkSteeringMovement_ovb0023* self, f32 dt);
+    base::math::CVector3D (*vf_0x280)(UnkSteeringMovement_ovb0023* self, f32 dt);
     void (*vf_0x288)(UnkSteeringMovement_ovb0023* self, f32 dt);
     void (*vf_0x290)(UnkSteeringMovement_ovb0023* self, f32 dt);
 };
@@ -57,14 +57,14 @@ void fn_71010df1fc(UnkSteeringMovement_ovb0023* self, f32 dt) {
     self->position = owner->xform.GetTranslation();
     self->angle = owner->xform.GetAngle();
     const UnkSteeringMovementV_ovb0023* vt = *reinterpret_cast<UnkSteeringMovementV_ovb0023**>(self);
-    UnkVec3f force = vt->vf_0x280(self, dt);
+    base::math::CVector3D force = vt->vf_0x280(self, dt);
     f32 inv = 1.0f / self->mass;
     f32 ax = inv * force.x, ay = inv * force.y, az = inv * force.z;
     f32 vx = self->speed * self->dir.x, vy = self->speed * self->dir.y, vz = self->speed * self->dir.z;
     ax *= dt;
     ay *= dt;
     az *= dt;
-    UnkVec3f v;
+    base::math::CVector3D v;
     v.x = ax + vx;
     v.y = ay + vy;
     v.z = az + vz;

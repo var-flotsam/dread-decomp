@@ -27,7 +27,7 @@ UnkReflValue fn_710089ff24(void*, char* obj, UnkReflValue* const* args) {
     f32 scale = *base::reflection::refl_ArgValue<f32>(arg);
     jet->field_0xc70 = scale;
     if (UnkSteamJetNodeHolder* holder = jet->field_0xc58) {
-        UnkVec3f v(scale, scale, scale);
+        base::math::CVector3D v(scale, scale, scale);
         fn_7100208fa4(&holder->node, &v);
     }
     return base::reflection::refl_EmptyValue();

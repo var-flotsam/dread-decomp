@@ -22,11 +22,11 @@ bool fn_71001eaf3c(char* self, UnkPoolEntry* entry, Transform* x) {
         return false;
     UnkCopyMatrix(&entry->matrix, *reinterpret_cast<const UnkMatrix44*>(x->m));
     {
-        UnkVec3f t = x->GetTranslation();
+        base::math::CVector3D t = x->GetTranslation();
         fn_7100216978(&entry->sphere_0x48, &t);
     }
     {
-        UnkVec3f s = fn_7100076cec(x);
+        base::math::CVector3D s = fn_7100076cec(x);
         f32 m = s.x < s.y ? s.y : s.x;
         m = m < s.z ? s.z : m;
         fn_7100216d30(&entry->sphere_0x48, m);

@@ -13,7 +13,7 @@ struct UnkMatrix44_7100078c9c {
     f32 m[16];
 };
 
-void fn_7100d6c334(void* shape, const UnkVec3f* offset);
+void fn_7100d6c334(void* shape, const base::math::CVector3D* offset);
 
 // The slide's collision body: its kind (slot 0x18), its offset (slot 0x68) and its capsule dimensions.
 struct UnkRoomBody_l994570 {
@@ -25,8 +25,8 @@ struct UnkRoomBody_l994570 {
     u32 field_0xb4;
 
     s32 GetKind() { return reinterpret_cast<s32 (*)(UnkRoomBody_l994570*)>(vtable[0x18 / 8])(this); }
-    UnkVec3f GetOffset() {
-        return reinterpret_cast<UnkVec3f (*)(UnkRoomBody_l994570*)>(vtable[0x68 / 8])(this);
+    base::math::CVector3D GetOffset() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkRoomBody_l994570*)>(vtable[0x68 / 8])(this);
     }
 };
 
@@ -75,14 +75,14 @@ struct UnkRoomState_l994570 {
 };
 
 // Where to test: the given position, or else the owner's.
-static inline UnkVec3f QueryPosition(UnkRoomState_l994570* self, const UnkVec3f* pos) {
+static inline base::math::CVector3D QueryPosition(UnkRoomState_l994570* self, const base::math::CVector3D* pos) {
     if (pos)
         return *pos;
     return self->owner->xform.GetTranslation();
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, const UnkVec3f* pos) {
+bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, const base::math::CVector3D* pos) {
     UnkRoomCollisionObject_l994570* object = self->movement->GetCollisionObject();
     if (!object)
         return false;
@@ -96,7 +96,7 @@ bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, co
     if (!tree)
         return false;
 
-    UnkVec3f at = QueryPosition(self, pos);
+    base::math::CVector3D at = QueryPosition(self, pos);
     UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(at);
     UnkRoomCapsule_l994570 capsule;
     capsule.field_0xa8 = body->field_0xa8;
@@ -105,7 +105,7 @@ bool fn_7100994570(UnkRoomState_l994570* self, bool unused, bool skip_second, co
     capsule.field_0xb4 = body->field_0xb4;
     capsule.Update();
     fn_7100d60184(&capsule, 0.999f);
-    UnkVec3f offset = body->GetOffset();
+    base::math::CVector3D offset = body->GetOffset();
     fn_7100d6c334(&capsule, &offset);
 
     const UnkMtx44* mtx = reinterpret_cast<const UnkMtx44*>(&xf);

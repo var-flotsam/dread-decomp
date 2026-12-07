@@ -29,7 +29,7 @@ struct UnkProbePoint_l0d313c {
     UnkProbePoint_l0d313c(f32 x_, f32 y_) : x(x_), y(y_) {}
 };
 
-// Copies word by word, as UnkVec3f does.
+// Copies word by word, as base::math::CVector3D does.
 struct UnkProbeStart_l0d313c {
     f32 x, y;
     explicit UnkProbeStart_l0d313c(const UnkProbeActor_l0d313c* a) {

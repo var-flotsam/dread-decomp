@@ -79,7 +79,7 @@ struct UnkAutsniperMover_l3da7a4 {
 
 struct UnkAutsniperShape_l3da7a4 {
     void** vtable;
-    UnkVec3f vf_0x360() { return reinterpret_cast<UnkVec3f (*)(UnkAutsniperShape_l3da7a4*)>(vtable[0x360 / 8])(this); }
+    base::math::CVector3D vf_0x360() { return reinterpret_cast<base::math::CVector3D (*)(UnkAutsniperShape_l3da7a4*)>(vtable[0x360 / 8])(this); }
 };
 
 struct UnkAutsniperOwner_l3da7a4 {
@@ -149,7 +149,7 @@ void fn_71003da7a4(UnkAutsniperAI_l3da7a4* self) {
     fn_7100369650(reinterpret_cast<char*>(self));
     fn_71003daa70(self, true);
     // The shape's extent, asked for and not used.
-    UnkVec3f extent = self->owner->field_0x218->vf_0x360();
+    base::math::CVector3D extent = self->owner->field_0x218->vf_0x360();
 
     ReflectedObject* movement = self->owner->movement;
     if (movement)

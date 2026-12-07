@@ -29,7 +29,7 @@ struct UnkSampler_71001b46ec;
 struct UnkCutscene_b0181;
 struct UnkAnimCamUpdate_l0e9324;
 
-void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, UnkVec3f* position, UnkVec3f* direction, f32* a, f32* b,
+void fn_71001b46ec(UnkSampler_71001b46ec* self, u32 index, base::math::CVector3D* position, base::math::CVector3D* direction, f32* a, f32* b,
                    f32 t);
 f32 fn_7100076800(f32 t);
 f32 fn_7100076840(f32 t);
@@ -59,8 +59,8 @@ struct UnkAnimCamSourceHandle_l0e9324 {
 
 struct UnkAnimCamDef_l0e9324 {
     u8 pad_0x0[0x104];
-    UnkVec3f field_0x104;
-    UnkVec3f angle;  // 0x110
+    base::math::CVector3D field_0x104;
+    base::math::CVector3D angle;  // 0x110
 };
 
 struct UnkAnimCamOwner_l0e9324 {
@@ -88,17 +88,17 @@ struct UnkAnimCamUpdate_l0e9324 {
     u8 pad_0x0[0x18];
     UnkAnimCamOwner_l0e9324* owner;  // 0x18
     u8 pad_0x20[0x48];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
-    UnkVec3f up;   // 0x80
+    base::math::CVector3D pos;  // 0x68
+    base::math::CVector3D dir;  // 0x74
+    base::math::CVector3D up;   // 0x80
     f32 fov;       // 0x8c
     f32 field_0x90;
     f32 distance;  // 0x94
     u8 pad_0x98[0x18];
     UnkAnimCamSourceHandle_l0e9324* source;  // 0xb0
     u8 pad_0xb8[0x180];
-    UnkVec3f field_0x238;
-    UnkVec3f field_0x244;
+    base::math::CVector3D field_0x238;
+    base::math::CVector3D field_0x244;
     u8 pad_0x250[0x58];
     UnkAnimCamItem_l0e9324* item;  // 0x2a8
     u8 pad_0x2b0[0x14];
@@ -114,15 +114,15 @@ struct UnkAnimCamUpdate_l0e9324 {
     u8 pad_0x498[0x8];
     f32 field_0x4a0;
     u8 pad_0x4a4[0x4];
-    UnkVec3f offset;  // 0x4a8
+    base::math::CVector3D offset;  // 0x4a8
     u8 pad_0x4b4[0x4];
     UnkAnimCamTarget_l0e9324* target;  // 0x4b8
-    UnkVec3f angles;                   // 0x4c0
-    UnkVec3f field_0x4cc;
+    base::math::CVector3D angles;                   // 0x4c0
+    base::math::CVector3D field_0x4cc;
     u8 pad_0x4d8[0x8];
-    UnkVec3f end_pos;  // 0x4e0
-    UnkVec3f end_dir;  // 0x4ec
-    UnkVec3f end_up;   // 0x4f8
+    base::math::CVector3D end_pos;  // 0x4e0
+    base::math::CVector3D end_dir;  // 0x4ec
+    base::math::CVector3D end_up;   // 0x4f8
     f32 end_fov;       // 0x504
     f32 end_field_0x90;
     f32 end_distance;  // 0x50c
@@ -130,7 +130,7 @@ struct UnkAnimCamUpdate_l0e9324 {
     u8 pad_0x518[0x68];
     bool field_0x580;
     u8 pad_0x581[0x3];
-    UnkVec3f floor_offset;  // 0x584
+    base::math::CVector3D floor_offset;  // 0x584
     f32 field_0x590;
 };
 static_assert(__builtin_offsetof(UnkAnimCamUpdate_l0e9324, field_0x590) == 0x590, "UnkAnimCamUpdate_l0e9324 layout");
@@ -147,9 +147,9 @@ static f32 Mix(f32 from, f32 to, f32 t) {
     return from;
 }
 
-static UnkVec3f MixVec(const UnkVec3f& from, const UnkVec3f& to, f32 t) {
+static base::math::CVector3D MixVec(const base::math::CVector3D& from, const base::math::CVector3D& to, f32 t) {
     if (t < 1.0f)
-        return UnkVec3f((1.0f - t) * from.x + t * to.x, (1.0f - t) * from.y + t * to.y,
+        return base::math::CVector3D((1.0f - t) * from.x + t * to.x, (1.0f - t) * from.y + t * to.y,
                         (1.0f - t) * from.z + t * to.z);
     return to;
 }
@@ -181,16 +181,16 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
     fn_7100764388(reinterpret_cast<UnkPureFollowCameraCtrl*>(self));
     f32 blend_start = 0.0f;
     if (self->item) {
-        UnkVec3f a(0.0f, 0.0f, 0.0f);
-        UnkVec3f b(0.0f, 0.0f, 0.0f);
+        base::math::CVector3D a(0.0f, 0.0f, 0.0f);
+        base::math::CVector3D b(0.0f, 0.0f, 0.0f);
         UnkAnimCamSource_l0e9324* source = self->source->source;
         f32 field_b = source->field_0xe8;
         f32 field_a = source->field_0xe4;
         fn_71001b46ec(reinterpret_cast<UnkSampler_71001b46ec*>(self->item->sampler), self->index, &a, &b, &field_a,
                       &field_b, self->time);
         field_a = self->field_0x590 + field_a;
-        a = UnkVec3f(self->offset.x + a.x, self->offset.y + a.y, self->offset.z + a.z);
-        b = UnkVec3f(self->offset.x + b.x, self->offset.y + b.y, self->offset.z + b.z);
+        a = base::math::CVector3D(self->offset.x + a.x, self->offset.y + a.y, self->offset.z + a.z);
+        b = base::math::CVector3D(self->offset.x + b.x, self->offset.y + b.y, self->offset.z + b.z);
         UnkMatrix44 rot = fn_7100078fc8(self->angles);
         a = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &a);
         b = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &b);
@@ -214,8 +214,8 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
                             u64 key = reinterpret_cast<const CStrId*>(reinterpret_cast<u8*>(&GameManagerIdTable()) + 0xd18)
                                           ->data->Key();
                             fn_71011735e8(reinterpret_cast<UnkEntity*>(other), &key, &m, 0);
-                            self->floor_offset = UnkVec3f(m.m[3], m.m[7], m.m[11]);
-                            self->up = UnkVec3f(m.m[1], m.m[5], m.m[9]);
+                            self->floor_offset = base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
+                            self->up = base::math::CVector3D(m.m[1], m.m[5], m.m[9]);
                         }
                     } else {
                         self->field_0x580 = true;
@@ -230,27 +230,27 @@ void fn_71010e9324(UnkAnimCamUpdate_l0e9324* self) {
             }
         }
         if (add_offset) {
-            a = UnkVec3f(self->floor_offset.x + a.x, self->floor_offset.y + a.y, self->floor_offset.z + a.z);
-            b = UnkVec3f(self->floor_offset.x + b.x, self->floor_offset.y + b.y, self->floor_offset.z + b.z);
+            a = base::math::CVector3D(self->floor_offset.x + a.x, self->floor_offset.y + a.y, self->floor_offset.z + a.z);
+            b = base::math::CVector3D(self->floor_offset.x + b.x, self->floor_offset.y + b.y, self->floor_offset.z + b.z);
         }
         if (self->owner) {
             UnkMatrix44 owner_rot = fn_7100078fc8(self->owner->def->angle);
-            UnkVec3f p = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&owner_rot), &a);
+            base::math::CVector3D p = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&owner_rot), &a);
             self->pos = p;
             UnkAnimCamDef_l0e9324* def = self->owner->def;
-            self->pos = UnkVec3f(def->field_0x104.x + p.x, def->field_0x104.y + p.y, def->field_0x104.z + p.z);
+            self->pos = base::math::CVector3D(def->field_0x104.x + p.x, def->field_0x104.y + p.y, def->field_0x104.z + p.z);
         }
         self->field_0x4cc = b;
         if (UnkPlayer* player = fn_7100dec788(g_unk_7101d47310)) {
             const UnkDropCameraVec3* v = fn_7100d7c9f4(player);
-            self->field_0x244 = *reinterpret_cast<const UnkVec3f*>(v);
-            self->field_0x238 = *reinterpret_cast<const UnkVec3f*>(v);
+            self->field_0x244 = *reinterpret_cast<const base::math::CVector3D*>(v);
+            self->field_0x238 = *reinterpret_cast<const base::math::CVector3D*>(v);
         }
         f32 dx = b.x - a.x;
         f32 dz = b.z - a.z;
         f32 dy = b.y - a.y;
         f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-        self->dir = UnkVec3f(dx * inv, dy * inv, dz * inv);
+        self->dir = base::math::CVector3D(dx * inv, dy * inv, dz * inv);
         self->fov = fn_7100217e60(field_a * 180.0f / 3.14159265358979323846, fn_7100132fa0());
         self->field_0x90 = field_b;
         f32 ex = a.x - b.x;

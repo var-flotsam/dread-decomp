@@ -60,7 +60,7 @@ struct UnkSplashMovement_l5f5c3c {
     u8 pad_0x8[0x8];
     UnkSplashCharClass_l5f5c3c* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f direction;  // 0x40
+    base::math::CVector3D direction;  // 0x40
     u8 pad_0x4c[0x30];
     f32 speed;  // 0x7c
 
@@ -92,17 +92,17 @@ void fn_71005f5c3c(UnkSplashAttack_l5f5c3c* self) {
 
     // Where it starts: the splash node when the model has one, else the owner's position.
     UnkActor* owner = self->owner;
-    UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::CVector3D position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     UnkMatrix44 node = {};
     node.m[15] = 1.0f;
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;
     node.m[0] = 1.0f;
     if (fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), g_unk_710164a170, &node, 0))
-        position = UnkVec3f(node.m[3], node.m[7], node.m[11]);
+        position = base::math::CVector3D(node.m[3], node.m[7], node.m[11]);
 
     // 45 degrees up, facing the owner's way.
-    UnkVec3f direction = RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), 0.7853982f);
+    base::math::CVector3D direction = RotateVec3AboutZ(base::math::CVector3D(1.0f, 0.0f, 0.0f), 0.7853982f);
     if (fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)).m[2] < 0.0f)
         direction.x = -direction.x;
     f32 length = sqrtf(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);

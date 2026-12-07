@@ -73,8 +73,8 @@ struct UnkBallOwner_293c {
 struct UnkMorphBallStep_293c {
     u32 field_0x0;
     Transform from;  // 0x4
-    UnkVec3f field_0x60;
-    UnkVec3f field_0x6c;
+    base::math::CVector3D field_0x60;
+    base::math::CVector3D field_0x6c;
     u8 field_0x78[0xb8 - 0x78];
     Transform to;  // 0xb8
 };
@@ -119,11 +119,11 @@ struct UnkMorphBallMovement_293c {
     u8 pad_0x8[0x30 - 0x8];
     UnkBallOwner_293c* owner;  // 0x30
     u8 pad_0x38[0x84 - 0x38];
-    UnkVec3f target;  // 0x84
+    base::math::CVector3D target;  // 0x84
     u8 pad_0x90[0x1d8 - 0x90];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::CVector3D velocity;  // 0x1d8
     u8 pad_0x1e4[0x208 - 0x1e4];
-    UnkVec3f field_0x208;  // 0x208
+    base::math::CVector3D field_0x208;  // 0x208
     u8 pad_0x214[0x280 - 0x214];
     UnkMorphBallStep_293c step;  // 0x280
     u8 pad_0x394[0x2288 - 0x394];
@@ -137,11 +137,11 @@ struct UnkMorphBallMovement_293c {
     f32 field_0x265c;
 
     bool vf_0x178() { return reinterpret_cast<bool (*)(UnkMorphBallMovement_293c*)>(vtable[0x178 / 8])(this); }
-    void vf_0x190(UnkVec3f* position) {
-        reinterpret_cast<void (*)(UnkMorphBallMovement_293c*, UnkVec3f*)>(vtable[0x190 / 8])(this, position);
+    void vf_0x190(base::math::CVector3D* position) {
+        reinterpret_cast<void (*)(UnkMorphBallMovement_293c*, base::math::CVector3D*)>(vtable[0x190 / 8])(this, position);
     }
-    void vf_0x208(UnkVec3f* v) {
-        reinterpret_cast<void (*)(UnkMorphBallMovement_293c*, UnkVec3f*)>(vtable[0x208 / 8])(this, v);
+    void vf_0x208(base::math::CVector3D* v) {
+        reinterpret_cast<void (*)(UnkMorphBallMovement_293c*, base::math::CVector3D*)>(vtable[0x208 / 8])(this, v);
     }
     void vf_0x2f8(UnkMorphBallStep_293c* step, f32 dt) {
         reinterpret_cast<void (*)(UnkMorphBallMovement_293c*, UnkMorphBallStep_293c*, f32)>(vtable[0x2f8 / 8])(
@@ -154,9 +154,9 @@ static_assert(__builtin_offsetof(UnkMorphBallMovement_293c, field_0x265c) == 0x2
 
 void fn_71010daf1c(UnkMorphBallMovement_293c* self, UnkMorphBallStep_293c* step, f32 dt, bool flag);
 void fn_71010db138(UnkMorphBallMovement_293c* self, UnkMorphBallStep_293c* step, f32 dt);
-void fn_7100978c24(UnkMorphBallStep_293c* step, UnkVec3f* velocity, UnkVec3f* v, f32 k);
+void fn_7100978c24(UnkMorphBallStep_293c* step, base::math::CVector3D* velocity, base::math::CVector3D* v, f32 k);
 void fn_71010d8fcc(UnkMorphBallMovement_293c* self, UnkMorphBallStep_293c* step);
-void fn_7100942e14(UnkMorphBallMovement_293c* self, UnkVec3f target, UnkVec3f through, const UnkVec3f* angles,
+void fn_7100942e14(UnkMorphBallMovement_293c* self, base::math::CVector3D target, base::math::CVector3D through, const base::math::CVector3D* angles,
                    f32 k);
 
 // The owner's component at +0x28 when it is a CCharClass, else null.
@@ -173,21 +173,21 @@ inline UnkBallBone_293c* FindBone(UnkMorphBallMovement_293c* self) {
 }
 
 // The rotation angles of the bone control's frame.
-inline UnkVec3f BoneAngles(UnkBallBone_293c* bone) {
+inline base::math::CVector3D BoneAngles(UnkBallBone_293c* bone) {
     UnkWaterLevel_b57 frame = fn_71002e2958(reinterpret_cast<UnkWaterEntry_b57*>(bone));
     return fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
 }
 
 void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
     fn_7100976344(reinterpret_cast<char*>(self));
-    UnkVec3f motion(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D motion(0.0f, 0.0f, 0.0f);
     UnkMorphBallStep_293c* step = &self->step;
     fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self), &step->to, &step->field_0x60, dt,
                   &step->field_0x6c, step->field_0x78, &motion);
     self->vf_0x208(&motion);
 
-    UnkVec3f from = step->from.GetTranslation();
-    UnkVec3f velocity = self->velocity;
+    base::math::CVector3D from = step->from.GetTranslation();
+    base::math::CVector3D velocity = self->velocity;
     if (self->mode != 3)
         fn_71010daf1c(self, step, dt, true);
     fn_71010db084(self, step);
@@ -198,19 +198,19 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
         self->link = UnkBallLink_293c();
         self->vf_0x2f8(step, dt);
     }
-    UnkVec3f moved = velocity * dt;
+    base::math::CVector3D moved = velocity * dt;
     fn_71010d8fcc(self, step);
 
-    UnkVec3f position = step->to.GetTranslation();
+    base::math::CVector3D position = step->to.GetTranslation();
     self->vf_0x190(&position);
     step->to.SetTranslation(position);
 
     UnkBallBone_293c* bone = FindBone(self);
-    UnkVec3f predicted = from + moved;
-    UnkVec3f angles = BoneAngles(bone);
+    base::math::CVector3D predicted = from + moved;
+    base::math::CVector3D angles = BoneAngles(bone);
 
     if (fn_710033e288(fn_7100df5928(reinterpret_cast<UnkPlayer*>(g_unk_7101d47310)))) {
-        UnkVec3f through = self->target + (self->target - predicted) * 0.5f;
+        base::math::CVector3D through = self->target + (self->target - predicted) * 0.5f;
         fn_7100942e14(self, self->target, through, &angles, self->field_0x265c);
     } else {
         const Transform& end = step->to;
@@ -222,7 +222,7 @@ void fn_710094293c(UnkMorphBallMovement_293c* self, f32 dt) {
 
     if (!fn_7100df5a4c(g_unk_7101d47310)) {
         UnkBallBone_293c* control = FindBone(self);
-        UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(angles));
+        UnkMatrix44 rotation = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(angles));
         fn_71002e28d0(control, &rotation);
         fn_71002d60c4(reinterpret_cast<UnkLegNode*>(control), 1.0f);
     }

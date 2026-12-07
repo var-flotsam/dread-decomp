@@ -38,8 +38,8 @@ void fn_7100d59994(UnkTracker_71008618cc* self, ReflectedObject* collider);
 void fn_7100c9e968(UnkQueryObj* self) {
     if (self->field_0x48 == kNoRenderObject)
         return;
-    UnkVec3f pos(0.0f, 0.0f, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D pos(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     fn_7100ca0c40(self->field_0x30, self->field_0x0, &pos);
     fn_7100ca0c78(self->field_0x30, self->field_0x0, &pos, &scale);
     UnkMatrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
@@ -121,8 +121,8 @@ void fn_7100c9ea2c(UnkQueryObj* self) {
     u64 model = models->field_0xc0[type];
     if (!model)
         return;
-    UnkVec3f pos(0.0f, 0.0f, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D pos(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     fn_7100ca0c40(self->field_0x30, self->field_0x0, &pos);
     UnkMatrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);
     fn_7100219dd0(g_unk_7101d47300, model, &m, 1, 1, &self->field_0x48, self->field_0x30->field_0xc8);

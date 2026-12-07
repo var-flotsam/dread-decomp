@@ -31,7 +31,7 @@ struct UnkSetRelativeCameraAnimationWithDirectionEvent_lbdde54 {
 };
 
 // Whether the path is set and the forward axis lies within the cone around the direction.
-static inline bool Looks(const CFilePathStrId& path, UnkVec3f forward, f32 dx, f32 dy, f32 dz) {
+static inline bool Looks(const CFilePathStrId& path, base::math::CVector3D forward, f32 dx, f32 dy, f32 dz) {
     return path.data != &g_file_path_pool->empty &&
            forward.x * dx + forward.y * dy + forward.z * dz >= 0.9f;
 }
@@ -40,7 +40,7 @@ static inline bool Looks(const CFilePathStrId& path, UnkVec3f forward, f32 dx, f
 const CFilePathStrId* fn_7100bdde54(UnkSetRelativeCameraAnimationWithDirectionEvent_lbdde54* self,
                                     UnkDirectionEventTarget_lbdde54* target) {
     UnkMatrix44 matrix = target->actor->xform.GetMatrix();
-    UnkVec3f forward(matrix.m[2], matrix.m[6], matrix.m[10]);
+    base::math::CVector3D forward(matrix.m[2], matrix.m[6], matrix.m[10]);
     if (Looks(self->sAnimationPathLookingRight, forward, 1.0f, 0.0f, 0.0f))
         return &self->sAnimationPathLookingRight;
     if (Looks(self->sAnimationPathLookingLeft, forward, -1.0f, 0.0f, 0.0f))

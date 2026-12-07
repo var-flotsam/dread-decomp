@@ -105,9 +105,9 @@ struct UnkSamusMovementVtable_l9e2c34 {
     void* slots_0x0[0x178 / 8];
     bool (*vf_0x178)(UnkSamusMovement_l9e2c34* self);
     void* slots_0x180[2];
-    void (*vf_0x190)(UnkSamusMovement_l9e2c34* self, UnkVec3f* position);
+    void (*vf_0x190)(UnkSamusMovement_l9e2c34* self, base::math::CVector3D* position);
     void* slots_0x198[(0x208 - 0x198) / 8];
-    void (*vf_0x208)(UnkSamusMovement_l9e2c34* self, UnkVec3f* motion);
+    void (*vf_0x208)(UnkSamusMovement_l9e2c34* self, base::math::CVector3D* motion);
     void* slots_0x210[(0x2f8 - 0x210) / 8];
     void (*vf_0x2f8)(UnkSamusMovement_l9e2c34* self, UnkBody_l9e2c34* body, f32 dt);
 };
@@ -117,7 +117,7 @@ struct UnkSamusMovement_l9e2c34 {
     u8 pad_0x8[0x28];
     UnkOwner_l9e2c34* owner;  // 0x30
     u8 pad_0x38[0x1d8 - 0x38];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::CVector3D velocity;  // 0x1d8
     u8 pad_0x1e4[0x208 - 0x1e4];
     u8 field_0x208[0x280 - 0x208];
     UnkBody_l9e2c34 body;  // 0x280
@@ -169,7 +169,7 @@ void fn_71010daf1c(UnkSamusMovement_l9e2c34* self, UnkBody_l9e2c34* body, bool f
 void fn_71009e3320(UnkSamusMovement_l9e2c34* self, UnkBody_l9e2c34* body);
 void fn_71009e35a4(UnkSamusMovement_l9e2c34* self, UnkBody_l9e2c34* body);
 void fn_71010db138(UnkSamusMovement_l9e2c34* self, UnkBody_l9e2c34* body, f32 dt);
-void fn_7100978c24(UnkBody_l9e2c34* body, UnkVec3f* velocity, void* field_0x208, f32 value);
+void fn_7100978c24(UnkBody_l9e2c34* body, base::math::CVector3D* velocity, void* field_0x208, f32 value);
 
 // The owner's character class component (null when the component at +0x28 is of another class).
 static inline UnkCharClass_l9e2c34* CharClass(UnkOwner_l9e2c34* owner) {
@@ -185,7 +185,7 @@ void fn_71009e2c34(UnkSamusMovement_l9e2c34* self, f32 dt) {
     fn_7100976344(self);
     bool allowed = self->reaction ? self->reaction->vtable->vf_0xa0(self->reaction) : true;
 
-    UnkVec3f motion(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D motion(0.0f, 0.0f, 0.0f);
     fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self), &self->body.placed, &self->body.step_x, dt,
                   self->body.field_0x6c, self->body.field_0x78, &motion);
     self->vtable->vf_0x208(self, &motion);
@@ -232,7 +232,7 @@ void fn_71009e2c34(UnkSamusMovement_l9e2c34* self, f32 dt) {
             max_speed *= scale;
         }
     }
-    UnkVec3f& velocity = self->velocity;
+    base::math::CVector3D& velocity = self->velocity;
     f32 fall = velocity.y;
     velocity.y = fall <= min_speed ? min_speed : (fall >= max_speed ? max_speed : fall);
 
@@ -255,7 +255,7 @@ void fn_71009e2c34(UnkSamusMovement_l9e2c34* self, f32 dt) {
     }
     fn_71010d8fcc(self, &self->body);
 
-    UnkVec3f position = self->body.placed.GetTranslation();
+    base::math::CVector3D position = self->body.placed.GetTranslation();
     self->vtable->vf_0x190(self, &position);
     self->body.placed.SetTranslation(position);
 }

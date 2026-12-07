@@ -59,8 +59,8 @@ struct UnkMagmaBallActor_l3f50d0;
 struct UnkMagmaBallActorVtbl_l3f50d0 {
     const CType* (*vf_0x0)(UnkMagmaBallActor_l3f50d0* self);
     void* pad_0x8[0xd0 / 8 - 1];
-    void (*vf_0xd0)(UnkMagmaBallActor_l3f50d0* self, const UnkVec3f* position, bool apply);
-    void (*vf_0xd8)(UnkMagmaBallActor_l3f50d0* self, const UnkVec3f* angles, bool apply);
+    void (*vf_0xd0)(UnkMagmaBallActor_l3f50d0* self, const base::math::CVector3D* position, bool apply);
+    void (*vf_0xd8)(UnkMagmaBallActor_l3f50d0* self, const base::math::CVector3D* angles, bool apply);
 };
 
 struct UnkMagmaBallClass_l3f50d0;
@@ -86,7 +86,7 @@ struct UnkMagmaBall_l3f50d0 {
     u8 pad_0x8[0x8];
     UnkMagmaBallClass_l3f50d0* char_class;  // 0x10
     u8 pad_0x18[0x40 - 0x18];
-    UnkVec3f direction;  // 0x40
+    base::math::CVector3D direction;  // 0x40
     u8 pad_0x4c[0x7c - 0x4c];
     f32 field_0x7c;
     u8 pad_0x80[0x108 - 0x80];
@@ -109,8 +109,8 @@ static inline bool IsA_l3f50d0(T* object) {
 }
 
 // fn_710007a7f0 reads the direction in place (UnkTU54.h declares it by value).
-static inline UnkVec3f Angles_l3f50d0(const UnkVec3f& direction) {
-    return reinterpret_cast<UnkVec3f (*)(const UnkVec3f&)>(fn_710007a7f0)(direction);
+static inline base::math::CVector3D Angles_l3f50d0(const base::math::CVector3D& direction) {
+    return reinterpret_cast<base::math::CVector3D (*)(const base::math::CVector3D&)>(fn_710007a7f0)(direction);
 }
 
 static inline CStrId* BallDef_l3f50d0(UnkBigkranXAI_l3f50d0* self) {
@@ -148,11 +148,11 @@ bool fn_71003f50d0(UnkBigkranXAI_l3f50d0* self, UnkMagmaBall_l3f50d0** out, f32 
 
     // Start above the owner, at its node when it has one.
     UnkBigkranXOwner_l3f50d0* owner = self->owner;
-    UnkVec3f position(owner->transform.m[3], owner->transform.m[7], owner->transform.m[11]);
+    base::math::CVector3D position(owner->transform.m[3], owner->transform.m[7], owner->transform.m[11]);
     f32 height = self->source->height;
     const UnkMatrix44& m = fn_710002614c(&owner->transform);
     // The owner's up axis, scaled by the height.
-    UnkVec3f offset(height * m.m[1], height * m.m[5], height * m.m[9]);
+    base::math::CVector3D offset(height * m.m[1], height * m.m[5], height * m.m[9]);
     position.x = offset.x + position.x;
     position.y = offset.y + position.y;
     position.z = offset.z + position.z;
@@ -161,8 +161,8 @@ bool fn_71003f50d0(UnkBigkranXAI_l3f50d0* self, UnkMagmaBall_l3f50d0** out, f32 
                       reinterpret_cast<UnkGrappleAnswer_b50*>(&position));
     actor->vtable->vf_0xd0(actor, &position, true);
 
-    UnkVec3f direction(cosf(angle), sinf(angle), 0.0f);
-    UnkVec3f angles = Angles_l3f50d0(direction);
+    base::math::CVector3D direction(cosf(angle), sinf(angle), 0.0f);
+    base::math::CVector3D angles = Angles_l3f50d0(direction);
     actor->vtable->vf_0xd8(actor, &angles, true);
 
     (*out)->field_0x570 = false;

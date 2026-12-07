@@ -34,8 +34,8 @@ struct UnkLifeOwner_l158d78 {
     UnkLifeTrack_l158d78* track;  // 0x220
 
     // vtable slot 0xd0: places the actor at `pos`.
-    void vf_0xd0(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkLifeOwner_l158d78*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(const base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkLifeOwner_l158d78*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 
@@ -65,7 +65,7 @@ bool fn_7101158d78(UnkCharacterLifeComponent* self, f32 fraction, bool flag) {
     if (WeakHandle* handle = self->handle) {
         if (UnkActor* target = reinterpret_cast<UnkActor*>(handle->target)) {
             UnkLifeOwner_l158d78* owner = self->owner;
-            UnkVec3f pos(target->field_0x44, target->field_0x54, target->field_0x64);
+            base::math::CVector3D pos(target->field_0x44, target->field_0x54, target->field_0x64);
             owner->vf_0xd0(&pos, true);
             ResetRef(&self->handle);
         }

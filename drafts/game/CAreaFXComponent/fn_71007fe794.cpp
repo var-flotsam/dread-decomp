@@ -15,7 +15,7 @@
 using base::global::CStrId;
 
 // Builds a matrix from its three axes and its translation.
-void fn_71000769f0(UnkMatrix44* m, const UnkVec3f& x, const UnkVec3f& y, const UnkVec3f& z, const UnkVec3f& t);
+void fn_71000769f0(UnkMatrix44* m, const base::math::CVector3D& x, const base::math::CVector3D& y, const base::math::CVector3D& z, const base::math::CVector3D& t);
 
 struct UnkComponent_e794 {
     virtual void vf_0x0();
@@ -42,7 +42,7 @@ struct UnkComponent_e794 {
 
 struct UnkMovement_e794 : UnkComponent_e794 {
     u8 pad_0x8[0x68];
-    UnkVec3f direction;  // 0x70
+    base::math::CVector3D direction;  // 0x70
     u8 pad_0x7c[0x1922];
     bool field_0x199e;
 };
@@ -69,16 +69,16 @@ struct UnkAreaFX_e794 {
     f32 time;        // 0x410
     bool has_angle;  // 0x414
     u8 pad_0x415[3];
-    UnkVec3f angle;  // 0x418
+    base::math::CVector3D angle;  // 0x418
     bool has_pos;    // 0x424
     u8 pad_0x425[3];
-    UnkVec3f pos;    // 0x428
+    base::math::CVector3D pos;    // 0x428
 };
 static_assert(__builtin_offsetof(UnkAreaFX_e794, pos) == 0x428, "UnkAreaFX_e794 layout");
 
-static inline UnkVec3f Up(UnkOwner_e794* owner) {
+static inline base::math::CVector3D Up(UnkOwner_e794* owner) {
     const UnkMatrix44& m = owner->xform.GetMatrix();
-    return UnkVec3f(m.m[1], m.m[5], m.m[9]);
+    return base::math::CVector3D(m.m[1], m.m[5], m.m[9]);
 }
 
 void fn_71007fe794(UnkAreaFX_e794* self) {
@@ -103,7 +103,7 @@ void fn_71007fe794(UnkAreaFX_e794* self) {
             self->action = *reinterpret_cast<CStrId*>(fn_710070d7f8(reinterpret_cast<UnkObj_710117af10*>(track)));
         } else if (fn_71010cab0c(movement)) {
             self->has_angle = true;
-            UnkVec3f direction = movement->direction;
+            base::math::CVector3D direction = movement->direction;
             UnkMatrix44 frame;
             fn_71000769f0(&frame, -Cross(direction, Up(self->owner)), Up(self->owner), direction,
                           self->owner->xform.GetTranslation());

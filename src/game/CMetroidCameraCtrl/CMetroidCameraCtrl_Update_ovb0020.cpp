@@ -75,8 +75,8 @@ struct UnkMetroidCameraStart_ovb0020 {
     f32 field_0x258;
     f32 field_0x25c;
     u8 unk_0x260[0x58];
-    UnkVec3f field_0x2b8;
-    UnkVec3f field_0x2c4;
+    base::math::CVector3D field_0x2b8;
+    base::math::CVector3D field_0x2c4;
     u8 unk_0x2d0[0x30];
     u32 field_0x300;
     u8 unk_0x304[0xbc];
@@ -121,11 +121,11 @@ void fn_710093484c(UnkMetroidCameraStart_ovb0020* self, UnkCamStartArg_ovb0020* 
 
 struct UnkMetroidCameraUpdate_ovb0020 {
     u8 unk_0x0[0x38];
-    UnkVec3f start_pos;  // 0x38
-    UnkVec3f start_dir;  // 0x44
+    base::math::CVector3D start_pos;  // 0x38
+    base::math::CVector3D start_dir;  // 0x44
     u8 unk_0x50[0x18];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::CVector3D pos;  // 0x68
+    base::math::CVector3D dir;  // 0x74
     u8 unk_0x80[0x20d];
     bool field_0x28d;
     u8 unk_0x28e[0x72];

@@ -16,7 +16,7 @@ struct UnkArg_fc;
 
 struct UnkSlideDef_b44a2 {
     u8 pad_0x0[0xb4];
-    UnkVec3f dir;
+    base::math::CVector3D dir;
 };
 
 struct UnkSlideArg_b44a2 {
@@ -32,16 +32,16 @@ struct UnkSlideCamera_b44a2 {
     u8 pad_0x2c[0x9];
     bool field_0x35;
     u8 pad_0x36[0x2];
-    UnkVec3f start_pos;  // 0x38
-    UnkVec3f start_dir;  // 0x44
+    base::math::CVector3D start_pos;  // 0x38
+    base::math::CVector3D start_dir;  // 0x44
     u8 pad_0x50[0x18];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::CVector3D pos;  // 0x68
+    base::math::CVector3D dir;  // 0x74
     u8 pad_0x80[0x158];
     bool field_0x1d8;
     u8 pad_0x1d9[3];
-    UnkVec3f slide_pos;  // 0x1dc
-    UnkVec3f slide_dir;  // 0x1e8
+    base::math::CVector3D slide_pos;  // 0x1dc
+    base::math::CVector3D slide_dir;  // 0x1e8
     u32 field_0x1f4;
     f32 field_0x1f8;
 };
@@ -60,7 +60,7 @@ void CEmmyFloorSlideCameraCtrl_Construct(UnkSlideCamera_b44a2* self) {
 void fn_71007d32d4(UnkSlideCamera_b44a2* self, UnkSlideArg_b44a2* arg) {
     self->field_0x1d8 = false;
     self->field_0x1f4 = 0;
-    UnkVec3f pos = fn_7100206154(&arg->node);
+    base::math::CVector3D pos = fn_7100206154(&arg->node);
     self->pos = pos;
     self->start_pos = pos;
     self->slide_pos = pos;

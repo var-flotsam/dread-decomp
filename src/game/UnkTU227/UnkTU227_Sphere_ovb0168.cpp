@@ -26,7 +26,7 @@ static_assert(__builtin_offsetof(UnkSphereSource_ovb0168, angle_b) == 0x88, "lay
 
 // The source's centre and radius: kind 5 is a capsule-like shape (the radius grows by twice the
 // length of the vector at +0x30), kinds 2 and 3 take it as it is, the others have none (0).
-void fn_710019fc40(UnkSphereSource* source, UnkVec3f* center, f32* radius) {
+void fn_710019fc40(UnkSphereSource* source, base::math::CVector3D* center, f32* radius) {
     UnkSphereSource_ovb0168* self = reinterpret_cast<UnkSphereSource_ovb0168*>(source);
     s32 kind = self->kind;
     u32* out = reinterpret_cast<u32*>(center);

@@ -14,7 +14,7 @@
 
 struct UnkSphereSource_b218 {
     u8 pad_0x0[0x24];
-    UnkVec3f position;  // 0x24
+    base::math::CVector3D position;  // 0x24
     u8 pad_0x30[0x188];
     u8 field_0x1b8;
 };
@@ -28,14 +28,14 @@ struct UnkSphereOwner_b218 {
     UnkSphereSource_b218* source;  // 0x78
 };
 
-void fn_71001bdd50(UnkSphereOwner_b218* self, const UnkVec3f* position) {
+void fn_71001bdd50(UnkSphereOwner_b218* self, const base::math::CVector3D* position) {
     fn_7100216978(&self->sphere, position);
     UnkSphereSource_b218* source = self->source;
     source->position.x = position->x;
     source->position.y = position->y;
     source->position.z = position->z;
     source->field_0x1b8 = 1;  // a byte store: the source pointer is read again after it
-    UnkVec3f center(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D center(0.0f, 0.0f, 0.0f);
     f32 radius = -1.0f;
     fn_710019fc40(reinterpret_cast<UnkSphereSource*>(self->source), &center, &radius);
     fn_7100216978(&self->sphere, &center);

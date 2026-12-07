@@ -104,9 +104,9 @@ struct UnkPlasmaRayAttack_l6b3904 {
     u8 field_0x72;
     u8 pad_0x73;
     f32 field_0x74;
-    UnkVec3f pos;     // 0x78
-    UnkVec3f up;      // 0x84
-    UnkVec3f angle;   // 0x90
+    base::math::CVector3D pos;     // 0x78
+    base::math::CVector3D up;      // 0x84
+    base::math::CVector3D angle;   // 0x90
     u8 pad_0x9c[0xc];
     f32 field_0xa8;
 };

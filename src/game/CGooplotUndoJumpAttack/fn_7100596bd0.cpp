@@ -32,14 +32,14 @@ struct UnkGooplotUndoJump_l596bd0 {
     void** vtable;
     UnkGooplotOwner* owner;  // 0x8
     u8 pad_0x10[0x54];
-    UnkVec3f dir;  // 0x64
+    base::math::CVector3D dir;  // 0x64
     u8 pad_0x70[0x10];
     u32 field_0x80;
 };
 
 // A direction that may be unset: its value and flag.
 struct UnkOptVec3Data_l596bd0 {
-    UnkVec3f value;
+    base::math::CVector3D value;
     bool set;
 };
 
@@ -130,7 +130,7 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
         movement->vf_0x260();
     }
 
-    UnkVec3f angle(0.0f, half_pi, 0.0f);
+    base::math::CVector3D angle(0.0f, half_pi, 0.0f);
     angle.x = -(atan2f(-self->dir.y, -self->dir.x) + half_pi);
     // The result is dropped in the original.
     WrapAngles3ToPi(&angle);
@@ -142,7 +142,7 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
     UnkNavMeshManager* manager = NavMeshManager();
     UnkProbeResult_l596bd0 result;
     f32 width = fn_7100977bec(self->owner->field_0x218);
-    UnkVec3f from;
+    base::math::CVector3D from;
     from = self->owner->xform.GetTranslation();
     UnkProbePoint_l596bd0 start(from.x, from.y);
     UnkProbePoint_l596bd0 end(self->dir.x * 120.0f + from.x, self->dir.y * 120.0f + from.y);
@@ -150,9 +150,9 @@ void fn_7100596bd0(UnkGooplotUndoJump_l596bd0* self) {
     if (!fn_7100ebfa7c(manager, reinterpret_cast<const UnkSweep2D*>(&segment), reinterpret_cast<Result*>(&result), width,
                        flags, -1.0f)) {
         owner = self->owner;
-        UnkVec3f pos = owner->xform.GetTranslation();
+        base::math::CVector3D pos = owner->xform.GetTranslation();
         owner->xform.SetTranslation(
-            UnkVec3f(pos.x + self->dir.x * 120.0f, pos.y + self->dir.y * 120.0f, pos.z + self->dir.z * 120.0f));
+            base::math::CVector3D(pos.x + self->dir.x * 120.0f, pos.y + self->dir.y * 120.0f, pos.z + self->dir.z * 120.0f));
         owner->field_0x3b0 = true;
     }
 }

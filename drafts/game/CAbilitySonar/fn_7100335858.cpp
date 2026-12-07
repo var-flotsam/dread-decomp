@@ -21,7 +21,7 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkActor;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 struct UnkXformNode;
 struct UnkAbilitySonar_ovb0085;
 struct UnkSonarEffect_ovb0085;
@@ -148,9 +148,9 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
                 fn_7100208a40(pulse->field_0x28);
                 fn_7100146e60(self->pulse, true);
                 CVector3D at = owner->Position();
-                fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(self->pulse), reinterpret_cast<const UnkVec3f*>(&at));
+                fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(self->pulse), reinterpret_cast<const base::math::CVector3D*>(&at));
                 fn_7100146d98(reinterpret_cast<UnkFxObject_ovb0041*>(self->pulse),
-                              reinterpret_cast<const UnkVec3f*>(&g_unk_7101648fe0));
+                              reinterpret_cast<const base::math::CVector3D*>(&g_unk_7101648fe0));
                 fn_71003356ac(reinterpret_cast<UnkAbilitySonar_ovb0085*>(self),
                               reinterpret_cast<UnkSonarEffect_ovb0085*>(self->pulse),
                               reinterpret_cast<UnkSonarEffectOwner_ovb0085*>(owner));
@@ -172,10 +172,10 @@ void fn_7100335858(UnkAbilitySonar_l335858* self, s32 mode) {
         fn_7100145e94(wave, true);
         fn_7100145ef4(self->wave);
         fn_7100207be8(reinterpret_cast<UnkXformNode*>(self->wave->field_0x28),
-                      reinterpret_cast<const UnkVec3f*>(&g_unk_7101648fec));
+                      reinterpret_cast<const base::math::CVector3D*>(&g_unk_7101648fec));
         {
             CVector3D at = {self->position.x, self->position.y, 0.0f};
-            fn_7100145f28(self->wave, reinterpret_cast<const UnkVec3f*>(&at));
+            fn_7100145f28(self->wave, reinterpret_cast<const base::math::CVector3D*>(&at));
         }
         f32 visible = 1.0f;
         fn_7100219294(g_unk_7101d47300, 0x90e4f789f8288231ull, &visible, 0);

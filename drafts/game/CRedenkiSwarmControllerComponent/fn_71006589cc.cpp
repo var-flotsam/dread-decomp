@@ -21,15 +21,15 @@ struct UnkStruct_71007455dc;
 UnkVec3Result GetPositionFromParentAndOffset(UnkStruct_71007455dc* self);
 void fn_710074566c(UnkStruct_71007455dc* self, const f32* pos);
 void fn_71007456fc(UnkTarget* target, u8 value);
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
+base::math::CVector3D RotateVec3AboutZ(const base::math::CVector3D& v, f32 angle);
 
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164a3fc;
+__attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164a3fc;
 
 struct UnkRedenkiGroup_l6589cc {
     u8 pad_0x0[0x44];
     f32 spread;  // 0x44
     u8 pad_0x48[0x88 - 0x48];
-    UnkVec3f direction;  // 0x88
+    base::math::CVector3D direction;  // 0x88
 };
 
 struct UnkRedenkiMember_l6589cc {
@@ -77,9 +77,9 @@ static inline f32 Length(const V& v) {
 template <class A, class B>
 static inline f32 AngleBetween(const A& a, const B& b) {
     f32 ia = 1.0f / (Length(a) + 0.0001f);
-    UnkVec3f na(a.x * ia, a.y * ia, a.z * ia);
+    base::math::CVector3D na(a.x * ia, a.y * ia, a.z * ia);
     f32 ib = 1.0f / (Length(b) + 0.0001f);
-    UnkVec3f nb(b.x * ib, b.y * ib, b.z * ib);
+    base::math::CVector3D nb(b.x * ib, b.y * ib, b.z * ib);
     f32 d = na.x * nb.x + na.y * nb.y + na.z * nb.z;
     d = !(d >= 1.0f) ? d : 1.0f;
     d = !(d < -1.0f) ? d : -1.0f;
@@ -106,12 +106,12 @@ void fn_71006589cc(UnkRedenkiController_l6589cc* self, UnkRedenkiMember_l6589cc*
     f32 dy = targetY - pos.y;
     f32 current = member->heading;
     f32 facingAngle = current * 6.2831855f / 255.0f;
-    UnkVec3f facing = RotateVec3AboutZ(g_unk_710164a3fc, facingAngle);
-    UnkVec3f toTarget(dx, dy, 0.0f);
+    base::math::CVector3D facing = RotateVec3AboutZ(g_unk_710164a3fc, facingAngle);
+    base::math::CVector3D toTarget(dx, dy, 0.0f);
     f32 distance = Length(toTarget);
     f32 inv = 1.0f / distance;
-    UnkVec3f dir(toTarget.x * inv, toTarget.y * inv, toTarget.z * inv);
-    UnkVec3f groupDir = group->direction;
+    base::math::CVector3D dir(toTarget.x * inv, toTarget.y * inv, toTarget.z * inv);
+    base::math::CVector3D groupDir = group->direction;
     f32 along = dir.x * groupDir.x + dir.y * groupDir.y + dir.z * groupDir.z;
     if (along < 0.0f) {
         f32 side = Sign(dir.x * groupDir.y - dir.y * groupDir.x);
@@ -121,7 +121,7 @@ void fn_71006589cc(UnkRedenkiController_l6589cc* self, UnkRedenkiMember_l6589cc*
     }
 
     f32 turnRate = self->TurnRate(AngleBetween(dir, facing));
-    f32 heading = AngleBetween(dir, UnkVec3f(1.0f, 0.0f, 0.0f));
+    f32 heading = AngleBetween(dir, base::math::CVector3D(1.0f, 0.0f, 0.0f));
     if (dir.y < 0.0f)
         heading = 6.2831855f - heading;
     heading = heading * 255.0f / 6.2831855f;
@@ -154,7 +154,7 @@ void fn_71006589cc(UnkRedenkiController_l6589cc* self, UnkRedenkiMember_l6589cc*
         f32 boost = along < 0.0f ? 0.9f : 1.1f;
         move *= boost;
     }
-    UnkVec3f forward = RotateVec3AboutZ(g_unk_710164a3fc, facingAngle);
+    base::math::CVector3D forward = RotateVec3AboutZ(g_unk_710164a3fc, facingAngle);
     if (move > distance)
         move = distance;
     pos.x = forward.x * move + pos.x;

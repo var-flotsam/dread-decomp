@@ -104,15 +104,15 @@ struct UnkDropBall_l93ff08 {
     u32 mask;  // 0x3c8
 };
 
-UnkVec3f fn_710093ff08(UnkDropBall_l93ff08* self, const UnkVec3f* pos, f32 distance, bool* out_hit,
+base::math::CVector3D fn_710093ff08(UnkDropBall_l93ff08* self, const base::math::CVector3D* pos, f32 distance, bool* out_hit,
                        UnkDropHit_l93ff08* out_info) {
-    UnkVec3f result = *pos;
+    base::math::CVector3D result = *pos;
     UnkGameManagerSub_0x608* collision = g_unk_7101d47310->field_0x608;
     if (!collision)
         return result;
     UnkTree* tree = static_cast<UnkTree*>(collision->field_0x820);
 
-    UnkVec3f start = *pos;
+    base::math::CVector3D start = *pos;
     CVector2D sweep = {0.0f, -distance};
     UnkDropCollider_l93ff08* collider = self->override_collider ? self->override_collider : self->collider;
     UnkShape* shape = collider ? collider->shape : nullptr;
@@ -123,7 +123,7 @@ UnkVec3f fn_710093ff08(UnkDropBall_l93ff08* self, const UnkVec3f* pos, f32 dista
     bool hit = false;
     if (SweepShapeAgainstCollisionTree(tree, mask, shape, reinterpret_cast<const UnkMtx44*>(&xf), reinterpret_cast<const Vec2*>(&sweep),
                       &query, false)) {
-        result = start + UnkVec3f(sweep.x, sweep.y, 0.0f) * query.hit.fraction;
+        result = start + base::math::CVector3D(sweep.x, sweep.y, 0.0f) * query.hit.fraction;
         hit = true;
         if (out_info)
             *out_info = query.hit;

@@ -26,7 +26,7 @@ extern UnkLinkGroups g_unk_7172753260;
 extern void* g_unk_7101a874c0[];
 
 void fn_7100302180(CAbilityComponent* self);
-UnkVec3f fn_71010d2b08(UnkMovement2_ovb0048* self);
+base::math::CVector3D fn_71010d2b08(UnkMovement2_ovb0048* self);
 void fn_7100aa0810(UnkUsable_laa0810* self, const CStrId* prefix, CStrId* side, CStrId* animation_id);
 void fn_710082d0ac(UnkPickList_ovb0094* list, void* const& item);
 

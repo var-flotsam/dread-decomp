@@ -96,10 +96,10 @@ void CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(UnkXParasiteAI* self,
 void fn_71006eb6fc(UnkXParasiteAI* self);  // lets the parasite go
 
 void fn_7100e2f030(void* manager, void* actor);
-void fn_7100e2eef8(void* manager, UnkVec3f center, f32 radius);
+void fn_7100e2eef8(void* manager, base::math::CVector3D center, f32 radius);
 
 struct UnkPbMovement_lab13c8;
-void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const UnkVec3f& position, f32 size);
+void fn_7100ab13c8(UnkPbMovement_lab13c8* self, const base::math::CVector3D& position, f32 size);
 
 // The power bomb's tunables.
 struct UnkPbTunables_lab0ab0 {
@@ -149,8 +149,8 @@ struct UnkPbMovement_lab0ab0 {
     UnkPbMap_ovb0015 map;  // 0x4f0
 
     // vtable slot 0x2f8: hurts what is in `size` around `position`.
-    void vf_0x2f8(u32 kind, const UnkVec3f* position, void* source, u32 a, bool b, u64 c, u64 d, f32 size) {
-        typedef void (*Fn)(UnkPbMovement_lab0ab0*, u32, const UnkVec3f*, void*, u32, bool, u64, u64, f32);
+    void vf_0x2f8(u32 kind, const base::math::CVector3D* position, void* source, u32 a, bool b, u64 c, u64 d, f32 size) {
+        typedef void (*Fn)(UnkPbMovement_lab0ab0*, u32, const base::math::CVector3D*, void*, u32, bool, u64, u64, f32);
         reinterpret_cast<Fn>(vtable[0x2f8 / 8])(this, kind, position, source, a, b, c, d, size);
     }
 };
@@ -224,10 +224,10 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
         self->field_0x4c4 = t * self->radius;
         fn_7100ab0fdc(self, self->field_0x4c4);
         UnkPbPos_lab0ab0* owner = self->owner;
-        UnkVec3f pos(owner->x, owner->y, owner->z);
+        base::math::CVector3D pos(owner->x, owner->y, owner->z);
         self->vf_0x2f8(0x1480, &pos, nullptr, 0x2c0, true, 0, 0, self->field_0x4c4);
         owner = self->owner;
-        pos = UnkVec3f(owner->x, owner->y, owner->z);
+        pos = base::math::CVector3D(owner->x, owner->y, owner->z);
         fn_7100ab13c8(reinterpret_cast<UnkPbMovement_lab13c8*>(self), pos, self->field_0x4c4);
         return;
     }
@@ -249,12 +249,12 @@ void fn_7100ab0ab0(UnkPbMovement_lab0ab0* self, f32 dt) {
             UnkPbVec2_lab0ab0 point = UnkPbVec2_lab0ab0{ox, oy} + UnkPbVec2_lab0ab0{0.0f, parasite->spread_y};
             point = point + UnkPbVec2_lab0ab0{RandomRange(-parasite->spread_x, parasite->spread_x), 0.0f};
             point = point + UnkPbVec2_lab0ab0{0.0f, RandomRange(0.0f, parasite->spread_x)};
-            UnkVec3f target(point.x, point.y, 0.0f);
+            base::math::CVector3D target(point.x, point.y, 0.0f);
             CXParasiteAIComponent_SetBeingAttractedToPowerBombPos(reinterpret_cast<UnkXParasiteAI*>(parasite),
                                            reinterpret_cast<UnkVector3_b55*>(&target));
         }
     }
-    fn_7100e2eef8(HitManager(), UnkVec3f(self->owner->x, self->owner->y, 0.0f), fabsf(self->radius));
+    fn_7100e2eef8(HitManager(), base::math::CVector3D(self->owner->x, self->owner->y, 0.0f), fabsf(self->radius));
     self->radius -= tunables.field_0x30 * dt;
     if (self->radius <= 0.0f)
         self->radius = 0.0f;

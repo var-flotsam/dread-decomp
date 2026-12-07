@@ -29,7 +29,7 @@ static inline void PlaceTrail(UnkAcidBlob_ovb0135* self) {
                                                                           0x1ce2163e2d5b53c6ull));
     if (!part || !fn_710114e680(model, part->kind))
         return;
-    UnkVec3f angles;
+    base::math::CVector3D angles;
     angles.x = 0.0f;
     angles.y = 1.57f;
     f32 dx = self->dir_x, dy = self->dir_y, dz = self->dir_z;
@@ -38,8 +38,8 @@ static inline void PlaceTrail(UnkAcidBlob_ovb0135* self) {
     f32 ny = dy * inv;
     angles.z = atan2f(ny, nx);
     UnkAcidBlobOwner_ovb0135* owner = self->owner;
-    UnkVec3f at(owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]);
-    UnkVec3f pos = at;
+    base::math::CVector3D at(owner->xform.m[0][3], owner->xform.m[1][3], owner->xform.m[2][3]);
+    base::math::CVector3D pos = at;
     fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(part), &pos);
     fn_7100145f3c(reinterpret_cast<UnkSwitchObject*>(part), &angles);
 }
@@ -48,7 +48,7 @@ static inline void PlaceTrail(UnkAcidBlob_ovb0135* self) {
 void fn_71006049a4(UnkAcidBlob_ovb0135* self, f32 dt) {
     fn_7100ac3a78(reinterpret_cast<UnkNailongThornMovement*>(self), dt);
     if (!self->landed) {
-        UnkVec3f angle = self->owner->xform.GetAngle();
+        base::math::CVector3D angle = self->owner->xform.GetAngle();
         s32 step = self->size_step < 13 ? self->size_step : 13;
         step = step > 0 ? step : 0;
         self->size_step = step;

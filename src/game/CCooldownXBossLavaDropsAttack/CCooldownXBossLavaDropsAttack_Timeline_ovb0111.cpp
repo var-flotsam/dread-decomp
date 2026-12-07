@@ -48,9 +48,9 @@ extern const u8 g_unk_71726d7cd0[] __attribute__((visibility("hidden")));  // th
 struct UnkFxObject_ovb0041;
 struct UnkFxObjectVtable_ovb0111 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -66,7 +66,7 @@ struct UnkLavaDropsFx_ovb0111 {
     u8 pad_0x10[0x2d0];
     u64 field_0x2e0;
     u8 pad_0x2e8[0x8];
-    UnkVec3f field_0x2f0;
+    base::math::CVector3D field_0x2f0;
     u8 pad_0x2fc[0x24];
     UnkFxObject_ovb0041* fx;  // 0x320
 };
@@ -88,9 +88,9 @@ void fn_71004c7d10(UnkLavaDropsFx_ovb0111* self) {
     all.id = UnkAll_SpitSend().value;
     fn_7100a2cb7c(timeline, &g_unk_7101649b08, &all.id, false, -1.0f);
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position = self->field_0x2f0;
-    UnkVec3f rotation(0.0f, 0.0f, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D position = self->field_0x2f0;
+    base::math::CVector3D rotation(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, g_unk_71726d7cd0, false, true);
     if (fx) {
         FxVtable(fx)->set_position(fx, &position);

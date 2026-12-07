@@ -158,14 +158,14 @@ struct UnkFirstHitQuery_l4294d8 {
     UnkCollisionHit_ovb0198u hit;
     bool field_0x50;
     u32 field_0x54;
-    UnkVec3f origin;
+    base::math::CVector3D origin;
     u64 field_0x68;
     bool field_0x70;
     u32 field_0x74;
-    UnkVec3f field_0x78;
+    base::math::CVector3D field_0x78;
     u64 field_0x88;
 
-    explicit UnkFirstHitQuery_l4294d8(const UnkVec3f& o) {
+    explicit UnkFirstHitQuery_l4294d8(const base::math::CVector3D& o) {
         vtable = g_unk_7101a23e70 + 2;
         field_0x50 = false;
         origin.x = o.x;
@@ -204,8 +204,8 @@ inline void ReleaseRef_l4294d8(Ref& ref) {
 }
 
 // The translation of a transform.
-inline void GetTranslation_l4294d8(const UnkMatrix44& m, UnkVec3f& out) {
-    out = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+inline void GetTranslation_l4294d8(const UnkMatrix44& m, base::math::CVector3D& out) {
+    out = base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
 struct UnkBeamFx_l4294d8 {
@@ -244,7 +244,7 @@ void fn_71004294d8(UnkBeamAim_l4294d8* self, UnkCollisionHit_ovb0198u* hit) {
     }
 
     // The node's position, and its x axis on the plane.
-    UnkVec3f origin;
+    base::math::CVector3D origin;
     GetTranslation_l4294d8(m, origin);
     f32 axisX = m.m[0];
     f32 axisY = m.m[4];
@@ -278,6 +278,6 @@ void fn_71004294d8(UnkBeamAim_l4294d8* self, UnkCollisionHit_ovb0198u* hit) {
     f32 ny = dy * scale;
     fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(self->fx), &origin);
     UnkSwitchObject* fx = reinterpret_cast<UnkSwitchObject*>(self->fx);
-    UnkVec3f angles(0.0f, 0.0f, atan2f(ny, nx) + 3.1415927f);
+    base::math::CVector3D angles(0.0f, 0.0f, atan2f(ny, nx) + 3.1415927f);
     fn_7100145f3c(fx, &angles);
 }

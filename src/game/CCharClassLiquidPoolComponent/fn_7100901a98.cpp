@@ -58,8 +58,8 @@ struct UnkLiquidPoolTouch_l901a98 {
     u8 pad_0xc10[0x78];
     UnkLiquidPoolFx_l901a98* fx;  // 0xc88
 
-    UnkVec3f vf_0x178() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolTouch_l901a98*)>(vtable[0x178 / 8])(this); }
-    UnkVec3f vf_0x180() { return reinterpret_cast<UnkVec3f (*)(UnkLiquidPoolTouch_l901a98*)>(vtable[0x180 / 8])(this); }
+    base::math::CVector3D vf_0x178() { return reinterpret_cast<base::math::CVector3D (*)(UnkLiquidPoolTouch_l901a98*)>(vtable[0x178 / 8])(this); }
+    base::math::CVector3D vf_0x180() { return reinterpret_cast<base::math::CVector3D (*)(UnkLiquidPoolTouch_l901a98*)>(vtable[0x180 / 8])(this); }
     bool vf_0x188(const CStrId* id, const void* extra) {
         return reinterpret_cast<bool (*)(UnkLiquidPoolTouch_l901a98*, const CStrId*, const void*)>(
             vtable[0x188 / 8])(this, id, extra);
@@ -67,20 +67,20 @@ struct UnkLiquidPoolTouch_l901a98 {
 
     // The height of the pool's surface: its centre plus half its extent.
     f32 SurfaceTop() {
-        UnkVec3f pos = vf_0x180();
+        base::math::CVector3D pos = vf_0x180();
         f32 centre = pos.y;
-        UnkVec3f ext = vf_0x178();
+        base::math::CVector3D ext = vf_0x178();
         return centre + ext.y * 0.5f;
     }
 
     // Places the surface ripple at `height` across the pool (fn_7100901900, inlined).
     void SetRatio(const f32* height, u32 a, bool b) {
         f32 h = *height;
-        UnkVec3f pos = vf_0x180();
+        base::math::CVector3D pos = vf_0x180();
         f32 base = pos.x;
-        UnkVec3f ext = vf_0x178();
+        base::math::CVector3D ext = vf_0x178();
         f32 extent = ext.x;
-        UnkVec3f size = vf_0x178();
+        base::math::CVector3D size = vf_0x178();
         if (fx != nullptr && fx->field_0x10 != nullptr) {
             f32 width = size.x;
             f32 ratio = (h - (base + extent * -0.5f)) / width;

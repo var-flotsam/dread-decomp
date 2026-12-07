@@ -37,10 +37,10 @@ struct UnkShotTarget_l9f92e4 {
     UnkAssignedSlot target;  // 0x50
     UnkAssignedSlot field_0x58;
     s32 index;  // 0x60
-    UnkVec3f field_0x64;
-    UnkVec3f field_0x70;
-    UnkVec3f field_0x7c;
-    UnkVec3f field_0x88;
+    base::math::CVector3D field_0x64;
+    base::math::CVector3D field_0x70;
+    base::math::CVector3D field_0x7c;
+    base::math::CVector3D field_0x88;
 
     ~UnkShotTarget_l9f92e4() {
         Release(field_0x58);
@@ -62,9 +62,9 @@ struct UnkShotTarget_l9f92e4 {
 };
 
 struct UnkShotLaunch_l9f92e4 {
-    UnkVec3f origin;     // 0x0
-    UnkVec3f target;     // 0xc
-    UnkVec3f direction;  // 0x18
+    base::math::CVector3D origin;     // 0x0
+    base::math::CVector3D target;     // 0xc
+    base::math::CVector3D direction;  // 0x18
     u8 field_0x24[0xc];
     bool field_0x30;
     bool field_0x31;

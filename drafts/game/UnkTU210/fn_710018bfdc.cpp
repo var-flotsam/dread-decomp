@@ -65,7 +65,7 @@ static_assert(__builtin_offsetof(UnkEmitter_l18bfdc, flags) == 0x348, "flags");
 static_assert(__builtin_offsetof(UnkEmitter_l18bfdc, count) == 0x390, "count");
 static_assert(__builtin_offsetof(UnkEmitter_l18bfdc, field_0x43a) == 0x43a, "field_0x43a");
 
-void fn_710018bfdc(UnkEmitter_l18bfdc* self, const UnkVec3f* direction) {
+void fn_710018bfdc(UnkEmitter_l18bfdc* self, const base::math::CVector3D* direction) {
     CVector3D side;
     side.x = 1.0f;
     side.y = 0.0f;
@@ -75,7 +75,7 @@ void fn_710018bfdc(UnkEmitter_l18bfdc* self, const UnkVec3f* direction) {
     fwd.y = 1.0f;
     fwd.z = 0.0f;
     UnkVertex_l18bfdc* vertices = (UnkVertex_l18bfdc*)g_unk_716e34c3d0;
-    UnkVec3f dir = *direction;
+    base::math::CVector3D dir = *direction;
     if (!self->field_0x43a) {
         dir = TransformDirectionByMatrix3x3(self->field_0x3f0, dir);
         f32 inv = 1.0f / (sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z) + 0.0001f);

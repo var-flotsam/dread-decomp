@@ -44,8 +44,8 @@ UnkAutoolReach_l3c5168* fn_71010cc3c4(UnkAutoolNav_l3c5168* nav);
 // CAIGotoPointNavigationState::STarget: a goal that gives its position.
 struct UnkAutoolGoal_l3c5168 {
     void** vtable;
-    UnkVec3f GetPosition() {
-        return reinterpret_cast<UnkVec3f (*)(UnkAutoolGoal_l3c5168*)>(vtable[0x18 / 8])(this);
+    base::math::CVector3D GetPosition() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkAutoolGoal_l3c5168*)>(vtable[0x18 / 8])(this);
     }
 };
 
@@ -162,7 +162,7 @@ void fn_71003c5168(UnkAutoolAI_l3c5168* self, f32 dt) {
                 fn_710009d50c(reinterpret_cast<const base::reflection::CType*>(value->type), fn_71007019f0());
                 UnkAutoolGoal_l3c5168* goal =
                     const_cast<UnkAutoolGoal_l3c5168*>(base::reflection::refl_ArgValue<UnkAutoolGoal_l3c5168>(value));
-                UnkVec3f pos = goal->GetPosition();
+                base::math::CVector3D pos = goal->GetPosition();
                 UnkAutoolOwner_l3c5168* me = self->owner;
                 f32 dx = pos.x - me->x;
                 f32 dy = pos.y - me->y;

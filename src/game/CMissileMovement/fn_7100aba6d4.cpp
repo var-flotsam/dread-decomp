@@ -19,7 +19,7 @@
 using base::reflection::ReflectedObject;
 
 u32 fn_71001c14fc(char* self, const void* name);
-UnkMatrix44 fn_71000793c0(const UnkVec3f& translation, const UnkVec3f& angle);
+UnkMatrix44 fn_71000793c0(const base::math::CVector3D& translation, const base::math::CVector3D& angle);
 
 struct UnkMissileSoundObject_laba6d4 {
     u8 pad_0x0[0x10];
@@ -68,8 +68,8 @@ static inline const char* Text(const base::UnkStrIdMember& id) {
     return reinterpret_cast<const UnkMissileNameText_laba6d4*>(id.data)->text;
 }
 
-bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* target, const UnkVec3f* offset,
-                   const UnkVec3f* angle) {
+bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* target, const base::math::CVector3D* offset,
+                   const base::math::CVector3D* angle) {
     UnkMissileSoundObject_laba6d4* object =
         static_cast<UnkMissileSoundObject_laba6d4*>(fn_7100ed77a0(g_unk_71726af0b0));
     if (!object)
@@ -102,7 +102,7 @@ bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* t
         return false;
 
     UnkActor* owner = self->owner;
-    UnkMatrix44_7100078c9c move = BuildTranslationMatrixFromVec3(UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64));
+    UnkMatrix44_7100078c9c move = BuildTranslationMatrixFromVec3(base::math::CVector3D(owner->field_0x44, owner->field_0x54, owner->field_0x64));
     UnkMatrix44 world = fn_71000127c8(fn_7100078314(&bone), reinterpret_cast<const UnkMatrix44&>(move));
     // The bone's index by name, and the translation of the bone's transform at the missile.
     f32 x, y, z;
@@ -114,7 +114,7 @@ bool fn_7100aba6d4(UnkMissileMovement_laba6d4* self, UnkMissileTarget_laba6d4* t
         const char* name = Text(record->field_0x10);
         index = fn_71001c14fc(data->resource, &name);
     }
-    UnkVec3f pos(x + offset->x, y + offset->y, z + offset->z);
+    base::math::CVector3D pos(x + offset->x, y + offset->y, z + offset->z);
     UnkMatrix44 result = fn_71000793c0(pos, *angle);
     target->vf_0x168(data, &result, 0, index);
     return false;

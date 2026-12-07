@@ -74,8 +74,8 @@ bool fn_71005436e8(UnkFarAI_b0194* self);
 bool fn_710054ad2c(UnkFarAI_b0194* self);
 bool fn_710054aecc(UnkFarAI_b0194* self);
 bool fn_7100543b30(UnkFarAI_b0194* self);
-void fn_7100546a30(UnkFarAI_b0194* self, bool flag, UnkPlayer* player, const UnkVec3f* position);
-UnkVec3f fn_71008db1d8(UnkFarEntity_b0194* entity);
+void fn_7100546a30(UnkFarAI_b0194* self, bool flag, UnkPlayer* player, const base::math::CVector3D* position);
+base::math::CVector3D fn_71008db1d8(UnkFarEntity_b0194* entity);
 
 using base::math::CVector2D;
 static inline CVector2D PosOf2(const UnkActor* actor) {
@@ -110,7 +110,7 @@ void fn_7100558bcc(UnkFarAI_b0194* self, UnkFarEntity_b0194* entity) {
         if (!entity->field_0x418)
             return;
     }
-    UnkVec3f target_pos = fn_71008db1d8(entity);
+    base::math::CVector3D target_pos = fn_71008db1d8(entity);
     CVector2D o = PosOf2(self->owner);
     CVector2D t = {target_pos.x, target_pos.y};
     f32 distance = LengthSq(t - o);
@@ -133,7 +133,7 @@ void fn_7100558bcc(UnkFarAI_b0194* self, UnkFarEntity_b0194* entity) {
             ShapeStorage() {}
             ~ShapeStorage() {}
         } storage;
-        UnkVec3f position(self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64);
+        base::math::CVector3D position(self->owner->field_0x44, self->owner->field_0x54, self->owner->field_0x64);
         f32 size;
         if (fn_710054ad2c(self))
             size = self->block.range0;

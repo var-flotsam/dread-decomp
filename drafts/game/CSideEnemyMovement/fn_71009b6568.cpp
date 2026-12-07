@@ -14,7 +14,7 @@ struct UnkEnemyMovement_b45a2;
 f32 CCharClassEnemyMovement_GetAngularSpeed(UnkEnemyMovement_b45a2* self, UnkActor* actor);
 
 struct UnkEnemyMovement_cd7ec;
-UnkVec3f fn_71010cd7ec(UnkEnemyMovement_cd7ec* self, const UnkVec3f& current, f32 dt);
+base::math::CVector3D fn_71010cd7ec(UnkEnemyMovement_cd7ec* self, const base::math::CVector3D& current, f32 dt);
 
 extern const f32 g_unk_710164b434[3] __attribute__((visibility("hidden")));
 
@@ -22,9 +22,9 @@ struct UnkSideEnemyMovement_l9b6568 {
     u8 pad_0x0[0x30];
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x38];
-    UnkVec3f dir;  // 0x70
+    base::math::CVector3D dir;  // 0x70
     u8 pad_0x7c[0x14];
-    UnkVec3f angle;  // 0x90
+    base::math::CVector3D angle;  // 0x90
     u8 pad_0x9c[0x1c20 - 0x9c];
     UnkEnemyMovement_b45a2* config;  // 0x1c20
 };
@@ -32,9 +32,9 @@ struct UnkSideEnemyMovement_l9b6568 {
 static inline f32 Sign(f32 v) { return (f32)((v > 0.0f) - (v < 0.0f)); }
 
 // Column `i` of a row-major matrix: one of its axes.
-static inline UnkVec3f Column(const UnkMatrix44& m, int i) { return UnkVec3f(m.m[i], m.m[4 + i], m.m[8 + i]); }
+static inline base::math::CVector3D Column(const UnkMatrix44& m, int i) { return base::math::CVector3D(m.m[i], m.m[4 + i], m.m[8 + i]); }
 
-static inline f32 AngleBetween(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 AngleBetween(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     f32 c = Dot(a, b) / (Length(b) * Length(a));
     if (c >= 1.0f)
         return 0.0f;
@@ -43,17 +43,17 @@ static inline f32 AngleBetween(const UnkVec3f& a, const UnkVec3f& b) {
     return acosf(c);
 }
 
-UnkVec3f fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, f32 dt, const UnkVec3f& current) {
+base::math::CVector3D fn_71009b6568(UnkSideEnemyMovement_l9b6568* self, f32 dt, const base::math::CVector3D& current) {
     if (fn_71010d0e38(reinterpret_cast<UnkMovement_71010d0e38*>(self)))
         return fn_71010cd7ec(reinterpret_cast<UnkEnemyMovement_cd7ec*>(self), current, dt);
 
     UnkMatrix44 rot = fn_7100078fc8(self->angle);
     const UnkMatrix44* ownerMatrix = reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38);
-    UnkVec3f fwd = self->dir * Sign(Dot(Column(fn_710002614c(ownerMatrix), 2), self->dir));
-    UnkVec3f up = Column(rot, 1);
-    UnkVec3f side = Cross(up, fwd);
+    base::math::CVector3D fwd = self->dir * Sign(Dot(Column(fn_710002614c(ownerMatrix), 2), self->dir));
+    base::math::CVector3D up = Column(rot, 1);
+    base::math::CVector3D side = Cross(up, fwd);
 
-    UnkVec3f facing = Column(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)), 2);
+    base::math::CVector3D facing = Column(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38)), 2);
     f32 angle = AngleBetween(facing, fwd);
     f32 t = CCharClassEnemyMovement_GetAngularSpeed(self->config, self->owner) * dt / angle;
     t = t < 1.0f ? t : 1.0f;

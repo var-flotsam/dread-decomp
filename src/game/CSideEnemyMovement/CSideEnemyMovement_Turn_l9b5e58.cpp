@@ -14,8 +14,8 @@ struct UnkSideEnemyMovement_l9b5e58 {
     u8 pad_0x8[0x28];
     UnkActor* owner;  // 0x30
 
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkSideEnemyMovement_l9b5e58*)>(vtable[0x370 / 8])(this);
+    base::math::CVector3D vf_0x370() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkSideEnemyMovement_l9b5e58*)>(vtable[0x370 / 8])(this);
     }
     void vf_0x348() { reinterpret_cast<void (*)(UnkSideEnemyMovement_l9b5e58*)>(vtable[0x348 / 8])(this); }
 };
@@ -38,7 +38,7 @@ static inline UnkDir_l9b5e58 Pos(const UnkActor* actor) {
 
 void fn_71009b5e58(UnkSideEnemyMovement_l9b5e58* self, UnkActor* target, bool a, bool b, bool c) {
     if (target && a) {
-        UnkVec3f facing = self->vf_0x370();
+        base::math::CVector3D facing = self->vf_0x370();
         UnkDir_l9b5e58 toward = Pos(target) - Pos(self->owner);
         UnkDir_l9b5e58 d = b ? toward : -toward;
         if (d.x * facing.x + d.y * facing.y + d.z * facing.z < 0.0f)

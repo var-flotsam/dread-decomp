@@ -27,8 +27,8 @@ struct UnkMoveComp_l0d23c4 {
     UnkMoveSub_l0d23c4* sub;  // 0x128
 };
 
-UnkVec3f fn_71010d23c4(UnkMoveComp_l0d23c4* self, const UnkVec3f* axes, const UnkVec3f* move) {
-    UnkVec3f result = *move;
+base::math::CVector3D fn_71010d23c4(UnkMoveComp_l0d23c4* self, const base::math::CVector3D* axes, const base::math::CVector3D* move) {
+    base::math::CVector3D result = *move;
     if (self->flag || !self->sub || !self->sub->field_0x10 || !self->owner->animation)
         return result;
     if (!fn_7101179808(self->owner->animation))
@@ -43,7 +43,7 @@ UnkVec3f fn_71010d23c4(UnkMoveComp_l0d23c4* self, const UnkVec3f* axes, const Un
     if (!track)
         return result;
 
-    UnkVec3f base(0.0f, 0.0f, move->z);
+    base::math::CVector3D base(0.0f, 0.0f, move->z);
     f32 mx = move->x;
     bool projX = track->bX;
     bool projY = track->bY;

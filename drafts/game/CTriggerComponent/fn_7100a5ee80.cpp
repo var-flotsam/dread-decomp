@@ -28,7 +28,7 @@ using base::global::CStrId;
 
 struct UnkTriggerComponent_ovb0067;
 struct UnkTriggerActor_ovb0067;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 
 // As src/game/CTriggerComponent/CTriggerComponent_b47.cpp declares them.
 struct UnkTriggerListElement {
@@ -151,7 +151,7 @@ static inline void WriteDone(UnkTriggerComponent_la5ee80* self, UnkTriggerCondit
 }
 
 void fn_7100a5ee80(UnkTriggerComponent_ovb0067* component, s32 kind, UnkTriggerActor_ovb0067* who,
-                   const UnkVec3f* dir) {
+                   const base::math::CVector3D* dir) {
     UnkTriggerComponent_la5ee80* self = reinterpret_cast<UnkTriggerComponent_la5ee80*>(component);
     UnkTriggerActor_la5ee80* actor = reinterpret_cast<UnkTriggerActor_la5ee80*>(who);
     CStrId scenario = fn_7100de9c30(g_unk_7101d47310);

@@ -35,7 +35,7 @@ struct UnkShot {
     f32 field_0xb8;  // the direction
     f32 field_0xbc;
     u8 pad_0xc0[0x10];
-    UnkVec3f field_0xd0;  // the position
+    base::math::CVector3D field_0xd0;  // the position
     u8 pad_0xdc[0x6e];
     bool field_0x14a;  // live
     u8 pad_0x14b[0x25];
@@ -92,7 +92,7 @@ extern "C" f32 atan2f(f32 y, f32 x);
 void fn_7100ddecac(UnkShotEffect* self, f32 dt);
 void fn_7100de13ac(void* self, UnkShotEffect* effect);
 void fn_7100ecca00(UnkShot* self, f32 dt);
-void fn_7100ecfa10(UnkShotModel* self, const UnkVec3f* pos, UnkVec3f* angle, UnkVec3f* scale, f32 t, s32);
+void fn_7100ecfa10(UnkShotModel* self, const base::math::CVector3D* pos, base::math::CVector3D* angle, base::math::CVector3D* scale, f32 t, s32);
 bool fn_7100ecfa84(UnkShotModel* self);
 UnkShot** fn_7100ed4b68(base::global::CRntVector<UnkShot*>* self, u32 i);
 void CShotManager_StopLiveEffects(UnkShotManager* self);
@@ -158,9 +158,9 @@ void fn_7100ed6c08(UnkShotManager* self, f32 dt) {
                 u32* drawn = &self->field_0xd8[type][variant];
                 u32 n = *drawn;
                 if (n < 125) {
-                    const UnkVec3f& pos = shot->field_0xd0;
-                    UnkVec3f angle(shot->field_0x178, 0.0f, atan2f(shot->field_0xbc, shot->field_0xb8));
-                    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+                    const base::math::CVector3D& pos = shot->field_0xd0;
+                    base::math::CVector3D angle(shot->field_0x178, 0.0f, atan2f(shot->field_0xbc, shot->field_0xb8));
+                    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
                     UnkShotModel* model = &self->field_0x88[type][variant];
                     fn_7100ecfa10(model, &pos, &angle, &scale, shot->field_0x170, false);
                     UnkMatrix44 m = fn_71000791a8(pos, angle, scale);

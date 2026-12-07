@@ -47,10 +47,10 @@ struct UnkMeleeHit_l9304b8 {
     UnkMeleeHandle_l9304b8 from;
     UnkMeleeHandle_l9304b8 to;
     u32 field_0x10;
-    UnkVec3f field_0x14;
-    UnkVec3f from_pos;
-    UnkVec3f to_pos;
-    UnkVec3f field_0x38;  // x: how far along the hit is
+    base::math::CVector3D field_0x14;
+    base::math::CVector3D from_pos;
+    base::math::CVector3D to_pos;
+    base::math::CVector3D field_0x38;  // x: how far along the hit is
 
     UnkMeleeHit_l9304b8(const UnkMeleeHit_l9304b8& o)
         : from(o.from) {
@@ -66,7 +66,7 @@ struct UnkMeleeHit_l9304b8 {
         UnkMeleeHandle_l9304b8 handle(from);
         from = to;
         to = handle;
-        UnkVec3f pos(from_pos);
+        base::math::CVector3D pos(from_pos);
         from_pos = to_pos;
         to_pos = pos;
         field_0x38.x = 1.0f - field_0x38.x;

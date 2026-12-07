@@ -226,9 +226,9 @@ void fn_71005068c8(UnkEmmyGrabAttack_A3_b67* attack, f32 a, f32 b, f32 c, bool d
             }
         }
         auto* owner = reinterpret_cast<UnkOwnerView_l5068c8*>(self->owner);
-        UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
+        base::math::CVector3D angles = fn_7100076acc(reinterpret_cast<const Transform*>(&frame));
         if ((owner->flags & 0xc) == 8) {
-            UnkVec3f scale = fn_7100076cec(reinterpret_cast<Transform*>(owner->xform));
+            base::math::CVector3D scale = fn_7100076cec(reinterpret_cast<Transform*>(owner->xform));
             owner->scale[0] = scale.x;
             owner->scale[1] = scale.y;
             owner->scale[2] = scale.z;

@@ -4,8 +4,8 @@
 
 struct UnkView_ovb0245 {
     u8 pad_0x0[0x30];
-    UnkVec3f position;  // 0x30
-    UnkVec3f scale;     // 0x3c
+    base::math::CVector3D position;  // 0x30
+    base::math::CVector3D scale;     // 0x3c
     u8 pad_0x48[0x11c];
     UnkMatrix44 matrix;  // 0x164
     u8 pad_0x1a4[8];

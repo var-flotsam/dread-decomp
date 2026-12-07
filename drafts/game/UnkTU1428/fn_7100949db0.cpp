@@ -18,7 +18,7 @@ extern f32 g_unk_710164baa0;
 
 void fn_7100d4c198(void* collider, UnkGrabQuery_l13cf3c* query, const UnkGrabProbe_l13cf3c* probe,
                    UnkGrabHit_l13cf3c* hit, void* extra);
-UnkVec3f fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
+base::math::CVector3D fn_7100949b7c(UnkMorphBallMovement_l949b7c* self);
 
 static inline void ReleaseRef_9db0(UnkRefObject* p) {
     if (p && --p->ref_count == 0)
@@ -33,10 +33,10 @@ struct UnkMorphBallCallback_9db0 {
 struct UnkMorphBallMovement_9db0 {
     void** vtable;
     u8 pad_0x8[0x1d8 - 0x8];
-    UnkVec3f velocity;     // 0x1d8
-    UnkVec3f field_0x1e4;  // 0x1e4
+    base::math::CVector3D velocity;     // 0x1d8
+    base::math::CVector3D field_0x1e4;  // 0x1e4
     u8 pad_0x1f0[0x208 - 0x1f0];
-    UnkVec3f field_0x208;  // 0x208
+    base::math::CVector3D field_0x208;  // 0x208
     u8 pad_0x214[0x3b0 - 0x214];
     u8 collider[0x18];  // 0x3b0
     u32 layer;          // 0x3c8
@@ -48,7 +48,7 @@ struct UnkMorphBallMovement_9db0 {
     u8 pad_0x3f8[0x2288 - 0x3f8];
     s32 mode;  // 0x2288
     u8 pad_0x228c[0x248c - 0x228c];
-    UnkVec3f field_0x248c;
+    base::math::CVector3D field_0x248c;
     u8 pad_0x2498[0x25d0 - 0x2498];
     UnkMorphBallCallback_9db0 field_0x25d0;
 
@@ -64,8 +64,8 @@ void fn_7100979514(UnkMorphBallMovement_9db0* self, UnkMorphBallHitList_9db0* hi
 struct UnkMorphBallStep_9db0 {
     u32 field_0x0;
     Transform from;  // 0x4
-    UnkVec3f field_0x60;
-    UnkVec3f field_0x6c;
+    base::math::CVector3D field_0x60;
+    base::math::CVector3D field_0x6c;
     u8 pad_0x78[0xb8 - 0x78];
     Transform to;  // 0xb8
 };
@@ -92,7 +92,7 @@ struct UnkMorphBallQuery_9db0 {
     u8 field_0x5c[0x10];
     bool field_0x6c = true;
     u32 layers[3] = {};  // 0x70
-    UnkVec3f down = UnkVec3f(0.0f, -1.0f, 0.0f);  // 0x7c
+    base::math::CVector3D down = base::math::CVector3D(0.0f, -1.0f, 0.0f);  // 0x7c
     bool field_0x88;
 };
 static_assert(__builtin_offsetof(UnkMorphBallQuery_9db0, field_0x88) == 0x88, "");
@@ -100,22 +100,22 @@ static_assert(__builtin_offsetof(UnkMorphBallQuery_9db0, field_0x88) == 0x88, ""
 // The path: the time step, where it starts, the angles and the ball's vectors.
 struct UnkMorphBallProbe_9db0 {
     f32 dt;
-    UnkVec3f start;        // 0x4
-    UnkVec3f angle = UnkVec3f(0.0f, 0.0f, 0.0f);       // 0x10
-    UnkVec3f field_0x1c = UnkVec3f(0.0f, 0.0f, 0.0f);  // 0x1c
-    UnkVec3f velocity = UnkVec3f(0.0f, 0.0f, 0.0f);    // 0x28
-    UnkVec3f field_0x34 = UnkVec3f(0.0f, 0.0f, 0.0f);  // 0x34
-    UnkVec3f field_0x40 = UnkVec3f(0.0f, 0.0f, 0.0f);  // 0x40
-    UnkVec3f field_0x4c = UnkVec3f(0.0f, 0.0f, 0.0f);  // 0x4c
+    base::math::CVector3D start;        // 0x4
+    base::math::CVector3D angle = base::math::CVector3D(0.0f, 0.0f, 0.0f);       // 0x10
+    base::math::CVector3D field_0x1c = base::math::CVector3D(0.0f, 0.0f, 0.0f);  // 0x1c
+    base::math::CVector3D velocity = base::math::CVector3D(0.0f, 0.0f, 0.0f);    // 0x28
+    base::math::CVector3D field_0x34 = base::math::CVector3D(0.0f, 0.0f, 0.0f);  // 0x34
+    base::math::CVector3D field_0x40 = base::math::CVector3D(0.0f, 0.0f, 0.0f);  // 0x40
+    base::math::CVector3D field_0x4c = base::math::CVector3D(0.0f, 0.0f, 0.0f);  // 0x4c
     f32 field_0x58 = 0.0f;
     f32 field_0x5c;
 };
 static_assert(sizeof(UnkMorphBallProbe_9db0) == 0x60, "");
 
 struct UnkMorphBallResult_9db0 {
-    UnkVec3f position = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f velocity = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f field_0x18 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D position = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D velocity = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0x18 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
 };
 static_assert(sizeof(UnkMorphBallResult_9db0) == 0x24, "");
 
@@ -153,10 +153,10 @@ struct UnkMorphBallHits_9db0 {
     UnkMorphBallRef_9db0 field_0x960;
     UnkMorphBallRef_9db0 field_0x968;
     s32 field_0x970 = -1;
-    UnkVec3f field_0x974 = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f field_0x980 = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f field_0x98c = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f field_0x998 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0x974 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0x980 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0x98c = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0x998 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
 };
 #pragma pack(pop)
 static_assert(__builtin_offsetof(UnkMorphBallHits_9db0, field_0x95c) == 0x95c, "");
@@ -175,7 +175,7 @@ void fn_7100949db0(UnkMorphBallMovement_9db0* self, UnkMorphBallStep_9db0* step,
     query.field_0x30 = self->field_0x25d0;
     query.filter = self->filter;
 
-    UnkVec3f up;
+    base::math::CVector3D up;
     switch (self->mode) {
     case 2:
     case 4:
@@ -186,7 +186,7 @@ void fn_7100949db0(UnkMorphBallMovement_9db0* self, UnkMorphBallStep_9db0* step,
         up = -self->field_0x248c;
         break;
     default:
-        up = UnkVec3f(0.0f, 1.0f, 0.0f);
+        up = base::math::CVector3D(0.0f, 1.0f, 0.0f);
         break;
     }
     query.down = -up;
@@ -196,8 +196,8 @@ void fn_7100949db0(UnkMorphBallMovement_9db0* self, UnkMorphBallStep_9db0* step,
     probe.field_0x5c = g_unk_710164baa0;
     probe.dt = dt;
     probe.start = step->from.GetTranslation();
-    UnkVec3f angle = step->from.GetAngle();
-    probe.angle = UnkVec3f(angle.x, angle.y, 0.0f);
+    base::math::CVector3D angle = step->from.GetAngle();
+    probe.angle = base::math::CVector3D(angle.x, angle.y, 0.0f);
     probe.field_0x34 = self->field_0x208;
     probe.velocity = self->velocity;
     probe.field_0x1c = self->field_0x1e4;

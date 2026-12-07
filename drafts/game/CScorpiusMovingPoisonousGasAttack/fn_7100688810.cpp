@@ -44,8 +44,8 @@ struct UnkGasHit {
     UnkGasRef owner;    // 0x0
     UnkGasRef shape;    // 0x8
     s32 index;          // 0x10
-    UnkVec3f point;     // 0x14
-    UnkVec3f normal;    // 0x20
+    base::math::CVector3D point;     // 0x14
+    base::math::CVector3D normal;    // 0x20
     f32 field_0x2c[6];  // 0x2c
     UnkGasHit() : index(-1), point(0, 0, 0), normal(0, 0, 0), field_0x2c() {}
 };
@@ -53,8 +53,8 @@ struct UnkGasHit {
 // The probe the owner's component at +0x218 runs from a point, up to a range.
 struct UnkGasProbe {
     void** vtable;
-    UnkVec3f vf_0x198(const UnkVec3f* from, void* filter, UnkGasHit* hit, f32 range) {
-        return reinterpret_cast<UnkVec3f (*)(UnkGasProbe*, const UnkVec3f*, void*, UnkGasHit*, f32)>(vtable[0x198 / 8])(
+    base::math::CVector3D vf_0x198(const base::math::CVector3D* from, void* filter, UnkGasHit* hit, f32 range) {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkGasProbe*, const base::math::CVector3D*, void*, UnkGasHit*, f32)>(vtable[0x198 / 8])(
             this, from, filter, hit, range);
     }
 };
@@ -90,7 +90,7 @@ struct UnkMovingGasAttack {
     bool field_0x40;
     u8 pad_0x41[0x7];
     void* mover;              // 0x48
-    UnkVec3f position;        // 0x50
+    base::math::CVector3D position;        // 0x50
     u8 pad_0x5c[0x14];
     u32 state;                // 0x70
 };
@@ -166,14 +166,14 @@ void fn_7100688810(UnkMovingGasAttack* self, f32 dt) {
     case 2: {
         UnkGasHit hit;
         UnkActor* owner = self->owner;
-        UnkVec3f from(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+        base::math::CVector3D from(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         if (owner->field_0x228 && fn_71011735d0(owner->field_0x228, &g_unk_710164a520))
             fn_710117364c(self->owner->field_0x228, &g_unk_710164a520, reinterpret_cast<UnkGrappleAnswer_b50*>(&from));
         UnkGasProbe* probe = static_cast<UnkGasProbe*>(self->owner->field_0x218);
-        UnkVec3f target = probe->vf_0x198(&from, nullptr, &hit, 1000.0f);
+        base::math::CVector3D target = probe->vf_0x198(&from, nullptr, &hit, 1000.0f);
         if (UnkGasCloud* cloud = self->cloud) {
             if (UnkGasCloudBody* body = cloud->body) {
-                UnkVec3f point = hit.point;
+                base::math::CVector3D point = hit.point;
                 body->x = point.x;
                 body->y = point.y;
                 body->z = point.z;

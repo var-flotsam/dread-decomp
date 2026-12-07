@@ -24,8 +24,8 @@ struct UnkHit;
 struct UnkHitMovement {
     void** vtable;
 
-    void vf_0x390(UnkVec3f* push, UnkHit* hit) {
-        reinterpret_cast<void (*)(UnkHitMovement*, UnkVec3f*, UnkHit*)>(vtable[0x390 / 8])(this, push, hit);
+    void vf_0x390(base::math::CVector3D* push, UnkHit* hit) {
+        reinterpret_cast<void (*)(UnkHitMovement*, base::math::CVector3D*, UnkHit*)>(vtable[0x390 / 8])(this, push, hit);
     }
 };
 
@@ -91,8 +91,8 @@ static_assert(__builtin_offsetof(CPlayerLifeComponent, field_0x460) == 0x460, "C
 
 struct UnkVec;
 
-UnkVec3f fn_7101158fa0(CPlayerLifeComponent* self, UnkHit* hit);
-UnkVec3f fn_71010d8590(UnkHitMovement* movement, UnkVec3f* direction, UnkHit* hit);
+base::math::CVector3D fn_7101158fa0(CPlayerLifeComponent* self, UnkHit* hit);
+base::math::CVector3D fn_71010d8590(UnkHitMovement* movement, base::math::CVector3D* direction, UnkHit* hit);
 void fn_7101100d0c(UnkHitAnswer* answer, UnkHit* hit, base::global::CFilePathStrId* path);
 void fn_7100e038b0(UnkGameManager* dispatcher, void* key, UnkVec* vec, u64 arg);
 
@@ -104,7 +104,7 @@ void fn_7101167aec(CPlayerLifeComponent* self, UnkHit* hit) {
     if (!movement)
         return;
 
-    UnkVec3f direction = owner->xform.GetAngle();
+    base::math::CVector3D direction = owner->xform.GetAngle();
     UnkHitFacing* facing = self->field_0x30->field_0x208;
     if (!facing || !facing->vf_0x3b8())
         direction = fn_7101158fa0(self, hit);
@@ -122,12 +122,12 @@ void fn_7101167aec(CPlayerLifeComponent* self, UnkHit* hit) {
         }
     }
 
-    UnkVec3f push = fn_71010d8590(movement, &direction, hit);
+    base::math::CVector3D push = fn_71010d8590(movement, &direction, hit);
     movement->vf_0x390(&push, hit);
 
     if (!hit->field_0x22 && (hit->field_0xc8 & ~1u) == 4) {
         UnkGameManager* manager = g_unk_7101d47310;
-        UnkVec3f normal = Normalized(push);
+        base::math::CVector3D normal = Normalized(push);
         fn_7100e038b0(manager, g_unk_7172a0a198, reinterpret_cast<UnkVec*>(&normal), 0);
     }
 }

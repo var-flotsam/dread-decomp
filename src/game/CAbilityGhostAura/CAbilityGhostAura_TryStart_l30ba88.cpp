@@ -25,7 +25,7 @@ struct UnkTunable;
 
 // As src/game/UnkStateMachineUpdateA2_b63.cpp declares it.
 // As src/game/CMovementComponent/CMovementComponent_Motion_ovb0048.cpp defines it.
-UnkVec3f fn_71010d2b08(UnkMovement2_ovb0048* self);
+base::math::CVector3D fn_71010d2b08(UnkMovement2_ovb0048* self);
 
 // CAbilityGhostAura::CTunableAbilityGhostAura (src/reflection/CAbilityGhostAura.cpp).
 extern UnkTunable g_unk_71726af3a0;
@@ -86,7 +86,7 @@ struct UnkGhostAura_l30ba88 {
     u8 pad_0x0[0xc0];
     UnkGhostAuraLink_l30ba88* link;  // 0xc0
     u8 pad_0xc8[0x328];
-    UnkVec3f dir;  // 0x3f0
+    base::math::CVector3D dir;  // 0x3f0
     u8 pad_0x3fc[0x30];
     f32 source_x;  // 0x42c
     f32 source_y;
@@ -144,7 +144,7 @@ void fn_710030ba88(UnkGhostAura_l30ba88* self, u32 arg) {
     if (forced || has_suit) {
         fn_71009eaa88(movement);
         const UnkMatrix44& m = fn_710002614c(&actor->transform);
-        self->dir = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+        self->dir = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
         if (fn_71009e12d0(movement))
             self->dir = fn_71010d2b08(static_cast<UnkMovement2_ovb0048*>(movement));
         self->start_arg = arg;

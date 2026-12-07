@@ -476,7 +476,7 @@ s32 fn_710117a018(UnkAnimComponent_a018* self, void* stream) {
 
 // ---- Action sets ----------------------------------------------------------------------------
 
-UnkVec3f fn_710007a320(const UnkVec3f* v, f32 angle);
+base::math::CVector3D fn_710007a320(const base::math::CVector3D* v, f32 angle);
 
 // fn_7101179878 for the action `id` names, at `seconds` turned into frames on its clock.
 bool fn_7101179de0(UnkAnimActionSetsOwner* self, void* id, u64 key, f32 seconds, UnkMtx44_b46a2* out, u32 b) {

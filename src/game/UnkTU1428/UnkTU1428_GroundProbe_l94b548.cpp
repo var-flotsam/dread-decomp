@@ -82,7 +82,7 @@ struct UnkMorphBall_l94b548 {
     u8 pad_0x38[0x178 - 0x38];
     WeakHandle* field_0x178;
     u8 pad_0x180[0x18];
-    UnkVec3f field_0x198;
+    base::math::CVector3D field_0x198;
     u8 pad_0x1a4[0x3d0 - 0x1a4];
     u32 mask;  // 0x3d0
     u8 pad_0x3d4[0x2280 - 0x3d4];
@@ -110,14 +110,14 @@ void fn_710094b548(UnkMorphBall_l94b548* self, UnkOther_l94b548* other, s32 kind
 
     UnkProbeHit_l94b548 hit;
     bool alive = self->field_0x178 && self->field_0x178->target;
-    UnkVec3f dir = alive ? self->field_0x198 : UnkVec3f(0.0f, -1.0f, 0.0f);
+    base::math::CVector3D dir = alive ? self->field_0x198 : base::math::CVector3D(0.0f, -1.0f, 0.0f);
     bool found;
     {
         UnkCharacterMovement* movement = self->vf_0x2a8();
-        UnkVec3f pos;
+        base::math::CVector3D pos;
         UnkMorphBallActor_l94b548* owner = self->owner;
         u32 mask = self->mask;
-        pos = UnkVec3f(owner->x, owner->y, owner->z);
+        pos = base::math::CVector3D(owner->x, owner->y, owner->z);
         found = fn_7100977e50(movement, self->tuning->max_dot, 5.0f, 3.4028235e38f, 40.0f, mask,
                               reinterpret_cast<const CVector3D*>(&pos), nullptr,
                               reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<const CVector3D*>(&dir));

@@ -14,7 +14,7 @@ struct UnkXformFollower {
 void PassXformTranslationToSphereOnMatrixChange(UnkXformFollower* self, Transform* x) {
     if (__builtin_memcmp(&x->GetMatrix(), &self->matrix, sizeof(UnkMatrix44)) == 0)
         return;
-    UnkVec3f t = x->GetTranslation();
+    base::math::CVector3D t = x->GetTranslation();
     fn_7100216978(&self->sphere_0x20, &t);
     UnkCopyMatrix(&self->matrix, x->GetMatrix());
 }

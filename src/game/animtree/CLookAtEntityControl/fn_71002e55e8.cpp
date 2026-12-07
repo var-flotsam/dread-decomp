@@ -13,7 +13,7 @@ using base::reflection::ReflectedObject;
 
 // As src/game/CEntity_2.cpp defines it.
 struct UnkEntityPos;
-UnkVec3f fn_7100d7b7dc(const UnkEntityPos* self);
+base::math::CVector3D fn_7100d7b7dc(const UnkEntityPos* self);
 
 // An object looked up by id: its transform at +0x38.
 struct UnkLookAtTarget_b2e55e8 : ReflectedObject {
@@ -39,7 +39,7 @@ struct UnkLookAtEntityControl_b2e55e8 {
 void fn_71002e681c(UnkLookAtEntityControl_b2e55e8* self, f32 dt);
 
 // An entity's position (fn_7100d7b7dc), else the translation of the object's transform.
-static inline UnkVec3f PositionOf(UnkLookAtTarget_b2e55e8* target) {
+static inline base::math::CVector3D PositionOf(UnkLookAtTarget_b2e55e8* target) {
     if (fn_710009d50c(target->refl_GetDynamicClass(), fn_7100d70c20()))
         return fn_7100d7b7dc(reinterpret_cast<const UnkEntityPos*>(target));
     return target->xform.GetTranslation();
@@ -56,7 +56,7 @@ inline UnkLookAtTarget_b2e55e8* LookAtTarget(UnkLookAtEntityControl_b2e55e8* sel
 
 void fn_71002e55e8(UnkLookAtEntityControl_b2e55e8* self, f32 dt) {
     UnkLookAtTarget_b2e55e8* target = LookAtTarget(self);
-    UnkVec3f pos = target ? PositionOf(target) : UnkVec3f(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D pos = target ? PositionOf(target) : base::math::CVector3D(0.0f, 0.0f, 0.0f);
     CLookAtPosControl_SetTargetPos(reinterpret_cast<UnkLookAtPosControl_b69*>(self), reinterpret_cast<const base::math::CVector3D&>(pos),
                   -1.0f);
     fn_71002e681c(self, dt);

@@ -72,8 +72,8 @@ struct UnkGooplotOwner_l59a234 {
     u8 pad_0x220[0x3c0 - 0x220];
     bool field_0x3c0;  // set when the transform changed
 
-    UnkVec3f GetAngle() { return xform.GetAngle(); }
-    void SetAngle(const UnkVec3f& angle) {
+    base::math::CVector3D GetAngle() { return xform.GetAngle(); }
+    void SetAngle(const base::math::CVector3D& angle) {
         xform.SetAngle(angle);
         field_0x3c0 = true;
     }
@@ -95,8 +95,8 @@ void fn_710059a234(UnkGooplotAI_l59a234* self, void* arg) {
     }
     fn_7100369d80(reinterpret_cast<UnkWarriorSend_b58*>(self), arg);
     UnkGooplotState_l59a234* state = &self->state;
-    UnkVec3f angle = self->owner->GetAngle();
-    self->owner->SetAngle(UnkVec3f(0.0f, angle.y, 0.0f));
+    base::math::CVector3D angle = self->owner->GetAngle();
+    self->owner->SetAngle(base::math::CVector3D(0.0f, angle.y, 0.0f));
     for (UnkGooplotNode_l59a234* node = state->head; node;) {
         UnkGooplotNode_l59a234* next = node->next;
         state->allocator->Free(node);

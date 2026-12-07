@@ -92,7 +92,7 @@ struct UnkQuetzoaOwner_l64b884 {
     u8 pad_0x220[0x20];
     UnkQuetzoaPart_l64b884* part;  // 0x240
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
 };
 static_assert(__builtin_offsetof(UnkQuetzoaOwner_l64b884, part) == 0x240, "layout");
 

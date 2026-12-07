@@ -181,8 +181,8 @@ void fn_7100f17218(UnkRewardsMode_b0242* self) {
         g_unk_7172729910 = scene;
     }
     fn_710119ba7c(static_cast<UnkItemList*>(scene), reinterpret_cast<UnkListedItem_710119ba7c*>(self->pad_0xa0));
-    UnkVec3f a(0.0f, 0.0f, 0.0f);
-    UnkVec3f b(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D a(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D b(0.0f, 0.0f, 0.0f);
     fn_7101053968(&manager->field_0x1040, &a, &b, 0.5f, 1.0f, 0.0f);
     self->field_0x50 = fn_7100f14e80();
     u32 secs = (u32)fn_7100ec73b4(Timer());
@@ -283,8 +283,8 @@ void fn_7100f178b4(UnkRewardsMode_b0242* self) {
     mode.kind = 0x4e;
     fn_7100fd90d8(0.0f, 0.0f, music, &g_unk_71729dc3d8, 7, &mode, 0, 0, nullptr);
     UnkGameManager* manager = g_unk_7101d47310;
-    UnkVec3f a(0.0f, 0.0f, 0.0f);
-    UnkVec3f b(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D a(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D b(0.0f, 0.0f, 0.0f);
     fn_7101053968(&manager->field_0x1040, &a, &b, 0.2f, 1.0f, 0.0f);
 }
 

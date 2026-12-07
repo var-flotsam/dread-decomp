@@ -54,7 +54,7 @@ struct UnkRotateActor_ovb0134 {
     virtual void vf_0xc0();
     virtual void vf_0xc8();
     virtual void vf_0xd0();
-    virtual void vf_0xd8(const UnkVec3f* angle, bool now);  // turns the actor
+    virtual void vf_0xd8(const base::math::CVector3D* angle, bool now);  // turns the actor
 
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
@@ -77,8 +77,8 @@ struct UnkRotateEvent_ovb0134 {
 };
 
 // The facing for a yaw angle.
-static inline UnkVec3f FacingForYaw(f32 yaw) {
-    UnkVec3f angles(0.0f, yaw, 0.0f);
+static inline base::math::CVector3D FacingForYaw(f32 yaw) {
+    base::math::CVector3D angles(0.0f, yaw, 0.0f);
     return WrapAngles3ToPi(&angles);
 }
 
@@ -89,7 +89,7 @@ void CCharClassRotateToViewDirEvent_TurnActorToViewDirYaw(UnkRotateEvent_ovb0134
     if (!dir)
         return;
     bool immediate = self->immediate;
-    UnkVec3f facing = FacingForYaw(atan2f(dir->x, dir->z));
+    base::math::CVector3D facing = FacingForYaw(atan2f(dir->x, dir->z));
     UnkRotateActor_ovb0134* actor = ref->actor;
     UnkRotateComponent_ovb0134* rotation = actor->rotation;
     if (rotation && rotation->active) {

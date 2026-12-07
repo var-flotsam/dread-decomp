@@ -28,7 +28,7 @@ struct UnkMatrix44Words {
 };
 
 UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
-UnkVec3f RotateVec3AboutZ(const UnkVec3f& v, f32 angle);
+base::math::CVector3D RotateVec3AboutZ(const base::math::CVector3D& v, f32 angle);
 void fn_71000769f0(UnkMatrix44* out, const void* a, const void* b, const void* c, const void* d);
 
 // The name of the model node the AI component follows, and that node's offset.
@@ -36,14 +36,14 @@ struct UnkCoreXNodeName_l4d9b88 {
     base::global::StringPoolEntry* data;
 };
 const UnkCoreXNodeName_l4d9b88* fn_710110f224(void* ai);
-const UnkVec3f* fn_710110f230(void* ai);
+const base::math::CVector3D* fn_710110f230(void* ai);
 
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101649bc0[3];
 __attribute__((visibility("hidden"))) extern const f32 g_unk_7101649bcc[3];
 
 struct UnkCoreXBody_l4d9b88 {
     u8 pad_0x0[0x1d8];
-    UnkVec3f axis;  // 0x1d8
+    base::math::CVector3D axis;  // 0x1d8
 };
 
 struct UnkCoreXOwner_l4d9b88 {
@@ -65,9 +65,9 @@ struct UnkCoreXAI_l4d9b88 {
     u8 pad_0x0[0x30];
     UnkCoreXOwner_l4d9b88* owner;  // 0x30
     u8 pad_0x38[0x158c];
-    UnkVec3f followed;  // 0x15c4
+    base::math::CVector3D followed;  // 0x15c4
     u8 pad_0x15d0[0x133e8];
-    UnkVec3f aim;  // 0x149b8
+    base::math::CVector3D aim;  // 0x149b8
     u8 pad_0x149c4[0xc];
     UnkCoreXLink_l4d9b88* link;  // 0x149d0
 };
@@ -93,12 +93,12 @@ static inline f32 Dot(const A& a, const B& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-static inline UnkVec3f Cross(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.y * b.z - a.z * b.y, a.z * b.x - b.z * a.x, a.x * b.y - a.y * b.x);
+static inline base::math::CVector3D Cross(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.y * b.z - a.z * b.y, a.z * b.x - b.z * a.x, a.x * b.y - a.y * b.x);
 }
 
-static inline UnkVec3f Negated(const UnkVec3f& v) {
-    return UnkVec3f(-v.x, -v.y, -v.z);
+static inline base::math::CVector3D Negated(const base::math::CVector3D& v) {
+    return base::math::CVector3D(-v.x, -v.y, -v.z);
 }
 
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
@@ -117,12 +117,12 @@ static inline f32 Lerp(f32 a, f32 b, f32 t) {
 void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
     const f32 kQuarterPi = 0.78539819f;
     const f32 kPi = 3.14159274f;
-    UnkVec3f* aim = &self->aim;
+    base::math::CVector3D* aim = &self->aim;
     fn_71010c424c(reinterpret_cast<UnkParent*>(self));
 
     if (self->link && self->link->actor) {
         UnkActor* actor = self->link->actor;
-        UnkVec3f pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+        base::math::CVector3D pos(actor->field_0x44, actor->field_0x54, actor->field_0x64);
         void* ai = actor->field_0x240;
         if (ai) {
             UnkEntity* shape = static_cast<UnkEntity*>(actor->field_0x228);
@@ -143,7 +143,7 @@ void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
                     f32 y = m.m[7];
                     f32 z = m.m[11];
                     // The node's offset turned by the node's rotation.
-                    UnkVec3f offset = TransformPointByMatrixWithPerspectiveDivide(
+                    base::math::CVector3D offset = TransformPointByMatrixWithPerspectiveDivide(
                         reinterpret_cast<const UnkMat4f*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&m)))),
                         fn_710110f230(ai));
                     pos.x = x + offset.x;
@@ -180,17 +180,17 @@ void fn_71004d9b88(UnkCoreXAI_l4d9b88* self, f32 dt) {
         f32 angle = acosf(Clamp(cos_angle, -1.0f, 1.0f));
         f32 step = Lerp(kQuarterPi, kPi, Clamp(angle / kQuarterPi, 0.0f, 1.0f)) * dt;
         f32 turn = angle > step ? step : angle;
-        const UnkVec3f up(0.0f, 0.0f, 1.0f);
+        const base::math::CVector3D up(0.0f, 0.0f, 1.0f);
         if (Dot(Cross(*aim, Negated(up)), dir) < 0.0f)
             turn = -turn;
         *aim = RotateVec3AboutZ(*aim, turn);
         Normalize(*aim);
     } else {
-        *aim = UnkVec3f(dir.x, dir.y, dir.z);
+        *aim = base::math::CVector3D(dir.x, dir.y, dir.z);
     }
 
-    const UnkVec3f up(0.0f, 0.0f, 1.0f);
-    UnkVec3f side = Cross(up, *aim);
+    const base::math::CVector3D up(0.0f, 0.0f, 1.0f);
+    base::math::CVector3D side = Cross(up, *aim);
     *aim = self->owner->body->axis;
     Normalize(*aim);
     UnkMatrix44 frame;

@@ -4,10 +4,10 @@
 #include "game/UnkMatrixNode.h"
 #include "game/UnkSphere.h"
 
-void fn_7100208d58(UnkMatrixNode* self, const UnkVec3f* v) {
+void fn_7100208d58(UnkMatrixNode* self, const base::math::CVector3D* v) {
     if (UNK_CHANGED(self->x_0x24, v->x) || UNK_CHANGED(self->y_0x34, v->y) ||
         UNK_CHANGED(self->z_0x44, v->z)) {
-        const UnkVec3f p = *v;
+        const base::math::CVector3D p = *v;
         self->x_0x24 = p.x;
         self->y_0x34 = p.y;
         self->z_0x44 = p.z;

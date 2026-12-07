@@ -283,7 +283,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
             UnkMatrix44 turn = fn_7100078e54(0.0f, self->angle, 0.0f);
             UnkMatrix44 blended =
                 fn_7100078834(reinterpret_cast<const UnkKeyedEntry*>(self->field_0x26c), &turn, weight);
-            UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&blended));
+            base::math::CVector3D angle = fn_7100076acc(reinterpret_cast<const Transform*>(&blended));
             player->xform.SetAngle(angle);
             player->field_0x3c0 = true;
         }
@@ -356,7 +356,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         if (self->timer > 0.0f)
             self->timer -= dt;
         if (self->timer <= 0.0f) {
-            UnkVec3f black(0.0f, 0.0f, 0.0f);
+            base::math::CVector3D black(0.0f, 0.0f, 0.0f);
             fn_7101053c14(g_unk_7101d47310->field_0x1040, reinterpret_cast<const CVector3D*>(&black), 0.01f, 0.0f,
                           1.0f);
             if (g_unk_7101d47310->field_0x608)
@@ -400,7 +400,7 @@ void fn_7101188c2c(UnkIngameMenu_l188c2c* self, f32 dt) {
         if (Wait(self, dt))
             break;
         {
-            UnkVec3f black(0.0f, 0.0f, 0.0f);
+            base::math::CVector3D black(0.0f, 0.0f, 0.0f);
             fn_7101053c14(g_unk_7101d47310->field_0x1040, reinterpret_cast<const CVector3D*>(&black), 0.75f, 1.0f,
                           1.0f);
         }

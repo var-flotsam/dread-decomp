@@ -37,8 +37,8 @@ struct UnkGroundPoint : CVector3D {
 struct UnkGroundEntity;
 UnkGroundPoint fn_7100d7b540(UnkGroundEntity* self, const UnkGroundPoint* pos);
 struct UnkLuaNode_b0160;
-UnkVec3f fn_71008a32f8(UnkLuaNode_b0160* node);
-UnkVec3f fn_71008a3314(UnkLuaNode_b0160* node);
+base::math::CVector3D fn_71008a32f8(UnkLuaNode_b0160* node);
+base::math::CVector3D fn_71008a3314(UnkLuaNode_b0160* node);
 void fn_7100e01fc8(void*);
 
 extern ActionBlendTime g_action_blend_time_zero;  // reached through the GOT
@@ -130,9 +130,9 @@ struct UnkTeleportMovement_l07e3f0 {
     virtual void vf_0x1f0();
     virtual void vf_0x1f8();
     virtual void vf_0x200();
-    virtual void vf_0x208(UnkVec3f* direction);
+    virtual void vf_0x208(base::math::CVector3D* direction);
     u8 pad_0x8[0x38];
-    UnkVec3f direction;  // 0x40
+    base::math::CVector3D direction;  // 0x40
 };
 
 struct UnkTeleportAnimDesc_l07e3f0 {
@@ -184,7 +184,7 @@ struct UnkTeleportEntity_l07e3f0 {
 };
 
 // The landmark's vectors are the same three floats.
-inline const UnkGroundPoint& AsPoint(const UnkVec3f& v) { return reinterpret_cast<const UnkGroundPoint&>(v); }
+inline const UnkGroundPoint& AsPoint(const base::math::CVector3D& v) { return reinterpret_cast<const UnkGroundPoint&>(v); }
 
 static inline UnkTeleportEntity_l07e3f0* FindById(UnkGameManager* manager, const CStrId& id, u32 kind) {
     u64 key = id.data->Key();
@@ -244,7 +244,7 @@ int fn_710107e3f0(lua_State* L) {
     fn_7100e01fc8(g_unk_7101d47310);
     if (UnkTeleportMovement_l07e3f0* movement = entity->movement) {
         movement->vf_0x1e8(true);
-        UnkVec3f direction(!(angle.y >= 0.0f) ? -1.0f : 1.0f, 0.0f, 0.0f);
+        base::math::CVector3D direction(!(angle.y >= 0.0f) ? -1.0f : 1.0f, 0.0f, 0.0f);
         movement->vf_0x208(&direction);
         movement->direction = direction;
     }

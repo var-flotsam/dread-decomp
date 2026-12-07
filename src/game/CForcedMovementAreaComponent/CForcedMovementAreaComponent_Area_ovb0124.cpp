@@ -316,7 +316,7 @@ struct UnkForcedAreaPush_ovb0124 {
     UnkAreaActor_ovb0124* owner;  // 0x18
     u8 pad_0x20[0xc8];
     f32 timer;     // 0xe8
-    UnkVec3f push;  // 0xec
+    base::math::CVector3D push;  // 0xec
 };
 
 void fn_71007ea408(UnkForcedMovementArea_A5_b68e* area) {
@@ -336,7 +336,7 @@ void fn_71007ea408(UnkForcedMovementArea_A5_b68e* area) {
     auto* player = reinterpret_cast<UnkAreaActor_ovb0124*>(fn_7100dec788(g_unk_7101d47310));
     f32 player_yaw = player->transform.GetAngle().y;
     f32 yaw = self->owner->transform.GetAngle().y;
-    UnkVec3f turn(0.0f, player_yaw - yaw, 0.0f);
+    base::math::CVector3D turn(0.0f, player_yaw - yaw, 0.0f);
     fn_710116c128(static_cast<UnkGeneratorTarget_ovb0120*>(target), &self->push, &turn, true);
     self->timer = 0.1f;
 }
@@ -465,10 +465,10 @@ struct UnkAreaHitQuery_ovb0124 {
     UnkAreaCollisionHit_ovb0124 hit;
     bool field_0x50;
     u32 field_0x54;
-    UnkVec3f origin;
+    base::math::CVector3D origin;
     u64 field_0x68;
 
-    explicit UnkAreaHitQuery_ovb0124(const UnkVec3f& o) {
+    explicit UnkAreaHitQuery_ovb0124(const base::math::CVector3D& o) {
         vtable = g_unk_7101a20fa8 + 2;
         field_0x50 = false;
         origin = o;
@@ -485,7 +485,7 @@ struct UnkAreaPosOwner_ovb0124 {
     u8 pad_0x58[0xc];
     f32 z;
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
 };
 
 struct UnkForcedAreaQuery_ovb0124 {

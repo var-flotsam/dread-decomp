@@ -5,7 +5,7 @@
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 
-UnkVec3f fn_710007a8d0(const void* a, const void* b, const void* c) {
+base::math::CVector3D fn_710007a8d0(const void* a, const void* b, const void* c) {
     UnkMatrix44 m;
     fn_71000769f0(&m, a, b, c, &g_unk_7101647790);
     return fn_7100076acc(reinterpret_cast<const Transform*>(&m));

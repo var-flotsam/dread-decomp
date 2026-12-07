@@ -219,7 +219,7 @@ bool fn_710084ec4c(UnkMissileGun_l84ec4c* self, UnkMissileShotArg_l84ec4c* shot)
     }
     entity->SetPosition(&position, true);
     {
-        UnkVec3f angles = fn_710007a7f0(*reinterpret_cast<UnkVec3f*>(&dir));
+        base::math::CVector3D angles = fn_710007a7f0(*reinterpret_cast<base::math::CVector3D*>(&dir));
         entity->SetRotation(reinterpret_cast<CVector3D*>(&angles), true);
     }
     UnkMissile_l84ec4c* missile = fn_7100554660(entity);

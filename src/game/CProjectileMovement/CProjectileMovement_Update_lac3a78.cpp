@@ -39,10 +39,10 @@ struct UnkUpdateMovement_lac3a78;
 struct UnkUpdateMovementVtable_lac3a78 {
     u8 pad_0x0[0x308];
     void (*step)(UnkUpdateMovement_lac3a78* self, f32 dt);                           // 0x308
-    void (*next_position)(UnkUpdateMovement_lac3a78* self, f32 dt, UnkVec3f* pos);  // 0x310
-    void (*next_angle)(UnkUpdateMovement_lac3a78* self, UnkVec3f* angle);            // 0x318
+    void (*next_position)(UnkUpdateMovement_lac3a78* self, f32 dt, base::math::CVector3D* pos);  // 0x310
+    void (*next_angle)(UnkUpdateMovement_lac3a78* self, base::math::CVector3D* angle);            // 0x318
     u8 pad_0x320[0x20];
-    bool (*apply_position)(UnkUpdateMovement_lac3a78* self, UnkVec3f* pos);        // 0x340
+    bool (*apply_position)(UnkUpdateMovement_lac3a78* self, base::math::CVector3D* pos);        // 0x340
     u8 pad_0x348[0x10];
     bool (*finished)(UnkUpdateMovement_lac3a78* self, f32 dt);                       // 0x358
 };
@@ -54,13 +54,13 @@ struct UnkUpdateMovement_lac3a78 {
     u8 pad_0x38[0x8];
     f32 direction;  // 0x40
     u8 pad_0x44[0x40];
-    UnkVec3f position;  // 0x84
+    base::math::CVector3D position;  // 0x84
     u8 pad_0x90[0x78];
     f32 gravity;  // 0x108
     u8 pad_0x10c[0xf4];
     f32 time;  // 0x200
     u8 pad_0x204[0x2b4];
-    UnkVec3f velocity;  // 0x4b8
+    base::math::CVector3D velocity;  // 0x4b8
     u8 pad_0x4c4[0xac];
     bool steer;   // 0x570
     bool turn;    // 0x571
@@ -77,7 +77,7 @@ static_assert(__builtin_offsetof(UnkUpdateMovement_lac3a78, velocity) == 0x4b8, 
 static_assert(__builtin_offsetof(UnkUpdateMovement_lac3a78, definition) == 0x5c8, "layout");
 
 // The zero vector the curve offsets start from.
-static inline const UnkVec3f& Zero() { return reinterpret_cast<const UnkVec3f&>(g_unk_710164779c); }
+static inline const base::math::CVector3D& Zero() { return reinterpret_cast<const base::math::CVector3D&>(g_unk_710164779c); }
 
 // Whether the owner's animation says to ignore the movement.
 static inline bool IgnoresMovement(const UnkUpdateOwner_lac3a78* owner) {
@@ -98,21 +98,21 @@ void fn_7100ac3a78(UnkNailongThornMovement* movement, f32 dt) {
 
     UnkUpdateDefinition_lac3a78* def = self->definition;
     if (def && def->follow_curve) {
-        UnkVec3f before = Zero();
-        UnkVec3f after = Zero();
+        base::math::CVector3D before = Zero();
+        base::math::CVector3D after = Zero();
         fn_71009fa8fc(reinterpret_cast<UnkVec3*>(&before), self->launch_dir_y, self->launch_dir_x,
                       self->launch_speed, self->gravity, self->time - dt);
         fn_71009fa8fc(reinterpret_cast<UnkVec3*>(&after), self->launch_dir_y, self->launch_dir_x,
                       self->launch_speed, self->gravity, self->time);
-        UnkVec3f delta(after.x - before.x, after.y - before.y, after.z - before.z);
+        base::math::CVector3D delta(after.x - before.x, after.y - before.y, after.z - before.z);
         delta.x *= (f32)((self->direction > 0.0f) - (self->direction < 0.0f));
         f32 inv = 1.0f / dt;
-        self->velocity = UnkVec3f(inv * delta.x, inv * delta.y, inv * delta.z);
+        self->velocity = base::math::CVector3D(inv * delta.x, inv * delta.y, inv * delta.z);
     }
     if (self->steer)
         fn_7100ac3d74(movement, dt);
 
-    UnkVec3f pos = self->position;
+    base::math::CVector3D pos = self->position;
     self->vtable->next_position(self, dt, &pos);
     bool applied = self->vtable->apply_position(self, &pos);
     if (self->stopped || IgnoresMovement(self->owner))
@@ -124,7 +124,7 @@ void fn_7100ac3a78(UnkNailongThornMovement* movement, f32 dt) {
     }
     if (!self->turn)
         return;
-    UnkVec3f angle = self->owner->xform.GetAngle();
+    base::math::CVector3D angle = self->owner->xform.GetAngle();
     self->vtable->next_angle(self, &angle);
     UnkUpdateOwner_lac3a78* owner = self->owner;
     owner->xform.SetAngle(angle);

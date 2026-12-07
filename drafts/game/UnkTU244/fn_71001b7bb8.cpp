@@ -21,11 +21,11 @@ struct UnkView_71001b7bb8 {
     f32 field_0x98;  // 0x98
     f32 field_0x9c;  // 0x9c
     u8 pad_0xa0[0x8];
-    UnkVec3f field_0xa8;  // 0xa8
-    UnkVec3f field_0xb4;  // 0xb4
-    UnkVec3f field_0xc0;  // 0xc0
-    UnkVec3f field_0xcc;  // 0xcc
-    UnkVec3f field_0xd8;  // 0xd8
+    base::math::CVector3D field_0xa8;  // 0xa8
+    base::math::CVector3D field_0xb4;  // 0xb4
+    base::math::CVector3D field_0xc0;  // 0xc0
+    base::math::CVector3D field_0xcc;  // 0xcc
+    base::math::CVector3D field_0xd8;  // 0xd8
     u8 pad_0xe4[0x184];
     f32 field_0x268;  // 0x268
     f32 field_0x26c;  // 0x26c
@@ -45,7 +45,7 @@ static inline f32 SinOverCos(f32 a) {
 // x is an angle in degrees, y and z two distances (z kept above y), key the position.
 void fn_71001b7bb8(UnkUnit282Element* element, void* key, f32 x, f32 y, f32 z) {
     auto* self = reinterpret_cast<UnkView_71001b7bb8*>(element);
-    const UnkVec3f* pos = static_cast<const UnkVec3f*>(key);
+    const base::math::CVector3D* pos = static_cast<const base::math::CVector3D*>(key);
 
     self->field_0x8c = __builtin_fmaxf(y, 0.01f);
     f32 hi = self->field_0x8c + 0.01f;

@@ -42,14 +42,14 @@ struct UnkHecathonFX_l5aa4b4 {
     bool field_0x128a;
 };
 
-void fn_7100c66c60(const UnkVec3f* pos, const UnkVec3f* right, const UnkVec3f* down, u32 mask, void* shape, int count,
+void fn_7100c66c60(const base::math::CVector3D* pos, const base::math::CVector3D* right, const base::math::CVector3D* down, u32 mask, void* shape, int count,
                    f32 a, f32 b, f32 c, f32 d);
-void fn_7100808598(UnkHecathonFX_l5aa4b4* fx, void* shape, const UnkVec3f* from, bool flag, f32 value);
+void fn_7100808598(UnkHecathonFX_l5aa4b4* fx, void* shape, const base::math::CVector3D* from, bool flag, f32 value);
 
 struct UnkHecathonActor_l5aa4b4;
 struct UnkHecathonActorVt_l5aa4b4 {
     void* pad_0x0[27];
-    void (*SetAngle)(UnkHecathonActor_l5aa4b4* self, const UnkVec3f* angle, bool flag);  // 0xd8
+    void (*SetAngle)(UnkHecathonActor_l5aa4b4* self, const base::math::CVector3D* angle, bool flag);  // 0xd8
 };
 
 struct UnkHecathonActor_l5aa4b4 {
@@ -153,7 +153,7 @@ void fn_71005aa4b4(UnkHecathonAI_l5aa4b4* self, f32 dt) {
     if (st.field_0xfd) {
         st.field_0xb8 += dt;
         if (!(st.field_0xb8 >= st.field_0xb4)) {
-            UnkVec3f angle = self->owner->xform.GetAngle();
+            base::math::CVector3D angle = self->owner->xform.GetAngle();
             const UnkMatrix44& m = self->owner->xform.GetMatrix();
             f32 t = st.field_0xb8 / st.field_0xb4;
             f32 x;
@@ -187,13 +187,13 @@ void fn_71005aa4b4(UnkHecathonAI_l5aa4b4* self, f32 dt) {
             UnkHecathonFX_l5aa4b4* fx2 = FindFx_l5aa4b4(self);
             fx2->field_0x128a = true;
             fn_7100d62b04(shape);
-            UnkVec3f pos = self->owner->xform.GetTranslation();
-            UnkVec3f right(1.0f, 0.0f, 0.0f);
-            UnkVec3f down(-0.0f, -1.0f, -0.0f);
+            base::math::CVector3D pos = self->owner->xform.GetTranslation();
+            base::math::CVector3D right(1.0f, 0.0f, 0.0f);
+            base::math::CVector3D down(-0.0f, -1.0f, -0.0f);
             fn_7100c66c60(&pos, &right, &down, 0x8040b, shape, 20, -2.7f, 0.04363323f, 1600.0f, 200.0f);
             f32 height = self->owner->xform.m[1][3];
             f32 value = fx2->field_0x1284;
-            UnkVec3f from(self->owner->xform.m[0][3], height + 200.0f, 0.0f);
+            base::math::CVector3D from(self->owner->xform.m[0][3], height + 200.0f, 0.0f);
             fn_7100808598(fx2, shape, &from, true, value);
             fn_7100d62bd8(shape);
         }

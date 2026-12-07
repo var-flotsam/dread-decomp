@@ -15,19 +15,19 @@ struct UnkBallFx_l949a4c {
     UnkFxObject_ovb0041* field_0x25b8;
 };
 
-static inline void PlaceFx(UnkFxObject_ovb0041** fx, const UnkVec3f* position, const f32* direction, bool flip) {
+static inline void PlaceFx(UnkFxObject_ovb0041** fx, const base::math::CVector3D* position, const f32* direction, bool flip) {
     f32 yaw = atan2f(direction[1], direction[0]);
     f32 roll = flip ? 3.14159274f : 0.0f;
     fn_7100146d84(*fx, position);
     UnkFxObject_ovb0041* target = *fx;
-    UnkVec3f angle;
+    base::math::CVector3D angle;
     angle.x = roll;
     angle.y = 0.0f;
     angle.z = yaw;
     fn_7100146d98(target, &angle);
 }
 
-void fn_7100949a4c(UnkBallFx_l949a4c* self, const UnkVec3f* position, const f32* direction, bool flip) {
+void fn_7100949a4c(UnkBallFx_l949a4c* self, const base::math::CVector3D* position, const f32* direction, bool flip) {
     if (self->field_0x25b0) {
         PlaceFx(&self->field_0x25b0, position, direction, flip);
         if (self->field_0x254c)

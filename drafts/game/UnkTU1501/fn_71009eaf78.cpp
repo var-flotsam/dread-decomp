@@ -51,8 +51,8 @@ struct UnkSamusMovement_l9eaf78 {
     UnkActor* actor;  // +0x30
 };
 
-bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u32 value, const UnkVec3f* from,
-                   UnkVec3f* out) {
+bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u32 value, const base::math::CVector3D* from,
+                   base::math::CVector3D* out) {
     UnkActor* actor = self->actor;
     if (!actor)
         return false;
@@ -73,19 +73,19 @@ bool fn_71009eaf78(UnkSamusMovement_l9eaf78* self, const u64* key, void* arg, u3
                   &g_unk_717270ec68);
     Transform end(fn_710002614c(reinterpret_cast<const UnkMatrix44*>(actor->field_0x38)) *
                  fn_710002614c(current.Matrix()) * fn_710002614c(motion.Matrix()));
-    UnkVec3f there = end.GetTranslation();
+    base::math::CVector3D there = end.GetTranslation();
     f32 dx = there.x - actor->field_0x44;
     f32 dy = there.y - actor->field_0x54;
     f32 dz = there.z - actor->field_0x64;
 
     UnkGrappleTarget* target = reinterpret_cast<UnkGrappleTarget*>(self);
-    UnkVec3f up(from->x + 0.0f, from->y + dy * 0.5f, from->z + 0.0f);
-    UnkVec3f across(from->x + dx * 0.5f, from->y + dy, from->z + 0.0f);
+    base::math::CVector3D up(from->x + 0.0f, from->y + dy * 0.5f, from->z + 0.0f);
+    base::math::CVector3D across(from->x + dx * 0.5f, from->y + dy, from->z + 0.0f);
     if (fn_7100976c94(target, &up, value, arg, true, 0.1f))
         return false;
     if (fn_7100976c94(target, &across, value, arg, true, 0.1f))
         return false;
-    UnkVec3f end_(from->x + dx, from->y + dy, from->z + dz);
+    base::math::CVector3D end_(from->x + dx, from->y + dy, from->z + dz);
     if (fn_7100976c94(target, &end_, value, arg, true, 0.1f))
         return false;
     if (out)

@@ -25,9 +25,9 @@ struct UnkRotationMovementVtable_l0d25a0 {
     u8 pad_0x0[0x170];
     bool (*vf_0x170)(UnkRotationMovement_l0d25a0* self);
     u8 pad_0x178[0x210 - 0x178];
-    UnkVec3f (*vf_0x210)(UnkRotationMovement_l0d25a0* self);
+    base::math::CVector3D (*vf_0x210)(UnkRotationMovement_l0d25a0* self);
     u8 pad_0x218[0x248 - 0x218];
-    UnkVec3f (*vf_0x248)(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkVec3f& angle);
+    base::math::CVector3D (*vf_0x248)(UnkRotationMovement_l0d25a0* self, f32 dt, const base::math::CVector3D& angle);
 };
 
 struct UnkRotationMovement_l0d25a0 {
@@ -86,8 +86,8 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
             return false;
         if (animation && !held && fn_7101179870(reinterpret_cast<UnkStateSet_1441*>(animation)))
             return false;
-        UnkVec3f angle = xform->GetAngle();
-        UnkVec3f target = self->vtable->vf_0x248(self, dt, angle);
+        base::math::CVector3D angle = xform->GetAngle();
+        base::math::CVector3D target = self->vtable->vf_0x248(self, dt, angle);
         bool unchanged = !UNK_CHANGED(target.x, angle.x) && !UNK_CHANGED(target.y, angle.y) &&
                          !UNK_CHANGED(target.z, angle.z);
         if (!self->config->turn_to_target || unchanged || held) {
@@ -100,7 +100,7 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
         current_rotation.m[7] = 0.0f;
         current_rotation.m[11] = 0.0f;
         inverse = fn_7100078314(&current_rotation);
-        turn = fn_7100078fc8(reinterpret_cast<const UnkVec3f&>(target));
+        turn = fn_7100078fc8(reinterpret_cast<const base::math::CVector3D&>(target));
         lhs = &inverse;
         rhs = &turn;
     }
@@ -109,7 +109,7 @@ static inline bool TurnRotation(UnkRotationMovement_l0d25a0* self, f32 dt, const
 }
 
 void fn_71010d25a0(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkRootPoses_l0d25a0* poses,
-                   Transform* xform, UnkMatrix44* rotation, UnkVec3f* facing) {
+                   Transform* xform, UnkMatrix44* rotation, base::math::CVector3D* facing) {
     const UnkMatrix44* second = PoseRotation(poses->second);
     const UnkMatrix44* first = PoseRotation(poses->first);
     UnkAnimationComponent* animation = self->owner->animation;
@@ -127,7 +127,7 @@ void fn_71010d25a0(UnkRotationMovement_l0d25a0* self, f32 dt, const UnkRootPoses
     if (compose) {
         Transform world(fn_71000127c8(xform->GetMatrix(), *rotation));
         const UnkMatrix44& m = world.GetMatrix();
-        *facing = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+        *facing = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     } else {
         *facing = self->vtable->vf_0x210(self);
     }

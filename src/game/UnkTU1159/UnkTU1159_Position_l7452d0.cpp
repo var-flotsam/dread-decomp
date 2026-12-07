@@ -25,9 +25,9 @@ struct UnkOffsetObj_1159_l7452d0 {
 struct UnkPoint_1161_b42;
 UnkVec3_1161_b42 GetPositionPlusParentTranslationAndOffset(const UnkPoint_1161_b42* self);
 
-UnkVec3f fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self) {
+base::math::CVector3D fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self) {
     if (self->mode == 1) {
-        return UnkVec3f(self->pos[0] + self->offset[0], self->pos[1] + self->offset[1], self->pos[2] + self->offset[2]);
+        return base::math::CVector3D(self->pos[0] + self->offset[0], self->pos[1] + self->offset[1], self->pos[2] + self->offset[2]);
     }
     if (self->owner) {
         UnkVec3_1161_b42 base = GetPositionPlusParentTranslationAndOffset(reinterpret_cast<const UnkPoint_1161_b42*>(self->owner));
@@ -35,8 +35,8 @@ UnkVec3f fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self) {
         f32 y = self->pos[1] + self->offset[1];
         f32 z = self->pos[2] + self->offset[2];
         f32 s = self->owner->scale;
-        return UnkVec3f(base.x + x * s, y * s + base.y, z * s + base.z);
+        return base::math::CVector3D(base.x + x * s, y * s + base.y, z * s + base.z);
     }
     f32 x = self->pos[0], y = self->pos[1], z = self->pos[2];
-    return UnkVec3f(x + self->offset[0], y + self->offset[1], z + self->offset[2]);
+    return base::math::CVector3D(x + self->offset[0], y + self->offset[1], z + self->offset[2]);
 }

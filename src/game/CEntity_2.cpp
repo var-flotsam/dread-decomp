@@ -327,8 +327,8 @@ void fn_7100d7b238(UnkEntityGuarded* self, void* a) {
 // it, else those of the entity's transform at +0x38.
 struct UnkEntityPosSource {
     u8 pad_0x0[0x40];
-    UnkVec3f pos;
-    UnkVec3f angle;
+    base::math::CVector3D pos;
+    base::math::CVector3D angle;
 };
 struct UnkEntityPos {
     u8 pad_0x0[0x38];
@@ -337,12 +337,12 @@ struct UnkEntityPos {
     UnkEntityPosSource* field_0x238;
 };
 
-UnkVec3f fn_7100d7b7dc(const UnkEntityPos* self) {
+base::math::CVector3D fn_7100d7b7dc(const UnkEntityPos* self) {
     if (self->field_0x238 && fn_710024fbc8(self->field_0x238)) return self->field_0x238->pos;
     return self->xform.GetTranslation();
 }
 
-UnkVec3f fn_7100d7b844(UnkEntityPos* self) {
+base::math::CVector3D fn_7100d7b844(UnkEntityPos* self) {
     if (self->field_0x238 && fn_710024fbc8(self->field_0x238)) return self->field_0x238->angle;
     return self->xform.GetAngle();
 }
@@ -433,11 +433,11 @@ struct UnkEntityCollided {
     void* collider;
 };
 
-UnkVec3f fn_7100d7c7a0(const UnkEntityCollided* self) {
+base::math::CVector3D fn_7100d7c7a0(const UnkEntityCollided* self) {
     if (!self->collider || fn_71010cc3a4(self->collider) != 3) {
         if (UnkShape* shape = fn_7100976588(static_cast<UnkFlagged*>(self->collider))) {
             UnkMatrix44 m = fn_7100d36a2c(shape);
-            return UnkVec3f(m.m[3], m.m[7], m.m[11]);
+            return base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
         }
     }
     return self->xform.GetTranslation();

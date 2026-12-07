@@ -134,7 +134,7 @@ struct UnkSamusOwner_l9b25b0 {
 struct UnkSamusMovement_l9b25b0 {
     void** vtable;
     u8 pad_0x8[0x38];
-    UnkVec3f velocity;  // 0x40
+    base::math::CVector3D velocity;  // 0x40
     u8 pad_0x4c[0x30];
     f32 vertical_speed;  // 0x7c
     u8 pad_0x80[0x350];
@@ -247,8 +247,8 @@ void fn_71009b25b0(UnkSamusState_l9b25b0* self, bool forced) {
                 // Whether there is a floor within 20 below the owner.
                 UnkCharacterMovement* character = self->movement->vf_0x2a8();
                 UnkSamusOwner_l9b25b0* owner = self->owner;
-                UnkVec3f down(0.0f, -1.0f, 0.0f);
-                UnkVec3f pos(owner->xform.m[3], owner->xform.m[7], owner->xform.m[11]);
+                base::math::CVector3D down(0.0f, -1.0f, 0.0f);
+                base::math::CVector3D pos(owner->xform.m[3], owner->xform.m[7], owner->xform.m[11]);
                 on_floor = fn_7100977e50(character, -0.3f, 20.0f, 3.4028235e38f, 0.0f, self->movement->floor_mask,
                                          reinterpret_cast<CVector3D*>(&pos), nullptr, nullptr,
                                          reinterpret_cast<CVector3D*>(&down));

@@ -32,7 +32,7 @@ struct UnkMover_l9706a8 {
     CVector3D field_0x70;
 
     // vf_0x370: the owner's own vector.
-    UnkVec3f GetVector() { return reinterpret_cast<UnkVec3f (*)(UnkMover_l9706a8*)>(vtable[0x370 / 8])(this); }
+    base::math::CVector3D GetVector() { return reinterpret_cast<base::math::CVector3D (*)(UnkMover_l9706a8*)>(vtable[0x370 / 8])(this); }
 };
 
 struct UnkMsg_l9706a8 {
@@ -62,7 +62,7 @@ static_assert(__builtin_offsetof(UnkApply_l9706a8, kind) == 0xc8, "layout");
 static inline CVector3D ValueOr(const UnkOptional_l9706a8<CVector3D>* v, const UnkApply_l9706a8* self) {
     if (v->has)
         return v->value;
-    UnkVec3f own = self->owner->GetVector();
+    base::math::CVector3D own = self->owner->GetVector();
     return {own.x, own.y, own.z};
 }
 

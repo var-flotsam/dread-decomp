@@ -5,8 +5,8 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-UnkVec3f ComputeBoxCentersMeanSquaredDistanceToPoint(const void* self, UnkBoxVector_b0236* boxes, u32 begin, u32 end, const UnkVec3f* point) {
-    UnkVec3f sum(0.0f, 0.0f, 0.0f);
+base::math::CVector3D ComputeBoxCentersMeanSquaredDistanceToPoint(const void* self, UnkBoxVector_b0236* boxes, u32 begin, u32 end, const base::math::CVector3D* point) {
+    base::math::CVector3D sum(0.0f, 0.0f, 0.0f);
     u32 n = end - begin;
     for (u32 i = begin; i < end; ++i) {
         const UnkBox_b0236& box = BoxAt(boxes, i);

@@ -21,7 +21,7 @@ struct UnkBillboardDrawable {
     u8 pad_0x0[0x14];
     u32 count;  // 0x14
     UnkBillboardDrawableEntry* entries;  // 0x18
-    UnkVec3f offset;  // 0x20
+    base::math::CVector3D offset;  // 0x20
     u8 pad_0x2c[0xf8];
     u32 flags;  // 0x124: bit 2, move each matrix by the offset
 };

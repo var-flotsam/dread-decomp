@@ -58,10 +58,10 @@ struct UnkSpitAttack_l484b10 {
     f32 field_0x5c;
     f32 distance;  // 0x60
     f32 range;     // 0x64
-    UnkVec3f dir;     // 0x68
-    UnkVec3f start;   // 0x74
-    UnkVec3f hit;     // 0x80
-    UnkVec3f normal;  // 0x8c
+    base::math::CVector3D dir;     // 0x68
+    base::math::CVector3D start;   // 0x74
+    base::math::CVector3D hit;     // 0x80
+    base::math::CVector3D normal;  // 0x8c
 };
 static_assert(__builtin_offsetof(UnkSpitAttack_l484b10, normal) == 0x8c, "layout");
 
@@ -71,9 +71,9 @@ struct UnkSpitHit_l484b10 {
     base::UnkRefPtrMember object;
     base::UnkRefPtrMember field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;
+    base::math::CVector3D point;
+    base::math::CVector3D field_0x20;
+    base::math::CVector3D normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -126,8 +126,8 @@ struct UnkSpitBody_l484b10 {
     u32 field_0xcc;
 
     s32 Kind() { return reinterpret_cast<s32 (*)(UnkSpitBody_l484b10*)>(vtable[0x18 / 8])(this); }
-    void SetPosition(const UnkVec3f* pos) {
-        reinterpret_cast<void (*)(UnkSpitBody_l484b10*, const UnkVec3f*)>(vtable[0x70 / 8])(this, pos);
+    void SetPosition(const base::math::CVector3D* pos) {
+        reinterpret_cast<void (*)(UnkSpitBody_l484b10*, const base::math::CVector3D*)>(vtable[0x70 / 8])(this, pos);
     }
     void Update() { reinterpret_cast<void (*)(UnkSpitBody_l484b10*)>(vtable[0x80 / 8])(this); }
 };
@@ -168,16 +168,16 @@ void fn_7100484b10(UnkSpitAttack_l484b10* self) {
         tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
         if (target && tree) {
             Transform& xform = self->owner->xform;
-            self->start = UnkVec3f(xform.m[0][3], xform.m[1][3], xform.m[2][3]);
+            self->start = base::math::CVector3D(xform.m[0][3], xform.m[1][3], xform.m[2][3]);
             f32 x = target->field_0x44 - self->start.x;
             f32 y = target->field_0x54 - self->start.y;
             f32 z = target->field_0x64 - self->start.z;
             f32 scale = 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
-            self->dir = UnkVec3f(x * scale, y * scale, z * scale);
+            self->dir = base::math::CVector3D(x * scale, y * scale, z * scale);
             UnkMatrix44 mouth = Identity();
             if (fn_71011735e8(self->owner->model, g_unk_7101649880, &mouth, 0)) {
-                self->start = UnkVec3f(mouth.m[3], mouth.m[7], mouth.m[11]);
-                self->dir = UnkVec3f(mouth.m[0], mouth.m[4], mouth.m[8]);
+                self->start = base::math::CVector3D(mouth.m[3], mouth.m[7], mouth.m[11]);
+                self->dir = base::math::CVector3D(mouth.m[0], mouth.m[4], mouth.m[8]);
             }
         }
     } else {
@@ -216,7 +216,7 @@ void fn_7100484b10(UnkSpitAttack_l484b10* self) {
         if (body)
             body = AsBox(body);
         UnkMatrix44 inverse = fn_7100078314(&self->owner->xform.GetMatrix());
-        UnkVec3f local = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &self->start);
+        base::math::CVector3D local = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &self->start);
         body->SetPosition(&local);
         collider->vf_0x48();
         fn_7100d35a98(reinterpret_cast<UnkEntry*>(object), true);

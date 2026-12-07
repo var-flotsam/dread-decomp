@@ -60,8 +60,8 @@ void ResetXformToIdentity(void* self) {
     r->m[2][2] = 1.0f;
     r->m[1][1] = 1.0f;
     r->m[0][0] = 1.0f;
-    r->angle = *reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
-    r->scale = *reinterpret_cast<const UnkVec3f*>(&g_vector3d_one);
+    r->angle = *reinterpret_cast<const base::math::CVector3D*>(&g_unk_7101647790);
+    r->scale = *reinterpret_cast<const base::math::CVector3D*>(&g_vector3d_one);
     r->flags = UnkXformDefaultFlags();
 }
 

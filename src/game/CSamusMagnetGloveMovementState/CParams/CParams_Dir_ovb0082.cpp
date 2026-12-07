@@ -23,15 +23,15 @@ struct UnkGameManagerIdTableEntry_ovb0082 {
     u64 hash;
 };
 
-void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const UnkVec3f* dir, UnkMagnetDirOut_ovb0082* out_2d,
-                   base::math::CVector3D* out_back, UnkVec3f* out_rot, u64* out_id) {
+void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const base::math::CVector3D* dir, UnkMagnetDirOut_ovb0082* out_2d,
+                   base::math::CVector3D* out_back, base::math::CVector3D* out_rot, u64* out_id) {
     UnkSamusInputSample sample;
     sample = {};
     fn_71009ecf34(self->samus, &sample, false);
     out_2d->x = -(sample.x * dir->x);
     out_2d->y = sample.y;
     *out_back = {-dir->x, -dir->y, -dir->z};
-    *out_rot = fn_710007a7f0(UnkVec3f(-dir->x, -dir->y, -dir->z));
+    *out_rot = fn_710007a7f0(base::math::CVector3D(-dir->x, -dir->y, -dir->z));
     if (self->samus->field_0x7e4)
         *out_id = reinterpret_cast<UnkGameManagerIdTableEntry_ovb0082*>(GameManagerIdTable().field_0x1570.data)->hash;
     else

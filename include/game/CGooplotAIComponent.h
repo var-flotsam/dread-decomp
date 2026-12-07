@@ -6,12 +6,12 @@
 #include "types.h"
 
 struct UnkGooplotAI;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 void fn_710059aa2c(UnkGooplotAI* ai);
 // Tells the AI component a jump has started (the jump attacks' leaps call it first).
 void fn_710059ae78(UnkGooplotAI* ai);
 // Takes the last jump point off the list (game/CGooplotAIComponentLayout.h) and returns it; with none left, the
 // owner's up axis.
-UnkVec3f fn_710059b7ec(UnkGooplotAI* self);
+base::math::CVector3D fn_710059b7ec(UnkGooplotAI* self);
 extern void* g_unk_7101a4d0c8[];  // The component's vtable.
 extern void* g_unk_7101a4d8b8[];

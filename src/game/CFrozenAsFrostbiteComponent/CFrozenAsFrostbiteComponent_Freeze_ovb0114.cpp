@@ -220,12 +220,12 @@ void CFrozenAsFrostbiteComponent_PlaceBarelyIceObjects(UnkFrozenAsFrostbite_ovb0
         }
         {
             UnkSwitchObject* object = fn_71007f4d8c(&self->objects, i);
-            UnkVec3f position(m.m[3], m.m[7], m.m[11]);
+            base::math::CVector3D position(m.m[3], m.m[7], m.m[11]);
             fn_7100145f28(object, &position);
         }
         {
             UnkSwitchObject* object = fn_71007f4d8c(&self->objects, i);
-            UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+            base::math::CVector3D angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
             fn_7100145f3c(object, &angles);
         }
     }

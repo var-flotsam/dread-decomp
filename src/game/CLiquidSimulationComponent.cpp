@@ -67,8 +67,8 @@ struct UnkLiquidVolume : ReflectedObject {
     virtual void vf_0x160();
     virtual void vf_0x168();
     virtual void vf_0x170();
-    virtual UnkVec3f GetSize();      // vf_0x178
-    virtual UnkVec3f GetPosition();  // vf_0x180
+    virtual base::math::CVector3D GetSize();      // vf_0x178
+    virtual base::math::CVector3D GetPosition();  // vf_0x180
 };
 
 struct CLiquidSimulationComponent {

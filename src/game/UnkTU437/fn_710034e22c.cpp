@@ -47,8 +47,8 @@ struct UnkAimLight_l34e22c {
 
 struct UnkAimLightSelf_l34e22c {
     u8 pad_0x0[0x4f8];
-    UnkVec3f from;  // 0x4f8
-    UnkVec3f to;    // 0x504
+    base::math::CVector3D from;  // 0x4f8
+    base::math::CVector3D to;    // 0x504
     u8 pad_0x510[0x18];
     bool enabled;   // 0x528
     u8 pad_0x529[0x427];
@@ -90,7 +90,7 @@ void fn_710034e22c(UnkAimLightSelf_l34e22c* self) {
         f32 dy = (self->to.y - self->from.y) * 0.5f;
         f32 dz = (self->to.z - self->from.z) * 0.5f;
         f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-        UnkVec3f position = self->to;
+        base::math::CVector3D position = self->to;
         UnkAimLightHolder_l34e22c* holder = self->light->holder;
         UnkAimLightData_l34e22c* data = holder->data;
         data->direction[0] = dx * inv * 50.0f;

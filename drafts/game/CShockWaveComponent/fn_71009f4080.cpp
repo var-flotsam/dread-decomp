@@ -81,7 +81,7 @@ struct UnkShockWave_l9f4080 {
     s32 spawned;  // 0x294
     f32 cooldown;  // 0x298
 
-    UnkVec3f vf_0x170() { return reinterpret_cast<UnkVec3f (*)(UnkShockWave_l9f4080*)>(vtable[0x170 / 8])(this); }
+    base::math::CVector3D vf_0x170() { return reinterpret_cast<base::math::CVector3D (*)(UnkShockWave_l9f4080*)>(vtable[0x170 / 8])(this); }
 };
 
 void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
@@ -115,11 +115,11 @@ void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
             fn_71011735e8(host->model, &key, &matrix, 0);
             if (self->followPos) {
                 UnkShockOwner_l9f4080* owner = self->owner;
-                owner->xform.SetTranslation(UnkVec3f(matrix.m[3], matrix.m[7], matrix.m[11]));
+                owner->xform.SetTranslation(base::math::CVector3D(matrix.m[3], matrix.m[7], matrix.m[11]));
                 owner->field_0x3b0 = 1;
             }
             if (self->followAngle) {
-                UnkVec3f angle = fn_7100076acc(reinterpret_cast<const Transform*>(&matrix));
+                base::math::CVector3D angle = fn_7100076acc(reinterpret_cast<const Transform*>(&matrix));
                 UnkShockOwner_l9f4080* owner = self->owner;
                 owner->xform.SetAngle(angle);
                 owner->field_0x3c0 = 1;
@@ -141,7 +141,7 @@ void fn_71009f4080(UnkShockWave_l9f4080* self, f32 dt) {
     if (self->effect.data != &g_file_path_pool->empty && self->holder && self->holder->host) {
         char* fxObject = self->holder->host->fxObject;
         if (fxObject) {
-            UnkVec3f dir = self->vf_0x170();
+            base::math::CVector3D dir = self->vf_0x170();
             if (self->radius >= 0.0f) {
                 f32 t = 0.0f;
                 for (s32 i = 0;; ++i) {

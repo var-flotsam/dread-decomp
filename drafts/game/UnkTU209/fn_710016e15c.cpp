@@ -18,8 +18,8 @@ struct UnkEmitter_l16e15c {
     f32 field_0x14;  // 0x14
     f32 field_0x18;  // 0x18
     UnkMatrix44 matrix;  // 0x1c
-    UnkVec3f translation;  // 0x5c
-    UnkVec3f field_0x68;   // 0x68
+    base::math::CVector3D translation;  // 0x5c
+    base::math::CVector3D field_0x68;   // 0x68
     f32 start;       // 0x74
     f32 duration;    // 0x78
     f32 field_0x7c;  // 0x7c

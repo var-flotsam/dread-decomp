@@ -92,7 +92,7 @@ struct UnkGrabCameraCtrl;
 
 struct UnkSyncDef_b0129 {
     u8 pad_0x0[0xb4];
-    UnkVec3f dir;
+    base::math::CVector3D dir;
 };
 
 struct UnkSyncArg_b0129 {
@@ -118,8 +118,8 @@ struct UnkSyncCamera_b0129 {
     u8 pad_0x0[0x28f];
     bool field_0x28f;
     u8 pad_0x290[0x18];
-    UnkVec3f dir;  // 0x2a8
-    UnkVec3f pos;  // 0x2b4
+    base::math::CVector3D dir;  // 0x2a8
+    base::math::CVector3D pos;  // 0x2b4
     CStrId camera;  // 0x2c0
     u8 field_0x2c8[0xc];
     f32 timer;  // 0x2d4
@@ -128,14 +128,14 @@ struct UnkSyncCamera_b0129 {
     UnkSyncSettings_b0129* settings;  // 0x2e0
     bool finished;  // 0x2e8
     u8 pad_0x2e9[3];
-    UnkVec3f field_0x2ec;
-    UnkVec3f field_0x2f8;
+    base::math::CVector3D field_0x2ec;
+    base::math::CVector3D field_0x2f8;
     f32 field_0x304;
     f32 field_0x308;
     u32 field_0x30c;
     u8 pad_0x310[4];
     f32 player_x;  // 0x314
-    UnkVec3f player_angle;  // 0x318
+    base::math::CVector3D player_angle;  // 0x318
 };
 static_assert(__builtin_offsetof(UnkSyncCamera_b0129, player_angle) == 0x318, "layout");
 
@@ -172,8 +172,8 @@ void fn_7100a20f64(UnkSyncCamera_b0129* self) {
         self->field_0x2d8 = 0.0f;
         reinterpret_cast<CStrId&>(self->settings) = base::global::CStrId::Empty();
     }
-    self->field_0x2ec = UnkVec3f(0.0f, 0.0f, 0.0f);
-    self->field_0x2f8 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    self->field_0x2ec = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    self->field_0x2f8 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
     self->field_0x304 = -1.0f;
     self->field_0x308 = -1.0f;
     self->field_0x30c = 0;

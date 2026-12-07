@@ -47,7 +47,7 @@ struct UnkShotAim_l34f54c {
     u8 pad_0x0[0x30];
     UnkShotOwner_l34f54c* owner;  // 0x30
     u8 pad_0x38[0x984 - 0x38];
-    UnkVec3f fixed_direction;  // 0x984
+    base::math::CVector3D fixed_direction;  // 0x984
     bool has_fixed_direction;  // 0x990
 };
 
@@ -67,7 +67,7 @@ static inline bool InFreeShotCell(UnkShotAim_l34f54c* self) {
 }
 
 // The direction for an aim of 1 (up) to 5 (down); any other aim leaves `out` as it is.
-static inline void SetAimDirection(UnkVec3f* out, s32 aim) {
+static inline void SetAimDirection(base::math::CVector3D* out, s32 aim) {
     f32 x, y;
     switch (aim) {
     case 1:
@@ -93,10 +93,10 @@ static inline void SetAimDirection(UnkVec3f* out, s32 aim) {
     default:
         return;
     }
-    *out = UnkVec3f(x, y, 0.0f);
+    *out = base::math::CVector3D(x, y, 0.0f);
 }
 
-void fn_710034f54c(UnkShotAim_l34f54c* self, s32 aim, UnkVec3f* out) {
+void fn_710034f54c(UnkShotAim_l34f54c* self, s32 aim, base::math::CVector3D* out) {
     UnkAnimationComponent* animation = self->owner->animation;
     UnkShotPlayer_l34f54c* player = self->owner->player;
     UnkTrackQuery query = {fn_7100d34f18(), nullptr, -1.0f};
@@ -125,18 +125,18 @@ void fn_710034f54c(UnkShotAim_l34f54c* self, s32 aim, UnkVec3f* out) {
         UnkGameManagerIdTable& table = GameManagerIdTable();
         u64 key = reinterpret_cast<const CStrId*>(&table.pad_0xd48[0xd58 - 0xd48])->data->Key();
         if (fn_71011735e8(model, &key, &m, 0)) {
-            *out = UnkVec3f(m.m[0], m.m[4], m.m[8]);
+            *out = base::math::CVector3D(m.m[0], m.m[4], m.m[8]);
             if (out->z < 1.0f && reinterpret_cast<UnkShotOrientation_l34f54c*>(query.result)->flat) {
-                UnkVec3f flat(out->x, out->y, 0.0f);
+                base::math::CVector3D flat(out->x, out->y, 0.0f);
                 f32 scale = 1.0f / (sqrtf(flat.x * flat.x + flat.y * flat.y + flat.z * flat.z) + 0.0001f);
-                *out = UnkVec3f(scale * flat.x, scale * flat.y, scale * flat.z);
+                *out = base::math::CVector3D(scale * flat.x, scale * flat.y, scale * flat.z);
             }
         }
         return;
     }
 
     bool straight = player && fn_71009e12d0(player) && !player->vf_0x3b8();
-    *out = UnkVec3f(1.0f, 0.0f, 0.0f);
+    *out = base::math::CVector3D(1.0f, 0.0f, 0.0f);
     if (!straight)
         SetAimDirection(out, aim);
     if (self->owner->transform.GetAngle().y < 0.0f)

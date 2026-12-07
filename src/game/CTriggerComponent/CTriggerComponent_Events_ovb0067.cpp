@@ -97,11 +97,11 @@ static inline const CRntString* UseText(UnkTriggerName_ovb0067* const& id) {
 
 void fn_7100a5f3b0(UnkTriggerComponent_ovb0067* self, bool active);
 
-static inline UnkVec3f DirFromTarget(UnkTriggerActor_ovb0067* actor) {
-    UnkVec3f dir(0.0f, 0.0f, 0.0f);
+static inline base::math::CVector3D DirFromTarget(UnkTriggerActor_ovb0067* actor) {
+    base::math::CVector3D dir(0.0f, 0.0f, 0.0f);
     if (UnkTriggerTarget_ovb0067* t = actor->target) {
-        UnkVec3f pos(actor->x, actor->y, actor->z);
-        UnkVec3f d(pos.x - t->x, pos.y - t->y, pos.z - t->z);
+        base::math::CVector3D pos(actor->x, actor->y, actor->z);
+        base::math::CVector3D d(pos.x - t->x, pos.y - t->y, pos.z - t->z);
         dir = Normalized(d);
     }
     return dir;
@@ -110,12 +110,12 @@ static inline UnkVec3f DirFromTarget(UnkTriggerActor_ovb0067* actor) {
 void CTriggerComponent_SendOnStayEvent(UnkTriggerComponent_ovb0067* self, UnkTriggerActor_ovb0067* actor) {
     if (actor->field_0x1b5)
         return;
-    UnkVec3f dir = DirFromTarget(actor);
+    base::math::CVector3D dir = DirFromTarget(actor);
     fn_7100a5ee80(self, 3, actor, &dir);
 }
 
 void CTriggerComponent_SendOnExitEvent(UnkTriggerComponent_ovb0067* self, UnkTriggerActor_ovb0067* actor) {
-    UnkVec3f dir = DirFromTarget(actor);
+    base::math::CVector3D dir = DirFromTarget(actor);
     fn_7100a5f3b0(self, 0);
     fn_7100a5ee80(self, 1, actor, &dir);
 }
@@ -123,14 +123,14 @@ void CTriggerComponent_SendOnExitEvent(UnkTriggerComponent_ovb0067* self, UnkTri
 void CTriggerComponent_SendOnAllExitEvent(UnkTriggerComponent_ovb0067* self, UnkTriggerActor_ovb0067* actor) {
     if (self->owner->field_0x1b5)
         return;
-    UnkVec3f dir = DirFromTarget(actor);
+    base::math::CVector3D dir = DirFromTarget(actor);
     fn_7100a5ee80(self, 2, actor, &dir);
 }
 
 void CTriggerComponent_SendOnEnterEvent(UnkTriggerComponent_ovb0067* self, UnkTriggerActor_ovb0067* actor) {
     if (self->owner->field_0x1b5)
         return;
-    UnkVec3f dir = DirFromTarget(actor);
+    base::math::CVector3D dir = DirFromTarget(actor);
     fn_7100a5ee80(self, 0, actor, &dir);
     if (self->field_0x205 && fn_7100dfbe3c(g_unk_7101d47310)) {
         CRntString name(g_empty_text);
@@ -184,5 +184,5 @@ void fn_7100a5f210(UnkTriggerComponent_ovb0067* self) {
             fn_71009cde54(script, CStr(full.data), "s", CStr(UseText(self->owner->name)->data));
         }
     }
-    fn_7100a5ee80(self, 5, self->owner, reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790));
+    fn_7100a5ee80(self, 5, self->owner, reinterpret_cast<const base::math::CVector3D*>(&g_unk_7101647790));
 }

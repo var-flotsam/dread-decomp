@@ -92,12 +92,12 @@ struct UnkMessage {
 };
 
 struct UnkOffsetObj_1159_l7452d0;
-UnkVec3f fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self);
+base::math::CVector3D fn_71007452d0(const UnkOffsetObj_1159_l7452d0* self);
 
 struct UnkDropSpawnComp_ovb0096;
 bool fn_71007c1d50(UnkDropSpawnComp_ovb0096* self);
-void fn_71007c47c0(UnkDropSpawnComp_ovb0096* self, const UnkVec3f* pos);
-void fn_71007c36a0(UnkDropSpawnComp_ovb0096* self, const UnkVec3f* pos);
+void fn_71007c47c0(UnkDropSpawnComp_ovb0096* self, const base::math::CVector3D* pos);
+void fn_71007c36a0(UnkDropSpawnComp_ovb0096* self, const base::math::CVector3D* pos);
 
 void fn_7100748234(UnkSelf* self, UnkSwarmHold_l74ddd8* hold);
 
@@ -150,7 +150,7 @@ bool fn_710074ddd8(UnkSelf* self, UnkTarget* target, UnkMessage* message) {
         UnkDropSpawnComp_ovb0096* drop = reinterpret_cast<UnkDropSpawnComp_ovb0096*>(fn_71004dad10(self->owner));
         if (!drop || !target->field_0x188)
             return true;
-        UnkVec3f pos = fn_71007452d0(reinterpret_cast<const UnkOffsetObj_1159_l7452d0*>(target));
+        base::math::CVector3D pos = fn_71007452d0(reinterpret_cast<const UnkOffsetObj_1159_l7452d0*>(target));
         if (fn_71007c1d50(drop))
             fn_71007c47c0(drop, &pos);
         else

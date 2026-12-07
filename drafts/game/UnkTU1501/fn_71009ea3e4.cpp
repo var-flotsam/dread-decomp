@@ -32,7 +32,7 @@ struct UnkShapeVtbl_l9ea3e4 {
     void* slots[0x18 / 8];
     s32 (*GetKind)(UnkShape_l9ea3e4* self);
     void* slots_0x20[(0x68 - 0x20) / 8];
-    UnkVec3f (*GetOffset)(UnkShape_l9ea3e4* self);
+    base::math::CVector3D (*GetOffset)(UnkShape_l9ea3e4* self);
 };
 struct UnkShape_l9ea3e4 {
     UnkShapeVtbl_l9ea3e4* vtable;
@@ -88,10 +88,10 @@ struct UnkCastHit_l9ea3e4 {
     UnkRefPtr_l9ea3e4 first;
     UnkRefPtr_l9ea3e4 second;
     s32 index;
-    UnkVec3f field_0x14;
-    UnkVec3f field_0x20;
-    UnkVec3f field_0x2c;
-    UnkVec3f field_0x38;
+    base::math::CVector3D field_0x14;
+    base::math::CVector3D field_0x20;
+    base::math::CVector3D field_0x2c;
+    base::math::CVector3D field_0x38;
 
     UnkCastHit_l9ea3e4()
         : index(-1), field_0x14(0, 0, 0), field_0x20(0, 0, 0), field_0x2c(0, 0, 0), field_0x38(0, 0, 0) {}
@@ -122,11 +122,11 @@ struct UnkSamusMovement_l9ea3e4 {
     bool field_0x7e4;
 };
 
-static inline UnkVec3f Position(const UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::CVector3D Position(const UnkActor* actor) {
+    return base::math::CVector3D(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-bool fn_71009ed53c(UnkSamusMovement_l9ea3e4* self, const UnkVec3f* from, const UnkVec3f* dir,
+bool fn_71009ed53c(UnkSamusMovement_l9ea3e4* self, const base::math::CVector3D* from, const base::math::CVector3D* dir,
                    UnkCapsule_l9ea3e4* capsule, UnkCastHit_l9ea3e4* hit, f32 distance);
 
 struct UnkSamusMove_b50a5;
@@ -150,7 +150,7 @@ bool fn_71009ea3e4(UnkSamusMove_b50a5* move, f32 speed) {
     capsule.Set(length, radius);
     fn_7100d60184(reinterpret_cast<char*>(&capsule), 0.999f);
 
-    UnkVec3f from = Position(self->actor) + capsuleShape->vtable->GetOffset(capsuleShape);
+    base::math::CVector3D from = Position(self->actor) + capsuleShape->vtable->GetOffset(capsuleShape);
 
     UnkCastHit_l9ea3e4 hit;
     f32 distance = self->field_0x7e4 ? 5.0f : 15.0f;
@@ -161,7 +161,7 @@ bool fn_71009ea3e4(UnkSamusMove_b50a5* move, f32 speed) {
 
     f32 facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->actor->field_0x38)).m[2];
     f32 sign = (facing > 0.0f) - (facing < 0.0f);
-    UnkVec3f dir(sign, sign * 0.0f, sign * 0.0f);
+    base::math::CVector3D dir(sign, sign * 0.0f, sign * 0.0f);
 
     bool free = false;
     if (fn_71009ed53c(self, &from, &dir, &capsule, &hit, distance))

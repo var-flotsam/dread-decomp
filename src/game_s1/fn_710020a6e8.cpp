@@ -11,8 +11,8 @@ struct UnkXformNodeNegZ : UnkXformNode {
     f32 neg_z_0x150;
 };
 
-void fn_710020a6e8(UnkXformNodeNegZ* self, const UnkVec3f* v) {
-    UnkVec3f cur = self->GetAngle();
+void fn_710020a6e8(UnkXformNodeNegZ* self, const base::math::CVector3D* v) {
+    base::math::CVector3D cur = self->GetAngle();
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         if ((self->flags_0x70 & 0xc) == 8) {
             self->scale_0x64 = fn_7100076cec((Transform*)self->xform_0x18);

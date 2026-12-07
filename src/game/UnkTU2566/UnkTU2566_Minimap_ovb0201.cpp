@@ -544,7 +544,7 @@ void fn_7100e99e18(UnkMinimapOwner_v* self, const CFilePathStrId* room) {
             *reinterpret_cast<UnkAliasU32_v*>(&self->model->field_0x138->field_0x18) = 3;
             fn_71001436a0(self->model, 1);
             UnkModel* shown = self->model;
-            UnkVec3f v(0.0f, 0.0f, 200.0f);
+            base::math::CVector3D v(0.0f, 0.0f, 200.0f);
             fn_7100143578(reinterpret_cast<UnkModel_ovb0032*>(shown), &v);
         }
     }

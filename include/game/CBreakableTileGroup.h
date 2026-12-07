@@ -26,9 +26,9 @@ void fn_7100c9e6ac(UnkQueryObj* obj, u32 state, bool a, bool b);
 void fn_7100c9ea08(UnkQueryObj* obj);
 void fn_7100ca3498(UnkObserverEntry_A6_b68* entry);
 UnkTileQuery_A3_b64* fn_7100ca1ecc(base::reflection::ReflectedObject* group, const void* at, void* arg, bool flag);
-void fn_7100ca0c40(UnkTileGroup* self, u32 tile, UnkVec3f* pos);
-void fn_7100ca0c78(UnkTileGroup* self, u32 tile, UnkVec3f* pos, UnkVec3f* scale);
+void fn_7100ca0c40(UnkTileGroup* self, u32 tile, base::math::CVector3D* pos);
+void fn_7100ca0c78(UnkTileGroup* self, u32 tile, base::math::CVector3D* pos, base::math::CVector3D* scale);
 void fn_7100ca1180(UnkTileGroup* group);
 UnkEntryInfo* fn_7100ca1ea8(void* entry, u8 sub);
 // A zero vector in .rodata (the rotation of a tile's render object).
-extern const UnkVec3f g_unk_710164ba64 __attribute__((visibility("hidden")));
+extern const base::math::CVector3D g_unk_710164ba64 __attribute__((visibility("hidden")));

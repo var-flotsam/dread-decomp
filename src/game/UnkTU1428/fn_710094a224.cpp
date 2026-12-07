@@ -24,7 +24,7 @@ struct UnkBallMovement_l94a224;
 
 struct UnkBallMovementVtbl_l94a224 {
     u8 pad_0x0[0x200];
-    bool (*vf_0x200)(UnkBallMovement_l94a224* self, UnkVec3f* position, void* unused, u32 flags, void* shape, s32 mode);
+    bool (*vf_0x200)(UnkBallMovement_l94a224* self, base::math::CVector3D* position, void* unused, u32 flags, void* shape, s32 mode);
     u8 pad_0x208[0xa8];
     void (*vf_0x2b0)(UnkBallMovement_l94a224* self, UnkBallTarget_l94a224* target);
 };
@@ -44,8 +44,8 @@ void fn_710094a224(UnkBallMovement_l94a224* self, UnkBallTarget_l94a224* target)
     if (reinterpret_cast<UnkBallTarget_l94a224*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(self))) == target)
         return;
     UnkBallNode_l94a224* node = self->node;
-    UnkVec3f current(node->x_0x44, node->y_0x54, node->z_0x64);
-    UnkVec3f position = current;
+    base::math::CVector3D current(node->x_0x44, node->y_0x54, node->z_0x64);
+    base::math::CVector3D position = current;
     UnkBallTarget_l94a224* remembered = target;
     if (self->vtable->vf_0x200(self, &position, nullptr, self->field_0x3c8, target->field_0x158, 3)) {
         self->vtable->vf_0x2b0(self, target);

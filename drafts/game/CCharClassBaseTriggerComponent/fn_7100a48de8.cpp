@@ -15,7 +15,7 @@
 #include "game/UnkEntry.h"
 
 struct UnkLiquidPoolSet_ovb0075;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 struct UnkTriggerCollider_b0058;
 
 void fn_7100d36e24(UnkTriggerCollider_b0058* self, void* shape);
@@ -83,7 +83,7 @@ static inline UnkManager_7100863a8c* Manager_7100a48de8() {
 }
 
 // Replaces the collider with a new one named after the actor, shaped as the box of `size` around `center`.
-void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self_, const UnkVec3f* size_, const UnkVec3f* center_) {
+void fn_7100a48de8(UnkLiquidPoolSet_ovb0075* self_, const base::math::CVector3D* size_, const base::math::CVector3D* center_) {
     UnkTrigger_7100a48de8* self = reinterpret_cast<UnkTrigger_7100a48de8*>(self_);
     const base::math::CVector3D& size = *reinterpret_cast<const base::math::CVector3D*>(size_);
     const base::math::CVector3D& center = *reinterpret_cast<const base::math::CVector3D*>(center_);

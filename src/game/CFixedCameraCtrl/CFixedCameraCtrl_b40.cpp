@@ -9,8 +9,8 @@
 
 struct UnkTuning_fc {
     u8 pad_0x0[0x24];
-    UnkVec3f pos;  // 0x24
-    UnkVec3f dir;  // 0x30
+    base::math::CVector3D pos;  // 0x24
+    base::math::CVector3D dir;  // 0x30
 };
 
 struct UnkTuningRef_fc {
@@ -20,7 +20,7 @@ struct UnkTuningRef_fc {
 
 struct UnkDef_fc {
     u8 pad_0x0[0xb4];
-    UnkVec3f dir;
+    base::math::CVector3D dir;
 };
 
 struct UnkArg_fc {
@@ -31,11 +31,11 @@ struct UnkArg_fc {
 
 struct UnkFixedCamera_fc {
     u8 pad_0x0[0x38];
-    UnkVec3f start_pos;  // 0x38
-    UnkVec3f start_dir;  // 0x44
+    base::math::CVector3D start_pos;  // 0x38
+    base::math::CVector3D start_dir;  // 0x44
     u8 pad_0x50[0x18];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::CVector3D pos;  // 0x68
+    base::math::CVector3D dir;  // 0x74
     u8 pad_0x80[0x38];
     UnkTuningRef_fc* tuning;  // 0xb8
 };

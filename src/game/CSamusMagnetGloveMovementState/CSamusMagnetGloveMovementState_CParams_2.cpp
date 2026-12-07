@@ -25,7 +25,7 @@ struct UnkMagnetGloveState2 {
 bool fn_71009ae8e8(UnkMagnetGloveState2* self) {
     if (self->field_0x190 != 0.0f) {
         UnkMagnetGloveTarget2* target = self->target;
-        UnkVec3f pos = reinterpret_cast<const Transform*>(self->actor->field_0x38)->GetTranslation();
+        base::math::CVector3D pos = reinterpret_cast<const Transform*>(self->actor->field_0x38)->GetTranslation();
         if (fn_7100976c94(reinterpret_cast<UnkGrappleTarget*>(target), &pos, target->field_0x3c8, nullptr, true, 0.0f))
             return true;
     }

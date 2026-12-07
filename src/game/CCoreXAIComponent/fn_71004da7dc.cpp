@@ -33,8 +33,8 @@ static_assert(__builtin_offsetof(UnkCoreXSettings_l4da7dc, max_drops) == 0x554, 
 
 struct UnkCoreXHit_l4da7dc {
     u8 pad_0x0[0x78];
-    UnkVec3f direction;  // 0x78
-    UnkVec3f normal;     // 0x84
+    base::math::CVector3D direction;  // 0x78
+    base::math::CVector3D normal;     // 0x84
     u8 pad_0x90[0xb4 - 0x90];
     u32 flags;  // 0xb4
     u8 pad_0xb8[0xf8 - 0xb8];
@@ -49,7 +49,7 @@ struct UnkCoreXLife_l4da7dc {
 
 struct UnkCoreXMovement_l4da7dc {
     u8 pad_0x0[0x1d8];
-    UnkVec3f velocity;  // 0x1d8
+    base::math::CVector3D velocity;  // 0x1d8
 };
 
 struct UnkCoreXAI_l4da7dc {
@@ -64,8 +64,8 @@ struct UnkCoreXAI_l4da7dc {
 };
 static_assert(__builtin_offsetof(UnkCoreXAI_l4da7dc, drop_cooldown) == 0x149cc, "layout");
 
-static inline UnkVec3f Pos(const UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::CVector3D Pos(const UnkActor* actor) {
+    return base::math::CVector3D(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
 // A random number from `lo` to `hi`, both included.
@@ -86,14 +86,14 @@ static inline f32 Random01() {
     return (rand() & 0x7fff) * (1.0 / 32767.0);
 }
 
-static inline void Push(UnkCoreXMovement_l4da7dc* movement, const UnkVec3f* impulse) {
+static inline void Push(UnkCoreXMovement_l4da7dc* movement, const base::math::CVector3D* impulse) {
     fn_71010d08d4(reinterpret_cast<UnkMovement_71010d08d4*>(movement),
                   reinterpret_cast<const UnkMovementVec_71010d08d4*>(impulse), true);
 }
 
 // Adds `impulse` to the movement's current velocity.
-inline void AddPush(UnkCoreXMovement_l4da7dc* movement, const UnkVec3f& impulse) {
-    UnkVec3f total = impulse + movement->velocity;
+inline void AddPush(UnkCoreXMovement_l4da7dc* movement, const base::math::CVector3D& impulse) {
+    base::math::CVector3D total = impulse + movement->velocity;
     Push(movement, &total);
 }
 
@@ -106,7 +106,7 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
     if (flags & 0x8000)
         return 0;
 
-    UnkVec3f dir = hit->direction;
+    base::math::CVector3D dir = hit->direction;
     f32 distance;
     u32 result;
     bool drop;
@@ -131,7 +131,7 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
             UnkCoreXMovement_l4da7dc* movement =
                 static_cast<UnkCoreXMovement_l4da7dc*>(self->owner->field_0x218);
             if (movement) {
-                UnkVec3f impulse(push * dir.x, push * dir.y, push * dir.z);
+                base::math::CVector3D impulse(push * dir.x, push * dir.y, push * dir.z);
                 if (self->state != 1) {
                     Push(movement, &impulse);
                 } else if (hit->flags & 0x200) {
@@ -150,8 +150,8 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
             UnkCoreXMovement_l4da7dc* movement =
                 static_cast<UnkCoreXMovement_l4da7dc*>(self->owner->field_0x218);
             if (movement) {
-                UnkVec3f velocity = movement->velocity;
-                UnkVec3f heading = Normalized(velocity);
+                base::math::CVector3D velocity = movement->velocity;
+                base::math::CVector3D heading = Normalized(velocity);
                 f32 ratio = Length(velocity) / self->settings->MaxSpeed(self->owner);
                 f32 t = (1.0f - Clamp01(ratio)) * Clamp01(Dot(heading, dir) + 1.0f);
                 if (t >= 1.0f)
@@ -184,11 +184,11 @@ u32 fn_71004da7dc(UnkCoreXAI_l4da7dc* self, UnkCoreXHit_l4da7dc* hit) {
         for (s32 i = 0; i != count; ++i) {
             // The first drops (one or two) are of the other kind.
             u32 kind = i <= parity;
-            UnkVec3f out = RotateVec3AboutZ(dir, -0.7853982f + step * (f32)i);
+            base::math::CVector3D out = RotateVec3AboutZ(dir, -0.7853982f + step * (f32)i);
             f32 speed = Random01() * 300.0f + 300.0f;
-            UnkVec3f velocity = out * speed;
+            base::math::CVector3D velocity = out * speed;
             UnkActor* from = self->owner;
-            UnkVec3f position(from->field_0x44 + distance * dir.x, from->field_0x54 + distance * dir.y,
+            base::math::CVector3D position(from->field_0x44 + distance * dir.x, from->field_0x54 + distance * dir.y,
                               from->field_0x64 + distance * dir.z);
             fn_71007c3a38(dropper, nullptr, &position, &velocity, kind, false);
         }

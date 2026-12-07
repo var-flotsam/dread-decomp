@@ -9,9 +9,9 @@ static inline bool IsNearZero(f32 value) {
 }
 
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-UnkVec3f fn_7100d4dce4(const UnkVec3f& v, const UnkVec3f& axis, f32 limit) {
-    UnkVec3f result = v;
-    UnkVec3f dir = axis;
+base::math::CVector3D fn_7100d4dce4(const base::math::CVector3D& v, const base::math::CVector3D& axis, f32 limit) {
+    base::math::CVector3D result = v;
+    base::math::CVector3D dir = axis;
     if (limit < 0.0f) {
         limit = -limit;
         dir.x = -dir.x;

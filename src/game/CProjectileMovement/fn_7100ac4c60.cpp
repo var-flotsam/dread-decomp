@@ -11,9 +11,9 @@ extern "C" f32 atan2f(f32 y, f32 x);
 
 struct UnkProjectileHitInfo_lac4c60 {
     u8 pad_0x0[0x14];
-    UnkVec3f pos;     // 0x14
+    base::math::CVector3D pos;     // 0x14
     u8 pad_0x20[0xc];
-    UnkVec3f normal;  // 0x2c
+    base::math::CVector3D normal;  // 0x2c
 };
 
 struct UnkDriftSource_lac4c60 {
@@ -51,8 +51,8 @@ struct UnkProjectileDef_lac4c60 {
 
 // What the shot carries (+0x3b4 of the movement).
 struct UnkProjectileShot_lac4c60 {
-    UnkVec3f pos;  // 0x0
-    UnkVec3f dir;  // 0xc
+    base::math::CVector3D pos;  // 0x0
+    base::math::CVector3D dir;  // 0xc
     f32 field_0x18;
     f32 field_0x1c;
     f32 field_0x20;
@@ -64,7 +64,7 @@ struct UnkProjectileMovement_lac4c60;
 
 struct UnkProjectileMovementVtbl_lac4c60 {
     void* slots[0x338 / 8];
-    void (*vf_0x338)(UnkProjectileMovement_lac4c60* self, UnkProjectileShot_lac4c60* shot, const UnkVec3f* angles,
+    void (*vf_0x338)(UnkProjectileMovement_lac4c60* self, UnkProjectileShot_lac4c60* shot, const base::math::CVector3D* angles,
                      const u8* kind, base::global::CFilePathStrId* path);
 };
 
@@ -90,7 +90,7 @@ bool fn_7100ac4c60(UnkBossComponent* component, u64 a, u64 b, u64 c, u64 d) {
     auto* self = reinterpret_cast<UnkProjectileMovement_lac4c60*>(component);
     const auto* hit = reinterpret_cast<const UnkProjectileHitInfo_lac4c60*>(c);
     f32 nx = hit->normal.x, ny = hit->normal.y, nz = hit->normal.z;
-    UnkVec3f pos = hit->pos;
+    base::math::CVector3D pos = hit->pos;
     if (__builtin_fabsf(nx * 0.0f + ny + nz * 0.0f) > 0.7f) {
         UnkLink_lac4c60* link = self->link;
         if (link && link->actor && link->actor->drift) {
@@ -118,7 +118,7 @@ bool fn_7100ac4c60(UnkBossComponent* component, u64 a, u64 b, u64 c, u64 d) {
     owner->y = pos.y;
     owner->z = pos.z;
     owner->moved = true;
-    UnkVec3f angles(0.0f, 0.0f, atan2f(shot->dir.y, shot->dir.x));
+    base::math::CVector3D angles(0.0f, 0.0f, atan2f(shot->dir.y, shot->dir.x));
     self->vtbl->vf_0x338(self, shot, &angles, g_unk_710164b89c, &g_empty_file_path_id);
     if (self->def->stop_on_hit)
         self->done = true;

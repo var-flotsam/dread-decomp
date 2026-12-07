@@ -65,7 +65,7 @@ struct UnkBillboardEmitter {
 
 extern UnkBillboardQuad* g_unk_716e34c3d0;
 
-void fn_710018faf0(UnkBillboardEmitter* self, const UnkVec3f& view) {
+void fn_710018faf0(UnkBillboardEmitter* self, const base::math::CVector3D& view) {
     CVector3D side;
     side.x = 1.0f;
     side.y = 0.0f;
@@ -75,7 +75,7 @@ void fn_710018faf0(UnkBillboardEmitter* self, const UnkVec3f& view) {
     fwd.x = 0.0f;
     fwd.y = 1.0f;
     fwd.z = 0.0f;
-    UnkVec3f dir = view;
+    base::math::CVector3D dir = view;
     if (!self->world_space) {
         dir = TransformDirectionByMatrix3x3(self->world, dir);
         f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);

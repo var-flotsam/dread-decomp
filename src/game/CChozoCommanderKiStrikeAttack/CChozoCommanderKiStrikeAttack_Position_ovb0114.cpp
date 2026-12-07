@@ -44,7 +44,7 @@ static inline f32 Sign(f32 v) {
 // The strike position: from the owner, backed off along its facing by the AI component's distance
 // (fn_71010fc778) while that is under the definition's minimum; otherwise at the target's x side
 // distance (from fn_71010fc39c's x), when that reaches the minimum. False when there is none.
-bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114* self, UnkVec3f* out) {
+bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114* self, base::math::CVector3D* out) {
     ReflectedObject* obj = static_cast<ReflectedObject*>(self->owner->field_0x240);
     if (!obj || !fn_710009d50c(obj->refl_GetDynamicClass(), fn_710044e708()))
         return false;
@@ -53,7 +53,7 @@ bool CChozoCommanderKiStrikeAttack_ComputeHyperDashPosition(UnkKiStrike3_ovb0114
     if (!(self->def->minDistance > 0.0f))
         return false;
     UnkActor* owner = self->owner;
-    *out = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    *out = base::math::CVector3D(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     f32 distance = 0.0f;
     f32 x = 0.0f;
     fn_71010fc778(obj, &distance);

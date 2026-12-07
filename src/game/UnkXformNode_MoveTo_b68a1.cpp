@@ -11,16 +11,16 @@ struct UnkXformNodeVtbl_b68a1 {
     u8 pad_0x0[0x20];
     void (*vf_0x20)(UnkXformNode* self, f32 dt);
     u8 pad_0x28[0x70];
-    UnkVec3f (*vf_0x98)(UnkXformNode* self);
+    base::math::CVector3D (*vf_0x98)(UnkXformNode* self);
 };
 
 static inline UnkXformNodeVtbl_b68a1* Vtbl_b68a1(UnkXformNode* self) {
     return *reinterpret_cast<UnkXformNodeVtbl_b68a1**>(self);
 }
 
-void fn_7100206000(UnkXformNode* self, const UnkVec3f* to) {
+void fn_7100206000(UnkXformNode* self, const base::math::CVector3D* to) {
     UnkXformTarget* target = self->target_0x108;
-    UnkVec3f from = Vtbl_b68a1(self)->vf_0x98(self);
+    base::math::CVector3D from = Vtbl_b68a1(self)->vf_0x98(self);
     fn_71001ba980(target, &from);
     fn_71001ba864(self->target_0x108, to);
     self->flag_0xfb = 1;

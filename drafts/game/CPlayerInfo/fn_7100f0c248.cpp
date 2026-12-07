@@ -156,8 +156,8 @@ static inline f32 HeightWeight(UnkPlayer* player) {
     return t > 0.0f ? (!(t >= 1.0f) ? t : 1.0f) : 0.0f;
 }
 
-static inline void StartFx(UnkModelManager* manager, UnkFxObject_ovb0041* fx, const UnkVec3f& pos,
-                           const UnkVec3f& rot, const UnkVec3f& scale) {
+static inline void StartFx(UnkModelManager* manager, UnkFxObject_ovb0041* fx, const base::math::CVector3D& pos,
+                           const base::math::CVector3D& rot, const base::math::CVector3D& scale) {
     fx->vtable->set_position(fx, &pos);
     fx->vtable->set_rotation(fx, &rot);
     fx->vtable->set_scale(fx, &scale);
@@ -197,9 +197,9 @@ void fn_7100f0c248(UnkPlayerInfo_lf0c248* self, UnkHit_lf0c248* hit, f32 strengt
                 pos.y = hit->field_0x4;
                 if (HasModel(ModelManager(), g_unk_71729db9a0)) {
                     UnkModelManager* manager = ModelManager();
-                    UnkVec3f at(pos.x, pos.y, pos.z);
-                    UnkVec3f rot(0.0f, 0.0f, 0.0f);
-                    UnkVec3f scale3(size, size, size);
+                    base::math::CVector3D at(pos.x, pos.y, pos.z);
+                    base::math::CVector3D rot(0.0f, 0.0f, 0.0f);
+                    base::math::CVector3D scale3(size, size, size);
                     if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &g_unk_71729db9a0, false, true))
                         StartFx(manager, fx, at, rot, scale3);
                 }
@@ -209,9 +209,9 @@ void fn_7100f0c248(UnkPlayerInfo_lf0c248* self, UnkHit_lf0c248* hit, f32 strengt
                     if (current && current->field_0x1f0 && current->field_0x1f0->field_0x10c < 0.0f)
                         angle.y = 3.14159265f;
                     UnkModelManager* manager = ModelManager();
-                    UnkVec3f at(pos.x, pos.y, pos.z);
-                    UnkVec3f rot(angle.x, angle.y, angle.z);
-                    UnkVec3f one(1.0f, 1.0f, 1.0f);
+                    base::math::CVector3D at(pos.x, pos.y, pos.z);
+                    base::math::CVector3D rot(angle.x, angle.y, angle.z);
+                    base::math::CVector3D one(1.0f, 1.0f, 1.0f);
                     UnkGlowFx_lf0c248* glow =
                         static_cast<UnkGlowFx_lf0c248*>(fn_7100846678(manager, &g_unk_71729db9a8, 0, 1));
                     if (glow) {
@@ -238,9 +238,9 @@ void fn_7100f0c248(UnkPlayerInfo_lf0c248* self, UnkHit_lf0c248* hit, f32 strengt
                 UnkActorPosition pos = fn_7100d7b7a8(actor);
                 pos.y = hit->field_0x4;
                 UnkModelManager* manager = ModelManager();
-                UnkVec3f at(pos.x, pos.y, pos.z);
-                UnkVec3f rot(0.0f, 0.0f, 0.0f);
-                UnkVec3f scale3(size, size, size);
+                base::math::CVector3D at(pos.x, pos.y, pos.z);
+                base::math::CVector3D rot(0.0f, 0.0f, 0.0f);
+                base::math::CVector3D scale3(size, size, size);
                 if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &g_unk_71729db980, false, true))
                     StartFx(manager, fx, at, rot, scale3);
             }

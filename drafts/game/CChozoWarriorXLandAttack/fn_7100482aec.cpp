@@ -44,7 +44,7 @@ struct UnkLandWave_l482aec {
     s32 field_0x10c;
     bool field_0x110;
     u8 pad_0x111[0x3];
-    UnkVec3f position;  // 0x114
+    base::math::CVector3D position;  // 0x114
     bool field_0x120;
     u8 pad_0x121[0x3];
     f32 size;  // 0x124

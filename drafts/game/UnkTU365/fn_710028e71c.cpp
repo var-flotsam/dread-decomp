@@ -13,7 +13,7 @@ using base::math::CVector2D;
 
 // base::global::CRntVector's layout with plain members, so that the copy below can build it.
 struct UnkNavVertices_l28e71c {
-    UnkVec3f* data;
+    base::math::CVector3D* data;
     u32 count;
     u32 capacity;
     u32 step;
@@ -76,8 +76,8 @@ struct UnkNavPolygon_l28e71c {
 
     // The segment from vertex i to the next one, the last wrapping round to the first.
     UnkSegment2D Segment(u32 i) const {
-        const UnkVec3f* from = &vertices.data[i];
-        const UnkVec3f* to = i == vertices.count - 1 ? &vertices.data[0] : &vertices.data[i + 1];
+        const base::math::CVector3D* from = &vertices.data[i];
+        const base::math::CVector3D* to = i == vertices.count - 1 ? &vertices.data[0] : &vertices.data[i + 1];
         return UnkSegment2D(reinterpret_cast<const CVector2D&>(*from), reinterpret_cast<const CVector2D&>(*to));
     }
 };

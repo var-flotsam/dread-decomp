@@ -35,7 +35,7 @@ struct UnkAirShape_l98d034 {
     u8 polygons[1];  // 0xa8, the polygon collection of a kind 0x10 shape
 
     s32 GetKind() { return reinterpret_cast<s32 (*)(UnkAirShape_l98d034*)>(vtable[0x18 / 8])(this); }
-    UnkVec3f GetCenter() { return reinterpret_cast<UnkVec3f (*)(UnkAirShape_l98d034*)>(vtable[0x68 / 8])(this); }
+    base::math::CVector3D GetCenter() { return reinterpret_cast<base::math::CVector3D (*)(UnkAirShape_l98d034*)>(vtable[0x68 / 8])(this); }
 };
 f32 fn_7100d60238(UnkAirShape_l98d034* shape);
 f32 fn_7100d60230(UnkAirShape_l98d034* shape);
@@ -170,7 +170,7 @@ static inline bool Probe(UnkTree* tree, UnkAirState_l98d034* self, const UnkSegm
     return fn_7100d5c518(tree, self->movement->mask, reinterpret_cast<const UnkBox*>(&segment), &query, 2);
 }
 
-UnkVec3f fn_710098d034(UnkAirState_l98d034* self, const UnkVec3f* in) {
+base::math::CVector3D fn_710098d034(UnkAirState_l98d034* self, const base::math::CVector3D* in) {
     const UnkAirSettings_l98d034* settings = reinterpret_cast<const UnkAirSettings_l98d034*>(&g_unk_7172740de0);
     if (settings->probe_margin <= 0.0f)
         return *in;
@@ -190,10 +190,10 @@ UnkVec3f fn_710098d034(UnkAirState_l98d034* self, const UnkVec3f* in) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     f32 height = fn_7100d60238(shape) * 2.0f + settings->probe_margin;
     f32 width = fn_7100d60230(shape) * 0.999f;
-    UnkVec3f position = self->owner->xform.GetTranslation();
+    base::math::CVector3D position = self->owner->xform.GetTranslation();
     CVector3D center;
     {
-        UnkVec3f offset = shape->GetCenter();
+        base::math::CVector3D offset = shape->GetCenter();
         center = {position.x + offset.x, position.y + offset.y, position.z + offset.z};
     }
     CVector3D up = {0.0f, 1.0f, 0.0f};
@@ -254,5 +254,5 @@ UnkVec3f fn_710098d034(UnkAirState_l98d034* self, const UnkVec3f* in) {
         push_by = push * limit;
         self->pushed = true;
     }
-    return UnkVec3f(push_by + in->x, in->y + 0.0f, in->z + 0.0f);
+    return base::math::CVector3D(push_by + in->x, in->y + 0.0f, in->z + 0.0f);
 }

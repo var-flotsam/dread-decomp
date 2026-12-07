@@ -25,7 +25,7 @@ struct UnkOpt_l464fc4 {
 // The block handed to the navigation object (kind 5, as game_s2/UnkParams.h), with its direction typed.
 struct UnkCannonShotParams_l464fc4 {
     void** vtable;
-    UnkOpt_l464fc4<UnkVec3f> direction;  // 0x8
+    UnkOpt_l464fc4<base::math::CVector3D> direction;  // 0x8
     u32 field_0x18;
     u8 field_0x1c;
     u8 pad_0x1d[3];
@@ -43,7 +43,7 @@ struct UnkCannonShotParams_l464fc4 {
 
 struct UnkCannonShotViewDir_l464fc4 {
     u8 pad_0x0[0x70];
-    UnkVec3f dir;  // 0x70
+    base::math::CVector3D dir;  // 0x70
 };
 
 struct UnkCannonShotOwner_l464fc4 {
@@ -101,9 +101,9 @@ struct UnkCannonShot_l464fc4 {
 f32 fn_710046534c(UnkCannonShot_l464fc4* self);
 
 // The way the owner's z axis points back.
-static inline UnkVec3f Back(UnkCannonShot_l464fc4* self) {
+static inline base::math::CVector3D Back(UnkCannonShot_l464fc4* self) {
     const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->xform));
-    return UnkVec3f(-m.m[2], -m.m[6], -m.m[10]);
+    return base::math::CVector3D(-m.m[2], -m.m[6], -m.m[10]);
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.

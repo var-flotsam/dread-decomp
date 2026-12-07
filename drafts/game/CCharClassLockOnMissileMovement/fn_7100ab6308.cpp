@@ -152,7 +152,7 @@ struct UnkLockOnMissile_lab6308 {
     UnkLockOnMachine_lab6308 machine;  // 0x760
     UnkLockOnTarget_lab6308 field_0x810;
     u8 pad_0x828[0x830 - 0x828];
-    CRntVector<UnkVec3f> positions;  // 0x830
+    CRntVector<base::math::CVector3D> positions;  // 0x830
     void* field_0x858;
     void* field_0x860;
     bool field_0x868;
@@ -186,7 +186,7 @@ void fn_7100ab6308(void* movement) {
     self->field_0x810.field_0x10 = 0;
     self->field_0x810.field_0x14 = true;
     self->field_0x810.field_0x15 = false;
-    new (&self->positions) CRntVector<UnkVec3f>(0xf);
+    new (&self->positions) CRntVector<base::math::CVector3D>(0xf);
     self->positions.Reserve(20);
     self->field_0x858 = nullptr;
     self->field_0x860 = nullptr;

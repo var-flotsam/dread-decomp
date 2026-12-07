@@ -22,7 +22,7 @@ using base::reflection::ReflectedObject;
 extern char g_unk_7101a264d0[];
 extern f32* g_unk_71726beb18;
 u32 fn_71006f5104(void* navigation, void* path_holder);
-void fn_7101059fec(void* path, const UnkVec3f* position, u32* a, u32* index, f32* t, f32* distance);
+void fn_7101059fec(void* path, const base::math::CVector3D* position, u32* a, u32* index, f32* t, f32* distance);
 struct UnkFollowPointOut {
     f32 x, y, z;
 };
@@ -84,7 +84,7 @@ struct UnkAutoolParams_l3bf720 {
     bool has_0xa8 = false;
     UnkAutoolTwoWords_l3bf720 field_0xc0;
     bool has_0xc0 = false;
-    CRntVector<UnkVec3f> path{0xf};
+    CRntVector<base::math::CVector3D> path{0xf};
     bool has_path = false;
     u8 field_0x101;
     bool has_0x101 = false;
@@ -100,7 +100,7 @@ struct UnkAutoolPoint_l3bf720 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const UnkVec3f* vf_0x18();
+    virtual const base::math::CVector3D* vf_0x18();
     u8 pad_0x8[0x18];
 };
 
@@ -123,7 +123,7 @@ struct UnkAutoolPathSlot_l3bf720 {
 
 struct UnkAutoolState_l3bf720 {
     s32 index;  // 0x0
-    UnkVec3f direction;  // 0x4
+    base::math::CVector3D direction;  // 0x4
     u8 pad_0x10[0x78];
     UnkAutoolPathSlot_l3bf720* slot;  // 0x88
     u8 pad_0x90[0x78];
@@ -175,7 +175,7 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
     bool none = false;
     if (index == (u32)-1) {
         index = fn_71006f5104(navigation, holder);
-        UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+        base::math::CVector3D position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         u32 unused;
         u32 segment;
         f32 t;
@@ -187,11 +187,11 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
         f32 dz = owner->field_0x64 - near.z;
         if (dx * dx + dy * dy + dz * dz < 400.0f) {
             u32 next = segment + 1;
-            const UnkVec3f* p1 = points[segment].vf_0x18();
+            const base::math::CVector3D* p1 = points[segment].vf_0x18();
             f32 ax = p1->x - owner->field_0x44;
             f32 ay = p1->y - owner->field_0x54;
             f32 az = p1->z - owner->field_0x64;
-            const UnkVec3f* p2 = points[next].vf_0x18();
+            const base::math::CVector3D* p2 = points[next].vf_0x18();
             f32 bx = p2->x - owner->field_0x44;
             f32 by = p2->y - owner->field_0x54;
             f32 bz = p2->z - owner->field_0x64;
@@ -224,7 +224,7 @@ void fn_71003bf720(UnkAutoolFollow_l3bf720* self) {
         vy = m.m[6];
         vz = m.m[10];
         if (!none) {
-            const UnkVec3f* p = points[index].vf_0x18();
+            const base::math::CVector3D* p = points[index].vf_0x18();
             vx = p->x - owner->field_0x44;
             vy = p->y - owner->field_0x54;
             vz = p->z - owner->field_0x64;

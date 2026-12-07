@@ -21,7 +21,7 @@ extern __attribute__((visibility("hidden"))) char g_unk_71727037a0[];
 
 struct UnkScorpiusPathAI_ovb0125 : ReflectedObject {
     u8 pad_0x8[0x60];
-    UnkVec3f* points;  // 0x68
+    base::math::CVector3D* points;  // 0x68
     u32 count;         // 0x70
     u8 pad_0x74[0x20];
     u8 closed;  // 0x94
@@ -70,7 +70,7 @@ void fn_710068b9a0(UnkScorpiusSpikeBallPrickAttack_ovb0125* self, void* unused, 
     u32 last = ai->count - ((ai->closed == 0) & (ai->count != 0));
     if (last == 0)
         return;
-    UnkVec3f* points = ai->points;
+    base::math::CVector3D* points = ai->points;
     f32 x = target->field_0x44;
     if (x < points[0].x - 150.0f || x > points[last].x + 150.0f) {
         auto* tracks = static_cast<UnkAnimationComponent*>(self->owner->field_0x220);

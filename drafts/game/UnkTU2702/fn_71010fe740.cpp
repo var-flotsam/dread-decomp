@@ -194,10 +194,10 @@ struct UnkResetAI_l0fe740 {
     u8 pad_0x1249[0x3];
     u32 field_0x124c;
     u32 field_0x1250;
-    UnkVec3f home;  // 0x1254
+    base::math::CVector3D home;  // 0x1254
     u8 blackboard[0x8];  // 0x1260
     u8 pad_0x1268[0x16c];
-    UnkVec3f field_0x13d4;
+    base::math::CVector3D field_0x13d4;
     UnkIdListSet_l0fe740 id_lists;  // 0x13e0
     UnkIdList_l0fe740 ids;  // 0x14b0
     u32 field_0x14f4;
@@ -302,7 +302,7 @@ void fn_71010fe740(UnkResetAI_l0fe740* self) {
         self->field_0x11e0 = self->vtable->vf_0x198(self);
 
     UnkActor* owner = self->owner;
-    self->home = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    self->home = base::math::CVector3D(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     self->field_0x13d4.x = -1.0f;
     self->field_0x13d4.y = -1.0f;
     self->field_0x13d4.z = -1.0f;

@@ -44,11 +44,11 @@ struct UnkStartPointNameCopy_l16c128 : UnkStartPointName_l16c128 {
 
 struct UnkStartPointRecord_l16c128 {
     UnkStartPointName_l16c128 name;
-    UnkVec3f offset;
-    UnkVec3f angle;
+    base::math::CVector3D offset;
+    base::math::CVector3D angle;
 
-    UnkStartPointRecord_l16c128(const UnkStartPointName_l16c128& name_, const UnkVec3f& offset_,
-                                const UnkVec3f& angle_)
+    UnkStartPointRecord_l16c128(const UnkStartPointName_l16c128& name_, const base::math::CVector3D& offset_,
+                                const base::math::CVector3D& angle_)
         : name(name_), offset(offset_), angle(angle_) {}
 };
 
@@ -92,7 +92,7 @@ static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& sectio
 }
 
 // Returns bool: include/game/CCharClassStartPointComponent.h declares it void (to change).
-bool fn_710116c128(UnkGeneratorTarget_ovb0120* self, const UnkVec3f* offset, const UnkVec3f* angle, bool flag) {
+bool fn_710116c128(UnkGeneratorTarget_ovb0120* self, const base::math::CVector3D* offset, const base::math::CVector3D* angle, bool flag) {
     if (!self->enabled || !fn_7100dfbe3c(g_unk_7101d47310))
         return false;
     UnkStartPointNameCopy_l16c128 first(NameString(self->owner->name));
@@ -114,8 +114,8 @@ __attribute__((visibility("hidden"))) extern const CVector3D g_unk_710164d094;
 // The checkpoint as stored: the start point's name, an offset and an angle.
 struct UnkStartPointRecord_l16c870 {
     UnkStartPointName_l16c128 name;
-    UnkVec3f offset;
-    UnkVec3f angle;
+    base::math::CVector3D offset;
+    base::math::CVector3D angle;
 
     UnkStartPointRecord_l16c870() : offset(0.0f, 0.0f, 0.0f), angle(0.0f, 0.0f, 0.0f) {}
 };
@@ -181,11 +181,11 @@ struct UnkSpawned_l16c870 {
     u8 pad_0x8[0x1f0];
     UnkSpawnLook_l16c870* look;  // 0x1f8
 
-    void SetPosition(UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkSpawned_l16c870*, UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void SetPosition(base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkSpawned_l16c870*, base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
-    void SetAngle(UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkSpawned_l16c870*, UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
+    void SetAngle(base::math::CVector3D* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkSpawned_l16c870*, base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
     }
 };
 static_assert(__builtin_offsetof(UnkSpawned_l16c870, look) == 0x1f8, "layout");
@@ -214,8 +214,8 @@ static inline bool GetSectionValue(CBlackboard::CSection* section, const CStrId&
 
 void fn_710116c870(UnkStartPoint_l16c870* self, UnkSpawned_l16c870* spawned) {
     Transform& xform = self->owner->xform;
-    UnkVec3f position = xform.GetTranslation();
-    UnkVec3f angle = xform.GetAngle();
+    base::math::CVector3D position = xform.GetTranslation();
+    base::math::CVector3D angle = xform.GetAngle();
 
     UnkStartPointRecord_l16c870 record;
     {

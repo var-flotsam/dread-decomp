@@ -19,7 +19,7 @@ struct UnkColor_l18f148 {
 };
 
 struct UnkVertex_l18f148 {
-    UnkVec3f pos;
+    base::math::CVector3D pos;
     f32 u, v;
     UnkColor_l18f148 color;
 };
@@ -41,12 +41,12 @@ struct UnkCorner_l18f148 {
 
 struct UnkEmitter_l18f148 {
     u8 pad_0x0[0x68];
-    UnkParticleAttr_l18f148<UnkVec3f> position;  // 0x68
+    UnkParticleAttr_l18f148<base::math::CVector3D> position;  // 0x68
     UnkParticleAttr_l18f148<CVector3D> rotation;  // 0x90
-    UnkParticleAttr_l18f148<UnkVec3f> size_a;     // 0xb8
-    UnkParticleAttr_l18f148<UnkVec3f> size_b;     // 0xe0
+    UnkParticleAttr_l18f148<base::math::CVector3D> size_a;     // 0xb8
+    UnkParticleAttr_l18f148<base::math::CVector3D> size_b;     // 0xe0
     u8 pad_0x108[0x28];
-    UnkParticleAttr_l18f148<UnkVec3f> color;  // 0x130
+    UnkParticleAttr_l18f148<base::math::CVector3D> color;  // 0x130
     u8 pad_0x158[0x10];
     f32 alpha;  // 0x168
     u8 pad_0x16c[0x1c];
@@ -87,7 +87,7 @@ static inline UnkCorner_l18f148 TexCorner(const UnkEmitter_l18f148* self, f32 s,
     return uv;
 }
 
-void fn_710018f148(UnkEmitter_l18f148* self, const UnkVec3f& view) {
+void fn_710018f148(UnkEmitter_l18f148* self, const base::math::CVector3D& view) {
     UnkVertex_l18f148* vtx = (UnkVertex_l18f148*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 0.0f;
@@ -100,7 +100,7 @@ void fn_710018f148(UnkEmitter_l18f148* self, const UnkVec3f& view) {
     s32 flags = self->flags;
     f32 scale_x = self->scale_x;
     f32 scale_y = self->scale_y;
-    UnkVec3f dir = view;
+    base::math::CVector3D dir = view;
     if (!self->world_space) {
         dir = TransformDirectionByMatrix3x3(self->matrix, dir);
         f32 len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
@@ -127,9 +127,9 @@ void fn_710018f148(UnkEmitter_l18f148* self, const UnkVec3f& view) {
 
     for (s32 i = 0; i < count; i++, vtx += 4) {
         u32 index = self->indices[i];
-        const UnkVec3f* a = self->size_a.Get(index);
-        const UnkVec3f* b = self->size_b.Get(index);
-        const UnkVec3f& pos = self->position.data[index];
+        const base::math::CVector3D* a = self->size_a.Get(index);
+        const base::math::CVector3D* b = self->size_b.Get(index);
+        const base::math::CVector3D& pos = self->position.data[index];
         const CVector3D* rot = self->rotation.Get(index);
         f32 w = scale_x * fa * (a->x + b->x) + scale_x * fb * (a->x * b->x);
         f32 h = scale_y * fa * (a->y + b->y) + scale_y * fb * (a->y * b->y);
@@ -143,7 +143,7 @@ void fn_710018f148(UnkEmitter_l18f148* self, const UnkVec3f& view) {
             vtx[k].pos.z = pos.z + right.z * self->corners[k][0] + up.z * self->corners[k][1];
         }
 
-        const UnkVec3f& rgb = self->color.value;
+        const base::math::CVector3D& rgb = self->color.value;
         vtx[0].color.r = vtx[1].color.r = vtx[2].color.r = vtx[3].color.r = rgb.x;
         vtx[0].color.g = vtx[1].color.g = vtx[2].color.g = vtx[3].color.g = rgb.y;
         vtx[0].color.b = vtx[1].color.b = vtx[2].color.b = vtx[3].color.b = rgb.z;

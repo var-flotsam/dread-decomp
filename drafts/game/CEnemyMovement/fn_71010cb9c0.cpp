@@ -110,7 +110,7 @@ struct UnkSweepIgnoreList_l0cb9c0 {
 struct UnkSweepQuery_l0cb9c0 {
     explicit UnkSweepQuery_l0cb9c0(u32 k) {
         kind = k;
-        down = UnkVec3f(0.0f, -1.0f, 0.0f);
+        down = base::math::CVector3D(0.0f, -1.0f, 0.0f);
     }
 
     u32 kind;
@@ -127,7 +127,7 @@ struct UnkSweepQuery_l0cb9c0 {
     UnkSweepIgnoreList_l0cb9c0 ignored;  // 0x58
     bool field_0x6c = true;
     u32 layers[3] = {};  // 0x70
-    UnkVec3f down;  // 0x7c
+    base::math::CVector3D down;  // 0x7c
     bool field_0x88 = true;
 };
 static_assert(__builtin_offsetof(UnkSweepQuery_l0cb9c0, field_0x88) == 0x88, "query");
@@ -135,22 +135,22 @@ static_assert(__builtin_offsetof(UnkSweepQuery_l0cb9c0, field_0x88) == 0x88, "qu
 // The sweep: a time, where it starts and its rotation, the contact vectors and the displacement.
 struct UnkSweepProbe_l0cb9c0 {
     f32 time;
-    UnkVec3f start;     // 0x4
-    UnkVec3f angle;     // 0x10
-    UnkVec3f field_0x1c;
-    UnkVec3f field_0x28;
-    UnkVec3f field_0x34;
-    UnkVec3f move;      // 0x40
-    UnkVec3f move_too;  // 0x4c
+    base::math::CVector3D start;     // 0x4
+    base::math::CVector3D angle;     // 0x10
+    base::math::CVector3D field_0x1c;
+    base::math::CVector3D field_0x28;
+    base::math::CVector3D field_0x34;
+    base::math::CVector3D move;      // 0x40
+    base::math::CVector3D move_too;  // 0x4c
     f32 field_0x58;
     f32 field_0x5c;
 };
 static_assert(sizeof(UnkSweepProbe_l0cb9c0) == 0x60, "probe");
 
 struct UnkSweepOut_l0cb9c0 {
-    UnkVec3f position = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f field_0xc = UnkVec3f(0.0f, 0.0f, 0.0f);
-    UnkVec3f field_0x18 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D position = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0xc = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D field_0x18 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
 };
 
 void fn_7100d4c198(void* collider, UnkSweepQuery_l0cb9c0* query, const UnkSweepProbe_l0cb9c0* probe,
@@ -206,7 +206,7 @@ struct UnkSweepPlayer_l0cb9c0 {
 struct UnkEnemyMovement_l0cb9c0;
 struct UnkEnemyMovementVtbl_l0cb9c0 {
     void* slots_0x0[0x1a8 / 8];
-    UnkVec3f (*Down)(UnkEnemyMovement_l0cb9c0* self);  // 0x1a8
+    base::math::CVector3D (*Down)(UnkEnemyMovement_l0cb9c0* self);  // 0x1a8
     void* slots_0x1b0[(0x290 - 0x1b0) / 8];
     f32 (*SweepMargin)(UnkEnemyMovement_l0cb9c0* self);  // 0x290
     void* slots_0x298[(0x398 - 0x298) / 8];
@@ -219,10 +219,10 @@ struct UnkEnemyMovement_l0cb9c0 {
     u8 pad_0x8[0x28];
     UnkSweepOwner_l0cb9c0* owner;  // 0x30
     u8 pad_0x38[0x1d8 - 0x38];
-    UnkVec3f field_0x1d8;
-    UnkVec3f field_0x1e4;
+    base::math::CVector3D field_0x1d8;
+    base::math::CVector3D field_0x1e4;
     u8 pad_0x1f0[0x18];
-    UnkVec3f field_0x208;
+    base::math::CVector3D field_0x208;
     u8 pad_0x214[0x3b0 - 0x214];
     u8 collider[0x18];  // 0x3b0
     u32 layer;          // 0x3c8
@@ -249,7 +249,7 @@ static inline void Fill(UnkSweepProbe_l0cb9c0* probe, UnkEnemyMovement_l0cb9c0* 
     probe->field_0x34 = self->field_0x208;
     probe->field_0x28 = self->field_0x1d8;
     probe->field_0x1c = self->field_0x1e4;
-    UnkVec3f move(result.velocity.x * dt, result.velocity.y * dt, result.velocity.z * dt);
+    base::math::CVector3D move(result.velocity.x * dt, result.velocity.y * dt, result.velocity.z * dt);
     probe->move = move;
     probe->move_too = move;
 }
@@ -263,7 +263,7 @@ static inline void Apply(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb
 void fn_71010cb9c0(UnkEnemyMovement_l0cb9c0* self, UnkSweepTransforms_l0cb9c0* xf, f32 dt) {
     UnkSweepResult_l0cb9c0 result;
     result.velocity = Scaled(1.0f / dt, xf->velocity);
-    UnkVec3f down = self->vtable->Down(self);
+    base::math::CVector3D down = self->vtable->Down(self);
 
     UnkSweepPlayer_l0cb9c0* player = reinterpret_cast<UnkSweepPlayer_l0cb9c0*>(fn_7100dec788(g_unk_7101d47310));
     if (player && player->life && !fn_7101161088(player->life)) {

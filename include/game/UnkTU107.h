@@ -10,14 +10,14 @@ struct UnkCapsule2D;
 struct UnkCircle2D;
 struct UnkNavMeshTree;
 struct UnkBoxVector_b0236;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 
 void fn_710010d9f4(void* p);
 bool ReadWordAndRectArrayFromFile(UnkNavMeshTree* self, base::global::CRntFile* file);
 // Sets the number of boxes: grows the array if needed and constructs the new ones.
 void ResizeBoxVector(UnkBoxVector_b0236* self, u32 n);
 // The mean of the centres of boxes [first, last) (z is 0).
-UnkVec3f fn_710010df80(void* unused, UnkBoxVector_b0236* boxes, u32 first, u32 last);
+base::math::CVector3D fn_710010df80(void* unused, UnkBoxVector_b0236* boxes, u32 first, u32 last);
 // The mean squared distance per axis from `point` to the centres of boxes [begin, end).
-UnkVec3f ComputeBoxCentersMeanSquaredDistanceToPoint(const void* self, UnkBoxVector_b0236* boxes, u32 begin, u32 end, const UnkVec3f* point);
+base::math::CVector3D ComputeBoxCentersMeanSquaredDistanceToPoint(const void* self, UnkBoxVector_b0236* boxes, u32 begin, u32 end, const base::math::CVector3D* point);
 bool fn_710010f838(const UnkCircle2D* circle, const UnkCapsule2D* capsule, f32 tolerance);

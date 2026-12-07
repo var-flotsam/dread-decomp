@@ -19,7 +19,7 @@ using base::math::CVector3D;
 
 extern const u64 g_unk_710164abd8;
 
-// As src/game/GUI/CModel3D/fn_71011f48dc.cpp declares it (UnkVec3f: game/UnkXformNode.h).
+// As src/game/GUI/CModel3D/fn_71011f48dc.cpp declares it (base::math::CVector3D: game/UnkXformNode.h).
 
 // Counters raised through accesses that may alias anything: the original reloads the pointers it
 // reached them through.
@@ -126,7 +126,7 @@ void fn_71007ff358(UnkAreaFXSelf_l7ff358* self, const UnkAreaFXRect_l7ff358* rec
         UnkAreaFXModelSize_l7ff358* size = model->size;
         CVector3D scale = MakeVec_l7ff358((rect->max_x - rect->min_x) / size->x, (rect->max_y - rect->min_y) / size->y,
                                           self->def->depth / size->z);
-        fn_71001435f0(model->scale_target, reinterpret_cast<const UnkVec3f*>(&scale));
+        fn_71001435f0(model->scale_target, reinterpret_cast<const base::math::CVector3D*>(&scale));
     }
 
     self->center = CVector3D{(rect->min_x + rect->max_x) * 0.5f, (rect->min_y + rect->max_y) * 0.5f, 0.0f};

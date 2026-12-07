@@ -11,11 +11,11 @@
 
 extern "C" int rand();
 
-static inline UnkVec3f Position(UnkActor* actor) {
-    return UnkVec3f(actor->field_0x44, actor->field_0x54, actor->field_0x64);
+static inline base::math::CVector3D Position(UnkActor* actor) {
+    return base::math::CVector3D(actor->field_0x44, actor->field_0x54, actor->field_0x64);
 }
 
-static inline UnkVec3f Angle(UnkActor* actor) {
+static inline base::math::CVector3D Angle(UnkActor* actor) {
     return reinterpret_cast<Transform*>(actor->field_0x38)->GetAngle();
 }
 
@@ -57,7 +57,7 @@ static inline UnkActor* ByDistance(CSpawnPointComponent* self, UnkActor* player,
     return best;
 }
 
-void fn_710112ab08(CSpawnPointComponent* self, UnkVec3f* pos, UnkVec3f* angle) {
+void fn_710112ab08(CSpawnPointComponent* self, base::math::CVector3D* pos, base::math::CVector3D* angle) {
     *pos = Position(self->Owner<UnkActor>());
     *angle = Angle(self->Owner<UnkActor>());
     if (!self->bUseDynamicSpawnPosition)

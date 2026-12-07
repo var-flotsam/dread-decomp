@@ -5,8 +5,8 @@
 
 struct UnkInterpolationXformState {
     u8 pad_0x0[0x40];
-    UnkVec3f position;  // 0x40
-    UnkVec3f angle;     // 0x4c
+    base::math::CVector3D position;  // 0x40
+    base::math::CVector3D angle;     // 0x4c
 };
 
 void CInterpolationComponent_CopyMaskedPosAngFromXform(UnkInterpolationXformState* self, Transform* xform, const u32* mask) {

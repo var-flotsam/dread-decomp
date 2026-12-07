@@ -66,9 +66,9 @@ struct UnkThornHit_l60b344 {
     UnkThornHitRef_l60b344 object;
     UnkThornHitRef_l60b344 field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;
+    base::math::CVector3D point;
+    base::math::CVector3D field_0x20;
+    base::math::CVector3D normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -124,7 +124,7 @@ struct UnkThornAI_l60b344 : ReflectedObject {
     u8 pad_0x8[0x14691];
     bool aiming;  // 0x14699
     u8 pad_0x1469a[0x2];
-    UnkVec3f aim;  // 0x1469c
+    base::math::CVector3D aim;  // 0x1469c
     u8 pad_0x146a8[0x1c8];
     UnkThornNode_l60b344* nodes;  // 0x14870
     u32 node_count;               // 0x14878

@@ -67,8 +67,8 @@ struct UnkBoneOwner;
 s32 fn_71001c14fc(UnkBoneOwner* self, const u64* id);
 bool fn_71001c1c70(UnkBoneOwner* self, u32 index, UnkMatrix44* out);
 
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_710164d0a4;  // the scale of one
-void fn_71001435f0(UnkModel* model, const UnkVec3f* scale);
+__attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_710164d0a4;  // the scale of one
+void fn_71001435f0(UnkModel* model, const base::math::CVector3D* scale);
 
 struct UnkLoadedModel_l171a08 {
     void** vtable;
@@ -78,7 +78,7 @@ struct UnkLoadedModel_l171a08 {
 
 struct UnkModelOwner_l171a08 {
     u8 pad_0x0[0x94];
-    UnkVec3f scale;  // 0x94
+    base::math::CVector3D scale;  // 0x94
     u8 pad_0xa0[0x300];
     u32 field_0x3a0;
 };
@@ -242,7 +242,7 @@ bool fn_7101171a08(UnkModelUpdater_ovb0032* updater, const void* path, const CRn
 
     if (model) {
         auto* o = static_cast<UnkModelOwner_l171a08*>(self->field_0x30);
-        UnkVec3f scale = o ? o->scale : g_unk_710164d0a4;
+        base::math::CVector3D scale = o ? o->scale : g_unk_710164d0a4;
         fn_71001435f0(AsModel(model), &scale);
         bool visible = fn_710024fbc8(self);
         fn_710014364c(AsModel(self->model), visible);

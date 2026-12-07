@@ -43,8 +43,8 @@ struct UnkFlockMember_l74124c {
     bool field_0x6b;
     bool field_0x6c;
     u8 pad_0x6d[0x1b];
-    UnkVec3f heading;  // +0x88
-    UnkVec3f normal;   // +0x94: the wall it is near
+    base::math::CVector3D heading;  // +0x88
+    base::math::CVector3D normal;   // +0x94: the wall it is near
     u8 pad_0xa0[0xa8];
 };
 static_assert(sizeof(UnkFlockMember_l74124c) == 0x148, "UnkFlockMember_l74124c placeholder layout");
@@ -176,7 +176,7 @@ void fn_710074124c(UnkFlockSwarm_l74124c* self, const UnkFlockPoints_l74124c* po
             }
         }
 
-        UnkVec3f heading = member->heading;
+        base::math::CVector3D heading = member->heading;
         CVector3D steer = {0.0f, 0.0f, 0.0f};
         if (self->flags.cruise)
             Add(&steer, Scaled(heading, self->vtable->vf_0x2a8(self)));
@@ -216,7 +216,7 @@ void fn_710074124c(UnkFlockSwarm_l74124c* self, const UnkFlockPoints_l74124c* po
         }
         if (self->flags.avoid_walls) {
             f32 reach = member->field_0x5c + member->field_0x40 + 20.0f;
-            UnkVec3f normal = member->normal;
+            base::math::CVector3D normal = member->normal;
             if (!(Dot(heading, normal) < 0.0f))
                 normal = Scaled(normal, -1.0f);
             if (reach > member->field_0x60) {
@@ -224,7 +224,7 @@ void fn_710074124c(UnkFlockSwarm_l74124c* self, const UnkFlockPoints_l74124c* po
                 if (into > 0.0f) {
                     f32 angle = SafeAcos(into / (Length(normal) * Length(steer)));
                     f32 c = fabsf(cosf(angle));
-                    UnkVec3f bounce = Scaled(Scaled(Scaled(normal, 2.0f), Length(steer)), c);
+                    base::math::CVector3D bounce = Scaled(Scaled(Scaled(normal, 2.0f), Length(steer)), c);
                     steer = {steer.x - bounce.x, steer.y - bounce.y, steer.z - bounce.z};
                 }
             }

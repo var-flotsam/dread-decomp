@@ -25,14 +25,14 @@ bool fn_7100ebfa7c(UnkNavMeshManager* self, Vec2* pos, Result* out, f32 a, u32 f
 // What the function fills: whether it is set, then eight points and directions.
 struct UnkGrabPoints_l431de4 {
     bool valid;
-    UnkVec3f origin;       // 0x4
-    UnkVec3f start;        // 0x10
-    UnkVec3f ground;       // 0x1c
-    UnkVec3f base;         // 0x28
-    UnkVec3f target_hold;  // 0x34
-    UnkVec3f back;         // 0x40
-    UnkVec3f owner_hold;   // 0x4c
-    UnkVec3f forward;      // 0x58
+    base::math::CVector3D origin;       // 0x4
+    base::math::CVector3D start;        // 0x10
+    base::math::CVector3D ground;       // 0x1c
+    base::math::CVector3D base;         // 0x28
+    base::math::CVector3D target_hold;  // 0x34
+    base::math::CVector3D back;         // 0x40
+    base::math::CVector3D owner_hold;   // 0x4c
+    base::math::CVector3D forward;      // 0x58
 };
 static_assert(__builtin_offsetof(UnkGrabPoints_l431de4, forward) == 0x58, "UnkGrabPoints_l431de4 layout");
 
@@ -152,8 +152,8 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
         const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->transform));
         f32 facing = m.m[2];
         s32 sign = (facing > 0.0f) - (facing < 0.0f);
-        UnkVec3f forward(1.0f, 0.0f, 0.0f);
-        out->back = UnkVec3f(-forward.x, -forward.y, -forward.z);
+        base::math::CVector3D forward(1.0f, 0.0f, 0.0f);
+        out->back = base::math::CVector3D(-forward.x, -forward.y, -forward.z);
         out->forward = forward;
         out->origin.x = sign * -600.0f * 0.5f + out->origin.x;
         out->start = out->origin;
@@ -172,19 +172,19 @@ void fn_7100431de4(UnkGrabAttack_l431de4* self, UnkGrabPoints_l431de4* out) {
         return;
 
     const f32* p = &hit.points[0].x;
-    out->ground = UnkVec3f(p[0], p[1], p[2]);
+    out->ground = base::math::CVector3D(p[0], p[1], p[2]);
     out->base = out->ground;
 
     static CStrId s_character("Character", true);
     f32 owner_half = HalfWidth(self->owner, s_character);
     f32 target_half = HalfWidth(target, s_character);
 
-    out->target_hold = UnkVec3f(out->base.x + 0.0f, target_half + out->base.y - 20.0f, out->base.z + 0.0f);
-    out->owner_hold = UnkVec3f(out->base.x + 0.0f, owner_half + out->base.y - 20.0f, out->base.z + 0.0f);
+    out->target_hold = base::math::CVector3D(out->base.x + 0.0f, target_half + out->base.y - 20.0f, out->base.z + 0.0f);
+    out->owner_hold = base::math::CVector3D(out->base.x + 0.0f, owner_half + out->base.y - 20.0f, out->base.z + 0.0f);
 
     f32 dir = self->owner->x - target->x >= 0.0f ? -1.0f : 1.0f;
-    UnkVec3f forward(dir, 0.0f, 0.0f);
+    base::math::CVector3D forward(dir, 0.0f, 0.0f);
     out->forward = forward;
-    out->back = UnkVec3f(-forward.x, -forward.y, -forward.z);
+    out->back = base::math::CVector3D(-forward.x, -forward.y, -forward.z);
     out->valid = true;
 }

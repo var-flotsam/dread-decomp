@@ -10,10 +10,10 @@ struct UnkPoolBox {
     virtual void vf_0x10();
     virtual void vf_0x18();
     virtual void vf_0x20();
-    virtual void SetMin(const UnkVec3f* v);  // vf_0x28
-    virtual void SetMax(const UnkVec3f* v);  // vf_0x30
-    virtual UnkVec3f GetMin();               // vf_0x38
-    virtual UnkVec3f GetMax();               // vf_0x40
-    UnkVec3f min;
-    UnkVec3f max;
+    virtual void SetMin(const base::math::CVector3D* v);  // vf_0x28
+    virtual void SetMax(const base::math::CVector3D* v);  // vf_0x30
+    virtual base::math::CVector3D GetMin();               // vf_0x38
+    virtual base::math::CVector3D GetMax();               // vf_0x40
+    base::math::CVector3D min;
+    base::math::CVector3D max;
 };

@@ -55,7 +55,7 @@ static inline void CreateFanEffect(UnkFanEffects_A4_b75* self, f32 scale,
     v.x = s;
     v.y = s;
     v.z = s;
-    fn_7100207be8(node, reinterpret_cast<const UnkVec3f*>(&v));
+    fn_7100207be8(node, reinterpret_cast<const base::math::CVector3D*>(&v));
 }
 
 void fn_710087f138(UnkFanEffects_A4_b75* self) {

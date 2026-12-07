@@ -19,7 +19,7 @@ struct UnkXformOwner_0x38 {
     Transform xform;
 };
 
-void fn_710023415c(UnkXformOwner_0x38* self, const UnkVec3f* v, bool notify) {
+void fn_710023415c(UnkXformOwner_0x38* self, const base::math::CVector3D* v, bool notify) {
     self->xform.SetAngle(*v);
     if (notify) {
         UnkXformChange change;

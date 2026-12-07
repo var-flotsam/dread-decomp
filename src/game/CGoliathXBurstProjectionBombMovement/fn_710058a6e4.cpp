@@ -72,7 +72,7 @@ struct UnkGoliathBombMovement_l58a6e4 {
     u8 pad_0x408[0x108];
     UnkFxObject_ovb0041* fx;  // 0x510
     u8 pad_0x518[0x878];
-    UnkVec3f start;  // 0xd90
+    base::math::CVector3D start;  // 0xd90
     u8 pad_0xd9c[0x10];
     f32 field_0xdac;
     f32 field_0xdb0;
@@ -127,11 +127,11 @@ void CGoliathXBurstProjectionBombMovement_SpawnBombOrTrackerFxAtOwner(UnkGoliath
         self->fx = fx;
         if (fx) {
             UnkActor* owner = self->owner;
-            UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+            base::math::CVector3D position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
             fn_7100146d84(fx, &position);
-            const UnkVec3f* zero = reinterpret_cast<const UnkVec3f*>(&g_unk_7101647790);
+            const base::math::CVector3D* zero = reinterpret_cast<const base::math::CVector3D*>(&g_unk_7101647790);
             fn_7100146d98(self->fx, zero);
-            self->fx->vtable->set_scale(self->fx, reinterpret_cast<const UnkVec3f*>(&g_vector3d_one));
+            self->fx->vtable->set_scale(self->fx, reinterpret_cast<const base::math::CVector3D*>(&g_vector3d_one));
             fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(self->fx), true);
             self->fx->vtable->set_loop(self->fx, false);
             self->fx->vtable->set_speed(self->fx, 1.0f);
@@ -141,7 +141,7 @@ void CGoliathXBurstProjectionBombMovement_SpawnBombOrTrackerFxAtOwner(UnkGoliath
     }
 
     UnkActor* owner = self->owner;
-    self->start = UnkVec3f(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    self->start = base::math::CVector3D(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     if (self->field_0x7c > 0.0f)
         self->damage_id = static_cast<const CStrId&>(g_unk_71726e5cc0.field_0x20);
     fn_71008c1538(reinterpret_cast<UnkRequest*>(self->request), fn_7100789f5c(&self->damage_id));

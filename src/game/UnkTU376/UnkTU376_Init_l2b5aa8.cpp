@@ -28,12 +28,12 @@ struct UnkLinkRecord_l2b5aa8 {
     u8 from_kind;          // 0x1
     u16 from_id;           // 0x2
     UnkPoint2_l2b5aa8 from_point;  // 0x4
-    UnkVec3f from_pos;     // 0xc
+    base::math::CVector3D from_pos;     // 0xc
     u32 from_value;        // 0x18
     u8 to_kind;            // 0x1c
     u16 to_id;             // 0x1e
     UnkPoint2_l2b5aa8 to_point;  // 0x20
-    UnkVec3f to_pos;       // 0x28
+    base::math::CVector3D to_pos;       // 0x28
     u32 to_value;          // 0x34
     CStrId name;           // 0x38
     bool field_0x40;
@@ -53,8 +53,8 @@ static_assert(__builtin_offsetof(UnkLinkRecord_l2b5aa8, entries) == 0x58, "");
 static_assert(__builtin_offsetof(UnkLinkRecord_l2b5aa8, field_0xf8) == 0xf8, "");
 
 void fn_71002b5aa8(UnkLinkRecord_l2b5aa8* self, const u16* from_id, const u8* from_kind,
-                   const UnkPoint2_l2b5aa8* from_point, const UnkVec3f* from_pos, u32 from_value, const u16* to_id,
-                   const u8* to_kind, const UnkPoint2_l2b5aa8* to_point, const UnkVec3f* to_pos, u32 to_value,
+                   const UnkPoint2_l2b5aa8* from_point, const base::math::CVector3D* from_pos, u32 from_value, const u16* to_id,
+                   const u8* to_kind, const UnkPoint2_l2b5aa8* to_point, const base::math::CVector3D* to_pos, u32 to_value,
                    const CStrId* name, bool flag_a, f32 a, f32 b, bool flag_b, bool flag_c, f32 c,
                    const CRntVector<u16>* entries, const UnkLinkKeys_l2b5aa8* keys_a,
                    const UnkLinkKeys_l2b5aa8* keys_b, const UnkLinkKeys_l2b5aa8* keys_c) {
@@ -62,12 +62,12 @@ void fn_71002b5aa8(UnkLinkRecord_l2b5aa8* self, const u16* from_id, const u8* fr
     self->from_kind = *from_kind;
     self->from_id = *from_id;
     new (&self->from_point) UnkPoint2_l2b5aa8(*from_point);
-    new (&self->from_pos) UnkVec3f(*from_pos);
+    new (&self->from_pos) base::math::CVector3D(*from_pos);
     self->from_value = from_value;
     self->to_kind = *to_kind;
     self->to_id = *to_id;
     new (&self->to_point) UnkPoint2_l2b5aa8(*to_point);
-    new (&self->to_pos) UnkVec3f(*to_pos);
+    new (&self->to_pos) base::math::CVector3D(*to_pos);
     self->to_value = to_value;
     new (&self->name) CStrId(*name);
     self->field_0x40 = flag_a;

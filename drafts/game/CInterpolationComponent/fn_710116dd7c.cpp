@@ -9,7 +9,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-void fn_710007a050(const UnkVec3f* target, UnkVec3f* angle);
+void fn_710007a050(const base::math::CVector3D* target, base::math::CVector3D* angle);
 
 static const f32 kTwoPi = 6.2831855f;
 
@@ -17,8 +17,8 @@ struct UnkInterpolationData {
     u8 pad_0x0[0x28];
     f32 field_0x28;  // blend the position by the component's blend value when set
     u8 pad_0x2c[0x58];
-    UnkVec3f start_position;  // 0x84
-    UnkVec3f base_angle;      // 0x90
+    base::math::CVector3D start_position;  // 0x84
+    base::math::CVector3D base_angle;      // 0x90
 };
 
 struct UnkInterpolationOwner {
@@ -54,8 +54,8 @@ struct UnkInterpolation_l16dd7c {
     u8 pad_0x8[0x28];
     UnkInterpolationOwner* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkVec3f position;  // 0x40
-    UnkVec3f angle;     // 0x4c
+    base::math::CVector3D position;  // 0x40
+    base::math::CVector3D angle;     // 0x4c
     f32 field_0x58;     // delays that restore the default position mode
     f32 field_0x5c;
     u32 position_mode;          // 0x60
@@ -65,7 +65,7 @@ struct UnkInterpolation_l16dd7c {
     u8 pad_0x70[0x4];
     f32 angle_speed;  // 0x74
     f32 curve_start;  // 0x78
-    UnkVec3f curve_angle;  // 0x7c
+    base::math::CVector3D curve_angle;  // 0x7c
     f32 height_delay;  // 0x88
     f32 height;        // 0x8c
     bool started;      // 0x90
@@ -75,20 +75,20 @@ struct UnkInterpolation_l16dd7c {
 };
 static_assert(__builtin_offsetof(UnkInterpolation_l16dd7c, started) == 0x90, "layout");
 
-static inline UnkVec3f Approach(const UnkVec3f& from, const UnkVec3f& to, f32 t) {
-    return UnkVec3f(t * to.x + (1.0f - t) * from.x, t * to.y + (1.0f - t) * from.y, t * to.z + (1.0f - t) * from.z);
+static inline base::math::CVector3D Approach(const base::math::CVector3D& from, const base::math::CVector3D& to, f32 t) {
+    return base::math::CVector3D(t * to.x + (1.0f - t) * from.x, t * to.y + (1.0f - t) * from.y, t * to.z + (1.0f - t) * from.z);
 }
 
-static inline UnkVec3f Lerp(const UnkVec3f& from, const UnkVec3f& to, f32 t) {
-    return UnkVec3f((1.0f - t) * from.x + t * to.x, (1.0f - t) * from.y + t * to.y, (1.0f - t) * from.z + t * to.z);
+static inline base::math::CVector3D Lerp(const base::math::CVector3D& from, const base::math::CVector3D& to, f32 t) {
+    return base::math::CVector3D((1.0f - t) * from.x + t * to.x, (1.0f - t) * from.y + t * to.y, (1.0f - t) * from.z + t * to.z);
 }
 
 // Each angle wrapped into (-pi, pi].
-static inline UnkVec3f WrapAngles(const UnkVec3f& v) {
-    return UnkVec3f(fn_710007a1d0(v.x), fn_710007a1d0(v.y), fn_710007a1d0(v.z));
+static inline base::math::CVector3D WrapAngles(const base::math::CVector3D& v) {
+    return base::math::CVector3D(fn_710007a1d0(v.x), fn_710007a1d0(v.y), fn_710007a1d0(v.z));
 }
 
-static inline f32 Dot(const UnkVec3f& a, const UnkVec3f& b) {
+static inline f32 Dot(const base::math::CVector3D& a, const base::math::CVector3D& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
@@ -105,7 +105,7 @@ static inline bool CountDown(f32& delay, f32 dt) {
 }
 
 // Makes the yaw turn the way the track asks: 1 the negative way, 0 the positive way.
-static inline void TurnWay(const UnkInterpolateRotationTrack* track, const UnkVec3f& from, UnkVec3f* angle) {
+static inline void TurnWay(const UnkInterpolateRotationTrack* track, const base::math::CVector3D& from, base::math::CVector3D* angle) {
     if (track->direction == 0) {
         angle->y = fn_710007a1d0(angle->y);
         if (from.y > angle->y)
@@ -120,7 +120,7 @@ static inline void TurnWay(const UnkInterpolateRotationTrack* track, const UnkVe
 // Moves the position by `mode`: 0 towards the owner at `speed` per second, 1 blended in from the
 // start (or straight to the owner's), 2 straight to the owner.
 static inline void MovePosition(UnkInterpolation_l16dd7c* self, u32 mode, f32 speed, f32 dt, f32 blend,
-                                const UnkVec3f& target, const UnkVec3f& start) {
+                                const base::math::CVector3D& target, const base::math::CVector3D& start) {
     switch (mode) {
     case 1:
         if (self->owner->data->field_0x28 == 0.0f)
@@ -151,8 +151,8 @@ void fn_710116dd7c(UnkInterpolation_l16dd7c* self, f32 dt) {
     CountDown(self->height_delay, dt);
 
     UnkInterpolationOwner* owner = self->owner;
-    UnkVec3f target = owner->xform.GetTranslation();
-    UnkVec3f start = owner->data->start_position;
+    base::math::CVector3D target = owner->xform.GetTranslation();
+    base::math::CVector3D start = owner->data->start_position;
     if (self->height_delay > 0.0f) {
         target.z = self->height;
         start.z = self->height;
@@ -172,10 +172,10 @@ void fn_710116dd7c(UnkInterpolation_l16dd7c* self, f32 dt) {
     else
         MovePosition(self, self->position_mode, self->position_speed, dt, blend, target, start);
 
-    UnkVec3f angle = owner->xform.GetAngle();
-    UnkVec3f base = self->owner->data->base_angle;
-    UnkVec3f turn = WrapAngles(UnkVec3f(angle.x - base.x, angle.y - base.y, angle.z - base.z));
-    angle = UnkVec3f(turn.x + base.x, turn.y + base.y, turn.z + base.z);
+    base::math::CVector3D angle = owner->xform.GetAngle();
+    base::math::CVector3D base = self->owner->data->base_angle;
+    base::math::CVector3D turn = WrapAngles(base::math::CVector3D(angle.x - base.x, angle.y - base.y, angle.z - base.z));
+    angle = base::math::CVector3D(turn.x + base.x, turn.y + base.y, turn.z + base.z);
     angle.x = fn_710007a1d0(angle.x);
     angle.y = fn_710007a1d0(angle.y);
     angle.z = fn_710007a1d0(angle.z);

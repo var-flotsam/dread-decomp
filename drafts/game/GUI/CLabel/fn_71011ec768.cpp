@@ -102,7 +102,7 @@ void SetColorAndCacheRGBA8Bytes(UnkColorLayer224* self, const base::color::CColo
 void* CGUIManager_FindInEntryListByKey(UnkGuiListOwner_b49* self, u64 key);
 void fn_7100b1c56c(const UnkGuiItemState_l1ec768* parent, UnkGuiItemState_l1ec768* out, const UnkGuiItemState_l1ec768* child, u32 mode,
                    u32 changes);
-void fn_710020a6e8(UnkXformNodeNegZ* self, const UnkVec3f* v);
+void fn_710020a6e8(UnkXformNodeNegZ* self, const base::math::CVector3D* v);
 void fn_710019c4fc(UnkFadeLayer* layer, const base::color::CColor4F* color);
 
 extern f32 g_unk_710164d1c8;  // the colour scale
@@ -281,7 +281,7 @@ static inline void SetPosition(UnkToggle* node, const UnkLabelVec2& point, f32 d
 
 // Turns a node by an angle (about z).
 static inline void SetAngle(UnkToggle* node, f32 angle) {
-    UnkVec3f angles(0.0f, 0.0f, -angle);
+    base::math::CVector3D angles(0.0f, 0.0f, -angle);
     fn_710020a6e8(reinterpret_cast<UnkXformNodeNegZ*>(node), &angles);
 }
 

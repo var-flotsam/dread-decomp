@@ -94,7 +94,7 @@ void fn_71009e4204(UnkSamusMovement_l9e4204* self) {
     if (fn_7101179cbc(masks, &bits))
         return;
 
-    UnkVec3f angle = self->xform.GetAngle();
+    base::math::CVector3D angle = self->xform.GetAngle();
     if (Near(angle.y, -kHalfPi) || Near(angle.y, kHalfPi))
         return;
     if (fn_710117b348(static_cast<UnkAnimationComponent*>(self->owner->field_0x220), CCharClassNonSnappedRotationIsValidTrack::refl_GetClass()))

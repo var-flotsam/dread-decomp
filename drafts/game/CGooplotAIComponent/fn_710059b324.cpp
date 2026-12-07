@@ -79,8 +79,8 @@ struct UnkGooplotAI_l59b324 {
     bool field_0x14871;
     bool field_0x14872;
     bool field_0x14873;
-    UnkVec3f angle;  // 0x14874
-    UnkVec3f pos;  // 0x14880
+    base::math::CVector3D angle;  // 0x14874
+    base::math::CVector3D pos;  // 0x14880
 
     void vf_0x3d8() { reinterpret_cast<void (*)(UnkGooplotAI_l59b324*)>(vtable[0x3d8 / 8])(this); }
 };

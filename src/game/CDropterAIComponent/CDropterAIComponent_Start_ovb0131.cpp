@@ -100,8 +100,8 @@ struct UnkDropterActor_ovb0131 {
     u8 pad_0x94[0x13c];
     UnkDropterMotor_ovb0131* motor;  // 0x1d0
 
-    void vf_0xd8(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkDropterActor_ovb0131*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle,
+    void vf_0xd8(const base::math::CVector3D* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkDropterActor_ovb0131*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(this, angle,
                                                                                                     flag);
     }
 };
@@ -137,8 +137,8 @@ void CDropterAIComponent_StartDyingOnMessage(UnkDropterHitAI_ovb0131* self, UnkD
     }
     UnkDropterActor_ovb0131* actor = self->owner;
     UnkDropterMotor_ovb0131* motor = actor->motor;
-    UnkVec3f angle = actor->xform.GetAngle();
-    UnkVec3f upright;
+    base::math::CVector3D angle = actor->xform.GetAngle();
+    base::math::CVector3D upright;
     upright.y = angle.y;
     upright.z = 0.0f;
     upright.x = 0.0f;

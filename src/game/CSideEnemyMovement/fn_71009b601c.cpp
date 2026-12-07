@@ -30,10 +30,10 @@ struct UnkSideEnemyMovement_l9b601c {
     u8 pad_0x0[0x30];
     UnkSideEnemyOwner_l9b601c* owner;  // 0x30
     u8 pad_0x38[0x38];
-    UnkVec3f dir;  // 0x70
+    base::math::CVector3D dir;  // 0x70
     u8 pad_0x7c[0x1c20 - 0x7c];
     UnkSideEnemyConfig_l9b601c* config;  // 0x1c20
-    UnkVec3f angle;                      // 0x1c28
+    base::math::CVector3D angle;                      // 0x1c28
     s32 side;                            // 0x1c34
     s32 field_0x1c38;
 };
@@ -41,14 +41,14 @@ struct UnkSideEnemyMovement_l9b601c {
 void fn_71010c903c(UnkSideEnemyMovement_l9b601c* self);
 
 // The direction the side faces along x (none for any other side).
-static inline UnkVec3f SideDir(s32 side) {
+static inline base::math::CVector3D SideDir(s32 side) {
     switch (side) {
     case 1:
-        return UnkVec3f(1.0f, 0.0f, 0.0f);
+        return base::math::CVector3D(1.0f, 0.0f, 0.0f);
     case 0:
-        return UnkVec3f(-1.0f, 0.0f, 0.0f);
+        return base::math::CVector3D(-1.0f, 0.0f, 0.0f);
     default:
-        return UnkVec3f(0.0f, 0.0f, 0.0f);
+        return base::math::CVector3D(0.0f, 0.0f, 0.0f);
     }
 }
 
@@ -65,12 +65,12 @@ void CSideEnemyMovement_ApplyInitialDir(UnkSideEnemyMovement_l9b601c* self) {
     UnkShakernautId_b53 set_b;
 start:
     fn_71010c903c(self);
-    UnkVec3f angle = self->owner->xform.GetAngle();
+    base::math::CVector3D angle = self->owner->xform.GetAngle();
     self->angle = angle;
     UnkSideEnemyOwner_l9b601c* owner = self->owner;
     UnkShakernautCtrl_b53* ctrl;
     if (owner && (ctrl = owner->ctrl)) {
-        UnkVec3f side_dir = SideDir(self->side);
+        base::math::CVector3D side_dir = SideDir(self->side);
         f32 facing = side_dir.x;
         if (!Near(facing, 0.0f, 0.001f)) {
             self->dir = side_dir;
@@ -80,7 +80,7 @@ start:
                 owner->transform_changed = true;
             }
         }
-        const UnkVec3f& dir = self->dir;
+        const base::math::CVector3D& dir = self->dir;
         f32 x = dir.x, y = dir.y, z = dir.z;
         const UnkMatrix44& m = self->owner->xform.GetMatrix();
         f32 fx = m.m[2], fy = m.m[6], fz = m.m[10];

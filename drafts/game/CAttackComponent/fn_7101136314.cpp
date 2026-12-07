@@ -25,9 +25,9 @@ struct UnkBase_71003cc474;
 // Where and how a hit landed (0x30 bytes), copied a word at a time.
 struct UnkHitInfo_l136314 {
     u32 id;           // 0x0
-    UnkVec3f point;   // 0x4
-    UnkVec3f normal;  // 0x10
-    UnkVec3f back;    // 0x1c
+    base::math::CVector3D point;   // 0x4
+    base::math::CVector3D normal;  // 0x10
+    base::math::CVector3D back;    // 0x1c
     u32 field_0x28;
     u32 flags;  // 0x2c
 
@@ -220,8 +220,8 @@ bool fn_7101136314(UnkAttackComponent_l136314* self, UnkAttackActor_l136314* tar
         f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
         request.hit.id = 0xffffffff;
         request.hit.point = hit->info.point;
-        request.hit.normal = UnkVec3f(dx * inv, dy * inv, dz * inv);
-        request.hit.back = UnkVec3f(-(dx * inv), -(dy * inv), -(dz * inv));
+        request.hit.normal = base::math::CVector3D(dx * inv, dy * inv, dz * inv);
+        request.hit.back = base::math::CVector3D(-(dx * inv), -(dy * inv), -(dz * inv));
         request.hit.field_0x28 = 0;
         request.hit.flags = 0x38;
     } else {

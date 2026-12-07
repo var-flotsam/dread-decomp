@@ -13,7 +13,7 @@ struct UnkYamplotPick_b67a4;
 struct UnkPickFacing_l414170 {
     void** vtable;
 
-    UnkVec3f vf_0x370() { return reinterpret_cast<UnkVec3f (*)(UnkPickFacing_l414170*)>(vtable[0x370 / 8])(this); }
+    base::math::CVector3D vf_0x370() { return reinterpret_cast<base::math::CVector3D (*)(UnkPickFacing_l414170*)>(vtable[0x370 / 8])(this); }
 };
 
 struct UnkPickVec_l414170 {
@@ -40,11 +40,11 @@ struct UnkPickAI_l414170 {
 };
 
 // The direction the actor faces: its facing object's answer, else its transform's third column.
-static inline UnkVec3f Forward(UnkPickActor_l414170* actor) {
+static inline base::math::CVector3D Forward(UnkPickActor_l414170* actor) {
     if (actor->facing)
         return actor->facing->vf_0x370();
     const UnkMatrix44& m = fn_710002614c(&actor->transform);
-    UnkVec3f forward(m.m[2], m.m[6], m.m[10]);
+    base::math::CVector3D forward(m.m[2], m.m[6], m.m[10]);
     return forward;
 }
 
@@ -58,7 +58,7 @@ const UnkYamplotPick_b67a4* fn_7100414170(void* self_, void* actor_, void* targe
         return reinterpret_cast<const UnkYamplotPick_b67a4*>(&self->id_a);
     }
     UnkPickVec_l414170 away = actor->Position() - target->Position();
-    UnkVec3f forward = Forward(actor);
+    base::math::CVector3D forward = Forward(actor);
     if (away.x * forward.x + away.y * forward.y + away.z * forward.z > 0.0f) {
         *first = false;
         return reinterpret_cast<const UnkYamplotPick_b67a4*>(&self->id_b);

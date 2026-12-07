@@ -15,7 +15,7 @@ static_assert(__builtin_offsetof(UnkView_ovb0245, matrix_valid) == 0x1ac, "layou
 UnkMatrix44* fn_710019d920(UnkView_ovb0245* self, UnkSize_ovb0245* size) {
     if (!self->matrix_valid) {
         self->matrix_valid = 1;
-        UnkMatrix44 m = fn_71000791a8(self->position, UnkVec3f(0.0f, 0.0f, 0.0f), self->scale);
+        UnkMatrix44 m = fn_71000791a8(self->position, base::math::CVector3D(0.0f, 0.0f, 0.0f), self->scale);
         UnkCopyMatrix(&self->matrix, m);
         fn_710015bf40(&self->matrix, (f32)size->width / (f32)size->height);
     }

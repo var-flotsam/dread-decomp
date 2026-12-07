@@ -144,8 +144,8 @@ void fn_710010d9fc(base::global::CRntVector<E>* tree, base::global::CRntVector<E
     } else {
         // The same array, as unit 107 lays it out.
         UnkBoxVector_b0236* vector = reinterpret_cast<UnkBoxVector_b0236*>(boxes);
-        UnkVec3f split = fn_710010df80(nullptr, vector, first, last);
-        UnkVec3f spread = ComputeBoxCentersMeanSquaredDistanceToPoint(nullptr, vector, first, last, &split);
+        base::math::CVector3D split = fn_710010df80(nullptr, vector, first, last);
+        base::math::CVector3D spread = ComputeBoxCentersMeanSquaredDistanceToPoint(nullptr, vector, first, last, &split);
         u32 axis = spread.x < spread.y;
         f32 at = axis ? split.y : split.x;
         E* lo = boxes->data + first;

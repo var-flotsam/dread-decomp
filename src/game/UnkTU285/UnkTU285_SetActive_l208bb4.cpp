@@ -37,7 +37,7 @@ void fn_7100208bb4(void* obj, bool flag) {
         if (flag) {
             self->field_0x134 = 1;
             UnkXformHolder_0x84* target = reinterpret_cast<UnkXformHolder_0x84*>(self->Target());
-            UnkVec3f t = reinterpret_cast<UnkXformNode*>(self)->Xform()->GetTranslation();
+            base::math::CVector3D t = reinterpret_cast<UnkXformNode*>(self)->Xform()->GetTranslation();
             SetXformTranslationFacingNewPosition(target, &t);
         }
         self->flag_0xf9 = flag;

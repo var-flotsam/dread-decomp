@@ -29,7 +29,7 @@ CStrId fn_710062e858(UnkObsydomithonAI_l62e858* self, UnkActor* other) {
     if (!other)
         return g_empty_str_id;
     UnkActor* owner = self->owner;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::CVector3D pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     UnkEntity* model = static_cast<UnkEntity*>(owner ? owner->field_0x228 : nullptr);
     UnkMatrix44 m = {};
     m.m[15] = 1.0f;
@@ -40,7 +40,7 @@ CStrId fn_710062e858(UnkObsydomithonAI_l62e858* self, UnkActor* other) {
         u64 id = (*reinterpret_cast<UnkObsydomithonIdHolder_l62e858**>(
                       reinterpret_cast<char*>(&base::reflection::refl_GetSingleton()) + 0xd60))->id;
         if (fn_71011735e8(model, &id, &m, 0))
-            pos = UnkVec3f(m.m[3], m.m[7], m.m[11]);
+            pos = base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
     }
     f32 dx = pos.x - other->field_0x44;
     f32 dy = pos.y - other->field_0x54;

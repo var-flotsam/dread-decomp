@@ -54,5 +54,5 @@ public:
     virtual void vf_0x170();
     virtual void vf_0x178();
     virtual void vf_0x180();
-    virtual UnkVec3f vf_0x188();
+    virtual base::math::CVector3D vf_0x188();
 };

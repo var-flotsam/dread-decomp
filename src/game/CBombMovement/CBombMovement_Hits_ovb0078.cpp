@@ -35,7 +35,7 @@ struct UnkBombDirHolder_ovb0078 {
     u8 pad_0x0[0x128];
     UnkBombDirSource_ovb0078* field_0x128;
     u8 pad_0x130[0x18];
-    UnkVec3f dir;  // 0x148
+    base::math::CVector3D dir;  // 0x148
 };
 
 struct UnkBombActor_ovb0078 {
@@ -56,10 +56,10 @@ struct UnkBombMovement_ovb0078 {
     UnkBombActor_ovb0078* owner;
 };
 
-void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBombActor_ovb0078* actor, UnkVec3f* pos,
-                   UnkVec3f* offset) {
-    *pos = UnkVec3f(actor->x, actor->y, actor->z);
-    *offset = UnkVec3f(0.0f, 0.0f, 0.0f);
+void CBombMovement_ComputePositionNearActor(UnkBombMovement_ovb0078* self, UnkBombActor_ovb0078* actor, base::math::CVector3D* pos,
+                   base::math::CVector3D* offset) {
+    *pos = base::math::CVector3D(actor->x, actor->y, actor->z);
+    *offset = base::math::CVector3D(0.0f, 0.0f, 0.0f);
     f32* p = &pos->x;
     UnkBombDirHolder_ovb0078* holder = actor->field_0x1f0;
     if (holder->field_0x128 && holder->field_0x128->field_0x10) {
@@ -115,7 +115,7 @@ void fn_7100aaa6d0(UnkBombMovementState_ovb0078* self) {
     }
     UnkGameManager* manager = g_unk_7101d47310;
     UnkActor* owner = self->owner;
-    UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::CVector3D pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
     fn_710056a010(manager->field_0x20a8, &pos);
 }
 
@@ -127,7 +127,7 @@ struct UnkBombHitActor_ovb0078 {
 };
 
 struct UnkBombHitMovement_ovb0078;
-void fn_710094b89c(base::reflection::ReflectedObject* movement, const UnkVec3f* pos);
+void fn_710094b89c(base::reflection::ReflectedObject* movement, const base::math::CVector3D* pos);
 
 struct UnkBombHitMovementVtbl_ovb0078 {
     void* slots[0x2a8 / 8];
@@ -155,7 +155,7 @@ void fn_7100aabc9c(UnkBombHitMovement_ovb0078* self, UnkBombHitActor_ovb0078* ac
     base::reflection::ReflectedObject* movement = actor->field_0x1f0;
     if (movement && fn_710009d50c(movement->refl_GetDynamicClass(), fn_710093b204())) {
         UnkActor* owner = self->owner;
-        UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+        base::math::CVector3D pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
         fn_710094b89c(movement, &pos);
     }
 }
@@ -171,9 +171,9 @@ struct UnkBombHitSource_ovb0078 {
 struct UnkBombHitData_ovb0078 {
     UnkBombHitSource_ovb0078* source;
     u8 pad_0x8[0xc];
-    UnkVec3f point;   // 0x14
+    base::math::CVector3D point;   // 0x14
     u8 pad_0x20[0xc];
-    UnkVec3f normal;  // 0x2c
+    base::math::CVector3D normal;  // 0x2c
     u8 pad_0x38[4];
     u8 flags;         // 0x3c
 };
@@ -182,9 +182,9 @@ struct UnkBombRequest_ovb0078 {
     u8 pad_0x0[0x60];
     void* field_0x60;
     s32 field_0x68;
-    UnkVec3f origin;  // 0x6c
-    UnkVec3f dir;     // 0x78
-    UnkVec3f back;    // 0x84
+    base::math::CVector3D origin;  // 0x6c
+    base::math::CVector3D dir;     // 0x78
+    base::math::CVector3D back;    // 0x84
     u32 field_0x90;
     u32 field_0x94;
     u8 pad_0x98[0x100 - 0x98];
@@ -243,9 +243,9 @@ void CBombMovement_SendHitPointRequestToActor(UnkBombCollideMovement_ovb0078* se
     f32 dy = ay - oy;
     f32 dz = az - oz;
     f32 inv = 1.0f / (__builtin_sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-    UnkVec3f dir(dx * inv, dy * inv, dz * inv);
-    UnkVec3f origin = hit->point;
-    UnkVec3f back = (hit->flags & 0x10) ? hit->normal : UnkVec3f(-dir.x, -dir.y, -dir.z);
+    base::math::CVector3D dir(dx * inv, dy * inv, dz * inv);
+    base::math::CVector3D origin = hit->point;
+    base::math::CVector3D back = (hit->flags & 0x10) ? hit->normal : base::math::CVector3D(-dir.x, -dir.y, -dir.z);
     request.field_0x68 = -1;
     request.origin = origin;
     request.dir = dir;
@@ -294,10 +294,10 @@ void fn_7100aaa7d8(UnkBombExplodeMovement_ovb0078* self, UnkBombTargetActor_ovb0
     f32 dy = ay - oy;
     f32 dz = az - oz;
     f32 inv = 1.0f / (__builtin_sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-    UnkVec3f dir(dx * inv, dy * inv, dz * inv);
+    base::math::CVector3D dir(dx * inv, dy * inv, dz * inv);
     owner = self->owner;
-    UnkVec3f origin(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    UnkVec3f back(-dir.x, -dir.y, -dir.z);
+    base::math::CVector3D origin(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::CVector3D back(-dir.x, -dir.y, -dir.z);
     request.field_0x68 = -1;
     request.origin = origin;
     request.dir = dir;

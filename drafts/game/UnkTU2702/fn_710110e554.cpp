@@ -29,7 +29,7 @@ struct UnkAIFollowName {
 struct UnkAIFollowAnchor {
     u8 pad_0x0[0x458];
     base::global::StringPoolEntry* shape;  // 0x458
-    UnkVec3f offset;  // 0x460
+    base::math::CVector3D offset;  // 0x460
 };
 
 struct UnkAIFollowOwner {
@@ -95,7 +95,7 @@ static inline bool FindShape(UnkEntity* shapes, base::global::StringPoolEntry* s
     return fn_71011735e8(shapes, &key, frame, 0);
 }
 
-static inline UnkVec3f Rotate(const UnkMatrix44Words& rotation, const UnkVec3f& v) {
+static inline base::math::CVector3D Rotate(const UnkMatrix44Words& rotation, const base::math::CVector3D& v) {
     return TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rotation), &v);
 }
 
@@ -118,7 +118,7 @@ void fn_710110e554(UnkStartSelf_i* component) {
             frame.m[0] = 1.0f;
             if (FindShape(shapes, shape, &frame)) {
                 self->pos = TranslationOf(frame);
-                UnkVec3f offset =
+                base::math::CVector3D offset =
                     Rotate(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&frame)), self->anchor->offset);
                 self->pos.x = offset.x + self->pos.x;
                 self->pos.y = offset.y + self->pos.y;

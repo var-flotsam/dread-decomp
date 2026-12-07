@@ -13,7 +13,7 @@ struct UnkRumbleEntry_ovb0083 {
     UnkRumbleStrId_ovb0083<g_file_path_pool> path{g_empty_file_path_id.data};  // 0x10
     u64 field_0x18 = 0;
     s32 field_0x20 = 0x7fffffff;
-    UnkVec3f field_0x24 = reinterpret_cast<const UnkVec3f&>(g_unk_710164779c);
+    base::math::CVector3D field_0x24 = reinterpret_cast<const base::math::CVector3D&>(g_unk_710164779c);
     f32 field_0x30 = 0.0f;
     f32 field_0x34 = 0.0f;
     f32 field_0x38 = 1.0f;

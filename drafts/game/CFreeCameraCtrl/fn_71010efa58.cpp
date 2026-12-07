@@ -66,7 +66,7 @@ struct UnkFreeCameraCtrl_l0efa58 {
 struct UnkCameraCtrl_ovb0049;
 void fn_71010ede94(UnkFreeCameraCtrl_l0efa58* self);
 f32 fn_71010ee560(UnkCameraCtrl_ovb0049* self);
-UnkVec3f fn_710007a320(const UnkVec3f* v, f32 angle);
+base::math::CVector3D fn_710007a320(const base::math::CVector3D* v, f32 angle);
 
 struct UnkLook_l0efa58 {
     f32 pitch;
@@ -132,12 +132,12 @@ void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
             group->vf_0x50(&look.turn, &look.pitch);
             f32 stick = self->fast ? 0.2f : (self->slow ? 0.01f : 0.05f);
             if (look.turn > 0.01f) {
-                UnkVec3f r = fn_710007a320(reinterpret_cast<const UnkVec3f*>(&self->forward), -(stick * look.turn));
+                base::math::CVector3D r = fn_710007a320(reinterpret_cast<const base::math::CVector3D*>(&self->forward), -(stick * look.turn));
                 self->forward.x = r.x;
                 self->forward.y = r.y;
                 self->forward.z = r.z;
             } else if (look.turn < -0.01f) {
-                UnkVec3f r = fn_710007a320(reinterpret_cast<const UnkVec3f*>(&self->forward), -(stick * look.turn));
+                base::math::CVector3D r = fn_710007a320(reinterpret_cast<const base::math::CVector3D*>(&self->forward), -(stick * look.turn));
                 self->forward.x = r.x;
                 self->forward.y = r.y;
                 self->forward.z = r.z;
@@ -148,8 +148,8 @@ void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
             else if (look.pitch < -0.01f)
                 angle = stick * look.pitch;
             UnkMatrix44 m = fn_710007966c(&right, angle);
-            UnkVec3f r = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m),
-                                       reinterpret_cast<const UnkVec3f*>(&self->forward));
+            base::math::CVector3D r = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m),
+                                       reinterpret_cast<const base::math::CVector3D*>(&self->forward));
             self->forward.x = r.x;
             self->forward.y = r.y;
             self->forward.z = r.z;
@@ -157,12 +157,12 @@ void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
     } else {
         if (fabsf(self->turn) > 0.3f) {
             if (self->turn > 0.0f) {
-                UnkVec3f r = fn_710007a320(reinterpret_cast<const UnkVec3f*>(&self->forward), rate * -0.00125f);
+                base::math::CVector3D r = fn_710007a320(reinterpret_cast<const base::math::CVector3D*>(&self->forward), rate * -0.00125f);
                 self->forward.x = r.x;
                 self->forward.y = r.y;
                 self->forward.z = r.z;
             } else {
-                UnkVec3f r = fn_710007a320(reinterpret_cast<const UnkVec3f*>(&self->forward), rate * 0.00125f);
+                base::math::CVector3D r = fn_710007a320(reinterpret_cast<const base::math::CVector3D*>(&self->forward), rate * 0.00125f);
                 self->forward.x = r.x;
                 self->forward.y = r.y;
                 self->forward.z = r.z;
@@ -172,8 +172,8 @@ void fn_71010efa58(UnkFreeCameraCtrl_l0efa58* self) {
             f32 angle = self->pitch > 0.0f ? -0.00125f : 0.00125f;
             CVector3D old = self->forward;
             UnkMatrix44 m = fn_710007966c(&right, rate * angle);
-            UnkVec3f r = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m),
-                                       reinterpret_cast<const UnkVec3f*>(&self->forward));
+            base::math::CVector3D r = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&m),
+                                       reinterpret_cast<const base::math::CVector3D*>(&self->forward));
             self->forward.x = r.x;
             self->forward.y = r.y;
             self->forward.z = r.z;

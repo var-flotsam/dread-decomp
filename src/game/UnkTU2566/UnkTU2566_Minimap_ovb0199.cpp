@@ -294,7 +294,7 @@ void fn_7100e910fc(UnkMmOwner_b0199* self, const f32* pos) {
     UnkXformNode* camera = *(UnkXformNode**)(base + 0x218);
     base::math::CVector2D v;
     {
-        UnkVec3f eye = fn_7100206154((UnkXformNode*)((u8*)camera + 0x20));
+        base::math::CVector3D eye = fn_7100206154((UnkXformNode*)((u8*)camera + 0x20));
         fn_710007b430(&v, (const base::math::CVector3D*)&eye);
     }
     const f32* off = (const f32*)(base + 0x20);

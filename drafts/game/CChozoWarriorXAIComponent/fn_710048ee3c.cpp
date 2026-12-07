@@ -93,16 +93,16 @@ static inline UnkLandPart_l48ee3c* FindPart(UnkObject* parts, u64 hash, bool sec
     return ok ? part : nullptr;
 }
 
-static inline UnkVec3f operator+(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::CVector3D operator+(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-static inline UnkVec3f operator-(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x - b.x, a.y - b.y, a.z - b.z);
+static inline base::math::CVector3D operator-(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.x - b.x, a.y - b.y, a.z - b.z);
 }
 
-static inline UnkVec3f Position(const UnkLandActor_l48ee3c* actor) {
-    return UnkVec3f(actor->x, actor->y, actor->z);
+static inline base::math::CVector3D Position(const UnkLandActor_l48ee3c* actor) {
+    return base::math::CVector3D(actor->x, actor->y, actor->z);
 }
 
 void fn_710048ee3c(UnkChozoWarriorXAI_l48ee3c* self, f32 dt) {
@@ -130,8 +130,8 @@ void fn_710048ee3c(UnkChozoWarriorXAI_l48ee3c* self, f32 dt) {
     f32 eased = fn_7100076020(t, "2");
 
     const UnkLandTweak_l48ee3c& beam_tweak = Tweak(land);
-    UnkVec3f pos = Position(land->targets[1]->actor);
-    UnkVec3f beam_pos = UnkVec3f(beam_tweak.field_0x40, 0.0f, 0.0f) + pos;
+    base::math::CVector3D pos = Position(land->targets[1]->actor);
+    base::math::CVector3D beam_pos = base::math::CVector3D(beam_tweak.field_0x40, 0.0f, 0.0f) + pos;
     fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(beam_a), &beam_pos);
     fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(beam_a), true);
     pos.x += Tweak(land).field_0x38;
@@ -140,7 +140,7 @@ void fn_710048ee3c(UnkChozoWarriorXAI_l48ee3c* self, f32 dt) {
     fn_71001c2a2c(glow_a->slots, 0, &color, 0);
 
     pos = Position(land->targets[0]->actor);
-    beam_pos = pos - UnkVec3f(beam_tweak.field_0x40, 0.0f, 0.0f);
+    beam_pos = pos - base::math::CVector3D(beam_tweak.field_0x40, 0.0f, 0.0f);
     fn_7100146d84(reinterpret_cast<UnkFxObject_ovb0041*>(beam_b), &beam_pos);
     fn_7100146e60(reinterpret_cast<UnkSwitchObject*>(beam_b), true);
     pos.x -= Tweak(land).field_0x38;

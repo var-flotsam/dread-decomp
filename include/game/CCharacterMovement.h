@@ -29,7 +29,7 @@ UnkAIReach fn_7100977b90(void* tracked);
 void CCharacterMovement_SetOwnerPositionDroppedToGround(char* self, const void* arg);  // Reads three words at `arg`.
 void fn_71009796dc(UnkMove_b152* self);
 UnkVec3Bits fn_7100979a60(UnkPlace* place);
-bool fn_7100976c94(UnkGrappleTarget* target, const UnkVec3f* pos, u32 value, void* arg, u32 flag, f32 offset);
+bool fn_7100976c94(UnkGrappleTarget* target, const base::math::CVector3D* pos, u32 value, void* arg, u32 flag, f32 offset);
 void fn_710097973c(UnkCharacterMovementOwner_ovb0021* self);
 // The downward collision probe: whether there is ground below `pos`, with the point and the hit.
 bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask, const base::math::CVector3D* pos, base::math::CVector3D* out_point, UnkCollisionHit* out_hit, const base::math::CVector3D* dir);

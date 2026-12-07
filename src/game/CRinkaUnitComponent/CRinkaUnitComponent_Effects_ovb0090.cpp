@@ -151,13 +151,13 @@ void fn_710066036c(UnkRinkaUnitSpawn_ovb0090* self) {
     if (!fx)
         return;
     {
-        UnkVec3f position = self->actor->xform.GetTranslation();
+        base::math::CVector3D position = self->actor->xform.GetTranslation();
         fn_7100146d84(fx, &position);
     }
     {
         UnkRinkaActor_ovb0090* owner = self->actor;
         UnkFxObject_ovb0041* target = self->fx;
-        UnkVec3f angle = owner->xform.GetAngle();
+        base::math::CVector3D angle = owner->xform.GetAngle();
         fn_7100146d98(target, &angle);
     }
     fn_7100146dac(reinterpret_cast<UnkSwitchObject*>(self->fx), true);

@@ -74,9 +74,9 @@ void fn_71006619f8(UnkRobotAIComponent_l6619f8* self) {
     UnkModelManager* manager = ModelManager();
     CFilePathStrId* fx_path = &self->data->bump_fx;
     UnkRobotOwner_l6619f8* owner = self->owner;
-    UnkVec3f position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
-    UnkVec3f rotation(0.0f, 0.0f, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D position(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+    base::math::CVector3D rotation(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, fx_path, false, true)) {
         fx->vtable->set_position(fx, &position);
         fx->vtable->set_rotation(fx, &rotation);

@@ -122,7 +122,7 @@ static_assert(__builtin_offsetof(UnkMorphBallView_l94c51c, state) == 0x2288, "")
 static_assert(__builtin_offsetof(UnkMorphBallView_l94c51c, last_floor) == 0x24d0, "");
 static_assert(__builtin_offsetof(UnkMorphBallView_l94c51c, landed) == 0x2538, "");
 
-void fn_7100948718(UnkMorphBall_l94c19c* self, UnkVec3f* position);
+void fn_7100948718(UnkMorphBall_l94c19c* self, base::math::CVector3D* position);
 void fn_7100947f64(UnkMorphBall_l94c19c* self, UnkCollisionHit_l94c19c* floor);
 
 static inline UnkWeakTarget* Target(const UnkCollisionHit_l94c19c* hit) {
@@ -178,7 +178,7 @@ static inline void CopyHit(UnkCollisionHit_l94c19c* dst, UnkCollisionHit_l94c19c
     dst->field_0x40 = src->field_0x40;
 }
 
-void fn_710094c51c(UnkMorphBall_l94c19c* self, UnkCollisionHit_l94c19c* hit, UnkVec3f* position) {
+void fn_710094c51c(UnkMorphBall_l94c19c* self, UnkCollisionHit_l94c19c* hit, base::math::CVector3D* position) {
     UnkMorphBallView_l94c51c* ball = reinterpret_cast<UnkMorphBallView_l94c51c*>(self);
     u32 state = ball->landed ? 2 : 1;
     if (ball->state != state)

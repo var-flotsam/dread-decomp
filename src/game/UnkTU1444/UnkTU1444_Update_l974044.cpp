@@ -23,9 +23,9 @@ struct UnkMoveBody_l9698f8;
 struct UnkBody_l974044 {
     u32 field_0x0;
     Transform xform;     // 0x284
-    UnkVec3f offset;    // 0x2e0
-    UnkVec3f offset2;   // 0x2ec
-    UnkVec3f field_0x2f8;
+    base::math::CVector3D offset;    // 0x2e0
+    base::math::CVector3D offset2;   // 0x2ec
+    base::math::CVector3D field_0x2f8;
     u8 pad_0x304[0x34];
     Transform xform2;    // 0x338
 };
@@ -33,30 +33,30 @@ struct UnkBody_l974044 {
 struct UnkMovement_l974044 {
     void** vtable;
     u8 pad_0x8[0x50];
-    UnkVec3f position;  // 0x58
+    base::math::CVector3D position;  // 0x58
     u8 pad_0x64[0x20];
-    UnkVec3f translation;  // 0x84
-    UnkVec3f angle;        // 0x90
+    base::math::CVector3D translation;  // 0x84
+    base::math::CVector3D angle;        // 0x90
     u8 pad_0x9c[0x13c];
     u8 field_0x1d8[0x30];
     u8 field_0x208[0x78];
     UnkBody_l974044 body;  // 0x280
 
-    void SetTranslation(const UnkVec3f& t) { translation = t; }
-    void SetAngle(const UnkVec3f& a) { angle = a; }
+    void SetTranslation(const base::math::CVector3D& t) { translation = t; }
+    void SetAngle(const base::math::CVector3D& a) { angle = a; }
     bool IsTurning() { return reinterpret_cast<bool (*)(UnkMovement_l974044*)>(vtable[0x170 / 8])(this); }
-    void FollowTranslation(UnkVec3f* t) {
-        reinterpret_cast<void (*)(UnkMovement_l974044*, UnkVec3f*)>(vtable[0x190 / 8])(this, t);
+    void FollowTranslation(base::math::CVector3D* t) {
+        reinterpret_cast<void (*)(UnkMovement_l974044*, base::math::CVector3D*)>(vtable[0x190 / 8])(this, t);
     }
-    void SetPosition(void* a, UnkVec3f* pos, void* b) {
-        reinterpret_cast<void (*)(UnkMovement_l974044*, void*, UnkVec3f*, void*)>(vtable[0x1f0 / 8])(this, a, pos, b);
+    void SetPosition(void* a, base::math::CVector3D* pos, void* b) {
+        reinterpret_cast<void (*)(UnkMovement_l974044*, void*, base::math::CVector3D*, void*)>(vtable[0x1f0 / 8])(this, a, pos, b);
     }
-    void OnPositionChanged(UnkVec3f* pos) {
-        reinterpret_cast<void (*)(UnkMovement_l974044*, UnkVec3f*)>(vtable[0x208 / 8])(this, pos);
+    void OnPositionChanged(base::math::CVector3D* pos) {
+        reinterpret_cast<void (*)(UnkMovement_l974044*, base::math::CVector3D*)>(vtable[0x208 / 8])(this, pos);
     }
     bool CanTurn() { return reinterpret_cast<bool (*)(UnkMovement_l974044*)>(vtable[0x378 / 8])(this); }
-    void FollowAngle(UnkVec3f* angle, f32 dt) {
-        reinterpret_cast<void (*)(UnkMovement_l974044*, UnkVec3f*, f32)>(vtable[0x380 / 8])(this, angle, dt);
+    void FollowAngle(base::math::CVector3D* angle, f32 dt) {
+        reinterpret_cast<void (*)(UnkMovement_l974044*, base::math::CVector3D*, f32)>(vtable[0x380 / 8])(this, angle, dt);
     }
 };
 static_assert(__builtin_offsetof(UnkMovement_l974044, body) == 0x280, "UnkMovement_l974044 layout");
@@ -103,7 +103,7 @@ struct UnkState_l974044 {
     UnkObject_0x100 stored;            // 0xd0
     bool hasStored;                    // 0x1d0
     u8 pad_0x1d1[7];
-    UnkVec3f delta;                    // 0x1d8
+    base::math::CVector3D delta;                    // 0x1d8
     u8 pad_0x1e4[0x19];
     bool field_0x1fd;
 };
@@ -138,7 +138,7 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
     if (payload.field_0x2 == -1 || payload.field_0x1e == -1)
         return;
 
-    UnkVec3f pos(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D pos(0.0f, 0.0f, 0.0f);
     fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &body->xform2, &body->offset, dt,
                   &body->offset2, &body->field_0x2f8, &pos);
 
@@ -149,8 +149,8 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
     fn_710117b08c(self->owner->animation, &query);
     UnkAnimationComponent* animation = self->owner->animation;
     if (query.result || IsTurnTrack_l974044(animation) || self->field_0x1fd) {
-        body->offset = UnkVec3f(0.0f, 0.0f, 0.0f);
-        body->offset2 = UnkVec3f(0.0f, 0.0f, 0.0f);
+        body->offset = base::math::CVector3D(0.0f, 0.0f, 0.0f);
+        body->offset2 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
     } else {
         body->offset.x = self->delta.x + body->offset.x;
         body->offset.y = self->delta.y + body->offset.y;
@@ -158,7 +158,7 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
         body->offset2.x = self->delta.x + body->offset2.x;
         body->offset2.y = self->delta.y + body->offset2.y;
         body->offset2.z = self->delta.z + body->offset2.z;
-        self->delta = UnkVec3f(0.0f, 0.0f, 0.0f);
+        self->delta = base::math::CVector3D(0.0f, 0.0f, 0.0f);
     }
 
     UnkMovement_l974044* movement = self->movement;
@@ -181,13 +181,13 @@ void fn_7100974044(UnkState_l974044* self, f32 dt) {
     fn_7100978c24(reinterpret_cast<UnkMoveBody_l9698f8*>(body), self->movement->field_0x1d8, self->movement->field_0x208, reach);
 
     if (animation && !fn_710117b348(animation, fn_7100d2b3a8())) {
-        UnkVec3f translation = body->xform2.GetTranslation();
+        base::math::CVector3D translation = body->xform2.GetTranslation();
         self->movement->FollowTranslation(&translation);
         body->xform2.SetTranslation(translation);
     }
 
     if (!self->movement->IsTurning() || self->movement->CanTurn()) {
-        UnkVec3f angle = body->xform2.GetAngle();
+        base::math::CVector3D angle = body->xform2.GetAngle();
         self->movement->FollowAngle(&angle, dt);
         body->xform2.SetAngle(angle);
     }

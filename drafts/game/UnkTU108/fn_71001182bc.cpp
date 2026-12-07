@@ -65,8 +65,8 @@ UnkPoint2D_l1182bc fn_71001182bc(const UnkPolygon2D_l1182bc* polygon, f32 thresh
     CVector2D closest = {};
     {
         UnkMatrix44 inverse = fn_7100078314(reinterpret_cast<const UnkMatrix44*>(matrix));
-        UnkVec3f local(point->x, point->y, 0.0f);
-        UnkVec3f mapped =
+        base::math::CVector3D local(point->x, point->y, 0.0f);
+        base::math::CVector3D mapped =
             TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &local);
         CVector2D query;
         fn_710007b430(&query, reinterpret_cast<const CVector3D*>(&mapped));
@@ -130,8 +130,8 @@ UnkPoint2D_l1182bc fn_71001182bc(const UnkPolygon2D_l1182bc* polygon, f32 thresh
     }
 
     CVector2D chosen = flipped ? best.end : best.start;
-    UnkVec3f out3(chosen.x, chosen.y, 0.0f);
-    UnkVec3f world = TransformPointByMatrixWithPerspectiveDivide(matrix, &out3);
+    base::math::CVector3D out3(chosen.x, chosen.y, 0.0f);
+    base::math::CVector3D world = TransformPointByMatrixWithPerspectiveDivide(matrix, &out3);
     UnkPoint2D_l1182bc result;
     fn_710007b430(reinterpret_cast<CVector2D*>(&result), reinterpret_cast<const CVector3D*>(&world));
     return result;

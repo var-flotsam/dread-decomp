@@ -40,9 +40,9 @@ struct UnkBallHit_l94de1c {
     u64 field_0x30;
     u8 field_0x38[0x960 - 0x38];
     u8 contact[0x14];       // 0x960
-    UnkVec3f point;         // 0x974
+    base::math::CVector3D point;         // 0x974
     u8 pad_0x980[0xc];
-    UnkVec3f normal;        // 0x98c
+    base::math::CVector3D normal;        // 0x98c
     u8 pad_0x998[4];
     u32 flags;              // 0x99c
     s32 kind;               // 0x9a0
@@ -99,7 +99,7 @@ void fn_710094de1c(UnkMorphBall_l94de1c* self, UnkBallHit_l94de1c* hit) {
     hit->field_0x20 = 0;
     hit->field_0x28 = 0;
     hit->field_0x30 = 0;
-    UnkVec3f normal = hit->normal;
+    base::math::CVector3D normal = hit->normal;
     bool strong = (hit->flags & 0x40) != 0;
     s32 kind = hit->kind;
     bool hard = kind == 0xe && strong;
@@ -110,10 +110,10 @@ void fn_710094de1c(UnkMorphBall_l94de1c* self, UnkBallHit_l94de1c* hit) {
         angle += 6.283185307179586;
 
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position = hit->point;
+    base::math::CVector3D position = hit->point;
     const CFilePathStrId* effect = hard ? &self->hard_impact_fx : &self->impact_fx;
-    UnkVec3f rotation(0.0f, 0.0f, angle);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D rotation(0.0f, 0.0f, angle);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     if (UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, effect, false, true)) {
         fx->vtable->set_position(fx, &position);
         fx->vtable->set_rotation(fx, &rotation);

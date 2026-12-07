@@ -26,7 +26,7 @@ struct UnkEnemyMovement_A5 {
 };
 static_assert(__builtin_offsetof(UnkEnemyMovement_A5, owner) == 0x1c18, "UnkEnemyMovement_A5 layout");
 
-UnkVec3f fn_71009704c8(void* source);
+base::math::CVector3D fn_71009704c8(void* source);
 
 static inline bool FromSource(UnkEnemyMovement_A5* self) {
     return !self->owner->flag && self->state && self->state->kind == 1;
@@ -38,8 +38,8 @@ UnkVec2f_A5 fn_71010c9a1c(UnkEnemyMovement_A5* self) {
     return UnkVec2f_A5(0.0f, 1.0f);
 }
 
-UnkVec3f fn_71010c9ad0(UnkEnemyMovement_A5* self) {
+base::math::CVector3D fn_71010c9ad0(UnkEnemyMovement_A5* self) {
     if (FromSource(self))
         return fn_71009704c8(self->source);
-    return UnkVec3f(0.0f, 1.0f, 0.0f);
+    return base::math::CVector3D(0.0f, 1.0f, 0.0f);
 }

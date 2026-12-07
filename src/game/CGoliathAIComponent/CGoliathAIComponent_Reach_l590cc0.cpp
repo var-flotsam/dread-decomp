@@ -18,7 +18,7 @@
 
 using base::global::CStrId;
 
-extern __attribute__((visibility("hidden"))) const UnkVec3f g_unk_710164a030;
+extern __attribute__((visibility("hidden"))) const base::math::CVector3D g_unk_710164a030;
 
 // As src/game/CSamusFloorSlideMovementState/CParams/CParams_Slide_ovb0004.cpp defines them.
 struct UnkMotionTracks;
@@ -27,9 +27,9 @@ struct UnkGoliathMotion_l590cc0 {
     UnkStruct_71007142e8 motion;
 
     // The translation column of the motion's 3x4 matrix.
-    UnkVec3f Translation() const {
+    base::math::CVector3D Translation() const {
         const f32* m = reinterpret_cast<const f32*>(this);
-        return UnkVec3f(m[3], m[7], m[11]);
+        return base::math::CVector3D(m[3], m[7], m[11]);
     }
 };
 
@@ -52,7 +52,7 @@ const CStrId* fn_710058e660(void* self);
 
 // The rotation from g_unk_710164a030 to straight up.
 static inline UnkMat4f UpRotation() {
-    UnkVec3f up(0.0f, 1.0f, 0.0f);
+    base::math::CVector3D up(0.0f, 1.0f, 0.0f);
     return fn_7100079c60(&g_unk_710164a030, &up);
 }
 
@@ -75,7 +75,7 @@ void fn_7100590cc0(UnkGoliathAI_l590cc0* self) {
     UnkGoliathMotion_l590cc0 motion;
     fn_71007142e8(&motion.motion);
     Sample(timeline, &motion);
-    UnkVec3f offset = motion.Translation();
-    UnkVec3f moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
+    base::math::CVector3D offset = motion.Translation();
+    base::math::CVector3D moved = TransformPointByMatrixWithPerspectiveDivide(&rotation, &offset);
     self->reach += fabsf(moved.x);
 }

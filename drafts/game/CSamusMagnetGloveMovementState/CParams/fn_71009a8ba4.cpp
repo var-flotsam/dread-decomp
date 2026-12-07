@@ -39,8 +39,8 @@ struct UnkPolygonCollection2D;
 UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* self, u32 handle);
 struct UnkMagnetDirState_ovb0082;
 struct UnkMagnetDirOut_ovb0082;
-void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const UnkVec3f* dir, UnkMagnetDirOut_ovb0082* out_2d,
-                   base::math::CVector3D* out_back, UnkVec3f* out_rot, u64* out_id);
+void fn_71009a9628(UnkMagnetDirState_ovb0082* self, const base::math::CVector3D* dir, UnkMagnetDirOut_ovb0082* out_2d,
+                   base::math::CVector3D* out_back, base::math::CVector3D* out_rot, u64* out_id);
 
 struct UnkMagnetParams_l9a8ba4 {
     s64 id;
@@ -237,12 +237,12 @@ static inline F VSlot(void* object, u32 offset) {
     return reinterpret_cast<F>((*reinterpret_cast<void***>(object))[offset / 8]);
 }
 
-static inline void SetPush(UnkMagnetSamus_l9a8ba4* samus, const UnkVec3f* v) {
-    VSlot<void (*)(void*, const UnkVec3f*)>(samus, 0x208)(samus, v);
+static inline void SetPush(UnkMagnetSamus_l9a8ba4* samus, const base::math::CVector3D* v) {
+    VSlot<void (*)(void*, const base::math::CVector3D*)>(samus, 0x208)(samus, v);
 }
 
-static inline void SetRotation(UnkMagnetActor_l9a8ba4* actor, const UnkVec3f* rot) {
-    VSlot<void (*)(void*, const UnkVec3f*, bool)>(actor, 0xd8)(actor, rot, true);
+static inline void SetRotation(UnkMagnetActor_l9a8ba4* actor, const base::math::CVector3D* rot) {
+    VSlot<void (*)(void*, const base::math::CVector3D*, bool)>(actor, 0xd8)(actor, rot, true);
 }
 
 static inline f32 Sign(f32 v) {
@@ -283,9 +283,9 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
             if (query.result) {
                 UnkSegment2D seg = fn_710012436c(PlatformPolygons(self), self->handle);
                 f32 sign = Sign((seg.start.x + seg.end.x) * 0.5f - self->actor->x);
-                UnkVec3f push(sign, sign * 0.0f, sign * 0.0f);
+                base::math::CVector3D push(sign, sign * 0.0f, sign * 0.0f);
                 SetPush(self->samus, &push);
-                UnkVec3f rot = fn_710007a7f0(push);
+                base::math::CVector3D rot = fn_710007a7f0(push);
                 SetRotation(self->actor, &rot);
                 flags = 8;
             }
@@ -297,11 +297,11 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
         return;
     }
 
-    UnkVec3f dir(self->dir[0], self->dir[1], self->dir[2]);
+    base::math::CVector3D dir(self->dir[0], self->dir[1], self->dir[2]);
     if (query.result) {
         UnkSegment2D seg = fn_710012436c(PlatformPolygons(self), self->handle);
         UnkVec2Result n = fn_7100125e78(&seg);
-        dir = UnkVec3f(-n.x, -n.y, 0.0f);
+        dir = base::math::CVector3D(-n.x, -n.y, 0.0f);
     }
 
     f32 pos[3] = {self->actor->x, self->actor->y, self->actor->z};
@@ -319,8 +319,8 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
         }
     }
 
-    UnkVec3f back(0.0f, 0.0f, 0.0f);
-    UnkVec3f rot(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D back(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D rot(0.0f, 0.0f, 0.0f);
     UnkMagnetHangRequest_l9a8ba4 hang;
     InitHang(&hang);
     UnkMagnetParams_l9a8ba4 track;
@@ -355,8 +355,8 @@ void fn_71009a8ba4(UnkMagnetState_l9a8ba4* self) {
             fn_71009ebdfc(self->samus, 0.2f);
             goto send_fall;
         }
-        SetPush(self->samus, &(back = UnkVec3f(-dir.x, -dir.y, -dir.z)));
-        UnkVec3f turned = fn_710007a7f0(back);
+        SetPush(self->samus, &(back = base::math::CVector3D(-dir.x, -dir.y, -dir.z)));
+        base::math::CVector3D turned = fn_710007a7f0(back);
         SetRotation(self->actor, &turned);
         self->samus->field_0x396 = true;
         fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&hang));

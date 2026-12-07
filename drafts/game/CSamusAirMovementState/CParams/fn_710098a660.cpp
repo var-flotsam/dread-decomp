@@ -102,7 +102,7 @@ struct UnkEnterMovement_l98a660 {
     u8 pending;  // 0x3a8
     u8 pad_0x3a9[0x51b0 - 0x3a9];
     bool can_enter;      // 0x51b0
-    UnkVec3f position;   // 0x51b4
+    base::math::CVector3D position;   // 0x51b4
     f32 direction;       // 0x51c0
     u8 pad_0x51c4[0x51d8 - 0x51c4];
     UnkEnterLinks_l98a660* links;  // 0x51d8
@@ -138,7 +138,7 @@ struct UnkEnterQuat_l98a660 {
 struct UnkEnterPose_l98a660 {
     u32 field_0x0;
     Transform xform_a;  // 0x4
-    UnkVec3f field_0x60;
+    base::math::CVector3D field_0x60;
     UnkEnterQuat_l98a660 field_0x6c;
     f32 field_0x7c;
     f32 field_0x80;
@@ -170,7 +170,7 @@ bool fn_710098a660(UnkEnterState_l98a660* self, UnkEnterPose_l98a660* pose) {
     fn_710098ae04(self->target, reinterpret_cast<UnkAirRequest_B71a6*>(&params));
 
     UnkEnterMovement_l98a660* movement = self->movement;
-    UnkVec3f position = movement->position;
+    base::math::CVector3D position = movement->position;
     if (movement->links && movement->links->link) {
         ReflectedObject* component = movement->links->link->component;
         if (component && fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44())) {
@@ -184,12 +184,12 @@ bool fn_710098a660(UnkEnterState_l98a660* self, UnkEnterPose_l98a660* pose) {
         }
     }
 
-    UnkVec3f angle(0.0f, self->movement->direction * 1.5707964f, 0.0f);
+    base::math::CVector3D angle(0.0f, self->movement->direction * 1.5707964f, 0.0f);
     pose->xform_a.SetTranslation(position);
     pose->xform_a.SetAngle(angle);
     pose->xform_b.SetTranslation(position);
     pose->xform_b.SetAngle(angle);
-    pose->field_0x60 = UnkVec3f(0.0f, 0.0f, 0.0f);
+    pose->field_0x60 = base::math::CVector3D(0.0f, 0.0f, 0.0f);
     pose->field_0x6c.SetIdentity();
     pose->field_0x7c = 0.0f;
     pose->field_0x80 = 0.0f;

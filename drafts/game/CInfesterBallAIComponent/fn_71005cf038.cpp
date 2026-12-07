@@ -31,8 +31,8 @@ struct UnkInfesterBallOwner_l5cf038 {
     u8 pad_0x2a8[0x2e8 - 0x2a8];
     void* timeline;  // 0x2e8
 
-    void vf_0xd8(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkInfesterBallOwner_l5cf038*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(
+    void vf_0xd8(const base::math::CVector3D* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkInfesterBallOwner_l5cf038*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(
             this, angle, flag);
     }
 };
@@ -116,7 +116,7 @@ void fn_71005cf038(UnkInfesterBallAI_l5cf038* self) {
 
     {
         UnkInfesterBallOwner_l5cf038* owner = self->owner;
-        UnkVec3f angle(0.0f, -1.5707964f, 0.0f);
+        base::math::CVector3D angle(0.0f, -1.5707964f, 0.0f);
         owner->vf_0xd8(&angle, true);
     }
 

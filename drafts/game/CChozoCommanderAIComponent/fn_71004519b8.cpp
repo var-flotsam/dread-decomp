@@ -120,7 +120,7 @@ struct UnkCommanderAI_l4519b8 {
     bool may_switch;   // 0x15eb8
     bool switched;     // 0x15eb9
     u8 pad_0x15eba[0x2e];
-    UnkVec3f hit_pos;  // 0x15ee8
+    base::math::CVector3D hit_pos;  // 0x15ee8
     f32 field_0x15ef4;
     f32 field_0x15ef8;
     f32 field_0x15efc;
@@ -130,8 +130,8 @@ static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, entry_0x157f0) == 0x157
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, grabbing) == 0x15d70, "");
 static_assert(__builtin_offsetof(UnkCommanderAI_l4519b8, hit_pos) == 0x15ee8, "");
 
-static inline UnkVec3f Translation(const UnkMatrix44& m) {
-    return UnkVec3f(m.m[3], m.m[7], m.m[11]);
+static inline base::math::CVector3D Translation(const UnkMatrix44& m) {
+    return base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
 // Sends `target` the request `hash` with mode 0 (as game_s2/UnkSpitSend.h, with the caller's arguments).
@@ -176,11 +176,11 @@ u32 fn_71004519b8(UnkCommanderAI_l4519b8* self, UnkCommanderHit_l4519b8* hit) {
                 u64 id = kShieldHitId;
                 UnkTimelineComponent* timeline = owner->timeline;
                 if (timeline && !fn_7100a2be94(timeline, &id)) {
-                    UnkVec3f* pos = &self->hit_pos;
+                    base::math::CVector3D* pos = &self->hit_pos;
                     *pos = Translation(self->owner->transform);
                     if (hit->source) {
                         UnkMatrix44 inverse = fn_7100078314(&fn_710002614c(&self->owner->transform));
-                        UnkVec3f at = Translation(*hit->source->vf_0x70());
+                        base::math::CVector3D at = Translation(*hit->source->vf_0x70());
                         *pos = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &at);
                     }
                     self->field_0x15ef4 = hit->field_0x78;

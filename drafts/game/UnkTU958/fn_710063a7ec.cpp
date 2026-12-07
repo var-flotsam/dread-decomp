@@ -246,7 +246,7 @@ static inline CVector3D GetPosition(const UnkPlayerXform_l63a7ec* player) {
     return p;
 }
 
-bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const UnkVec3f* target) {
+bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const base::math::CVector3D* target) {
     UnkGameManager* gm = g_unk_7101d47310;
     UnkTree* tree = gm->field_0x608 ? static_cast<UnkTree*>(gm->field_0x608->field_0x820) : nullptr;
     if (!tree)
@@ -270,7 +270,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const U
     UnkMovement_l63a7ec* movement = self->owner->params->movement;
     u32 mask = movement->collision_mask;
     CVector2D start = {from.x - dir.x * margin, from.y - dir.y * margin};
-    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(UnkVec3f(start.x, start.y, 0.0f));
+    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(base::math::CVector3D(start.x, start.y, 0.0f));
     UnkShapeHolder_l63a7ec* holder = reinterpret_cast<UnkShapeHolder_l63a7ec*>(
         fn_7100976588(reinterpret_cast<UnkFlagged*>(self->owner->params->movement)));
     {
@@ -289,7 +289,7 @@ bool fn_710063a7ec(UnkSelf_l63a7ec* self, UnkNearEntity_l63ab04* ignore, const U
         UnkHitObject_l63a7ec* object = reinterpret_cast<UnkHitObject_l63a7ec*>(query.hit.object.ptr);
         if (UnkHitComponent_l63a7ec* component = object->entity->component) {
             if (fn_710009d50c(component->refl_GetDynamicClass(), fn_710085fc44()) && component->target->field_0x200) {
-                UnkVec3f pos = *target;
+                base::math::CVector3D pos = *target;
                 clear = !fn_710063ab04(reinterpret_cast<UnkNearSelf_l63ab04*>(self),
                                        reinterpret_cast<const CVector3D*>(&pos), ignore);
             }

@@ -42,7 +42,7 @@ static inline const T* AddressOf(const T& value) {
 
 // The AI component's marked node (its id) and the offset from it.
 const CStrId* fn_710110f224(void* ai);
-const UnkVec3f* fn_710110f230(void* ai);
+const base::math::CVector3D* fn_710110f230(void* ai);
 
 struct UnkGoToPoint_l6e2b9c {
     u8 pad_0x0[0x18];
@@ -118,7 +118,7 @@ bool fn_71006e2b9c(UnkGoToPoint_l6e2b9c* self) {
                         self->target.y = m.m[7];
                         self->target.z = m.m[11];
                         // The offset turned by the node's rotation (the matrix without its translation).
-                        UnkVec3f moved = TransformPointByMatrixWithPerspectiveDivide(
+                        base::math::CVector3D moved = TransformPointByMatrixWithPerspectiveDivide(
                             reinterpret_cast<const UnkMat4f*>(
                                 AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&m)))),
                             fn_710110f230(ai));

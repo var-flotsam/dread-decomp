@@ -12,8 +12,8 @@
 struct UnkPlayer;
 
 struct UnkBounds_l6fbe54 {
-    UnkVec3f min;
-    UnkVec3f max;
+    base::math::CVector3D min;
+    base::math::CVector3D max;
 };
 
 // A path, its pieces and their points: a tree of nodes.
@@ -21,7 +21,7 @@ struct UnkPathNode_l6fbe54 {
     virtual void vf_0x0();
     virtual void vf_0x8();
     virtual void vf_0x10();
-    virtual const UnkVec3f& Position();  // 0x18
+    virtual const base::math::CVector3D& Position();  // 0x18
     virtual void vf_0x20();
     virtual u32 ChildCount();                           // 0x28
     virtual UnkPathNode_l6fbe54* Child(u32 index);       // 0x30
@@ -36,7 +36,7 @@ struct UnkEntity_l6fbe54 {
 struct UnkPathFollower_l6fbe54 {
     u8 pad_0x0[0x30];
     UnkEntity_l6fbe54* owner;  // 0x30
-    UnkVec3f position;         // 0x38
+    base::math::CVector3D position;         // 0x38
     u8 pad_0x44[0xc];
     f32 field_0x50;
     u8 pad_0x54[0x74];
@@ -51,7 +51,7 @@ struct UnkPathFollower_l6fbe54 {
     bool field_0x101;
     bool field_0x102;
     u8 pad_0x103;
-    UnkVec3f goal;     // 0x104
+    base::math::CVector3D goal;     // 0x104
     bool has_goal;     // 0x110
     u8 pad_0x111[0x7];
     bool interpolated;  // 0x118
@@ -61,7 +61,7 @@ struct UnkPathFollower_l6fbe54 {
 static_assert(__builtin_offsetof(UnkPathFollower_l6fbe54, distance) == 0x11c, "layout");
 
 // The x (false) or y (true) coordinate.
-static inline f32 Component(const UnkVec3f& v, bool y) {
+static inline f32 Component(const base::math::CVector3D& v, bool y) {
     return (&v.x)[y];
 }
 
@@ -82,7 +82,7 @@ void fn_71006fbe54(UnkPathFollower_l6fbe54* self) {
         along_y = !(bounds.max.x - bounds.min.x > bounds.max.y - bounds.min.y);
     }
 
-    UnkVec3f target(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D target(0.0f, 0.0f, 0.0f);
     if (self->field_0x102 && self->field_0x101 && self->has_goal)
         target = self->goal;
     else
@@ -124,11 +124,11 @@ void fn_71006fbe54(UnkPathFollower_l6fbe54* self) {
     else
         self->field_0x50 = 1.0f;
     if (goal >= Component(upper->Position(), along_y)) {
-        UnkVec3f point = upper->Position();
+        base::math::CVector3D point = upper->Position();
         self->position = point;
         self->interpolated = false;
     } else if (goal <= Component(lower->Position(), along_y)) {
-        UnkVec3f point = lower->Position();
+        base::math::CVector3D point = lower->Position();
         self->position = point;
         self->interpolated = false;
     } else {

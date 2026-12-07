@@ -7,7 +7,7 @@
 #include "types.h"
 
 struct UnkShotLaunch_ovb0090;
-bool CShotLaunchConfig_SetUpLaunch(void* owner, const UnkVec3f* target, const UnkVec3f* direction, const UnkVec3f* origin, bool a,
+bool CShotLaunchConfig_SetUpLaunch(void* owner, const base::math::CVector3D* target, const base::math::CVector3D* direction, const base::math::CVector3D* origin, bool a,
                    bool b, UnkShotLaunch_ovb0090* out, f32 value);
 
 struct UnkVariableAngleConfig_ovb0138 {
@@ -35,8 +35,8 @@ struct UnkVariableAngleLaunch_ovb0138 {
     u8 field_0x50[8];
 };
 
-bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const UnkVec3f* target, const UnkVec3f* direction,
-                   const UnkVec3f* origin, void* out_a, void* out_b, bool c, bool a, bool b, f32 f0, f32 speed,
+bool fn_71009fed3c(UnkVariableAngleConfig_ovb0138* self, const base::math::CVector3D* target, const base::math::CVector3D* direction,
+                   const base::math::CVector3D* origin, void* out_a, void* out_b, bool c, bool a, bool b, f32 f0, f32 speed,
                    f32 min_angle, f32 max_angle, f32 value, f32 f8);
 
 static inline f32 Lerp(f32 t, f32 a, f32 b) {
@@ -47,8 +47,8 @@ static inline f32 Lerp(f32 t, f32 a, f32 b) {
     return (1.0f - t) * a + t * b;
 }
 
-bool CShotVariableAngleLaunchConfig_SetUpLaunch(UnkVariableAngleConfig_ovb0138* self, const UnkVec3f* target, const UnkVec3f* direction,
-                   const UnkVec3f* origin, bool a, bool b, UnkVariableAngleLaunch_ovb0138* out, f32 value) {
+bool CShotVariableAngleLaunchConfig_SetUpLaunch(UnkVariableAngleConfig_ovb0138* self, const base::math::CVector3D* target, const base::math::CVector3D* direction,
+                   const base::math::CVector3D* origin, bool a, bool b, UnkVariableAngleLaunch_ovb0138* out, f32 value) {
     if (!CShotLaunchConfig_SetUpLaunch(self, target, direction, origin, a, b, reinterpret_cast<UnkShotLaunch_ovb0090*>(out), value))
         return false;
     f32 f18 = self->fGravity;

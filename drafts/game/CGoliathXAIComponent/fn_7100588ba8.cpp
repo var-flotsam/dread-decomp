@@ -62,8 +62,8 @@ struct UnkCoreActor_l588ba8 {
     UnkStruct_7100861148* collision;  // 0x2a0
 
     // vtable slot 0xd0: places the actor at `pos`.
-    void SetPosition(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkCoreActor_l588ba8*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void SetPosition(const base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkCoreActor_l588ba8*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 static_assert(__builtin_offsetof(UnkCoreActor_l588ba8, collision) == 0x2a0, "layout");
@@ -128,7 +128,7 @@ void fn_7100588ba8(UnkGoliathX_l588ba8* self, void* arg) {
             UnkCoreActor_l588ba8* actor = PickActor(reinterpret_cast<UnkObj_7101129240*>(registered), false);
             if (actor) {
                 UnkActor* owner = self->owner;
-                UnkVec3f pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
+                base::math::CVector3D pos(owner->field_0x44, owner->field_0x54, owner->field_0x64);
                 actor->SetPosition(&pos, true);
                 if (ReflectedObject* component = actor->aiComponent) {
                     if (fn_710009d50c(component->refl_GetDynamicClass(), fn_71004d94cc()))

@@ -100,14 +100,14 @@ struct UnkVec2f_b0249 {
     f32 x, y;
 };
 
-typedef UnkVec3f (*UnkPositionFn_b0249)(UnkPositionSource_b0249* self);
+typedef base::math::CVector3D (*UnkPositionFn_b0249)(UnkPositionSource_b0249* self);
 
 void fn_7100981048(UnkUnit1452_b56* self) {
     UnkAimOwner_b0249* owner = reinterpret_cast<UnkAimOwner_b0249*>(fn_710097f1b8(self));
     UnkBagHolder_b0249* holder = owner->holder;
     UnkPositionSource_b0249* source = fn_710097f1e0(self);
     base::math::CVector3D d;
-    UnkVec3f pos = reinterpret_cast<UnkPositionFn_b0249*>(*reinterpret_cast<void***>(source))[0x188 / 8](source);
+    base::math::CVector3D pos = reinterpret_cast<UnkPositionFn_b0249*>(*reinterpret_cast<void***>(source))[0x188 / 8](source);
     f32 tx = owner->xform.m[0][3], ty = owner->xform.m[1][3], tz = owner->xform.m[2][3];
     d.x = pos.x - tx;
     d.y = pos.y - ty;

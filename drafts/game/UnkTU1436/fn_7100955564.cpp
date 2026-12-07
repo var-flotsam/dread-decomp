@@ -28,7 +28,7 @@ struct UnkTU1436ActionId {
 struct UnkTU1436Action {
     UnkTU1436ActionId id;
     UnkTU1436ActionParams field_0x8;
-    UnkVec3f field_0x20;
+    base::math::CVector3D field_0x20;
 };
 
 struct UnkTU1436Target {

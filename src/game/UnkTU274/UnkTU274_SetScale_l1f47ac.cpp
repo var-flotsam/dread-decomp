@@ -23,13 +23,13 @@ static inline const f32& Max(const f32& a, const f32& b) {
     return a < b ? b : a;
 }
 
-static inline f32 MaxScale(UnkVec3f s) {
+static inline f32 MaxScale(base::math::CVector3D s) {
     return Max(Max(s.x, s.y), s.z);
 }
 
-void fn_71001f47ac(UnkSphereXformNode_l1f47ac* self, const UnkVec3f* v) {
+void fn_71001f47ac(UnkSphereXformNode_l1f47ac* self, const base::math::CVector3D* v) {
     Transform* x =&self->xform;
-    UnkVec3f cur = x->GetScale();
+    base::math::CVector3D cur = x->GetScale();
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         f32 oldMax = MaxScale(x->GetScale());
         x->SetScale(*v);

@@ -57,7 +57,7 @@ struct UnkFlyingMoverHolder_l386ea4 {
     u8 pad_0x0[0x10];
     ReflectedObject* movement;  // 0x10
     u8 pad_0x18[0x58];
-    UnkVec3f field_0x70;
+    base::math::CVector3D field_0x70;
 };
 
 struct UnkFlyingNav_l386ea4 {
@@ -145,7 +145,7 @@ struct UnkFlyingParams_l386ea4 {
     bool has_0xa8 = false;
     UnkFlyingTwoWords_l386ea4 field_0xc0;
     bool has_0xc0 = false;
-    CRntVector<UnkVec3f> path{0xf};
+    CRntVector<base::math::CVector3D> path{0xf};
     bool has_path = false;
     u8 field_0x101;
     bool has_0x101 = false;

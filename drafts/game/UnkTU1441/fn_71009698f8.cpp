@@ -36,18 +36,18 @@ struct UnkMovementVtable_l9698f8 {
     bool (*vf_0x178)(UnkMovement_l9698f8* self);
     void* slot_0x180;
     void (*vf_0x188)(UnkMovement_l9698f8* self, f32 dt);
-    void (*vf_0x190)(UnkMovement_l9698f8* self, UnkVec3f* pos);
+    void (*vf_0x190)(UnkMovement_l9698f8* self, base::math::CVector3D* pos);
     void* slots_0x198[(0x1f0 - 0x198) / 8];
-    void (*vf_0x1f0)(UnkMovement_l9698f8* self, void* a, UnkVec3f* v, void* b);
+    void (*vf_0x1f0)(UnkMovement_l9698f8* self, void* a, base::math::CVector3D* v, void* b);
     void* slots_0x1f8[(0x208 - 0x1f8) / 8];
-    void (*vf_0x208)(UnkMovement_l9698f8* self, UnkVec3f* v);
+    void (*vf_0x208)(UnkMovement_l9698f8* self, base::math::CVector3D* v);
     void* slots_0x210[(0x2f8 - 0x210) / 8];
     void (*vf_0x2f8)(UnkMovement_l9698f8* self, UnkMoveBody_l9698f8* body, f32 dt);
     void* slots_0x300[(0x378 - 0x300) / 8];
     bool (*vf_0x378)(UnkMovement_l9698f8* self);
-    void (*vf_0x380)(UnkMovement_l9698f8* self, UnkVec3f* angles, f32 dt);
+    void (*vf_0x380)(UnkMovement_l9698f8* self, base::math::CVector3D* angles, f32 dt);
     void* slot_0x388;
-    bool (*vf_0x390)(UnkMovement_l9698f8* self, const UnkVec3f* from, const UnkVec3f* to, UnkVec3f* out);
+    bool (*vf_0x390)(UnkMovement_l9698f8* self, const base::math::CVector3D* from, const base::math::CVector3D* to, base::math::CVector3D* out);
 };
 static_assert(__builtin_offsetof(UnkMovementVtable_l9698f8, vf_0x2f8) == 0x2f8, "layout");
 static_assert(__builtin_offsetof(UnkMovementVtable_l9698f8, vf_0x390) == 0x390, "layout");
@@ -55,26 +55,26 @@ static_assert(__builtin_offsetof(UnkMovementVtable_l9698f8, vf_0x390) == 0x390, 
 struct UnkMovement_l9698f8 {
     UnkMovementVtable_l9698f8* vtable;
     u8 pad_0x8[0x58 - 0x8];
-    UnkVec3f velocity;  // 0x58
+    base::math::CVector3D velocity;  // 0x58
     u8 pad_0x64[0x84 - 0x64];
-    UnkVec3f position;  // 0x84
-    UnkVec3f angle;     // 0x90
+    base::math::CVector3D position;  // 0x84
+    base::math::CVector3D angle;     // 0x90
     u8 pad_0x9c[0x1d8 - 0x9c];
     u8 field_0x1d8[0x30];
     u8 field_0x208[0x78];
     UnkMoveBody_l9698f8 body;  // 0x280
-    UnkVec3f field_0x2e0;
-    UnkVec3f field_0x2ec;
-    UnkVec3f field_0x2f8;
+    base::math::CVector3D field_0x2e0;
+    base::math::CVector3D field_0x2ec;
+    base::math::CVector3D field_0x2f8;
     u8 pad_0x304[0x338 - 0x304];
     Transform target;  // 0x338
     u8 pad_0x394[0x6f8 - 0x394];
     u32 state;  // 0x6f8
 
-    void SetPosition(const UnkVec3f& v) { position = v; }
-    void SetAngle(const UnkVec3f& v) { angle = v; }
+    void SetPosition(const base::math::CVector3D& v) { position = v; }
+    void SetAngle(const base::math::CVector3D& v) { angle = v; }
     // Moves from one point towards another; out receives where it ends up.
-    bool Resolve(const UnkVec3f& from, const UnkVec3f& to, UnkVec3f* out) {
+    bool Resolve(const base::math::CVector3D& from, const base::math::CVector3D& to, base::math::CVector3D* out) {
         return vtable->vf_0x390(this, &from, &to, out);
     }
 };
@@ -96,7 +96,7 @@ struct UnkDriver_l9698f8 {
     f32 time;   // 0xfc
     f32 speed;  // 0x100
     u8 pad_0x104[0x10c - 0x104];
-    UnkVec3f goal;  // 0x10c
+    base::math::CVector3D goal;  // 0x10c
 };
 static_assert(__builtin_offsetof(UnkDriver_l9698f8, time) == 0xfc, "layout");
 static_assert(__builtin_offsetof(UnkDriver_l9698f8, goal) == 0x10c, "layout");
@@ -111,16 +111,16 @@ static inline T* AddressOf(T&& value) {
 }
 
 // Blends from a towards b by t.
-static inline UnkVec3f Lerp(const UnkVec3f& a, const UnkVec3f& b, f32 t) {
+static inline base::math::CVector3D Lerp(const base::math::CVector3D& a, const base::math::CVector3D& b, f32 t) {
     f32 s = 1.0f - t;
     f32 x = s * a.x;
     f32 y = s * a.y;
     f32 z = s * a.z;
-    return UnkVec3f(b.x * t + x, b.y * t + y, b.z * t + z);
+    return base::math::CVector3D(b.x * t + x, b.y * t + y, b.z * t + z);
 }
 
 // Whether two vectors are within eps of each other on every axis.
-static inline bool IsNear(const UnkVec3f& a, const UnkVec3f& b, f32 eps) {
+static inline bool IsNear(const base::math::CVector3D& a, const base::math::CVector3D& b, f32 eps) {
     return a.x + eps >= b.x && a.x - eps <= b.x && a.y + eps >= b.y && a.y - eps <= b.y && a.z + eps >= b.z &&
            a.z - eps <= b.z;
 }
@@ -139,7 +139,7 @@ void fn_71009698f8(UnkDriver_l9698f8* self, f32 dt) {
     self->movement->SetPosition(body->xform.GetTranslation());
     self->movement->SetAngle(body->xform.GetAngle());
 
-    UnkVec3f delta(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D delta(0.0f, 0.0f, 0.0f);
     fn_71010d1e88(reinterpret_cast<UnkMovement3_ovb0048*>(self->movement), &movement->target,
                   &movement->field_0x2e0, dt, &movement->field_0x2ec, &movement->field_0x2f8, &delta);
     fn_71010cc6bc(self->movement, body);
@@ -155,13 +155,13 @@ void fn_71009698f8(UnkDriver_l9698f8* self, f32 dt) {
         self->movement->vtable->vf_0x2f8(self->movement, body, dt);
 
     Transform* target = &movement->target;
-    UnkVec3f resolved = target->GetTranslation();
+    base::math::CVector3D resolved = target->GetTranslation();
     bool ok = self->movement->Resolve(body->xform.GetTranslation(), target->GetTranslation(), &resolved);
     target->SetTranslation(resolved);
     if (!ok)
         self->movement->state = 6;
 
-    UnkVec3f pos = target->GetTranslation();
+    base::math::CVector3D pos = target->GetTranslation();
     self->movement->vtable->vf_0x190(self->movement, &pos);
     target->SetTranslation(pos);
 
@@ -169,15 +169,15 @@ void fn_71009698f8(UnkDriver_l9698f8* self, f32 dt) {
         return;
 
     const f32 half_pi = 1.5707964f;
-    UnkVec3f goal(0.0f, fn_710002614c(&self->owner->transform).m[2] > 0.0f ? half_pi : -half_pi, 0.0f);
+    base::math::CVector3D goal(0.0f, fn_710002614c(&self->owner->transform).m[2] > 0.0f ? half_pi : -half_pi, 0.0f);
     self->goal = goal;
 
     // The owner's rotation angles, from its matrix with the translation taken out.
-    UnkVec3f angles = fn_7100079b18(reinterpret_cast<Transform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
+    base::math::CVector3D angles = fn_7100079b18(reinterpret_cast<Transform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
                                         &fn_710002614c(&self->owner->transform))))),
                                     0.0f);
     self->time += dt;
-    UnkVec3f current = fn_7100079b18(reinterpret_cast<Transform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
+    base::math::CVector3D current = fn_7100079b18(reinterpret_cast<Transform*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(
                                          &fn_710002614c(&self->owner->transform))))),
                                      0.0f);
     f32 t = self->time * self->speed;

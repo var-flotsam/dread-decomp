@@ -5,7 +5,7 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-typedef UnkVec3f UnkSnapVec_l0d33ec;
+typedef base::math::CVector3D UnkSnapVec_l0d33ec;
 
 struct UnkSnapActor_l0d33ec;
 

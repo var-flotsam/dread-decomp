@@ -11,7 +11,7 @@
 #include "types.h"
 
 struct UnkAbility;
-UnkVec3f fn_7100313074(UnkAbility* ability, f32 amount);
+base::math::CVector3D fn_7100313074(UnkAbility* ability, f32 amount);
 
 struct UnkSamusModelOffset_ovb0118 {
     u8 pad_0x0[0x5324];
@@ -30,7 +30,7 @@ struct UnkSamusModelUpdater_ovb0118 {
     UnkSamusModelOwner_ovb0118* owner;  // 0x30
 };
 
-void CSamusModelUpdaterComponent_GetModelOffset(UnkSamusModelUpdater_ovb0118* self, UnkVec3f* offset) {
+void CSamusModelUpdaterComponent_GetModelOffset(UnkSamusModelUpdater_ovb0118* self, base::math::CVector3D* offset) {
     if (self->owner->animation) {
         UnkTrackQuery query;
         query.cls = fn_7100cebf38();

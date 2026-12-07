@@ -145,7 +145,7 @@ bool fn_710051564c(UnkPatrolBase_b55* base, bool flag) {
     if (ai->patrol.goal.vf_0x18()) {
         moving = false;
     } else {
-        UnkVec3f position = self->owner->xform.GetTranslation();
+        base::math::CVector3D position = self->owner->xform.GetTranslation();
         base::math::CVector2D target;
         fn_710007b430(&target, reinterpret_cast<const base::math::CVector3D*>(&position));
         fn_71005554a0(&ai->patrol, &target, flag);

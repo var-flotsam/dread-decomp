@@ -25,7 +25,7 @@ struct UnkRootMotion_l0d2118 {
     u8 pad_0x0[0x30];
     UnkRootMotionOwner_l0d2118* owner;  // 0x30
     u8 pad_0x38[0x8];
-    UnkVec3f direction;  // 0x40
+    base::math::CVector3D direction;  // 0x40
     u8 pad_0x4c[0x7c - 0x4c];
     f32 speed;  // 0x7c
     u8 pad_0x80[0xf9 - 0x80];
@@ -33,8 +33,8 @@ struct UnkRootMotion_l0d2118 {
     u8 pad_0xfa[0x128 - 0xfa];
     UnkContact_ovb0048 contact;  // 0x128
     u8 pad_0x154[0x214 - 0x154];
-    UnkVec3f push;      // 0x214
-    UnkVec3f damping;   // 0x220
+    base::math::CVector3D push;      // 0x214
+    base::math::CVector3D damping;   // 0x220
     f32 push_time;      // 0x22c
 };
 
@@ -45,11 +45,11 @@ struct UnkRootMotionXform_l0d2118 {
     u8 flags;  // 0x5c
 };
 
-UnkVec3f fn_71010d23c4(UnkRootMotion_l0d2118* self, const UnkVec3f& side, const UnkVec3f& motion);
+base::math::CVector3D fn_71010d23c4(UnkRootMotion_l0d2118* self, const base::math::CVector3D& side, const base::math::CVector3D& motion);
 f32 fn_71010d0c64(UnkRootMotion_l0d2118* self);
 
-static inline UnkVec3f Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
-    UnkVec3f r;
+static inline base::math::CVector3D Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
+    base::math::CVector3D r;
     r.x = ay * bz - az * by;
     r.y = az * bx - ax * bz;
     r.z = ax * by - ay * bx;
@@ -57,7 +57,7 @@ static inline UnkVec3f Cross(f32 ax, f32 ay, f32 az, f32 bx, f32 by, f32 bz) {
 }
 
 // The sideways direction: across the floor's normal when standing on a shape, else across up.
-static inline UnkVec3f Side(bool flag, const UnkContact_ovb0048* contact) {
+static inline base::math::CVector3D Side(bool flag, const UnkContact_ovb0048* contact) {
     f32 x = 0.0f, y = 1.0f, z = 0.0f;
     if (contact && !flag && contact->shape && contact->shape->field_0x10) {
         x = -contact->normal_x;
@@ -68,21 +68,21 @@ static inline UnkVec3f Side(bool flag, const UnkContact_ovb0048* contact) {
 }
 
 // The root motion's translation carried into the frame of `xform`.
-static inline UnkVec3f Carried(const UnkMatrix44* motion, const UnkMatrix44* xform) {
-    UnkVec3f translation(motion->m[3], motion->m[7], motion->m[11]);
+static inline base::math::CVector3D Carried(const UnkMatrix44* motion, const UnkMatrix44* xform) {
+    base::math::CVector3D translation(motion->m[3], motion->m[7], motion->m[11]);
     return TransformDirectionByMatrix3x3(fn_710002614c(xform), translation);
 }
 
 void fn_71010d2118(UnkRootMotion_l0d2118* self, f32 dt, const UnkRootMotionXform_l0d2118* root,
-                   const UnkMatrix44* xform, UnkVec3f* out_moved, UnkVec3f* out_turned) {
+                   const UnkMatrix44* xform, base::math::CVector3D* out_moved, base::math::CVector3D* out_turned) {
     const UnkMatrix44* motion = nullptr;
     if (root->flags & 2)
         motion = &fn_710002614c(&root->matrix);
     if (!self->owner->animation)
         return;
 
-    UnkVec3f moved(0.0f, 0.0f, 0.0f);
-    UnkVec3f turned(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D moved(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D turned(0.0f, 0.0f, 0.0f);
     if (motion) {
         moved = Carried(motion, xform);
         turned = fn_71010d23c4(self, Side(self->airborne, &self->contact), moved);

@@ -131,7 +131,7 @@ void fn_71006cbb58(UnkSunnapAI_l6cbb58* self, f32 dt) {
     base::global::CStrId name = *fn_7101177ae8(animation, track);
     UnkWeightTarget_b46a3* weights = reinterpret_cast<UnkWeightTarget_b46a3*>(reinterpret_cast<char*>(animation) + 0x80);
     if (target->field_0x1c0 && name.data->Key() != kind && !fn_7101161088(target->field_0x1c0)) {
-        UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*reinterpret_cast<const UnkVec3f*>(&owner->field_0x44));
+        UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*reinterpret_cast<const base::math::CVector3D*>(&owner->field_0x44));
         UnkLavaDropsShape_A2_b71 shape(&g_unk_710164779c, 300.0f);
         UnkAimQuery_l6cbb58 query(owner);
         if (fn_7100d57ca0(&shape, &xf, body, &query, 0)) {
@@ -148,7 +148,7 @@ void fn_71006cbb58(UnkSunnapAI_l6cbb58* self, f32 dt) {
             }
         }
     } else if (name.data->Key() == kind) {
-        UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*reinterpret_cast<const UnkVec3f*>(&owner->field_0x44));
+        UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(*reinterpret_cast<const base::math::CVector3D*>(&owner->field_0x44));
         UnkLavaDropsShape_A2_b71 shape(&g_unk_710164779c, 300.0f);
         UnkAimQuery_l6cbb58 query(owner);
         if (fn_7100d57ca0(&shape, &xf, body, &query, 0)) {

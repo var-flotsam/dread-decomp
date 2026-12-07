@@ -37,7 +37,7 @@ struct UnkFloorRef_ovb0048 {
         for (u32 i = 1; i < 13; i++)
             field_0x10[i] = 0;
     }
-    const UnkVec3f& Point() const { return *reinterpret_cast<const UnkVec3f*>(&field_0x10[1]); }
+    const base::math::CVector3D& Point() const { return *reinterpret_cast<const base::math::CVector3D*>(&field_0x10[1]); }
 
     UnkFloorRef_ovb0048& operator=(const UnkFloorRef_ovb0048& other) {
         if (this != &other) {
@@ -69,7 +69,7 @@ struct UnkProbeMovement_ovb0048 {
 
 // Without a shape, `pos` itself. Otherwise the floor point found below `pos` (or `pos` lowered by
 // `depth` when there is none), raised by the shape's height; `found` and `out_hit` take the probe's result.
-UnkVec3f fn_71010d0fc8(UnkProbeMovement_ovb0048* self, f32 depth, const UnkVec3f* pos, bool* found,
+base::math::CVector3D fn_71010d0fc8(UnkProbeMovement_ovb0048* self, f32 depth, const base::math::CVector3D* pos, bool* found,
                        UnkFloorRef_ovb0048* out_hit) {
     UnkProbeOwner_ovb0048* owner = self->owner;
     if (!owner->shape)
@@ -77,16 +77,16 @@ UnkVec3f fn_71010d0fc8(UnkProbeMovement_ovb0048* self, f32 depth, const UnkVec3f
     void* tree = g_unk_7101d47310->field_0x608->field_0x820;
     UnkFloorRef_ovb0048 hit;
     u32 mask = owner->collision_mask;
-    UnkVec3f end(pos->x, pos->y - depth, pos->z);
+    base::math::CVector3D end(pos->x, pos->y - depth, pos->z);
     if (fn_7100d5b714(tree, mask, pos, &end, &hit, true, false, 0.1f)) {
         if (found)
             *found = true;
         if (out_hit)
             *out_hit = hit;
-        const UnkVec3f& point = hit.Point();
-        return UnkVec3f(point.x + 0.0f, self->owner->shape->height + point.y, point.z + 0.0f);
+        const base::math::CVector3D& point = hit.Point();
+        return base::math::CVector3D(point.x + 0.0f, self->owner->shape->height + point.y, point.z + 0.0f);
     }
     if (found)
         *found = false;
-    return UnkVec3f(pos->x + 0.0f, (self->owner->shape->height - depth) + pos->y, pos->z + 0.0f);
+    return base::math::CVector3D(pos->x + 0.0f, (self->owner->shape->height - depth) + pos->y, pos->z + 0.0f);
 }

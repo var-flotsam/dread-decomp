@@ -50,9 +50,9 @@ struct UnkProjectileMovement_l63d920 {
     u8 pad_0x8[0x8];
     ReflectedObject* char_class;  // 0x10
     u8 pad_0x18[0x28];
-    UnkVec3f direction;  // 0x40
+    base::math::CVector3D direction;  // 0x40
     u8 pad_0x4c[0x598];
-    UnkVec3f target;  // 0x5e4
+    base::math::CVector3D target;  // 0x5e4
 
     void vf_0x290(UnkActor* owner) {
         reinterpret_cast<void (*)(UnkProjectileMovement_l63d920*, UnkActor*)>(vtable[0x290 / 8])(this, owner);
@@ -69,8 +69,8 @@ struct UnkQuetzoaXMultiTargetAttack_l63d920 {
 };
 
 // vtable slot 0xd8: sets the actor's rotation angles.
-inline void SetAngles(UnkActor* actor, const UnkVec3f* angles, bool flag) {
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(actor->vtable[0xd8 / 8])(actor, angles, flag);
+inline void SetAngles(UnkActor* actor, const base::math::CVector3D* angles, bool flag) {
+    reinterpret_cast<void (*)(UnkActor*, const base::math::CVector3D*, bool)>(actor->vtable[0xd8 / 8])(actor, angles, flag);
 }
 
 inline f32 SignOf(f32 v) {
@@ -83,25 +83,25 @@ inline f32 DegToRad(f32 deg) {
 
 void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
     UnkActor* owner = self->owner;
-    UnkVec3f origin(owner->field_0x44, owner->field_0x54, 0.0f);
+    base::math::CVector3D origin(owner->field_0x44, owner->field_0x54, 0.0f);
     UnkMatrix44 node = {};
     node.m[15] = 1.0f;
     node.m[10] = 1.0f;
     node.m[5] = 1.0f;
     node.m[0] = 1.0f;
     if (fn_71011735e8(static_cast<UnkEntity*>(owner->field_0x228), g_unk_710164a390, &node, 0)) {
-        const UnkVec3f offset(0.0f, 0.0f, 0.0f);
-        origin = UnkVec3f(node.m[3], node.m[7], 0.0f) + offset;
+        const base::math::CVector3D offset(0.0f, 0.0f, 0.0f);
+        origin = base::math::CVector3D(node.m[3], node.m[7], 0.0f) + offset;
     }
 
     UnkActor* target = fn_7100d7c990(self->owner);
-    UnkVec3f target_pos;
+    base::math::CVector3D target_pos;
     target_pos = reinterpret_cast<const Transform*>(target->field_0x38)->GetTranslation();
-    UnkVec3f dir = target_pos - origin;
+    base::math::CVector3D dir = target_pos - origin;
     const UnkMatrix44& facing = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
     if (SignOf(facing.m[2]) != SignOf(dir.x)) {
         const UnkMatrix44& m = fn_710002614c(reinterpret_cast<const UnkMatrix44*>(self->owner->field_0x38));
-        dir = UnkVec3f(m.m[2], m.m[6], m.m[10]);
+        dir = base::math::CVector3D(m.m[2], m.m[6], m.m[10]);
     }
     dir.z = 0.0f;
 
@@ -128,18 +128,18 @@ void fn_710063d920(UnkQuetzoaXMultiTargetAttack_l63d920* self) {
         fn_710009d50c(char_class->refl_GetDynamicClass(), fn_7100640b04()) ? static_cast<UnkProjectileClass_l63d920*>(char_class)
                                                               : nullptr;
     f32 spread = DegToRad(cls->spread);
-    UnkVec3f aim = RotateVec3AboutZ(dir, self->side * spread);
+    base::math::CVector3D aim = RotateVec3AboutZ(dir, self->side * spread);
     aim = Normalized(aim);
     self->side = -self->side;
 
-    UnkVec3f pos = origin + aim * 50.0f;
+    base::math::CVector3D pos = origin + aim * 50.0f;
     projectile->vf_0xd0(&pos, true);
 
-    UnkVec3f right = Normalized(Cross(UnkVec3f(0.0f, 1.0f, 0.0f), aim));
-    UnkVec3f up = Normalized(Cross(aim, right));
+    base::math::CVector3D right = Normalized(Cross(base::math::CVector3D(0.0f, 1.0f, 0.0f), aim));
+    base::math::CVector3D up = Normalized(Cross(aim, right));
     UnkMatrix44 basis;
     fn_71000769f0(&basis, &right, &up, &aim, g_unk_710164a398);
-    UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&basis));
+    base::math::CVector3D angles = fn_7100076acc(reinterpret_cast<const Transform*>(&basis));
     SetAngles(projectile, &angles, true);
 
     movement->direction = aim;

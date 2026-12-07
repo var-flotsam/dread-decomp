@@ -49,8 +49,8 @@ static inline const char* Text(const Id& id) {
 
 void fn_7101179ed0(UnkAnimationComponent* self, const char* a, const char* b, UnkMatrix44* matrix, u32 flag);
 
-UnkVec3f fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const UnkVec3f* fallback) {
-    UnkVec3f result = *fallback;
+base::math::CVector3D fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const base::math::CVector3D* fallback) {
+    base::math::CVector3D result = *fallback;
     UnkCollisionContainer* collision = actor->collision;
     if (!collision || !actor->ai || !actor->animation)
         return result;
@@ -71,6 +71,6 @@ UnkVec3f fn_71003520bc(UnkNoArg, UnkAimActor_l3520bc* actor, const UnkVec3f* fal
     UnkCopyMatrix(&matrix, g_unk_7101a1a680);
     const CStrId* attach = fn_7101177ae8(animation, 0xf4061ff25a2163d6);
     fn_7101179ed0(animation, Text(*attach), Text(record->field_0x10), &matrix, 0);
-    result = UnkVec3f(matrix.m[3], matrix.m[7], matrix.m[11]);
+    result = base::math::CVector3D(matrix.m[3], matrix.m[7], matrix.m[11]);
     return result;
 }

@@ -119,7 +119,7 @@ struct UnkSurfaceShape_ovb0137 {
     UnkMatrix44_7100078c9c transform;  // 0x8
 
     u32 vf_0x18() { return reinterpret_cast<u32 (*)(UnkSurfaceShape_ovb0137*)>(vtable[0x18 / 8])(this); }
-    UnkVec3f vf_0x68() { return reinterpret_cast<UnkVec3f (*)(UnkSurfaceShape_ovb0137*)>(vtable[0x68 / 8])(this); }
+    base::math::CVector3D vf_0x68() { return reinterpret_cast<base::math::CVector3D (*)(UnkSurfaceShape_ovb0137*)>(vtable[0x68 / 8])(this); }
     void vf_0x80() { reinterpret_cast<void (*)(UnkSurfaceShape_ovb0137*)>(vtable[0x80 / 8])(this); }
 };
 
@@ -154,8 +154,8 @@ struct UnkSurfaceOwner_ovb0137 {
 };
 
 // A position relative to the owner's translation.
-static inline UnkVec3f Offset(const UnkVec3f& pos, const UnkSurfaceOwner_ovb0137* owner) {
-    return UnkVec3f(pos.x - owner->transform.m[3], pos.y - owner->transform.m[7], pos.z - owner->transform.m[11]);
+static inline base::math::CVector3D Offset(const base::math::CVector3D& pos, const UnkSurfaceOwner_ovb0137* owner) {
+    return base::math::CVector3D(pos.x - owner->transform.m[3], pos.y - owner->transform.m[7], pos.z - owner->transform.m[11]);
 }
 
 // Builds the surface's collider from the tracked shape (a kind 0x10 shape gets a new one) and moves

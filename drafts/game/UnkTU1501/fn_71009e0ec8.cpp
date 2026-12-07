@@ -110,12 +110,12 @@ struct UnkCastMover {
     u32 field_0x3d0;
 };
 
-static inline UnkVec3f Origin(const UnkVec3f& pos) {
-    return UnkVec3f(pos.x + 0.0f, pos.y + 5.0f, pos.z + 0.0f);
+static inline base::math::CVector3D Origin(const base::math::CVector3D& pos) {
+    return base::math::CVector3D(pos.x + 0.0f, pos.y + 5.0f, pos.z + 0.0f);
 }
 
-UnkVec3f fn_71009e0ec8(UnkCastMover* self, const UnkVec3f* pos, f32 depth, u8* outHit, UnkCastHit* outDetails) {
-    UnkVec3f result = *pos;
+base::math::CVector3D fn_71009e0ec8(UnkCastMover* self, const base::math::CVector3D* pos, f32 depth, u8* outHit, UnkCastHit* outDetails) {
+    base::math::CVector3D result = *pos;
     UnkGameManagerSub_0x608* world = g_unk_7101d47310->field_0x608;
     if (world == nullptr)
         return result;
@@ -129,7 +129,7 @@ UnkVec3f fn_71009e0ec8(UnkCastMover* self, const UnkVec3f* pos, f32 depth, u8* o
 
     UnkMatrix44 xf;
     UnkCopyMatrix(&xf, *shape->vt->vf_0x70(shape));
-    UnkVec3f origin = Origin(*pos);
+    base::math::CVector3D origin = Origin(*pos);
     xf.m[3] = origin.x;
     xf.m[7] = origin.y;
     xf.m[11] = origin.z;
@@ -139,9 +139,9 @@ UnkVec3f fn_71009e0ec8(UnkCastMover* self, const UnkVec3f* pos, f32 depth, u8* o
     u8 hit = 0;
     if (SweepShapeAgainstCollisionTree(tree, self->field_0x3d0, shape->field_0x158, (const UnkMtx44*)&xf, (const Vec2*)dir, &cast,
                       false)) {
-        UnkVec3f from = Origin(*pos);
+        base::math::CVector3D from = Origin(*pos);
         f32 d = cast.hit.distance;
-        result = UnkVec3f(from.x + d * dir[0], from.y + d * dir[1], from.z + d * 0.0f);
+        result = base::math::CVector3D(from.x + d * dir[0], from.y + d * dir[1], from.z + d * 0.0f);
         hit = 1;
         if (outDetails != nullptr)
             *outDetails = cast.hit;

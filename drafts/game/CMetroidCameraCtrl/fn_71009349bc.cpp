@@ -55,8 +55,8 @@ struct UnkCamRangeHolder_l9349bc {
 
 struct UnkMetroidCameraCtrl_l9349bc {
     u8 pad_0x0[0x68];
-    UnkVec3f field_0x68;
-    UnkVec3f field_0x74;
+    base::math::CVector3D field_0x68;
+    base::math::CVector3D field_0x74;
     u8 pad_0x80[0x8c - 0x80];
     f32 field_0x8c;
     u8 pad_0x90[0x94 - 0x90];
@@ -65,14 +65,14 @@ struct UnkMetroidCameraCtrl_l9349bc {
     UnkCamTarget_l9349bc* field_0xb0;
     UnkCamRangeHolder_l9349bc* field_0xb8;
     u8 pad_0xc0[0x244 - 0xc0];
-    UnkVec3f pos;  // 0x244
+    base::math::CVector3D pos;  // 0x244
     f32 field_0x250;
     f32 field_0x254;
     f32 field_0x258;
     f32 field_0x25c;
     u8 pad_0x260[0x2a0 - 0x260];
-    UnkVec3f field_0x2a0;
-    UnkVec3f field_0x2ac;
+    base::math::CVector3D field_0x2a0;
+    base::math::CVector3D field_0x2ac;
     f32 field_0x2b8;
     f32 field_0x2bc;
     f32 field_0x2c0;
@@ -284,7 +284,7 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
         } else {
             if (!grab ||
                 !fn_710117364c(player->models, &dcCamId, reinterpret_cast<UnkGrappleAnswer_b50*>(&self->pos)))
-                self->pos = *reinterpret_cast<const UnkVec3f*>(fn_7100d7c9f4(reinterpret_cast<UnkPlayer*>(player)));
+                self->pos = *reinterpret_cast<const base::math::CVector3D*>(fn_7100d7c9f4(reinterpret_cast<UnkPlayer*>(player)));
             self->pos.y -= 28.0f;
             inMorphBall = false;
             morph = nullptr;
@@ -482,8 +482,8 @@ void fn_71009349bc(UnkMetroidCameraCtrl_l9349bc* self) {
     if (!owner || !owner->field_0x1b4)
         return;
 
-    UnkVec3f a = owner->xform.GetTranslation();
-    UnkVec3f b = player->xform.GetTranslation();
+    base::math::CVector3D a = owner->xform.GetTranslation();
+    base::math::CVector3D b = player->xform.GetTranslation();
     f32 dx = a.x - b.x;
     f32 dy = a.y - b.y;
     f32 dz = a.z - b.z;

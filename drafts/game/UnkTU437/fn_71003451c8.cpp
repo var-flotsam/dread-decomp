@@ -21,13 +21,13 @@ bool fn_71003523bc(UnkAimFilterSelf_ovb0198u* self, const CVector3D* a, const CV
 
 struct UnkUnit1444_o0309;
 struct UnkUnit1444_ovb0177;
-UnkVec3f fn_7100973658(UnkUnit1444_o0309* self);
-UnkVec3f fn_71009737e8(UnkUnit1444_ovb0177* self);
+base::math::CVector3D fn_7100973658(UnkUnit1444_o0309* self);
+base::math::CVector3D fn_71009737e8(UnkUnit1444_ovb0177* self);
 
 struct UnkAimActor_l3451c8 {
     u8 pad_0x0[0x38];
     UnkMatrix44 transform;
-    UnkVec3f Position() const { return UnkVec3f(transform.m[3], transform.m[7], transform.m[11]); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(transform.m[3], transform.m[7], transform.m[11]); }
 };
 
 struct UnkAimMoveState_l3451c8;
@@ -43,7 +43,7 @@ struct UnkAimTarget_l3451c8 {
     UnkMatrix44 transform;
     u8 pad_0x78[0x218 - 0x78];
     UnkAimMovement_l3451c8* movement;
-    UnkVec3f Position() const { return UnkVec3f(transform.m[3], transform.m[7], transform.m[11]); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(transform.m[3], transform.m[7], transform.m[11]); }
 };
 
 struct UnkAimTargetRef_l3451c8 {
@@ -91,13 +91,13 @@ struct UnkAimOwner_l3451c8 {
 };
 
 // Moves `point` `distance` units along `dir`.
-static inline void Push(UnkVec3f& point, f32 x, f32 y, f32 z, f32 distance) {
+static inline void Push(base::math::CVector3D& point, f32 x, f32 y, f32 z, f32 distance) {
     point.x = x * distance + point.x;
     point.y = y * distance + point.y;
     point.z = z * distance + point.z;
 }
 
-bool fn_71003451c8(UnkAimOwner_l3451c8* self, UnkVec3f* out) {
+bool fn_71003451c8(UnkAimOwner_l3451c8* self, base::math::CVector3D* out) {
     UnkCentralUnitList_l3451c8* list = reinterpret_cast<UnkCentralUnitList_l3451c8*>(fn_7100772c98());
     for (UnkCentralUnitEntry_l3451c8** it = list->data; it != list->data + list->count; ++it) {
         if (!*it)
@@ -126,16 +126,16 @@ bool fn_71003451c8(UnkAimOwner_l3451c8* self, UnkVec3f* out) {
             if (!movement)
                 return false;
             UnkAimFilterSelf_ovb0198u filter = {&target};
-            UnkVec3f aim = static_cast<UnkAimTarget_l3451c8*>(target)->Position();
+            base::math::CVector3D aim = static_cast<UnkAimTarget_l3451c8*>(target)->Position();
             u32 mode = fn_71010cc3a4(movement);
             // The movement's state while it is in mode 4.
             UnkAimMoveState_l3451c8* state = movement->State4();
             if (mode == 4)
                 aim = fn_7100973658(reinterpret_cast<UnkUnit1444_o0309*>((fn_71010cc3a4(movement) == 4 ? state : nullptr)));
-            UnkVec3f from = self->actor->Position();
+            base::math::CVector3D from = self->actor->Position();
             if (!fn_71003523bc(&filter, reinterpret_cast<CVector3D*>(&from), reinterpret_cast<CVector3D*>(&aim))) {
                 if (mode == 4) {
-                    UnkVec3f dir = fn_71009737e8(reinterpret_cast<UnkUnit1444_ovb0177*>((fn_71010cc3a4(movement) == 4 ? state : nullptr)));
+                    base::math::CVector3D dir = fn_71009737e8(reinterpret_cast<UnkUnit1444_ovb0177*>((fn_71010cc3a4(movement) == 4 ? state : nullptr)));
                     Push(aim, dir.x, dir.y, dir.z, 90.0f);
                 } else {
                     const UnkMatrix44& m = fn_710002614c(&self->actor->transform);

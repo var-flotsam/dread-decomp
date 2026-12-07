@@ -63,8 +63,8 @@ struct UnkBatalloonOwner_ovb0132 {
     u8 pad_0x8[0x30];
     Transform xform;  // +0x38
 
-    void vf_0xd8(const UnkVec3f* angles, bool flag) {
-        reinterpret_cast<void (*)(UnkBatalloonOwner_ovb0132*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angles,
+    void vf_0xd8(const base::math::CVector3D* angles, bool flag) {
+        reinterpret_cast<void (*)(UnkBatalloonOwner_ovb0132*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(this, angles,
                                                                                                       flag);
     }
 };
@@ -78,7 +78,7 @@ static inline UnkActor* Actor(UnkBatalloonOwner_ovb0132* owner) {
     return reinterpret_cast<UnkActor*>(owner);
 }
 
-static inline UnkVec3f Facing(const UnkVec3f& angles) {
+static inline base::math::CVector3D Facing(const base::math::CVector3D& angles) {
     return WrapAngles3ToPi(&angles);
 }
 
@@ -102,9 +102,9 @@ void fn_71003dda84(UnkBatalloonAI3_ovb0132* self) {
     params.field_0x18 = 0;
     params.field_0x1c = 1;
     fn_71006f4b0c(sink, &params, 1);
-    UnkVec3f up = fn_71010c9ad0(movement);
+    base::math::CVector3D up = fn_71010c9ad0(movement);
     f32 angle = -(atan2f(-up.y, -up.x) + 1.5707964f);
-    UnkVec3f result = Facing(UnkVec3f(angle, self->owner->xform.GetAngle().y, 0.0f));
+    base::math::CVector3D result = Facing(base::math::CVector3D(angle, self->owner->xform.GetAngle().y, 0.0f));
     UnkActor* own = Actor(self->owner);
     f32 x = own->field_0x44;
     f32 y = own->field_0x54;

@@ -168,7 +168,7 @@ bool fn_71003b514c(UnkActor* actor, const CVector2D* from, const CVector2D* dir)
 
     UnkBoxDesc start_desc(origin, angle, length, depth);
     UnkBoxShape start_box(&start_desc);
-    UnkVec3f offset(length * dir->x * 0.5f, length * dir->y * 0.5f, 0.0f);
+    base::math::CVector3D offset(length * dir->x * 0.5f, length * dir->y * 0.5f, 0.0f);
     UnkMatrix44_7100078c9c transform = BuildTranslationMatrixFromVec3(offset);
 
     for (u64 i = 0; i < 2; i++) {

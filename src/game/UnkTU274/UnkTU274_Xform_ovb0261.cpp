@@ -33,9 +33,9 @@ struct UnkXformModel_b0261 {
     UnkMatrix44 matrix;
 };
 
-void fn_71001f45a4(UnkXformNode* self, const UnkVec3f* v) {
+void fn_71001f45a4(UnkXformNode* self, const base::math::CVector3D* v) {
     Transform* x =self->Xform();
-    UnkVec3f angle = self->GetAngle(x);
+    base::math::CVector3D angle = self->GetAngle(x);
     if (UNK_CHANGED(angle.x, v->x) || UNK_CHANGED(angle.y, v->y) || UNK_CHANGED(angle.z, v->z)) {
         x->SetAngle(*v);
         UnkXformTarget* target = self->target_0x108;

@@ -83,8 +83,8 @@ struct UnkGrabEffect_l509960 {
     virtual void vf_0xb8();
     virtual void vf_0xc0();
     virtual void vf_0xc8();
-    virtual void SetPosition(const UnkVec3f& position, bool now);  // 0xd0
-    virtual void SetRotation(const UnkVec3f& angles, bool now);    // 0xd8
+    virtual void SetPosition(const base::math::CVector3D& position, bool now);  // 0xd0
+    virtual void SetRotation(const base::math::CVector3D& angles, bool now);    // 0xd8
     virtual void Release();                                        // 0xe0
 };
 
@@ -279,7 +279,7 @@ static inline void UpdateEffect(UnkGrabAttack_l509960* self) {
     m.m[0] = 1.0f;
     if (!fn_71011735e8(reinterpret_cast<UnkEntity*>(self->owner->field_0x228), &g_unk_7101649d68, &m, 0))
         return;
-    self->effect->SetPosition(UnkVec3f(m.m[3], m.m[7], m.m[11]), true);
+    self->effect->SetPosition(base::math::CVector3D(m.m[3], m.m[7], m.m[11]), true);
     self->effect->SetRotation(fn_7100076acc(reinterpret_cast<const Transform*>(&m)), true);
 }
 

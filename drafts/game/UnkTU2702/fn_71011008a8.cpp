@@ -59,14 +59,14 @@ inline UnkAnchorGlobals* AnchorGlobals() {
 }
 
 // NON_MATCHING(minor): in the flag-clear path the owner reload and the two zero stores of `found` are scheduled in another order
-UnkVec3f fn_71011008a8(UnkAnchorComponent* self, bool preferLinked) {
+base::math::CVector3D fn_71011008a8(UnkAnchorComponent* self, bool preferLinked) {
     UnkAnchorOwner* owner = self->owner_0x30;
-    UnkVec3f result(owner->x_0x44, owner->y_0x54, owner->z_0x64);
+    base::math::CVector3D result(owner->x_0x44, owner->y_0x54, owner->z_0x64);
     if (preferLinked && owner->linked_0x1f8) {
         UnkAnchorLinked* l = owner->linked_0x1f8;
-        result = UnkVec3f(l->x_0x290, l->y_0x2a0, l->z_0x2b0);
+        result = base::math::CVector3D(l->x_0x290, l->y_0x2a0, l->z_0x2b0);
     }
-    UnkVec3f found;
+    base::math::CVector3D found;
     void* target;
     if (self->flags_0x1610->flag_0x40a == 0) {
         UnkAnimationComponent* anim = owner->anim_0x220;
@@ -75,7 +75,7 @@ UnkVec3f fn_71011008a8(UnkAnchorComponent* self, bool preferLinked) {
         __builtin_memset(&found, 0, sizeof(found));
         target = self->owner_0x30->target_0x228;
     } else {
-        found = UnkVec3f(0, 0, 0);
+        found = base::math::CVector3D(0, 0, 0);
         target = owner->target_0x228;
     }
     if (target) {

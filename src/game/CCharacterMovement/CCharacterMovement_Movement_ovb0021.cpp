@@ -461,7 +461,7 @@ struct UnkProbeMovement_ovb0021 {
     u8 unk_0x180[0x250];
     u32 mask;  // 0x3d0
 
-    UnkVec3f vf_0x1a8() { return reinterpret_cast<UnkVec3f (*)(UnkProbeMovement_ovb0021*)>(vtable[0x1a8 / 8])(this); }
+    base::math::CVector3D vf_0x1a8() { return reinterpret_cast<base::math::CVector3D (*)(UnkProbeMovement_ovb0021*)>(vtable[0x1a8 / 8])(this); }
     void vf_0x218(UnkProbeHit_ovb0021* hit) {
         reinterpret_cast<void (*)(UnkProbeMovement_ovb0021*, UnkProbeHit_ovb0021*)>(vtable[0x218 / 8])(this, hit);
     }
@@ -470,8 +470,8 @@ struct UnkProbeMovement_ovb0021 {
     }
 };
 
-static inline UnkVec3f OwnerPosition(UnkProbeOwner_ovb0021* a) {
-    return UnkVec3f(a->x, a->y, a->z);
+static inline base::math::CVector3D OwnerPosition(UnkProbeOwner_ovb0021* a) {
+    return base::math::CVector3D(a->x, a->y, a->z);
 }
 
 void fn_7100977cec(UnkProbeMovement_ovb0021* self, UnkHeightOut_c4* out) {
@@ -479,8 +479,8 @@ void fn_7100977cec(UnkProbeMovement_ovb0021* self, UnkHeightOut_c4* out) {
         if (UnkCharacterMovement* movement = self->vf_0x2a8()) {
             UnkProbeHit_ovb0021 hit;
             u32 mask = self->mask;
-            UnkVec3f pos = OwnerPosition(self->owner);
-            UnkVec3f dir = self->vf_0x1a8();
+            base::math::CVector3D pos = OwnerPosition(self->owner);
+            base::math::CVector3D dir = self->vf_0x1a8();
             if (fn_7100977e50(movement, -0.3f, 3000.0f, 3.4028235e38f, 0.0f, mask, reinterpret_cast<CVector3D*>(&pos),
                               nullptr, reinterpret_cast<UnkCollisionHit*>(&hit), reinterpret_cast<CVector3D*>(&dir)))
                 self->vf_0x218(&hit);
@@ -673,8 +673,8 @@ struct UnkMoveActor_ovb0021 {
     u8 unk_0x8[0x218];
     UnkAnimationComponent* animation;  // 0x220
 
-    void vf_0xd0(UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkMoveActor_ovb0021*, UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkMoveActor_ovb0021*, base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 
@@ -697,8 +697,8 @@ struct UnkCharacterMovementPlace_ovb0021 {
     u8 unk_0x358[0xc];
     f32 prev_z;  // 0x364
 
-    void vf_0x190(UnkVec3f* pos) {
-        reinterpret_cast<void (*)(UnkCharacterMovementPlace_ovb0021*, UnkVec3f*)>(vtable[0x190 / 8])(this, pos);
+    void vf_0x190(base::math::CVector3D* pos) {
+        reinterpret_cast<void (*)(UnkCharacterMovementPlace_ovb0021*, base::math::CVector3D*)>(vtable[0x190 / 8])(this, pos);
     }
     void vf_0x260() { reinterpret_cast<void (*)(UnkCharacterMovementPlace_ovb0021*)>(vtable[0x260 / 8])(this); }
     void vf_0x288() { reinterpret_cast<void (*)(UnkCharacterMovementPlace_ovb0021*)>(vtable[0x288 / 8])(this); }
@@ -717,9 +717,9 @@ static inline bool InTrack_ovb0021(UnkMoveActor_ovb0021* owner, const base::refl
 // from falling.
 void CCharacterMovement_SetOwnerPositionDroppedToGround(char* self_, const void* arg) {
     auto* self = reinterpret_cast<UnkCharacterMovementPlace_ovb0021*>(self_);
-    const UnkVec3f* target = static_cast<const UnkVec3f*>(arg);
-    UnkVec3f pos = *target;
-    UnkVec3f ground(0.0f, 0.0f, 0.0f);
+    const base::math::CVector3D* target = static_cast<const base::math::CVector3D*>(arg);
+    base::math::CVector3D pos = *target;
+    base::math::CVector3D ground(0.0f, 0.0f, 0.0f);
     UnkAnimationComponent* animation = self->owner->animation;
     bool falls = animation ? !fn_710117b348(animation, fn_7100d0c7a8()) : true;
     self->vf_0x288();

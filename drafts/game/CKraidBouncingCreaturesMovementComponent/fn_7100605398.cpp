@@ -57,7 +57,7 @@ static_assert(__builtin_offsetof(UnkKraidBouncing_l605398, fade) == 0x5dc, "layo
 void fn_7100605398(UnkKraidBouncing_l605398* self, f32 dt) {
     fn_7100ac3a78(reinterpret_cast<UnkNailongThornMovement*>(self), dt);
     if (self->fade != 0.0f || self->stage != 0) {
-        UnkVec3f angle = self->owner->xform.GetAngle();
+        base::math::CVector3D angle = self->owner->xform.GetAngle();
         f32 speed = sqrtf(self->velocity_x * self->velocity_x + self->velocity_y * self->velocity_y +
                           self->velocity_z * self->velocity_z);
         f32 share;
@@ -67,7 +67,7 @@ void fn_7100605398(UnkKraidBouncing_l605398* self, f32 dt) {
             share = (!(speed >= 1500.0f) ? speed : 1500.0f) / 1500.0f;
         f32 turn = self->def->turn_rate * (dt * 6.2831855f * share);
         f32 delta = self->velocity_x < 0.0f ? turn : -turn;
-        self->owner->xform.SetAngle(UnkVec3f(angle.x, angle.y, delta + angle.z));
+        self->owner->xform.SetAngle(base::math::CVector3D(angle.x, angle.y, delta + angle.z));
         self->owner->field_0x3c0 = true;
     }
     UnkKraidSlotsOwner_l605398* holder = self->owner->field_0x228;

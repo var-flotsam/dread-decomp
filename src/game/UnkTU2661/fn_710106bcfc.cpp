@@ -6,7 +6,7 @@
 
 struct UnkTarget_l6bcfc {
     u8 pad_0x0[0x4a8];
-    UnkVec3f pos;  // 0x4a8
+    base::math::CVector3D pos;  // 0x4a8
 };
 
 struct UnkTargetRef_l6bcfc {
@@ -29,7 +29,7 @@ struct UnkOwner_l6bcfc {
     UnkEntry_l6bcfc* entries;  // 0x150
     u32 count;                 // 0x158
     u8 pad_0x15c[0x4d0 - 0x15c];
-    UnkVec3f pos;  // 0x4d0
+    base::math::CVector3D pos;  // 0x4d0
     u8 pad_0x4dc[0x4f8 - 0x4dc];
     UnkTargetRef_l6bcfc* targetRef;  // 0x4f8
 };
@@ -38,13 +38,13 @@ struct UnkOwner_l6bcfc {
 // NON_MATCHING(minor): the same instructions in another order or with other registers; proved equivalent by tools/equiv_test.py.
 void fn_710106bcfc(UnkCutsceneObject_cs* object, const UnkVec3_cs& value) {
     UnkOwner_l6bcfc* self = reinterpret_cast<UnkOwner_l6bcfc*>(object);
-    const UnkVec3f* pos = reinterpret_cast<const UnkVec3f*>(&value);
+    const base::math::CVector3D* pos = reinterpret_cast<const base::math::CVector3D*>(&value);
     if (UNK_CHANGED(self->pos.x, pos->x) || UNK_CHANGED(self->pos.y, pos->y) || UNK_CHANGED(self->pos.z, pos->z)) {
         self->pos = *pos;
         self->targetRef->target->pos = self->pos;
         UnkEntry_l6bcfc* it = self->entries;
         UnkEntry_l6bcfc* end = it + self->count;
         for (; it != end; ++it)
-            reinterpret_cast<void (*)(UnkListed_l6bcfc*, UnkVec3f*, int)>(it->listed->vtable[0xd0 / 8])(it->listed, &self->pos, 1);
+            reinterpret_cast<void (*)(UnkListed_l6bcfc*, base::math::CVector3D*, int)>(it->listed->vtable[0xd0 / 8])(it->listed, &self->pos, 1);
     }
 }

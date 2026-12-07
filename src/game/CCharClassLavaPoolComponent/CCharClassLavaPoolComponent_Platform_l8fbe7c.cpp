@@ -18,7 +18,7 @@ struct UnkLavaPoolComponent_l8fbe7c {
     u8 pad_0x38[0xc88 - 0x38];
     WeakHandle* platform;  // 0xc88
 
-    UnkVec3f vf_0x178() { return reinterpret_cast<UnkVec3f (*)(UnkLavaPoolComponent_l8fbe7c*)>(vtable[0x178 / 8])(this); }
+    base::math::CVector3D vf_0x178() { return reinterpret_cast<base::math::CVector3D (*)(UnkLavaPoolComponent_l8fbe7c*)>(vtable[0x178 / 8])(this); }
 };
 
 void fn_71008fbe7c(UnkLavaPoolComponent_l8fbe7c* self) {

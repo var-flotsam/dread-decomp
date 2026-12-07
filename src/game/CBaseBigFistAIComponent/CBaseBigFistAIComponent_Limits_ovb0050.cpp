@@ -59,6 +59,6 @@ void fn_71003e5d80(UnkBigFistAI3_ovb0050* self) {
     owner->xform.m[0][3] = near_min ? min.x + r : max.x - r;
     f32 angle = near_min ? 1.5707964f : -1.5707964f;
     owner = self->owner;
-    owner->xform.SetAngle(UnkVec3f(0.0f, angle, 0.0f));
+    owner->xform.SetAngle(base::math::CVector3D(0.0f, angle, 0.0f));
     owner->field_0x3c0 = true;
 }

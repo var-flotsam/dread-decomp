@@ -241,7 +241,7 @@ bool fn_7100c9e2a8(UnkQueryObj* self) {
         if (h && fn_71009e12d0(h) && !fn_71009e6434(h)) {
             f32 size = g_unk_710164ba70;
             f32 half = size * 0.5f;
-            UnkVec3f pos = fn_71009ebe68(h);
+            base::math::CVector3D pos = fn_71009ebe68(h);
             f32 dy = half + self->field_0x2c - pos.y;
             bool tall = h->vf_0x3b8();
             if (dy >= -1.1920929e-07f && dy <= (tall ? size + size : size) + 1.1920929e-07f) {
@@ -295,8 +295,8 @@ void fn_7100c9e6ac(UnkQueryObj* self, u32 state, bool a, bool b) {
     if (state == 1) {
         fn_7100c9ea2c(self);
         if (self->field_0x48 != kNoRenderObject) {
-            UnkVec3f pos(0.0f, 0.0f, 0.0f);
-            UnkVec3f scale(1.0f, 1.0f, 1.0f);
+            base::math::CVector3D pos(0.0f, 0.0f, 0.0f);
+            base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
             fn_7100ca0c40(self->field_0x30, self->field_0x0, &pos);
             fn_7100ca0c78(self->field_0x30, self->field_0x0, &pos, &scale);
             UnkMatrix44 m = fn_71000791a8(pos, g_unk_710164ba64, scale);

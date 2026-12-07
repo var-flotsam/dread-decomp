@@ -79,9 +79,9 @@ struct UnkFlyingChaseParams_l37efb8 {
 // CAIGotoPointNavigationState::SPointTarget: the point to go to.
 struct UnkPointTarget_l37efb8 {
     void** vtable;
-    UnkVec3f point;
+    base::math::CVector3D point;
 
-    explicit UnkPointTarget_l37efb8(const UnkVec3f& p) : vtable(g_unk_7101a25b60 + 2), point(p) {}
+    explicit UnkPointTarget_l37efb8(const base::math::CVector3D& p) : vtable(g_unk_7101a25b60 + 2), point(p) {}
 };
 
 struct UnkFlyingCharClass_l37efb8 {
@@ -101,7 +101,7 @@ struct UnkFlyingChaseTargetAction_l37efb8 {
     u8 pad_0x20[0x2c - 0x20];
     f32 speed;  // 0x2c
     u8 pad_0x30[0x3c - 0x30];
-    UnkVec3f point;  // 0x3c
+    base::math::CVector3D point;  // 0x3c
     u8 pad_0x48[0x60 - 0x48];
     u32 state;  // 0x60
     u8 pad_0x64[0xe0 - 0x64];
@@ -148,7 +148,7 @@ s32 fn_710037efb8(UnkFlyingChaseTargetAction_l37efb8* self) {
     if (!(target && char_class && ai && navigation && animation && movable))
         return status;
 
-    UnkVec3f point = self->point;
+    base::math::CVector3D point = self->point;
     point.y = XformOf(target).GetTranslation().y;
     if (point.y - self->floor <= char_class->min_height)
         point.y = self->floor + char_class->height_offset;

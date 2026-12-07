@@ -85,9 +85,9 @@ struct UnkShockWaveComponent_l9f51f8 {
 
 struct UnkFxVtable_l9f51f8 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);   // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -149,9 +149,9 @@ UnkShockWaveActor_l9f51f8* fn_71009f51f8(UnkShockWave_l9f51f8* self, UnkSpawner_
         return actor;
 
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position = actor->xform.GetTranslation();
-    UnkVec3f rotation = actor->xform.GetAngle();
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D position = actor->xform.GetTranslation();
+    base::math::CVector3D rotation = actor->xform.GetAngle();
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &self->effect, false, true);
     if (fx) {
         UnkFx_l9f51f8* view = reinterpret_cast<UnkFx_l9f51f8*>(fx);

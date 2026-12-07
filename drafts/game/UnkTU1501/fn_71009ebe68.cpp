@@ -7,7 +7,7 @@ struct UnkMode_l9ebe68 {
     u8 pad_0x0[0x10];
     s32 kind;  // 0x10
     u8 pad_0x14[0x188];
-    UnkVec3f field_0x19c;
+    base::math::CVector3D field_0x19c;
 };
 
 struct UnkActor_l9ebe68 {
@@ -40,10 +40,10 @@ struct UnkMovement_l9ebe68 {
 static_assert(__builtin_offsetof(UnkMovement_l9ebe68, mode_count) == 0x2d18, "layout");
 static_assert(__builtin_offsetof(UnkMovement_l9ebe68, modes) == 0x2d1c, "layout");
 
-UnkVec3f fn_71009ebe68(UnkMovement_l9ebe68* self) {
+base::math::CVector3D fn_71009ebe68(UnkMovement_l9ebe68* self) {
     UnkMode_l9ebe68* mode = self->FindMode(6);
     if (mode)
         return mode->field_0x19c;
     UnkActor_l9ebe68* actor = self->actor;
-    return UnkVec3f(actor->x, actor->y, actor->z);
+    return base::math::CVector3D(actor->x, actor->y, actor->z);
 }

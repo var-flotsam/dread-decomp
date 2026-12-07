@@ -32,7 +32,7 @@ struct UnkClone_fn_71001c3314;
 extern template void base::refl_SetBool<UnkClone_fn_71001c3314, 0x360>(char*, bool);
 
 void fn_71001434b8(UnkModel* model, UnkCountedResource* resource);
-void fn_71001435f0(UnkModel* model, const UnkVec3f* scale);
+void fn_71001435f0(UnkModel* model, const base::math::CVector3D* scale);
 void* fn_7100141f1c(UnkPoolMap_b0252* map, UnkCountedResource* resource, UnkResourceHolder_b0252** out,
                    UnkTaggedSubArg* name);
 s32 fn_71001c14fc(UnkBoneOwner* self, const u64& key);
@@ -166,7 +166,7 @@ bool fn_7100938fcc(UnkMultiModel_A5_b67* component, UnkModelEntry_A5_b67* modelE
         }
         {
             f32 s = *(self->settings ? &self->settings->scale : &g_unk_710164b290);
-            UnkVec3f scale(s, s, s);
+            base::math::CVector3D scale(s, s, s);
             fn_71001435f0(AsModel(self->model), &scale);
         }
         fn_710014364c(AsModel(self->model), fn_710024fbc8(self));

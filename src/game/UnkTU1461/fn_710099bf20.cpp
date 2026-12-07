@@ -38,8 +38,8 @@ struct UnkNode_bf20 {
     u8 pad_0x98[0x220 - 0x98];
     void* props;  // 0x220
 
-    void vf_0xd8(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkNode_bf20*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
+    void vf_0xd8(const base::math::CVector3D* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkNode_bf20*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(this, angle, flag);
     }
 };
 
@@ -58,8 +58,8 @@ struct UnkGrappleState_bf20 {
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
 bool fn_710099bf20(UnkGrappleState_bf20* self, UnkHolderRef_bf20* ref, bool flag) {
-    UnkVec3f angle;
-    UnkVec3f flipped;
+    base::math::CVector3D angle;
+    base::math::CVector3D flipped;
     UnkReflTypeIdArg arg;
     UnkReflTypeIdArg value;
     if (flag) {

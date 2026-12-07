@@ -20,7 +20,7 @@ struct UnkProjectileOwner_lac6704 {
     u8 pad_0x68[0x2b8 - 0x68];
     UnkAudioComponent_ovb0015* audio;
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
 };
 
 struct UnkProjectileSound_lac6704 {
@@ -35,12 +35,12 @@ struct UnkProjectileSound_lac6704 {
 static_assert(__builtin_offsetof(UnkProjectileSound_lac6704, record) == 0x580, "record");
 
 // Plays `record` once at `pos`.
-inline void PlayAt_lac6704(UnkDropTarget* manager, void* record, const UnkVec3f& pos) {
-    fn_7101024b28(manager, record, const_cast<UnkVec3f*>(&pos), nullptr, 0);
+inline void PlayAt_lac6704(UnkDropTarget* manager, void* record, const base::math::CVector3D& pos) {
+    fn_7101024b28(manager, record, const_cast<base::math::CVector3D*>(&pos), nullptr, 0);
 }
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
-void fn_7100ac6704(UnkProjectileSound_lac6704* self, const UnkVec3f* at) {
+void fn_7100ac6704(UnkProjectileSound_lac6704* self, const base::math::CVector3D* at) {
     if (!self->playing)
         return;
     self->playing = false;

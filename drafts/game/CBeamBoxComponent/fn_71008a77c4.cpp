@@ -246,9 +246,9 @@ struct UnkBeamBoxComponent_l8a77c4 {
     bool field_0x438;
     bool active;  // 0x439
     bool broken;  // 0x43a
-    UnkVec3f slide;  // 0x43c
-    UnkVec3f start;  // 0x448
-    UnkVec3f end;    // 0x454
+    base::math::CVector3D slide;  // 0x43c
+    base::math::CVector3D start;  // 0x448
+    base::math::CVector3D end;    // 0x454
 };
 static_assert(__builtin_offsetof(UnkBeamBoxComponent_l8a77c4, end) == 0x454, "");
 

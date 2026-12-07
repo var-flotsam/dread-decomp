@@ -277,8 +277,8 @@ void fn_710096aadc(UnkRecord_aadc* out, UnkCapture_aadc* capture) {
         UnkHit_aadc hit;
         UnkEntity_710096aadc* entity = reinterpret_cast<UnkEntity_710096aadc*>(context->entity);
         const UnkMatrix44& m = entity->field_0x38.GetMatrix();
-        UnkVec3f dir(-m.m[1], -m.m[5], -m.m[9]);
-        UnkVec3f pos = fn_7100d7c7a0(context->entity);
+        base::math::CVector3D dir(-m.m[1], -m.m[5], -m.m[9]);
+        base::math::CVector3D pos = fn_7100d7c7a0(context->entity);
         if (context->movement) {
             UnkCharacterMovement* probe = context->movement->vf_0x2a8();
             if (fn_7100977e50(probe, 1.0f, 50.0f, 3.4028235e38f, 0.0f, context->movement->mask,
@@ -448,7 +448,7 @@ void fn_710096b720(UnkUnit1442Turn* self) {
         return;
     }
     UnkTarget_b720* target = self->target;
-    UnkVec3f angle = target->rotation_source.GetAngle();
+    base::math::CVector3D angle = target->rotation_source.GetAngle();
     target->rotation_target.SetAngle(angle);
     UnkTemp_b720 empty;
     fn_71002b5c90(&self->object, empty.get());

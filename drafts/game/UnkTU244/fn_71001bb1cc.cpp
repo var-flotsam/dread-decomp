@@ -38,9 +38,9 @@ struct UnkCamera_l1bb1cc {
     f32 field_0x94;
     f32 field_0x98;
     u8 pad_0x9c[0xc];
-    UnkVec3f eye;  // 0xa8
+    base::math::CVector3D eye;  // 0xa8
     u8 pad_0xb4[0x24];
-    UnkVec3f target;  // 0xd8
+    base::math::CVector3D target;  // 0xd8
     u8 pad_0xe4[0x8c];
     UnkCameraSettings_l1bb1cc* settings;  // 0x170
 };
@@ -77,7 +77,7 @@ inline void CopyMatrix(UnkMat4f* dst, const f32* src) {
 
 }  // namespace
 
-void fn_71001bb1cc(UnkCamera_l1bb1cc* self, const UnkViewport_l1bb1cc* viewport, const UnkVec3f* pos, s32* out_x,
+void fn_71001bb1cc(UnkCamera_l1bb1cc* self, const UnkViewport_l1bb1cc* viewport, const base::math::CVector3D* pos, s32* out_x,
                    s32* out_y) {
     UnkMat4f projection;
     UnkMat4f view;
@@ -110,8 +110,8 @@ void fn_71001bb1cc(UnkCamera_l1bb1cc* self, const UnkViewport_l1bb1cc* viewport,
         CopyMatrix(&view, &self->settings->view.m[0][0]);
         fn_710015bef0(&view, self->field_0x94 * self->field_0x98);
     }
-    UnkVec3f in_view = TransformPointByMatrixWithPerspectiveDivide(&view, pos);
-    UnkVec3f clip = TransformPointByMatrixWithPerspectiveDivide(&projection, &in_view);
+    base::math::CVector3D in_view = TransformPointByMatrixWithPerspectiveDivide(&view, pos);
+    base::math::CVector3D clip = TransformPointByMatrixWithPerspectiveDivide(&projection, &in_view);
     *out_x = viewport->x + (s32)((clip.x + 1.0f) * viewport->width * 0.5f);
     *out_y = viewport->y + (s32)((1.0f - clip.y) * viewport->height * 0.5f);
 }

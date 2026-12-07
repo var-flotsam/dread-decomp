@@ -10,7 +10,7 @@
 struct UnkTriggerUpdate_ovb0067;
 struct UnkTriggerActor_ovb0067;
 struct UnkTriggerComponent_ovb0067;
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 struct UnkColliderTrigger_b0058;
 struct UnkProperty;
 struct UnkHandleList_CGameManager;
@@ -33,5 +33,5 @@ extern UnkTunable g_unk_717274ddd8;
 extern UnkProperty g_unk_717274d6f0;
 extern void* g_unk_7101a8f5c8[];
 void fn_7100a5e8a4(UnkTriggerUpdate_ovb0067* self);
-void fn_7100a5ee80(UnkTriggerComponent_ovb0067* self, s32 kind, UnkTriggerActor_ovb0067* actor, const UnkVec3f* dir);
+void fn_7100a5ee80(UnkTriggerComponent_ovb0067* self, s32 kind, UnkTriggerActor_ovb0067* actor, const base::math::CVector3D* dir);
 void CTriggerComponent_LoadFromFile(UnkColliderTrigger_b0058* self, base::global::CRntFile* file);

@@ -123,7 +123,7 @@ u32 fn_7101171fcc(UnkModelUpdater_l171fcc* self, UnkProp* p) {
     }
     if (Is(p, Key(0x1fb0)) && p->set) {
         f32 radius = -1.0f;
-        UnkVec3f center(0.0f, 0.0f, 0.0f);
+        base::math::CVector3D center(0.0f, 0.0f, 0.0f);
         CRntFile_ReadFormat(p->stream, "ffff", &radius, &center.x, &center.y, &center.z);
         if (radius >= 0.0f) {
             UnkSphere sphere;

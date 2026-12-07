@@ -14,10 +14,10 @@ struct UnkCamDir_l7d3504 {
 struct UnkFloorSlideCamera_l7d3504 {
     void** vtable;
     u8 pad_0x8[0x38 - 0x8];
-    UnkVec3f pos;  // 0x38
+    base::math::CVector3D pos;  // 0x38
     UnkCamDir_l7d3504 dir;  // 0x44
     u8 pad_0x50[0x1dc - 0x50];
-    UnkVec3f start_pos;  // 0x1dc
+    base::math::CVector3D start_pos;  // 0x1dc
     UnkCamDir_l7d3504 start_dir;  // 0x1e8
     f32 time;            // 0x1f4
     f32 duration;        // 0x1f8
@@ -27,13 +27,13 @@ struct UnkFloorSlideCamera_l7d3504 {
 static_assert(__builtin_offsetof(UnkFloorSlideCamera_l7d3504, duration) == 0x1f8, "layout");
 
 // From `from` to `to` by `t`; `to` itself from 1 on.
-static inline UnkVec3f Lerp(const UnkVec3f& from, const UnkVec3f& to, f32 t) {
+static inline base::math::CVector3D Lerp(const base::math::CVector3D& from, const base::math::CVector3D& to, f32 t) {
     if (t >= 1.0f)
         return to;
     f32 u = 1.0f - t;
     f32 ax = u * from.x, ay = u * from.y, az = u * from.z;
     f32 bx = t * to.x, by = t * to.y, bz = t * to.z;
-    return UnkVec3f(ax + bx, ay + by, az + bz);
+    return base::math::CVector3D(ax + bx, ay + by, az + bz);
 }
 
 static inline UnkCamDir_l7d3504 Lerp(const UnkCamDir_l7d3504& from, const UnkCamDir_l7d3504& to, f32 t) {

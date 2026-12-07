@@ -9,7 +9,7 @@
 
 static_assert(__builtin_offsetof(UnkSpawnVolume, shape) == 0x8c, "UnkSpawnVolume placeholder layout");
 
-UnkVec3f fn_710016e468(const UnkSpawnVolume* self);
+base::math::CVector3D fn_710016e468(const UnkSpawnVolume* self);
 
 // Two floats, copied field by field.
 struct UnkVec2f_l16f818 {
@@ -46,17 +46,17 @@ struct UnkEmitter_l16f818 {
     UnkParticleAttr_l16f818<const UnkSpawnVolume*> volume;  // 0x8
     UnkParticleAttr_l16f818<f32> start_time;                // 0x28
     UnkParticleAttr_l16f818<f32> lifetime;                  // 0x48
-    UnkParticleAttr_l16f818<UnkVec3f> position;             // 0x68
-    UnkParticleAttr_l16f818<UnkVec3f> field_0x90;
-    UnkParticleAttr_l16f818<UnkVec3f> field_0xb8;
-    UnkParticleAttr_l16f818<UnkVec3f> field_0xe0;
-    UnkParticleAttr_l16f818<UnkVec3f> field_0x108;  // transformed by the volume's matrix
-    UnkParticleAttr_l16f818<UnkVec3f> field_0x130;
+    UnkParticleAttr_l16f818<base::math::CVector3D> position;             // 0x68
+    UnkParticleAttr_l16f818<base::math::CVector3D> field_0x90;
+    UnkParticleAttr_l16f818<base::math::CVector3D> field_0xb8;
+    UnkParticleAttr_l16f818<base::math::CVector3D> field_0xe0;
+    UnkParticleAttr_l16f818<base::math::CVector3D> field_0x108;  // transformed by the volume's matrix
+    UnkParticleAttr_l16f818<base::math::CVector3D> field_0x130;
     UnkParticleAttr_l16f818<f32> field_0x158;
     UnkParticleAttr_l16f818<UnkVec2f_l16f818> field_0x178;
     UnkParticleAttr_l16f818<f32> field_0x198;
     UnkParticleAttr_l16f818<UnkVec2f_l16f818> field_0x1b8;
-    UnkParticleAttr_l16f818<UnkVec3f> field_0x1d8;  // starts at zero
+    UnkParticleAttr_l16f818<base::math::CVector3D> field_0x1d8;  // starts at zero
     UnkParticleListener_l16f818** listeners;         // 0x200
     u8 pad_0x208[4];
     u32 listener_count;  // 0x20c
@@ -85,7 +85,7 @@ void fn_710016f818(UnkEmitter_l16f818* self, u32 n, const UnkSpawnVolume* volume
         self->field_0x178.Reset(particle);
         self->field_0x198.Reset(particle);
         self->field_0x1b8.Reset(particle);
-        self->field_0x1d8.Set(particle, UnkVec3f(0.0f, 0.0f, 0.0f));
+        self->field_0x1d8.Set(particle, base::math::CVector3D(0.0f, 0.0f, 0.0f));
         for (u64 i = 0; i < self->listener_count; ++i)
             self->listeners[i]->vf_0x10(particle);
         if (volume && self->field_0x108.data) {

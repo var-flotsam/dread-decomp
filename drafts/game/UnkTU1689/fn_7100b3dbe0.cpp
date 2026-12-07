@@ -67,7 +67,7 @@ static inline void Play(UnkMapWidgetRef_lb3dbe0* ref, const CStrId& anim) {
 void fn_7100b3dbe0(UnkMapScroll_lb3dbe0* self, const base::math::CVector2D* stick) {
     UnkMapBounds_lb3dbe0* bounds =
         &static_cast<UnkMapWorld_lb3dbe0*>(g_unk_7101d47310->field_0x2228)->bounds;
-    UnkVec3f world = fn_7100206154(&bounds->owner->node);
+    base::math::CVector3D world = fn_7100206154(&bounds->owner->node);
     base::math::CVector2D projected;
     fn_710007b430(&projected, reinterpret_cast<const base::math::CVector3D*>(&world));
     base::math::CVector2D pos = projected;

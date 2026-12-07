@@ -17,7 +17,7 @@ struct UnkHomingMovement_lac20f0 {
 };
 
 // Asks a model where its point `id` is.
-inline bool FindPoint(void* model, const u64& id, UnkVec3f* out) {
+inline bool FindPoint(void* model, const u64& id, base::math::CVector3D* out) {
     return fn_710117364c(model, &id, reinterpret_cast<UnkGrappleAnswer_b50*>(out));
 }
 
@@ -25,13 +25,13 @@ static inline UnkActor* Target(UnkHomingMovement_lac20f0* self) {
     return reinterpret_cast<UnkActor*>(self->target->target);
 }
 
-UnkVec3f CHomingMovement_GetTargetPoint(UnkHomingMovement_lac20f0* self) {
-    UnkVec3f point(0.0f, 0.0f, 0.0f);
+base::math::CVector3D CHomingMovement_GetTargetPoint(UnkHomingMovement_lac20f0* self) {
+    base::math::CVector3D point(0.0f, 0.0f, 0.0f);
     if (self->point.data != &g_string_pool->empty) {
         FindPoint(Target(self)->field_0x228, self->point.data->Key(), &point);
     } else {
         UnkActor* target = Target(self);
-        point = UnkVec3f(target->field_0x44, target->field_0x54, target->field_0x64);
+        point = base::math::CVector3D(target->field_0x44, target->field_0x54, target->field_0x64);
     }
     return point;
 }

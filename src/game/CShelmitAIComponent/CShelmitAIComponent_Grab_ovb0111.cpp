@@ -232,8 +232,8 @@ using base::global::CStrId;
 struct UnkShelmitParams_ovb0111 {
     u8 head[0x5c];
     CStrId id;  // 0x60
-    UnkVec3f a;  // 0x68
-    UnkVec3f b;  // 0x74
+    base::math::CVector3D a;  // 0x68
+    base::math::CVector3D b;  // 0x74
     u8 tail[11];  // 0x80
 };
 static_assert(__builtin_offsetof(UnkShelmitParams_ovb0111, tail) == 0x80, "layout");

@@ -30,10 +30,10 @@ struct UnkGooplotArea_l59ab2c {
 struct UnkGooplotMovement_l59ab2c {
     void** vtable;
     u8 pad_0x8[0x68];
-    UnkVec3f last_velocity;  // 0x70
+    base::math::CVector3D last_velocity;  // 0x70
 
-    UnkVec3f GetVelocity() {
-        return reinterpret_cast<UnkVec3f (*)(UnkGooplotMovement_l59ab2c*)>(vtable[0x370 / 8])(this);
+    base::math::CVector3D GetVelocity() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkGooplotMovement_l59ab2c*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -93,7 +93,7 @@ static inline bool IsOutsideArea(UnkGooplotAI_l59ab2c* self) {
         if (!area)
             return false;
     }
-    UnkVec3f pos = self->owner->xform.GetTranslation();
+    base::math::CVector3D pos = self->owner->xform.GetTranslation();
     CVector2D pos2;
     fn_710007b430(&pos2, reinterpret_cast<const CVector3D*>(&pos));
     return !reinterpret_cast<UnkGooplotArea_l59ab2c*>(area)->Contains(&pos2);
@@ -106,7 +106,7 @@ void fn_710059ab2c(UnkGooplotAI_l59ab2c* self, f32 dt) {
 
     {
         UnkGooplotMovement_l59ab2c* movement = self->owner->movement;
-        UnkVec3f velocity = movement->GetVelocity();
+        base::math::CVector3D velocity = movement->GetVelocity();
         if (!(IsNearZero(velocity.x) && IsNearZero(velocity.y) && IsNearZero(velocity.z)))
             movement->last_velocity = velocity;
     }

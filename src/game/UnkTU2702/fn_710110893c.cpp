@@ -28,9 +28,9 @@ struct UnkSwitchObject;
 
 struct UnkFxObjectVtable_l10893c {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);  // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);  // 0x98
@@ -68,8 +68,8 @@ struct UnkHitAI_l10893c {
 
 struct UnkHitMessage_l10893c {
     u8 pad_0x0[0x14];
-    UnkVec3f position;   // 0x14
-    UnkVec3f direction;  // 0x20
+    base::math::CVector3D position;   // 0x14
+    base::math::CVector3D direction;  // 0x20
 };
 
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
@@ -85,16 +85,16 @@ void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10
     f32 dy = hit->direction.y;
     f32 dz = hit->direction.z;
     f32 inv = 1.0f / (sqrtf(dx * dx + dy * dy + dz * dz) + 0.0001f);
-    UnkVec3f position = hit->position;
+    base::math::CVector3D position = hit->position;
     f32 nx = dx * inv;
     f32 ny = dy * inv;
     f32 angle = atan2f(ny, nx);
 
     UnkModelManager* manager = ModelManager();
     const CFilePathStrId& path = fn_710092f204(melee, 5);
-    UnkVec3f at = position;
-    UnkVec3f rotation(0.0f, -1.5707964f, angle);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D at = position;
+    base::math::CVector3D rotation(0.0f, -1.5707964f, angle);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &path, false, true);
     if (fx) {
         FxVtable(fx)->set_position(fx, &at);
@@ -108,14 +108,14 @@ void fn_710110893c(UnkHitAI_l10893c* self, void* sender, const UnkHitMessage_l10
 
     UnkHitOwner_l10893c* owner = self->owner;
     const UnkMatrix44& m = owner->transform;
-    UnkVec3f local(position.x - m.m[3], position.y - m.m[7], position.z - m.m[11]);
+    base::math::CVector3D local(position.x - m.m[3], position.y - m.m[7], position.z - m.m[11]);
     UnkMatrix44Words inverse =
         CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&fn_710002614c(&owner->transform)));
     fn_710007839c(reinterpret_cast<UnkMatrix44*>(&inverse));
-    UnkVec3f moved = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &local);
+    base::math::CVector3D moved = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&inverse), &local);
     local = moved;
-    UnkVec3f offset = moved;
-    UnkVec3f turn(0.0f, -1.5707964f, angle);
+    base::math::CVector3D offset = moved;
+    base::math::CVector3D turn(0.0f, -1.5707964f, angle);
     fn_710115217c(self->owner->fx_object, fx, 0, 4, &g_empty_str_id, reinterpret_cast<const CVector3D&>(offset),
                   reinterpret_cast<const CVector3D&>(turn), nullptr);
 }

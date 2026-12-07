@@ -32,10 +32,10 @@ struct UnkProbeMovement_ldf34c8;
 struct UnkProbeMovementVtbl_ldf34c8 {
     void* pad_0x0[0x33];
     // The ground below `from` within `distance`; `hit` says whether there is any.
-    UnkVec3f (*vf_0x198)(UnkProbeMovement_ldf34c8* self, const UnkVec3f* from, f32 distance, bool* hit, void* arg);
+    base::math::CVector3D (*vf_0x198)(UnkProbeMovement_ldf34c8* self, const base::math::CVector3D* from, f32 distance, bool* hit, void* arg);
     void* pad_0x1a0[0xc];
     // Whether the movement fits at `pos` (it may move it).
-    bool (*vf_0x200)(UnkProbeMovement_ldf34c8* self, UnkVec3f* pos, void* arg, u32 mask, void* arg2, u32 kind);
+    bool (*vf_0x200)(UnkProbeMovement_ldf34c8* self, base::math::CVector3D* pos, void* arg, u32 mask, void* arg2, u32 kind);
     void* pad_0x208[0x14];
     UnkProbeBody_ldf34c8* (*vf_0x2a8)(UnkProbeMovement_ldf34c8* self);
 };
@@ -44,10 +44,10 @@ struct UnkProbeMovement_ldf34c8 {
     u8 pad_0x8[0x3c8];
     u32 mask;  // 0x3d0
 
-    UnkVec3f Ground(const UnkVec3f& from, f32 distance, bool* hit, void* arg) {
+    base::math::CVector3D Ground(const base::math::CVector3D& from, f32 distance, bool* hit, void* arg) {
         return vtbl->vf_0x198(this, &from, distance, hit, arg);
     }
-    bool Fits(UnkVec3f* pos, void* arg, u32 mask_, void* arg2, u32 kind) {
+    bool Fits(base::math::CVector3D* pos, void* arg, u32 mask_, void* arg2, u32 kind) {
         return vtbl->vf_0x200(this, pos, arg, mask_, arg2, kind);
     }
     UnkProbeBody_ldf34c8* Body() { return vtbl->vf_0x2a8(this); }
@@ -90,7 +90,7 @@ struct UnkProbeActor_ldf34c8 {
     u8 pad_0x388[0x4];
     f32 field_0x38c;
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
 };
 static_assert(__builtin_offsetof(UnkProbeActor_ldf34c8, field_0x2a0) == 0x2a0, "layout");
 static_assert(__builtin_offsetof(UnkProbeActor_ldf34c8, field_0x38c) == 0x38c, "layout");
@@ -114,16 +114,16 @@ static inline UnkProbeActor_ldf34c8* TargetOf(UnkProbeHandle_ldf34c8* handle) {
     return handle ? handle->target : nullptr;
 }
 
-static inline UnkVec3f operator+(const UnkMorphVec3& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::CVector3D operator+(const UnkMorphVec3& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-static inline UnkVec3f operator+(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::CVector3D operator+(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
 
 // Moves `pos` by a movement's offset, in place.
-static inline void MoveBy(UnkVec3f& pos, const UnkMorphVec3& by) {
+static inline void MoveBy(base::math::CVector3D& pos, const UnkMorphVec3& by) {
     pos.x = by.x + pos.x;
     pos.y = by.y + pos.y;
     pos.z = by.z + pos.z;
@@ -131,7 +131,7 @@ static inline void MoveBy(UnkVec3f& pos, const UnkMorphVec3& by) {
 
 bool fn_7100df34c8(UnkGameManager* manager, void* a, void* b, void* c, void* d, bool retry, bool offset) {
     auto* self = reinterpret_cast<UnkProbeManager_ldf34c8*>(manager);
-    UnkVec3f* out_position = static_cast<UnkVec3f*>(a);
+    base::math::CVector3D* out_position = static_cast<base::math::CVector3D*>(a);
     bool* out_on_ground = static_cast<bool*>(b);
     bool* out_snapped = static_cast<bool*>(c);
     bool* out_raised = static_cast<bool*>(d);
@@ -154,7 +154,7 @@ bool fn_7100df34c8(UnkGameManager* manager, void* a, void* b, void* c, void* d, 
             return false;
     }
 
-    UnkVec3f pos;
+    base::math::CVector3D pos;
     pos = player->Position();
     bool grounded = player_move->field_0x3a8;
     if (grounded || offset)
@@ -164,7 +164,7 @@ bool fn_7100df34c8(UnkGameManager* manager, void* a, void* b, void* c, void* d, 
         fn_71008640a4(current->field_0x2a0, &g_unk_71727bee20);
 
     bool hit;
-    UnkVec3f ground = move->Ground(pos + UnkVec3f(0.0f, 5.0f, 0.0f), 5.0f - move->Bounds().min.y, &hit, nullptr);
+    base::math::CVector3D ground = move->Ground(pos + base::math::CVector3D(0.0f, 5.0f, 0.0f), 5.0f - move->Bounds().min.y, &hit, nullptr);
     bool raised;
     bool snapped;
     bool on_ground;
@@ -176,7 +176,7 @@ bool fn_7100df34c8(UnkGameManager* manager, void* a, void* b, void* c, void* d, 
         // Settle on the ground found, moving `pos` there.
         UnkCharacterMovement* body = reinterpret_cast<UnkCharacterMovement*>(move->Body());
         u32 mask = move->mask;
-        UnkVec3f down(0.0f, -1.0f, 0.0f);
+        base::math::CVector3D down(0.0f, -1.0f, 0.0f);
         snapped = fn_7100977e50(body, -0.3f, 20.0f, 3.4028235e38f, 0.0f, mask,
                                 reinterpret_cast<const base::math::CVector3D*>(&pos),
                                 reinterpret_cast<base::math::CVector3D*>(&ground), nullptr,
@@ -201,11 +201,11 @@ bool fn_7100df34c8(UnkGameManager* manager, void* a, void* b, void* c, void* d, 
         pos = player->Position();
         if (player_move->field_0x3a8)
             MoveBy(pos, fn_7100943118(reinterpret_cast<UnkMorphMovement*>(player_move), true));
-        ground = move->Ground(pos + UnkVec3f(0.0f, 5.0f, 0.0f), current->field_0x38c + 5.0f, &hit, nullptr);
+        ground = move->Ground(pos + base::math::CVector3D(0.0f, 5.0f, 0.0f), current->field_0x38c + 5.0f, &hit, nullptr);
         if (hit) {
             UnkCharacterMovement* body = reinterpret_cast<UnkCharacterMovement*>(move->Body());
             u32 mask = move->mask;
-            UnkVec3f down(0.0f, -1.0f, 0.0f);
+            base::math::CVector3D down(0.0f, -1.0f, 0.0f);
             snapped = fn_7100977e50(body, -0.3f, 20.0f, 3.4028235e38f, 0.0f, mask,
                                     reinterpret_cast<const base::math::CVector3D*>(&pos),
                                     reinterpret_cast<base::math::CVector3D*>(&ground), nullptr,

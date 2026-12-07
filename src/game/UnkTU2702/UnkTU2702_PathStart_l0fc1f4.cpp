@@ -27,15 +27,15 @@ static inline const base::math::CVector2D& Pt(const CVector3D* p) {
     return *reinterpret_cast<const base::math::CVector2D*>(p);
 }
 
-UnkVec3f fn_71010fc1f4(base::reflection::ReflectedObject* component) {
+base::math::CVector3D fn_71010fc1f4(base::reflection::ReflectedObject* component) {
     UnkPathSelf_l0fc1f4* self = reinterpret_cast<UnkPathSelf_l0fc1f4*>(component);
     u32 count = self->count;
     bool open = self->closed == 0;
     if (count == ((count != 0) & open))
-        return UnkVec3f(0.0f, 0.0f, 0.0f);
+        return base::math::CVector3D(0.0f, 0.0f, 0.0f);
     CVector3D* points = self->points;
     UnkSegment2D seg(Pt(points), Pt(count == 1 ? points : points + 1));
-    UnkVec3f result;
+    base::math::CVector3D result;
     result.z = self->owner->field_0x64;
     result.x = seg.start.x;
     result.y = seg.start.y;

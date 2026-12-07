@@ -16,12 +16,12 @@ static inline f32 SnapNearAxis(f32 d) {
     return (d < 0.995f && d > -0.995f) ? 0.0f : d;
 }
 
-UnkVec3f fn_710094aab8(UnkMorphBall_aab8* self, const UnkVec3f& dir) {
+base::math::CVector3D fn_710094aab8(UnkMorphBall_aab8* self, const base::math::CVector3D& dir) {
     const f32 kDiagonal = 0x1.6a0358p-1f;  // about 1/sqrt(2)
-    const UnkVec3f up(0.0f, 1.0f, 0.0f);
-    const UnkVec3f right(1.0f, 0.0f, 0.0f);
-    const UnkVec3f diagonal(kDiagonal, kDiagonal, 0.0f);
-    const UnkVec3f antidiagonal(-kDiagonal, kDiagonal, 0.0f);
+    const base::math::CVector3D up(0.0f, 1.0f, 0.0f);
+    const base::math::CVector3D right(1.0f, 0.0f, 0.0f);
+    const base::math::CVector3D diagonal(kDiagonal, kDiagonal, 0.0f);
+    const base::math::CVector3D antidiagonal(-kDiagonal, kDiagonal, 0.0f);
 
     f32 dot_up = SnapNearAxis(Dot(dir, up));
     f32 dot_right = SnapNearAxis(Dot(dir, right));

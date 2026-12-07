@@ -26,7 +26,7 @@ struct UnkSetRotationAction_b49 {
 };
 
 u32 CSetRotationAction_ApplyFlaggedAnglesToOwner(UnkSetRotationAction_b49* self) {
-    UnkVec3f angle = self->owner->transform.GetAngle();
+    base::math::CVector3D angle = self->owner->transform.GetAngle();
     if (self->set_x)
         angle.x = self->x;
     if (self->set_y)

@@ -7,16 +7,16 @@
 #include "game/UnkXformNode.h"
 #include "types.h"
 
-using UnkPoints_l122b2c = base::global::CRntVector<UnkVec3f>;
+using UnkPoints_l122b2c = base::global::CRntVector<base::math::CVector3D>;
 
 // Allocates new_capacity points and copies the points over, freeing the old array.
-static inline UnkVec3f* MoveTo(UnkPoints_l122b2c* v, u32 new_capacity) {
-    UnkVec3f* p = static_cast<UnkVec3f*>(v->allocator->Allocate((u64)new_capacity * sizeof(UnkVec3f), 8, v->flags));
+static inline base::math::CVector3D* MoveTo(UnkPoints_l122b2c* v, u32 new_capacity) {
+    base::math::CVector3D* p = static_cast<base::math::CVector3D*>(v->allocator->Allocate((u64)new_capacity * sizeof(base::math::CVector3D), 8, v->flags));
     if (v->data) {
-        UnkVec3f* src = v->data;
-        UnkVec3f* dst = p;
+        base::math::CVector3D* src = v->data;
+        base::math::CVector3D* dst = p;
         for (u32 i = 0; i < v->count; ++i, ++dst, ++src)
-            new (dst) UnkVec3f(*src);
+            new (dst) base::math::CVector3D(*src);
         v->allocator->Free(v->data);
     }
     return p;
@@ -24,11 +24,11 @@ static inline UnkVec3f* MoveTo(UnkPoints_l122b2c* v, u32 new_capacity) {
 
 void fn_7100122b2c(UnkInsertTarget* self, const UnkArgObj* point, u32 index) {
     UnkPoints_l122b2c* v = reinterpret_cast<UnkPoints_l122b2c*>(self);
-    const UnkVec3f& value = *reinterpret_cast<const UnkVec3f*>(point);
+    const base::math::CVector3D& value = *reinterpret_cast<const base::math::CVector3D*>(point);
     u32 cap = v->capacity;
     u32 n = v->count;
     if (n == index) {
-        UnkVec3f* p;
+        base::math::CVector3D* p;
         u32 new_capacity = cap;
         if (cap <= n && v->step != 0)
             new_capacity = v->GrownCapacity(index);
@@ -43,24 +43,24 @@ void fn_7100122b2c(UnkInsertTarget* self, const UnkArgObj* point, u32 index) {
         } else {
             p = v->data;
         }
-        new (&p[index]) UnkVec3f(value);
+        new (&p[index]) base::math::CVector3D(value);
     } else {
         if (cap <= n && v->step != 0) {
             u32 grown = v->GrownCapacity(n);
             if (cap < grown) {
-                UnkVec3f* q = MoveTo(v, grown);
+                base::math::CVector3D* q = MoveTo(v, grown);
                 v->data = q;
                 v->capacity = grown;
                 n = v->count;
             }
         }
         for (u32 i = n - 1; i >= index; --i) {
-            UnkVec3f* q = &v->data[i];
-            new (q + 1) UnkVec3f(*q);
+            base::math::CVector3D* q = &v->data[i];
+            new (q + 1) base::math::CVector3D(*q);
             if (i == 0)
                 break;
         }
-        new (&v->data[index]) UnkVec3f(value);
+        new (&v->data[index]) base::math::CVector3D(value);
     }
     ++v->count;
 }

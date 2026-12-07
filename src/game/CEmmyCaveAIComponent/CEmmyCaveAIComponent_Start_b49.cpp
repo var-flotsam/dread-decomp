@@ -40,7 +40,7 @@ void fn_71004f0c90(UnkEmmyCaveAIStart_b49* self) {
     self->field_0x29f24 = true;
     fn_710055b1e8(self);
     UnkEmmyCaveOwner_b49* owner = self->owner;
-    owner->transform.SetAngle(UnkVec3f(0.0f, -1.57f, 0.0f));
+    owner->transform.SetAngle(base::math::CVector3D(0.0f, -1.57f, 0.0f));
     s32 mode = 2;
     owner->vf_0x118(&owner->transform, &mode);
     owner->field_0x3c0 = true;

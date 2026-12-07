@@ -17,10 +17,10 @@ struct UnkShakePos_ovb0108;
 f32 fn_71010f3f20(UnkCameraShake_ovb0108* self, const UnkShakePos_ovb0108* pos, f32 scale);
 
 // As src/game/CCharClassDropItemEvent/CCharClassDropItemEvent_drop_ovo0311.cpp declares it.
-UnkVec3f fn_710007a450(void* xform, const UnkVec3f* v);
+base::math::CVector3D fn_710007a450(void* xform, const base::math::CVector3D* v);
 
 struct UnkRotationShake_l0f323c;
-void fn_71010f3eb0(UnkRotationShake_l0f323c* self, void* camera, UnkVec3f* pos, UnkVec3f* target, void* arg4,
+void fn_71010f3eb0(UnkRotationShake_l0f323c* self, void* camera, base::math::CVector3D* pos, base::math::CVector3D* target, void* arg4,
                    void* arg5, f32 dt);
 
 struct UnkRotationShake_l0f323c {
@@ -44,16 +44,16 @@ static inline f32 Saturate(f32 t) {
 }
 
 // `v` turned by the angles.
-inline UnkVec3f Rotate(const UnkVec3f& v, const UnkVec3f& angles) {
-    return fn_710007a450(const_cast<UnkVec3f*>(&v), &angles);
+inline base::math::CVector3D Rotate(const base::math::CVector3D& v, const base::math::CVector3D& angles) {
+    return fn_710007a450(const_cast<base::math::CVector3D*>(&v), &angles);
 }
 
 // fn_710007a7f0 reads its argument in place (it is passed by address): the angles of `dir` without a copy.
-using UnkAnglesFn_l0f323c = UnkVec3f (*)(const UnkVec3f& dir);
+using UnkAnglesFn_l0f323c = base::math::CVector3D (*)(const base::math::CVector3D& dir);
 
 static const f32 kDegToRad = 0.017453292f;
 
-void fn_71010f323c(UnkRotationShake_l0f323c* self, void* camera, UnkVec3f* pos, UnkVec3f* rot, void* arg4,
+void fn_71010f323c(UnkRotationShake_l0f323c* self, void* camera, base::math::CVector3D* pos, base::math::CVector3D* rot, void* arg4,
                    void* arg5, f32 dt) {
     if (!self->finished) {
         f32 weight = 1.0f;
@@ -73,9 +73,9 @@ void fn_71010f323c(UnkRotationShake_l0f323c* self, void* camera, UnkVec3f* pos, 
             f32 sx = scale * nx;
             f32 sy = scale * ny;
             f32 sz = scale * nz;
-            UnkVec3f angles = reinterpret_cast<UnkAnglesFn_l0f323c>(fn_710007a7f0)(*rot);
-            UnkVec3f v = Rotate(UnkVec3f(0.0f, 0.0f, 1.0f),
-                                UnkVec3f(sx * -kDegToRad, sy * -kDegToRad, sz * kDegToRad));
+            base::math::CVector3D angles = reinterpret_cast<UnkAnglesFn_l0f323c>(fn_710007a7f0)(*rot);
+            base::math::CVector3D v = Rotate(base::math::CVector3D(0.0f, 0.0f, 1.0f),
+                                base::math::CVector3D(sx * -kDegToRad, sy * -kDegToRad, sz * kDegToRad));
             v = Rotate(v, angles);
             if (self->keep_distance && fn_7100dec788(g_unk_7101d47310)) {
                 f32 dx = 0.0f - pos->x;

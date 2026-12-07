@@ -40,8 +40,8 @@ struct UnkHomingMovement2_ovb0050 {
     u8 pad_0x5e0[8];
     f32 offset[3];  // 0x5e8
 
-    UnkVec3f vf_0x370() {
-        return reinterpret_cast<UnkVec3f (*)(UnkHomingMovement2_ovb0050*)>(vtable[0x370 / 8])(this);
+    base::math::CVector3D vf_0x370() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkHomingMovement2_ovb0050*)>(vtable[0x370 / 8])(this);
     }
 };
 
@@ -50,7 +50,7 @@ struct UnkChargeComponent;
 void CHomingMovement_UpdateDirectionToTarget(UnkHomingMovement2_ovb0050* self, f32 dt) {
     fn_7100ac40fc(reinterpret_cast<UnkChargeComponent*>(self), dt);
     if (self->target && self->target->target) {
-        UnkVec3f p = self->vf_0x370();
+        base::math::CVector3D p = self->vf_0x370();
         f32 ax = p.x + self->offset[0];
         f32 ay = p.y + self->offset[1];
         f32 az = p.z + self->offset[2];

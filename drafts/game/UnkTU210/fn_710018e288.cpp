@@ -101,7 +101,7 @@ inline CVector2D TexCoord_l18e288(f32 u, f32 v, const CVector2D& pivot, const CV
     return uv;
 }
 
-void fn_710018e288(UnkEmitter_l18e288* self, const UnkVec3f& dir) {
+void fn_710018e288(UnkEmitter_l18e288* self, const base::math::CVector3D& dir) {
     UnkQuad_l18e288* quads = (UnkQuad_l18e288*)g_unk_716e34c3d0;
     CVector3D side;
     side.x = 0.0f;
@@ -114,7 +114,7 @@ void fn_710018e288(UnkEmitter_l18e288* self, const UnkVec3f& dir) {
     s32 flags = self->sizeFlags;
     f32 scaleX = self->scaleX;
     f32 scaleY = self->scaleY;
-    UnkVec3f up = dir;
+    base::math::CVector3D up = dir;
     if (!self->field_0x43a) {
         up = TransformDirectionByMatrix3x3(self->field_0x3f0, up);
         f32 inv = 1.0f / (sqrtf(up.x * up.x + up.y * up.y + up.z * up.z) + 0.0001f);

@@ -40,9 +40,9 @@ struct UnkCollisionHit_l30d464 {
     UnkHitRef_l30d464 object;
     UnkHitRef_l30d464 field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;
+    base::math::CVector3D point;
+    base::math::CVector3D field_0x20;
+    base::math::CVector3D normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -55,11 +55,11 @@ struct UnkCollisionHit_l30d464 {
 struct UnkRay_l30d464 {
     bool field_0x0;
     u8 pad_0x1[0x7];
-    UnkVec3f origin;       // 0x8
-    const UnkVec3f* dir;   // 0x18
+    base::math::CVector3D origin;       // 0x8
+    const base::math::CVector3D* dir;   // 0x18
     u32 mask;              // 0x20
 
-    UnkRay_l30d464(const UnkVec3f& o, const UnkVec3f* d) : field_0x0(false), origin(o), dir(d), mask(0x20000000) {}
+    UnkRay_l30d464(const base::math::CVector3D& o, const base::math::CVector3D* d) : field_0x0(false), origin(o), dir(d), mask(0x20000000) {}
 };
 
 // The query (vtable g_unk_7101a22d68): its nearest hit and the ray it was cast along.
@@ -69,7 +69,7 @@ struct UnkRayQuery_l30d464 {
     UnkRay_l30d464 ray;           // 0x50
     UnkRay_l30d464 field_0x78;
 
-    UnkRayQuery_l30d464(const UnkVec3f& from, const UnkVec3f* dir) : ray(from, dir), field_0x78(from, dir) {
+    UnkRayQuery_l30d464(const base::math::CVector3D& from, const base::math::CVector3D* dir) : ray(from, dir), field_0x78(from, dir) {
         vtable = g_unk_7101a22d68 + 2;
     }
     ~UnkRayQuery_l30d464() { vtable = g_unk_7101a20ed8 + 2; }
@@ -109,18 +109,18 @@ static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     return !(v < lo) ? v : lo;
 }
 
-bool fn_710030d464(void* self, UnkShape* shape, const UnkVec3f* from, const UnkVec3f* dir, f32* distance) {
+bool fn_710030d464(void* self, UnkShape* shape, const base::math::CVector3D* from, const base::math::CVector3D* dir, f32* distance) {
     UnkGameManagerSub_0x608* sub = g_unk_7101d47310->field_0x608;
     UnkTree* tree = sub ? static_cast<UnkTree*>(sub->field_0x820) : nullptr;
-    UnkVec3f back = -*dir;
+    base::math::CVector3D back = -*dir;
     UnkRayQuery_l30d464 query(*from, &back);
     const UnkMtx44* identity = reinterpret_cast<const UnkMtx44*>(&g_unk_7101a1a680);
     bool nearer = false;
     if (QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x409, shape, identity, &query, 0) ||
         QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x10000, shape, identity, &query, 1)) {
-        UnkVec3f delta = query.hit.point - *from;
-        UnkVec3f forward = Normalized(*dir);
-        UnkVec3f toward = Normalized(delta);
+        base::math::CVector3D delta = query.hit.point - *from;
+        base::math::CVector3D forward = Normalized(*dir);
+        base::math::CVector3D toward = Normalized(delta);
         f32 angle = acosf(Clamp(Dot(forward, toward), -1.0f, 1.0f));
         f32 along = Length(delta) * cosf(angle);
         u32 flags = query.hit.flags;

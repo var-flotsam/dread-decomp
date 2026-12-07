@@ -152,7 +152,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
     }
     {
         UnkSonarActor_l335b58* actor = self->owner->actor;
-        UnkVec3f actor_position(actor->x, actor->y, actor->z);
+        base::math::CVector3D actor_position(actor->x, actor->y, actor->z);
         fn_710007b444(&self->position, reinterpret_cast<const UnkVec3*>(&actor_position));
     }
 
@@ -176,7 +176,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
             fn_7100145e94(reinterpret_cast<UnkSwitchObject*>(model), false);
         } else {
             {
-                UnkVec3f at;
+                base::math::CVector3D at;
                 at.x = self->last_position.x;
                 at.y = self->last_position.y;
                 at.z = 0.0f;
@@ -184,7 +184,7 @@ void fn_7100335b58(UnkAbilitySonar_l335b58* self, f32 dt) {
             }
             f32 scale = self->radius * 0.01f;
             UnkXformNode* node = &self->model->node;
-            UnkVec3f scales(scale, scale, scale);
+            base::math::CVector3D scales(scale, scale, scale);
             fn_7100207be8(node, &scales);
         }
     }

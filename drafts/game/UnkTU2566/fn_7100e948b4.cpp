@@ -203,7 +203,7 @@ UnkMinimapRect fn_7100e948b4(UnkMinimapOwner* self, bool flag) {
     f32 height = size.y * self->size.y / screen_h;
 
     CVector2D center;
-    UnkVec3f pos = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->camera->field_0x20));
+    base::math::CVector3D pos = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->camera->field_0x20));
     fn_710007b430(&center, reinterpret_cast<const CVector3D*>(&pos));
     if (!flag) {
         center.x -= self->offset.x;

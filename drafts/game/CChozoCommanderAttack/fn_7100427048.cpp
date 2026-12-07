@@ -70,9 +70,9 @@ struct UnkCollisionHit_l427048 {
     UnkHitRef_l427048 object;
     UnkHitRef_l427048 field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f field_0x20;
-    UnkVec3f normal;
+    base::math::CVector3D point;
+    base::math::CVector3D field_0x20;
+    base::math::CVector3D normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -109,14 +109,14 @@ struct UnkBeamQuery_l427048 {
     UnkCollisionHit_l427048 hit;
     bool field_0x50;
     u32 field_0x54;
-    UnkVec3f origin;  // 0x58
+    base::math::CVector3D origin;  // 0x58
     u64 field_0x68;
     bool field_0x70;
     u32 field_0x74;
-    UnkVec3f field_0x78;
+    base::math::CVector3D field_0x78;
     u64 field_0x88;
 
-    explicit UnkBeamQuery_l427048(const UnkVec3f& o) : origin(o), field_0x78(o) {
+    explicit UnkBeamQuery_l427048(const base::math::CVector3D& o) : origin(o), field_0x78(o) {
         vtable = g_unk_7101a23e70 + 2;
         field_0x50 = false;
         field_0x68 = 0;
@@ -140,7 +140,7 @@ struct UnkBeam_l427048 {
     virtual void vf_0x8();
     virtual void vf_0x10();
     virtual void vf_0x18();
-    virtual void SetScale(const UnkVec3f* scale);  // 0x20
+    virtual void SetScale(const base::math::CVector3D* scale);  // 0x20
     void SetTarget(u32 slot, void* target, bool flag) {
         reinterpret_cast<void (*)(UnkBeam_l427048*, u32, void*, bool)>((*reinterpret_cast<void***>(this))[0xe0 / 8])(
             this, slot, target, flag);
@@ -179,12 +179,12 @@ void fn_7100427048(UnkCommanderAttack_l427048* self, f32 unused, f32 width, void
     node.m[5] = 1.0f;
     node.m[0] = 1.0f;
     FindNode(model, *reinterpret_cast<const CStrId*>(GameManagerIdTable().pad_0xd48 + 0x10), &node);
-    UnkVec3f facing(node.m[0], node.m[4], 0.0f);
-    UnkVec3f position(node.m[3], node.m[7], node.m[11]);
-    UnkVec3f start = position;
+    base::math::CVector3D facing(node.m[0], node.m[4], 0.0f);
+    base::math::CVector3D position(node.m[3], node.m[7], node.m[11]);
+    base::math::CVector3D start = position;
     f32 inv = InvLengthEps(facing);
 
-    UnkVec3f end(facing.x * inv * 5000.0f + start.x, facing.y * inv * 5000.0f + start.y,
+    base::math::CVector3D end(facing.x * inv * 5000.0f + start.x, facing.y * inv * 5000.0f + start.y,
                  facing.z * inv * 5000.0f + start.z);
     UnkBeamSegment_l427048 segment;
     segment.start_x = start.x;
@@ -202,11 +202,11 @@ void fn_7100427048(UnkCommanderAttack_l427048* self, f32 unused, f32 width, void
     }
 
     f32 length = Distance(end, start);
-    UnkVec3f direction = Normalized(end - position);
+    base::math::CVector3D direction = Normalized(end - position);
     fn_7100145f28(reinterpret_cast<UnkSwitchObject*>(self->beam), &position);
-    UnkVec3f angles(0.0f, 0.0f, atan2f(direction.y, direction.x));
+    base::math::CVector3D angles(0.0f, 0.0f, atan2f(direction.y, direction.x));
     fn_7100145f3c(reinterpret_cast<UnkSwitchObject*>(self->beam), &angles);
-    UnkVec3f scale(length * 0.999f, width, width);
+    base::math::CVector3D scale(length * 0.999f, width, width);
     self->beam->SetScale(&scale);
     self->beam->SetTarget(0, first, true);
     self->beam->SetTarget(2, second, true);

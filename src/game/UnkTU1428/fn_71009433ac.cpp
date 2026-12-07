@@ -36,9 +36,9 @@ struct UnkRollHit_l9433ac {
     UnkRollLink_l9433ac* link;
     void* field_0x8;
     s32 id;
-    UnkVec3f point;
-    UnkVec3f tangent;
-    UnkVec3f normal;
+    base::math::CVector3D point;
+    base::math::CVector3D tangent;
+    base::math::CVector3D normal;
     u32 field_0x38;
     u32 flags;
     u32 field_0x40;
@@ -54,9 +54,9 @@ struct UnkRollOwner_l9433ac {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
-    void vf_0xd0(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkRollOwner_l9433ac*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
+    void vf_0xd0(const base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkRollOwner_l9433ac*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 
@@ -72,8 +72,8 @@ struct UnkRollBall_l9433ac {
 };
 static_assert(__builtin_offsetof(UnkRollBall_l9433ac, angle) == 0x6f8, "layout");
 
-static inline UnkVec3f Translation(const UnkMatrix44& m) {
-    return UnkVec3f(m.m[3], m.m[7], m.m[11]);
+static inline base::math::CVector3D Translation(const UnkMatrix44& m) {
+    return base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
 }
 
 static inline UnkRollShape_l9433ac* AsCircle(UnkRollShape_l9433ac* shape) {
@@ -89,9 +89,9 @@ f32 fn_71009433ac(UnkRollBall_l9433ac* self) {
         f32 turn = angle - self->angle;
         self->angle = angle;
 
-        UnkVec3f pos = self->owner->Position();
-        UnkVec3f offset = pos - Translation(m);
-        UnkVec3f dir = offset * (1.0f / (Length(offset) + 0.0001f));
+        base::math::CVector3D pos = self->owner->Position();
+        base::math::CVector3D offset = pos - Translation(m);
+        base::math::CVector3D dir = offset * (1.0f / (Length(offset) + 0.0001f));
         f32 around = turn + atan2f(dir.y, dir.x);
         f32 c = cosf(around);
         f32 s = sinf(around);
@@ -100,11 +100,11 @@ f32 fn_71009433ac(UnkRollBall_l9433ac* self) {
         UnkRollShape_l9433ac* own = AsCircle(
             reinterpret_cast<UnkRollCollider_l9433ac*>(fn_7100976588(reinterpret_cast<UnkFlagged*>(self)))->shape);
         if (circle && own) {
-            UnkVec3f normal(c, s, 0.0f);
+            base::math::CVector3D normal(c, s, 0.0f);
             pos = Translation(m) + normal * (circle->radius + own->radius);
             self->owner->vf_0xd0(&pos, true);
 
-            UnkVec3f point = Translation(m) + normal * circle->radius;
+            base::math::CVector3D point = Translation(m) + normal * circle->radius;
             UnkRollHit_l9433ac& hit = self->contact;
             hit.id = -1;
             hit.point = point;

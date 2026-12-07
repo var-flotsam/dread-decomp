@@ -21,7 +21,7 @@ static_assert(__builtin_offsetof(UnkSphereOwner, source) == 0x78,
 // Moves the sphere to the source's centre and gives it the source's radius.
 void fn_71001bdc3c(UnkSphereOwner* self) {
     f32 radius;
-    UnkVec3f center(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D center(0.0f, 0.0f, 0.0f);
     radius = -1.0f;
     fn_710019fc40(self->source, &center, &radius);
     fn_7100216978(&self->sphere, &center);

@@ -29,8 +29,8 @@ base::reflection::refl_FindTyped<UnkRefl_fn_7100385cd8>(void*);
 struct UnkPathNode_l0fc864 {
     void** vtable;
 
-    const UnkVec3f* Position() {
-        return reinterpret_cast<const UnkVec3f* (*)(UnkPathNode_l0fc864*)>(vtable[0x18 / 8])(this);
+    const base::math::CVector3D* Position() {
+        return reinterpret_cast<const base::math::CVector3D* (*)(UnkPathNode_l0fc864*)>(vtable[0x18 / 8])(this);
     }
     s32 Count() { return reinterpret_cast<s32 (*)(UnkPathNode_l0fc864*)>(vtable[0x28 / 8])(this); }
     UnkPathNode_l0fc864* At(s32 i) {
@@ -84,24 +84,24 @@ struct UnkSelf_l0fc864 {
     }
 
     // The path's first point, at the owner's z.
-    UnkVec3f First() const {
+    base::math::CVector3D First() const {
         if (count == Open())
-            return UnkVec3f(0.0f, 0.0f, 0.0f);
+            return base::math::CVector3D(0.0f, 0.0f, 0.0f);
         UnkSegment2D seg(*reinterpret_cast<const CVector2D*>(points),
                          *reinterpret_cast<const CVector2D*>(count == 1 ? points : points + 1));
         f32 z = owner->z;
-        return UnkVec3f(seg.start.x, seg.start.y, z);
+        return base::math::CVector3D(seg.start.x, seg.start.y, z);
     }
 
     // The end of the path's last segment, at the owner's z.
-    UnkVec3f Last() const {
+    base::math::CVector3D Last() const {
         u32 n = count - Open();
         if (n == 0)
-            return UnkVec3f(0.0f, 0.0f, 0.0f);
+            return base::math::CVector3D(0.0f, 0.0f, 0.0f);
         UnkSegment2D seg(*reinterpret_cast<const CVector2D*>(&points[n - 1]),
                          *reinterpret_cast<const CVector2D*>(Open() ? &points[n] : &points[0]));
         f32 z = owner->z;
-        return UnkVec3f(seg.end.x, seg.end.y, z);
+        return base::math::CVector3D(seg.end.x, seg.end.y, z);
     }
 };
 static_assert(__builtin_offsetof(UnkSelf_l0fc864, logic_path_state) == 0x1380, "UnkSelf_l0fc864 layout");
@@ -121,8 +121,8 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
                    UnkBigFistLimit_ovb0050* max_arg) {
     UnkSelf_l0fc864* self = reinterpret_cast<UnkSelf_l0fc864*>(ai);
     UnkKind_l0fc864* kind = reinterpret_cast<UnkKind_l0fc864*>(kind_arg);
-    UnkVec3f* min = reinterpret_cast<UnkVec3f*>(min_arg);
-    UnkVec3f* max = reinterpret_cast<UnkVec3f*>(max_arg);
+    base::math::CVector3D* min = reinterpret_cast<base::math::CVector3D*>(min_arg);
+    base::math::CVector3D* max = reinterpret_cast<base::math::CVector3D*>(max_arg);
 
     u32 n = self->count - self->Open();
     if (n == 0) {
@@ -158,7 +158,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
         *min = *first->Position();
         *max = *last->Position();
         if (min->x > max->x) {
-            UnkVec3f t = *min;
+            base::math::CVector3D t = *min;
             *min = *max;
             *max = t;
         }
@@ -182,7 +182,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
             CVector2D origin = seg.start;
             CVector2D dir = seg.end - seg.start;
             NormalizeRecip(dir);
-            *min = UnkVec3f(origin.x + left * dir.x, origin.y + left * dir.y, 0.0f);
+            *min = base::math::CVector3D(origin.x + left * dir.x, origin.y + left * dir.y, 0.0f);
             break;
         }
     }
@@ -199,7 +199,7 @@ bool fn_71010fc864(UnkBigFistAI3_ovb0050* ai, UnkBigFistKind_ovb0050* kind_arg, 
             CVector2D origin = seg.end;
             CVector2D dir = seg.end - seg.start;
             NormalizeRecip(dir);
-            *max = UnkVec3f(origin.x - dir.x * left, origin.y - dir.y * left, 0.0f);
+            *max = base::math::CVector3D(origin.x - dir.x * left, origin.y - dir.y * left, 0.0f);
             break;
         }
     }

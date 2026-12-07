@@ -110,7 +110,7 @@ struct UnkWaterPoolComponent_b0086 {
     virtual void vf_0x160();
     virtual void vf_0x168();
     virtual void vf_0x170();
-    virtual UnkVec3f vf_0x178();
+    virtual base::math::CVector3D vf_0x178();
     u8 pad_0x8[0x28];
     void* field_0x30;
     u8 pad_0x38[0xc88 - 0x38];

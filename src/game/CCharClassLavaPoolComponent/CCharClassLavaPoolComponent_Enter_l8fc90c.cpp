@@ -18,12 +18,12 @@ using base::global::StringPoolEntry;
 using base::global::StringPool;
 using base::reflection::ReflectedObject;
 
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 
 // As src/game/CCharClassLiquidPoolComponent/CCharClassLiquidPoolComponent_Pool_ovb0075.cpp defines it.
 struct UnkLiquidPoolEnter_ovb0075;
 struct UnkLiquidPoolActor_ovb0075;
-void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const UnkVec3f* pos);
+void fn_7100901dd4(UnkLiquidPoolEnter_ovb0075* self, UnkLiquidPoolActor_ovb0075* actor, const base::math::CVector3D* pos);
 
 void fn_7100f0ecf4(void* info, const CStrId* id);
 
@@ -85,7 +85,7 @@ static inline UnkLavaPoolCharClass_l8fc90c* CharClass(ReflectedObject* obj) {
                                                          : nullptr;
 }
 
-void fn_71008fc90c(UnkLavaPoolEnter_l8fc90c* self, UnkLavaPoolActor_l8fc90c* actor, const UnkVec3f* pos) {
+void fn_71008fc90c(UnkLavaPoolEnter_l8fc90c* self, UnkLavaPoolActor_l8fc90c* actor, const base::math::CVector3D* pos) {
     fn_7100901dd4(reinterpret_cast<UnkLiquidPoolEnter_ovb0075*>(self),
                   reinterpret_cast<UnkLiquidPoolActor_ovb0075*>(actor), pos);
     if (!fn_7100df5c38(g_unk_7101d47310, actor))

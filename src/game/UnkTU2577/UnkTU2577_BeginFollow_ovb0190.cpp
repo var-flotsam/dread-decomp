@@ -47,9 +47,9 @@ static_assert(__builtin_offsetof(UnkFollowPlayer_b190, abilities) == 0x2e0, "lay
 
 struct UnkSubAreaMgr_b190_ovb0190 {
     u8 pad_0x0[0x11c];
-    UnkVec3f field_0x11c;
-    UnkVec3f field_0x128;
-    UnkVec3f field_0x134;
+    base::math::CVector3D field_0x11c;
+    base::math::CVector3D field_0x128;
+    base::math::CVector3D field_0x134;
     u8 pad_0x140[4];
     u32 field_0x144;
     UnkFollowPlayer_b190* actor;  // 0x148
@@ -90,12 +90,12 @@ void fn_7100ee6ae4(UnkSubAreaMgr_b190_ovb0190* self) {
         if (movement && target && prev.data != cur.data) {
             void* holder = fn_7100defcec(g_unk_7101d47310);
             fn_7100eed9ec(holder, target);
-            UnkVec3f angle = player->xform.GetAngle();
+            base::math::CVector3D angle = player->xform.GetAngle();
             self->field_0x144 = *(a_u32*)&angle.y;
             f32 px = player->xform.m[0][3];
             f32 py = player->xform.m[1][3];
             f32 pz = player->xform.m[2][3];
-            const UnkVec3f* camera = static_cast<const UnkVec3f*>(fn_71010e537c(holder));
+            const base::math::CVector3D* camera = static_cast<const base::math::CVector3D*>(fn_71010e537c(holder));
             f32 dx = px - camera->x;
             f32 dy = py - camera->y;
             f32 dz = pz - camera->z;

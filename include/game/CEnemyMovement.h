@@ -15,4 +15,4 @@ bool fn_71010cab0c(void* movement);
 void fn_71010cb2f4(void* target, void* link);
 void fn_71010cc214(UnkEffectSink* sink, u32 mode);
 u32 fn_71010cc38c(void*);
-UnkVec3f fn_71010c9ad0(UnkEnemyMovement_A5* self);
+base::math::CVector3D fn_71010c9ad0(UnkEnemyMovement_A5* self);

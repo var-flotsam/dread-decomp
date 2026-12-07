@@ -467,7 +467,7 @@ void fn_7100e91d68(UnkMinimapOwner* self) {
         fn_7100e951d4(self, count, g_unk_71727cc99c, 0);
     }
     const UnkMinimapMap* map = self->map;
-    UnkVec3f pos = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->camera->field_0x20));
+    base::math::CVector3D pos = fn_7100206154(reinterpret_cast<UnkXformNode*>(self->camera->field_0x20));
     UnkMinimapCameraSub* sub = self->camera->field_0x130;
     f32 scale_y = sub->field_0xc4;
     f32 scale_x = sub->field_0xcc;

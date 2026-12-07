@@ -22,7 +22,7 @@ struct UnkAudioPlaceTarget_l71ddac {
 struct UnkAudioPlaceSound_l71ddac {
     CStrId name;  // 0x0
     u8 pad_0x8[0x30 - 0x8];
-    UnkVec3f position;  // 0x30
+    base::math::CVector3D position;  // 0x30
     u8 pad_0x3c[0x78 - 0x3c];
     UnkAudioPlaceTarget_l71ddac* target;  // 0x78: the sound's handle, current while target->id == id
     s64 id;                               // 0x80
@@ -75,7 +75,7 @@ void fn_710071ddac(UnkAudioPlaceComponent_l71ddac* self) {
     for (u32 left = self->count; left != 0; --left, ++it) {
         if (!it->restart)
             continue;
-        UnkVec3f point(0.0f, 0.0f, 0.0f);
+        base::math::CVector3D point(0.0f, 0.0f, 0.0f);
         void* target = self->owner->field_0x228;
         bool found = false;
         // The name gives a point of its own when it is set and is neither of two ids of the table.
@@ -88,7 +88,7 @@ void fn_710071ddac(UnkAudioPlaceComponent_l71ddac* self) {
             it->position = point;
         } else {
             UnkAudioPlaceOwner_l71ddac* owner = self->owner;
-            it->position = UnkVec3f(owner->x, owner->y, owner->z);
+            it->position = base::math::CVector3D(owner->x, owner->y, owner->z);
         }
         if (void* sound = it->Get())
             fn_7100105ebc(static_cast<char*>(sound), reinterpret_cast<char*>(&it->position));

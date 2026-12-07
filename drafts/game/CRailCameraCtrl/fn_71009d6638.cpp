@@ -24,8 +24,8 @@ struct UnkBreakableTarget {
 
 // A camera's position and the point it looks at.
 struct UnkCamPose_l9d6638 {
-    UnkVec3f pos;
-    UnkVec3f target;
+    base::math::CVector3D pos;
+    base::math::CVector3D target;
 };
 
 // What a rail node's entity says about its camera.
@@ -70,7 +70,7 @@ struct UnkRail_l9d6638 {
     }
 };
 
-void fn_7100c03dd0(UnkRail_l9d6638* rail, const UnkVec3f* pos, s32* index, f32* t, UnkVec3f* dir, void* extra);
+void fn_7100c03dd0(UnkRail_l9d6638* rail, const base::math::CVector3D* pos, s32* index, f32* t, base::math::CVector3D* dir, void* extra);
 
 struct UnkRailHolder_l9d6638 {
     u8 pad_0x0[0x10];
@@ -110,7 +110,7 @@ struct UnkRailCameraCtrl_l9d6638 {
 static_assert(__builtin_offsetof(UnkRailCameraCtrl_l9d6638, rail) == 0x2a0, "layout");
 static_assert(__builtin_offsetof(UnkRailCameraCtrl_l9d6638, pose_b) == 0x2e0, "layout");
 
-s32 fn_71009d6d2c(UnkRailCameraCtrl_l9d6638* self, UnkVec3f* dir, s32 index, f32 t, f32 dt);
+s32 fn_71009d6d2c(UnkRailCameraCtrl_l9d6638* self, base::math::CVector3D* dir, s32 index, f32 t, f32 dt);
 UnkCamPose_l9d6638 fn_71009d77cc(const UnkCamPose_l9d6638* a, const UnkCamPose_l9d6638* b, f32 t);
 
 static inline UnkRailCamDef_l9d6638* DefOf(UnkRailNode_l9d6638* node) {
@@ -167,8 +167,8 @@ void fn_71009d6638(UnkRailCameraCtrl_l9d6638* self, f32 dt, bool reset) {
     UnkRail_l9d6638* rail = self->rail->rail;
     s32 index = 0;
     f32 t = 0.0f;
-    UnkVec3f dir(0.0f, 0.0f, 0.0f);
-    UnkVec3f pos(player->transform[0][3], player->transform[1][3], player->transform[2][3]);
+    base::math::CVector3D dir(0.0f, 0.0f, 0.0f);
+    base::math::CVector3D pos(player->transform[0][3], player->transform[1][3], player->transform[2][3]);
     fn_7100c03dd0(rail, &pos, &index, &t, &dir, nullptr);
     s32 count = rail->Count();
     if (count > 3) {

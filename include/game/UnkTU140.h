@@ -16,6 +16,6 @@ struct UnkSceneObject;
 extern char g_unk_7101a1cbe8[];
 bool fn_710014826c(UnkSceneObject*, u32, u32, UnkColorArg_710050f26c, bool, f32);
 void* fn_7100149930(UnkRenderPool* pool, void* a, UnkSceneObject** out, base::global::CStrId* name);
-void fn_7100149460(UnkSceneObject* object, const UnkVec3f* position);
+void fn_7100149460(UnkSceneObject* object, const base::math::CVector3D* position);
 void fn_71001494f8(void* slot, u32 kind, u32 mode, base::global::CFilePathStrId* path, u32 flags);
 void fn_7100148190(UnkSceneObject* self, u32 kind, UnkTrailColor_ovb0137 color, bool flag, f32 a, f32 b, f32 c);

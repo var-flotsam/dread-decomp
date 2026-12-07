@@ -115,12 +115,12 @@ struct UnkShockWaveHit_ovb0123 {
         for (u32 i = 1; i < 13; i++)
             field_0x10[i] = 0;
     }
-    const UnkVec3f& Point() const { return *reinterpret_cast<const UnkVec3f*>(&field_0x10[1]); }
+    const base::math::CVector3D& Point() const { return *reinterpret_cast<const base::math::CVector3D*>(&field_0x10[1]); }
 };
 
 struct UnkShockWaveDef_ovb0123 {
     u8 pad_0x0[0x114];
-    UnkVec3f position;  // 0x114
+    base::math::CVector3D position;  // 0x114
     u8 pad_0x120[4];
     f32 distance;  // 0x124
     u8 pad_0x128[8];
@@ -136,8 +136,8 @@ struct UnkShockWaveOwner_ovb0123 {
     u8 pad_0x58[0xc];
     f32 z;  // 0x64
 
-    void vf_0xd0(const UnkVec3f* position, bool flag) {
-        reinterpret_cast<void (*)(UnkShockWaveOwner_ovb0123*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, position,
+    void vf_0xd0(const base::math::CVector3D* position, bool flag) {
+        reinterpret_cast<void (*)(UnkShockWaveOwner_ovb0123*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, position,
                                                                                                        flag);
     }
 };
@@ -178,8 +178,8 @@ struct UnkShockWave_ovb0123 {
     u8 pad_0x298[4];
     bool field_0x29c;
 
-    UnkVec3f vf_0x170() {
-        return reinterpret_cast<UnkVec3f (*)(UnkShockWave_ovb0123*)>(vtable[0x170 / 8])(this);
+    base::math::CVector3D vf_0x170() {
+        return reinterpret_cast<base::math::CVector3D (*)(UnkShockWave_ovb0123*)>(vtable[0x170 / 8])(this);
     }
 };
 static_assert(__builtin_offsetof(UnkShockWave_ovb0123, field_0x29c) == 0x29c, "layout");
@@ -190,11 +190,11 @@ void fn_71009f3f1c(UnkShockWave_ovb0123* self, UnkShockWaveDef_ovb0123* def) {
     self->speed = 0.0f;
     if (def->duration != 0.0f)
         self->speed = def->distance / def->duration;
-    UnkVec3f position = def->position;
+    base::math::CVector3D position = def->position;
     if (self->drop) {
         void* tree = g_unk_7101d47310->field_0x608->field_0x820;
         UnkShockWaveHit_ovb0123 hit;
-        UnkVec3f below(position.x, position.y + -1500.0f, position.z);
+        base::math::CVector3D below(position.x, position.y + -1500.0f, position.z);
         if (fn_7100d5b714(tree, 1, &position, &below, reinterpret_cast<UnkFloorRef_ovb0048*>(&hit), true, false,
                           0.1f))
             position = hit.Point();
@@ -205,7 +205,7 @@ void fn_71009f3f1c(UnkShockWave_ovb0123* self, UnkShockWaveDef_ovb0123* def) {
 }
 
 struct UnkEntityBounds;
-bool fn_7100126af0(const UnkVec3f* center, const UnkEntityBox* box, f32 radius);
+bool fn_7100126af0(const base::math::CVector3D* center, const UnkEntityBox* box, f32 radius);
 
 struct UnkShockWaveActor_ovb0123 {
     u8 pad_0x0[0x44];
@@ -234,7 +234,7 @@ struct UnkShockWaveHitTest_ovb0123 {
 };
 static_assert(__builtin_offsetof(UnkShockWaveHitTest_ovb0123, timer) == 0x298, "layout");
 
-bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner* actor, const UnkVec3f* direction, bool force) {
+bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner* actor, const base::math::CVector3D* direction, bool force) {
     bool listed;
     if (IsPlayer(actor))
         listed = self->list.IndexOf(fn_7100defcd4(g_unk_7101d47310)) >= 0 ||
@@ -245,9 +245,9 @@ bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner
         return false;
     const UnkShockWaveActor_ovb0123* a = reinterpret_cast<const UnkShockWaveActor_ovb0123*>(actor);
     if (self->arc < 6.2831855f) {
-        UnkVec3f p(a->x, a->y, a->z);
+        base::math::CVector3D p(a->x, a->y, a->z);
         const UnkShockWaveActor_ovb0123* o = self->owner;
-        UnkVec3f q(o->x, o->y, o->z);
+        base::math::CVector3D q(o->x, o->y, o->z);
         f32 dx = p.x - q.x;
         f32 dy = p.y - q.y;
         f32 dz = p.z - q.z;
@@ -261,6 +261,6 @@ bool CShockWaveComponent_CanHitActor(UnkShockWaveHitTest_ovb0123* self, UnkOwner
     }
     UnkEntityBox box = fn_7100d7bc70(reinterpret_cast<const UnkEntityBounds*>(actor));
     const UnkShockWaveActor_ovb0123* o = self->owner;
-    UnkVec3f center(o->x, o->y, o->z);
+    base::math::CVector3D center(o->x, o->y, o->z);
     return fn_7100126af0(&center, &box, self->radius);
 }

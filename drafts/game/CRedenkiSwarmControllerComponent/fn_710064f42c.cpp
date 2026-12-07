@@ -195,7 +195,7 @@ void fn_710064f42c(UnkDaivoFade_b0012* fade, UnkFadeGroup_b0012* fadeGroup) {
         f32 speed = RandomRange(0.0f, 0.75f);
         member->speed = speed;
         member->phase = RandomRange(0.0f, kTwoPi);
-        UnkVec3f p(radius * speed, 0.0f, 0.0f);
+        base::math::CVector3D p(radius * speed, 0.0f, 0.0f);
         p = RotateVec3AboutZ(p, memberAngle);
         f32 height = RandomRange(-25.0f, 0.0f);
         p.x = offset.x + p.x;

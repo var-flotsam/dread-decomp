@@ -80,8 +80,8 @@ static inline f32 Facing(UnkActor* owner) {
 }
 
 // vtable slot 0xd8: turns the actor to `angles`.
-static inline void SetAngles(UnkActor* actor, const UnkVec3f& angles, bool flag) {
-    reinterpret_cast<void (*)(UnkActor*, const UnkVec3f*, bool)>(actor->vtable[0xd8 / 8])(actor, &angles, flag);
+static inline void SetAngles(UnkActor* actor, const base::math::CVector3D& angles, bool flag) {
+    reinterpret_cast<void (*)(UnkActor*, const base::math::CVector3D*, bool)>(actor->vtable[0xd8 / 8])(actor, &angles, flag);
 }
 
 // Sends the animation the dodge under `hash` through the caller's two arguments; whether it was taken.
@@ -149,7 +149,7 @@ bool fn_710064b3f4(UnkQuetzoaAI_l64b3f4* self) {
                 dodge->started = SendDodge(animation, 0xa8e3580f3384f703, toward_mode, toward_mask);
             if (dodge->started) {
                 UnkActor* owner = self->owner;
-                SetAngles(owner, fn_710007a7f0(UnkVec3f(Facing(owner), 0.0f, 0.0f)), true);
+                SetAngles(owner, fn_710007a7f0(base::math::CVector3D(Facing(owner), 0.0f, 0.0f)), true);
                 Hook(self);
 
                 CStrId name("bIsDodging", true);

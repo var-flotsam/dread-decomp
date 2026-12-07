@@ -46,10 +46,10 @@ struct UnkAimTunable;
 // The aim tunables' colours (g_unk_71726b1438).
 struct UnkAimColours_afc {
     u8 pad_0x0[0x64];
-    UnkVec3f lock_inner;  // 0x64
-    UnkVec3f lock_outer;  // 0x70
-    UnkVec3f aim_inner;   // 0x7c
-    UnkVec3f aim_outer;   // 0x88
+    base::math::CVector3D lock_inner;  // 0x64
+    base::math::CVector3D lock_outer;  // 0x70
+    base::math::CVector3D aim_inner;   // 0x7c
+    base::math::CVector3D aim_outer;   // 0x88
 };
 
 struct UnkAutofocusTunable_afc {
@@ -83,7 +83,7 @@ struct UnkPlayerAim_afc {
 
 struct UnkAutofocusDef_afc {
     u8 pad_0x0[0xb4];
-    UnkVec3f dir;  // 0xb4
+    base::math::CVector3D dir;  // 0xb4
 };
 
 struct UnkAutofocusArg_afc {
@@ -94,15 +94,15 @@ struct UnkAutofocusArg_afc {
 
 struct UnkAutofocusCtrl_afc {
     u8 pad_0x0[0x38];
-    UnkVec3f start_pos;  // 0x38
-    UnkVec3f start_dir;  // 0x44
+    base::math::CVector3D start_pos;  // 0x38
+    base::math::CVector3D start_dir;  // 0x44
     u8 pad_0x50[0x18];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::CVector3D pos;  // 0x68
+    base::math::CVector3D dir;  // 0x74
     u8 pad_0x80[0x158];
     f32 field_0x1d8;
-    UnkVec3f slide_dir;  // 0x1dc
-    UnkVec3f slide_pos;  // 0x1e8
+    base::math::CVector3D slide_dir;  // 0x1dc
+    base::math::CVector3D slide_pos;  // 0x1e8
     u8 pad_0x1f4[0x1c];
     u64 field_0x210;
     u64 field_0x218;
@@ -135,9 +135,9 @@ static inline UnkUnit2547* Registry_afc() {
 
 // A colour: the tunable's RGB and an alpha.
 struct UnkColour_afc {
-    UnkVec3f rgb;
+    base::math::CVector3D rgb;
     f32 alpha;
-    UnkColour_afc(const UnkVec3f& c, f32 a) : rgb(c), alpha(a) {}
+    UnkColour_afc(const base::math::CVector3D& c, f32 a) : rgb(c), alpha(a) {}
 };
 
 void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusArg_afc* arg) {
@@ -145,7 +145,7 @@ void CAutofocusAimCameraCtrl_OnPossess(UnkAutofocusCtrl_afc* self, UnkAutofocusA
     self->dir = self->slide_dir;
     self->start_dir = self->dir;
     {
-        UnkVec3f pos = fn_7100206154(&arg->node);
+        base::math::CVector3D pos = fn_7100206154(&arg->node);
         self->slide_pos = pos;
         self->pos = self->slide_pos;
         self->start_pos = self->pos;

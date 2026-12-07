@@ -2,27 +2,10 @@
 // in src/game_s1/). Flag bits in flags_0x70: 2 angles valid, 4 scale valid, 8 matrix valid.
 #pragma once
 #include "base/UnkMatrix44.h"
+#include "base/math/CVector.h"
 #include "types.h"
 
 typedef u32 __attribute__((may_alias)) a_u32;
-
-// Copies word by word; the user-provided copy constructor makes returns go through x8.
-struct UnkVec3f {
-    f32 x, y, z;
-    UnkVec3f() {}
-    UnkVec3f(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    UnkVec3f(const UnkVec3f& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-    }
-    UnkVec3f& operator=(const UnkVec3f& o) {
-        ((a_u32*)this)[0] = ((const a_u32*)&o)[0];
-        ((a_u32*)this)[1] = ((const a_u32*)&o)[1];
-        ((a_u32*)this)[2] = ((const a_u32*)&o)[2];
-        return *this;
-    }
-};
 
 // Transform (inferred name; no reflection type, RTTI or string names it): a row-major 4x4 matrix
 // (rotation and scale in the upper-left 3x3, translation in column 3) with its rotation angles and
@@ -33,17 +16,17 @@ struct UnkVec3f {
 // they are not valid either. UnkXformNode embeds one at +0x18; an actor holds its own at +0x38.
 struct Transform {
     f32 m[4][4];
-    UnkVec3f angle;  // 0x40
-    UnkVec3f scale;  // 0x4c
+    base::math::CVector3D angle;  // 0x40
+    base::math::CVector3D scale;  // 0x4c
     u32 flags;       // 0x58
 
     inline const UnkMatrix44& GetMatrix();
-    inline UnkVec3f GetTranslation() const;
-    inline void SetTranslation(const UnkVec3f& v);
-    inline UnkVec3f GetAngle();
-    inline UnkVec3f GetScale();
-    inline void SetAngle(const UnkVec3f& v);
-    inline void SetScale(const UnkVec3f& v);
+    inline base::math::CVector3D GetTranslation() const;
+    inline void SetTranslation(const base::math::CVector3D& v);
+    inline base::math::CVector3D GetAngle();
+    inline base::math::CVector3D GetScale();
+    inline void SetAngle(const base::math::CVector3D& v);
+    inline void SetScale(const base::math::CVector3D& v);
 
     Transform() {}
     // Word by word, matrix included.
@@ -65,30 +48,30 @@ struct Transform {
         flags = 8;
     }
 };
-UnkVec3f fn_7100076cec(Transform* x);
-UnkVec3f fn_7100079b18(Transform* x, f32 hint);
+base::math::CVector3D fn_7100076cec(Transform* x);
+base::math::CVector3D fn_7100079b18(Transform* x, f32 hint);
 // The two angle triples of a transform's rotation (src/game/UnkXformAngles.cpp); `z` is the z
 // angle used when the matrix is in gimbal lock.
-void fn_7100077038(const Transform* x, UnkVec3f* a, UnkVec3f* b, f32 z);
+void fn_7100077038(const Transform* x, base::math::CVector3D* a, base::math::CVector3D* b, f32 z);
 
 // Out of line: fn_710002614c (base/UnkMatrix44.h) takes the transform through its matrix.
 const UnkMatrix44& Transform::GetMatrix() {
     return fn_710002614c(reinterpret_cast<const UnkMatrix44*>(this));
 }
 
-UnkVec3f Transform::GetTranslation() const {
-    return UnkVec3f(m[0][3], m[1][3], m[2][3]);
+base::math::CVector3D Transform::GetTranslation() const {
+    return base::math::CVector3D(m[0][3], m[1][3], m[2][3]);
 }
 
 // The value is copied first: the original loads all three components before storing any.
-void Transform::SetTranslation(const UnkVec3f& v) {
-    UnkVec3f t = v;
+void Transform::SetTranslation(const base::math::CVector3D& v) {
+    base::math::CVector3D t = v;
     m[0][3] = t.x;
     m[1][3] = t.y;
     m[2][3] = t.z;
 }
 
-UnkVec3f Transform::GetAngle() {
+base::math::CVector3D Transform::GetAngle() {
     if (!(flags & 2)) {
         angle = fn_7100079b18(this, angle.z);
         flags |= 2;
@@ -98,7 +81,7 @@ UnkVec3f Transform::GetAngle() {
 
 // Keeps the scale (derived from the matrix first if only the matrix is valid), stores the
 // angles and invalidates the matrix.
-void Transform::SetAngle(const UnkVec3f& v) {
+void Transform::SetAngle(const base::math::CVector3D& v) {
     if ((flags & 0xc) == 8) {
         scale = fn_7100076cec(this);
         flags |= 4;
@@ -109,7 +92,7 @@ void Transform::SetAngle(const UnkVec3f& v) {
 
 // Keeps the angles (derived from the matrix first if only the matrix is valid), stores the
 // scale and invalidates the matrix.
-void Transform::SetScale(const UnkVec3f& v) {
+void Transform::SetScale(const base::math::CVector3D& v) {
     if ((flags & 0xa) == 8) {
         angle = fn_7100079b18(this, angle.z);
         flags |= 2;
@@ -118,7 +101,7 @@ void Transform::SetScale(const UnkVec3f& v) {
     flags = (flags & ~0xcu) | 4;
 }
 
-UnkVec3f Transform::GetScale() {
+base::math::CVector3D Transform::GetScale() {
     if (!(flags & 4)) {
         scale = fn_7100076cec(this);
         flags |= 4;
@@ -141,8 +124,8 @@ void fn_71001c2480(UnkXformTarget* target, Transform* xform);
 struct UnkXformNode {
     u8 pad_0x0[0x18];
     u8 xform_0x18[0x40];
-    UnkVec3f angle_0x58;
-    UnkVec3f scale_0x64;
+    base::math::CVector3D angle_0x58;
+    base::math::CVector3D scale_0x64;
     u32 flags_0x70;
     u8 pad_0x74[0x81];
     bool field_0xf5;
@@ -157,7 +140,7 @@ struct UnkXformNode {
 
     Transform* Xform() { return reinterpret_cast<Transform*>(xform_0x18); }
 
-    UnkVec3f GetScale(Transform* xf) {
+    base::math::CVector3D GetScale(Transform* xf) {
         if (!(flags_0x70 & 4)) {
             scale_0x64 = fn_7100076cec(xf);
             flags_0x70 |= 4;
@@ -165,7 +148,7 @@ struct UnkXformNode {
         return scale_0x64;
     }
 
-    UnkVec3f GetAngle(Transform* xf) {
+    base::math::CVector3D GetAngle(Transform* xf) {
         if (!(flags_0x70 & 2)) {
             angle_0x58 = fn_7100079b18(xf, angle_0x58.z);
             flags_0x70 |= 2;
@@ -173,7 +156,7 @@ struct UnkXformNode {
         return angle_0x58;
     }
 
-    UnkVec3f GetScale() {
+    base::math::CVector3D GetScale() {
         if (!(flags_0x70 & 4)) {
             scale_0x64 = fn_7100076cec((Transform*)xform_0x18);
             flags_0x70 |= 4;
@@ -181,7 +164,7 @@ struct UnkXformNode {
         return scale_0x64;
     }
 
-    UnkVec3f GetAngle() {
+    base::math::CVector3D GetAngle() {
         if (!(flags_0x70 & 2)) {
             angle_0x58 = fn_7100079b18((Transform*)xform_0x18, angle_0x58.z);
             flags_0x70 |= 2;
@@ -193,4 +176,4 @@ static_assert(sizeof(UnkXformNode) == 0x110, "UnkXformNode layout");
 
 // The node's position: its target's while the target has both flags set, else the translation of
 // its own matrix (src/game_s1/fn_7100206294.cpp).
-UnkVec3f fn_7100206154(UnkXformNode* self);
+base::math::CVector3D fn_7100206154(UnkXformNode* self);

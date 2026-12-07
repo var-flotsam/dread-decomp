@@ -20,13 +20,13 @@ struct UnkSpitOwner_71003f2710 {
     void* field_0x2d0;
 };
 
-void fn_71003f18f8(UnkSpitAttack* self, bool a, bool b, const UnkVec3f* v);
+void fn_71003f18f8(UnkSpitAttack* self, bool a, bool b, const base::math::CVector3D* v);
 
 static inline UnkSpitOwner_71003f2710* Owner(UnkSpitAttack* self) {
     return reinterpret_cast<UnkSpitOwner_71003f2710*>(self->field_0x8);
 }
 
-static inline UnkVec3f UnkCachedVec(UnkSpitOwner_71003f2710* owner) {
+static inline base::math::CVector3D UnkCachedVec(UnkSpitOwner_71003f2710* owner) {
     return owner->field_0x38.GetAngle();
 }
 // NON_MATCHING(minor): same behaviour; the original loads the table index before the table
@@ -49,7 +49,7 @@ void fn_71003f2710(UnkSpitAttack* self, f32 delta) {
     u32 next = entry->field_0x8;
     bool still = (__builtin_fabsf(entry->field_0x0) < 0.1f) & (__builtin_fabsf(entry->field_0x4) < 0.1f);
     UnkSpitOwner_71003f2710* owner = Owner(self);
-    UnkVec3f v = UnkCachedVec(owner);
+    base::math::CVector3D v = UnkCachedVec(owner);
     fn_71003f18f8(self, still, still, &v);
     reinterpret_cast<void (*)(UnkSpitAttack*, void*, void*, void*, f32, f32)>(self->vtable[0xe8 / 8])(
         self, self->field_0x5c, self->field_0x74, self->field_0xf8, self->field_0xd4, self->field_0xd8);

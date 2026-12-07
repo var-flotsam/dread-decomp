@@ -29,7 +29,7 @@ struct UnkModelInstanceComponent_mic {
     u8 pad_0x38[0x10];
     CFilePathStrId model;  // 0x48
     u64 instance;    // 0x50
-    UnkVec3f scale;  // 0x58
+    base::math::CVector3D scale;  // 0x58
 };
 
 static const u64 kNoInstance_mic = 0xffffffff;

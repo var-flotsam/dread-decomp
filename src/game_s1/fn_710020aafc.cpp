@@ -8,7 +8,7 @@ void fn_710020aafc(UnkXformNode* self, f32 factor) {
     if (!fn_7100217f60(1.0f, factor))
         return;
     Transform* x = self->Xform();
-    UnkVec3f s = x->GetScale();
-    x->SetScale(UnkVec3f(s.x * factor, s.y * factor, s.z * factor));
+    base::math::CVector3D s = x->GetScale();
+    x->SetScale(base::math::CVector3D(s.x * factor, s.y * factor, s.z * factor));
     self->dirty_0xfa = 1;
 }

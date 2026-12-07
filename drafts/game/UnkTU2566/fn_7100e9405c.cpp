@@ -47,7 +47,7 @@ void fn_7100e9405c(UnkMinimapOwner* owner, const void* v) {
     CVector2D& pos = self->pos;
     fn_7100e94a6c(owner);
     if (bounds.max_x >= bounds.min_x && bounds.max_y >= bounds.min_y) {
-        UnkVec3f world = fn_7100206154(&self->camera->node);
+        base::math::CVector3D world = fn_7100206154(&self->camera->node);
         CVector2D shown;
         fn_710007b430(&shown, reinterpret_cast<const CVector3D*>(&world));
         f32 dx = shown.x - pos.x;

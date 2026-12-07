@@ -15,7 +15,7 @@
 // The prey's AI component (its actor's +0x240), as far as this source reads it: a point at +0x15c4.
 struct UnkXParasitePreyAI {
     u8 pad_0x0[0x15c4];
-    UnkVec3f point;  // 0x15c4
+    base::math::CVector3D point;  // 0x15c4
 };
 
 void fn_71006e77b8(UnkXParasiteAI* self);

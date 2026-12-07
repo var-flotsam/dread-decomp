@@ -4,9 +4,9 @@
 // valid, then stores the new scale, clears the matrix-valid bit and marks the node dirty.
 #include "game/UnkXformNode.h"
 
-void fn_7100209c80(UnkXformNode* self, const UnkVec3f* v) {
+void fn_7100209c80(UnkXformNode* self, const base::math::CVector3D* v) {
     Transform* xf = (Transform*)self->xform_0x18;
-    UnkVec3f cur = self->GetScale(xf);
+    base::math::CVector3D cur = self->GetScale(xf);
     if (UNK_CHANGED(cur.x, v->x) || UNK_CHANGED(cur.y, v->y) || UNK_CHANGED(cur.z, v->z)) {
         if ((self->flags_0x70 & 0xa) == 8) {
             self->angle_0x58 = fn_7100079b18(xf, self->angle_0x58.z);

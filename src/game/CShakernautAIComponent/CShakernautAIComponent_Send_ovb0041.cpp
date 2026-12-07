@@ -133,12 +133,12 @@ void fn_71006b14ec(UnkShkImpact_ovb0041* self, const UnkShkPoint_ovb0041* at, vo
     f32 side = flat.x + flat.y * 0.0f;
     f32 yaw = side < 0.0f ? 3.1415927f : 0.0f;
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position;
+    base::math::CVector3D position;
     position.x = self->x;
     position.y = self->y;
     position.z = 0.0f;
-    UnkVec3f rotation(0.0f, yaw, 0.0f);
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D rotation(0.0f, yaw, 0.0f);
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, g_unk_7172706450, false, true);
     if (fx) {
         fx->vtable->set_position(fx, &position);

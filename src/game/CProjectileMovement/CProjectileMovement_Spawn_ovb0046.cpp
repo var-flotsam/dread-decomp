@@ -92,13 +92,13 @@ static inline UnkModelManager* ModelManager() {
     return g_unk_71726b0cd8;
 }
 
-void fn_7100ac46f0(UnkProjectileFx_ovb0046* self, const UnkVec3f* at, const UnkVec3f* angle) {
+void fn_7100ac46f0(UnkProjectileFx_ovb0046* self, const base::math::CVector3D* at, const base::math::CVector3D* angle) {
     if (self->effect.data == &g_file_path_pool->empty)
         return;
     UnkModelManager* manager = ModelManager();
-    UnkVec3f position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
-    UnkVec3f rotation = *angle;
-    UnkVec3f scale(1.0f, 1.0f, 1.0f);
+    base::math::CVector3D position(at->x + 0.0f, at->y + 0.0f, at->z + 20.0f);
+    base::math::CVector3D rotation = *angle;
+    base::math::CVector3D scale(1.0f, 1.0f, 1.0f);
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, &self->effect, false, true);
     if (!fx)
         return;
@@ -150,7 +150,7 @@ struct UnkProjectileUpdate_ovb0046 {
     u8 field_0x84[0x4a4];
     u8 field_0x528[0x14];
     u8 field_0x53c[0xc];
-    UnkVec3f field_0x548;
+    base::math::CVector3D field_0x548;
     u8 pad_0x554[0x74];
     UnkMoveDef_ovb0046* def;  // 0x5c8
 
@@ -158,8 +158,8 @@ struct UnkProjectileUpdate_ovb0046 {
         return reinterpret_cast<bool (*)(UnkProjectileUpdate_ovb0046*, void*, void*, bool, bool,
                                          UnkMoveResultRef_ovb0046*)>(vtable[0x2b0 / 8])(this, a, arg, b, c, out);
     }
-    void vf_0x348(void* at, UnkVec3f* angle, const void* a, const void* b) {
-        reinterpret_cast<void (*)(UnkProjectileUpdate_ovb0046*, void*, UnkVec3f*, const void*, const void*)>(
+    void vf_0x348(void* at, base::math::CVector3D* angle, const void* a, const void* b) {
+        reinterpret_cast<void (*)(UnkProjectileUpdate_ovb0046*, void*, base::math::CVector3D*, const void*, const void*)>(
             vtable[0x348 / 8])(this, at, angle, a, b);
     }
 };
@@ -167,7 +167,7 @@ static_assert(__builtin_offsetof(UnkProjectileUpdate_ovb0046, def) == 0x5c8, "la
 
 bool CProjectileMovement_CheckDestroyOnImpactSpeedBooster(UnkProjectileUpdate_ovb0046* self, void* target);
 
-static inline UnkVec3f* Ptr(const UnkVec3f& v) { return const_cast<UnkVec3f*>(&v); }
+static inline base::math::CVector3D* Ptr(const base::math::CVector3D& v) { return const_cast<base::math::CVector3D*>(&v); }
 
 bool fn_7100ac3efc(UnkProjectileUpdate_ovb0046* self, void* arg) {
     if (self->owner->frozen)
@@ -180,7 +180,7 @@ bool fn_7100ac3efc(UnkProjectileUpdate_ovb0046* self, void* arg) {
     if (!self->def->field_0x118) {
         if (!CProjectileMovement_CheckDestroyOnImpactSpeedBooster(self, self->field_0x528))
             return true;
-        self->vf_0x348(self->field_0x53c, Ptr(((UnkVec3f(*)(const UnkVec3f&))fn_710007a7f0)(self->field_0x548)),
+        self->vf_0x348(self->field_0x53c, Ptr(((base::math::CVector3D(*)(const base::math::CVector3D&))fn_710007a7f0)(self->field_0x548)),
                        g_unk_710164b89c, &g_empty_file_path_id);
     }
     fn_7100232c68(self->owner);

@@ -79,15 +79,15 @@ struct UnkSlideQuery_ovb0133 {
     UnkSlideCollisionHit_ovb0133 hit;
     bool field_0x50;
     u32 field_0x54;
-    UnkVec3f origin;
+    base::math::CVector3D origin;
     void* ignored;  // 0x68
     bool field_0x70;
     u8 pad_0x71[7];
-    UnkVec3f origin2;  // 0x78
+    base::math::CVector3D origin2;  // 0x78
     void* ignored2;  // 0x88
 
-    UnkSlideQuery_ovb0133(const UnkVec3f& o, void* actor) {
-        UnkVec3f p = o;
+    UnkSlideQuery_ovb0133(const base::math::CVector3D& o, void* actor) {
+        base::math::CVector3D p = o;
         field_0x50 = false;
         origin = p;
         ignored = actor;
@@ -107,7 +107,7 @@ struct UnkSlideOwner_ovb0133 {
     u8 pad_0x58[0xc];
     f32 z;
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
 };
 
 struct UnkSlideShaped_ovb0133 {
@@ -129,6 +129,6 @@ bool fn_71009225b8(UnkSlidingWithCollisions_ovb0133* self, f32 t) {
     UnkTree* tree = static_cast<UnkTree*>(g_unk_7101d47310->field_0x608->field_0x820);
     UnkSlideQuery_ovb0133 query(self->owner->Position(), self->owner);
     UnkShape* shape = reinterpret_cast<UnkSlideShaped_ovb0133*>(self->collision_object->target)->shape;
-    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(reinterpret_cast<const UnkVec3f&>(point.v));
+    UnkMatrix44_7100078c9c xf = BuildTranslationMatrixFromVec3(reinterpret_cast<const base::math::CVector3D&>(point.v));
     return !QueryCollisionTreeForTransformedShapeOverlaps(tree, 8, shape, reinterpret_cast<const UnkMtx44*>(&xf), &query, 1);
 }

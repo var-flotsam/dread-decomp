@@ -30,7 +30,7 @@ UnkMatrix44Words CopyMatrixWithoutTranslation(const UnkMatrix44Words* src);
 
 extern const u64 g_unk_7101649750;
 extern const u64 g_unk_7101649738;
-__attribute__((visibility("hidden"))) extern const UnkVec3f g_unk_7101649740;
+__attribute__((visibility("hidden"))) extern const base::math::CVector3D g_unk_7101649740;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_71726ca0f8;
 
 // The effect object the model manager hands out, as its virtual calls see it (as in
@@ -38,9 +38,9 @@ __attribute__((visibility("hidden"))) extern const u64 g_unk_71726ca0f8;
 struct UnkFxObject_ovb0041;
 struct UnkFxObjectVtable_ovb0041 {
     void* unk_0x0[2];
-    void (*set_position)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x10
-    void (*set_rotation)(UnkFxObject_ovb0041* self, const UnkVec3f* v);  // 0x18
-    void (*set_scale)(UnkFxObject_ovb0041* self, const UnkVec3f* v);     // 0x20
+    void (*set_position)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x10
+    void (*set_rotation)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);  // 0x18
+    void (*set_scale)(UnkFxObject_ovb0041* self, const base::math::CVector3D* v);     // 0x20
     void* unk_0x28[13];
     void (*set_loop)(UnkFxObject_ovb0041* self, bool loop);               // 0x90
     void (*set_speed)(UnkFxObject_ovb0041* self, f32 speed);              // 0x98
@@ -69,8 +69,8 @@ struct UnkSphereOwner_l45c17c {
     u8 pad_0x2f0[0xc0];
     bool moved;  // 0x3b0
 
-    void vf_0xd0(const UnkVec3f* position, bool teleport) {
-        reinterpret_cast<void (*)(UnkSphereOwner_l45c17c*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(
+    void vf_0xd0(const base::math::CVector3D* position, bool teleport) {
+        reinterpret_cast<void (*)(UnkSphereOwner_l45c17c*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(
             this, position, teleport);
     }
 };
@@ -117,8 +117,8 @@ static inline UnkModelManager* ModelManager() {
 }
 
 // Spawns the effect at `path` with the given placement, looping, played backwards.
-static inline void SpawnEffect(UnkModelManager* manager, const void* path, UnkVec3f position, UnkVec3f rotation,
-                               UnkVec3f scale) {
+static inline void SpawnEffect(UnkModelManager* manager, const void* path, base::math::CVector3D position, base::math::CVector3D rotation,
+                               base::math::CVector3D scale) {
     UnkFxObject_ovb0041* fx = fn_71003b7db0(manager, path, false, true);
     if (!fx)
         return;
@@ -141,15 +141,15 @@ void fn_710045c17c(UnkSentenceSphere_l45c17c* self, f32 dt) {
     fn_71010d1a90(reinterpret_cast<UnkMovementComponent*>(self), dt);
 
     if (self->state == 0) {
-        UnkVec3f position = self->holder->anchor->xform.GetTranslation();
+        base::math::CVector3D position = self->holder->anchor->xform.GetTranslation();
         UnkMatrix44 m = {};
         m.m[15] = 1.0f;
         m.m[10] = 1.0f;
         m.m[5] = 1.0f;
         m.m[0] = 1.0f;
         if (fn_71011735e8(self->holder->anchor->model, &g_unk_7101649738, &m, 0)) {
-            position = UnkVec3f(m.m[3], m.m[7], m.m[11]);
-            UnkVec3f offset = TransformPointByMatrixWithPerspectiveDivide(
+            position = base::math::CVector3D(m.m[3], m.m[7], m.m[11]);
+            base::math::CVector3D offset = TransformPointByMatrixWithPerspectiveDivide(
                 reinterpret_cast<const UnkMat4f*>(AddressOf(CopyMatrixWithoutTranslation(reinterpret_cast<const UnkMatrix44Words*>(&m)))),
                 &g_unk_7101649740);
             position.x = offset.x + position.x;
@@ -175,14 +175,14 @@ void fn_710045c17c(UnkSentenceSphere_l45c17c* self, f32 dt) {
             if (self->owner->field_0x280) {
                 f32 scale = self->size / self->base_size;
                 SpawnEffect(ModelManager(), &g_unk_71726ca0f8, self->owner->xform.GetTranslation(),
-                            UnkVec3f(0.0f, 0.0f, self->owner->xform.GetAngle().z), UnkVec3f(scale, scale, scale));
+                            base::math::CVector3D(0.0f, 0.0f, self->owner->xform.GetAngle().z), base::math::CVector3D(scale, scale, scale));
             }
         }
     }
 
     // Ease the height back to zero at 200 units a second.
     UnkSphereOwner_l45c17c* owner = self->owner;
-    UnkVec3f t = owner->xform.GetTranslation();
+    base::math::CVector3D t = owner->xform.GetTranslation();
     f32 z = t.z;
     if (0.0f <= z + 0.001f && z - 0.001f <= 0.0f)
         return;
@@ -196,6 +196,6 @@ void fn_710045c17c(UnkSentenceSphere_l45c17c* self, f32 dt) {
         if (z >= 0.0f)
             z = 0.0f;
     }
-    owner->xform.SetTranslation(UnkVec3f(t.x, t.y, z));
+    owner->xform.SetTranslation(base::math::CVector3D(t.x, t.y, z));
     owner->moved = true;
 }

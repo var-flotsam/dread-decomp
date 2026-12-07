@@ -44,8 +44,8 @@ struct UnkSpitEntity_l6c32a0 {
     ReflectedObject* movement;  // +0x1f0
 
     // vtable slot 0xd0: places the entity at `pos`.
-    void SetPosition(const UnkVec3f* pos, bool flag) {
-        reinterpret_cast<void (*)(UnkSpitEntity_l6c32a0*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void SetPosition(const base::math::CVector3D* pos, bool flag) {
+        reinterpret_cast<void (*)(UnkSpitEntity_l6c32a0*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
 };
 
@@ -101,7 +101,7 @@ static inline const CStrId* ProjectileId(UnkSpitAttack_l6c32a0* self) {
     return &g_empty_str_id;
 }
 
-bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const UnkVec3f* position, const UnkSpitDirection_l6c32a0* direction,
+bool fn_71006c32a0(UnkSpitAttack_l6c32a0* self, const base::math::CVector3D* position, const UnkSpitDirection_l6c32a0* direction,
                    WeakHandle** out, f32 speed, f32 height) {
     CStrId id(*ProjectileId(self));
     ReflectedObject* spawned = nullptr;

@@ -11,7 +11,7 @@
 
 struct UnkCamTarget_l0e53dc {
     u8 pad_0x0[0x38];
-    UnkVec3f position;
+    base::math::CVector3D position;
 };
 
 struct UnkCamNode_l0e53dc {
@@ -33,7 +33,7 @@ bool fn_71010e53dc(void* camera, UnkCameraViewBox* box) {
     UnkCamTarget_l0e53dc* target = self->nodes->value;
     if (!target)
         return false;
-    UnkVec3f position = target->position;
+    base::math::CVector3D position = target->position;
     f32 z = position.z;
     f32 half_fov = static_cast<f32>(self->fov * 3.14159265358979323846 / 180.0) * 0.5f;
     f32 half_width = tanf(half_fov) * z;

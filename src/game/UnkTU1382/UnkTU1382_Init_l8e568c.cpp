@@ -40,8 +40,8 @@ struct UnkTween_l8e568c {
 
 struct UnkTweenDef_l8e568c {
     u8 pad_0x0[0x18];
-    UnkVec3f field_0x18;
-    UnkVec3f field_0x24;
+    base::math::CVector3D field_0x18;
+    base::math::CVector3D field_0x24;
     CVector4D field_0x30;
     CVector4D field_0x40;
     f32 field_0x50;
@@ -81,8 +81,8 @@ public:
     UnkTweenDef_l8e568c* def;  // 0x8
     UnkOwner_l8e568c* owner;   // 0x10
     u32 pad_0x18;
-    UnkTween_l8e568c<UnkVec3f> field_0x1c;
-    UnkTween_l8e568c<UnkVec3f> field_0x48;
+    UnkTween_l8e568c<base::math::CVector3D> field_0x1c;
+    UnkTween_l8e568c<base::math::CVector3D> field_0x48;
     UnkTween_l8e568c<UnkTweenVec4_l8e568c> field_0x74;
     UnkTween_l8e568c<UnkTweenVec4_l8e568c> field_0xac;
     UnkTween_l8e568c<f32> field_0xe4;

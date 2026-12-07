@@ -318,7 +318,7 @@ struct UnkEffectSink;
 struct UnkEnemyMovement_7de4 {
     void** vtable;
 
-    UnkVec3f vf_0x370() { return reinterpret_cast<UnkVec3f (*)(UnkEnemyMovement_7de4*)>(vtable[0x370 / 8])(this); }
+    base::math::CVector3D vf_0x370() { return reinterpret_cast<base::math::CVector3D (*)(UnkEnemyMovement_7de4*)>(vtable[0x370 / 8])(this); }
 };
 
 void fn_7100979854(void* self, void* xform, const u32* changed);
@@ -331,7 +331,7 @@ void fn_71010c7de4(UnkEnemyMovement_7de4* self, void* xform, const u32* changed)
     params.field_0x10.has = false;
     params.kind = 0;
     __builtin_memset(&params.field_0x28, 0, 13);
-    UnkVec3f dir = self->vf_0x370();
+    base::math::CVector3D dir = self->vf_0x370();
     __builtin_memcpy(&params.field_0x18.value, &dir, sizeof(CVector3D));
     params.field_0x18.has = true;
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self), &params, 0);
@@ -345,8 +345,8 @@ void fn_7100976110(void* self);
 struct UnkOwner_e {
     void** vtable;
 
-    void vf_0xd8(const UnkVec3f* v, bool now) {
-        reinterpret_cast<void (*)(UnkOwner_e*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, v, now);
+    void vf_0xd8(const base::math::CVector3D* v, bool now) {
+        reinterpret_cast<void (*)(UnkOwner_e*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(this, v, now);
     }
 };
 
@@ -367,7 +367,7 @@ struct UnkEnemyMovement_e {
     bool active;  // 0x1c11
     bool pending;  // 0x1c12
 
-    UnkVec3f vf_0x360() { return reinterpret_cast<UnkVec3f (*)(UnkEnemyMovement_e*)>(vtable[0x360 / 8])(this); }
+    base::math::CVector3D vf_0x360() { return reinterpret_cast<base::math::CVector3D (*)(UnkEnemyMovement_e*)>(vtable[0x360 / 8])(this); }
 };
 
 void fn_71010c8f98(UnkEnemyMovement_e* self) {
@@ -378,7 +378,7 @@ void fn_71010c8f98(UnkEnemyMovement_e* self) {
     fn_71010c7e6c(reinterpret_cast<UnkEffectSink*>(self), self->state->params, 1);
     if (self->state && self->state->kind == 1) {
         self->active = false;
-        UnkVec3f v = self->vf_0x360();
+        base::math::CVector3D v = self->vf_0x360();
         self->owner->vf_0xd8(&v, true);
         self->active = true;
     }
@@ -531,13 +531,13 @@ static inline UnkVec2f_A5 Direction(UnkEnemyMovement_k* self) {
     return UnkVec2f_A5(0.0f, 1.0f);
 }
 
-UnkVec3f fn_71010c9928(UnkEnemyMovement_k* self) {
+base::math::CVector3D fn_71010c9928(UnkEnemyMovement_k* self) {
     UnkVec2f_A5 dir = Direction(self);
     f32 yaw = atan2f(dir.y, dir.x) + -1.5707964f;
     bool facing = fn_710002614c(&self->actor->transform).m[2] > 0.0f;
     if (self->InState1())
         facing = self->facing;
-    UnkVec3f angles(0.0f, facing ? 1.5707964f : -1.5707964f, yaw);
+    base::math::CVector3D angles(0.0f, facing ? 1.5707964f : -1.5707964f, yaw);
     return WrapAngles3ToPi(&angles);
 }
 
@@ -567,9 +567,9 @@ bool CEnemyMovement_ProbeHitAlongDirFromOwnerPos(UnkEnemyMovement_g* self, const
     UnkCharacterMovement* character = self->vf_0x2a8();
     if (!character)
         return false;
-    UnkVec3f pos(self->owner->transform[0][3], self->owner->transform[1][3], self->owner->transform[2][3]);
+    base::math::CVector3D pos(self->owner->transform[0][3], self->owner->transform[1][3], self->owner->transform[2][3]);
     if (from)
-        pos = *reinterpret_cast<const UnkVec3f*>(from);
+        pos = *reinterpret_cast<const base::math::CVector3D*>(from);
     return fn_7100977e50(character, 1.0f, extra, 3.4028235e38f, 0.0f,
                          self->collision_mask, reinterpret_cast<const CVector3D*>(&pos), nullptr, hit, dir);
 }
@@ -590,7 +590,7 @@ struct UnkEnemyMovementState_b488 {
     virtual void vf_0x50();
     virtual void vf_0x58();
     virtual void vf_0x60();
-    virtual UnkVec3f vf_0x68();
+    virtual base::math::CVector3D vf_0x68();
 };
 
 struct UnkEnemyOwner_b488 {
@@ -604,17 +604,17 @@ struct UnkEnemyMovement_b488 {
     u8 pad_0x38[0x848 - 0x38];
     UnkEnemyMovementState_b488* state;  // 0x848
     u8 pad_0x850[0x19fc - 0x850];
-    UnkVec3f up;  // 0x19fc
+    base::math::CVector3D up;  // 0x19fc
     bool has_up;  // 0x1a08
 };
 
-UnkVec3f fn_71010cb488(UnkEnemyMovement_b488* self) {
+base::math::CVector3D fn_71010cb488(UnkEnemyMovement_b488* self) {
     if (self->has_up)
         return self->up;
     if (self->state)
         return self->state->vf_0x68();
     const UnkMatrix44& m = fn_710002614c(&self->owner->transform);
-    return UnkVec3f(m.m[1], m.m[5], m.m[9]);
+    return base::math::CVector3D(m.m[1], m.m[5], m.m[9]);
 }
 
 // fn_71010caa64: whether the movement turns: never while the 0xf406... track plays; always with a

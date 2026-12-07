@@ -115,12 +115,12 @@ struct UnkLifeOwner_l169448 {
     UnkLifeNodeList_l169448 nodes;  // 0x320
 
     // vtable slot 0xd0: places the actor at `pos`.
-    void vf_0xd0(const UnkVec3f& pos, bool flag) {
-        reinterpret_cast<void (*)(UnkLifeOwner_l169448*, const UnkVec3f&, bool)>(vtable[0xd0 / 8])(this, pos, flag);
+    void vf_0xd0(const base::math::CVector3D& pos, bool flag) {
+        reinterpret_cast<void (*)(UnkLifeOwner_l169448*, const base::math::CVector3D&, bool)>(vtable[0xd0 / 8])(this, pos, flag);
     }
     // vtable slot 0xd8: turns the actor to `angle`.
-    void vf_0xd8(const UnkVec3f& angle, bool flag) {
-        reinterpret_cast<void (*)(UnkLifeOwner_l169448*, const UnkVec3f&, bool)>(vtable[0xd8 / 8])(this, angle, flag);
+    void vf_0xd8(const base::math::CVector3D& angle, bool flag) {
+        reinterpret_cast<void (*)(UnkLifeOwner_l169448*, const base::math::CVector3D&, bool)>(vtable[0xd8 / 8])(this, angle, flag);
     }
 };
 static_assert(__builtin_offsetof(UnkLifeOwner_l169448, aim) == 0x2b0, "layout");

@@ -66,7 +66,7 @@ struct UnkModelEntity_l1f48dc {
     virtual void vf_0xb8();
     virtual void vf_0xc0();
     virtual void vf_0xc8();
-    virtual void SetPosition(const UnkVec3f* position, bool snap);  // vf_0xd0
+    virtual void SetPosition(const base::math::CVector3D* position, bool snap);  // vf_0xd0
 
     u8 pad_0x8[0x30];
     Transform xform;  // 0x38
@@ -112,28 +112,28 @@ struct UnkGuiModel3D_l1f48dc {
     u8 pad_0x22c[0xc];
     f32 turn_speed;  // 0x238
     f32 turn;        // 0x23c
-    UnkVec3f offset;   // 0x240
-    UnkVec3f offset2;  // 0x24c
+    base::math::CVector3D offset;   // 0x240
+    base::math::CVector3D offset2;  // 0x24c
     bool snap;  // 0x258
     u8 pad_0x259[0x7];
     UnkModelEntity_l1f48dc* entity;  // 0x260
 };
 static_assert(__builtin_offsetof(UnkGuiModel3D_l1f48dc, entity) == 0x260, "");
 
-static inline UnkVec3f Add(const UnkVec3f& a, const UnkVec3f& b) {
-    return UnkVec3f(a.x + b.x, a.y + b.y, a.z + b.z);
+static inline base::math::CVector3D Add(const base::math::CVector3D& a, const base::math::CVector3D& b) {
+    return base::math::CVector3D(a.x + b.x, a.y + b.y, a.z + b.z);
 }
 
-static inline void AddTo(UnkVec3f& a, const UnkVec3f& b) {
+static inline void AddTo(base::math::CVector3D& a, const base::math::CVector3D& b) {
     a.x += b.x;
     a.y += b.y;
     a.z += b.z;
 }
 
 // `v` turned by `turn` around the vertical axis.
-static inline UnkVec3f Turned(const UnkVec3f& v, f32 turn) {
-    UnkVec3f angle(0.0f, turn, 0.0f);
-    return fn_710007a450(const_cast<UnkVec3f*>(&v), &angle);
+static inline base::math::CVector3D Turned(const base::math::CVector3D& v, f32 turn) {
+    base::math::CVector3D angle(0.0f, turn, 0.0f);
+    return fn_710007a450(const_cast<base::math::CVector3D*>(&v), &angle);
 }
 
 static inline bool Visible(const UnkModelState_l1f48dc* state) {
@@ -177,16 +177,16 @@ void fn_71011f48dc(UnkGuiModel3D_l1f48dc* self) {
             UnkModelPart_l1f48dc* part = self->entity->part;
             if (part) {
                 if (self->scale_parts && part->model) {
-                    UnkVec3f scale(state->scale, state->scale, state->scale);
+                    base::math::CVector3D scale(state->scale, state->scale, state->scale);
                     fn_71001435f0(part->model, &scale);
                 }
                 u64 id = HeightSlot().data->Key();
                 if (fn_71011735d0(part, &id))
                     height = part->height;
             }
-            UnkVec3f position = Add(Add(UnkVec3f(0.0f, height, 0.0f), self->offset), self->offset2);
-            UnkVec3f world = Turned(position, self->turn);
-            AddTo(world, UnkVec3f(0.0f, 0.0f, -self->depth));
+            base::math::CVector3D position = Add(Add(base::math::CVector3D(0.0f, height, 0.0f), self->offset), self->offset2);
+            base::math::CVector3D world = Turned(position, self->turn);
+            AddTo(world, base::math::CVector3D(0.0f, 0.0f, -self->depth));
             if (self->snap) {
                 self->entity->SetPosition(&world, true);
                 self->snap = false;
@@ -196,7 +196,7 @@ void fn_71011f48dc(UnkGuiModel3D_l1f48dc* self) {
                 entity->position_changed = true;
             }
             UnkModelEntity_l1f48dc* entity = self->entity;
-            entity->xform.SetAngle(UnkVec3f(0.0f, self->turn, 0.0f));
+            entity->xform.SetAngle(base::math::CVector3D(0.0f, self->turn, 0.0f));
             entity->angle_changed = true;
         }
         self->vf_0x68();

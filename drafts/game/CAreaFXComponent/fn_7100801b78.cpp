@@ -89,8 +89,8 @@ struct UnkAreaFXOwner_l801b78 {
     void* field_0x298;
     UnkCollisionContainer* field_0x2a0;
 
-    void SetAngles(const UnkVec3f* angles, bool flag) {
-        reinterpret_cast<void (*)(UnkAreaFXOwner_l801b78*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(this, angles,
+    void SetAngles(const base::math::CVector3D* angles, bool flag) {
+        reinterpret_cast<void (*)(UnkAreaFXOwner_l801b78*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(this, angles,
                                                                                                    flag);
     }
 };
@@ -120,7 +120,7 @@ struct UnkAreaFXComponent_l801b78 {
     u8 pad_0x3c9[0x7];
     u8 field_0x3d0[0x10];
 
-    void ApplyAngles(const UnkVec3f& angles) {
+    void ApplyAngles(const base::math::CVector3D& angles) {
         if (owner->field_0x240)
             owner->field_0x240->field_0x16e6 = true;
         owner->SetAngles(&angles, true);
@@ -132,7 +132,7 @@ static_assert(__builtin_offsetof(UnkAreaFXComponent_l801b78, field_0x3d0) == 0x3
 // The kind-5 parameter block with the direction to face.
 struct UnkAreaFXParams_l801b78 {
     void** vtable;
-    UnkVec3f dir;  // 0x8
+    base::math::CVector3D dir;  // 0x8
     bool field_0x14;
     u32 field_0x18;
     bool field_0x1c;
@@ -191,7 +191,7 @@ void fn_7100801b78(UnkAreaFXComponent_l801b78* self, bool flag) {
     void* target = self->owner ? self->owner->field_0x298 : nullptr;
     if (movement && target && fn_71010d0e38(movement) && charClass) {
         f32 dir = movement->field_0x70 >= 0.0f ? 1.0f : -1.0f;
-        UnkVec3f facing;
+        base::math::CVector3D facing;
         if (side) {
             f32 sign = (f32)((dir > 0.0f) - (dir < 0.0f));
             f32 roll = charClass->field_0x180 - charClass->field_0x17c * sign;
@@ -199,19 +199,19 @@ void fn_7100801b78(UnkAreaFXComponent_l801b78* self, bool flag) {
             facing.z = cosf(yaw);
             facing.x = sinf(yaw);
             facing.y = 0.0f;
-            UnkVec3f angles(0.0f, yaw, roll);
+            base::math::CVector3D angles(0.0f, yaw, roll);
             self->ApplyAngles(angles);
         } else {
-            UnkVec3f up(0.0f, 1.0f, 0.0f);
-            UnkVec3f forward(dir, 0.0f, 0.0f);
+            base::math::CVector3D up(0.0f, 1.0f, 0.0f);
+            base::math::CVector3D forward(dir, 0.0f, 0.0f);
             self->owner->xform.GetMatrix();
-            UnkVec3f right = -Cross(forward, up);
+            base::math::CVector3D right = -Cross(forward, up);
             UnkMatrix44 m;
             {
-                UnkVec3f pos = self->owner->xform.GetTranslation();
+                base::math::CVector3D pos = self->owner->xform.GetTranslation();
                 fn_71000769f0(&m, &right, &up, &forward, &pos);
             }
-            UnkVec3f angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
+            base::math::CVector3D angles = fn_7100076acc(reinterpret_cast<const Transform*>(&m));
             self->ApplyAngles(angles);
             facing.x = dir;
             facing.y = 0.0f;

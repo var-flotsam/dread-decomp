@@ -76,7 +76,7 @@ struct UnkHit_l33003c {
     UnkHitRef_l33003c<UnkHitHandle_l33003c> object;
     UnkHitRef_l33003c<UnkRefObject> field_0x8;
     s32 id;
-    UnkVec3f point;  // 0x14
+    base::math::CVector3D point;  // 0x14
     u8 pad_0x20[0x28];
 };
 #pragma pack(pop)
@@ -118,7 +118,7 @@ struct UnkDamageRequest_l33003c {
     u8 pad_0x18[0x48];
     UnkHitTarget_l33003c* hit;  // 0x60
     s32 field_0x68;
-    UnkVec3f point;  // 0x6c
+    base::math::CVector3D point;  // 0x6c
     f32 dir_x;       // 0x78
     f32 dir_y;
     f32 dir_z;
@@ -196,7 +196,7 @@ struct UnkActor_l33003c {
     u8 pad_0x248[0x58];
     UnkCollisionContainer* collision;  // 0x2a0
 
-    UnkVec3f Position() const { return UnkVec3f(x, y, z); }
+    base::math::CVector3D Position() const { return base::math::CVector3D(x, y, z); }
 };
 static_assert(__builtin_offsetof(UnkActor_l33003c, collision) == 0x2a0, "layout");
 
@@ -247,7 +247,7 @@ void fn_710033003c(UnkShinespark_l33003c* self) {
     f32 ox = scale * self->offset_x;
     f32 oy = scale * self->offset_y;
     f32 oz = scale * self->offset_z;
-    UnkVec3f position;
+    base::math::CVector3D position;
     {
         UnkMatrix44 m = fn_7100d36a2c(reinterpret_cast<UnkShape*>(collider));
         position.z = oz + m.m[11];
@@ -260,7 +260,7 @@ void fn_710033003c(UnkShinespark_l33003c* self) {
         found = QueryCollisionTreeForTransformedShapeOverlaps(tree, 0x1080, collider->shape, reinterpret_cast<const UnkMtx44*>(&xf), &query, 0);
     }
     if (found) {
-        UnkVec3f origin = self->owner->actor->Position();
+        base::math::CVector3D origin = self->owner->actor->Position();
         for (UnkHit_l33003c* hit = query.hits.begin(); hit != query.hits.end(); ++hit) {
             UnkHitHandle_l33003c* handle = hit->object.ptr;
             if (!handle || !handle->target)

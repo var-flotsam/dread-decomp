@@ -62,9 +62,9 @@ struct UnkShelmitAI_l6bc3f0 {
     u8 pad_0x8[0x28];
     UnkShelmitOwner_l6bc3f0* owner;  // 0x30
     u8 pad_0x38[0x14748 - 0x38];
-    UnkVec3f saved_position;  // 0x14748
+    base::math::CVector3D saved_position;  // 0x14748
     u8 pad_0x14754[0xc];
-    UnkVec3f saved_angle;  // 0x14760
+    base::math::CVector3D saved_angle;  // 0x14760
     u8 pad_0x1476c[0x14780 - 0x1476c];
     s32 mode;      // 0x14780
     s32 sub_mode;  // 0x14784
@@ -133,10 +133,10 @@ u32 fn_71006bc3f0(UnkShelmitAI_l6bc3f0* self, UnkShelmitMsg_l6bc3f0* msg) {
                               &mask);
             }
             UnkShelmitOwner_l6bc3f0* owner = self->owner;
-            UnkVec3f position = owner->xform.GetTranslation();
+            base::math::CVector3D position = owner->xform.GetTranslation();
             if (Near(position.x, self->saved_position.x) && Near(position.y, self->saved_position.y) &&
                 Near(position.z, self->saved_position.z)) {
-                UnkVec3f angle = owner->xform.GetAngle();
+                base::math::CVector3D angle = owner->xform.GetAngle();
                 if (Near(angle.x, self->saved_angle.x) && Near(angle.y, self->saved_angle.y) &&
                     Near(angle.z, self->saved_angle.z))
                     return 0;

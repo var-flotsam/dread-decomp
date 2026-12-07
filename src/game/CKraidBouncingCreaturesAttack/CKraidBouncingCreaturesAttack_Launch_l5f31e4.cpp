@@ -27,7 +27,7 @@ extern CStrId g_unk_71726f2bb8[2] __attribute__((visibility("hidden")));
 // The launch point's name on Kraid's model.
 extern const char g_unk_710164a148[];
 // The creature's starting angle.
-extern const UnkVec3f g_unk_710164a150 __attribute__((visibility("hidden")));
+extern const base::math::CVector3D g_unk_710164a150 __attribute__((visibility("hidden")));
 
 struct UnkKraidName_l5f31e4 {
     u8 unk_0x0[0x10];
@@ -58,12 +58,12 @@ static_assert(__builtin_offsetof(UnkKraidOwner_l5f31e4, model) == 0x228, "layout
 struct UnkKraidCreature_l5f31e4 {
     void** vtable;
 
-    void SetPosition(const UnkVec3f* position, bool flag) {
-        reinterpret_cast<void (*)(UnkKraidCreature_l5f31e4*, const UnkVec3f*, bool)>(vtable[0xd0 / 8])(
+    void SetPosition(const base::math::CVector3D* position, bool flag) {
+        reinterpret_cast<void (*)(UnkKraidCreature_l5f31e4*, const base::math::CVector3D*, bool)>(vtable[0xd0 / 8])(
             this, position, flag);
     }
-    void SetAngle(const UnkVec3f* angle, bool flag) {
-        reinterpret_cast<void (*)(UnkKraidCreature_l5f31e4*, const UnkVec3f*, bool)>(vtable[0xd8 / 8])(
+    void SetAngle(const base::math::CVector3D* angle, bool flag) {
+        reinterpret_cast<void (*)(UnkKraidCreature_l5f31e4*, const base::math::CVector3D*, bool)>(vtable[0xd8 / 8])(
             this, angle, flag);
     }
 };
@@ -73,7 +73,7 @@ struct UnkKraidCreatureMovement_l5f31e4 {
     u8 pad_0x8[0x8];
     ReflectedObject* field_0x10;
     u8 pad_0x18[0x40 - 0x18];
-    UnkVec3f direction;  // +0x40
+    base::math::CVector3D direction;  // +0x40
     u8 pad_0x4c[0x7c - 0x4c];
     f32 field_0x7c;
     u8 pad_0x80[0x108 - 0x80];
@@ -130,17 +130,17 @@ void CKraidBouncingCreaturesAttack_LaunchNextPatternCreature(UnkKraidBouncingAtt
         factory, path, id, reinterpret_cast<const UnkPowerUpLifeType_b52&>(type), nullptr));
     if (creature) {
         UnkKraidOwner_l5f31e4* owner = self->owner;
-        UnkVec3f position = owner->xform.GetTranslation();
+        base::math::CVector3D position = owner->xform.GetTranslation();
         UnkMatrix44 point = {};
         point.m[15] = 1.0f;
         point.m[10] = 1.0f;
         point.m[5] = 1.0f;
         point.m[0] = 1.0f;
         if (fn_71011735e8(owner->model, g_unk_710164a148, &point, 0))
-            position = UnkVec3f(point.m[3], point.m[7], point.m[11]);
+            position = base::math::CVector3D(point.m[3], point.m[7], point.m[11]);
 
         f32 angle = launch->angle * 3.141592653589793 / 180.0;
-        UnkVec3f dir = RotateVec3AboutZ(UnkVec3f(1.0f, 0.0f, 0.0f), angle);
+        base::math::CVector3D dir = RotateVec3AboutZ(base::math::CVector3D(1.0f, 0.0f, 0.0f), angle);
         if (self->owner->xform.GetMatrix().m[2] < 0.0f)
             dir.x = -dir.x;
         f32 inv = InvLengthEps(dir);

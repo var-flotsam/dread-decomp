@@ -5,10 +5,10 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
-struct UnkVec3f;
+namespace base::math { struct CVector3D; }
 struct UnkPoolBox;
 struct UnkBounded;
 void ExtendBoundingBoxToContainPoint(UnkBounded* self, const void* point);  // Grows the bounds to hold a point.
 void fn_7100215e1c(UnkPoolBox* self);
 // The box's base constructor.
-void fn_7100215dcc(UnkPoolBox* self, const UnkVec3f* min, const UnkVec3f* max);
+void fn_7100215dcc(UnkPoolBox* self, const base::math::CVector3D* min, const base::math::CVector3D* max);

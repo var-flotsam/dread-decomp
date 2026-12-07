@@ -15,15 +15,15 @@ struct UnkGfxFrameSource {
 
 char* fn_71010ede94(char* p0);
 f32 fn_71010ee560(void* self);
-UnkVec3f fn_710007a320(const UnkVec3f* v, f32 angle);
+base::math::CVector3D fn_710007a320(const base::math::CVector3D* v, f32 angle);
 
 struct UnkPhotoModeUpdate_l9cb740 {
     u8 pad_0x0[0x38];
-    UnkVec3f home;      // 0x38
-    UnkVec3f home_dir;  // 0x44
+    base::math::CVector3D home;      // 0x38
+    base::math::CVector3D home_dir;  // 0x44
     u8 pad_0x50[0x18];
-    UnkVec3f pos;  // 0x68
-    UnkVec3f dir;  // 0x74
+    base::math::CVector3D pos;  // 0x68
+    base::math::CVector3D dir;  // 0x74
     u8 pad_0x80[0x14];
     f32 field_0x94;
     u8 pad_0x98[0xb18];
@@ -36,13 +36,13 @@ struct UnkPhotoModeUpdate_l9cb740 {
     f32 turn_y;      // 0xbbc
     f32 turn_x;      // 0xbc0
     bool restore;    // 0xbc4
-    UnkVec3f saved_pos;  // 0xbc8
-    UnkVec3f saved_dir;  // 0xbd4
+    base::math::CVector3D saved_pos;  // 0xbc8
+    base::math::CVector3D saved_dir;  // 0xbd4
 };
 
-static inline UnkVec3f Unit(f32 x, f32 y, f32 z) {
+static inline base::math::CVector3D Unit(f32 x, f32 y, f32 z) {
     f32 inv = 1.0f / (sqrtf(x * x + y * y + z * z) + 0.0001f);
-    return UnkVec3f(x * inv, y * inv, z * inv);
+    return base::math::CVector3D(x * inv, y * inv, z * inv);
 }
 
 void fn_71009cb740(UnkPhotoModeUpdate_l9cb740* self) {
@@ -84,10 +84,10 @@ void fn_71009cb740(UnkPhotoModeUpdate_l9cb740* self) {
     f32 step = v <= lo ? lo : clamped;
 
     UnkMatrix44 rot;
-    UnkVec3f rotated;
-    UnkVec3f dir = self->dir;
-    UnkVec3f right = Unit(dir.y * 0.0f - dir.z, dir.z * 0.0f - dir.x * 0.0f, dir.x - dir.y * 0.0f);
-    UnkVec3f up = Unit(right.y * dir.z - right.z * dir.y, right.z * dir.x - dir.z * right.x,
+    base::math::CVector3D rotated;
+    base::math::CVector3D dir = self->dir;
+    base::math::CVector3D right = Unit(dir.y * 0.0f - dir.z, dir.z * 0.0f - dir.x * 0.0f, dir.x - dir.y * 0.0f);
+    base::math::CVector3D up = Unit(right.y * dir.z - right.z * dir.y, right.z * dir.x - dir.z * right.x,
                        dir.y * right.x - right.y * dir.x);
     f32 mx = self->side * right.x + 0.0f + up.x * self->rise;
     f32 my = self->side * right.y + 0.0f + up.y * self->rise;
@@ -102,7 +102,7 @@ void fn_71009cb740(UnkPhotoModeUpdate_l9cb740* self) {
         my += self->dir.y;
         mz += self->dir.z;
     }
-    UnkVec3f m = Unit(mx, my, mz);
+    base::math::CVector3D m = Unit(mx, my, mz);
     f32 ox = self->pos.x, oy = self->pos.y, oz = self->pos.z;
     f32 nz = step * m.z * 0.0025f + self->home.z;
     self->pos.x = self->home.x + step * m.x * 0.0025f;
@@ -115,12 +115,12 @@ void fn_71009cb740(UnkPhotoModeUpdate_l9cb740* self) {
     }
     self->field_0x94 = fn_71010ee560(self);
 
-    UnkVec3f old = self->dir;
+    base::math::CVector3D old = self->dir;
     if (fabsf(self->turn_y) > 0.3f) {
         f32 angle = turn_speed * (self->turn_y > 0.0f ? -0.0025f : 0.0025f);
         self->dir = fn_710007a320(&self->dir, angle);
         f32 h = sqrtf(old.x * old.x + 0.0f + old.z * old.z);
-        UnkVec3f n = Unit(self->dir.x, 0.0f, self->dir.z);
+        base::math::CVector3D n = Unit(self->dir.x, 0.0f, self->dir.z);
         f32 a = fabsf(n.x * 0.0f + n.y * 0.0f - n.z);
         if (a < 0.5f) {
             f32 inv = 1.0f / (h + 0.0001f);
@@ -135,6 +135,6 @@ void fn_71009cb740(UnkPhotoModeUpdate_l9cb740* self) {
         rotated = TransformPointByMatrixWithPerspectiveDivide(reinterpret_cast<const UnkMat4f*>(&rot), &self->dir);
         self->dir = rotated;
     }
-    UnkVec3f d = Unit(self->dir.x, self->dir.y, self->dir.z);
+    base::math::CVector3D d = Unit(self->dir.x, self->dir.y, self->dir.z);
     self->dir = d;
 }

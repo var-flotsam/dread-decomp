@@ -9,7 +9,7 @@
 
 // One jump point of the list.
 struct UnkGooplotPoint {
-    UnkVec3f value;
+    base::math::CVector3D value;
     u8 pad_0xc[0x4];
     UnkGooplotPoint* next;  // 0x10
 };

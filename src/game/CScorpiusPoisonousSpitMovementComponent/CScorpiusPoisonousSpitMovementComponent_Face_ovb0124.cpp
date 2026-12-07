@@ -34,7 +34,7 @@ void CScorpiusPoisonousSpitMovementComponent_FaceAlongVelocity(UnkSpitMovement_o
     f32 y = self->vy * inv;
     UnkSpitOwner_ovb0124* owner = self->owner;
     f32 angle = atan2f(y, x) + 3.1415927f;
-    owner->transform.SetAngle(UnkVec3f(0.0f, 0.0f, angle));
+    owner->transform.SetAngle(base::math::CVector3D(0.0f, 0.0f, angle));
     s32 mode = 2;
     owner->vf_0x118(&owner->transform, &mode);
     owner->field_0x3c0 = true;
