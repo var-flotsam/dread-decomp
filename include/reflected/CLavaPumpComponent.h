@@ -9,6 +9,9 @@
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
+class CAnimationComponent;
+class CCharClassLavaPumpComponent;
+
 class CLavaPumpComponent : public CActivatableComponent {
 public:
     // The reflected classes nested in it, each defined in a header of its own.
@@ -28,6 +31,18 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CLavaPumpComponent() override;
-    u8 pad_0x80[0x18];
+    CCharClassLavaPumpComponent* lava_pump_def;  // 0x80: the component's definition as a CCharClassLavaPumpComponent, or null when it is not one (the name is inferred, like CGrapplePointComponent's grapple_point_def)
+    CAnimationComponent* animation;  // 0x88: the owner's animation component, found by its "ANIMATION" name (the name is inferred)
+    bool started = false;  // 0x90: whether the pump has been started and not yet run down to a stop (the name is inferred)
+    bool running_down = false;  // 0x91: whether the pump is slowing to a stop under the update's control (the name is inferred)
+    f32 run_down_time = 0.0f;  // 0x94: the time left before the run-down reaches a stop; its share of fActivationTime is the level (the name is inferred)
 };
 static_assert(sizeof(CLavaPumpComponent) == 0x98, "CLavaPumpComponent size");
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CLavaPumpComponent, lava_pump_def) == 0x80, "CLavaPumpComponent::lava_pump_def");
+static_assert(offsetof(CLavaPumpComponent, animation) == 0x88, "CLavaPumpComponent::animation");
+static_assert(offsetof(CLavaPumpComponent, started) == 0x90, "CLavaPumpComponent::started");
+static_assert(offsetof(CLavaPumpComponent, running_down) == 0x91, "CLavaPumpComponent::running_down");
+static_assert(offsetof(CLavaPumpComponent, run_down_time) == 0x94, "CLavaPumpComponent::run_down_time");
+#pragma GCC diagnostic pop

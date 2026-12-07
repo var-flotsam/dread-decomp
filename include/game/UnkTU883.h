@@ -14,3 +14,6 @@ void fn_71005c4828(void*, void**);  // Unregisters.
 extern base::global::CStrId g_unk_71726eb440 __attribute__((visibility("hidden")));
 extern base::global::CStrId g_unk_71726eb450 __attribute__((visibility("hidden")));
 char* fn_71005c1008(u64 id);
+extern void* g_unk_7101a50bc0[];
+extern void* g_unk_7101a51460[];
+extern void* g_unk_7101a514b8[];

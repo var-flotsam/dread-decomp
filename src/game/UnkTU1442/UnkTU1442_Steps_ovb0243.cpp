@@ -25,7 +25,6 @@
 #include "base/reflection/UnkClassGetters.h"
 
 // ---- a110 ----
-extern void* g_unk_7101a85218[];
 
 struct UnkUnit1444Base;
 

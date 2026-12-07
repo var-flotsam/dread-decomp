@@ -3,7 +3,7 @@ address,size,name,name_source,subsystem,status
 0x71012004ac,540,fn_71012004ac,unknown,gui?,m
 0x71012006c8,100,fn_71012006c8,unknown,gui?,O
 0x710120072c,100,fn_710120072c,unknown,gui?,O
-0x7101200790,1056,fn_7101200790,unknown,gui?,U
+0x7101200790,1056,fn_7101200790,unknown,gui?,O
 0x7101200bb0,100,fn_7101200bb0,unknown,gui?,O
 0x7101200c14,100,fn_7101200c14,unknown,gui?,O
 0x7101200c78,764,fn_7101200c78,unknown,gui?,U

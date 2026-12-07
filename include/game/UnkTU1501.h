@@ -32,3 +32,4 @@ bool fn_71009e12d0(void*);
 bool fn_71009e1fd4(UnkGroundPlayer_b52* player);
 base::math::Vector3 fn_71009ebe68(UnkHelper* helper);
 bool fn_71009e1310(void* self);
+bool fn_71009e8524(void*);

@@ -636,10 +636,8 @@ class FileDrafts(unittest.TestCase):
         self.assertEqual(self.filed, [])
 
 
-class FilingFixes(unittest.TestCase):
-    """coord.py file grades a draft where the worker's includes resolve and says aloud when one does not
-    compile; registers.txt has LF ends; coord.py land retires the landed function's old draft; permute.py reads
-    a list with carriage returns."""
+class FilingBase(unittest.TestCase):
+    """A temporary tree and a fake tools/drafts.py for the tests that run coord.py file and land."""
 
     def setUp(self):
         import drafts as real
@@ -710,6 +708,12 @@ class FilingFixes(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             code = coord.file_drafts([e], "T")
         return code, out.getvalue()
+
+
+class FilingFixes(FilingBase):
+    """coord.py file grades a draft where the worker's includes resolve and says aloud when one does not
+    compile; registers.txt has LF ends; coord.py land retires the landed function's old draft; permute.py reads
+    a list with carriage returns."""
 
     def test_the_draft_is_graded_where_the_workers_includes_resolve(self):
         code, _ = self.file(self.worker_draft())
@@ -818,6 +822,102 @@ class FilingFixes(unittest.TestCase):
         self.grade_result = {"difference": "registers or order", "similarity": "90"}
         code, out = self.file(self.worker_draft())
         self.assertNotIn("FILED GRADE DIFFERS", out)
+
+
+class ContinuedQueue(FilingBase):
+    """A queue continued by a second run: file and land leave what an earlier run handled alone, and land holds a
+    match back as `held`, not `failed`."""
+
+    SRC = "src/game/CFoo/CFoo_Update_l000100.cpp"
+
+    def matched(self, **kw):
+        return dict(entry(attempts=[dict(attempt("match", 100), file=self.SRC)]), status="matched", **kw)
+
+    def land(self, q, tag=None, tree=None, run=None, drafted=()):
+        done = mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch.object(coord.verifiers, "refusal", return_value=None), \
+                mock.patch.object(coord, "save"), \
+                mock.patch.object(coord, "draft_addresses", return_value=set(drafted)), \
+                mock.patch.object(coord, "retire_drafts", return_value=0), \
+                mock.patch.object(coord.subprocess, "run", side_effect=run or (lambda *a, **k: done)) as sp, \
+                contextlib.redirect_stdout(io.StringIO()) as out:
+            code = coord.land(q, tag, {} if tree is None else tree)
+        return code, out.getvalue(), sp
+
+    def test_file_skips_a_function_src_already_defines(self):
+        e = self.worker_draft()
+        e["status"] = "failed"
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            code = coord.file_drafts([e], "T", {0x7100000100: "O"})
+        self.assertEqual(code, 0)
+        self.assertIn("SKIP 0x7100000100: already defined in src/ (status O); not filed again", out.getvalue())
+        self.assertEqual((self.added, self.seen, "filed_by" in e), ([], [], False))
+
+    def test_file_skips_what_another_run_filed_and_files_its_own_again(self):
+        e = self.worker_draft()
+        e["filed_by"] = "run1"
+        code, out = self.file(e)
+        self.assertIn("SKIP 0x7100000100: filed by run 'run1'", out)
+        self.assertEqual(self.added, [])
+        e["filed_by"] = "T"   # the same run files again (after a FILING FAILED fix)
+        self.file(e)
+        self.assertEqual(len(self.added), 1)
+
+    def test_file_records_the_run_and_a_from_src_entry_is_not_skipped_by_the_tree(self):
+        e = self.worker_draft()
+        code, _ = self.file(e)
+        self.assertEqual(e["filed_by"], "T")
+        self.assertIsNone(coord.earlier_run(dict(e, in_src={"status": "M"}), "filed_by", "U", {0x7100000100: "M"}))
+        self.assertIsNone(coord.earlier_run(self.worker_draft(), "filed_by", "T", {0x7100000100: "U"}))
+
+    def test_land_skips_an_entry_an_earlier_run_landed(self):
+        (self.root / self.SRC).write_text("int x;\n", encoding="utf-8")
+        old = self.matched(landed_by="run1")
+        tree_done = self.matched()
+        code, out, sp = self.land([old], tag="run2")
+        self.assertIn("SKIP 0x7100000100: landed by run 'run1'", out)
+        self.assertIn("no matches to land", out)
+        code, out, sp = self.land([tree_done], tree={0x7100000100: "m"})
+        self.assertIn("SKIP 0x7100000100: already defined in src/ (status m)", out)
+        self.assertNotIn("MISSING", out)
+        sp.assert_not_called()
+
+    def test_land_records_who_landed_and_a_missing_file_with_a_draft_row_is_held(self):
+        (self.root / self.SRC).write_text("int x;\n", encoding="utf-8")
+        e = self.matched()
+        code, out, sp = self.land([e], tag="run2")
+        self.assertEqual((code, e["landed_by"], e["status"]), (0, "run2", "matched"))
+        gone = self.matched()
+        (self.root / self.SRC).unlink()
+        code, out, sp = self.land([gone], tag="run3", drafted={0x7100000100})
+        self.assertNotIn("MISSING", out)
+        self.assertIn("SKIP 0x7100000100: held", out)
+        self.assertEqual(gone["status"], "held")
+        code, out, sp = self.land([self.matched()], tag="run3")
+        self.assertIn("MISSING", out)
+
+    def test_land_holds_a_match_the_declaration_check_names(self):
+        (self.root / self.SRC).write_text("int x;\n", encoding="utf-8")
+        e = self.matched()
+
+        def run(cmd, **kw):
+            if "declfile.py" in cmd[1]:
+                return mock.Mock(returncode=1, stdout=f"{self.SRC}: declared with other types\ndeclfile: 1 problems",
+                                 stderr="")
+            return mock.Mock(returncode=0, stdout="", stderr="")
+        code, out, sp = self.land([e], run=run)
+        self.assertEqual((code, e["status"]), (1, "held"))
+        self.assertIn("declarations: ", e["held"])
+        self.assertNotIn("landed_by", e)
+        # stats counts it apart from `failed`
+        failed = dict(self.matched(), addr="7100000200", status="failed")
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            coord.stats([e, failed])
+        s = json.loads(printed.getvalue())
+        self.assertEqual((s["status"], list(s["held"])), ({"held": 1, "failed": 1}, ["0x7100000100"]))
+        # fixed, it is graded again and lands
+        code, out, sp = self.land([e])
+        self.assertEqual((code, e["status"], "held" in e), (0, "matched", False))
 
 
 class Recover(unittest.TestCase):

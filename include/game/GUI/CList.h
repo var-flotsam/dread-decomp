@@ -6,9 +6,11 @@
 #include "base/global/CStrId.h"
 #include "types.h"
 
+struct UnkStruct_71011ff97c;
 struct UnkList_ovb0059;
 
 extern base::global::CStrId g_unk_7172a10df0 __attribute__((visibility("hidden")));
 void fn_71012004ac(UnkList_ovb0059* self);
 char* fn_7101201658(char* p0);
 void CList_SelectItemById(UnkList_ovb0059* self, const base::global::CStrId* id);
+void fn_71011ff97c(UnkStruct_71011ff97c* self, bool quiet);

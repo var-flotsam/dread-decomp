@@ -2154,13 +2154,13 @@ address,size,name,name_source,subsystem,status
 0x7100b727a0,36,fn_7100b727a0,unknown,gui?,O
 0x7100b727c4,188,fn_7100b727c4,unknown,gui?,O
 0x7100b72880,192,fn_7100b72880,unknown,gui?,O
-0x7100b72940,496,fn_7100b72940,unknown,gui?,U
+0x7100b72940,496,fn_7100b72940,unknown,gui?,m
 0x7100b72b30,532,fn_7100b72b30,unknown,gui?,m
 0x7100b72d44,280,fn_7100b72d44,unknown,gui?,O
 0x7100b72e5c,264,fn_7100b72e5c,unknown,gui?,O
 0x7100b72f64,488,fn_7100b72f64,unknown,gui?,O
 0x7100b7314c,332,fn_7100b7314c,unknown,gui?,O
-0x7100b73298,444,fn_7100b73298,unknown,gui?,U
+0x7100b73298,444,fn_7100b73298,unknown,gui?,m
 0x7100b73454,380,fn_7100b73454,unknown,gui?,O
 0x7100b735d0,84,fn_7100b735d0,unknown,gui?,O
 0x7100b73624,300,fn_7100b73624,unknown,gui?,O
