@@ -114,13 +114,13 @@ static_assert(__builtin_offsetof(UnkAutsharpAI_b0117, field_0x14785) == 0x14785,
 // ---- the collision-tree segment query (as src/game/CCharacterMovement.cpp spells it) ----
 
 struct UnkHitRef_b0117 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_b0117() : ptr(nullptr) {}
     ~UnkHitRef_b0117() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

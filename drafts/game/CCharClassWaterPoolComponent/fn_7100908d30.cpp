@@ -27,7 +27,7 @@ struct UnkReflObjectRef_l908d30;
 UnkReflObjectRef_l908d30* fn_71009c0e24(void* owner, u64 id);
 extern UnkProperty g_unk_7172734638;
 
-struct UnkHolderRef_l908d30 : base::UnkRefCounted {
+struct UnkHolderRef_l908d30 : base::RefCounted {
     void* target;  // 0x10
 };
 

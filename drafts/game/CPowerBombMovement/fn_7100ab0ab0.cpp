@@ -79,7 +79,7 @@ static_assert(sizeof(UnkPbMap_ovb0015) == 0x48, "UnkPbMap_ovb0015 layout");
 
 // The X parasites (fn_71006e9fb4's list, as src/game/UnkTU2553/UnkTU2553_Manager_ovb0205.cpp names it).
 struct UnkTgmHolder_b205;
-struct UnkTgmRef_b205 : base::UnkRefCounted {
+struct UnkTgmRef_b205 : base::RefCounted {
     u8 pad_0xc[4];
     UnkTgmHolder_b205* target;
 };

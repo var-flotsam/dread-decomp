@@ -25,7 +25,7 @@ void fn_710089ee54(UnkSteamJet_ovb0008* self);
 extern const u64 g_unk_710164af28;
 extern const u64 g_unk_710164af30;
 
-struct UnkCountedTarget_l89e7c0 : base::UnkRefCounted {
+struct UnkCountedTarget_l89e7c0 : base::RefCounted {
     UnkWeakTarget* object;  // 0x10
 };
 

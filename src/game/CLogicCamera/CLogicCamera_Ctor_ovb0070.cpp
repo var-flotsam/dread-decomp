@@ -115,9 +115,9 @@ inline UnkCameraCallbackSet_ovb0070::UnkCameraCallbackSet_ovb0070(UnkCameraCallb
     fn_710023b29c(&callbacks, from);
     other.field_0x30 = 0;
     fn_7100ad3588(from);
-    if (base::UnkRefCounted* p = other.owner.ptr) {
+    if (base::RefCounted* p = other.owner.ptr) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
         other.owner.ptr = nullptr;
     }
 }

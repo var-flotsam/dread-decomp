@@ -182,8 +182,8 @@ template <class Tag>
 CountedRef* refl_AssignHandle(CountedRef* self, const CountedRef* other) {
     if (self == other)
         return self;
-    UnkRefCounted* h = nullptr;
-    if (UnkRefCounted* obj = other->ptr) {
+    RefCounted* h = nullptr;
+    if (RefCounted* obj = other->ptr) {
         if (UnkRefSource* src = *reinterpret_cast<UnkRefSource**>(reinterpret_cast<char*>(obj) + 0x10)) {
             if (CountedRef* slot = src->vf_0x28()) {
                 h = slot->ptr;
@@ -192,7 +192,7 @@ CountedRef* refl_AssignHandle(CountedRef* self, const CountedRef* other) {
                     *reinterpret_cast<s32*>(n + 8) = 0;
                     *reinterpret_cast<char**>(n) = UnkRefSlotTraits<Tag>::vtable() + 0x10;
                     *reinterpret_cast<UnkRefSource**>(n + 0x10) = src;
-                    h = reinterpret_cast<UnkRefCounted*>(n);
+                    h = reinterpret_cast<RefCounted*>(n);
                     slot->Set(h);
                 }
             }
@@ -759,7 +759,7 @@ namespace base {
 
 template <class Tag>
 void refl_AssignHandleFromSource(CountedRef* self, const char* holder) {
-    UnkRefCounted* h = nullptr;
+    RefCounted* h = nullptr;
     if (UnkRefSource* src = *reinterpret_cast<UnkRefSource* const*>(holder + 8)) {
         if (CountedRef* slot = src->vf_0x28()) {
             h = slot->ptr;
@@ -768,7 +768,7 @@ void refl_AssignHandleFromSource(CountedRef* self, const char* holder) {
                 *reinterpret_cast<char**>(n) = UnkRefSlotTraits<Tag>::vtable() + 0x10;
                 *reinterpret_cast<s32*>(n + 8) = 0;
                 *reinterpret_cast<UnkRefSource**>(n + 0x10) = src;
-                h = reinterpret_cast<UnkRefCounted*>(n);
+                h = reinterpret_cast<RefCounted*>(n);
                 slot->Set(h);
             }
         }

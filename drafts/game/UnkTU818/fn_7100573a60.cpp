@@ -96,7 +96,7 @@ struct UnkHitOwner_l573a60 {
     u8 pad_0x0[0x10];
     UnkHitComponent_l573a60* component;
 };
-struct UnkHitObject_l573a60 : base::UnkRefCounted {
+struct UnkHitObject_l573a60 : base::RefCounted {
     UnkHitOwner_l573a60* owner;
 };
 
@@ -107,7 +107,7 @@ struct UnkHitRef_l573a60 {
     ~UnkHitRef_l573a60() {
         if (UnkHitObject_l573a60* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

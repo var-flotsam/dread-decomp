@@ -4,7 +4,7 @@
 #include "base/CountedRef.h"
 #include "types.h"
 
-using base::UnkRefCounted;
+using base::RefCounted;
 using base::CountedRef;
 
 base::CountedRef* fn_7100daddec(base::CountedRef* self, const base::CountedRef* other);
@@ -15,7 +15,7 @@ struct UnkSlotActor_ldacb50 {
 };
 
 // A counted object whose +0x10 is the actor.
-struct UnkSlotRef_ldacb50 : UnkRefCounted {
+struct UnkSlotRef_ldacb50 : RefCounted {
     UnkSlotActor_ldacb50* actor;
 };
 
@@ -33,7 +33,7 @@ struct UnkRefHold_ldacb50 {
     }
     ~UnkRefHold_ldacb50() {
         if (ref.ptr && --ref.ptr->ref_count == 0)
-            delete ref.ptr;
+            ref.ptr->Delete();
     }
 };
 
@@ -63,9 +63,9 @@ struct UnkSlotList_ldacb50 {
                 items()[i].ptr = nullptr;
         } else {
             for (u64 i = n; i < count; ++i) {
-                if (UnkRefCounted* p = items()[i].ptr) {
+                if (RefCounted* p = items()[i].ptr) {
                     if (--p->ref_count == 0)
-                        delete p;
+                        p->Delete();
                 }
             }
         }

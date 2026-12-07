@@ -36,7 +36,7 @@ struct UnkSPBTutoRef_b53 {
     u8 pad_0x34[4];
     base::CountedRef handle;  // 0x38
 
-    base::UnkRefCounted* Resolve() {
+    base::RefCounted* Resolve() {
         if (state == 1) {
             {
                 UnkRefPtr fresh = fn_710023b580(&source);
@@ -55,12 +55,12 @@ struct UnkSPBTutoRef_b53 {
 };
 static_assert(sizeof(UnkSPBTutoRef_b53) == 0x40, "UnkSPBTutoRef_b53 layout");
 
-// The handle's target (base::UnkRefCounted's layout); its actor is at +0x10.
-struct UnkSPBTutoTarget_b53 : base::UnkRefCounted {
+// The handle's target (base::RefCounted's layout); its actor is at +0x10.
+struct UnkSPBTutoTarget_b53 : base::RefCounted {
     void* field_0x10;
 };
 
-static inline void* Actor(base::UnkRefCounted* target) {
+static inline void* Actor(base::RefCounted* target) {
     return static_cast<UnkSPBTutoTarget_b53*>(target)->field_0x10;
 }
 
@@ -122,7 +122,7 @@ struct UnkSPBTutoUnit_b53 {
 
 // Resolves the reference and gives the actor it names, or null.
 static inline void* ResolveActor(UnkSPBTutoRef_b53& ref) {
-    base::UnkRefCounted* target = ref.Resolve();
+    base::RefCounted* target = ref.Resolve();
     return target ? Actor(target) : nullptr;
 }
 

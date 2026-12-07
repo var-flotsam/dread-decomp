@@ -15,7 +15,7 @@ struct UnkSteamJetActor_l89a28c {
     f32 height;  // 0x54
 };
 
-struct UnkCountedActor_l89a28c : base::UnkRefCounted {
+struct UnkCountedActor_l89a28c : base::RefCounted {
     base::CountedRef object;  // 0x10
     UnkSteamJetActor_l89a28c* Actor() const { return reinterpret_cast<UnkSteamJetActor_l89a28c*>(object.ptr); }
 };

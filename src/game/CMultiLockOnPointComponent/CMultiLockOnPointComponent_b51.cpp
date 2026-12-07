@@ -7,7 +7,7 @@
 #include "game/UnkTU437.h"
 #include "game/UnkTimelineComponent.h"
 
-struct UnkCountedLockOn_b51 : base::UnkRefCounted {
+struct UnkCountedLockOn_b51 : base::RefCounted {
     void* field_0x10;
 };
 

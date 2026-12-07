@@ -14,7 +14,7 @@
 
 struct UnkPlayer;
 
-struct UnkCountedSide_b49 : base::UnkRefCounted {
+struct UnkCountedSide_b49 : base::RefCounted {
     void* field_0x10;
 };
 

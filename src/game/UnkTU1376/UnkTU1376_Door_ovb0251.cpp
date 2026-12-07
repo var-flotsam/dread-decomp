@@ -54,7 +54,7 @@ using base::global::CStrId;
 // Shared helpers: the counted handle a door holds to its light sources (object at +0x10), the
 // named values and the section setter of src/game/CDoorLifeComponent.cpp, and the state machine
 // at +0x420 (as there).
-struct UnkDoorCounted_b0251 : base::UnkRefCounted {
+struct UnkDoorCounted_b0251 : base::RefCounted {
     union {
         void* object;
         u64 raw_object;
@@ -371,7 +371,7 @@ struct UnkDoorHandles_b0251 {
 static inline void Drop_b0251(UnkDoorHandle_b0251* handle) {
     if (UnkDoorCounted_b0251* held = handle->ptr) {
         if (--held->ref_count == 0)
-            delete held;
+            held->Delete();
         handle->ptr = nullptr;
     }
 }

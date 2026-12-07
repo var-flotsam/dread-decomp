@@ -39,7 +39,7 @@ struct UnkScorpiusManager_l693150 {
     u8 listeners[0x10];  // 0x24a8
 };
 
-struct UnkScorpiusCounted_l693150 : base::UnkRefCounted {
+struct UnkScorpiusCounted_l693150 : base::RefCounted {
     UnkWeakTarget* target;  // 0x10
 };
 

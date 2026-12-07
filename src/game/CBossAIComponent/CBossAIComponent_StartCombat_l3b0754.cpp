@@ -38,7 +38,7 @@ struct UnkBossActor_l3b0754 {
     StringPoolEntry* name;
 };
 
-struct UnkBossTarget_l3b0754 : base::UnkRefCounted {
+struct UnkBossTarget_l3b0754 : base::RefCounted {
     UnkBossActor_l3b0754* actor;
 };
 

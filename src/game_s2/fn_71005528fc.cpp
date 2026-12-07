@@ -24,8 +24,8 @@ struct UnkTracker {
     UnkTarget* field_0x30;
 };
 
-// The handle the record refers to (base::UnkRefCounted's layout); its target is at +0x10.
-struct UnkSink : base::UnkRefCounted {
+// The handle the record refers to (base::RefCounted's layout); its target is at +0x10.
+struct UnkSink : base::RefCounted {
     void* field_0x10;
 };
 

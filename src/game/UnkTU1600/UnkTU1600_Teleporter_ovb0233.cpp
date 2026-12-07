@@ -110,8 +110,8 @@ struct UnkEntityState;
 extern u64 g_unk_710164b5e0;
 extern u64 g_unk_710164b5e8;
 
-// The slot's handle (base::UnkRefCounted's layout); its entity is at +0x10.
-struct UnkTeleporterTarget_b0233 : base::UnkRefCounted {
+// The slot's handle (base::RefCounted's layout); its entity is at +0x10.
+struct UnkTeleporterTarget_b0233 : base::RefCounted {
     UnkEntityState* field_0x10;
 };
 
@@ -203,7 +203,7 @@ struct UnkTeleporterHandles_b0233 {
 bool fn_7100a8e9b4(UnkTeleporterHandles_b0233* self, UnkTeleporterObject_b0233* object) {
     if (!object)
         return false;
-    self->handle.Set(reinterpret_cast<base::UnkRefCounted*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(object))));
+    self->handle.Set(reinterpret_cast<base::RefCounted*>(fn_7100d78378(reinterpret_cast<UnkWeakTarget*>(object))));
     self->vtable->vf_0x2a0(self);
     UnkGameManager* manager = g_unk_7101d47310;
     CBlackboard* blackboard = &manager->field_0x968;

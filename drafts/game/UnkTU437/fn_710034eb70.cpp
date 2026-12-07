@@ -100,7 +100,7 @@ static inline void Update_l34eb70(UnkAimMachine_l34eb70* self, f32 dt) {
 }
 
 // A counted holder of an object (what the handles at +0x630, +0x638 and +0x680 refer to).
-struct UnkAimHeld_l34eb70 : base::UnkRefCounted {
+struct UnkAimHeld_l34eb70 : base::RefCounted {
     void* object;  // 0x10
 };
 
@@ -208,9 +208,9 @@ void fn_710034eb70(UnkAim_l34eb70* self, f32 dt) {
             view->Virtual(0x168, false);
     }
     fn_710031d208(&self->target, &self->next_target);
-    if (base::UnkRefCounted* p = self->next_target.ptr) {
+    if (base::RefCounted* p = self->next_target.ptr) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
         self->next_target.ptr = nullptr;
     }
     self->held.Clear();
