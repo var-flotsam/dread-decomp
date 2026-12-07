@@ -2,7 +2,7 @@
 // ones a sub area still refers to, and files the rest under that kind's "ORPHANS_Default" group.
 // Names and layouts are placeholders.
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -97,7 +97,7 @@ struct UnkOwnerRef {
 
 struct UnkSetBase {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkSetBase() : vtable(&g_unk_7101a20998[0x10]), field_0x30(0) {}

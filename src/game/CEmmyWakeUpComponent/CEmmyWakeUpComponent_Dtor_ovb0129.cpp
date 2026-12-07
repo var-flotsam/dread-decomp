@@ -1,7 +1,7 @@
 // CEmmyWakeUpComponent unit (tools/tu_map.py): the component's destructor (vtable g_unk_7101a72a18): the listener at
 // +0xc0 unregisters from its link's owner (fn_710117b3f0) and drops the link, the callback set at +0x80 drops its
 // reference and destroys its values, then the base destructor (fn_71007d70d8). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CAbilityGhostAura.h"
 #include "game/CEmmyWakeUpComponent.h"
@@ -54,7 +54,7 @@ struct UnkWakeUpRef_b0129 {
 // A callback set (the array of type-erased values) with a counted reference.
 struct UnkWakeUpCallbacks_b0129 {
     void** vtable;
-    UnkOwnedErasedVector values;  // 0x8
+    OwnedErasedValueVector values;  // 0x8
     u32 field_0x30;
     UnkWakeUpRef_b0129* ref;  // 0x38
 

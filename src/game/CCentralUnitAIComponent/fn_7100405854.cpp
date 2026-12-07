@@ -3,7 +3,7 @@
 // (fn_7100405ba0) that passes its slot 0x168 check, and either has no part or the tunable allows
 // simultaneous Rinkas, the unit gets the value at +0x14730 (fn_710065ff7c). Otherwise the part's AI
 // component (fn_7100405c7c) is asked (fn_71003fc314). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/ReflectedAttributes.h"
 #include "base/global/CRntVector.h"
@@ -63,7 +63,7 @@ struct UnkCentralUnitLinkHandle_l405854 : base::CountedRef {
 
 struct UnkCentralUnitLinkBase_l405854 {
     char* vtable;
-    UnkOwnedErasedVector key;  // 0x8
+    OwnedErasedValueVector key;  // 0x8
     u32 state;                 // 0x30
 
     UnkCentralUnitLinkBase_l405854() : state(0) {}

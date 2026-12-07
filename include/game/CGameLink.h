@@ -10,7 +10,7 @@
 // destroyed inline, the link's part (the handle) first, then its base's (the callback array). The member
 // names and the base are placeholders.
 #include "base/UnkDestructors.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/ReflectedValue.h"
 #include "types.h"
@@ -18,7 +18,7 @@
 // The base of a link: the callback array the lookup reads (+0x8).
 struct UnkGameLinkBase {  // vtable g_unk_7101a20998
     virtual ~UnkGameLinkBase() {}
-    UnkOwnedErasedVector callbacks;  // 0x8: what the lookup reads
+    OwnedErasedValueVector callbacks;  // 0x8: what the lookup reads
 };
 
 // The weak handle a resolved link holds (base::UnkRefCounted's layout): its target at +0x10.

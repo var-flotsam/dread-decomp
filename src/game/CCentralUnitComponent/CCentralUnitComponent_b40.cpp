@@ -8,7 +8,7 @@
 // and layouts are placeholders. fn_7100779ba4 is an assignment of a record whose word at +0x0 and two
 // parts at +0x8 are inline, or behind pointers there when its kind (+0x88) is 2; each part copies its
 // handle (+0x38), word (+0x30) and array (+0x8).
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -92,8 +92,8 @@ void fn_71007788c4(UnkRanged_cu* self) {
 
 struct UnkPart_cu {
     u8 pad_0x0[0x8];
-    UnkErasedVector field_0x8;
-    u8 pad_0x8[0x28 - sizeof(UnkErasedVector)];
+    ErasedValueVector field_0x8;
+    u8 pad_0x8[0x28 - sizeof(ErasedValueVector)];
     u32 field_0x30;
     base::CountedRef field_0x38;
 

@@ -1,12 +1,12 @@
 // Unit 2702 (CAIComponent): the copy assignment of an iterator's cached (index, callback set element)
 // value, shaped as the water pool's. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "types.h"
 
 struct UnkAiElem_l1135c4 {
     void* vtable;
-    UnkErasedVector callbacks;  // 0x8
+    ErasedValueVector callbacks;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     u32 field_0x40;

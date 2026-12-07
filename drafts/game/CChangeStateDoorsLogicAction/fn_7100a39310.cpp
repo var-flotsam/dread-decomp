@@ -1,7 +1,7 @@
 // CChangeStateDoorsLogicAction's unit: for each entry of the action's list, copies the entry's
 // callback set, resolves its target to a door and applies the entry's state to it (0 sets the
 // door life, 1 opens it, 2 locks it, 3 unlocks it). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

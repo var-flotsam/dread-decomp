@@ -4,7 +4,7 @@
 // destroys every entry and keeps the buffer; the move-assignment destroys the entries, then takes the other
 // array's fields, leaving it empty (the old buffer is not freed). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "game/CBeamBoxComponent.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -15,7 +15,7 @@
 
 struct UnkClearEntry_A4_b73 {
     void* vtable;
-    UnkErasedVector list;  // 0x8
+    ErasedValueVector list;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     base::global::CStrId id;   // 0x40
@@ -28,7 +28,7 @@ struct UnkClearEntry_A4_b73 {
                 delete p;
         }
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
-        reinterpret_cast<UnkOwnedErasedVector*>(&list)->~UnkOwnedErasedVector();
+        reinterpret_cast<OwnedErasedValueVector*>(&list)->~OwnedErasedValueVector();
     }
 };
 static_assert(sizeof(UnkClearEntry_A4_b73) == 0x48, "layout");
@@ -99,7 +99,7 @@ void fn_71008ab0b8(UnkClearVector_A4_b73* self) {
 // base::global::CRntVector::PushBack (hang included), then copy-constructs the entry in place.
 struct UnkPushEntry_A4_b73 {
     void* vtable;
-    UnkErasedValue_0x10* list_data;  // 0x8, an UnkErasedVector written as flat members
+    ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
     u32 list_count;
     u32 list_capacity;
     u32 list_step;
@@ -152,8 +152,8 @@ struct UnkPushVector_A4_b73 {
         e->field_0x30 = value->field_0x30;
         asm("" : "+r"(d));
         e = &d[k];
-        fn_710023b29c(reinterpret_cast<UnkErasedVector*>(&e->list_data),
-                      reinterpret_cast<const UnkErasedVector*>(&value->list_data));
+        fn_710023b29c(reinterpret_cast<ErasedValueVector*>(&e->list_data),
+                      reinterpret_cast<const ErasedValueVector*>(&value->list_data));
         new (&e->id) base::global::CStrId(value->id);
         ++count;
     }

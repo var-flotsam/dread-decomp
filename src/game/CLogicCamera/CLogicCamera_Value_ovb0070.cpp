@@ -4,7 +4,7 @@
 // the type fn_71010510b4 describes, holding a counted reference to it. The resolver (fn_7101052a30)
 // and the handle assignment (fn_7101052314) are this unit's copies of fn_7100353be8 and
 // fn_710031d208. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflValue.h"
 #include "game/CLogicCamera.h"
@@ -90,7 +90,7 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
     UnkCameraCallbackSet_ovb0070_ovb0070& operator=(UnkCameraCallbackSet_ovb0070_ovb0070&& other) {
         fn_7101052314(&handle, &other.handle);
         state = other.state;
-        UnkErasedVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.callbacks;
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);

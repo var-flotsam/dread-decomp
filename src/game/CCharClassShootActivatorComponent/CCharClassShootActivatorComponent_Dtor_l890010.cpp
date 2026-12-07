@@ -4,7 +4,7 @@
 #include "base/UnkCountedResource.h"
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/UnkStrIdPathPair.h"
 #include "base/UnkStrIdTable.h"
@@ -32,7 +32,7 @@ static_assert(sizeof(UnkShootCallback_l890010) == 0x40, "layout");
 // A callback set's base: an owned array of callbacks and a count.
 struct UnkShootSetBase_l890010 {  // vtable g_unk_7101a20998
     virtual void vf0();
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 };
 

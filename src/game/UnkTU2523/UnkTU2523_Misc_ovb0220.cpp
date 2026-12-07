@@ -7,7 +7,7 @@
 
 #include "../../game_s2/UnkSpitSend.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/UnkSList.h"
 #include "base/global/CRntVector.h"
@@ -247,7 +247,7 @@ UnkIdKeyMap_b0220* fn_7100d86bc8(UnkIdKeyMap_b0220* self, UnkIdKeyMap_b0220* oth
 // (1) or referring to the iterator's (2). Move assignment ----
 struct UnkSetElem_b0220 {
     void** vtable;
-    UnkErasedValue_0x10* list_data;  // 0x8, an UnkErasedVector written as flat members
+    ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
     u32 list_count;
     u32 list_capacity;
     u32 list_step;
@@ -257,13 +257,13 @@ struct UnkSetElem_b0220 {
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
 
-    UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
+    ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
 
     // The assignment moves from `other`: its list is emptied and its owner released.
     void MoveAssign(UnkSetElem_b0220& other) {
         base::CountedRef* src = &other.owner;
         fn_710031d208(&owner, src);
-        UnkErasedVector* list = other.List();
+        ErasedValueVector* list = other.List();
         field_0x30 = other.field_0x30;
         fn_710023b29c(List(), list);
         other.field_0x30 = 0;

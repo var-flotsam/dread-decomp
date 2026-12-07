@@ -22,7 +22,7 @@
 #include "base/reflection/CClass.h"
 #include <new>
 #include "game/UnkBroadphaseObject.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkCollectionIter.h"
 #include "base/CountedRef.h"
 #include "base/UnkHashStream.h"
@@ -162,7 +162,7 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
     UnkCameraCallbackSet_ovb0171& operator=(UnkCameraCallbackSet_ovb0171&& other) {
         fn_71006eb8cc(&handle, &other.handle);
         state = other.state;
-        UnkErasedVector* from = &other.callbacks;
+        ErasedValueVector* from = &other.callbacks;
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);

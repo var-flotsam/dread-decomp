@@ -3,7 +3,7 @@
 // is first grown to hold the index (Reserve to the next step multiple, then to index + 1) and the new entries
 // default-constructed (an empty callback list, scale -1.0f); then the entry at the index is assigned from the given
 // one. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -13,7 +13,7 @@
 
 struct UnkSetElem_A4_b72 {
     void* vtable;
-    UnkErasedValue_0x10* list_data;  // 0x8, an UnkErasedVector written as flat members
+    ErasedValue* list_data;  // 0x8, an ErasedValueVector written as flat members
     u32 list_count;
     u32 list_capacity;
     u32 list_step;
@@ -24,8 +24,8 @@ struct UnkSetElem_A4_b72 {
     base::CountedRef owner;  // 0x38
     f32 field_0x40;
 
-    UnkErasedVector* List() { return reinterpret_cast<UnkErasedVector*>(&list_data); }
-    const UnkErasedVector* List() const { return reinterpret_cast<const UnkErasedVector*>(&list_data); }
+    ErasedValueVector* List() { return reinterpret_cast<ErasedValueVector*>(&list_data); }
+    const ErasedValueVector* List() const { return reinterpret_cast<const ErasedValueVector*>(&list_data); }
 
     void Construct() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
@@ -92,7 +92,7 @@ void fn_710090cc04(UnkSetVector_A4_b72* self, const u32* index, UnkSetElem_A4_b7
     const base::CountedRef* src = &value->owner;
     UnkSetElem_A4_b72* e = &data[i];
     fn_710031d208(&e->owner, src);
-    UnkErasedVector* list = value->List();
+    ErasedValueVector* list = value->List();
     e->field_0x30 = value->field_0x30;
     fn_710023b29c(e->List(), list);
     value->field_0x30 = 0;

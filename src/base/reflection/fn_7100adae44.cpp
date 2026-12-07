@@ -3,7 +3,7 @@
 #include <new>
 #include "base/UnkAssignedString.h"
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
@@ -214,7 +214,7 @@ UnkU32PolyRecordPair* fn_7100e61b0c(UnkU32PolyRecordPair* self, UnkU32PolyRecord
 // fn_710023b29c, a value and an owner reference assigned by fn_710031d208.
 struct UnkCallbackSet {
     void* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
     base::CountedRef owner;
 

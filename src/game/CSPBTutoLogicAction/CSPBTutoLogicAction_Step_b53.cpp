@@ -5,7 +5,7 @@
 // value at +0x1b0 and the component instead. Then both references are copied into the embedded
 // CSPRTutoLogicAction-like object at +0xa0 (its references at +0x10 and +0x50), which runs its own step
 // (fn_7100a53778). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/reflection/UnkReflStatics.h"
 #include "game/CEmmyWakeUpComponent.h"
@@ -31,7 +31,7 @@ void fn_7100a53778(void* self, void* arg);
 // value, 2 after) and the handle.
 struct UnkSPBTutoRef_b53 {
     void* vtable;
-    UnkErasedVector source;  // 0x8
+    ErasedValueVector source;  // 0x8
     u32 state;               // 0x30
     u8 pad_0x34[4];
     base::CountedRef handle;  // 0x38

@@ -2,7 +2,7 @@
 // CXParasiteGoTransformBehavior_b36.cpp, without the member at +0x60): the three words at +0x8 are
 // copied as a block, then the handle at +0x58, the word at +0x50 and the array at +0x28 are
 // assigned. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "types.h"
 
@@ -12,7 +12,7 @@ struct UnkStayOnPlaceParams {
         u64 words[3];
     } field_0x8;
     u8 pad_0x20[0x8];
-    UnkErasedVector field_0x28;
+    ErasedValueVector field_0x28;
     u32 field_0x50;
     base::CountedRef field_0x58;
 

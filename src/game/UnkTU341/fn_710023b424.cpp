@@ -1,12 +1,12 @@
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "types.h"
 
 // Appends a copy of `value`: the array grows first (its elements moved over), and the copy is
 // made by the value's own copy function, when it has one.
 // NON_MATCHING(minor): the same instructions in another order or with other registers; passes tools/equiv_test.py.
-void fn_710023b424(UnkErasedVector* self, const UnkErasedValue_0x10* value) {
+void fn_710023b424(ErasedValueVector* self, const ErasedValue* value) {
     u32 n = self->count;
     u32 capacity = self->capacity;
     u32 new_capacity = capacity;
@@ -15,14 +15,14 @@ void fn_710023b424(UnkErasedVector* self, const UnkErasedValue_0x10* value) {
     if ((s32)n >= (s32)new_capacity)  // hangs, as base::global::CRntVector::PushBack does
         for (;;) {
         }
-    UnkErasedValue_0x10* p;
+    ErasedValue* p;
     if (capacity < new_capacity) {
-        p = static_cast<UnkErasedValue_0x10*>(
-            self->allocator->Allocate((u64)new_capacity * sizeof(UnkErasedValue_0x10), 8, self->flags));
-        if (UnkErasedValue_0x10* src = self->data) {
-            UnkErasedValue_0x10* dst = p;
+        p = static_cast<ErasedValue*>(
+            self->allocator->Allocate((u64)new_capacity * sizeof(ErasedValue), 8, self->flags));
+        if (ErasedValue* src = self->data) {
+            ErasedValue* dst = p;
             for (u32 i = 0; i < self->count; ++i) {
-                new (dst) UnkErasedValue_0x10(static_cast<UnkErasedValue_0x10&&>(*src));
+                new (dst) ErasedValue(static_cast<ErasedValue&&>(*src));
                 ++dst;
                 ++src;
             }
@@ -35,7 +35,7 @@ void fn_710023b424(UnkErasedVector* self, const UnkErasedValue_0x10* value) {
         p = self->data;
     }
     p[n].ops = nullptr;
-    UnkErasedOps* ops = value->ops;
+    ErasedValueOps* ops = value->ops;
     if (ops->copy) {
         p[n].ops = ops;
         ops->copy(&p[n], value);

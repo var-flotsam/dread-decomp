@@ -7,7 +7,7 @@
 
 #include "base/UnkCloneHelpers.h"
 #include "base/UnkCollectionIter.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/CClass.h"
@@ -331,7 +331,7 @@ struct UnkRailNodeM_b29 {
     u32 field_0xc;
     u32 field_0x10;
     void* set_vtable;           // 0x18
-    UnkErasedVector callbacks;  // 0x20
+    ErasedValueVector callbacks;  // 0x20
     u32 field_0x48;
     base::CountedRef owner;  // 0x50
 
@@ -340,7 +340,7 @@ struct UnkRailNodeM_b29 {
         field_0xc = other.field_0xc;
         field_0x10 = other.field_0x10;
         fn_7100234f78(&owner, &other.owner);
-        UnkErasedVector* list = &other.callbacks;
+        ErasedValueVector* list = &other.callbacks;
         field_0x48 = other.field_0x48;
         fn_710023b29c(&callbacks, list);
         other.field_0x48 = 0;

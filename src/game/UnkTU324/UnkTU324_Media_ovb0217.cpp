@@ -6,7 +6,7 @@
 #include <nn/os.h>
 
 #include "base/UnkDefaultAllocator.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "game/UnkTU324.h"
 #include "types.h"
 

@@ -2,7 +2,7 @@
 // iterator's cached value (fn_710090c404), the start that links the pool's platform through its weak
 // handle (fn_7100909368) and the component's destructor (fn_7100908424). Names and layouts are
 // placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
@@ -23,7 +23,7 @@
 // fn_710090dbb4.cpp): a vtable, the callbacks, a word, the owner handle and the element's own word.
 struct UnkWaterPoolElem_b0086 {
     void* vtable;
-    UnkErasedVector callbacks;  // 0x8
+    ErasedValueVector callbacks;  // 0x8
     u32 field_0x30;
     base::CountedRef owner;  // 0x38
     u32 field_0x40;

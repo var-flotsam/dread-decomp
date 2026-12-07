@@ -2,7 +2,7 @@
 // of a class holding a callback set at +0x20 (game/UnkCallbackSetVector.h's set class: its owner is released,
 // then its callbacks) and an array of 0x40-byte polymorphic elements at +0x60. Names and layouts are
 // placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CXParasiteGoTransformBehavior.h"
 #include "game/UnkTU341.h"
@@ -20,7 +20,7 @@ struct UnkGoRefCounted_ovb0124 {
 // A callback set (vtable 0x7101a20950 over its base 0x7101a20998): the callbacks and a refcounted owner.
 struct UnkGoCallbackSet_ovb0124 {
     void** vtable;
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 field_0x30;
     UnkGoRefCounted_ovb0124* owner;  // 0x38
 
@@ -31,7 +31,7 @@ struct UnkGoCallbackSet_ovb0124 {
                 p->Delete();
         }
         vtable = g_unk_7101a20998 + 2;
-        callbacks.~UnkOwnedErasedVector();
+        callbacks.~OwnedErasedValueVector();
     }
 };
 

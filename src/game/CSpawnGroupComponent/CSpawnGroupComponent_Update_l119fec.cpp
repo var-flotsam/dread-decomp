@@ -1,7 +1,7 @@
 // CSpawnGroupComponent unit (tools/tu_map.py unit 2703): fn_7101119fec hands each resolved spawn link's target a
 // link to the group's owner, registers the group with the game manager once a target's id is known, then builds
 // the group's collider from the named (or the owner's) scene shape. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/CountedRef.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -37,14 +37,14 @@ struct UnkSpawnLinkHandle_l119fec : base::UnkRefCounted {
 // The base of a link: its callback array (the key the lookup reads) and its state.
 struct UnkSpawnLinkBase_l119fec {
     void** vtable;
-    UnkErasedVector callbacks;  // 0x8
+    ErasedValueVector callbacks;  // 0x8
     u32 state;                  // 0x30: 1 until resolved, then 2
 
     ~UnkSpawnLinkBase_l119fec() {
         vtable = &g_unk_7101a20998[2];
         if (callbacks.data) {
             for (u64 i = 0; i < callbacks.count; ++i) {
-                UnkErasedValue_0x10& v = callbacks.data[i];
+                ErasedValue& v = callbacks.data[i];
                 if (v.ops) {
                     v.ops->destroy(&v);
                     v.ops = nullptr;

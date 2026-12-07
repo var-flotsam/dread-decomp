@@ -2,7 +2,7 @@
 // class: Begin of a reflected array of callback sets without the value after each set, whose sets are
 // UnkCallbackSet (vtable 0x7101a33fa0, as in src/game/CCharClassWaterPoolComponent/fn_710090dbb4.cpp;
 // fn_7100d88e14). Names are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackBase.h"
 #include "game/UnkTU2523.h"
