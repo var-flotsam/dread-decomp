@@ -20,14 +20,6 @@ struct UnkVec3 {
 
 const CStrId* fn_7100e68f20(u32 index);
 
-extern CStrId g_unk_71727c8250;
-extern CStrId g_unk_71727c8258;
-extern CStrId g_unk_71727c8260;
-extern CStrId g_unk_71727c8270;
-extern CStrId g_unk_71727c8280;
-extern CStrId g_unk_71727c8290;
-extern CStrId g_unk_71727c82a0;
-extern CStrId g_unk_71727c82b0;
 extern CStrId g_unk_71727c82c0;
 
 struct UnkIconXform_le3c9d0 {

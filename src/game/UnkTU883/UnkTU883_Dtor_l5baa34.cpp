@@ -20,10 +20,6 @@
 
 using base::global::CStrId;
 
-extern void* g_unk_7101a50bc0[];  // the component's vtable
-extern void* g_unk_7101a514b8[];
-extern void* g_unk_7101a51460[];
-
 struct UnkHydrogigaEntry_l5baa34;
 void fn_71005bdf1c(UnkHydrogigaEntry_l5baa34* self);
 

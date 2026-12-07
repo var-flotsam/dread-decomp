@@ -120,6 +120,7 @@ address,digest,verdict,rules,detail
 0x710015e4b0,a2:6090d0d89fa84c4220429f0c4f0bf79b,behaves,11,8 of 8 mutants rejected; similarity 79.3%; conditions; mutants 27 made; 8 tried; 8 rejected; 0 unjudged; 0 sam
 0x710015f100,a2:0083635277ed851e066ceebb1a9d4a19,inconclusive,11,only 11% of the original's instructions ran on inputs that were compared
 0x710015f500,a2:98cfad2bcf24c56823885965cd89e5f8,proved,11,symbolic: every effect in an equivalent order and every value the same (tools/dread/symbolic.py); emulator tes
+0x710015f880,a2:cadb52caf786c8ad8cc6c106076c0029,proved,12,symbolic: cross-check not completed (time limit; 300 s); every effect in an equivalent order and every value t
 0x71001604e0,a2:5fdfbc11f174e76ac7956c7353193cf7,tested,11,tested (symbolic proof refused: a section-relative relocation (.rodata._Z13fn_71001604e0Pvi) the proof does no
 0x71001606f0,a2:d38bbc3593b93781ab22ae131ed12961,tested,11,tested (symbolic proof refused: indirect jump: +0xf0 br)
 0x7100160f60,a2:e9b64afb5b13af2fa446158444326aeb,behaves,11,8 of 8 mutants rejected; similarity 92.4%; control; mutants 64 made; 8 tried; 8 rejected; 0 unjudged; 0 same c

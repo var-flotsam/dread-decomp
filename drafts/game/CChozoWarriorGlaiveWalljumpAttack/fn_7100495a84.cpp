@@ -11,6 +11,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CChozoWarriorAIComponent.h"
 #include "game/UnkActor.h"
+#include "game/UnkTU1501.h"
 #include "game/behaviortree/CSwitchBetweenAIModesAction.h"
 #include "game_s2/UnkParams.h"
 #include "types.h"
@@ -36,8 +37,6 @@ struct UnkStrIdOut_b0266 {
         }
     }
 };
-
-bool fn_71009e8524(void* object);
 
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_71016499a0;
 __attribute__((visibility("hidden"))) extern const CVector3D g_unk_71016499ac;
