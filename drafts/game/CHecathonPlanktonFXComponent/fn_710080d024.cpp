@@ -18,7 +18,7 @@ using base::global::CFilePathStrId;
 struct UnkModel;
 
 // A vector with a fixed capacity, its elements stored in place after the count (the layout of
-// the destructor's UnkFixedVector_l808234; this unit's other accessor takes a 64-bit index).
+// the destructor's base::FixedVector; this unit's other accessor takes a 64-bit index).
 template <class T, u32 N>
 struct UnkFixedVector_l80d024 {
     u32 count;
