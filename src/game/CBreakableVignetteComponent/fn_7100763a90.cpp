@@ -2,6 +2,7 @@
 #include "../../game_5821e4/UnkStaticInit.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflStatics.h"
+#include "game/CBreakableVignetteComponent.h"
 #include "game/CEmmyProtoAIComponent.h"
 
 using namespace unk_static_init;
@@ -13,7 +14,6 @@ struct UnkStatics_7100763a90 {
     u8 field_0x28[8];
 };
 extern UnkStatics_7100763a90 g_unk_7172713408 __attribute__((visibility("hidden")));
-extern UnkPropertyEx<> g_unk_71727133c0;
 extern UnkEnumType g_unk_7172735f58;
 extern char g_unk_7172713400[];
 

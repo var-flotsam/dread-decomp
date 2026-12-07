@@ -528,8 +528,6 @@ void CFXComponent_ShowRandomNodeOfNamedEffect(UnkFXComponent_ovb51* self, UnkFXM
 
 // ---- groups by name ----
 
-void fn_710115399c(UnkFXComponent_ovb51* self, void* item, f32 value);
-
 void fn_7101153ba0(UnkFXComponent_ovb51* self, UnkFXMessage_ovb51* msg) {
     UnkFXGroup_ovb51* group = self->groups.Get(msg->id);
     if (!group || !group->count)
