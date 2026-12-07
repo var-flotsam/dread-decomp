@@ -12,7 +12,7 @@ struct UnkPlanktonFX_l808234 {
     UnkActor* owner;  // 0x30
     u8 pad_0x38[0x10];
     base::global::CFilePathStrId path_0x48;
-    UnkFixedVector_l808234<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
+    base::FixedVector<UnkPlanktonEmitter_l808234, 10> emitters;  // 0x50
     f32 fadeInTime;    // 0x1274
     f32 fadeOutTime;   // 0x1278
     f32 fadeInTimer;   // 0x127c

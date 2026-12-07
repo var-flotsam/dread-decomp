@@ -199,7 +199,7 @@ struct UnkResource {
     UnkCountedResource* res;
 
     __attribute__((always_inline)) void Destroy() {
-        fn_7100027044(reinterpret_cast<UnkStrIdPathResource*>(this));
+        fn_7100027044(reinterpret_cast<base::core::CAssetLink*>(this));
         if (UnkCountedResource* r = res) {
             if (--r->ref_count == 0)
                 fn_710001737c(r);

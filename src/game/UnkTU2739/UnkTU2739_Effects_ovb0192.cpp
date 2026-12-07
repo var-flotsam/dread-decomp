@@ -21,6 +21,7 @@
 #include "game/CPlasmaBeamGun.h"
 #include "game/UnkModelManager.h"
 #include "game/UnkRenderManager.h"
+#include "game/UnkTU116.h"
 #include "game/UnkTU132.h"
 #include "game/UnkTU2739.h"
 #include "game/UnkTUInit.h"
@@ -34,7 +35,6 @@ struct UnkSwitchObject116;
 struct UnkTaggedObject116_ovb0168;
 struct UnkSwitchModel_ovb0192;
 
-void fn_7100140bbc(UnkTaggedObject116_ovb0168* self, const CStrId* name);
 void fn_7100140e4c(UnkSwitchObject116* self, bool enable);
 void fn_71011ab1d0(char* self);
 

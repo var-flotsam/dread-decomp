@@ -3,11 +3,11 @@
 // at +0x1298 and releases the path id before the base destructor. Names and layouts are placeholders.
 #include <new>
 
+#include "base/FixedVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "game/CHecathonPlanktonFXComponent.h"
 #include "game/UnkComponent.h"
-#include "game/UnkFixedVector_l808234.h"
 #include "game/UnkPlanktonEmitter_l808234.h"
 #include "game/UnkPlanktonFX_l808234.h"
 #include "game/UnkPlanktonPoint_l808234.h"
@@ -41,7 +41,7 @@ void fn_7100808234(UnkPlanktonFX_l808234* self) {
     }
     self->emitters.Clear();
     self->list_0x1298.Free();
-    self->emitters.~UnkFixedVector_l808234();
+    self->emitters.~FixedVector();
     self->path_0x48.~CFilePathStrId();
     fn_71010c4194(reinterpret_cast<UnkBaseComponent*>(self));
 }

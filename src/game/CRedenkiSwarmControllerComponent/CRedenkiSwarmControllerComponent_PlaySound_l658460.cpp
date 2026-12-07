@@ -20,7 +20,7 @@ struct UnkStrIdPathPair;
 using UnkPlayAtFn_l658460 = UnkSoundHandle (*)(UnkEntityWithSound*, const UnkStrIdPathPair*, void*, void*, u32);
 
 // A sound: its id, its file path and the resource they resolve to (game/UnkTU32.h's
-// UnkStrIdPathResource), each counted.
+// base::core::CAssetLink), each counted.
 struct UnkSoundRecord_l658460 {
     StringPoolEntry* id;
     StringPoolEntry* path;
@@ -52,7 +52,7 @@ struct UnkSoundRecord_l658460 {
 
     // Takes over `other`'s ids and resource (fn_7100027118).
     UnkSoundRecord_l658460& operator=(UnkSoundRecord_l658460&& other) {
-        fn_7100027118(reinterpret_cast<UnkStrIdPathResource*>(this), reinterpret_cast<UnkStrIdPathResource*>(&other));
+        fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(this), reinterpret_cast<base::core::CAssetLink*>(&other));
         return *this;
     }
 

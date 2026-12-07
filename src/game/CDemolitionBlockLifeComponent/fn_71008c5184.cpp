@@ -31,9 +31,9 @@ struct UnkDemolitionBlockLifeInit {
     u8 pad_0x20[0x258 - 0x20];
     PropertyBlackboardIds table;  // 0x258
     u8 pad_after_table[0x298 - 0x258 - sizeof(PropertyBlackboardIds)];
-    UnkStrIdPathResource path_a;  // 0x298
-    UnkStrIdPathResource path_b;  // 0x2b0
-    UnkStrIdPathResource path_c;  // 0x2c8
+    base::core::CAssetLink path_a;  // 0x298
+    base::core::CAssetLink path_b;  // 0x2b0
+    base::core::CAssetLink path_c;  // 0x2c8
 };
 
 // Names the registry table (the id is taken by value).

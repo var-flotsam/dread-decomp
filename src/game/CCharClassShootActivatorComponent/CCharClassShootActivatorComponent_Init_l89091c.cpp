@@ -42,7 +42,7 @@ struct UnkShootActivator_l89091c {
     u8 pad_0x18[0x9];
     bool field_0x21;
     u8 pad_0x22[0x42e];
-    UnkStrIdPathResource sound;  // 0x450
+    base::core::CAssetLink sound;  // 0x450
     u8 pad_0x468[0x48];
     u32 field_0x4b0;
     u32 field_0x4b4;

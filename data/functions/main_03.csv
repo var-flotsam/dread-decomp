@@ -764,7 +764,7 @@ address,size,name,name_source,subsystem,status
 0x710033a66c,2112,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_AddFields,reflection,game,O
 0x710033aeac,388,CAbilitySpeedBooster::CTunableAbilitySpeedBooster::refl_InitClass,reflection,game,O
 0x710033b030,696,fn_710033b030,unknown,game?,O
-0x710033b2e8,956,fn_710033b2e8,unknown,game?,U
+0x710033b2e8,956,fn_710033b2e8,unknown,game?,O
 0x710033b6a4,128,fn_710033b6a4,unknown,game?,O
 0x710033b724,4,fn_710033b724,unknown,game?,O
 0x710033b728,156,fn_710033b728,unknown,game?,O
@@ -1607,7 +1607,7 @@ address,size,name,name_source,subsystem,status
 0x710036b830,1156,fn_710036b830,unknown,ai/behaviortree?,U
 0x710036bcb4,4,fn_710036bcb4,unknown,ai/behaviortree?,O
 0x710036bcb8,4,fn_710036bcb8,unknown,ai/behaviortree?,O
-0x710036bcbc,208,fn_710036bcbc,unknown,ai/behaviortree?,U
+0x710036bcbc,208,fn_710036bcbc,unknown,ai/behaviortree?,O
 0x710036bd8c,216,CSwitchBetweenAIModesAction_End,inferred,ai/behaviortree?,O
 0x710036be64,8,fn_710036be64,unknown,ai/behaviortree?,O
 0x710036be6c,28,fn_710036be6c,unknown,ai/behaviortree?,O

@@ -5,6 +5,7 @@
 // Names and layouts are placeholders.
 #include "types.h"
 
+struct UnkGhostAuraBase_b0040;
 struct UnkActor;
 struct UnkSpeedBoosterEnd_ovb0088;
 struct CAbility;  // game/CAbilityLayout.h
@@ -27,3 +28,4 @@ extern void* g_unk_7101a22650[];
 extern void* g_unk_7101a225a0[];
 // The ability base step.
 void fn_71002f9de8(UnkSpeedBoosterEnd_ovb0088* self, UnkActor* other);
+void fn_71002f8414(UnkGhostAuraBase_b0040* object);

@@ -1310,7 +1310,7 @@ address,size,name,name_source,subsystem,status
 0x7100836ccc,12,CGun::refl_Destroy,reflection,game,O
 0x7100836cd8,8,CGun::refl_CopyAssign,reflection,game,O
 0x7100836ce0,8,CGun::refl_MoveAssign,reflection,game,O
-0x7100836ce8,328,fn_7100836ce8,unknown,game?,U
+0x7100836ce8,328,fn_7100836ce8,unknown,game?,O
 0x7100836e30,760,fn_7100836e30,unknown,game?,O
 0x7100837130,232,fn_7100837130,unknown,game?,O
 0x7100837220,140,GetGunModeParamsFromTunable,inferred,game/components?,O
@@ -2346,8 +2346,8 @@ address,size,name,name_source,subsystem,status
 0x710086f870,368,fn_710086f870,unknown,game/components?,O
 0x710086f9e0,324,fn_710086f9e0,unknown,unknown,O
 0x710086fb24,380,fn_710086fb24,unknown,game/components?,O
-0x710086fca0,592,fn_710086fca0,unknown,game/components?,U
-0x710086fef0,608,fn_710086fef0,unknown,game/components?,U
+0x710086fca0,592,fn_710086fca0,unknown,game/components?,O
+0x710086fef0,608,fn_710086fef0,unknown,game/components?,m
 0x7100870150,44,fn_7100870150,unknown,game/components?,O
 0x710087017c,56,fn_710087017c,unknown,game/components?,O
 0x71008701b4,76,fn_71008701b4,unknown,game/components?,O
@@ -2846,7 +2846,7 @@ address,size,name,name_source,subsystem,status
 0x7100882288,352,CMultiLockOnBlockComponent::refl_InitClass,reflection,game/components,O
 0x71008823e8,120,fn_71008823e8,unknown,game/components?,O
 0x7100882460,268,fn_7100882460,unknown,game/components?,O
-0x710088256c,348,fn_710088256c,unknown,game/components?,U
+0x710088256c,348,fn_710088256c,unknown,game/components?,O
 0x71008826c8,496,fn_71008826c8,unknown,game/components?,O
 0x71008828b8,36,fn_71008828b8,unknown,game/components?,O
 0x71008828dc,148,fn_71008828dc,unknown,game/components?,O
@@ -3821,7 +3821,7 @@ address,size,name,name_source,subsystem,status
 0x71008ad204,8,CBeamDoorLifeComponent::refl_Equals,reflection,game/components,O
 0x71008ad20c,8,CBeamDoorLifeComponent::refl_Hash,reflection,game/components,O
 0x71008ad214,28,CBeamDoorLifeComponent::refl_TypeOf,reflection,game/components,O
-0x71008ad230,124,CBeamDoorLifeComponent::refl_Construct,reflection,game/components,U
+0x71008ad230,124,CBeamDoorLifeComponent::refl_Construct,reflection,game/components,O
 0x71008ad2ac,12,CBeamDoorLifeComponent::refl_Destroy,reflection,game/components,O
 0x71008ad2b8,120,fn_71008ad2b8,unknown,game/components?,O
 0x71008ad330,160,fn_71008ad330,unknown,game/components?,O
@@ -4241,7 +4241,7 @@ address,size,name,name_source,subsystem,status
 0x71008c86c8,24,fn_71008c86c8,unknown,game/components?,O
 0x71008c86e0,4,fn_71008c86e0,unknown,game/components?,O
 0x71008c86e4,20,fn_71008c86e4,unknown,game/components?,O
-0x71008c86f8,572,fn_71008c86f8,unknown,game/components?,U
+0x71008c86f8,572,fn_71008c86f8,unknown,game/components?,O
 0x71008c8934,28,fn_71008c8934,unknown,game/components?,O
 0x71008c8950,132,fn_71008c8950,unknown,game/components?,O
 0x71008c89d4,4,fn_71008c89d4,unknown,game/components?,O
@@ -4826,7 +4826,7 @@ address,size,name,name_source,subsystem,status
 0x71008e9048,84,fn_71008e9048,unknown,game/components?,O
 0x71008e909c,716,fn_71008e909c,unknown,game/components?,U
 0x71008e9368,672,fn_71008e9368,unknown,game/components?,U
-0x71008e9608,100,fn_71008e9608,unknown,game/components?,U
+0x71008e9608,100,fn_71008e9608,unknown,game/components?,m
 0x71008e966c,228,fn_71008e966c,unknown,game/components?,O
 0x71008e9750,24,fn_71008e9750,unknown,game/components?,O
 0x71008e9768,24,fn_71008e9768,unknown,game/components?,O
@@ -4844,7 +4844,7 @@ address,size,name,name_source,subsystem,status
 0x71008e9958,84,fn_71008e9958,unknown,game/components?,O
 0x71008e99ac,716,fn_71008e99ac,unknown,game/components?,U
 0x71008e9c78,660,fn_71008e9c78,unknown,game/components?,U
-0x71008e9f0c,100,fn_71008e9f0c,unknown,game/components?,U
+0x71008e9f0c,100,fn_71008e9f0c,unknown,game/components?,m
 0x71008e9f70,284,fn_71008e9f70,unknown,game/components?,O
 0x71008ea08c,24,fn_71008ea08c,unknown,game/components?,O
 0x71008ea0a4,24,fn_71008ea0a4,unknown,game/components?,O

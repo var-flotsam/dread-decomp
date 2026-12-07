@@ -5,12 +5,11 @@
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntDictionary.h"
 #include "base/global/CRntVector.h"
+#include "game/CMultiLockOnBlockComponent.h"
 #include "game/CPullOffGrapplePointComponent.h"
 #include "game/CTimelineComponent.h"
 #include "game/UnkComponent.h"
 #include "types.h"
-
-extern char g_unk_7101a7b9c8[];
 
 struct UnkMultiLockLink_l8826c8 {
     virtual void vf_0x0();

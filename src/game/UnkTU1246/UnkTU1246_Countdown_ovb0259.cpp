@@ -18,6 +18,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkTU0.h"
+#include "game/UnkTU1246.h"
 #include "game/UnkTU2553.h"
 #include "game/UnkTU2577.h"
 #include "game/UnkTU2656.h"
@@ -55,7 +56,6 @@ struct UnkCountDownTunables_ovb0259 {
     f32 field_0x9c;
     base::global::CStrId curve_0xa0;
 };
-extern UnkCountDownTunables_ovb0259 g_unk_717271e848;
 
 extern const u64 g_unk_710164ab28;
 extern const u64 g_unk_710164ab30;

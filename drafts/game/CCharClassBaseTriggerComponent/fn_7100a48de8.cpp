@@ -1,3 +1,4 @@
+#include "game/logic/collision/CCollider.h"
 #include "types.h"
 #include "base/core/AssetName.h"
 #include "base/global/CRntVector.h"
@@ -17,8 +18,6 @@
 struct UnkLiquidPoolSet_ovb0075;
 namespace base::math { struct Vector3; }
 struct UnkTriggerCollider_b0058;
-
-void fn_7100d36e24(UnkTriggerCollider_b0058* self, void* shape);
 
 // The trigger's collider: configured through its vtable.
 struct Unk2_7100a48de8 {

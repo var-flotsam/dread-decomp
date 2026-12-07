@@ -413,7 +413,7 @@ struct UnkMorphBall_eb64 {
     u8 pad_0x38[0x2280 - 0x38];
     UnkMorphBallSub_eb64* field_0x2280;
     u8 pad_0x2288[0x2370 - 0x2288];
-    UnkStrIdPathResource preset;  // 0x2370
+    base::core::CAssetLink preset;  // 0x2370
     u8 pad_0x2388[0x2489 - 0x2388];
     u8 field_0x2489;
 
@@ -434,7 +434,7 @@ void fn_710093eb64(UnkMorphBall_eb64* self) {
     self->vf_0x2b0(self->vf_0x2a8());
     UnkMorphBallSub_eb64* sub = self->field_0x2280;
     if (sub && sub->field_0xc0.data != &g_file_path_pool->empty) {
-        UnkStrIdPathResource* preset = &self->preset;
+        base::core::CAssetLink* preset = &self->preset;
         UnkPresetName_eb64* name = reinterpret_cast<UnkPresetName_eb64*>(sub->field_0xc0.data);
         ++name->use_count;
         fn_71000267f8(preset, UnkPathIdsFromText(CRntString_ConcatCStringFirst("audiopreset:system/snd/presets/",
