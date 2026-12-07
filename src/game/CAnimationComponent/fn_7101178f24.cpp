@@ -18,38 +18,19 @@
 #include "game/UnkTU2689.h"
 #include "game/UnkTU39.h"
 #include "types.h"
+#include "game/UnkMtx44_b46a2.h"
+#include "game/UnkSlomoFlags.h"
+#include "game/UnkAnimUpdate.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-struct UnkMtx44_b46a2 {
-    f32 m[16];
-};
-
 struct UnkStruct_71007142e8;
 struct UnkParent_71002d58e4;
 
-struct alignas(8) UnkAnimChannel {
-    u8 data[0x70];
-    UnkAnimChannel() { fn_71007142e8(reinterpret_cast<UnkStruct_71007142e8*>(this)); }
-};
-
-// What fn_71002d58e4 is given: a time step, a flag and three channels.
-struct UnkAnimUpdate {
-    f32 dt;
-    bool flag;
-    UnkAnimChannel channels[3];
-};
-
 struct UnkPlayer;
 
-// The slow-motion flags as bytes of the game manager's word at +0xc4.
-struct UnkSlomoFlags {
-    bool enabled;  // 0xc4
-    u8 unk_0xc5;
-    bool paused;  // 0xc6
-};
 bool CRntString_ContainsString(const CRntString* self, const CRntString* other);
 void fn_710117954c(UnkWeighted_7100714808* self, const UnkAnimChannel* channel);
 

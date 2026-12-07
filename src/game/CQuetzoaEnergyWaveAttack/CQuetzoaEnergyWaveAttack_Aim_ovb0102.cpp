@@ -8,20 +8,10 @@
 #include "game/CQuetzoaEnergyWaveAttack.h"
 #include "game/UnkActor.h"
 #include "game/UnkAttack.h"
+#include "game/UnkEnergyWaveAttack_ovb0102.h"
 #include "game_s2/UnkParams.h"
 #include "game_s2/UnkSpitAttack.h"
 #include "types.h"
-
-struct UnkVec3_ovb0102 {
-    f32 x, y, z;
-};
-
-struct UnkEnergyWaveAttack_ovb0102 {
-    void** vtable;
-    UnkActor* owner;  // +0x8
-    u8 pad_0x10[0x20];
-    UnkVec3_ovb0102 dir;  // +0x30
-};
 
 struct UnkAttackBase;
 
