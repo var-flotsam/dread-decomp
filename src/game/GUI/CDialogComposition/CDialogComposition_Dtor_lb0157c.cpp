@@ -48,15 +48,15 @@ struct UnkDialogComposition_lb0157c {
     CStrId field_0x300;
     u64 field_0x308;
     u64 field_0x310;
-    base::UnkRefCounted* field_0x318;
+    base::RefCounted* field_0x318;
 };
 static_assert(__builtin_offsetof(UnkDialogComposition_lb0157c, field_0x318) == 0x318, "layout");
 
 void fn_7100b0157c(UnkDialogComposition_lb0157c* self) {
     self->vtable = g_unk_7101a99f18 + 2;
-    if (base::UnkRefCounted* p = self->field_0x318) {
+    if (base::RefCounted* p = self->field_0x318) {
         if (--p->ref_count == 0)
-            delete p;
+            p->Delete();
     }
     self->field_0x300.~CStrId();
     self->field_0x2e8.~CStrId();

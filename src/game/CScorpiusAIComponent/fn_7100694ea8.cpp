@@ -29,7 +29,7 @@ using base::global::CFilePathStrId;
 using base::global::CRntString;
 using base::global::CStrId;
 
-struct UnkScorpiusCounted_l694ea8 : base::UnkRefCounted {
+struct UnkScorpiusCounted_l694ea8 : base::RefCounted {
     UnkWeakTarget* target;  // 0x10
 };
 

@@ -19,7 +19,7 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-struct UnkCountedFootstep_A5_b63 : base::UnkRefCounted {
+struct UnkCountedFootstep_A5_b63 : base::RefCounted {
     UnkActor* field_0x10;
 };
 

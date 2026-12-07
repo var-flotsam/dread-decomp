@@ -69,7 +69,7 @@ struct UnkTrackerView_l549bcc {
     UnkReach_l549bcc* reach;  // 0x30
 };
 
-struct UnkLinkHolder_l549bcc : base::UnkRefCounted {
+struct UnkLinkHolder_l549bcc : base::RefCounted {
     void* source;  // 0x10
 };
 

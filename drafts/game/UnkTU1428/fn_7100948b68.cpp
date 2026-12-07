@@ -13,20 +13,20 @@ using base::math::CVector3D;
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkHitRef_l948b68 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l948b68() : ptr(nullptr) {}
     UnkHitRef_l948b68(const UnkHitRef_l948b68& o) {
         ptr = nullptr;
-        if (base::UnkRefCounted* p = o.ptr) {
+        if (base::RefCounted* p = o.ptr) {
             ++p->ref_count;
             ptr = p;
         }
     }
     ~UnkHitRef_l948b68() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

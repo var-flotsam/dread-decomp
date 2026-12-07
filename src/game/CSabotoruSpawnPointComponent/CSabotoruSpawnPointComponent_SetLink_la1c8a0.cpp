@@ -10,7 +10,7 @@
 
 using base::reflection::UnkReflValue;
 
-struct UnkLinkTarget_la1c8a0 : base::UnkRefCounted {
+struct UnkLinkTarget_la1c8a0 : base::RefCounted {
     void* field_0x10;
 };
 
@@ -40,11 +40,11 @@ struct UnkLink_la1c8a0 : UnkLinkBase_la1c8a0 {
         state = 0;
         vtable = &g_unk_7101a20950[2];
         owner.handle.ptr = nullptr;
-        if (base::UnkRefCounted* p = other.owner.handle.ptr) {
+        if (base::RefCounted* p = other.owner.handle.ptr) {
             ++p->ref_count;
-            if (base::UnkRefCounted* old = owner.handle.ptr) {
+            if (base::RefCounted* old = owner.handle.ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             owner.handle.ptr = p;
         }
@@ -53,9 +53,9 @@ struct UnkLink_la1c8a0 : UnkLinkBase_la1c8a0 {
     }
     ~UnkLink_la1c8a0() {
         vtable = &g_unk_7101a20950[2];
-        if (base::UnkRefCounted* p = owner.handle.ptr) {
+        if (base::RefCounted* p = owner.handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkLink_la1c8a0& operator=(const UnkLink_la1c8a0& other) {

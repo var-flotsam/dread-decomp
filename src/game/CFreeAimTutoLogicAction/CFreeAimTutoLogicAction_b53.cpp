@@ -63,7 +63,7 @@ u32 fn_7100a3da50(UnkFreeAimTutoLogicAction_b53* self) {
         }
         self->state = 2;
     }
-    if (base::UnkRefCounted* target = self->target.ptr) {
+    if (base::RefCounted* target = self->target.ptr) {
         if (At(target, 0x10)) {
             asm("" : "+r"(target));
             auto* life = reinterpret_cast<UnkDemolitionBlockLife_b48*>(
@@ -179,7 +179,7 @@ void CFreeAimTutoLogicAction_RegisterPlayerAndItemCallbacks(UnkFreeAimTutoAction
         }
         action->state = 2;
     }
-    if (base::UnkRefCounted* target = action->target.ptr) {
+    if (base::RefCounted* target = action->target.ptr) {
         if (At(target, 0x10)) {
             // the pointer is loaded again after its null test, not reused from it
             asm("" : "+r"(target));

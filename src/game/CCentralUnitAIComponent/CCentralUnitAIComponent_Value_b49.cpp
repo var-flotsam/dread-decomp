@@ -13,7 +13,7 @@ using base::reflection::UnkReflValue;
 struct UnkEnumType;
 UnkEnumType* fn_7100407170();
 
-struct UnkCountedCentral_b49 : base::UnkRefCounted {
+struct UnkCountedCentral_b49 : base::RefCounted {
     void* field_0x10;
 };
 

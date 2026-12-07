@@ -12,7 +12,7 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-struct UnkCountedWater_A5_b63 : base::UnkRefCounted {
+struct UnkCountedWater_A5_b63 : base::RefCounted {
     void* field_0x10;
 };
 

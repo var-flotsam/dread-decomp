@@ -65,7 +65,7 @@ struct UnkSaveGameAction_b54 {
             }
             state = 2;
         }
-        if (base::UnkRefCounted* target = handle.ptr) {
+        if (base::RefCounted* target = handle.ptr) {
             auto* actor = *reinterpret_cast<UnkSaveGameActor_b54**>(reinterpret_cast<char*>(target) + 0x10);
             if (actor)
                 return Text(actor->name);

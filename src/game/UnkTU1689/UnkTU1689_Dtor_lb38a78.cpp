@@ -12,7 +12,7 @@
 #include "game/UnkTU1689.h"
 #include "types.h"
 
-using base::UnkRefCounted;
+using base::RefCounted;
 using base::UnkRefPtrMember;
 using base::global::CRntString;
 using base::global::CRntVector;
@@ -83,7 +83,7 @@ struct UnkMenuStateMachine_lb38a78 {
 };
 
 // A counted reference kept at a 4-byte boundary.
-typedef UnkRefCounted* UnkPackedRef_lb38a78 __attribute__((aligned(4)));
+typedef RefCounted* UnkPackedRef_lb38a78 __attribute__((aligned(4)));
 
 struct UnkMapMenuController_lb38a78 {
     void** vtable;
@@ -198,9 +198,9 @@ void fn_7100b38a78(UnkMapMenuController_lb38a78* self) {
     self->slots[1].~UnkRefPtrMember();
     self->slots[0].~UnkRefPtrMember();
     for (u64 i = 0; i < self->ref_count; ++i)
-        if (UnkRefCounted* p = self->refs[i])
+        if (RefCounted* p = self->refs[i])
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
     self->ref_count = 0;
     self->field_0x268.~UnkRefPtrMember();
     self->field_0x258.~UnkRefPtrMember();

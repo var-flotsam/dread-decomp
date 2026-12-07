@@ -33,8 +33,8 @@ struct UnkCentralUnitLink_b46a2 {
     UnkEntityState* entity;
 };
 
-// The slot's weak handle (base::UnkRefCounted's layout); its entity is at +0x10.
-struct UnkCentralUnitTarget_b46a2 : base::UnkRefCounted {
+// The slot's weak handle (base::RefCounted's layout); its entity is at +0x10.
+struct UnkCentralUnitTarget_b46a2 : base::RefCounted {
     UnkWeakTarget* field_0x10;
 };
 

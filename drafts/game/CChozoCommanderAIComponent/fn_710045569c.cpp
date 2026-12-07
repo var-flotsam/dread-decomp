@@ -26,7 +26,7 @@
 using base::global::CFilePathStrId;
 using base::global::CStrId;
 
-struct UnkChozoCounted_l45569c : base::UnkRefCounted {
+struct UnkChozoCounted_l45569c : base::RefCounted {
     UnkWeakTarget* target;  // 0x10
 };
 

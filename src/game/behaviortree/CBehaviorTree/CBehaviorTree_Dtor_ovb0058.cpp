@@ -46,7 +46,7 @@ struct UnkBehaviorTree_b0058 {
     char* vtable;
     u8 pad_0x8[0x10];
     UnkBehaviorTreeList_b0058 pending;  // 0x18
-    base::UnkRefCounted* field_0x88;
+    base::RefCounted* field_0x88;
     base::UnkStrIdMemberOf<g_file_path_pool> path;  // 0x90
 };
 static_assert(__builtin_offsetof(UnkBehaviorTree_b0058, path) == 0x90, "layout");
@@ -56,7 +56,7 @@ struct UnkCameraCtrl_ovb0049;
 void fn_71003aa538(UnkBehaviorTree_b0058* self) {
     self->vtable = g_unk_7101a29398 + 0x10;
     if (self->field_0x88) {
-        delete self->field_0x88;
+        self->field_0x88->Delete();
         self->field_0x88 = nullptr;
     }
     self->path.~UnkStrIdMemberOf();

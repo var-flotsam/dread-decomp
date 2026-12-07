@@ -22,7 +22,7 @@ struct UnkHitOwner_l9ee384 {
     u8 pad_0x0[0x20];
     UnkHitKind_l9ee384* kind;
 };
-struct UnkHitObject_l9ee384 : base::UnkRefCounted {
+struct UnkHitObject_l9ee384 : base::RefCounted {
     UnkHitOwner_l9ee384* owner;
 };
 
@@ -34,7 +34,7 @@ struct UnkHitRef_l9ee384 {
     ~UnkHitRef_l9ee384() {
         if (UnkHitObject_l9ee384* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkHitRef_l9ee384& operator=(const UnkHitRef_l9ee384& other) {

@@ -33,7 +33,7 @@ struct UnkSancTarget_ovb0133 {
     void* field_0x30;
 };
 
-struct UnkSancHolder_ovb0133 : base::UnkRefCounted {
+struct UnkSancHolder_ovb0133 : base::RefCounted {
     UnkSancTarget_ovb0133* target;  // 0x10
 };
 

@@ -10,8 +10,8 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-// The handle the component refers to (base::UnkRefCounted's layout); its target is at +0x10.
-struct UnkCounted_452608 : base::UnkRefCounted {
+// The handle the component refers to (base::RefCounted's layout); its target is at +0x10.
+struct UnkCounted_452608 : base::RefCounted {
     void* field_0x10;
 };
 

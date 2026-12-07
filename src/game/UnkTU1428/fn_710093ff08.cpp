@@ -20,13 +20,13 @@ using base::math::CVector2D;
 
 // A reference to a counted object, released when the count drops to zero; assigned out of line.
 struct UnkDropRef_l93ff08 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkDropRef_l93ff08() : ptr(nullptr) {}
     ~UnkDropRef_l93ff08() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkDropRef_l93ff08& operator=(const UnkDropRef_l93ff08& other) {

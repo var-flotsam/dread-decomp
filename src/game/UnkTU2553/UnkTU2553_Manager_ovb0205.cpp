@@ -219,7 +219,7 @@ void fn_7100e010a0(UnkGameManager* self, u32 value) {
             }
         }
         if (--ref->ref_count == 0)
-            delete ref;
+            ref->Delete();
     }
 }
 

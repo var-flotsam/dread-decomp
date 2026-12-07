@@ -417,7 +417,7 @@ struct UnkBossDeathEntity_ovb0102 {
     CStrId name;  // +0x30
 };
 
-struct UnkBossDeathTargetHolder_ovb0102 : base::UnkRefCounted {
+struct UnkBossDeathTargetHolder_ovb0102 : base::RefCounted {
     UnkBossDeathEntity_ovb0102* target;  // +0x10
 };
 

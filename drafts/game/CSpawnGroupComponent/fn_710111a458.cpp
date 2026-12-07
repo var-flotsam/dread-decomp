@@ -91,7 +91,7 @@ struct UnkSpawnGroupInsideVtbl_l11a458 {
 };
 
 // A counted reference to an object whose +0x10 is the target.
-struct UnkSpawnRef_l11a458 : base::UnkRefCounted {
+struct UnkSpawnRef_l11a458 : base::RefCounted {
     void* target;
 };
 
@@ -102,10 +102,10 @@ static inline void* Target(const base::UnkRefPtrMember& ref) {
 // Drops every reference in the list.
 static inline void ReleaseAll(base::global::CRntVector<base::UnkRefPtrMember>& refs) {
     for (u64 i = 0; i < refs.count; ++i) {
-        if (base::UnkRefCounted* p = refs.data[i].ptr) {
+        if (base::RefCounted* p = refs.data[i].ptr) {
             s32& count = p->ref_count;
             if (--count == 0)
-                delete p;
+                p->Delete();
         }
     }
     refs.count = 0;

@@ -26,13 +26,13 @@ extern AnimTimeRef g_anim_time_ref_from_player_seconds;
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkSlideHitRef_l9933dc {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkSlideHitRef_l9933dc() : ptr(nullptr) {}
     ~UnkSlideHitRef_l9933dc() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

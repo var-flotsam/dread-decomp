@@ -31,12 +31,12 @@ template <>
 base::reflection::ReflectedObject*
 base::reflection::refl_FindTyped<UnkRefl_fn_7100da3630>(void*);
 
-// The handle's target (base::UnkRefCounted's layout); its actor is at +0x10.
-struct UnkLockRoomTarget_b54 : base::UnkRefCounted {
+// The handle's target (base::RefCounted's layout); its actor is at +0x10.
+struct UnkLockRoomTarget_b54 : base::RefCounted {
     void* field_0x10;
 };
 
-static inline void* Actor(base::UnkRefCounted* target) {
+static inline void* Actor(base::RefCounted* target) {
     return static_cast<UnkLockRoomTarget_b54*>(target)->field_0x10;
 }
 
@@ -56,7 +56,7 @@ struct UnkLockRoomLazyRef_b54 {
             }
             state = 2;
         }
-        base::UnkRefCounted* target = handle.ptr;
+        base::RefCounted* target = handle.ptr;
         return target ? Actor(target) : nullptr;
     }
 };

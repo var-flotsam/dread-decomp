@@ -9,7 +9,7 @@
 
 struct UnkEntityState;
 
-struct UnkCountedCooldown_b49 : base::UnkRefCounted {
+struct UnkCountedCooldown_b49 : base::RefCounted {
     void* field_0x10;
 };
 
