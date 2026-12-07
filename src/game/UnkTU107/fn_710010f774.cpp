@@ -2,17 +2,11 @@
 // circle). Names and layouts are placeholders.
 #include "base/math/CVector.h"
 #include "base/math/UnkSegment2D.h"
+#include "engine/UnkCapsule2D.h"
 #include "game/UnkTU107.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-// A capsule standing on the y axis: its centre, the half length of its straight part and its radius.
-struct UnkCapsule2D {
-    UnkVec2Result center;
-    f32 half_height;
-    f32 radius;
-};
 
 struct UnkCircle2D {
     UnkVec2Result center;

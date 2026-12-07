@@ -3,15 +3,10 @@
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "types.h"
+#include "game/UnkIdHashData_b0209.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
-
-struct UnkIdHashData_b0209 {
-    u8 pad_0x0[0x30];
-    u32 hash_a;
-    u32 hash_b;
-};
 
 struct UnkGuiRefCount_b0209 {
     s32 count;

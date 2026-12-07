@@ -14,6 +14,7 @@
 #include "game/UnkListEntry_b0236.h"
 #include "game/UnkTU92.h"
 #include "types.h"
+#include "game/UnkListOwner_b0236.h"
 
 using base::reflection::CType;
 using base::reflection::ReflectedObject;
@@ -22,24 +23,6 @@ using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 
 void fn_71000a1a24(UnkReflValue* out, const UnkTypedRef* v, u32 by_ref, u32 kind);
-
-// One entry of the listing (0x68 bytes). The list keeps them after a 4-byte count, so they are only 4-aligned.
-#pragma pack(push, 4)
-
-struct UnkEntryList_b0236 {
-    u32 count;
-    UnkListEntry_b0236 entries[100];
-};
-
-struct UnkListOwner_b0236 {
-    char* type;  // 0x0
-    void* ptr;   // 0x8
-    u32 field_0x10;
-    UnkEntryList_b0236 list;  // 0x14
-    s32 field_0x28b8;
-    u8 field_0x28bc;
-};
-#pragma pack(pop)
 
 void fn_71000edfc0(UnkListEntry_b0236* out, const UnkReflValue* value, void* arg);
 void fn_71000ee3d8(UnkEntryList_b0236* list, const UnkListEntry_b0236* src);

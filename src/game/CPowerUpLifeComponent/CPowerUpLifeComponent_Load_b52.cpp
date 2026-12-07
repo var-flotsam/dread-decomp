@@ -5,6 +5,7 @@
 // on it and fn_7100232f18 gives the object referenced (+8 counts its references; vtable slot 0x10
 // frees it). Names and layouts are placeholders.
 #include "base/global/CStrId.h"
+#include "game/UnkPowerUpLifeType_b52.h"
 #include "game/UnkTU2729.h"
 #include "game/UnkTU341.h"
 #include "game/UnkTU344.h"
@@ -33,11 +34,6 @@ struct UnkPowerUpLifeRef_b52 {
 };
 
 struct UnkPowerUpLifeEntry_b52;
-
-// The type id the entry is looked up under.
-struct alignas(8) UnkPowerUpLifeType_b52 {
-    u32 id;
-};
 
 struct UnkPowerUpLife_b52 {
     u8 unk_0x0[0x3c8];

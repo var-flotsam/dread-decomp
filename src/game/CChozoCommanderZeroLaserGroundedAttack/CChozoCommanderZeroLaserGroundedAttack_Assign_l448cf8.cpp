@@ -4,20 +4,8 @@
 #include "game/CAttack.h"
 #include "game/CChozoCommanderAttack.h"
 #include "game/CChozoCommanderGroundAttackLayout.h"
+#include "game/CChozoCommanderZeroLaserGroundedAttackLayout.h"
 #include "game_s2/WeakHandle.h"
-
-struct CChozoCommanderZeroLaserGroundedAttack : CChozoCommanderGroundAttack {
-    CChozoCommanderZeroLaserGroundedAttack(const CChozoCommanderZeroLaserGroundedAttack& other);
-    CChozoCommanderZeroLaserGroundedAttack& operator=(const CChozoCommanderZeroLaserGroundedAttack& other);
-    ~CChozoCommanderZeroLaserGroundedAttack() override;
-    u64 field_0x50;
-    u64 field_0x58;
-    u32 field_0x60;
-    UnkAttackWords<3> field_0x64;
-    u32 field_0x70;
-    base::global::CRntVector<u64> field_0x78;
-    UnkAttackListener field_0xa0;
-};
 
 CChozoCommanderZeroLaserGroundedAttack& CChozoCommanderZeroLaserGroundedAttack::operator=(
     const CChozoCommanderZeroLaserGroundedAttack& other) {

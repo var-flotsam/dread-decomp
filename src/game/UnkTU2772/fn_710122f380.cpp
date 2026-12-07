@@ -32,13 +32,9 @@ void fn_710122f380(UnkAtkEmitterSet_b0147* self) {
 #if 0
 // o0319 alternative: walking the second pass through a different link type stops the empty-list jump threading;
 // only the second loop's compare operand order still differs.
+#include "game/UnkAtkLink_o0319.h"
 #include "game/UnkTU2772.h"
 #include "types.h"
-
-struct UnkAtkLink_o0319 {
-    UnkAtkLink_o0319* prev;
-    UnkAtkLink_o0319* next;
-};
 
 // The second pass walks the same ring through an untyped view of the links.
 struct UnkAtkRawLink_o0319 {

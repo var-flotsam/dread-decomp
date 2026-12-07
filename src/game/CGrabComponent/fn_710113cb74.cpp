@@ -7,6 +7,7 @@
 #include "game/CAnimationComponent.h"
 #include "game/CGrabComponent.h"
 #include "game/CModelUpdaterComponent.h"
+#include "game/UnkMtx44_b46a2.h"
 #include "game/UnkTU1134.h"
 #include "types.h"
 
@@ -15,9 +16,6 @@ using base::global::CStrId;
 struct UnkAnimActionSetsOwner;
 struct UnkAnimationComponent;
 struct UnkEntity;
-struct UnkMtx44_b46a2 {
-    f32 m[16];
-};
 
 bool fn_7101179e68(void* anim, UnkCutsceneTimeline* timeline, u64 key, UnkMatrix44* out, u32 b);
 

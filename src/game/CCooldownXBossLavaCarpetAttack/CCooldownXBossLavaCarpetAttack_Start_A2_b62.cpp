@@ -20,6 +20,7 @@
 #include "game/UnkTUProperty.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkZiplineLink_b49.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -28,10 +29,6 @@ using base::reflection::CClass;
 struct UnkSelf_71004cb554;
 void fn_71004c5db0();
 struct UnkEntityState;
-// Typed as CHydrogigaZiplineRailComponent_b49.cpp declares it (one signature per symbol).
-struct UnkZiplineLink_b49 {
-    u8 pad_0x0[0x40];
-};
 struct UnkZiplineLinkTarget_b49;
 struct UnkGlobal2;
 

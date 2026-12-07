@@ -12,15 +12,12 @@
 #include "types.h"
 #include "game/UnkTU2689.h"
 #include "game/logic/collision/UnkBvhTreeSweep.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 
 namespace base { namespace reflection { struct UnkTunable; } }
 
 f32 fn_7100d60238(void* shape);
 f32 fn_7100d60230(void* shape);
-
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
 
 // The tunable's members this reads.
 struct UnkGroundTunable_l99ea80 {

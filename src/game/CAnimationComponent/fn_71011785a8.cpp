@@ -2,15 +2,9 @@
 // +0x74 and sets them in +0x78; when asked, folds +0x74 into +0x70 minus the bits of +0x78 and, if that
 // changed it, lets fn_71011787dc refresh. Names and layouts are placeholders.
 #include "game/CAnimationComponent.h"
+#include "game/UnkShakernautCtrl_b53.h"
 #include "game/UnkShakernautId.h"
 #include "types.h"
-
-struct UnkShakernautCtrl_b53 {
-    u8 pad_0x0[0x70];
-    u32 field_0x70;
-    u32 field_0x74;
-    u32 field_0x78;
-};
 
 struct UnkAnimTags_ovb0010;
 
