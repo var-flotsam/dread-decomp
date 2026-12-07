@@ -5,6 +5,7 @@
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAnimationComponent.h"
 #include "game/CBatalloonAIComponent.h"
+#include "game/UnkBatalloonGroupHandle_l3dd8b0.h"
 #include "game/UnkTU2702.h"
 #include "game/UnkTU365.h"
 #include "types.h"
@@ -62,27 +63,6 @@ struct UnkBatalloonActor_l3dd8b0 {
 struct UnkBatalloonHandle_l3dd8b0 {
     u8 pad_0x0[0x10];
     UnkBatalloonActor_l3dd8b0* actor;  // +0x10
-};
-
-// A spawned member (0x40 bytes).
-struct UnkBatalloonMember_l3dd8b0 {
-    u8 pad_0x0[0x40];
-};
-
-struct UnkBatalloonGroup_l3dd8b0 {
-    u8 pad_0x0[0x68];
-    UnkBatalloonMember_l3dd8b0* members;  // +0x68
-    u32 memberCount;                    // +0x70
-};
-
-struct UnkBatalloonGroupSource_l3dd8b0 {
-    u8 pad_0x0[0x60];
-    u8 part[1];  // +0x60
-};
-
-struct UnkBatalloonGroupHandle_l3dd8b0 {
-    u8 pad_0x0[0x10];
-    void* target;  // +0x10
 };
 
 __attribute__((visibility("hidden"))) extern char g_unk_71726c0118[];

@@ -7,20 +7,12 @@
 #include "game/navmesh/SNavMeshPath.h"
 #include "types.h"
 #include "game/UnkTU1118.h"
+#include "game/UnkReadyObject_l6fe894.h"
 
 struct UnkVec3_l6fe9d4 {
     f32 x;
     f32 y;
     f32 z;
-};
-
-// An object asked whether it is ready (its slot at +0x20).
-struct UnkReadyObject_l6fe894 {
-    virtual void vf_0x0();
-    virtual void vf_0x8();
-    virtual void vf_0x10();
-    virtual void vf_0x18();
-    virtual bool vf_0x20();
 };
 
 struct UnkMovement_l6fe9d4 {

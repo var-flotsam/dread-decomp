@@ -5,19 +5,12 @@
 #include "base/math/CVector.h"
 #include "game/UnkNavMeshCell.h"
 #include "game/UnkNavMeshManager.h"
+#include "game/UnkNavMeshPoint_b0252.h"
 #include "game/UnkTU363.h"
 #include "game/navmesh/CNavMesh.h"
 #include "types.h"
 
 using base::math::CVector2D;
-
-struct UnkNavMeshPoint_b0252 {
-    u16 cell;  // 0xffff for none
-    u8 side;   // 0xff for none
-    u8 pad_0x3;
-    f32 x;  // 0x4
-    f32 y;  // 0x8
-};
 
 f32 fn_7100287748(UnkNavMeshPoint_b0252* self, UnkNavMesh* mesh);
 

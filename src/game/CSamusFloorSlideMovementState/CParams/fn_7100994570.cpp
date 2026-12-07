@@ -2,16 +2,13 @@
 // at `pos` (or the owner's position), its capsule shrunk slightly, against the collision tree.
 // Names and layouts are placeholders.
 #include "game/UnkGameManager.h"
+#include "game/UnkMatrix44_7100078c9c.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU39.h"
 #include "game/UnkTU54.h"
 #include "game/UnkXformNode.h"
 #include "game/logic/collision/CCapsuleShape2D.h"
 #include "types.h"
-
-struct UnkMatrix44_7100078c9c {
-    f32 m[16];
-};
 
 void fn_7100d6c334(void* shape, const UnkVec3f* offset);
 

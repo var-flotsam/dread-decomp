@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "game/CCharClassAttackComponent.h"
 #include "game/UnkAnimationComponent.h"
+#include "game/UnkKraidCreatureVec.h"
 #include "game/UnkTU1370.h"
 #include "game/UnkTU2523.h"
 #include "game/UnkTU2702.h"
@@ -19,13 +20,6 @@ __attribute__((visibility("hidden"))) extern CStrId g_unk_71727071b8;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71727071c0;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71727071c8;
 __attribute__((visibility("hidden"))) extern CStrId g_unk_71727071d0;
-
-struct UnkKraidCreatureVec {
-    f32 x;
-    f32 y;
-    f32 z;
-    UnkKraidCreatureVec(const UnkKraidCreatureVec& other) : x(other.x), y(other.y), z(other.z) {}
-};
 
 struct UnkTurnVec_l6bb2c4 {
     f32 x;
