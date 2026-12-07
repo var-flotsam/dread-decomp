@@ -1523,11 +1523,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_710040740c> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_710040740c>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_710040740c>(base::CountedRef*, const char*);
 struct UnkClone_fn_7100407578;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100407578>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7100407578>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_71004075d4;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_71004075d4>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_71004075d4>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7100407630;
 template void base::refl_ReleaseRef<UnkClone_fn_7100407630>(base::UnkRefOwner<UnkClone_fn_7100407630>*);
 struct UnkClone_fn_7100407f7c;

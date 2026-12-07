@@ -615,11 +615,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7101052068> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_7101052068>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_7101052068>(base::CountedRef*, const char*);
 struct UnkClone_fn_71010521d4;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_71010521d4>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_71010521d4>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7101052230;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101052230>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101052230>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_710105228c;
 template void base::refl_ReleaseRef<UnkClone_fn_710105228c>(base::UnkRefOwner<UnkClone_fn_710105228c>*);
 struct UnkClone_fn_7101052314;
@@ -627,7 +627,7 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7101052314> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template base::UnkRefHandle* base::refl_AssignHandle<UnkClone_fn_7101052314>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template base::CountedRef* base::refl_AssignHandle<UnkClone_fn_7101052314>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7101052c6c;
 extern char g_unk_7101a20998[];
 extern char g_unk_7101cac850[];
@@ -795,9 +795,9 @@ template UnkCloneElem<UnkClone_fn_7101070d58, 8>& base::global::CRntVector<UnkCl
 struct UnkClone_fn_7101071b78;
 template base::reflection::UnkReflValue base::reflection::refl_SetFieldValue<UnkClone_fn_7101071b78, u8, 0x505>(void*, char*, base::reflection::UnkReflValue* const*);
 struct UnkClone_fn_7101075eb0;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101075eb0>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101075eb0>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7101075f0c;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101075f0c>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101075f0c>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7101075f68;
 template void base::refl_ReleaseRef<UnkClone_fn_7101075f68>(base::UnkRefOwner<UnkClone_fn_7101075f68>*);
 struct UnkClone_fn_7101076158;
@@ -1392,11 +1392,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_7101120480> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_7101120480>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_7101120480>(base::CountedRef*, const char*);
 struct UnkClone_fn_71011205ec;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_71011205ec>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_71011205ec>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_7101120648;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101120648>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_7101120648>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_71011206a4;
 template void base::refl_ReleaseRef<UnkClone_fn_71011206a4>(base::UnkRefOwner<UnkClone_fn_71011206a4>*);
 struct UnkClone_fn_7101120afc;
@@ -2355,11 +2355,11 @@ extern char g_unk_7101a209e0[];
 template <> struct base::UnkRefSlotTraits<UnkClone_fn_71011da6a8> {
     static char* vtable() { return g_unk_7101a209e0; }
 };
-template void base::refl_AssignHandleFromSource<UnkClone_fn_71011da6a8>(base::UnkRefHandle*, const char*);
+template void base::refl_AssignHandleFromSource<UnkClone_fn_71011da6a8>(base::CountedRef*, const char*);
 struct UnkClone_fn_71011da814;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_71011da814>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_71011da814>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_71011da870;
-template void base::refl_RefHandleCopyCtor<UnkClone_fn_71011da870>(base::UnkRefHandle*, const base::UnkRefHandle*);
+template void base::refl_RefHandleCopyCtor<UnkClone_fn_71011da870>(base::CountedRef*, const base::CountedRef*);
 struct UnkClone_fn_71011da8cc;
 template void base::refl_ReleaseRef<UnkClone_fn_71011da8cc>(base::UnkRefOwner<UnkClone_fn_71011da8cc>*);
 struct UnkClone_fn_71011daabc;

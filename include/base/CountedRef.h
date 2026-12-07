@@ -30,10 +30,6 @@ struct CountedRef {
     }
 };
 
-// The old name, kept only for the generated clones (src/clones/) until gen_clones.py is rerun;
-// the generator now spells CountedRef.
-using UnkRefHandle = CountedRef;
-
 }  // namespace base
 
 // Makes `self` refer to the handle of the object `other` refers to (the 0x18-byte handle with the
