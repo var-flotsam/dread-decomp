@@ -6,6 +6,8 @@
 #include <cstddef>
 
 #include "reflected/CCharClassMovementComponent.h"
+#include "base/global/CRntString.h"
+#include "base/global/CStrId.h"
 #include "base/reflection/ReflectedClass.h"
 #include "types.h"
 
@@ -30,11 +32,15 @@ public:
     static void* refl_MoveAssign(void* dst, const void* src);
     struct refl_Description;
     ~CCharClassWeaponMovement() override;
-    u8 pad_0x64[0x68];
+    bool field_0x64 = false;  // 0x64
+    base::global::CRntString sDamageID;  // 0x68: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
+    base::global::CRntString sDamageSource;  // 0x98: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
+    u32 damage_source_mask = 0;  // 0xc8: the damage kinds of sDamageSource, as bits (the name is inferred)
     EDamageType eDamageType;  // 0xcc
     EDamageStrength eDamageStrength;  // 0xd0
     f32 fSpeed;  // 0xd4
-    u8 pad_0xd8[0xc];
+    base::global::CStrId sCollisionMask;  // 0xd8: the reflected property's storage, which its getter and setter invokers address (the name is the property's)
+    u32 collision_mask = 0;  // 0xe0: the collision layers of sCollisionMask, as bits (the name is inferred)
     bool bWantsProcessBreakableTileHit;  // 0xe4
     EForcedDamageMode eForcedDamageMode;  // 0xe8
     bool bSetHitPosOnCollisionProcessed;  // 0xec
@@ -44,9 +50,15 @@ public:
 static_assert(sizeof(CCharClassWeaponMovement) == 0xf0, "CCharClassWeaponMovement size");
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Winvalid-offsetof"
+static_assert(offsetof(CCharClassWeaponMovement, field_0x64) == 0x64, "CCharClassWeaponMovement::field_0x64");
+static_assert(offsetof(CCharClassWeaponMovement, sDamageID) == 0x68, "CCharClassWeaponMovement::sDamageID");
+static_assert(offsetof(CCharClassWeaponMovement, sDamageSource) == 0x98, "CCharClassWeaponMovement::sDamageSource");
+static_assert(offsetof(CCharClassWeaponMovement, damage_source_mask) == 0xc8, "CCharClassWeaponMovement::damage_source_mask");
 static_assert(offsetof(CCharClassWeaponMovement, eDamageType) == 0xcc, "CCharClassWeaponMovement::eDamageType");
 static_assert(offsetof(CCharClassWeaponMovement, eDamageStrength) == 0xd0, "CCharClassWeaponMovement::eDamageStrength");
 static_assert(offsetof(CCharClassWeaponMovement, fSpeed) == 0xd4, "CCharClassWeaponMovement::fSpeed");
+static_assert(offsetof(CCharClassWeaponMovement, sCollisionMask) == 0xd8, "CCharClassWeaponMovement::sCollisionMask");
+static_assert(offsetof(CCharClassWeaponMovement, collision_mask) == 0xe0, "CCharClassWeaponMovement::collision_mask");
 static_assert(offsetof(CCharClassWeaponMovement, bWantsProcessBreakableTileHit) == 0xe4, "CCharClassWeaponMovement::bWantsProcessBreakableTileHit");
 static_assert(offsetof(CCharClassWeaponMovement, eForcedDamageMode) == 0xe8, "CCharClassWeaponMovement::eForcedDamageMode");
 static_assert(offsetof(CCharClassWeaponMovement, bSetHitPosOnCollisionProcessed) == 0xec, "CCharClassWeaponMovement::bSetHitPosOnCollisionProcessed");
