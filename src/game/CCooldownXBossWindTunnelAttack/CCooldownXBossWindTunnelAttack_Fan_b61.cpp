@@ -11,6 +11,7 @@
 #include "game/UnkTU341.h"
 #include "game/UnkTimelineCalls.h"
 #include "game/UnkTimelineComponent.h"
+#include "game/UnkZiplineLink_b49.h"
 #include "types.h"
 
 using base::reflection::CClass;
@@ -34,10 +35,6 @@ struct UnkWindTunnelRef_b61a2 {
 
 struct UnkWindTunnelHandle_b61a2 {
     UnkWindTunnelRef_b61a2* ref;
-};
-// Typed as CHydrogigaZiplineRailComponent_b49.cpp declares it (one signature per symbol).
-struct UnkZiplineLink_b49 {
-    u8 pad_0x0[0x40];
 };
 struct UnkZiplineLinkTarget_b49;
 

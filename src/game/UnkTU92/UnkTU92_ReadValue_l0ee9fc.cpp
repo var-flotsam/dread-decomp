@@ -17,6 +17,7 @@ using base::reflection::UnkReflTypedPtr;
 using base::reflection::UnkReflValue;
 using base::reflection::UnkTypedRef;
 #include "base/reflection/TypeObject.h"
+#include "game/UnkListOwner_b0236.h"
 template <> base::reflection::CType base::reflection::TypeObject<void>::object asm("g_unk_7101d5af48");
 
 struct UnkReadArg_b0026;
@@ -24,19 +25,6 @@ struct UnkReadArg_b0026;
 // One entry of the listing (0x68 bytes). The list keeps them after a 4-byte count, so they are only 4-aligned.
 #pragma pack(push, 4)
 
-struct UnkEntryList_b0236 {
-    u32 count;
-    UnkListEntry_b0236 entries[100];
-};
-
-struct UnkListOwner_b0236 {
-    char* type;  // 0x0
-    void* ptr;   // 0x8
-    u32 field_0x10;
-    UnkEntryList_b0236 list;  // 0x14
-    s32 field_0x28b8;
-    u8 field_0x28bc;
-};
 #pragma pack(pop)
 
 bool fn_71000ee4e8(void* reader, u32 kind, UnkReadArg_b0026* arg, const base::global::CStrId* name);

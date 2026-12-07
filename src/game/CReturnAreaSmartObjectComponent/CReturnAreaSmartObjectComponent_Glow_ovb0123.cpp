@@ -9,6 +9,7 @@
 #include "game/CGrabComponent.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
+#include "game/UnkReturnAreaOwner_ovb0123.h"
 #include "game/UnkSlots.h"
 #include "game/UnkTU253.h"
 #include "game/UnkTU2553.h"
@@ -20,30 +21,10 @@ using base::global::CStrId;
 struct UnkPlayer;
 struct UnkKraidGrab_b57a4;
 
-struct UnkReturnAreaKey_ovb0123 {
-    u8 pad_0x0[0x30];
-    u64 key;
-};
-
 inline UnkGameManagerIdTable& ReturnAreaIdTable() {
     static UnkGameManagerIdTable s_table;
     return s_table;
 }
-
-struct UnkReturnAreaModel_ovb0123 {
-    u8 pad_0x0[0x138];
-    UnkSlots* slots;
-};
-
-struct UnkReturnAreaRender_ovb0123 {
-    u8 pad_0x0[0x50];
-    UnkReturnAreaModel_ovb0123* model;
-};
-
-struct UnkReturnAreaOwner_ovb0123 {
-    u8 pad_0x0[0x228];
-    UnkReturnAreaRender_ovb0123* render;
-};
 
 // The grab request handed to the player's grabber (as CUnlockAreaSmartObjectComponent's).
 struct UnkReturnAreaGrab_ovb0123 {

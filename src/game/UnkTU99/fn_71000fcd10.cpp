@@ -10,6 +10,7 @@
 #include "base/tunable/CTunable.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU99.h"
+#include "game/UnkVoiceStat.h"
 #include "game/operator_new.h"
 #include "game/sound/UnkSoundHandle.h"
 
@@ -24,12 +25,6 @@ struct UnkNamedVoice {
     base::global::StringPoolEntry* name;
     u8 pad_0x90[0x78];
     f32 value;
-};
-
-// A slot of the voice statistics: what the handle of a voice points at.
-struct UnkVoiceStat {
-    u64 field_0x0;
-    s64 serial;
 };
 
 struct UnkNamedSystem {
