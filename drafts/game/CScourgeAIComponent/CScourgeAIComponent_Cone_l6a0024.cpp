@@ -1,0 +1,92 @@
+// CScourgeAIComponent's unit (tools/tu_map.py): fills an outline with the quad swept from `origin` along
+// `dir` turned by `angle` degrees (towards `ref`'s side) for `length`, its two sides as wide as the two
+// limits picked by `mode`. Names and layouts are placeholders.
+#include "base/math/CVector.h"
+#include "base/math/UnkSegment2D.h"
+#include "game/UnkTU108.h"
+#include "game/UnkTileOutline.h"
+#include "types.h"
+
+using base::math::CVector2D;
+using base::math::CVector3D;
+
+struct UnkVec3_71003e6530;
+
+struct UnkScourgeLimits_l6a0024 {
+    u8 pad_0x0[0x65c];
+    f32 left;   // 0x65c
+    f32 right;  // 0x660
+};
+
+struct UnkScourgeAI_l6a0024 {
+    u8 pad_0x0[0x14738];
+    UnkScourgeLimits_l6a0024* limits;  // 0x14738
+};
+
+static inline void AddPoint_l6a0024(UnkTileOutline* outline, CVector3D& point, f32 x, f32 y) {
+    point.x = x;
+    point.y = y;
+    point.z = 0.0f;
+    fn_7100118b94(outline, reinterpret_cast<UnkVec3_71003e6530*>(&point));
+}
+
+// `dir` in the plane, turned by `degrees` (the other way when `cross` is negative).
+inline UnkVec2Result Turned_l6a0024(const CVector3D* dir, f32 cross, f32 degrees) {
+    CVector2D flat;
+    fn_710007b430(&flat, dir);
+    f32 sign = cross < 0.0f ? -1.0f : 1.0f;
+    return RotateVec2ByAngle(reinterpret_cast<const UnkVec2Result&>(flat), sign * degrees * 0.017453292f);
+}
+
+bool fn_71006a0024(UnkScourgeAI_l6a0024* self, s32 mode, f32 angle, f32 length, const CVector3D* origin,
+                   const CVector3D* dir, const CVector3D* ref, UnkTileOutline* outline) {
+    outline->points.count = 0;
+    outline->field_0x28 = 0.0f;
+    outline->field_0x2c = false;
+    outline->field_0x2d = true;
+
+    UnkScourgeLimits_l6a0024* limits = self->limits;
+    if (!limits)
+        return false;
+    const f32* first;
+    const f32* second;
+    if (mode == 0) {
+        first = &limits->left;
+        second = &limits->right;
+    } else if (mode == 1) {
+        first = &limits->right;
+        second = &limits->left;
+    } else {
+        return false;
+    }
+    f32 a = *first;
+    f32 b = *second;
+    if (!(a > -1.0f && b > -1.0f))
+        return false;
+
+    f32 dx = dir->x, dy = dir->y;
+    f32 rx = ref->x, ry = ref->y;
+    f32 cross = dx * ry - dy * rx;
+    UnkVec2Result r = Turned_l6a0024(dir, cross, angle);
+    f32 far = cross < 0.0f ? a : b;
+    f32 near = cross < 0.0f ? b : a;
+    CVector2D p;
+    fn_710007b430(&p, origin);
+    CVector3D point;
+
+    f32 nx = -r.y;
+    f32 ny = r.x;
+    f32 tx = r.x * length + p.x;
+    f32 ty = r.y * length + p.y;
+    f32 x0 = p.x + near * nx, y0 = near * ny + p.y;
+    f32 x1 = p.x - far * nx, y1 = p.y - far * ny;
+    f32 x2 = tx - far * nx, y2 = ty - far * ny;
+    f32 x3 = near * nx + tx, y3 = near * ny + ty;
+    AddPoint_l6a0024(outline, point, x0, y0);
+    AddPoint_l6a0024(outline, point, x1, y1);
+    AddPoint_l6a0024(outline, point, x2, y2);
+    AddPoint_l6a0024(outline, point, x3, y3);
+    AddPoint_l6a0024(outline, point, x0, y0);
+    fn_7100119f98(outline, true);
+    return true;
+}
