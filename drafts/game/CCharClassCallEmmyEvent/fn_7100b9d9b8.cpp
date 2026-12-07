@@ -18,7 +18,7 @@ struct UnkEmmyActor_b55 {
 
 void fn_7100547428(UnkEmmyActor_b55* self, bool a, UnkActor* target, bool b);
 
-struct UnkEmmyEntry_b55 : base::UnkRefCounted {
+struct UnkEmmyEntry_b55 : base::RefCounted {
     u8 pad_0xc[4];
     UnkEmmyActor_b55* actor;  // 0x10
 };
@@ -44,7 +44,7 @@ struct UnkEmmyEntryList_b55 {
     }
     ~UnkEmmyEntryList_b55() {
         for (u64 i = 0; i < count; ++i) {
-            base::UnkRefCounted* p = items[i].h.ptr;
+            base::RefCounted* p = items[i].h.ptr;
             if (p && --p->ref_count == 0)
                 p->Delete();
         }
@@ -58,7 +58,7 @@ struct UnkEmmyRegistry_b55 {
 };
 
 // What an E.M.M.I. is after: a refcounted entry naming the actor (+0x10).
-struct UnkEmmyTarget_lb9d9b8 : base::UnkRefCounted {
+struct UnkEmmyTarget_lb9d9b8 : base::RefCounted {
     u8 pad_0xc[4];
     UnkActor* actor;  // 0x10
 };

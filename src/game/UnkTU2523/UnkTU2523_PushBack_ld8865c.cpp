@@ -23,9 +23,9 @@ struct UnkOwnedSet_ld8865c {
         state = 0;
         *reinterpret_cast<char**>(this) = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
         owner.ptr = nullptr;
-        if (base::UnkRefCounted* p = other.owner.ptr) {
+        if (base::RefCounted* p = other.owner.ptr) {
             ++p->ref_count;
-            if (base::UnkRefCounted* old = owner.ptr) {
+            if (base::RefCounted* old = owner.ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }

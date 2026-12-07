@@ -42,7 +42,7 @@ struct UnkCallbackSet_l894510 : UnkCallbackBase {
         fn_710023b29c(&callbacks, &other.callbacks);
         other.field_0x30 = 0;
         fn_7100ad3588(&other.callbacks);
-        if (base::UnkRefCounted* p = other.owner.ptr) {
+        if (base::RefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
             other.owner.ptr = nullptr;

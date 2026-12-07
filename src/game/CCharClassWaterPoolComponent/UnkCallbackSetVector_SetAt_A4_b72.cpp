@@ -97,7 +97,7 @@ void fn_710090cc04(UnkSetVector_A4_b72* self, const u32* index, UnkSetElem_A4_b7
     fn_710023b29c(e->List(), list);
     value->field_0x30 = 0;
     fn_7100ad3588(list);
-    if (base::UnkRefCounted* p = value->owner.ptr) {
+    if (base::RefCounted* p = value->owner.ptr) {
         if (--p->ref_count == 0)
             p->Delete();
         value->owner.ptr = nullptr;

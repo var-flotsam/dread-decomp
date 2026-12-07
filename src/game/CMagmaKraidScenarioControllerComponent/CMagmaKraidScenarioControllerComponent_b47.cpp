@@ -8,7 +8,7 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-struct UnkCountedMagma_b47 : base::UnkRefCounted {
+struct UnkCountedMagma_b47 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

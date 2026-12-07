@@ -69,7 +69,7 @@ struct UnkSteamJetActor_l899cb8 {
     UnkSteamJetAnimation_l899cb8* animation;  // 0x220
 };
 
-struct UnkSteamJetEndTarget_l899cb8 : base::UnkRefCounted {
+struct UnkSteamJetEndTarget_l899cb8 : base::RefCounted {
     UnkSteamJetActor_l899cb8* actor;  // 0x10
 };
 

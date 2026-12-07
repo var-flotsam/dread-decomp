@@ -20,7 +20,7 @@ struct UnkCapsuleHolder_la787cc {
     UnkWeakTarget* field_0x220;
 };
 
-struct UnkCapsuleCounted_la787cc : base::UnkRefCounted {
+struct UnkCapsuleCounted_la787cc : base::RefCounted {
     UnkCapsuleHolder_la787cc* holder;  // 0x10
 };
 

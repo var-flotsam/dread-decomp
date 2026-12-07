@@ -36,10 +36,10 @@ struct UnkPlayerMovementCache;
 struct UnkSelf_7100369c44;
 
 struct UnkAimRef_l6cbb58 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
     UnkAimRef_l6cbb58() : ptr(nullptr) {}
     ~UnkAimRef_l6cbb58() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

@@ -28,7 +28,7 @@ struct UnkWallOwner_l9ed53c {
     u8 pad_0x0[0x20];
     void* kind;
 };
-struct UnkWallObject_l9ed53c : base::UnkRefCounted {
+struct UnkWallObject_l9ed53c : base::RefCounted {
     UnkWallOwner_l9ed53c* owner;
 };
 

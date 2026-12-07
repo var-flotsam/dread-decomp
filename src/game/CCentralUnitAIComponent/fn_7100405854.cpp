@@ -48,13 +48,13 @@ struct UnkCentralUnitRegistered_l405854 {
 struct UnkCentralUnitActor_l405854;
 
 // The weak handle a resolved link holds: its actor at +0x10.
-struct UnkCentralUnitLinkTarget_l405854 : base::UnkRefCounted {
+struct UnkCentralUnitLinkTarget_l405854 : base::RefCounted {
     UnkCentralUnitActor_l405854* actor;  // 0x10
 };
 
 struct UnkCentralUnitLinkHandle_l405854 : base::CountedRef {
     ~UnkCentralUnitLinkHandle_l405854() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

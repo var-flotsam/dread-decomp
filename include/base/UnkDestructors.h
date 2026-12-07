@@ -9,6 +9,7 @@
 #include <new>
 
 #include "base/BlockFreeList.h"
+#include "base/RefCounted.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -80,22 +81,12 @@ struct UnkStrIdMemberOf {
 };
 using UnkStrIdMember = UnkStrIdMemberOf<g_string_pool>;
 
-// An intrusively refcounted object (count at +8). Its vtable (0x7101a20a08, the base of the weak handle's
-// 0x7101a209e0 and of every other class whose slot 2 is 0x710023de64) has the destructor at slot 0, the
-// deleting destructor at slot 1 and Delete at slot 2. Whoever drops the last count calls Delete.
-struct UnkRefCounted {
-    virtual ~UnkRefCounted();
-    // Deletes the object: `delete this` (0x710023de64, a null-checked call of slot 1, shared by every
-    // derived class). The name is inferred.
-    virtual void Delete();
-    s32 ref_count;
-};
-
+// A counted pointer that drops its count when destroyed (the object is base::RefCounted).
 struct UnkRefPtrMember {
-    UnkRefCounted* ptr;
+    RefCounted* ptr;
 
     ~UnkRefPtrMember() {
-        if (UnkRefCounted* p = ptr)
+        if (RefCounted* p = ptr)
             if (--p->ref_count == 0)
                 p->Delete();
     }

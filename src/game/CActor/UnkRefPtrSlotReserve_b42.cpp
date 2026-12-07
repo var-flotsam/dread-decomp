@@ -10,13 +10,13 @@
 
 struct RefSlot_b42a1 {
     union {
-        base::UnkRefCounted* ptr;
+        base::RefCounted* ptr;
     };
 
-    void Assign(base::UnkRefCounted* p) {
+    void Assign(base::RefCounted* p) {
         if (p) {
             ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }
@@ -24,7 +24,7 @@ struct RefSlot_b42a1 {
         }
     }
     void Release() {
-        if (base::UnkRefCounted* old = ptr) {
+        if (base::RefCounted* old = ptr) {
             if (--old->ref_count == 0)
                 old->Delete();
         }

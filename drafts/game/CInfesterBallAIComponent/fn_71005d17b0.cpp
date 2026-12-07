@@ -21,7 +21,7 @@ struct UnkHitOwner_l9ee384 {
     u8 pad_0x0[0x20];
     UnkHitKind_l9ee384* kind;
 };
-struct UnkHitObject_l9ee384 : base::UnkRefCounted {
+struct UnkHitObject_l9ee384 : base::RefCounted {
     UnkHitOwner_l9ee384* owner;
 };
 

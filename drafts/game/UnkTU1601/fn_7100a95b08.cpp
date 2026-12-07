@@ -31,7 +31,7 @@ struct UnkSet_la95b08 : UnkSetBase_la95b08 {  // vtable g_unk_7101a33fa0
         fn_710023b29c(&callbacks, &other.callbacks);
     }
     ~UnkSet_la95b08() {
-        if (base::UnkRefCounted* p = owner.ptr) {
+        if (base::RefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

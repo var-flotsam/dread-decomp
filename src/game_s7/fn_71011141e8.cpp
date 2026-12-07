@@ -29,7 +29,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
         fn_710023b29c(&callbacks, &other.callbacks);
         other.field_0x30 = 0;
         fn_7100ad3588(&other.callbacks);
-        if (base::UnkRefCounted* p = other.owner.ptr) {
+        if (base::RefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
             other.owner.ptr = nullptr;
@@ -38,7 +38,7 @@ struct UnkCallbackSet_7101a20950_011141e8 : UnkCallbackBase {
     }
 
     ~UnkCallbackSet_7101a20950_011141e8() {
-        if (base::UnkRefCounted* p = owner.ptr) {
+        if (base::RefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

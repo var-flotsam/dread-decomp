@@ -27,11 +27,11 @@ struct UnkBox;
 // ---- the collision-tree segment query (as src/game/CCharacterMovement.cpp spells it) ----
 
 struct UnkHitRef_l59e6a0 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l59e6a0() : ptr(nullptr) {}
     ~UnkHitRef_l59e6a0() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

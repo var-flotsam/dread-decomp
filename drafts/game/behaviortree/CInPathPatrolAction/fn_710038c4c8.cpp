@@ -26,11 +26,11 @@ UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* self, u32 handle);
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkRef_l38c4c8 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkRef_l38c4c8() : ptr(nullptr) {}
     ~UnkRef_l38c4c8() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

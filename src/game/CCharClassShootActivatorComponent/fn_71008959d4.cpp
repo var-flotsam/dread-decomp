@@ -34,7 +34,7 @@ struct UnkShootSet_l8959d4 : UnkShootSetBase_l8959d4 {  // vtable g_unk_7101a33f
         fn_710023b29c(&callbacks, &other.callbacks);
     }
     ~UnkShootSet_l8959d4() {
-        if (base::UnkRefCounted* p = owner.ptr) {
+        if (base::RefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

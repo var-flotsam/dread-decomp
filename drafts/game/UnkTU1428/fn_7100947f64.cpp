@@ -15,11 +15,11 @@ UnkSegment2D fn_710012436c(const UnkPolygonCollection2D* self, u32 handle);
 
 // A counted reference released through the object's virtual 0x10.
 struct UnkContactRef_l947f64 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkContactRef_l947f64() : ptr(nullptr) {}
     ~UnkContactRef_l947f64() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

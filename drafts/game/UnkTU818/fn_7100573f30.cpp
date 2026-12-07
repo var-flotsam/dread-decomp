@@ -59,12 +59,12 @@ UnkRecord16_9230* fn_7100149230(base::global::CRntVector<UnkRecord16_9230>* self
 // As src/game/UnkTU437/UnkTU437_SegmentHit_l3523bc.cpp defines them: the segment query's hit, its
 // callback object and the segment.
 struct UnkHitRefA_ovb0198u {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRefA_ovb0198u() : ptr(nullptr) {}
     UnkHitRefA_ovb0198u(const UnkHitRefA_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkHitRefA_ovb0198u() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
@@ -73,11 +73,11 @@ struct UnkHitRefA_ovb0198u {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    void Set(base::UnkRefCounted* p) {
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }
@@ -86,12 +86,12 @@ struct UnkHitRefA_ovb0198u {
     }
 };
 struct UnkHitRefB_ovb0198u {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRefB_ovb0198u() : ptr(nullptr) {}
     UnkHitRefB_ovb0198u(const UnkHitRefB_ovb0198u& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkHitRefB_ovb0198u() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
@@ -100,11 +100,11 @@ struct UnkHitRefB_ovb0198u {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    void Set(base::UnkRefCounted* p) {
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }

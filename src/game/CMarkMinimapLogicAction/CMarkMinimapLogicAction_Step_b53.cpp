@@ -35,7 +35,7 @@ struct UnkMarkMinimapRef_b53 {
             }
             state = 2;
         }
-        if (base::UnkRefCounted* target = handle.ptr) {
+        if (base::RefCounted* target = handle.ptr) {
             void* actor = *reinterpret_cast<void**>(reinterpret_cast<char*>(target) + 0x10);
             if (actor) {
                 // the actor pointer is loaded again after its null test, not reused from it

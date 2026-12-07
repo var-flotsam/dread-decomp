@@ -11,7 +11,7 @@
 
 struct UnkEntityState;
 
-struct UnkCountedTuto_b47 : base::UnkRefCounted {
+struct UnkCountedTuto_b47 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

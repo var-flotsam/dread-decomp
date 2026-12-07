@@ -96,7 +96,7 @@ struct UnkHitOwner_l573a60 {
     u8 pad_0x0[0x10];
     UnkHitComponent_l573a60* component;
 };
-struct UnkHitObject_l573a60 : base::UnkRefCounted {
+struct UnkHitObject_l573a60 : base::RefCounted {
     UnkHitOwner_l573a60* owner;
 };
 

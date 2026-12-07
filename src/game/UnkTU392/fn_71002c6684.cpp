@@ -12,15 +12,15 @@ struct UnkRefVectorHolder_b47;
 
 // A counted reference whose move constructor takes a new reference to the other's object.
 struct UnkRecordRef_l2c6684 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkRecordRef_l2c6684(UnkRecordRef_l2c6684&& other) {
         ptr = nullptr;
         if (ptr != other.ptr) {
-            base::UnkRefCounted* p = other.ptr;
+            base::RefCounted* p = other.ptr;
             if (p)
                 ++p->ref_count;
-            base::UnkRefCounted* old = ptr;
+            base::RefCounted* old = ptr;
             if (old && --old->ref_count == 0)
                 old->Delete();
             ptr = p;

@@ -7,7 +7,7 @@
 
 // A counted reference; the destructor decrements and tests in one step.
 struct UnkRef_b44a2 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
     ~UnkRef_b44a2() {
         if (ptr && --ptr->ref_count == 0)
             ptr->Delete();
@@ -49,7 +49,7 @@ void fn_71008c16e0(UnkBlend_b44a2* self) {
         base::CountedRef* b = &self->field_0x10;
         UnkRef_b44a2 old;
         old.ptr = nullptr;
-        if (base::UnkRefCounted* p = b->ptr) {
+        if (base::RefCounted* p = b->ptr) {
             ++p->ref_count;
             old.ptr = p;
         }

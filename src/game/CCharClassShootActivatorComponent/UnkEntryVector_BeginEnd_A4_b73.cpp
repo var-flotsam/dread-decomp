@@ -24,7 +24,7 @@ struct UnkIterEntry_A4_b73 {
     void Destroy() {
         id.Reset();
         vtable = reinterpret_cast<char*>(g_unk_7101a33fa0) + 0x10;
-        if (base::UnkRefCounted* p = owner.ptr) {
+        if (base::RefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

@@ -17,7 +17,7 @@ struct UnkSlotArray;
 struct UnkTag_710031da18;
 
 // A counted reference to an object whose +0x10 is the actor.
-struct UnkSpawnRef_l11bd1c : base::UnkRefCounted {
+struct UnkSpawnRef_l11bd1c : base::RefCounted {
     UnkSpawnActor_ovb0065* actor;
 };
 
@@ -33,7 +33,7 @@ static inline void Resize(CRntVector<base::CountedRef>& refs, u32 n) {
             refs.data[i].ptr = nullptr;
     } else {
         for (u64 i = n; i < refs.count; ++i) {
-            if (base::UnkRefCounted* p = refs.data[i].ptr) {
+            if (base::RefCounted* p = refs.data[i].ptr) {
                 s32& count = p->ref_count;
                 if (--count == 0)
                     p->Delete();

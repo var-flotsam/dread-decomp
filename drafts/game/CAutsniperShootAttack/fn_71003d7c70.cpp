@@ -49,7 +49,7 @@ struct UnkHitCollider_l3d7c70 {
     UnkBodyList_l3d7c70 bodies;  // 0x164
 };
 
-struct UnkHitObject_l3d7c70 : base::UnkRefCounted {
+struct UnkHitObject_l3d7c70 : base::RefCounted {
     UnkHitCollider_l3d7c70* collider;  // 0x10
 };
 

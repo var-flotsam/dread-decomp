@@ -8,25 +8,25 @@
 #include "game/UnkTU365.h"
 #include "types.h"
 
-using base::UnkRefCounted;
+using base::RefCounted;
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkProbeRef_l94848c {
-    UnkRefCounted* ptr;
+    RefCounted* ptr;
 
     UnkProbeRef_l94848c() : ptr(nullptr) {}
     UnkProbeRef_l94848c(const UnkProbeRef_l94848c& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkProbeRef_l94848c() {
-        if (UnkRefCounted* p = ptr) {
+        if (RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
     }
-    void Set(UnkRefCounted* p) {
+    void Set(RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted* old = ptr) {
+            if (RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }

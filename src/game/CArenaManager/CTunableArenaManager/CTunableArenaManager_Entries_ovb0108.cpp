@@ -95,7 +95,7 @@ __attribute__((flatten)) void CArenaManager_DestroyArenaEntry(char* self) {
 
 using base::global::CStrId;
 
-struct UnkArenaTimer_ovb0108 : base::UnkRefCounted {
+struct UnkArenaTimer_ovb0108 : base::RefCounted {
     void* field_0x10;
 };
 
@@ -128,7 +128,7 @@ void fn_7100e14d74(UnkArenaEntry_ovb0108* self, UnkGameManagerSub_0x608* owner, 
     UnkArenaTimer_ovb0108* timer = static_cast<UnkArenaTimer_ovb0108*>(self->field_0x38.ptr);
     if (timer && timer->field_0x10) {
         fn_7101119a50(timer->field_0x10);
-        if (base::UnkRefCounted* p = self->field_0x38.ptr) {
+        if (base::RefCounted* p = self->field_0x38.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
             self->field_0x38.ptr = nullptr;

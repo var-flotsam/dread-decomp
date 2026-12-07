@@ -29,11 +29,11 @@ bool fn_71010e6680(void* player, const base::math::Vector3* pos, const base::mat
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkHitRef_l345464 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l345464() : ptr(nullptr) {}
     ~UnkHitRef_l345464() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

@@ -1361,7 +1361,7 @@ UnkIterValue_7100245dfc* fn_7100245dfc(UnkIterValue_7100245dfc* self, UnkIterVal
 }
 
 
-struct UnkCountedLink_b0226 : base::UnkRefCounted {
+struct UnkCountedLink_b0226 : base::RefCounted {
     void* field_0x10;
 };
 
@@ -1383,7 +1383,7 @@ struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
     }
     ~UnkLinkCallbackSet_b0226() {
         vtable = &g_unk_7101a20950[2];
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
@@ -1395,7 +1395,7 @@ struct UnkLinkCallbackSet_b0226 : UnkCameraCallbackBase_ovb0070 {
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);
-        if (base::UnkRefCounted* p = other.handle.ptr) {
+        if (base::RefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
             other.handle.ptr = nullptr;

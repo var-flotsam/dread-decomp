@@ -24,9 +24,9 @@ struct CBaseGameLink {  // vtable g_unk_7101a20998
     OwnedErasedValueVector callbacks;  // 0x8: what the lookup reads
 };
 
-// The weak handle a resolved link holds (base::UnkRefCounted's layout): its target at +0x10.
+// The weak handle a resolved link holds (base::RefCounted's layout): its target at +0x10.
 template <class T>
-struct CGameLinkHandle : base::UnkRefCounted {
+struct CGameLinkHandle : base::RefCounted {
     T* target;  // 0x10
 };
 
@@ -41,7 +41,7 @@ struct CGameLink : CBaseGameLink {  // vtable g_unk_7101a20950
     base::CountedRef handle;  // 0x38
 
     virtual ~CGameLink() {
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

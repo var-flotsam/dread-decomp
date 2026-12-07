@@ -15,7 +15,7 @@ struct UnkTutoExitAction_b47;
 // As src/game/CCharClassStartCentralUnitProtoEvent/CCharClassStartCentralUnitProtoEvent.cpp declares it.
 struct UnkCentralUnitProto;
 
-struct UnkCentralUnitTarget_b49a6 : base::UnkRefCounted {
+struct UnkCentralUnitTarget_b49a6 : base::RefCounted {
     void* field_0x10;
 };
 

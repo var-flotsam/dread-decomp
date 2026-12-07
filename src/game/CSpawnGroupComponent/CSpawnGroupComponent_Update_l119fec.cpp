@@ -30,7 +30,7 @@ struct UnkSpawnTarget_l119fec {
     CStrId id;  // 0x48
 };
 
-struct UnkSpawnLinkHandle_l119fec : base::UnkRefCounted {
+struct UnkSpawnLinkHandle_l119fec : base::RefCounted {
     UnkSpawnTarget_l119fec* target;  // 0x10
 };
 
@@ -64,7 +64,7 @@ struct UnkSpawnLink_l119fec : UnkSpawnLinkBase_l119fec {
 
     ~UnkSpawnLink_l119fec() {
         vtable = &g_unk_7101a20950[2];
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

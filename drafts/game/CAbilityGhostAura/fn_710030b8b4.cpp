@@ -15,7 +15,7 @@ struct UnkCollisionHit;
 bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step, f32 back, u32 mask,
                    const CVector3D* pos, CVector3D* out_point, UnkCollisionHit* out_hit, const CVector3D* dir);
 
-struct UnkHitObject_l30b8b4 : base::UnkRefCounted {
+struct UnkHitObject_l30b8b4 : base::RefCounted {
     void* field_0x10;
 };
 

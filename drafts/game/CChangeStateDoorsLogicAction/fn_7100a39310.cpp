@@ -21,7 +21,7 @@ struct UnkCallbackSet_la39310 : UnkCallbackBase {
     base::CountedRef owner;
 
     __attribute__((always_inline)) ~UnkCallbackSet_la39310() {
-        if (base::UnkRefCounted* p = owner.ptr) {
+        if (base::RefCounted* p = owner.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

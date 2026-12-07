@@ -32,12 +32,12 @@ struct UnkGroundPoint : CVector3D {
     }
 };
 
-// A reference to a counted object (base::UnkRefCounted), released when the count drops to zero.
+// A reference to a counted object (base::RefCounted), released when the count drops to zero.
 struct UnkGroundHitRef {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     ~UnkGroundHitRef() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

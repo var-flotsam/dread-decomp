@@ -26,10 +26,10 @@ struct UnkRegistration_71002adc8c {
 
 // A refcounted pointer that is cleared after the release.
 struct UnkRefPtr_71002adc8c {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     void Reset() {
-        if (base::UnkRefCounted* held = ptr) {
+        if (base::RefCounted* held = ptr) {
             if (--held->ref_count == 0)
                 held->Delete();
             ptr = nullptr;

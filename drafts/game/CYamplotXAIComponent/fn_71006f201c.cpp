@@ -22,11 +22,11 @@ __attribute__((visibility("hidden"))) extern const base::global::CStrId g_unk_71
 
 // A reference to a counted object, released when the count drops to zero; assigned out of line.
 struct UnkHitRef_l6f201c {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l6f201c() : ptr(nullptr) {}
     ~UnkHitRef_l6f201c() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

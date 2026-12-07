@@ -25,7 +25,7 @@ struct UnkEmmyWakeUpMessage {
     UnkEmmyWakeUpMessageType* type;
 };
 
-struct UnkEmmyWakeUpTarget : base::UnkRefCounted {
+struct UnkEmmyWakeUpTarget : base::RefCounted {
     void* field_0x10;
 };
 

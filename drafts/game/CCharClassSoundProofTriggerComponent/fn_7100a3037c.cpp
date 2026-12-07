@@ -55,7 +55,7 @@ struct UnkSoundProofLink_la3037c : UnkSoundProofLinkBase_la3037c {
 
     ~UnkSoundProofLink_la3037c() {
         vtable = &g_unk_7101a20950[2];
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

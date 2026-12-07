@@ -252,7 +252,7 @@ extern void* g_unk_7101a20998[];
 extern void* g_unk_7101a33fa0[];
 extern u32 g_unk_71727bebb8;
 
-struct UnkCountedCentral_b0230 : base::UnkRefCounted {
+struct UnkCountedCentral_b0230 : base::RefCounted {
     void* field_0x10;
 };
 

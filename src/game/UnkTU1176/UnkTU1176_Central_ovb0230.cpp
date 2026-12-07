@@ -210,7 +210,7 @@ static inline void SwitchToKind2(UnkCentralFsm_b0230* self) {
     self->field_0xd4 = 8;
 }
 
-struct UnkCountedCentral_b0230 : base::UnkRefCounted {
+struct UnkCountedCentral_b0230 : base::RefCounted {
     void* field_0x10;
 };
 

@@ -13,7 +13,7 @@ struct UnkGunShots_ovb0070;
 void fn_710085c338(UnkGunShots_ovb0070* shots, u32 n);
 
 // What a shot refers to: the owner whose target is looked up.
-struct UnkShotSource_lac77c4 : base::UnkRefCounted {
+struct UnkShotSource_lac77c4 : base::RefCounted {
     void* owner;  // 0x10
 };
 
@@ -27,7 +27,7 @@ struct UnkShotRef_lac77c4 {
         return *this;
     }
     ~UnkShotRef_lac77c4() {
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

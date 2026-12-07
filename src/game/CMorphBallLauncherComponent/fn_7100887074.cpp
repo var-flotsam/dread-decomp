@@ -7,7 +7,7 @@
 #include "game/UnkTimelineComponent.h"
 #include "types.h"
 
-using base::UnkRefCounted;
+using base::RefCounted;
 
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164ae88;
 __attribute__((visibility("hidden"))) extern const u64 g_unk_710164ae90;
@@ -35,12 +35,12 @@ struct UnkMorphBallLauncher_l887074 {
     u8 pad_0x38[0x300 - 0x38];
     bool field_0x300;
     UnkMblParams_l887074* params;  // 0x308
-    UnkRefCounted* field_0x310;
-    UnkRefCounted* field_0x318;
+    RefCounted* field_0x310;
+    RefCounted* field_0x318;
 };
 static_assert(__builtin_offsetof(UnkMorphBallLauncher_l887074, field_0x318) == 0x318, "layout");
 
-static inline void Release(UnkRefCounted*& ref) {
+static inline void Release(RefCounted*& ref) {
     if (ref) {
         if (--ref->ref_count == 0)
             ref->Delete();

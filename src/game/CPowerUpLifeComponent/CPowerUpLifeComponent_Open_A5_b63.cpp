@@ -33,7 +33,7 @@ struct UnkPowerUpEntityVtbl_A5_b63 {
     void (*vf_0xd0)(UnkPowerUpEntity_A5_b63*, const CVector3D*, bool);
 };
 
-struct UnkPowerUpLink_A5_b63 : base::UnkRefCounted {
+struct UnkPowerUpLink_A5_b63 : base::RefCounted {
     UnkPowerUpEntity_A5_b63* entity;  // 0x10
 };
 

@@ -77,7 +77,7 @@ struct UnkShot_l89754c {
     void SetScale(f32 scale) { reinterpret_cast<void (*)(UnkShot_l89754c*, f32)>(vtable[0x168 / 8])(this, scale); }
 };
 
-struct UnkCounted_l89754c : base::UnkRefCounted {
+struct UnkCounted_l89754c : base::RefCounted {
     void* object;  // 0x10
 };
 

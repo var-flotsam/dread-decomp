@@ -9,7 +9,7 @@
 #include "base/UnkDestructors.h"
 #include "types.h"
 
-struct UnkCounted_b45a2 : base::UnkRefCounted {
+struct UnkCounted_b45a2 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

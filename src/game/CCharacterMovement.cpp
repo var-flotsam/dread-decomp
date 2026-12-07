@@ -15,15 +15,15 @@
 using base::math::CVector2D;
 using base::math::CVector3D;
 
-// A reference to a counted object (base::UnkRefCounted), released when the count drops to zero.
+// A reference to a counted object (base::RefCounted), released when the count drops to zero.
 // The second one keeps its pointer in a union: the original reloads it after the count increment.
 struct UnkHitRefA {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRefA() : ptr(nullptr) {}
     UnkHitRefA(const UnkHitRefA& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkHitRefA() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
@@ -32,11 +32,11 @@ struct UnkHitRefA {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    void Set(base::UnkRefCounted* p) {
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }
@@ -46,13 +46,13 @@ struct UnkHitRefA {
 };
 struct UnkHitRefB {
     union {
-        base::UnkRefCounted* ptr;
+        base::RefCounted* ptr;
     };
 
     UnkHitRefB() : ptr(nullptr) {}
     UnkHitRefB(const UnkHitRefB& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkHitRefB() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
@@ -61,11 +61,11 @@ struct UnkHitRefB {
         fn_71002a5d1c(reinterpret_cast<UnkAssignedSlot*>(this), reinterpret_cast<const UnkAssignedSlot*>(&other));
         return *this;
     }
-    void Set(base::UnkRefCounted* p) {
+    void Set(base::RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (base::UnkRefCounted* old = ptr) {
+            if (base::RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }

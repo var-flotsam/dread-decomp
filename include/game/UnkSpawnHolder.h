@@ -22,9 +22,9 @@ struct UnkSpawnHolder {
         state = 0;
         *reinterpret_cast<char**>(this) = reinterpret_cast<char*>(g_unk_7101cb2880) + 0x10;
         handle.ptr = nullptr;
-        if (base::UnkRefCounted* p = other.handle.ptr) {
+        if (base::RefCounted* p = other.handle.ptr) {
             ++p->ref_count;
-            if (base::UnkRefCounted* old = handle.ptr) {
+            if (base::RefCounted* old = handle.ptr) {
                 if (--old->ref_count == 0)
                     old->Delete();
             }

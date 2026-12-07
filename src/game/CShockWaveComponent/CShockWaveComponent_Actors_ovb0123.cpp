@@ -95,7 +95,7 @@ struct UnkShockWaveMember;
 
 // A reference to a counted object.
 struct UnkShockWaveHitSlot_ovb0123 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkShockWaveHitSlot_ovb0123() : ptr(nullptr) {}
     ~UnkShockWaveHitSlot_ovb0123() {

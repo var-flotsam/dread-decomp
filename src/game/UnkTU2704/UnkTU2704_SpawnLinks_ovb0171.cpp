@@ -123,7 +123,7 @@ void fn_7101128e88(CSpawnPointComponent* self, void* shape) {
                   static_cast<ReflectedObject*>(self->field_0x118));
 }
 
-struct UnkCountedCamera_ovb0171 : base::UnkRefCounted {
+struct UnkCountedCamera_ovb0171 : base::RefCounted {
     void* field_0x10;
 };
 
@@ -154,7 +154,7 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
     }
     ~UnkCameraCallbackSet_ovb0171() {
         vtable = &g_unk_7101cb2880[2];
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }
@@ -166,7 +166,7 @@ struct UnkCameraCallbackSet_ovb0171 : UnkCameraCallbackBase_ovb0070 {
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);
-        if (base::UnkRefCounted* p = other.handle.ptr) {
+        if (base::RefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
             other.handle.ptr = nullptr;

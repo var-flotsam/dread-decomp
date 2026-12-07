@@ -10,7 +10,7 @@ namespace {
 
 struct UnkShakRecord_A4_b71 {
     u8 unk_0x0[0x18];
-    base::UnkRefCounted* ref;
+    base::RefCounted* ref;
 };
 
 struct UnkShakArray_A4_b71 {
@@ -20,7 +20,7 @@ struct UnkShakArray_A4_b71 {
 
 inline void ClearRefs(UnkShakArray_A4_b71* a) {
     for (UnkShakRecord_A4_b71 *it = a->data, *end = a->data + a->count; it != end; ++it) {
-        if (base::UnkRefCounted* p = it->ref) {
+        if (base::RefCounted* p = it->ref) {
             if (--p->ref_count == 0)
                 p->Delete();
             it->ref = nullptr;

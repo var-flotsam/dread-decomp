@@ -25,11 +25,11 @@ bool fn_7100977e50(UnkCharacterMovement* self, f32 max_dot, f32 extra, f32 step,
 
 // A counted reference released through the object's virtual 0x10.
 struct UnkJumpRef_l94a4c8 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkJumpRef_l94a4c8() : ptr(nullptr) {}
     ~UnkJumpRef_l94a4c8() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
                 p->Delete();
         }

@@ -46,7 +46,7 @@ struct UnkAirCollider_l98d034 {
 };
 
 // What a hit object belongs to.
-struct UnkHitObject_l98d034 : base::UnkRefCounted {
+struct UnkHitObject_l98d034 : base::RefCounted {
     UnkAirCollider_l98d034* owner;
 };
 
