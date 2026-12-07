@@ -27,7 +27,7 @@ struct UnkBossLinkedActor_l3b0300 {
     CStrId name;
 };
 
-struct UnkBossLinkTarget_l3b0300 : base::UnkRefCounted {
+struct UnkBossLinkTarget_l3b0300 : base::RefCounted {
     UnkBossLinkedActor_l3b0300* actor;  // 0x10
 };
 

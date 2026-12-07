@@ -26,9 +26,9 @@ void fn_7100ecf4c8(base::global::CRntVector<UnkRefEntry_b0258b>* self, u32 n) {
                 dst->handle.ptr = nullptr;
                 dst->handle.Set(old->handle.ptr);
                 dst->value = old->value;
-                if (base::UnkRefCounted* r = old->handle.ptr) {
+                if (base::RefCounted* r = old->handle.ptr) {
                     if (--r->ref_count == 0)
-                        delete r;
+                        r->Delete();
                 }
             }
             self->allocator->Free(self->data);

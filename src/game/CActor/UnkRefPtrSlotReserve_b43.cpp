@@ -16,6 +16,11 @@ struct UnkRefCounted30_b43a2 {
     s32 ref_count;
 };
 
+// How each object type goes when its last count drops: the counted objects through their Delete slot,
+// fn_710095025c's through its virtual destructor.
+static inline void DeleteObject(base::RefCounted* p) { p->Delete(); }
+static inline void DeleteObject(UnkRefCounted30_b43a2* p) { delete p; }
+
 template <class Obj>
 struct RefSlot_b43a2 {
     union {
@@ -27,7 +32,7 @@ struct RefSlot_b43a2 {
             ++p->ref_count;
             if (Obj* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    DeleteObject(old);
             }
             ptr = p;
         }
@@ -35,7 +40,7 @@ struct RefSlot_b43a2 {
     void Release() {
         if (Obj* old = ptr) {
             if (--old->ref_count == 0)
-                delete old;
+                DeleteObject(old);
         }
     }
 };
@@ -85,8 +90,8 @@ struct UnkTag_710095025c;
         reinterpret_cast<RefSlotArray_b43a2<Obj>*>(self)->Reserve(capacity);          \
     }
 
-UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, base::UnkRefCounted, 71006ebe54)
-UNK_REF_SLOT_RESERVE_B43A2(UnkRefPtrArray, base::UnkRefCounted, 71007ed25c)
-UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, base::UnkRefCounted, 71007ed3a4)
-UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, base::UnkRefCounted, 7100864cec)
+UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, base::RefCounted, 71006ebe54)
+UNK_REF_SLOT_RESERVE_B43A2(UnkRefPtrArray, base::RefCounted, 71007ed25c)
+UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, base::RefCounted, 71007ed3a4)
+UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, base::RefCounted, 7100864cec)
 UNK_REF_SLOT_RESERVE_B43A2(UnkSlotArray, UnkRefCounted30_b43a2, 710095025c)

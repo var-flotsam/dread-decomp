@@ -345,9 +345,9 @@ struct UnkRailNodeM_b29 {
         fn_710023b29c(&callbacks, list);
         other.field_0x48 = 0;
         fn_7100ad3588(list);
-        if (base::UnkRefCounted* p = other.owner.ptr) {
+        if (base::RefCounted* p = other.owner.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.owner.ptr = nullptr;
         }
         return *this;

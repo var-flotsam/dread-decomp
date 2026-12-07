@@ -22,7 +22,7 @@ struct UnkCallback_cu {
 };
 void fn_71011995c0(void* owner, const UnkCallback_cu& callback);
 
-struct UnkCountedCU : base::UnkRefCounted {
+struct UnkCountedCU : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;
@@ -33,7 +33,7 @@ struct UnkRefCU {
     UnkCountedCU* ptr;
     ~UnkRefCU() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 UnkRefCU fn_7100353be8(void* from);

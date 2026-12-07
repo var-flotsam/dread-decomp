@@ -33,7 +33,7 @@ struct UnkPowerUpEntityVtbl_A5_b63 {
     void (*vf_0xd0)(UnkPowerUpEntity_A5_b63*, const CVector3D*, bool);
 };
 
-struct UnkPowerUpLink_A5_b63 : base::UnkRefCounted {
+struct UnkPowerUpLink_A5_b63 : base::RefCounted {
     UnkPowerUpEntity_A5_b63* entity;  // 0x10
 };
 
@@ -85,7 +85,7 @@ u32 CPowerUpLifeComponent_OpenAndReleaseLinkedEntity(UnkPowerUpLife_A5_b63* self
         fn_71011a2770(points, Entity_A5_b63(self));
     if (UnkPowerUpLink_A5_b63* link = self->link) {
         if (--link->ref_count == 0)
-            delete link;
+            link->Delete();
         self->link = nullptr;
     }
     if (UnkTimelineComponent* timeline = self->owner->timeline) {

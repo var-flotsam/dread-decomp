@@ -13,13 +13,13 @@ using base::math::CVector2D;
 using base::math::CVector3D;
 
 struct UnkHitRef_l30dda8 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkHitRef_l30dda8() : ptr(nullptr) {}
     ~UnkHitRef_l30dda8() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

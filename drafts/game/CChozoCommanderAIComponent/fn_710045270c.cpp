@@ -43,7 +43,7 @@ extern __attribute__((visibility("hidden"))) CFilePathStrId g_unk_71726c9548;
 extern __attribute__((visibility("hidden"))) CStrId g_unk_71726c9560;
 extern __attribute__((visibility("hidden"))) CFilePathStrId g_unk_71726c9558;
 
-struct UnkChozoCounted_l45270c : base::UnkRefCounted {
+struct UnkChozoCounted_l45270c : base::RefCounted {
     UnkWeakTarget* target;  // 0x10
 };
 

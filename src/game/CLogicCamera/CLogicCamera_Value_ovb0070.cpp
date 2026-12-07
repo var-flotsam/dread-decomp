@@ -18,7 +18,7 @@ struct UnkEnumType;
 UnkEnumType* fn_71010510b4();
 base::CountedRef* fn_7101052314(base::CountedRef* self, const base::CountedRef* other);
 
-struct UnkCountedCamera_ovb0070 : base::UnkRefCounted {
+struct UnkCountedCamera_ovb0070 : base::RefCounted {
     void* field_0x10;
 };
 
@@ -26,7 +26,7 @@ struct UnkCameraRef_ovb0070 {
     UnkCountedCamera_ovb0070* ptr;
     ~UnkCameraRef_ovb0070() {
         if (ptr && --ptr->ref_count == 0)
-            delete ptr;
+            ptr->Delete();
     }
 };
 
@@ -82,9 +82,9 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
     }
     ~UnkCameraCallbackSet_ovb0070_ovb0070() {
         vtable = &g_unk_7101cac850[2];
-        if (base::UnkRefCounted* p = handle.ptr) {
+        if (base::RefCounted* p = handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
     UnkCameraCallbackSet_ovb0070_ovb0070& operator=(UnkCameraCallbackSet_ovb0070_ovb0070&& other) {
@@ -94,9 +94,9 @@ struct UnkCameraCallbackSet_ovb0070_ovb0070 : UnkCameraCallbackBase_ovb0070 {
         fn_710023b29c(&callbacks, from);
         other.state = 0;
         fn_7100ad3588(from);
-        if (base::UnkRefCounted* p = other.handle.ptr) {
+        if (base::RefCounted* p = other.handle.ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
             other.handle.ptr = nullptr;
         }
         return *this;

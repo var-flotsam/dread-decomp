@@ -27,7 +27,7 @@ struct UnkDemolitionBlock_l7b046c;
 void fn_71007b0948(UnkDemolitionBlock_l7b046c* self);
 
 // What a holder's handle refers to: a counted reference to the holder's target.
-struct UnkHolderRef_l7b046c : base::UnkRefCounted {
+struct UnkHolderRef_l7b046c : base::RefCounted {
     void* target;  // 0x10
 };
 
@@ -47,7 +47,7 @@ struct UnkHolder_l7b046c {
             }
             state = 2;
         }
-        if (base::UnkRefCounted* ref = handle.ptr)
+        if (base::RefCounted* ref = handle.ptr)
             return static_cast<UnkHolderRef_l7b046c*>(ref)->target;
         return nullptr;
     }

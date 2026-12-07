@@ -23,7 +23,7 @@
 
 using base::global::CStrId;
 
-struct UnkKraidCounted_l5ffb40 : base::UnkRefCounted {
+struct UnkKraidCounted_l5ffb40 : base::RefCounted {
     UnkWeakTarget* target;  // 0x10
 };
 

@@ -6,8 +6,8 @@
 #include "game_s2/WeakHandle.h"
 #include "game/UnkBossAIComponent.h"
 
-// The weak handle the holder refers to (base::UnkRefCounted's layout); its target is at +0x10.
-struct UnkTarget_49b874 : base::UnkRefCounted {
+// The weak handle the holder refers to (base::RefCounted's layout); its target is at +0x10.
+struct UnkTarget_49b874 : base::RefCounted {
     void* field_0x10;
 };
 

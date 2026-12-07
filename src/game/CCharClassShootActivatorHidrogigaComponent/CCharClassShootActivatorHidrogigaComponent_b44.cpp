@@ -10,9 +10,9 @@
 #include "game/UnkTU437.h"
 #include "types.h"
 
-// The handle's target (base::UnkRefCounted's layout); the object is at +0x10 (tested as a word and
+// The handle's target (base::RefCounted's layout); the object is at +0x10 (tested as a word and
 // reloaded as a pointer, as in the Kraid file).
-struct UnkCounted_b44a2 : base::UnkRefCounted {
+struct UnkCounted_b44a2 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

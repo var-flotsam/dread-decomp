@@ -31,7 +31,7 @@ void fn_7100a78db4();
 extern char g_unk_717274fc28[] __attribute__((visibility("hidden")));
 
 // What a list's owner reference points at: the actor at +0x10.
-struct UnkCapsuleOwner_la782e8 : base::UnkRefCounted {
+struct UnkCapsuleOwner_la782e8 : base::RefCounted {
     UnkActor* actor;
 };
 

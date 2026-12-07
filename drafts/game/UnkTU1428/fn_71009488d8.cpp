@@ -8,30 +8,30 @@
 #include "game/UnkTU365.h"
 #include "types.h"
 
-using base::UnkRefCounted;
+using base::RefCounted;
 
 // The vtable of this query's callback (reached through the GOT).
 extern void* g_unk_7101a84618[];
 
 // A reference to a counted object, released when the count drops to zero.
 struct UnkProbeRef_l9488d8 {
-    UnkRefCounted* ptr;
+    RefCounted* ptr;
 
     UnkProbeRef_l9488d8() : ptr(nullptr) {}
     UnkProbeRef_l9488d8(const UnkProbeRef_l9488d8& other) : ptr(nullptr) { Set(other.ptr); }
     ~UnkProbeRef_l9488d8() {
-        if (UnkRefCounted* p = ptr) {
+        if (RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
-    void Set(UnkRefCounted* p) {
+    void Set(RefCounted* p) {
         if (ptr != p) {
             if (p)
                 ++p->ref_count;
-            if (UnkRefCounted* old = ptr) {
+            if (RefCounted* old = ptr) {
                 if (--old->ref_count == 0)
-                    delete old;
+                    old->Delete();
             }
             ptr = p;
         }

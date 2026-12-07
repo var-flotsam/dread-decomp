@@ -26,7 +26,7 @@ struct UnkLauncherSettings_l887454 {
     f32 field_0x60;
 };
 
-struct UnkLauncherTarget_l887454 : base::UnkRefCounted {
+struct UnkLauncherTarget_l887454 : base::RefCounted {
     UnkActor* object;  // 0x10
 };
 

@@ -90,7 +90,7 @@ struct UnkCooldownXData_l4d1548 {
 };
 
 // What a resolved entity reference holds: the entity's state.
-struct UnkCooldownXEntity_l4d1548 : base::UnkRefCounted {
+struct UnkCooldownXEntity_l4d1548 : base::RefCounted {
     UnkEntityState* state;  // 0x10
 };
 

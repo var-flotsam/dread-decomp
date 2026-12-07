@@ -48,7 +48,7 @@ struct UnkSancZoneTracker_l4ff6c8 {
     UnkSancZoneShape_l4ff6c8* shape;
 };
 
-struct UnkSancZoneHolder_l4ff6c8 : base::UnkRefCounted {
+struct UnkSancZoneHolder_l4ff6c8 : base::RefCounted {
     void* target;
 };
 

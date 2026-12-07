@@ -26,7 +26,7 @@ void fn_7100a2d4c8(UnkWeakTarget* target, void* listener);
 struct UnkPullOffGrapplePoint_l82e2b8;
 void fn_710082ef40(UnkPullOffGrapplePoint_l82e2b8* self);
 
-struct UnkPullOffCounted_l82e2b8 : base::UnkRefCounted {
+struct UnkPullOffCounted_l82e2b8 : base::RefCounted {
     void* field_0x10;
 };
 

@@ -27,13 +27,13 @@ bool fn_7100118b1c(const UnkUnit108List_A1_b73* self, const UnkUnit108Point_A1_b
 
 // A counted reference, released when the count drops to zero.
 struct UnkDredhedHitRef_l4e7c68 {
-    base::UnkRefCounted* ptr;
+    base::RefCounted* ptr;
 
     UnkDredhedHitRef_l4e7c68() : ptr(nullptr) {}
     ~UnkDredhedHitRef_l4e7c68() {
-        if (base::UnkRefCounted* p = ptr) {
+        if (base::RefCounted* p = ptr) {
             if (--p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };

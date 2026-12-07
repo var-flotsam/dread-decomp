@@ -7,8 +7,8 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
-// The handle an entry refers to (base::UnkRefCounted's layout); its target, the entry's owner, is at +0x10.
-struct UnkCounted_473a08 : base::UnkRefCounted {
+// The handle an entry refers to (base::RefCounted's layout); its target, the entry's owner, is at +0x10.
+struct UnkCounted_473a08 : base::RefCounted {
     void* owner;
 };
 

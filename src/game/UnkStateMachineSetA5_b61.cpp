@@ -294,7 +294,7 @@ void fn_71008a1598(UnkHidrogigaPart_b44a2* p, bool on) {
 
 // Resolves the lazily resolved handle at +0x5f8 (the shape of
 // CCharClassShootActivatorHidrogigaComponent_b47.cpp), then asks the named object's part for state 1.
-struct UnkCountedA5_b61 : base::UnkRefCounted {
+struct UnkCountedA5_b61 : base::RefCounted {
     union {
         void* field_0x10;
         u64 raw_0x10;

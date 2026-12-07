@@ -27,7 +27,7 @@ struct UnkEmmyActor_b55 {
 
 void fn_7100541dc8(UnkEmmyActor_b55* self, bool on);
 
-struct UnkEmmyEntry_b55 : base::UnkRefCounted {
+struct UnkEmmyEntry_b55 : base::RefCounted {
     u8 pad_0xc[4];
     UnkEmmyActor_b55* actor;  // 0x10
 };
@@ -53,9 +53,9 @@ struct UnkEmmyEntryList_b55 {
     }
     ~UnkEmmyEntryList_b55() {
         for (u64 i = 0; i < count; ++i) {
-            base::UnkRefCounted* p = items[i].h.ptr;
+            base::RefCounted* p = items[i].h.ptr;
             if (p && --p->ref_count == 0)
-                delete p;
+                p->Delete();
         }
     }
 };
