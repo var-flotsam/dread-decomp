@@ -68,7 +68,7 @@ struct UnkMarkersAsset_lafc0bc {
     UnkMarkersAsset_lafc0bc() : id(base::global::CStrId::Empty()), path(g_empty_file_path_id), resource(nullptr) {}
 
     void Set(const UnkMarkersIds_lafc0bc& ids) {
-        fn_71000267f8(reinterpret_cast<UnkStrIdPathResource*>(this),
+        fn_71000267f8(reinterpret_cast<base::core::CAssetLink*>(this),
                       reinterpret_cast<const UnkStrIdPathPair&>(ids));
     }
 };

@@ -34,7 +34,7 @@ struct UnkLightingComponent3 {
     u8 pad_0x0[0x10];
     ReflectedObject* object;  // 0x10
     u8 pad_0x18[0x30];
-    UnkStrIdPathResource field_0x48;
+    base::core::CAssetLink field_0x48;
     UnkLightingLight3** lights;  // 0x60
     u32 count;                   // 0x68
     u8 pad_0x6c[0x1c];

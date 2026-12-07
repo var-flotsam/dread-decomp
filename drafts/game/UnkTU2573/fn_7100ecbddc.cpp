@@ -71,7 +71,7 @@ struct UnkShot_lecbddc {
     CRntVector<UnkShotRecord10_lecbddc> field_0x120;
     u32 field_0x148[3];
     u8 pad_0x154[0x4];
-    UnkStrIdPathResource path;  // 0x158
+    base::core::CAssetLink path;  // 0x158
     u32 field_0x170;
     u32 field_0x174;
     u8 pad_0x178[0x4];

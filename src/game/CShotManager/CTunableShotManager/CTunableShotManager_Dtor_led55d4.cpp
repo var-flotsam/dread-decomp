@@ -46,7 +46,7 @@ struct UnkShotPresetNames_led55d4 {
     u8 data[0x3c0];
 };
 struct UnkShotPresets_led55d4 {
-    UnkStrIdPathResource presets[15][8];
+    base::core::CAssetLink presets[15][8];
 };
 void fn_7100edaa68(UnkShotPresetNames_led55d4* self);  // Destructor.
 void fn_7100ed5950(UnkShotPresets_led55d4* self);      // Destructor.

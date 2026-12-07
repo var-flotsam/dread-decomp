@@ -15,16 +15,16 @@ using base::global::CStrId;
 using base::global::StringPoolEntry;
 
 struct UnkSwarmPaths_l737450 {
-    UnkStrIdPathResource field_0x0;
-    UnkStrIdPathResource field_0x18;
-    UnkStrIdPathResource field_0x30;
+    base::core::CAssetLink field_0x0;
+    base::core::CAssetLink field_0x18;
+    base::core::CAssetLink field_0x30;
 };
 
 inline bool IsEmpty(const CRntString* text) {
     return !text->data || !text->data[0];
 }
 
-inline void SetPath(UnkStrIdPathResource* resource, const CRntString* text) {
+inline void SetPath(base::core::CAssetLink* resource, const CRntString* text) {
     fn_71000267f8(resource, UnkPathIdsFromText(*text).ids);
 }
 

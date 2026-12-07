@@ -1,6 +1,6 @@
 #pragma once
 
-#include "game/UnkFixedVector_l808234.h"
+#include "base/FixedVector.h"
 #include "game/UnkModel.h"
 #include "game/UnkPlanktonPoint_l808234.h"
 #include "types.h"
@@ -16,7 +16,7 @@ struct UnkPlanktonEmitter_l808234 {
     UnkModel* model = nullptr;  // 0x18
     u32 field_0x20 = 0;
     u32 field_0x24 = 0;
-    UnkFixedVector_l808234<UnkPlanktonPoint_l808234, 17> points;  // 0x28
+    base::FixedVector<UnkPlanktonPoint_l808234, 17> points;  // 0x28
     u32 field_0x1c4 = 0;
     bool field_0x1c8 = false;
     bool field_0x1c9 = false;  // fading out (fn_710080d4a0)

@@ -31,7 +31,7 @@ struct UnkDroppable_b50 {
     u32 field_0x70;
     u8 pad_0x74[0x4];
     UnkSoundHandle sound;       // 0x78
-    UnkStrIdPathResource path;  // 0x88
+    base::core::CAssetLink path;  // 0x88
 };
 
 void fn_71007ba484(UnkDroppable_b50* self) {

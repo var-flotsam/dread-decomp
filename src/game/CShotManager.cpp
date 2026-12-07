@@ -215,7 +215,7 @@ void fn_7100ed6c08(UnkShotManager* self, f32 dt) {
     }
 }
 
-// A string id, a file-path id and a resource (base/UnkStrIdPathPair.h's UnkStrIdPathResource),
+// A string id, a file-path id and a resource (base/UnkStrIdPathPair.h's base::core::CAssetLink),
 // built from the global default ids with no resource. The ids are union members: the record is
 // assigned and destroyed out of line (fn_7100027118, fn_7100026f70).
 struct UnkShotIdRecord {
@@ -249,8 +249,8 @@ void fn_7100ede778(UnkShotIdRecordSet* self) {
 void fn_7100ed5f2c(UnkShotIdRecordSet* self) {
     for (u32 i = 0; i < 8; ++i) {
         UnkShotIdRecord tmp;
-        fn_7100027118(reinterpret_cast<UnkStrIdPathResource*>(&self->records[i]),
-                      reinterpret_cast<UnkStrIdPathResource*>(&tmp));
+        fn_7100027118(reinterpret_cast<base::core::CAssetLink*>(&self->records[i]),
+                      reinterpret_cast<base::core::CAssetLink*>(&tmp));
         fn_7100026f70(reinterpret_cast<UnkIdPair*>(&tmp));
     }
 }
@@ -284,7 +284,7 @@ struct UnkShotPresets {
     u8 pad_0x0[0x308];
     base::global::CStrId names[15][8];
     u8 pad_0x6c8_fill[0x6c8 - 0x308 - sizeof(base::global::CStrId) * 15 * 8];
-    UnkStrIdPathResource presets[15][8];
+    base::core::CAssetLink presets[15][8];
 };
 static_assert(__builtin_offsetof(UnkShotPresets, presets) == 0x6c8, "UnkShotPresets placeholder layout");
 
