@@ -110,8 +110,8 @@ UnkReflValue fn_71008ebbec(void*, char* obj) { return SubFlag<0x20>(obj); }
 UnkReflValue fn_71008f2228(void*, char* obj) { return SubFlag<0x28>(obj); }
 UnkReflValue fn_71008fa2f4(void*, char* obj) { return SubFlag<0x20>(obj); }
 
-// Calls on the object: one returning nothing (the value is 1 as an int), one returning a flag.
-void fn_71006004d4(void* self);
+// Calls on the object; the first returns a flag (always true) that this caller ignores.
+bool fn_71006004d4(void* self);
 void fn_71008d5200(void* self);
 bool fn_71007aa610(void* self);
 

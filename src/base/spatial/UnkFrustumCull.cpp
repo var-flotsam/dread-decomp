@@ -298,8 +298,6 @@ struct UnkLookAtView {
 };
 static_assert(__builtin_offsetof(UnkLookAtView, field_0x27e) == 0x27e, "UnkLookAtView placeholder layout");
 
-void fn_71001b7eb4(UnkLookAtView* self);  // recomputes the view from the aim
-
 // Aims the view at `pos`: the direction from the eye, its length (at least 1) and the target.
 void fn_71001ba864(UnkXformTarget* target, const base::math::Vector3* pos) {
     auto* self = reinterpret_cast<UnkLookAtView*>(target);

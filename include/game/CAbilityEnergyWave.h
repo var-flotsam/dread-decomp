@@ -42,3 +42,4 @@ void* fn_7100300bd0(void*, u32);
 extern char g_unk_7101648d28[];
 // The timeline key that selecting the ability plays on its owner.
 extern const u64 g_unk_7101648d18;
+extern void* g_unk_7101a22898[];  // CAbilityEnergyWave's vtable

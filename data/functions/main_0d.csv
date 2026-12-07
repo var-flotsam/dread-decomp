@@ -4812,7 +4812,7 @@ address,size,name,name_source,subsystem,status
 0x7100da7e2c,624,fn_7100da7e2c,unknown,unknown,O
 0x7100da809c,280,fn_7100da809c,unknown,unknown,O
 0x7100da81b4,280,fn_7100da81b4,unknown,unknown,O
-0x7100da82cc,616,fn_7100da82cc,unknown,game?,U
+0x7100da82cc,616,fn_7100da82cc,unknown,game?,O
 0x7100da8534,332,fn_7100da8534,unknown,unknown,O
 0x7100da8680,404,fn_7100da8680,unknown,unknown,O
 0x7100da8814,508,fn_7100da8814,unknown,unknown,O

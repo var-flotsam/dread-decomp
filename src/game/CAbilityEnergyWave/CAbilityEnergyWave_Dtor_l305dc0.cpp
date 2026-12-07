@@ -5,6 +5,7 @@
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
 #include "game/CAbility.h"
+#include "game/CAbilityEnergyWave.h"
 #include "game/CGameObject.h"
 #include "types.h"
 
@@ -12,8 +13,6 @@ using base::global::CRntVector;
 using base::global::CStrId;
 
 struct UnkCameraCtrl_ovb0049;
-
-extern void* g_unk_7101a22898[];  // CAbilityEnergyWave's vtable
 
 // Three lists; the first holds the addresses of slots that refer back to this set.
 struct UnkListSet_l305dc0 {
