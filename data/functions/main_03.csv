@@ -1185,9 +1185,9 @@ address,size,name,name_source,subsystem,status
 0x710035db30,760,fn_710035db30,unknown,unknown,O
 0x710035de30,140,fn_710035de30,unknown,unknown,O
 0x710035debc,28,fn_710035debc,unknown,game/player?,O
-0x710035ded8,588,fn_710035ded8,unknown,ai/navmesh?,U
-0x710035e124,412,fn_710035e124,unknown,unknown,U
-0x710035e2c0,636,fn_710035e2c0,unknown,unknown,U
+0x710035ded8,588,fn_710035ded8,unknown,ai/navmesh?,O
+0x710035e124,412,fn_710035e124,unknown,unknown,O
+0x710035e2c0,636,fn_710035e2c0,unknown,unknown,O
 0x710035e53c,8,fn_710035e53c,unknown,unknown,O
 0x710035e544,60,fn_710035e544,unknown,game/components?,O
 0x710035e580,64,GetPathSegmentEntryOrFallback,inferred,unknown,O

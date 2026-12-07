@@ -9,6 +9,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 
+struct UnkUnit2754Item;
 struct UnkWeakTarget;
 struct UnkButtonTemplate_ovb0108;
 struct UnkGuiRoot;
@@ -29,3 +30,4 @@ const base::reflection::CType* fn_71011b1b28();
 const base::reflection::CType* fn_71011b1d2c();
 UnkGuiDisplayObject* CGUIManager_FindDisplayObjectByPath(UnkGuiRoot* root, const char* const* path);
 extern void* g_unk_7101cb58e8[];  // the base vtable
+UnkUnit2754Item* fn_71011ba1d4(UnkGuiRoot* root, const base::global::CStrId& name);
