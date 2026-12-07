@@ -73,3 +73,4 @@ void fn_7101238f90(s64 nanoseconds);
 u32 fn_710123a3f0(UnkAtkTask* task);
 u64 fn_710120f124(void* param);
 void fn_710120f188(void* a, void* b, void* c, void* d);
+void fn_710120e5b8(void* sound, f32 value);

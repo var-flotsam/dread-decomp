@@ -15,6 +15,7 @@
 #include "game/CDizzeanSwarmControllerComponent.h"
 #include "game/CDropLayout.h"
 #include "game/CInventoryComponent.h"
+#include "game/CPickable.h"
 #include "game/UnkDroppableTunable.h"
 #include "game/UnkGameManager.h"
 #include "game/UnkGameManagerIdTable.h"
@@ -108,8 +109,6 @@ static_assert(sizeof(UnkDropItem_ovb0208) == 0x78, "item size");
 // The items, with the handle of the slot each belongs to.
 using UnkDropItemMap_ovb0208 = base::global::CRntSmallDictionary<u64, UnkDropItem_ovb0208>;
 
-void fn_7100f05fb4(UnkDropSlot_ovb0208* slot, bool);
-void fn_7100f05cc8(UnkDropSlot_ovb0208* slot);
 void fn_7100f05c18(UnkDropSlot_ovb0208* slot, void* actor, bool flag);
 
 // Each 0xf0-byte element starts the slot 8 bytes in; its active flag is at +0x7d.
