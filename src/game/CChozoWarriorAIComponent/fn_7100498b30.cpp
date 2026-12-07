@@ -14,6 +14,7 @@
 #include "game/UnkCollisionRecord.h"
 #include "game/UnkRenderManager.h"
 #include "game/UnkSceneObject.h"
+#include "game/UnkTrailColor_ovb0137.h"
 #include "game/UnkTU140.h"
 #include "game/UnkTU252.h"
 #include "game_s2/WeakHandle.h"
@@ -25,13 +26,6 @@ struct UnkObject_71003ad278;
 struct UnkShieldAttack_ovb0130;
 void fn_7100494578(UnkShieldAttack_ovb0130* self);
 void fn_710049d620();
-
-// A colour (its copy constructor makes it passed through memory).
-struct UnkTrailColor_ovb0137 {
-    f32 r, g, b, a;
-    UnkTrailColor_ovb0137(f32 r_, f32 g_, f32 b_, f32 a_) : r(r_), g(g_), b(b_), a(a_) {}
-    UnkTrailColor_ovb0137(const UnkTrailColor_ovb0137& o) : r(o.r), g(o.g), b(o.b), a(o.a) {}
-};
 
 extern char g_unk_71016499e0[];
 

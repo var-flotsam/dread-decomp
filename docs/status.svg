@@ -4,13 +4,13 @@
 <text class="big" x="0" y="52">72.9%</text>
 <rect class="kf" x="250" y="9" width="10" height="10" rx="2"/>
 <text class="n" x="266" y="18">matching and clean in form</text>
-<text class="big" x="250" y="52">23.4%</text>
+<text class="big" x="250" y="52">24.1%</text>
 <rect class="ku" x="500" y="9" width="10" height="10" rx="2"/>
 <text class="n" x="516" y="18">untouched</text>
 <text class="big" x="500" y="52">4.39 MB</text>
 <rect class="t" x="0" y="66" width="760" height="16" rx="4"/>
 <rect class="o" x="0" y="66" width="553.7" height="16" rx="4"/>
-<rect class="f" x="0" y="66" width="178.1" height="16" rx="4"/>
+<rect class="f" x="0" y="66" width="183.5" height="16" rx="4"/>
 <rect class="u" x="582.1" y="66" width="177.9" height="16" rx="4"/>
 <text class="n" x="0" y="100">Whole binary: 101,374 functions of game code, 4,077 untouched</text>
 <text class="l" x="0" y="125" dy="0.35em">Boot path</text>

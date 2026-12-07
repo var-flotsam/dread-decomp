@@ -4,6 +4,7 @@
 #include "base/UnkMatrix44.h"
 #include "base/global/CRntVector.h"
 #include "base/math/CVector.h"
+#include "game/UnkOffset_d5925c.h"
 #include "game/UnkTU2509.h"
 #include "game/UnkTU2510.h"
 #include "game/UnkTU365.h"
@@ -112,14 +113,6 @@ struct UnkSweepFilter_d5925c {
     bool field_0x20;
     UnkSweepFilter_d5925c(UnkSweptCollider_d5925c* n, UnkSweptCollider_d5925c* m, void* f)
         : vtable(g_unk_7101aa8898 + 2), node(n), mover(m), filter(f), field_0x20(false) {}
-};
-
-// The sweep offset as the pair test takes it: a copy of the caller's, passed by value (in memory: its
-// copy is user-written).
-struct UnkOffset_d5925c {
-    f32 x, y;
-    explicit UnkOffset_d5925c(const CVector2D& v) : x(v.x), y(v.y) {}
-    UnkOffset_d5925c(const UnkOffset_d5925c& o) : x(o.x), y(o.y) {}
 };
 
 // The pair test of the two shapes at their transforms, offset by the sweep.

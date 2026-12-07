@@ -8,6 +8,7 @@
 #include "base/global/CStrId.h"
 #include "game/CBossAIComponent.h"
 #include "game/UnkGameBlackboard.h"
+#include "game/UnkInventory_7101147868.h"
 #include "game/UnkItemProperties.h"
 #include "game/UnkRecord_7101147868.h"
 #include "types.h"
@@ -22,26 +23,6 @@ static inline const CStrId& Qid(UnkPropertyEx<>& item) {
         fn_7100ae9a10(&qid, ItemSource(item), base::global::CStrId::Empty());
     return qid.id;
 }
-
-struct UnkKeyData {
-    u8 unk_0x0[0x30];
-    u32 field_0x30;
-    u32 field_0x34;
-};
-
-struct UnkAmountNode {
-    UnkKeyData* key;
-    f32* value;
-    u8 unk_0x10[0x10];
-    UnkAmountNode* next;
-};
-
-struct UnkInventory_7101147868 {
-    u8 unk_0x0[0x50];
-    UnkAmountNode** buckets;
-    u32 count;
-    u32 modulus;
-};
 
 static inline bool HasItem(UnkInventory_7101147868* self, UnkPropertyEx<>& item) {
     const CStrId& id = Qid(item);
@@ -58,7 +39,6 @@ static inline bool HasItem(UnkInventory_7101147868* self, UnkPropertyEx<>& item)
     }
     return false;
 }
-
 
 void CInventoryComponent_AppendSamusInventoryRecord(UnkInventory_7101147868* self, base::global::CRntVector<UnkRecord_7101147868>* records) {
     int has_0 = HasItem(self, g_unk_717275a518);

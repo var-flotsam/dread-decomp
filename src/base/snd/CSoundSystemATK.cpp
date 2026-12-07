@@ -5,6 +5,7 @@
 
 #include <new>
 
+#include "base/AudioOut.h"
 #include "base/AudioOutParameter.h"
 #include "base/UnkAtkHeap.h"
 #include "base/UnkDefaultAllocator.h"
@@ -656,9 +657,6 @@ void fn_71000ffa68(UnkSoundSystemATK* self, UnkSoundHandle_0faac4* sound, bool i
 // audio output; the port's runtime has neither these nor nn::os::SystemEvent, so those are spelled
 // out here with the console's layout (an event and its state byte at +0x28).
 namespace nn::audio {
-struct AudioOut {
-    u8 storage[0x168];
-};
 void InitializeAudioOutParameter(AudioOutParameter* parameter);
 void CloseAudioOut(AudioOut* out);
 }  // namespace nn::audio
@@ -821,7 +819,6 @@ template <class T>
 static inline T& Member(UnkSoundSystemATK* self, u64 offset) {
     return *reinterpret_cast<T*>(reinterpret_cast<u8*>(self) + offset);
 }
-
 
 // Sets up the sound system: checks that an audio output can be opened, creates the engine's heaps
 // and objects (the sound archive, its player and data manager, the listener, four effects), the

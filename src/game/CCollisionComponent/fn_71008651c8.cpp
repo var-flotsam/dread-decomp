@@ -1,16 +1,9 @@
 // Collects the entries (0x30 bytes each, array at +0x48) whose key matches into `out`,
 // first notifying the owner through a virtual for each entry with its flag set.
 #include "base/global/CRntVector.h"
+#include "game/UnkStruct_71008651c8_Entry.h"
 #include "types.h"
 
-struct UnkStruct_71008651c8_Entry {
-    u8 pad_0x0[0x8];
-    void* field_0x8;
-    u8 pad_0x10[0x8];
-    bool field_0x18;
-    u8 pad_0x19[0xf];
-    void* field_0x28;
-};
 static_assert(sizeof(UnkStruct_71008651c8_Entry) == 0x30, "entry size");
 
 using UnkOut_71008651c8 = base::global::CRntVector<UnkStruct_71008651c8_Entry*>;

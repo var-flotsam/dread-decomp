@@ -103,32 +103,9 @@ void* fn_710015d720(const UnkGfxTriple* self, s32 which) {
 // ---- fn_710015e1f0: setting a uniform's values ----
 
 #include <string.h>
+#include "engine/UnkGfxStageProgram.h"
 
-// A uniform block: one buffer per frame (from +0x40), the size checked at +0x38, a dirty flag.
-struct UnkGfxUniformBlock {
-    u8 pad_0x0[0x38];
-    void* field_0x38;
-    u8* buffers[0x12];  // 0x40
-    bool dirty;         // 0xd0
-    u8 pad_0xd1[0x7];
-};
 static_assert(sizeof(UnkGfxUniformBlock) == 0xd8, "UnkGfxUniformBlock layout");
-
-// A uniform: its offset (+0x30) and size (+0x34) in its block, and the block's index (+0x38).
-struct UnkGfxUniform {
-    u8 pad_0x0[0x30];
-    u32 offset;
-    u32 size;
-    u32 block;
-    u8 pad_0x3c[0x4];
-};
-
-struct UnkGfxStageProgram {
-    u8 pad_0x0[0xa8];
-    UnkGfxUniform* uniforms;      // 0xa8, by location - 15
-    UnkGfxUniformBlock* blocks;   // 0xb0
-    bool dirty;                   // 0xb8
-};
 
 // Copies `count` vectors (up to the uniform's size) into the current frame's buffer of the uniform
 // at `location` of the stage's program (0 to 2 select it in the state), and marks it dirty.

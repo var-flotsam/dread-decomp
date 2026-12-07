@@ -33,16 +33,8 @@
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
+#include "game/UnkStruct_71008651c8_Entry.h"
 
-// As src/game/CCollisionComponent/fn_71008651c8.cpp defines it.
-struct UnkStruct_71008651c8_Entry {
-    u8 pad_0x0[0x8];
-    void* field_0x8;
-    u8 pad_0x10[0x8];
-    bool field_0x18;
-    u8 pad_0x19[0xf];
-    void* field_0x28;
-};
 static_assert(sizeof(UnkStruct_71008651c8_Entry) == 0x30, "entry size");
 
 using base::global::CStrId;

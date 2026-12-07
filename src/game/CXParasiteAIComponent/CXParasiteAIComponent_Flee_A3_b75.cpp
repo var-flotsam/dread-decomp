@@ -16,18 +16,12 @@
 #include "game/behaviortree/CBehavior.h"
 #include "types.h"
 #include "game/UnkTypedValue.h"
+#include "game/UnkXParasiteMode_A3_b75.h"
 
 using base::global::CStrId;
 
 // As src/game/CAIComponent/CAIComponent_StoreFloat_b49.cpp declares them.
 // As src/game_s7/fn_71006e1010.cpp declares it.
-
-// What fn_71006e9384 is asked to do (only the kind is set here).
-struct UnkXParasiteMode_A3_b75 {
-    u32 kind;
-    u32 unk_0x4;
-    u64 unk_0x8;
-};
 
 using base::math::CVector3D;
 static inline CVector3D UnkXParasitePos_A3_b75(const UnkActor* a) {

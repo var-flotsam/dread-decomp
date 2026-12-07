@@ -5,6 +5,7 @@
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkEmmySearchCallback_b0068.h"
 #include "game/UnkTU811.h"
 #include "game/behaviortree/CEmmySearchingAction.h"
 #include "game/navmesh/SNavMeshPath.h"
@@ -39,12 +40,6 @@ struct UnkEmmyActor_b0068 {
 };
 
 struct UnkEmmySearchingAction_b0068;
-
-// A callback bound to the action: the object and the function called with it.
-struct UnkEmmySearchCallback_b0068 {
-    UnkEmmySearchingAction_b0068* self;
-    void (*fn)(UnkEmmySearchingAction_b0068*);
-};
 
 struct UnkEmmySearchState_b0068 {
     bool active;  // 0x12af2
