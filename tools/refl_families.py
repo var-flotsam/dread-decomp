@@ -48,8 +48,21 @@ Not followed: a function's body in the source itself (the generated source's oth
 own text), a member function's name in a block (only the functions code names), and the statements inside a
 function's body in its declaration (a body is followed only as above). A string DREAD_REFLECTED_FIELD_OF names a
 type by is looked up as the source does, in src/reflection/ReflectedTypes.h (the statement after the comparison
-with that name). Lookups are by name only, with no scopes or overloads, so a name two headers declare brings
-both: the rule errs towards reflection-open.
+with that name).
+
+A name is looked up for what the text means by it, as far as the text shows without a compiler (reach()'s pick()):
+a qualified name (`A::name`, `A<B>::name`) means a member of A or of a class A derives from, or a declaration in
+namespace A, and of a class template's specialization only the one its arguments name; a member access
+(`obj.name`, `obj->name`, `this->name`) means a member of the object's type, when the same text declares the object
+(`T* obj`); a bare name means a member of the class the code is in (the function's own class for its own text; its
+bases and the classes it is nested in too), else a declaration at namespace scope; and a name the text declares
+itself (a parameter, a local, a description's own member) names nothing outside it. Where the text does not decide
+(an object of unknown type, a qualifier that names no class or namespace the headers show, arguments that are a
+template's parameter, a bare name only other classes declare), the name brings every declaration of it, as it did
+before, and --why marks each charge it leads to "(by bare name)", so a charge by meaning and a charge by name
+alone read apart. Still by name only: a type's base classes, the types a declaration names, a macro, and the
+namespace of a free function a header defines; overloads are not told apart. The rule errs towards
+reflection-open.
 
 Placeholder here (OPEN): `fn_<addr>`, an `Unk...` name other than UnkNoArg, `field_...`, `unk_...`,
 `g_unk_...`, `vf_<slot>` (tools/progress.py's PLACEHOLDER), and the same names in any case (`UNK_...`, an
@@ -129,7 +142,6 @@ _SCOPE = re.compile(r"(?:template\s*<[^{}]*>\s*)?(?:(?:inline\s+)?namespace\b|ex
 _LABEL = re.compile(r"\b(?:asm|__asm__|__attribute__)\s*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)")
 _FIELD_OF = re.compile(r"\bDREAD_REFLECTED_FIELD_OF\s*\(\s*\"((?:\\.|[^\"\\\n])*)\"")
 _ACCESS = re.compile(r"^\s*(?:(?:public|private|protected)\s*:(?!:)\s*)+")
-_TYPE_NAME = re.compile(r"^(?:typedef\s+)?(?:struct|class|union)\s+(?:\w+\s*::\s*)*(\w+)")
 _OWNER = re.compile(r"(\w+)\s*(?:<[^()<>]*>)?\s*::\s*~?\s*$")
 _BRACE_INIT = re.compile(r"\)\s*(?:const\s*)?:(?!:).*[\w>]\s*$", re.S)   # `: member{...}` among a constructor's initializers
 _NOT_A_MEMBER = re.compile(r"^(?:static_assert|friend|using|typedef)\b")
@@ -177,6 +189,33 @@ def declarations(text: str) -> tuple[dict[str, list[tuple[bool, str]]], dict[str
     other statement (cut at `;`, `{` and `}` outside parentheses) is filed under the name before its first
     parameter list, else under the last name before `=`, `[` or its end. The statements inside a function's
     body are not declarations (its head, up to the `{`, is)."""
+    decls, macros, includes = scoped_declarations(text)
+    return {n: [(t, d) for t, d, _ in found] for n, found in decls.items()}, macros, includes
+
+
+Scope = tuple[tuple[str, str], ...]   # the scopes around a declaration, outermost first: (kind, name)
+_ARGS = r"<(?:[^<>;{}()]|<(?:[^<>;{}()]|<[^<>;{}()]*>)*>)*>"   # template arguments, two levels of nesting
+_QUALIFIED_DECLARATOR = re.compile(r"(\w+)\s*(" + _ARGS + r")?\s*::\s*$")
+
+
+def _scope_of(chunk: str) -> tuple[str, str]:
+    """(kind, name) of the scope a head opens: ("ns", the namespace's last name), ("class", the type's name),
+    ("enum", the enum's name), ("extern", "") for `extern "C" {`."""
+    head = re.sub(r"^template\s*<[^{}]*?>\s*", "", chunk)
+    m = re.match(r"(?:inline\s+)?namespace\b\s*([\w:\s]*)", head)
+    if m:
+        return "ns", (m.group(1).replace(" ", "").split("::")[-1] if m.group(1).strip() else "")
+    m = re.match(r"(?:typedef\s+)?(?:struct|class|union|enum(?:\s+class|\s+struct)?)\s+(?:(?:\w+\s*"
+                 r"(?:<[^{}]*?>)?\s*::\s*)*(\w+)\s*(" + _ARGS + r")?)?", head)
+    if m:   # a specialization keeps its arguments: `PointerTypeDescription<CFoo*>`
+        return ("enum" if head.startswith("enum") else "class"), (m.group(1) or "") + (m.group(2) or "")
+    return "extern", ""
+
+
+def scoped_declarations(text: str) -> tuple[dict[str, list[tuple[bool, str, Scope]]], dict[str, str], list[str]]:
+    """declarations(), with the scopes each declaration is in: ({name: [(is a type, text, its scopes)]}, ...).
+    The scopes are the namespaces and types around it (a type's own block is not among its scopes), so a lookup
+    can tell a member of one class from a member of another, and both from a namespace's (reach())."""
     code = strip(text)
     macros = {}
     for m in _DIRECTIVE.finditer(code):
@@ -186,11 +225,11 @@ def declarations(text: str) -> tuple[dict[str, list[tuple[bool, str]]], dict[str
     includes = _INCLUDE.findall(_COMMENT_OR_STRING.sub(
         lambda m: m.group(0) if m.group(0).startswith('"') else " ", text.replace("\r\n", "\n")))
     code = _DIRECTIVE.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), code)
-    decls: dict[str, list[tuple[bool, str]]] = {}
-    for m in _TYPE_HEAD.finditer(code):
-        decls.setdefault(m.group(1), []).append((True, code[m.start():_close(code, m.end() - 1)]))
+    decls: dict[str, list[tuple[bool, str, Scope]]] = {}
     start = depth = 0
     scopes: list[bool] = []   # per open brace: does it hold declarations (a type, a namespace) or a body?
+    chain: list[tuple[str, str, int]] = []   # per open brace: (kind, name, where it opens); "body" for a body
+    spans: list[tuple[int, int, str, str]] = []   # each closed scope: (opens, closes, kind, name)
     for i, ch in enumerate(code):
         depth += (ch == "(") - (ch == ")")
         if ch in ";{}" and depth <= 0:
@@ -198,10 +237,15 @@ def declarations(text: str) -> tuple[dict[str, list[tuple[bool, str]]], dict[str
             chunk = code[start:i].strip()
             start = i + 1
             body = not all(scopes)
+            here: Scope = tuple((k, n) for k, n, _ in chain)
             if ch == "{":
-                scopes.append(bool(_SCOPE.match(chunk)))
+                scoped = bool(_SCOPE.match(chunk))
+                scopes.append(scoped)
+                chain.append((*(_scope_of(_head(chunk)) if scoped and not body else ("body", "")), i))
             elif ch == "}" and scopes:
                 scopes.pop()
+                k, n, at = chain.pop()
+                spans.append((at, i, k, n))
             if not chunk or body or (ch == "{" and scopes[-1]):
                 continue   # inside a function's body nothing is declared that a text can name; a type is its block
             m = _USING.match(chunk)
@@ -212,11 +256,21 @@ def declarations(text: str) -> tuple[dict[str, list[tuple[bool, str]]], dict[str
                 continue   # no type before the name: a constructor or destructor (its type's block has it), a macro's
                 #            use; `T::name(`: a member's definition out of its class, which the class's block declares
             name = m.group(1) if m else call.group(1) if call else None
+            at = m.start(1) if m else call.start(1) if call else 0
             if name is None:
                 m = _LAST_NAME.search(named)
                 name = m.group(1) if m and m.group(1) not in _NOT_A_NAME else None
+                at = m.start(1) if name else 0
             if name:
-                decls.setdefault(name, []).append((False, chunk))
+                q = _QUALIFIED_DECLARATOR.search(named[:at]) if at > 0 else None
+                if q:   # `T Outer<Arg>::name asm(...)`: a member of Outer (of its specialization for Arg)
+                    here = here + (("class", q.group(1) + (q.group(2) or "")),)
+                decls.setdefault(name, []).append((False, chunk, here))
+    spans.extend((at, len(code), k, n) for k, n, at in chain)
+    spans.sort()
+    for m in _TYPE_HEAD.finditer(code):
+        around = tuple((k, n) for a, b, k, n in spans if a < m.start() < b)
+        decls.setdefault(m.group(1), []).append((True, code[m.start():_close(code, m.end() - 1)], around))
     return decls, macros, includes
 
 
@@ -240,8 +294,8 @@ def definitions(text: str) -> list[tuple[str, str, str]]:
             paren = 0
             head = _head(code[start:i])
             if ch == "{" and _SCOPE.match(head):
-                t = _TYPE_NAME.match(head)
-                owners.append(t.group(1) if t else "")
+                kind, t = _scope_of(head)   # a class template's too (`template <class T> struct X {`)
+                owners.append(t if kind == "class" else "")
             elif ch == "{":
                 if _BRACE_INIT.search(head):   # an initializer `member{...}`, not the body yet
                     i = _close(code, i)
@@ -344,6 +398,53 @@ def own_names(definition: str) -> frozenset[str]:
                      if m.group(1) not in _NOT_A_TYPE and m.group(2) not in _NOT_A_NAME)
 
 
+_QUALIFIER = re.compile(r"(?:(\w+)\s*(" + _ARGS + r")?\s*)?::\s*$")
+_OBJECT = re.compile(r"(?:(\w+)|[)\]])\s*(?:\.|->)\s*$")
+BARE = " (by bare name)"   # --why's mark on a charge the text does not decide (reach())
+
+
+def uses(code: str) -> dict[str, frozenset[tuple[str, str]]]:
+    """How a text (stripped) names each identifier, from what stands before each use: {name: {(how, what)}},
+    `how` being "qualified" (`what`: the last name of the qualifier with its template arguments, `A<B>` for
+    `A<B>::name`, "" for `::name`, "?" when it is no name),
+    "member" (after `.` or `->`; `what`: the object's type when the text declares the object (`T* obj`, `T obj`),
+    "this" for `this`, else "") or "bare" (`what` ""). reach() looks the name up accordingly."""
+    types: dict[str, str] = {}
+    for m in _LOCAL.finditer(_LABEL.sub(" ", code)):
+        if m.group(1) not in _NOT_A_TYPE and m.group(2) not in _NOT_A_NAME:
+            t = re.sub(r"<.*", "", m.group(1), flags=re.S).split("::")[-1]
+            types[m.group(2)] = t if types.get(m.group(2), t) == t else ""   # two types: the text does not decide
+    out: dict[str, set[tuple[str, str]]] = {}
+    for m in _IDENT.finditer(code):
+        name = m.group(0)
+        if name in _NOT_A_NAME:
+            continue
+        before = code[max(0, m.start() - 200):m.start()]
+        tail = before.rstrip()
+        if tail.endswith("::"):
+            q = _QUALIFIER.search(before)
+            how = ("qualified", ((q.group(1) or "") + (q.group(2) or "")) if q else "?")
+        elif tail.endswith(".") or tail.endswith("->"):
+            o = _OBJECT.search(before)
+            obj = o.group(1) if o else None
+            how = ("member", "this" if obj == "this" else types.get(obj, "") if obj else "")
+        else:
+            how = ("bare", "")
+        out.setdefault(name, set()).add(how)
+    return {k: frozenset(v) for k, v in out.items()}
+
+
+def member_of(scope: Scope) -> str | None:
+    """The class a declaration with these scopes is a member of (an unscoped enum's enumerator is its enclosing
+    class's), None for one at namespace or file scope."""
+    for kind, name in reversed(scope):
+        if kind == "class":
+            return name.split("<")[0].strip()
+        if kind in ("ns", "body"):
+            return None
+    return None
+
+
 class Headers:
     """The declarations visible to a source: its own file-scope text and the headers it includes, read once."""
 
@@ -354,20 +455,25 @@ class Headers:
         self._types: dict[str, str] | None = None
         self._sources: dict[Path, tuple] = {}
         self.decls: dict[str, list[tuple[Path, bool, str]]] = {}   # name -> (file, is a type, declaration)
+        self.scopes: dict[tuple[Path, str], list[Scope]] = {}   # (file, declaration) -> the scopes it is in
         self.macros: dict[str, list[tuple[Path, str]]] = {}
         self.defs: dict[str, list[tuple[Path, str, str]]] = {}   # name -> (file, owner, head and body)
         self._facts: dict[str, tuple[list[str], frozenset[str], list[str]]] = {}
         self._members: dict[str, list[tuple[str, str, str]]] = {}
         self._aliases: dict[str, list[tuple[str, str]]] = {}
         self._own: dict[str, frozenset[str]] = {}
+        self._uses: dict[str, dict[str, frozenset[tuple[str, str]]]] = {}
         self._doc_skip: dict[str, dict[int, str]] | None = None   # a piece of a file -> its documented unknowns
 
     def parsed(self, path: Path) -> tuple:
         if path not in self._parsed:
             text = path.read_text(encoding="utf-8", errors="replace") if path.is_file() else ""
-            self._parsed[path] = declarations(text)
-            for name, found in self._parsed[path][0].items():
-                self.decls.setdefault(name, []).extend((path, kind, d) for kind, d in found)
+            decls, macros, includes = scoped_declarations(text)
+            self._parsed[path] = ({n: [(t, d) for t, d, _ in found] for n, found in decls.items()}, macros, includes)
+            for name, found in decls.items():
+                self.decls.setdefault(name, []).extend((path, kind, d) for kind, d, _ in found)
+                for _, d, around in found:
+                    self.scopes.setdefault((path, d), []).append(around)
             for name, body in self._parsed[path][1].items():
                 self.macros.setdefault(name, []).append((path, body))
             for name, owner, body in definitions(text):
@@ -430,6 +536,11 @@ class Headers:
             self._own[definition] = own_names(definition)
         return self._own[definition]
 
+    def uses(self, text: str) -> dict[str, frozenset[tuple[str, str]]]:
+        if text not in self._uses:
+            self._uses[text] = uses(text)
+        return self._uses[text]
+
     def facts(self, text: str) -> tuple[list[str], frozenset[str], list[str]]:
         """(its placeholders, its identifiers, its documented unknowns) of a declaration's text, worked out once."""
         if text not in self._facts:
@@ -479,16 +590,19 @@ class Headers:
 
 
 def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = DEPTH,
-          first: bool = False, documented: list | None = None) -> list[tuple[int, str, str]]:
+          first: bool = False, documented: list | None = None, cls: str = "") -> list[tuple[int, str, str]]:
     """The placeholders in reach of a function's own text (`text`, stripped; `raw`, the same span unstripped,
     for the type names DREAD_REFLECTED_FIELD_OF gives as strings): [(step, token, the name that led to it)],
     nearest first, then by token and name (a total order, so "the first" is a function of the tree), step 0 being
     the text itself. `depth` bounds the steps (None, the rule: no bound; the census also tries 0, 1 and 2). `first` stops after the first step that finds one, which is enough to decide.
     `documented` receives the documented unknowns met on the way, as (step, `Class::member`, name), in the
-    steps looked at (with `first`, up to the step that decides)."""
+    steps looked at (with `first`, up to the step that decides). `cls` is the class whose function the text is
+    (its last name), where a bare name of the text is looked up first. A name reached by a lookup the text does
+    not decide (pick()), and all it brings, is marked BARE after the name that led to it."""
     found: list[tuple[int, str, str]] = []
 
-    def take(step: int, facts: tuple, via: str) -> None:
+    def take(step: int, facts: tuple, via: str, bare: bool = False) -> None:
+        via = via + BARE if bare else via
         found.extend((step, t, via) for t in facts[0])
         if documented is not None:
             documented.extend((step, d, via) for d in facts[2])
@@ -505,6 +619,86 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
     def types_named(name: str):
         return [d for path, is_type, d in headers.decls.get(name, ()) if is_type and path in visible]
 
+    lineages: dict[str, set[str]] = {}
+
+    def lineage(name: str) -> set[str]:
+        """`name`, the classes it derives from and the classes it is nested in (and theirs), by name: the classes
+        whose members a bare name in its code, or a qualified name or member access through it, can mean."""
+        if name not in lineages:
+            out, todo = set(), [name]
+            while todo:
+                t = todo.pop()
+                if t and t not in out:
+                    out.add(t)
+                    for path, is_type, d in headers.decls.get(t, ()):
+                        if is_type and path in visible:
+                            todo.extend(base_names(d))
+                            todo.extend(n for sc in headers.scopes.get((path, d), ()) for k, n in sc if k == "class")
+            lineages[name] = out
+        return lineages[name]
+
+    def pick(hows, ctx: str, cands: list, owners) -> list[tuple[object, bool]]:
+        """Which of `cands` (the declarations or definitions of a name) the name means, as the text names it
+        (`hows`, uses()'s) in the code of the class `ctx` ("" outside a class): [(candidate, by bare name)].
+        `owners(c)` gives, for each place c is declared, (the name of the scope it is in, the class it is a member
+        of or None, the arguments of the specialization it is a member of or None). A qualified name means a
+        member of its qualifier (its bases' included; of the specialization its arguments name, fit()); a member
+        access, a member of the object's type when the text shows it; a bare name, a member of `ctx` (its bases'
+        and enclosing classes' included), else a declaration at namespace scope. When none of `cands` fits, or the
+        text does not show the qualifier or the object's type, the name means any of them, by bare name: the
+        cautious answer, marked; so is a specialization fit() is unsure of."""
+        keep: dict[int, bool] = {}
+        for how, what in hows:
+            sel: list[int] = []
+            unsure: set[int] = set()
+            if how == "bare":
+                lin = lineage(ctx) if ctx else set()
+                sel = [i for i, c in enumerate(cands) if any(m in lin for _, m, _ in owners(c) if m)]
+                if not sel:
+                    sel = [i for i, c in enumerate(cands) if any(m is None for _, m, _ in owners(c))]
+            elif how == "qualified" and what not in ("", "?"):
+                q, _, args = what.partition("<")
+                lin, ns = lineage(q), not types_named(q)
+                for i, c in enumerate(cands):
+                    fits = [fit(args, spec) for inner, m, spec in owners(c)
+                            if inner == q or (m and m in lin) or (inner == "*" and ns)]
+                    if any(f != "no" for f in fits):
+                        sel.append(i)
+                        if "unsure" in fits and "yes" not in fits:
+                            unsure.add(i)
+            elif how == "qualified" and what == "":   # `::name`
+                sel = [i for i, c in enumerate(cands) if any(m is None for _, m, _ in owners(c))]
+            elif how == "member" and what:
+                t = ctx if what == "this" else what
+                lin = lineage(t) if t else set()
+                sel = [i for i, c in enumerate(cands) if any(m in lin for _, m, _ in owners(c) if m)]
+            fallback = not sel
+            for i in range(len(cands)) if fallback else sel:
+                keep[i] = keep.get(i, True) and (fallback or i in unsure)
+        return [(cands[i], keep[i]) for i in sorted(keep)]
+
+    def decl_owners(c) -> list[tuple[str, str | None, str | None]]:
+        out = []
+        for sc in headers.scopes.get((c[0], c[2]), [()]):
+            inner, _, args = (sc[-1][1] if sc else "").partition("<")
+            out.append((inner.strip(), member_of(sc), args or None))
+        return out
+
+    def def_owners(c) -> list[tuple[str, str | None, str | None]]:
+        return [(c[1], c[1], None)] if c[1] else [("*", None, None)]   # a free function's namespace is not recorded
+
+    def fit(used: str, spec: str | None) -> str:
+        """Whether the specialization of a class template for `spec` ("<"-less arguments; None for the template
+        itself) is the one a qualifier with arguments `used` means: "yes", "no", or "unsure" when the arguments
+        differ in spelling and name something the text does not show to be a type (a template parameter)."""
+        if spec is None or not used:
+            return "yes"
+        norm = [re.sub(r"\s+|\b\w+\s*::\s*", "", a) for a in (used, spec)]
+        if norm[0] == norm[1]:
+            return "yes"
+        known = all(n in _NOT_A_NAME or types_named(n) for n in _IDENT.findall(norm[0]))
+        return "no" if known else "unsure"
+
     def fields_of(owner: str) -> set[str]:
         """The names of the data members of `owner` and its bases."""
         out, todo, done = set(), [owner], set()
@@ -517,46 +711,53 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                     todo.extend(base_names(block))
         return out
 
-    def bodies(name: str, owner: str | None, step: int, via: str, nxt: list) -> None:
-        """The bodies a header (not the source itself) defines for `name` (of `owner` only, when given), and the
-        class each is a member of; what a body names goes on to the next step, but for its own parameters and
-        locals and its class's data members (in reach with the class)."""
-        for path, o, body in headers.defs.get(name, ()):
-            if (owner is None or o == owner) and path in visible and path != own and ("def", body) not in seen:
+    def bodies(name: str, owner: str | None, step: int, via: str, nxt: list, bare: bool = False,
+               hows=frozenset(), ctx: str = "") -> None:
+        """The bodies a header (not the source itself) defines for `name` (of `owner` only, when given; else those
+        the name means as `hows` names it in code of `ctx`, pick()), and the class each is a member of; what a body
+        names goes on to the next step, but for its own parameters and locals and its class's data members (in
+        reach with the class)."""
+        cands = [c for c in headers.defs.get(name, ()) if c[0] in visible and c[0] != own
+                 and (owner is None or c[1] == owner)]
+        for (path, o, body), b in ([(c, False) for c in cands] if owner is not None
+                                   else pick(hows, ctx, cands, def_owners) if cands else []):
+            if ("def", body) not in seen:
                 seen.add(("def", body))
-                take(step, headers.facts(body), via)
-                nxt.append((body, "all", headers.own_names(body) | (fields_of(o) if o else set())))
+                take(step, headers.facts(body), via, bare or b)
+                nxt.append((body, "all", headers.own_names(body) | (fields_of(o) if o else set()), o, bare or b))
                 for block in types_named(o) if o else ():
                     if ("type", block) not in seen:
                         seen.add(("type", block))
-                        code_of_type(step, o, block, nxt)
+                        code_of_type(step, o, block, nxt, bare or b)
 
-    def code_of_type(step: int, name: str, block: str, nxt: list) -> None:
+    def code_of_type(step: int, name: str, block: str, nxt: list, bare: bool = False) -> None:
         """A type reached at `step`: its block, its constructors and destructor (wherever a header defines them) and
         its bases' (a class's inherited members are its members), all the way up, at that step; what its data
         members bring goes on to the next."""
         todo = [(name, name, block)]
         while todo:
             via, tname, block = todo.pop()
-            take(step, headers.facts(block), via)
-            nxt.extend((brings, "all", {mname}) for mname, _, brings in headers.members(block) if brings.strip())
-            nxt.extend((stmt, "types", {aname}) for aname, stmt in headers.aliases(block))
+            take(step, headers.facts(block), via, bare)
+            nxt.extend((brings, "all", {mname}, tname, bare) for mname, _, brings in headers.members(block)
+                       if brings.strip())
+            nxt.extend((stmt, "types", {aname}, tname, bare) for aname, stmt in headers.aliases(block))
             for key in (tname, "~" + tname):
-                bodies(key, tname, step, f"{via}::{key}", nxt)
+                bodies(key, tname, step, f"{via}::{key}", nxt, bare)
             for base in base_names(block):
                 for b in types_named(base):
                     if ("type", b) not in seen:
                         seen.add(("type", b))
                         todo.append((f"{tname} : {base}", base, b))
 
-    layer = [(text, "all", ())] + [(t, "all", ()) for _, t in extra if t]
+    layer = [(text, "all", headers.own_names(text), cls, False)] + [(t, "all", (), "", False) for _, t in extra if t]
     step = 0
     while layer and step < limit and not (first and found):
         step += 1
         nxt: list = []
         todo = list(layer)
         while todo:
-            code, mode, skip = todo.pop()
+            code, mode, skip, ctx, bare = todo.pop()
+            named = headers.uses(code)
             for name in sorted(headers.facts(code)[1]):   # a set: its order is the hash seed's, so fixed here
                 if name in skip:   # a declaration's own name; a body's own names
                     continue
@@ -565,21 +766,25 @@ def reach(text: str, raw: str, src: Path, headers: Headers, depth: int | None = 
                         seen.add(("macro", name))
                         for path, body in headers.macros[name]:
                             if path in visible:
-                                take(step - 1, headers.facts(body), name)
-                                todo.append((body, "all", ()))
+                                take(step - 1, headers.facts(body), name, bare)
+                                todo.append((body, "all", (), ctx, bare))
                     continue
-                for path, is_type, d in headers.decls.get(name, ()):
+                hows = named.get(name, frozenset({("bare", "")}))
+                cands = [c for c in headers.decls.get(name, ()) if c[0] in visible and (mode == "all" or c[1])]
+                for (path, is_type, d), b in pick(hows, ctx, cands, decl_owners) if cands else ():
                     key = ("type" if is_type else "decl", d)
-                    if path not in visible or (mode == "types" and not is_type) or key in seen:
+                    if key in seen:
                         continue
                     seen.add(key)
                     if is_type:
-                        code_of_type(step, name, d, nxt)
+                        code_of_type(step, name, d, nxt, bare or b)
                     else:
-                        take(step, headers.facts(d), name)
-                        nxt.append((d, "types", {name}))   # a declaration goes on to its types, not its parameters' names
+                        take(step, headers.facts(d), name, bare or b)
+                        inner = next((member_of(sc) for sc in headers.scopes.get((path, d), ())), None) or ""
+                        # a declaration goes on to its types, not its parameters' names
+                        nxt.append((d, "types", {name}, inner, bare or b))
                 if mode == "all":   # code that names a function brings the function's body, when a header has it
-                    bodies(name, None, step, name, nxt)
+                    bodies(name, None, step, name, nxt, bare, hows, ctx)
         layer = nxt
     found.sort()   # nearest step, then token, then the name that led to it: the first is the same on every run
     if documented is not None:
@@ -651,7 +856,8 @@ def classify(raw: str, name: str, src: Path, headers: Headers, depth: int | None
     m = _REGISTERS.search(text)
     if m:
         return "reflection-functions", [m.group(0)]
-    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first, documented)
+    found = reach(text, "\n".join(raw[a:b] for a, b in spans), src, headers, depth, first, documented,
+                  _IDENT.findall(re.sub(r"<.*?>", "", who[0]))[-1])
     return ("reflection-open" if found else "reflection-declared"), found
 
 
