@@ -1,0 +1,179 @@
+// Unit 257: lays out the glyphs of a UTF-32 text in a glyph batch: metrics from the font scaled by the
+// text scale, "{cN}" tags change the tint, control characters 1-9 escape the next character.
+// Names and layouts are placeholders.
+#include "base/math/CVector.h"
+#include "base/math/CVector4D.h"
+#include "game/UnkTU2553.h"
+#include "game/UnkTU53.h"
+#include "types.h"
+
+using base::math::CVector2D;
+using base::math::CVector4D;
+
+struct UnkFrameSource;
+struct UnkGlyphWords257 {
+    u32 a;
+    u32 b;
+};
+
+u32 fn_71001bd620(UnkFrameSource* self, u32 c);
+f32 fn_71001bd628(UnkFrameSource* self);
+f32 fn_71001bd59c(UnkFrameSource* self);
+f32 fn_71001bd634(UnkFrameSource* self);
+f32 fn_71001bd644(UnkFrameSource* self);
+void fn_71001bd4e8(UnkFrameSource* self, u32 frame, CVector2D* out);
+void fn_71001bd5a8(UnkFrameSource* self, u32 frame, CVector2D* out);
+void fn_71001bd548(UnkFrameSource* self, u32 frame, f32* out);
+void fn_71001bd454(UnkFrameSource* self, u32 frame, UnkGlyphWords257* words, CVector2D* pos);
+
+__attribute__((visibility("hidden"))) extern const f32 g_unk_7101648a94[];
+__attribute__((visibility("hidden"))) extern const f32 g_unk_7101648ab0[];
+__attribute__((visibility("hidden"))) extern const f32 g_unk_7101648acc[];
+
+struct UnkGlyphBatch257 {
+    u8 pad_0x0[0x4c];
+    f32 field_0x4c;
+    f32 field_0x50;
+    f32 field_0x54;
+    f32 field_0x58;
+    u8 pad_0x5c[0x151];
+    bool dirty;  // 0x1ad
+
+    void Set4c(f32 v) {
+        field_0x4c = v;
+        dirty = true;
+    }
+    void Set50(f32 v) {
+        field_0x50 = v;
+        dirty = true;
+    }
+    void Set54(f32 v) {
+        field_0x54 = v;
+        dirty = true;
+    }
+    void Set58(f32 v) {
+        dirty = true;
+        field_0x58 = v;
+    }
+};
+
+void fn_710019d57c(UnkGlyphBatch257* self, u32 index, u32 sub, const CVector2D* size);
+void fn_710019d5e0(UnkGlyphBatch257* self, u32 index, u32 sub, const UnkGlyphWords257* words, const CVector2D* pos);
+void fn_710019d660(UnkGlyphBatch257* self, u32 index, u32 sub, const CVector2D* offset);
+void fn_710019d6c4(UnkGlyphBatch257* self, u32 index, u32 sub, f32 width);
+void fn_710019d724(UnkGlyphBatch257* self, u32 index, u32 sub, const CVector4D* color);
+
+// A colour, white unless set from a tag's digit.
+struct UnkTint257 : CVector4D {
+    UnkTint257() {
+        x = 1.0f;
+        y = 1.0f;
+        z = 1.0f;
+        w = 1.0f;
+    }
+
+    void SetFromDigit(u32 digit) {
+        f32 r = 1.0f;
+        f32 g = 1.0f;
+        f32 b = 1.0f;
+        s32 i = digit - '1';
+        if ((u32)i < 7) {
+            r = g_unk_7101648a94[i];
+            g = g_unk_7101648ab0[i];
+            b = g_unk_7101648acc[i];
+        }
+        x = r;
+        y = g;
+        z = b;
+        w = 1.0f;
+    }
+};
+
+struct UnkTextBox257 {
+    u8 pad_0x0[0x78];
+    UnkGlyphBatch257* batch;  // 0x78
+    UnkFrameSource* font;     // 0x80
+    u8 pad_0x88[0x30];
+    const u32* text;  // 0xb8
+    u32 length;       // 0xc0
+    u8 pad_0xc4[0xc];
+    CVector2D scale;  // 0xd0
+    u8 pad_0xd8[0xc];
+    u32 tintDigit;  // 0xe4
+
+    const u32* Text() const { return text ? text : g_unk_7101648434; }
+    u32 Length() const {
+        u32 n = length;
+        return text ? n : 0;
+    }
+
+    bool IsColorTag(u32 i) const {
+        if (i + 4 > Length())
+            return false;
+        const u32* s = Text();
+        return s[i] == '{' && s[i + 3] == '}' && s[i + 2] - '0' <= 9 && (s[i + 1] | 0x20) == 'c';
+    }
+};
+
+void fn_71001c4070(UnkTextBox257* self) {
+    const u32* s = self->Text();
+    u32 n = self->text ? self->length : 0;
+
+    f32 height = fn_71001bd59c(self->font) * self->scale.y;
+    f32 base = fn_71001bd628(self->font) * self->scale.y;
+    self->batch->Set4c(height);
+    self->batch->Set50(fn_71000768f0(base));
+    f32 cellWidth = fn_71001bd634(self->font) * self->scale.x;
+    f32 cellHeight = fn_71001bd644(self->font) * self->scale.y;
+    self->batch->Set54(cellWidth);
+    self->batch->Set58(cellHeight);
+
+    UnkTint257 color;
+    {
+        UnkTint257 tint;
+        tint.SetFromDigit(self->tintDigit);
+        fn_710007b518(&color, &tint);
+    }
+
+    u32 glyph = 0;
+    u32 escape = 0;
+    for (u32 i = 0; i < n; i++) {
+        u32 c = s[i];
+        if (escape == 0 && c - 1 < 9) {
+            escape = c;
+            continue;
+        }
+        if (self->IsColorTag(i)) {
+            UnkTint257 tint;
+            tint.SetFromDigit(s[i + 2]);
+            fn_710007b518(&color, &tint);
+            i += 3;
+            continue;
+        }
+
+        CVector2D size = {0.0f, 0.0f};
+        UnkGlyphWords257 words = {0, 0};
+        CVector2D pos = {0.0f, 0.0f};
+        CVector2D offset = {0.0f, 0.0f};
+        f32 width = 0.0f;
+        if (escape == 9) {
+            width = c;
+        } else {
+            u32 frame = fn_71001bd620(self->font, c);
+            fn_71001bd5a8(self->font, frame, &size);
+            fn_71001bd454(self->font, frame, &words, &pos);
+            fn_71001bd548(self->font, frame, &width);
+            fn_71001bd4e8(self->font, frame, &offset);
+        }
+        CVector2D scaled = {self->scale.x * size.x, self->scale.y * size.y};
+        fn_710019d57c(self->batch, glyph, 0, &scaled);
+        fn_710019d5e0(self->batch, glyph, 0, &words, &pos);
+        scaled.x = self->scale.x * offset.x;
+        scaled.y = self->scale.y * offset.y;
+        fn_710019d660(self->batch, glyph, 0, &scaled);
+        fn_710019d6c4(self->batch, glyph, 0, width * self->scale.x);
+        fn_710019d724(self->batch, glyph, 0, &color);
+        glyph++;
+        escape = 0;
+    }
+}
