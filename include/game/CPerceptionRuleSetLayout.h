@@ -41,7 +41,9 @@ public:
     bool bIsAreaOfInterestOptional;                  // 0x36
     bool bShouldTargetBeReachable;                   // 0x37
     bool bRequiresPathToTarget;                      // 0x38
-    u8 field_0x39;                                   // copied as a byte by the copy constructor; not registered
+    // Documented unknown (data/documented_unknowns.csv): not registered; zeroed by the subclasses' refl_Construct,
+    // copied by the copy and move functions, read nowhere else in the binary.
+    u8 field_0x39;
     bool bChangeAreaOfInterestOnDamage;              // 0x3a
     f32 fTimeToUseEndAOIAfterDamage;                 // 0x3c
     bool bCanDetectWhileFrozen;                      // 0x40
