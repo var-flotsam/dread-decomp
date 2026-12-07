@@ -12,6 +12,7 @@ A brief is removed once its job has landed or has been taken over elsewhere; its
 | `H_unprefixed_name_read.md` | $30 | nothing |
 | `I_overnight_name_read.md` | $25 | nothing |
 | `J_equiv_digest_type_renames.md` | $25 | nothing; the maintainer merges it after a run with the game files |
+| `P_placeholder_vector_matrix_types.md` | $90 | nothing; for the Duet credit that ends 08:00 US Eastern on 2026-12-08 |
 
 E to J are from earlier credits; their deadlines have passed.
 
