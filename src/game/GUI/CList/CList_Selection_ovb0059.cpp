@@ -28,7 +28,6 @@ struct UnkSmArg_A6_b62;
 struct UnkSprite_spr;
 struct UnkGuiButtonFocus_ovb0000;
 
-void fn_71011ff97c(UnkStruct_71011ff97c* self, bool quiet);
 struct UnkPanel_71011dfeb0;
 
 extern void* g_unk_7101cb6d08[];  // the list's vtable

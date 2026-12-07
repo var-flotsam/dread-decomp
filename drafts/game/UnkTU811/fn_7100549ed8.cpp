@@ -19,7 +19,6 @@ extern char g_unk_71726debe0[];
 
 struct UnkSource_7100286798;
 u32 fn_7100413fd0(UnkSource_7100286798* self);
-bool fn_71009e8524(void* movement);
 
 struct Vec2;
 struct Result;

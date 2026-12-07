@@ -21,7 +21,6 @@ struct UnkStandState_ovb0103;
 void fn_7100989754(UnkAirState_l989754* self);
 void fn_710098d8b8(UnkAirSend_b56* self);
 bool fn_71009b16c0(CSamusMovementState3* self);
-bool fn_71009e8524(void*);
 
 struct UnkAirMachine_l989278 {
     u8 pad_0x0[0xa4];
