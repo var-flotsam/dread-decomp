@@ -7,7 +7,7 @@
 #include "base/global/CFilePathStrId.h"
 #include "game/CAreaSoundComponent.h"
 #include "game/UnkTU101.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CFilePathStrId;
@@ -15,13 +15,13 @@ using base::global::CFilePathStrId;
 void fn_7100718184(void* self);
 
 // A sound handle that starts empty (no block, serial -1).
-struct UnkAreaSoundHandle_l180224 : UnkSoundHandle {
+struct UnkAreaSoundHandle_l180224 : base::snd::SoundHandle {
     UnkAreaSoundHandle_l180224() {
         ref = nullptr;
         serial = -1;
     }
-    UnkAreaSoundHandle_l180224& operator=(const UnkSoundHandle& other) {
-        UnkSoundHandle::operator=(other);
+    UnkAreaSoundHandle_l180224& operator=(const base::snd::SoundHandle& other) {
+        base::snd::SoundHandle::operator=(other);
         return *this;
     }
 };

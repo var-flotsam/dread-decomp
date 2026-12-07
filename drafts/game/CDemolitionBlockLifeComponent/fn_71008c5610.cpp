@@ -9,7 +9,7 @@
 #include "game/UnkGameManager.h"
 #include "game/UnkTU0.h"
 #include "game/UnkTU2523.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 using base::global::CStrId;
@@ -48,9 +48,9 @@ struct UnkDemolitionBlock_l8c5610 {
     UnkDemolitionSound_l8c5610 intact_sound;  // 0x298
     UnkDemolitionSound_l8c5610 husk_sound;    // 0x2b0
     UnkDemolitionSound_l8c5610 plain_sound;   // 0x2c8
-    UnkSoundHandle intact_handle;  // 0x2e0
-    UnkSoundHandle husk_handle;    // 0x2f0
-    UnkSoundHandle plain_handle;   // 0x300
+    base::snd::SoundHandle intact_handle;  // 0x2e0
+    base::snd::SoundHandle husk_handle;    // 0x2f0
+    base::snd::SoundHandle plain_handle;   // 0x300
 };
 
 static inline void Stop(UnkDemolitionBlock_l8c5610* self, UnkDemolitionSound_l8c5610* sound) {
@@ -58,8 +58,8 @@ static inline void Stop(UnkDemolitionBlock_l8c5610* self, UnkDemolitionSound_l8c
                   0.2f, 0.0f);
 }
 
-static inline UnkSoundHandle Play(UnkDemolitionBlock_l8c5610* self, UnkDemolitionSound_l8c5610* sound) {
-    using PlayFn = UnkSoundHandle (*)(UnkEntityWithSound*, void*, void*, bool);
+static inline base::snd::SoundHandle Play(UnkDemolitionBlock_l8c5610* self, UnkDemolitionSound_l8c5610* sound) {
+    using PlayFn = base::snd::SoundHandle (*)(UnkEntityWithSound*, void*, void*, bool);
     return reinterpret_cast<PlayFn>(&fn_7100d7c45c)(reinterpret_cast<UnkEntityWithSound*>(self->owner), sound,
                                                     nullptr, false);
 }

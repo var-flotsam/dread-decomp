@@ -1,16 +1,16 @@
 // CHeatableShieldComponent's unit (tools/tu_map.py, unit 1322): for every shield entry (0xd0 bytes) whose sound
 // handle (+0xb8) still names a live sound, has the owner (+0x30) stop the shield sound (fn_7100d7c48c, no fade)
 // and empties the handle. Names and layouts are placeholders.
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 #include "game/UnkTU101.h"
 #include "game/UnkTU2523.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 
 
 // As src/game/CHeatableShieldComponent/CHeatableShieldEntry_Reset_A5_b71.cpp views it.
 // The sound the handle names while it is current.
-static inline UnkSound* SoundOf(const UnkSoundHandle& handle) {
+static inline UnkSound* SoundOf(const base::snd::SoundHandle& handle) {
     if (handle.ref && handle.ref->serial == handle.serial && handle.serial != -1)
         return handle.ref->object;
     return nullptr;
@@ -21,7 +21,7 @@ __attribute__((visibility("hidden"))) extern UnkShieldSoundName_l86b2bc g_unk_71
 
 struct UnkShieldEntry_l86b2bc {
     u8 pad_0x0[0xb8];
-    UnkSoundHandle sound;  // 0xb8
+    base::snd::SoundHandle sound;  // 0xb8
     u8 pad_0xc8[0x8];
 };
 static_assert(sizeof(UnkShieldEntry_l86b2bc) == 0xd0, "UnkShieldEntry_l86b2bc layout");

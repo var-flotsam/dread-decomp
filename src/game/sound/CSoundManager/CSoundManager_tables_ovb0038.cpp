@@ -34,11 +34,11 @@
 #include "game/UnkTU56.h"
 #include "game/sound/CSoundManager.h"
 #include "game/sound/SGUISoundEventsSelector.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
 #include "base/UnkStrPair.h"
 #include "base/UnkFileReader.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CRntString;
 using base::global::CStrId;
@@ -698,7 +698,7 @@ struct UnkSoundRequest_b0038 {
     base::global::StringPoolEntry* path;
 };
 
-UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
+base::snd::SoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, const UnkSoundRequest_b0038* request) {
     UnkAudioPreset_b0038* preset = nullptr;
     if (ids->id.data != &g_string_pool->empty && ids->path.data != &g_file_path_pool->empty) {
         auto* obj = reinterpret_cast<ReflectedObject*>(reinterpret_cast<const base::core::CAssetLink*>(ids)->resource);
@@ -707,7 +707,7 @@ UnkSoundHandle fn_710102540c(UnkDropTarget* self, const UnkStrIdPathPair* ids, c
     }
     if (fn_710102423c(self, preset) && request->key == preset->key &&
         (request->path != &g_file_path_pool->empty || !(preset->field_0x5a8 > 0.0f))) {
-        UnkSoundHandle handle =
+        base::snd::SoundHandle handle =
             fn_71001080b0(g_unk_7101d4d820, reinterpret_cast<const UnkSoundRequest_b50*>(request));
         if (handle.ref && handle.serial != -1 && handle.ref->serial == handle.serial && handle.ref->object)
             fn_71010244a8(self, handle);

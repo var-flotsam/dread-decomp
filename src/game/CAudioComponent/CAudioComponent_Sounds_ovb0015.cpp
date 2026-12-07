@@ -17,9 +17,9 @@
 #include "game/UnkTU101.h"
 #include "game/UnkTU32.h"
 #include "game/UnkTU50.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "types.h"
-#include "game/UnkSoundRef.h"
+#include "base/snd/SoundSlot.h"
 
 using base::global::CStrId;
 using base::global::StringPool;
@@ -39,7 +39,7 @@ struct UnkInterp_7100105f94;
 
 // As src/game/CAudioComponent/CAudioComponent_Stop_b65a4.cpp has them.
 // The object a handle names while it is still the one the handle was made for.
-static inline UnkSound* Resolve_ovb0015(const UnkSoundHandle* handle) {
+static inline UnkSound* Resolve_ovb0015(const base::snd::SoundHandle* handle) {
     if (handle->ref && handle->ref->serial == handle->serial && handle->serial != -1)
         return handle->ref->object;
     return nullptr;
@@ -143,7 +143,7 @@ struct UnkAudioSound_ovb0015 {
     u8 pad_0x50[0x4];
     u32 field_0x54;
     u8 pad_0x58[0x20];
-    UnkSoundHandle handle;  // 0x78
+    base::snd::SoundHandle handle;  // 0x78
     u8 pad_0x88[0x10];
     u8 field_0x98[0x18];  // the id pair (UnkIdPair)
     u8 pad_0xb0[0x10];
@@ -207,7 +207,7 @@ __attribute__((flatten, noinline)) void fn_710071f97c(UnkAudioLinkCopy_ovb0015* 
 // A link as a new one is built: the handle, the null handle, defaults (the empty ids, distances
 // and factors) and the sound's ids and resource.
 struct UnkAudioLinkNew_ovb0015 {
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     UnkHandle field_0x10;
     u64 field_0x20;
     u64 field_0x28;
@@ -238,7 +238,7 @@ struct UnkAudioLinkNew_ovb0015 {
     bool field_0xa8;
     bool field_0xa9;
 
-    UnkAudioLinkNew_ovb0015(UnkSoundHandle h, const UnkAudioIdRes_ovb0015& s)
+    UnkAudioLinkNew_ovb0015(base::snd::SoundHandle h, const UnkAudioIdRes_ovb0015& s)
         : handle(h), field_0x10(g_unk_7101d586c0), field_0x20(0), field_0x28(0), field_0x30(0),
           field_0x38(reinterpret_cast<const UnkStrId_ovb0015&>(base::global::CStrId::Empty())),
           field_0x40(reinterpret_cast<const UnkPathIdCopy_ovb0015&>(g_empty_file_path_id)),
@@ -250,10 +250,10 @@ struct UnkAudioLinkNew_ovb0015 {
 };
 static_assert(sizeof(UnkAudioLinkNew_ovb0015) == 0xb0, "UnkAudioLinkNew_ovb0015 layout");
 
-void fn_7100718994(UnkAudioLinkNew_ovb0015* self, UnkSoundHandle handle);
+void fn_7100718994(UnkAudioLinkNew_ovb0015* self, base::snd::SoundHandle handle);
 
 // Builds a link for `handle` playing `sound`, then sets it up (fn_7100718994).
-__attribute__((flatten)) void fn_710071cca8(UnkAudioLinkNew_ovb0015* self, UnkSoundHandle handle,
+__attribute__((flatten)) void fn_710071cca8(UnkAudioLinkNew_ovb0015* self, base::snd::SoundHandle handle,
                                             const UnkAudioIdRes_ovb0015* sound) {
     new (self) UnkAudioLinkNew_ovb0015(handle, *sound);
     fn_7100718994(self, handle);
@@ -261,7 +261,7 @@ __attribute__((flatten)) void fn_710071cca8(UnkAudioLinkNew_ovb0015* self, UnkSo
 
 // A link as the rest of the unit sees it.
 struct UnkAudioLink_ovb0015 {
-    UnkSoundHandle handle;  // 0x0
+    base::snd::SoundHandle handle;  // 0x0
     u8 pad_0x10[0x28];
     CStrId field_0x38;
     UnkAudioPathId_ovb0015 field_0x40;
@@ -410,10 +410,10 @@ void CAudioComponent_ClearSoundSlots(UnkAudioComponent_ovb0015* self) {
 }
 
 // The first link not stopped whose handle names the same sound as `handle` (both may name none).
-UnkAudioLink_ovb0015* CAudioComponent_FindLinkBySoundHandle(UnkAudioComponent_ovb0015* self, const UnkSoundHandle* handle) {
+UnkAudioLink_ovb0015* CAudioComponent_FindLinkBySoundHandle(UnkAudioComponent_ovb0015* self, const base::snd::SoundHandle* handle) {
     UnkAudioLink_ovb0015* link = self->links.data;
     UnkAudioLink_ovb0015* end = link + self->links.count;
-    UnkSoundHandle target = *handle;
+    base::snd::SoundHandle target = *handle;
     for (; link != end; ++link) {
         if (!link->stopped && Resolve_ovb0015(&link->handle) == Resolve_ovb0015(&target))
             return link;

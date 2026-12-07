@@ -9,14 +9,14 @@
 #include "game/UnkTU0.h"
 #include "game/UnkTU32.h"
 #include "game/sound/CSoundManager.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game/UnkTU2747.h"
 #include "types.h"
 
 struct UnkIdPair;
 struct UnkStrIdPathPair;
 struct UnkDropTarget;
-struct UnkSoundRef;
+namespace base::snd { struct SoundSlot; }
 
 extern UnkStrIdPathRecord_b48 g_unk_71727bdfb0 __attribute__((visibility("hidden")));
 struct UnkWideStr_0x20;

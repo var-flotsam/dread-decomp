@@ -184,11 +184,11 @@ struct UnkStateSink {
 
 // Plays the sound the selector picks for `event` from `source` through the drop manager; the empty
 // handle when the pick has no id or no path.
-UnkSoundHandle fn_7100fc9d78(UnkStateSink* self, UnkStateKey* event, void* state) {
+base::snd::SoundHandle fn_7100fc9d78(UnkStateSink* self, UnkStateKey* event, void* state) {
     UnkSelectorSource_ovb56* source = static_cast<UnkSelectorSource_ovb56*>(state);
     UnkSoundEventsSelector_ovb56* selector = self->selector;
     UnkSelectedIds_ovb56 ids = fn_7100fc9e58(selector, event, UnkTypedObject_ovb56(source));
-    UnkSoundHandle handle;
+    base::snd::SoundHandle handle;
     if (ids.id != &g_string_pool->empty && ids.path != &g_file_path_pool->empty)
         handle = CSoundManager_PlayPresetFromIdPath(g_unk_7101d47318, reinterpret_cast<const UnkStrIdPathPair*>(&ids), nullptr, false);
     else

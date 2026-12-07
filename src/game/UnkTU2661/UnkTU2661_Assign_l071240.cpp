@@ -7,7 +7,7 @@
 #include "base/global/CRntString.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkBufferStringPool.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 #include "game_s2/WeakHandle.h"
 #include "types.h"
 
@@ -128,7 +128,7 @@ struct UnkCutsceneStream_l071240 : UnkCountedMedia_l071240 {
     u64 field_0x178;
     UnkCutsceneState_l071240 state;  // 0x180
     u64 field_0x2f8;
-    UnkSoundHandle sound;  // 0x300
+    base::snd::SoundHandle sound;  // 0x300
     CFilePathStrId path;  // 0x310
     CFilePathStrId field_0x318;
     UnkCutsceneName_l071240 name;  // 0x320

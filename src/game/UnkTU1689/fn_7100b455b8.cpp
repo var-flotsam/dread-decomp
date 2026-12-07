@@ -14,7 +14,7 @@
 #include "base/reflection/CClass.h"
 #include "game/UnkTUProperty.h"
 #include "game/UnkTypedValue.h"
-#include "game/sound/UnkSoundHandle.h"
+#include "base/snd/SoundHandle.h"
 
 struct UnkGuiObject_b455b8 {
     virtual void vf_0x0(); virtual void vf_0x8(); virtual void vf_0x10(); virtual void vf_0x18();
