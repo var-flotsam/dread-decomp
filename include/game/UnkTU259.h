@@ -10,7 +10,9 @@ struct UnkGfxN_b0154;
 struct UnkGfxO_b0154;
 struct UnkGfxJ_b0154;
 struct UnkGfxResolutionScale;
-struct UnkCountedResource;
+namespace base::core {
+class CAsset;
+}  // namespace base::core
 struct UnkGraphicsSystem;
 struct UnkGlobal_710b372a98;
 struct UnkMaskedEntry_b67a1;
@@ -38,7 +40,7 @@ extern u32 g_unk_716e554910;
 void fn_71001d0638(UnkGlobal_710b372a98* gfx, void* item, void* a, u32 b);
 f32 fn_71001d7320(UnkGlobal_710b372a98* self);
 void fn_71001cdd6c(UnkRenderTargetA1* target, base::global::CStrId id);
-void fn_71001cae0c(UnkGraphicsSystem* self, const base::global::CStrId* name, UnkCountedResource* texture, void* a);
+void fn_71001cae0c(UnkGraphicsSystem* self, const base::global::CStrId* name, base::core::CAsset* texture, void* a);
 bool fn_71001cc608(UnkGraphicsSystem* self, void* program);
 void fn_71001c9048(UnkGlobal_710b372a98* self);
 extern bool g_unk_7101a1e60c;

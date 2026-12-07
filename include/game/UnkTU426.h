@@ -3,13 +3,13 @@
 // UnkTU426: functions and globals of this translation unit that other files use (tools/tu_map.py unit 426,
 // 0x71002f650c-0x71002f8194). One declaration per function: include this instead of declaring one.
 // Names and layouts are placeholders.
+#include "base/UnkStrIdPathPair.h"
 #include "types.h"
 
 struct UnkNode;
 struct UnkNode_71002f7324;
 struct UnkResourceHandle;
 struct UnkResourceManager;
-struct UnkStrIdPathPair;
 void fn_71002f6ac0(void* member);
 UnkResourceHandle fn_71002f7048(UnkResourceManager* manager, const UnkStrIdPathPair& ids);
 void fn_71002f75ac(void* self, void* arg, u32 flags);

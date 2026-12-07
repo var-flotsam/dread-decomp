@@ -13,7 +13,7 @@
 // the GOT).
 struct UnkRegistry_7100d92158;
 
-void fn_71000267f8(base::core::CAssetLink* self, const UnkStrIdPathPair& other) {
+void fn_71000267f8(base::core::CAssetLink* self, const base::core::AssetID& other) {
     self->ids.id = other.id;
     self->ids.path = other.path;
     UnkAssetResRef res =
