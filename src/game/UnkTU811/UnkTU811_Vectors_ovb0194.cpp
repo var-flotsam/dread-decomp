@@ -16,6 +16,7 @@
 #include "game/UnkTU2523.h"
 #include "game/UnkTU357.h"
 #include "game/UnkTU363.h"
+#include "game/UnkTU372.h"
 #include "game/UnkTU376.h"
 #include "game/UnkTU811.h"
 #include "game_s2/WeakHandle.h"
@@ -320,7 +321,6 @@ struct UnkCellAI_b0194 {
     bool field_0x2a6f4;
 };
 
-bool fn_71002b3c98(void* object);
 bool fn_710110fbb4(UnkCellAI_b0194* self, UnkNavCandidate_b0194* candidate, u16 cell);
 
 bool fn_71005576e4(UnkCellAI_b0194* self, UnkNavCandidate_b0194* candidate, u16 cell) {

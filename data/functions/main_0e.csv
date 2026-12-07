@@ -563,7 +563,7 @@ address,size,name,name_source,subsystem,status
 0x7100e2eda8,336,fn_7100e2eda8,unknown,game?,O
 0x7100e2eef8,312,fn_7100e2eef8,unknown,game?,U
 0x7100e2f030,220,fn_7100e2f030,unknown,game?,U
-0x7100e2f10c,224,fn_7100e2f10c,unknown,game?,U
+0x7100e2f10c,224,fn_7100e2f10c,unknown,game?,O
 0x7100e2f1ec,28,fn_7100e2f1ec,unknown,game?,O
 0x7100e2f208,132,fn_7100e2f208,unknown,game?,O
 0x7100e2f28c,268,fn_7100e2f28c,unknown,game?,O
@@ -2513,7 +2513,7 @@ address,size,name,name_source,subsystem,status
 0x7100e9b6ac,296,fn_7100e9b6ac,unknown,unknown,O
 0x7100e9b7d4,320,fn_7100e9b7d4,unknown,gui?,U
 0x7100e9b914,76,CMinimapManager_ContainsIdInD642c8List,inferred,unknown,O
-0x7100e9b960,1188,fn_7100e9b960,unknown,game/components?,U
+0x7100e9b960,1188,fn_7100e9b960,unknown,game/components?,O
 0x7100e9be04,348,fn_7100e9be04,unknown,unknown,O
 0x7100e9bf60,268,fn_7100e9bf60,unknown,engine/reflection?,M
 0x7100e9c06c,492,fn_7100e9c06c,unknown,unknown,O

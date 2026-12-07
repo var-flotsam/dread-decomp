@@ -22,7 +22,6 @@ struct UnkActor;
 struct UnkWeakTarget;
 struct UnkFlagTarget;
 struct UnkEntityState;
-struct UnkStrIdPathPair;
 struct UnkStruct_7100233684;
 
 struct UnkDemolitionPart_l8c86f8 {

@@ -11,8 +11,8 @@ static inline void Drop(UnkCountedResource* r) {
 }
 
 void fn_7100027044(base::core::CAssetLink* self) {
-    self->ids.id.~UnkStrIdMemberOf();
-    self->ids.path.~UnkStrIdMemberOf();
+    self->ids.id.~CStrId();
+    self->ids.path.~CFilePathStrId();
     if (UnkCountedResource* r = self->resource) {
         Drop(r);
         self->resource = nullptr;
@@ -27,6 +27,6 @@ void fn_7100026f70(UnkIdPair* pair) {
     fn_7100027044(self);
     if (UnkCountedResource* r = self->resource)
         Drop(r);
-    self->ids.path.~UnkStrIdMemberOf();
-    self->ids.id.~UnkStrIdMemberOf();
+    self->ids.path.~CFilePathStrId();
+    self->ids.id.~CStrId();
 }
