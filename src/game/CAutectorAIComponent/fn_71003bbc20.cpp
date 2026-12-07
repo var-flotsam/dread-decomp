@@ -14,7 +14,7 @@ struct UnkStatics_71003bbc20 {
     u8 field_0x40[8];
 };
 extern UnkStatics_71003bbc20 g_unk_71726bd8b0 __attribute__((visibility("hidden")));
-enum class EJumpType : u32;
+enum class EJumpType : s32;
 template <> UnkEnumType base::reflection::TypeObject<EJumpType, UnkEnumType>::object asm("g_unk_71726bd748");
 void fn_71003badfc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003bacb0();

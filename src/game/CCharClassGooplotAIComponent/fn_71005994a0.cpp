@@ -18,7 +18,7 @@ struct UnkStatics_71005994a0 {
 extern UnkStatics_71005994a0 g_unk_71726e7480 __attribute__((visibility("hidden")));
 extern char g_unk_71726e72b0[];
 extern void* g_unk_7101a4d090[];
-namespace CCharClassGooplotAIComponent { enum class ESubspecies : u32; }
+namespace CCharClassGooplotAIComponent { enum class ESubspecies : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassGooplotAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_71726e7318");
 void fn_7100598b1c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005989d0();

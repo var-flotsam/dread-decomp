@@ -26,7 +26,7 @@ extern char g_unk_71726b1430[];
 extern char g_unk_71726b1431[];
 // UnkAimTunable is the full (packed) view of a tunable; fn_7100136ecc (game/UnkTUProperty.h) builds its base.
 extern void* g_unk_7101a23c28[];
-enum class EInputAimDir : u32;
+enum class EInputAimDir : s32;
 template <> UnkEnumType base::reflection::TypeObject<EInputAimDir, UnkEnumType>::object asm("g_unk_71726b1508");
 void fn_7100342d64(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100342a38();

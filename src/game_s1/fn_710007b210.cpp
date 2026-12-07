@@ -21,9 +21,9 @@ static inline UnkEnumInfo* TypeOf() {
     return reinterpret_cast<UnkEnumInfo*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
-namespace base::math { enum class ETransformSpace : u32; }
+namespace base::math { enum class ETransformSpace : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::math::ETransformSpace, UnkEnumInfo>::object asm("g_unk_7101d58900");
-namespace base::math { enum class EMaxAxis : u32; }
+namespace base::math { enum class EMaxAxis : s32; }
 template <> UnkEnumInfo base::reflection::TypeObject<base::math::EMaxAxis, UnkEnumInfo>::object asm("g_unk_7101d58a60");
 extern base::reflection::TypeConverter g_unk_7101d58a20;
 extern base::reflection::TypeConverter g_unk_7101d58a40;

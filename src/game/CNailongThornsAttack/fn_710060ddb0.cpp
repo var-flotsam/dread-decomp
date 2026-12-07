@@ -19,7 +19,7 @@ struct UnkStatics_710060ddb0 {
 };
 extern UnkStatics_710060ddb0 g_unk_71726f4d08 __attribute__((visibility("hidden")));
 extern char g_unk_71726f4ba0[];
-namespace CNailongThornsAttack { enum class EState : u32; }
+namespace CNailongThornsAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CNailongThornsAttack::EState, UnkEnumType>::object asm("g_unk_71726f4ba8");
 void fn_710060aeb0(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710060abe4();

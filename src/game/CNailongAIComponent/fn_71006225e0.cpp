@@ -13,7 +13,7 @@ struct UnkStatics_71006225e0 {
 };
 extern UnkStatics_71006225e0 g_unk_71726f7e40 __attribute__((visibility("hidden")));
 extern char g_unk_71726f7cd8[];
-namespace CNailongAIComponent { enum class EType : u32; }
+namespace CNailongAIComponent { enum class EType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CNailongAIComponent::EType, UnkEnumType>::object asm("g_unk_71726f7ce0");
 void fn_710061f9e8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710061f83c();

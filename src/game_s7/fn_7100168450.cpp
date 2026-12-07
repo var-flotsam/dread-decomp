@@ -15,7 +15,7 @@ extern TypeConverter g_unk_716e34b090;
 extern TypeConverter g_unk_716e34b0b0;
 void fn_7100167cf8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100167d04(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace msapi::api::shdr { enum class EShaderType : u32; }
+namespace msapi::api::shdr { enum class EShaderType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<msapi::api::shdr::EShaderType, UnkEnumType>::object asm("g_unk_716e34af70");
 extern char g_unk_716e34b088[];
 void fn_7100163228(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
@@ -25,12 +25,12 @@ template <> UnkEnumType base::reflection::TypeObject<msapi::api::rs::ERenderStat
 void fn_7100163d34(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_71001633a8();
 extern char g_unk_716e34b1e8[];
-namespace msapi::api::idx { enum class EPrimitiveType : u32; }
+namespace msapi::api::idx { enum class EPrimitiveType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<msapi::api::idx::EPrimitiveType, UnkEnumType>::object asm("g_unk_716e34b1f0");
 void fn_7100164180(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100163eb4();
 extern char g_unk_716e34b308[];
-namespace msapi::api::idx { enum class EDataType : u32; }
+namespace msapi::api::idx { enum class EDataType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<msapi::api::idx::EDataType, UnkEnumType>::object asm("g_unk_716e34b310");
 void fn_710016450c(UnkEnumType* type, const CStrId& name, void (*)(), void*);
 void fn_7100164300();

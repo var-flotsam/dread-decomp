@@ -21,7 +21,7 @@ using base::global::CStrId;
 using base::reflection::CClass;
 using base::reflection::CType;
 #include "base/reflection/TypeObject.h"
-namespace CLiquidPoolBaseComponent { enum class ELiquidType : u32; }
+namespace CLiquidPoolBaseComponent { enum class ELiquidType : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<CLiquidPoolBaseComponent::ELiquidType>::object asm("g_unk_7172733be8");
 
 // The unit's statics (the compiler merges them into one block).

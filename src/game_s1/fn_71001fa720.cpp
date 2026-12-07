@@ -7,7 +7,7 @@
 #include "base/reflection/TypeObject.h"
 
 extern UnkTUHeader g_unk_716e597e78 __attribute__((visibility("hidden")));
-namespace engine::scene::sceneItems { enum class EItemType : u32; }
+namespace engine::scene::sceneItems { enum class EItemType : s32; }
 template <> UnkReflType base::reflection::TypeObject<engine::scene::sceneItems::EItemType, UnkReflType>::object asm("g_unk_716e597878");
 extern char g_unk_716e597990;
 extern base::reflection::TypeConverter g_unk_716e597998;

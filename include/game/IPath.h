@@ -16,7 +16,7 @@ void fn_7100da3e00(void* dst, const void* src) __attribute__((visibility("hidden
 void fn_7100da3e0c(void* dst, const void* src) __attribute__((visibility("hidden")));
 extern char g_unk_71727bba00;
 extern char g_unk_71727bba48;
-namespace IPath { enum class EType : u32; }
+namespace IPath { enum class EType : s32; }
 template <> UnkReflType base::reflection::TypeObject<IPath::EType, UnkReflType>::object asm("g_unk_71727bb8e8");
 extern UnkTUHeader g_unk_71727bba50 __attribute__((visibility("hidden")));
 extern UnkReflType g_unk_71727bba70 __attribute__((visibility("hidden")));

@@ -93,7 +93,7 @@ extern TypeConverter g_unk_71726dfb00;
 extern TypeConverter g_unk_71726dfb20;
 void fn_710055c3d8(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710055c3e4(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class EIceMode : u32;
+enum class EIceMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EIceMode, UnkEnumType>::object asm("g_unk_71726df9e0");
 extern char g_unk_71726dfaf8[];
 void fn_7100531314(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
@@ -102,7 +102,7 @@ extern TypeConverter g_unk_71726dfc60;
 extern TypeConverter g_unk_71726dfc80;
 void fn_710055c3f0(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710055c3fc(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class EMinimapMode : u32;
+enum class EMinimapMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EMinimapMode, UnkEnumType>::object asm("g_unk_71726dfb40");
 extern char g_unk_71726dfc58[];
 void fn_7100531760(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
@@ -111,7 +111,7 @@ extern TypeConverter g_unk_71726dfdc0;
 extern TypeConverter g_unk_71726dfde0;
 void fn_710055c408(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710055c414(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CEmmyAIComponent { enum class ETargetPerceptionType : u32; }
+namespace CEmmyAIComponent { enum class ETargetPerceptionType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CEmmyAIComponent::ETargetPerceptionType, UnkEnumType>::object asm("g_unk_71726dfca0");
 extern char g_unk_71726dfdb8[];
 void fn_7100531a8c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);

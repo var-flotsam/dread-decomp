@@ -27,7 +27,7 @@ extern UnkStatics_7100332f40 g_unk_71726b0970 __attribute__((visibility("hidden"
 extern char g_unk_71726b0370[];
 extern char g_unk_71726b0371[];
 extern void* g_unk_7101a23448[];
-enum class EShinesparkTravellingDirection : u32;
+enum class EShinesparkTravellingDirection : s32;
 template <> UnkEnumType base::reflection::TypeObject<EShinesparkTravellingDirection, UnkEnumType>::object asm("g_unk_71726b0410");
 void fn_7100327688(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71003272fc();
@@ -44,7 +44,7 @@ extern TypeConverter g_unk_71726b0668;
 extern TypeConverter g_unk_71726b0688;
 void fn_7100331834(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100331840(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class ECoolShinesparkSituation : u32;
+enum class ECoolShinesparkSituation : s32;
 template <> UnkEnumType base::reflection::TypeObject<ECoolShinesparkSituation, UnkEnumType>::object asm("g_unk_71726b06a8");
 void fn_7100327a44(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100327958();

@@ -495,6 +495,171 @@ class Declarations(unittest.TestCase):
         self.assertEqual(fam["CPlain"], ("reflection-declared", []))
 
 
+def classified_in(headers: dict[str, str], bodies: dict[str, str]) -> dict[str, tuple[str, list]]:
+    """Each class of `bodies` (class name -> the body of its refl_A) classified, in a made-up tree: the headers, and
+    a source that includes them all and defines each refl_A, with each class declared by a header of its own."""
+    with tempfile.TemporaryDirectory() as d:
+        root = Path(d)
+        (root / "src" / "reflection").mkdir(parents=True)
+        for rel, text in headers.items():
+            (root / "include" / rel).parent.mkdir(parents=True, exist_ok=True)
+            (root / "include" / rel).write_text(text, encoding="utf-8")
+        src = root / "src" / "reflection" / "C.cpp"
+        text = "".join(f'#include "{rel}"\n' for rel in headers)
+        text += "".join(f"DREAD_REFLECTED_DECLARED_CLASS({c}, X)\n" for c in bodies)
+        text += "".join(f"void {c}::refl_A(base::reflection::CClass* cls) {{\n{b}\n}}\n" for c, b in bodies.items())
+        src.write_text(text, encoding="utf-8")
+        h = rf.Headers(root)
+        return {c: rf.classify(text, f"void {c}::refl_A(base::reflection::CClass*)", src, h) for c in bodies}
+
+
+class Lookups(unittest.TestCase):
+    """A name a function's text names is looked up for what it means: a qualified name by its qualifier, a member
+    access through the object's declared type, a bare name in the function's own class and then at namespace
+    scope. Where the text does not decide, every declaration of the name still charges, marked by bare name (brief
+    O; the survey of the open pool found functions held by another class's member of the same name)."""
+
+    TRAITS = """\
+struct Desc { static constexpr bool (*equals)(const void*, const void*) = nullptr; static int Make() { return 0; } };
+template <class T>
+struct Traits {
+    static constexpr auto equals = T::equals;
+};
+extern int g_made asm("g_unk_7100000800");
+struct OtherDesc { static constexpr int (*equals)() = nullptr; static int Make(); };
+inline int OtherDesc::Make() { return g_made; }
+"""
+
+    def test_a_qualified_name_means_its_qualifier_s_member(self):
+        fam = classified_in({"T.h": self.TRAITS + "struct CQual { static void refl_A(); };\n"
+                                                  "struct COther { static void refl_A(); };\n"},
+                            {"CQual": "Use(Traits<Desc>::equals); Use(Desc::Make());",
+                             "COther": "Use(OtherDesc::Make());"})   # the charge must stay: that Make is labelled
+        self.assertEqual(fam["CQual"], ("reflection-declared", []))
+        self.assertEqual(fam["COther"][0], "reflection-open")
+        self.assertEqual(fam["COther"][1][0][1:], ("asm(", "g_made"))   # its body names a labelled global
+
+    def test_a_member_access_goes_through_the_object_s_declared_type(self):
+        headers = {"V.h": """\
+extern int g_taken asm("g_unk_7100000700");
+template <class T>
+struct Vec {
+    T* data;
+    Vec(Vec&& other) : data(other.data) { other.data = nullptr; }
+    int Size() const { return 0; }
+};
+struct Holder { int Size() const; };
+inline int Holder::Size() const { return g_taken; }
+struct CVecUser { Vec<int> list; static void refl_A(); };
+struct CHolderUser { static void refl_A(); };
+struct CUnknown { static void refl_A(); };
+"""}
+        fam = classified_in(headers, {
+            "CVecUser": "Vec<int>* v = &list; Use(v->Size());",
+            "CHolderUser": "Holder& h = Get(); Use(h.Size());",   # the charge must stay: Holder's Size is labelled
+            "CUnknown": "Use(Get().Size());",                    # the text does not show the object's type
+        })
+        self.assertEqual(fam["CVecUser"], ("reflection-declared", []))
+        self.assertEqual(fam["CHolderUser"][0], "reflection-open")
+        self.assertEqual(fam["CHolderUser"][1][0][1:], ("asm(", "g_taken"))
+        self.assertEqual(fam["CUnknown"][0], "reflection-open")
+        self.assertEqual(fam["CUnknown"][1][0][1:], ("asm(", "g_taken" + rf.BARE))   # the mark goes on with what it brings
+
+    def test_a_bare_name_means_its_own_class_s_member_then_a_namespace_s(self):
+        headers = {"B.h": """\
+struct UnkPart;
+namespace game {
+void Reset(int n);
+struct CBare {
+    static void refl_A();
+    static int Count();
+};
+struct CStranger { static UnkPart* Count(); };
+struct CFree { static void refl_A(); };
+struct CMember { static void refl_A(); };
+struct CNowhere { static void refl_A(); };
+struct CLabelled { static void refl_A(); };
+UnkPart* Make();
+void Reset(int n, int m) asm("fn_7100000900");
+struct CDistant { static UnkPart* Lost(); };
+}
+"""}
+        fam = classified_in(headers, {
+            "game::CBare": "Use(Count());",      # its own class's Count, not CStranger's
+            "game::CMember": "Use(Count());",    # not its class's: no namespace one either, so any (by bare name)
+            "game::CFree": "Use(Make());",       # the charge must stay: the namespace's own Make returns an Unk
+            "game::CNowhere": "Use(Lost());",    # only another class has one: the text does not decide
+            "game::CLabelled": "Reset(1, 2);",   # the charge must stay: an overload of the namespace has a label
+        })
+        self.assertEqual(fam["game::CBare"], ("reflection-declared", []))
+        self.assertEqual(fam["game::CMember"][1][0][1:], ("UnkPart", "Count" + rf.BARE))
+        self.assertEqual(fam["game::CFree"][1][0][1:], ("UnkPart", "Make"))
+        self.assertEqual(fam["game::CNowhere"][1][0][1:], ("UnkPart", "Lost" + rf.BARE))
+        self.assertEqual(fam["game::CLabelled"][0], "reflection-open")
+        self.assertIn(("asm(", "Reset"), [w[1:] for w in fam["game::CLabelled"][1]])
+
+    def test_a_specialization_is_the_one_its_arguments_name(self):
+        headers = {"O.h": """\
+struct CType { int kind; };
+struct EMode { int v; };
+struct EOther { int v; };
+template <class T>
+struct TypeObject { static CType object; };
+template <> CType TypeObject<EOther>::object asm("g_unk_7100000a00");
+struct CPrimary { static void refl_A(); };
+struct CSpecial { static void refl_A(); };
+struct CParam { static void refl_A(); };
+"""}
+        fam = classified_in(headers, {
+            "CPrimary": "Use(&TypeObject<EMode>::object);",
+            "CSpecial": "Use(&TypeObject<EOther>::object);",   # the charge must stay: that one has a label
+            "CParam": "Use(&TypeObject<Q>::object);",          # Q is no type the text shows: unsure, so charged
+        })
+        self.assertEqual(fam["CPrimary"], ("reflection-declared", []))
+        self.assertEqual(fam["CSpecial"][1][0][1:], ("asm(", "object"))
+        self.assertEqual(fam["CParam"][1][0][1:], ("asm(", "object" + rf.BARE))
+
+    def test_a_function_s_own_names_name_nothing_outside_it(self):
+        headers = {"P.h": "struct UnkThing;\nstruct Other { UnkThing* item; };\n"
+                          "struct COwn { static void refl_A(); };\nstruct CUses { static void refl_A(); };\n"}
+        fam = classified_in(headers, {"COwn": "int item = 0; Use(item);",
+                                      "CUses": "Use(item);"})   # not its own: Other::item, by bare name
+        self.assertEqual(fam["COwn"], ("reflection-declared", []))
+        self.assertEqual(fam["CUses"][1][0][1:], ("UnkThing", "item" + rf.BARE))
+
+    def test_a_class_template_s_members_belong_to_it(self):
+        # a class template's inline constructor is its class's (it used to belong to none): a temporary runs it
+        headers = {"K.h": """\
+extern int g_count asm("g_unk_7100000b00");
+template <class T>
+struct Counted {
+    Counted() { ++g_count; }
+    T value;
+};
+struct CCounted { static void refl_A(); };
+"""}
+        fam = classified_in(headers, {"CCounted": "Counted<int> c;"})
+        self.assertEqual(fam["CCounted"][0], "reflection-open")
+        self.assertEqual(fam["CCounted"][1][0][1:], ("asm(", "g_count"))
+        self.assertEqual([(n, o) for n, o, _ in rf.definitions(headers["K.h"])], [("Counted", "Counted")])
+
+    def test_how_a_text_names_each_name(self):
+        u = rf.uses("Traits<Desc>::equals; ::Free(); this->n; Vec<int>* v; v->data; f().x; ns::A::B b; plain;")
+        self.assertEqual(u["equals"], {("qualified", "Traits<Desc>")})
+        self.assertEqual(u["Free"], {("qualified", "")})
+        self.assertEqual(u["n"], {("member", "this")})
+        self.assertEqual(u["data"], {("member", "Vec")})
+        self.assertEqual(u["x"], {("member", "")})
+        self.assertEqual(u["B"], {("qualified", "A")})
+        self.assertEqual(u["plain"], {("bare", "")})
+        decls = rf.scoped_declarations("namespace a::b {\nstruct S { int m; enum E { One, Two }; };\n}\n"
+                                       "template <> T X<Y>::z asm(\"g\");\n")[0]
+        self.assertEqual(decls["m"][0][2], (("ns", "b"), ("class", "S")))
+        self.assertEqual(decls["S"][0][2], (("ns", "b"),))
+        self.assertEqual(decls["z"][0][2], (("class", "X<Y>"),))
+        self.assertEqual(rf.member_of(decls["Two"][0][2]), "S")   # an unscoped enumerator is its class's
+
+
 class DocumentedUnknown(unittest.TestCase):
     """A member data/documented_unknowns.csv lists for its class does not open a function (owner, 2026-12-05); the
     same name on another class still does. The table is made up here."""

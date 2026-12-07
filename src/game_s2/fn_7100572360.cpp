@@ -6,7 +6,7 @@
 using namespace unk_static_init;
 
 extern UnkStatics_7100572360 g_unk_71726e3390 __attribute__((visibility("hidden")));
-enum class EEmmyAlertLevel : u32;
+enum class EEmmyAlertLevel : s32;
 template <> UnkEnumType base::reflection::TypeObject<EEmmyAlertLevel, UnkEnumType>::object asm("g_unk_71726e30d0");
 void fn_7100571cc4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100571b18();
@@ -15,7 +15,7 @@ extern TypeConverter g_unk_71726e31f0;
 extern TypeConverter g_unk_71726e3210;
 void fn_710057223c(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_7100572248(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class EGrabEmmySamusQTEMode : u32;
+enum class EGrabEmmySamusQTEMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EGrabEmmySamusQTEMode, UnkEnumType>::object asm("g_unk_71726e3230");
 void fn_7100571f90(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_7100571e44();

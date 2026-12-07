@@ -5,7 +5,7 @@
 #include "types.h"
 
 struct CExplosionGfx {
-    enum class ETransitionOperationMode : u32;
+    enum class ETransitionOperationMode : s32;
 
     u8 pad_0x0[0xb8];
     f32 fMainExplosionScale;  // +0xb8

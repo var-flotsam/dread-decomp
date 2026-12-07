@@ -9,7 +9,7 @@ struct UnkStatics_7100710350 {
     HeaderIds ids;
 };
 extern UnkStatics_7100710350 g_unk_717270e480 __attribute__((visibility("hidden")));
-enum class EAnimationTag : u32;
+enum class EAnimationTag : s32;
 template <> UnkEnumType base::reflection::TypeObject<EAnimationTag, UnkEnumType>::object asm("g_unk_717270e1e8");
 void fn_710070ff68(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710070f99c();

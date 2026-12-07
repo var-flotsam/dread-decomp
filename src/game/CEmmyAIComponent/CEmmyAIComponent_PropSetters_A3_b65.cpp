@@ -135,7 +135,7 @@ static inline T* PickArgOrNull_A3_b65(UnkValueSource_A3_b65* src) {
 
 struct UnkEmmyRelaxAI_b59;
 struct UnkEnumType;
-namespace CEmmyAIComponent { enum class ETargetPerceptionType : u32; }
+namespace CEmmyAIComponent { enum class ETargetPerceptionType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CEmmyAIComponent::ETargetPerceptionType, UnkEnumType>::object asm("g_unk_71726dfca0");
 s32 CEnumType_GetValueByNameIdOrMinusOne(const base::reflection::CEnumType* self, const base::global::CStrId* name);
 

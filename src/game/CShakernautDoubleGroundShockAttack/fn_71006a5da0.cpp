@@ -30,7 +30,7 @@ struct UnkStatics_71006a5da0 {
 };
 extern UnkStatics_71006a5da0 g_unk_71727057a0 __attribute__((visibility("hidden")));
 extern char g_unk_71727054d8[];
-namespace CShakernautDoubleGroundShockAttack { enum class EState : u32; }
+namespace CShakernautDoubleGroundShockAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CShakernautDoubleGroundShockAttack::EState, UnkEnumType>::object asm("g_unk_71727054e0");
 void fn_71006a3d0c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006a37a0();
@@ -39,7 +39,7 @@ extern TypeConverter g_unk_7172705600;
 extern TypeConverter g_unk_7172705620;
 void fn_71006a5780(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71006a578c(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CShakernautDoubleGroundShockAttack { enum class ESide : u32; }
+namespace CShakernautDoubleGroundShockAttack { enum class ESide : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CShakernautDoubleGroundShockAttack::ESide, UnkEnumType>::object asm("g_unk_7172705640");
 void fn_71006a4038(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006a3e8c();

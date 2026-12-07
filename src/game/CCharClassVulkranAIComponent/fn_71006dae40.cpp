@@ -23,7 +23,7 @@ struct UnkStatics_71006dae40 {
 };
 extern UnkStatics_71006dae40 g_unk_717270a458 __attribute__((visibility("hidden")));
 extern char g_unk_717270a190[];
-namespace CCharClassVulkranAIComponent { enum class EDir : u32; }
+namespace CCharClassVulkranAIComponent { enum class EDir : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassVulkranAIComponent::EDir, UnkEnumType>::object asm("g_unk_717270a198");
 void fn_71006da1f8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006d9fec();
@@ -32,7 +32,7 @@ extern TypeConverter g_unk_717270a2b8;
 extern TypeConverter g_unk_717270a2d8;
 void fn_71006daccc(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71006dacd8(void* dst, const void* src) __attribute__((visibility("hidden")));
-namespace CCharClassVulkranAIComponent { enum class ESubspecies : u32; }
+namespace CCharClassVulkranAIComponent { enum class ESubspecies : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassVulkranAIComponent::ESubspecies, UnkEnumType>::object asm("g_unk_717270a2f8");
 void fn_71006da4c4(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006da378();

@@ -20,7 +20,7 @@ struct UnkStatics_71006c4230 {
 };
 extern UnkStatics_71006c4230 g_unk_7172707ba0 __attribute__((visibility("hidden")));
 extern char g_unk_7172707a28[];
-namespace CSluggerSpitAttack { enum class EState : u32; }
+namespace CSluggerSpitAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CSluggerSpitAttack::EState, UnkEnumType>::object asm("g_unk_7172707a30");
 void fn_71006c06bc(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006c0450();

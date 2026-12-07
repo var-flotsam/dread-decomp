@@ -4,7 +4,7 @@
 
 using namespace unk_static_init;
 #include "base/reflection/TypeObject.h"
-enum class ENavigablePathType : u32;
+enum class ENavigablePathType : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ENavigablePathType>::object asm("g_unk_717270c618");
 
 struct UnkStatics_71006f3d00 {

@@ -88,7 +88,7 @@ struct UnkSourceArg;
 
 // CNavMeshItemStage::ESide's enum type (src/game/CElectricGeneratorComponent/fn_7100a7dd80.cpp).
 struct UnkEnumType;
-namespace CNavMeshItemStage { enum class ESide : u32; }
+namespace CNavMeshItemStage { enum class ESide : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CNavMeshItemStage::ESide, UnkEnumType>::object asm("g_unk_717273ef58");
 s32 CEnumType_GetValueByNameIdOrMinusOne(const base::reflection::CEnumType* self, const base::global::CStrId* name);
 
