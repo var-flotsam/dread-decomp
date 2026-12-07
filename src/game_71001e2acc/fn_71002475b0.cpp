@@ -3,7 +3,7 @@
 // UnkCallbackSet_7101a20950 (vtable 0x7101a20950, as in include/game/UnkCallbackSetVector_71002475b0.h). The
 // two other copies that were here use other set classes: fn_7100d88e14 is in
 // src/game_aca57c/fn_7100d88e14.cpp, fn_7101132350 in src/game_s7/fn_7101132350.cpp.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CChangeStateDoorsLogicAction.h"
 #include "game/CCharClassWaterPoolComponent.h"

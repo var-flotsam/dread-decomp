@@ -3,7 +3,7 @@
 // entries when growing is allowed and the index is past the end. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CStrId.h"
 #include "game/CBeamBoxComponent.h"
@@ -15,7 +15,7 @@ using base::global::StringPoolEntry;
 
 struct UnkBeamSetBase_l8a84e4 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkBeamSetBase_l8a84e4() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}

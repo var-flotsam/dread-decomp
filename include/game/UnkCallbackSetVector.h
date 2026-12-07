@@ -14,7 +14,7 @@
 // CCharClassWaterPoolComponent_Assign.cpp uses this header for the array layout alone, which the
 // two classes share.
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/UnkCallbackSet_7101a20950.h"
 #include "game/UnkCallbackSetVectorFwd.h"

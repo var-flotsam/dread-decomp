@@ -3,7 +3,7 @@
 // through fn_710111fd80). Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "game/CSpawnGroupComponent.h"
@@ -15,7 +15,7 @@
 // An empty holder as it is built: the callback set's base part first, then the holder's own.
 struct UnkSpawnHolderBase_l11a968 {
     void** vtable;
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30
 
     UnkSpawnHolderBase_l11a968() : vtable(&g_unk_7101a20998[2]), state(0) {}

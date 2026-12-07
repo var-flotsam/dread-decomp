@@ -2,7 +2,7 @@
 // declare it with the asm label fn_7100da4dcc; Clang 9 ignores the label, so an alias names the definition). Its source
 // is really a pooled path name: "{EMPTY}" gives state 0, "{BROKEN}" state 2, any other is parsed into the callbacks.
 // Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntString.h"
 #include "base/global/CStrId.h"
 #include "game/UnkCameraCallbackBase_ovb0070.h"
@@ -13,7 +13,7 @@
 using base::global::CRntString;
 using base::global::CStrId;
 
-void ConstructValueArrayFromSeparatedText(UnkErasedVector* self, const CRntString* text);
+void ConstructValueArrayFromSeparatedText(ErasedValueVector* self, const CRntString* text);
 
 // A pooled path name: the pointer to its record, which holds the text and a reference count.
 struct UnkPathRecord_a4dcc {
@@ -31,9 +31,9 @@ struct UnkPathId_a4dcc {
 
 // The array fn_7100ad3118 builds in place.
 union UnkBuilt_a4dcc {
-    UnkOwnedErasedVector values;
+    OwnedErasedValueVector values;
     UnkBuilt_a4dcc() {}
-    ~UnkBuilt_a4dcc() { values.~UnkOwnedErasedVector(); }
+    ~UnkBuilt_a4dcc() { values.~OwnedErasedValueVector(); }
 };
 
 // Clang 9 ignores the asm label on the constructor, so an alias gives the definition the address's name.

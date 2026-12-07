@@ -1,12 +1,12 @@
 // CChangeStateDoorsLogicAction unit: move-assigns a two-mode holder (value stored inline, or
 // stored behind pointers) from another one. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "types.h"
 
 struct UnkDoorPayload {
     u64 field_0x0;
-    UnkErasedVector vec;
+    ErasedValueVector vec;
     u32 count;
     u32 pad_0x34;
     base::UnkRefHandle handle;
@@ -49,7 +49,7 @@ UnkDoorHolder* fn_7100a3ade0(UnkDoorHolder* self, UnkDoorHolder* other) {
     base::UnkRefHandle* src_handle = &src->handle;
     fn_710031d208(&dst->handle, src_handle);
     dst->count = src->count;
-    UnkErasedVector* src_vec = &src->vec;
+    ErasedValueVector* src_vec = &src->vec;
     fn_710023b29c(&dst->vec, src_vec);
     src->count = 0;
     fn_7100ad3588(src_vec);

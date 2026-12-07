@@ -5,7 +5,7 @@
 // +0x3d8. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
@@ -21,7 +21,7 @@ struct UnkLifeComponent_A5_b71;
 
 struct UnkPowerUpLifeListBase_ovb0126_8e4b24 {
     char* vtable;
-    UnkOwnedErasedVector callables;
+    OwnedErasedValueVector callables;
     u32 field_0x30;
 
     UnkPowerUpLifeListBase_ovb0126_8e4b24() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}

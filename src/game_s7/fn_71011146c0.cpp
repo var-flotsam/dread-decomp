@@ -2,7 +2,7 @@
 // A reflected array of callback sets, three copies (one per array type): Begin and End (an iterator
 // at the first element or one past the last, its cached value re-pointed by the iterator's sync
 // function), Reserve, Truncate, Erase and Insert of a moved element.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CRntVector.h"
 #include "game/CChangeStateDoorsLogicAction.h"
 #include "game/CCharClassWaterPoolComponent.h"

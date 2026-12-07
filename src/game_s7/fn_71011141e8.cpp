@@ -4,7 +4,7 @@
 // fn_71008aa61c is an identical copy.
 #include "base/UnkDestructors.h"
 #include "base/global/CStrId.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "game/CBeamBoxComponent.h"

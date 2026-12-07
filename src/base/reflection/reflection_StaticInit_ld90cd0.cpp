@@ -2,7 +2,7 @@
 // CEnvironmentManager class type and its pointer type, then three named string-id values
 // ("pVisualPresets", "pSoundPresets", "pMusicPresets"), each copied into a one-value list.
 // Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/reflection.h"
 #include "base/reflection/CClass.h"
 #include "game/UnkTUInit.h"
@@ -19,9 +19,9 @@ extern char g_unk_71727b8909[];
 extern UnkValue g_unk_71727b8910;
 extern UnkValue g_unk_71727b8920;
 extern UnkValue g_unk_71727b8930;
-extern UnkErasedVector g_unk_71727b8940;
-extern UnkErasedVector g_unk_71727b8968;
-extern UnkErasedVector g_unk_71727b8990;
+extern ErasedValueVector g_unk_71727b8940;
+extern ErasedValueVector g_unk_71727b8968;
+extern ErasedValueVector g_unk_71727b8990;
 
 void fn_7100d8ca4c(UnkReflType* self, const base::global::CStrId& name, UnkReflType* base, void* a, void (*init)(),
                    void* b);
@@ -63,7 +63,7 @@ struct UnkValueCopy_d90cd0 {
 };
 
 // A list of the one value `from` (destroyed at exit).
-inline void InitValueList_d90cd0(UnkErasedVector* list, const UnkValue& from) {
+inline void InitValueList_d90cd0(ErasedValueVector* list, const UnkValue& from) {
     {
         UnkValueCopy_d90cd0 copy(from);
         ConstructErasedValueVectorFromArray(reinterpret_cast<UnkStruct_71729e0ab0*>(list), reinterpret_cast<UnkNamedValueTmp*>(&copy), 1);

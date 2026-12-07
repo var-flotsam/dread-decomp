@@ -7,7 +7,7 @@
 // fn_710023b29c, a value and an owner reference assigned by fn_710031d208.
 struct UnkCallbackSet {
     void* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
     base::UnkRefHandle owner;
 

@@ -1,12 +1,12 @@
 // Unit 2702: the move assignment of the callback-set array iterator's cached value. Names and layouts are
 // placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "types.h"
 
 struct UnkAssignElem_l1137d8 {
     void* vtable;
-    UnkErasedVector callbacks;  // 0x8
+    ErasedValueVector callbacks;  // 0x8
     u32 field_0x30;
     base::UnkRefHandle owner;  // 0x38
     u32 field_0x40;

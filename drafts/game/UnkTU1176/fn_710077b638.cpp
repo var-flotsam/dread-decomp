@@ -7,7 +7,7 @@
 
 #include "base/UnkDestructors.h"
 #include "base/UnkCollectionIter.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/DeferredSet.h"
 #include "base/global/CRntVector.h"
@@ -39,7 +39,7 @@ struct UnkRefCounted {
 
 struct UnkCallbackBase {
     virtual void vf0();
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkCallbackBase() : field_0x30(0) {}
@@ -349,12 +349,12 @@ void fn_7100772cf8(UnkCentral_b0230* self, const CStrId* name) {
     base::UnkRefHandle* to_handle = reinterpret_cast<base::UnkRefHandle*>(reinterpret_cast<u8*>(self) + 0x578);
     fn_710031d208(to_handle, from_handle);
     u32 tmp_state = tmp.state;
-    UnkErasedVector* to = reinterpret_cast<UnkErasedVector*>(reinterpret_cast<u8*>(self) + 0x548);
-    const UnkErasedVector* from = reinterpret_cast<const UnkErasedVector*>(&tmp.items);
+    ErasedValueVector* to = reinterpret_cast<ErasedValueVector*>(reinterpret_cast<u8*>(self) + 0x548);
+    const ErasedValueVector* from = reinterpret_cast<const ErasedValueVector*>(&tmp.items);
     __builtin_memcpy(reinterpret_cast<u8*>(self) + 0x570, &tmp_state, 4);
     fn_710023b29c(to, from);
     tmp.state = 0;
-    fn_7100ad3588(reinterpret_cast<UnkErasedVector*>(&tmp.items));
+    fn_7100ad3588(reinterpret_cast<ErasedValueVector*>(&tmp.items));
     if (UnkRefObject* p = tmp.handle) {
         if (--p->ref_count == 0)
             p->vf_0x10();

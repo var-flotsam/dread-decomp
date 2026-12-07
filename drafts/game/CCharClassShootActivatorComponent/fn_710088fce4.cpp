@@ -4,7 +4,7 @@
 // more arrays and a callback set. Names and layouts are placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CFilePathStrId.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
@@ -27,7 +27,7 @@ u32 fn_7100896404();
 // A callback set: the base (vtable, an owned array of callbacks and a count), then its owner.
 struct UnkShootListBase_l88fce4 {
     char* vtable;
-    UnkOwnedErasedVector callables;
+    OwnedErasedValueVector callables;
     u32 field_0x30;
 
     UnkShootListBase_l88fce4() : vtable(reinterpret_cast<char*>(g_unk_7101a20998) + 0x10), field_0x30(0) {}
@@ -57,10 +57,10 @@ struct UnkShootEmptyId_l88fce4 {
 struct UnkShootActivator_l88fce4 {
     char* vtable;
     u8 pad_0x8[0x380];
-    UnkOwnedErasedVector field_0x388;
-    UnkOwnedErasedVector field_0x3b0;
-    UnkOwnedErasedVector field_0x3d8;
-    UnkOwnedErasedVector field_0x400;
+    OwnedErasedValueVector field_0x388;
+    OwnedErasedValueVector field_0x3b0;
+    OwnedErasedValueVector field_0x3d8;
+    OwnedErasedValueVector field_0x400;
     u64 field_0x428;
     void* callback_owner;
     u32 (*callback)();
@@ -82,8 +82,8 @@ struct UnkShootActivator_l88fce4 {
     u32 field_0x4cc;
     UnkShootEmptyId_l88fce4 field_0x4d0;
     UnkShootEmptyId_l88fce4 field_0x4d8;
-    UnkOwnedErasedVector field_0x4e0;
-    UnkOwnedErasedVector field_0x508;
+    OwnedErasedValueVector field_0x4e0;
+    OwnedErasedValueVector field_0x508;
     UnkShootList_l88fce4 field_0x530;
     u8 field_0x570;
     u32 field_0x574;
@@ -96,10 +96,10 @@ void fn_710088fce4(void* self_) {
     UnkShootActivator_l88fce4* self = static_cast<UnkShootActivator_l88fce4*>(self_);
     fn_71008e04e8(reinterpret_cast<UnkLifeComponent_A5_b71*>(self));
     self->vtable = reinterpret_cast<char*>(g_unk_7101a7c540) + 0x10;
-    new (&self->field_0x388) UnkOwnedErasedVector;
-    new (&self->field_0x3b0) UnkOwnedErasedVector;
-    new (&self->field_0x3d8) UnkOwnedErasedVector;
-    new (&self->field_0x400) UnkOwnedErasedVector;
+    new (&self->field_0x388) OwnedErasedValueVector;
+    new (&self->field_0x3b0) OwnedErasedValueVector;
+    new (&self->field_0x3d8) OwnedErasedValueVector;
+    new (&self->field_0x400) OwnedErasedValueVector;
     self->field_0x428 = 0;
     self->callback_owner = self;
     self->callback = fn_7100896404;
@@ -120,8 +120,8 @@ void fn_710088fce4(void* self_) {
     self->field_0x4cc = 0;
     new (&self->field_0x4d0) UnkShootEmptyId_l88fce4;
     new (&self->field_0x4d8) UnkShootEmptyId_l88fce4;
-    new (&self->field_0x4e0) UnkOwnedErasedVector;
-    new (&self->field_0x508) UnkOwnedErasedVector;
+    new (&self->field_0x4e0) OwnedErasedValueVector;
+    new (&self->field_0x508) OwnedErasedValueVector;
     new (&self->field_0x530) UnkShootList_l88fce4;
     self->field_0x570 = 0;
     self->field_0x574 = 0;

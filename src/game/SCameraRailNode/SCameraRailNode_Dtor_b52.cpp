@@ -1,7 +1,7 @@
 // SCameraRailNode unit (tools/tu_map.py unit 1934): two destructors, copies of fn_71007ce1fc and
 // fn_71007ce2ec (CXParasiteStayOnPlaceBehavior_Dtor_b49a3.cpp) with their own vtable. The vtable, then
 // the callback set at +0x20; fn_7100c04454 also frees the object. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "game/SCameraRailNode.h"
 #include "game/UnkTU341.h"
 #include "game_s2/WeakHandle.h"
@@ -9,7 +9,7 @@
 
 struct UnkCameraRailCallbackSet_b52 {
     void** vtable;  // 0x20
-    UnkOwnedErasedVector callbacks;  // 0x20
+    OwnedErasedValueVector callbacks;  // 0x20
     u32 field_0x50;
     UnkRefObject* owner;  // 0x50
 };

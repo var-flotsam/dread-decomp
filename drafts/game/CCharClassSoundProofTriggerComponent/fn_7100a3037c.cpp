@@ -2,7 +2,7 @@
 // base trigger's update, while nothing is inside (+0x9b8), each entity other than the player that is (or,
 // by the flag at +0xaf5, is not) among the trigger's links and has an audio component (+0x2b8) gets its
 // sound groups muffled or restored. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkClassGetters.h"
@@ -28,14 +28,14 @@ void fn_710071f634(UnkAudioComponent_ovb0015* self, const u32* groups, s32 level
 // The base of a link: its callback array and its state.
 struct UnkSoundProofLinkBase_la3037c {
     void** vtable;
-    UnkErasedVector callbacks;  // 0x8
+    ErasedValueVector callbacks;  // 0x8
     u32 state;                  // 0x30: 1 until resolved, then 2
 
     ~UnkSoundProofLinkBase_la3037c() {
         vtable = &g_unk_7101a20998[2];
         if (callbacks.data) {
             for (u64 i = 0; i < callbacks.count; ++i) {
-                UnkErasedValue_0x10& v = callbacks.data[i];
+                ErasedValue& v = callbacks.data[i];
                 if (v.ops) {
                     v.ops->destroy(&v);
                     v.ops = nullptr;

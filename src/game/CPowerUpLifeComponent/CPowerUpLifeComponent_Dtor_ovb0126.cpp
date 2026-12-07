@@ -3,7 +3,7 @@
 // +0x3d8 and +0x3d0, the handle at +0x3c8, the callback list at +0x388 (its own vtable, its counted owner
 // at +0x3c0, the base vtable and the array of type-erased callables), and finally the life component's
 // destructor (fn_71008e05e8). Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/global/CStrId.h"
 #include "base/global/UnkTwoStepStrId.h"
 #include "game/CCentralUnitAIComponent.h"
@@ -45,7 +45,7 @@ struct UnkPowerUpLifeRef_ovb0126 {
 
 struct UnkPowerUpLifeListBase_ovb0126 {
     char* vtable;
-    UnkOwnedErasedVector callables;
+    OwnedErasedValueVector callables;
     ~UnkPowerUpLifeListBase_ovb0126() {
         vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10;
     }

@@ -4,7 +4,7 @@
 #include <new>
 #include "base/UnkAssignedString.h"
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkFreedString.h"
 #include "base/UnkFreedVectorPair.h"
 #include "base/UnkHandleCallbackSet.h"
@@ -197,7 +197,7 @@ using UnkU32PolyRecordPair = UnkValuePairRef<u32, UnkIdPolyRecord>;
 template <base::UnkRefHandle* (*AssignOwner)(base::UnkRefHandle*, const base::UnkRefHandle*)>
 struct UnkCallbackSet {
     void* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
     base::UnkRefHandle owner;
 

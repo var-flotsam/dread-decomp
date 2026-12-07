@@ -4,7 +4,7 @@
 // Names and layouts are placeholders.
 #include "base/DeferredSet.h"
 #include "base/UnkDestructors.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/UnkStrIdTable.h"
 #include "base/global/CRntVector.h"
@@ -21,7 +21,7 @@
 
 struct UnkBeamSetBase_l8a6128 {
     char* vtable;
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     ~UnkBeamSetBase_l8a6128() { vtable = reinterpret_cast<char*>(g_unk_7101a20998) + 0x10; }

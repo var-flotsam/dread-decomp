@@ -1,7 +1,7 @@
 // CCutsceneComponent's unit: sets whether an entry's actor is shown at a place of the component's list: unless the
 // entry's link refuses (vf_0x20), and only when the place is the list's current one, records the flag (growing the
 // per-place flags) and, once the link resolves to an actor, shows or hides it. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"

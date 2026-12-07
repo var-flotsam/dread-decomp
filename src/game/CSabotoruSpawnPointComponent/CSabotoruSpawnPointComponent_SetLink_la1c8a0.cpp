@@ -1,7 +1,7 @@
 // CSabotoruSpawnPointComponent's unit: a reflected setter that copies the
 // link (a callback set holding a lazily resolved handle) passed as its argument into the component's
 // link at +0x3f8, unless either one is resolved to a dead target. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "base/reflection/UnkReflValue.h"
@@ -26,7 +26,7 @@ struct UnkLinkHandle_la1c8a0 {
 
 struct UnkLinkBase_la1c8a0 {
     void** vtable;
-    UnkOwnedErasedVector callbacks;  // 0x8
+    OwnedErasedValueVector callbacks;  // 0x8
     u32 state;                       // 0x30: 1 not resolved yet, 2 resolved
 
     UnkLinkBase_la1c8a0() {}

@@ -4,7 +4,7 @@
 // placeholders.
 #include <new>
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "game/CDemolitionBlockComponent.h"
 #include "game/UnkTU1601.h"
@@ -12,7 +12,7 @@
 
 struct UnkSetBase_la95b08 {  // vtable g_unk_7101a20998
     virtual void vf0();
-    UnkOwnedErasedVector callbacks;
+    OwnedErasedValueVector callbacks;
     u32 field_0x30;
 
     UnkSetBase_la95b08() : field_0x30(0) {}

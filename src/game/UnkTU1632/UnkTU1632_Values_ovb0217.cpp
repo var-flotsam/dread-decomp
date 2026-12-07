@@ -1,4 +1,4 @@
-// Unit 1632 of tools/tu_map.py: the engine's array of type-erased values (base/UnkErasedVector.h)
+// Unit 1632 of tools/tu_map.py: the engine's array of type-erased values (base/ErasedValueVector.h)
 // and the text form of such a list of values: a copy of the array, the array built from a text of
 // pieces split at a separator (each piece an unsigned number in brackets or a string id), the
 // pieces joined back into one text, and a comparison of two lists of typed values. Names and
@@ -9,7 +9,7 @@
 #include "../../game_aca57c/UnkBufferString.h"
 #include "base/UnkAtExit.h"
 #include "base/UnkCloneHelpers.h"
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkNoArg.h"
 #include "base/global/CRntString.h"
 #include "base/global/CRntStringAssign.h"
@@ -31,7 +31,7 @@ using UnkString100 = UnkBufferString<0x100, g_inline_string_256_allocator_vtable
 struct UnkFormatSource;
 UnkString100 FormatValueAsString(UnkFormatSource* self);
 void fn_710007e7d8(CRntString* self, const char* str, bool borrowed);
-void fn_7100ad386c(UnkErasedVector* self, UnkErasedValue_0x10* value);
+void fn_7100ad386c(ErasedValueVector* self, ErasedValue* value);
 extern const char g_unk_710164b8a8[];
 extern const char g_unk_710164b8a9[];
 
@@ -96,7 +96,7 @@ UnkReflPathArg_ovb0106* fn_7100ad2e20() {
 // ---- the array of type-erased values ----
 
 // Copy constructor.
-void fn_7100ad2fb0(UnkErasedVector* self, const UnkErasedVector* other) {
+void fn_7100ad2fb0(ErasedValueVector* self, const ErasedValueVector* other) {
     self->data = nullptr;
     self->count = 0;
     self->capacity = 0;
@@ -107,14 +107,14 @@ void fn_7100ad2fb0(UnkErasedVector* self, const UnkErasedVector* other) {
 
     u32 n = other->capacity;
     if (self->capacity < n) {
-        auto* p = static_cast<UnkErasedValue_0x10*>(
-            self->allocator->Allocate((u64)n * sizeof(UnkErasedValue_0x10), 8, self->flags));
+        auto* p = static_cast<ErasedValue*>(
+            self->allocator->Allocate((u64)n * sizeof(ErasedValue), 8, self->flags));
         if (self->data) {
-            UnkErasedValue_0x10* src = self->data;
-            UnkErasedValue_0x10* dst = p;
+            ErasedValue* src = self->data;
+            ErasedValue* dst = p;
             for (u32 i = 0; i < self->count; ++i, ++dst, ++src) {
-                new (dst) UnkErasedValue_0x10(static_cast<UnkErasedValue_0x10&&>(*src));
-                src->~UnkErasedValue_0x10();
+                new (dst) ErasedValue(static_cast<ErasedValue&&>(*src));
+                src->~ErasedValue();
             }
             self->allocator->Free(self->data);
         }
@@ -122,7 +122,7 @@ void fn_7100ad2fb0(UnkErasedVector* self, const UnkErasedVector* other) {
         self->capacity = n;
     }
 
-    for (const UnkErasedValue_0x10* it = other->data, *end = it + other->count; it != end; ++it)
+    for (const ErasedValue* it = other->data, *end = it + other->count; it != end; ++it)
         fn_710023b424(self, it);
 }
 
@@ -171,8 +171,8 @@ struct UnkPieceText_b0217 : UnkString100 {
 static inline UnkReturnedValue_b0217 Parse(const UnkPieceText_b0217& piece) {
     return ParseValueFromBracketedNumberOrStrId(UnkNoArg(), piece.Str());
 }
-static inline void Push(UnkErasedVector* self, UnkReturnedValue_b0217&& value) {
-    fn_7100ad386c(self, reinterpret_cast<UnkErasedValue_0x10*>(&value));
+static inline void Push(ErasedValueVector* self, UnkReturnedValue_b0217&& value) {
+    fn_7100ad386c(self, reinterpret_cast<ErasedValue*>(&value));
 }
 
 // Parses one piece of the text into a value and appends it.
@@ -180,7 +180,7 @@ static inline void Push(UnkErasedVector* self, UnkReturnedValue_b0217&& value) {
     Push(self, Parse(UnkPieceText_b0217((text)->data + (start), (length))))
 
 // Builds the array from a text of pieces split at the separator.
-void ConstructValueArrayFromSeparatedText(UnkErasedVector* self, const CRntString* text) {
+void ConstructValueArrayFromSeparatedText(ErasedValueVector* self, const CRntString* text) {
     self->step = 10;
     self->data = nullptr;
     self->count = 0;

@@ -1,12 +1,12 @@
 #pragma once
 
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 
 // Three values and a callback set whose owner is a handle assigned by fn_7100234f78.
 struct UnkHandleCallbackSet {
     void* vtable;
-    UnkErasedVector callbacks;
+    ErasedValueVector callbacks;
     u32 field_0x30;
     base::UnkRefHandle owner;
 

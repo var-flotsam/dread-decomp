@@ -1,7 +1,7 @@
 // CCutsceneComponent's unit: sets a cutscene entry's actor link (0x88-byte entry) from another link; when it is set,
 // grows the per-place flags to the entry's place in its owner's list, and when it is resolved, takes the actor's
 // name and flag and shows or hides the actor by the place's flag. Names and layouts are placeholders.
-#include "base/UnkErasedVector.h"
+#include "base/ErasedValueVector.h"
 #include "base/UnkRefHandle.h"
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
