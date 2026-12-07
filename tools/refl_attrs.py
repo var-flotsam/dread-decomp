@@ -373,7 +373,7 @@ def value_expr(type_name: str, vals: list[tuple]) -> str | None:
         # A copy of a global CStrId: the empty id (base/global/CStrId.h) by name.
         return "CStrId(CStrId::Empty())" if payload == GLOBAL_CSTRID else f"CStrId(g_unk_{payload:x})"
     if type_name == "base::global::CName" and kind == "imm" and width == 8:
-        return f"base::global::CName(base::global::UnkNameHash{{}}, {payload:#x}u)"
+        return f"base::global::CName(base::global::PrecomputedHash{{}}, {payload:#x}u)"
     if type_name == "base::global::CStrId" and kind == "gfield" and width == 8:
         # A CStrId that a global object points to (its pointer array, indexed by offset).
         return f"CStrId(*g_unk_{payload[0]:x}[{payload[1] // 8}])"
