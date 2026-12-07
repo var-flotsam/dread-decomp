@@ -16,8 +16,6 @@ struct UnkElemA0_b42a3 {
     u8 unk_0x0[0xa0];
 };
 
-void fn_7100c8bba4(UnkElemA0_b42a3* self, const UnkElemA0_b42a3* other);  // the element's copy constructor
-
 // Appends a copy of each of the other's elements after reserving its capacity.
 static inline void AppendAll_b43a3(UnkElemA0Array_b42a3* self,
                                    const UnkElemA0Array_b42a3* other) {

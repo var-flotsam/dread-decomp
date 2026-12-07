@@ -496,7 +496,6 @@ extern void* g_unk_7101a854c8[];  // CCharacterMovement's vtable (reached throug
 struct UnkMoveSlot_0xb0 {
     u8 data[0xb0];
 };
-void fn_71000309ac(UnkMoveSlot_0xb0* self);
 
 struct UnkMoveTracker_ovb0021 {
     u8 data[0x8];

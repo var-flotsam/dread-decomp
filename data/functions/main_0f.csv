@@ -3917,7 +3917,7 @@ address,size,name,name_source,subsystem,status
 0x7100f947b0,504,fn_7100f947b0,unknown,engine/reflection?,O
 0x7100f949a8,204,fn_7100f949a8,unknown,engine/reflection?,O
 0x7100f94a74,112,fn_7100f94a74,unknown,engine/reflection?,O
-0x7100f94ae4,552,fn_7100f94ae4,unknown,unknown,U
+0x7100f94ae4,552,fn_7100f94ae4,unknown,unknown,O
 0x7100f94d0c,376,fn_7100f94d0c,unknown,unknown,O
 0x7100f94e84,364,base::reflection::refl_InitType<CEnvironmentSoundPresets const*>,reflection,engine/reflection,O
 0x7100f94ff0,96,fn_7100f94ff0,unknown,engine/reflection?,O

@@ -2049,7 +2049,7 @@ address,size,name,name_source,subsystem,status
 0x7100580250,56,fn_7100580250,unknown,game/ai?,O
 0x7100580288,96,fn_7100580288,unknown,game/ai?,O
 0x71005802e8,84,CGobblerBiteAttack_CanStart,inferred,game/ai?,O
-0x710058033c,512,fn_710058033c,unknown,game/ai?,U
+0x710058033c,512,fn_710058033c,unknown,game/ai?,O
 0x710058053c,12,fn_710058053c,unknown,game/ai?,O
 0x7100580548,12,fn_7100580548,unknown,game/ai?,O
 0x7100580554,40,fn_7100580554,unknown,game/ai?,O
@@ -2701,7 +2701,7 @@ address,size,name,name_source,subsystem,status
 0x710059c7b8,340,fn_710059c7b8,unknown,game?,O
 0x710059c90c,100,fn_710059c90c,unknown,unknown,O
 0x710059c970,752,AppendWeakRefIfAbsent,inferred,game/ai?,O
-0x710059cc60,620,fn_710059cc60,unknown,game/ai?,U
+0x710059cc60,620,fn_710059cc60,unknown,game/ai?,O
 0x710059cecc,308,fn_710059cecc,unknown,game?,O
 0x710059d000,1004,fn_710059d000,unknown,game/ai?,O
 0x710059d3ec,1016,fn_710059d3ec,unknown,game/ai?,U
@@ -5366,7 +5366,7 @@ address,size,name,name_source,subsystem,status
 0x71005fad68,1108,CKraidAIComponent::refl_AddFields,reflection,game/ai,O
 0x71005fb1bc,356,CKraidAIComponent::refl_InitClass,reflection,game/ai,O
 0x71005fb320,180,fn_71005fb320,unknown,game/ai?,O
-0x71005fb3d4,836,fn_71005fb3d4,unknown,game/ai?,U
+0x71005fb3d4,836,fn_71005fb3d4,unknown,game/ai?,O
 0x71005fb718,1652,fn_71005fb718,unknown,game/ai?,m
 0x71005fbd8c,36,fn_71005fbd8c,unknown,game/ai?,O
 0x71005fbdb0,448,CKraidAIComponent_InitAndRegisterAttacks,inferred,game/ai?,O
@@ -5398,7 +5398,7 @@ address,size,name,name_source,subsystem,status
 0x71005fe9dc,44,fn_71005fe9dc,unknown,game/ai?,O
 0x71005fea08,64,fn_71005fea08,unknown,game/ai?,O
 0x71005fea48,604,fn_71005fea48,unknown,game/ai?,U
-0x71005feca4,412,fn_71005feca4,unknown,game/ai?,U
+0x71005feca4,412,fn_71005feca4,unknown,game/ai?,O
 0x71005fee40,2688,fn_71005fee40,unknown,game/ai?,U
 0x71005ff8c0,48,fn_71005ff8c0,unknown,game/ai?,O
 0x71005ff8f0,28,fn_71005ff8f0,unknown,game/ai?,O
