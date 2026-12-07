@@ -1,14 +1,8 @@
 // Unit 71 of tools/tu_map.py: encodes an owned-or-borrowed block as base64 text, appended to a string.
 // Names and layouts are placeholders.
 #include "base/global/CRntString.h"
+#include "game/UnkBlob_u71.h"
 #include "types.h"
-
-// A block that is either owned (copied on assignment) or borrowed.
-struct UnkBlob_u71 {
-    u32 size;
-    void* data;  // 0x8
-    bool owns;   // 0x10
-};
 
 // Appends the base64 form of the block to `out`; false when it would be 512 characters or more.
 // NON_MATCHING(functional): Operations differ from the original; behaves the same on every input tools/equiv_test.py --any-kind tried, with full coverage. Owes a match.
