@@ -15,7 +15,7 @@ using base::global::CStrId;
 using base::reflection::CType;
 using base::reflection::TypeObject;
 
-namespace base::snd { enum class ESndType : u32; }
+namespace base::snd { enum class ESndType : s32; }
 template <> CType TypeObject<base::snd::ESndType>::object asm("g_unk_7108b6c9c8");
 void fn_7100109230(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ESndType>
 void fn_7100108ea4(void* e);
@@ -25,7 +25,7 @@ extern base::reflection::TypeConverter g_unk_7108b6cb08;
 void fn_710010b628(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710010b634(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-namespace base::snd { enum class EAttenuationCurve : u32; }
+namespace base::snd { enum class EAttenuationCurve : s32; }
 template <> CType TypeObject<base::snd::EAttenuationCurve>::object asm("g_unk_7108b6cb28");
 void fn_71001094fc(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::EAttenuationCurve>
 void fn_71001093b0(void* e);
@@ -35,7 +35,7 @@ extern base::reflection::TypeConverter g_unk_7108b6cc68;
 void fn_710010b640(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710010b64c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-namespace base::snd { enum class EReverbIntensity : u32; }
+namespace base::snd { enum class EReverbIntensity : s32; }
 template <> CType TypeObject<base::snd::EReverbIntensity>::object asm("g_unk_7108b6cc88");
 void fn_71001098e8(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::EReverbIntensity>
 void fn_710010967c(void* e);
@@ -45,7 +45,7 @@ extern base::reflection::TypeConverter g_unk_7108b6cdc8;
 void fn_710010b658(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710010b664(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-namespace base::snd { enum class ELowPassFilter : u32; }
+namespace base::snd { enum class ELowPassFilter : s32; }
 template <> CType TypeObject<base::snd::ELowPassFilter>::object asm("g_unk_7108b6cde8");
 void fn_710010a454(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ELowPassFilter>
 void fn_7100109a68(void* e);
@@ -55,7 +55,7 @@ extern base::reflection::TypeConverter g_unk_7108b6cf28;
 void fn_710010b670(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710010b67c(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-namespace base::snd { enum class EPositionalType : u32; }
+namespace base::snd { enum class EPositionalType : s32; }
 template <> CType TypeObject<base::snd::EPositionalType>::object asm("g_unk_7108b6cf48");
 void fn_710010a720(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::EPositionalType>
 void fn_710010a5d4(void* e);
@@ -65,7 +65,7 @@ extern base::reflection::TypeConverter g_unk_7108b6d088;
 void fn_710010b688(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710010b694(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-namespace base::snd { enum class ESndPlayerId : u32; }
+namespace base::snd { enum class ESndPlayerId : s32; }
 template <> CType TypeObject<base::snd::ESndPlayerId>::object asm("g_unk_7108b6d110");
 void fn_710010ae7c(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ESndPlayerId>
 void fn_710010aaf0(void* e);
@@ -75,7 +75,7 @@ extern base::reflection::TypeConverter g_unk_7108b6d250;
 void fn_710010b6a0(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_710010b6ac(void* dst, const void* src) __attribute__((visibility("hidden")));
 
-namespace base::snd { enum class ESndLogicId : u32; }
+namespace base::snd { enum class ESndLogicId : s32; }
 template <> CType TypeObject<base::snd::ESndLogicId>::object asm("g_unk_7108b6d270");
 void fn_710010b4a8(CType* self, const CStrId& name, void (*init)(void*), void* extra);  // refl_InitType<base::snd::ESndLogicId>
 void fn_710010affc(void* e);

@@ -6,9 +6,9 @@
 
 using namespace unk_static_init;
 #include "base/reflection/TypeObject.h"
-enum class ECutPathMode : u32;
+enum class ECutPathMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ECutPathMode>::object asm("g_unk_71726b1db0");
-enum class EXpawnAngPolicy : u32;
+enum class EXpawnAngPolicy : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EXpawnAngPolicy>::object asm("g_unk_71726b1f10");
 
 extern UnkStatics_710035d230 g_unk_71726b2078 __attribute__((visibility("hidden")));

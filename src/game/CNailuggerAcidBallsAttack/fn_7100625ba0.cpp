@@ -13,7 +13,7 @@ struct UnkStatics_7100625ba0 {
 };
 extern UnkStatics_7100625ba0 g_unk_71726f8550 __attribute__((visibility("hidden")));
 extern char g_unk_71726f83e8[];
-namespace CNailuggerAcidBallsAttack { enum class EState : u32; }
+namespace CNailuggerAcidBallsAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CNailuggerAcidBallsAttack::EState, UnkEnumType>::object asm("g_unk_71726f83f0");
 void fn_71006247ac(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006245a0();

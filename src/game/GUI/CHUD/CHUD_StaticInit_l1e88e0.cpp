@@ -18,7 +18,7 @@ using base::global::CRntString;
 using base::reflection::CType;
 using namespace unk_static_init;
 #include "base/reflection/TypeObject.h"
-namespace GUI::CHUD { enum class EForceVisibilityState : u32; }
+namespace GUI::CHUD { enum class EForceVisibilityState : s32; }
 template <> base::reflection::CType base::reflection::TypeObject<GUI::CHUD::EForceVisibilityState>::object asm("g_unk_7172a0f690");
 
 static inline UnkReflType* AsUnk(const CType* t) {

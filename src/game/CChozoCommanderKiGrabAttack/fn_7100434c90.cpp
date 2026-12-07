@@ -13,7 +13,7 @@ struct UnkStatics_7100434c90 {
     u8 field_0x40[8];
 };
 extern UnkStatics_7100434c90 g_unk_71726c7dd8 __attribute__((visibility("hidden")));
-namespace CChozoCommanderKiGrabAttack { enum class SState : u32; }
+namespace CChozoCommanderKiGrabAttack { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CChozoCommanderKiGrabAttack::SState, UnkEnumType>::object asm("g_unk_71726c7c70");
 void fn_710042fd24(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710042f998();

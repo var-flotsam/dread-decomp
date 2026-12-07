@@ -18,7 +18,7 @@ struct UnkTimelineTUData_ovb0089 {
 };
 
 extern UnkTimelineTUData_ovb0089 g_unk_7172746f68 __attribute__((visibility("hidden")));
-namespace CTimelineComponent { enum class ENextPolicy : u32; }
+namespace CTimelineComponent { enum class ENextPolicy : s32; }
 template <> UnkReflType base::reflection::TypeObject<CTimelineComponent::ENextPolicy, UnkReflType>::object asm("g_unk_7172746d98");
 void fn_7100a29e60();
 void fn_7100a2a00c(UnkReflType* self, const CStrId& name, void (*init)(), void* extra);

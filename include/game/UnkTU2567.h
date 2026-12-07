@@ -24,7 +24,7 @@ extern char g_unk_71729cdeb0;
 extern char g_unk_71729cdfd0;
 extern UnkArray_71729ce018 g_unk_71729ce018;
 extern UnkReflType g_unk_71729cdd78;
-namespace minimap { enum class EIconAnimID : u32; }
+namespace minimap { enum class EIconAnimID : s32; }
 template <> UnkReflType base::reflection::TypeObject<minimap::EIconAnimID, UnkReflType>::object asm("g_unk_71729cdeb8");
 extern UnkTUHeader g_unk_71729ce040 __attribute__((visibility("hidden")));
 extern UnkTUData g_unk_71729ce058 __attribute__((visibility("hidden")));

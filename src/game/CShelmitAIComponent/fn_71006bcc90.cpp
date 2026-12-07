@@ -19,7 +19,7 @@ struct UnkStatics_71006bcc90 {
     u8 field_0x60[8];
 };
 extern UnkStatics_71006bcc90 g_unk_7172707188 __attribute__((visibility("hidden")));
-enum class EShellState : u32;
+enum class EShellState : s32;
 template <> UnkEnumType base::reflection::TypeObject<EShellState, UnkEnumType>::object asm("g_unk_7172707020");
 void fn_71006b973c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71006b95f0();

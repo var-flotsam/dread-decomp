@@ -19,7 +19,7 @@ struct UnkStatics_7100a3c7a0 {
 };
 extern UnkStatics_7100a3c7a0 g_unk_71727492d8 __attribute__((visibility("hidden")));
 
-enum class eDoorStateLogicAction : u32;
+enum class eDoorStateLogicAction : s32;
 template <> UnkEnumType base::reflection::TypeObject<eDoorStateLogicAction, UnkEnumType>::object asm("g_unk_7172748800");
 void fn_7100a37aac(UnkEnumType* type, const CStrId& name, void (*factory)(void*), void* arg);
 void fn_7100a378a0(void* e);

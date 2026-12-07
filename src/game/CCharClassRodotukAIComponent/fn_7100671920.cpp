@@ -21,7 +21,7 @@ extern char g_unk_71726fede8[];
 extern char g_unk_71726fede9[];
 extern UnkTunable g_unk_71726fedf0;
 extern void* g_unk_7101a5dc20[];
-namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : u32; }
+namespace CCharClassRodotukAIComponent::SAbsorbConfig { enum class EType : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CCharClassRodotukAIComponent::SAbsorbConfig::EType, UnkEnumType>::object asm("g_unk_71726fee48");
 void fn_710066e054(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710066de48();

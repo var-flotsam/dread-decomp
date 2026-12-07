@@ -21,7 +21,7 @@ static inline UnkEnumInfo* TypeOf() {
     return reinterpret_cast<UnkEnumInfo*>(const_cast<base::reflection::CType*>(Getter()));
 }
 
-enum class EEventProps : u32;
+enum class EEventProps : s32;
 template <> UnkEnumInfo base::reflection::TypeObject<EEventProps, UnkEnumInfo>::object asm("g_unk_7101d57cf8");
 struct TEventPropsFlags;
 template <> UnkEnumInfo base::reflection::TypeObject<TEventPropsFlags, UnkEnumInfo>::object asm("g_unk_7101d57e58");

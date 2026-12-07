@@ -22,7 +22,7 @@ struct UnkStatics_71005ef820 {
 extern UnkStatics_71005ef820 g_unk_71726f20c0 __attribute__((visibility("hidden")));
 extern char g_unk_71726f0b08[];
 extern void* g_unk_7101a53958[];
-enum class ESpinningNailsState : u32;
+enum class ESpinningNailsState : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESpinningNailsState, UnkEnumType>::object asm("g_unk_71726f0b40");
 void fn_71005e7e04(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005e7b38();
@@ -31,7 +31,7 @@ extern TypeConverter g_unk_71726f0c60;
 extern TypeConverter g_unk_71726f0c80;
 void fn_71005eae18(void* dst, const void* src) __attribute__((visibility("hidden")));
 void fn_71005eae24(void* dst, const void* src) __attribute__((visibility("hidden")));
-enum class ESpinningNailsSpeed : u32;
+enum class ESpinningNailsSpeed : s32;
 template <> UnkEnumType base::reflection::TypeObject<ESpinningNailsSpeed, UnkEnumType>::object asm("g_unk_71726f0ca0");
 void fn_71005e8130(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_71005e7f84();

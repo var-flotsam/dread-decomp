@@ -18,7 +18,7 @@ struct UnkStatics_710069cd80 {
 };
 extern UnkStatics_710069cd80 g_unk_7172704928 __attribute__((visibility("hidden")));
 extern char g_unk_71727047c0[];
-namespace CScourgeTongueSlashAttack { enum class EState : u32; }
+namespace CScourgeTongueSlashAttack { enum class EState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CScourgeTongueSlashAttack::EState, UnkEnumType>::object asm("g_unk_71727047c8");
 void fn_710069a57c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710069a250();

@@ -31,7 +31,7 @@ namespace base::reflection {
 
 // What an element's attributes belong to (the engine's enum, registered by src/game_s1/fn_7100094300.cpp with
 // these four names and values).
-enum class EAttributeTarget : u32 {
+enum class EAttributeTarget : s32 {
     Type = 0,
     Variable = 1,
     Function = 2,

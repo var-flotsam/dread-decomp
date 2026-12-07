@@ -11,7 +11,7 @@
 using namespace unk_static_init;
 
 extern char g_unk_7172a08f50[];
-namespace CGrabComponent { enum class ELinkMode : u32; }
+namespace CGrabComponent { enum class ELinkMode : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CGrabComponent::ELinkMode, UnkEnumType>::object asm("g_unk_7172a08f58");
 void fn_710113a9ec(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710113a840();

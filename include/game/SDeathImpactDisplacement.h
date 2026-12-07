@@ -6,7 +6,7 @@
 #include "base/reflection/CClass.h"
 #include "types.h"
 #include "base/reflection/TypeObject.h"
-enum class ECutPathMode : u32;
+enum class ECutPathMode : s32;
 template <> base::reflection::CType base::reflection::TypeObject<ECutPathMode>::object asm("g_unk_71726b1db0");
-enum class EXpawnAngPolicy : u32;
+enum class EXpawnAngPolicy : s32;
 template <> base::reflection::CType base::reflection::TypeObject<EXpawnAngPolicy>::object asm("g_unk_71726b1f10");

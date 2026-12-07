@@ -18,7 +18,7 @@ struct UnkStatics_7100690990 {
     u8 field_0x170[8];
 };
 extern UnkStatics_7100690990 g_unk_7172703f08 __attribute__((visibility("hidden")));
-enum class EForceOpticCamouflageMode : u32;
+enum class EForceOpticCamouflageMode : s32;
 template <> UnkEnumType base::reflection::TypeObject<EForceOpticCamouflageMode, UnkEnumType>::object asm("g_unk_7172703d20");
 void fn_710068de8c(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710068dce0();

@@ -20,7 +20,7 @@ using base::global::CStrId;
 
 // The "NextState" property and the CDoorLifeComponent::SState enum (src/game_s7/fn_71008da6c0.cpp).
 struct UnkEnumType;
-namespace CDoorLifeComponent { enum class SState : u32; }
+namespace CDoorLifeComponent { enum class SState : s32; }
 template <> UnkEnumType base::reflection::TypeObject<CDoorLifeComponent::SState, UnkEnumType>::object asm("g_unk_7172731200");
 
 static inline void SetSectionValue(CBlackboard* blackboard, const CStrId& section, UnkPropertyName* name,

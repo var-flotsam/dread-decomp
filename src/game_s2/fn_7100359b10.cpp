@@ -6,7 +6,7 @@
 using namespace unk_static_init;
 
 extern UnkStatics_7100359b10 g_unk_71726b1c38 __attribute__((visibility("hidden")));
-enum class EAimDirection : u32;
+enum class EAimDirection : s32;
 template <> UnkEnumType base::reflection::TypeObject<EAimDirection, UnkEnumType>::object asm("g_unk_71726b1ad8");
 void fn_71003598f8(UnkEnumType* type, const CStrId& name, void (*factory)(), void* arg);
 void fn_710035962c();
