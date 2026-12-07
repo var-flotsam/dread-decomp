@@ -3,7 +3,7 @@
 // inverse from the width and height words. Names are placeholders.
 #include <new>
 
-#include <nn/mem/mem_StandardAllocator.h>
+#include <nn/mem.h>
 
 #include "base/UnkAtExit.h"
 #include "game/malloc.h"
