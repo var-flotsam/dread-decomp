@@ -27,8 +27,6 @@ UnkReflValue fn_71007a0804(void*, char* obj, UnkReflValue* const* args) {
     return refl_EmptyValue();
 }
 
-void fn_71001f3e88(void* target, bool value);
-
 // A property setter: passes the flag argument to the members at +0x18 of both objects at +0x50 and
 // +0x60.
 UnkReflValue fn_71007a0c2c(void*, char* obj, UnkReflValue* const* args) {

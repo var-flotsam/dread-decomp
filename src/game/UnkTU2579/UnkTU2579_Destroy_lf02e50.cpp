@@ -5,12 +5,12 @@
 #include "base/global/CRntVector.h"
 #include "base/global/CStrId.h"
 #include "base/reflection/UnkReflCast.h"
+#include "game/UnkTU2579.h"
 #include "types.h"
 
 using base::global::CStrId;
 using base::reflection::ReflectedObject;
 
-extern char g_unk_7101caa278[];
 extern char g_unk_7101caa2d8[];
 
 // A dictionary value: its own vtable and a second id.

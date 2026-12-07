@@ -132,7 +132,7 @@ address,size,name,name_source,subsystem,status
 0x71007051f0,144,fn_71007051f0,unknown,unknown,O
 0x7100705280,8,fn_7100705280,unknown,unknown,O
 0x7100705288,4,fn_7100705288,unknown,unknown,O
-0x710070528c,276,fn_710070528c,unknown,unknown,U
+0x710070528c,276,fn_710070528c,unknown,unknown,O
 0x71007053a0,1168,fn_71007053a0,unknown,unknown,U
 0x7100705830,564,fn_7100705830,unknown,unknown,U
 0x7100705a64,408,fn_7100705a64,unknown,game/components?,U
@@ -1388,7 +1388,7 @@ address,size,name,name_source,subsystem,status
 0x7100752eec,208,fn_7100752eec,unknown,game/components?,O
 0x7100752fbc,368,fn_7100752fbc,unknown,game/components?,O
 0x710075312c,204,CBreakableHintComponent_EraseItemEntry,inferred,game/components?,O
-0x71007531f8,344,fn_71007531f8,unknown,game/components?,U
+0x71007531f8,344,fn_71007531f8,unknown,game/components?,O
 0x7100753350,344,CBreakableHintComponent_InitStatics,inferred,game/components?,O
 0x71007534a8,120,fn_71007534a8,unknown,game/components?,O
 0x7100753520,4,CBreakableTileGroupComponent::refl_AddAttributes,reflection,game/components,O
@@ -1815,7 +1815,7 @@ address,size,name,name_source,subsystem,status
 0x71007610bc,24,fn_71007610bc,unknown,unknown,O
 0x71007610d4,772,fn_71007610d4,unknown,engine/reflection?,U
 0x71007613d8,528,fn_71007613d8,unknown,engine/reflection?,O
-0x71007615e8,256,fn_71007615e8,unknown,unknown,U
+0x71007615e8,256,fn_71007615e8,unknown,unknown,O
 0x71007616e8,484,fn_71007616e8,unknown,unknown,O
 0x71007618d0,2744,CBreakableTileGroupComponent_InitStatics,inferred,engine/reflection?,O
 0x7100762388,4,CBreakableVignetteComponent::refl_AddAttributes,reflection,game/components,O
@@ -2304,7 +2304,7 @@ address,size,name,name_source,subsystem,status
 0x710077a138,88,fn_710077a138,unknown,unknown,O
 0x710077a190,16,fn_710077a190,unknown,unknown,O
 0x710077a1a0,16,fn_710077a1a0,unknown,unknown,O
-0x710077a1b0,168,fn_710077a1b0,unknown,unknown,U
+0x710077a1b0,168,fn_710077a1b0,unknown,unknown,m
 0x710077a258,16,fn_710077a258,unknown,unknown,O
 0x710077a268,36,fn_710077a268,unknown,unknown,O
 0x710077a28c,100,fn_710077a28c,unknown,unknown,O

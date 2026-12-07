@@ -2967,7 +2967,7 @@ address,size,name,name_source,subsystem,status
 0x7100a75858,300,fn_7100a75858,unknown,unknown,O
 0x7100a75984,12,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>>::Begin",reflection,engine/reflection,O
 0x7100a75990,8,"base::reflection::CollectionTypeMapper<base::global::CRntDictionary<base::global::CStrId, base::global::CRntVector<base::global::CStrId>>>::End",reflection,engine/reflection,O
-0x7100a75998,144,fn_7100a75998,unknown,unknown,U
+0x7100a75998,144,fn_7100a75998,unknown,unknown,O
 0x7100a75a28,64,fn_7100a75a28,unknown,unknown,O
 0x7100a75a70,1136,CAccessPointComponent_InitStatics,inferred,engine/reflection?,O
 0x7100a75ee0,4,CCharClassAccessPointComponent::refl_AddAttributes,reflection,game/characters,O
@@ -4483,7 +4483,7 @@ address,size,name,name_source,subsystem,status
 0x7100ab9348,4,fn_7100ab9348,unknown,game?,O
 0x7100ab934c,264,fn_7100ab934c,unknown,game?,O
 0x7100ab9454,4,fn_7100ab9454,unknown,game?,O
-0x7100ab9458,396,fn_7100ab9458,unknown,game?,U
+0x7100ab9458,396,fn_7100ab9458,unknown,game?,O
 0x7100ab95f0,584,CCharClassLockOnMissileMovement_InitStatics,inferred,game?,O
 0x7100ab9838,76,fn_7100ab9838,unknown,game?,O
 0x7100ab9884,104,fn_7100ab9884,unknown,game?,O

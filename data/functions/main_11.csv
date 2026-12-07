@@ -2615,7 +2615,7 @@ address,size,name,name_source,subsystem,status
 0x71011ba240,124,fn_71011ba240,unknown,script/bindings?,O
 0x71011ba2bc,12,fn_71011ba2bc,unknown,unknown,O
 0x71011ba2c8,12,fn_71011ba2c8,unknown,script/bindings?,O
-0x71011ba2d4,172,fn_71011ba2d4,unknown,script/bindings?,U
+0x71011ba2d4,172,fn_71011ba2d4,unknown,script/bindings?,O
 0x71011ba380,24,fn_71011ba380,unknown,script/bindings?,O
 0x71011ba398,24,fn_71011ba398,unknown,script/bindings?,O
 0x71011ba3b0,332,fn_71011ba3b0,unknown,gui?,O

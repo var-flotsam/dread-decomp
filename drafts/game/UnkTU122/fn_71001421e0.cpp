@@ -1,5 +1,6 @@
 // Unit 122: destroys every object in a list of tagged entries (the entry's top byte says which kind of
 // object it holds), then empties the list. Names and layouts are placeholders.
+#include "game/UnkTU126.h"
 #include "types.h"
 
 struct UnkTaggedObject;
@@ -14,7 +15,6 @@ void fn_7100147ca4(UnkTaggedObject* self);
 void fn_7100147df4(UnkHolder_b0187a* self);
 void fn_7100141d7c(UnkTaggedObject* self);
 void fn_7100147f48(UnkTaggedObject* self);
-void fn_7100143244(UnkTaggedObject* self);
 void fn_71001419b4(UnkTaggedObject* self);
 void fn_7100141c8c(UnkTaggedObject* self);
 void fn_7100141b04(UnkTaggedObject* self);

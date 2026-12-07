@@ -4,6 +4,8 @@
 // 0x71007534a8-0x7100762388). One declaration per symbol: include this instead of declaring one.
 // Names and layouts are placeholders.
 #include "game/UnkTUProperty.h"
+#include "base/global/CRntVector.h"
+#include "game/UnkTileRecordElem_b43a2.h"
 #include "types.h"
 extern char g_unk_7101a6e3d8[];
 extern UnkProperty g_unk_7172711538;
@@ -12,3 +14,4 @@ template <class V>
 struct UnkIdMap;
 struct UnkOwnedList;
 void fn_7100760774(UnkIdMap<UnkOwnedList>* self, u32 capacity);
+void fn_71007613d8(base::global::CRntVector<UnkTileRecordElem_b43a2>* self, u32 capacity);

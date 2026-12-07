@@ -7,3 +7,4 @@
 
 struct UnkProperty;
 extern UnkProperty g_unk_717272b638;
+extern char g_unk_7101a7b9c8[];
