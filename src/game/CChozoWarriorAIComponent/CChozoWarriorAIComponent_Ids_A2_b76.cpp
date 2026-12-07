@@ -3,13 +3,12 @@
 // query on the owner's +0x228 object. Names and layouts are placeholders.
 #include "game/CAnimationComponent.h"
 #include "game/CChozoWarriorAIComponent.h"
+#include "game/CModelUpdaterComponent.h"
 #include "types.h"
 #include "game/UnkShakernautId.h"
 
 // As src/game/CShakernautAIComponent/CShakernautAIComponent_Flip_b53.cpp declares them.
 struct UnkShakernautCtrl_b53;
-
-bool fn_7101173914(char* p0, char* p1);
 
 struct UnkCwOwner_A2_b76 {
     u8 pad_0x0[0x220];

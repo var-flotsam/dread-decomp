@@ -1,0 +1,47 @@
+// Unit 46: walks a dictionary of u32 lists and drops, from each list, the entries the owner's check rejects
+// (swap-with-last removal, scanning backwards). Names and layouts are placeholders.
+#include "base/UnkCollectionIter.h"
+#include "base/global/CRntSmallDictionary.h"
+#include "base/global/CRntVector.h"
+#include "types.h"
+
+using UnkU32List = base::global::CRntVector<u32>;
+u32& fn_710006d688(UnkU32List* list, u32 index);
+
+struct UnkListOwner_l06d55c {
+    virtual void vf_0x0();
+    virtual void vf_0x8();
+    virtual void vf_0x10();
+    virtual void vf_0x18();
+    virtual void vf_0x20();
+    virtual void vf_0x28();
+    virtual void vf_0x30();
+    virtual void vf_0x38();
+    virtual bool ShouldDrop(u32 id, u32 arg);
+
+    u8 pad_0x8[0x10];
+    base::global::CRntSmallDictionary<u32, UnkU32List> lists;  // 0x18
+};
+
+void fn_710006d55c(UnkListOwner_l06d55c* self) {
+    auto& lists = self->lists;
+    base::UnkIterValue<UnkU32List, u32> current;
+    current.SetRef(lists.keys, lists.values);
+    if (lists.count == 0)
+        return;
+    do {
+        UnkU32List& list = current.Element();
+        for (s32 i = list.count - 1; i >= 0; --i) {
+            if (self->ShouldDrop(fn_710006d688(&list, i), 0xfd)) {
+                if (i < list.count) {
+                    u32 last = list.count - 1;
+                    if (i < last)
+                        list.data[i] = list.data[last];
+                    list.count = last;
+                }
+            }
+        }
+        ++current.ref.index;
+        ++current.ref.element;
+    } while (current.ref.index != &lists.keys[lists.count]);
+}

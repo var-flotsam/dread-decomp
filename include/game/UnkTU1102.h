@@ -24,3 +24,4 @@ extern base::global::CStrId g_unk_717270b8e0 __attribute__((visibility("hidden")
 base::CountedRef* fn_71006eb8cc(base::CountedRef* self, const base::CountedRef* other);
 void fn_71006ebe54(UnkRefPtrList_b50* list, u32 capacity);
 UnkTgmRefVector_b205* fn_71006e9fb4();
+extern void* g_unk_7101a6a1c8[];
