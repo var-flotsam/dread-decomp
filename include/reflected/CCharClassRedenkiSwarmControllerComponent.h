@@ -44,7 +44,7 @@ public:
     f32 fBackDistanceWidth;  // 0x4b0
     f32 fAttackCooldown;  // 0x4b4
     f32 fAngleLimitDeg;  // 0x4b8
-    u8 pad_0x4bc[0x4];
+    f32 angle_limit_rad;  // 0x4bc: fAngleLimitDeg in radians, worked out when the definition is loaded (the name is inferred)
     f32 fMinDistForAngleLimit;  // 0x4c0
     base::global::CRntString sCombatSoundSmallGroup;  // 0x4c8
     base::global::CRntString sCombatSoundMediumGroup;  // 0x4f8
@@ -80,6 +80,7 @@ static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, fBackDistanceL
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, fBackDistanceWidth) == 0x4b0, "CCharClassRedenkiSwarmControllerComponent::fBackDistanceWidth");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, fAttackCooldown) == 0x4b4, "CCharClassRedenkiSwarmControllerComponent::fAttackCooldown");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, fAngleLimitDeg) == 0x4b8, "CCharClassRedenkiSwarmControllerComponent::fAngleLimitDeg");
+static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, angle_limit_rad) == 0x4bc, "CCharClassRedenkiSwarmControllerComponent::angle_limit_rad");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, fMinDistForAngleLimit) == 0x4c0, "CCharClassRedenkiSwarmControllerComponent::fMinDistForAngleLimit");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, sCombatSoundSmallGroup) == 0x4c8, "CCharClassRedenkiSwarmControllerComponent::sCombatSoundSmallGroup");
 static_assert(offsetof(CCharClassRedenkiSwarmControllerComponent, sCombatSoundMediumGroup) == 0x4f8, "CCharClassRedenkiSwarmControllerComponent::sCombatSoundMediumGroup");
